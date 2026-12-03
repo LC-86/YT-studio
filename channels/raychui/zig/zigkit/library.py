@@ -143,11 +143,16 @@ def _describe(res: track.Resolved, source: dict) -> dict:
     actions = []
     for i, e in enumerate(res.entries):
         own = [j for j, o in enumerate(res.owners) if o == i]
+        if e.timed:
+            own = [n - res.first for n in track._credited(res, i)]
         x0 = res.x[own[0] - 1] if own and own[0] else 0.0
         y0 = res.y[own[0] - 1] if own and own[0] else 0.0
         moved = (round((res.x[own[-1]] - x0) * k, 3), round((res.y[own[-1]] - y0) * k, 3)) if own else (0.0, 0.0)
-        actions.append(dict(action=e.action, facing=e.facing, start=e.start, end=e.end, firstFrame=e.first,
-                            lastFrame=e.last, moved=moved))
+        a = dict(action=e.action, facing=e.facing, start=e.start, end=e.end, firstFrame=e.first,
+                 lastFrame=e.last, moved=moved)
+        if e.timed:
+            a["gait"] = _gait_report(e, k)
+        actions.append(a)
     frames = []
     for n, (i, rec) in enumerate(zip(res.owners, res.records)):
         e = res.entries[i]
@@ -157,6 +162,17 @@ def _describe(res: track.Resolved, source: dict) -> dict:
     return dict(fps=res.fps, firstFrame=res.first, spriteScale=k,
                 sprite=dict(width=draw.SIZE[0], height=draw.SIZE[1], anchor=list(draw.ANCHOR)),
                 actions=actions, frames=frames)
+
+
+def _gait_report(e: track.Entry, k: float) -> dict:
+    """A timed walk's fitted gait, in canvas px: steps per second, px per step, the speed his steps cover, the speed
+    the route asks for, and whether he slides (his steps miss the distance by more than the tolerance)."""
+    secs = e.end - e.start
+    cadence = 2 * e.fit["rate"]
+    speed = e.fit["travel"] * k / secs
+    return dict(cadence=round(cadence, 3), stride=round(speed / cadence, 2), swing=round(e.fit["swing"], 3),
+                speed=round(speed, 2), needed=round(e.distance * k / secs, 2),
+                slide=abs(1 - e.fit.get("scale", 1.0)) > track.SLIDE_TOLERANCE)
 
 
 # ---------- build / verify ----------
