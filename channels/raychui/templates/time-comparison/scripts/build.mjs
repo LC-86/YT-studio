@@ -59,12 +59,17 @@ const files = [
   "paper/lab-notes-canvas.png",
   "paper/caption-cream-tape-fill.png",
   "paper/tape-sage.png",
+  "paper/tape-cream.png",
+  "props/sticky-yellow.png",
+  "props/sticky-mint.png",
+  "props/sticky-kraft.png",
+  "props/stamp-filed.png",
   "sfx/thump.wav",
   "sfx/pop.wav",
   "sfx/pop-hi.wav",
   "sfx/whoosh.wav",
 ];
-for (let i = 1112; i <= 1139; i++) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
+for (const i of [1112, ...Array.from({length: 13}, (_, k) => 1045 + k)]) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
 for (const rel of files) {
   const src = join(v11, rel);
   const dst = join(pub, rel);
@@ -121,14 +126,19 @@ run("ffmpeg", [
   out,
 ]);
 
-// 4. check sheet: first glance, lead, landing before the first number, each number, method, end
+// 4. check sheet: first glance, recap, lead, camera move, Zig's point, landing, each number, method, outro, end
 const first = input.items[0].at;
+const r = input.recap;
 const moments = [
   ["first frame", 0.05],
+  ...(r ? [["recap filed", Math.min(r.until - 0.1, (r.filedAt ?? 0) + 0.8)], ["recap → title", r.until + 0.6]] : []),
   ...(input.lead ? [["lead written", input.lead.at + 1.1]] : []),
-  ["before first number", first - 0.25],
+  ...(first >= 3 ? [["camera moving down", first - 1.55]] : []),
+  ["Zig points", first - 0.95],
+  ["before first number", first - 0.2],
   ...input.items.map((it, i) => [`item ${i} +0.5 s`, it.at + 0.5]),
   ["method drawn", (input.method.end ?? input.method.at + 1.4) + 0.3],
+  ...(input.outro ? [["outro note", input.outro.at + 0.9]] : []),
   ["last frame", total - 0.05],
 ].filter(([, s]) => s >= 0 && s < total).sort((x, y) => x[1] - y[1]);
 moments.forEach(([, s], i) =>

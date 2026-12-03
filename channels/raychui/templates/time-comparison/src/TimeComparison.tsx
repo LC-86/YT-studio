@@ -2,28 +2,41 @@ import React, {useMemo} from "react";
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from "remotion";
 import {measure} from "./fit";
 import {useFontsReady} from "./fonts";
-import {makeAxis, validate, STAMP_TEXT, type ComparisonInput, type Timeline} from "./input";
+import {makeAxis, validate, type ComparisonInput, type Timeline} from "./input";
 import {makeLayout} from "./layout";
 import {Captions} from "./parts/Captions";
 import {Compare} from "./parts/Compare";
-import {Intro, introGeom} from "./parts/Intro";
-import {COLORS, COMPARE_Y, FONT_HAND, FONT_MARKER, FPS, HEIGHT, RULER, WIDTH} from "./theme";
+import {EvidenceTraveller, RecapZone, TitleZone, introGeom} from "./parts/Intro";
+import {COLORS, COMPARE_Y, FONT_HAND, FONT_MARKER, FPS, HEIGHT, RECAP_X, RULER, WIDTH} from "./theme";
 
 /*
  * Channel master "time comparison" (from the accepted P31 revision).
- *   intro    0 … tilt      title first, optional lead card on its trigger, Zig quiet
- *   tilt     first-1.9 … first-0.9   camera moves down one sheet; intro leaves the frame,
- *                                    the ruler and its index line land (focus before any number)
- *   numbers  each item.at  pole + card with the whole value pop in on the spoken number
- *   method   method.at … end   dashed exploring path + handwritten label; ghost ring on an empty target
- *   hold     voice end …   silent END HOLD so the last number is readable >= 3 s
- * Without room for an intro (first number < 2.9 s) the camera starts on the ruler.
+ *   recap    0 … until            optional callback to the section being closed (stickies, FILED)
+ *   pan      until … until+1.2    camera slides to the title; both zones share the frame mid-pan
+ *   title    … tilt               title first; optional lead card; early evidence stamp beside it
+ *   tilt     first-2.0 … first-1.0   camera moves down; the ruler draws while the title leaves and
+ *                                    Zig (standing at the ruler's end) comes in and points once
+ *   numbers  each item.at          taped flag with label + value + unit pops in on the spoken number
+ *   method   method.at … end       dashed exploring path + handwritten label; ghost ring on an empty target
+ *   outro    outro.at              taped sticky note under the ruler's end
+ *   hold     voice end …           silent END HOLD so the last number is readable >= 3 s
+ * Without room for an intro (first number < 3 s) the camera starts on the ruler.
  */
 
-const camY = (t: number, tl: Timeline): number => {
-  const down = COMPARE_Y + HEIGHT / 2;
-  if (!tl.tilt) return down;
-  return interpolate(t, tl.tilt, [HEIGHT / 2, down], {easing: Easing.inOut(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+type Cam = {x: number; y: number};
+const ease = Easing.inOut(Easing.cubic);
+const TITLE_CAM: Cam = {x: WIDTH / 2, y: HEIGHT / 2};
+const RECAP_CAM: Cam = {x: RECAP_X + 560, y: HEIGHT / 2};
+const COMPARE_CAM: Cam = {x: WIDTH / 2, y: COMPARE_Y + HEIGHT / 2};
+
+const camAt = (t: number, tl: Timeline): Cam => {
+  if (!tl.tilt) return COMPARE_CAM;
+  const down = interpolate(t, tl.tilt, [0, 1], {easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const across = tl.pan ? interpolate(t, tl.pan, [0, 1], {easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp"}) : 1;
+  return {
+    x: RECAP_CAM.x + (TITLE_CAM.x - RECAP_CAM.x) * (tl.pan ? across : 1) + (COMPARE_CAM.x - TITLE_CAM.x) * down,
+    y: TITLE_CAM.y + (COMPARE_CAM.y - TITLE_CAM.y) * down,
+  };
 };
 
 const sfxCues = (input: ComparisonInput, tl: Timeline): Array<{file: string; at: number; volume: number}> => {
@@ -38,18 +51,23 @@ const sfxCues = (input: ComparisonInput, tl: Timeline): Array<{file: string; at:
   cues.push({file: "sfx/thump.wav", at: tl.evidenceAt, volume: 0.32});
   cues.push({file: "sfx/whoosh.wav", at: tl.method[0], volume: 0.16});
   if (tl.tilt) cues.push({file: "sfx/whoosh.wav", at: tl.tilt[0] + 0.05, volume: 0.16});
-  if (input.lead) cues.push({file: "sfx/pop.wav", at: input.lead.at, volume: 0.22});
-  if (input.outro) cues.push({file: "sfx/pop-hi.wav", at: input.outro.at, volume: 0.24});
+  if (tl.pan) cues.push({file: "sfx/whoosh.wav", at: tl.pan[0] + 0.05, volume: 0.2});
+  if (input.recap?.filedAt !== undefined && tl.pan) cues.push({file: "sfx/thump.wav", at: input.recap.filedAt, volume: 0.42});
+  if (input.lead && tl.tilt) cues.push({file: "sfx/pop.wav", at: input.lead.at, volume: 0.22});
+  if (input.outro) cues.push({file: "sfx/thump.wav", at: input.outro.at, volume: 0.36});
   return cues;
 };
 
-/** Index line vs outro on the same row: fail loudly instead of overlapping. */
-const checkIndexRow = (input: ComparisonInput, caption: string) => {
-  if (!input.outro) return;
-  const stamp = measure(STAMP_TEXT[input.evidence.kind], `400 27px ${FONT_MARKER}`) + 40;
-  const left = 90 + stamp + 16 + measure(caption, `700 25px ${FONT_HAND}`);
-  const outro = measure(input.outro.text, `700 29px ${FONT_HAND}`);
-  if (left + 30 > RULER.x1 - outro) throw new Error(`outro.text ("${input.outro.text}") does not fit beside the index line; shorten it or the title/quantity`);
+const checkRecap = (input: ComparisonInput) => {
+  const r = input.recap;
+  if (!r) return;
+  const w = 150 + measure(r.stamp.toUpperCase(), `400 50px ${FONT_MARKER}`) + 42 + measure(r.line, `700 40px ${FONT_HAND}`);
+  if (w > 1180) throw new Error(`recap.stamp + recap.line are too long ("${r.stamp}" / "${r.line}"); shorten them`);
+  r.notes.forEach((n, i) => {
+    if (measure(n.title, `700 25px ${FONT_HAND}`) > 210 * 2 || measure(n.text, `700 23px ${FONT_HAND}`) > 190 * 2) {
+      throw new Error(`recap.notes[${i}] is too long for a sticky; keep title and text to a few words`);
+    }
+  });
 };
 
 export const TimeComparison: React.FC<ComparisonInput> = (input) => {
@@ -60,22 +78,34 @@ export const TimeComparison: React.FC<ComparisonInput> = (input) => {
   const axis = useMemo(() => makeAxis(input), [input]);
   const geo = useMemo(() => {
     if (!ready) return null;
-    const caption = input.evidence.source ? `${axis.caption} · ${input.evidence.source}` : axis.caption;
-    checkIndexRow(input, caption);
-    return {layout: makeLayout(input, axis, tl.keyIndex), intro: introGeom(input)};
+    checkRecap(input);
+    return {layout: makeLayout(input, axis, tl.keyIndex), intro: introGeom(input, tl)};
   }, [ready, input, axis, tl]);
 
-  const ty = HEIGHT / 2 - camY(t, tl);
+  const cam = camAt(t, tl);
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, overflow: "hidden"}}>
-      <div style={{position: "absolute", left: 0, top: 0, width: WIDTH, height: COMPARE_Y + HEIGHT, transform: `translateY(${ty}px)`}}>
-        <Img src={staticFile("paper/lab-notes-canvas.png")} style={{position: "absolute", left: -960, top: -300, width: 3200, height: 1800}} />
+      <div style={{position: "absolute", left: 0, top: 0, width: RECAP_X + WIDTH, height: COMPARE_Y + HEIGHT, transform: `translate(${WIDTH / 2 - cam.x}px, ${HEIGHT / 2 - cam.y}px)`}}>
+        <Img src={staticFile("paper/lab-notes-canvas.png")} style={{position: "absolute", left: -400, top: -300, width: 3200, height: 1800}} />
         {geo ? (
           <>
-            {tl.tilt ? <Intro input={input} geom={geo.intro} t={t} /> : null}
+            {tl.tilt ? <TitleZone input={input} tl={tl} geom={geo.intro} t={t} /> : null}
+            {tl.pan ? (
+              <div style={{position: "absolute", left: RECAP_X, top: 0, width: WIDTH, height: HEIGHT}}>
+                <RecapZone input={input} t={t} />
+              </div>
+            ) : null}
             <div style={{position: "absolute", left: 0, top: COMPARE_Y, width: WIDTH, height: HEIGHT}}>
               <Compare input={input} tl={tl} axis={axis} layout={geo.layout} t={t} />
             </div>
+            {/* index row: top RULER.y+70, centred against a 1- or 2-line caption block */}
+            <EvidenceTraveller
+              input={input}
+              tl={tl}
+              geom={geo.intro}
+              t={t}
+              end={{x: 90, y: COMPARE_Y + RULER.y + 70 + ((geo.layout.source ? 51 : 25) - 36) / 2}}
+            />
           </>
         ) : null}
       </div>

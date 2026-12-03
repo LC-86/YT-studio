@@ -1,6 +1,6 @@
-import {measure} from "./fit";
-import type {Axis, ComparisonInput} from "./input";
-import {FLAG, FONT_HAND, FONT_MARKER, METHOD, RULER, WIDTH} from "./theme";
+import {balancedWrap, measure, widest} from "./fit";
+import {STAMP_TEXT, type Axis, type ComparisonInput} from "./input";
+import {FLAG, FONT_HAND, FONT_MARKER, METHOD, RULER, WIDTH, ZIG_BOX} from "./theme";
 
 /*
  * Automatic placement in the COMPARE zone (its own screen pixels). Producers never set
@@ -8,7 +8,10 @@ import {FLAG, FONT_HAND, FONT_MARKER, METHOD, RULER, WIDTH} from "./theme";
  */
 export type FlagBox = {x: number; side: -1 | 1; left: number; top: number; w: number; h: number; valueSize: number};
 export type MethodGeom = {d: string; head: string; labelX: number; labelY: number; labelW: number};
-export type Layout = {flags: FlagBox[]; arrowsY: number[]; method: MethodGeom};
+export type OutroGeom = {left: number; top: number; w: number; h: number; lines: string[]};
+export type Layout = {flags: FlagBox[]; arrowsY: number[]; method: MethodGeom; outro: OutroGeom | null; caption: string; source: string};
+
+export const OUTRO = {size: 34, maxW: 330, right: 1186, top: RULER.y + 78} as const;
 
 type Rect = {l: number; r: number; t: number; b: number};
 const hit = (a: Rect, b: Rect) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
@@ -84,7 +87,7 @@ export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number)
       return;
     }
     for (const o of options[i]) {
-      if (chosen.some((c) => hit(c.card, o.card) || hit(c.card, o.pole) || hit(c.pole, o.card))) continue;
+      if (hit(o.card, ZIG_BOX) || chosen.some((c) => hit(c.card, o.card) || hit(c.card, o.pole) || hit(c.pole, o.card))) continue;
       chosen.push(o);
       search(i + 1, chosen, cost + o.cost);
       chosen.pop();
@@ -141,7 +144,26 @@ export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number)
   const labelW = Math.ceil(measure(m.text, `700 ${METHOD.font}px ${FONT_HAND}`));
   if (labelW > METHOD.maxW) throw new Error(`method.text is too long (${labelW} px > ${METHOD.maxW}); keep it to a few words`);
   const cx = (A.x + B.x) / 2;
-  const labelX = Math.min(WIDTH - 30 - labelW, Math.max(30, cx - labelW / 2));
+  const labelX = Math.min(ZIG_BOX.l - 20 - labelW, Math.max(30, cx - labelW / 2));
   const labelY = travelY - 100;
-  return {flags, arrowsY, method: {d: smooth(path), head, labelX, labelY, labelW}};
+  // Index line (stamp + "title · quantity (unit)" + source) and the outro note share the row under the ruler.
+  const ev = input.evidence;
+  const caption = axis.caption;
+  const source = ev.source ?? "";
+  const indexRight =
+    90 + measure(STAMP_TEXT[ev.kind], `400 27px ${FONT_MARKER}`) + 22 + 16 + Math.max(measure(caption, `700 25px ${FONT_HAND}`), source ? measure(source, `700 22px ${FONT_HAND}`) : 0);
+  let outro: OutroGeom | null = null;
+  if (input.outro) {
+    const font = `700 ${OUTRO.size}px ${FONT_HAND}`;
+    const lines = balancedWrap(input.outro.text, font, OUTRO.maxW);
+    if (lines.length > 2) throw new Error(`outro.text needs ${lines.length} lines on its note; keep it to a few words (the caption carries the sentence)`);
+    const w = Math.max(220, Math.ceil(widest(lines, font) + 64));
+    const h = Math.ceil(lines.length * OUTRO.size * 1.2 + 58);
+    const left = OUTRO.right - w;
+    if (left < indexRight + 24) {
+      throw new Error(`outro.text ("${input.outro.text}") does not fit beside the index line; shorten it, the title/quantity or evidence.source`);
+    }
+    outro = {left, top: OUTRO.top, w, h, lines};
+  }
+  return {flags, arrowsY, method: {d: smooth(path), head, labelX, labelY, labelW}, outro, caption, source};
 };

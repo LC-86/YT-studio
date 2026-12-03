@@ -10,7 +10,7 @@
     {"label": "With Claude", "value": "5 min", "seconds": 300, "at": 6.52, "status": "target", "key": true}
   ],
   "method": {"text": "let Claude write it", "from": 0, "to": 1, "at": 5.03, "end": 6.45},
-  "outro": {"text": "Automating a routine saves time, too", "at": 7.88},
+  "outro": {"text": "Routine work, too", "at": 7.88},
   "axisUnit": "min",
   "endHold": 1.0,
   "audio": {

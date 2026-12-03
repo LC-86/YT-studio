@@ -37,7 +37,14 @@ export type ComparisonInput = {
   items: Item[];
   /** The one method / takeaway: a dashed path from item[from] to item[to] with a handwritten label. */
   method: {text: string; from: number; to: number; at: number; end?: number};
+  /**
+   * Optional callback to the section the narration is closing (e.g. "That was range: …").
+   * Its own spot on the sheet: stamp + line + up to 3 sticky notes, optionally stamped FILED;
+   * at `until` the camera pans over to the title.
+   */
+  recap?: {stamp: string; line: string; notes: Array<{title: string; text: string}>; filedAt?: number; until: number} | null;
   lead?: {text: string; at: number} | null;
+  /** Closing beat after the last number: a taped sticky note. Keep it to a few words (the caption carries the sentence). */
   outro?: {text: string; at: number} | null;
   /** Either {source, start, end} on the episode WAV, or {clip} = an already cut voice clip. */
   audio: {source?: string; start?: number; end?: number; clip?: string};
@@ -62,9 +69,14 @@ export type Timeline = {
   hold: number;
   duration: number; // frames
   intro: boolean;
+  pan: [number, number] | null;
   tilt: [number, number] | null;
   ruler: [number, number];
   evidenceAt: number;
+  /** "title": the stamp lands beside the opening title (its index-line spot is not on screen yet). */
+  evidenceSpot: "title" | "index";
+  /** Zig's one pointing gesture toward the ruler: start time (raise 0.4 s, hold 0.35 s, lower 0.4 s). */
+  zigAct: number;
   method: [number, number];
   keyIndex: number;
 };
@@ -177,24 +189,43 @@ export const validate = (input: ComparisonInput): Timeline => {
   const last = items[items.length - 1].at;
   const k = items.findIndex((i) => i.key);
   const keyIndex = k >= 0 ? k : items.length - 1;
-  // Landing spot before the first number: ruler + index settle >= 0.9 s before it.
-  const tilt: [number, number] = [first - 1.9, first - 0.9];
-  const intro = tilt[0] >= 1.0;
-  const ruler: [number, number] = intro ? [tilt[1] - 0.55, tilt[1]] : [Math.max(0, first - 1.45), first - 0.9];
+  // Landing spot before the first number: the camera moves down to the ruler 2.0–1.0 s before it,
+  // the ruler draws while the camera moves (no empty paper) and its index line settles >= 1 s before it.
+  const r = input.recap;
+  if (r) {
+    if (!isStr(r.stamp) || !isStr(r.line) || !isNum(r.until)) e.push("recap needs stamp, line and until");
+    if (!Array.isArray(r.notes) || r.notes.length > 3 || r.notes.some((n) => !isStr(n.title) || typeof n.text !== "string")) {
+      e.push("recap.notes must be 0-3 {title, text}");
+    }
+    if (r.filedAt !== undefined && (!isNum(r.filedAt) || r.filedAt >= r.until)) e.push("recap.filedAt must come before recap.until");
+    if (isNum(r.until) && r.until < 0.8) e.push("recap.until must be >= 0.8 s (time to see the recap)");
+  }
+  const pan: [number, number] | null = r && isNum(r.until) ? [r.until, r.until + 1.2] : null;
+  const tilt: [number, number] = [first - 2.0, first - 1.0];
+  const intro = tilt[0] >= (pan ? pan[1] + 1.0 : 1.0);
+  if (pan && !intro) e.push(`recap.until ${r?.until} leaves no time for the title: it must be <= ${(first - 4.2).toFixed(2)}, or set recap to null`);
+  const ruler: [number, number] = intro ? [tilt[0] + 0.3, tilt[1] + 0.05] : [Math.max(0, first - 1.45), first - 0.9];
   if (first < 1.0) e.push(`items[0].at is ${first}; the ruler needs >= 1 s on screen before the first number`);
   if (input.lead) {
     if (!isStr(input.lead.text) || !isNum(input.lead.at)) e.push("lead needs text and at");
-    else if (!intro) e.push("lead needs an intro: items[0].at must be >= 2.9 s, otherwise set lead to null");
+    else if (!intro) e.push("lead needs an intro: items[0].at must be >= 3.0 s, otherwise set lead to null");
     else if (input.lead.at > tilt[0] - 1.0) {
       e.push(`lead.at ${input.lead.at} is too late: it must be <= ${(tilt[0] - 1.0).toFixed(2)} (1 s before the camera moves to the ruler)`);
+    } else if (pan && input.lead.at < pan[1] - 0.3) {
+      e.push(`lead.at ${input.lead.at} is too early: the title is on screen from ${(pan[1] - 0.3).toFixed(2)} (after the recap pan)`);
     }
   }
   if (input.outro) {
     if (!isStr(input.outro.text) || !isNum(input.outro.at)) e.push("outro needs text and at");
     else if (input.outro.at < last + 0.5) e.push("outro.at must come >= 0.5 s after the last number");
   }
-  const evidenceAt = input.evidence.at ?? ruler[1] - 0.2;
-  if (evidenceAt < ruler[0]) e.push(`evidence.at must be >= ${ruler[0].toFixed(2)} (when the ruler starts)`);
+  const ev = input.evidence.at;
+  if (ev !== undefined && (!isNum(ev) || ev < 0 || ev > first)) e.push("evidence.at must be between 0 and items[0].at");
+  // An early stamp (e.g. on "Say…") lands beside the title while the index line is still below the frame.
+  const evidenceSpot: "title" | "index" = intro && ev !== undefined && ev < tilt[0] + 0.6 && (!pan || ev >= pan[1] - 0.3) ? "title" : "index";
+  if (intro && ev !== undefined && pan && ev < pan[1] - 0.3) e.push(`evidence.at must be >= ${(pan[1] - 0.3).toFixed(2)} (after the recap pan)`);
+  const evidenceAt = ev ?? ruler[1] - 0.15;
+  const zigAct = Math.max(0, (intro ? tilt[1] : ruler[1]) - 0.45);
   const method: [number, number] = [m.at, m.end ?? m.at + 1.4];
   if (last > voiceEnd) e.push("the last number lands after the voice clip ends");
   // The last number must stay readable >= 3 s; a silent END HOLD (max 2 s) fills the gap.
@@ -206,9 +237,12 @@ export const validate = (input: ComparisonInput): Timeline => {
     hold,
     duration: Math.ceil((voiceEnd + hold) * FPS),
     intro,
+    pan: intro ? pan : null,
     tilt: intro ? tilt : null,
     ruler,
     evidenceAt,
+    evidenceSpot,
+    zigAct,
     method,
     keyIndex,
   };

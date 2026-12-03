@@ -1,9 +1,20 @@
 {
   "id": "P31",
-  "notes": "GaryChen 想把AI用得好你得再瘋一點, fusion cut, P31 (selected Gary Chen-voice track 07:02.203-07:20.441). Numbers are the talk's hypothetical. Word times are the hand-checked anchors of the P31 staging trial (spectrogram-corrected). The caption blank on 'two hundred milliseconds' keeps the payoff unspoiled.",
+  "notes": "GaryChen 想把AI用得好你得再瘋一點, fusion cut, P31 (selected Gary Chen-voice track 07:02.203-07:20.441). Numbers are the talk's hypothetical. The recap repeats the three RANGE notes of chapter H (as in the P31 revision) so \"That was range\" has something on screen; FILED lands on \"range:\". Word times are the hand-checked anchors of the P31 staging trial (spectrogram-corrected). The caption blank on 'two hundred milliseconds' keeps the payoff unspoiled.",
   "title": "Slow page",
   "quantity": "load time",
   "evidence": {"kind": "hypothetical", "at": 7.18},
+  "recap": {
+    "stamp": "Range",
+    "line": "borrow from another field",
+    "notes": [
+      {"title": "Trailer editor", "text": "What goes first?"},
+      {"title": "Short-video creator", "text": "Would they stop?"},
+      {"title": "Window designer", "text": "What to leave out?"}
+    ],
+    "filedAt": 0.62,
+    "until": 2.7
+  },
   "lead": {"text": "Back to depth: the slow page on Claude’s list", "at": 3.845},
   "items": [
     {"label": "Current", "value": "10 s", "seconds": 10, "at": 8.275, "status": "actual"},
