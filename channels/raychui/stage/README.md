@@ -43,7 +43,7 @@ npm run render -- --data fixtures/v11 --assets $RAYCHUI_MEDIA_ROOT/reference/v11
 
 | 位置 | 内容 |
 |---|---|
-| `src/contract/` | 数据契约：`schema.ts`（格式）、`validate.ts`（语义校验与报错） |
+| `src/contract/` | 本期数据的格式与校验：`schema.ts`（格式）、`validate.ts`（语义校验与报错） |
 | `src/` 其余 | 渲染：`Stage.tsx`（画布与镜头）、`elements.tsx`（元素）、`anim.ts`（动画轨道）、`Captions.tsx`、`Zig.tsx`、`theme.ts`（频道常量：画幅、调色板、字体、字幕样式） |
 | `fixtures/v11/` | v11 全片的三份数据 |
 | `fixtures/minimal/` | 6 秒最小样例 |

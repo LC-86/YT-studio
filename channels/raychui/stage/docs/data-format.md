@@ -133,7 +133,7 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
 - `zig.holds`：手里拿的道具及时间窗（含起点不含终点），道具名要在 `source.items` 里有。
 - `zig.source`：小炸的画面从哪来。目前只有一种：
   - `kind: "sequence"`：一整段预先渲好的序列帧（v11 的做法）。帧号 = round(t × fps)；`actions` 只作记录，不影响画面。字段：`src`（含帧号占位）、`fps`、`count`、`sprite`（单帧宽高与脚底点 `feetX feetY`，精灵像素）、`items`（道具：贴图、手在精灵里的位置 `anchor`、相对手的偏移 `dx dy`、宽度、`rotate`、`transformOrigin`）。
-  - 按动作取用的动作库接入后会新增一种 `kind`，届时画面按 `actions` 取，`path`/`actions`/`holds` 的写法不变。
+  - 接小炸动作库（`channels/raychui/zig/`）时新增一种 `kind`，读动作库的取用结果 `zig.json`（本版底座还没有）。对应关系：`actions` 逐项对应动作库轨道文件里的动作（`start` → `at`，末项 `end` → 轨道 `end`），走路的距离届时在 `actions` 里加字段；帧和位移都取自 `zig.json`，小炸位置 = `path` 首点（脚底起点）+ 逐帧累计位移，走路不再按 `path` 插值；道具挂在 `zig.json` 每帧的 `hands` 上。`holds` 写法不变。
 - `audio`：整轨音频（旁白或混好的旁白加配乐），从 0 秒开始播，可写 `volume`。
 - `sfx`：音效，`at` 秒开始，`volume` 必写。
 

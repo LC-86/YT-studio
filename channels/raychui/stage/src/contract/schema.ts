@@ -1,4 +1,4 @@
-// 本期数据契约：画布布局（layout.json）、路线（route.json）、逐词时间表（words.json）。
+// 本期数据的格式：画布布局（layout.json）、路线（route.json）、逐词时间表（words.json）。
 // 书面说明见 docs/data-format.md。改这里时同步改说明。
 import {z} from "zod";
 
