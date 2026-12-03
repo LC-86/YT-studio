@@ -245,6 +245,15 @@ export const validateEpisode = (raw: {layout: unknown; route: unknown; words: un
   return {ok: true, data: {layout, route, words}};
 };
 
+/** 单独校验逐词时间表（还没有路线时用；不查是否超出成片总长）。 */
+export const validateWords = (raw: unknown): {ok: true; data: Words} | {ok: false; problems: Problem[]} => {
+  const problems: Problem[] = [];
+  const words = structural("words.json", wordsSchema, raw, problems);
+  if (words) checkWords(words, null, problems);
+  if (problems.length || !words) return {ok: false, problems};
+  return {ok: true, data: words};
+};
+
 // ---------- 素材引用 ----------
 
 export type AssetRef = {file: DataFile; path: string; asset: string};
