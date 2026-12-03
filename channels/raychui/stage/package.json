@@ -1,0 +1,40 @@
+{
+  "name": "raychui-stage",
+  "version": "1.0.0",
+  "description": "RayChui 频道画布底座：由本期数据（画布布局、路线、逐词时间表）驱动的一镜到底渲染",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.ts",
+    "render": "tsx scripts/render.ts",
+    "compare": "tsx scripts/compare.ts",
+    "check:v11": "tsx scripts/check-v11.ts",
+    "media": "tsx scripts/media.ts",
+    "studio": "remotion studio"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

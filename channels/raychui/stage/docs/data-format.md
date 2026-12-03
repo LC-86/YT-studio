@@ -1,0 +1,184 @@
+# 本期数据格式：画布布局、路线、逐词时间表
+
+画布底座只认三份 JSON，放在同一个目录里：
+
+| 文件 | 写什么 |
+|---|---|
+| `layout.json` 画布布局 | 画布大小与纸张；站点（区域和其中的内容）；不属于站点的页边装饰。内容何时显现也写在这里 |
+| `route.json` 路线 | 成片总长；镜头关键帧；小炸的位置、动作、手持道具；旁白音轨与音效 |
+| `words.json` 逐词时间表 | 字幕句子，每句分行，每个词的起止时间 |
+
+写数据时照着样例改，比从零写快：
+
+- `fixtures/minimal/`：6 秒、两个站点，覆盖常用写法。
+- `fixtures/v11/`：主编认可的 v11 全片，用到了本格式的全部功能（弹簧、抖动、序列帧贴纸、阶梯切换等）。想知道某种效果怎么写，先在这里找。
+
+写完先校验，合法再渲染：
+
+```bash
+npm run validate -- --data <数据目录> --assets <本期素材根>
+npm run render   -- --data <数据目录> --assets <本期素材根> --out <输出.mp4>
+```
+
+## 共同约定
+
+- **时间**：秒，从成片第 0 帧算起，三份文件共用这一根时间轴（即最终整轨旁白的时间）。帧号 = 时间 × 60。
+- **画布坐标**：像素，原点在画布左上角，x 向右，y 向下。站点里的元素相对站点区域左上角；嵌套元素相对父元素。
+- **角度**：度，顺时针为正。
+- **颜色**：调色板名（`paper ink navy navySoft coral coralDark yellow red tapeSage tapeKraft muted grey card kraft`，定义在 `src/theme.ts`），或 `#RRGGBB`、`rgba(...)`、`transparent`。
+- **素材路径**：相对本期素材根（渲染时 `--assets` 给的目录），不能以 `/` 开头、不能含 `..`。
+- **版本**：三份文件都写 `"version": 1`。
+- **必写与可省**：本文标了“可省”“可选”的字段可以不写，其余字段都必写。
+
+## layout.json
+
+```json
+{
+  "version": 1,
+  "canvas": {"width": 3200, "height": 1800, "color": "paper", "paper": {"src": "paper/lab-notes-canvas.png"}},
+  "decor": [{"id": "margins", "z": 3, "elements": [ ... ]}],
+  "stations": [{"id": "hook", "title": "钩子", "region": {"x": 0, "y": 0, "width": 1600, "height": 1100}, "elements": [ ... ]}]
+}
+```
+
+- `canvas` 的四项都必写：`width` `height`；`color` 是画布外露出的底色；`paper.src` 是整张纸的贴图，铺满画布。
+- `stations`：站点，即段落在画布上的位置，至少一个。`region` 是站点区域（检查工具据此判断小炸和镜头到了哪个站点），`elements` 的坐标相对区域左上角。`title` 写给人看，可省。
+- `decor`：不属于任何站点的页边痕迹（日期、页码、小炸走过的笔迹），可省。坐标是画布坐标。站点和 `decor` 的 `z` 可省。
+- **绘制顺序**：纸张 → `decor`（按数组顺序）→ `stations`（按数组顺序）→ 小炸 → 字幕。同一容器里元素按数组顺序画。`z` 决定层叠：写了 `z` 的元素压在没写的上面，`z` 大的在上；`decor`/站点自身写了 `z` 时，它的全部内容作为一层参与比较。小炸固定在 `z` 30。
+
+### 元素
+
+每个元素有 `type`，以及下列共用字段（都可省略）：
+
+| 字段 | 含义 |
+|---|---|
+| `id` | 名字，便于报错定位和检查工具引用 |
+| `x` `y` | 左、上位置（CSS left/top）。可以是数、动画轨道，或百分比字符串如 `"6.6%"` |
+| `right` `bottom` | 右、下位置，数或百分比 |
+| `width` `height` | 数、百分比、`"auto"` 或 `"fit-content"`；图片只写宽度时按原比例 |
+| `position` | `absolute` / `relative` / `static`。省略时：写了 `x y right bottom` 任一项就是 `absolute`，否则跟随文档流 |
+| `opacity` `rotate` `scale` `translateX` `translateY` | 不透明度、旋转（度）、缩放、平移（像素）。可为数或动画轨道 |
+| `wipe` | 0–1，从左往右揭开（写字、划出的效果）。0 全遮，1 全显 |
+| `background` | 背景色，或按时间切换：`{"steps": [{"t": 0, "v": "transparent"}, {"t": 23.85, "v": "#F8E6DC"}]}` |
+| `z` | 层叠次序，整数 |
+| `show` | 只在这些时间窗里出现：`[{"from": 6.4}, {"from": 20, "to": 22}]`（含起点，不含终点）。时间窗外元素不进画面；某段时间看不见的元素用 `show` 拿掉，别只把不透明度设成 0——全透明的元素仍会改变压在它下面的东西的渲染 |
+| `style` | 静态排版：`display`（block/flex/inline-block）、`flexDirection`、`alignItems`、`justifyContent`、`gap`、`marginTop/Right/Bottom/Left`、`paddingTop/Right/Bottom/Left`、`lineHeight`、`textAlign`、`whiteSpace`（normal/nowrap/pre-line）、`overflow`（visible/hidden）、`objectFit`、`transformOrigin` |
+
+只有写出来的字段才生效。没写 `rotate` 就是不旋转；`rotate: 0` 也会生效（会新建层叠上下文），不需要时别写。
+
+各类型自己的字段：
+
+| `type` | 字段 | 说明 |
+|---|---|---|
+| `image` | `src` | 图片。`src` 也可按时间切换：`{"steps": [{"t": 0, "v": "a.png"}, {"t": 26.4, "v": "b.png"}]}` |
+| `text` | `text`、`font` | `text` 是字符串（`\n` 换行），或分段数组 `["普通", {"text": "划掉的", "strike": 2}]`（`strike` 是删除线粗细）。`font` 见下 |
+| `group` | `children`（可省） | 容器。贴纸、照片加胶带、便签加字，都是一个 group 装几张图和字 |
+| `inkCard` | `seed`；可选 `jag`、`strokeWidth`、`heavy`、`fill`、`children` | 手绘墨线框卡片，需写 `width` `height`。同 `seed` 同形状 |
+| `path` | `paths`；可选 `viewBox`（SVG 写法的字符串，如 `"0 0 900 60"`，`d` 的坐标在它里面） | SVG 线条。`width` `height` 是画板大小。每条线：`d`、`stroke`、`strokeWidth`、可选 `fill` `linecap` `linejoin` `opacity`、`draw`（0–1 描线进度，可为动画轨道） |
+| `frames` | `src`、`fps`、`count`、`clock` | 会动的贴纸里的画面：序列帧，`src` 含帧号占位如 `clips/tv/f-%03d.png`。帧号从 0 开始，= floor(停表时间 × fps)；停表在 `clock.start` 前为 0，`clock.end` 后停在最后一帧。贴纸边框用外层 group 和 image 做，只有这里在动 |
+
+`font`：`family` 取 `marker`（Permanent Marker，大标题与批注）、`hand`（Kalam 700，手写正文）、`caption`（Caveat）；`size` 像素；可选 `weight`、`color`、`lineHeight`、`letterSpacing`（单位 em）、`stroke: {"width", "color"}`（描边，压在填充下面）。
+
+## 动画轨道
+
+凡是标了“可为动画轨道”的字段，都可以写成下面五种之一：
+
+| 写法 | 含义 |
+|---|---|
+| `0.85` | 常数 |
+| `{"keys": [{"t": 4.6, "v": 0}, {"t": 5.0, "v": 1, "ease": "cubic"}]}` | 关键帧。时间须严格递增；第一个之前取第一个值，最后一个之后取最后一个值。`ease` 管**从上一个关键帧到这一个**的那段：`linear`（默认）或 `cubic`（缓入缓出） |
+| `{"over": {"start": 24.15, "end": 26.55, "ease": "cubic"}, "keys": [{"t": 0, "v": 280}, {"t": 0.4, "v": 200}, {"t": 1, "v": 537}]}` | 先把时间在 `start`–`end` 间换成 0–1 的进度（可缓动），再按进度插值。此时 `keys[].t` 是进度 |
+| `{"spring": {"start": 3.05, "damping": 12, "stiffness": 220, "mass": 0.45}, "from": 0.7, "to": 1}` | 弹簧：从 `start` 起由 `from` 弹到 `to`，会略过冲 |
+| `{"steps": [{"t": 0, "v": 1}, {"t": 23.85, "v": 0.94}, {"t": 23.99, "v": 1}]}` | 阶梯：取最后一个已到时间的值 |
+| `{"value": 90}` | 常数（配合 `wave` 用） |
+
+任何一种（常数除外）都可加 `wave`，在时间窗内叠加一个摆动，用于手抖、翻找：
+
+```json
+{"value": 90, "wave": {"fn": "cos", "freq": 14, "phase": 0, "amp": 5, "from": 17.2, "to": 20.2}}
+```
+
+加上的量是 `amp × fn(t × freq + phase)`，只在 `from ≤ t < to` 时有。`amp` 也可以是 `{"keys": [...]}`，让摆幅逐渐收住。
+
+常用写法：
+
+- 淡入（随某个词出现）：`"opacity": {"keys": [{"t": 开始, "v": 0}, {"t": 开始+0.4, "v": 1, "ease": "cubic"}]}`
+- 写出来、擦出来：`"wipe": {"keys": [{"t": 开始, "v": 0}, {"t": 开始+0.7, "v": 1}]}`，文字、图片、组都能直接用
+- 贴上去：`opacity` 用弹簧 `from 0 to 1`，`scale` 用同一个弹簧 `from 0.7 to 1`
+- 一段时间后撤下：关键帧 `0 → 1（cubic）→ 保持 1 → 0`
+
+## route.json
+
+```json
+{
+  "version": 1,
+  "duration": 38,
+  "camera": {"keys": [{"t": 0, "x": 820, "y": 636, "scale": 0.76}, {"t": 1.5, "x": 700, "y": 636, "scale": 0.78, "ease": "cubic"}]},
+  "zig": {
+    "height": 500,
+    "path": [{"t": 0, "x": 300, "y": 900}, {"t": 2.4, "x": 740, "y": 900, "ease": "linear"}],
+    "actions": [{"action": "point", "facing": "right", "start": 0, "end": 1.5}],
+    "holds": [{"item": "pen", "start": 0, "end": 1.65}],
+    "source": {"kind": "sequence", "...": "见下"}
+  },
+  "audio": [{"src": "audio/mix.wav"}],
+  "sfx": [{"src": "sfx/pop.wav", "at": 0.42, "volume": 0.4}]
+}
+```
+
+- `duration`：成片总长（秒），决定帧数。
+- `camera.keys`：镜头看向画布上的 `(x, y)`，按 `scale` 缩放（1 = 画布 1 像素对画面 1 像素；画面 1280×720）。时间严格递增，`x y` 在画布内，`ease` 可省，规则同动画轨道。镜头始终是这一个，不切。
+- `zig.height`：小炸在画布上的显示高度（像素）。
+- `zig.path`：小炸**脚底**在画布上的位置关键帧，规则同镜头。走路段用 `linear`，停住前后用 `cubic`。
+- `zig.actions`：小炸的表演，按时间排列、不重叠。每项写动作名（如 `point present talk walk push panic oops think cheer wave idle`）、朝向 `right`/`left`、起止时间。**这是小炸表演的正式描述**：检查工具据此判断“显现有没有触发者”，动作库接入后底座据此取帧。
+- `zig.holds`：手里拿的道具及时间窗（含起点不含终点），可省。道具名要在 `source.items` 里有。
+- `zig.source`：小炸的画面从哪来。目前只有一种：
+  - `kind: "sequence"`：一整段预先渲好的序列帧（v11 的做法）。帧号从 0 开始，= round(t × fps)，超过 `count − 1` 时停在最后一帧；`actions` 只作记录，不影响画面。例：
+
+    ```json
+    {"kind": "sequence", "src": "zig/frames/%05d.png", "fps": 30, "count": 1140,
+     "sprite": {"width": 644, "height": 874, "feetX": 322, "feetY": 849},
+     "items": {"pen": {"src": "props/pen.png", "anchor": {"x": 500, "y": 568}, "dx": -14, "dy": -18, "width": 92, "rotate": -8, "transformOrigin": "14% 55%"}}}
+    ```
+
+    `sprite` 是单帧宽高和脚底点（精灵像素）。`items` 可省，以道具名为键：`anchor` 是手在精灵里的位置（精灵像素），`dx dy` 是道具相对手的偏移、`width` 是道具宽度（画布像素），`rotate`、`transformOrigin` 可选。
+  - 接小炸动作库（`channels/raychui/zig/`）时新增一种 `kind`，读动作库的取用结果 `zig.json`（本版底座还没有）。对应关系：`actions` 逐项对应动作库轨道文件里的动作（`start` → `at`，末项 `end` → 轨道 `end`），走路的距离届时在 `actions` 里加字段；帧和位移都取自 `zig.json`，小炸位置 = `path` 首点（脚底起点）+ 逐帧累计位移，走路不再按 `path` 插值；道具挂在 `zig.json` 每帧的 `hands` 上。`holds` 写法不变。
+- `audio`：整轨音频（旁白或混好的旁白加配乐），可省。从 0 秒开始播，可选 `volume`。
+- `sfx`：音效，可省。`at` 秒开始，`volume` 必写。
+
+## words.json
+
+```json
+{
+  "version": 1,
+  "sentences": [
+    {"start": 0.28, "end": 6.0, "lines": [
+      [{"text": "This", "start": 0.28, "end": 0.54}, {"text": "native", "start": 0.54, "end": 0.78}],
+      [{"text": "no", "start": 2.76, "end": 2.88}, {"text": "Xcode,", "start": 2.88, "end": 3.3}]
+    ]}
+  ]
+}
+```
+
+- 逐词时间表可以先于画布布局和路线单独交付，这时用 `npm run validate -- --words <words.json>` 单独校验（不查是否超出成片总长，三份齐了再用 `--data` 校验一次）。
+- 一句一条胶带。`start`/`end` 是胶带出现和撤下的时间，要把句中所有词包住；句子之间不重叠、按时间排列。
+- `lines` 是胶带上的分行，每行一个词数组。词带标点写在 `text` 里，可以把破折号并进前一个词（`"build —"`）。
+- 词的 `start` 不早于前一个词的 `start`，`end` 不早于自己的 `start`。读到一个词时，它的字母从左到右变成酒红并加粗。
+- **字幕安全区**：胶带贴画面底边（下边距 16 像素），每行约 51 像素，另加上下内边距 18 像素。一行约 70、两行约 120、三行约 170 像素，加上倾斜和投影，镜头要在画面底部留出约 150（两行）到 210（三行）像素，重要内容别落进这条带。
+
+## 校验与报错
+
+`npm run validate` 和 `npm run render` 先做同一套校验，任何一处不合法都列出全部问题并以退出码 1 结束，不产出视频。每条报错写明文件和字段位置，例如：
+
+```
+route.json › camera.keys[3].t：镜头关键帧时间倒序或重复（1 不晚于上一个 3.2）
+layout.json › stations[2].region：站点区域超出画布（2300,1000 起 1200×800，画布 3200×1800）
+words.json › sentences[2].lines[0][3].end：……
+```
+
+会查的：
+
+- 结构：缺字段、类型不对、多写了格式里没有的字段、元素 `type` 写错、动画轨道写法不对。
+- 时间：所有关键帧、切换点严格递增；小炸动作、字幕句子不倒序不重叠；词不倒序且落在所属句子内；各种时间窗结束晚于开始；路线和字幕不超出 `duration`。
+- 位置：站点区域、站点和 `decor` 里顶层元素的 `x y`（换算到画布）、镜头中心、小炸位置都在画布内。
+- 引用：颜色名在调色板里；`holds` 的道具在 `source.items` 里；给了 `--assets` 时，所有图片、序列帧首尾帧、音频都存在。

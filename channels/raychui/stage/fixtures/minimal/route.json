@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "duration": 6,
+  "camera": {
+    "keys": [
+      {"t": 0, "x": 760, "y": 640, "scale": 0.8},
+      {"t": 2.6, "x": 800, "y": 640, "scale": 0.82, "ease": "cubic"},
+      {"t": 4.2, "x": 2000, "y": 700, "scale": 0.85, "ease": "cubic"},
+      {"t": 6, "x": 1600, "y": 900, "scale": 0.4, "ease": "cubic"}
+    ]
+  },
+  "zig": {
+    "height": 500,
+    "path": [
+      {"t": 0, "x": 600, "y": 900},
+      {"t": 2.4, "x": 600, "y": 900},
+      {"t": 3.8, "x": 1750, "y": 900, "ease": "linear"},
+      {"t": 6, "x": 1750, "y": 900}
+    ],
+    "actions": [
+      {"action": "point", "facing": "right", "start": 0, "end": 2.4},
+      {"action": "walk", "facing": "right", "start": 2.4, "end": 3.8},
+      {"action": "present", "facing": "right", "start": 3.8, "end": 6}
+    ],
+    "holds": [{"item": "pen", "start": 0, "end": 1.6}],
+    "source": {
+      "kind": "sequence",
+      "src": "zig/frames/%05d.png",
+      "fps": 30,
+      "count": 1140,
+      "sprite": {"width": 644, "height": 874, "feetX": 322, "feetY": 849},
+      "items": {
+        "pen": {"src": "props/pen.png", "anchor": {"x": 500, "y": 568}, "dx": -14, "dy": -18, "width": 92, "rotate": -8, "transformOrigin": "14% 55%"}
+      }
+    }
+  },
+  "audio": [],
+  "sfx": [{"src": "sfx/pop.wav", "at": 3.6, "volume": 0.4}]
+}
