@@ -1,0 +1,585 @@
+{
+  "version": 1,
+  "duration": 38,
+  "camera": {
+    "keys": [
+      {
+        "t": 0,
+        "x": 820,
+        "y": 636,
+        "scale": 0.76
+      },
+      {
+        "t": 1.5,
+        "x": 700,
+        "y": 636,
+        "scale": 0.78,
+        "ease": "cubic"
+      },
+      {
+        "t": 3.2,
+        "x": 860,
+        "y": 640,
+        "scale": 0.76,
+        "ease": "cubic"
+      },
+      {
+        "t": 5.6,
+        "x": 900,
+        "y": 640,
+        "scale": 0.75,
+        "ease": "cubic"
+      },
+      {
+        "t": 7.5,
+        "x": 1960,
+        "y": 650,
+        "scale": 0.82,
+        "ease": "cubic"
+      },
+      {
+        "t": 9.4,
+        "x": 2100,
+        "y": 658,
+        "scale": 0.8,
+        "ease": "cubic"
+      },
+      {
+        "t": 12,
+        "x": 2460,
+        "y": 650,
+        "scale": 1,
+        "ease": "cubic"
+      },
+      {
+        "t": 14.4,
+        "x": 2520,
+        "y": 700,
+        "scale": 0.86,
+        "ease": "cubic"
+      },
+      {
+        "t": 16.8,
+        "x": 2720,
+        "y": 1340,
+        "scale": 0.86,
+        "ease": "cubic"
+      },
+      {
+        "t": 18.6,
+        "x": 2780,
+        "y": 1360,
+        "scale": 0.94,
+        "ease": "cubic"
+      },
+      {
+        "t": 21,
+        "x": 2720,
+        "y": 1360,
+        "scale": 0.92,
+        "ease": "cubic"
+      },
+      {
+        "t": 22.8,
+        "x": 2000,
+        "y": 1440,
+        "scale": 0.82,
+        "ease": "cubic"
+      },
+      {
+        "t": 24.1,
+        "x": 1960,
+        "y": 1444,
+        "scale": 0.8,
+        "ease": "cubic"
+      },
+      {
+        "t": 26.2,
+        "x": 1900,
+        "y": 1448,
+        "scale": 0.8,
+        "ease": "cubic"
+      },
+      {
+        "t": 28.2,
+        "x": 1880,
+        "y": 1444,
+        "scale": 0.78,
+        "ease": "cubic"
+      },
+      {
+        "t": 31.2,
+        "x": 760,
+        "y": 1420,
+        "scale": 0.82,
+        "ease": "cubic"
+      },
+      {
+        "t": 33.4,
+        "x": 720,
+        "y": 1420,
+        "scale": 0.82,
+        "ease": "cubic"
+      },
+      {
+        "t": 38,
+        "x": 1600,
+        "y": 900,
+        "scale": 0.39,
+        "ease": "cubic"
+      }
+    ]
+  },
+  "zig": {
+    "height": 500,
+    "path": [
+      {
+        "t": 0,
+        "x": 300,
+        "y": 900
+      },
+      {
+        "t": 1.8,
+        "x": 300,
+        "y": 900,
+        "ease": "linear"
+      },
+      {
+        "t": 2.4,
+        "x": 740,
+        "y": 900,
+        "ease": "linear"
+      },
+      {
+        "t": 6.2,
+        "x": 740,
+        "y": 900,
+        "ease": "linear"
+      },
+      {
+        "t": 8.1,
+        "x": 1700,
+        "y": 900,
+        "ease": "linear"
+      },
+      {
+        "t": 11.2,
+        "x": 1960,
+        "y": 900,
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "x": 2280,
+        "y": 900,
+        "ease": "cubic"
+      },
+      {
+        "t": 14.2,
+        "x": 2420,
+        "y": 940,
+        "ease": "linear"
+      },
+      {
+        "t": 15.5,
+        "x": 2420,
+        "y": 940,
+        "ease": "linear"
+      },
+      {
+        "t": 17.2,
+        "x": 2700,
+        "y": 1520,
+        "ease": "linear"
+      },
+      {
+        "t": 20.2,
+        "x": 2700,
+        "y": 1520,
+        "ease": "linear"
+      },
+      {
+        "t": 21,
+        "x": 2840,
+        "y": 1580,
+        "ease": "cubic"
+      },
+      {
+        "t": 21.6,
+        "x": 2600,
+        "y": 1520,
+        "ease": "linear"
+      },
+      {
+        "t": 23.4,
+        "x": 1980,
+        "y": 1520,
+        "ease": "linear"
+      },
+      {
+        "t": 26.4,
+        "x": 2100,
+        "y": 1550,
+        "ease": "linear"
+      },
+      {
+        "t": 28,
+        "x": 2180,
+        "y": 1520,
+        "ease": "linear"
+      },
+      {
+        "t": 30.2,
+        "x": 2180,
+        "y": 1520,
+        "ease": "linear"
+      },
+      {
+        "t": 32.2,
+        "x": 1100,
+        "y": 1540,
+        "ease": "linear"
+      },
+      {
+        "t": 38,
+        "x": 1100,
+        "y": 1540,
+        "ease": "linear"
+      }
+    ],
+    "actions": [
+      {
+        "action": "point",
+        "facing": "right",
+        "start": 0,
+        "end": 1.5
+      },
+      {
+        "action": "present",
+        "facing": "right",
+        "start": 1.5,
+        "end": 2.9
+      },
+      {
+        "action": "point",
+        "facing": "right",
+        "start": 2.9,
+        "end": 3.7
+      },
+      {
+        "action": "talk",
+        "facing": "right",
+        "start": 3.7,
+        "end": 5
+      },
+      {
+        "action": "present",
+        "facing": "right",
+        "start": 5,
+        "end": 6.2
+      },
+      {
+        "action": "walk",
+        "facing": "right",
+        "start": 6.2,
+        "end": 8.1
+      },
+      {
+        "action": "push",
+        "facing": "right",
+        "start": 8.1,
+        "end": 11.1
+      },
+      {
+        "action": "present",
+        "facing": "right",
+        "start": 11.1,
+        "end": 13.5
+      },
+      {
+        "action": "point",
+        "facing": "right",
+        "start": 13.5,
+        "end": 15.5
+      },
+      {
+        "action": "walk",
+        "facing": "right",
+        "start": 15.5,
+        "end": 17.2
+      },
+      {
+        "action": "panic",
+        "facing": "right",
+        "start": 17.2,
+        "end": 18.5
+      },
+      {
+        "action": "oops",
+        "facing": "right",
+        "start": 18.5,
+        "end": 19.2
+      },
+      {
+        "action": "think",
+        "facing": "right",
+        "start": 19.2,
+        "end": 19.9
+      },
+      {
+        "action": "present",
+        "facing": "right",
+        "start": 19.9,
+        "end": 21.6
+      },
+      {
+        "action": "walk",
+        "facing": "right",
+        "start": 21.6,
+        "end": 23.1
+      },
+      {
+        "action": "point",
+        "facing": "right",
+        "start": 23.1,
+        "end": 25
+      },
+      {
+        "action": "present",
+        "facing": "right",
+        "start": 25,
+        "end": 27.1
+      },
+      {
+        "action": "cheer",
+        "facing": "right",
+        "start": 27.1,
+        "end": 30.2
+      },
+      {
+        "action": "walk",
+        "facing": "left",
+        "start": 30.2,
+        "end": 31.9
+      },
+      {
+        "action": "point",
+        "facing": "right",
+        "start": 31.9,
+        "end": 34.9
+      },
+      {
+        "action": "wave",
+        "facing": "right",
+        "start": 34.9,
+        "end": 36.6
+      },
+      {
+        "action": "idle",
+        "facing": "right",
+        "start": 36.6,
+        "end": 38
+      }
+    ],
+    "holds": [
+      {
+        "item": "pen",
+        "start": 0,
+        "end": 1.65
+      },
+      {
+        "item": "pen",
+        "start": 2.55,
+        "end": 6.35
+      },
+      {
+        "item": "pen",
+        "start": 32.45,
+        "end": 36.6
+      }
+    ],
+    "source": {
+      "kind": "sequence",
+      "src": "zig/frames/%05d.png",
+      "fps": 30,
+      "count": 1140,
+      "sprite": {
+        "width": 644,
+        "height": 874,
+        "feetX": 322,
+        "feetY": 849
+      },
+      "items": {
+        "pen": {
+          "src": "props/pen.png",
+          "anchor": {
+            "x": 500,
+            "y": 568
+          },
+          "dx": -14,
+          "dy": -18,
+          "width": 92,
+          "rotate": -8,
+          "transformOrigin": "14% 55%"
+        }
+      }
+    }
+  },
+  "audio": [
+    {
+      "src": "audio/mix.wav"
+    }
+  ],
+  "sfx": [
+    {
+      "src": "sfx/thump.wav",
+      "at": 0.18,
+      "volume": 0.5
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 0.42,
+      "volume": 0.4
+    },
+    {
+      "src": "sfx/pop-hi.wav",
+      "at": 0.95,
+      "volume": 0.32
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 1.4,
+      "volume": 0.3
+    },
+    {
+      "src": "sfx/thump.wav",
+      "at": 3.15,
+      "volume": 0.46
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 3.28,
+      "volume": 0.32
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 6.2,
+      "volume": 0.36
+    },
+    {
+      "src": "sfx/thump.wav",
+      "at": 8.15,
+      "volume": 0.52
+    },
+    {
+      "src": "sfx/thump.wav",
+      "at": 9.2,
+      "volume": 0.36
+    },
+    {
+      "src": "sfx/thump.wav",
+      "at": 10.4,
+      "volume": 0.34
+    },
+    {
+      "src": "sfx/pop-hi.wav",
+      "at": 11.45,
+      "volume": 0.4
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 12.2,
+      "volume": 0.3
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 13.85,
+      "volume": 0.34
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 15.55,
+      "volume": 0.32
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 17.3,
+      "volume": 0.28
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 18.1,
+      "volume": 0.24
+    },
+    {
+      "src": "sfx/pop-hi.wav",
+      "at": 19.3,
+      "volume": 0.26
+    },
+    {
+      "src": "sfx/thump.wav",
+      "at": 20.25,
+      "volume": 0.5
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 21.65,
+      "volume": 0.32
+    },
+    {
+      "src": "sfx/click.wav",
+      "at": 23.85,
+      "volume": 0.58
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 24,
+      "volume": 0.36
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 25.15,
+      "volume": 0.3
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 26.55,
+      "volume": 0.38
+    },
+    {
+      "src": "sfx/thump.wav",
+      "at": 27.7,
+      "volume": 0.48
+    },
+    {
+      "src": "sfx/pop-hi.wav",
+      "at": 27.85,
+      "volume": 0.36
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 30.2,
+      "volume": 0.34
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 32.35,
+      "volume": 0.36
+    },
+    {
+      "src": "sfx/pop-hi.wav",
+      "at": 33.15,
+      "volume": 0.34
+    },
+    {
+      "src": "sfx/pop.wav",
+      "at": 33.85,
+      "volume": 0.34
+    },
+    {
+      "src": "sfx/whoosh.wav",
+      "at": 35.3,
+      "volume": 0.32
+    }
+  ]
+}

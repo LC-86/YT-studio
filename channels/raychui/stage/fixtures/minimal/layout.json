@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "canvas": {"width": 3200, "height": 1800, "color": "paper", "paper": {"src": "paper/lab-notes-canvas.png"}},
+  "decor": [
+    {
+      "id": "margin-notes",
+      "z": 3,
+      "elements": [
+        {"type": "text", "text": "p.1", "font": {"family": "marker", "size": 18, "color": "muted"}, "x": 3060, "y": 40, "rotate": 8, "opacity": 0.7}
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "intro",
+      "title": "开场：一句话说清本期",
+      "region": {"x": 0, "y": 0, "width": 1600, "height": 1100},
+      "elements": [
+        {
+          "type": "text",
+          "text": "ONE CANVAS.",
+          "font": {"family": "marker", "size": 96, "color": "ink", "lineHeight": 0.92, "stroke": {"width": 3, "color": "ink"}},
+          "x": 120,
+          "y": 220,
+          "wipe": {"keys": [{"t": 0.5, "v": 0}, {"t": 1.2, "v": 1}]},
+          "style": {"overflow": "hidden"}
+        },
+        {
+          "type": "text",
+          "text": "Zig walks, the camera follows",
+          "font": {"family": "hand", "size": 28, "color": "muted"},
+          "x": 130,
+          "y": 360,
+          "rotate": -3,
+          "opacity": {"keys": [{"t": 1.4, "v": 0}, {"t": 1.8, "v": 1, "ease": "cubic"}]}
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "title": "便签：第二个站点",
+      "region": {"x": 1700, "y": 300, "width": 900, "height": 700},
+      "elements": [
+        {
+          "type": "group",
+          "id": "sticky",
+          "x": 80,
+          "y": 60,
+          "z": 6,
+          "rotate": -4,
+          "opacity": {"keys": [{"t": 3.6, "v": 0}, {"t": 3.95, "v": 1, "ease": "cubic"}]},
+          "scale": {"spring": {"start": 3.6, "damping": 12, "stiffness": 220, "mass": 0.45}, "from": 0.8, "to": 1},
+          "children": [
+            {"type": "image", "src": "props/sticky-yellow.png", "width": 260, "style": {"display": "block"}},
+            {"type": "image", "src": "paper/tape-sage.png", "x": 60, "y": -14, "width": 110, "rotate": -8, "z": 2},
+            {
+              "type": "text",
+              "text": "same paper,\nnew stop",
+              "font": {"family": "hand", "size": 26, "color": "navy", "lineHeight": 1.05},
+              "x": 26,
+              "y": 48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

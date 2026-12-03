@@ -1,0 +1,301 @@
+// 本期数据契约：画布布局（layout.json）、路线（route.json）、逐词时间表（words.json）。
+// 书面说明见 docs/data-format.md。改这里时同步改说明。
+import {z} from "zod";
+
+export const FORMAT_VERSION = 1;
+
+// ---------- 基本量 ----------
+
+const num = () => z.number().refine(Number.isFinite, "必须是有限数字");
+/** 秒，相对成片开头 */
+const time = () => num().refine((v) => v >= 0, "时间不能为负");
+const ease = z.enum(["linear", "cubic"]);
+/** 调色板名或 #RRGGBB / #RRGGBBAA / rgba(...) / transparent */
+const color = z
+  .string()
+  .regex(/^(#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?|rgba?\([^)]*\)|transparent|[a-zA-Z]+)$/, "颜色写法应为调色板名、#RRGGBB 或 rgba(...)");
+const percent = z.string().regex(/^-?\d+(\.\d+)?%$/, "百分比写法应为如 \"12.5%\"");
+/** 素材相对路径（相对本期素材根），不允许跳出素材根 */
+const assetPath = z
+  .string()
+  .min(1)
+  .refine((p) => !p.startsWith("/") && !p.split("/").includes(".."), "素材路径必须是素材根下的相对路径");
+
+// ---------- 动画轨道 ----------
+
+const key = z.strictObject({t: num(), v: num(), ease: ease.optional()});
+
+const keysTrack = z.strictObject({keys: z.array(key).min(1)});
+
+const wave = z.strictObject({
+  fn: z.enum(["sin", "cos"]),
+  freq: num(),
+  phase: num().optional(),
+  amp: z.union([num(), keysTrack]),
+  from: time(),
+  to: time(),
+});
+
+/** 随时间变化的数。写法见说明「动画轨道」。 */
+export const animated = z
+  .strictObject({
+    value: num().optional(),
+    keys: z.array(key).min(1).optional(),
+    over: z.strictObject({start: time(), end: time(), ease: ease.optional()}).optional(),
+    spring: z
+      .strictObject({start: time(), damping: num(), stiffness: num(), mass: num()})
+      .optional(),
+    from: num().optional(),
+    to: num().optional(),
+    steps: z.array(z.strictObject({t: time(), v: num()})).min(1).optional(),
+    wave: wave.optional(),
+  })
+  .superRefine((a, ctx) => {
+    const kinds = (["value", "keys", "spring", "steps"] as const).filter((k) => a[k] !== undefined);
+    if (kinds.length !== 1) {
+      ctx.addIssue({
+        code: "custom",
+        message: `动画轨道必须且只能有 value、keys、spring、steps 之一（现在是：${kinds.join("、") || "都没有"}）`,
+      });
+    }
+    if (a.over && !a.keys) ctx.addIssue({code: "custom", path: ["over"], message: "over 只能和 keys 一起用"});
+    if (a.spring && (a.from === undefined || a.to === undefined)) {
+      ctx.addIssue({code: "custom", path: ["spring"], message: "spring 需要同时写 from 和 to"});
+    }
+    if (!a.spring && (a.from !== undefined || a.to !== undefined)) {
+      ctx.addIssue({code: "custom", path: ["from"], message: "from/to 只能和 spring 一起用"});
+    }
+  });
+
+export const track = z.union([num(), animated]);
+const strTrack = z.union([z.string(), z.strictObject({steps: z.array(z.strictObject({t: time(), v: z.string()})).min(1)})]);
+const imageSrc = z.union([assetPath, z.strictObject({steps: z.array(z.strictObject({t: time(), v: assetPath})).min(1)})]);
+
+const pos = z.union([track, percent]);
+const len = z.union([num(), percent]);
+const size = z.union([num(), percent, z.enum(["auto", "fit-content"])]);
+
+// ---------- 元素 ----------
+
+const style = z.strictObject({
+  display: z.enum(["block", "flex", "inline-block"]).optional(),
+  flexDirection: z.enum(["row", "column"]).optional(),
+  alignItems: z.enum(["flex-start", "flex-end", "center", "stretch", "baseline"]).optional(),
+  justifyContent: z.enum(["flex-start", "flex-end", "center", "space-between"]).optional(),
+  gap: num().optional(),
+  marginTop: num().optional(),
+  marginRight: num().optional(),
+  marginBottom: num().optional(),
+  marginLeft: num().optional(),
+  paddingTop: num().optional(),
+  paddingRight: num().optional(),
+  paddingBottom: num().optional(),
+  paddingLeft: num().optional(),
+  lineHeight: num().optional(),
+  textAlign: z.enum(["left", "center", "right"]).optional(),
+  whiteSpace: z.enum(["normal", "nowrap", "pre-line"]).optional(),
+  overflow: z.enum(["visible", "hidden"]).optional(),
+  objectFit: z.enum(["fill", "contain", "cover"]).optional(),
+  transformOrigin: z.string().optional(),
+});
+
+const window = z.strictObject({from: time().optional(), to: time().optional()});
+
+const base = {
+  id: z.string().optional(),
+  position: z.enum(["absolute", "relative", "static"]).optional(),
+  x: pos.optional(),
+  y: pos.optional(),
+  right: len.optional(),
+  bottom: len.optional(),
+  width: size.optional(),
+  height: size.optional(),
+  opacity: track.optional(),
+  rotate: track.optional(),
+  scale: track.optional(),
+  translateX: track.optional(),
+  translateY: track.optional(),
+  wipe: track.optional(),
+  background: strTrack.optional(),
+  z: z.number().int().optional(),
+  show: z.array(window).min(1).optional(),
+  style: style.optional(),
+};
+
+const font = z.strictObject({
+  family: z.enum(["marker", "hand", "caption"]),
+  size: num(),
+  weight: z.number().int().optional(),
+  color: color.optional(),
+  lineHeight: num().optional(),
+  /** 单位 em */
+  letterSpacing: num().optional(),
+  stroke: z.strictObject({width: num(), color}).optional(),
+});
+
+const run = z.union([z.string(), z.strictObject({text: z.string(), strike: num().optional()})]);
+
+const strokePath = z.strictObject({
+  d: z.string().min(1),
+  stroke: color,
+  strokeWidth: num(),
+  fill: color.optional(),
+  linecap: z.enum(["round", "butt", "square"]).optional(),
+  linejoin: z.enum(["round", "miter", "bevel"]).optional(),
+  opacity: track.optional(),
+  /** 0–1：描线进度 */
+  draw: track.optional(),
+});
+
+export type Element =
+  | ({type: "image"; src: z.infer<typeof imageSrc>} & Base)
+  | ({type: "text"; text: z.infer<typeof run> | Array<z.infer<typeof run>>; font: z.infer<typeof font>} & Base)
+  | ({type: "group"; children?: Element[]} & Base)
+  | ({type: "inkCard"; seed: number; jag?: number; strokeWidth?: number; heavy?: boolean; fill?: string; children?: Element[]} & Base)
+  | ({type: "path"; viewBox?: string; paths: Array<z.infer<typeof strokePath>>} & Base)
+  | ({type: "frames"; src: string; fps: number; count: number; clock: {start: number; end: number}} & Base);
+
+type Base = {
+  [K in keyof typeof base]?: z.infer<(typeof base)[K]>;
+};
+
+export const element: z.ZodType<Element> = z.lazy(() =>
+  z.discriminatedUnion("type", [
+    z.strictObject({type: z.literal("image"), src: imageSrc, ...base}),
+    z.strictObject({type: z.literal("text"), text: z.union([run, z.array(run)]), font, ...base}),
+    z.strictObject({type: z.literal("group"), children: z.array(element).optional(), ...base}),
+    z.strictObject({
+      type: z.literal("inkCard"),
+      seed: z.number().int(),
+      jag: num().optional(),
+      strokeWidth: num().optional(),
+      heavy: z.boolean().optional(),
+      fill: color.optional(),
+      children: z.array(element).optional(),
+      ...base,
+    }),
+    z.strictObject({type: z.literal("path"), viewBox: z.string().optional(), paths: z.array(strokePath).min(1), ...base}),
+    z.strictObject({
+      type: z.literal("frames"),
+      src: assetPath.refine((p) => /%0\d+d/.test(p), "序列帧路径要含帧号占位，如 clips/tv/f-%03d.png"),
+      fps: num().refine((v) => v > 0, "fps 必须大于 0"),
+      count: z.number().int().positive(),
+      clock: z.strictObject({start: time(), end: time()}),
+      ...base,
+    }),
+  ]),
+) as z.ZodType<Element>;
+
+// ---------- 画布布局 layout.json ----------
+
+const rect = z.strictObject({x: num(), y: num(), width: num(), height: num()});
+
+export const layoutSchema = z.strictObject({
+  version: z.literal(FORMAT_VERSION),
+  canvas: z.strictObject({
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    /** 画布外露出的底色 */
+    color,
+    /** 整张纸的贴图，铺在画布 (0,0) 处，大小同画布 */
+    paper: z.strictObject({src: assetPath}),
+  }),
+  decor: z
+    .array(z.strictObject({id: z.string().min(1), z: z.number().int().optional(), elements: z.array(element)}))
+    .default([]),
+  stations: z
+    .array(
+      z.strictObject({
+        id: z.string().min(1),
+        title: z.string().optional(),
+        region: rect,
+        z: z.number().int().optional(),
+        elements: z.array(element),
+      }),
+    )
+    .min(1),
+});
+
+// ---------- 路线 route.json ----------
+
+const posKey = z.strictObject({t: time(), x: num(), y: num(), ease: ease.optional()});
+
+const zigSource = z.discriminatedUnion("kind", [
+  z.strictObject({
+    /** 整段序列帧（v11 的做法）：帧号 = round(t × fps)，actions 只作记录 */
+    kind: z.literal("sequence"),
+    src: assetPath.refine((p) => /%0\d+d/.test(p), "序列帧路径要含帧号占位，如 zig/frames/%05d.png"),
+    fps: num().refine((v) => v > 0, "fps 必须大于 0"),
+    count: z.number().int().positive(),
+    sprite: z.strictObject({width: num(), height: num(), feetX: num(), feetY: num()}),
+    items: z
+      .record(
+        z.string(),
+        z.strictObject({
+          src: assetPath,
+          /** 手在精灵图里的位置（精灵像素） */
+          anchor: z.strictObject({x: num(), y: num()}),
+          /** 相对手的偏移（画布像素） */
+          dx: num(),
+          dy: num(),
+          width: num(),
+          rotate: num().optional(),
+          transformOrigin: z.string().optional(),
+        }),
+      )
+      .default({}),
+  }),
+]);
+
+export const routeSchema = z.strictObject({
+  version: z.literal(FORMAT_VERSION),
+  /** 成片总长（秒） */
+  duration: num().refine((v) => v > 0, "duration 必须大于 0"),
+  camera: z.strictObject({
+    keys: z.array(z.strictObject({t: time(), x: num(), y: num(), scale: num().refine((v) => v > 0, "scale 必须大于 0"), ease: ease.optional()})).min(1),
+  }),
+  zig: z.strictObject({
+    /** 小炸在画布上的显示高度（画布像素） */
+    height: num().refine((v) => v > 0, "height 必须大于 0"),
+    /** 脚底在画布上的位置 */
+    path: z.array(posKey).min(1),
+    actions: z
+      .array(
+        z.strictObject({
+          action: z.string().min(1),
+          facing: z.enum(["right", "left"]),
+          start: time(),
+          end: time(),
+        }),
+      )
+      .min(1),
+    holds: z.array(z.strictObject({item: z.string().min(1), start: time(), end: time()})).default([]),
+    source: zigSource,
+  }),
+  audio: z.array(z.strictObject({src: assetPath, volume: num().optional()})).default([]),
+  sfx: z.array(z.strictObject({src: assetPath, at: time(), volume: num()})).default([]),
+});
+
+// ---------- 逐词时间表 words.json ----------
+
+const word = z.strictObject({text: z.string().min(1), start: time(), end: time()});
+
+export const wordsSchema = z.strictObject({
+  version: z.literal(FORMAT_VERSION),
+  sentences: z.array(
+    z.strictObject({
+      /** 胶带出现与消失的时间 */
+      start: time(),
+      end: time(),
+      /** 每行一个词数组；行即胶带上的换行 */
+      lines: z.array(z.array(word).min(1)).min(1),
+    }),
+  ),
+});
+
+export type Track = z.infer<typeof track>;
+export type Animated = z.infer<typeof animated>;
+export type Layout = z.output<typeof layoutSchema>;
+export type Route = z.output<typeof routeSchema>;
+export type Words = z.output<typeof wordsSchema>;
+export type EpisodeData = {layout: Layout; route: Route; words: Words};
