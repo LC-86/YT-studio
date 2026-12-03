@@ -23,9 +23,9 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | 05 | [本期选定配音.md](本期选定配音.md) | 剪辑、字幕和动画取用哪条音轨 |
 | 06 | [留白记录.md](留白记录.md) | #11 开工先定的 31 处句间留白（共 +14.64 秒）：位置、原停顿、新停顿、理由 |
 | 06 | [pauses.json](pauses.json)、[scripts/insert_pauses.py](scripts/insert_pauses.py) | 留白计划和插入脚本，重现 `full-final-paced.wav` 与移动后的逐词、段级时间 |
-| 06 | [layout.json](layout.json)、[route.json](route.json) | 本期数据：全片画布布局和路线（7 个站点、18 个停留点，内容是占位块），交第 08 步 |
+| 06 | [layout.json](layout.json)、[route.json](route.json) | 本期数据：全片画布布局和路线（7 个站点、54 个停留点，内容沿路逐栏铺开，是占位块），交第 08 步 |
 | 06 | [素材单.md](素材单.md) | 回访关系表、短段底账、三类素材、交接；交第 07、08 步 |
-| 06 | [scripts/build06.py](scripts/build06.py)、[scripts/build06_engine.py](scripts/build06_engine.py) | 首次排时生成布局和路线的脚本；之后直接改 JSON |
+| 06 | [scripts/build06.py](scripts/build06.py)、[scripts/build06_engine.py](scripts/build06_engine.py) | 生成布局和路线的脚本（首次排与路线返工都用它）；之后直接改 JSON |
 | — | `media.sha256` | 大文件清单，见下 |
 
 大文件库 `narration/` 下登记的音频：
@@ -55,4 +55,4 @@ cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 -c /绝对路径/channels/raychui/epis
 ## 修订记录
 
 - #8：第 18、25 段去掉源视频创作者的名字和指代，改为不指明操作者的说法；提纲、时间表的屏显标注同步改写；节奏风格名改为“追问连讲”。用 RayChui 音色重录 P18 和 P25 末尾两句，拼成最终整轨，更新段级时间表和《本期选定配音》，新增逐词时间表（`words.json` 和按段号平铺的 TSV）以及中段试听文件。
-- #11：开工先在 31 处句间插入留白（整轨 10:06.092 → 10:20.732），同步逐词、段级时间表和《本期选定配音》；排出全片画布与路线（`layout.json`、`route.json`）、渲出全片预演，写《素材单》。
+- #11：开工先在 31 处句间插入留白（整轨 10:06.092 → 10:20.732），同步逐词、段级时间表和《本期选定配音》；排出全片画布与路线（`layout.json`、`route.json`）、渲出全片预演，写《素材单》。路线返工：内容沿路逐栏铺开，小炸一步一栏引出内容、镜头跟走，镜头不再锁死（全片完全静止约 2%）。
