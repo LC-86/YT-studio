@@ -5,26 +5,12 @@
 from __future__ import annotations
 
 import argparse
-import subprocess
 import sys
 from pathlib import Path
 
 from . import fixtures, run_checks
-from .video import STAGE, VideoError
-
-
-def validate(data: Path, assets: Path | None) -> None:
-    """先用画布底座的校验命令查数据是否合法；不合法就停下。"""
-    if not (STAGE / "node_modules").exists():
-        sys.exit(f"画布底座还没装依赖，无法校验数据：先在 {STAGE} 运行 npm ci")
-    cmd = ["npm", "run", "--silent", "validate", "--", "--data", str(data.resolve())]
-    if assets and assets.exists():
-        cmd += ["--assets", str(assets.resolve())]
-    r = subprocess.run(cmd, cwd=STAGE, capture_output=True, text=True)
-    if r.returncode != 0:
-        print(r.stderr or r.stdout, file=sys.stderr, end="")
-        print("本期数据不合法，没有检查硬规则。", file=sys.stderr)
-        sys.exit(2)
+from .stage import StageError
+from .video import VideoError
 
 
 def main(argv=None) -> None:
@@ -52,7 +38,6 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     try:
         if a.cmd == "rules":
-            validate(a.data, a.assets)
             report = run_checks(a.data, video=a.video, assets=a.assets)
             md = report.to_markdown()
             print(md, end="")
@@ -62,7 +47,6 @@ def main(argv=None) -> None:
                 (a.report / "report.json").write_text(report.to_json())
             sys.exit(0 if report.passed else 1)
         elif a.cmd == "review":
-            validate(a.data, None)
             from .review import make_review
 
             out = make_review(a.data, a.video, a.out, report_json=a.report)
@@ -86,7 +70,10 @@ def main(argv=None) -> None:
                     sys.exit("这份样例只涉及数据；要成片请用画布底座渲染 --out 目录里的数据")
                 shutil.copy(src, a.film)
                 print(f"成片：{a.film}")
-    except (VideoError, FileNotFoundError, KeyError) as err:
+    except StageError as err:
+        print(err, file=sys.stderr)
+        sys.exit(2)
+    except (VideoError, FileNotFoundError) as err:
         print(f"出错：{err}", file=sys.stderr)
         sys.exit(2)
 

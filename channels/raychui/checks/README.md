@@ -7,7 +7,7 @@
 ## 准备
 
 - `uv`（按 `uv.lock` 装 Python 3.13 和锁定的 Pillow / numpy）、系统 `ffmpeg` / `ffprobe`。
-- 画布底座装好依赖：在 `channels/raychui/stage/` 运行 `npm ci`。检查前先用底座的 `npm run validate` 校验数据；查成片时用底座的 `npm run render` 渲染对照片。
+- 画布底座装好依赖：在 `channels/raychui/stage/` 运行 `npm ci`。工具只通过底座的两条命令和它打交道（`checkkit/stage.py`、`checkkit/video.py`）：先用 `npm run validate -- --expanded` 校验数据，并取回纸面部件（`type: "part"`）展开后的画布布局，部件里面的显现也按它判定；查成片时用 `npm run render` 渲染对照片。
 - 查成片时设好 `RAYCHUI_MEDIA_ROOT`（频道大文件库）。
 
 ## 命令

@@ -15,8 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from .episode import DATA_FILES, FPS, FRAME_H, FRAME_W
-
-STAGE = Path(__file__).resolve().parent.parent.parent / "stage"
+from .stage import STAGE
 
 
 class VideoError(RuntimeError):

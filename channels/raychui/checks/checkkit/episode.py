@@ -100,10 +100,11 @@ class Episode:
     words: dict
 
     @classmethod
-    def load(cls, data_dir: Path) -> "Episode":
+    def load(cls, data_dir: Path, layout: dict | None = None) -> "Episode":
+        """layout 给的是部件展开后的画布布局（见 stage.py）；不给就读原文件。"""
         data_dir = Path(data_dir)
         raw = {name: json.loads((data_dir / name).read_text()) for name in DATA_FILES}
-        return cls(data_dir, raw["layout.json"], raw["route.json"], raw["words.json"])
+        return cls(data_dir, layout if layout is not None else raw["layout.json"], raw["route.json"], raw["words.json"])
 
     # ---------- 时间轴 ----------
 

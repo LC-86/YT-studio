@@ -199,8 +199,10 @@ class Panel:
 
 
 def make_review(data_dir: Path, video: Path, out: Path, report_json: Path | None = None) -> Path:
+    from .stage import validated_layout
+
     data_dir = Path(data_dir)
-    ep = Episode.load(data_dir)
+    ep = Episode.load(data_dir, validated_layout(data_dir))
     if report_json:
         from .report import Problem
 
