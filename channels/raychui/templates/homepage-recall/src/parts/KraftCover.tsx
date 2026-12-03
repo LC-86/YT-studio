@@ -3,7 +3,7 @@ import {Img, interpolate, staticFile} from "remotion";
 import {measure} from "../fit";
 import {useFontsReady} from "../fonts";
 import {tornRectPath, wobblyLine} from "../paper";
-import {CLIP, COLORS, COVER_INSET, FONT_HAND, FPS} from "../theme";
+import {CLIP, COLORS, COVER_INSET, FONT_HAND, FONT_MARKER, FPS} from "../theme";
 import {Grain, SheetLight} from "./Paper";
 
 const W = CLIP.w - 2 * COVER_INSET;
@@ -22,16 +22,19 @@ const H = CLIP.h - 2 * COVER_INSET;
  *
  * The printed copy is only mounted on [reveal, cover); while the flap moves
  * over the page outside that window the page shows a copy-independent blank
- * (frame, art, no words), dimmed by the flap's shadow.
+ * (frame, art, no words), kept in the standing flap's shadow so the copy
+ * appears and vanishes with the flick of the flap and the light, not on a
+ * bare page.
  *   reveal-44 … reveal-30  free edge peels up a few degrees
  *   reveal-30 … reveal-1   turns up over the page, ~0.5 s; the page is
- *                          uncovered from the bottom up, still blank
- *   reveal                 just past upright; the copy is printed and readable
- *   reveal    … reveal+11  falls over onto the desk above the clipping, short settle
+ *                          uncovered from the bottom up, blank and shaded
+ *   reveal-1  … reveal     flicks over upright; light back on, copy printed
+ *   reveal    … reveal+8   falls onto the desk above the clipping, short settle
  *   cover-30  … cover-1    lifts off the desk back to upright, above the page
- *   cover     … cover+11   falls onto the page (already blank), slap + thump
+ *   cover-1   … cover      tips over; copy gone, shadow sweeps the page
+ *   cover     … cover+10   falls onto the page, slap + thump
  */
-export const SLAP_DELAY = 11;
+export const SLAP_DELAY = 10;
 export const PERSPECTIVE = 2400;
 export const PERSP_DY = 230;
 export const FLAP_CLEAR = (Math.atan(PERSPECTIVE / PERSP_DY) * 180) / Math.PI;
@@ -57,22 +60,23 @@ const hermite = (f: number, keys: Key[]): number => {
 
 export const flapAngle = (f: number, reveal: number, cover: number): number => {
   if (f < cover - 30) {
-    if (f <= reveal + 11) {
+    if (f <= reveal + 8) {
       return hermite(f, [
         [reveal - 44, 0, 0],
         [reveal - 30, 6, 0.8],
-        [reveal - 1, 84, 4.2],
-        [reveal, 92, 8],
-        [reveal + 11, 180, 11],
+        [reveal - 1, 79, 4.6],
+        [reveal, 99, 13],
+        [reveal + 8, 180, 8],
       ]);
     }
-    return [176, 178, 179.5][f - reveal - 12] ?? 180;
+    return [176, 178, 179.5][f - reveal - 9] ?? 180;
   }
   if (f <= cover + SLAP_DELAY) {
     return hermite(f, [
       [cover - 30, 180, 0],
-      [cover - 1, 89, -4.5],
-      [cover + SLAP_DELAY, 0, -15],
+      [cover - 1, 90, -6],
+      [cover, 76, -13],
+      [cover + SLAP_DELAY, 0, -12],
     ]);
   }
   return [2.2, 0.8][f - cover - SLAP_DELAY - 1] ?? 0;
@@ -86,40 +90,100 @@ export const flapEdge = (theta: number): number => {
 
 /**
  * Shadow the standing flap throws on the clipping (lamp high and in front).
- * Darkest at the flap's edge, fading out `0.38·H·sin θ` further down; gone once
- * the flap leans back past ~111°, so the page is in full light a few frames
- * into the read window.
+ * Darkest at the flap's edge and fading further down. While the flap leans
+ * over the page (below ~88°) it blocks most of the lamp, so the shadow is
+ * deeper and longer; past upright it shrinks fast and is off the copy by
+ * ~100°, so the page is in full light on the reveal frame.
  */
 export const flapShade = (theta: number): {top: number; bottom: number; alpha: number} => {
   const r = (theta * Math.PI) / 180;
-  const tail = 0.38 * H * Math.sin(r);
+  const u = Math.min(1, Math.max(0, (88 - theta) / 14));
+  const k = u * u * (3 - 2 * u); // 0 at >= 88°, 1 at <= 74°
+  const tail = (0.38 + 0.17 * k) * H * Math.sin(r);
   const top = Math.max(0, flapEdge(theta));
   const bottom = theta <= 90 ? top + tail : Math.max(0, H * Math.cos(r) + tail);
-  return {top, bottom, alpha: 0.3 * Math.sin(r)};
+  return {top, bottom, alpha: (0.3 + 0.14 * k) * Math.sin(r)};
 };
 
 /*
- * Task cue, written on the kraft before anything opens: the viewer learns
- * there is a home page under the flap and how long they will see it. Dark
- * graphite, not the navy ink, so it stays quieter than the question words and
- * never reads as page copy. It stays on the flap (it is the same paper); the
- * question words are written below it later.
+ * One focus before the reveal: the kraft itself carries the story.
+ *   0 …               the episode's investigation note (input setupNote), e.g.
+ *                     "TO INVESTIGATE / Distraction?"
+ *   reveal-185 … -173 the note is rubbed out
+ *   reveal-171 … -146 the rule is written in its place: "Look for 5 seconds, /
+ *                     then recall." Short enough to take in at a glance next
+ *                     to the running caption; left alone until the flap moves.
+ *   cover+12 … +22    after the flap lands back, the rule is rubbed out so the
+ *                     question words get a clean sheet
+ * Dark graphite and rust, never the navy page ink, so the verifier and the
+ * viewer never take them for page copy. Without a note the rule is written
+ * at reveal-230.
  */
-const CUE_SIZE = 32;
-const CUE_TOP = 28;
-const CUE_INK = "#3B342B";
-export const CUE_LEAD = 230; // first stroke this many frames before reveal
-const CUE_LINE_FRAMES = [18, 20];
-const CUE_LINE_GAP = 4;
+const INK = "#3B342B";
+const KICKER_INK = "#8A3B22";
+const NOTE_ERASE: [number, number] = [185, 173]; // frames before reveal
+const RULE_LEAD = 171; // first stroke of the rule, frames before reveal (with a note)
+const RULE_LEAD_ALONE = 230; // same, when there is no note
+const RULE_LINE_FRAMES = [14, 10];
+const RULE_ERASE: [number, number] = [2, 12]; // frames after the flap lands back
+const RULE_SIZE = 46;
 
-export const cueLines = (readFrames: number): string[] => {
+export const ruleLines = (readFrames: number): string[] => {
   const secs = Math.round((readFrames / FPS) * 10) / 10;
-  return [`You get ${secs} seconds`, "to look at the home page."];
+  return [`Look for ${secs} seconds,`, "then recall."];
 };
 
-const WORD_SIZE = 50;
+const clamp01 = {extrapolateLeft: "clamp", extrapolateRight: "clamp"} as const;
+
+/** Handwriting on the kraft: written left to right by `write`, rubbed out left to right by `erase` (0…1). */
+const Scrawl: React.FC<{
+  top: number;
+  write: number;
+  erase: number;
+  rotate: number;
+  style: React.CSSProperties;
+  children: React.ReactNode;
+}> = ({top, write, erase, rotate, style, children}) => {
+  if (write <= 0 || erase >= 1) return null;
+  const a = erase * 112 - 12;
+  const mask = erase > 0 ? `linear-gradient(90deg, transparent ${a}%, #000 ${a + 12}%)` : undefined;
+  return (
+    <div style={{position: "absolute", left: 0, top, width: W, display: "flex", justifyContent: "center"}}>
+      <div style={{position: "relative", rotate: `${rotate}deg`}}>
+        {erase > 0 ? (
+          <div
+            style={{
+              position: "absolute",
+              left: "-2%",
+              top: "18%",
+              width: `${erase * 104}%`,
+              height: "64%",
+              borderRadius: 30,
+              background: "rgb(70,56,40)",
+              filter: "blur(9px)",
+              opacity: 0.16 * Math.sin(Math.PI * erase),
+            }}
+          />
+        ) : null}
+        <div
+          style={{
+            whiteSpace: "nowrap",
+            clipPath: `inset(-20% ${100 - write * 100}% -20% -5%)`,
+            WebkitMaskImage: mask,
+            maskImage: mask,
+            ...style,
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const WORD_SIZE = 54;
 const ROW_X = 64;
-const ROW_TOP = [134, 218, 302];
+const ROW_TOP = [74, 178, 282];
 const WRITE_FRAMES = 22;
 const LINE_FRAMES = 14;
 
@@ -128,7 +192,8 @@ export const KraftCover: React.FC<{
   reveal: number;
   cover: number;
   questions: Array<{anchor: string; frame: number}>;
-}> = ({frame, reveal, cover, questions}) => {
+  note: {kicker: string; text: string} | null;
+}> = ({frame, reveal, cover, questions, note}) => {
   const ready = useFontsReady();
   const torn = useMemo(() => tornRectPath(W, H, 23, {fibre: 0.9, wander: 1.6, inset: 2}), []);
   const theta = flapAngle(frame, reveal, cover);
@@ -136,8 +201,11 @@ export const KraftCover: React.FC<{
   const height = Math.sin(rad); // 0 lying flat (either side), 1 upright
   const back = theta > FLAP_CLEAR; // the camera sees the underside from here on
   const font = `700 ${WORD_SIZE}px ${FONT_HAND}`;
-  const cue = cueLines(cover - reveal);
-  const cueAt = Math.max(12, reveal - CUE_LEAD);
+  const rule = ruleLines(cover - reveal);
+  const ruleAt = note ? reveal - RULE_LEAD : Math.max(12, reveal - RULE_LEAD_ALONE);
+  const noteErase = interpolate(frame, [reveal - NOTE_ERASE[0], reveal - NOTE_ERASE[1]], [0, 1], clamp01);
+  const landed = cover + SLAP_DELAY;
+  const ruleErase = interpolate(frame, [landed + RULE_ERASE[0], landed + RULE_ERASE[1]], [0, 1], clamp01);
 
   const shadow =
     `drop-shadow(0px ${1 + height}px ${1.2 + height}px rgba(45,28,10,${0.32 - 0.14 * height})) ` +
@@ -186,34 +254,43 @@ export const KraftCover: React.FC<{
             )}
             <SheetLight strength={back ? 0.6 : 1.2} />
 
+            {ready && !back && note ? (
+              <>
+                <Scrawl
+                  top={128}
+                  write={1}
+                  erase={noteErase}
+                  rotate={-1.2}
+                  style={{fontFamily: FONT_MARKER, fontSize: 21, letterSpacing: "0.05em", textTransform: "uppercase", color: KICKER_INK, opacity: 0.9}}
+                >
+                  {note.kicker}
+                </Scrawl>
+                <Scrawl
+                  top={156}
+                  write={1}
+                  erase={noteErase}
+                  rotate={-1.2}
+                  style={{fontFamily: FONT_HAND, fontWeight: 700, fontSize: 58, lineHeight: 1.2, color: INK, opacity: 0.9}}
+                >
+                  {note.text}
+                </Scrawl>
+              </>
+            ) : null}
             {ready && !back
-              ? cue.map((line, i) => {
-                  const t0 = cueAt + CUE_LINE_FRAMES.slice(0, i).reduce((n, d) => n + d + CUE_LINE_GAP, 0);
-                  const w = interpolate(frame, [t0, t0 + CUE_LINE_FRAMES[i]], [0, 100], {
-                    extrapolateLeft: "clamp",
-                    extrapolateRight: "clamp",
-                  });
-                  if (w <= 0) return null;
+              ? rule.map((line, i) => {
+                  const t0 = ruleAt + (i === 0 ? 0 : RULE_LINE_FRAMES[0] + 2);
+                  const write = interpolate(frame, [t0, t0 + RULE_LINE_FRAMES[i]], [0, 1], clamp01);
                   return (
-                    <div
-                      key={`cue-${i}`}
-                      style={{
-                        position: "absolute",
-                        left: ROW_X - 4,
-                        top: CUE_TOP + i * CUE_SIZE * 1.25,
-                        fontFamily: FONT_HAND,
-                        fontWeight: 700,
-                        fontSize: CUE_SIZE,
-                        lineHeight: 1.2,
-                        color: CUE_INK,
-                        opacity: 0.88,
-                        whiteSpace: "nowrap",
-                        rotate: "-0.8deg",
-                        clipPath: `inset(-20% ${100 - w}% -20% -5%)`,
-                      }}
+                    <Scrawl
+                      key={`rule-${i}`}
+                      top={132 + i * RULE_SIZE * 1.25}
+                      write={write}
+                      erase={ruleErase}
+                      rotate={-0.8}
+                      style={{fontFamily: FONT_HAND, fontWeight: 700, fontSize: RULE_SIZE, lineHeight: 1.2, color: INK, opacity: 0.9}}
                     >
                       {line}
-                    </div>
+                    </Scrawl>
                   );
                 })
               : null}

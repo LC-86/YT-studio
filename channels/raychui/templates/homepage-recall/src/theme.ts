@@ -45,5 +45,4 @@ export const ZIG = {
 export const CLIP = {cx: 1700, cy: 700, w: 720, h: 440, rot: -1.1, printInset: 22} as const;
 export const COVER_INSET = 12; // kraft covers everything but a 12 px torn white rim
 export const ZIG_POS = {x: 1225, y: 905} as const;
-export const STICKY_POS = {left: 846, top: 420, rot: -5, w: 210} as const;
 export const STOPWATCH_POS = {cx: 2122, cy: 590} as const;

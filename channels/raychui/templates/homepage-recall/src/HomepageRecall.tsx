@@ -4,7 +4,7 @@ import {sourceToFrame, validateInput, type Anchors, type RecallInput} from "./in
 import {Captions} from "./parts/Captions";
 import {Clipping} from "./parts/Clipping";
 import {KraftCover, SLAP_DELAY, flapAngle} from "./parts/KraftCover";
-import {PencilLabel, StickyNote, Stopwatch, Zig} from "./parts/Props";
+import {PencilLabel, Stopwatch, Zig} from "./parts/Props";
 import poses from "./poses.json";
 import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
 
@@ -12,9 +12,10 @@ import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
  * Channel master "homepage clipping": reveal → read 5 s → cover → ask three.
  *
  * Beats are derived from the input anchors only:
- *   setup      0 … reveal-150   wide: clipping under kraft, Zig + optional sticky
- *   cue        reveal-230 …     task line written on the kraft ("You get 5 seconds to
- *                               look at the home page."), then left alone to be read
+ *   setup      0 … reveal-150   clipping under kraft, Zig pointing at it; the kraft
+ *                               carries the investigation note (setupNote)
+ *   rule       reveal-185 … -146  note rubbed out, "Look for 5 seconds, / then recall."
+ *                               written in its place, then left alone to be read
  *   push-in    reveal-150 … reveal-48   camera eases onto the clipping and settles
  *   gesture    reveal-48 … reveal-22    Zig: point → present, leading the flap
  *   flip open  reveal-44 … reveal+11    taped kraft flap peels, turns up over the page
@@ -24,17 +25,19 @@ import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
  *                                       plus the flap lifting off the desk in the last 0.5 s
  *   flip shut  cover … cover+11         flap falls onto the page; from cover on the page is
  *                                       blank, slap + thump at cover+11
- *   ask        each question onset      anchor word written on the kraft under the cue,
+ *   wipe       cover+12 … cover+22      the rule is rubbed off the landed flap
+ *   ask        each question onset      anchor word written on the clean kraft,
  *                                       caption carries the sentence
  */
 
 type Cam = {x: number; y: number; s: number};
-// Framings (canvas px). The sticky lives left of x≈1070, so only SETUP sees it;
-// READ keeps Zig whole and still at the left, clear of the clipping.
-const SETUP_A: Cam = {x: 1540, y: 682, s: 0.88};
-const SETUP_B: Cam = {x: 1552, y: 680, s: 0.895};
-const READ_A: Cam = {x: 1696, y: 730, s: 1.04};
-const READ_B: Cam = {x: 1692, y: 727, s: 1.07};
+// Framings (canvas px). SETUP centres the kraft with Zig beside it, nothing
+// else on the desk. READ keeps Zig whole and still at the left and sits low
+// enough that only a narrow strip of the opened flap shows above the tapes.
+const SETUP_A: Cam = {x: 1620, y: 690, s: 0.9};
+const SETUP_B: Cam = {x: 1628, y: 692, s: 0.915};
+const READ_A: Cam = {x: 1680, y: 760, s: 1.07};
+const READ_B: Cam = {x: 1678, y: 757, s: 1.09};
 const ASK: Cam = {x: 1690, y: 732, s: 1.06};
 
 const camAt = (f: number, a: Anchors): Cam => {
@@ -76,7 +79,7 @@ const run = (f: number, f0: number, [a, b]: number[], framesPerSprite: number): 
 const zigAt = (f: number, a: Anchors): number => {
   if (f < a.reveal - 48) return poses.point;
   if (f < a.reveal - 22) return run(f, a.reveal - 48, poses.pointToPresent, 2);
-  const thinkAt = a.cover + SLAP_DELAY + 8;
+  const thinkAt = a.cover + SLAP_DELAY + 14; // after the rule is wiped
   if (f < thinkAt) return poses.present;
   return run(f, thinkAt, poses.presentToThink, 2);
 };
@@ -113,12 +116,11 @@ export const HomepageRecall: React.FC<RecallInput> = (input) => {
       >
         <Img src={staticFile("paper/lab-notes-canvas.png")} style={{position: "absolute", left: 0, top: 0, width: 3200, height: 1800}} />
 
-        {input.setupNote ? <StickyNote kicker={input.setupNote.kicker} text={input.setupNote.text} /> : null}
         {page.label ? <PencilLabel text={page.label} left={CLIP.cx - CLIP.w / 2 + 16} top={CLIP.cy + CLIP.h / 2 + 6} /> : null}
         <Stopwatch progress={readProgress} />
 
         <Clipping page={page} showPrint={showPrint} theta={flapAngle(frame, reveal, cover)}>
-          <KraftCover frame={frame} reveal={reveal} cover={cover} questions={questions} />
+          <KraftCover frame={frame} reveal={reveal} cover={cover} questions={questions} note={input.setupNote} />
         </Clipping>
 
         <Zig sprite={zigAt(frame, anchors)} />

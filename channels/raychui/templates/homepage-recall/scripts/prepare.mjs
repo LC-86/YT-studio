@@ -48,7 +48,6 @@ const files = [
   "paper/tape-sage.png",
   "paper/tape-cream.png",
   "paper/tape-cream-long.png",
-  "props/sticky-yellow.png",
   "sfx/whoosh.wav",
   "sfx/thump.wav",
 ];
