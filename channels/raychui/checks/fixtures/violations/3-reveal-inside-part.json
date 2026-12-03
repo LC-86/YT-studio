@@ -1,0 +1,8 @@
+{
+  "rule": "reveal-has-trigger",
+  "about": "钩子站照片贴片（纸面部件 patch）里的日期印章推迟到 12 秒淡入；这时小炸已在类比站，离钩子站约 680 画布像素，还在往远处走。显现藏在部件参数里，要按部件展开后的布局才看得到。",
+  "patch": [
+    {"op": "replace", "file": "layout.json", "path": "/stations/0/elements/3/params/children/1/opacity", "value": {"keys": [{"t": 12.0, "v": 0}, {"t": 12.4, "v": 1, "ease": "cubic"}]}}
+  ],
+  "expect": [{"from": 12.0, "to": 12.1}]
+}
