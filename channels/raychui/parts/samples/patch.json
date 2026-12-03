@@ -1,0 +1,102 @@
+{
+  "entry": "patch",
+  "sets": [
+    {
+      "name": "A",
+      "note": "v11 的撕边照片，两条库胶带，下面一行标注",
+      "elements": [
+        {
+          "type": "part",
+          "part": "patch",
+          "x": 150,
+          "y": 30,
+          "rotate": -1.6,
+          "params": {
+            "src": "v11/props/photo-earth.png",
+            "width": 480,
+            "tapes": [
+              {
+                "color": "sage",
+                "x": 40,
+                "y": 6,
+                "width": 120,
+                "rotate": -12,
+                "z": 4
+              },
+              {
+                "color": "kraft",
+                "right": 6,
+                "bottom": 70,
+                "width": 130,
+                "rotate": 18,
+                "z": 4
+              }
+            ],
+            "caption": "orbit tracker, first build"
+          }
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "note": "换一张截图、换胶带颜色和位置、换标注，再压一个印章",
+      "make": [
+        [
+          "stamp",
+          "--text",
+          "TRIED IT",
+          "--ink",
+          "coral",
+          "--seed",
+          "21",
+          "--out",
+          "made/patch-stamp.png"
+        ]
+      ],
+      "elements": [
+        {
+          "type": "part",
+          "part": "patch",
+          "x": 110,
+          "y": 24,
+          "rotate": 1.2,
+          "params": {
+            "src": "v11/props/photo-split.png",
+            "width": 520,
+            "tapes": [
+              {
+                "color": "sage-flat",
+                "x": 30,
+                "y": 4,
+                "width": 120,
+                "rotate": -6
+              },
+              {
+                "color": "cream",
+                "right": 50,
+                "y": 6,
+                "width": 90,
+                "rotate": 9
+              }
+            ],
+            "children": [
+              {
+                "type": "part",
+                "part": "stamp",
+                "x": 50,
+                "bottom": 60,
+                "width": 160,
+                "rotate": -7,
+                "z": 5,
+                "params": {
+                  "src": "made/patch-stamp.png"
+                }
+              }
+            ],
+            "caption": "split view: chat on the left, app on the right"
+          }
+        }
+      ]
+    }
+  ]
+}

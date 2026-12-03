@@ -1,0 +1,38 @@
+{
+  "entry": "live-sticker",
+  "sets": [
+    {
+      "name": "A",
+      "note": "v11 的电视剪片和画面，换三行标注",
+      "elements": [
+        {"type": "part", "part": "live-sticker", "x": 180, "y": 60, "rotate": -2, "params": {
+          "frame": "v11/props/cutout-tv-studio.png", "width": 440,
+          "clip": {"src": "v11/clips/tv-live-v5/f-%03d.png", "fps": 60, "count": 588, "start": 0, "end": 9.8},
+          "window": {"x": 40, "y": 39, "width": 520, "height": 292}, "frameSize": {"width": 602, "height": 372},
+          "tapes": [
+            {"color": "sage", "x": 20, "y": 10, "width": 120, "rotate": -14, "z": 4},
+            {"color": "kraft", "right": -8, "bottom": 70, "width": 120, "rotate": 16, "z": 4}
+          ],
+          "caption": {"kicker": "NOW", "title": "NEWS DESK", "note": "1 laptop  ·  0 crew"}
+        }}
+      ]
+    },
+    {
+      "name": "B",
+      "note": "新做的：竖幅照片剪边当外框，地球视频转成窗口里的画面",
+      "make": [
+        ["edge", "--style", "scissor", "--in", "{media}/reference/v11/assets/props/src/earth-still-9x16.jpg", "--width", "150", "--out", "made/live-frame.png"],
+        ["clip", "--in", "{media}/reference/v11/assets/clips/src-v5/earth-orbit-loop.mp4", "--size", "150x267", "--seconds", "1", "--out", "made/live-clip"]
+      ],
+      "elements": [
+        {"type": "part", "part": "live-sticker", "x": 290, "y": 20, "rotate": 4, "params": {
+          "frame": "made/live-frame.png", "width": 220,
+          "clip": {"src": "made/live-clip/f-%03d.png", "fps": 60, "count": 60, "start": 0, "end": 1},
+          "window": {"x": 40, "y": 39, "width": 150, "height": 267}, "frameSize": {"width": 232, "height": 347},
+          "tapes": [{"color": "cream", "x": 70, "y": 4, "width": 80, "rotate": -6, "z": 4}],
+          "caption": {"kicker": "LIVE", "title": "ORBIT CAM", "note": "any loop, same sticker"}
+        }}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# 纸面部件库命令（见 README.md）：
+#   parts make <edge|stamp|sticky|tape|clip> ...   按 v11 的工序做贴图
+#   parts media <verify|sync>                       部件库贴图（频道大文件库 paper/）
+#   parts preview                                   用底座渲出部件目录的预览图（previews/）
+#   parts test                                      部件库的全部检查
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+STAGE="$HERE/../stage"
+# 与小炸动作库相同：Pillow 的 raqm 排字要 libfribidi，macOS 上来自 Homebrew。
+if [[ "$(uname)" == "Darwin" && -d /opt/homebrew/lib ]]; then
+  export DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
+fi
+need_stage() {
+  [[ -x "$STAGE/node_modules/.bin/tsx" ]] || { echo "先在 channels/raychui/stage 下运行 npm ci" >&2; exit 1; }
+}
+case "${1:-}" in
+  preview)
+    shift; need_stage
+    exec "$STAGE/node_modules/.bin/tsx" "$HERE/scripts/preview.ts" "$@" ;;
+  test)
+    shift; need_stage
+    (cd "$HERE" && PYTHONPATH="$HERE" uv run --project "$HERE" --locked --quiet python -B -m unittest discover -t . -s tests -v)
+    (cd "$STAGE" && npx vitest run test/parts.test.ts) ;;
+  *)
+    PYTHONPATH="$HERE" exec uv run --project "$HERE" --locked --quiet python -B -m paperkit "$@" ;;
+esac

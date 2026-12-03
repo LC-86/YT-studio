@@ -1,0 +1,33 @@
+{
+  "entry": "sticky-note",
+  "sets": [
+    {
+      "name": "A",
+      "note": "两张小便签：小标题 + 正文，黄色和薄荷色",
+      "elements": [
+        {"type": "part", "part": "sticky-note", "x": 150, "y": 80, "rotate": -6, "params": {
+          "paper": "yellow", "width": 230, "title": "step 1", "body": "open settings,\nturn on memory", "ink": "navy"
+        }},
+        {"type": "part", "part": "sticky-note", "x": 430, "y": 120, "rotate": 7, "params": {
+          "paper": "mint", "width": 220, "title": "step 2", "body": "ask it what\nit remembers"
+        }}
+      ]
+    },
+    {
+      "name": "B",
+      "note": "一张备忘（大标题），两条胶带，再加一张横线便签",
+      "elements": [
+        {"type": "part", "part": "sticky-note", "x": 60, "y": 70, "rotate": -2, "params": {
+          "paper": "wide", "width": 430, "title": "DEC 12, 2026  ·  CHANGELOG", "headline": "Projects now share\none memory", "body": "set it once, every chat knows", "ink": "navy",
+          "tapes": [
+            {"color": "sage", "x": 36, "y": -16, "width": 120, "rotate": -8, "z": 4},
+            {"color": "kraft", "right": -16, "bottom": 18, "width": 100, "rotate": 22, "z": 4}
+          ]
+        }},
+        {"type": "part", "part": "sticky-note", "x": 530, "y": 150, "rotate": 9, "params": {
+          "paper": "lined", "width": 200, "title": "todo", "body": "try it on the\nreading list", "ink": "navySoft"
+        }}
+      ]
+    }
+  ]
+}

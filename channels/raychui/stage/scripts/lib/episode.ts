@@ -3,6 +3,14 @@ import {existsSync, readFileSync} from "node:fs";
 import path from "node:path";
 import type {EpisodeData} from "../../src/contract/schema";
 import {type DataFile, type Problem, framePath, listAssets, validateEpisode} from "../../src/contract/validate";
+import {PAPER_PREFIX} from "../../src/theme";
+
+/** 素材在磁盘上的位置："@paper/…" 在频道大文件库 paper/ 下（没设 RAYCHUI_MEDIA_ROOT 时为 null），其余相对本期素材根 */
+export const assetFile = (asset: string, assetsDir: string): string | null => {
+  if (!asset.startsWith(PAPER_PREFIX)) return path.join(assetsDir, asset);
+  const root = process.env.RAYCHUI_MEDIA_ROOT;
+  return root ? path.join(root, "paper", asset.slice(PAPER_PREFIX.length)) : null;
+};
 
 export const DATA_FILES: DataFile[] = ["layout.json", "route.json", "words.json"];
 
@@ -35,8 +43,9 @@ export const loadEpisode = (dataDir: string, assetsDir?: string): Loaded => {
       const key = `${ref.file}|${ref.path}|${ref.asset}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      const abs = path.join(assetsDir, ref.asset);
-      if (!existsSync(abs)) problems.push({file: ref.file, path: ref.path, message: `素材不存在：${abs}`});
+      const abs = assetFile(ref.asset, assetsDir);
+      if (abs === null) problems.push({file: ref.file, path: ref.path, message: `部件库贴图 ${ref.asset} 要从频道大文件库读，需要环境变量 RAYCHUI_MEDIA_ROOT`});
+      else if (!existsSync(abs)) problems.push({file: ref.file, path: ref.path, message: `素材不存在：${abs}`});
     }
     if (problems.length) return {ok: false, problems};
   }

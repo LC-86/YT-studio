@@ -1,0 +1,18 @@
+{
+  "prefix": "@paper/",
+  "from": "reference/v11/assets",
+  "files": {
+    "tape/sage.png": "paper/tape-sage.png",
+    "tape/sage-flat.png": "paper/tape-sage-flat.png",
+    "tape/sage-steep.png": "paper/tape-sage-steep.png",
+    "tape/kraft.png": "paper/tape-kraft.png",
+    "tape/kraft-steep.png": "paper/tape-kraft-steep.png",
+    "tape/cream.png": "paper/tape-cream.png",
+    "tape/cream-long.png": "paper/tape-cream-long.png",
+    "sticky/yellow.png": "props/sticky-yellow.png",
+    "sticky/kraft.png": "props/sticky-kraft.png",
+    "sticky/mint.png": "props/sticky-mint.png",
+    "sticky/lined.png": "props/sticky-lined.png",
+    "sticky/wide.png": "props/sticky-wide.png"
+  }
+}
