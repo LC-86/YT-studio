@@ -9,3 +9,7 @@
 | 看完故事，理解“何时才知道” | [P35 故事揭晓实测](../../../samples/raychui/staging-validation/P35-故事揭晓/) | 把来源、当事人和小炸的讲述者身份放对位置；先让观众看见行动完成，再揭开先前未知的信息。 |
 
 用过的片段可以提供构图和复做源码。有公开换稿参数的母版在“从哪里开始”列明确标“母版”。单期示例保留为案例，迁移到另一段时仍需核对语义、音轨和揭晓时机。
+
+取用同版旁白时，从主编选定记录解析 WAV、实测时间表和纯英文稿，运行 `python3 channels/raychui/tools/prepare_segment.py --audio <WAV> --timeline <实测时间表> --script <英文配音稿.txt> --start P09 --out <新目录>`。多个连续短段可加 `--end`。输出的 voice.wav 和 segment.json 可直接交给制作人；段内关键触发词仍需对原声定位。
+
+数值比较可从本机案例 `samples/raychui/staging-validation/P31-数值比较/source/` 复用纸张、字幕、镜头及有单位的标尺；从类别开始判断应该保留哪些，不必重演上一段的前情。开工时明确本期的数值、各自身份、要保留的关系和对应触发词。
