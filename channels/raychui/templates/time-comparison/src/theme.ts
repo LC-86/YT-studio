@@ -30,16 +30,26 @@ export const CAPTION = {
   said: "#721F2E",
 } as const;
 
-// Zig sprite (v11): 644x874 frames, feet at y=849, 30 fps. Idle run 1112-1139 (calm smile).
-export const ZIG = {width: 644, height: 874, feetY: 849, displayH: 440, fps: 30, idle: [1112, 1139]} as const;
+// Zig sprite (v11): 644x874 frames, feet at y=849, 30 fps. He stands at the right end of the
+// ruler (COMPARE zone). Rest = 1112 (calm smile, arms down). One gesture: cut to 1060 (same
+// stance), raise the arm 1057→1045 (contiguous v11 frames), hold, lower 1045→1057, back to rest.
+export const ZIG = {width: 644, height: 874, feetY: 849, fps: 30, rest: 1112, armDown: 1057, point: 1045} as const;
+export const ZIG_SPOT = {x: 1172, feetY: 432, displayH: 300} as const;
+/** Area Zig occupies in the COMPARE zone; flags and the outro note keep clear of it. */
+export const ZIG_BOX = {l: 1098, r: 1280, t: 130, b: 440} as const;
 
 /*
- * One sheet, two framings, no cuts. World = screen size stacked vertically:
- * INTRO zone is world y 0-720 (title, optional lead card, Zig);
- * COMPARE zone starts at world y COMPARE_Y and is laid out in its own screen pixels.
+ * One sheet, no cuts. Zones are laid out in their own screen pixels and placed on the sheet:
+ *   TITLE zone   world (0, 0)              title, optional lead card, early evidence stamp
+ *   RECAP zone   world (RECAP_X, 0)        optional callback to the previous section (camera starts here)
+ *   COMPARE zone world (0, COMPARE_Y)      ruler, flags, method path, Zig, outro note
+ * COMPARE_Y lets the two framings share 120 px of blank paper: at rest neither shows a sliver of
+ * the other (Zig's head stays below the title framing), and mid-move the ruler and Zig enter
+ * together while the title leaves (no empty frame).
  */
-export const COMPARE_Y = 700;
-export const RULER = {x0: 240, x1: 1200, y: 400} as const;
+export const COMPARE_Y = 600;
+export const RECAP_X = 1340;
+export const RULER = {x0: 240, x1: 1060, y: 400} as const;
 export const FLAG = {
   gap: 72, // ruler → bottom of a tier-0 card (room for the straight arrow)
   tierStep: 140,

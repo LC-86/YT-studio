@@ -1,9 +1,9 @@
 import React from "react";
-import {Easing} from "remotion";
+import {Easing, Img, staticFile} from "remotion";
 import {tickLabel, STAMP_TEXT, type Axis, type ComparisonInput, type Timeline} from "../input";
-import type {FlagBox, Layout} from "../layout";
+import {OUTRO, type FlagBox, type Layout} from "../layout";
 import {appear, pop, progress} from "../motion";
-import {COLORS, FLAG, FLAG_FILL, FONT_HAND, FONT_MARKER, METHOD, RULER} from "../theme";
+import {COLORS, FLAG, FLAG_FILL, FONT_HAND, FONT_MARKER, METHOD, RULER, ZIG, ZIG_SPOT} from "../theme";
 import {DrawPath, InkCard, ringPath, Stamp} from "./Ink";
 
 // The ruler strip (COMPARE zone, its own screen pixels). Generalised from the P31 RulerZone:
@@ -36,14 +36,21 @@ const Flag: React.FC<{t: number; at: number; box: FlagBox; fill: string; heavy: 
             left: box.left,
             top: box.top,
             zIndex: 9,
-            transformOrigin: box.side === 1 ? "0% 20%" : "100% 20%",
+            // taped at the pole-side top corner: the loose side droops a little and casts the shadow
+            transformOrigin: box.side === 1 ? "0% 0%" : "100% 0%",
             scale: `${card}`,
+            rotate: `${box.side * 1.3}deg`,
             opacity: Math.min(1, card * 2),
+            filter: `drop-shadow(${box.side * 4}px 6px 4px rgba(40, 30, 16, ${heavy ? 0.3 : 0.22}))`,
           }}
         >
           <InkCard width={box.w} height={box.h} seed={Math.round(box.x)} fill={fill} heavy={heavy} dashed={dashed} pad="10px 14px">
             {children}
           </InkCard>
+          <Img
+            src={staticFile("paper/tape-cream.png")}
+            style={{position: "absolute", left: box.side === 1 ? -34 : box.w - 58, top: -20, width: 92, rotate: `${box.side * -32}deg`, opacity: 0.94}}
+          />
         </div>
       ) : null}
     </>
@@ -51,6 +58,82 @@ const Flag: React.FC<{t: number; at: number; box: FlagBox; fill: string; heavy: 
 };
 
 const hand = (size: number, color: string): React.CSSProperties => ({fontFamily: FONT_HAND, fontWeight: 700, fontSize: size, color, lineHeight: 1});
+
+/** Closing beat: a mint sticky (as in the hand-made P09) slapped under the ruler's end, taped, with its own shadow. */
+const OutroNote: React.FC<{t: number; at: number; g: NonNullable<Layout["outro"]>}> = ({t, at, g}) => {
+  const s = pop(t, at);
+  if (s <= 0) return null;
+  const write = progress(t, at + 0.12, at + 0.12 + Math.min(0.8, 0.04 * g.lines.join(" ").length), Easing.linear);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: g.left,
+        top: g.top,
+        width: g.w,
+        height: g.h,
+        zIndex: 10,
+        rotate: "-2.5deg",
+        transformOrigin: "0% 0%",
+        scale: `${s}`,
+        opacity: Math.min(1, s * 2),
+        filter: "drop-shadow(3px 6px 4px rgba(40, 30, 16, 0.24))",
+      }}
+    >
+      <Img src={staticFile("props/sticky-mint.png")} style={{position: "absolute", inset: 0, width: g.w, height: g.h}} />
+      <div
+        style={{
+          position: "absolute",
+          left: 30,
+          top: 30,
+          ...hand(OUTRO.size, COLORS.navy),
+          lineHeight: 1.2,
+          whiteSpace: "nowrap",
+          clipPath: `inset(-10px ${100 - write * 100}% -10px -10px)`,
+        }}
+      >
+        {g.lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+      <Img src={staticFile("paper/tape-sage.png")} style={{position: "absolute", left: -30, top: -24, width: 100, rotate: "-28deg"}} />
+    </div>
+  );
+};
+
+/**
+ * Zig at the ruler's end, facing it. Brought in by the camera, one short point toward the ruler
+ * while it lands, then still (calm frame) through every number.
+ */
+const Zig: React.FC<{t: number; act: number}> = ({t, act}) => {
+  const k = t - act;
+  const n = ZIG.armDown - ZIG.point;
+  const sprite =
+    k < 0 || k >= 1.15 + 0.05
+      ? ZIG.rest
+      : k < 0.4
+        ? ZIG.armDown - Math.min(n, Math.floor((k / 0.4) * (n + 1)))
+        : k < 0.75
+          ? ZIG.point
+          : ZIG.point + Math.min(n, Math.floor(((k - 0.75) / 0.4) * (n + 1)));
+  const scale = ZIG_SPOT.displayH / ZIG.height;
+  const w = ZIG.width * scale;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: ZIG_SPOT.x - w / 2,
+        top: ZIG_SPOT.feetY - ZIG.feetY * scale,
+        width: w,
+        height: ZIG_SPOT.displayH,
+        zIndex: 12,
+        transform: "scaleX(-1)",
+      }}
+    >
+      <Img src={staticFile(`zig/frames/${String(sprite).padStart(5, "0")}.png`)} style={{width: w, height: ZIG_SPOT.displayH, display: "block"}} />
+    </div>
+  );
+};
 
 export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis; layout: Layout; t: number}> = ({input, tl, axis, layout, t}) => {
   const items = input.items;
@@ -64,7 +147,6 @@ export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis
   const ghost = target.at > m1 ? appear(t, m1 - 0.1, 0.25) * (1 - appear(t, target.at, 0.1)) : 0;
   const n = axis.ticks.length - 1;
   const ev = input.evidence;
-  const caption = ev.source ? `${axis.caption} · ${ev.source}` : axis.caption;
 
   return (
     <>
@@ -77,9 +159,12 @@ export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis
           return (
             <g key={i} opacity={on}>
               <line x1={x} y1={Y - (major ? 16 : 9)} x2={x} y2={Y + (major ? 16 : 9)} stroke={COLORS.ink} strokeWidth={major ? 4 : 2.8} strokeLinecap="round" />
-              <text x={x} y={Y + 48} textAnchor="middle" fontFamily={FONT_HAND} fontWeight={700} fontSize={major ? 29 : 23} fill={major ? COLORS.navy : COLORS.muted}>
-                {tickLabel(axis, v, i === n)}
-              </text>
+              {/* the minor label right before the end label is dropped when they would touch */}
+              {i === n - 1 && !major && (RULER.x1 - RULER.x0) / n < 90 ? null : (
+                <text x={x} y={Y + 48} textAnchor="middle" fontFamily={FONT_HAND} fontWeight={700} fontSize={major ? 29 : 23} fill={major ? COLORS.navy : COLORS.muted}>
+                  {tickLabel(axis, v, i === n)}
+                </text>
+              )}
             </g>
           );
         })}
@@ -142,26 +227,17 @@ export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis
 
       {/* index line: what the ruler measures and how sure we are (stays as the section header) */}
       <div style={{position: "absolute", left: 90, top: Y + 70, zIndex: 7, display: "flex", alignItems: "center", gap: 16}}>
-        <div style={{scale: pop(t, tl.evidenceAt), rotate: "-4deg"}}>
+        {/* an early stamp was pressed beside the title and travels down to this spot (EvidenceTraveller) */}
+        <div style={tl.evidenceSpot === "index" ? {scale: pop(t, tl.evidenceAt), rotate: "-4deg"} : {visibility: "hidden"}}>
           <Stamp fontSize={27}>{STAMP_TEXT[ev.kind]}</Stamp>
         </div>
-        <div style={{...hand(25, COLORS.muted), opacity: appear(t, r1, 0.3), whiteSpace: "nowrap"}}>{caption}</div>
-      </div>
-      {input.outro ? (
-        <div
-          style={{
-            position: "absolute",
-            right: 1280 - RULER.x1,
-            top: Y + 74,
-            zIndex: 7,
-            ...hand(29, COLORS.coralDark),
-            whiteSpace: "nowrap",
-            clipPath: `inset(-10px ${100 - progress(t, input.outro.at, input.outro.at + 0.5, Easing.linear) * 100}% -10px -10px)`,
-          }}
-        >
-          {input.outro.text}
+        <div style={{opacity: appear(t, r1, 0.3), whiteSpace: "nowrap"}}>
+          <div style={hand(25, COLORS.muted)}>{layout.caption}</div>
+          {layout.source ? <div style={{...hand(22, COLORS.muted), marginTop: 4}}>{layout.source}</div> : null}
         </div>
-      ) : null}
+      </div>
+      {input.outro && layout.outro ? <OutroNote t={t} at={input.outro.at} g={layout.outro} /> : null}
+      <Zig t={t} act={tl.zigAct} />
 
       {items.map((it, i) => {
         const key = i === tl.keyIndex;
