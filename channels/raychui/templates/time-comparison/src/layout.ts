@@ -1,6 +1,6 @@
 import {balancedWrap, measure, widest} from "./fit";
-import {STAMP_TEXT, type Axis, type ComparisonInput} from "./input";
-import {FLAG, FONT_HAND, FONT_MARKER, METHOD, RULER, WIDTH, ZIG_BOX} from "./theme";
+import {STAMP_TEXT, makeAxis, type Axis, type ComparisonInput} from "./input";
+import {FLAG, FONT_HAND, FONT_MARKER, METHOD, RULER, WIDTH, ZIG, ZIG_BODY, ZIG_STAND, ZIG_TIP} from "./theme";
 
 /*
  * Automatic placement in the COMPARE zone (its own screen pixels). Producers never set
@@ -9,7 +9,22 @@ import {FLAG, FONT_HAND, FONT_MARKER, METHOD, RULER, WIDTH, ZIG_BOX} from "./the
 export type FlagBox = {x: number; side: -1 | 1; left: number; top: number; w: number; h: number; valueSize: number};
 export type MethodGeom = {d: string; head: string; labelX: number; labelY: number; labelW: number};
 export type OutroGeom = {left: number; top: number; w: number; h: number; lines: string[]};
-export type Layout = {flags: FlagBox[]; arrowsY: number[]; method: MethodGeom; outro: OutroGeom | null; caption: string; source: string};
+/**
+ * Zig stands beside the key value, at the ruler end it is nearer to, facing the ruler (side -1 = stands
+ * left, faces right). feetX is chosen so the pen tip of his pointing pose lands just over the key card's
+ * outer edge when that card hangs toward him; the same screen spot is used in the title framing.
+ */
+export type ZigGeom = {side: -1 | 1; feetX: number; tip: {x: number; y: number}; body: {l: number; r: number; t: number; b: number}; touchesKey: boolean};
+export type Layout = {
+  axis: Axis;
+  flags: FlagBox[];
+  arrowsY: number[];
+  method: MethodGeom;
+  outro: OutroGeom | null;
+  caption: string;
+  source: string;
+  zig: ZigGeom;
+};
 
 export const OUTRO = {size: 34, maxW: 330, right: 1186, top: RULER.y + 78} as const;
 
@@ -47,20 +62,52 @@ const smooth = (pts: Array<[number, number]>): string => {
   return d;
 };
 
-export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number): Layout => {
+const zigAt = (side: -1 | 1, feetX: number, touchesKey: boolean): ZigGeom => ({
+  side,
+  feetX,
+  tip: {x: feetX - side * ZIG_TIP.dx, y: ZIG.standY + ZIG_TIP.dy},
+  body:
+    side === -1
+      ? {l: feetX + ZIG_BODY.l, r: feetX + ZIG_BODY.r, t: ZIG.standY + ZIG_BODY.t, b: ZIG.standY + ZIG_BODY.b}
+      : {l: feetX - ZIG_BODY.r, r: feetX - ZIG_BODY.l, t: ZIG.standY + ZIG_BODY.t, b: ZIG.standY + ZIG_BODY.b},
+  touchesKey,
+});
+
+export const makeLayout = (input: ComparisonInput, keyIndex: number): Layout => {
   const items = input.items;
+  // Ruler ends: Zig takes the end nearer to the key value; the ruler starts far enough from him that the
+  // key card can hang toward him, between his pen and its pole.
+  const unit = makeAxis(input);
+  const frac = (unit.x(items[keyIndex].seconds) - unit.x0) / (unit.x1 - unit.x0);
+  const side: -1 | 1 = frac <= 0.5 ? -1 : 1;
+  const near = side === -1 ? frac : 1 - frac;
+  const kw = cardSize(input, keyIndex, true).w;
+  const S = ZIG_STAND;
+  const inset = Math.min(S.nearMax, Math.max(S.nearMin, (S.cardLeft + kw + 1 - near * S.farEnd) / (1 - near)));
+  const axis = side === -1 ? makeAxis(input, inset, S.farEnd) : makeAxis(input, WIDTH - S.farEnd, WIDTH - inset);
+  // Feet: pen tip over the key card's outer edge (card hung toward Zig on tier 0), kept inside the frame.
+  const keyX = axis.x(items[keyIndex].seconds);
+  const minFeet = S.minEdge - ZIG_BODY.l;
+  const feetNear = side === -1 ? keyX - kw - 1 + S.overlap - ZIG_TIP.dx : WIDTH - (keyX + kw + 1 - S.overlap + ZIG_TIP.dx);
+  const feetMirror = Math.max(minFeet, Math.min(inset - 140, feetNear));
+  const feetX = side === -1 ? feetMirror : WIDTH - feetMirror;
+  const zigBox: Rect = (() => {
+    const z = zigAt(side, feetX, false).body;
+    return {l: z.l - 8, r: z.r + 8, t: z.t, b: z.b};
+  })();
   const xs = items.map((it) => axis.x(it.seconds));
   const m = input.method;
   const dir: -1 | 1 = xs[m.to] < xs[m.from] ? -1 : 1;
-  const mid = (RULER.x0 + RULER.x1) / 2;
+  const mid = (axis.x0 + axis.x1) / 2;
   // Every item may hang its card left or right of its pole, on tier 0 or 1. Try all
   // combinations (at most 4^3) and keep the cheapest one where no card covers another card or pole.
   type Opt = {box: FlagBox; card: Rect; pole: Rect; cost: number};
   const options: Opt[][] = items.map((_, i) => {
     const {w, h, valueSize} = cardSize(input, i, i === keyIndex);
     const x = xs[i];
-    // The method's target hangs its card away from the incoming path; others face the middle.
-    const pref: -1 | 1 = i === m.to ? dir : x > mid ? -1 : 1;
+    // The key hangs toward Zig (his pen meets it); the method's target hangs away from the incoming
+    // path; others face the middle.
+    const pref: -1 | 1 = i === keyIndex ? side : i === m.to ? dir : x > mid ? -1 : 1;
     const opts: Opt[] = [];
     for (let tier = 0; tier < FLAG.tiers; tier++) {
       for (const side of [pref, -pref as -1 | 1]) {
@@ -87,7 +134,7 @@ export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number)
       return;
     }
     for (const o of options[i]) {
-      if (hit(o.card, ZIG_BOX) || chosen.some((c) => hit(c.card, o.card) || hit(c.card, o.pole) || hit(c.pole, o.card))) continue;
+      if (hit(o.card, zigBox) || chosen.some((c) => hit(c.card, o.card) || hit(c.card, o.pole) || hit(c.pole, o.card))) continue;
       chosen.push(o);
       search(i + 1, chosen, cost + o.cost);
       chosen.pop();
@@ -101,6 +148,9 @@ export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number)
     );
   }
   const flags: FlagBox[] = (best as Opt[]).map((o) => o.box);
+  const kf = flags[keyIndex];
+  const touchesKey = kf.side === side && kf.top + kf.h > ZIG.standY + ZIG_TIP.dy && kf.top < ZIG.standY + ZIG_TIP.dy;
+  const zig = zigAt(side, feetX, touchesKey);
 
   // Straight arrows ride just above the ruler, stacked if several.
   let n = 0;
@@ -144,7 +194,8 @@ export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number)
   const labelW = Math.ceil(measure(m.text, `700 ${METHOD.font}px ${FONT_HAND}`));
   if (labelW > METHOD.maxW) throw new Error(`method.text is too long (${labelW} px > ${METHOD.maxW}); keep it to a few words`);
   const cx = (A.x + B.x) / 2;
-  const labelX = Math.min(ZIG_BOX.l - 20 - labelW, Math.max(30, cx - labelW / 2));
+  const labelX =
+    side === -1 ? Math.max(zig.body.r + 20, Math.min(WIDTH - 30 - labelW, cx - labelW / 2)) : Math.min(zig.body.l - 20 - labelW, Math.max(30, cx - labelW / 2));
   const labelY = travelY - 100;
   // Index line (stamp + "title · quantity (unit)" + source) and the outro note share the row under the ruler.
   const ev = input.evidence;
@@ -165,5 +216,5 @@ export const makeLayout = (input: ComparisonInput, axis: Axis, keyIndex: number)
     }
     outro = {left, top: OUTRO.top, w, h, lines};
   }
-  return {flags, arrowsY, method: {d: smooth(path), head, labelX, labelY, labelW}, outro, caption, source};
+  return {axis, flags, arrowsY, method: {d: smooth(path), head, labelX, labelY, labelW}, outro, caption, source, zig};
 };

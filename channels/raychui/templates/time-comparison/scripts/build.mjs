@@ -64,12 +64,14 @@ const files = [
   "props/sticky-mint.png",
   "props/sticky-kraft.png",
   "props/stamp-filed.png",
+  "props/pen.png",
   "sfx/thump.wav",
   "sfx/pop.wav",
   "sfx/pop-hi.wav",
   "sfx/whoosh.wav",
 ];
-for (const i of [1112, ...Array.from({length: 13}, (_, k) => 1045 + k)]) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
+// Zig: rest, point (1057→1045) and think (585→598) runs
+for (const i of [1112, ...Array.from({length: 13}, (_, k) => 1045 + k), ...Array.from({length: 14}, (_, k) => 585 + k)]) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
 for (const rel of files) {
   const src = join(v11, rel);
   const dst = join(pub, rel);
@@ -137,6 +139,7 @@ const moments = [
   ["Zig points", first - 0.95],
   ["before first number", first - 0.2],
   ...input.items.map((it, i) => [`item ${i} +0.5 s`, it.at + 0.5]),
+  ["Zig thinks (method)", input.method.at + 1.0],
   ["method drawn", (input.method.end ?? input.method.at + 1.4) + 0.3],
   ...(input.outro ? [["outro note", input.outro.at + 0.9]] : []),
   ["last frame", total - 0.05],

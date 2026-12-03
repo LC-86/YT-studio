@@ -1,9 +1,9 @@
 import React from "react";
 import {Easing, Img, staticFile} from "remotion";
-import {tickLabel, STAMP_TEXT, type Axis, type ComparisonInput, type Timeline} from "../input";
+import {tickLabel, STAMP_TEXT, type ComparisonInput, type Timeline} from "../input";
 import {OUTRO, type FlagBox, type Layout} from "../layout";
 import {appear, pop, progress} from "../motion";
-import {COLORS, FLAG, FLAG_FILL, FONT_HAND, FONT_MARKER, METHOD, RULER, ZIG, ZIG_SPOT} from "../theme";
+import {COLORS, FLAG, FLAG_FILL, FONT_HAND, FONT_MARKER, METHOD, RULER} from "../theme";
 import {DrawPath, InkCard, ringPath, Stamp} from "./Ink";
 
 // The ruler strip (COMPARE zone, its own screen pixels). Generalised from the P31 RulerZone:
@@ -39,12 +39,15 @@ const Flag: React.FC<{t: number; at: number; box: FlagBox; fill: string; heavy: 
             // taped at the pole-side top corner: the loose side droops a little and casts the shadow
             transformOrigin: box.side === 1 ? "0% 0%" : "100% 0%",
             scale: `${card}`,
-            rotate: `${box.side * 1.3}deg`,
+            // the key card is lifted off the sheet (wider, softer shadow); the others lie close to it
+            rotate: `${box.side * (heavy ? 2.2 : 1.3)}deg`,
             opacity: Math.min(1, card * 2),
-            filter: `drop-shadow(${box.side * 4}px 6px 4px rgba(40, 30, 16, ${heavy ? 0.3 : 0.22}))`,
+            filter: heavy
+              ? `drop-shadow(${box.side * 7}px 11px 7px rgba(40, 30, 16, 0.34))`
+              : `drop-shadow(${box.side * 3}px 4px 2.5px rgba(40, 30, 16, 0.24))`,
           }}
         >
-          <InkCard width={box.w} height={box.h} seed={Math.round(box.x)} fill={fill} heavy={heavy} dashed={dashed} pad="10px 14px">
+          <InkCard width={box.w} height={box.h} seed={Math.round(box.x)} fill={fill} heavy={heavy} dashed={dashed} grain={Math.round(box.x) + 1} pad="10px 14px">
             {children}
           </InkCard>
           <Img
@@ -101,42 +104,9 @@ const OutroNote: React.FC<{t: number; at: number; g: NonNullable<Layout["outro"]
   );
 };
 
-/**
- * Zig at the ruler's end, facing it. Brought in by the camera, one short point toward the ruler
- * while it lands, then still (calm frame) through every number.
- */
-const Zig: React.FC<{t: number; act: number}> = ({t, act}) => {
-  const k = t - act;
-  const n = ZIG.armDown - ZIG.point;
-  const sprite =
-    k < 0 || k >= 1.15 + 0.05
-      ? ZIG.rest
-      : k < 0.4
-        ? ZIG.armDown - Math.min(n, Math.floor((k / 0.4) * (n + 1)))
-        : k < 0.75
-          ? ZIG.point
-          : ZIG.point + Math.min(n, Math.floor(((k - 0.75) / 0.4) * (n + 1)));
-  const scale = ZIG_SPOT.displayH / ZIG.height;
-  const w = ZIG.width * scale;
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: ZIG_SPOT.x - w / 2,
-        top: ZIG_SPOT.feetY - ZIG.feetY * scale,
-        width: w,
-        height: ZIG_SPOT.displayH,
-        zIndex: 12,
-        transform: "scaleX(-1)",
-      }}
-    >
-      <Img src={staticFile(`zig/frames/${String(sprite).padStart(5, "0")}.png`)} style={{width: w, height: ZIG_SPOT.displayH, display: "block"}} />
-    </div>
-  );
-};
-
-export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis; layout: Layout; t: number}> = ({input, tl, axis, layout, t}) => {
+export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; layout: Layout; t: number}> = ({input, tl, layout, t}) => {
   const items = input.items;
+  const axis = layout.axis;
   const [r0, r1] = tl.ruler;
   const ruler = progress(t, r0, r1);
   const m = input.method;
@@ -151,16 +121,16 @@ export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis
   return (
     <>
       <svg width={1280} height={720} style={{position: "absolute", left: 0, top: 0, overflow: "visible", zIndex: 6}}>
-        <DrawPath d={`M${RULER.x0 - 10},${Y} L${RULER.x1 + 18},${Y + 1}`} p={ruler} stroke={COLORS.ink} width={5} />
+        <DrawPath d={`M${axis.x0 - 10},${Y} L${axis.x1 + 18},${Y + 1}`} p={ruler} stroke={COLORS.ink} width={5} />
         {axis.ticks.map((v, i) => {
           const on = appear(t, r0 + (i / n) * (r1 - r0), 0.12);
           const major = i === 0 || i === n || (n % 2 === 0 && i === n / 2);
-          const x = RULER.x0 + (i / n) * (RULER.x1 - RULER.x0);
+          const x = axis.x0 + (i / n) * (axis.x1 - axis.x0);
           return (
             <g key={i} opacity={on}>
               <line x1={x} y1={Y - (major ? 16 : 9)} x2={x} y2={Y + (major ? 16 : 9)} stroke={COLORS.ink} strokeWidth={major ? 4 : 2.8} strokeLinecap="round" />
               {/* the minor label right before the end label is dropped when they would touch */}
-              {i === n - 1 && !major && (RULER.x1 - RULER.x0) / n < 90 ? null : (
+              {i === n - 1 && !major && (axis.x1 - axis.x0) / n < 90 ? null : (
                 <text x={x} y={Y + 48} textAnchor="middle" fontFamily={FONT_HAND} fontWeight={700} fontSize={major ? 29 : 23} fill={major ? COLORS.navy : COLORS.muted}>
                   {tickLabel(axis, v, i === n)}
                 </text>
@@ -237,7 +207,6 @@ export const Compare: React.FC<{input: ComparisonInput; tl: Timeline; axis: Axis
         </div>
       </div>
       {input.outro && layout.outro ? <OutroNote t={t} at={input.outro.at} g={layout.outro} /> : null}
-      <Zig t={t} act={tl.zigAct} />
 
       {items.map((it, i) => {
         const key = i === tl.keyIndex;
