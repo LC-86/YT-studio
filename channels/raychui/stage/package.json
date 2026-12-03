@@ -29,6 +29,7 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "render": "tsx scripts/render.ts",
+    "previz": "tsx scripts/previz.ts",
     "compare": "tsx scripts/compare.ts",
     "check:v11": "tsx scripts/check-v11.ts",
     "media": "tsx scripts/media.ts",
