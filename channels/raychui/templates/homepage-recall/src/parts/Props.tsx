@@ -1,7 +1,6 @@
 import React from "react";
 import {Img, staticFile} from "remotion";
 import {wobblyCircle} from "../paper";
-import poses from "../poses.json";
 import {COLORS, FONT_HAND, FONT_MARKER, STICKY_POS, STOPWATCH_POS, ZIG, ZIG_POS} from "../theme";
 
 /**
@@ -140,23 +139,10 @@ export const PencilLabel: React.FC<{text: string; left: number; top: number}> = 
   </div>
 );
 
-type PoseName = "idle" | "present" | "point" | "push" | "think";
-export type ZigBeat = {pose: PoseName; mode: "pingpong" | "once" | "hold"; local: number; facing: 1 | -1; hold?: number};
-
-const spriteIndex = (b: ZigBeat): number => {
-  const range = (poses as unknown as Record<PoseName, {from: number; to: number}>)[b.pose];
-  if (b.mode === "hold") return b.hold ?? range.from;
-  const n = range.to - range.from;
-  const step = Math.floor((b.local / 60) * ZIG.fps);
-  if (b.mode === "once") return range.from + Math.min(n, step);
-  const k = step % (2 * n);
-  return range.from + (k <= n ? k : 2 * n - k);
-};
-
 const S = ZIG.displayH / ZIG.height;
 
-export const Zig: React.FC<{beat: ZigBeat}> = ({beat}) => {
-  const idx = spriteIndex(beat);
+/** Zig at his fixed spot, facing the clipping, showing one v11 sprite frame. */
+export const Zig: React.FC<{sprite: number}> = ({sprite}) => {
   const w = ZIG.width * S;
   return (
     <div
@@ -166,11 +152,10 @@ export const Zig: React.FC<{beat: ZigBeat}> = ({beat}) => {
         top: ZIG_POS.y - ZIG.feetY * S,
         width: w,
         height: ZIG.displayH,
-        transform: `scaleX(${beat.facing})`,
         zIndex: 30,
       }}
     >
-      <Img src={staticFile(`zig/frames/${String(idx).padStart(5, "0")}.png`)} style={{width: w, height: ZIG.displayH, display: "block"}} />
+      <Img src={staticFile(`zig/frames/${String(sprite).padStart(5, "0")}.png`)} style={{width: w, height: ZIG.displayH, display: "block"}} />
     </div>
   );
 };

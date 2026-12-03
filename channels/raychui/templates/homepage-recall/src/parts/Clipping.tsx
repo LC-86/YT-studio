@@ -4,7 +4,7 @@ import type {PageCopy} from "../input";
 import {tornRectPath} from "../paper";
 import {CLIP, COLORS} from "../theme";
 import {Grain, SheetLight} from "./Paper";
-import {PrintedPage} from "./PrintedPage";
+import {PrintedPage, Skeleton} from "./PrintedPage";
 
 const CLIP_SHADOW =
   "drop-shadow(0px 1px 1.2px rgba(40,30,16,0.30)) drop-shadow(5px 9px 11px rgba(40,30,16,0.16))";
@@ -13,7 +13,8 @@ const TAPE_SHADOW = "drop-shadow(0px 1px 1px rgba(40,30,16,0.14))";
 /**
  * The homepage clipping: a printed screenshot on white paper with a torn rim,
  * two tape strips pressing the top corners. The printed copy is only mounted
- * while `showPrint` is true, so no frame outside the read window can leak it.
+ * while `showPrint` is true; otherwise the page is a copy-independent grey
+ * skeleton, so no frame outside the read window can leak any of the text.
  * `children` sit above the tape (the kraft cover).
  */
 export const Clipping: React.FC<{page: PageCopy; showPrint: boolean; children?: React.ReactNode}> = ({
@@ -50,7 +51,7 @@ export const Clipping: React.FC<{page: PageCopy; showPrint: boolean; children?: 
               overflow: "hidden",
             }}
           >
-            {showPrint ? <PrintedPage page={page} /> : null}
+            {showPrint ? <PrintedPage page={page} /> : <Skeleton heroArt={page.heroArt} />}
           </div>
           <SheetLight />
           <Grain id="clipGrain" seed={4} opacity={0.22} tone={[120, 108, 90]} />

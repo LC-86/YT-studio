@@ -6,7 +6,8 @@
 Counts printed-headline pixels (navy ink) inside the headline column of the
 READ framing, frame by frame, from 60 frames before the reveal up to the first
 question (after that the kraft carries navy anchor words). Passes when the
-headline is visible on exactly reveal … cover-1 and nowhere else in that span.
+headline is visible on exactly reveal … cover-1 and nowhere else in that span,
+and no kraft-coloured pixels sit on the printed page during that window.
 --png also dumps the four boundary frames for a visual check.
 Needs ffmpeg and numpy (Pillow only for --png).
 """
@@ -18,7 +19,9 @@ import numpy as np
 
 W, H, FPS = 1280, 720, 60
 ROI = (290, 150, 760, 520)  # x0, y0, x1, y1: headline column in the READ framing
+PAGE = (305, 140, 985, 525)  # whole printed page in the READ framing (inset a little)
 THRESH = 400  # navy pixels; the A headline gives ~20k, the kraft and paper ~0
+KRAFT_MAX = 50  # kraft-coloured pixels allowed on the page while it is readable
 
 
 def anchors(inp):
@@ -55,22 +58,32 @@ def main():
     counts = navy.reshape(len(frames), -1).sum(axis=1)
     visible = [start + i for i, c in enumerate(counts) if c > THRESH]
 
+    px0, py0, px1, py1 = PAGE
+    page = frames[reveal - start:cover - start, py0:py1, px0:px1].astype(np.int16)
+    pr, pg, pb = page[..., 0], page[..., 1], page[..., 2]
+    # kraft is a warm tan (r-g ~30-50, g-b ~45); the coral button's edges have r-g > 60
+    kraft = (pr > 140) & (pg > 110) & (pg < 195) & (pb < 150) & (pr - pg > 15) & (pr - pg < 60) & (pg - pb > 25)
+    kraft_counts = kraft.reshape(len(page), -1).sum(axis=1)
+    worst = int(kraft_counts.argmax())
+
     first, last = (visible[0], visible[-1]) if visible else (None, None)
     contiguous = bool(visible) and visible == list(range(first, last + 1))
-    ok = contiguous and first == reveal and last == cover - 1 and len(visible) == cover - reveal
+    clear = int(kraft_counts.max()) <= KRAFT_MAX
+    ok = contiguous and first == reveal and last == cover - 1 and len(visible) == cover - reveal and clear
     print(f"reveal frame {reveal} ({reveal / FPS:.3f}s)  cover frame {cover} ({cover / FPS:.3f}s)")
     print(f"headline visible on frames {first}–{last}: {len(visible)} frames, contiguous={contiguous}")
     for f in (reveal - 1, reveal, cover - 1, cover):
         print(f"  frame {f}: navy px {int(counts[f - start])}")
     print(f"min inside window {int(counts[reveal - start:cover - start].min())}, "
           f"max outside window {int(max(counts[:reveal - start].max(), counts[cover - start:].max()))}")
+    print(f"kraft px on the page during the window: max {int(kraft_counts.max())} (frame {reveal + worst})")
 
     if png_dir:
         from PIL import Image
         for f in (reveal - 1, reveal, cover - 1, cover):
             Image.fromarray(frames[f - start]).save(f"{png_dir}/frame{f:05d}.png")
 
-    print("PASS: exactly the locked read window shows the page" if ok else "FAIL")
+    print("PASS: exactly the locked read window shows the page, unobstructed" if ok else "FAIL")
     sys.exit(0 if ok else 1)
 
 

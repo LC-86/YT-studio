@@ -47,16 +47,16 @@ const files = [
   "paper/caption-cream-tape-fill.png",
   "paper/tape-sage.png",
   "paper/tape-cream.png",
+  "paper/tape-cream-long.png",
   "props/sticky-yellow.png",
   "sfx/whoosh.wav",
   "sfx/thump.wav",
 ];
-for (const [name, r] of Object.entries(poses)) {
+for (const [name, v] of Object.entries(poses)) {
   if (name.startsWith("_")) continue;
-  for (let i = r.from; i <= r.to; i++) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
+  const [a, b] = Array.isArray(v) ? v : [v, v];
+  for (let i = Math.min(a, b); i <= Math.max(a, b); i++) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
 }
-// Held frames referenced directly by the master.
-for (const i of [276, 585, 1112]) files.push(`zig/frames/${String(i).padStart(5, "0")}.png`);
 
 let copied = 0;
 for (const rel of new Set(files)) {
