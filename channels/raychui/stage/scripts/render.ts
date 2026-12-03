@@ -7,7 +7,7 @@
 // --data     放 layout.json、route.json、words.json 的目录
 // --assets   本期素材根（数据里的素材路径都相对它），默认 <数据目录>/assets
 // --manifest 另一份要先核对的清单（shasum 格式，如期目录的 media.sha256）
-// 需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库，底座的字体和字幕胶带在 stage/ 下）。
+// 需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库，底座的字体和字幕胶带在 stage/ 下，部件库贴图在 paper/ 下）。
 // 渲染前按底座清单 media.sha256 核对底座素材；素材根在大文件库里且登记在该清单时一并核对。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
@@ -54,6 +54,7 @@ const main = async () => {
   mkdirSync(work, {recursive: true});
   symlinkSync(assetsDir, path.join(work, PUBLIC.episode));
   symlinkSync(path.join(mediaRoot(), "stage"), path.join(work, PUBLIC.stage));
+  symlinkSync(path.join(mediaRoot(), "paper"), path.join(work, PUBLIC.paper));
 
   const tmpOut = `${out}.part-${process.pid}.mp4`;
   try {

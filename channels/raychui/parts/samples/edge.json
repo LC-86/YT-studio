@@ -1,0 +1,31 @@
+{
+  "entry": "edge",
+  "sets": [
+    {
+      "name": "A",
+      "note": "撕边照片（torn）：一张电路板截图",
+      "make": [["edge", "--style", "torn", "--in", "{media}/reference/v11/assets/clips/pcb-demo.png", "--width", "430", "--out", "made/edge-pcb.png"]],
+      "elements": [
+        {"type": "part", "part": "patch", "x": 150, "y": 60, "rotate": -2, "params": {
+          "src": "made/edge-pcb.png", "width": 500,
+          "tapes": [{"color": "sage", "x": 30, "y": 4, "width": 120, "rotate": -10, "z": 4}]
+        }}
+      ]
+    },
+    {
+      "name": "B",
+      "note": "剪边加衬纸（scissor）：一张桌面截图；抠好的图标加贴纸边（diecut）",
+      "make": [
+        ["edge", "--style", "scissor", "--in", "{media}/reference/v11/assets/clips/desktop-launched-tight.png", "--width", "400", "--seed", "3", "--out", "made/edge-desktop.png"],
+        ["edge", "--style", "diecut", "--in", "{media}/reference/v11/assets/clips/app-icon.png", "--height", "150", "--out", "made/edge-icon.png"]
+      ],
+      "elements": [
+        {"type": "part", "part": "patch", "x": 40, "y": 70, "rotate": 1.5, "params": {
+          "src": "made/edge-desktop.png", "width": 470,
+          "tapes": [{"color": "kraft", "right": 10, "y": 6, "width": 110, "rotate": 14, "z": 4}]
+        }},
+        {"type": "part", "part": "patch", "x": 540, "y": 130, "rotate": -8, "params": {"src": "made/edge-icon.png", "width": 200}}
+      ]
+    }
+  ]
+}

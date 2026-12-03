@@ -181,8 +181,8 @@
           }
         },
         {
-          "type": "image",
-          "src": "props/stamp-lab.png",
+          "type": "part",
+          "part": "stamp",
           "x": 2430,
           "y": 300,
           "width": 120,
@@ -199,6 +199,9 @@
                 "ease": "cubic"
               }
             ]
+          },
+          "params": {
+            "src": "props/stamp-lab.png"
           }
         },
         {
@@ -520,12 +523,15 @@
           "width": 160
         },
         {
-          "type": "image",
-          "src": "props/stamp-opening.png",
+          "type": "part",
+          "part": "stamp",
           "x": 72,
           "y": 176,
           "width": 236,
-          "rotate": -1.5
+          "rotate": -1.5,
+          "params": {
+            "src": "props/stamp-opening.png"
+          }
         },
         {
           "type": "group",
@@ -719,124 +725,124 @@
           ]
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "patch",
           "id": "photo-earth",
           "x": 960,
           "y": 170,
           "width": 592,
           "rotate": -1.6,
-          "children": [
-            {
-              "type": "image",
-              "src": "props/photo-earth.png",
-              "width": 592,
-              "style": {
-                "display": "block"
-              }
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-sage.png",
-              "y": 8,
-              "x": 48,
-              "width": 140,
-              "rotate": -12,
-              "opacity": {
-                "spring": {
-                  "start": 3.05,
-                  "damping": 12,
-                  "stiffness": 220,
-                  "mass": 0.45
-                },
-                "from": 0,
-                "to": 1
-              },
-              "scale": {
-                "spring": {
-                  "start": 3.05,
-                  "damping": 12,
-                  "stiffness": 220,
-                  "mass": 0.45
-                },
-                "from": 0.7,
-                "to": 1
-              },
-              "z": 4
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-kraft.png",
-              "bottom": 56,
-              "right": 8,
-              "width": 150,
-              "rotate": 18,
-              "opacity": {
-                "spring": {
-                  "start": 3.05,
-                  "damping": 12,
-                  "stiffness": 220,
-                  "mass": 0.45
-                },
-                "from": 0,
-                "to": 1
-              },
-              "scale": {
-                "spring": {
-                  "start": 3.05,
-                  "damping": 12,
-                  "stiffness": 220,
-                  "mass": 0.45
-                },
-                "from": 0.7,
-                "to": 1
-              },
-              "z": 4
-            },
-            {
-              "type": "image",
-              "src": "props/paperclip.png",
-              "y": 16,
-              "right": 36,
-              "width": 26,
-              "rotate": 18,
-              "z": 5,
-              "opacity": {
-                "keys": [
-                  {
-                    "t": 3.2,
-                    "v": 0
+          "params": {
+            "src": "props/photo-earth.png",
+            "width": 592,
+            "tapes": [
+              {
+                "color": "sage",
+                "y": 8,
+                "x": 48,
+                "width": 140,
+                "rotate": -12,
+                "opacity": {
+                  "spring": {
+                    "start": 3.05,
+                    "damping": 12,
+                    "stiffness": 220,
+                    "mass": 0.45
                   },
-                  {
-                    "t": 3.55,
-                    "v": 1,
-                    "ease": "cubic"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "image",
-              "src": "props/stamp-date.png",
-              "x": 18,
-              "bottom": 78,
-              "width": 152,
-              "rotate": -8,
-              "z": 5,
-              "opacity": {
-                "keys": [
-                  {
-                    "t": 3.3,
-                    "v": 0
+                  "from": 0,
+                  "to": 1
+                },
+                "scale": {
+                  "spring": {
+                    "start": 3.05,
+                    "damping": 12,
+                    "stiffness": 220,
+                    "mass": 0.45
                   },
-                  {
-                    "t": 3.7,
-                    "v": 1,
-                    "ease": "cubic"
-                  }
-                ]
+                  "from": 0.7,
+                  "to": 1
+                },
+                "z": 4
+              },
+              {
+                "color": "kraft",
+                "bottom": 56,
+                "right": 8,
+                "width": 150,
+                "rotate": 18,
+                "opacity": {
+                  "spring": {
+                    "start": 3.05,
+                    "damping": 12,
+                    "stiffness": 220,
+                    "mass": 0.45
+                  },
+                  "from": 0,
+                  "to": 1
+                },
+                "scale": {
+                  "spring": {
+                    "start": 3.05,
+                    "damping": 12,
+                    "stiffness": 220,
+                    "mass": 0.45
+                  },
+                  "from": 0.7,
+                  "to": 1
+                },
+                "z": 4
               }
-            }
-          ]
+            ],
+            "children": [
+              {
+                "type": "image",
+                "src": "props/paperclip.png",
+                "y": 16,
+                "right": 36,
+                "width": 26,
+                "rotate": 18,
+                "z": 5,
+                "opacity": {
+                  "keys": [
+                    {
+                      "t": 3.2,
+                      "v": 0
+                    },
+                    {
+                      "t": 3.55,
+                      "v": 1,
+                      "ease": "cubic"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "part",
+                "part": "stamp",
+                "x": 18,
+                "bottom": 78,
+                "width": 152,
+                "rotate": -8,
+                "z": 5,
+                "opacity": {
+                  "keys": [
+                    {
+                      "t": 3.3,
+                      "v": 0
+                    },
+                    {
+                      "t": 3.7,
+                      "v": 1,
+                      "ease": "cubic"
+                    }
+                  ]
+                },
+                "params": {
+                  "src": "props/stamp-date.png"
+                }
+              }
+            ]
+          }
         },
         {
           "type": "image",
@@ -969,7 +975,8 @@
           "z": 4
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "live-sticker",
           "id": "tv-card",
           "x": {
             "keys": [
@@ -1033,135 +1040,54 @@
             }
           },
           "z": 6,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 372,
-              "children": [
-                {
-                  "type": "group",
-                  "position": "relative",
-                  "width": 372,
-                  "style": {
-                    "lineHeight": 0
-                  },
-                  "children": [
-                    {
-                      "type": "image",
-                      "src": "props/cutout-tv-studio.png",
-                      "width": 372,
-                      "style": {
-                        "display": "block"
-                      }
-                    },
-                    {
-                      "type": "group",
-                      "show": [
-                        {
-                          "from": 6.4
-                        }
-                      ],
-                      "x": "6.64451827242525%",
-                      "y": "10.483870967741936%",
-                      "width": "86.37873754152824%",
-                      "height": "78.49462365591397%",
-                      "z": 2,
-                      "style": {
-                        "overflow": "hidden"
-                      },
-                      "children": [
-                        {
-                          "type": "frames",
-                          "src": "clips/tv-live-v5/f-%03d.png",
-                          "fps": 60,
-                          "count": 588,
-                          "clock": {
-                            "start": 6.4,
-                            "end": 16.2
-                          },
-                          "width": "100%",
-                          "height": "100%",
-                          "style": {
-                            "display": "block",
-                            "objectFit": "fill"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "image",
-                      "src": "paper/tape-sage.png",
-                      "y": 10,
-                      "x": 18,
-                      "width": 112,
-                      "rotate": -14,
-                      "z": 4
-                    },
-                    {
-                      "type": "image",
-                      "src": "paper/tape-kraft.png",
-                      "bottom": 62,
-                      "right": -8,
-                      "width": 108,
-                      "rotate": 16,
-                      "z": 4
-                    }
-                  ]
-                },
-                {
-                  "type": "group",
-                  "rotate": -1.5,
-                  "style": {
-                    "marginTop": -2,
-                    "marginLeft": 10
-                  },
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "THEN",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral",
-                        "lineHeight": 1
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "TV STUDIO",
-                      "font": {
-                        "family": "marker",
-                        "size": 26,
-                        "color": "navy",
-                        "lineHeight": 0.92,
-                        "stroke": {
-                          "width": 1.1,
-                          "color": "navy"
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "$10M  ·  100-person crew",
-                      "font": {
-                        "family": "hand",
-                        "size": 17,
-                        "color": "muted",
-                        "lineHeight": 1
-                      },
-                      "style": {
-                        "marginTop": 0
-                      }
-                    }
-                  ]
-                }
-              ]
+          "params": {
+            "frame": "props/cutout-tv-studio.png",
+            "width": 372,
+            "clip": {
+              "src": "clips/tv-live-v5/f-%03d.png",
+              "fps": 60,
+              "count": 588,
+              "start": 6.4,
+              "end": 16.2
+            },
+            "window": {
+              "x": 40,
+              "y": 39,
+              "width": 520,
+              "height": 292
+            },
+            "frameSize": {
+              "width": 602,
+              "height": 372
+            },
+            "tapes": [
+              {
+                "color": "sage",
+                "y": 10,
+                "x": 18,
+                "width": 112,
+                "rotate": -14,
+                "z": 4
+              },
+              {
+                "color": "kraft",
+                "bottom": 62,
+                "right": -8,
+                "width": 108,
+                "rotate": 16,
+                "z": 4
+              }
+            ],
+            "caption": {
+              "kicker": "THEN",
+              "title": "TV STUDIO",
+              "note": "$10M  ·  100-person crew"
             }
-          ]
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "live-sticker",
           "id": "phone",
           "x": {
             "keys": [
@@ -1235,98 +1161,55 @@
               }
             ]
           },
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 152,
-              "children": [
-                {
-                  "type": "group",
-                  "position": "relative",
-                  "width": 152,
-                  "style": {
-                    "lineHeight": 0
-                  },
-                  "children": [
+          "params": {
+            "frame": "props/cutout-phone.png",
+            "width": 152,
+            "clip": {
+              "src": "clips/phone-live-v6/f-%03d.png",
+              "fps": 60,
+              "count": 310,
+              "start": 11.35,
+              "end": 16.5
+            },
+            "tapes": [
+              {
+                "color": "cream",
+                "y": 6,
+                "x": 28,
+                "width": 64,
+                "rotate": -8,
+                "opacity": {
+                  "keys": [
                     {
-                      "type": "image",
-                      "src": "props/cutout-phone.png",
-                      "width": 152,
-                      "style": {
-                        "display": "block"
-                      }
+                      "t": 14,
+                      "v": 0
                     },
                     {
-                      "type": "group",
-                      "show": [
-                        {
-                          "from": 11.35
-                        }
-                      ],
-                      "x": 0,
-                      "y": 0,
-                      "width": "100%",
-                      "height": "100%",
-                      "z": 2,
-                      "children": [
-                        {
-                          "type": "frames",
-                          "src": "clips/phone-live-v6/f-%03d.png",
-                          "fps": 60,
-                          "count": 310,
-                          "clock": {
-                            "start": 11.35,
-                            "end": 16.5
-                          },
-                          "width": "100%",
-                          "height": "100%",
-                          "style": {
-                            "display": "block"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "image",
-                      "src": "paper/tape-cream.png",
-                      "y": 6,
-                      "x": 28,
-                      "width": 64,
-                      "rotate": -8,
-                      "opacity": {
-                        "keys": [
-                          {
-                            "t": 14,
-                            "v": 0
-                          },
-                          {
-                            "t": 14.35,
-                            "v": 1,
-                            "ease": "cubic"
-                          }
-                        ]
-                      },
-                      "z": 4
+                      "t": 14.35,
+                      "v": 1,
+                      "ease": "cubic"
                     }
                   ]
                 },
-                {
-                  "type": "text",
-                  "text": "1 phone",
-                  "font": {
-                    "family": "hand",
-                    "size": 16,
-                    "color": "muted"
-                  },
-                  "style": {
-                    "marginTop": -2,
-                    "textAlign": "center"
-                  }
+                "z": 4
+              }
+            ],
+            "children": [
+              {
+                "type": "text",
+                "text": "1 phone",
+                "font": {
+                  "family": "hand",
+                  "size": 16,
+                  "color": "muted"
+                },
+                "style": {
+                  "marginTop": -2,
+                  "textAlign": "center"
                 }
-              ]
-            }
-          ]
+              }
+            ]
+          }
         },
         {
           "type": "path",
@@ -1476,7 +1359,8 @@
           "rotate": -3
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "scrap-0",
           "x": {
             "value": 90,
@@ -1525,57 +1409,17 @@
             ]
           },
           "z": 2,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 210,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-yellow.png",
-                  "width": 210,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 16,
-                  "right": 14,
-                  "y": 28,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "old chat #14",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral"
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "can you rebuild\nthe tracker…",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "muted",
-                        "lineHeight": 1.05
-                      },
-                      "style": {
-                        "whiteSpace": "pre-line",
-                        "marginTop": 4
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "params": {
+            "paper": "yellow",
+            "width": 210,
+            "title": "old chat #14",
+            "body": "can you rebuild\nthe tracker…",
+            "ink": "muted"
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "scrap-1",
           "x": {
             "value": 330,
@@ -1624,57 +1468,17 @@
             ]
           },
           "z": 3,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 196,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-kraft.png",
-                  "width": 196,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 16,
-                  "right": 14,
-                  "y": 28,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "Apr 3",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral"
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "where's that\nartifact again?",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "navy",
-                        "lineHeight": 1.05
-                      },
-                      "style": {
-                        "whiteSpace": "pre-line",
-                        "marginTop": 4
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "params": {
+            "paper": "kraft",
+            "width": 196,
+            "title": "Apr 3",
+            "body": "where's that\nartifact again?",
+            "ink": "navy"
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "scrap-2",
           "x": {
             "value": 40,
@@ -1723,57 +1527,17 @@
             ]
           },
           "z": 4,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 220,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-mint.png",
-                  "width": 220,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 16,
-                  "right": 14,
-                  "y": 28,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "lost thread",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral"
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "scroll, scroll,\nstill scrolling",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "muted",
-                        "lineHeight": 1.05
-                      },
-                      "style": {
-                        "whiteSpace": "pre-line",
-                        "marginTop": 4
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "params": {
+            "paper": "mint",
+            "width": 220,
+            "title": "lost thread",
+            "body": "scroll, scroll,\nstill scrolling",
+            "ink": "muted"
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "scrap-3",
           "x": {
             "value": 390,
@@ -1822,57 +1586,17 @@
             ]
           },
           "z": 5,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 188,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-lined.png",
-                  "width": 188,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 16,
-                  "right": 14,
-                  "y": 28,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "chat #108",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral"
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "wait — which\nversion was live?",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "navySoft",
-                        "lineHeight": 1.05
-                      },
-                      "style": {
-                        "whiteSpace": "pre-line",
-                        "marginTop": 4
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "params": {
+            "paper": "lined",
+            "width": 188,
+            "title": "chat #108",
+            "body": "wait — which\nversion was live?",
+            "ink": "navySoft"
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "scrap-4",
           "x": {
             "value": 180,
@@ -1921,57 +1645,17 @@
             ]
           },
           "z": 6,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 228,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-yellow.png",
-                  "width": 228,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 16,
-                  "right": 14,
-                  "y": 28,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "yesterday",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral"
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "I swear it was\nin this project",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "muted",
-                        "lineHeight": 1.05
-                      },
-                      "style": {
-                        "whiteSpace": "pre-line",
-                        "marginTop": 4
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "params": {
+            "paper": "yellow",
+            "width": 228,
+            "title": "yesterday",
+            "body": "I swear it was\nin this project",
+            "ink": "muted"
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "scrap-5",
           "x": {
             "value": 300,
@@ -2020,57 +1704,17 @@
             ]
           },
           "z": 7,
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 160,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-kraft.png",
-                  "width": 160,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 16,
-                  "right": 14,
-                  "y": 28,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "??? ",
-                      "font": {
-                        "family": "marker",
-                        "size": 16,
-                        "color": "coral"
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "which folder\nwas it in",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "muted",
-                        "lineHeight": 1.05
-                      },
-                      "style": {
-                        "whiteSpace": "pre-line",
-                        "marginTop": 4
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "params": {
+            "paper": "kraft",
+            "width": 160,
+            "title": "??? ",
+            "body": "which folder\nwas it in",
+            "ink": "muted"
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "sticky-note",
           "id": "update-note",
           "x": 300,
           "y": -10,
@@ -2128,96 +1772,46 @@
               }
             ]
           },
-          "children": [
-            {
-              "type": "group",
-              "position": "relative",
-              "width": 430,
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticky-wide.png",
-                  "width": 430,
-                  "style": {
-                    "display": "block"
-                  }
-                },
-                {
-                  "type": "group",
-                  "x": 22,
-                  "right": 20,
-                  "y": 32,
-                  "children": [
-                    {
-                      "type": "text",
-                      "text": "NOV 24, 2026  ·  ANTHROPIC",
-                      "font": {
-                        "family": "marker",
-                        "size": 18,
-                        "color": "coral"
-                      },
-                      "style": {
-                        "marginBottom": 6
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "Install Claude Artifacts\nas native apps",
-                      "font": {
-                        "family": "marker",
-                        "size": 28,
-                        "color": "navy",
-                        "lineHeight": 1,
-                        "stroke": {
-                          "width": 1.2,
-                          "color": "navy"
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "text": "no more digging through old chats",
-                      "font": {
-                        "family": "hand",
-                        "size": 20,
-                        "color": "navy"
-                      },
-                      "style": {
-                        "marginTop": 8
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "image",
-                  "src": "paper/tape-sage.png",
-                  "y": -16,
-                  "x": 36,
-                  "width": 120,
-                  "rotate": -8,
-                  "z": 4
-                },
-                {
-                  "type": "image",
-                  "src": "paper/tape-kraft.png",
-                  "bottom": 18,
-                  "right": -16,
-                  "width": 100,
-                  "rotate": 22,
-                  "z": 4
-                },
-                {
-                  "type": "image",
-                  "src": "props/stamp-filed.png",
-                  "right": 22,
-                  "y": 36,
-                  "width": 100,
-                  "rotate": 12,
-                  "z": 5
+          "params": {
+            "paper": "wide",
+            "width": 430,
+            "title": "NOV 24, 2026  ·  ANTHROPIC",
+            "headline": "Install Claude Artifacts\nas native apps",
+            "body": "no more digging through old chats",
+            "ink": "navy",
+            "tapes": [
+              {
+                "color": "sage",
+                "y": -16,
+                "x": 36,
+                "width": 120,
+                "rotate": -8,
+                "z": 4
+              },
+              {
+                "color": "kraft",
+                "bottom": 18,
+                "right": -16,
+                "width": 100,
+                "rotate": 22,
+                "z": 4
+              }
+            ],
+            "children": [
+              {
+                "type": "part",
+                "part": "stamp",
+                "right": 22,
+                "y": 36,
+                "width": 100,
+                "rotate": 12,
+                "z": 5,
+                "params": {
+                  "src": "props/stamp-filed.png"
                 }
-              ]
-            }
-          ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -2232,7 +1826,8 @@
       },
       "elements": [
         {
-          "type": "group",
+          "type": "part",
+          "part": "patch",
           "id": "artifact-ui",
           "x": 70,
           "y": 8,
@@ -2258,32 +1853,26 @@
             ]
           },
           "rotate": -1.2,
-          "children": [
-            {
-              "type": "image",
-              "src": "props/photo-split.png",
-              "width": 692,
-              "style": {
-                "display": "block"
+          "params": {
+            "src": "props/photo-split.png",
+            "width": 692,
+            "tapes": [
+              {
+                "color": "sage-flat",
+                "y": 6,
+                "x": 40,
+                "width": 130,
+                "rotate": -8
+              },
+              {
+                "color": "kraft",
+                "y": 8,
+                "right": 70,
+                "width": 130,
+                "rotate": 12
               }
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-sage-flat.png",
-              "y": 6,
-              "x": 40,
-              "width": 130,
-              "rotate": -8
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-kraft.png",
-              "y": 8,
-              "right": 70,
-              "width": 130,
-              "rotate": 12
-            }
-          ]
+            ]
+          }
         },
         {
           "type": "group",
@@ -2482,7 +2071,8 @@
           "z": 16
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "patch",
           "id": "launched-window",
           "x": 80,
           "y": 0,
@@ -2518,114 +2108,113 @@
             "to": 1
           },
           "rotate": 1.1,
-          "children": [
-            {
-              "type": "text",
-              "text": "installed  ·  native desktop app",
-              "font": {
-                "family": "marker",
-                "size": 22,
-                "color": "coral"
+          "params": {
+            "src": "props/photo-standalone.png",
+            "width": 748,
+            "tapes": [
+              {
+                "color": "sage",
+                "y": 28,
+                "x": 36,
+                "width": 130,
+                "rotate": -10
               },
-              "opacity": {
-                "keys": [
-                  {
-                    "t": 27.85,
-                    "v": 0
-                  },
-                  {
-                    "t": 28.2,
-                    "v": 1,
-                    "ease": "cubic"
-                  }
-                ]
-              },
-              "style": {
-                "marginBottom": 4,
-                "marginLeft": 20
+              {
+                "color": "kraft-steep",
+                "bottom": 36,
+                "right": 8,
+                "width": 140
               }
-            },
-            {
-              "type": "image",
-              "src": "props/photo-standalone.png",
-              "width": 748,
-              "style": {
-                "display": "block"
-              }
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-sage.png",
-              "y": 28,
-              "x": 36,
-              "width": 130,
-              "rotate": -10
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-kraft-steep.png",
-              "bottom": 36,
-              "right": 8,
-              "width": 140
-            },
-            {
-              "type": "group",
-              "right": -28,
-              "y": 8,
-              "width": 200,
-              "height": 200,
-              "opacity": {
-                "keys": [
-                  {
-                    "t": 27.8,
-                    "v": 0
-                  },
-                  {
-                    "t": 28.2,
-                    "v": 1,
-                    "ease": "cubic"
-                  }
-                ]
-              },
-              "children": [
-                {
-                  "type": "image",
-                  "src": "props/sticker-star-yellow.png",
-                  "x": 86,
-                  "y": 8,
-                  "width": 58,
-                  "rotate": -14
+            ],
+            "before": [
+              {
+                "type": "text",
+                "text": "installed  ·  native desktop app",
+                "font": {
+                  "family": "marker",
+                  "size": 22,
+                  "color": "coral"
                 },
-                {
-                  "type": "image",
-                  "src": "props/sticker-star-coral.png",
-                  "x": 28,
-                  "y": 36,
-                  "width": 44,
-                  "rotate": 18
+                "opacity": {
+                  "keys": [
+                    {
+                      "t": 27.85,
+                      "v": 0
+                    },
+                    {
+                      "t": 28.2,
+                      "v": 1,
+                      "ease": "cubic"
+                    }
+                  ]
                 },
-                {
-                  "type": "image",
-                  "src": "props/sticker-star-navy.png",
-                  "x": 126,
-                  "y": 70,
-                  "width": 36,
-                  "rotate": 8
-                },
-                {
-                  "type": "image",
-                  "src": "props/sticker-yes.png",
-                  "x": 44,
-                  "y": 92,
-                  "width": 78,
-                  "rotate": -10
+                "style": {
+                  "marginBottom": 4,
+                  "marginLeft": 20
                 }
-              ]
-            }
-          ]
+              }
+            ],
+            "children": [
+              {
+                "type": "group",
+                "right": -28,
+                "y": 8,
+                "width": 200,
+                "height": 200,
+                "opacity": {
+                  "keys": [
+                    {
+                      "t": 27.8,
+                      "v": 0
+                    },
+                    {
+                      "t": 28.2,
+                      "v": 1,
+                      "ease": "cubic"
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "type": "image",
+                    "src": "props/sticker-star-yellow.png",
+                    "x": 86,
+                    "y": 8,
+                    "width": 58,
+                    "rotate": -14
+                  },
+                  {
+                    "type": "image",
+                    "src": "props/sticker-star-coral.png",
+                    "x": 28,
+                    "y": 36,
+                    "width": 44,
+                    "rotate": 18
+                  },
+                  {
+                    "type": "image",
+                    "src": "props/sticker-star-navy.png",
+                    "x": 126,
+                    "y": 70,
+                    "width": 36,
+                    "rotate": 8
+                  },
+                  {
+                    "type": "image",
+                    "src": "props/sticker-yes.png",
+                    "x": 44,
+                    "y": 92,
+                    "width": 78,
+                    "rotate": -10
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
-          "type": "group",
+          "type": "part",
+          "part": "patch",
           "id": "dock",
           "x": 160,
           "y": 536,
@@ -2644,56 +2233,38 @@
             ]
           },
           "width": 400,
-          "children": [
-            {
-              "type": "image",
-              "src": {
-                "steps": [
-                  {
-                    "t": 0,
-                    "v": "props/dock-empty.png"
-                  },
-                  {
-                    "t": 26.41,
-                    "v": "props/dock-landed.png"
-                  }
-                ]
+          "params": {
+            "src": {
+              "steps": [
+                {
+                  "t": 0,
+                  "v": "props/dock-empty.png"
+                },
+                {
+                  "t": 26.41,
+                  "v": "props/dock-landed.png"
+                }
+              ]
+            },
+            "width": 400,
+            "tapes": [
+              {
+                "color": "cream",
+                "y": -8,
+                "x": 16,
+                "width": 70,
+                "rotate": -8
               },
-              "width": 400,
-              "style": {
-                "display": "block"
+              {
+                "color": "cream",
+                "y": -6,
+                "right": 20,
+                "width": 66,
+                "rotate": 10
               }
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-cream.png",
-              "y": -8,
-              "x": 16,
-              "width": 70,
-              "rotate": -8
-            },
-            {
-              "type": "image",
-              "src": "paper/tape-cream.png",
-              "y": -6,
-              "right": 20,
-              "width": 66,
-              "rotate": 10
-            },
-            {
-              "type": "text",
-              "text": "DOCK",
-              "font": {
-                "family": "marker",
-                "size": 16,
-                "color": "muted"
-              },
-              "style": {
-                "textAlign": "center",
-                "marginTop": 2
-              }
-            }
-          ]
+            ],
+            "caption": "DOCK"
+          }
         }
       ]
     },
@@ -2790,13 +2361,16 @@
               },
               "children": [
                 {
-                  "type": "image",
-                  "src": "props/stamp-next.png",
+                  "type": "part",
+                  "part": "stamp",
                   "width": 118,
                   "style": {
                     "display": "block",
                     "marginBottom": 6,
                     "marginLeft": -4
+                  },
+                  "params": {
+                    "src": "props/stamp-next.png"
                   }
                 },
                 {
@@ -2879,13 +2453,16 @@
               },
               "children": [
                 {
-                  "type": "image",
-                  "src": "props/stamp-then.png",
+                  "type": "part",
+                  "part": "stamp",
                   "width": 118,
                   "style": {
                     "display": "block",
                     "marginBottom": 6,
                     "marginLeft": -4
+                  },
+                  "params": {
+                    "src": "props/stamp-then.png"
                   }
                 },
                 {
@@ -2968,13 +2545,16 @@
               },
               "children": [
                 {
-                  "type": "image",
-                  "src": "props/stamp-and.png",
+                  "type": "part",
+                  "part": "stamp",
                   "width": 100,
                   "style": {
                     "display": "block",
                     "marginBottom": 6,
                     "marginLeft": -4
+                  },
+                  "params": {
+                    "src": "props/stamp-and.png"
                   }
                 },
                 {

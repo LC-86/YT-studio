@@ -1,0 +1,10 @@
+[project]
+name = "raychui-parts"
+version = "0.1.0"
+description = "RayChui paper parts library: v11 paper texture recipes (torn edge and shadow, stamps, sticky notes, tape, live sticker frames)."
+requires-python = "==3.13.*"
+# Exact pins, same as the zig library: textures are compared pixel for pixel with v11.
+dependencies = ["pillow==13.0.0", "numpy==2.5.5"]
+
+[tool.uv]
+package = false
