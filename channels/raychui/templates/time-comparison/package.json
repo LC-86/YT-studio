@@ -1,0 +1,27 @@
+{
+  "name": "raychui-time-comparison",
+  "version": "1.0.0",
+  "description": "RayChui channel master: 2-3 durations on one ruler, each with its state word, plus one method path",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

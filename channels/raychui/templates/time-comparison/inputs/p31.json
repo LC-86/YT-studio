@@ -1,0 +1,92 @@
+{
+  "id": "P31",
+  "notes": "GaryChen 想把AI用得好你得再瘋一點, fusion cut, P31 (selected Gary Chen-voice track 07:02.203-07:20.441). Numbers are the talk's hypothetical. Word times are the hand-checked anchors of the P31 staging trial (spectrogram-corrected). The caption blank on 'two hundred milliseconds' keeps the payoff unspoiled.",
+  "title": "Slow page",
+  "quantity": "load time",
+  "evidence": {"kind": "hypothetical", "at": 7.18},
+  "lead": {"text": "Back to depth: the slow page on Claude’s list", "at": 3.845},
+  "items": [
+    {"label": "Current", "value": "10 s", "seconds": 10, "at": 8.275, "status": "actual"},
+    {"label": "Goal", "value": "5 s", "seconds": 5, "at": 10.88, "status": "target", "from": 0},
+    {"label": "Stretch", "value": "200 ms", "seconds": 0.2, "at": 16.86, "status": "target", "key": true, "note": "= 0.2 s"}
+  ],
+  "method": {"text": "a different fix?", "from": 0, "to": 2, "at": 12.3, "end": 13.92},
+  "outro": null,
+  "audio": {
+    "source": "sources/GaryChen-想把AI用得好你得再瘋一點-MzklWMQ87Yw/融合版/05-整期试听-GaryChen音色/GaryChen音色-整期英文旁白-AI试听.wav",
+    "start": 422.203,
+    "end": 440.441
+  },
+  "captions": [
+    {
+      "chunks": [
+        {"text": "That", "start": 0.035, "end": 0.3},
+        {"text": "was", "start": 0.3, "end": 0.48},
+        {"text": "range:", "start": 0.48, "end": 0.93},
+        {"text": "borrowing", "start": 1.29, "end": 1.7},
+        {"text": "from", "start": 1.7, "end": 1.85},
+        {"text": "another", "start": 1.85, "end": 2.15},
+        {"text": "field.", "start": 2.15, "end": 2.53}
+      ]
+    },
+    {
+      "chunks": [
+        {"text": "Now", "start": 3.09, "end": 3.34},
+        {"text": "go", "start": 3.34, "end": 3.505},
+        {"text": "back", "start": 3.505, "end": 3.68},
+        {"text": "to", "start": 3.68, "end": 3.845},
+        {"text": "depth,", "start": 3.845, "end": 4.07},
+        {"text": "and", "start": 4.53, "end": 4.68},
+        {"text": "to", "start": 4.68, "end": 4.78},
+        {"text": "the", "start": 4.78, "end": 4.85},
+        {"text": "slow", "start": 4.85, "end": 5.18},
+        {"text": "page", "start": 5.18, "end": 5.47},
+        {"text": "on", "start": 5.47, "end": 5.65},
+        {"text": "Claude’s", "start": 5.65, "end": 5.98},
+        {"text": "list.", "start": 5.98, "end": 6.3}
+      ]
+    },
+    {
+      "chunks": [
+        {"text": "Suppose", "start": 7.18, "end": 7.59},
+        {"text": "the", "start": 7.59, "end": 7.725},
+        {"text": "page", "start": 7.725, "end": 8},
+        {"text": "takes", "start": 8, "end": 8.275},
+        {"text": "ten", "start": 8.275, "end": 8.495},
+        {"text": "seconds", "start": 8.495, "end": 8.855},
+        {"text": "to", "start": 8.855, "end": 8.98},
+        {"text": "load", "start": 8.98, "end": 9.31},
+        {"text": "and", "start": 9.7, "end": 9.84},
+        {"text": "you’d", "start": 9.84, "end": 10},
+        {"text": "like", "start": 10, "end": 10.17},
+        {"text": "to", "start": 10.17, "end": 10.28},
+        {"text": "get", "start": 10.28, "end": 10.46},
+        {"text": "it", "start": 10.46, "end": 10.58},
+        {"text": "down", "start": 10.58, "end": 10.8},
+        {"text": "to", "start": 10.8, "end": 10.88},
+        {"text": "five.", "start": 10.88, "end": 11.3}
+      ]
+    },
+    {
+      "chunks": [
+        {"text": "To", "start": 12.06, "end": 12.16},
+        {"text": "make", "start": 12.16, "end": 12.37},
+        {"text": "the", "start": 12.37, "end": 12.635},
+        {"text": "model", "start": 12.635, "end": 12.98},
+        {"text": "explore", "start": 13.06, "end": 13.3},
+        {"text": "a", "start": 13.3, "end": 13.43},
+        {"text": "different", "start": 13.43, "end": 13.805},
+        {"text": "fix,", "start": 13.805, "end": 13.92},
+        {"text": "Rieseberg", "start": 14.295, "end": 14.835},
+        {"text": "suggests", "start": 14.835, "end": 15.26},
+        {"text": "a", "start": 15.26, "end": 15.38},
+        {"text": "much", "start": 15.38, "end": 15.605},
+        {"text": "harder", "start": 15.605, "end": 15.96},
+        {"text": "target:", "start": 15.96, "end": 16.35},
+        {"text": "two", "start": 16.86, "end": 17.065, "reveal": true},
+        {"text": "hundred", "start": 17.065, "end": 17.295, "reveal": true},
+        {"text": "milliseconds.", "start": 17.295, "end": 17.98, "reveal": true}
+      ]
+    }
+  ]
+}
