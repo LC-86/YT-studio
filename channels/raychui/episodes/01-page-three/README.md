@@ -21,16 +21,24 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | 05 | [words.json](words.json) | 逐词时间表：1,849 个词在最终整轨里的起止，画布底座格式，也是本期数据之一 |
 | 05 | [逐词时间表.tsv](逐词时间表.tsv) | 同一份逐词时间按段号平铺 |
 | 05 | [本期选定配音.md](本期选定配音.md) | 剪辑、字幕和动画取用哪条音轨 |
+| 06 | [留白记录.md](留白记录.md) | #11 开工先定的 31 处句间留白（共 +14.64 秒）：位置、原停顿、新停顿、理由 |
+| 06 | [pauses.json](pauses.json)、[scripts/insert_pauses.py](scripts/insert_pauses.py) | 留白计划和插入脚本，重现 `full-final-paced.wav` 与移动后的逐词、段级时间 |
+| 06 | [layout.json](layout.json)、[route.json](route.json) | 本期数据：全片画布布局和路线（7 个站点、18 个停留点，内容是占位块），交第 08 步 |
+| 06 | [素材单.md](素材单.md) | 回访关系表、短段底账、三类素材、交接；交第 07、08 步 |
+| 06 | [scripts/build06.py](scripts/build06.py)、[scripts/build06_engine.py](scripts/build06_engine.py) | 首次排时生成布局和路线的脚本；之后直接改 JSON |
 | — | `media.sha256` | 大文件清单，见下 |
 
 大文件库 `narration/` 下登记的音频：
 
 | 文件 | 用途 |
 |---|---|
-| `full-final.wav` | 最终整轨，成片取用这一条 |
-| `audition-middle-p22-p26.wav` | 从最终整轨截出的 P22–P26，供主编复听改写后的中段 |
+| `full-final-paced.wav` | 最终整轨，成片取用这一条：`full-final.wav` 在 31 处句间插入静音（#11），其余采样不变 |
+| `full-final.wav` | 插入留白前的整轨，`insert_pauses.py` 的输入 |
+| `audition-middle-p22-p26.wav` | 从插入留白前的整轨截出的 P22–P26，供主编复听改写后的中段 |
 | `full-before-rewrite.wav` | 改写前整轨，含源视频创作者的名字，不能用于成片；最终整轨的其余部分从它逐采样沿用，留作重现的输入 |
 | `approved-opening-p01-p02.wav`、`approved-middle-p22-p26.wav` | 主编认可的开场、中段样音 |
+
+大文件库 `previz/` 下是第 06 步的预演：`previz.mp4`（全片预演，占位块加真实旁白）、`previz.report.md` 和 `previz.report.json`（预演报告，同一份内容）、`review.mp4`（检查审看片）。预演结论和仍不满意的时段写在《素材单》第 6 节。
 
 频道参考录音在大文件库 `voice/`，清单在 `channels/raychui/voice/media.sha256`。
 
@@ -47,3 +55,4 @@ cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 -c /绝对路径/channels/raychui/epis
 ## 修订记录
 
 - #8：第 18、25 段去掉源视频创作者的名字和指代，改为不指明操作者的说法；提纲、时间表的屏显标注同步改写；节奏风格名改为“追问连讲”。用 RayChui 音色重录 P18 和 P25 末尾两句，拼成最终整轨，更新段级时间表和《本期选定配音》，新增逐词时间表（`words.json` 和按段号平铺的 TSV）以及中段试听文件。
+- #11：开工先在 31 处句间插入留白（整轨 10:06.092 → 10:20.732），同步逐词、段级时间表和《本期选定配音》；排出全片画布与路线（`layout.json`、`route.json`）、渲出全片预演，写《素材单》。
