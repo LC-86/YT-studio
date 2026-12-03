@@ -1,0 +1,27 @@
+{
+  "name": "raychui-homepage-recall",
+  "version": "1.0.0",
+  "description": "RayChui channel master: homepage clipping — reveal, read 5 s, cover, ask three questions",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "prepare-assets": "node scripts/prepare.mjs",
+    "typecheck": "tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

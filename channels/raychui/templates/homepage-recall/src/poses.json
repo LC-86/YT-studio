@@ -1,0 +1,8 @@
+{
+  "_source": "v11 ray-remotion-oneshot public/zig/frames (30 fps sprite sheet). Ranges are inclusive sprite frame numbers.",
+  "idle": {"from": 1100, "to": 1138},
+  "present": {"from": 756, "to": 808},
+  "point": {"from": 702, "to": 748},
+  "push": {"from": 262, "to": 326},
+  "think": {"from": 584, "to": 592}
+}
