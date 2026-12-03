@@ -88,6 +88,7 @@ export const FLAG = {
   minTop: 40,
   marginX: 24,
   pad: 12,
+  compactPadX: 8,
   label: 25,
   value: 44,
   keyValue: 50,

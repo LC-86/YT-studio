@@ -102,7 +102,7 @@ export const makeLayout = (input: ComparisonInput, keyIndex: number): Layout => 
   // Every item may hang its card left or right of its pole, on tier 0 or 1. Try all
   // combinations (at most 4^3) and keep the cheapest one where no card covers another card or pole.
   type Opt = {box: FlagBox; card: Rect; pole: Rect; cost: number};
-  const options: Opt[][] = items.map((_, i) => {
+  const optionsFor = (horizontalPad: number): Opt[][] => items.map((_, i) => {
     const {w, h, valueSize} = cardSize(input, i, i === keyIndex);
     const x = xs[i];
     // The key hangs toward Zig (his pen meets it); the method's target hangs away from the incoming
@@ -116,7 +116,7 @@ export const makeLayout = (input: ComparisonInput, keyIndex: number): Layout => 
         if (left < FLAG.marginX || left + w > WIDTH - FLAG.marginX || top < FLAG.minTop) continue;
         opts.push({
           box: {x, side, left, top, w, h, valueSize},
-          card: {l: left - FLAG.pad, r: left + w + FLAG.pad, t: top - FLAG.pad, b: top + h + FLAG.pad},
+          card: {l: left - horizontalPad, r: left + w + horizontalPad, t: top - FLAG.pad, b: top + h + FLAG.pad},
           pole: {l: x - 6, r: x + 6, t: top, b: RULER.y},
           cost: tier * 10 + (side === pref ? 0 : 1),
         });
@@ -126,7 +126,7 @@ export const makeLayout = (input: ComparisonInput, keyIndex: number): Layout => 
   });
   let best: Opt[] | null = null;
   let bestCost = Infinity;
-  const search = (i: number, chosen: Opt[], cost: number) => {
+  const search = (options: Opt[][], i: number, chosen: Opt[], cost: number) => {
     if (cost >= bestCost) return;
     if (i === items.length) {
       best = [...chosen];
@@ -136,11 +136,14 @@ export const makeLayout = (input: ComparisonInput, keyIndex: number): Layout => 
     for (const o of options[i]) {
       if (hit(o.card, zigBox) || chosen.some((c) => hit(c.card, o.card) || hit(c.card, o.pole) || hit(c.pole, o.card))) continue;
       chosen.push(o);
-      search(i + 1, chosen, cost + o.cost);
+      search(options, i + 1, chosen, cost + o.cost);
       chosen.pop();
     }
   };
-  search(0, [], 0);
+  search(optionsFor(FLAG.pad), 0, [], 0);
+  // For closely spaced poles, try a narrower horizontal safety margin before rejecting
+  // the copy. Keep vertical spacing, text size, ruler scale and actor clearance intact.
+  if (!best) search(optionsFor(FLAG.compactPadX), 0, [], 0);
   if (!best) {
     throw new Error(
       `No room for all ${items.length} flags: some values sit too close together on this ruler (${items.map((it) => it.value).join(", ")}). ` +

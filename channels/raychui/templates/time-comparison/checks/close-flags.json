@@ -1,0 +1,62 @@
+{
+  "id": "S3",
+  "title": "Build",
+  "quantity": "build time",
+  "evidence": {
+    "kind": "reported",
+    "source": "as the vendor reports it"
+  },
+  "lead": {
+    "text": "The nightly build kept slipping",
+    "at": 0.8
+  },
+  "items": [
+    {
+      "label": "Last year",
+      "value": "4 min",
+      "seconds": 240,
+      "at": 4.4,
+      "status": "actual"
+    },
+    {
+      "label": "Now",
+      "value": "45 min",
+      "seconds": 2700,
+      "at": 6.2,
+      "status": "actual",
+      "from": 0
+    },
+    {
+      "label": "Goal",
+      "value": "5 min",
+      "seconds": 300,
+      "at": 8.4,
+      "status": "target",
+      "from": 1
+    }
+  ],
+  "method": {
+    "text": "cache the deps",
+    "from": 1,
+    "to": 2,
+    "at": 9.2,
+    "end": 10.6
+  },
+  "audio": {
+    "source": "sources/GaryChen-想把AI用得好你得再瘋一點-MzklWMQ87Yw/融合版/05-整期试听-GaryChen音色/GaryChen音色-整期英文旁白-AI试听.wav",
+    "start": 422.203,
+    "end": 434.0
+  },
+  "captions": [
+    {
+      "chunks": [
+        {
+          "text": "The nightly build kept slipping.",
+          "start": 0.3,
+          "end": 2.0
+        }
+      ]
+    }
+  ],
+  "notes": "仅用于布局回归。以下数值不对应本期旁白；使用已准备好的 P31 public 目录渲染静帧。"
+}
