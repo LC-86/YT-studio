@@ -8,7 +8,7 @@
 // --assets   本期素材根（数据里的素材路径都相对它），默认 <数据目录>/assets
 // --manifest 另一份要先核对的清单（shasum 格式，如期目录的 media.sha256）
 // --zig-cache 小炸按动作库取用时，取用结果的缓存目录（默认 .work/zig）
-// 需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库，底座的字体和字幕胶带在 stage/ 下）。
+// 需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库，底座的字体和字幕胶带在 stage/ 下，部件库贴图在 paper/ 下）。
 // 渲染前按底座清单 media.sha256 核对底座素材；素材根在大文件库里且登记在该清单时一并核对。
 // 预演片（多出预演报告）用 scripts/previz.ts。
 import path from "node:path";

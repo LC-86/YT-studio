@@ -13,6 +13,7 @@ cd channels/raychui/stage
 npm ci
 export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media   # 本机取值
 npm run media -- verify      # 核对大文件库与清单 media.sha256；缺了用 `npm run media -- sync` 从 v11 工程（只读）重新生成
+../parts/parts media verify   # 纸面部件库的贴图（paper/）；缺了用 `../parts/parts media sync`
 ```
 
 底座用到的大文件登记在 `media.sha256`（格式同 `shasum -a 256`，路径相对 `RAYCHUI_MEDIA_ROOT`），分两处：
@@ -48,7 +49,7 @@ npm run render -- --data fixtures/v11 --assets $RAYCHUI_MEDIA_ROOT/reference/v11
 |---|---|
 | `src/contract/` | 本期数据的格式与校验：`schema.ts`（格式）、`validate.ts`（语义校验与报错） |
 | `src/` 其余 | 渲染：`Stage.tsx`（画布与镜头）、`elements.tsx`（元素）、`Placeholder.tsx`（占位块）、`anim.ts`（动画轨道）、`Captions.tsx`、`Zig.tsx`（小炸）、`zigPlan.ts`（动作库小炸的放法）、`theme.ts`（频道常量：画幅、调色板、字体、字幕样式） |
-| `fixtures/v11/` | v11 全片的三份数据 |
+| `fixtures/v11/` | v11 全片的三份数据（纸面部件从部件库 `../parts/` 引用） |
 | `fixtures/minimal/` | 6 秒最小样例 |
 | `fixtures/previz-12/` | 十二个站点、约十分钟的占位预演（测试数据）：占位块、动作库小炸、本期最终整轨与逐词时间表（`words.json` 链接到期目录）；`generate.ts` 生成 |
 | `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`lib/` 里 `render-episode.ts`（渲染流程）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |

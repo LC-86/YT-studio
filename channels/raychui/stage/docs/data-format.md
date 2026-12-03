@@ -27,7 +27,7 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
 - **画布坐标**：像素，原点在画布左上角，x 向右，y 向下。站点里的元素相对站点区域左上角；嵌套元素相对父元素。
 - **角度**：度，顺时针为正。
 - **颜色**：调色板名（`paper ink navy navySoft coral coralDark yellow red tapeSage tapeKraft muted grey card kraft`，定义在 `src/theme.ts`），或 `#RRGGBB`、`rgba(...)`、`transparent`。
-- **素材路径**：相对本期素材根（渲染时 `--assets` 给的目录），不能以 `/` 开头、不能含 `..`。
+- **素材路径**：相对本期素材根（渲染时 `--assets` 给的目录），不能以 `/` 开头、不能含 `..`。以 `@paper/` 开头的指纸面部件库的贴图（频道大文件库 `paper/` 下，如 `@paper/tape/sage.png`），渲染前按部件库清单核对。
 - **版本**：三份文件都写 `"version": 1`。
 - **必写与可省**：本文标了“可省”“可选”的字段可以不写，其余字段都必写。
 
@@ -78,8 +78,18 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
 | `path` | `paths`；可选 `viewBox`（SVG 写法的字符串，如 `"0 0 900 60"`，`d` 的坐标在它里面） | SVG 线条。`width` `height` 是画板大小。每条线：`d`、`stroke`、`strokeWidth`、可选 `fill` `linecap` `linejoin` `opacity`、`draw`（0–1 描线进度，可为动画轨道） |
 | `frames` | `src`、`fps`、`count`、`clock` | 会动的贴纸里的画面：序列帧，`src` 含帧号占位如 `clips/tv/f-%03d.png`。帧号从 0 开始，= floor(停表时间 × fps)；停表在 `clock.start` 前为 0，`clock.end` 后停在最后一帧。贴纸边框用外层 group 和 image 做，只有这里在动 |
 | `placeholder` | `label`；可选 `note`、`color` | 占位块（预演用）：代替还没做的内容。虚线框、浅底，`label` 是大字标题（写段号或对象短名），`note` 是一行说明（要交代的信息）。`width` `height` 必写且是数；`color` 是框和标题的颜色，默认 `navy` |
+| `part` | `part`、`params` | 纸面部件（贴片、胶带、印章、便签、会动的贴纸）。`part` 是部件名，`params` 是该部件的可替换项，见下「纸面部件」 |
 
 `font`：`family` 取 `marker`（Permanent Marker，大标题与批注）、`hand`（Kalam 700，手写正文）、`caption`（Caveat）；`size` 像素；可选 `weight`、`color`、`lineHeight`、`letterSpacing`（单位 em）、`stroke: {"width", "color"}`（描边，压在填充下面）。
+
+### 纸面部件
+
+```json
+{"type": "part", "part": "sticky-note", "x": 90, "y": 70, "rotate": -11,
+ "params": {"paper": "yellow", "width": 210, "title": "old chat #14", "body": "can you rebuild\nthe tracker…"}}
+```
+
+部件定义在纸面部件库 `channels/raychui/parts/`，有哪些部件、各自的预览和可替换项见那里的[部件目录](../../parts/CATALOG.md)。校验时 `params` 按该部件的格式查，查过后部件展开成上面这些基本元素；部件元素上的共用字段（位置、角度、动画、`show` 等）落在展开结果的最外层，作用于整件部件。部件可以放在站点、`decor` 和别的部件的 `children` 里。
 
 ## 动画轨道
 
@@ -193,8 +203,8 @@ words.json › sentences[2].lines[0][3].end：……
 
 会查的：
 
-- 结构：缺字段、类型不对、多写了格式里没有的字段、元素 `type` 写错、动画轨道写法不对。
+- 结构：缺字段、类型不对、多写了格式里没有的字段、元素 `type` 写错、动画轨道写法不对、部件名不存在或 `params` 不合该部件的格式。部件展开后的时间、颜色等问题按展开后的位置报（`….children[0]…`）。
 - 时间：所有关键帧、切换点严格递增；小炸动作、字幕句子不倒序不重叠；词不倒序且落在所属句子内；各种时间窗结束晚于开始；路线和字幕不超出 `duration`。
 - 位置：站点区域、站点和 `decor` 里顶层元素的 `x y`（换算到画布）、镜头中心、小炸位置都在画布内。
-- 引用：颜色名在调色板里；`holds` 的道具在 `source.items` 里；给了 `--assets` 时，所有图片、序列帧首尾帧、音频都存在。
+- 引用：颜色名在调色板里；`holds` 的道具在 `source.items` 里；给了 `--assets` 时，所有图片、序列帧首尾帧、音频都存在（`@paper/` 的在频道大文件库 `paper/` 下找）。
 - 小炸按动作库取用（`source.kind` 为 `library`）时：动作首尾相接；动作名和时长由动作库在渲染时检查。

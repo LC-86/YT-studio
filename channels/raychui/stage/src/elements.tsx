@@ -7,9 +7,12 @@ import type {Element, Track} from "./contract/schema";
 import {framePath} from "./contract/validate";
 import {InkCard} from "./InkCard";
 import {Placeholder} from "./Placeholder";
-import {FONTS, PUBLIC, resolveColor} from "./theme";
+import {FONTS, PAPER_PREFIX, PUBLIC, resolveColor} from "./theme";
 
-export const episodeAsset = (p: string) => staticFile(`${PUBLIC.episode}/${p}`);
+export const episodeAsset = (p: string) =>
+  p.startsWith(PAPER_PREFIX)
+    ? staticFile(`${PUBLIC.paper}/${p.slice(PAPER_PREFIX.length)}`)
+    : staticFile(`${PUBLIC.episode}/${p}`);
 
 type Len = Track | string;
 const lenValue = (v: Len, c: Clock): number | string => (typeof v === "string" ? v : evalTrack(v, c));

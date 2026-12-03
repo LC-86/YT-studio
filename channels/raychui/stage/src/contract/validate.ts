@@ -9,6 +9,7 @@ import {
   type Route,
   type Track,
   type Words,
+  PARTS,
   layoutSchema,
   routeSchema,
   wordsSchema,
@@ -240,9 +241,29 @@ const checkWords = (words: Words, route: Route | null, out: Problem[]) => {
   });
 };
 
+// ---------- 纸面部件展开 ----------
+
+/** 部件元素换成它展开出的基本元素（递归：展开结果和容器里还可能有部件）。部件上的共用字段落在展开结果的最外层。 */
+const expandElement = (el: Element): Element => {
+  if (el.type === "part") {
+    const {type: _type, part, params, ...base} = el;
+    return expandElement(PARTS[part].expand(params, base));
+  }
+  if ((el.type === "group" || el.type === "inkCard") && el.children) return {...el, children: el.children.map(expandElement)};
+  return el;
+};
+
+/** 布局里的部件全部展开；之后的语义检查、素材检查和渲染都只看基本元素。 */
+export const expandLayout = (layout: Layout): Layout => ({
+  ...layout,
+  decor: layout.decor.map((d) => ({...d, elements: d.elements.map(expandElement)})),
+  stations: layout.stations.map((s) => ({...s, elements: s.elements.map(expandElement)})),
+});
+
 export const validateEpisode = (raw: {layout: unknown; route: unknown; words: unknown}): ValidationResult => {
   const problems: Problem[] = [];
-  const layout = structural("layout.json", layoutSchema, raw.layout, problems);
+  const parsed = structural("layout.json", layoutSchema, raw.layout, problems);
+  const layout = parsed && expandLayout(parsed);
   const route = structural("route.json", routeSchema, raw.route, problems);
   const words = structural("words.json", wordsSchema, raw.words, problems);
   if (layout) checkLayout(layout, problems);

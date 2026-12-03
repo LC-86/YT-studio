@@ -65,12 +65,13 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
     log(`  ${zig.frames.length} 帧，走路 ${zig.walks.length} 段${slides ? `，其中 ${slides} 段滑步（见预演报告）` : ""}（${timings.zig.toFixed(1)} 秒）`);
   }
 
-  // 临时 public：episode → 本期素材根，stage → 底座素材，zig-take → 小炸取用结果。符号链接直接转进打包结果，不复制大文件。
+  // 临时 public：episode → 本期素材根，stage → 底座素材，paper → 部件库贴图，zig-take → 小炸取用结果。符号链接直接转进打包结果，不复制大文件。
   const work = path.join(ROOT, ".work", `public-${process.pid}`);
   rmSync(work, {recursive: true, force: true});
   mkdirSync(work, {recursive: true});
   symlinkSync(o.assetsDir, path.join(work, PUBLIC.episode));
   symlinkSync(path.join(mediaRoot(), "stage"), path.join(work, PUBLIC.stage));
+  symlinkSync(path.join(mediaRoot(), "paper"), path.join(work, PUBLIC.paper));
   if (zigDir) symlinkSync(zigDir, path.join(work, PUBLIC.zig));
 
   const tmpOut = `${o.out}.part-${process.pid}.mp4`;
