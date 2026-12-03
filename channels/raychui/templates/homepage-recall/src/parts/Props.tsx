@@ -1,7 +1,7 @@
 import React from "react";
 import {Img, staticFile} from "remotion";
 import {wobblyCircle} from "../paper";
-import {COLORS, FONT_HAND, FONT_MARKER, STICKY_POS, STOPWATCH_POS, ZIG, ZIG_POS} from "../theme";
+import {COLORS, FONT_HAND, STOPWATCH_POS, ZIG, ZIG_POS} from "../theme";
 
 /**
  * One pencil stopwatch in the margin. It only fills during the read window
@@ -77,48 +77,6 @@ export const Stopwatch: React.FC<{progress: number}> = ({progress}) => {
     </div>
   );
 };
-
-export const StickyNote: React.FC<{kicker: string; text: string}> = ({kicker, text}) => (
-  <div style={{position: "absolute", left: STICKY_POS.left, top: STICKY_POS.top, rotate: `${STICKY_POS.rot}deg`, zIndex: 5}}>
-    <div style={{position: "relative", width: STICKY_POS.w, filter: "drop-shadow(2px 4px 4px rgba(40,30,16,0.18))"}}>
-      <Img src={staticFile("props/sticky-yellow.png")} style={{width: STICKY_POS.w, display: "block"}} />
-      <div
-        style={{
-          position: "absolute",
-          left: 22,
-          top: 40,
-          right: 16,
-          fontFamily: FONT_MARKER,
-          fontSize: 18,
-          color: COLORS.coral,
-          letterSpacing: "0.03em",
-          textTransform: "uppercase",
-        }}
-      >
-        {kicker}
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 22,
-          top: 72,
-          right: 14,
-          fontFamily: FONT_HAND,
-          fontWeight: 700,
-          fontSize: 32,
-          lineHeight: 1.08,
-          color: COLORS.navy,
-        }}
-      >
-        {text}
-      </div>
-    </div>
-    <Img
-      src={staticFile("paper/tape-cream.png")}
-      style={{position: "absolute", left: 60, top: -18, width: 92, rotate: "-4deg"}}
-    />
-  </div>
-);
 
 export const PencilLabel: React.FC<{text: string; left: number; top: number}> = ({text, left, top}) => (
   <div

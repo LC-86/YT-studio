@@ -33,7 +33,7 @@ export type RecallInput = {
   id: string;
   notes?: string;
   page: PageCopy;
-  /** Optional sticky on the desk during the setup line. null hides it. */
+  /** Investigation note written on the kraft during the setup line, rubbed out for the rule. null = rule only. */
   setupNote: {kicker: string; text: string} | null;
   audio: {
     /** Path inside the public dir, written by scripts/prepare.mjs. */
@@ -116,6 +116,10 @@ export const validateInput = (input: RecallInput): Anchors => {
   if (reveal < 240) errors.push(`reveal lands on frame ${reveal}; the master needs >= 240 frames of setup before it`);
   if (questions.some((q, i) => q <= cover || (i > 0 && q <= questions[i - 1]))) {
     errors.push("question onsets must come after the cover frame and in order");
+  }
+  // the flap lands at cover+10 and the old rule is rubbed out by cover+22
+  if (questions.length && questions[0] < cover + 24) {
+    errors.push(`the first question lands on frame ${questions[0]}; it needs >= ${cover + 24} (24 frames after the cover)`);
   }
   if (duration < cover + 60) errors.push("durationSec ends less than 1 s after the cover");
   const firstCaption = input.captions[0];
