@@ -62,7 +62,10 @@ export const CAPTION = {
 } as const;
 
 /** 底座运行时的素材前缀（渲染脚本把这些目录接进 Remotion 的 public） */
-export const PUBLIC = {episode: "episode", stage: "stage"} as const;
+export const PUBLIC = {episode: "episode", stage: "stage", paper: "paper"} as const;
+
+/** 素材路径以此开头时指纸面部件库的贴图（频道大文件库 paper/），其余相对本期素材根 */
+export const PAPER_PREFIX = "@paper/";
 
 /** 小炸压在所有纸面内容之上 */
 export const ZIG_Z = 30;

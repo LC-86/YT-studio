@@ -1,6 +1,7 @@
 // 本期数据的格式：画布布局（layout.json）、路线（route.json）、逐词时间表（words.json）。
 // 书面说明见 docs/data-format.md。改这里时同步改说明。
 import {z} from "zod";
+import {PART_FACTORIES} from "../../../parts/src/index";
 
 export const FORMAT_VERSION = 1;
 
@@ -133,6 +134,8 @@ const font = z.strictObject({
   stroke: z.strictObject({width: num(), color}).optional(),
 });
 
+const framesSrc = assetPath.refine((p) => /%0\d+d/.test(p), "序列帧路径要含帧号占位，如 clips/tv/f-%03d.png");
+
 const run = z.union([z.string(), z.strictObject({text: z.string(), strike: num().optional()})]);
 
 const strokePath = z.strictObject({
@@ -153,11 +156,14 @@ export type Element =
   | ({type: "group"; children?: Element[]} & Base)
   | ({type: "inkCard"; seed: number; jag?: number; strokeWidth?: number; heavy?: boolean; fill?: string; children?: Element[]} & Base)
   | ({type: "path"; viewBox?: string; paths: Array<z.infer<typeof strokePath>>} & Base)
-  | ({type: "frames"; src: string; fps: number; count: number; clock: {start: number; end: number}} & Base);
+  | ({type: "frames"; src: string; fps: number; count: number; clock: {start: number; end: number}} & Base)
+  | ({type: "part"; part: string; params: Record<string, unknown>} & Base);
 
 type Base = {
   [K in keyof typeof base]?: z.infer<(typeof base)[K]>;
 };
+/** 元素共用字段（id、位置、大小、动画、show、style） */
+export type BaseFields = Base;
 
 export const element: z.ZodType<Element> = z.lazy(() =>
   z.discriminatedUnion("type", [
@@ -177,14 +183,58 @@ export const element: z.ZodType<Element> = z.lazy(() =>
     z.strictObject({type: z.literal("path"), viewBox: z.string().optional(), paths: z.array(strokePath).min(1), ...base}),
     z.strictObject({
       type: z.literal("frames"),
-      src: assetPath.refine((p) => /%0\d+d/.test(p), "序列帧路径要含帧号占位，如 clips/tv/f-%03d.png"),
+      src: framesSrc,
       fps: num().refine((v) => v > 0, "fps 必须大于 0"),
       count: z.number().int().positive(),
       clock: z.strictObject({start: time(), end: time()}),
       ...base,
     }),
+    partElement,
   ]),
 ) as z.ZodType<Element>;
+
+// ---------- 纸面部件（定义在 channels/raychui/parts/src/） ----------
+// 部件元素 {"type": "part", "part": 部件名, "params": 可替换项, ...共用字段}。params 按该部件自己的格式校验；
+// 校验通过后展开成上面这些基本元素（见 validate.ts 的 expandLayout），底座只画基本元素。
+
+/** 写部件定义时可用的格式零件。部件文件只 import type，运行时由这里注入，避免部件库自带依赖。 */
+export type PartKit = {
+  z: typeof z;
+  /** 元素共用字段的格式（可展开进参数对象，例如胶带的位置和角度） */
+  base: typeof base;
+  num: typeof num;
+  time: typeof time;
+  track: typeof track;
+  color: typeof color;
+  assetPath: typeof assetPath;
+  /** 图片路径，或按时间切换的 {steps} */
+  imageSrc: typeof imageSrc;
+  /** 带帧号占位的序列帧路径 */
+  framesSrc: typeof framesSrc;
+  element: z.ZodType<Element>;
+};
+
+export type PartDef = {
+  name: string;
+  params: z.ZodType;
+  /** 由校验过的参数和部件元素上的共用字段，展开成基本元素（可以含别的部件，会继续展开） */
+  expand: (params: any, base: BaseFields) => Element;
+};
+
+export type PartFactory = (k: PartKit) => PartDef;
+
+const kit: PartKit = {z, base, num, time, track, color, assetPath, imageSrc, framesSrc, element};
+
+export const PARTS: Record<string, PartDef> = Object.fromEntries(
+  PART_FACTORIES.map((f) => f(kit)).map((p) => [p.name, p]),
+);
+
+const partElement = z.discriminatedUnion(
+  "part",
+  Object.values(PARTS).map((p) => z.strictObject({type: z.literal("part"), part: z.literal(p.name), params: p.params, ...base})) as unknown as [
+    z.ZodObject<{type: z.ZodLiteral<"part">; part: z.ZodLiteral<string>}>,
+  ],
+);
 
 // ---------- 画布布局 layout.json ----------
 

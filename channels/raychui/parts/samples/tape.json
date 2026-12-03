@@ -1,0 +1,30 @@
+{
+  "entry": "tape",
+  "sets": [
+    {
+      "name": "A",
+      "note": "库里的 sage、kraft 两条，压住一张卡片的对角",
+      "elements": [
+        {"type": "inkCard", "seed": 3, "x": 220, "y": 110, "width": 360, "height": 220, "rotate": -2, "children": [
+          {"type": "text", "text": "library tapes", "font": {"family": "marker", "size": 34, "color": "navy"}},
+          {"type": "text", "text": "sage, top left\nkraft, bottom right", "font": {"family": "hand", "size": 24, "color": "muted", "lineHeight": 1.1}, "style": {"whiteSpace": "pre-line", "marginTop": 10}}
+        ]},
+        {"type": "part", "part": "tape", "x": 170, "y": 80, "width": 150, "rotate": -14, "params": {"color": "sage"}},
+        {"type": "part", "part": "tape", "x": 480, "y": 290, "width": 150, "rotate": 16, "params": {"color": "kraft"}}
+      ]
+    },
+    {
+      "name": "B",
+      "note": "换成自己做的蓝色胶带和库里的长奶油胶带，换位置",
+      "make": [["tape", "--color", "#9CC3D5", "--length", "180", "--thickness", "40", "--seed", "7", "--out", "made/tape-blue.png"]],
+      "elements": [
+        {"type": "inkCard", "seed": 9, "x": 240, "y": 120, "width": 320, "height": 210, "rotate": 2, "fill": "kraft", "children": [
+          {"type": "text", "text": "custom tape", "font": {"family": "marker", "size": 34, "color": "coral"}},
+          {"type": "text", "text": "any colour, any length", "font": {"family": "hand", "size": 24, "color": "navy"}, "style": {"marginTop": 10}}
+        ]},
+        {"type": "part", "part": "tape", "x": 300, "y": 92, "width": 200, "params": {"src": "made/tape-blue.png"}},
+        {"type": "part", "part": "tape", "x": 200, "y": 300, "width": 170, "rotate": -22, "params": {"color": "cream-long"}}
+      ]
+    }
+  ]
+}
