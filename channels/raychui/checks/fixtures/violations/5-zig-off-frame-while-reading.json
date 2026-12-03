@@ -1,0 +1,117 @@
+{
+  "rule": "zig-in-frame-reading",
+  "about": "收尾句“Here's how it works,”之后口播停 1 秒多让观众读（把后半句整体推后 0.7 秒）。这时镜头已经停在收尾站，小炸还没走进画面。",
+  "patch": [
+    {
+      "op": "replace",
+      "file": "words.json",
+      "path": "/sentences/7",
+      "value": {
+        "start": 29.75,
+        "end": 35.55,
+        "lines": [
+          [
+            {
+              "text": "Here's",
+              "start": 29.75,
+              "end": 30.06
+            },
+            {
+              "text": "how",
+              "start": 30.06,
+              "end": 30.16
+            },
+            {
+              "text": "it",
+              "start": 30.16,
+              "end": 30.26
+            },
+            {
+              "text": "works,",
+              "start": 30.26,
+              "end": 30.48
+            },
+            {
+              "text": "five",
+              "start": 31.56,
+              "end": 31.72
+            },
+            {
+              "text": "real",
+              "start": 31.72,
+              "end": 31.96
+            },
+            {
+              "text": "tools",
+              "start": 31.96,
+              "end": 32.24
+            },
+            {
+              "text": "you",
+              "start": 32.24,
+              "end": 32.36
+            },
+            {
+              "text": "can",
+              "start": 32.36,
+              "end": 32.46
+            },
+            {
+              "text": "install",
+              "start": 32.46,
+              "end": 32.74
+            },
+            {
+              "text": "today,",
+              "start": 32.74,
+              "end": 33.18
+            }
+          ],
+          [
+            {
+              "text": "and",
+              "start": 33.4,
+              "end": 33.54
+            },
+            {
+              "text": "the",
+              "start": 33.54,
+              "end": 33.64
+            },
+            {
+              "text": "three",
+              "start": 33.64,
+              "end": 33.86
+            },
+            {
+              "text": "catches",
+              "start": 33.86,
+              "end": 34.18
+            },
+            {
+              "text": "nobody's",
+              "start": 34.2,
+              "end": 34.72
+            },
+            {
+              "text": "talking",
+              "start": 34.72,
+              "end": 35.04
+            },
+            {
+              "text": "about.",
+              "start": 35.04,
+              "end": 35.26
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "expect": [
+    {
+      "from": 30.9,
+      "to": 31.5
+    }
+  ]
+}

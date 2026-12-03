@@ -1,0 +1,10 @@
+{
+  "rule": "zig-arrives-first",
+  "about": "去收尾站时小炸走得更慢（落点从 32.2 秒推迟到 33.4 秒）。镜头约 30.9 秒停在收尾站，小炸约 32.8 秒才走进站点，晚了近 2 秒。",
+  "patch": [
+    {"op": "replace", "file": "route.json", "path": "/zig/path/17/t", "value": 33.4},
+    {"op": "replace", "file": "route.json", "path": "/zig/actions/18/end", "value": 33.4},
+    {"op": "replace", "file": "route.json", "path": "/zig/actions/19/start", "value": 33.4}
+  ],
+  "expect": [{"from": 30.9, "to": 32.8}]
+}

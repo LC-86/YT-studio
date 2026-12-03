@@ -1,0 +1,9 @@
+[project]
+name = "raychui-checks"
+version = "0.1.0"
+description = "RayChui 频道检查工具：按硬规则检查本期数据和成片，输出带镜头轨迹的审看片"
+requires-python = "==3.13.*"
+dependencies = ["pillow==13.0.0", "numpy==2.5.5"]
+
+[tool.uv]
+package = false

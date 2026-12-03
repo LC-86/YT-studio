@@ -1,0 +1,8 @@
+{
+  "rule": "camera-follows-zig",
+  "about": "开场 3.2–5.6 秒小炸站在钩子站讲话不动，镜头却自己向右平移约 330 像素又移回来。",
+  "patch": [
+    {"op": "add", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 4.4, "x": 1300, "y": 640, "scale": 0.755, "ease": "cubic"}}
+  ],
+  "expect": [{"from": 3.2, "to": 4.4}]
+}

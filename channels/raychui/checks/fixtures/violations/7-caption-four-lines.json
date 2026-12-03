@@ -1,0 +1,141 @@
+{
+  "rule": "caption-safe-area",
+  "about": "“Click Install as app…”这句的字幕胶带从三行拆成四行，胶带高出 v11 的字幕安全区（按三行定）。",
+  "patch": [
+    {
+      "op": "replace",
+      "file": "words.json",
+      "path": "/sentences/6",
+      "value": {
+        "start": 23.35,
+        "end": 29.3,
+        "lines": [
+          [
+            {
+              "text": "Click",
+              "start": 23.36,
+              "end": 23.6
+            },
+            {
+              "text": "Install",
+              "start": 23.6,
+              "end": 23.98
+            },
+            {
+              "text": "as",
+              "start": 23.98,
+              "end": 24.16
+            },
+            {
+              "text": "app,",
+              "start": 24.16,
+              "end": 24.38
+            },
+            {
+              "text": "and",
+              "start": 24.72,
+              "end": 24.84
+            },
+            {
+              "text": "your",
+              "start": 24.84,
+              "end": 24.92
+            },
+            {
+              "text": "Artifact",
+              "start": 24.92,
+              "end": 25.4
+            },
+            {
+              "text": "drops",
+              "start": 25.4,
+              "end": 25.66
+            }
+          ],
+          [
+            {
+              "text": "onto",
+              "start": 26.01,
+              "end": 26.16
+            },
+            {
+              "text": "the",
+              "start": 26.16,
+              "end": 26.28
+            },
+            {
+              "text": "Mac",
+              "start": 26.28,
+              "end": 26.42
+            },
+            {
+              "text": "dock",
+              "start": 26.42,
+              "end": 26.58
+            },
+            {
+              "text": "like",
+              "start": 26.62,
+              "end": 26.78
+            },
+            {
+              "text": "any",
+              "start": 26.78,
+              "end": 27.02
+            },
+            {
+              "text": "other",
+              "start": 27.02,
+              "end": 27.24
+            },
+            {
+              "text": "tool —",
+              "start": 27.24,
+              "end": 27.65
+            }
+          ],
+          [
+            {
+              "text": "and",
+              "start": 27.72,
+              "end": 27.78
+            },
+            {
+              "text": "launches",
+              "start": 27.78,
+              "end": 28.08
+            },
+            {
+              "text": "as",
+              "start": 28.08,
+              "end": 28.32
+            }
+          ],
+          [
+            {
+              "text": "its",
+              "start": 28.32,
+              "end": 28.44
+            },
+            {
+              "text": "own",
+              "start": 28.44,
+              "end": 28.6
+            },
+            {
+              "text": "window.",
+              "start": 28.6,
+              "end": 28.88
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "expect": [
+    {
+      "from": 23.35,
+      "to": 29.3
+    }
+  ]
+}

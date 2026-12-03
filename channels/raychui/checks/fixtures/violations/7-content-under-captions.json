@@ -1,0 +1,10 @@
+{
+  "rule": "caption-safe-area",
+  "about": "产品站的程序坞往下挪了 164 画布像素（y 536 → 700），镜头停在产品站时它正好落在三行字幕胶带底下。",
+  "needs": "video",
+  "video": "render",
+  "patch": [
+    {"op": "replace", "file": "layout.json", "path": "/stations/3/elements/4/y", "value": 700}
+  ],
+  "expect": [{"from": 24.0, "to": 29.0}]
+}
