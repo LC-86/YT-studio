@@ -32,7 +32,7 @@ He suggests four questions for the model. What would an expert do here that I ha
 
 There’s one more instruction: use those answers to rewrite the assignment. That’s how you get the expert’s way of working into the request. Watch what happens to the very first step.
 
-Gary Chen says he put that home page scenario and the four questions to Claude. The reply he describes starts with a diagnosis.
+In a reported exchange, Claude was given that home page scenario and the four questions. Its reply began by looking for the cause.
 
 Did an ad campaign bring in a different audience? Has the site slowed down? Is the tracking code still counting purchases correctly? A copywriter could spend a week on the headline while any one of those questions remained open.
 
@@ -46,7 +46,7 @@ Imagine this is your first visit to the site. You have five seconds to look at t
 
 Now that it’s gone, what does the product do? Who’s it for? Why would you choose it? Try that with someone who’s new to the site, and their answers can tell you how clearly the page gets its point across.
 
-Sales are a separate question. Randomly show half the visitors the old page and half the new one, then compare the share who buy in each group. You may not get a clear winner. Chen showed this as a proposed test. He didn’t report sales results for either version.
+Sales are a separate question. Randomly show half the visitors the old page and half the new one, then compare the share who buy in each group. You may not get a clear winner. Claude’s reply proposed this test. No sales results were reported for either version.
 
 You can now put both checks into the assignment: how you’ll test for understanding, and how you’ll measure sales. But how do you get a stranger to give you those five seconds in the first place?
 
