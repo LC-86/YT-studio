@@ -11,8 +11,8 @@ from .actions import ACTIONS
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="zig")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("build", help="draw the library into $RAYCHUI_MEDIA_ROOT/zig and rewrite manifest, clips, previews")
-    sub.add_parser("verify", help="check $RAYCHUI_MEDIA_ROOT/zig against library/manifest.json")
+    sub.add_parser("build", help="draw the library into $RAYCHUI_MEDIA_ROOT/zig and rewrite media.sha256, library/, previews/")
+    sub.add_parser("verify", help="check $RAYCHUI_MEDIA_ROOT/zig against media.sha256")
     tk = sub.add_parser("take", help="resolve a track (or one action) into OUT/zig.json and OUT/frames/")
     tk.add_argument("--out", required=True, type=Path)
     tk.add_argument("--track", type=Path, help="track JSON (see README.md)")
@@ -36,7 +36,10 @@ def main(argv=None):
         if bool(a.track) == bool(a.action):
             ap.error("take needs --track FILE or --action NAME")
         if a.track:
-            doc = json.loads(a.track.read_text())
+            try:
+                doc = json.loads(a.track.read_text())
+            except (OSError, ValueError) as e:
+                sys.exit(f"cannot read track {a.track}: {e}")
         else:
             act = dict(at=0.0, action=a.action, facing=a.facing)
             for k in ("duration", "distance", "dy"):

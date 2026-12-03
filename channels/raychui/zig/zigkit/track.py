@@ -1,15 +1,6 @@
-"""A track is a list of actions on the film clock. It resolves to one State per film frame plus Zig's root offset.
+"""A track (format: README.md) resolves to one draw.State per film frame plus Zig's root offset.
 
-    {"fps": 30, "spriteScale": 0.572, "end": 38.0,
-     "actions": [{"at": 0.0, "action": "point", "facing": "right"},
-                 {"at": 6.2, "action": "walk", "facing": "right", "distance": 960, "dy": 0},
-                 {"action": "point"}, ...]}
-
-Each action lasts until the next one starts. An action starts at its `at`, or, without `at`, when the previous one
-ends, which the previous one then has to say with `duration` (seconds) or, for walk, `distance` (canvas px). Walking
-moves Zig's root by exactly what his planted foot pushes back, so the feet never slide; `distance` picks the number of
-walk frames that lands closest and settles the remainder (under one frame's step) while he stops.
-"""
+Walking moves the root by exactly what the planted foot pushes back, so the feet never slide."""
 from __future__ import annotations
 
 import math

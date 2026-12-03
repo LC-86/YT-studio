@@ -6,8 +6,8 @@ from pathlib import Path
 ZIG = Path(__file__).resolve().parents[1] / "zig"
 
 
-def run(args, check=True):
-    return subprocess.run([str(ZIG), *args], capture_output=True, text=True, check=check)
+def run(args, check=True, env=None):
+    return subprocess.run([str(ZIG), *args], capture_output=True, text=True, check=check, env=env)
 
 
 def take(args):

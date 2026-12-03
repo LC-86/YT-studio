@@ -104,8 +104,7 @@ class Manifest(unittest.TestCase):
     def test_library_files_that_differ_from_the_manifest_are_errors(self):
         real = Path(os.environ["RAYCHUI_MEDIA_ROOT"]) / "zig" / "frames"
         clips = json.loads((LIBRARY / "clips.json").read_text())["clips"]
-        idle = clips["idle:right"]["frames"]
-        changed, gone = idle[0], clips["wave:right"]["frames"][0]
+        changed, gone = clips["idle:right"]["frames"][0], clips["wave:right"]["frames"][0]
         with tempfile.TemporaryDirectory() as root:
             frames = Path(root) / "zig" / "frames"
             frames.mkdir(parents=True)
@@ -117,20 +116,14 @@ class Manifest(unittest.TestCase):
                 elif f.stem != gone:
                     (frames / f.name).symlink_to(f)
             env = {**os.environ, "RAYCHUI_MEDIA_ROOT": root}
-            old = os.environ["RAYCHUI_MEDIA_ROOT"]
-            os.environ["RAYCHUI_MEDIA_ROOT"] = root
-            try:
-                verify = run(["verify"], check=False)
-                self.assertEqual(verify.returncode, 1)
-                self.assertIn(f"differs {frames / (changed + '.png')}", verify.stdout)
-                self.assertIn(f"missing {frames / (gone + '.png')}", verify.stdout)
-                with tempfile.TemporaryDirectory() as out:
-                    bad = run(["take", "--action", "idle", "--duration", "1", "--out", out], check=False)
-                    self.assertNotEqual(bad.returncode, 0)
-                    self.assertIn("differs from the manifest", bad.stderr)
-            finally:
-                os.environ["RAYCHUI_MEDIA_ROOT"] = old
-            del env
+            verify = run(["verify"], check=False, env=env)
+            self.assertEqual(verify.returncode, 1)
+            self.assertIn(f"differs {frames / (changed + '.png')}", verify.stdout)
+            self.assertIn(f"missing {frames / (gone + '.png')}", verify.stdout)
+            with tempfile.TemporaryDirectory() as out:
+                bad = run(["take", "--action", "idle", "--duration", "1", "--out", out], check=False, env=env)
+                self.assertNotEqual(bad.returncode, 0)
+                self.assertIn("differs from the manifest", bad.stderr)
 
     def test_the_library_on_this_machine_matches_its_manifest(self):
         got = run(["verify"], check=False)

@@ -1,8 +1,8 @@
 """The library: canonical clips of every action and facing, drawn once into $RAYCHUI_MEDIA_ROOT/zig/frames.
 
 Frames are stored by fingerprint (a hash of everything the engine draws), so a frame any track needs is reused when
-the library already holds the identical picture and drawn otherwise. library/manifest.json (in Git) lists every
-library file with its sha256; a file that is missing or differs is an error.
+the library already holds the identical picture and drawn otherwise. media.sha256 (in Git, `shasum -a 256` format,
+paths relative to $RAYCHUI_MEDIA_ROOT) is the manifest; a library file that is missing or differs is an error.
 """
 from __future__ import annotations
 
@@ -19,7 +19,8 @@ from . import draw, track
 from .actions import ACTIONS
 
 HERE = Path(__file__).resolve().parents[1]
-MANIFEST = HERE / "library" / "manifest.json"
+MANIFEST = HERE / "media.sha256"
+FOLDER = "zig/frames"
 CLIPS = HERE / "library" / "clips.json"
 PREVIEWS = HERE / "previews"
 PAPER = (250, 246, 236)
@@ -34,6 +35,21 @@ def media_frames() -> Path:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_manifest() -> dict:
+    """{fingerprint: sha256} from media.sha256."""
+    if not MANIFEST.exists():
+        raise SystemExit(f"no library manifest at {MANIFEST}; run `zig build`")
+    out = {}
+    for line in MANIFEST.read_text().splitlines():
+        digest, rel = line.split("  ", 1)
+        out[Path(rel).stem] = digest
+    return out
+
+
+def library_engine() -> str:
+    return json.loads(CLIPS.read_text())["engine"] if CLIPS.exists() else ""
 
 
 # ---------- parallel engine passes ----------
@@ -67,24 +83,21 @@ def render_all(jobs):
 class Library:
     def __init__(self):
         self.dir = media_frames()
-        if not MANIFEST.exists():
-            raise SystemExit(f"no library manifest at {MANIFEST}; run `zig build`")
-        doc = json.loads(MANIFEST.read_text())
-        if doc["engine"] != draw.ENGINE_ID.hex():
+        self.frames = read_manifest()
+        if library_engine() != draw.ENGINE_ID.hex():
             raise SystemExit("the library was built with a different engine; run `zig build`")
-        self.frames = doc["frames"]
         self._checked = set()
 
     def file(self, fp: str) -> Path | None:
         """The library file for a fingerprint, checked against the manifest; None if the library has no such frame."""
-        entry = self.frames.get(fp)
-        if entry is None:
+        digest = self.frames.get(fp)
+        if digest is None:
             return None
         path = self.dir / f"{fp}.png"
         if fp not in self._checked:
             if not path.exists():
                 raise SystemExit(f"library file missing: {path}; run `zig build` to draw it again")
-            if path.stat().st_size != entry["bytes"] or sha256(path) != entry["sha256"]:
+            if sha256(path) != digest:
                 raise SystemExit(f"library file differs from the manifest: {path}; run `zig build` to draw it again")
             self._checked.add(fp)
         return path
@@ -164,12 +177,9 @@ def build() -> dict:
                     todo.setdefault(fp, s)
     render_all([(s, frames_dir / f"{fp}.png") for fp, s in todo.items()])
     used = sorted({fp for c in clips.values() for fp in c["frames"]})
-    manifest = dict(engine=draw.ENGINE_ID.hex(), folder="zig/frames",
-                    frames={fp: dict(sha256=sha256(frames_dir / f"{fp}.png"),
-                                     bytes=(frames_dir / f"{fp}.png").stat().st_size) for fp in used})
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
-    CLIPS.write_text(json.dumps(dict(fps=30, clips=clips), indent=1) + "\n")
+    MANIFEST.write_text("".join(f"{sha256(frames_dir / f'{fp}.png')}  {FOLDER}/{fp}.png\n" for fp in used))
+    CLIPS.parent.mkdir(parents=True, exist_ok=True)
+    CLIPS.write_text(json.dumps(dict(engine=draw.ENGINE_ID.hex(), fps=30, clips=clips), indent=1) + "\n")
     _previews(clips, frames_dir)
     return dict(clips=len(clips), frames=len(used), drawn=len(todo))
 
@@ -177,19 +187,19 @@ def build() -> dict:
 def verify() -> list[str]:
     """Problems with the media folder against the manifest (empty when everything matches)."""
     frames_dir = media_frames()
-    doc = json.loads(MANIFEST.read_text())
+    frames = read_manifest()
     problems = []
-    if doc["engine"] != draw.ENGINE_ID.hex():
-        problems.append("manifest was built with a different engine")
-    for fp, entry in doc["frames"].items():
+    if library_engine() != draw.ENGINE_ID.hex():
+        problems.append("the library was built with a different engine")
+    for fp, digest in frames.items():
         path = frames_dir / f"{fp}.png"
         if not path.exists():
             problems.append(f"missing {path}")
-        elif path.stat().st_size != entry["bytes"] or sha256(path) != entry["sha256"]:
+        elif sha256(path) != digest:
             problems.append(f"differs {path}")
     clips = json.loads(CLIPS.read_text())["clips"]
     for key, clip in clips.items():
-        lost = [fp for fp in clip["frames"] if fp not in doc["frames"]]
+        lost = [fp for fp in clip["frames"] if fp not in frames]
         if lost:
             problems.append(f"clip {key} uses {len(lost)} frames not in the manifest")
     return problems
