@@ -118,6 +118,16 @@ export const flapShade = (theta: number): {top: number; bottom: number; alpha: n
  * Dark graphite and rust, never the navy page ink, so the verifier and the
  * viewer never take them for page copy. Without a note the rule is written
  * at reveal-230.
+ *
+ * Shorter inputs (the master accepts reveal >= 150 and a first question from
+ * cover+1) adapt instead of failing:
+ *   - not enough setup for the note to be read and rubbed out (reveal-185 <
+ *     NOTE_MIN, or reveal-230 < 12 without a note): the note is skipped and the
+ *     rule is already on the kraft from frame 0, still >= 106 frames before the
+ *     flap moves;
+ *   - first question before the visible wipe would be done (cover+24): the rule
+ *     comes off while the flap lies open with its face down, so the flap lands
+ *     back clean; question words start writing once the flap has landed.
  */
 const INK = "#3B342B";
 const KICKER_INK = "#8A3B22";
@@ -127,6 +137,8 @@ const RULE_LEAD_ALONE = 230; // same, when there is no note
 const RULE_LINE_FRAMES = [14, 10];
 const RULE_ERASE: [number, number] = [2, 12]; // frames after the flap lands back
 const RULE_SIZE = 46;
+const NOTE_MIN = 60; // frames the note must be on screen before it is rubbed out
+const QUESTION_CLEAR = 24; // first question at or after cover+24: visible wipe, else wiped while face down
 
 export const ruleLines = (readFrames: number): string[] => {
   const secs = Math.round((readFrames / FPS) * 10) / 10;
@@ -202,10 +214,17 @@ export const KraftCover: React.FC<{
   const back = theta > FLAP_CLEAR; // the camera sees the underside from here on
   const font = `700 ${WORD_SIZE}px ${FONT_HAND}`;
   const rule = ruleLines(cover - reveal);
-  const ruleAt = note ? reveal - RULE_LEAD : Math.max(12, reveal - RULE_LEAD_ALONE);
+  const fullSetup = note ? reveal - NOTE_ERASE[0] >= NOTE_MIN : reveal - RULE_LEAD_ALONE >= 12;
+  const showNote = note !== null && fullSetup;
+  const ruleAt = !fullSetup ? -Infinity : note ? reveal - RULE_LEAD : reveal - RULE_LEAD_ALONE;
   const noteErase = interpolate(frame, [reveal - NOTE_ERASE[0], reveal - NOTE_ERASE[1]], [0, 1], clamp01);
   const landed = cover + SLAP_DELAY;
-  const ruleErase = interpolate(frame, [landed + RULE_ERASE[0], landed + RULE_ERASE[1]], [0, 1], clamp01);
+  const earlyQuestion = questions.length > 0 && questions[0].frame < cover + QUESTION_CLEAR;
+  const ruleErase = earlyQuestion
+    ? frame >= cover
+      ? 1 // rubbed out while the flap lay open, face down
+      : 0
+    : interpolate(frame, [landed + RULE_ERASE[0], landed + RULE_ERASE[1]], [0, 1], clamp01);
 
   const shadow =
     `drop-shadow(0px ${1 + height}px ${1.2 + height}px rgba(45,28,10,${0.32 - 0.14 * height})) ` +
@@ -254,7 +273,7 @@ export const KraftCover: React.FC<{
             )}
             <SheetLight strength={back ? 0.6 : 1.2} />
 
-            {ready && !back && note ? (
+            {ready && !back && note && showNote ? (
               <>
                 <Scrawl
                   top={128}
@@ -279,7 +298,7 @@ export const KraftCover: React.FC<{
             {ready && !back
               ? rule.map((line, i) => {
                   const t0 = ruleAt + (i === 0 ? 0 : RULE_LINE_FRAMES[0] + 2);
-                  const write = interpolate(frame, [t0, t0 + RULE_LINE_FRAMES[i]], [0, 1], clamp01);
+                  const write = Number.isFinite(t0) ? interpolate(frame, [t0, t0 + RULE_LINE_FRAMES[i]], [0, 1], clamp01) : 1;
                   return (
                     <Scrawl
                       key={`rule-${i}`}
@@ -298,13 +317,14 @@ export const KraftCover: React.FC<{
             {ready && !back && frame >= cover
               ? questions.map((q, i) => {
                   if (i >= ROW_TOP.length) return null;
-                  const w = interpolate(frame, [q.frame, q.frame + WRITE_FRAMES], [0, 100], {
+                  const at = Math.max(q.frame, landed); // never on a flap still in the air
+                  const w = interpolate(frame, [at, at + WRITE_FRAMES], [0, 100], {
                     extrapolateLeft: "clamp",
                     extrapolateRight: "clamp",
                   });
                   if (w <= 0) return null;
                   const lineStart = ROW_X + measure(q.anchor, font) + 20;
-                  const line = interpolate(frame, [q.frame + WRITE_FRAMES, q.frame + WRITE_FRAMES + LINE_FRAMES], [0, 1], {
+                  const line = interpolate(frame, [at + WRITE_FRAMES, at + WRITE_FRAMES + LINE_FRAMES], [0, 1], {
                     extrapolateLeft: "clamp",
                     extrapolateRight: "clamp",
                   });
