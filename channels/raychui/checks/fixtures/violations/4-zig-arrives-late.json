@@ -1,10 +1,14 @@
 {
   "rule": "zig-arrives-first",
-  "about": "去收尾站时小炸走得更慢（落点从 32.2 秒推迟到 33.4 秒）。镜头约 30.9 秒停在收尾站，小炸约 32.8 秒才走进站点，晚了近 2 秒。",
+  "about": "去收尾站时小炸跟着镜头走，却停在站点边线外 60 画布像素（x=1360）指了一会儿，33.6 秒才走进收尾站。镜头约 30.9 秒已停在收尾站，小炸晚到近 3 秒。",
   "patch": [
-    {"op": "replace", "file": "route.json", "path": "/zig/path/17/t", "value": 33.4},
-    {"op": "replace", "file": "route.json", "path": "/zig/actions/18/end", "value": 33.4},
-    {"op": "replace", "file": "route.json", "path": "/zig/actions/19/start", "value": 33.4}
+    {"op": "replace", "file": "route.json", "path": "/zig/path/17", "value": {"t": 32.0, "x": 1360, "y": 1540, "ease": "linear"}},
+    {"op": "add", "file": "route.json", "path": "/zig/path/18", "value": {"t": 33.6, "x": 1360, "y": 1540, "ease": "linear"}},
+    {"op": "add", "file": "route.json", "path": "/zig/path/19", "value": {"t": 34.2, "x": 1100, "y": 1540, "ease": "linear"}},
+    {"op": "replace", "file": "route.json", "path": "/zig/actions/18/end", "value": 32.0},
+    {"op": "replace", "file": "route.json", "path": "/zig/actions/19", "value": {"action": "point", "facing": "left", "start": 32.0, "end": 33.6}},
+    {"op": "add", "file": "route.json", "path": "/zig/actions/20", "value": {"action": "walk", "facing": "left", "start": 33.6, "end": 34.2}},
+    {"op": "add", "file": "route.json", "path": "/zig/actions/21", "value": {"action": "point", "facing": "right", "start": 34.2, "end": 34.9}}
   ],
-  "expect": [{"from": 30.9, "to": 32.8}]
+  "expect": [{"from": 30.9, "to": 33.7}]
 }

@@ -29,7 +29,7 @@ class Rules(unittest.TestCase):
         r = check("rules", "--data", str(violation_dir("2-camera-moves-alone")))
         self.assertEqual(r.returncode, 1)
         self.assertIn("2. 镜头只因小炸而动：不通过", r.stdout)
-        self.assertIn("0:03.20–0:04.40", r.stdout)
+        self.assertRegex(r.stdout, r"\*\*0:03\.\d\d–0:04\.\d\d\*\*")
 
     def test_illegal_data_is_stopped_by_the_stage_validator(self):
         d = violation_dir("2-camera-moves-alone")

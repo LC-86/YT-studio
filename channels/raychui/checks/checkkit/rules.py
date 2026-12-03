@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
+
+import numpy as np
 
 from . import criteria as K
 from .episode import FPS, Episode, rect_area, rect_overlap
@@ -55,14 +58,37 @@ def _contain(inner, outer) -> float:
     return rect_overlap(inner, outer) / rect_area(inner)
 
 
-def classify_camera_move(ep: Episode, a: dict, b: dict) -> tuple[str, float, float] | None:
-    """一段镜头关键帧之间的移动：返回 (种类, 平移画面像素, 缩放比)；没动返回 None。"""
-    pan = math.hypot(b["x"] - a["x"], b["y"] - a["y"]) * (a["scale"] + b["scale"]) / 2
-    lz = math.log(b["scale"] / a["scale"])
+def camera_still(ep: Episode) -> list[bool]:
+    """逐帧（第 i 帧到第 i+1 帧）镜头是否静止。"""
+    pan, zoom = ep.camera_speed
+    return [bool(p < K.STILL_PAN_SPEED and abs(z) < K.STILL_ZOOM_SPEED) for p, z in zip(pan, zoom)]
+
+
+def camera_moves(ep: Episode) -> list[tuple[int, int]]:
+    """镜头的一次次移动：连续不静止的帧，返回 (起始帧, 结束帧)，结束帧是镜头停下的那一帧。"""
+    still = camera_still(ep)
+    return [(run[0], run[-1] + 1) for run in runs([i for i in range(ep.n_frames) if not still[i]])]
+
+
+@dataclass
+class CameraMove:
+    kind: str  # 平移 / 推近 / 拉远 / 微移
+    pan: float  # 离起点最远时平移了多少画面像素
+    zoom: float  # 缩放最多变到起点的几倍
+    far: int  # 离起点最远的那一帧
+
+
+def classify_camera_move(ep: Episode, i0: int, i1: int) -> CameraMove | None:
+    """按离起点最远的那一刻衡量一次移动（去了又回来也算动过）；几乎没动返回 None。"""
+    c = ep.camera[i0 : i1 + 1]
+    pans = np.hypot(c[:, 0] - c[0, 0], c[:, 1] - c[0, 1]) * (c[:, 2] + c[0, 2]) / 2
+    lzs = np.log(c[:, 2] / c[0, 2])
+    k, kz = int(np.argmax(pans)), int(np.argmax(np.abs(lzs)))
+    pan, lz = float(pans[k]), float(lzs[kz])
     if pan < K.STILL_PAN_PX and abs(lz) < K.STILL_ZOOM:
         return None
-    va, vb = ep.view_of(a["x"], a["y"], a["scale"]), ep.view_of(b["x"], b["y"], b["scale"])
-    zoom_like = abs(lz) >= K.STILL_ZOOM and (_contain(vb, va) if lz > 0 else _contain(va, vb)) >= K.ZOOM_CONTAIN
+    va, vz = ep.view_of(*c[0]), ep.view_of(*c[kz])
+    zoom_like = abs(lz) >= K.STILL_ZOOM and (_contain(vz, va) if lz > 0 else _contain(va, vz)) >= K.ZOOM_CONTAIN
     if pan >= K.FOLLOW_PAN_PX and not zoom_like:
         kind = "平移"
     elif lz >= K.STILL_ZOOM:
@@ -71,43 +97,41 @@ def classify_camera_move(ep: Episode, a: dict, b: dict) -> tuple[str, float, flo
         kind = "拉远"
     else:
         kind = "微移"
-    return kind, pan, b["scale"] / a["scale"]
+    return CameraMove(kind, pan, math.exp(lz), i0 + k)
 
 
 def camera_follows_zig(ep: Episode) -> RuleResult:
     r = RuleResult("camera-follows-zig", 2, "镜头只因小炸而动")
-    keys = ep.route["camera"]["keys"]
-    cuts = cut_frames(ep)
+    cuts = set(cut_frames(ep))
     checked = 0
-    for a, b in zip(keys, keys[1:]):
-        move = classify_camera_move(ep, a, b)
-        if move is None or any(ep.frame(a["t"]) <= i < ep.frame(b["t"]) for i in cuts):
+    for i0, i1 in camera_moves(ep):
+        move = classify_camera_move(ep, i0, i1)
+        if move is None or any(i in cuts for i in range(i0, i1)):
             continue  # 切镜由第 1 条报
         checked += 1
-        kind, pan, zr = move
-        t0, t1 = a["t"], b["t"]
+        t0, t1 = i0 / FPS, i1 / FPS
         acts = ep.actions_between(t0, t1)
         names = {x["action"] for x in acts}
-        moved = ep.zig_path_length(t0, t1) >= K.ZIG_MOVED_PX
-        if kind == "平移":
-            f0, f1 = ep.zig_feet[ep.frame(t0)], ep.zig_feet[ep.frame(t1)]
-            cx, cy = b["x"] - a["x"], b["y"] - a["y"]
-            cam_len = math.hypot(cx, cy)
-            along = ((f1[0] - f0[0]) * cx + (f1[1] - f0[1]) * cy) / cam_len
+        moved = ep.zig_path_length(t0, t1) >= K.ZIG_MOVED_PX or bool(names & K.WALK_ACTIONS)
+        if move.kind == "平移":
+            (ax, ay, _), (bx, by, _) = ep.camera[i0], ep.camera[move.far]
+            f0, f1 = ep.zig_feet[i0], ep.zig_feet[move.far]
+            cam_len = math.hypot(bx - ax, by - ay)
+            along = ((f1[0] - f0[0]) * (bx - ax) + (f1[1] - f0[1]) * (by - ay)) / cam_len
             ok = along >= K.FOLLOW_SHARE * cam_len
             why = f"小炸沿镜头方向只走了 {max(along, 0):.0f} 画布像素（镜头移动 {cam_len:.0f}，至少要 {K.FOLLOW_SHARE * cam_len:.0f}）"
-        elif kind == "推近":
+        elif move.kind == "推近":
             ok = moved or bool(names & K.PUSH_IN_ACTIONS)
             why = f"小炸没有走动，也没有指（动作：{_names(acts)}）"
-        elif kind == "拉远":
+        elif move.kind == "拉远":
             ok = moved or bool(names & K.PULL_OUT_ACTIONS)
             why = f"小炸没有退开或走动（动作：{_names(acts)}）"
         else:
             ok = moved or bool(names - K.IDLE_ACTIONS)
             why = f"小炸没有走动，也没有做动作（动作：{_names(acts)}）"
         if not ok:
-            r.fail(t0, t1, f"镜头{kind}（{pan:.0f} 画面像素，缩放 ×{zr:.2f}），{why}")
-    r.notes.append(f"按镜头关键帧逐段判定，共 {checked} 段有移动")
+            r.fail(t0, t1, f"route.json › camera.keys：镜头{move.kind}（{move.pan:.0f} 画面像素，缩放 ×{move.zoom:.2f}），{why}")
+    r.notes.append(f"镜头共 {checked} 次移动（两次静止之间算一次），逐次判定")
     return r
 
 
@@ -154,11 +178,6 @@ def reveal_has_trigger(ep: Episode) -> RuleResult:
 # ---------- 其余规则 ----------
 
 
-
-
-def camera_still(ep: Episode) -> list[bool]:
-    pan, zoom = ep.camera_speed
-    return [bool(p < K.STILL_PAN_SPEED and abs(z) < K.STILL_ZOOM_SPEED) for p, z in zip(pan, zoom)]
 
 
 def camera_focus(ep: Episode) -> list[str | None]:
