@@ -12,6 +12,7 @@
 
 - `fixtures/minimal/`：6 秒、两个站点，覆盖常用写法。
 - `fixtures/v11/`：主编认可的 v11 全片，用到了本格式的全部功能（弹簧、抖动、序列帧贴纸、阶梯切换等）。想知道某种效果怎么写，先在这里找。
+- `fixtures/previz-12/`：十二个站点、约十分钟的占位预演（测试数据），小炸按动作库取用、内容全是占位块。写全片布局与路线时照它的结构写；预演命令见 [previz.md](previz.md)。
 
 写完先校验，合法再渲染：
 
@@ -76,6 +77,7 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
 | `inkCard` | `seed`；可选 `jag`、`strokeWidth`、`heavy`、`fill`、`children` | 手绘墨线框卡片，需写 `width` `height`。同 `seed` 同形状 |
 | `path` | `paths`；可选 `viewBox`（SVG 写法的字符串，如 `"0 0 900 60"`，`d` 的坐标在它里面） | SVG 线条。`width` `height` 是画板大小。每条线：`d`、`stroke`、`strokeWidth`、可选 `fill` `linecap` `linejoin` `opacity`、`draw`（0–1 描线进度，可为动画轨道） |
 | `frames` | `src`、`fps`、`count`、`clock` | 会动的贴纸里的画面：序列帧，`src` 含帧号占位如 `clips/tv/f-%03d.png`。帧号从 0 开始，= floor(停表时间 × fps)；停表在 `clock.start` 前为 0，`clock.end` 后停在最后一帧。贴纸边框用外层 group 和 image 做，只有这里在动 |
+| `placeholder` | `label`；可选 `note`、`color` | 占位块（预演用）：代替还没做的内容。虚线框、浅底，`label` 是大字标题（写段号或对象短名），`note` 是一行说明（要交代的信息）。`width` `height` 必写且是数；`color` 是框和标题的颜色，默认 `navy` |
 | `part` | `part`、`params` | 纸面部件（贴片、胶带、印章、便签、会动的贴纸）。`part` 是部件名，`params` 是该部件的可替换项，见下「纸面部件」 |
 
 `font`：`family` 取 `marker`（Permanent Marker，大标题与批注）、`hand`（Kalam 700，手写正文）、`caption`（Caveat）；`size` 像素；可选 `weight`、`color`、`lineHeight`、`letterSpacing`（单位 em）、`stroke: {"width", "color"}`（描边，压在填充下面）。
@@ -140,9 +142,9 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
 - `camera.keys`：镜头看向画布上的 `(x, y)`，按 `scale` 缩放（1 = 画布 1 像素对画面 1 像素；画面 1280×720）。时间严格递增，`x y` 在画布内，`ease` 可省，规则同动画轨道。镜头始终是这一个，不切。
 - `zig.height`：小炸在画布上的显示高度（像素）。
 - `zig.path`：小炸**脚底**在画布上的位置关键帧，规则同镜头。走路段用 `linear`，停住前后用 `cubic`。
-- `zig.actions`：小炸的表演，按时间排列、不重叠。每项写动作名（如 `point present talk walk push panic oops think cheer wave idle`）、朝向 `right`/`left`、起止时间。**这是小炸表演的正式描述**：检查工具据此判断“显现有没有触发者”，动作库接入后底座据此取帧。
+- `zig.actions`：小炸的表演，按时间排列、不重叠。每项写动作名（如 `point present talk walk push panic oops think cheer wave idle`）、朝向 `right`/`left`、起止时间。**这是小炸表演的正式描述**：检查工具据此判断“显现有没有触发者”；`source.kind` 为 `library` 时底座据此从动作库取帧。
 - `zig.holds`：手里拿的道具及时间窗（含起点不含终点），可省。道具名要在 `source.items` 里有。
-- `zig.source`：小炸的画面从哪来。目前只有一种：
+- `zig.source`：小炸的画面从哪来。两种：
   - `kind: "sequence"`：一整段预先渲好的序列帧（v11 的做法）。帧号从 0 开始，= round(t × fps)，超过 `count − 1` 时停在最后一帧；`actions` 只作记录，不影响画面。例：
 
     ```json
@@ -152,7 +154,20 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
     ```
 
     `sprite` 是单帧宽高和脚底点（精灵像素）。`items` 可省，以道具名为键：`anchor` 是手在精灵里的位置（精灵像素），`dx dy` 是道具相对手的偏移、`width` 是道具宽度（画布像素），`rotate`、`transformOrigin` 可选。
-  - 接小炸动作库（`channels/raychui/zig/`）时新增一种 `kind`，读动作库的取用结果 `zig.json`（本版底座还没有）。对应关系：`actions` 逐项对应动作库轨道文件里的动作（`start` → `at`，末项 `end` → 轨道 `end`），走路的距离届时在 `actions` 里加字段；帧和位移都取自 `zig.json`，小炸位置 = `path` 首点（脚底起点）+ 逐帧累计位移，走路不再按 `path` 插值；道具挂在 `zig.json` 每帧的 `hands` 上。`holds` 写法不变。
+  - `kind: "library"`：按 `actions` 从小炸动作库（`channels/raychui/zig/`）取用，不需要序列帧素材。新的一期都用这种。例：
+
+    ```json
+    {"kind": "library",
+     "items": {"pen": {"src": "props/pen.png", "dx": -14, "dy": -18, "width": 92, "rotate": -8, "transformOrigin": "14% 55%"}}}
+    ```
+
+    - 动作名要在动作库的[动作目录](../../zig/CATALOG.md)里。动作要**首尾相接**（上一个的 `end` = 这一个的 `start`）：动作库里一个动作持续到下一个开始。第一个动作之前、最后一个之后，小炸停在首帧、末帧。
+    - **位置和速度由路线决定，与 v11 相同**：小炸脚底按 `path` 插值。`walk` 那段，动作库按路线在该段起止时刻的**横向**位移和用时调步频、步幅，让脚踩实：段内小炸按步子前进（快慢随步子起伏），起止时刻和起止点不变，所以停留点的到达时刻就是 `path` 写的时刻。纵向位移跟着横向进度走（像走在斜坡上）。
+    - 步子跟不上时照 v11 按 `path` 匀速滑过去，并在预演报告里列出：太快（v11 显示尺寸下约 420 画布像素/秒以上）、太慢（约 60 以下）、移动方向与朝向相反、横向没有移动。动作库的步态范围见 zig/README.md。
+    - 走路段内 `path` 写成 `linear`；段内的中间关键帧照样生效（按步子的进度沿 `path` 走），但缓动会让脚打滑。
+    - 小炸的画面帧号 = floor(t × 30)：动作库第 n 帧在 [n/30, (n+1)/30) 秒显示。
+    - `items` 可省，以道具名为键，挂在动作库每帧给出的手上：`hand` 可选 `L`/`R`，省略时挂在做动作的手上（朝右 `R`，朝左 `L`）；`dx dy` 是道具左上角相对手的偏移（画布像素），`width` 道具宽度，`rotate`、`transformOrigin` 可选。这些按朝右写，小炸朝左时道具左右镜像（偏移、旋转、`transformOrigin` 的横向百分比一并镜像）。
+    - 渲染命令先用动作库取用（结果缓存在 `.work/zig/`，同一条路线不重复取用），再渲染。动作库不能取用时（例如动作名不认识）报“route.json › zig.actions[i]：动作库不能取用……”，不出片。
 - `audio`：整轨音频（旁白或混好的旁白加配乐），可省。从 0 秒开始播，可选 `volume`。
 - `sfx`：音效，可省。`at` 秒开始，`volume` 必写。
 
@@ -192,3 +207,4 @@ words.json › sentences[2].lines[0][3].end：……
 - 时间：所有关键帧、切换点严格递增；小炸动作、字幕句子不倒序不重叠；词不倒序且落在所属句子内；各种时间窗结束晚于开始；路线和字幕不超出 `duration`。
 - 位置：站点区域、站点和 `decor` 里顶层元素的 `x y`（换算到画布）、镜头中心、小炸位置都在画布内。
 - 引用：颜色名在调色板里；`holds` 的道具在 `source.items` 里；给了 `--assets` 时，所有图片、序列帧首尾帧、音频都存在（`@paper/` 的在频道大文件库 `paper/` 下找）。
+- 小炸按动作库取用（`source.kind` 为 `library`）时：动作首尾相接；动作名和时长由动作库在渲染时检查。

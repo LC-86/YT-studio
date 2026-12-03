@@ -1,0 +1,1504 @@
+{
+ "version": 1,
+ "canvas": {
+  "width": 11800,
+  "height": 2700,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png"
+  }
+ },
+ "decor": [
+  {
+   "id": "route-line",
+   "elements": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "width": 11800,
+     "height": 2700,
+     "viewBox": "0 0 11800 2700",
+     "paths": [
+      {
+       "d": "M 1330 1034 L 3130 1034 L 4930 1034 L 6730 1034 L 8530 1034 L 10330 1034 L 9530 2334 L 7730 2334 L 9530 2334 L 7730 2334 L 5930 2334 L 4130 2334 L 2330 2334 L 530 2334 L 1330 1034",
+       "stroke": "muted",
+       "strokeWidth": 4,
+       "opacity": 0.35
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "PREVIZ · placeholder data",
+     "font": {
+      "family": "marker",
+      "size": 40,
+      "color": "muted"
+     },
+     "x": 1000,
+     "y": 1290,
+     "opacity": 0.6
+    }
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "a",
+   "title": "A · 第三页",
+   "region": {
+    "x": 1000,
+    "y": 200,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "a-title",
+     "label": "A · 第三页",
+     "note": "P01–P02",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "a-p01",
+     "label": "P01",
+     "note": "第三页季报、两季数字和空白原因栏",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 0.35
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0.35,
+        "v": 0
+       },
+       {
+        "t": 0.75,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "a-p02",
+     "label": "P02",
+     "note": "Rewind，回到问题起点",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 16.19
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 16.19,
+        "v": 0
+       },
+       {
+        "t": 16.59,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "a-p41",
+     "label": "P41",
+     "note": "回访：第三页（首见于 P01）",
+     "color": "coral",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 589.182
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 589.182,
+        "v": 0
+       },
+       {
+        "t": 589.582,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "a-p42",
+     "label": "P42",
+     "note": "回访：第三页",
+     "color": "coral",
+     "x": 1075,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 597.047
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 597.047,
+        "v": 0
+       },
+       {
+        "t": 597.447,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "title": "B · 给会议准备三项决定",
+   "region": {
+    "x": 2800,
+    "y": 200,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "b-title",
+     "label": "B · 给会议准备三项决定",
+     "note": "P03–P05",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "b-p03",
+     "label": "P03",
+     "note": "同一张纸依次出现变化、可能原因和行动",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 26.895
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 26.895,
+        "v": 0
+       },
+       {
+        "t": 27.294999999999998,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "b-p04",
+     "label": "P04",
+     "note": "三张决策卡分别列支持与反对理由",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 38.276
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 38.276,
+        "v": 0
+       },
+       {
+        "t": 38.676,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "b-p05",
+     "label": "P05",
+     "note": "季报和日监测并排，标注拟议回测与并行比较",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 54.152
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 54.152,
+        "v": 0
+       },
+       {
+        "t": 54.552,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "title": "C · 我们习惯交给 AI 多大的事",
+   "region": {
+    "x": 4600,
+    "y": 200,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "c-title",
+     "label": "C · 我们习惯交给 AI 多大的事",
+     "note": "P06–P10",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "c-p06",
+     "label": "P06",
+     "note": "相同模型和月费，日常邮件与复杂工作对照",
+     "x": 560,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 78.139
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 78.139,
+        "v": 0
+       },
+       {
+        "t": 78.539,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "c-p07",
+     "label": "P07",
+     "note": "Felix 文章与 X 截图",
+     "x": 903,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 91.017
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 91.017,
+        "v": 0
+       },
+       {
+        "t": 91.417,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "c-p08",
+     "label": "P08",
+     "note": "依口播点亮 Speed、Altitude、Depth、Range",
+     "x": 1247,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 116.377
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 116.377,
+        "v": 0
+       },
+       {
+        "t": 116.777,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "c-p09",
+     "label": "P09",
+     "note": "代码两小时到五分钟是举例",
+     "x": 560,
+     "y": 535,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 127.792
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 127.792,
+        "v": 0
+       },
+       {
+        "t": 128.192,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "c-p10",
+     "label": "P10",
+     "note": "从填模板移到会议决策",
+     "x": 903,
+     "y": 535,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 137.912
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 137.912,
+        "v": 0
+       },
+       {
+        "t": 138.312,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "title": "D · 交给它持续维护，需要什么",
+   "region": {
+    "x": 6400,
+    "y": 200,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "d-title",
+     "label": "D · 交给它持续维护，需要什么",
+     "note": "P11–P13",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "d-p11",
+     "label": "P11",
+     "note": "编辑段落、写信、修代码依次举例",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 155.573
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 155.573,
+        "v": 0
+       },
+       {
+        "t": 155.973,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "d-p12",
+     "label": "P12",
+     "note": "崩溃报告、Git 版本与三平台验证条件",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 164.02
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 164.02,
+        "v": 0
+       },
+       {
+        "t": 164.42000000000002,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "d-p13",
+     "label": "P13",
+     "note": "任务阶梯",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 184.645
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 184.645,
+        "v": 0
+       },
+       {
+        "t": 185.04500000000002,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "title": "E · 标题更漂亮了，谁查过故障",
+   "region": {
+    "x": 8200,
+    "y": 200,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "e-title",
+     "label": "E · 标题更漂亮了，谁查过故障",
+     "note": "P14–P17",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "e-p14",
+     "label": "P14",
+     "note": "假设首页",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 206.6
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 206.6,
+        "v": 0
+       },
+       {
+        "t": 207,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "e-p15",
+     "label": "P15",
+     "note": "头痛类比",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 219.195
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 219.195,
+        "v": 0
+       },
+       {
+        "t": 219.595,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "e-p16",
+     "label": "P16",
+     "note": "专家四问依次上屏",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 237.225
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 237.225,
+        "v": 0
+       },
+       {
+        "t": 237.625,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "e-p17",
+     "label": "P17",
+     "note": "将四个答案写回任务",
+     "x": 1075,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 252.892
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 252.892,
+        "v": 0
+       },
+       {
+        "t": 253.292,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "title": "F · 顺着访客离开的地方找",
+   "region": {
+    "x": 10000,
+    "y": 200,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "f-title",
+     "label": "F · 顺着访客离开的地方找",
+     "note": "P18–P22",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "f-p18",
+     "label": "P18",
+     "note": "首页情境与四问交给 Claude",
+     "x": 560,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 268.963
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 268.963,
+        "v": 0
+       },
+       {
+        "t": 269.363,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "f-p19",
+     "label": "P19",
+     "note": "受众、速度、追踪码逐项排查",
+     "x": 903,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 271.222
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 271.222,
+        "v": 0
+       },
+       {
+        "t": 271.62199999999996,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "f-p20",
+     "label": "P20",
+     "note": "客服对话、评论、录像与热图",
+     "x": 1247,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 284.102
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 284.102,
+        "v": 0
+       },
+       {
+        "t": 284.50199999999995,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "f-p21",
+     "label": "P21",
+     "note": "手工对账的顾客措辞移到标题位置，标示意",
+     "x": 560,
+     "y": 535,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 296.138
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 296.138,
+        "v": 0
+       },
+       {
+        "t": 296.53799999999995,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "f-p22",
+     "label": "P22",
+     "note": "LIFT 六项随讲解分两组显示，读作 lift",
+     "x": 903,
+     "y": 535,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 305.499
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 305.499,
+        "v": 0
+       },
+       {
+        "t": 305.899,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "title": "G · 看懂和愿意买，各用什么检验",
+   "region": {
+    "x": 9200,
+    "y": 1500,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "g-title",
+     "label": "G · 看懂和愿意买，各用什么检验",
+     "note": "P23–P26",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "g-p23",
+     "label": "P23",
+     "note": "随邀请亮出完整首页五秒",
+     "x": 560,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 324.706
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 324.706,
+        "v": 0
+       },
+       {
+        "t": 325.106,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "g-p24",
+     "label": "P24",
+     "note": "页面遮住后问三问，再接回怎样判断理解程度",
+     "x": 903,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 327.099
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 327.099,
+        "v": 0
+       },
+       {
+        "t": 327.49899999999997,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "g-p25",
+     "label": "P25",
+     "note": "新旧两版各占一半，示意且无订单结果",
+     "x": 1247,
+     "y": 240,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 338.863
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 338.863,
+        "v": 0
+       },
+       {
+        "t": 339.263,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "g-p26",
+     "label": "P26",
+     "note": "区分理解与销量",
+     "x": 560,
+     "y": 535,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 354.404
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 354.404,
+        "v": 0
+       },
+       {
+        "t": 354.804,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "g-p29",
+     "label": "P29",
+     "note": "回访：首页（首见于 P23）",
+     "color": "coral",
+     "x": 903,
+     "y": 535,
+     "width": 313,
+     "height": 265,
+     "show": [
+      {
+       "from": 404.419
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 404.419,
+        "v": 0
+       },
+       {
+        "t": 404.81899999999996,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "title": "H · 同样五秒，橱窗设计师会看哪里",
+   "region": {
+    "x": 7400,
+    "y": 1500,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "h-title",
+     "label": "H · 同样五秒，橱窗设计师会看哪里",
+     "note": "P27–P30",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "h-p27",
+     "label": "P27",
+     "note": "从看懂转到愿意停下",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 370.368
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 370.368,
+        "v": 0
+       },
+       {
+        "t": 370.768,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "h-p28",
+     "label": "P28",
+     "note": "预告片、短视频和橱窗三例",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 385.249
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 385.249,
+        "v": 0
+       },
+       {
+        "t": 385.649,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "h-p30",
+     "label": "P30",
+     "note": "回到 H 揭晓季报用途",
+     "color": "coral",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 413.809
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 413.809,
+        "v": 0
+       },
+       {
+        "t": 414.209,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "i",
+   "title": "I · 把五秒目标改成零点二秒",
+   "region": {
+    "x": 5600,
+    "y": 1500,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "i-title",
+     "label": "I · 把五秒目标改成零点二秒",
+     "note": "P31–P34",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "i-p31",
+     "label": "P31",
+     "note": "十秒为现状，五秒为原目标，二百毫秒为挑战",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 433.807
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 433.807,
+        "v": 0
+       },
+       {
+        "t": 434.207,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "i-p32",
+     "label": "P32",
+     "note": "比较不同路径并保留实际测量条件",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 446.42
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 446.42,
+        "v": 0
+       },
+       {
+        "t": 446.82,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "i-p33",
+     "label": "P33",
+     "note": "目标设定研究对象是人",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 463.474
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 463.474,
+        "v": 0
+       },
+       {
+        "t": 463.87399999999997,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "i-p34",
+     "label": "P34",
+     "note": "从任务难度转到是否愿意尝试",
+     "x": 1075,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 475.673
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 475.673,
+        "v": 0
+       },
+       {
+        "t": 476.073,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "j",
+   "title": "J · 谁给难题贴上了标签",
+   "region": {
+    "x": 3800,
+    "y": 1500,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "j-title",
+     "label": "J · 谁给难题贴上了标签",
+     "note": "P35–P37",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "j-p35",
+     "label": "P35",
+     "note": "黑板两题",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 492.398
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 492.398,
+        "v": 0
+       },
+       {
+        "t": 492.798,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "j-p36",
+     "label": "P36",
+     "note": "一英里和马拉松的先例分别呈现",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 503.888
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 503.888,
+        "v": 0
+       },
+       {
+        "t": 504.28799999999995,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "j-p37",
+     "label": "P37",
+     "note": "回到观众能查的先例",
+     "x": 560,
+     "y": 535,
+     "width": 485,
+     "height": 265,
+     "show": [
+      {
+       "from": 525.763
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 525.763,
+        "v": 0
+       },
+       {
+        "t": 526.163,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "title": "K · 没有望远镜的人能问什么",
+   "region": {
+    "x": 2000,
+    "y": 1500,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "k-title",
+     "label": "K · 没有望远镜的人能问什么",
+     "note": "P38–P39",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "k-p38",
+     "label": "P38",
+     "note": "媒体来源、产品经理与公开恒星数据",
+     "x": 560,
+     "y": 240,
+     "width": 485,
+     "height": 560,
+     "show": [
+      {
+       "from": 544.503
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 544.503,
+        "v": 0
+       },
+       {
+        "t": 544.903,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "k-p39",
+     "label": "P39",
+     "note": "候选信号和待解释的问题，标示意",
+     "x": 1075,
+     "y": 240,
+     "width": 485,
+     "height": 560,
+     "show": [
+      {
+       "from": 553.848
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 553.848,
+        "v": 0
+       },
+       {
+        "t": 554.2479999999999,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "l",
+   "title": "L · 轮到你的第三页",
+   "region": {
+    "x": 200,
+    "y": 1500,
+    "width": 1600,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "placeholder",
+     "id": "l-title",
+     "label": "L · 轮到你的第三页",
+     "note": "P40–P42",
+     "color": "ink",
+     "x": 560,
+     "y": 70,
+     "width": 1000,
+     "height": 140
+    },
+    {
+     "type": "placeholder",
+     "id": "l-p40",
+     "label": "P40",
+     "note": "回到第三页，让两句提问自然衔接",
+     "x": 560,
+     "y": 240,
+     "width": 1000,
+     "height": 560,
+     "show": [
+      {
+       "from": 580.237
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 580.237,
+        "v": 0
+       },
+       {
+        "t": 580.637,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

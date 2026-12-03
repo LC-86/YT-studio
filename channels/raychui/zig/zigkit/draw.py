@@ -19,7 +19,7 @@ sys.path.insert(0, str(ENGINE))
 import numpy as np  # noqa: E402
 from PIL import Image, ImageFont, features  # noqa: E402
 
-from canvas import kids  # noqa: E402
+from canvas import hero, kids  # noqa: E402
 from canvas.hero import ACTS, BLEND  # noqa: E402,F401
 from doodle.engine import SS, H, Painter, W  # noqa: E402
 
@@ -48,6 +48,43 @@ def _mirrored(fn):
     return act
 
 
+# Walking gait: the engine's walk is a leg cycle of RATE cycles/s (two steps each) swinging the thighs AMP radians
+# either way. A faster walk takes quicker and longer steps: gait_act() builds the same walk with another rate and
+# swing (arms and hip bob scale with the swing), so the planted foot can keep pace with the speed the route asks for.
+WALK_GAIT = (1.5, 0.42)  # canvas/hero.py walk()
+
+
+def _gait(rate: float, amp: float):
+    k = amp / WALK_GAIT[1]
+
+    def walk(u):
+        return hero._p(**hero._cycle(u, rate, amp, .55, .38 * k, .05, 7 * k)), hero._f(), "side", []
+    return walk
+
+
+def gait_act(rate: float, amp: float) -> str:
+    """Engine act name for a walk at this rate (cycles/s) and thigh swing (rad); the library walk is plain 'walk'."""
+    rate, amp = round(rate, 3), round(amp, 3)
+    if (rate, amp) == WALK_GAIT:
+        return "walk"
+    name = f"walk@{rate:.3f}/{amp:.3f}"
+    ensure_act(name)
+    return name
+
+
+def ensure_act(name: str) -> None:
+    """Register a derived act (mirrored front act, walk gait) in the engine, in whichever process draws it."""
+    if name in ACTS:
+        return
+    if name.startswith("walk@"):
+        rate, amp = name[5:].split("/")
+        ACTS[name] = _gait(float(rate), float(amp))
+    elif name.endswith(":left"):
+        ACTS[name] = _mirrored(ACTS[name[:-5]])
+    else:
+        raise KeyError(f"unknown engine act {name!r}")
+
+
 def view_of(act: str) -> str:
     return ACTS[act](0.5)[2]
 
@@ -57,8 +94,7 @@ def engine_act(action: str, facing: int) -> str:
     if facing > 0 or view_of(action) == "side":
         return action
     name = f"{action}:left"
-    if name not in ACTS:
-        ACTS[name] = _mirrored(ACTS[action])
+    ensure_act(name)
     return name
 
 
@@ -134,6 +170,8 @@ def _to_sprite(pt):
 
 
 def _draw(p, s: State):
+    for _, name in s.acts:
+        ensure_act(name)
     return kids.kid(p, s.t, CX, GY, list(s.acts), design=DESIGN, facing=s.facing, vx=s.vx, seed=SEED, scale=SC)
 
 

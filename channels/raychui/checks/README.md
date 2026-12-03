@@ -7,8 +7,8 @@
 ## 准备
 
 - `uv`（按 `uv.lock` 装 Python 3.13 和锁定的 Pillow / numpy）、系统 `ffmpeg` / `ffprobe`。
-- 画布底座装好依赖：在 `channels/raychui/stage/` 运行 `npm ci`。工具只通过底座的两条命令和它打交道（`checkkit/stage.py`、`checkkit/video.py`）：先用 `npm run validate -- --expanded` 校验数据，并取回纸面部件（`type: "part"`）展开后的画布布局，部件里面的显现也按它判定；查成片时用 `npm run render` 渲染对照片。
-- 查成片时设好 `RAYCHUI_MEDIA_ROOT`（频道大文件库）。
+- 画布底座装好依赖：在 `channels/raychui/stage/` 运行 `npm ci`。工具只通过底座的两条命令和它打交道（`checkkit/stage.py`、`checkkit/video.py`）：先用 `npm run validate -- --expanded` 校验数据，并取回纸面部件（`type: "part"`）展开后的画布布局，部件里面的显现也按它判定；小炸按动作库取用（`zig.source.kind: "library"`）时，再用 `npm run validate -- --zig` 取回小炸每帧的位置（走路段内按动作库的步子走，只有底座算得出）；查成片时用 `npm run render` 渲染对照片。
+- 查成片时设好 `RAYCHUI_MEDIA_ROOT`（频道大文件库）。小炸按动作库取用的数据，只查数据也要设（底座要先从动作库取用小炸，首次十分钟的路线约 2 分钟，之后用底座 `.work/zig/` 的缓存）。
 
 ## 命令
 

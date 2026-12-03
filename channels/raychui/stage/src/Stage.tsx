@@ -7,6 +7,10 @@ import type {EpisodeData, Route} from "./contract/schema";
 import {ElementView, episodeAsset} from "./elements";
 import {resolveColor} from "./theme";
 import {ZigLayer} from "./Zig";
+import type {ZigPlan} from "./zigPlan";
+
+/** 底座的输入：三份本期数据，加上小炸按动作库取用时渲染脚本取好的结果 */
+export type StageProps = EpisodeData & {zig?: ZigPlan};
 
 export const sampleCamera = (camera: Route["camera"], t: number) => {
   const ch = (f: (k: Route["camera"]["keys"][number]) => number) =>
@@ -14,7 +18,7 @@ export const sampleCamera = (camera: Route["camera"], t: number) => {
   return {x: ch((k) => k.x), y: ch((k) => k.y), scale: ch((k) => k.scale)};
 };
 
-export const Stage: React.FC<EpisodeData> = ({layout, route, words}) => {
+export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const c: Clock = {t: frame / fps, frame, fps};
@@ -69,7 +73,7 @@ export const Stage: React.FC<EpisodeData> = ({layout, route, words}) => {
             ))}
           </div>
         ))}
-        <ZigLayer zig={route.zig} c={c} />
+        <ZigLayer zig={route.zig} c={c} plan={zig} />
       </div>
 
       <Captions sentences={words.sentences} />

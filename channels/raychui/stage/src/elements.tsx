@@ -6,6 +6,7 @@ import {type Clock, evalStr, evalTrack, holdClock} from "./anim";
 import type {Element, Track} from "./contract/schema";
 import {framePath} from "./contract/validate";
 import {InkCard} from "./InkCard";
+import {Placeholder} from "./Placeholder";
 import {FONTS, PAPER_PREFIX, PUBLIC, resolveColor} from "./theme";
 
 export const episodeAsset = (p: string) =>
@@ -139,6 +140,8 @@ export const ElementView: React.FC<{el: Element; c: Clock}> = ({el, c}) => {
           })}
         </svg>
       );
+    case "placeholder":
+      return <Placeholder el={el} style={style} />;
     case "frames": {
       const idx = Math.max(0, Math.min(el.count - 1, Math.floor(holdClock(c.t, el.clock.start, el.clock.end) * el.fps)));
       return <Img src={episodeAsset(framePath(el.src, idx))} style={style} />;

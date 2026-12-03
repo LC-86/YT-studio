@@ -157,6 +157,7 @@ export type Element =
   | ({type: "inkCard"; seed: number; jag?: number; strokeWidth?: number; heavy?: boolean; fill?: string; children?: Element[]} & Base)
   | ({type: "path"; viewBox?: string; paths: Array<z.infer<typeof strokePath>>} & Base)
   | ({type: "frames"; src: string; fps: number; count: number; clock: {start: number; end: number}} & Base)
+  | ({type: "placeholder"; label: string; note?: string; color?: string; width: number; height: number} & Omit<Base, "width" | "height">)
   | ({type: "part"; part: string; params: Record<string, unknown>} & Base);
 
 type Base = {
@@ -188,6 +189,16 @@ export const element: z.ZodType<Element> = z.lazy(() =>
       count: z.number().int().positive(),
       clock: z.strictObject({start: time(), end: time()}),
       ...base,
+    }),
+    z.strictObject({
+      /** 占位块（预演用）：代替还没做的内容，写明这里将放什么 */
+      type: z.literal("placeholder"),
+      label: z.string().min(1),
+      note: z.string().optional(),
+      color: color.optional(),
+      ...base,
+      width: num(),
+      height: num(),
     }),
     partElement,
   ]),
@@ -286,6 +297,26 @@ const zigSource = z.discriminatedUnion("kind", [
           /** 手在精灵图里的位置（精灵像素） */
           anchor: z.strictObject({x: num(), y: num()}),
           /** 相对手的偏移（画布像素） */
+          dx: num(),
+          dy: num(),
+          width: num(),
+          rotate: num().optional(),
+          transformOrigin: z.string().optional(),
+        }),
+      )
+      .default({}),
+  }),
+  z.strictObject({
+    /** 按 actions 从小炸动作库取用（channels/raychui/zig/）；行走速度由 path 决定 */
+    kind: z.literal("library"),
+    items: z
+      .record(
+        z.string(),
+        z.strictObject({
+          src: assetPath,
+          /** 挂在哪只手上；省略时挂在做动作的手上（朝右 R，朝左 L） */
+          hand: z.enum(["L", "R"]).optional(),
+          /** 相对手的偏移（画布像素，朝右时；朝左时左右镜像） */
           dx: num(),
           dy: num(),
           width: num(),
