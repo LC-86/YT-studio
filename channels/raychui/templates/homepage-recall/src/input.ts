@@ -112,14 +112,11 @@ export const validateInput = (input: RecallInput): Anchors => {
   const cover = reveal + input.reveal.readFrames;
   const duration = Math.round(input.durationSec * FPS);
   const questions = input.questions.map((q) => Math.round(sourceToFrame(input, q.at)));
-  // 240 frames of setup: the task cue is written and then left alone ~2.4 s before the flap moves.
-  if (reveal < 240) errors.push(`reveal lands on frame ${reveal}; the master needs >= 240 frames of setup before it`);
+  // 150 frames is the floor for the push-in and flip. Below ~245 the note is skipped and the rule is
+  // already on the kraft from frame 0 (see KraftCover); A/B at 345 get the full note → rule sequence.
+  if (reveal < 150) errors.push(`reveal lands on frame ${reveal}; the master needs >= 150 frames of setup before it`);
   if (questions.some((q, i) => q <= cover || (i > 0 && q <= questions[i - 1]))) {
     errors.push("question onsets must come after the cover frame and in order");
-  }
-  // the flap lands at cover+10 and the old rule is rubbed out by cover+22
-  if (questions.length && questions[0] < cover + 24) {
-    errors.push(`the first question lands on frame ${questions[0]}; it needs >= ${cover + 24} (24 frames after the cover)`);
   }
   if (duration < cover + 60) errors.push("durationSec ends less than 1 s after the cover");
   const firstCaption = input.captions[0];

@@ -50,10 +50,14 @@ const camAt = (f: number, a: Anchors): Cam => {
     [a.questions[0] + 70, ASK, "inout"],
     [a.duration, {...ASK, s: ASK.s + 0.012}, "linear"],
   ];
+  // Short inputs (reveal at 150, first question right after the cover) make
+  // neighbouring keys meet or cross; keep them in order and cut on a zero-length step.
+  for (let i = 1; i < keys.length; i++) keys[i][0] = Math.max(keys[i][0], keys[i - 1][0]);
   for (let i = 0; i < keys.length - 1; i++) {
     const [f0, c0] = keys[i];
     const [f1, c1, ease] = keys[i + 1];
     if (f <= f1) {
+      if (f1 <= f0) return c1;
       const u = interpolate(f, [f0, f1], [0, 1], {
         easing: ease === "inout" ? Easing.inOut(Easing.cubic) : (x) => x,
         extrapolateLeft: "clamp",
