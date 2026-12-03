@@ -1,14 +1,15 @@
 // 从本期数据渲出成片。数据不合法时列出全部问题并退出，不产出视频。
 //
 //   npm run render -- --data <数据目录> --out <输出.mp4> [--assets <素材根>] [--manifest <清单>]
-//                     [--frames 0-599] [--concurrency 8]
+//                     [--frames 0-599] [--concurrency 8] [--sequence]
 //
+// --sequence 不压视频，把每帧存成 PNG（--out 是目录，文件名 element-<帧号>.png），用于逐像素对比
 // --data     放 layout.json、route.json、words.json 的目录
 // --assets   本期素材根（数据里的素材路径都相对它），默认 <数据目录>/assets
 // --manifest 另一份要先核对的清单（shasum 格式，如期目录的 media.sha256）
 // 需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库，底座的字体和字幕胶带在 stage/ 下）。
 // 渲染前按底座清单 media.sha256 核对底座素材；素材根在大文件库里且登记在该清单时一并核对。
-import {mkdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
+import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {formatProblems} from "../src/contract/validate";
@@ -32,6 +33,7 @@ const main = async () => {
       manifest: {type: "string"},
       frames: {type: "string"},
       concurrency: {type: "string"},
+      sequence: {type: "boolean"},
     },
   });
   if (!a.data || !a.out) fail("用法：npm run render -- --data <数据目录> --out <输出.mp4> [--assets <素材根>]");
@@ -56,7 +58,7 @@ const main = async () => {
   const tmpOut = `${out}.part-${process.pid}.mp4`;
   try {
     const {bundle} = await import("@remotion/bundler");
-    const {renderMedia, selectComposition} = await import("@remotion/renderer");
+    const {renderFrames, renderMedia, selectComposition} = await import("@remotion/renderer");
     console.log("打包底座…");
     const serveUrl = await bundle({
       entryPoint: path.join(ROOT, "src/index.ts"),
@@ -66,9 +68,35 @@ const main = async () => {
     const inputProps = loaded.raw;
     const composition = await selectComposition({serveUrl, id: "Stage", inputProps});
     const frameRange = a.frames ? (a.frames.split("-").map(Number) as [number, number]) : null;
-    console.log(`渲染 ${composition.durationInFrames} 帧（${composition.width}×${composition.height}，${composition.fps}fps）…`);
+    const nFrames = frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
+    console.log(`渲染 ${nFrames} 帧（${composition.width}×${composition.height}，${composition.fps}fps）…`);
     let lastPct = -10;
     const started = Date.now();
+    const concurrency = a.concurrency ? Number(a.concurrency) : null;
+    const onProgress = (progress: number) => {
+      const pct = Math.floor(progress * 100);
+      if (pct >= lastPct + 10) {
+        lastPct = pct;
+        console.log(`  ${pct}%`);
+      }
+    };
+    if (a.sequence) {
+      if (existsSync(out) && readdirSync(out).length) fail(`输出目录不是空的，不覆盖：${out}`);
+      mkdirSync(out, {recursive: true});
+      await renderFrames({
+        composition,
+        serveUrl,
+        inputProps,
+        outputDir: out,
+        imageFormat: "png",
+        frameRange,
+        concurrency,
+        onStart: () => {},
+        onFrameUpdate: (n) => onProgress(n / nFrames),
+      });
+      console.log(`完成：${out}（PNG 序列，用时 ${((Date.now() - started) / 1000).toFixed(1)} 秒）`);
+      return;
+    }
     mkdirSync(path.dirname(out), {recursive: true});
     await renderMedia({
       composition,
@@ -78,14 +106,8 @@ const main = async () => {
       outputLocation: tmpOut,
       inputProps,
       frameRange,
-      concurrency: a.concurrency ? Number(a.concurrency) : null,
-      onProgress: ({progress}) => {
-        const pct = Math.floor(progress * 100);
-        if (pct >= lastPct + 10) {
-          lastPct = pct;
-          console.log(`  ${pct}%`);
-        }
-      },
+      concurrency,
+      onProgress: ({progress}) => onProgress(progress),
     });
     renameSync(tmpOut, out);
     console.log(`完成：${out}（用时 ${((Date.now() - started) / 1000).toFixed(1)} 秒）`);

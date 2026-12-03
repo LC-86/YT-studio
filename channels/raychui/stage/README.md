@@ -19,15 +19,16 @@ npm run media -- verify      # 核对大文件库与清单 media.sha256；缺了
 | 库内目录 | 内容 |
 |---|---|
 | `stage/` | 底座自带的字体（`fonts/`）和字幕胶带（`caption/`） |
-| `reference/v11/` | v11 原片 `ray-artifacts-oneshot-opening-v11.mp4`；`assets/` 是 v11 的本期素材根（贴图、会动贴纸的序列帧、小炸整段帧 `zig/frames/`、音频） |
+| `reference/v11/` | v11 原片 `ray-artifacts-oneshot-opening-v11.mp4`；`assets/` 是 v11 public 的完整副本，也是底座重渲 v11 的本期素材根（贴图、会动贴纸的序列帧、小炸整段帧 `zig/frames/`、音频）；`code/` 是未改动的 v11 原代码，逐像素对比时原样渲染 |
 
 ## 命令
 
 ```bash
 npm run validate -- --data <数据目录> [--assets <素材根>]       # 只校验
-npm run render   -- --data <数据目录> --assets <素材根> --out <输出.mp4> [--manifest <期目录的 media.sha256>] [--frames 0-599]
-npm run compare  -- --ref <原片.mp4> --test <重渲.mp4> [--min 0.99] [--report <目录>]
-npm run check:v11 [-- --local]                                   # 验收：重渲 v11 并与原片逐帧对比
+npm run validate -- --words <words.json>                         # 只校验逐词时间表
+npm run render   -- --data <数据目录> --assets <素材根> --out <输出.mp4> [--manifest <期目录的 media.sha256>] [--frames 0-599] [--sequence]
+npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
+npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
@@ -37,7 +38,7 @@ npm test                                                        # 数据校验�
 npm run render -- --data fixtures/v11 --assets $RAYCHUI_MEDIA_ROOT/reference/v11/assets --out out/v11.mp4
 ```
 
-`render` 先校验数据和素材，不合法时列出全部问题、退出码 1、不写输出文件。`compare` 依赖系统 ffmpeg（带 ssim 滤镜）。`check:v11` 默认在 Docker 的 linux/amd64 里渲染，理由见 docs/v11-parity.md。
+`render` 先校验数据和素材，不合法时列出全部问题、退出码 1、不写输出文件；加 `--sequence` 时 `--out` 是目录，存 PNG 帧。`compare` 依赖系统 ffmpeg（带 ssim、psnr 滤镜）。`check:v11` 默认在 Docker 的 linux/amd64 里渲染，约 7 分钟，标准和理由见 docs/v11-parity.md。
 
 ## 目录
 

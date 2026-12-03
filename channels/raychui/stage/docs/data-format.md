@@ -61,7 +61,7 @@ npm run render   -- --data <数据目录> --assets <本期素材根> --out <输�
 | `wipe` | 0–1，从左往右揭开（写字、划出的效果）。0 全遮，1 全显 |
 | `background` | 背景色，或按时间切换：`{"steps": [{"t": 0, "v": "transparent"}, {"t": 23.85, "v": "#F8E6DC"}]}` |
 | `z` | 层叠次序，整数 |
-| `show` | 只在这些时间窗里出现：`[{"from": 6.4}, {"from": 20, "to": 22}]`（含起点，不含终点） |
+| `show` | 只在这些时间窗里出现：`[{"from": 6.4}, {"from": 20, "to": 22}]`（含起点，不含终点）。时间窗外元素不进画面；某段时间看不见的元素用 `show` 拿掉，别只把不透明度设成 0——全透明的元素仍会改变压在它下面的东西的渲染 |
 | `style` | 静态排版：`display`（block/flex/inline-block）、`flexDirection`、`alignItems`、`justifyContent`、`gap`、`marginTop/Right/Bottom/Left`、`paddingTop/Right/Bottom/Left`、`lineHeight`、`textAlign`、`whiteSpace`（normal/nowrap/pre-line）、`overflow`（visible/hidden）、`objectFit`、`transformOrigin` |
 
 只有写出来的字段才生效。没写 `rotate` 就是不旋转；`rotate: 0` 也会生效（会新建层叠上下文），不需要时别写。

@@ -6,7 +6,8 @@
 // 来源目录默认是主检出里的 v11 参考案例，可用环境变量 V11_SAMPLE_DIR 覆盖。
 // 生成规则（库内路径 ← 来源路径）：
 //   reference/v11/ray-artifacts-oneshot-opening-v11.mp4 ← <来源>/ray-artifacts-oneshot-opening-v11.mp4
-//   reference/v11/assets/<x>                            ← <来源>/ray-remotion-oneshot/public/<x>
+//   reference/v11/assets/<x>                            ← <来源>/ray-remotion-oneshot/public/<x>（v11 public 的完整副本）
+//   reference/v11/code/<x>                              ← <来源>/ray-remotion-oneshot/<x>（v11 源码：src/、package.json 等）
 //   stage/fonts/<x>                                     ← <来源>/ray-remotion-oneshot/public/fonts/<x>
 //   stage/caption/cream-tape-fill.png                   ← <来源>/ray-remotion-oneshot/public/paper/caption-cream-tape-fill.png
 import {copyFileSync, existsSync, mkdirSync} from "node:fs";
@@ -19,6 +20,7 @@ const PUB = path.join(V11, "ray-remotion-oneshot/public");
 const sourceOf = (rel: string): string => {
   if (rel === "reference/v11/ray-artifacts-oneshot-opening-v11.mp4") return path.join(V11, "ray-artifacts-oneshot-opening-v11.mp4");
   if (rel.startsWith("reference/v11/assets/")) return path.join(PUB, rel.slice("reference/v11/assets/".length));
+  if (rel.startsWith("reference/v11/code/")) return path.join(V11, "ray-remotion-oneshot", rel.slice("reference/v11/code/".length));
   if (rel.startsWith("stage/fonts/")) return path.join(PUB, "fonts", rel.slice("stage/fonts/".length));
   if (rel === "stage/caption/cream-tape-fill.png") return path.join(PUB, "paper/caption-cream-tape-fill.png");
   throw new Error(`不知道 ${rel} 从哪里生成`);

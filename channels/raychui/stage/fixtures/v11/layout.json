@@ -2392,6 +2392,12 @@
           "type": "image",
           "src": "clips/app-icon.png",
           "id": "app-icon",
+          "show": [
+            {
+              "from": 24.152,
+              "to": 26.5076
+            }
+          ],
           "x": {
             "over": {
               "start": 24.15,
