@@ -10,6 +10,7 @@
    - `words.json`：本期逐词时间表。
    照着 `fixtures/previz-12/` 写最快：它是十二个站点、约十分钟的完整样例（由同目录 `generate.ts` 从本期旁白时间表生成，是测试数据，不是本期的正式 06）。
 2. **校验**：`npm run validate -- --data <数据目录> --assets <素材根>`，直到合法。
+   再用检查工具查数据层面的硬规则：`channels/raychui/checks/check rules --data <数据目录>`（需要 `RAYCHUI_MEDIA_ROOT`，见 [checks/README.md](../../checks/README.md)）。`fixtures/previz-12/` 只有收尾拉远那一段不过第 2 条（小炸 `idle`，没有挥手或欢呼引出拉远），因为是占位数据，没有改。
 3. **渲预演片**（在 `channels/raychui/stage/` 下，先 `npm ci`，需要 `RAYCHUI_MEDIA_ROOT` 和 `uv`）：
 
    ```bash

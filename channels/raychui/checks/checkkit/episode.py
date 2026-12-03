@@ -154,23 +154,45 @@ class Episode:
     # ---------- 小炸 ----------
 
     @cached_property
+    def zig_library(self) -> dict | None:
+        """小炸按动作库取用（zig.source.kind = "library"）时，底座给出的逐帧脚底位置和精灵（stage.zig_positions）；否则为 None。"""
+        if self.route["zig"]["source"]["kind"] != "library":
+            return None
+        from .stage import zig_positions
+
+        z = zig_positions(self.data_dir)
+        if len(z["feet"]) != self.n_frames + 1:
+            raise ValueError(f"底座给的小炸位置有 {len(z['feet'])} 帧，应为 {self.n_frames + 1} 帧")
+        return z
+
+    @cached_property
     def zig_feet(self) -> np.ndarray:
-        """逐帧小炸脚底在画布上的位置，形状 (n+1, 2)。"""
+        """逐帧小炸脚底在画布上的位置，形状 (n+1, 2)。
+
+        整段序列帧（sequence）：按 zig.path 插值。按动作库取用（library）：停留点和到达时刻同 zig.path，
+        走路段内按动作库的步子沿 zig.path 前进（data-format.md「route.json」），位置由底座算出。
+        """
         zig = self.route["zig"]
-        if zig["source"]["kind"] != "sequence":
-            # 接动作库后小炸位置改由取用结果 zig.json 给出（data-format.md「route.json」），到时在这里补上
-            raise ValueError(f"检查工具还不认识小炸来源 kind={zig['source']['kind']!r}，只认 sequence")
+        kind = zig["source"]["kind"]
+        if kind == "library":
+            return np.array(self.zig_library["feet"], dtype=float)
+        if kind != "sequence":
+            raise ValueError(f"检查工具还不认识小炸来源 kind={kind!r}，只认 sequence、library")
         path = zig["path"]
         return np.array([[sample_keys(path, t, "x"), sample_keys(path, t, "y")] for t in self.times])
 
     @cached_property
+    def zig_sprite(self) -> dict:
+        """小炸精灵的尺寸和脚底点 {width, height, feetX, feetY}（精灵像素）。"""
+        return self.zig_library["sprite"] if self.zig_library else self.route["zig"]["source"]["sprite"]
+
+    @cached_property
     def zig_scale(self) -> float:
-        zig = self.route["zig"]
-        return zig["height"] / zig["source"]["sprite"]["height"]
+        return self.route["zig"]["height"] / self.zig_sprite["height"]
 
     def zig_box(self, i: int) -> Rect:
         """第 i 帧小炸精灵在画布上的外框。"""
-        sp = self.route["zig"]["source"]["sprite"]
+        sp = self.zig_sprite
         k = self.zig_scale
         x, y = self.zig_feet[i]
         return (x - sp["feetX"] * k, y - sp["feetY"] * k, x + (sp["width"] - sp["feetX"]) * k, y + (sp["height"] - sp["feetY"]) * k)
