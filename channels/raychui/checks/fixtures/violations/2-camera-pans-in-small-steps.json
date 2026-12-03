@@ -1,0 +1,13 @@
+{
+  "rule": "camera-follows-zig",
+  "about": "3.2–5.6 秒小炸在钩子站原地讲话，镜头却分六小步（每步约 60 画面像素、匀速衔接）向右平移了 480 画布像素。每一小步都不大，连起来是一次没有原因的平移。",
+  "patch": [
+    {"op": "replace", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 5.6, "x": 1340, "y": 640, "scale": 0.75}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 5.2, "x": 1260, "y": 640, "scale": 0.75}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 4.8, "x": 1180, "y": 640, "scale": 0.75}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 4.4, "x": 1100, "y": 640, "scale": 0.75}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 4.0, "x": 1020, "y": 640, "scale": 0.75}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/3", "value": {"t": 3.6, "x": 940, "y": 640, "scale": 0.755}}
+  ],
+  "expect": [{"from": 3.2, "to": 5.6}]
+}

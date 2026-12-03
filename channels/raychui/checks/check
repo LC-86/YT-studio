@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 检查工具入口。用法见 README.md：check rules | review | fixture | test
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ "${1:-}" == "test" ]]; then
+  shift
+  cd "$HERE"
+  exec uv run --project "$HERE" --locked --quiet python -B -m unittest "${@:-discover}" -v
+fi
+PYTHONPATH="$HERE" exec uv run --project "$HERE" --locked --quiet python -B -m checkkit "$@"

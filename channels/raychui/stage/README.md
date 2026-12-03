@@ -28,6 +28,7 @@ npm run media -- verify      # 核对大文件库与清单 media.sha256；缺了
 ```bash
 npm run validate -- --data <数据目录> [--assets <素材根>]       # 只校验
 npm run validate -- --words <words.json>                         # 只校验逐词时间表
+npm run validate -- --data <数据目录> --expanded <文件>          # 校验，并写出纸面部件展开后的 layout（检查工具用）
 npm run render   -- --data <数据目录> --assets <素材根> --out <输出.mp4> [--manifest <期目录的 media.sha256>] [--frames 0-599] [--sequence]
 npm run previz   -- --data <数据目录> --assets <素材根> --out <预演片.mp4> [--manifest …]   # 同 render，另写预演报告
 npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
