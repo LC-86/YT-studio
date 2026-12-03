@@ -10,6 +10,22 @@
 
 用词见仓库根目录的[术语表](../../GLOSSARY.md)。
 
+## 制作用的工具
+
+流程第 06–10 步从这里找频道工具。命令、数据格式和素材位置以各工具的说明为准。
+
+| 要做的事 | 读哪里 |
+|---|---|
+| 写本期数据（画布布局、路线、逐词时间表）；校验、渲染、全片预演 | 画布底座 [stage/README.md](stage/README.md)；数据格式 [stage/docs/data-format.md](stage/docs/data-format.md)，预演 [stage/docs/previz.md](stage/docs/previz.md) |
+| 选带路角色的动作、取用；补做库里没有的动作 | 小炸动作库 [zig/README.md](zig/README.md)、动作目录 [zig/CATALOG.md](zig/CATALOG.md)；新增动作见 [zig/ENGINE.md](zig/ENGINE.md)「修改引擎」 |
+| 选纸面部件；做截图纸边、印章、便签、会动贴纸的贴图；加新部件 | 纸面部件库 [parts/README.md](parts/README.md)、部件目录 [parts/CATALOG.md](parts/CATALOG.md) |
+| 逐条判定硬规则；做审看片 | 检查工具 [checks/README.md](checks/README.md) |
+| 期目录、大文件库（`RAYCHUI_MEDIA_ROOT` 的本机取值）、清单格式 | 频道章程「存储与目录」 |
+
+- **带路角色**是小炸，动作只从动作库取用。
+- **认可样例 1 号的本期数据**在 [stage/fixtures/v11/](stage/fixtures/v11/)：想看主编认可的画面用了多大的站点、怎样的取景和显现，对照这份数据和成片看。
+- **本期素材根**目前照 [stage/fixtures/previz-12/](stage/fixtures/previz-12/) 的写法，取大文件库根 `$RAYCHUI_MEDIA_ROOT`：本期文件写 `episodes/<期名>/…`；画布纸张、笔等 v11 素材还没有单独入库，写 `reference/v11/assets/…`。
+
 ## 试验品
 
 `guide/`、`catalog/`、`templates/`、`tools/` 是上一轮按段制作的试验品，不是频道基准，留作了解。其中的图形部件要进频道层，按频道章程的三条入库标准重新判断。
