@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "end": 38.0,
+  "actions": [
+    {"at": -0.7, "action": "point", "facing": "right"},
+    {"at": 1.5, "action": "present", "facing": "right"},
+    {"at": 2.9, "action": "point", "facing": "right"},
+    {"at": 3.7, "action": "talk", "facing": "right"},
+    {"at": 5.0, "action": "present", "facing": "right"},
+    {"at": 6.2, "action": "walk", "facing": "right"},
+    {"at": 8.1, "action": "push", "facing": "right"},
+    {"at": 11.1, "action": "present", "facing": "right"},
+    {"at": 13.5, "action": "point", "facing": "right"},
+    {"at": 15.5, "action": "walk", "facing": "right"},
+    {"at": 17.2, "action": "panic", "facing": "right"},
+    {"at": 18.5, "action": "oops", "facing": "right"},
+    {"at": 19.2, "action": "think", "facing": "right"},
+    {"at": 19.9, "action": "present", "facing": "right"},
+    {"at": 21.6, "action": "walk", "facing": "right"},
+    {"at": 23.1, "action": "point", "facing": "right"},
+    {"at": 25.0, "action": "present", "facing": "right"},
+    {"at": 27.1, "action": "cheer", "facing": "right"},
+    {"at": 30.2, "action": "walk", "facing": "left"},
+    {"at": 31.9, "action": "point", "facing": "right"},
+    {"at": 34.9, "action": "wave", "facing": "right"},
+    {"at": 36.6, "action": "idle", "facing": "right"}
+  ]
+}
