@@ -2,7 +2,8 @@ import React, {useMemo} from "react";
 import {Img, staticFile} from "remotion";
 import type {PageCopy} from "../input";
 import {tornRectPath} from "../paper";
-import {CLIP, COLORS} from "../theme";
+import {CLIP, COLORS, COVER_INSET} from "../theme";
+import {flapShade} from "./KraftCover";
 import {Grain, SheetLight} from "./Paper";
 import {PrintedPage, Skeleton} from "./PrintedPage";
 
@@ -14,16 +15,20 @@ const TAPE_SHADOW = "drop-shadow(0px 1px 1px rgba(40,30,16,0.14))";
  * The homepage clipping: a printed screenshot on white paper with a torn rim,
  * two tape strips pressing the top corners. The printed copy is only mounted
  * while `showPrint` is true; otherwise the page is a copy-independent grey
- * skeleton, so no frame outside the read window can leak any of the text.
+ * blank, so no frame outside the read window can leak any of the text.
+ * `theta` is the flap angle; the standing flap's shadow falls on the page.
  * `children` sit above the tape (the kraft cover).
  */
-export const Clipping: React.FC<{page: PageCopy; showPrint: boolean; children?: React.ReactNode}> = ({
+export const Clipping: React.FC<{page: PageCopy; showPrint: boolean; theta: number; children?: React.ReactNode}> = ({
   page,
   showPrint,
+  theta,
   children,
 }) => {
   const torn = useMemo(() => tornRectPath(CLIP.w, CLIP.h, 11, {step: 6, fibre: 1.0, wander: 2.8}), []);
   const inset = CLIP.printInset;
+  const shade = flapShade(theta);
+  const shadeH = shade.bottom - shade.top;
   return (
     <div
       style={{
@@ -53,6 +58,18 @@ export const Clipping: React.FC<{page: PageCopy; showPrint: boolean; children?: 
           >
             {showPrint ? <PrintedPage page={page} /> : <Skeleton heroArt={page.heroArt} />}
           </div>
+          {shade.alpha > 0.004 && shadeH > 1 ? (
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: COVER_INSET + shade.top,
+                height: shadeH,
+                background: `linear-gradient(180deg, rgba(45,28,10,${shade.alpha}) 0%, rgba(45,28,10,${shade.alpha * 0.45}) 45%, rgba(45,28,10,0) 100%)`,
+              }}
+            />
+          ) : null}
           <SheetLight />
           <Grain id="clipGrain" seed={4} opacity={0.22} tone={[120, 108, 90]} />
         </div>

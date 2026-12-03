@@ -113,6 +113,51 @@ const AbstractArt: React.FC<{w: number; h: number}> = ({w, h}) => (
   </svg>
 );
 
+/* Copy-independent parts, drawn the same on the printed page and on the blank. */
+const BrowserBar: React.FC = () => (
+  <div style={{position: "absolute", left: 0, top: 0, right: 0, height: BAR_H, background: "#EEEBE3"}}>
+    {[0, 1, 2].map((i) => (
+      <div
+        key={i}
+        style={{
+          position: "absolute",
+          left: 11 + i * 12,
+          top: BAR_H / 2 - 3.5,
+          width: 7,
+          height: 7,
+          borderRadius: 4,
+          background: "#D5D0C6",
+        }}
+      />
+    ))}
+    <div
+      style={{
+        position: "absolute",
+        left: 62,
+        top: BAR_H / 2 - 5,
+        width: 220,
+        height: 10,
+        borderRadius: 5,
+        background: "#E1DCD2",
+      }}
+    />
+  </div>
+);
+
+const NavBars: React.FC = () => (
+  <>
+    {[34, 30, 38].map((w, i) => (
+      <div key={i} style={{width: w, height: 6, borderRadius: 3, background: "#DCD7CD"}} />
+    ))}
+  </>
+);
+
+const HeroArt: React.FC = () => (
+  <div style={{position: "absolute", right: PAD - 6, top: HERO_TOP + 6}}>
+    <AbstractArt w={ART_W} h={HERO_H - 12} />
+  </div>
+);
+
 export const PrintedPage: React.FC<{page: PageCopy}> = ({page}) => {
   const ready = useFontsReady();
   const colW = page.heroArt === "none" ? PRINT_W - 2 * PAD : PRINT_W - 2 * PAD - ART_W - 18;
@@ -124,34 +169,7 @@ export const PrintedPage: React.FC<{page: PageCopy}> = ({page}) => {
 
   return (
     <div style={{position: "absolute", inset: 0, fontFamily: FONT_PRINT}}>
-      {/* printed browser bar */}
-      <div style={{position: "absolute", left: 0, top: 0, right: 0, height: BAR_H, background: "#EEEBE3"}}>
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: 11 + i * 12,
-              top: BAR_H / 2 - 3.5,
-              width: 7,
-              height: 7,
-              borderRadius: 4,
-              background: "#D5D0C6",
-            }}
-          />
-        ))}
-        <div
-          style={{
-            position: "absolute",
-            left: 62,
-            top: BAR_H / 2 - 5,
-            width: 220,
-            height: 10,
-            borderRadius: 5,
-            background: "#E1DCD2",
-          }}
-        />
-      </div>
+      <BrowserBar />
 
       {/* header */}
       <div style={{position: "absolute", left: PAD, top: HEADER_TOP, height: HEADER_H, display: "flex", alignItems: "center", gap: 9}}>
@@ -180,9 +198,7 @@ export const PrintedPage: React.FC<{page: PageCopy}> = ({page}) => {
                 {n}
               </div>
             ))
-          : [34, 30, 38].map((w, i) => (
-              <div key={i} style={{width: w, height: 6, borderRadius: 3, background: "#DCD7CD"}} />
-            ))}
+          : <NavBars />}
       </div>
 
       {/* hero stack */}
@@ -254,58 +270,35 @@ export const PrintedPage: React.FC<{page: PageCopy}> = ({page}) => {
         ) : null}
       </div>
 
-      {page.heroArt === "abstract" ? (
-        <div style={{position: "absolute", right: PAD - 6, top: HERO_TOP + 6}}>
-          <AbstractArt w={ART_W} h={HERO_H - 12} />
-        </div>
-      ) : null}
+      {page.heroArt === "abstract" ? <HeroArt /> : null}
     </div>
   );
 };
 
 /**
  * Blank page shown whenever the copy must stay hidden (the flap is moving
- * over it). Fixed bars, independent of the copy: it reveals nothing about
- * length or wording.
+ * over it). It is the printed page with every word taken out: same browser
+ * bar, header bars and illustration, a pale logo square, and an empty copy
+ * column. Nothing depends on the copy, so it reveals no length or wording,
+ * and at the reveal only the copy column changes.
  */
-export const Skeleton: React.FC<{heroArt: PageCopy["heroArt"]}> = ({heroArt}) => {
-  const colW = heroArt === "none" ? PRINT_W - 2 * PAD : PRINT_W - 2 * PAD - ART_W - 18;
-  const bar = (w: number, h: number, extra?: React.CSSProperties): React.CSSProperties => ({
-    width: w,
-    height: h,
-    borderRadius: h / 2,
-    background: "#E2DDD3",
-    ...extra,
-  });
-  return (
-    <div style={{position: "absolute", inset: 0}}>
-      <div style={{position: "absolute", left: 0, top: 0, right: 0, height: BAR_H, background: "#EEEBE3"}} />
-      <div style={{position: "absolute", left: PAD, top: HEADER_TOP, ...bar(22, 22, {borderRadius: 6})}} />
-      <div style={{position: "absolute", right: PAD, top: HEADER_TOP + 9, display: "flex", gap: 16}}>
-        {[34, 30, 38].map((w, i) => (
-          <div key={i} style={bar(w, 6)} />
-        ))}
-      </div>
-      <div style={{position: "absolute", left: PAD, top: HERO_TOP + 34, display: "flex", flexDirection: "column", gap: 16}}>
-        <div style={bar(colW * 0.86, 30)} />
-        <div style={bar(colW * 0.72, 30)} />
-        <div style={bar(colW * 0.5, 30)} />
-        <div style={bar(colW * 0.56, 12, {marginTop: 10})} />
-        <div style={bar(116, 38, {borderRadius: 7, marginTop: 14})} />
-      </div>
-      {heroArt === "abstract" ? (
-        <div
-          style={{
-            position: "absolute",
-            right: PAD - 6,
-            top: HERO_TOP + 6,
-            width: ART_W,
-            height: HERO_H - 12,
-            borderRadius: 14,
-            background: "#ECE8DF",
-          }}
-        />
-      ) : null}
+export const Skeleton: React.FC<{heroArt: PageCopy["heroArt"]}> = ({heroArt}) => (
+  <div style={{position: "absolute", inset: 0}}>
+    <BrowserBar />
+    <div style={{position: "absolute", left: PAD, top: HEADER_TOP + 1, width: 22, height: 22, borderRadius: 6, background: "#E6E1D7"}} />
+    <div
+      style={{
+        position: "absolute",
+        right: PAD,
+        top: HEADER_TOP,
+        height: HEADER_H,
+        display: "flex",
+        alignItems: "center",
+        gap: 16,
+      }}
+    >
+      <NavBars />
     </div>
-  );
-};
+    {heroArt === "abstract" ? <HeroArt /> : null}
+  </div>
+);

@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, use
 import {sourceToFrame, validateInput, type Anchors, type RecallInput} from "./input";
 import {Captions} from "./parts/Captions";
 import {Clipping} from "./parts/Clipping";
-import {KraftCover, SLAP_DELAY} from "./parts/KraftCover";
+import {KraftCover, SLAP_DELAY, flapAngle} from "./parts/KraftCover";
 import {PencilLabel, StickyNote, Stopwatch, Zig} from "./parts/Props";
 import poses from "./poses.json";
 import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
@@ -13,13 +13,19 @@ import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
  *
  * Beats are derived from the input anchors only:
  *   setup      0 … reveal-150   wide: clipping under kraft, Zig + optional sticky
- *   push-in    reveal-150 … reveal-16   camera eases onto the clipping, Zig turns to it
- *   flip open  reveal-40 … reveal+5     taped kraft flap peels, lifts, falls over onto the desk
- *                                       above the clipping (page shows a blank skeleton until reveal)
- *   READ       reveal … cover-1         exactly readFrames frames; only the stopwatch moves
- *   flip shut  cover-16 … cover+4       flap rises at the top edge, then falls onto the page;
- *                                       from cover on the page is blank, slap + thump at cover+4
- *   ask        each question onset      anchor word written on the kraft, caption carries the sentence
+ *   cue        reveal-230 …     task line written on the kraft ("You get 5 seconds to
+ *                               look at the home page."), then left alone to be read
+ *   push-in    reveal-150 … reveal-48   camera eases onto the clipping and settles
+ *   gesture    reveal-48 … reveal-22    Zig: point → present, leading the flap
+ *   flip open  reveal-44 … reveal+11    taped kraft flap peels, turns up over the page
+ *                                       (~0.5 s, page still blank), passes upright on the
+ *                                       reveal frame and falls onto the desk above the clipping
+ *   READ       reveal … cover-1         exactly readFrames frames; only the stopwatch moves,
+ *                                       plus the flap lifting off the desk in the last 0.5 s
+ *   flip shut  cover … cover+11         flap falls onto the page; from cover on the page is
+ *                                       blank, slap + thump at cover+11
+ *   ask        each question onset      anchor word written on the kraft under the cue,
+ *                                       caption carries the sentence
  */
 
 type Cam = {x: number; y: number; s: number};
@@ -35,7 +41,7 @@ const camAt = (f: number, a: Anchors): Cam => {
   const keys: Array<[number, Cam, "inout" | "linear"]> = [
     [0, SETUP_A, "linear"],
     [a.reveal - 150, SETUP_B, "linear"],
-    [a.reveal - 16, READ_A, "inout"],
+    [a.reveal - 48, READ_A, "inout"],
     [a.cover, READ_B, "inout"],
     [a.questions[0] - 30, READ_B, "linear"],
     [a.questions[0] + 70, ASK, "inout"],
@@ -68,8 +74,8 @@ const run = (f: number, f0: number, [a, b]: number[], framesPerSprite: number): 
 };
 
 const zigAt = (f: number, a: Anchors): number => {
-  if (f < a.reveal - 26) return poses.point;
-  if (f < a.reveal - 2) return run(f, a.reveal - 26, poses.pointToPresent, 2);
+  if (f < a.reveal - 48) return poses.point;
+  if (f < a.reveal - 22) return run(f, a.reveal - 48, poses.pointToPresent, 2);
   const thinkAt = a.cover + SLAP_DELAY + 8;
   if (f < thinkAt) return poses.present;
   return run(f, thinkAt, poses.presentToThink, 2);
@@ -111,7 +117,7 @@ export const HomepageRecall: React.FC<RecallInput> = (input) => {
         {page.label ? <PencilLabel text={page.label} left={CLIP.cx - CLIP.w / 2 + 16} top={CLIP.cy + CLIP.h / 2 + 6} /> : null}
         <Stopwatch progress={readProgress} />
 
-        <Clipping page={page} showPrint={showPrint}>
+        <Clipping page={page} showPrint={showPrint} theta={flapAngle(frame, reveal, cover)}>
           <KraftCover frame={frame} reveal={reveal} cover={cover} questions={questions} />
         </Clipping>
 
@@ -121,7 +127,7 @@ export const HomepageRecall: React.FC<RecallInput> = (input) => {
       <Captions input={input} frame={frame} />
 
       <Audio src={staticFile(input.audio.file)} />
-      <Sequence from={reveal - 14} layout="none">
+      <Sequence from={reveal - 22} layout="none">
         <Audio src={staticFile("sfx/whoosh.wav")} volume={0.3} />
       </Sequence>
       <Sequence from={cover + SLAP_DELAY} layout="none">
