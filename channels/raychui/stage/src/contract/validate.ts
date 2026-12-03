@@ -115,6 +115,9 @@ const checkElement = (c: Ctx, path: string, el: Element) => {
     case "inkCard":
       checkColor(c, `${path}.fill`, el.fill);
       break;
+    case "placeholder":
+      checkColor(c, `${path}.color`, el.color);
+      break;
   }
   if (el.type === "group" || el.type === "inkCard") {
     el.children?.forEach((ch, i) => checkElement(c, `${path}.children[${i}]`, ch));
@@ -199,6 +202,10 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
     if (i > 0 && a.start < acts[i - 1].end) {
       add(c, `${p}.start`, `动作时间倒序或重叠（${a.start} 早于上一个动作结束 ${acts[i - 1].end}）`);
     }
+    // 动作库里一个动作持续到下一个开始，所以按动作取用时动作要首尾相接
+    if (route.zig.source.kind === "library" && i > 0 && a.start > acts[i - 1].end) {
+      add(c, `${p}.start`, `按动作库取用时动作要首尾相接（${a.start} 晚于上一个动作结束 ${acts[i - 1].end}）`);
+    }
   });
   route.zig.holds.forEach((h, i) => {
     const p = `zig.holds[${i}]`;
@@ -281,8 +288,10 @@ export const listAssets = (data: EpisodeData): AssetRef[] => {
   data.layout.decor.forEach((d, di) => d.elements.forEach((el, i) => walk(`decor[${di}].elements[${i}]`, el)));
   data.layout.stations.forEach((s, si) => s.elements.forEach((el, i) => walk(`stations[${si}].elements[${i}]`, el)));
   const src = data.route.zig.source;
-  R("zig.source.src", framePath(src.src, 0));
-  R("zig.source.src", framePath(src.src, src.count - 1));
+  if (src.kind === "sequence") {
+    R("zig.source.src", framePath(src.src, 0));
+    R("zig.source.src", framePath(src.src, src.count - 1));
+  }
   for (const [name, item] of Object.entries(src.items)) R(`zig.source.items.${name}.src`, item.src);
   data.route.audio.forEach((a, i) => R(`audio[${i}].src`, a.src));
   data.route.sfx.forEach((s, i) => R(`sfx[${i}].src`, s.src));

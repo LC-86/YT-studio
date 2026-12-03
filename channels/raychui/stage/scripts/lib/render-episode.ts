@@ -1,0 +1,139 @@
+// 从本期数据渲出成片（render 与 previz 命令共用）。
+// 步骤：校验数据与素材 → 核对大文件清单 → 小炸按动作库取用（kind library）→ 打包底座 → 渲染。
+// 任何一步不合法都不产出输出文件。
+import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
+import path from "node:path";
+import {formatProblems} from "../../src/contract/validate";
+import type {EpisodeData} from "../../src/contract/schema";
+import {PUBLIC} from "../../src/theme";
+import type {ZigPlan} from "../../src/zigPlan";
+import {loadEpisode} from "./episode";
+import {mediaRoot, verifyForRender} from "./media";
+import {takeZigWithDir, ZigTakeError} from "./zig-take";
+
+const ROOT = path.resolve(import.meta.dirname, "../..");
+
+export type RenderOptions = {
+  dataDir: string;
+  assetsDir: string;
+  out: string;
+  manifest?: string;
+  frames?: [number, number] | null;
+  concurrency?: number | null;
+  /** 不压视频，把每帧存成 PNG（out 是目录） */
+  sequence?: boolean;
+  /** 动作库取用结果的缓存目录，默认 .work/zig */
+  zigCache?: string;
+  log?: (line: string) => void;
+};
+
+/** 各步用时（秒） */
+export type Timings = {check: number; zig: number; bundle: number; render: number; total: number};
+
+export type RenderResult =
+  | {ok: true; data: EpisodeData; zig?: ZigPlan; frames: number; timings: Timings}
+  | {ok: false; message: string};
+
+const since = (t: number) => (Date.now() - t) / 1000;
+
+export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => {
+  const log = o.log ?? ((l: string) => console.log(l));
+  const t0 = Date.now();
+  const timings: Timings = {check: 0, zig: 0, bundle: 0, render: 0, total: 0};
+
+  const loaded = loadEpisode(o.dataDir, o.assetsDir);
+  if (!loaded.ok) return {ok: false, message: `本期数据不合法，未渲染：\n${formatProblems(loaded.problems)}`};
+  const mediaProblems = await verifyForRender(o.assetsDir, o.manifest);
+  if (mediaProblems.length) return {ok: false, message: `大文件库与清单不符，未渲染：\n${mediaProblems.join("\n")}`};
+  timings.check = since(t0);
+
+  let zig: ZigPlan | undefined;
+  let zigDir: string | undefined;
+  if (loaded.data.route.zig.source.kind === "library") {
+    const tz = Date.now();
+    log("小炸：按路线从动作库取用…");
+    try {
+      const got = await takeZigWithDir(loaded.data.route, o.zigCache);
+      zig = got.plan;
+      zigDir = got.dir;
+    } catch (err) {
+      if (err instanceof ZigTakeError) return {ok: false, message: `本期数据不合法，未渲染：\n${formatProblems(err.problems)}`};
+      throw err;
+    }
+    timings.zig = since(tz);
+    const slides = zig.walks.filter((w) => w.mode === "slide").length;
+    log(`  ${zig.frames.length} 帧，走路 ${zig.walks.length} 段${slides ? `，其中 ${slides} 段滑步（见预演报告）` : ""}（${timings.zig.toFixed(1)} 秒）`);
+  }
+
+  // 临时 public：episode → 本期素材根，stage → 底座素材，zig-take → 小炸取用结果。符号链接直接转进打包结果，不复制大文件。
+  const work = path.join(ROOT, ".work", `public-${process.pid}`);
+  rmSync(work, {recursive: true, force: true});
+  mkdirSync(work, {recursive: true});
+  symlinkSync(o.assetsDir, path.join(work, PUBLIC.episode));
+  symlinkSync(path.join(mediaRoot(), "stage"), path.join(work, PUBLIC.stage));
+  if (zigDir) symlinkSync(zigDir, path.join(work, PUBLIC.zig));
+
+  const tmpOut = `${o.out}.part-${process.pid}.mp4`;
+  try {
+    const {bundle} = await import("@remotion/bundler");
+    const {renderFrames, renderMedia, selectComposition} = await import("@remotion/renderer");
+    const tb = Date.now();
+    log("打包底座…");
+    const serveUrl = await bundle({
+      entryPoint: path.join(ROOT, "src/index.ts"),
+      publicDir: work,
+      onSymlinkDetected: () => {},
+    });
+    const inputProps = {...loaded.raw, ...(zig ? {zig} : {})};
+    const composition = await selectComposition({serveUrl, id: "Stage", inputProps});
+    timings.bundle = since(tb);
+    const frameRange = o.frames ?? null;
+    const nFrames = frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
+    log(`渲染 ${nFrames} 帧（${composition.width}×${composition.height}，${composition.fps}fps）…`);
+    let lastPct = -10;
+    const tr = Date.now();
+    const concurrency = o.concurrency ?? null;
+    const onProgress = (progress: number) => {
+      const pct = Math.floor(progress * 100);
+      if (pct >= lastPct + 10) {
+        lastPct = pct;
+        log(`  ${pct}%（${since(tr).toFixed(0)} 秒）`);
+      }
+    };
+    if (o.sequence) {
+      if (existsSync(o.out) && readdirSync(o.out).length) return {ok: false, message: `输出目录不是空的，不覆盖：${o.out}`};
+      mkdirSync(o.out, {recursive: true});
+      await renderFrames({
+        composition,
+        serveUrl,
+        inputProps,
+        outputDir: o.out,
+        imageFormat: "png",
+        frameRange,
+        concurrency,
+        onStart: () => {},
+        onFrameUpdate: (n) => onProgress(n / nFrames),
+      });
+    } else {
+      mkdirSync(path.dirname(o.out), {recursive: true});
+      await renderMedia({
+        composition,
+        serveUrl,
+        codec: "h264",
+        imageFormat: "jpeg",
+        outputLocation: tmpOut,
+        inputProps,
+        frameRange,
+        concurrency,
+        onProgress: ({progress}) => onProgress(progress),
+      });
+      renameSync(tmpOut, o.out);
+    }
+    timings.render = since(tr);
+    timings.total = since(t0);
+    return {ok: true, data: loaded.data, zig, frames: nFrames, timings};
+  } finally {
+    rmSync(tmpOut, {force: true});
+    rmSync(work, {recursive: true, force: true});
+  }
+};

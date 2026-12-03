@@ -62,7 +62,8 @@ export const CAPTION = {
 } as const;
 
 /** 底座运行时的素材前缀（渲染脚本把这些目录接进 Remotion 的 public） */
-export const PUBLIC = {episode: "episode", stage: "stage"} as const;
+/** zig：按动作库取用的小炸画面（取用目录） */
+export const PUBLIC = {episode: "episode", stage: "stage", zig: "zig-take"} as const;
 
 /** 小炸压在所有纸面内容之上 */
 export const ZIG_Z = 30;
