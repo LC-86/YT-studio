@@ -62,7 +62,7 @@ const UNIT_WORD: Record<Unit, string> = {ms: "milliseconds", s: "seconds", min: 
 
 export const STAMP_TEXT = {hypothetical: "SUPPOSE", measured: "MEASURED", reported: "REPORTED"} as const;
 
-export type Axis = {unit: Unit; max: number; step: number; ticks: number[]; caption: string; x: (sec: number) => number};
+export type Axis = {unit: Unit; max: number; step: number; ticks: number[]; caption: string; x: (sec: number) => number; x0: number; x1: number};
 
 export type Timeline = {
   voiceEnd: number;
@@ -101,7 +101,8 @@ export const parseValue = (v: string): number | null => {
 
 const fmt = (n: number) => String(Math.round(n * 100) / 100);
 
-export const makeAxis = (input: ComparisonInput): Axis => {
+/** Ruler scale for the values; x0/x1 are the ruler ends in COMPARE-zone pixels (layout picks them). */
+export const makeAxis = (input: ComparisonInput, x0: number = RULER.x0, x1: number = RULER.x1): Axis => {
   const maxSec = Math.max(...input.items.map((i) => i.seconds));
   const unit: Unit =
     input.axisUnit ?? (maxSec < 1 ? "ms" : maxSec <= 120 ? "s" : maxSec <= 7200 ? "min" : maxSec <= 172800 ? "h" : "d");
@@ -120,8 +121,8 @@ export const makeAxis = (input: ComparisonInput): Axis => {
   const n = Math.round(best.max / best.step);
   const ticks = Array.from({length: n + 1}, (_, i) => Number(fmt(i * best.step)));
   const caption = `${input.title} · ${input.quantity} (${UNIT_WORD[unit]})`;
-  const x = (sec: number) => RULER.x0 + (sec / UNIT_SEC[unit] / best.max) * (RULER.x1 - RULER.x0);
-  return {unit, max: best.max, step: best.step, ticks, caption, x};
+  const x = (sec: number) => x0 + (sec / UNIT_SEC[unit] / best.max) * (x1 - x0);
+  return {unit, max: best.max, step: best.step, ticks, caption, x, x0, x1};
 };
 
 export const tickLabel = (axis: Axis, v: number, last: boolean) => (last ? `${fmt(v)} ${axis.unit}` : fmt(v));

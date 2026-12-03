@@ -67,10 +67,12 @@ export const InkCard: React.FC<{
   heavy?: boolean;
   /** Pencil-dashed outline: a value that has not happened yet (target). */
   dashed?: boolean;
+  /** Paper fibre speckle; a unique id per card on screen (flags use their pole x). */
+  grain?: number;
   style?: React.CSSProperties;
   pad?: string;
   children?: React.ReactNode;
-}> = ({width, height, seed = 1, fill = COLORS.card, heavy, dashed, style, pad = "14px 16px", children}) => {
+}> = ({width, height, seed = 1, fill = COLORS.card, heavy, dashed, grain, style, pad = "14px 16px", children}) => {
   const sw = heavy ? 5 : 4;
   const path = wobbleRectPath(width, height, seed, heavy ? 5 : 3.6, 6, sw);
   return (
@@ -82,9 +84,24 @@ export const InkCard: React.FC<{
         style={{position: "absolute", inset: 0, overflow: "visible"}}
       >
         <path d={path} fill={heavy ? "rgba(26,26,26,0.16)" : "rgba(26,26,26,0.08)"} transform={heavy ? "translate(6 7)" : "translate(3 4)"} />
+        {grain ? (
+          <>
+            <defs>
+              <filter id={`grain-${grain}`} x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={grain} />
+                <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0 0.18  0.9 0 0 0 -0.36" />
+              </filter>
+              <clipPath id={`grain-clip-${grain}`}>
+                <path d={path} />
+              </clipPath>
+            </defs>
+            <path d={path} fill={fill} />
+            <rect width={width} height={height} filter={`url(#grain-${grain})`} clipPath={`url(#grain-clip-${grain})`} />
+          </>
+        ) : null}
         <path
           d={path}
-          fill={fill}
+          fill={grain ? "none" : fill}
           stroke={COLORS.ink}
           strokeWidth={sw}
           strokeLinejoin="round"

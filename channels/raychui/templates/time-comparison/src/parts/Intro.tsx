@@ -2,14 +2,17 @@ import React from "react";
 import {Easing, Img, interpolate, staticFile} from "remotion";
 import {balancedWrap, measure, widest} from "../fit";
 import {STAMP_TEXT, type ComparisonInput, type Timeline} from "../input";
+import type {ZigGeom} from "../layout";
 import {pop, progress} from "../motion";
-import {COLORS, FONT_HAND, FONT_MARKER} from "../theme";
+import {COLORS, FONT_HAND, FONT_MARKER, WIDTH} from "../theme";
 import {DrawPath, InkCard, Stamp} from "./Ink";
 
 /*
  * TITLE zone (world 0,0): the title is the only thing on screen when the camera arrives, so it is
  * the first focus. An optional lead card is written in on its trigger; an early evidence stamp
- * (e.g. on "Say…") is pressed beside the title. No character here: Zig waits at the ruler.
+ * (e.g. on "Say…") is pressed beside the title. Zig already stands at his screen spot (the paper scrolls
+ * behind him on the way down), so the heading starts just past his pen; when the title framing opens
+ * the segment he writes the heading in.
  * RECAP zone (world RECAP_X,0): the P31-revision callback — stamp + line + sticky notes, FILED.
  */
 const TITLE_WITH_LEAD = {left: 110, top: 150, size: 64};
@@ -20,6 +23,9 @@ const LEAD = {left: 116, top: 300, size: 36, maxW: 600, rot: -1.2};
 const EV_SIZE = 34;
 
 export type IntroGeom = {
+  /** Heading is written in on screen (title framing opens the segment, no recap pan). */
+  write: boolean;
+  leadLeft: number;
   titleSize: number;
   titlePos: {left: number; top: number};
   /** Where an early evidence stamp is pressed (right of the title row), world px. */
@@ -29,23 +35,29 @@ export type IntroGeom = {
   leadH: number;
 };
 
-export const introGeom = (input: ComparisonInput, tl: Timeline): IntroGeom => {
+export const introGeom = (input: ComparisonInput, tl: Timeline, zig: ZigGeom): IntroGeom => {
   const pos = input.lead ? TITLE_WITH_LEAD : TITLE_ALONE;
-  const ev = tl.evidenceSpot === "title" ? measure(STAMP_TEXT[input.evidence.kind], `400 ${EV_SIZE}px ${FONT_MARKER}`) + 60 : 0;
+  // keep clear of Zig: start past his pen tip when he stands left, stop short of him when he stands right
+  const left = zig.side === -1 ? Math.max(pos.left, Math.ceil(zig.tip.x + 16)) : pos.left;
+  const room = zig.side === -1 ? WIDTH - left - 60 : Math.min(TITLE_MAX_W, zig.body.l - 30 - left);
+  const ev = tl.evidenceSpot === "title" && tl.tilt && tl.evidenceAt < tl.tilt[0] ? measure(STAMP_TEXT[input.evidence.kind], `400 ${EV_SIZE}px ${FONT_MARKER}`) + 60 : 0;
   const tw = measure(input.title.toUpperCase(), `400 ${pos.size}px ${FONT_MARKER}`) * 1.0 + measure(input.quantity, `700 ${pos.size * 0.62}px ${FONT_HAND}`) + 60;
-  const titleSize = Math.floor(Math.min(pos.size, (pos.size * (TITLE_MAX_W - ev)) / tw));
+  const titleSize = Math.floor(Math.min(pos.size, (pos.size * (room - ev)) / tw));
   if (titleSize < TITLE_MIN) throw new Error(`title + quantity are too long for the heading ("${input.title}" / "${input.quantity}"); shorten them`);
-  const titlePos = {left: pos.left, top: pos.top};
+  const titlePos = {left, top: pos.top};
   const qSize = Math.round(titleSize * 0.62);
   const evStart = {
-    x: pos.left + measure(input.title.toUpperCase(), `400 ${titleSize}px ${FONT_MARKER}`) + 22 + 22 + measure(input.quantity, `700 ${qSize}px ${FONT_HAND}`) + 34,
+    x: left + measure(input.title.toUpperCase(), `400 ${titleSize}px ${FONT_MARKER}`) + 22 + 22 + measure(input.quantity, `700 ${qSize}px ${FONT_HAND}`) + 34,
     y: pos.top + (titleSize + 9 - (EV_SIZE + 9)) / 2,
   };
-  if (!input.lead) return {titleSize, titlePos, evStart, leadLines: [], leadW: 0, leadH: 0};
+  const write = !tl.pan;
+  const leadLeft = left + (LEAD.left - pos.left);
+  if (!input.lead) return {write, leadLeft, titleSize, titlePos, evStart, leadLines: [], leadW: 0, leadH: 0};
   const font = `700 ${LEAD.size}px ${FONT_HAND}`;
-  const leadLines = balancedWrap(input.lead.text, font, LEAD.maxW);
+  const leadMax = Math.min(LEAD.maxW, (zig.side === -1 ? WIDTH - 60 : zig.body.l - 30) - leadLeft - 64);
+  const leadLines = balancedWrap(input.lead.text, font, leadMax);
   if (leadLines.length > 2) throw new Error(`lead.text needs ${leadLines.length} lines; keep it to one short sentence (2 lines max)`);
-  return {titleSize, titlePos, evStart, leadLines, leadW: Math.ceil(widest(leadLines, font) + 64), leadH: Math.ceil(leadLines.length * LEAD.size * 1.25 + 40)};
+  return {write, leadLeft, titleSize, titlePos, evStart, leadLines, leadW: Math.ceil(widest(leadLines, font) + 64), leadH: Math.ceil(leadLines.length * LEAD.size * 1.25 + 40)};
 };
 
 export const TitleZone: React.FC<{input: ComparisonInput; tl: Timeline; geom: IntroGeom; t: number}> = ({input, tl, geom, t}) => {
@@ -54,7 +66,18 @@ export const TitleZone: React.FC<{input: ComparisonInput; tl: Timeline; geom: In
   const write = lead ? progress(t, lead.at + 0.06, lead.at + 0.06 + Math.min(0.9, 0.035 * lead.text.length), Easing.linear) : 0;
   return (
     <>
-      <div style={{position: "absolute", left: geom.titlePos.left, top: geom.titlePos.top, display: "flex", alignItems: "baseline", gap: 22}}>
+      <div
+        style={{
+          position: "absolute",
+          left: geom.titlePos.left,
+          top: geom.titlePos.top,
+          display: "flex",
+          alignItems: "baseline",
+          gap: 22,
+          // written in from Zig's pen when the heading opens the segment
+          clipPath: geom.write && t < 0.85 ? `inset(-30px ${100 - progress(t, 0.05, 0.85, Easing.linear) * 100}% -30px -30px)` : undefined,
+        }}
+      >
         <Stamp fontSize={geom.titleSize} style={{rotate: "-3deg"}}>
           {input.title.toUpperCase()}
         </Stamp>
@@ -65,7 +88,7 @@ export const TitleZone: React.FC<{input: ComparisonInput; tl: Timeline; geom: In
         <div
           style={{
             position: "absolute",
-            left: LEAD.left,
+            left: geom.leadLeft,
             top: LEAD.top,
             rotate: `${LEAD.rot}deg`,
             transformOrigin: "0% 0%",
@@ -99,22 +122,35 @@ export const TitleZone: React.FC<{input: ComparisonInput; tl: Timeline; geom: In
 };
 
 /**
- * An evidence stamp spoken early (e.g. on "Say…") is pressed beside the title, then slides down
- * with the camera and settles at its spot on the index line under the ruler — one stamp, always visible.
+ * An evidence stamp spoken early (e.g. on "Say…") stays visible until it settles at its spot on the
+ * index line under the ruler — one stamp, never a jump:
+ *   said before the camera moves → pressed beside the title, slides down with the camera;
+ *   said during the move         → appears at Zig's pen tip (he keeps his screen spot) and he sets it down.
  */
-export const EvidenceTraveller: React.FC<{input: ComparisonInput; tl: Timeline; geom: IntroGeom; t: number; end: {x: number; y: number}}> = ({
-  input,
-  tl,
-  geom,
-  t,
-  end,
-}) => {
+export const EvidenceTraveller: React.FC<{
+  input: ComparisonInput;
+  tl: Timeline;
+  geom: IntroGeom;
+  zig: ZigGeom;
+  t: number;
+  /** camera's downward progress at t (0 title framing … 1 compare framing) */
+  down: number;
+  compareY: number;
+  end: {x: number; y: number};
+}> = ({input, tl, geom, zig, t, down, compareY, end}) => {
   if (tl.evidenceSpot !== "title" || !tl.tilt) return null;
   const s = pop(t, tl.evidenceAt);
   if (s <= 0) return null;
-  const p = progress(t, tl.tilt[0] + 0.05, tl.tilt[1] - 0.05);
-  const x = geom.evStart.x + (end.x - geom.evStart.x) * p;
-  const y = geom.evStart.y + (end.y - geom.evStart.y) * p;
+  const byZig = tl.evidenceAt >= tl.tilt[0];
+  const w = measure(STAMP_TEXT[input.evidence.kind], `400 ${EV_SIZE}px ${FONT_MARKER}`) + 22;
+  const start = byZig
+    ? {x: zig.side === -1 ? zig.tip.x + 6 : zig.tip.x - 6 - w, y: zig.tip.y + 18 + compareY * down}
+    : geom.evStart;
+  const p = byZig
+    ? progress(t, tl.evidenceAt + 0.3, Math.max(tl.evidenceAt + 1.0, tl.tilt[1] + 0.1))
+    : progress(t, tl.tilt[0] + 0.05, tl.tilt[1] - 0.05);
+  const x = start.x + (end.x - start.x) * p;
+  const y = start.y + (end.y - start.y) * p;
   const size = 1 + (27 / EV_SIZE - 1) * p;
   return (
     <div

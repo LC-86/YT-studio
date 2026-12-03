@@ -30,13 +30,44 @@ export const CAPTION = {
   said: "#721F2E",
 } as const;
 
-// Zig sprite (v11): 644x874 frames, feet at y=849, 30 fps. He stands at the right end of the
-// ruler (COMPARE zone). Rest = 1112 (calm smile, arms down). One gesture: cut to 1060 (same
-// stance), raise the arm 1057→1045 (contiguous v11 frames), hold, lower 1045→1057, back to rest.
-export const ZIG = {width: 644, height: 874, feetY: 849, fps: 30, rest: 1112, armDown: 1057, point: 1045} as const;
-export const ZIG_SPOT = {x: 1172, feetY: 432, displayH: 300} as const;
-/** Area Zig occupies in the COMPARE zone; flags and the outro note keep clear of it. */
-export const ZIG_BOX = {l: 1098, r: 1280, t: 130, b: 440} as const;
+// Zig sprite (v11): 644x874 frames, feet at (322, 849), 30 fps. Poses used (contiguous v11 frames):
+//   rest 1112 (calm smile) · point: raise 1057→1045, hold 1045 (grin, fist at HAND) · think 585→598 ("?" at 592).
+// The v11 pen (props/pen.png) is drawn in the fist only on the pointing hold, as in v11 ZigActor (HAND, showPen).
+export const ZIG = {
+  width: 644,
+  height: 874,
+  feetX: 322,
+  feetY: 849,
+  fps: 30,
+  rest: 1112,
+  armDown: 1057,
+  point: 1045,
+  think0: 585,
+  think1: 598,
+  hand: {x: 500, y: 568},
+  /** v11 scale (displayH 500, visible body ~335 px); the actor reads at this size, not as a corner sticker. */
+  displayH: 470,
+  /** Feet line in zone pixels (title and compare framings share it: the paper scrolls behind him). */
+  standY: 432,
+  pen: {w: 88, rot: -8},
+} as const;
+export const ZIG_SCALE = ZIG.displayH / ZIG.height;
+/** Pen tip relative to the feet, facing right (v11 pen geometry: tip at 97%/47% of the image, pivot 14%/55%). */
+export const ZIG_TIP = (() => {
+  const S = ZIG_SCALE;
+  const w = ZIG.pen.w;
+  const h = (w * 120) / 280;
+  const ox = ZIG.hand.x * S - 14 + 0.14 * w;
+  const oy = ZIG.hand.y * S - 18 + 0.55 * h;
+  const dx = (0.968 - 0.14) * w;
+  const dy = (0.467 - 0.55) * h;
+  const a = (ZIG.pen.rot * Math.PI) / 180;
+  return {dx: ox + dx * Math.cos(a) - dy * Math.sin(a) - ZIG.feetX * S, dy: oy + dx * Math.sin(a) + dy * Math.cos(a) - ZIG.feetY * S};
+})();
+/** Body extent around the feet (widest of rest/point/think), facing right; the pen goes beyond `r`. */
+export const ZIG_BODY = {l: -(ZIG.feetX - 100) * ZIG_SCALE, r: (516 - ZIG.feetX) * ZIG_SCALE, t: -(ZIG.feetY - 255) * ZIG_SCALE, b: 18} as const;
+/** Where Zig stands: beside the key value, his pen tip just over its card's outer edge. */
+export const ZIG_STAND = {cardLeft: 300, overlap: 14, minEdge: 20, farEnd: 1180, nearMin: 420, nearMax: 640} as const;
 
 /*
  * One sheet, no cuts. Zones are laid out in their own screen pixels and placed on the sheet:

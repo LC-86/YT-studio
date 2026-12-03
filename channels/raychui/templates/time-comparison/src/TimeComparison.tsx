@@ -2,20 +2,23 @@ import React, {useMemo} from "react";
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from "remotion";
 import {measure} from "./fit";
 import {useFontsReady} from "./fonts";
-import {makeAxis, validate, type ComparisonInput, type Timeline} from "./input";
+import {validate, type ComparisonInput, type Timeline} from "./input";
 import {makeLayout} from "./layout";
 import {Captions} from "./parts/Captions";
 import {Compare} from "./parts/Compare";
 import {EvidenceTraveller, RecapZone, TitleZone, introGeom} from "./parts/Intro";
-import {COLORS, COMPARE_Y, FONT_HAND, FONT_MARKER, FPS, HEIGHT, RECAP_X, RULER, WIDTH} from "./theme";
+import {ZigActor, zigPlan} from "./parts/Zig";
+import {COLORS, COMPARE_Y, FONT_HAND, FONT_MARKER, FPS, HEIGHT, RECAP_X, RULER, WIDTH, ZIG} from "./theme";
 
 /*
  * Channel master "time comparison" (from the accepted P31 revision).
  *   recap    0 … until            optional callback to the section being closed (stickies, FILED)
  *   pan      until … until+1.2    camera slides to the title; both zones share the frame mid-pan
- *   title    … tilt               title first; optional lead card; early evidence stamp beside it
- *   tilt     first-2.0 … first-1.0   camera moves down; the ruler draws while the title leaves and
- *                                    Zig (standing at the ruler's end) comes in and points once
+ *   title    … tilt               title first (Zig writes it in when it opens the segment); optional
+ *                                  lead card he points at; early evidence stamp beside it
+ *   tilt     first-2.0 … first-1.0   camera moves down; Zig keeps his screen spot while the sheet scrolls,
+ *                                    the ruler draws as the title leaves and he points along it
+ *   (Zig: parts/Zig.tsx — points at later values, thinks through the method, pen on the key card)
  *   numbers  each item.at          taped flag with label + value + unit pops in on the spoken number
  *   method   method.at … end       dashed exploring path + handwritten label; ghost ring on an empty target
  *   outro    outro.at              taped sticky note under the ruler's end
@@ -29,9 +32,12 @@ const TITLE_CAM: Cam = {x: WIDTH / 2, y: HEIGHT / 2};
 const RECAP_CAM: Cam = {x: RECAP_X + 560, y: HEIGHT / 2};
 const COMPARE_CAM: Cam = {x: WIDTH / 2, y: COMPARE_Y + HEIGHT / 2};
 
+const downAt = (t: number, tl: Timeline): number =>
+  tl.tilt ? interpolate(t, tl.tilt, [0, 1], {easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp"}) : 1;
+
 const camAt = (t: number, tl: Timeline): Cam => {
   if (!tl.tilt) return COMPARE_CAM;
-  const down = interpolate(t, tl.tilt, [0, 1], {easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const down = downAt(t, tl);
   const across = tl.pan ? interpolate(t, tl.pan, [0, 1], {easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp"}) : 1;
   return {
     x: RECAP_CAM.x + (TITLE_CAM.x - RECAP_CAM.x) * (tl.pan ? across : 1) + (COMPARE_CAM.x - TITLE_CAM.x) * down,
@@ -75,12 +81,13 @@ export const TimeComparison: React.FC<ComparisonInput> = (input) => {
   const t = frame / FPS;
   const ready = useFontsReady();
   const tl = useMemo(() => validate(input), [input]);
-  const axis = useMemo(() => makeAxis(input), [input]);
   const geo = useMemo(() => {
     if (!ready) return null;
     checkRecap(input);
-    return {layout: makeLayout(input, axis, tl.keyIndex), intro: introGeom(input, tl)};
-  }, [ready, input, axis, tl]);
+    const layout = makeLayout(input, tl.keyIndex);
+    const intro = introGeom(input, tl, layout.zig);
+    return {layout, intro, plan: zigPlan(input, tl, intro.write)};
+  }, [ready, input, tl]);
 
   const cam = camAt(t, tl);
   return (
@@ -96,14 +103,19 @@ export const TimeComparison: React.FC<ComparisonInput> = (input) => {
               </div>
             ) : null}
             <div style={{position: "absolute", left: 0, top: COMPARE_Y, width: WIDTH, height: HEIGHT}}>
-              <Compare input={input} tl={tl} axis={axis} layout={geo.layout} t={t} />
+              <Compare input={input} tl={tl} layout={geo.layout} t={t} />
             </div>
+            {/* Zig keeps his screen spot while the camera moves down: the sheet scrolls behind him */}
+            <ZigActor t={t} plan={geo.plan} zig={geo.layout.zig} feetY={ZIG.standY + COMPARE_Y * downAt(t, tl)} />
             {/* index row: top RULER.y+70, centred against a 1- or 2-line caption block */}
             <EvidenceTraveller
               input={input}
               tl={tl}
               geom={geo.intro}
+              zig={geo.layout.zig}
               t={t}
+              down={downAt(t, tl)}
+              compareY={COMPARE_Y}
               end={{x: 90, y: COMPARE_Y + RULER.y + 70 + ((geo.layout.source ? 51 : 25) - 36) / 2}}
             />
           </>
