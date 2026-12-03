@@ -262,3 +262,50 @@ export const PrintedPage: React.FC<{page: PageCopy}> = ({page}) => {
     </div>
   );
 };
+
+/**
+ * Blank page shown whenever the copy must stay hidden (the flap is moving
+ * over it). Fixed bars, independent of the copy: it reveals nothing about
+ * length or wording.
+ */
+export const Skeleton: React.FC<{heroArt: PageCopy["heroArt"]}> = ({heroArt}) => {
+  const colW = heroArt === "none" ? PRINT_W - 2 * PAD : PRINT_W - 2 * PAD - ART_W - 18;
+  const bar = (w: number, h: number, extra?: React.CSSProperties): React.CSSProperties => ({
+    width: w,
+    height: h,
+    borderRadius: h / 2,
+    background: "#E2DDD3",
+    ...extra,
+  });
+  return (
+    <div style={{position: "absolute", inset: 0}}>
+      <div style={{position: "absolute", left: 0, top: 0, right: 0, height: BAR_H, background: "#EEEBE3"}} />
+      <div style={{position: "absolute", left: PAD, top: HEADER_TOP, ...bar(22, 22, {borderRadius: 6})}} />
+      <div style={{position: "absolute", right: PAD, top: HEADER_TOP + 9, display: "flex", gap: 16}}>
+        {[34, 30, 38].map((w, i) => (
+          <div key={i} style={bar(w, 6)} />
+        ))}
+      </div>
+      <div style={{position: "absolute", left: PAD, top: HERO_TOP + 34, display: "flex", flexDirection: "column", gap: 16}}>
+        <div style={bar(colW * 0.86, 30)} />
+        <div style={bar(colW * 0.72, 30)} />
+        <div style={bar(colW * 0.5, 30)} />
+        <div style={bar(colW * 0.56, 12, {marginTop: 10})} />
+        <div style={bar(116, 38, {borderRadius: 7, marginTop: 14})} />
+      </div>
+      {heroArt === "abstract" ? (
+        <div
+          style={{
+            position: "absolute",
+            right: PAD - 6,
+            top: HERO_TOP + 6,
+            width: ART_W,
+            height: HERO_H - 12,
+            borderRadius: 14,
+            background: "#ECE8DF",
+          }}
+        />
+      ) : null}
+    </div>
+  );
+};

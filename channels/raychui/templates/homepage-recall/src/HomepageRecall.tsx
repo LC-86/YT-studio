@@ -3,8 +3,9 @@ import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, use
 import {sourceToFrame, validateInput, type Anchors, type RecallInput} from "./input";
 import {Captions} from "./parts/Captions";
 import {Clipping} from "./parts/Clipping";
-import {KraftCover} from "./parts/KraftCover";
-import {PencilLabel, StickyNote, Stopwatch, Zig, type ZigBeat} from "./parts/Props";
+import {KraftCover, SLAP_DELAY} from "./parts/KraftCover";
+import {PencilLabel, StickyNote, Stopwatch, Zig} from "./parts/Props";
+import poses from "./poses.json";
 import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
 
 /*
@@ -13,9 +14,11 @@ import {CLIP, COLORS, HEIGHT, WIDTH} from "./theme";
  * Beats are derived from the input anchors only:
  *   setup      0 … reveal-150   wide: clipping under kraft, Zig + optional sticky
  *   push-in    reveal-150 … reveal-16   camera eases onto the clipping, Zig turns to it
- *   grab       reveal-12 … reveal-1     kraft lifts (shadow grows), nothing readable yet
+ *   flip open  reveal-40 … reveal+5     taped kraft flap peels, lifts, falls over onto the desk
+ *                                       above the clipping (page shows a blank skeleton until reveal)
  *   READ       reveal … cover-1         exactly readFrames frames; only the stopwatch moves
- *   cover      cover                    kraft already down (slap + thump)
+ *   flip shut  cover-16 … cover+4       flap rises at the top edge, then falls onto the page;
+ *                                       from cover on the page is blank, slap + thump at cover+4
  *   ask        each question onset      anchor word written on the kraft, caption carries the sentence
  */
 
@@ -53,15 +56,23 @@ const camAt = (f: number, a: Anchors): Cam => {
   return keys[keys.length - 1][1];
 };
 
-const zigAt = (f: number, a: Anchors): ZigBeat => {
-  if (f < a.setupLine) return {pose: "idle", mode: "pingpong", local: f, facing: 1};
-  if (f < a.reveal - 150) return {pose: "present", mode: "pingpong", local: f - a.setupLine, facing: -1};
-  if (f < a.reveal - 12) return {pose: "point", mode: "pingpong", local: f - (a.reveal - 150), facing: 1};
-  if (f < a.reveal) return {pose: "push", mode: "hold", local: 0, facing: 1, hold: 276};
-  // Read window: one held frame, arms down, clear of the clipping.
-  if (f < a.cover) return {pose: "idle", mode: "hold", local: 0, facing: 1, hold: 1112};
-  if (f < a.cover + 40) return {pose: "push", mode: "once", local: (f - a.cover) * 0.6 + 4, facing: 1};
-  return {pose: "think", mode: "hold", local: 0, facing: 1, hold: 585};
+/*
+ * Zig stays on his spot outside the page. Two moves only, both played from
+ * contiguous v11 frames: point → present as the flap opens, present → think
+ * after it closes. Everything else is a held frame (no idle blinks).
+ */
+const run = (f: number, f0: number, [a, b]: number[], framesPerSprite: number): number => {
+  const k = Math.floor((f - f0) / framesPerSprite);
+  const n = Math.abs(b - a);
+  return a + Math.sign(b - a) * Math.min(n, Math.max(0, k));
+};
+
+const zigAt = (f: number, a: Anchors): number => {
+  if (f < a.reveal - 26) return poses.point;
+  if (f < a.reveal - 2) return run(f, a.reveal - 26, poses.pointToPresent, 2);
+  const thinkAt = a.cover + SLAP_DELAY + 8;
+  if (f < thinkAt) return poses.present;
+  return run(f, thinkAt, poses.presentToThink, 2);
 };
 
 export const HomepageRecall: React.FC<RecallInput> = (input) => {
@@ -74,11 +85,8 @@ export const HomepageRecall: React.FC<RecallInput> = (input) => {
   );
 
   const cam = camAt(frame, anchors);
-  // Slap: a few px of camera shake right after the cover lands.
-  const k = frame - cover;
-  const shake = k >= 0 && k < 10 ? Math.sin(k * 2.4) * 3 * (1 - k / 10) : 0;
   const tx = WIDTH / 2 - cam.x * cam.s;
-  const ty = HEIGHT / 2 - cam.y * cam.s + shake;
+  const ty = HEIGHT / 2 - cam.y * cam.s;
 
   const showPrint = frame >= reveal && frame < cover;
   const readProgress = interpolate(frame, [reveal, cover], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
@@ -100,23 +108,23 @@ export const HomepageRecall: React.FC<RecallInput> = (input) => {
         <Img src={staticFile("paper/lab-notes-canvas.png")} style={{position: "absolute", left: 0, top: 0, width: 3200, height: 1800}} />
 
         {input.setupNote ? <StickyNote kicker={input.setupNote.kicker} text={input.setupNote.text} /> : null}
-        {page.label ? <PencilLabel text={page.label} left={CLIP.cx - CLIP.w / 2 + 14} top={CLIP.cy - CLIP.h / 2 - 40} /> : null}
+        {page.label ? <PencilLabel text={page.label} left={CLIP.cx - CLIP.w / 2 + 16} top={CLIP.cy + CLIP.h / 2 + 6} /> : null}
         <Stopwatch progress={readProgress} />
 
         <Clipping page={page} showPrint={showPrint}>
           <KraftCover frame={frame} reveal={reveal} cover={cover} questions={questions} />
         </Clipping>
 
-        <Zig beat={zigAt(frame, anchors)} />
+        <Zig sprite={zigAt(frame, anchors)} />
       </div>
 
       <Captions input={input} frame={frame} />
 
       <Audio src={staticFile(input.audio.file)} />
-      <Sequence from={reveal - 9} layout="none">
+      <Sequence from={reveal - 14} layout="none">
         <Audio src={staticFile("sfx/whoosh.wav")} volume={0.3} />
       </Sequence>
-      <Sequence from={cover} layout="none">
+      <Sequence from={cover + SLAP_DELAY} layout="none">
         <Audio src={staticFile("sfx/thump.wav")} volume={0.5} />
       </Sequence>
     </AbsoluteFill>

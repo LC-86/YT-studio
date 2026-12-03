@@ -59,7 +59,7 @@ export type RecallInput = {
 export type Anchors = {
   /** Frame of the first fully readable frame of the page. */
   reveal: number;
-  /** First frame on which the kraft already covers the page (= reveal + readFrames). */
+  /** First frame on which the page is no longer readable (= reveal + readFrames); the flap lands a few frames later. */
   cover: number;
   questions: number[];
   setupLine: number;
