@@ -31,7 +31,7 @@ describe("十二站点占位预演数据", () => {
     expect(data.layout.stations).toHaveLength(12);
     expect(data.route.duration).toBeGreaterThan(9.5 * 60);
     expect(data.route.duration).toBeLessThan(10.5 * 60);
-    expect(data.route.audio.map((a) => a.src)).toEqual(["episodes/01-page-three/narration/full-final.wav"]);
+    expect(data.route.audio.map((a) => a.src)).toEqual(["episodes/01-page-three/narration/full-final-paced.wav"]);
     expect(data.words).toEqual(JSON.parse(readFileSync(path.join(EPISODE, "words.json"), "utf8")));
     expect(data.route.zig.source.kind).toBe("library");
   });

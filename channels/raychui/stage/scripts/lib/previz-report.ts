@@ -1,4 +1,4 @@
-// 预演报告：渲染耗时、滑步路段、站点停留与回访。
+// 预演报告：渲染耗时、滑步路段、站点停留与回访、镜头与小炸的运动。
 //
 // 停留：小炸脚底在 zig.path 上至少停 0.5 秒的时段。停在哪个站点按脚底落在哪个站点区域里判断。
 // 停留时的镜头取景：停留时段内第一个镜头关键帧（镜头追上来停住的取景）；时段内没有关键帧时取离开时刻的镜头。
@@ -89,6 +89,80 @@ export const analyzeRoute = (layout: Layout, route: Route, plan?: ZigPlan): Rout
   return {stops, revisits: findRevisits(stops), walks, slides: walks.filter((w) => w.mode === "slide")};
 };
 
+// ---------- 镜头与小炸的运动 ----------
+//
+// 逐帧（60 fps）取相邻两帧的镜头，算画面上的平移速度（镜头中心位移 × 两帧平均缩放 × fps，画面像素/秒）
+// 和缩放速度（|ln 缩放比| × fps，每秒变化比例）：
+// - 完全静止：两帧之间镜头中心和缩放都没有变化（只容浮点误差）；
+// - 缓移：有变化，但平移不到 30 画面像素/秒、缩放不到每秒 2%（检查工具按这个标准把镜头算作“静止”，不去判定它为什么动）；
+// - 明显运动：其余。
+// 原地站立：zig.path 上小炸脚底位置不变的时段（不设最短时长）；片尾那一段若最长，另给不算片尾的最长一段。
+
+const MOTION_FPS = 60;
+const STILL_EPS = 1e-6; // 两帧之间画面像素 / ln 缩放比，只容浮点误差
+const SLOW_PAN = 30; // 画面像素/秒
+const SLOW_ZOOM = 0.02; // 每秒 2%
+export const LONG_STILL = 6; // 秒，超过的静止段逐段列出
+
+export type Span = {start: number; end: number};
+export type Stand = Span & {x: number; y: number};
+export type Motion = {
+  duration: number;
+  /** 三类时长占全片的比例，0–1 */
+  share: {still: number; slow: number; moving: number};
+  /** 完全静止的连续时段（按时间先后） */
+  stills: Span[];
+  longestStill: Span | null;
+  longestStand: Stand | null;
+  /** 最长那段站立是片尾那一段时，不算片尾的最长一段；否则 null */
+  longestStandBeforeEnd: Stand | null;
+};
+
+const len = (s: Span) => s.end - s.start;
+const longest = <T extends Span>(xs: T[]): T | null => xs.reduce<T | null>((m, s) => (!m || len(s) > len(m) + 1e-9 ? s : m), null);
+
+export const analyzeMotion = (route: Route, fps = MOTION_FPS): Motion => {
+  const n = Math.round(route.duration * fps);
+  const cams = Array.from({length: n + 1}, (_, i) => cameraAt(route, i / fps));
+  let still = 0;
+  let slow = 0;
+  const stills: Span[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = cams[i];
+    const b = cams[i + 1];
+    const move = Math.hypot(b.x - a.x, b.y - a.y) * ((a.scale + b.scale) / 2);
+    const zoom = Math.abs(Math.log(b.scale / a.scale));
+    if (move < STILL_EPS && zoom < STILL_EPS) {
+      still++;
+      const last = stills[stills.length - 1];
+      if (last && Math.abs(last.end - i / fps) < 1e-9) last.end = (i + 1) / fps;
+      else stills.push({start: i / fps, end: (i + 1) / fps});
+    } else if (move * fps < SLOW_PAN && zoom * fps < SLOW_ZOOM) slow++;
+  }
+  const keys = route.zig.path;
+  const end = route.duration;
+  const pts = [{t: 0, x: keys[0].x, y: keys[0].y}, ...keys, {t: end, x: keys[keys.length - 1].x, y: keys[keys.length - 1].y}];
+  const stands: Stand[] = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    if (a.x !== b.x || a.y !== b.y || b.t <= a.t) continue;
+    const last = stands[stands.length - 1];
+    if (last && last.end === a.t && last.x === a.x && last.y === a.y) last.end = b.t;
+    else stands.push({start: a.t, end: b.t, x: a.x, y: a.y});
+  }
+  const top = longest(stands);
+  const atEnd = top !== null && Math.abs(top.end - end) < 1e-9;
+  return {
+    duration: route.duration,
+    share: {still: still / n, slow: slow / n, moving: (n - still - slow) / n},
+    stills,
+    longestStill: longest(stills),
+    longestStand: top,
+    longestStandBeforeEnd: atEnd ? longest(stands.filter((s) => s !== top)) : null,
+  };
+};
+
 // ---------- 报告 ----------
 
 const REASON: Record<NonNullable<ZigWalk["reason"]>, string> = {
@@ -112,6 +186,35 @@ export type ReportInput = {
   frames: number;
   timings: {check: number; zig: number; bundle: number; render: number; total: number};
   analysis: RouteAnalysis;
+  /** 镜头与小炸的运动：本片，以及 v11 的同样几个数作对照 */
+  motion?: {film: Motion; reference?: Motion};
+};
+
+const pct = (v: number) => `${Math.round(v * 1000) / 10}%`;
+const span = (s: Span | null) => (s ? `${fmt(len(s))} 秒（${clock(s.start)}–${clock(s.end)}）` : "没有");
+const stand = (m: Motion) =>
+  m.longestStand
+    ? `${span(m.longestStand)}${m.longestStandBeforeEnd ? `，是片尾那一段；不算片尾 ${span(m.longestStandBeforeEnd)}` : ""}`
+    : "没有";
+
+export const formatMotion = (film: Motion, reference?: Motion): string[] => {
+  const lines = ["## 镜头与小炸的运动", ""];
+  lines.push(
+    "镜头逐帧分三类：完全静止（两帧之间一点没动）、缓移（平移不到 30 画面像素/秒且缩放不到每秒 2%）、明显运动。原地站立指小炸脚底位置不变的时段。",
+    "",
+    "| | 镜头完全静止 | 缓移 | 明显运动 | 最长静止段 | 静止段（超过 6 秒的） | 小炸最长原地站立 |",
+    "|---|---:|---:|---:|---|---:|---|",
+  );
+  const row = (name: string, m: Motion) =>
+    `| ${name} | ${pct(m.share.still)} | ${pct(m.share.slow)} | ${pct(m.share.moving)} | ${span(m.longestStill)} | ` +
+    `${m.stills.length}（${m.stills.filter((s) => len(s) > LONG_STILL).length}） | ${stand(m)} |`;
+  lines.push(row("本片", film));
+  if (reference) lines.push(row(`v11（${clock(reference.duration)}）`, reference));
+  const long = film.stills.filter((s) => len(s) > LONG_STILL);
+  lines.push("", `### 超过 ${LONG_STILL} 秒的静止段`, "");
+  if (long.length === 0) lines.push("没有。");
+  else for (const s of long) lines.push(`- ${clock(s.start)}–${clock(s.end)}：${fmt(len(s))} 秒`);
+  return lines;
 };
 
 export const formatReport = (r: ReportInput): string => {
@@ -173,5 +276,6 @@ export const formatReport = (r: ReportInput): string => {
         `(${fmt(s.camera.x)}, ${fmt(s.camera.y)}) ×${fmt(s.camera.scale)}（${clock(s.cameraAt)}） |`,
     );
   }
+  if (r.motion) lines.push("", ...formatMotion(r.motion.film, r.motion.reference));
   return `${lines.join("\n")}\n`;
 };
