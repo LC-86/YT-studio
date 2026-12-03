@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 
@@ -18,7 +17,12 @@ def prepare(source: Path, destination: Path) -> None:
         folder = Path(temporary) / "review"
         folder.mkdir()
         video = folder / "clip.mp4"
-        shutil.copyfile(source, video)
+        # Keep the selected picture and audio packets; drop titles, chapters and attachments.
+        subprocess.run([
+            "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(source),
+            "-map", "0:v:0", "-map", "0:a:0?", "-map_metadata", "-1",
+            "-map_metadata:s", "-1", "-map_chapters", "-1", "-c", "copy", str(video),
+        ], check=True)
         streams = json.loads(subprocess.check_output([
             "ffprobe", "-v", "error", "-show_entries",
             "stream=codec_type,width,height,avg_frame_rate:format=duration",
