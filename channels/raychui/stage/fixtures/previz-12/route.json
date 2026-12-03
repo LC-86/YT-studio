@@ -1,6 +1,6 @@
 {
  "version": 1,
- "duration": 606.1,
+ "duration": 620.8,
  "camera": {
   "keys": [
    {
@@ -36,169 +36,169 @@
     "ease": "linear"
    },
    {
-    "t": 149.998,
+    "t": 151.708,
     "x": 5400,
     "y": 800,
     "scale": 0.66
    },
    {
-    "t": 155.623,
+    "t": 157.333,
     "x": 7200,
     "y": 800,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 201.025,
+    "t": 204.005,
     "x": 7200,
     "y": 800,
     "scale": 0.66
    },
    {
-    "t": 206.65,
+    "t": 209.63,
     "x": 9000,
     "y": 800,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 263.388,
+    "t": 267.438,
     "x": 9000,
     "y": 800,
     "scale": 0.66
    },
    {
-    "t": 269.013,
+    "t": 273.063,
     "x": 10800,
     "y": 800,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 322.256,
+    "t": 327.286,
     "x": 10800,
     "y": 800,
     "scale": 0.66
    },
    {
-    "t": 324.756,
+    "t": 329.786,
     "x": 10000,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 364.793,
+    "t": 371.113,
     "x": 10000,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 370.418,
+    "t": 376.738,
     "x": 8200,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 398.844,
+    "t": 406.204,
     "x": 8200,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 404.469,
+    "t": 411.829,
     "x": 10000,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 408.234,
+    "t": 415.994,
     "x": 10000,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 413.859,
+    "t": 421.619,
     "x": 8200,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 428.232,
+    "t": 436.762,
     "x": 8200,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 433.857,
+    "t": 442.387,
     "x": 6400,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 486.823,
+    "t": 496.953,
     "x": 6400,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 492.448,
+    "t": 502.578,
     "x": 4600,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 538.928,
+    "t": 551.278,
     "x": 4600,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 544.553,
+    "t": 556.903,
     "x": 2800,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 574.662,
+    "t": 587.872,
     "x": 2800,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 580.287,
+    "t": 593.497,
     "x": 1000,
     "y": 2100,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 586.732,
+    "t": 601.372,
     "x": 1000,
     "y": 2100,
     "scale": 0.66
    },
    {
-    "t": 589.232,
+    "t": 603.872,
     "x": 1800,
     "y": 800,
     "scale": 0.66,
     "ease": "linear"
    },
    {
-    "t": 602.1,
+    "t": 616.8,
     "x": 1800,
     "y": 800,
     "scale": 0.66
    },
    {
-    "t": 606.1,
+    "t": 620.8,
     "x": 5900,
     "y": 1350,
     "scale": 0.105,
@@ -237,139 +237,139 @@
     "ease": "linear"
    },
    {
-    "t": 149.598,
+    "t": 151.308,
     "x": 4930,
     "y": 1020
    },
    {
-    "t": 155.223,
+    "t": 156.933,
     "x": 6730,
     "y": 1020,
     "ease": "linear"
    },
    {
-    "t": 200.625,
+    "t": 203.605,
     "x": 6730,
     "y": 1020
    },
    {
-    "t": 206.25,
+    "t": 209.23,
     "x": 8530,
     "y": 1020,
     "ease": "linear"
    },
    {
-    "t": 262.988,
+    "t": 267.038,
     "x": 8530,
     "y": 1020
    },
    {
-    "t": 268.613,
+    "t": 272.663,
     "x": 10330,
     "y": 1020,
     "ease": "linear"
    },
    {
-    "t": 321.856,
+    "t": 326.886,
     "x": 10330,
     "y": 1020
    },
    {
-    "t": 324.356,
+    "t": 329.386,
     "x": 9530,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 364.393,
+    "t": 370.713,
     "x": 9530,
     "y": 2320
    },
    {
-    "t": 370.018,
+    "t": 376.338,
     "x": 7730,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 398.444,
+    "t": 405.804,
     "x": 7730,
     "y": 2320
    },
    {
-    "t": 404.069,
+    "t": 411.429,
     "x": 9530,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 407.834,
+    "t": 415.594,
     "x": 9530,
     "y": 2320
    },
    {
-    "t": 413.459,
+    "t": 421.219,
     "x": 7730,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 427.832,
+    "t": 436.362,
     "x": 7730,
     "y": 2320
    },
    {
-    "t": 433.457,
+    "t": 441.987,
     "x": 5930,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 486.423,
+    "t": 496.553,
     "x": 5930,
     "y": 2320
    },
    {
-    "t": 492.048,
+    "t": 502.178,
     "x": 4130,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 538.528,
+    "t": 550.878,
     "x": 4130,
     "y": 2320
    },
    {
-    "t": 544.153,
+    "t": 556.503,
     "x": 2330,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 574.262,
+    "t": 587.472,
     "x": 2330,
     "y": 2320
    },
    {
-    "t": 579.887,
+    "t": 593.097,
     "x": 530,
     "y": 2320,
     "ease": "linear"
    },
    {
-    "t": 586.332,
+    "t": 600.972,
     "x": 530,
     "y": 2320
    },
    {
-    "t": 588.832,
+    "t": 603.472,
     "x": 1330,
     "y": 1020,
     "ease": "linear"
    },
    {
-    "t": 606.1,
+    "t": 620.8,
     "x": 1330,
     "y": 1020
    }
@@ -457,511 +457,511 @@
     "action": "talk",
     "facing": "right",
     "start": 79.189,
-    "end": 90.667
+    "end": 91.067
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 90.667,
-    "end": 92.067
+    "start": 91.067,
+    "end": 92.467
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 92.067,
-    "end": 116.027
+    "start": 92.467,
+    "end": 116.827
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 116.027,
-    "end": 117.427
+    "start": 116.827,
+    "end": 118.227
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 117.427,
-    "end": 127.442
+    "start": 118.227,
+    "end": 128.692
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 127.442,
-    "end": 128.842
+    "start": 128.692,
+    "end": 130.092
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 128.842,
-    "end": 137.562
+    "start": 130.092,
+    "end": 138.812
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 137.562,
-    "end": 138.962
+    "start": 138.812,
+    "end": 140.212
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 138.962,
-    "end": 149.598
+    "start": 140.212,
+    "end": 151.308
    },
    {
     "action": "walk",
     "facing": "right",
-    "start": 149.598,
-    "end": 155.223
+    "start": 151.308,
+    "end": 156.933
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 155.223,
-    "end": 156.623
+    "start": 156.933,
+    "end": 158.333
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 156.623,
-    "end": 163.67
+    "start": 158.333,
+    "end": 165.38
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 163.67,
-    "end": 165.07
+    "start": 165.38,
+    "end": 166.78
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 165.07,
-    "end": 184.295
+    "start": 166.78,
+    "end": 186.395
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 184.295,
-    "end": 185.695
+    "start": 186.395,
+    "end": 187.795
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 185.695,
-    "end": 200.625
+    "start": 187.795,
+    "end": 203.605
    },
    {
     "action": "walk",
     "facing": "right",
-    "start": 200.625,
-    "end": 206.25
+    "start": 203.605,
+    "end": 209.23
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 206.25,
-    "end": 207.65
+    "start": 209.23,
+    "end": 210.63
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 207.65,
-    "end": 218.845
+    "start": 210.63,
+    "end": 222.435
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 218.845,
-    "end": 220.245
+    "start": 222.435,
+    "end": 223.835
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 220.245,
-    "end": 236.875
+    "start": 223.835,
+    "end": 240.465
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 236.875,
-    "end": 238.275
+    "start": 240.465,
+    "end": 241.865
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 238.275,
-    "end": 252.542
+    "start": 241.865,
+    "end": 256.132
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 252.542,
-    "end": 253.942
+    "start": 256.132,
+    "end": 257.532
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 253.942,
-    "end": 262.988
+    "start": 257.532,
+    "end": 267.038
    },
    {
     "action": "walk",
     "facing": "right",
-    "start": 262.988,
-    "end": 268.613
+    "start": 267.038,
+    "end": 272.663
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 268.613,
-    "end": 270.013
+    "start": 272.663,
+    "end": 274.063
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 270.013,
-    "end": 270.872
+    "start": 274.063,
+    "end": 274.922
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 270.872,
-    "end": 272.272
+    "start": 274.922,
+    "end": 276.322
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 272.272,
-    "end": 283.752
+    "start": 276.322,
+    "end": 287.802
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 283.752,
-    "end": 285.152
+    "start": 287.802,
+    "end": 289.202
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 285.152,
-    "end": 295.788
+    "start": 289.202,
+    "end": 299.838
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 295.788,
-    "end": 297.188
+    "start": 299.838,
+    "end": 301.238
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 297.188,
-    "end": 305.149
+    "start": 301.238,
+    "end": 309.689
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 305.149,
-    "end": 306.549
+    "start": 309.689,
+    "end": 311.089
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 306.549,
-    "end": 321.856
+    "start": 311.089,
+    "end": 326.886
    },
    {
     "action": "walk",
     "facing": "left",
-    "start": 321.856,
-    "end": 324.356
+    "start": 326.886,
+    "end": 329.386
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 324.356,
-    "end": 325.756
+    "start": 329.386,
+    "end": 330.786
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 325.756,
-    "end": 326.749
+    "start": 330.786,
+    "end": 331.779
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 326.749,
-    "end": 328.149
+    "start": 331.779,
+    "end": 333.179
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 328.149,
-    "end": 338.513
+    "start": 333.179,
+    "end": 344.153
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 338.513,
-    "end": 339.913
+    "start": 344.153,
+    "end": 345.553
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 339.913,
-    "end": 354.054
+    "start": 345.553,
+    "end": 359.694
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 354.054,
-    "end": 355.454
+    "start": 359.694,
+    "end": 361.094
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 355.454,
-    "end": 364.393
+    "start": 361.094,
+    "end": 370.713
    },
    {
     "action": "walk",
     "facing": "left",
-    "start": 364.393,
-    "end": 370.018
+    "start": 370.713,
+    "end": 376.338
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 370.018,
-    "end": 371.418
+    "start": 376.338,
+    "end": 377.738
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 371.418,
-    "end": 384.899
+    "start": 377.738,
+    "end": 391.859
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 384.899,
-    "end": 386.299
+    "start": 391.859,
+    "end": 393.259
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 386.299,
-    "end": 398.444
+    "start": 393.259,
+    "end": 405.804
    },
    {
     "action": "walk",
     "facing": "right",
-    "start": 398.444,
-    "end": 404.069
+    "start": 405.804,
+    "end": 411.429
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 404.069,
-    "end": 405.469
+    "start": 411.429,
+    "end": 412.829
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 405.469,
-    "end": 407.834
-   },
-   {
-    "action": "walk",
-    "facing": "left",
-    "start": 407.834,
-    "end": 413.459
-   },
-   {
-    "action": "point",
-    "facing": "right",
-    "start": 413.459,
-    "end": 414.859
-   },
-   {
-    "action": "talk",
-    "facing": "right",
-    "start": 414.859,
-    "end": 427.832
+    "start": 412.829,
+    "end": 415.594
    },
    {
     "action": "walk",
     "facing": "left",
-    "start": 427.832,
-    "end": 433.457
+    "start": 415.594,
+    "end": 421.219
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 433.457,
-    "end": 434.857
+    "start": 421.219,
+    "end": 422.619
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 434.857,
-    "end": 446.07
+    "start": 422.619,
+    "end": 436.362
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 436.362,
+    "end": 441.987
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 446.07,
-    "end": 447.47
+    "start": 441.987,
+    "end": 443.387
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 447.47,
-    "end": 463.124
+    "start": 443.387,
+    "end": 455.04
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 455.04,
+    "end": 456.44
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 456.44,
+    "end": 472.414
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 463.124,
-    "end": 464.524
+    "start": 472.414,
+    "end": 473.814
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 464.524,
-    "end": 475.323
+    "start": 473.814,
+    "end": 484.973
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 475.323,
-    "end": 476.723
+    "start": 484.973,
+    "end": 486.373
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 476.723,
-    "end": 486.423
+    "start": 486.373,
+    "end": 496.553
    },
    {
     "action": "walk",
     "facing": "left",
-    "start": 486.423,
-    "end": 492.048
+    "start": 496.553,
+    "end": 502.178
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 492.048,
-    "end": 493.448
+    "start": 502.178,
+    "end": 503.578
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 493.448,
-    "end": 503.538
+    "start": 503.578,
+    "end": 514.508
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 503.538,
-    "end": 504.938
+    "start": 514.508,
+    "end": 515.908
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 504.938,
-    "end": 525.413
+    "start": 515.908,
+    "end": 537.273
    },
    {
     "action": "present",
     "facing": "right",
-    "start": 525.413,
-    "end": 526.813
+    "start": 537.273,
+    "end": 538.673
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 526.813,
-    "end": 538.528
+    "start": 538.673,
+    "end": 550.878
    },
    {
     "action": "walk",
     "facing": "left",
-    "start": 538.528,
-    "end": 544.153
+    "start": 550.878,
+    "end": 556.503
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 544.153,
-    "end": 545.553
+    "start": 556.503,
+    "end": 557.903
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 545.553,
-    "end": 553.498
+    "start": 557.903,
+    "end": 566.208
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 553.498,
-    "end": 554.898
+    "start": 566.208,
+    "end": 567.608
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 554.898,
-    "end": 574.262
+    "start": 567.608,
+    "end": 587.472
    },
    {
     "action": "walk",
     "facing": "left",
-    "start": 574.262,
-    "end": 579.887
+    "start": 587.472,
+    "end": 593.097
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 579.887,
-    "end": 581.287
+    "start": 593.097,
+    "end": 594.497
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 581.287,
-    "end": 586.332
+    "start": 594.497,
+    "end": 600.972
    },
    {
     "action": "walk",
     "facing": "right",
-    "start": 586.332,
-    "end": 588.832
+    "start": 600.972,
+    "end": 603.472
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 588.832,
-    "end": 590.232
+    "start": 603.472,
+    "end": 604.872
    },
    {
     "action": "talk",
     "facing": "right",
-    "start": 590.232,
-    "end": 596.697
+    "start": 604.872,
+    "end": 611.337
    },
    {
     "action": "point",
     "facing": "right",
-    "start": 596.697,
-    "end": 598.097
+    "start": 611.337,
+    "end": 612.737
    },
    {
     "action": "idle",
     "facing": "right",
-    "start": 598.097,
-    "end": 606.1
+    "start": 612.737,
+    "end": 620.8
    }
   ],
   "holds": [
@@ -992,148 +992,148 @@
    },
    {
     "item": "pen",
-    "start": 90.667,
-    "end": 92.067
+    "start": 91.067,
+    "end": 92.467
    },
    {
     "item": "pen",
-    "start": 127.442,
-    "end": 128.842
+    "start": 128.692,
+    "end": 130.092
    },
    {
     "item": "pen",
-    "start": 137.562,
-    "end": 138.962
+    "start": 138.812,
+    "end": 140.212
    },
    {
     "item": "pen",
-    "start": 155.223,
-    "end": 156.623
+    "start": 156.933,
+    "end": 158.333
    },
    {
     "item": "pen",
-    "start": 163.67,
-    "end": 165.07
+    "start": 165.38,
+    "end": 166.78
    },
    {
     "item": "pen",
-    "start": 206.25,
-    "end": 207.65
+    "start": 209.23,
+    "end": 210.63
    },
    {
     "item": "pen",
-    "start": 218.845,
-    "end": 220.245
+    "start": 222.435,
+    "end": 223.835
    },
    {
     "item": "pen",
-    "start": 252.542,
-    "end": 253.942
+    "start": 256.132,
+    "end": 257.532
    },
    {
     "item": "pen",
-    "start": 268.613,
-    "end": 270.013
+    "start": 272.663,
+    "end": 274.063
    },
    {
     "item": "pen",
-    "start": 270.872,
-    "end": 272.272
+    "start": 274.922,
+    "end": 276.322
    },
    {
     "item": "pen",
-    "start": 295.788,
-    "end": 297.188
+    "start": 299.838,
+    "end": 301.238
    },
    {
     "item": "pen",
-    "start": 305.149,
-    "end": 306.549
+    "start": 309.689,
+    "end": 311.089
    },
    {
     "item": "pen",
-    "start": 324.356,
-    "end": 325.756
+    "start": 329.386,
+    "end": 330.786
    },
    {
     "item": "pen",
-    "start": 326.749,
-    "end": 328.149
+    "start": 331.779,
+    "end": 333.179
    },
    {
     "item": "pen",
-    "start": 354.054,
-    "end": 355.454
+    "start": 359.694,
+    "end": 361.094
    },
    {
     "item": "pen",
-    "start": 370.018,
-    "end": 371.418
+    "start": 376.338,
+    "end": 377.738
    },
    {
     "item": "pen",
-    "start": 384.899,
-    "end": 386.299
+    "start": 391.859,
+    "end": 393.259
    },
    {
     "item": "pen",
-    "start": 404.069,
-    "end": 405.469
+    "start": 411.429,
+    "end": 412.829
    },
    {
     "item": "pen",
-    "start": 413.459,
-    "end": 414.859
+    "start": 421.219,
+    "end": 422.619
    },
    {
     "item": "pen",
-    "start": 433.457,
-    "end": 434.857
+    "start": 441.987,
+    "end": 443.387
    },
    {
     "item": "pen",
-    "start": 446.07,
-    "end": 447.47
+    "start": 455.04,
+    "end": 456.44
    },
    {
     "item": "pen",
-    "start": 475.323,
-    "end": 476.723
+    "start": 484.973,
+    "end": 486.373
    },
    {
     "item": "pen",
-    "start": 492.048,
-    "end": 493.448
+    "start": 502.178,
+    "end": 503.578
    },
    {
     "item": "pen",
-    "start": 503.538,
-    "end": 504.938
+    "start": 514.508,
+    "end": 515.908
    },
    {
     "item": "pen",
-    "start": 544.153,
-    "end": 545.553
+    "start": 556.503,
+    "end": 557.903
    },
    {
     "item": "pen",
-    "start": 553.498,
-    "end": 554.898
+    "start": 566.208,
+    "end": 567.608
    },
    {
     "item": "pen",
-    "start": 579.887,
-    "end": 581.287
+    "start": 593.097,
+    "end": 594.497
    },
    {
     "item": "pen",
-    "start": 588.832,
-    "end": 590.232
+    "start": 603.472,
+    "end": 604.872
    },
    {
     "item": "pen",
-    "start": 596.697,
-    "end": 598.097
+    "start": 611.337,
+    "end": 612.737
    }
   ],
   "source": {
@@ -1152,7 +1152,7 @@
  },
  "audio": [
   {
-   "src": "episodes/01-page-three/narration/full-final.wav"
+   "src": "episodes/01-page-three/narration/full-final-paced.wav"
   }
  ]
 }

@@ -29,7 +29,7 @@ const segments = [...md.matchAll(/^\| (P\d+) \| ([\d:.]+) \| ([\d:.]+) \| .+? \|
   hint: m[4].split(/[；;]/)[0],
 }));
 if (chapters.length !== 12 || segments.length !== 42) throw new Error(`旁白时间表读到 ${chapters.length} 章、${segments.length} 段`);
-const DURATION = 606.1; // 最终整轨 10:06.092
+const DURATION = 620.8; // 最终整轨 10:20.732（#11 插入留白后的 full-final-paced.wav）
 
 // ---------- 布局 ----------
 const STATION = {width: 1600, height: 1000};
@@ -206,7 +206,7 @@ const route = {
       items: {pen: {src: "reference/v11/assets/props/pen.png", dx: -14, dy: -18, width: 92, rotate: -8, transformOrigin: "14% 55%"}},
     },
   },
-  audio: [{src: "episodes/01-page-three/narration/full-final.wav"}],
+  audio: [{src: "episodes/01-page-three/narration/full-final-paced.wav"}],
 };
 
 const write = (name: string, data: unknown) => writeFileSync(path.join(HERE, name), `${JSON.stringify(data, null, 1)}\n`);

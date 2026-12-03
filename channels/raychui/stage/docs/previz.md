@@ -32,7 +32,7 @@ npm run previz -- --data <数据目录> --out <预演片.mp4> [--assets <素材�
 ```
 
 - 校验、素材检查、清单核对和渲染都与 `npm run render` 相同：数据不合法时逐条列出“文件 › 字段位置：原因”，退出码 1，不出片。
-- `--assets`：数据里的素材路径都相对它。`fixtures/previz-12/` 的素材根是频道大文件库本身（`$RAYCHUI_MEDIA_ROOT`），路径写成 `reference/v11/assets/paper/…`、`episodes/01-page-three/narration/full-final.wav`，不另建素材目录。
+- `--assets`：数据里的素材路径都相对它。`fixtures/previz-12/` 的素材根是频道大文件库本身（`$RAYCHUI_MEDIA_ROOT`），路径写成 `reference/v11/assets/paper/…`、`episodes/01-page-three/narration/full-final-paced.wav`，不另建素材目录。
 - `--manifest`：本期大文件的清单（期目录的 `media.sha256`），渲染前核对旁白等文件。
 - `--frames`：只渲一段（帧号，60 fps），排查时用；报告仍分析整条路线。
 - 小炸按路线从动作库取用，结果缓存在 `.work/zig/<指纹>/`（路线或动作库变了指纹就变）。首次取用十分钟的路线要画约 18,000 帧，之后直接用缓存。缓存可以随时删。
@@ -47,7 +47,7 @@ npm run previz -- --data <数据目录> --out <预演片.mp4> [--assets <素材�
 
 ## 渲染耗时
 
-`fixtures/previz-12/`（10:06.1，36,366 帧，十二个站点，54 个占位块）在本机（16 核 Apple Silicon，2026-12-04）实测，全程 7 分 11 秒，一小时内：
+`fixtures/previz-12/`（当时整轨 10:06.1，36,366 帧，十二个站点，54 个占位块；#11 插入留白后整轨改为 10:20.7，数据已按新整轨重新生成）在本机（16 核 Apple Silicon，2026-12-04）实测，全程 7 分 11 秒，一小时内：
 
 | 步骤 | 用时 |
 |---|---|
