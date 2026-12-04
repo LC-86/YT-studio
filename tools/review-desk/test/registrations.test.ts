@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { makeVideo, shasum, tempDir } from "./fixtures.ts";
+import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir();
 const servers: RunningServer[] = [];
@@ -35,8 +35,8 @@ async function boot() {
   const recordDir = join(repo, "episodes", "ep01", "reviews");
   let s = await startServer({ stateDir, port: 0 });
   servers.push(s);
-  const call = (method: string, path: string, body?: unknown) =>
-    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = autoRevision((method, path, body) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
   const register = (over: Record<string, unknown> = {}) =>
     call("POST", "/api/registrations", { videoPath, ticket: 19, recordDir, repoPath: repo, ...over });
   const list = async (all = false) => (await (await call("GET", `/api/registrations${all ? "?status=all" : ""}`)).json()).registrations as any[];

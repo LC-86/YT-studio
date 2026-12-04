@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { makeVideo, tempDir } from "../test/fixtures.ts";
+import { autoRevision, makeVideo, tempDir } from "../test/fixtures.ts";
 
 const dir = tempDir();
 const v1Source = makeVideo(dir, "v1.mp4", { fps: "25", seconds: 4 }); // 100 帧
@@ -11,8 +11,11 @@ const v2Source = makeVideo(dir, "v2.mp4", { fps: "25", seconds: 3 }); // 75 帧�
 let server: RunningServer;
 let ctx: { A: any; B: any; C: any; first: any; v2: string; recordDir: string };
 
+const send = autoRevision((method, path, body) =>
+  fetch(server.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }),
+);
 const post = async (path: string, body: unknown) => {
-  const res = await fetch(server.url + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const res = await send("POST", path, body);
   return { status: res.status, body: await res.json() };
 };
 
@@ -31,12 +34,12 @@ test.beforeEach(async () => {
   const recordDir = join(repo, "episodes", "ep01", "reviews");
   server = await startServer({ stateDir: join(dir, `state-${n}`), port: 0 });
   const reg1 = (await post("/api/registrations", { videoPath: v1, ticket: 22, recordDir, repoPath: repo })).body;
-  await post(`/api/registrations/${reg1.id}/open`, {});
+  const opened1 = (await post(`/api/registrations/${reg1.id}/open`, {})).body;
   const note = async (body: object) => (await post(`/api/videos/${reg1.sha256}/draft/annotations`, body)).body;
   const A = await note({ startFrame: 10, text: "字幕太小", rect: { x: 0.1, y: 0.1, w: 0.4, h: 0.3 } });
   const B = await note({ startFrame: 90, text: "结尾黑屏" });
   const C = await note({ startFrame: 20, text: "以后统一配色", destination: "channel-rule" });
-  const first = (await post(`/api/videos/${reg1.sha256}/reviews`, { verdict: "needs-revision" })).body;
+  const first = (await post(`/api/videos/${reg1.sha256}/reviews`, { verdict: "needs-revision", contextId: opened1.video.contextId })).body;
   const reg2 = await post("/api/registrations", {
     videoPath: v2,
     ticket: 22,

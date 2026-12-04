@@ -1,3 +1,5 @@
+import { ApiError } from "./drafts.ts";
+
 /** 复审对照的接口客户端。规则（全部标完才能提交、仍有问题时不能通过等）都在服务端。 */
 export type CheckResult = "resolved" | "unresolved";
 
@@ -29,11 +31,18 @@ export async function loadRecheck(sha: string, contextId: string): Promise<Reche
   return body;
 }
 
-export async function putCheck(sha: string, contextId: string, annotationId: string, result: CheckResult | null): Promise<void> {
-  const res = await fetch(`/api/videos/${sha}/recheck/${annotationId}?context=${encodeURIComponent(contextId)}`, {
+export async function putCheck(sha: string, contextId: string, baseRevision: number, annotationId: string, result: CheckResult | null): Promise<number | null> {
+  const res = await fetch(`/api/videos/${sha}/recheck/${annotationId}?context=${encodeURIComponent(contextId)}&baseRevision=${baseRevision}`, {
     method: "PUT",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ result }),
+  }).catch((e: Error) => {
+    throw new ApiError(`没有连上审片工作台服务（${e.message}）`, 0, "network");
   });
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error?.message ?? `保存核对结果失败（${res.status}）`);
+  if (!res.ok) {
+    const e = (await res.json().catch(() => null))?.error;
+    throw new ApiError(e?.message ?? `保存核对结果失败（${res.status}）`, res.status, e?.code ?? "error");
+  }
+  const rev = res.headers.get("x-draft-revision");
+  return rev === null ? null : Number(rev);
 }

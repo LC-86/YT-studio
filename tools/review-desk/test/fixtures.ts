@@ -29,3 +29,28 @@ export function makeVideo(
 export function shasum(file: string): string {
   return execFileSync("shasum", ["-a", "256", file], { encoding: "utf8" }).split(" ")[0];
 }
+
+export type Caller = (method: string, path: string, body?: unknown) => Promise<Response>;
+
+/**
+ * 模拟“始终看到最新草稿的页面”：写草稿的请求（新建/修改/删除标注、核对结果）自动带上当前草稿修订号 baseRevision，
+ * 提交自动带上 draftRevision。要测修订号规则（陈旧、缺少）的测试不用它，自己拼请求。
+ */
+export function autoRevision(call: Caller): Caller {
+  const current = async (sha: string): Promise<number | null> => {
+    const res = await call("GET", `/api/videos/${sha}/draft`);
+    return res.ok ? ((await res.json()) as { revision: number }).revision : null;
+  };
+  return async (method, path, body) => {
+    const sha = /^\/api\/videos\/([0-9a-f]{64})\//.exec(path)?.[1];
+    if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("baseRevision=")) {
+      const rev = await current(sha);
+      if (rev !== null) path += `${path.includes("?") ? "&" : "?"}baseRevision=${rev}`;
+    }
+    if (sha && method === "POST" && /\/reviews$/.test(path) && typeof body === "object" && body !== null && !("draftRevision" in body)) {
+      const rev = await current(sha);
+      if (rev !== null) body = { ...body, draftRevision: rev };
+    }
+    return call(method, path, body);
+  };
+}

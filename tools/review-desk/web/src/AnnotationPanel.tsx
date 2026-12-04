@@ -94,6 +94,16 @@ function Item({
             </button>}
           </>
         )}
+        {!readOnly && (
+          <button
+            disabled={frame === a.startFrame}
+            title="把播放头所在的帧设为这条标注的起点（快捷键 S）；起点要早于终点，否则服务端拒绝"
+            data-testid="set-start"
+            onClick={() => onChange(a.id, { startFrame: frame }, true)}
+          >
+            把起点设为当前帧
+          </button>
+        )}
         {a.endFrame === null && !readOnly && (
           <button
             disabled={!canEnd}

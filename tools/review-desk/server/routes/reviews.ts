@@ -21,8 +21,16 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
     if (!video) throw new MediaError("unknown_video", "这个版本的视频文件找不到了，请重新打开", 404);
     const videoPath = context.videoPath;
     const recordDir = reg ? reg.recordDir : dirname(videoPath);
+    // 网页提交时看到的草稿修订号必须就是服务端当前的：不一致说明草稿在别处被改过，提交的不是主编看到的内容
+    const draft = ctx.drafts.get(sha, video.info);
+    if (typeof body.draftRevision !== "number" || !Number.isInteger(body.draftRevision))
+      throw new MediaError("bad_request", "请求里缺少 draftRevision（网页所见的草稿修订号）", 400);
+    if (body.draftRevision !== draft.revision)
+      throw new MediaError("draft_revision_mismatch", `草稿已经变了（现在是修订 ${draft.revision}，你看到的是修订 ${body.draftRevision}），没有提交；请重新载入后确认内容再提交`, 409, {
+        currentRevision: draft.revision,
+      });
     const result = await submitReview({
-      draft: ctx.drafts.get(sha, video.info),
+      draft,
       video: video.info,
       videoPath,
       recordDir,

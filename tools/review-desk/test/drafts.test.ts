@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { makeVideo, tempDir } from "./fixtures.ts";
+import { autoRevision, makeVideo, tempDir } from "./fixtures.ts";
 
 const work = tempDir();
 let counter = 0;
@@ -12,8 +12,8 @@ const servers: RunningServer[] = [];
 async function boot(stateDir = freshState()) {
   const s = await startServer({ stateDir, port: 0 });
   servers.push(s);
-  const call = (method: string, path: string, body?: unknown) =>
-    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = autoRevision((method, path, body) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
   const open = async (file: string) => (await (await call("POST", "/api/videos/open", { path: file })).json()) as { sha256: string };
   return { s, call, open, stateDir };
 }

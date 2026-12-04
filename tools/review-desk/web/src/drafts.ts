@@ -1,4 +1,4 @@
-/** 标注草稿的接口客户端。规则都在服务端，这里只发请求。 */
+/** 标注草稿的接口客户端。规则都在服务端，这里只发请求。写草稿要带“基于的修订号”，响应头带回写入后的修订号。 */
 export type Destination = "this-episode" | "channel-rule";
 
 export interface Rect {
@@ -28,24 +28,52 @@ export const DESTINATION_LABEL: Record<Destination, string> = {
   "channel-rule": "频道规则建议",
 };
 
-async function call<T>(method: string, url: string, body?: unknown): Promise<T> {
-  const res = await fetch(url, {
-    method,
-    headers: { "content-type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  if (res.status === 204) return undefined as T;
-  const json = await res.json();
-  if (!res.ok) throw new Error(json?.error?.message ?? `请求失败（${res.status}）`);
-  return json as T;
+/** 请求失败：status 为 0 表示没有连上服务（网络问题），其余是服务返回的状态码。 */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+    public code: string,
+  ) {
+    super(message);
+  }
+  /** 值得重试、内容应当保留的失败：没连上、服务内部错误。4xx 是服务端按规则拒绝，重试没有用。 */
+  get retryable() {
+    return this.status === 0 || this.status >= 500;
+  }
+}
+
+async function call<T>(method: string, url: string, body?: unknown): Promise<{ data: T; revision: number | null }> {
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: { "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (e) {
+    throw new ApiError(`没有连上审片工作台服务（${(e as Error).message}）`, 0, "network");
+  }
+  const rev = res.headers.get("x-draft-revision");
+  const revision = rev === null ? null : Number(rev);
+  if (res.status === 204) return { data: undefined as T, revision };
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(json?.error?.message ?? `请求失败（${res.status}）`, res.status, json?.error?.code ?? "error");
+  return { data: json as T, revision };
 }
 
 const base = (sha: string) => `/api/videos/${sha}/draft`;
+const q = (contextId: string, baseRevision: number) => `?context=${encodeURIComponent(contextId)}&baseRevision=${baseRevision}`;
 
-export const loadDraft = async (sha: string) => (await call<{ annotations: Annotation[] }>("GET", base(sha))).annotations;
-export const createAnnotation = (sha: string, body: Partial<Annotation>) => call<Annotation>("POST", `${base(sha)}/annotations`, body);
+export interface DraftView {
+  revision: number;
+  annotations: Annotation[];
+}
+export const loadDraft = async (sha: string): Promise<DraftView> => (await call<DraftView>("GET", base(sha))).data;
+export const createAnnotation = (sha: string, contextId: string, baseRevision: number, body: Partial<Annotation>) =>
+  call<Annotation>("POST", `${base(sha)}/annotations${q(contextId, baseRevision)}`, body);
 // ?context= 让服务端知道这次改动是在哪个审片上下文里：带入标注的锁定只在有效的复审上下文里生效
-export const patchAnnotation = (sha: string, contextId: string, id: string, body: Partial<Annotation>) =>
-  call<Annotation>("PATCH", `${base(sha)}/annotations/${id}?context=${encodeURIComponent(contextId)}`, body);
-export const deleteAnnotation = (sha: string, contextId: string, id: string) =>
-  call<void>("DELETE", `${base(sha)}/annotations/${id}?context=${encodeURIComponent(contextId)}`);
+export const patchAnnotation = (sha: string, contextId: string, baseRevision: number, id: string, body: Partial<Annotation>) =>
+  call<Annotation>("PATCH", `${base(sha)}/annotations/${id}${q(contextId, baseRevision)}`, body);
+export const deleteAnnotation = (sha: string, contextId: string, baseRevision: number, id: string) =>
+  call<void>("DELETE", `${base(sha)}/annotations/${id}${q(contextId, baseRevision)}`);

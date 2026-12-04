@@ -11,8 +11,12 @@ interface Props {
   annotations: Annotation[];
   /** 复审时还没核对的旧标注条数（0 或不是复审）。服务端同样拒绝没标完的提交。 */
   unchecked?: number;
-  /** 提交前先把还没发出的改动存好。 */
-  settle: () => Promise<void>;
+  /** 点提交：冻结界面，把还没发出的改动存好，全部确认落盘后返回草稿修订号；保存失败就抛错（不提交）。 */
+  beginSubmit: () => Promise<number>;
+  /** 提交没有成功：解除冻结。 */
+  endSubmit: () => void;
+  /** 提交被服务端拒绝时（带错误码），让页面按需重新读草稿。 */
+  onSubmitFailed?: (code: string) => void;
   submitted: ReviewResult | null;
   onSubmitted: (r: ReviewResult) => void;
   onStartAnother: () => void;
@@ -21,7 +25,7 @@ interface Props {
   onDeliveryChange?: (d: DeliveryView) => void;
 }
 
-export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange }: Props) {
+export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,9 +76,15 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, set
     setError(null);
     setRejected([]);
     try {
-      await settle();
-      onSubmitted(await submitReview(sha256, contextId, chosen));
+      const revision = await beginSubmit(); // 冻结 → 发出未发的改动 → 确认落盘；保存失败在这里抛错，不会提交
+      try {
+        onSubmitted(await submitReview(sha256, contextId, revision, chosen));
+      } catch (e) {
+        endSubmit();
+        throw e;
+      }
     } catch (e) {
+      if (e instanceof SubmitError) onSubmitFailed?.(e.code);
       setError((e as Error).message);
       if (e instanceof SubmitError && e.annotations.length > 0) {
         setRejected(e.annotations);
@@ -94,7 +104,7 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, set
             type="radio"
             name="verdict"
             data-testid="verdict-approved"
-            disabled={approvedBlocked}
+            disabled={approvedBlocked || busy}
             checked={chosen === "approved"}
             onChange={(e) => {
               setVerdict("approved");
@@ -108,6 +118,7 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, set
             type="radio"
             name="verdict"
             data-testid="verdict-needs-revision"
+            disabled={busy}
             checked={chosen === "needs-revision"}
             onChange={(e) => {
               setVerdict("needs-revision");

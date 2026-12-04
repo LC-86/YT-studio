@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
 import { FakeCommentOutlet, ghCommentOutlet } from "../server/outlets.ts";
-import { makeVideo, shasum, tempDir } from "./fixtures.ts";
+import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir();
 const servers: RunningServer[] = [];
@@ -62,8 +62,8 @@ async function boot(o: BootOpts = {}) {
     servers.push(s);
   };
   await start();
-  const call = (method: string, path: string, body?: unknown) =>
-    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = autoRevision((method, path, body) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
   let wordTimingPath: string | undefined;
   if (o.wordTiming) {
     wordTimingPath = join(videoDir, "words.json");

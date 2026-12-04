@@ -6,7 +6,7 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, w
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { makeVideo, shasum, tempDir } from "./fixtures.ts";
+import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir("review-desk-recheck-");
 const servers: RunningServer[] = [];
@@ -34,8 +34,8 @@ async function boot() {
   copyFileSync(v2Source, v2);
   let s = await startServer({ stateDir, port: 0 });
   servers.push(s);
-  const call = (method: string, path: string, body?: unknown) =>
-    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = autoRevision((method, path, body) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
   const json = async (method: string, path: string, body?: unknown) => {
     const res = await call(method, path, body);
     return { status: res.status, body: res.status === 204 ? null : await res.json() };

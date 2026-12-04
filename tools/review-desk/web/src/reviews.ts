@@ -1,4 +1,5 @@
 import type { DeliveryView } from "./delivery.ts";
+import type { Annotation } from "./drafts.ts";
 
 /** 提交验收意见的接口客户端。规则都在服务端，这里只发请求并把拒绝原因带回来。 */
 export type Verdict = "approved" | "needs-revision";
@@ -14,6 +15,8 @@ export interface ReviewResult {
   submittedAt: string;
   recordPath: string;
   recordDir: string;
+  /** 落盘的记录（成功后界面只读展示以它为准）。 */
+  record: { annotations: Annotation[] };
   screenshotErrors: { annotationId: string; message: string }[];
   /** 从待审列表进入的提交才有：Git 推送与评论的送达状态；手动选片为 null。 */
   delivery?: DeliveryView | null;
@@ -35,11 +38,11 @@ export class SubmitError extends Error {
   }
 }
 
-export async function submitReview(sha: string, contextId: string, verdict: Verdict): Promise<ReviewResult> {
+export async function submitReview(sha: string, contextId: string, draftRevision: number, verdict: Verdict): Promise<ReviewResult> {
   const res = await fetch(`/api/videos/${sha}/reviews`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ verdict, contextId }),
+    body: JSON.stringify({ verdict, contextId, draftRevision }),
   });
   const json = await res.json();
   if (!res.ok) {

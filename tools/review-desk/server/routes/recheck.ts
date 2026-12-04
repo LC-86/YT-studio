@@ -39,8 +39,10 @@ export const recheckRoutes: Route = async (ctx, req, res, url) => {
     const body = await readJson(req);
     if (body.result !== null && !CHECK_RESULTS.includes(body.result as CheckResult))
       throw new MediaError("invalid_result", "result 必须是 resolved（已解决）、unresolved（仍有问题）或 null（清除）", 400);
-    ctx.drafts.setCheck(sha, video.info, oldId, body.result as CheckResult | null, carriedFrom(item, video.info.frameCount));
-    sendJson(res, 200, { annotationId: oldId, result: body.result });
+    const rawBase = url.searchParams.get("baseRevision");
+    const baseRevision = rawBase === null ? undefined : /^\d+$/.test(rawBase) ? Number(rawBase) : Number.NaN;
+    ctx.drafts.setCheck(sha, video.info, oldId, body.result as CheckResult | null, carriedFrom(item, video.info.frameCount), baseRevision);
+    sendJson(res, 200, { annotationId: oldId, result: body.result }, { "x-draft-revision": ctx.drafts.revisionOf(sha) });
     return true;
   }
   return false;

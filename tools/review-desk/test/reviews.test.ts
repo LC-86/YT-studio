@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { makeVideo, shasum, tempDir } from "./fixtures.ts";
+import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir();
 let counter = 0;
@@ -23,8 +23,8 @@ async function boot() {
   copyFileSync(source, videoPath);
   const s = await startServer({ stateDir, port: 0 });
   servers.push(s);
-  const call = (method: string, path: string, body?: unknown) =>
-    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = autoRevision((method, path, body) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
   const info = (await (await call("POST", "/api/videos/open", { path: videoPath })).json()) as { sha256: string; fps: number; duration: number; contextId: string };
   const note = (body: object) => call("POST", `/api/videos/${info.sha256}/draft/annotations`, body).then((r) => r.json());
   const submit = (verdict?: unknown) => call("POST", `/api/videos/${info.sha256}/reviews`, { contextId: info.contextId, ...(verdict === undefined ? {} : { verdict }) });

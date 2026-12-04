@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync 
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { makeVideo, shasum, tempDir } from "./fixtures.ts";
+import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir("review-desk-contexts-");
 const servers: RunningServer[] = [];
@@ -35,8 +35,8 @@ async function boot() {
   const repo13 = makeRepo(`repo13-${n}`);
   let s = await startServer({ stateDir, port: 0 });
   servers.push(s);
-  const call = (method: string, path: string, body?: unknown) =>
-    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = autoRevision((method, path, body) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
   const sha = shasum(videoPath);
   const register = async (ticket: number, repo: string) =>
     (await (await call("POST", "/api/registrations", { videoPath, ticket, recordDir: join(repo, "reviews"), repoPath: repo })).json()) as { id: string };

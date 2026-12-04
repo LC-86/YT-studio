@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
 import { UndeliveredList } from "./DeliveryBox.tsx";
 import { loadGithubStatus, loadUndelivered, type DeliveryView } from "./delivery.ts";
@@ -8,7 +8,8 @@ import { RecheckPanel } from "./RecheckPanel.tsx";
 import { loadRecheck, putCheck, type CheckResult, type RecheckView } from "./recheck.ts";
 import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
-import { createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation, type Rect } from "./drafts.ts";
+import { DraftSync, type SyncState } from "./draftSync.ts";
+import type { Annotation, Rect } from "./drafts.ts";
 import type { ReviewResult } from "./reviews.ts";
 import { currentSentence, loadTranscript, type TranscriptView } from "./transcript.ts";
 import { clampFrame, frameSeekTime, frameToSeconds, secondsToFrame } from "./frames.ts";
@@ -180,7 +181,6 @@ export function App() {
   );
 }
 
-type SaveState = "saved" | "saving" | "failed";
 const TEXT_DELAY = 400;
 
 function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSubmitted: () => void; onDeliveryChange: () => void }) {
@@ -205,69 +205,58 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const [recheck, setRecheck] = useState<RecheckView | null>(null);
   const refreshRecheck = useCallback(() => loadRecheck(sha256, contextId).then(setRecheck), [sha256, contextId]);
 
-  // ---- 标注草稿 ----
+  // ---- 标注草稿：所有读写经 DraftSync 一个队列，按顺序、带修订号（见 draftSync.ts）----
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusRequest, setFocusRequest] = useState<{ id: string; n: number }>({ id: "", n: 0 });
-  const [save, setSave] = useState<SaveState>("saved");
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const pending = useRef(0);
-  const timers = useRef(new Map<string, { timer: number; flush: () => void }>());
+  const [syncState, setSyncState] = useState<SyncState>({ status: "saved", error: null });
+  const [notice, setNotice] = useState<string | null>(null); // 服务端按规则拒绝了一次改动、读草稿失败等的说明
+  const [submitting, setSubmitting] = useState(false); // 点了提交、响应还没回来：界面冻结，不能再改
   const [submitted, setSubmitted] = useState<ReviewResult | null>(null); // 提交后这份意见只读
   const readOnlyRef = useRef(false);
-  readOnlyRef.current = submitted !== null;
+  readOnlyRef.current = submitting || submitted !== null;
   const annotationsRef = useRef(annotations);
   annotationsRef.current = annotations;
   const selectedRef = useRef(selectedId);
   selectedRef.current = selectedId;
+  const sync = useMemo(
+    () =>
+      new DraftSync(sha256, contextId, {
+        onState: setSyncState,
+        onReload: setAnnotations,
+        onSaved: (id, saved) => setAnnotations((list) => list.map((a) => (a.id === id ? saved : a))),
+        onRejected: (message) => setNotice(`这次改动被服务端拒绝，已恢复成服务端的内容：${message}`),
+      }),
+    [sha256, contextId],
+  );
+  useEffect(() => () => sync.dispose(), [sync]);
 
-  const track = useCallback(async <T,>(task: () => Promise<T>): Promise<T | undefined> => {
-    pending.current++;
-    setSave("saving");
-    try {
-      const r = await task();
-      setSaveError(null);
-      return r;
-    } catch (e) {
-      setSaveError((e as Error).message);
-      setSave("failed");
-      return undefined;
-    } finally {
-      pending.current--;
-      if (pending.current === 0) setSave((s) => (s === "failed" ? s : "saved"));
-    }
-  }, []);
-
-  const reload = useCallback(() => loadDraft(sha256).then(setAnnotations), [sha256]);
+  const reload = useCallback(() => sync.reload(), [sync]);
 
   useEffect(() => {
-    void refreshRecheck().catch((e) => {
-      setSaveError((e as Error).message);
-      setSave("failed");
-    });
+    void refreshRecheck().catch((e) => setNotice((e as Error).message));
   }, [refreshRecheck]);
 
   /** 逐条核对：服务端记下结果，并按规则带入或移除对应的本期修改标注；之后重新读草稿和对照列表。 */
   const markCheck = useCallback(
     async (annotationId: string, result: CheckResult) => {
       if (readOnlyRef.current) return;
-      await track(() => putCheck(sha256, contextId, annotationId, result));
+      setNotice(null);
+      try {
+        await sync.check(annotationId, result);
+      } catch (e) {
+        setNotice(`保存核对结果失败：${(e as Error).message}`);
+      }
       await Promise.all([reload(), refreshRecheck()]).catch(() => {});
     },
-    [sha256, contextId, track, reload, refreshRecheck],
+    [sync, reload, refreshRecheck],
   );
 
-  // 打开时读草稿。新建标注要等这次读取处理完再发：否则读取的回应晚于新建的回应到达时，
+  // 打开时读草稿。新建标注排在这次读取之后发（同一个队列）：否则读取的回应晚于新建的回应到达时，
   // 会用“新建之前的草稿”盖掉刚建好的标注（#22 查出的随机失败的根因）。
-  const draftLoaded = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
-    draftLoaded.current = loadDraft(sha256)
-      .then(setAnnotations)
-      .catch((e) => {
-        setSaveError(`读取草稿失败：${(e as Error).message}`);
-        setSave("failed");
-      });
-  }, [sha256]);
+    sync.reload().catch((e) => setNotice(`读取草稿失败：${(e as Error).message}`));
+  }, [sync]);
 
   const seek = useCallback(
     (f: number) => {
@@ -294,70 +283,62 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
         setFrame(target.current);
       }
       (document.activeElement as HTMLElement | null)?.blur();
-      const startFrame = target.current; // 帧号以按键那一刻为准，之后再等草稿读完
-      const a = await track(async () => {
-        await draftLoaded.current;
-        return createAnnotation(sha256, { startFrame, rect });
-      });
-      if (!a) return;
+      const startFrame = target.current; // 帧号以按键那一刻为准，之后再等队列里前面的操作做完
+      setNotice(null);
+      let a: Annotation;
+      try {
+        a = await sync.create({ startFrame, rect });
+      } catch (e) {
+        setNotice(`新建标注失败：${(e as Error).message}`);
+        return;
+      }
       setAnnotations((list) => [...list, a]);
       setSelectedId(a.id);
       setFocusRequest((r) => ({ id: a.id, n: r.n + 1 }));
     },
-    [sha256, track, fps, frameCount],
+    [sync, fps, frameCount],
   );
 
   const changeAnnotation = useCallback(
     (id: string, fields: Partial<Annotation>, immediate: boolean) => {
       if (readOnlyRef.current) return;
+      setNotice(null);
       setAnnotations((list) => list.map((a) => (a.id === id ? { ...a, ...fields } : a)));
       const isText = "text" in fields && Object.keys(fields).length === 1;
-      const send = async () => {
-        timers.current.delete(id);
-        const updated = await track(() => patchAnnotation(sha256, contextId, id, fields));
-        if (!updated) return void reload().catch(() => {});
-        if (!isText) setAnnotations((list) => list.map((a) => (a.id === id ? { ...updated, text: a.text } : a)));
-      };
-      const old = timers.current.get(id);
-      if (old && isText) window.clearTimeout(old.timer);
-      if (isText && !immediate) {
-        // 文字边打边存：停顿一会儿再发，失焦时立即发
-        setSave("saving");
-        const timer = window.setTimeout(send, TEXT_DELAY);
-        timers.current.set(id, { timer, flush: send });
-      } else {
-        if (old) window.clearTimeout(old.timer);
-        void send();
-      }
+      // 文字边打边存：停顿一会儿再发，失焦时立即发；其余改动马上发
+      sync.patch(id, fields, isText && !immediate ? TEXT_DELAY : 0);
     },
-    [sha256, contextId, track, reload],
+    [sync],
   );
 
   const removeAnnotation = useCallback(
     (id: string) => {
       if (readOnlyRef.current) return;
-      const old = timers.current.get(id);
-      if (old) window.clearTimeout(old.timer);
-      timers.current.delete(id);
+      setNotice(null);
       setAnnotations((list) => list.filter((a) => a.id !== id));
       setSelectedId((s) => (s === id ? null : s));
-      void track(() => deleteAnnotation(sha256, contextId, id)).then((ok) => ok === undefined && void reload().catch(() => {}));
+      sync.remove(id);
     },
-    [sha256, contextId, track, reload],
+    [sync],
   );
 
-  /** 提交前：发出还没发的文字，并等所有保存请求完成。 */
-  const settle = useCallback(async () => {
-    timers.current.forEach((t) => (window.clearTimeout(t.timer), t.flush()));
-    for (let i = 0; i < 100 && pending.current > 0; i++) await new Promise((r) => setTimeout(r, 50));
-    if (pending.current > 0) throw new Error("草稿还没保存完，请稍后再提交");
-  }, []);
+  /** 提交前：冻结界面（提交开始起不能再新增、修改、删除），发出还没发的改动，等全部确认落盘，返回草稿修订号。 */
+  const beginSubmit = useCallback(async () => {
+    setSubmitting(true);
+    readOnlyRef.current = true;
+    try {
+      return await sync.flush();
+    } catch (e) {
+      setSubmitting(false);
+      throw e;
+    }
+  }, [sync]);
+  const endSubmit = useCallback(() => setSubmitting(false), []);
 
   const startAnother = useCallback(() => {
     setSubmitted(null);
     setAnnotations([]);
     setSelectedId(null);
-    setSave("saved");
     void reload().catch(() => {});
     void refreshRecheck().catch(() => {});
   }, [reload, refreshRecheck]);
@@ -371,13 +352,13 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
 
   // 关页面前把还没发出的文字发出去
   useEffect(() => {
-    const flushAll = () => timers.current.forEach((t) => (window.clearTimeout(t.timer), t.flush()));
+    const flushAll = () => sync.releaseAll();
     window.addEventListener("beforeunload", flushAll);
     return () => {
       window.removeEventListener("beforeunload", flushAll);
       flushAll();
     };
-  }, []);
+  }, [sync]);
 
   const toggle = useCallback(() => {
     const v = video.current;
@@ -429,6 +410,12 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
       } else if (e.key === "n" || e.key === "N") {
         e.preventDefault();
         void addAnnotation(null);
+      } else if (e.key === "s" || e.key === "S") {
+        const sel = annotationsRef.current.find((a) => a.id === selectedRef.current);
+        if (sel && sel.startFrame !== target.current && !readOnlyRef.current) {
+          e.preventDefault();
+          changeAnnotation(sel.id, { startFrame: target.current }, true);
+        }
       } else if (e.key === "e" || e.key === "E") {
         const sel = annotationsRef.current.find((a) => a.id === selectedRef.current);
         if (sel && sel.endFrame === null && target.current > sel.startFrame) {
@@ -475,6 +462,8 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
 
   // 带入的标注只在有效的复审里锁定（服务端同一条规则）：复审有效且它对应的旧标注还在对照列表里
   const lockedIds = new Set(recheck?.active ? recheck.items.flatMap((i) => (i.carriedAnnotationId ? [i.carriedAnnotationId] : [])) : []);
+
+  const frozen = submitting || submitted !== null; // 提交开始起冻结：不能新增、修改、删除标注
 
   const shownRects = annotations.filter((a) => a.rect && a.startFrame <= frame && frame <= (a.endFrame ?? a.startFrame));
 
@@ -602,13 +591,27 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
             </span>
           </div>
           <div className="controls">
-            <button className="primary" disabled={submitted !== null} onClick={() => void addAnnotation(null)} data-testid="new-annotation">
+            <button className="primary" disabled={frozen} onClick={() => void addAnnotation(null)} data-testid="new-annotation">
               在当前帧新建标注（N）
             </button>
-            <span className="hint">在画面上拖动画框；N 新建；E 把当前帧设为选中标注的终点；Esc 离开输入框</span>
-            <span className={`save ${save}`} data-testid="save-state">
-              {save === "saving" ? "保存中…" : save === "failed" ? `保存失败：${saveError ?? ""}` : "草稿已自动保存"}
+            <span className="hint">在画面上拖动画框；N 新建；S 把当前帧设为选中标注的起点；E 设为终点；Esc 离开输入框</span>
+            <span className={`save ${syncState.status}`} data-testid="save-state">
+              {syncState.status === "saving"
+                ? "保存中…"
+                : syncState.status === "failed"
+                  ? `未保存：${syncState.error ?? ""}（输入的内容还在页面上，继续编辑会自动重试）`
+                  : "草稿已自动保存"}
             </span>
+            {syncState.status === "failed" && (
+              <button data-testid="save-retry" onClick={() => sync.retry()}>
+                重试保存
+              </button>
+            )}
+            {notice && (
+              <span role="alert" className="error" data-testid="save-notice">
+                {notice}
+              </span>
+            )}
           </div>
         </div>
         <div className="side">
@@ -617,11 +620,18 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           contextId={contextId}
           annotations={annotations}
           unchecked={recheck?.active ? recheck.items.filter((i) => i.result === null).length : 0}
-          settle={settle}
+          beginSubmit={beginSubmit}
+          endSubmit={endSubmit}
           submitted={submitted}
+          onSubmitFailed={(code) => {
+            // 草稿在别处变了：重新读一次，让页面回到服务端的样子
+            if (code === "draft_revision_mismatch" || code === "stale_draft_revision") void reload().catch(() => {});
+          }}
           onSubmitted={(r) => {
+            // 成功后只读展示以返回的记录为准（不是页面上的本地状态）
+            setAnnotations(r.record.annotations);
             setSubmitted(r);
-            setSave("saved");
+            setSubmitting(false);
             onSubmitted();
           }}
           onStartAnother={startAnother}
@@ -631,9 +641,9 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           }}
           onFocusAnnotation={focusAnnotation}
         />
-        {recheck?.active && <RecheckPanel view={recheck} readOnly={submitted !== null} onSeek={seek} onMark={(id, r) => void markCheck(id, r)} />}
+        {recheck?.active && <RecheckPanel view={recheck} readOnly={frozen} onSeek={seek} onMark={(id, r) => void markCheck(id, r)} />}
         <AnnotationPanel
-          readOnly={submitted !== null}
+          readOnly={frozen}
           lockedIds={lockedIds}
           annotations={annotations}
           selectedId={selectedId}

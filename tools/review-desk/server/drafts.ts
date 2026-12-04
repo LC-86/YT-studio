@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { MediaError } from "./media.ts";
 import type { CheckResult } from "./recheck.ts";
@@ -46,6 +46,11 @@ export type CarriedLock = (oldAnnotationId: string) => boolean;
 /** 一个版本（按校验值）唯一的一份草稿。 */
 export interface Draft {
   sha256: string;
+  /**
+   * 修订号：这个版本的草稿每写入一次加 1，单调递增（提交清空草稿后也不回到 0）。写请求必须带上它所基于的修订号，
+   * 修订号对不上就是陈旧的写入，服务端拒绝（409 stale_draft_revision）；提交也要带网页所见的修订号。
+   */
+  revision: number;
   fps: number;
   frameCount: number;
   annotations: Annotation[];
@@ -102,10 +107,13 @@ export class DraftStore {
     if (!existsSync(f)) return null;
     const d = JSON.parse(readFileSync(f, "utf8")) as Draft;
     for (const a of d.annotations) a.carriedFrom ??= null; // 复审之前存的草稿没有这个字段
+    d.revision ??= 0; // 加修订号之前存的草稿
     return d;
   }
 
+  /** 写入一次：修订号加 1 并原子落盘。 */
   private write(draft: Draft) {
+    draft.revision += 1;
     mkdirSync(this.dir, { recursive: true });
     const tmp = `${this.file(draft.sha256)}.${process.pid}.tmp`;
     writeFileSync(tmp, JSON.stringify(draft, null, 2));
@@ -117,7 +125,25 @@ export class DraftStore {
     const existing = this.read(sha);
     if (existing) return existing;
     if (!video) throw new MediaError("unknown_video", "这个版本还没有打开过，也没有草稿", 404);
-    return { sha256: sha, fps: video.fps, frameCount: video.frameCount, annotations: [] };
+    return { sha256: sha, revision: 0, fps: video.fps, frameCount: video.frameCount, annotations: [] };
+  }
+
+  /** 写请求基于的修订号必须是当前修订号：缺少是 400，对不上是 409（陈旧写入）。 */
+  private checkBase(draft: Draft, baseRevision: unknown): void {
+    if (typeof baseRevision !== "number" || !Number.isInteger(baseRevision) || baseRevision < 0)
+      throw new MediaError("base_revision_required", "写草稿的请求必须带 baseRevision（它所基于的草稿修订号，非负整数）", 400);
+    if (baseRevision !== draft.revision)
+      throw new MediaError(
+        "stale_draft_revision",
+        `草稿已经不是你看到的那一版（现在是修订 ${draft.revision}，你基于修订 ${baseRevision}），这次写入被拒绝；请重新载入草稿再改`,
+        409,
+        { currentRevision: draft.revision },
+      );
+  }
+
+  /** 当前草稿修订号（没有草稿文件为 0）。 */
+  revisionOf(sha: string): number {
+    return this.read(sha)?.revision ?? 0;
   }
 
   get(sha: string, video?: DraftVideo): Draft {
@@ -125,8 +151,16 @@ export class DraftStore {
   }
 
   /** carriedFrom 只给服务端内部（复审带入）用，HTTP 请求里的同名字段会被忽略。 */
-  create(sha: string, video: DraftVideo | undefined, input: unknown, carriedFrom: string | null = null): Annotation {
+  create(sha: string, video: DraftVideo | undefined, input: unknown, baseRevision: unknown, carriedFrom: string | null = null): Annotation {
     const draft = this.load(sha, video);
+    this.checkBase(draft, baseRevision);
+    const a = this.build(draft, input, carriedFrom);
+    this.write(draft);
+    return a;
+  }
+
+  /** 按请求内容生成一条标注并放进（内存里的）草稿，不落盘。 */
+  private build(draft: Draft, input: unknown, carriedFrom: string | null): Annotation {
     if (!isObj(input)) throw bad("请求体必须是对象");
     const now = new Date().toISOString();
     const a: Annotation = {
@@ -145,12 +179,12 @@ export class DraftStore {
     };
     this.apply(a, input, draft, true);
     draft.annotations.push(a);
-    this.write(draft);
     return a;
   }
 
-  update(sha: string, id: string, input: unknown, isLocked: CarriedLock = () => false): Annotation {
+  update(sha: string, id: string, input: unknown, baseRevision: unknown, isLocked: CarriedLock = () => false): Annotation {
     const draft = this.load(sha, undefined);
+    this.checkBase(draft, baseRevision);
     const a = draft.annotations.find((x) => x.id === id);
     if (!a) throw new MediaError("annotation_not_found", "没有这条标注", 404);
     if (!isObj(input)) throw bad("请求体必须是对象");
@@ -164,13 +198,16 @@ export class DraftStore {
     return next;
   }
 
-  /** 提交后清空：删除这个版本的草稿文件。 */
+  /** 提交后清空：标注和核对结果清掉，但保留文件和修订号（修订号继续增加，旧页面的陈旧写入不会碰巧对上）。 */
   clear(sha: string): void {
-    rmSync(this.file(sha), { force: true });
+    const old = this.read(sha);
+    if (!old) return;
+    this.write({ ...old, annotations: [], checks: undefined });
   }
 
-  remove(sha: string, id: string, isLocked: CarriedLock = () => false): void {
+  remove(sha: string, id: string, baseRevision: unknown, isLocked: CarriedLock = () => false): void {
     const draft = this.load(sha, undefined);
+    this.checkBase(draft, baseRevision);
     const i = draft.annotations.findIndex((x) => x.id === id);
     if (i < 0) throw new MediaError("annotation_not_found", "没有这条标注", 404);
     const carriedFrom = draft.annotations[i].carriedFrom;
@@ -184,12 +221,12 @@ export class DraftStore {
    * 复审核对：记下对一条旧标注的结果。仍有问题 → 带入一条本期修改标注（已带入则不重复，保留主编改写的内容）；
    * 已解决或清除（null）→ 移除带入的那条。carry 给出带入标注的初始内容。
    */
-  setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }) {
-    let draft = this.load(sha, video);
+  setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }, baseRevision: unknown) {
+    const draft = this.load(sha, video);
+    this.checkBase(draft, baseRevision);
     const had = draft.annotations.find((a) => a.carriedFrom === oldId);
     if (result === "unresolved" && !had) {
-      this.create(sha, video, { startFrame: carry.startFrame, endFrame: carry.endFrame, text: carry.text }, oldId);
-      draft = this.load(sha, video);
+      this.build(draft, { startFrame: carry.startFrame, endFrame: carry.endFrame, text: carry.text }, oldId);
     } else if (result !== "unresolved" && had) {
       draft.annotations = draft.annotations.filter((a) => a !== had);
     }
@@ -204,7 +241,11 @@ export class DraftStore {
     const { fps, frameCount } = draft;
     if (creating || "startFrame" in input) a.startFrame = parseFrame(input.startFrame, "startFrame", frameCount);
     if ("endFrame" in input) a.endFrame = input.endFrame === null ? null : parseFrame(input.endFrame, "endFrame", frameCount);
-    if (a.endFrame !== null && a.endFrame <= a.startFrame) throw bad("endFrame 必须晚于 startFrame；时间点标注不要填 endFrame");
+    if (a.endFrame !== null && a.endFrame <= a.startFrame) {
+      if ("startFrame" in input && !("endFrame" in input))
+        throw bad(`起点必须早于终点（这条标注的终点在第 ${a.endFrame} 帧）；要把起点挪到终点之后，请先把终点改回时间点`);
+      throw bad("endFrame 必须晚于 startFrame；时间点标注不要填 endFrame");
+    }
     a.startSeconds = round(a.startFrame / fps);
     a.endSeconds = a.endFrame === null ? null : round(a.endFrame / fps);
     // 口播句子随起始帧：取这一帧画面中点的时刻（与网页跳帧落点一致）所在的句子
