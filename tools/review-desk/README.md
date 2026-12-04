@@ -32,7 +32,9 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 - `E`：把当前帧设为选中标注的终点（时间点变时间段）；也可点「设终点」。`S`：把当前帧设为选中标注的起点；也可点标注上的「把起点设为当前帧」。起点必须早于终点，否则服务端拒绝（400，提示“起点必须早于终点…”），界面提示并恢复成服务端的内容。
 - 去向：本期修改（默认，橙色）/ 频道规则建议（蓝色）。时间轴上每条标注一个标记，时间段另有色条；点标记跳到起点、选中并显示框选。
 - 每次改动自动保存（文字停顿 0.4 秒后保存，失焦立即保存）；保存状态显示在新建按钮旁：**“草稿已自动保存”只在当前全部改动确认落盘后才显示**；保存中显示“保存中…”；保存失败（没连上、服务出错）显示“未保存：原因”并**保留页面上的输入内容**，可点「重试保存」，继续编辑也会自动重试。服务端按规则拒绝的改动（如起点晚于终点、草稿在别处被改过）作废，界面提示并重新读取服务端草稿。
-- **保存顺序与修订号**：页面所有草稿读写经 `web/src/draftSync.ts` 的一个队列，一次只发一个请求、按顺序，所以先发的旧保存不会晚到盖掉新文字。草稿带**修订号**（`draft.revision`，每次写入加 1，提交清空草稿后也不回到 0），写请求带上它基于的修订号（`?baseRevision=N`），对不上就是陈旧写入，服务端拒绝（409 `stale_draft_revision`）；缺少是 400 `base_revision_required`。每个写响应的头 `x-draft-revision` 给出写入后的修订号。草稿按视频校验值存放在 `<状态目录>/drafts/<sha256>.json`，同一版本只有一份，换路径再打开同一内容的文件会回到这份草稿。
+- **保存顺序与修订号**：页面所有草稿读写经 `web/src/draftSync.ts` 的一个队列，一次只发一个请求、按顺序，所以先发的旧保存不会晚到盖掉新文字。草稿带**修订号**（`draft.revision`，每次写入加 1，提交清空草稿后也不回到 0），写请求带上它基于的修订号（`?baseRevision=N`），对不上就是陈旧写入，服务端拒绝（409 `stale_draft_revision`）；缺少是 400 `base_revision_required`。每个写响应的头 `x-draft-revision` 给出写入后的修订号。
+- **操作标识（`opId`）与回执丢失**：每个草稿写请求还带一个客户端生成的 `?opId=`（8–64 位字母数字或连字符，缺少 400 `op_id_required`）。服务端把最近 100 个已应用的操作标识连同当时的结果和草稿一起落盘；同一个操作重放时**不重复应用、不检查修订号**，直接返回当时的结果和**当前**修订号。所以“已写成功但回执丢了”的重试得到成功而不是 409。网页保存失败（没连上、5xx）时，那个请求原样（同一个 opId、同样内容）留在队列最前面重试，已发出过的请求不再和后来的编辑合并；新建、删除、核对结果同理。
+- **真正的修订冲突**（409，别处改了同一份草稿）**不会**通过丢弃本地改动变成“保存成功”：本地输入原样保留，状态是“未保存：草稿在别处被改过”，队列暂停、提交按钮禁用；主编必须选“用我的内容覆盖”（采纳服务端当前修订号后重发我的改动）或“放弃我的改动”（丢掉未确认的改动、载入服务端内容），选择之前不能提交。服务端按规则拒绝的其他改动（如起点晚于终点）作废并重新读草稿，随后的第一次提交会被拦下一次（提示有改动被作废，请确认页面内容），确认后再提交才成功——`flush()` 只有在本地内容确实已被服务端确认时才成功，队列因丢弃而清空不算。草稿按视频校验值存放在 `<状态目录>/drafts/<sha256>.json`，同一版本只有一份，换路径再打开同一内容的文件会回到这份草稿。
 
 **键盘与载入顺序**：打开视频后输入框要失焦，否则空格和方向键被吞。打开视频时网页读草稿，新建标注要等读取处理完才发出（否则慢到的草稿读取会盖掉刚新建的标注，这是 `e2e/submit.spec.ts` 里当时随机失败的那一项的根因）。
 
@@ -136,7 +138,7 @@ npm run register -- \
 | 接口 | 说明 |
 |---|---|
 | `GET /api/videos/:sha256/recheck?context=<contextId>` | `{active, previousReviewId, previousReviewIds, items:[{annotationId, text, startFrame, startSeconds, endFrame, response, jumpFrame, result, carriedAnnotationId}]}`；`result` 为 `null` / `resolved` / `unresolved`；非返修版本（含手动选片）`active:false` |
-| `PUT /api/videos/:sha256/recheck/:annotationId?context=<contextId>&baseRevision=N` `{result}` | `resolved` / `unresolved` / `null`（清除）；400 `invalid_result`；404 `recheck_item_not_found`；409 `not_a_recheck` |
+| `PUT /api/videos/:sha256/recheck/:annotationId?context=<contextId>&baseRevision=N&opId=<标识>` `{result}` | `resolved` / `unresolved` / `null`（清除）；400 `invalid_result`；404 `recheck_item_not_found`；409 `not_a_recheck` |
 
 **记录里的复审字段**（非复审的记录里为空）：`previousReviewId`（上一份意见的标识，多份时是最新一份，非复审为 `null`）；`previousReviewIds`（全部上一份意见的标识，按提交先后，非复审为 `[]`）；`recheck`（对每条旧的本期修改的核对条目 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` / `unresolved`，非复审为 `[]`）；每条标注的 `carriedFrom`（带入时是旧标注 id，其余为 `null`）。
 
@@ -188,9 +190,9 @@ npm run register -- \
 | 接口 | 说明 |
 |---|---|
 | `GET /api/videos/:sha256/draft` | 草稿 `{sha256, revision, fps, frameCount, annotations}`（响应头 `x-draft-revision` 同）；没写过则为空列表；既没打开过也没有草稿则 404 |
-| `POST /api/videos/:sha256/draft/annotations?baseRevision=N` | 新建，`{startFrame, endFrame?, rect?, text?, destination?}`，201 |
-| `PATCH …/annotations/:id?baseRevision=N[&context=<contextId>]` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除；带入标注的锁定见[返修登记与复审](#返修登记与复审) |
-| `DELETE …/annotations/:id?baseRevision=N[&context=<contextId>]` | 删除，204。写草稿的请求都要带 `baseRevision`（见上），写响应头 `x-draft-revision` 是写入后的修订号 |
+| `POST /api/videos/:sha256/draft/annotations?baseRevision=N&opId=<标识>` | 新建，`{startFrame, endFrame?, rect?, text?, destination?}`，201 |
+| `PATCH …/annotations/:id?baseRevision=N&opId=<标识>[&context=<contextId>]` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除；带入标注的锁定见[返修登记与复审](#返修登记与复审) |
+| `DELETE …/annotations/:id?baseRevision=N&opId=<标识>[&context=<contextId>]` | 删除，204。写草稿的请求都要带 `baseRevision` 和 `opId`（见上），写响应头 `x-draft-revision` 是写入后的修订号 |
 
 登记：
 

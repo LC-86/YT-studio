@@ -41,6 +41,11 @@ export interface Annotation {
  * 带入标注（复审“仍有问题”）是否锁定：参数是它带入自哪条旧标注。锁定只在有效的复审上下文里生效
  * （从待审列表进入的返修版本，且那条旧标注仍在复审对照里），手动选片或复审已失效时带入的标注和普通标注一样。
  */
+export interface WriteCtx {
+  baseRevision: unknown;
+  opId: unknown;
+}
+
 export type CarriedLock = (oldAnnotationId: string) => boolean;
 
 /** 一个版本（按校验值）唯一的一份草稿。 */
@@ -51,6 +56,8 @@ export interface Draft {
    * 修订号对不上就是陈旧的写入，服务端拒绝（409 stale_draft_revision）；提交也要带网页所见的修订号。
    */
   revision: number;
+  /** 最近应用过的写操作（客户端生成的操作标识 → 当时的结果）：同一操作重放不重复应用，直接返回当时的结果。 */
+  ops?: { id: string; result: unknown }[];
   fps: number;
   frameCount: number;
   annotations: Annotation[];
@@ -128,6 +135,24 @@ export class DraftStore {
     return { sha256: sha, revision: 0, fps: video.fps, frameCount: video.frameCount, annotations: [] };
   }
 
+  /**
+   * 写请求的前置检查。先看操作标识：这个操作已经应用过（回执丢了、客户端重试），就不再检查修订号、不重复应用，
+   * 返回当时的结果（{replayed}）；否则检查基于的修订号必须是当前的：缺少 400，对不上 409（陈旧写入）。
+   */
+  private begin(draft: Draft, w: WriteCtx): { replayed: true; result: unknown } | { replayed: false } {
+    if (typeof w.opId !== "string" || !/^[\w-]{8,64}$/.test(w.opId))
+      throw new MediaError("op_id_required", "写草稿的请求必须带 opId（客户端生成的操作标识，8–64 位字母数字或连字符）", 400);
+    const done = draft.ops?.find((o) => o.id === w.opId);
+    if (done) return { replayed: true, result: done.result };
+    this.checkBase(draft, w.baseRevision);
+    return { replayed: false };
+  }
+
+  /** 记下这次操作的结果（和草稿一起原子落盘），只留最近 100 个。 */
+  private remember(draft: Draft, w: WriteCtx, result: unknown) {
+    draft.ops = [...(draft.ops ?? []), { id: w.opId as string, result }].slice(-100);
+  }
+
   /** 写请求基于的修订号必须是当前修订号：缺少是 400，对不上是 409（陈旧写入）。 */
   private checkBase(draft: Draft, baseRevision: unknown): void {
     if (typeof baseRevision !== "number" || !Number.isInteger(baseRevision) || baseRevision < 0)
@@ -151,10 +176,12 @@ export class DraftStore {
   }
 
   /** carriedFrom 只给服务端内部（复审带入）用，HTTP 请求里的同名字段会被忽略。 */
-  create(sha: string, video: DraftVideo | undefined, input: unknown, baseRevision: unknown, carriedFrom: string | null = null): Annotation {
+  create(sha: string, video: DraftVideo | undefined, input: unknown, w: WriteCtx, carriedFrom: string | null = null): Annotation {
     const draft = this.load(sha, video);
-    this.checkBase(draft, baseRevision);
+    const b = this.begin(draft, w);
+    if (b.replayed) return b.result as Annotation;
     const a = this.build(draft, input, carriedFrom);
+    this.remember(draft, w, a);
     this.write(draft);
     return a;
   }
@@ -182,9 +209,10 @@ export class DraftStore {
     return a;
   }
 
-  update(sha: string, id: string, input: unknown, baseRevision: unknown, isLocked: CarriedLock = () => false): Annotation {
+  update(sha: string, id: string, input: unknown, w: WriteCtx, isLocked: CarriedLock = () => false): Annotation {
     const draft = this.load(sha, undefined);
-    this.checkBase(draft, baseRevision);
+    const b = this.begin(draft, w);
+    if (b.replayed) return b.result as Annotation;
     const a = draft.annotations.find((x) => x.id === id);
     if (!a) throw new MediaError("annotation_not_found", "没有这条标注", 404);
     if (!isObj(input)) throw bad("请求体必须是对象");
@@ -194,6 +222,7 @@ export class DraftStore {
     this.apply(next, input, draft, false);
     next.updatedAt = new Date().toISOString();
     draft.annotations[draft.annotations.indexOf(a)] = next;
+    this.remember(draft, w, next);
     this.write(draft);
     return next;
   }
@@ -202,18 +231,19 @@ export class DraftStore {
   clear(sha: string): void {
     const old = this.read(sha);
     if (!old) return;
-    this.write({ ...old, annotations: [], checks: undefined });
+    this.write({ ...old, annotations: [], checks: undefined, ops: [] });
   }
 
-  remove(sha: string, id: string, baseRevision: unknown, isLocked: CarriedLock = () => false): void {
+  remove(sha: string, id: string, w: WriteCtx, isLocked: CarriedLock = () => false): void {
     const draft = this.load(sha, undefined);
-    this.checkBase(draft, baseRevision);
+    if (this.begin(draft, w).replayed) return;
     const i = draft.annotations.findIndex((x) => x.id === id);
     if (i < 0) throw new MediaError("annotation_not_found", "没有这条标注", 404);
     const carriedFrom = draft.annotations[i].carriedFrom;
     if (carriedFrom && isLocked(carriedFrom))
       throw new MediaError("carried_annotation_cannot_delete", "这条是从上一份意见带入的“仍有问题”标注，不能单独删除；要去掉它，请在复审列表里把那条旧标注改标为已解决", 409);
     draft.annotations.splice(i, 1);
+    this.remember(draft, w, null);
     this.write(draft);
   }
 
@@ -221,9 +251,9 @@ export class DraftStore {
    * 复审核对：记下对一条旧标注的结果。仍有问题 → 带入一条本期修改标注（已带入则不重复，保留主编改写的内容）；
    * 已解决或清除（null）→ 移除带入的那条。carry 给出带入标注的初始内容。
    */
-  setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }, baseRevision: unknown) {
+  setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }, w: WriteCtx) {
     const draft = this.load(sha, video);
-    this.checkBase(draft, baseRevision);
+    if (this.begin(draft, w).replayed) return;
     const had = draft.annotations.find((a) => a.carriedFrom === oldId);
     if (result === "unresolved" && !had) {
       this.build(draft, { startFrame: carry.startFrame, endFrame: carry.endFrame, text: carry.text }, oldId);
@@ -234,6 +264,7 @@ export class DraftStore {
     if (result === null) delete checks[oldId];
     else checks[oldId] = result;
     draft.checks = checks;
+    this.remember(draft, w, { annotationId: oldId, result });
     this.write(draft);
   }
   /** 把请求里出现的字段校验后写入标注；没出现的字段不变。 */

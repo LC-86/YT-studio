@@ -32,8 +32,8 @@ export async function loadRecheck(sha: string, contextId: string): Promise<Reche
   return body;
 }
 
-export async function putCheck(sha: string, contextId: string, baseRevision: number, annotationId: string, result: CheckResult | null): Promise<number | null> {
-  const res = await fetch(`/api/videos/${sha}/recheck/${annotationId}?context=${encodeURIComponent(contextId)}&baseRevision=${baseRevision}`, {
+export async function putCheck(sha: string, contextId: string, baseRevision: number, opId: string, annotationId: string, result: CheckResult | null): Promise<number | null> {
+  const res = await fetch(`/api/videos/${sha}/recheck/${annotationId}?context=${encodeURIComponent(contextId)}&baseRevision=${baseRevision}&opId=${encodeURIComponent(opId)}`, {
     method: "PUT",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ result }),

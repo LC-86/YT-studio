@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -28,11 +29,14 @@ async function boot() {
   const base = `/api/videos/${info.sha256}/draft`;
   const draft = async () => (await call("GET", base)).json();
   const revOf = (res: Response) => Number(res.headers.get("x-draft-revision"));
-  const create = (baseRevision: number | string | undefined, body: object = { startFrame: 5, text: "原文" }) =>
-    call("POST", `${base}/annotations${baseRevision === undefined ? "" : `?baseRevision=${baseRevision}`}`, body);
-  const patch = (id: string, baseRevision: number | undefined, body: object) =>
-    call("PATCH", `${base}/annotations/${id}${baseRevision === undefined ? "" : `?baseRevision=${baseRevision}`}`, body);
-  const del = (id: string, baseRevision?: number) => call("DELETE", `${base}/annotations/${id}${baseRevision === undefined ? "" : `?baseRevision=${baseRevision}`}`);
+  /** op 是客户端生成的操作标识；null 表示故意不带（测“缺少”）。 */
+  const q = (baseRevision: number | string | undefined, op: string | null) =>
+    [baseRevision === undefined ? "" : `baseRevision=${baseRevision}`, op === null ? "" : `opId=${op}`].filter(Boolean).join("&").replace(/^/, "?");
+  const create = (baseRevision: number | string | undefined, body: object = { startFrame: 5, text: "原文" }, op: string | null = randomUUID()) =>
+    call("POST", `${base}/annotations${q(baseRevision, op)}`, body);
+  const patch = (id: string, baseRevision: number | undefined, body: object, op: string | null = randomUUID()) =>
+    call("PATCH", `${base}/annotations/${id}${q(baseRevision, op)}`, body);
+  const del = (id: string, baseRevision?: number, op: string | null = randomUUID()) => call("DELETE", `${base}/annotations/${id}${q(baseRevision, op)}`);
   const submit = (body: object) => call("POST", `/api/videos/${info.sha256}/reviews`, { verdict: "needs-revision", contextId: info.contextId, ...body });
   const restart = async () => {
     await s.close();
@@ -143,5 +147,59 @@ describe("修改标注起点（C12 的服务端规则）", () => {
     expect(err.code).toBe("invalid_annotation");
     expect(err.message).toContain("起点必须早于终点");
     expect((await t.draft()).annotations[0]).toMatchObject({ startFrame: 20, endFrame: 30 });
+  });
+});
+
+describe("操作标识：已写成功但回执丢失的重试得到成功，不是 409（F1）", () => {
+  it("同一操作标识重放：不重复应用，返回当时的结果和当前修订号（即使基于的修订号已经陈旧）", async () => {
+    const t = await boot();
+    const op1 = randomUUID();
+    const a = await (await t.create(0, { startFrame: 5, text: "原文" }, op1)).json();
+    expect(a.text).toBe("原文");
+    const op2 = randomUUID();
+    const p = await t.patch(a.id, 1, { text: "FIRST EDIT" }, op2); // 修订 2，假设这次的回执丢了
+    expect(t.revOf(p)).toBe(2);
+    expect((await t.patch(a.id, 2, { text: "SECOND EDIT" })).status).toBe(200); // 之后又写了一次：修订 3
+    // 页面不知道第一次已经成功，带着旧修订号、同一个操作标识重试
+    const replay = await t.patch(a.id, 1, { text: "FIRST EDIT" }, op2);
+    expect(replay.status).toBe(200);
+    expect((await replay.json()).text).toBe("FIRST EDIT"); // 当时的结果
+    expect(t.revOf(replay)).toBe(3); // 当前修订号
+    const d = await t.draft();
+    expect(d.revision).toBe(3); // 没有重复应用
+    expect(d.annotations[0].text).toBe("SECOND EDIT"); // 重放没有把后来的内容盖回去
+    // 新建重放不会多出一条；删除重放仍是 204
+    expect((await t.create(1, { startFrame: 6 }, op1)).status).toBe(201);
+    expect((await t.draft()).annotations).toHaveLength(1);
+    const opDel = randomUUID();
+    expect((await t.del(a.id, 3, opDel)).status).toBe(204);
+    expect((await t.del(a.id, 3, opDel)).status).toBe(204);
+    expect((await t.draft()).revision).toBe(4);
+  });
+
+  it("不同的操作标识仍按修订号判陈旧（真正的冲突照旧 409）", async () => {
+    const t = await boot();
+    const a = await (await t.create(0)).json();
+    expect((await t.patch(a.id, 1, { text: "别的页面改的" })).status).toBe(200);
+    expect((await t.patch(a.id, 1, { text: "我的" })).status).toBe(409);
+  });
+
+  it("操作标识随草稿持久化：服务重启后重放仍得到成功", async () => {
+    const t = await boot();
+    const a = await (await t.create(0)).json();
+    const op = randomUUID();
+    await t.patch(a.id, 1, { text: "改" }, op);
+    await t.restart();
+    const replay = await t.patch(a.id, 1, { text: "改" }, op);
+    expect(replay.status).toBe(200);
+    expect((await t.draft()).revision).toBe(2);
+  });
+
+  it("写草稿的请求不带操作标识：400 op_id_required，什么都不改", async () => {
+    const t = await boot();
+    const res = await t.create(0, { startFrame: 5 }, null);
+    expect(res.status).toBe(400);
+    expect((await res.json()).error.code).toBe("op_id_required");
+    expect((await t.draft()).revision).toBe(0);
   });
 });

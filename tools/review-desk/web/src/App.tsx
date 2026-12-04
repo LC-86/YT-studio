@@ -619,10 +619,22 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
             <span className={`save ${syncState.status}`} data-testid="save-state">
               {syncState.status === "saving"
                 ? "保存中…"
-                : syncState.status === "failed"
-                  ? `未保存：${syncState.error ?? ""}（输入的内容还在页面上，继续编辑会自动重试）`
-                  : "草稿已自动保存"}
+                : syncState.status === "conflict"
+                  ? `未保存：草稿在别处被改过（${syncState.error ?? ""}）。你的输入还在页面上，请选择下面两个办法之一，选择之前不能提交`
+                  : syncState.status === "failed"
+                    ? `未保存：${syncState.error ?? ""}（输入的内容还在页面上，继续编辑会自动重试）`
+                    : "草稿已自动保存"}
             </span>
+            {syncState.status === "conflict" && (
+              <>
+                <button data-testid="conflict-overwrite" onClick={() => sync.resolveConflict("overwrite")} title="基于服务端最新的草稿，把我这次的改动重发一遍（会盖掉别处对同一份草稿的改动）">
+                  用我的内容覆盖
+                </button>
+                <button data-testid="conflict-discard" onClick={() => sync.resolveConflict("discard")} title="丢掉我还没保存的改动，载入服务端的草稿">
+                  放弃我的改动
+                </button>
+              </>
+            )}
             {syncState.status === "failed" && (
               <button data-testid="save-retry" onClick={() => sync.retry()}>
                 重试保存
@@ -641,6 +653,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           contextId={contextId}
           annotations={annotations}
           unchecked={recheck?.active ? recheck.items.filter((i) => i.result === null).length : 0}
+          blocked={syncState.status === "conflict"}
           beginSubmit={beginSubmit}
           endSubmit={endSubmit}
           submitted={submitted}

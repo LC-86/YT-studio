@@ -11,6 +11,8 @@ interface Props {
   annotations: Annotation[];
   /** 复审时还没核对的旧标注条数（0 或不是复审）。服务端同样拒绝没标完的提交。 */
   unchecked?: number;
+  /** 草稿有没解决的冲突：不能提交。 */
+  blocked?: boolean;
   /** 点提交：冻结界面，把还没发出的改动存好，全部确认落盘后返回草稿修订号；保存失败就抛错（不提交）。 */
   beginSubmit: () => Promise<number>;
   /** 提交没有成功：解除冻结。 */
@@ -27,7 +29,7 @@ interface Props {
   onFollowUpChange?: (f: FollowUpView) => void;
 }
 
-export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange, onFollowUpChange }: Props) {
+export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, blocked = false, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange, onFollowUpChange }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -138,10 +140,15 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, beg
           还有 {fixes} 条“本期修改”标注，不能选“通过”。
         </p>
       )}
-      <button className="primary" data-testid="submit" disabled={!chosen || busy || unchecked > 0} onClick={() => void submit()}>
+      <button className="primary" data-testid="submit" disabled={!chosen || busy || unchecked > 0 || blocked} onClick={() => void submit()}>
         {busy ? "提交中…" : "提交"}
       </button>
       {!chosen && <span className="hint"> 先选结论</span>}
+      {blocked && (
+        <p className="hint" data-testid="conflict-blocked">
+          草稿在别处被改过、你的改动还没保存：先在上方选择“用我的内容覆盖”或“放弃我的改动”，才能提交。
+        </p>
+      )}
       {unchecked > 0 && (
         <p className="hint" data-testid="unchecked-blocked">
           上一份意见还有 {unchecked} 条没核对，全部标完才能提交。

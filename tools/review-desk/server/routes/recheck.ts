@@ -42,7 +42,7 @@ export const recheckRoutes: Route = async (ctx, req, res, url) => {
       throw new MediaError("invalid_result", "result 必须是 resolved（已解决）、unresolved（仍有问题）或 null（清除）", 400);
     const rawBase = url.searchParams.get("baseRevision");
     const baseRevision = rawBase === null ? undefined : /^\d+$/.test(rawBase) ? Number(rawBase) : Number.NaN;
-    ctx.drafts.setCheck(sha, video.info, oldId, body.result as CheckResult | null, carriedFrom(item, video.info.frameCount), baseRevision);
+    ctx.drafts.setCheck(sha, video.info, oldId, body.result as CheckResult | null, carriedFrom(item, video.info.frameCount), { baseRevision, opId: url.searchParams.get("opId") ?? undefined });
     sendJson(res, 200, { annotationId: oldId, result: body.result }, { "x-draft-revision": ctx.drafts.revisionOf(sha) });
     return true;
   }

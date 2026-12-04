@@ -63,17 +63,19 @@ async function call<T>(method: string, url: string, body?: unknown): Promise<{ d
 }
 
 const base = (sha: string) => `/api/videos/${sha}/draft`;
-const q = (contextId: string, baseRevision: number) => `?context=${encodeURIComponent(contextId)}&baseRevision=${baseRevision}`;
+/** opId 是客户端生成的操作标识：服务端据此识别“已经写成功、只是回执丢了”的重试，不重复应用也不报陈旧。 */
+const q = (contextId: string, baseRevision: number, opId: string) =>
+  `?context=${encodeURIComponent(contextId)}&baseRevision=${baseRevision}&opId=${encodeURIComponent(opId)}`;
 
 export interface DraftView {
   revision: number;
   annotations: Annotation[];
 }
 export const loadDraft = async (sha: string): Promise<DraftView> => (await call<DraftView>("GET", base(sha))).data;
-export const createAnnotation = (sha: string, contextId: string, baseRevision: number, body: Partial<Annotation>) =>
-  call<Annotation>("POST", `${base(sha)}/annotations${q(contextId, baseRevision)}`, body);
+export const createAnnotation = (sha: string, contextId: string, baseRevision: number, opId: string, body: Partial<Annotation>) =>
+  call<Annotation>("POST", `${base(sha)}/annotations${q(contextId, baseRevision, opId)}`, body);
 // ?context= 让服务端知道这次改动是在哪个审片上下文里：带入标注的锁定只在有效的复审上下文里生效
-export const patchAnnotation = (sha: string, contextId: string, baseRevision: number, id: string, body: Partial<Annotation>) =>
-  call<Annotation>("PATCH", `${base(sha)}/annotations/${id}${q(contextId, baseRevision)}`, body);
-export const deleteAnnotation = (sha: string, contextId: string, baseRevision: number, id: string) =>
-  call<void>("DELETE", `${base(sha)}/annotations/${id}${q(contextId, baseRevision)}`);
+export const patchAnnotation = (sha: string, contextId: string, baseRevision: number, opId: string, id: string, body: Partial<Annotation>) =>
+  call<Annotation>("PATCH", `${base(sha)}/annotations/${id}${q(contextId, baseRevision, opId)}`, body);
+export const deleteAnnotation = (sha: string, contextId: string, baseRevision: number, opId: string, id: string) =>
+  call<void>("DELETE", `${base(sha)}/annotations/${id}${q(contextId, baseRevision, opId)}`);

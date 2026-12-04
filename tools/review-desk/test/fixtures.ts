@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -63,6 +64,7 @@ export function autoRevision(call: Caller): Caller {
       const rev = await current(sha);
       if (rev !== null) path += `${path.includes("?") ? "&" : "?"}baseRevision=${rev}`;
     }
+    if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("opId=")) path += `${path.includes("?") ? "&" : "?"}opId=${randomUUID()}`;
     if (sha && method === "POST" && /\/reviews$/.test(path) && typeof body === "object" && body !== null && !("draftRevision" in body)) {
       const rev = await current(sha);
       if (rev !== null) body = { ...body, draftRevision: rev };
