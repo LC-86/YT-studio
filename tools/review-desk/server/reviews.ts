@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { chmodSync, closeSync, linkSync, mkdirSync, openSync, rmSync, writeSync, fsyncSync } from "node:fs";
+import { chmodSync, closeSync, existsSync, linkSync, mkdirSync, openSync, rmSync, writeSync, fsyncSync } from "node:fs";
 import { join } from "node:path";
 import type { Destination, Draft, Rect } from "./drafts.ts";
 import { captureFrame, MediaError, type VideoInfo } from "./media.ts";
@@ -49,35 +49,27 @@ export interface ReviewRecord {
   registrationId?: string;
 }
 
-export interface SubmitResult {
+/** 记录已落盘（第一步）。截图、清草稿、送达等后续步骤由 submissions.ts 另做。 */
+export interface WrittenReview {
   id: string;
   verdict: Verdict;
   submittedAt: string;
   recordPath: string;
   recordDir: string;
-  /** 截图所在目录：手动选片与记录同目录；登记版本在状态目录，不进仓库检出。 */
-  screenshotDir: string;
   record: ReviewRecord;
-  screenshotErrors: { annotationId: string; message: string }[];
 }
 
 export interface SubmitInput {
   draft: Draft;
   video: VideoInfo;
-  /** 视频文件路径，用来截图。 */
-  videoPath: string;
-  /** 记录和截图存放的目录（由调用方决定）。 */
+  /** 记录存放的目录（由调用方决定）。 */
   recordDir: string;
-  /** 截图存放目录（按意见 id），缺省与记录同目录。 */
-  screenshotDirFor?: (reviewId: string) => string;
   /** 写进记录的登记信息。 */
   registration?: { id: string; ticket: number };
   /** 复审：返修登记带来的上一份意见标识和要核对的旧标注。 */
   recheck?: { previousReviewId: string; items: RecheckItem[] };
   verdict: unknown;
   now?: Date;
-  /** 落盘之后、截图之前调用（例如清空草稿）。 */
-  afterRecordWritten?: (record: ReviewRecord) => void;
 }
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -127,11 +119,11 @@ function writeNewFileAtomic(path: string, data: string) {
 }
 
 /**
- * 提交一份验收意见：校验 → 记录原子落盘（落盘即已提交）→ 回调 → 逐条截图。
- * 截图失败不回滚记录，只在结果里报告。
+ * 提交一份验收意见的第一步：校验 → 记录原子落盘（落盘即已提交）。同步完成，之后的一切（清草稿、移出待审、截图、送达）
+ * 都是“落盘后的后续步骤”，由 submissions.ts 记成持久状态再逐步做，失败或进程退出都能找回。
  */
-export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
-  const { draft, video, videoPath, recordDir } = input;
+export function writeReview(input: SubmitInput): WrittenReview {
+  const { draft, video, recordDir } = input;
   const { verdict, recheck } = checkSubmittable(draft, input.verdict, input.recheck);
   const submittedAt = (input.now ?? new Date()).toISOString();
   const id = randomUUID();
@@ -170,17 +162,35 @@ export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
   const recordPath = join(recordDir, `${base}.json`);
   writeNewFileAtomic(recordPath, JSON.stringify(record, null, 2) + "\n");
   chmodSync(recordPath, 0o444); // 落盘即已提交：文件也设为只读
-  input.afterRecordWritten?.(record);
+  return { id, verdict, submittedAt, recordPath, recordDir, record };
+}
 
-  const screenshotDir = input.screenshotDirFor?.(id) ?? recordDir;
-  if (annotations.length > 0) mkdirSync(screenshotDir, { recursive: true });
-  const screenshotErrors: SubmitResult["screenshotErrors"] = [];
-  for (const a of annotations) {
+/** 逐条截图（起点帧）存进 dir；已经有的跳过（可重做）。失败只记下来，不抛错。 */
+export async function captureScreenshots(args: {
+  videoPath: string;
+  fps: number;
+  dir: string;
+  annotations: { id: string; startFrame: number; screenshot: string }[];
+}): Promise<{ annotationId: string; message: string }[]> {
+  const errors: { annotationId: string; message: string }[] = [];
+  let dirError: string | null = null;
+  try {
+    if (args.annotations.length > 0) mkdirSync(args.dir, { recursive: true });
+  } catch (e) {
+    dirError = `没法创建截图目录 ${args.dir}：${(e as Error).message}`;
+  }
+  for (const a of args.annotations) {
+    if (dirError) {
+      errors.push({ annotationId: a.id, message: dirError });
+      continue;
+    }
+    const out = join(args.dir, a.screenshot);
+    if (existsSync(out)) continue;
     try {
-      await captureFrame(videoPath, a.startFrame, video.fps, join(screenshotDir, a.screenshot));
+      await captureFrame(args.videoPath, a.startFrame, args.fps, out);
     } catch (e) {
-      screenshotErrors.push({ annotationId: a.id, message: (e as Error).message });
+      errors.push({ annotationId: a.id, message: (e as Error).message });
     }
   }
-  return { id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors };
+  return errors;
 }

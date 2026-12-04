@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { DeliveryBox } from "./DeliveryBox.tsx";
-import type { DeliveryView } from "./delivery.ts";
+import { DeliveryBox, FollowUpBox } from "./DeliveryBox.tsx";
+import type { DeliveryView, FollowUpView } from "./delivery.ts";
 import type { Annotation } from "./drafts.ts";
 import { submitReview, SubmitError, VERDICT_LABEL, type RejectedAnnotation, type ReviewResult, type Verdict } from "./reviews.ts";
 
@@ -23,9 +23,11 @@ interface Props {
   onFocusAnnotation: (id: string) => void;
   /** 送达状态变了（例如重试成功）。 */
   onDeliveryChange?: (d: DeliveryView) => void;
+  /** 落盘后没做完的步骤重试之后。 */
+  onFollowUpChange?: (f: FollowUpView) => void;
 }
 
-export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange }: Props) {
+export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange, onFollowUpChange }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +49,9 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, beg
           <div role="alert" className="error" data-testid="screenshot-errors">
             记录已保存，但有 {submitted.screenshotErrors.length} 张截图没有生成：{submitted.screenshotErrors[0].message}
           </div>
+        )}
+        {submitted.followUps && !submitted.followUps.complete && (
+          <FollowUpBox followUp={submitted.followUps} onChange={(f) => onFollowUpChange?.(f)} />
         )}
         {submitted.delivery ? (
           <DeliveryBox delivery={submitted.delivery} onChange={(d) => onDeliveryChange?.(d)} />

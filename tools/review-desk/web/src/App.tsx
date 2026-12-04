@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
 import { UndeliveredList } from "./DeliveryBox.tsx";
-import { loadGithubStatus, loadUndelivered, type DeliveryView } from "./delivery.ts";
+import { loadFollowups, loadGithubStatus, loadUndelivered, type DeliveryView, type FollowUpView } from "./delivery.ts";
 import { PendingList } from "./PendingList.tsx";
 import { loadPending, openRegistration, type PendingItem } from "./registrations.ts";
 import { RecheckPanel } from "./RecheckPanel.tsx";
@@ -58,9 +58,11 @@ export function App() {
 
   // ---- 送达：未送达的意见（重启后仍在）与 GitHub 登录提醒 ----
   const [undelivered, setUndelivered] = useState<DeliveryView[]>([]);
+  const [followUps, setFollowUps] = useState<FollowUpView[]>([]);
   const [ghWarning, setGhWarning] = useState<string | null>(null);
   const refreshDeliveries = useCallback(() => {
     loadUndelivered().then(setUndelivered).catch(() => {});
+    loadFollowups().then(setFollowUps).catch(() => {});
     loadGithubStatus()
       .then((s) => setGhWarning(s.loggedIn ? null : s.message))
       .catch(() => {});
@@ -116,7 +118,7 @@ export function App() {
           {ghWarning}
         </div>
       )}
-      {!info && <UndeliveredList items={undelivered} onChange={refreshDeliveries} />}
+      {!info && <UndeliveredList items={undelivered} followUps={followUps} onChange={refreshDeliveries} />}
       <PendingList
         items={pending}
         error={pendingError}
@@ -635,6 +637,10 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
             onSubmitted();
           }}
           onStartAnother={startAnother}
+          onFollowUpChange={(f) => {
+            setSubmitted((r) => (r ? { ...r, followUps: f } : r));
+            onDeliveryChange();
+          }}
           onDeliveryChange={(d) => {
             setSubmitted((r) => (r ? { ...r, delivery: d } : r));
             onDeliveryChange();

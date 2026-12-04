@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
@@ -25,6 +25,8 @@ interface BootOpts {
   outlet?: FakeCommentOutlet;
   timeoutMs?: number;
   wordTiming?: boolean;
+  /** 模拟落盘后进程在这一步退出（第一次启动有效，重启后不再退出）。 */
+  crashAt?: string;
 }
 
 /** 临时仓库 + 本机裸仓库做远端；评论出口是假的。 */
@@ -57,8 +59,17 @@ async function boot(o: BootOpts = {}) {
   const recordDir = join(repo, "episodes", "ep01", "reviews");
   const outlet = o.outlet ?? new FakeCommentOutlet();
   let s: RunningServer;
+  let crashAt = o.crashAt;
   const start = async () => {
-    s = await startServer({ stateDir, port: 0, commentOutlet: outlet, deliveryTimeoutMs: o.timeoutMs });
+    s = await startServer({
+      stateDir,
+      port: 0,
+      commentOutlet: outlet,
+      deliveryTimeoutMs: o.timeoutMs,
+      crashPoint: (step) => {
+        if (step === crashAt) throw new Error(`模拟进程在“${step}”这一步退出`);
+      },
+    });
     servers.push(s);
   };
   await start();
@@ -98,6 +109,7 @@ async function boot(o: BootOpts = {}) {
   };
   const restart = async () => {
     await s.close();
+    crashAt = undefined; // 重启后的新进程不再退出
     await start();
   };
   return { call, open, openManual, note, submit, restart, outlet, repo, bare, stateDir, videoDir, videoPath, recordDir, sha, branch, url: () => s.url };
@@ -376,5 +388,187 @@ describe("真实评论出口的命令拼装（用 gh 的替身可执行文件，
     writeFileSync(bin, "#!/bin/sh\necho 'HTTP 404: Not Found' >&2\nexit 1\n");
     chmodSync(bin, 0o755);
     await expect(ghCommentOutlet({ bin }).post({ repoPath: dir, ticket: 1, body: "x" })).rejects.toThrow(/404/);
+  });
+});
+
+const deliveries = async (t: T, all = false) => (await (await t.call("GET", `/api/deliveries${all ? "?status=all" : ""}`)).json()).deliveries as any[];
+const followups = async (t: T) => (await (await t.call("GET", "/api/followups")).json()).followups as any[];
+const pendingRegs = async (t: T) => (await (await t.call("GET", "/api/registrations")).json()).registrations as any[];
+const draftOf = async (t: T) => (await (await t.call("GET", `/api/videos/${t.sha}/draft`)).json()).annotations as any[];
+
+describe("落盘后的后续步骤可恢复（C5）", () => {
+  it("截图目录建不出来：提交仍是 201，草稿清空、移出待审、照常送达；失败只体现在 screenshotErrors", async () => {
+    const t = await boot();
+    await oneNote(t);
+    writeFileSync(join(t.stateDir, "screenshots"), "挡住截图目录的普通文件");
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(existsSync(body.recordPath)).toBe(true);
+    expect(body.screenshotErrors).toHaveLength(1);
+    expect(body.delivery).toMatchObject({ delivered: true, git: { state: "done" }, comment: { state: "done" } });
+    expect(await draftOf(t)).toEqual([]);
+    expect(await pendingRegs(t)).toEqual([]);
+    expect(await followups(t)).toEqual([]); // 截图失败不算没做完的后续步骤
+    expect(t.outlet.posts).toHaveLength(1);
+  });
+
+  it("记录落盘后、清草稿之前进程退出：重启后草稿已清、移出待审，这份意见在未送达列表里并可重试，不会重复", async () => {
+    const t = await boot({ crashAt: "draft" });
+    await oneNote(t);
+    const { res } = await t.submit();
+    expect(res.status).toBe(500); // 进程“退出”了
+    const files = readdirSync(t.recordDir).filter((f) => f.endsWith(".json"));
+    expect(files).toHaveLength(1); // 记录已经落盘
+    const reviewId = files[0].replace(/^review-[0-9a-f]{12}-/, "").replace(/\.json$/, "");
+
+    await t.restart();
+    expect(await draftOf(t)).toEqual([]); // 启动时扫描并补做
+    expect(await pendingRegs(t)).toEqual([]);
+    const list = await deliveries(t);
+    expect(list.map((d) => d.reviewId)).toEqual([reviewId]);
+    expect(list[0]).toMatchObject({ delivered: false, ticket: 12 });
+    expect(await followups(t)).toEqual([]);
+    const ok = await (await t.call("POST", `/api/deliveries/${reviewId}/retry`)).json();
+    expect(ok).toMatchObject({ delivered: true, git: { state: "done" }, comment: { state: "done" } });
+    expect(t.outlet.posts).toHaveLength(1);
+    expect(recordTouches(t.repo)).toHaveLength(1);
+    expect(readdirSync(t.recordDir).filter((f) => f.endsWith(".json"))).toHaveLength(1);
+  });
+
+  it("记录落盘后、截图期间进程退出：重启后补做截图，送达照常可做", async () => {
+    const t = await boot({ crashAt: "screenshots" });
+    await oneNote(t);
+    expect((await t.submit()).res.status).toBe(500);
+    const record = JSON.parse(readFileSync(join(t.recordDir, readdirSync(t.recordDir).find((f) => f.endsWith(".json"))!), "utf8"));
+    const shot = join(t.stateDir, "screenshots", record.id, record.annotations[0].screenshot);
+    expect(existsSync(shot)).toBe(false);
+    await t.restart();
+    expect(existsSync(shot)).toBe(true);
+    expect((await deliveries(t)).map((d) => d.reviewId)).toEqual([record.id]);
+  });
+
+  it("手动选片落盘后进程退出：重启后草稿已清，不会让主编以为没提交而重复提交", async () => {
+    const t = await boot({ crashAt: "draft" });
+    await t.openManual();
+    await t.note({ startFrame: 5, text: "手动的" });
+    expect((await t.submit()).res.status).toBe(500);
+    expect(readdirSync(t.videoDir).filter((f) => f.endsWith(".json"))).toHaveLength(1);
+    await t.restart();
+    expect(await draftOf(t)).toEqual([]);
+    expect(await deliveries(t, true)).toEqual([]); // 手动选片不送达
+  });
+
+  it("某个后续步骤失败（不是退出）：仍返回 201 并说明；首页待补做列表里有它；修好后重试补做", async () => {
+    const t = await boot();
+    await oneNote(t);
+    writeFileSync(join(t.stateDir, "registration-status"), "挡住目录的普通文件"); // “移出待审”这一步会失败
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(existsSync(body.recordPath)).toBe(true);
+    expect(body.followUps).toMatchObject({ complete: false });
+    expect(body.followUps.steps.registration).toBe(false);
+    expect(body.followUps.errors.registration).toBeTruthy();
+    expect(body.delivery).toMatchObject({ delivered: true }); // 别的步骤不受影响，照常送达
+    const list = await followups(t);
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ reviewId: body.id, ticket: 12 });
+    expect(await draftOf(t)).toEqual([]); // 清草稿这一步已经做了
+    expect((await pendingRegs(t)).length).toBe(1); // 还在待审里
+
+    rmSync(join(t.stateDir, "registration-status"));
+    const retried = await t.call("POST", `/api/followups/${body.id}/retry`);
+    expect(retried.status).toBe(200);
+    expect((await retried.json()).complete).toBe(true);
+    expect(await followups(t)).toEqual([]);
+    expect(await pendingRegs(t)).toEqual([]);
+    expect((await t.call("POST", "/api/followups/nope/retry")).status).toBe(404);
+  });
+});
+
+describe("送达目标固定，推送后验证（C7）", () => {
+  it("推送失败后切到别的分支重试：不会把别的分支的推送当成送达；切回原分支重试才成功，远端确有记录", async () => {
+    const t = await boot();
+    git(t.repo, "remote", "set-url", "origin", join(work, "不存在的远端.git"));
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "failed", branch: "main" } });
+    const recordCommit = git(t.repo, "rev-parse", "HEAD");
+
+    git(t.repo, "remote", "set-url", "origin", t.bare); // 网络好了
+    git(t.repo, "checkout", "-q", "-b", "other", "HEAD~1"); // 但检出被切到了不含记录的分支
+    const wrong = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(wrong).toMatchObject({ delivered: false, git: { state: "failed", code: "branch_changed", branch: "main" }, comment: { state: "waiting" } });
+    expect(wrong.git.error).toContain("other");
+    expect(() => gitDir(t.bare, "rev-parse", "refs/heads/other")).toThrow(); // 没有把别的分支推上去
+    expect(t.outlet.posts).toHaveLength(0);
+
+    git(t.repo, "checkout", "-q", "main");
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok).toMatchObject({ delivered: true, git: { state: "done", branch: "main" } });
+    expect(gitDir(t.bare, "rev-parse", "main")).toBe(recordCommit);
+    expect(gitDir(t.bare, "cat-file", "-e", `${recordCommit}:episodes/ep01/reviews/${body.recordPath.split("/").pop()}`)).toBe("");
+    expect(t.outlet.posts).toHaveLength(1);
+  });
+
+  it("推送后验证远端分支确实包含记录提交：对不上就不算推送成功，也不发评论", async () => {
+    const t = await boot();
+    const elsewhere = join(work, `elsewhere-${counter}.git`);
+    execFileSync("git", ["init", "-q", "--bare", "-b", "main", elsewhere]);
+    git(t.repo, "config", "remote.origin.pushurl", elsewhere); // 推送去了别处，origin 本身没收到
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "failed", code: "push_unverified" }, comment: { state: "waiting" } });
+    expect(t.outlet.posts).toHaveLength(0);
+    git(t.repo, "config", "--unset", "remote.origin.pushurl");
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok).toMatchObject({ delivered: true });
+  });
+});
+
+describe("评论幂等（C8）", () => {
+  it("评论正文末尾带含意见标识的隐藏标记", async () => {
+    const t = await boot();
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(t.outlet.posts[0].body).toContain(`<!-- review-desk:review=${body.id} -->`);
+  });
+
+  it("评论已发出但回执丢失（连接报错）：重试先查已有评论，已存在就直接记为已发出，不重复发", async () => {
+    const t = await boot();
+    t.outlet.loseReceiptNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "failed" } });
+    expect(t.outlet.posts).toHaveLength(1); // 评论其实已经发出去了
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok).toMatchObject({ delivered: true, comment: { state: "done" } });
+    expect(t.outlet.posts).toHaveLength(1); // 没有第二条
+    expect(t.outlet.calls).toEqual(["post", "find"]);
+  });
+
+  it("回执没丢、评论真的没发出去：重试先查没有，再发一条", async () => {
+    const t = await boot();
+    t.outlet.failNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(t.outlet.posts).toHaveLength(0);
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok.delivered).toBe(true);
+    expect(t.outlet.posts).toHaveLength(1);
+  });
+
+  it("查询评论本身失败：评论保持未送达（不冒险重发），说明原因；查询恢复后重试成功", async () => {
+    const t = await boot();
+    t.outlet.loseReceiptNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    t.outlet.findFails = 1;
+    const stuck = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(stuck).toMatchObject({ delivered: false, comment: { state: "failed" } });
+    expect(stuck.comment.error).toContain("查询");
+    expect(t.outlet.posts).toHaveLength(1);
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok.delivered).toBe(true);
+    expect(t.outlet.posts).toHaveLength(1);
   });
 });

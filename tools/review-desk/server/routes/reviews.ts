@@ -1,7 +1,7 @@
 import { dirname, join } from "node:path";
 import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
-import { submitReview } from "../reviews.ts";
+import { writeReview } from "../reviews.ts";
 import type { Route } from "./context.ts";
 
 /**
@@ -29,23 +29,51 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
       throw new MediaError("draft_revision_mismatch", `草稿已经变了（现在是修订 ${draft.revision}，你看到的是修订 ${body.draftRevision}），没有提交；请重新载入后确认内容再提交`, 409, {
         currentRevision: draft.revision,
       });
-    const result = await submitReview({
+    const written = writeReview({
       draft,
       video: video.info,
-      videoPath,
       recordDir,
-      screenshotDirFor: reg ? (reviewId) => join(ctx.stateDir, "screenshots", reviewId) : undefined,
       registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
       recheck: reg?.previousReviewId ? { previousReviewId: reg.previousReviewId, items: reg.recheckItems } : undefined,
       verdict: body.verdict,
-      afterRecordWritten: (record) => {
-        ctx.drafts.clear(sha);
-        // “已提交”存状态目录，不写回记录；记录落盘即视为已提交。
-        if (reg) ctx.registrations.markSubmitted(reg.id, record.id, record.submittedAt);
-      },
     });
-    const delivery = await ctx.delivery.afterRecordPersisted({ result, registration: reg });
-    sendJson(res, 201, { ...result, delivery, ...(reg ? { ticket: reg.ticket, registrationId: reg.id } : {}) });
+    // 记录一落盘，第一件事：持久记下“已落盘、后续步骤待做”，然后才清草稿、移出待审、记下待送达、截图。
+    // 之后任何一步失败或进程退出，这份意见都能在首页找回并补做（启动时也会扫描）。
+    const screenshotDir = reg ? join(ctx.stateDir, "screenshots", written.id) : recordDir;
+    ctx.submissions.begin({
+      reviewId: written.id,
+      sha256: sha,
+      contextId: context.id,
+      kind: context.kind,
+      registrationId: reg?.id ?? null,
+      ticket: reg?.ticket ?? null,
+      recordPath: written.recordPath,
+      recordDir,
+      screenshotDir,
+      videoPath,
+      verdict: written.verdict,
+      submittedAt: written.submittedAt,
+      annotationCount: written.record.annotations.length,
+      fps: video.info.fps,
+      annotations: written.record.annotations.map((a) => ({ id: a.id, startFrame: a.startFrame, screenshot: a.screenshot })),
+      draftRevision: draft.revision,
+    });
+    const followUps = await ctx.submissions.run(written.id);
+    // 登记版本：记下待送达之后马上做一次送达（带时限）；截图失败不影响送达
+    const delivery = reg && followUps.steps.delivery ? await ctx.delivery.deliver(written.id) : null;
+    sendJson(res, 201, {
+      id: written.id,
+      verdict: written.verdict,
+      submittedAt: written.submittedAt,
+      recordPath: written.recordPath,
+      recordDir,
+      screenshotDir,
+      record: written.record,
+      screenshotErrors: followUps.screenshotErrors,
+      delivery,
+      followUps,
+      ...(reg ? { ticket: reg.ticket, registrationId: reg.id } : {}),
+    });
     return true;
   }
   if (id) throw new MediaError("method_not_allowed", "已提交的验收意见不能修改或删除；要补充请对同一版本再提交一份", 405);

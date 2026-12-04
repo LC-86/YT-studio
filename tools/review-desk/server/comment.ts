@@ -10,6 +10,9 @@ export function timecode(seconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(ms % 1000).padStart(3, "0")}`;
 }
 
+/** 评论正文末尾的隐藏标记：含意见标识，重试前用它查这条评论是不是已经发出过（幂等）。 */
+export const reviewMarker = (reviewId: string) => `<!-- review-desk:review=${reviewId} -->`;
+
 export const commitSubject = (ticket: number, verdict: ReviewRecord["verdict"], count: number) =>
   `验收意见：#${ticket} ${VERDICT_TEXT[verdict]}（${count} 条）`;
 
@@ -63,6 +66,8 @@ export function buildCommentBody(args: { record: ReviewRecord; relPath: string; 
     ...group("本期修改", fixes),
     ...group("频道规则建议", rules),
     "_由审片工作台自动发出；结构化记录以仓库里的记录文件为准。_",
+    "",
+    reviewMarker(record.id),
   ].join("\n");
 }
 

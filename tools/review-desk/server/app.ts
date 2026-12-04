@@ -14,6 +14,7 @@ import { MediaError } from "./media.ts";
 import { Transcripts } from "./transcripts.ts";
 import { VideoRegistry } from "./registry.ts";
 import { RegistrationStore, type Registration } from "./registrations.ts";
+import { Submissions } from "./submissions.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { deliveryRoutes } from "./routes/deliveries.ts";
 import { draftRoutes } from "./routes/drafts.ts";
@@ -36,6 +37,8 @@ export interface ServerOptions {
   filePicker?: FilePicker;
   /** 送达每一步的时限（毫秒）。 */
   deliveryTimeoutMs?: number;
+  /** 故障注入（只给测试）：记录落盘后的每个后续步骤开始前调用，抛错就中断，相当于进程在这一步退出。 */
+  crashPoint?: (step: string) => void | Promise<void>;
 }
 
 export interface RunningServer {
@@ -65,8 +68,11 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const github = new GithubStatus(commentOutlet);
   void github.check(); // 启动时检查一次本机 GitHub 登录状态
   const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs });
+  const submissions = new Submissions({ stateDir, drafts, registrations, delivery, crashPoint: opts.crashPoint });
+  await submissions.recoverAll(); // 上次进程在记录落盘后、后续步骤做完前退出的，启动时补做
   const ctx: Ctx = {
     stateDir,
+    submissions,
     filePicker: opts.filePicker ?? unavailablePicker,
     delivery,
     github,

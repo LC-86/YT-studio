@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 /** 仓库出口：把一份记录文件单独做成一次 Git 提交并推送。绝不强推，不合并，不变基。 */
 export class GitStepError extends Error {
   constructor(
-    public code: "detached_head" | "no_remote" | "ambiguous_remote" | "commit_failed" | "push_rejected" | "push_failed",
+    public code: "detached_head" | "no_remote" | "ambiguous_remote" | "branch_changed" | "commit_failed" | "push_rejected" | "push_failed" | "push_unverified",
     message: string,
   ) {
     super(message);
@@ -102,6 +102,40 @@ export async function pushBranch(repo: string, target: { branch: string; remote:
     }
     throw new GitStepError("push_failed", `git push 失败：${text}`);
   }
+}
+
+/** 检出当前所在的分支；分离头指针为 null。 */
+export const currentBranch = (repo: string) => maybe(repo, ["symbolic-ref", "--short", "-q", "HEAD"]).then((s) => s || null);
+
+/** a 是不是 b 的祖先（含相等）。任何一个对象本地没有也算“不是”。 */
+export const isAncestor = (repo: string, a: string, b: string) =>
+  git(repo, ["merge-base", "--is-ancestor", a, b]).then(
+    () => true,
+    () => false,
+  );
+
+/**
+ * 推送之后验证：远端（按远端名，即 fetch 地址）的这个分支确实包含记录提交。推送命令成功不等于远端有了它
+ * （例如 pushurl 指向别处），所以另查一次；对不上就抛 push_unverified，不算推送成功。
+ */
+export async function verifyRemoteContains(repo: string, remote: string, branch: string, commit: string, timeoutMs = 60_000): Promise<void> {
+  let line: string;
+  try {
+    line = await git(repo, ["ls-remote", remote, `refs/heads/${branch}`], { timeoutMs });
+  } catch (e) {
+    throw new GitStepError("push_unverified", `推送后查询远端 ${remote} 的 ${branch} 分支失败，无法确认记录已到远端：${detail(e)}`);
+  }
+  const remoteTip = line.split(/\s+/)[0];
+  if (remoteTip && (remoteTip === commit || (await isAncestor(repo, commit, remoteTip)))) return;
+  if (remoteTip) {
+    // 远端分支可能已被别人推进到本地不认识的提交：取回来再核对（只更新 FETCH_HEAD，不动工作区和本地分支）
+    await git(repo, ["fetch", "--no-tags", remote, `refs/heads/${branch}`], { timeoutMs }).catch(() => null);
+    if (await isAncestor(repo, commit, remoteTip)) return;
+  }
+  throw new GitStepError(
+    "push_unverified",
+    `推送命令成功了，但远端 ${remote} 的 ${branch} 分支${remoteTip ? "不包含" : "不存在，也没有"}这份记录的提交 ${commit.slice(0, 12)}；不算推送成功。请检查这个检出的远端配置（如 pushurl）后重试`,
+  );
 }
 
 export const lastCommitFor = (repo: string, relPath: string) => maybe(repo, ["log", "-1", "--format=%H", "--", relPath]).then((s) => s || null);

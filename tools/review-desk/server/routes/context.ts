@@ -5,6 +5,7 @@ import type { FilePicker } from "../pickers.ts";
 import type { ReviewContext } from "../contexts.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
 import type { Registration, RegistrationStore } from "../registrations.ts";
+import type { Submissions } from "../submissions.ts";
 import type { VideoInfo } from "../media.ts";
 import type { Transcripts } from "../transcripts.ts";
 
@@ -13,6 +14,7 @@ export type OpenedVideo = VideoInfo & { contextId: string };
 
 export interface Ctx {
   stateDir: string;
+  submissions: Submissions;
   filePicker: FilePicker;
   videos: VideoRegistry;
   drafts: DraftStore;

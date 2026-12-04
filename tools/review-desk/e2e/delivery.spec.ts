@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { startServer, type RunningServer } from "../server/app.ts";
 import { FakeCommentOutlet } from "../server/outlets.ts";
@@ -150,4 +150,50 @@ test("手动选片：提交后说明没有 Git 提交和评论，没有重试按
   await expect(page.getByTestId("no-delivery")).toBeVisible();
   await expect(page.getByTestId("delivery")).toHaveCount(0);
   expect(outlet.posts).toHaveLength(0);
+});
+
+test("C5：落盘后某个后续步骤失败：提交成功面板提示待补做；首页待补做列表里有它，修好后点重试补做", async ({ page }) => {
+  writeFileSync(join(stateDir, "registration-status"), "挡住目录的普通文件"); // “移出待审”这一步会失败
+  await reviewAndSubmit(page);
+  await expect(page.getByTestId("submit-done")).toBeVisible(); // 记录已保存，提交是成功的
+  await expect(page.getByTestId("followup")).toBeVisible();
+  await expect(page.getByTestId("followup-step")).toHaveText(/移出待审列表：未完成/);
+  // 回到首页（重新进入）：待补做列表里仍有它
+  await page.goto(server.url);
+  await expect(page.getByTestId("followup")).toHaveCount(1);
+  rmSync(join(stateDir, "registration-status"));
+  await page.getByTestId("followup-retry").click();
+  await expect(page.getByTestId("followup")).toHaveCount(0);
+  await expect(page.getByTestId("pending-item")).toHaveCount(0); // 补做后已移出待审
+});
+
+test("C5：落盘后进程退出：重启服务后，这份意见出现在首页未送达列表里，可以重试送达", async ({ page }) => {
+  await server.close();
+  server = await startServer({
+    stateDir,
+    port: 0,
+    commentOutlet: outlet,
+    crashPoint: (step) => {
+      if (step === "draft") throw new Error("模拟进程在落盘后退出");
+    },
+  });
+  await register();
+  await page.goto(server.url);
+  await page.getByTestId("pending-open").click();
+  await expect(page.getByTestId("frame")).toHaveText("0");
+  await page.keyboard.press("n");
+  await expect(page.getByTestId("annotation-text").last()).toBeFocused();
+  await page.getByTestId("annotation-text").last().fill("字幕遮住了图");
+  await page.keyboard.press("Escape");
+  await page.getByTestId("verdict-needs-revision").check();
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("submit-error")).toBeVisible(); // 进程“退出”：这次请求失败
+  await server.close();
+  server = await startServer({ stateDir, port: 0, commentOutlet: outlet }); // 重启
+  await page.goto(server.url);
+  await expect(page.getByTestId("undelivered-list")).toBeVisible();
+  await expect(page.getByTestId("delivery-state")).toHaveText("未送达");
+  await page.getByTestId("delivery-retry").click();
+  await expect(page.getByTestId("undelivered-list")).toHaveCount(0);
+  expect(outlet.posts).toHaveLength(1);
 });

@@ -15,7 +15,7 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
 可选：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N` / `REVIEW_DESK_PORT`；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（默认 `~/.review-desk`，仅在需要写入时才创建；测试指向临时目录）。需要本机有 `ffmpeg`/`ffprobe`。网页源码改动后运行 `npm run build`。
 
-本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
+本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、落盘后的后续步骤（`submissions/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
 
 **请求防护**：服务只监听 `127.0.0.1`，但浏览器里别的网站也能向它发请求，所以每个请求都先过 `server/guard.ts`：Host 必须是 `127.0.0.1`、`localhost` 或 `[::1]` 加本服务端口（否则 403 `forbidden_host`）；带 `Origin` 的请求其 Origin 必须与本服务同源（否则 403 `forbidden_origin`）；写请求（非 GET/HEAD）只收 `Content-Type: application/json`（否则 415 `unsupported_content_type`）。登记命令不带 Origin、发 JSON，照常可用；自己写脚本调接口时记得带 `content-type: application/json`（即使没有请求体）。
 
@@ -77,18 +77,18 @@ npm run register -- \
 - 记录和截图存放位置：从待审列表进入的，写进登记的记录目录，截图在状态目录（见上节）；手动选片（粘贴路径或经「选择本机 MP4…」）的视频，存在视频文件旁边。**手动选片不做 Git 提交，也不发评论。**
 - 文件名：`review-<校验值前 12 位>-<意见 id>.json`，截图 `review-<校验值前 12 位>-<意见 id>-<序号>.png`。意见 id 是 UUID，每份唯一，写在记录的 `id` 字段里；复审用它指向上一份意见。记录落盘后文件设为只读，不覆盖写入；“未送达”等状态必须另存（状态目录），不能写回记录。
 - 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`carriedFrom`、`screenshot` 截图文件名）、`previousReviewId`、`recheck`（后两项和 `carriedFrom` 见[返修登记与复审](#返修登记与复审)）；从列表进入的另有 `ticket`、`registrationId`。新增字段不必升 `formatVersion`。截图取标注起点帧。
-- 截图失败不回滚记录；接口返回 `screenshotErrors`，界面说明哪些图没生成。落盘后经 `afterRecordWritten` 回调清草稿，再截图。
+- **落盘后的后续步骤可恢复**（`server/submissions.ts`）：记录一落盘，第一件事是把“已落盘、后续步骤待做”持久写进 `<状态目录>/submissions/<意见 id>.json`（含记录路径、审片上下文、每一步是否做完），然后才依次做：清草稿（只在草稿仍是提交时的那一版才清）→ 移出待审 → 记下待送达（登记版本）→ 截图。每一步幂等、失败只记下原因、不影响别的步骤；**进程在任何一步退出，服务启动时扫描没做完的并补做**（不做网络送达）。没做完的出现在首页“未送达 / 待补做”列表里，点重试补做（`GET /api/followups`、`POST /api/followups/:意见id/retry`）；提交响应里的 `followUps` 说明哪些步骤没做完及原因。截图失败只影响截图，不回滚记录、不影响送达：接口返回 `screenshotErrors`，界面说明哪些图没生成（截图目录建不出来、视频文件没了都算截图失败）。
 - 标注字段（草稿接口同）：`id`、`startFrame`/`startSeconds`、`endFrame`/`endSeconds`（时间点为 `null`）、`rect`（`{x,y,w,h}`，占画面宽高的 0–1 比例，或 `null`）、`text`、`destination`（`this-episode` / `channel-rule`）、`spokenSentence`（服务端填入，见[口播句子](#口播句子与逐词时间表)）、`createdAt`、`updatedAt`。帧号为准，秒由服务端按帧率换算。
 
 ## 提交后自动送达
 
 从待审列表进入的审片，提交（记录落盘）之后自动做两步，各自记状态，状态存 `<状态目录>/delivery/<意见 id>.json`（不写回记录）：
 
-1. **Git 提交并推送**：只把记录文件这一个路径做成一次提交（提交说明如「验收意见：#12 需返修（3 条）」），推送到登记指定检出的**当前分支在远端的同名分支**，远端没有就创建。提交用临时索引加 `commit-tree` 生成，真实索引里已暂存的内容、工作区里未暂存和未跟踪的内容原样保留；不运行提交钩子；需要本机 Git 身份。远端：分支配置的远端，否则 `origin`，否则唯一的远端。注意：推送的是整个分支，分支上本地早就有、还没推送的提交会一起推上去。绝不强推，不自动合并或变基；分离头指针、没有远端、推送被拒（分支落后，界面显示远端给的拒绝原因）都算未送达。
-2. **发评论**：到验收票下发一条评论。正文由 `buildCommentBody`（`server/comment.ts`，纯函数）生成：结论、版本校验值前 12 位、按去向分组的条数、逐条时间码/帧号/口播句子/文字、记录文件相对路径和所在提交号；**复审的记录另含一节「上次意见的核对」**：逐条列出旧意见文字、Agent 的回应、核对结果（已解决 / 仍有问题），并写明已解决几条、仍有问题几条。非复审的记录正文不变。第 1 步没成功时不做第 2 步。工作台不关闭验收票。评论发到哪个仓库由登记的检出决定：在该检出目录里运行 `gh issue comment <票号> --body-file -`。
+1. **Git 提交并推送**：只把记录文件这一个路径做成一次提交（提交说明如「验收意见：#12 需返修（3 条）」），推送到登记指定检出的**当前分支在远端的同名分支**，远端没有就创建。提交用临时索引加 `commit-tree` 生成，真实索引里已暂存的内容、工作区里未暂存和未跟踪的内容原样保留；不运行提交钩子；需要本机 Git 身份。远端：分支配置的远端，否则 `origin`，否则唯一的远端。注意：推送的是整个分支，分支上本地早就有、还没推送的提交会一起推上去。绝不强推，不自动合并或变基；分离头指针、没有远端、推送被拒（分支落后，界面显示远端给的拒绝原因）都算未送达。**送达目标固定**：第一次成功解析时把目标分支和远端记进送达状态，重试只推这个目标；当前检出不在该分支上（切走了、分离头指针）就按未送达处理并说明原因（`branch_changed`），不会把别的分支的推送当成这份意见送达；分支被变基、原提交已不在分支上时，按记录文件重新确认它在分支里（已在就不产生新提交）。**推送后验证**：推送命令成功之后再查远端（fetch 地址）这个分支确实包含记录提交，对不上（如 `pushurl` 指向别处）算未送达（`push_unverified`），不发评论。
+2. **发评论**：到验收票下发一条评论。正文由 `buildCommentBody`（`server/comment.ts`，纯函数）生成：结论、版本校验值前 12 位、按去向分组的条数、逐条时间码/帧号/口播句子/文字、记录文件相对路径和所在提交号；**复审的记录另含一节「上次意见的核对」**：逐条列出旧意见文字、Agent 的回应、核对结果（已解决 / 仍有问题），并写明已解决几条、仍有问题几条。非复审的记录正文不变。第 1 步没成功时不做第 2 步。工作台不关闭验收票。**评论幂等**：正文末尾带一个含意见标识的隐藏标记 `<!-- review-desk:review=<意见 id> -->`；评论出口有只读操作 `findComment`（查这张票下有没有带某标记的评论，真实出口用 `gh api --paginate repos/{owner}/{repo}/issues/<票号>/comments`）；发过但没确认的（回执丢失、超时），重试前先查，票下已有就直接记为已发出，不重复发；查询本身失败则保持未送达、说明原因，不冒险重发。评论发到哪个仓库由登记的检出决定：在该检出目录里运行 `gh issue comment <票号> --body-file -`。
 
-- 提交接口 `POST /api/videos/:sha256/reviews` 记录落盘即 201；送达在响应前同步做（每一步默认限时 45 秒），响应里多 `delivery`（手动选片为 `null`）。超时或失败只算未送达，不使提交失败，标注和记录都不丢。接入点是 `server/delivery.ts` 的 `afterRecordPersisted({ result, registration })`，手动选片时 `registration` 为 null。
-- `delivery`：`{reviewId, ticket, verdict, annotationCount, recordPath, relPath, delivered, git:{state, error, code, commit, branch, remote}, comment:{state, error}}`。`state` 为 `done`/`failed`/`pending`/`waiting`（评论在等推送成功）。`git.code`：`detached_head`/`no_remote`/`ambiguous_remote`/`commit_failed`/`push_rejected`/`push_failed`。
+- 提交接口 `POST /api/videos/:sha256/reviews` 记录落盘即 201；送达在响应前同步做（每一步默认限时 45 秒），响应里多 `delivery`（手动选片为 `null`）。超时或失败只算未送达，不使提交失败，标注和记录都不丢。登记版本在“记下待送达”这一步（`Delivery.create`）之后才做送达（`Delivery.deliver`）；手动选片没有这两步。
+- `delivery`：`{reviewId, ticket, verdict, annotationCount, recordPath, relPath, delivered, git:{state, error, code, commit, branch, remote}, comment:{state, error}}`。`state` 为 `done`/`failed`/`pending`/`waiting`（评论在等推送成功）。`git.code`：`detached_head`/`no_remote`/`ambiguous_remote`/`branch_changed`/`commit_failed`/`push_rejected`/`push_failed`/`push_unverified`。
 - 重试：`POST /api/deliveries/:意见id/retry`，幂等，只补做没成功的步骤（推送成功、评论失败时只发评论，不产生第二次提交；两步都成功时什么都不做）。`GET /api/deliveries`（只列未送达的，`?status=all` 含已送达）、`GET /api/deliveries/:意见id`。
 - 界面：提交完成面板显示“已送达/未送达”、两步各自的状态和原因、重试按钮；首页（没有打开视频时）列出所有未送达的意见，服务重启后仍在，可重试。手动选片的提交只说明没有 Git 提交和评论。登记的仓库若是空 `git init`（没有远端），会显示未送达，属正常。
 - GitHub 登录：服务启动时检查一次，`GET /api/github/status` 每次查询都重新检查（运行一次 `gh auth status`）；未登录时首页显示提醒。未登录不影响标注、落盘和 Git 推送，只会让评论这一步未送达（登录后重试）。
@@ -200,9 +200,10 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/videos/:sha256/reviews` `{verdict, contextId, draftRevision}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, record, screenshotErrors, delivery}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）、409 `draft_revision_mismatch`、400 `bad_request`（没带 `draftRevision`）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
+| `POST /api/videos/:sha256/reviews` `{verdict, contextId, draftRevision}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors, delivery, followUps}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）、409 `draft_revision_mismatch`、400 `bad_request`（没带 `draftRevision`）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
 | `PUT/PATCH/DELETE /api/videos/:sha256/reviews/:id` | 一律 405：提交后的意见不能改 |
 | `GET /api/deliveries`、`GET /api/deliveries/:意见id`、`POST /api/deliveries/:意见id/retry` | 见[提交后自动送达](#提交后自动送达) |
+| `GET /api/followups`、`POST /api/followups/:意见id/retry` | 落盘后没做完的后续步骤：列出、补做（见[提交验收意见](#提交验收意见)） |
 | `GET /api/github/status` | GitHub 登录状态 |
 
 复审接口见[返修登记与复审](#返修登记与复审)。
@@ -210,6 +211,7 @@ npm run register -- \
 ## 测试
 
 - `npm test`：vitest（含 `test/guard.test.ts` 请求防护、`test/picker.test.ts` 文件选择出口），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
+- 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
 - 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）**不得在主 Mac 桌面运行**，经 `ai-test` 走 Docker：
 
@@ -225,7 +227,7 @@ npm run register -- \
 
 Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（版本与 ai-test 的镜像一致，1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列，`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列，`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
 
 实现备忘：
 

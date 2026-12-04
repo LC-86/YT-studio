@@ -1,4 +1,4 @@
-import type { DeliveryView } from "./delivery.ts";
+import type { DeliveryView, FollowUpView } from "./delivery.ts";
 import type { Annotation } from "./drafts.ts";
 
 /** 提交验收意见的接口客户端。规则都在服务端，这里只发请求并把拒绝原因带回来。 */
@@ -20,6 +20,8 @@ export interface ReviewResult {
   screenshotErrors: { annotationId: string; message: string }[];
   /** 从待审列表进入的提交才有：Git 推送与评论的送达状态；手动选片为 null。 */
   delivery?: DeliveryView | null;
+  /** 落盘后的后续步骤（清草稿、移出待审、记下待送达、截图）是否都做完了；没做完的在首页“待补做”里可重试。 */
+  followUps?: FollowUpView;
 }
 
 export interface RejectedAnnotation {

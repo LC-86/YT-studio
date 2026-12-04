@@ -1,16 +1,20 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildCommentBody, commitSubject } from "./comment.ts";
+import { buildCommentBody, commitSubject, reviewMarker } from "./comment.ts";
 import { MediaError } from "./media.ts";
 import type { CommentOutlet } from "./outlets.ts";
 import type { Registration } from "./registrations.ts";
-import { commitOnly, GitStepError, lastCommitFor, pushBranch, resolveTarget } from "./repo-outlet.ts";
-import type { ReviewRecord, SubmitResult } from "./reviews.ts";
+import { commitOnly, currentBranch, GitStepError, isAncestor, pushBranch, resolveTarget, verifyRemoteContains } from "./repo-outlet.ts";
+import type { ReviewRecord } from "./reviews.ts";
 
-/** 一份记录已经落盘（并且截图已处理）。登记版本才有 registration；手动选片没有。 */
-export interface RecordPersisted {
-  result: SubmitResult;
-  registration: Registration | null;
+/** 一份已落盘的记录要送达：登记版本才有；手动选片没有。 */
+export interface DeliveryInput {
+  reviewId: string;
+  registration: Registration;
+  recordPath: string;
+  verdict: ReviewRecord["verdict"];
+  annotationCount: number;
+  submittedAt: string;
 }
 
 /**
@@ -33,6 +37,8 @@ interface State {
   remote: string | null;
   pushedAt: string | null;
   gitError: { code: string; message: string } | null;
+  /** 开始发评论的时刻：发过但没确认（回执丢失、超时）的，重试前要先查这条评论是不是已经在票下了。 */
+  commentPostStartedAt?: string | null;
   commentPostedAt: string | null;
   commentError: string | null;
   attempts: number;
@@ -91,34 +97,39 @@ export class Delivery {
   }
 
   /**
-   * 记录落盘之后的接入点：登记版本先记下待送达，再同步做一次送达（带时限），返回两步各自的状态。
-   * 手动选片永远不做 Git 提交和评论，返回 null。送达失败不抛错。
+   * 记下待送达（持久）。首次尝试时送达目标（分支、远端）才固定下来；这里只建状态。已有则不覆盖（幂等）。
+   * 手动选片永远不送达，不调用这里。
    */
-  async afterRecordPersisted({ result, registration }: RecordPersisted): Promise<DeliveryView | null> {
-    if (!registration) return null;
+  create(i: DeliveryInput): void {
+    if (this.load(i.reviewId)) return;
     const now = new Date().toISOString();
     this.save({
-      reviewId: result.id,
-      registrationId: registration.id,
-      ticket: registration.ticket,
-      repoPath: registration.repoPath,
-      recordPath: result.recordPath,
+      reviewId: i.reviewId,
+      registrationId: i.registration.id,
+      ticket: i.registration.ticket,
+      repoPath: i.registration.repoPath,
+      recordPath: i.recordPath,
       relPath: null,
-      verdict: result.verdict,
-      annotationCount: result.record.annotations.length,
-      submittedAt: result.submittedAt,
+      verdict: i.verdict,
+      annotationCount: i.annotationCount,
+      submittedAt: i.submittedAt,
       commit: null,
       branch: null,
       remote: null,
       pushedAt: null,
       gitError: null,
+      commentPostStartedAt: null,
       commentPostedAt: null,
       commentError: null,
       attempts: 0,
       createdAt: now,
       updatedAt: now,
     });
-    return this.attempt(result.id);
+  }
+
+  /** 做一次送达（带时限），返回两步各自的状态；失败不抛错。 */
+  deliver(reviewId: string): Promise<DeliveryView> {
+    return this.attempt(reviewId);
   }
 
   get(reviewId: string): DeliveryView | null {
@@ -165,10 +176,7 @@ export class Delivery {
     }
     if (s.pushedAt && !s.commentPostedAt) {
       try {
-        const record = JSON.parse(readFileSync(s.recordPath, "utf8")) as ReviewRecord;
-        const body = buildCommentBody({ record, relPath: s.relPath!, commit: s.commit! });
-        await withTimeout(this.outlet.post({ repoPath: s.repoPath, ticket: s.ticket, body }), this.timeoutMs, "发评论");
-        s.commentPostedAt = new Date().toISOString();
+        await this.commentStep(s); // 查询和发送各自有时限
         s.commentError = null;
       } catch (e) {
         s.commentError = (e as Error).message;
@@ -178,12 +186,27 @@ export class Delivery {
     return this.view(s);
   }
 
-  /** 第①步：提交（已提交过就不再提交）并推送；成功后把推送时的提交号记下（变基后提交号会变）。 */
+  /**
+   * 第①步：提交（已提交过就不再提交）并推送，推送后验证远端确实有这份记录。
+   * 送达目标（分支、远端）在第一次解析成功时记进状态，之后只推这个目标：当前检出不在该分支上就按未送达处理，
+   * 不会把别的分支的推送当成这份意见送达了。
+   */
   private async gitStep(s: State): Promise<void> {
-    const target = await resolveTarget(s.repoPath);
-    s.branch = target.branch;
-    s.remote = target.remote;
-    if (!s.commit) {
+    if (!s.branch || !s.remote) {
+      const target = await resolveTarget(s.repoPath);
+      s.branch = target.branch;
+      s.remote = target.remote;
+      this.save(s);
+    }
+    const target = { branch: s.branch, remote: s.remote };
+    const now = await currentBranch(s.repoPath);
+    if (now !== target.branch)
+      throw new GitStepError(
+        "branch_changed",
+        `这份意见要送达的是 ${target.remote}/${target.branch}，但这个检出现在${now ? `在 ${now} 分支上` : "处于分离头指针状态"}；请切回 ${target.branch} 分支后重试（不会把别的分支当成送达）`,
+      );
+    if (!s.commit || !(await isAncestor(s.repoPath, s.commit, `refs/heads/${target.branch}`))) {
+      // 还没提交，或分支被变基/改写过、原提交已不在分支上：（重新）确认记录在分支里；记录已在 HEAD 里就不产生新提交
       const message = `${commitSubject(s.ticket, s.verdict, s.annotationCount)}\n\n记录文件：${s.recordPath}`;
       const c = await commitOnly(s.repoPath, s.recordPath, message, target.branch);
       s.commit = c.sha;
@@ -191,8 +214,33 @@ export class Delivery {
       this.save(s); // 提交一产生就记下，重试时不会再做第二次提交
     }
     await pushBranch(s.repoPath, target, this.timeoutMs);
-    s.commit = (await lastCommitFor(s.repoPath, s.relPath!)) ?? s.commit;
+    await verifyRemoteContains(s.repoPath, target.remote, target.branch, s.commit, this.timeoutMs);
     s.pushedAt = new Date().toISOString();
+  }
+
+  /**
+   * 第②步：发评论，幂等。评论正文末尾带含意见标识的隐藏标记；发过但没确认的（回执丢失、超时），
+   * 重试前先查这张票下有没有带标记的评论，有就直接记为已发出，查不了就不冒险重发。
+   */
+  private async commentStep(s: State): Promise<void> {
+    const record = JSON.parse(readFileSync(s.recordPath, "utf8")) as ReviewRecord;
+    if (s.commentPostStartedAt) {
+      let found: boolean;
+      try {
+        found = await withTimeout(this.outlet.findComment({ repoPath: s.repoPath, ticket: s.ticket, marker: reviewMarker(s.reviewId) }), this.timeoutMs, "查询评论");
+      } catch (e) {
+        throw new Error(`上次发评论没有确认成功，这次先查票下有没有这条评论，但查询失败（${(e as Error).message}）；为避免重复发评论，没有再发，请稍后重试`);
+      }
+      if (found) {
+        s.commentPostedAt = new Date().toISOString();
+        return;
+      }
+    }
+    s.commentPostStartedAt = new Date().toISOString();
+    this.save(s);
+    const body = buildCommentBody({ record, relPath: s.relPath!, commit: s.commit! });
+    await withTimeout(this.outlet.post({ repoPath: s.repoPath, ticket: s.ticket, body }), this.timeoutMs, "发评论");
+    s.commentPostedAt = new Date().toISOString();
   }
 
   private view(s: State): DeliveryView {

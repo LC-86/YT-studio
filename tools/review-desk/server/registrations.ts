@@ -182,6 +182,7 @@ export class RegistrationStore {
 
   markSubmitted(id: string, reviewId: string, at: string): void {
     const old = this.status(id);
+    if (old?.submittedReviewIds.includes(reviewId)) return; // 幂等：补做时已经记过就不重复
     mkdirSync(this.statusDir, { recursive: true });
     const file = join(this.statusDir, `${id}.json`);
     const next: Status = { submittedReviewIds: [...(old?.submittedReviewIds ?? []), reviewId], lastSubmittedAt: at };
