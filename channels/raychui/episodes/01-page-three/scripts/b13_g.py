@@ -99,9 +99,9 @@ def build(cx, t_end=370.75):
         w_ = label(f"G-assign-{i + 1}", s, bx0, by - 27, 22, CORAL, tw)
         w_["wipe"] = L.wipe(tw, 0.8)
         cx.put("ef", w_, (bx0, by - 29, bx0 + 380, by + 2), tw)
-    fa = L.frame_box((G - 110, a["y"] + 20, a["x"] + 520, YH - 5), zig=(G, YH), s_max=1.08)
+    fa = L.frame_box((G - 110, a["y"] + 20, a["x"] + 520, YH - 5), zig=(G, YH), s_max=1.0)
     gx, gy, gz = (fa[0] - F_G[0]) * F_G[2], (fa[1] - F_G[1]) * F_G[2], fa[2] / F_G[2] - 1
-    cam.beats(362.5, 365.2, F_G, [(362.6, gx, gy, gz)], move=1.0)
+    cam.beats(362.5, 365.2, F_G, [(362.6, gx, gy, gz)], move=1.5)    # 推近读任务卡：1.5 秒缓推，不猛扎
     # “But how do you get a stranger to give you those five seconds…”：一路走回 HS_L
     cx.walk(HS_L, 365.25, 371.6, facing=L_)
     return {}

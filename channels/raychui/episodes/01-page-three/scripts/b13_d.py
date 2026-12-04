@@ -21,25 +21,25 @@ def build(cx, t_end=203.605):
     d1 = 18820
     cx.walk(d1, 150.7, 152.75)
     cam.via(151.75, (18480, 900, 0.62))  # 章间：走的时候拉远，看见 C 章的整排和前面的空纸
+    from b13_e import up_card, pointer_up     # b13_e 引用本模块的 label，只能在这里取
     z = d1
     steps = [("paragraph", "Edit"), ("letter", "Write"), ("code", "Fix")]
+    # 每一步举高教鞭把步骤卡举到头顶上方贴住，再从卡下面走到下一步：卡在头顶以上，走过去不挡字（口播三句只隔 1.3–1.4 秒，走不远）
     for i, (nm, word) in enumerate(steps):
         tl = W.s("P11", word)
         if i:
-            cx.walk(z + 290, max(cx.r.acts[-1]["end"], tl - 1.1), tl - 0.3)
+            cx.walk(z + 290, cx.r.acts[-1]["end"], tl - 0.35)
             z += 290
-        t = cx.slap(tl - 0.3, R_, d=0.6)
-        cx.slap_sheet(st, f"P11-{nm}", "cd", f"step-{nm}", t, R_, feet=(z, YU), rot=[-1.5, 1.2, -0.8][i],
-                      tapes=[L.tape(["cream", "sage", "kraft"][i], 110, -10, 90, [-5, 4, -3][i])])
-    # “carries a guess”：举高教鞭，在代码卡上方点出便签
-    t0 = W.s("P11", "guess") - 0.45
-    cx.act("point", R_, t0, t0 + 1.3)
-    cx.r.hold("pointer-up", t0 + 0.05, t0 + 1.25)
+        t0 = tl - 0.35
+        pointer_up(cx, t0, R_, [0.6, 0.55, 1.2][i])
+        up_card(cx, st, f"P11-{nm}", "cd", f"step-{nm}", t0, R_, (z, YU), right_of_tip=120, lift=16, rot=[-1.5, 1.2, -0.8][i])
+    # “carries a guess”：在手边拍上便签（代码卡在头顶上方，便签在它下面）
+    t = cx.slap(W.s("P11", "guess") - 0.45, R_)
+    gx0, gy0 = z + 112, LOW - 190
+    cx.put(st, sticky("P11-guess", gx0, gy0, 250, headline="Each request\n= your guess\nat the fix", paper="kraft", rot=3, t=t),
+           (gx0, gy0, gx0 + 250, LOW), t)
     ux, uy = L.tip((z, YU), R_, L.UP_TIP)
-    cx.put(st, sticky("P11-guess", ux - 120, uy - 14 - 190, 250, headline="Each request\n= your guess\nat the fix", paper="kraft",
-                      anim={"wipe": L.wipe(t0 + 0.3, 0.45), "show": L.show(t0 + 0.3), "rotate": 3}),
-           (ux - 120, uy - 204, ux + 130, uy - 14), t0 + 0.3)
-    f1 = L.frame_box((d1 + 100, uy - 220, z + 420, LOW), zig=(d1, YU), s_max=0.95)
+    f1 = L.frame_box((d1 + 40, uy - 236, z + 420, LOW), zig=(d1, YU), s_max=0.95)
     cam.beats(152.75, 164.9, f1, [(155.6, -60, 0, 0), (157.0, 0, 0, 0), (158.3, 60, 0, 0), (162.0, 90, -50, 0.03)])
 
     # ------------------------------------------------------------------ P12：从修一个崩溃到让应用少崩溃；三项前提

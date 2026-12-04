@@ -99,9 +99,12 @@ def build(cx, t_end=151.308):
     cx.slap_sheet(st, "P07-complex", "cd", "complex-jobs", t, L_, rot=-1.5, tapes=[L.tape("cream", 180, -10, 120, 4)])
     t = cx.slap(W.s("P07", "search") - 0.3, R_)
     cx.slap_sheet(st, "P07-search", "cd", "searchbox", t, R_, rot=2, tapes=[L.tape("sage", 130, -12, 90, -6)])
-    t = cx.slap(W.s("P07", "typing") - 0.3, R_)
-    cx.slap_sheet(st, "P07-typing", "cd", "typing-aid", t, R_, rot=-2.5, top=LOW - 90 - 14 - 130, tapes=[L.tape("kraft", 120, -10, 90, 5)])
-    f4 = L.frame_box((14590, 700, 15620, LOW), zig=(c4, YU), s_max=1.0)
+    from b13_e import up_card, pointer_up     # b13_e 引用本模块，只能在这里取
+    t0 = W.s("P07", "typing") - 0.35
+    pointer_up(cx, t0, R_, 0.9)
+    # 举到头顶上方贴住：随后他往右走到 X 帖，从卡下面过，不挡字
+    up_card(cx, st, "P07-typing", "cd", "typing-aid", t0, R_, (c4, YU), right_of_tip=120, lift=20, rot=-2.5)
+    f4 = L.frame_box((14590, 650, 15620, LOW), zig=(c4, YU), s_max=1.0)
     cam.beats(105.0, 110.45, f4, [(105.3, -80, 0, 0), (108.55, 60, 0, 0)])
 
     c5 = 15680

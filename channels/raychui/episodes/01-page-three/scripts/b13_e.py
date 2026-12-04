@@ -22,7 +22,7 @@ HS_R = 22046              # 首页右侧停留点
 E3 = 22650                # 四问板左侧
 G = 23510                 # 四问板右侧（任务卡）
 G2 = G - 90               # F 章退开半步，在这里点出转述答复、圈三问（I 章回访这里）
-BOARD_Y = 1480            # 四问板成图上沿（上排两格对举高教鞭尖、下排两格对平举教鞭尖）
+BOARD_Y = 1380            # 四问板成图上沿：上排卡的下沿（YH−355）高过小炸头顶，他从板前走过只经过下排
 UP = YH + L.UP_TIP[1]     # 举高教鞭尖的高度 1724
 PT = YH + L.POINTER_TIP[1]
 
@@ -84,7 +84,7 @@ def frames(id_, src, x, y, width, t, count=14, fps=30, rot=0.0):
 # 首页两个停留点到达时的取景（回访必须一模一样）
 F_HSL = L.frame_box((20270, 1330, 21990, YH - 10), zig=(HS_L, YH), s_max=0.9)
 F_HSR = L.frame_box((21200, 1360, 22720, YH - 10), zig=(HS_R, YH), s_max=0.9)
-F_E3 = L.frame_box((22150, 1420, 23420, YH - 10), zig=(E3, YH), s_max=0.95)
+F_E3 = L.frame_box((22150, BOARD_Y + 20, 23420, YH - 10), zig=(E3, YH), s_max=0.95)
 F_G = L.frame_box((22740, 1300, 24220, YH - 10), zig=(G, YH), s_max=0.9)
 
 
@@ -168,7 +168,9 @@ def build(cx, t_end=267.0):
     for i in range(1, 5):
         r = L.spot("ef", "depth-board", f"slot_{i}")["rect"]
         slots[i] = r
-    order = {1: 1, 2: 3, 3: 2, 4: 4}  # 第 n 问放在哪一格：小炸先在左边翻左列两张，走到右边翻右列两张
+    # 第 n 问放在哪一格：左下 1、左上 2、右上 3、右下 4。小炸在左边翻 1、2，读第 2 问时走到右边（从板前走过，只经过已读的 1 和还没翻的 4，
+    # 上排在头顶以上不挡），再翻 3、4
+    order = {1: 3, 2: 1, 3: 2, 4: 4}
     flip_t = {}
     for n in range(1, 5):
         r = slots[order[n]]
@@ -181,16 +183,16 @@ def build(cx, t_end=267.0):
     board_t = t
 
     # ------------------------------------------------------------------ P16：四个问题，按口播一张张翻开
-    def flip_at(n, word, facing, up):
+    def flip_at(n, word, facing, up, d=1.3):
         t0 = W.s("P16", word) - (0.0 if n == 3 else 0.45)
         if up:
-            pointer_up(cx, t0, facing, 1.3)
+            pointer_up(cx, t0, facing, d)
         else:
             cx.point(t0, t0 + 1.0, facing, "pointer")
         return t0 + 0.3
 
-    flip_t[1] = flip_at(1, "expert", R_, True)
-    flip_t[2] = flip_at(2, "original", R_, False)
+    flip_t[1] = flip_at(1, "expert", R_, False)
+    flip_t[2] = flip_at(2, "original", R_, True, 1.0)
     cx.walk(G, flip_t[2] + 0.7, W.s("P16", "methods"), facing=R_)
     flip_t[3] = flip_at(3, "methods", L_, True)
     flip_t[4] = flip_at(4, "evidence", L_, False)
