@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
 import { PendingList } from "./PendingList.tsx";
 import { loadPending, openRegistration, type PendingItem } from "./registrations.ts";
+import { RecheckPanel } from "./RecheckPanel.tsx";
+import { loadRecheck, putCheck, type CheckResult, type RecheckView } from "./recheck.ts";
 import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation, type Rect } from "./drafts.ts";
@@ -167,6 +169,10 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
   }, [sha256]);
   const spoken = currentSentence(transcript.sentences, (frame + 0.5) / fps);
 
+  // ---- 复审对照（只有从待审列表进入的返修版本才有）----
+  const [recheck, setRecheck] = useState<RecheckView | null>(null);
+  const refreshRecheck = useCallback(() => loadRecheck(sha256).then(setRecheck), [sha256]);
+
   // ---- 标注草稿 ----
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -203,7 +209,27 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
   const reload = useCallback(() => loadDraft(sha256).then(setAnnotations), [sha256]);
 
   useEffect(() => {
-    void loadDraft(sha256)
+    void refreshRecheck().catch((e) => {
+      setSaveError((e as Error).message);
+      setSave("failed");
+    });
+  }, [refreshRecheck]);
+
+  /** 逐条核对：服务端记下结果，并按规则带入或移除对应的本期修改标注；之后重新读草稿和对照列表。 */
+  const markCheck = useCallback(
+    async (annotationId: string, result: CheckResult) => {
+      if (readOnlyRef.current) return;
+      await track(() => putCheck(sha256, annotationId, result));
+      await Promise.all([reload(), refreshRecheck()]).catch(() => {});
+    },
+    [sha256, track, reload, refreshRecheck],
+  );
+
+  // 打开时读草稿。新建标注要等这次读取处理完再发：否则读取的回应晚于新建的回应到达时，
+  // 会用“新建之前的草稿”盖掉刚建好的标注（#22 查出的随机失败的根因）。
+  const draftLoaded = useRef<Promise<void>>(Promise.resolve());
+  useEffect(() => {
+    draftLoaded.current = loadDraft(sha256)
       .then(setAnnotations)
       .catch((e) => {
         setSaveError(`读取草稿失败：${(e as Error).message}`);
@@ -236,8 +262,11 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
         setFrame(target.current);
       }
       (document.activeElement as HTMLElement | null)?.blur();
-      const startFrame = target.current;
-      const a = await track(() => createAnnotation(sha256, { startFrame, rect }));
+      const startFrame = target.current; // 帧号以按键那一刻为准，之后再等草稿读完
+      const a = await track(async () => {
+        await draftLoaded.current;
+        return createAnnotation(sha256, { startFrame, rect });
+      });
       if (!a) return;
       setAnnotations((list) => [...list, a]);
       setSelectedId(a.id);
@@ -298,7 +327,8 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
     setSelectedId(null);
     setSave("saved");
     void reload().catch(() => {});
-  }, [reload]);
+    void refreshRecheck().catch(() => {});
+  }, [reload, refreshRecheck]);
 
   const focusAnnotation = useCallback((id: string) => {
     setSelectedId(id);
@@ -554,6 +584,7 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
         <SubmitPanel
           sha256={sha256}
           annotations={annotations}
+          unchecked={recheck?.active ? recheck.items.filter((i) => i.result === null).length : 0}
           settle={settle}
           submitted={submitted}
           onSubmitted={(r) => {
@@ -564,6 +595,7 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
           onStartAnother={startAnother}
           onFocusAnnotation={focusAnnotation}
         />
+        {recheck?.active && <RecheckPanel view={recheck} readOnly={submitted !== null} onSeek={seek} onMark={(id, r) => void markCheck(id, r)} />}
         <AnnotationPanel
           readOnly={submitted !== null}
           annotations={annotations}

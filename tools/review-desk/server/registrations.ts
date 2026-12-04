@@ -3,12 +3,14 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameS
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { promisify } from "node:util";
 import { inspectVideo, MediaError } from "./media.ts";
+import { buildRecheck, readPreviousRecord, type RecheckItem } from "./recheck.ts";
 
 const run = promisify(execFile);
 
 /**
  * 一条待审版本登记。存放在状态目录 registrations/<id>.json，不放进任何仓库检出。
- * previousReviewId / responses 是 #22（返修登记）的位置：本票只保存默认值，不接受填写。
+ * 返修版本另带：上一份验收意见的标识、Agent 的逐条回应，以及复审要核对的旧标注内容（登记时快照，
+ * 复审不再依赖上一份记录文件还在不在）。非返修登记这三项为 null / [] / []。
  */
 export interface Registration {
   /** 稳定标识：`reg-<票号>-<校验值前 12 位>`。同一版本、同一张验收票重复登记，标识不变。 */
@@ -20,7 +22,10 @@ export interface Registration {
   repoPath: string;
   wordTimingPath: string | null;
   previousReviewId: string | null;
+  /** 全部回应（含对频道规则建议写的回应）。 */
   responses: { annotationId: string; text: string }[];
+  /** 复审要核对的条目：上一份意见里去向为本期修改的标注，连同回应。 */
+  recheckItems: RecheckItem[];
   registeredAt: string;
   updatedAt: string;
 }
@@ -81,6 +86,9 @@ function checkRecordDir(recordDir: string, repoPath: string): void {
     throw bad("record_dir_outside_repo", `记录目录必须在仓库检出之内（且不能在 .git 里）：${recordDir} 不在 ${repoPath} 里`);
 }
 
+/** 旧登记（#19 时存的）没有返修字段：补默认值。 */
+const withDefaults = (r: Registration): Registration => ({ ...r, previousReviewId: r.previousReviewId ?? null, responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
+
 export class RegistrationStore {
   private dir: string;
   private statusDir: string;
@@ -92,8 +100,8 @@ export class RegistrationStore {
   /** 登记（或更新）一个待审版本。校验不通过就抛错，什么都不写。 */
   async register(input: unknown): Promise<{ registration: Registration; created: boolean }> {
     if (!isObj(input)) throw bad("bad_request", "请求体必须是对象");
-    if ("previousReviewId" in input || "responses" in input)
-      throw bad("revision_not_supported_yet", "返修版本的登记（上一份意见与逐条回应）还不支持，它属于 #22");
+    if ("previousReviewId" in input) throw bad("bad_request", "不要直接传 previousReviewId：传 previousRecordPath（上一份验收意见的记录文件路径），上一份意见的标识由记录确定");
+    if (input.previousRecordPath === undefined && input.responses !== undefined) throw bad("bad_request", "给了 responses 就必须同时给 previousRecordPath（上一份验收意见的记录文件路径）");
     const ticket = parseTicket(input.ticket);
     const videoPath = parseAbsolute(input.videoPath, "videoPath", "视频的绝对路径");
     const recordDir = parseAbsolute(input.recordDir, "recordDir", "记录目录");
@@ -105,6 +113,18 @@ export class RegistrationStore {
     const info = await inspectVideo(videoPath); // 不是 H.264 + AAC 的 MP4 在这里被拒
     await checkRepo(repoPath);
     checkRecordDir(recordDir, repoPath);
+    let previousReviewId: string | null = null;
+    let responses: Registration["responses"] = [];
+    let recheckItems: RecheckItem[] = [];
+    if (input.previousRecordPath !== undefined && input.previousRecordPath !== null) {
+      const previous = readPreviousRecord(parseAbsolute(input.previousRecordPath, "previousRecordPath", "上一份验收意见的记录文件"));
+      if (previous.sha256 === info.sha256)
+        throw bad("same_version_as_previous", "这个视频和上一份验收意见审的是同一个版本（校验值相同），没有新版本可审；请先重新渲染再登记", 409);
+      const built = buildRecheck(previous, input.responses);
+      previousReviewId = previous.id;
+      responses = built.responses;
+      recheckItems = built.items;
+    }
 
     const id = `reg-${ticket}-${info.sha256.slice(0, 12)}`;
     const old = this.get(id);
@@ -117,8 +137,9 @@ export class RegistrationStore {
       recordDir,
       repoPath,
       wordTimingPath,
-      previousReviewId: null,
-      responses: [],
+      previousReviewId,
+      responses,
+      recheckItems,
       registeredAt: old?.registeredAt ?? now,
       updatedAt: now,
     };
@@ -131,7 +152,7 @@ export class RegistrationStore {
 
   get(id: string): Registration | null {
     const f = join(this.dir, `${id}.json`);
-    return /^[\w-]+$/.test(id) && existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Registration) : null;
+    return /^[\w-]+$/.test(id) && existsSync(f) ? withDefaults(JSON.parse(readFileSync(f, "utf8"))) : null;
   }
 
   private status(id: string): Status | null {
@@ -154,7 +175,7 @@ export class RegistrationStore {
     if (!existsSync(this.dir)) return [];
     return readdirSync(this.dir)
       .filter((f) => f.endsWith(".json"))
-      .map((f) => this.view(JSON.parse(readFileSync(join(this.dir, f), "utf8")) as Registration))
+      .map((f) => this.view(withDefaults(JSON.parse(readFileSync(join(this.dir, f), "utf8")))))
       .filter((v) => all || v.status === "pending")
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }

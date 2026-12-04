@@ -1,6 +1,6 @@
 # 审片工作台（review-desk）
 
-主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）、#17（标注与自动保存的草稿）、#18（选结论并提交，生成验收意见记录）、#19（Agent 登记待审版本，主编从列表进入）和 #21（显示口播句子并记入标注）。
+主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）、#17（标注与自动保存的草稿）、#18（选结论并提交，生成验收意见记录）、#19（Agent 登记待审版本，主编从列表进入）、#21（显示口播句子并记入标注）和 #22（返修登记与复审对照）。
 
 ## 启动
 
@@ -45,16 +45,73 @@ npm run register -- \
 - 同一个版本（同校验值）重复登记同一张验收票：更新原登记，标识不变，不出现两条；登记到另一张票则是另一条登记。已提交的版本重新登记同一张票，仍不再算待审。
 - 记录目录必须在仓库检出之内（符号链接和 `..` 绕出去的也拒，`.git` 里也不行）；目录不存在时登记不创建，提交时才创建。
 - 登记存在 `<状态目录>/registrations/<标识>.json`，“已提交”存在 `<状态目录>/registration-status/<标识>.json`，都不在任何仓库检出里，也不写回记录。重启服务后待审列表还在。
-- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时只保存，从列表进入时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`（本票恒为 `null`）、`responses`（本票恒为 `[]`）、`registeredAt`、`updatedAt`。返修登记（上一份意见与逐条回应）属于 #22，现在传这两个字段会被拒（`revision_not_supported_yet`）。
+- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时只保存，从列表进入时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`、`responses`、`recheckItems`（非返修登记依次为 `null`、`[]`、`[]`，返修登记见下一节）、`registeredAt`、`updatedAt`。
 - 主编：首页是待审版本列表（显示验收票号），点「审片」进入；播放、标注、草稿、提交与手动选片一样。从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。手动选片的入口仍在，记录仍在视频旁边，没有 `ticket`。
 - 从列表进入后重启服务：不用重新打开，按校验值找回登记，草稿、播放、提交照常（仍写进登记的记录目录）。
 - 本票不做 Git 提交、推送、评论。记录落盘之后的接入点是 `server/delivery.ts` 的 `afterRecordPersisted`（#20 接在这里）。
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo` / `revision_not_supported_yet`；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
+| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见下一节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
 | `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
 | `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并绑定登记，返回 `{video, registration}`。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
+
+## 返修登记与复审（#22）
+
+Agent 返修后重新渲染出新版本，登记时要指明“这是哪一份验收意见的返修版本”，并对上一份意见里每条**本期修改**写一句回应（改了什么，或为什么没改）。
+
+```bash
+cd tools/review-desk
+npm run register -- \
+  --video /abs/path/ep01-final-v3.mp4 --ticket 22 \
+  --record-dir /abs/path/to/checkout/episodes/ep01/reviews --repo /abs/path/to/checkout \
+  --previous-record /abs/path/to/checkout/episodes/ep01/reviews/review-3f2a9c1b7d44-<意见id>.json \
+  --responses /abs/path/responses.json
+```
+
+- `--previous-record`：上一份验收意见的记录文件（Agent 从仓库里读到的那份）。服务端读它，取其中的意见标识和标注做校验，并把复审要用的旧标注内容连同回应**存进登记**（状态目录），之后记录文件被移走或删掉也不影响复审。不要直接传意见标识（传了会被拒）。
+- `--responses`：回应文件，JSON 对象，键是上一份意见里的**标注 id**（记录里 `annotations[].id`），值是回应文字：
+
+```json
+{
+  "19eeb899-021d-45f2-9d1f-af5f383a3196": "已把字幕放大到 48 号并移到画面下方",
+  "412dbe54-d992-4c4e-9784-9f0d02f02d17": "结尾画面延长了 2 秒"
+}
+```
+
+- 去向为频道规则建议的标注不要求回应；写了也照存，但复审列表只列本期修改。上一份意见没有本期修改标注时，不带 `--responses` 即可登记。
+- 被拒（退出码 1，标准错误里写明原因；HTTP 返回 `error.code`）：`previous_record_invalid`（记录文件读不到、不是合法 JSON 或不像验收意见记录，422）；`responses_missing`（缺回应，422，`error.details.missing` 列出缺的 `{annotationId, text}`，消息里也列出标注 id 和原文字）；`response_empty`（回应为空，`details.annotationIds`）；`response_unknown_annotation`（回应里有上一份意见中不存在的标注 id）；`same_version_as_previous`（新版本和上一份意见审的是同一个版本，校验值相同，409）。拒绝时什么都不登记。
+- 同一版本、同一张票重复登记会更新原登记：返修信息以最后一次登记为准。
+- `POST /api/registrations` 的返修字段：`previousRecordPath`（绝对路径）、`responses`（对象 `{标注 id: 回应}`）；返回的登记多出 `previousReviewId`、`responses`（`[{annotationId, text}]`）、`recheckItems`（`[{annotationId, text, startFrame, startSeconds, endFrame, response}]`，只含本期修改）。
+
+**复审（主编）**：从待审列表进入返修版本后，右侧出现“复审：对照上一份意见”。复审只对从待审列表进入的返修版本生效，手动选片没有。
+
+- 每条旧的本期修改显示旧文字和 Agent 的回应；点击帧号跳到新版本的**同一帧号**，新版本比旧位置短时跳到最后一帧。旧标注的框选不画到新版本上，旧标注也不自动成为新版本的标注，不做两版并排。
+- 每条标「已解决」或「仍有问题」，结果是草稿，自动保存，重启后还在。**全部标完才能提交**（服务端拒绝没标完的提交：`recheck_incomplete`，409，`details.items` 列出没标的旧标注）。
+- 标为仍有问题：草稿里自动出现一条**本期修改**标注：文字沿用旧文字、帧号沿用旧帧号（超出新版本长度取最后一帧；旧终点仍在新版本内才保留）、不带框选，记下来自哪条旧标注（`carriedFrom`），口播句子按新版本的时间表重新填。主编可以改写它的文字、位置、框选，但**不能把去向改成频道规则建议（409 `carried_annotation_locked`），也不能单独删除它（409 `carried_annotation_cannot_delete`）**；改标为「已解决」（或清除核对结果）时它随之移除。
+- 因此只要有一条仍有问题，结论只能是需返修；全部已解决且没有新增本期修改时可以选通过（可带频道规则建议）。
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/videos/:sha256/recheck` | `{active, previousReviewId, items:[{annotationId, text, startFrame, startSeconds, endFrame, response, jumpFrame, result, carriedAnnotationId}]}`；`result` 为 `null` / `resolved` / `unresolved`；非返修版本（含手动选片）`active:false` |
+| `PUT /api/videos/:sha256/recheck/:annotationId` `{result}` | `resolved` / `unresolved` / `null`（清除）；400 `invalid_result`；404 `recheck_item_not_found`；409 `not_a_recheck` |
+
+**记录新增字段**（不升 `formatVersion`，非复审的记录里为空）：`previousReviewId`（上一份意见的标识，非复审为 `null`）；`recheck`（对每条旧的本期修改的核对条目 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` / `unresolved`，非复审为 `[]`）；每条标注多 `carriedFrom`（带入时是旧标注 id，其余为 `null`）。
+
+示例（v11 样片首审需返修 → 返修登记 → 复审，结论需返修）：
+
+```json
+{
+  "formatVersion": 1, "verdict": "needs-revision", "ticket": 22, "previousReviewId": "3e7e4324-fe5a-415b-890a-b7f74b605b3e",
+  "annotations": [ { "startFrame": 2267, "text": "样片复审：结尾仍然切得太快", "destination": "this-episode", "carriedFrom": "412dbe54-d992-4c4e-9784-9f0d02f02d17", "rect": null } ],
+  "recheck": [
+    { "annotationId": "19eeb899-…", "text": "样片首审：字幕遮住了图", "startFrame": 30, "response": "已把字幕移到画面下方", "result": "resolved" },
+    { "annotationId": "412dbe54-…", "text": "样片首审：结尾画面太快切走", "startFrame": 2277, "response": "已延长结尾画面", "result": "unresolved" }
+  ]
+}
+```
+
+**键盘与载入顺序**：打开视频时网页读草稿，新建标注要等读取处理完才发出（否则慢到的草稿读取会盖掉刚新建的标注，这是 `e2e/submit.spec.ts` 里“经上传打开的视频”随机失败的根因）。
 
 ## 提交验收意见（#18）
 
@@ -62,7 +119,7 @@ npm run register -- \
 - 提交成功后界面显示记录文件的完整路径，这份意见只读；「对这个版本再提交一份」回到空草稿，第一份不变。
 - 记录和截图存放位置（手动选片；从待审列表进入的见上一节）：按绝对路径打开的视频，存在视频文件旁边；经「选择本机 MP4」上传打开的视频没有原路径，存在 `<状态目录>/records/`。本票不做 Git 提交，也不发评论。
 - 文件名：`review-<校验值前 12 位>-<意见 id>.json`，截图 `review-<校验值前 12 位>-<意见 id>-<序号>.png`。意见 id 是 UUID，每份唯一，写在记录的 `id` 字段里；#22 复审用它指向上一份意见。记录落盘后文件设为只读。
-- 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`screenshot` 截图文件名）。截图取标注起点帧。
+- 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`carriedFrom`、`screenshot` 截图文件名）、`previousReviewId`、`recheck`（后三项见「返修登记与复审」）。截图取标注起点帧。
 - 截图失败不回滚记录；接口返回 `screenshotErrors`，界面说明哪些图没生成。
 
 ## 口播句子与逐词时间表（#21）
@@ -138,4 +195,4 @@ Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务�
 
 ## 目录
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`reviews` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的接入点，#20）、`drafts.ts`（标注规则与草稿存储）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表），`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的接入点，#20）、`drafts.ts`（标注规则与草稿存储，含复审核对结果）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表），`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`recheck`）。

@@ -5,6 +5,8 @@ import { submitReview, SubmitError, VERDICT_LABEL, type RejectedAnnotation, type
 interface Props {
   sha256: string;
   annotations: Annotation[];
+  /** 复审时还没核对的旧标注条数（0 或不是复审）。服务端同样拒绝没标完的提交。 */
+  unchecked?: number;
   /** 提交前先把还没发出的改动存好。 */
   settle: () => Promise<void>;
   submitted: ReviewResult | null;
@@ -13,7 +15,7 @@ interface Props {
   onFocusAnnotation: (id: string) => void;
 }
 
-export function SubmitPanel({ sha256, annotations, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation }: Props) {
+export function SubmitPanel({ sha256, annotations, unchecked = 0, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -107,10 +109,15 @@ export function SubmitPanel({ sha256, annotations, settle, submitted, onSubmitte
           还有 {fixes} 条“本期修改”标注，不能选“通过”。
         </p>
       )}
-      <button className="primary" data-testid="submit" disabled={!chosen || busy} onClick={() => void submit()}>
+      <button className="primary" data-testid="submit" disabled={!chosen || busy || unchecked > 0} onClick={() => void submit()}>
         {busy ? "提交中…" : "提交"}
       </button>
       {!chosen && <span className="hint"> 先选结论</span>}
+      {unchecked > 0 && (
+        <p className="hint" data-testid="unchecked-blocked">
+          上一份意见还有 {unchecked} 条没核对，全部标完才能提交。
+        </p>
+      )}
       {error && (
         <div role="alert" className="error" data-testid="submit-error">
           {error}

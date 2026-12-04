@@ -157,14 +157,12 @@ describe("登记待审版本", () => {
     expect(await t.list()).toHaveLength(2);
   });
 
-  it("预留位置：上一份意见标识和逐条回应默认为空；本票还不接受填写", async () => {
+  it("没带上一份意见的登记：previousReviewId 为 null，回应和复审条目为空（返修登记见 recheck.test.ts）", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
     expect(reg.previousReviewId).toBeNull();
     expect(reg.responses).toEqual([]);
-    const res = await t.register({ previousReviewId: "x", responses: [] });
-    expect(res.status).toBe(400);
-    expect((await res.json()).error.code).toBe("revision_not_supported_yet");
+    expect(reg.recheckItems).toEqual([]);
   });
 
   it("登记信息存在状态目录，不在仓库检出里；服务重启后待审列表还在", async () => {

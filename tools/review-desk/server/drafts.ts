@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { MediaError } from "./media.ts";
+import type { CheckResult } from "./recheck.ts";
 
 /** 去向：本期修改 / 频道规则建议。 */
 export const DESTINATIONS = ["this-episode", "channel-rule"] as const;
@@ -30,6 +31,8 @@ export interface Annotation {
   destination: Destination;
   /** 起始帧所在时刻的口播句子原文；由服务端填入，没有时间表或该时刻没有口播时为 null。 */
   spokenSentence: string | null;
+  /** 复审时从“仍有问题”的旧标注带入的：旧标注的 id。主编新写的标注为 null。带入的标注不能改去向、不能单独删除。 */
+  carriedFrom: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -40,6 +43,8 @@ export interface Draft {
   fps: number;
   frameCount: number;
   annotations: Annotation[];
+  /** 复审：主编对每条旧标注（按旧标注 id）的核对结果。也是草稿，自动保存。 */
+  checks?: Record<string, CheckResult>;
 }
 
 export interface DraftVideo {
@@ -88,7 +93,10 @@ export class DraftStore {
 
   private read(sha: string): Draft | null {
     const f = this.file(sha);
-    return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Draft) : null;
+    if (!existsSync(f)) return null;
+    const d = JSON.parse(readFileSync(f, "utf8")) as Draft;
+    for (const a of d.annotations) a.carriedFrom ??= null; // 复审之前存的草稿没有这个字段
+    return d;
   }
 
   private write(draft: Draft) {
@@ -110,7 +118,8 @@ export class DraftStore {
     return this.load(sha, video);
   }
 
-  create(sha: string, video: DraftVideo | undefined, input: unknown): Annotation {
+  /** carriedFrom 只给服务端内部（复审带入）用，HTTP 请求里的同名字段会被忽略。 */
+  create(sha: string, video: DraftVideo | undefined, input: unknown, carriedFrom: string | null = null): Annotation {
     const draft = this.load(sha, video);
     if (!isObj(input)) throw bad("请求体必须是对象");
     const now = new Date().toISOString();
@@ -124,6 +133,7 @@ export class DraftStore {
       text: "",
       destination: "this-episode",
       spokenSentence: null,
+      carriedFrom,
       createdAt: now,
       updatedAt: now,
     };
@@ -138,6 +148,8 @@ export class DraftStore {
     const a = draft.annotations.find((x) => x.id === id);
     if (!a) throw new MediaError("annotation_not_found", "没有这条标注", 404);
     if (!isObj(input)) throw bad("请求体必须是对象");
+    if (a.carriedFrom && "destination" in input && input.destination !== "this-episode")
+      throw new MediaError("carried_annotation_locked", "这条是从上一份意见带入的“仍有问题”标注，去向只能是本期修改；要改成已解决，请在复审列表里改标", 409);
     const next = { ...a };
     this.apply(next, input, draft, false);
     next.updatedAt = new Date().toISOString();
@@ -155,10 +167,31 @@ export class DraftStore {
     const draft = this.load(sha, undefined);
     const i = draft.annotations.findIndex((x) => x.id === id);
     if (i < 0) throw new MediaError("annotation_not_found", "没有这条标注", 404);
+    if (draft.annotations[i].carriedFrom)
+      throw new MediaError("carried_annotation_cannot_delete", "这条是从上一份意见带入的“仍有问题”标注，不能单独删除；要去掉它，请在复审列表里把那条旧标注改标为已解决", 409);
     draft.annotations.splice(i, 1);
     this.write(draft);
   }
 
+  /**
+   * 复审核对：记下对一条旧标注的结果。仍有问题 → 带入一条本期修改标注（已带入则不重复，保留主编改写的内容）；
+   * 已解决或清除（null）→ 移除带入的那条。carry 给出带入标注的初始内容。
+   */
+  setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }) {
+    let draft = this.load(sha, video);
+    const had = draft.annotations.find((a) => a.carriedFrom === oldId);
+    if (result === "unresolved" && !had) {
+      this.create(sha, video, { startFrame: carry.startFrame, endFrame: carry.endFrame, text: carry.text }, oldId);
+      draft = this.load(sha, video);
+    } else if (result !== "unresolved" && had) {
+      draft.annotations = draft.annotations.filter((a) => a !== had);
+    }
+    const checks = { ...(draft.checks ?? {}) };
+    if (result === null) delete checks[oldId];
+    else checks[oldId] = result;
+    draft.checks = checks;
+    this.write(draft);
+  }
   /** 把请求里出现的字段校验后写入标注；没出现的字段不变。 */
   private apply(a: Annotation, input: Record<string, unknown>, draft: Draft, creating: boolean) {
     const { fps, frameCount } = draft;

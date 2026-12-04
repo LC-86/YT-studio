@@ -11,6 +11,7 @@ import { VideoRegistry } from "./registry.ts";
 import { RegistrationStore } from "./registrations.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { draftRoutes } from "./routes/drafts.ts";
+import { recheckRoutes } from "./routes/recheck.ts";
 import { registrationRoutes } from "./routes/registrations.ts";
 import { reviewRoutes } from "./routes/reviews.ts";
 import { transcriptRoutes } from "./routes/transcripts.ts";
@@ -76,7 +77,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       return videos.get(sha);
     },
   };
-  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, reviewRoutes];
+  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, recheckRoutes, reviewRoutes];
 
   const server = createServer(async (req, res) => {
     try {

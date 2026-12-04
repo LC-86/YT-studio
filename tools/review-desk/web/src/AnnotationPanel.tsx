@@ -99,12 +99,17 @@ function Item({
             设终点
           </button>
         )}
-        {!readOnly && (
+        {!readOnly && !a.carriedFrom && (
           <button className="danger" data-testid="delete" onClick={onDelete}>
             删除
           </button>
         )}
       </div>
+      {a.carriedFrom && (
+        <p className="hint" data-testid="carried-badge">
+          带入：上一份意见里仍有问题的标注。可改写文字和位置；要去掉它，请在复审列表里改标为已解决。
+        </p>
+      )}
       {a.spokenSentence && (
         <p className="spoken" data-testid="annotation-sentence">
           口播：{a.spokenSentence}
@@ -128,7 +133,7 @@ function Item({
         <select
           value={a.destination}
           data-testid="destination"
-          disabled={readOnly}
+          disabled={readOnly || !!a.carriedFrom}
           onChange={(e) => {
             onChange(a.id, { destination: e.target.value as Destination }, true);
             e.target.blur(); // 选完立刻把键盘还给播放器

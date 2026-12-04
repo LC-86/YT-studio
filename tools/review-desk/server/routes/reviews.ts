@@ -27,6 +27,7 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
       recordDir,
       screenshotDirFor: reg ? (reviewId) => join(ctx.stateDir, "screenshots", reviewId) : undefined,
       registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
+      recheck: reg?.previousReviewId ? { previousReviewId: reg.previousReviewId, items: reg.recheckItems } : undefined,
       verdict: body.verdict,
       afterRecordWritten: (record) => {
         ctx.drafts.clear(sha);

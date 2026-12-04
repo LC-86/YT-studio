@@ -3,6 +3,7 @@ import { chmodSync, closeSync, linkSync, mkdirSync, openSync, rmSync, writeSync,
 import { join } from "node:path";
 import type { Destination, Draft, Rect } from "./drafts.ts";
 import { captureFrame, MediaError, type VideoInfo } from "./media.ts";
+import { checkRecheckComplete, type RecheckEntry, type RecheckItem } from "./recheck.ts";
 
 /** 记录格式版本。字段只增不改；改了含义就升版本号。 */
 export const RECORD_FORMAT_VERSION = 1;
@@ -22,6 +23,8 @@ export interface RecordAnnotation {
   destination: Destination;
   /** 起始帧所在的口播句子原文；没有时间表或该时刻没有口播时为 null。 */
   spokenSentence: string | null;
+  /** 复审时从“仍有问题”的旧标注带入的：旧标注的 id；其余为 null。 */
+  carriedFrom: string | null;
   /** 截图文件名（与记录在同一目录）。 */
   screenshot: string;
 }
@@ -37,6 +40,10 @@ export interface ReviewRecord {
   verdict: Verdict;
   submittedAt: string;
   annotations: RecordAnnotation[];
+  /** 复审：上一份验收意见的标识；不是复审时为 null。 */
+  previousReviewId: string | null;
+  /** 复审：对上一份意见里每条本期修改的核对条目（旧标注 id、旧文字、旧帧号、Agent 的回应、核对结果）；不是复审时为空列表。 */
+  recheck: RecheckEntry[];
   /** 从待审列表进入时才有：验收票号和登记标识。手动选片的记录没有这两项。 */
   ticket?: number;
   registrationId?: string;
@@ -65,6 +72,8 @@ export interface SubmitInput {
   screenshotDirFor?: (reviewId: string) => string;
   /** 写进记录的登记信息。 */
   registration?: { id: string; ticket: number };
+  /** 复审：返修登记带来的上一份意见标识和要核对的旧标注。 */
+  recheck?: { previousReviewId: string; items: RecheckItem[] };
   verdict: unknown;
   now?: Date;
   /** 落盘之后、截图之前调用（例如清空草稿）。 */
@@ -75,10 +84,11 @@ const round = (n: number) => Math.round(n * 1e6) / 1e6;
 const brief = (a: { id: string; startFrame: number; startSeconds: number }) => ({ id: a.id, startFrame: a.startFrame, startSeconds: a.startSeconds });
 
 /** 提交前的规则检查，不通过就抛错，什么都不写。 */
-export function checkSubmittable(draft: Draft, verdict: unknown): Verdict {
+export function checkSubmittable(draft: Draft, verdict: unknown, recheck?: SubmitInput["recheck"]): { verdict: Verdict; recheck: RecheckEntry[] } {
   if (!VERDICTS.includes(verdict as Verdict)) {
     throw new MediaError("invalid_verdict", "必须选结论：approved（通过）或 needs-revision（需返修）", 400);
   }
+  const entries = recheck ? checkRecheckComplete(recheck.items, draft.checks) : [];
   const empty = draft.annotations.filter((a) => a.text.trim() === "").sort((a, b) => a.startFrame - b.startFrame);
   if (empty.length > 0) {
     throw new MediaError("annotation_text_empty", `有 ${empty.length} 条标注没有写文字，请补上或删除后再提交`, 400, {
@@ -86,12 +96,17 @@ export function checkSubmittable(draft: Draft, verdict: unknown): Verdict {
     });
   }
   const fixes = draft.annotations.filter((a) => a.destination === "this-episode");
+  // 仍有问题的旧标注一定带入了一条本期修改标注，上面的条件已经拦住；这里再按核对结果拦一次，不依赖带入的标注还在
+  const stillBad = entries.filter((e) => e.result === "unresolved");
+  if (verdict === "approved" && fixes.length === 0 && stillBad.length > 0) {
+    throw new MediaError("cannot_approve_with_fixes", `还有 ${stillBad.length} 条旧标注标为仍有问题，不能选通过`, 409, { annotations: [] });
+  }
   if (verdict === "approved" && fixes.length > 0) {
     throw new MediaError("cannot_approve_with_fixes", `还有 ${fixes.length} 条“本期修改”标注，不能选通过`, 409, {
       annotations: fixes.map(brief),
     });
   }
-  return verdict as Verdict;
+  return { verdict: verdict as Verdict, recheck: entries };
 }
 
 /** 以不覆盖的方式原子落盘：写完整的临时文件，再硬链接到目标名（目标已存在则失败），最后删临时文件。 */
@@ -117,7 +132,7 @@ function writeNewFileAtomic(path: string, data: string) {
  */
 export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
   const { draft, video, videoPath, recordDir } = input;
-  const verdict = checkSubmittable(draft, input.verdict);
+  const { verdict, recheck } = checkSubmittable(draft, input.verdict, input.recheck);
   const submittedAt = (input.now ?? new Date()).toISOString();
   const id = randomUUID();
   const base = `review-${video.sha256.slice(0, 12)}-${id}`;
@@ -133,6 +148,7 @@ export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
       text: a.text,
       destination: a.destination,
       spokenSentence: a.spokenSentence ?? null,
+      carriedFrom: a.carriedFrom ?? null,
       screenshot: `${base}-${String(i + 1).padStart(2, "0")}.png`,
     }));
   const record: ReviewRecord = {
@@ -145,6 +161,8 @@ export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
     verdict,
     submittedAt,
     annotations,
+    previousReviewId: input.recheck?.previousReviewId ?? null,
+    recheck,
     ...(input.registration ? { ticket: input.registration.ticket, registrationId: input.registration.id } : {}),
   };
 

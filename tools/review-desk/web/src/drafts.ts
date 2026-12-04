@@ -19,6 +19,8 @@ export interface Annotation {
   destination: Destination;
   /** 起始帧所在的口播句子原文；服务端填入，没有时为 null。 */
   spokenSentence: string | null;
+  /** 复审：从“仍有问题”的旧标注带入时，旧标注的 id；否则 null。带入的标注不能改去向、不能单独删除。 */
+  carriedFrom: string | null;
 }
 
 export const DESTINATION_LABEL: Record<Destination, string> = {
