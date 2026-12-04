@@ -1,6 +1,6 @@
 # 审片工作台（review-desk）
 
-主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）。
+主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）和 #17（标注与自动保存的草稿）。
 
 ## 启动
 
@@ -18,7 +18,26 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 - 空格：播放/暂停；`→` 或 `.`：前进一帧；`←` 或 `,`：后退一帧；速度 0.5–2×。
 - 时间显示为「帧号 · 秒」，秒 = 帧号 / 帧率。只接受 H.264 + AAC 的 MP4，否则界面说明原因。
 
-## 本机服务接口（主测试接缝）
+## 标注（#17）
+
+- `N`：视频暂停，在当前帧新建标注并把光标放进文字框；`Esc` 离开文字框，回到播放器快捷键。
+- 在画面上拖动画框：当前选中的标注就在这一帧时给它画（或重画）框，否则在当前帧新建带框标注。单击画面只是播放/暂停。
+- `E`：把当前帧设为选中标注的终点（时间点变时间段）；也可点「设终点」。
+- 去向：本期修改（默认，橙色）/ 频道规则建议（蓝色）。时间轴上每条标注一个标记，时间段另有色条；点标记跳到起点、选中并显示框选。
+- 每次改动自动保存（文字停顿 0.4 秒后保存，失焦立即保存）；右下角显示保存状态。草稿按视频校验值存放在 `<状态目录>/drafts/<sha256>.json`，同一版本只有一份，换路径再打开同一内容的文件会回到这份草稿。
+
+## 本机服务接口
+
+草稿接口见下表第二部分。标注字段：`id`、`startFrame`/`startSeconds`、`endFrame`/`endSeconds`（时间点为 `null`）、`rect`（`{x,y,w,h}`，占画面宽高的 0–1 比例，或 `null`）、`text`、`destination`（`this-episode` / `channel-rule`）、`createdAt`、`updatedAt`。帧号为准，秒由服务端按帧率换算。
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/videos/:sha256/draft` | 草稿 `{sha256, fps, frameCount, annotations}`；没写过则为空列表；既没打开过也没有草稿则 404 |
+| `POST /api/videos/:sha256/draft/annotations` | 新建，`{startFrame, endFrame?, rect?, text?, destination?}`，201 |
+| `PATCH …/annotations/:id` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除 |
+| `DELETE …/annotations/:id` | 删除，204 |
+
+## 视频接口（主测试接缝）
 
 | 接口 | 说明 |
 |---|---|
@@ -45,4 +64,4 @@ Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务�
 
 ## 目录
 
-`server/`：`app.ts`（HTTP 服务）、`media.ts`（媒体探查：ffprobe、SHA-256）、`main.ts`（启动入口）；`web/src/`：网页，`frames.ts` 为帧号/秒换算；`test/`：接口测试；`e2e/`：浏览器检查。
+`server/`：`app.ts`（HTTP 服务）、`drafts.ts`（标注规则与草稿存储）、`media.ts`（媒体探查：ffprobe、SHA-256）、`main.ts`（启动入口）；`web/src/`：网页，`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`）。

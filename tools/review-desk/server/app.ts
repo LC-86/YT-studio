@@ -4,6 +4,7 @@ import { homedir } from "node:os";
 import { basename, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pipeline } from "node:stream/promises";
+import { DraftStore } from "./drafts.ts";
 import { inspectVideo, MediaError, type VideoInfo } from "./media.ts";
 
 export interface ServerOptions {
@@ -79,11 +80,14 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const webDir = opts.webDir ?? fileURLToPath(new URL("../dist", import.meta.url));
   /** 校验值 → 本机文件路径（只在本次服务运行期间有效）。 */
   const videos = new Map<string, string>();
+  const infos = new Map<string, VideoInfo>();
+  const drafts = new DraftStore(stateDir);
 
   async function openPath(path: string): Promise<VideoInfo> {
     if (!existsSync(path) || !statSync(path).isFile()) throw new MediaError("file_not_found", `找不到文件：${path}`, 404);
     const info = await inspectVideo(path);
     videos.set(info.sha256, path);
+    infos.set(info.sha256, info);
     return info;
   }
 
@@ -112,6 +116,19 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
         const file = videos.get(m[1]);
         if (!file) throw new MediaError("unknown_video", "这个版本还没有打开过", 404);
         return streamVideo(req, res, file);
+      }
+      const d = /^\/api\/videos\/([0-9a-f]{64})\/draft(?:\/annotations(?:\/([\w-]+))?)?$/.exec(path);
+      if (d) {
+        const [, sha, id] = d;
+        const isCollection = path.endsWith("/annotations");
+        if (req.method === "GET" && path.endsWith("/draft")) return sendJson(res, 200, drafts.get(sha, infos.get(sha)));
+        if (req.method === "POST" && isCollection) return sendJson(res, 201, drafts.create(sha, infos.get(sha), await readJson(req)));
+        if (req.method === "PATCH" && id) return sendJson(res, 200, drafts.update(sha, id, await readJson(req)));
+        if (req.method === "DELETE" && id) {
+          drafts.remove(sha, id);
+          res.writeHead(204);
+          return res.end();
+        }
       }
       if (path.startsWith("/api/")) throw new MediaError("not_found", "没有这个接口", 404);
 

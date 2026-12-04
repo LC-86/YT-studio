@@ -1,0 +1,166 @@
+import { randomUUID } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { MediaError } from "./media.ts";
+
+/** 去向：本期修改 / 频道规则建议。 */
+export const DESTINATIONS = ["this-episode", "channel-rule"] as const;
+export type Destination = (typeof DESTINATIONS)[number];
+
+/** 矩形，按画面宽高的比例（0–1）保存，不存像素。 */
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * 一条标注。帧号为准，秒由帧号和帧率换算。
+ * endFrame 为 null 表示时间点，否则是时间段的终点（晚于 startFrame）。
+ */
+export interface Annotation {
+  id: string;
+  startFrame: number;
+  startSeconds: number;
+  endFrame: number | null;
+  endSeconds: number | null;
+  rect: Rect | null;
+  text: string;
+  destination: Destination;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** 一个版本（按校验值）唯一的一份草稿。 */
+export interface Draft {
+  sha256: string;
+  fps: number;
+  frameCount: number;
+  annotations: Annotation[];
+}
+
+export interface DraftVideo {
+  fps: number;
+  frameCount: number;
+}
+
+const bad = (message: string) => new MediaError("invalid_annotation", message, 400);
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+function parseFrame(v: unknown, name: string, frameCount: number): number {
+  if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v >= frameCount)
+    throw bad(`${name} 必须是 0 到 ${frameCount - 1} 之间的整数帧号`);
+  return v;
+}
+
+function parseRect(v: unknown): Rect {
+  if (!isObj(v)) throw bad("rect 必须是 {x,y,w,h}，按画面宽高的比例（0–1）");
+  const { x, y, w, h } = v;
+  for (const n of [x, y, w, h]) if (typeof n !== "number" || !Number.isFinite(n)) throw bad("rect 的 x、y、w、h 必须是数字");
+  const [rx, ry, rw, rh] = [x, y, w, h] as number[];
+  const eps = 1e-9;
+  if (rx < 0 || ry < 0 || rw <= 0 || rh <= 0 || rx + rw > 1 + eps || ry + rh > 1 + eps)
+    throw bad("rect 必须落在画面内，坐标和宽高都是 0–1 的比例，宽高大于 0");
+  return { x: rx, y: ry, w: rw, h: rh };
+}
+
+const round = (n: number) => Math.round(n * 1e6) / 1e6;
+
+/** 草稿存储：状态目录下 drafts/<校验值>.json，每次改动立即落盘。 */
+export class DraftStore {
+  private dir: string;
+  constructor(stateDir: string) {
+    this.dir = join(stateDir, "drafts");
+  }
+
+  private file(sha: string) {
+    return join(this.dir, `${sha}.json`);
+  }
+
+  private read(sha: string): Draft | null {
+    const f = this.file(sha);
+    return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Draft) : null;
+  }
+
+  private write(draft: Draft) {
+    mkdirSync(this.dir, { recursive: true });
+    const tmp = `${this.file(draft.sha256)}.${process.pid}.tmp`;
+    writeFileSync(tmp, JSON.stringify(draft, null, 2));
+    renameSync(tmp, this.file(draft.sha256)); // 原子替换，不会留下写了一半的草稿
+  }
+
+  /** 草稿已有则用草稿里记的帧率；否则要求这个版本在本次运行里打开过。 */
+  private load(sha: string, video: DraftVideo | undefined): Draft {
+    const existing = this.read(sha);
+    if (existing) return existing;
+    if (!video) throw new MediaError("unknown_video", "这个版本还没有打开过，也没有草稿", 404);
+    return { sha256: sha, fps: video.fps, frameCount: video.frameCount, annotations: [] };
+  }
+
+  get(sha: string, video?: DraftVideo): Draft {
+    return this.load(sha, video);
+  }
+
+  create(sha: string, video: DraftVideo | undefined, input: unknown): Annotation {
+    const draft = this.load(sha, video);
+    if (!isObj(input)) throw bad("请求体必须是对象");
+    const now = new Date().toISOString();
+    const a: Annotation = {
+      id: randomUUID(),
+      startFrame: 0,
+      startSeconds: 0,
+      endFrame: null,
+      endSeconds: null,
+      rect: null,
+      text: "",
+      destination: "this-episode",
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.apply(a, input, draft, true);
+    draft.annotations.push(a);
+    this.write(draft);
+    return a;
+  }
+
+  update(sha: string, id: string, input: unknown): Annotation {
+    const draft = this.load(sha, undefined);
+    const a = draft.annotations.find((x) => x.id === id);
+    if (!a) throw new MediaError("annotation_not_found", "没有这条标注", 404);
+    if (!isObj(input)) throw bad("请求体必须是对象");
+    const next = { ...a };
+    this.apply(next, input, draft, false);
+    next.updatedAt = new Date().toISOString();
+    draft.annotations[draft.annotations.indexOf(a)] = next;
+    this.write(draft);
+    return next;
+  }
+
+  remove(sha: string, id: string): void {
+    const draft = this.load(sha, undefined);
+    const i = draft.annotations.findIndex((x) => x.id === id);
+    if (i < 0) throw new MediaError("annotation_not_found", "没有这条标注", 404);
+    draft.annotations.splice(i, 1);
+    this.write(draft);
+  }
+
+  /** 把请求里出现的字段校验后写入标注；没出现的字段不变。 */
+  private apply(a: Annotation, input: Record<string, unknown>, draft: Draft, creating: boolean) {
+    const { fps, frameCount } = draft;
+    if (creating || "startFrame" in input) a.startFrame = parseFrame(input.startFrame, "startFrame", frameCount);
+    if ("endFrame" in input) a.endFrame = input.endFrame === null ? null : parseFrame(input.endFrame, "endFrame", frameCount);
+    if (a.endFrame !== null && a.endFrame <= a.startFrame) throw bad("endFrame 必须晚于 startFrame；时间点标注不要填 endFrame");
+    a.startSeconds = round(a.startFrame / fps);
+    a.endSeconds = a.endFrame === null ? null : round(a.endFrame / fps);
+    if ("rect" in input) a.rect = input.rect === null ? null : parseRect(input.rect);
+    if ("text" in input) {
+      if (typeof input.text !== "string") throw bad("text 必须是字符串");
+      a.text = input.text;
+    }
+    if ("destination" in input) {
+      if (!DESTINATIONS.includes(input.destination as Destination)) throw bad("destination 只能是 this-episode 或 channel-rule");
+      a.destination = input.destination as Destination;
+    }
+  }
+}

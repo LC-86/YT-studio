@@ -1,0 +1,45 @@
+/** 标注草稿的接口客户端。规则都在服务端，这里只发请求。 */
+export type Destination = "this-episode" | "channel-rule";
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface Annotation {
+  id: string;
+  startFrame: number;
+  startSeconds: number;
+  endFrame: number | null;
+  endSeconds: number | null;
+  rect: Rect | null;
+  text: string;
+  destination: Destination;
+}
+
+export const DESTINATION_LABEL: Record<Destination, string> = {
+  "this-episode": "本期修改",
+  "channel-rule": "频道规则建议",
+};
+
+async function call<T>(method: string, url: string, body?: unknown): Promise<T> {
+  const res = await fetch(url, {
+    method,
+    headers: { "content-type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (res.status === 204) return undefined as T;
+  const json = await res.json();
+  if (!res.ok) throw new Error(json?.error?.message ?? `请求失败（${res.status}）`);
+  return json as T;
+}
+
+const base = (sha: string) => `/api/videos/${sha}/draft`;
+
+export const loadDraft = async (sha: string) => (await call<{ annotations: Annotation[] }>("GET", base(sha))).annotations;
+export const createAnnotation = (sha: string, body: Partial<Annotation>) => call<Annotation>("POST", `${base(sha)}/annotations`, body);
+export const patchAnnotation = (sha: string, id: string, body: Partial<Annotation>) =>
+  call<Annotation>("PATCH", `${base(sha)}/annotations/${id}`, body);
+export const deleteAnnotation = (sha: string, id: string) => call<void>("DELETE", `${base(sha)}/annotations/${id}`);
