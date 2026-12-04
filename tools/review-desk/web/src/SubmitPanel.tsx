@@ -1,0 +1,132 @@
+import { useState } from "react";
+import type { Annotation } from "./drafts.ts";
+import { submitReview, SubmitError, VERDICT_LABEL, type RejectedAnnotation, type ReviewResult, type Verdict } from "./reviews.ts";
+
+interface Props {
+  sha256: string;
+  annotations: Annotation[];
+  /** 提交前先把还没发出的改动存好。 */
+  settle: () => Promise<void>;
+  submitted: ReviewResult | null;
+  onSubmitted: (r: ReviewResult) => void;
+  onStartAnother: () => void;
+  onFocusAnnotation: (id: string) => void;
+}
+
+export function SubmitPanel({ sha256, annotations, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation }: Props) {
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [rejected, setRejected] = useState<RejectedAnnotation[]>([]);
+
+  const fixes = annotations.filter((a) => a.destination === "this-episode").length;
+  const approvedBlocked = fixes > 0;
+  const chosen = approvedBlocked && verdict === "approved" ? null : verdict; // 出现本期修改后，之前选的“通过”作废
+
+  if (submitted) {
+    return (
+      <section className="submit done" data-testid="submit-done">
+        <h2>已提交：{VERDICT_LABEL[submitted.verdict]}</h2>
+        <p>这份验收意见已定稿，不能再修改。</p>
+        <p>
+          记录文件：<code data-testid="record-path">{submitted.recordPath}</code>
+        </p>
+        {submitted.screenshotErrors.length > 0 && (
+          <div role="alert" className="error" data-testid="screenshot-errors">
+            记录已保存，但有 {submitted.screenshotErrors.length} 张截图没有生成：{submitted.screenshotErrors[0].message}
+          </div>
+        )}
+        <button
+          data-testid="start-another"
+          onClick={() => {
+            setVerdict(null);
+            setError(null);
+            setRejected([]);
+            onStartAnother();
+          }}
+        >
+          对这个版本再提交一份
+        </button>
+      </section>
+    );
+  }
+
+  const submit = async () => {
+    if (!chosen) return;
+    setBusy(true);
+    setError(null);
+    setRejected([]);
+    try {
+      await settle();
+      onSubmitted(await submitReview(sha256, chosen));
+    } catch (e) {
+      setError((e as Error).message);
+      if (e instanceof SubmitError && e.annotations.length > 0) {
+        setRejected(e.annotations);
+        onFocusAnnotation(e.annotations[0].id);
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="submit" data-testid="submit-panel">
+      <h2>提交验收意见</h2>
+      <div className="verdicts" role="radiogroup" aria-label="结论">
+        <label className={approvedBlocked ? "disabled" : ""}>
+          <input
+            type="radio"
+            name="verdict"
+            data-testid="verdict-approved"
+            disabled={approvedBlocked}
+            checked={chosen === "approved"}
+            onChange={(e) => {
+              setVerdict("approved");
+              e.target.blur();
+            }}
+          />
+          {VERDICT_LABEL.approved}
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="verdict"
+            data-testid="verdict-needs-revision"
+            checked={chosen === "needs-revision"}
+            onChange={(e) => {
+              setVerdict("needs-revision");
+              e.target.blur();
+            }}
+          />
+          {VERDICT_LABEL["needs-revision"]}
+        </label>
+      </div>
+      {approvedBlocked && (
+        <p className="hint" data-testid="approve-blocked">
+          还有 {fixes} 条“本期修改”标注，不能选“通过”。
+        </p>
+      )}
+      <button className="primary" data-testid="submit" disabled={!chosen || busy} onClick={() => void submit()}>
+        {busy ? "提交中…" : "提交"}
+      </button>
+      {!chosen && <span className="hint"> 先选结论</span>}
+      {error && (
+        <div role="alert" className="error" data-testid="submit-error">
+          {error}
+          {rejected.length > 0 && (
+            <ul>
+              {rejected.map((r) => (
+                <li key={r.id}>
+                  <button className="link" onClick={() => onFocusAnnotation(r.id)}>
+                    帧 {r.startFrame} · {r.startSeconds.toFixed(2)} 秒
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -41,3 +41,11 @@ main { max-width: 1500px; }
 .save.saved { color: #81c995; }
 .save.saving { color: #9aa0a6; }
 .save.failed { color: #f28b82; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.submit { background: #1f232b; border: 1px solid #333a46; border-radius: 6px; padding: 10px; }
+.submit h2 { font-size: 15px; margin: 0 0 8px; }
+.submit.done { border-color: #66bb6a; }
+.submit code { word-break: break-all; font-size: 12px; }
+.verdicts { display: flex; gap: 16px; margin-bottom: 8px; }
+.verdicts label.disabled { color: #6b7078; }
+.submit .error ul { margin: 6px 0 0; padding-left: 18px; }

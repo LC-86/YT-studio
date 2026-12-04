@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
+import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation, type Rect } from "./drafts.ts";
+import type { ReviewResult } from "./reviews.ts";
 import { clampFrame, frameSeekTime, frameToSeconds, secondsToFrame } from "./frames.ts";
 
 interface VideoInfo {
@@ -116,6 +118,9 @@ function Player({ info }: { info: VideoInfo }) {
   const [saveError, setSaveError] = useState<string | null>(null);
   const pending = useRef(0);
   const timers = useRef(new Map<string, { timer: number; flush: () => void }>());
+  const [submitted, setSubmitted] = useState<ReviewResult | null>(null); // 提交后这份意见只读
+  const readOnlyRef = useRef(false);
+  readOnlyRef.current = submitted !== null;
   const annotationsRef = useRef(annotations);
   annotationsRef.current = annotations;
   const selectedRef = useRef(selectedId);
@@ -165,6 +170,7 @@ function Player({ info }: { info: VideoInfo }) {
 
   const addAnnotation = useCallback(
     async (rect: Rect | null) => {
+      if (readOnlyRef.current) return;
       const v = video.current;
       if (v && !v.paused) {
         // 播放中：以暂停那一刻真正停在的帧为准（按键到暂停之间画面可能又前进了一两帧）
@@ -185,6 +191,7 @@ function Player({ info }: { info: VideoInfo }) {
 
   const changeAnnotation = useCallback(
     (id: string, fields: Partial<Annotation>, immediate: boolean) => {
+      if (readOnlyRef.current) return;
       setAnnotations((list) => list.map((a) => (a.id === id ? { ...a, ...fields } : a)));
       const isText = "text" in fields && Object.keys(fields).length === 1;
       const send = async () => {
@@ -210,6 +217,7 @@ function Player({ info }: { info: VideoInfo }) {
 
   const removeAnnotation = useCallback(
     (id: string) => {
+      if (readOnlyRef.current) return;
       const old = timers.current.get(id);
       if (old) window.clearTimeout(old.timer);
       timers.current.delete(id);
@@ -219,6 +227,28 @@ function Player({ info }: { info: VideoInfo }) {
     },
     [sha256, track, reload],
   );
+
+  /** 提交前：发出还没发的文字，并等所有保存请求完成。 */
+  const settle = useCallback(async () => {
+    timers.current.forEach((t) => (window.clearTimeout(t.timer), t.flush()));
+    for (let i = 0; i < 100 && pending.current > 0; i++) await new Promise((r) => setTimeout(r, 50));
+    if (pending.current > 0) throw new Error("草稿还没保存完，请稍后再提交");
+  }, []);
+
+  const startAnother = useCallback(() => {
+    setSubmitted(null);
+    setAnnotations([]);
+    setSelectedId(null);
+    setSave("saved");
+    void reload().catch(() => {});
+  }, [reload]);
+
+  const focusAnnotation = useCallback((id: string) => {
+    setSelectedId(id);
+    const a = annotationsRef.current.find((x) => x.id === id);
+    if (a) seek(a.startFrame);
+    setFocusRequest((r) => ({ id, n: r.n + 1 }));
+  }, [seek]);
 
   // 关页面前把还没发出的文字发出去
   useEffect(() => {
@@ -371,6 +401,7 @@ function Player({ info }: { info: VideoInfo }) {
               className="overlay"
               data-testid="overlay"
               onPointerDown={(e) => {
+                if (readOnlyRef.current) return toggle();
                 (document.activeElement as HTMLElement | null)?.blur();
                 e.currentTarget.setPointerCapture(e.pointerId);
                 dragStart.current = pointToRatio(e);
@@ -436,7 +467,7 @@ function Player({ info }: { info: VideoInfo }) {
             </span>
           </div>
           <div className="controls">
-            <button className="primary" onClick={() => void addAnnotation(null)} data-testid="new-annotation">
+            <button className="primary" disabled={submitted !== null} onClick={() => void addAnnotation(null)} data-testid="new-annotation">
               在当前帧新建标注（N）
             </button>
             <span className="hint">在画面上拖动画框；N 新建；E 把当前帧设为选中标注的终点；Esc 离开输入框</span>
@@ -445,7 +476,21 @@ function Player({ info }: { info: VideoInfo }) {
             </span>
           </div>
         </div>
+        <div className="side">
+        <SubmitPanel
+          sha256={sha256}
+          annotations={annotations}
+          settle={settle}
+          submitted={submitted}
+          onSubmitted={(r) => {
+            setSubmitted(r);
+            setSave("saved");
+          }}
+          onStartAnother={startAnother}
+          onFocusAnnotation={focusAnnotation}
+        />
         <AnnotationPanel
+          readOnly={submitted !== null}
           annotations={annotations}
           selectedId={selectedId}
           frame={frame}
@@ -455,6 +500,7 @@ function Player({ info }: { info: VideoInfo }) {
           onChange={changeAnnotation}
           onDelete={removeAnnotation}
         />
+        </div>
       </div>
     </section>
   );

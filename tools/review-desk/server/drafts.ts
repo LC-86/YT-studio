@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { MediaError } from "./media.ts";
 
@@ -135,6 +135,11 @@ export class DraftStore {
     draft.annotations[draft.annotations.indexOf(a)] = next;
     this.write(draft);
     return next;
+  }
+
+  /** 提交后清空：删除这个版本的草稿文件。 */
+  clear(sha: string): void {
+    rmSync(this.file(sha), { force: true });
   }
 
   remove(sha: string, id: string): void {

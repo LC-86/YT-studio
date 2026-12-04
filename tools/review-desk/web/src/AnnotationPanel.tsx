@@ -3,6 +3,8 @@ import { DESTINATION_LABEL, type Annotation, type Destination } from "./drafts.t
 
 interface Props {
   annotations: Annotation[];
+  /** 已提交：只读展示。 */
+  readOnly?: boolean;
   selectedId: string | null;
   frame: number;
   focusRequest: { id: string; n: number };
@@ -14,7 +16,7 @@ interface Props {
 
 const fmt = (frame: number, seconds: number) => `帧 ${frame} · ${seconds.toFixed(2)} 秒`;
 
-export function AnnotationPanel({ annotations, selectedId, frame, focusRequest, onSelect, onSeek, onChange, onDelete }: Props) {
+export function AnnotationPanel({ annotations, readOnly = false, selectedId, frame, focusRequest, onSelect, onSeek, onChange, onDelete }: Props) {
   const sorted = [...annotations].sort((a, b) => a.startFrame - b.startFrame);
   return (
     <aside className="annotations" data-testid="annotations">
@@ -24,6 +26,7 @@ export function AnnotationPanel({ annotations, selectedId, frame, focusRequest, 
         <Item
           key={a.id}
           a={a}
+          readOnly={readOnly}
           selected={a.id === selectedId}
           frame={frame}
           focusRequest={a.id === focusRequest.id ? focusRequest.n : 0}
@@ -39,6 +42,7 @@ export function AnnotationPanel({ annotations, selectedId, frame, focusRequest, 
 
 function Item({
   a,
+  readOnly,
   selected,
   frame,
   focusRequest,
@@ -48,6 +52,7 @@ function Item({
   onDelete,
 }: {
   a: Annotation;
+  readOnly: boolean;
   selected: boolean;
   frame: number;
   focusRequest: number;
@@ -79,12 +84,12 @@ function Item({
             <button className="link" onClick={() => onSeek(a.endFrame!)}>
               {fmt(a.endFrame, a.endSeconds)}
             </button>
-            <button title="改回时间点" onClick={() => onChange(a.id, { endFrame: null }, true)}>
+            {!readOnly && <button title="改回时间点" onClick={() => onChange(a.id, { endFrame: null }, true)}>
               ×
-            </button>
+            </button>}
           </>
         )}
-        {a.endFrame === null && (
+        {a.endFrame === null && !readOnly && (
           <button
             disabled={!canEnd}
             title="把播放头所在的帧设为终点，标注变成时间段（快捷键 E）"
@@ -94,15 +99,18 @@ function Item({
             设终点
           </button>
         )}
-        <button className="danger" data-testid="delete" onClick={onDelete}>
-          删除
-        </button>
+        {!readOnly && (
+          <button className="danger" data-testid="delete" onClick={onDelete}>
+            删除
+          </button>
+        )}
       </div>
       <textarea
         ref={ta}
         data-testid="annotation-text"
         placeholder="写下意见…（Esc 回到播放器）"
         value={a.text}
+        readOnly={readOnly}
         rows={2}
         onFocus={onSelect}
         onChange={(e) => onChange(a.id, { text: e.target.value }, false)}
@@ -115,6 +123,7 @@ function Item({
         <select
           value={a.destination}
           data-testid="destination"
+          disabled={readOnly}
           onChange={(e) => {
             onChange(a.id, { destination: e.target.value as Destination }, true);
             e.target.blur(); // 选完立刻把键盘还给播放器
@@ -126,7 +135,9 @@ function Item({
             </option>
           ))}
         </select>
-        {a.rect ? (
+        {readOnly ? (
+          <span className="hint">{a.rect ? "有框选" : "无框选"}</span>
+        ) : a.rect ? (
           <button onClick={() => onChange(a.id, { rect: null }, true)} data-testid="clear-rect">
             去掉框选
           </button>

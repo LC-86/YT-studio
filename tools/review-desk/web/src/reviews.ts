@@ -1,0 +1,46 @@
+/** 提交验收意见的接口客户端。规则都在服务端，这里只发请求并把拒绝原因带回来。 */
+export type Verdict = "approved" | "needs-revision";
+
+export const VERDICT_LABEL: Record<Verdict, string> = {
+  approved: "通过",
+  "needs-revision": "需返修",
+};
+
+export interface ReviewResult {
+  id: string;
+  verdict: Verdict;
+  submittedAt: string;
+  recordPath: string;
+  recordDir: string;
+  screenshotErrors: { annotationId: string; message: string }[];
+}
+
+export interface RejectedAnnotation {
+  id: string;
+  startFrame: number;
+  startSeconds: number;
+}
+
+export class SubmitError extends Error {
+  constructor(
+    public code: string,
+    message: string,
+    public annotations: RejectedAnnotation[] = [],
+  ) {
+    super(message);
+  }
+}
+
+export async function submitReview(sha: string, verdict: Verdict): Promise<ReviewResult> {
+  const res = await fetch(`/api/videos/${sha}/reviews`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ verdict }),
+  });
+  const json = await res.json();
+  if (!res.ok) {
+    const e = json?.error;
+    throw new SubmitError(e?.code ?? "error", e?.message ?? `提交失败（${res.status}）`, e?.details?.annotations ?? []);
+  }
+  return json as ReviewResult;
+}

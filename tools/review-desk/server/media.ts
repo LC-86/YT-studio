@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync, renameSync, rmSync, statSync } from "node:fs";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
@@ -10,6 +10,7 @@ export class MediaError extends Error {
     public code: string,
     message: string,
     public status = 422,
+    public details?: unknown,
   ) {
     super(message);
   }
@@ -96,4 +97,23 @@ export async function inspectVideo(path: string): Promise<VideoInfo> {
     acodec: audio.codec_name,
     size: Number(probe.format?.size ?? 0),
   };
+}
+
+/**
+ * 按帧号截一帧存成 PNG。ffmpeg 的 -ss 取“时间不早于它的第一帧”，所以定位到第 n 帧显示时刻 n/fps 稍前（四分之一帧），
+ * 取到的就是第 n 帧（帧号从 0 起，恒定帧率）。注意不能取 (n+0.5)/fps，那样会取到第 n+1 帧。
+ * 先写临时文件再改名，不会留下半张图；已存在则不覆盖。
+ */
+export async function captureFrame(videoPath: string, frame: number, fps: number, outPath: string): Promise<void> {
+  const tmp = `${outPath}.${process.pid}.tmp.png`;
+  try {
+    await run("ffmpeg", ["-v", "error", "-y", "-ss", String(Math.max(0, frame - 0.25) / fps), "-i", videoPath, "-frames:v", "1", tmp]);
+    if (!existsSync(tmp) || statSync(tmp).size === 0) throw new Error("ffmpeg 没有输出画面（帧号可能超出视频）");
+    renameSync(tmp, outPath);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") throw new MediaError("ffmpeg_missing", "找不到 ffmpeg，请先安装", 500);
+    const stderr = (e as { stderr?: string }).stderr?.trim();
+    throw new MediaError("screenshot_failed", stderr || (e as Error).message, 500);
+  }
 }
