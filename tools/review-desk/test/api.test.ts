@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
@@ -80,17 +80,6 @@ describe("打开本机 MP4", () => {
     res = await post("/api/videos/open", { path: junk });
     expect(res.status).toBe(422);
     expect((await res.json()).error.code).toBe("not_a_video");
-  });
-});
-
-describe("浏览器选文件上传", () => {
-  it("上传后与按路径打开得到同样的校验值，且文件落在状态目录配置的位置", async () => {
-    const file = makeVideo(work, "upload.mp4");
-    const res = await fetch(`${base}/api/videos/upload?name=upload.mp4`, { method: "POST", body: readFileSync(file) });
-    expect(res.status).toBe(200);
-    const info = await res.json();
-    expect(info.sha256).toBe(shasum(file));
-    expect(existsSync(join(work, "state"))).toBe(true);
   });
 });
 

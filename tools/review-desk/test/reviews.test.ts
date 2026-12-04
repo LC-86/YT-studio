@@ -155,20 +155,6 @@ describe("提交：记录与截图", () => {
     expect(body.screenshotErrors[0].annotationId).toBe(a.id);
     expect(body.screenshotErrors[0].message).toBeTruthy();
   });
-
-  it("经上传打开的视频没有原路径：记录和截图存到状态目录的 records；响应给出完整路径", async () => {
-    const t = await boot();
-    const other = makeVideo(work, `other-${counter}.mp4`, { fps: "25", seconds: 3 });
-    const up2 = await (await fetch(`${t.s.url}/api/videos/upload?name=o.mp4`, { method: "POST", body: readFileSync(other) })).json();
-    await t.call("POST", `/api/videos/${up2.sha256}/draft/annotations`, { startFrame: 3, text: "甲" });
-    const res = await t.call("POST", `/api/videos/${up2.sha256}/reviews`, { verdict: "needs-revision" });
-    expect(res.status).toBe(201);
-    const body = await res.json();
-    expect(dirname(body.recordPath)).toBe(join(t.stateDir, "records"));
-    const record = JSON.parse(readFileSync(body.recordPath, "utf8"));
-    expect(existsSync(join(t.stateDir, "records", record.annotations[0].screenshot))).toBe(true);
-    expect(readdirSync(join(t.stateDir, "uploads")).some((f) => f.endsWith(".json"))).toBe(false);
-  });
 });
 
 describe("提交后：只读、草稿清空、再提交一份", () => {

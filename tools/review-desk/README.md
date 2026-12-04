@@ -15,11 +15,13 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
 可选：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N` / `REVIEW_DESK_PORT`；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（默认 `~/.review-desk`，仅在需要写入时才创建；测试指向临时目录）。需要本机有 `ffmpeg`/`ffprobe`。网页源码改动后运行 `npm run build`。
 
-本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、时间表对应关系（`transcripts.json`）、上传的视频（`uploads/`）、截图（`screenshots/`）。都不在任何仓库检出里。
+本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
+
+**请求防护**：服务只监听 `127.0.0.1`，但浏览器里别的网站也能向它发请求，所以每个请求都先过 `server/guard.ts`：Host 必须是 `127.0.0.1`、`localhost` 或 `[::1]` 加本服务端口（否则 403 `forbidden_host`）；带 `Origin` 的请求其 Origin 必须与本服务同源（否则 403 `forbidden_origin`）；写请求（非 GET/HEAD）只收 `Content-Type: application/json`（否则 415 `unsupported_content_type`）。登记命令不带 Origin、发 JSON，照常可用；自己写脚本调接口时记得带 `content-type: application/json`（即使没有请求体）。
 
 ## 主编的使用
 
-首页是待审版本列表（显示验收票号），点「审片」进入。也可以点「选择本机 MP4」选文件（浏览器不暴露文件路径，所以文件会复制到状态目录的 `uploads/`），或粘贴绝对路径原地打开；手动选片的记录不进仓库、不发评论（见[提交验收意见](#提交验收意见)）。只接受 H.264 + AAC 的 MP4，否则界面说明原因。
+首页是待审版本列表（显示验收票号），点「审片」进入。也可以点「选择本机 MP4…」：由本机服务调起 macOS 原生文件选择对话框（`osascript`），拿到绝对路径后按路径打开（和粘贴绝对路径是同一条路，记录因此落在视频旁边）；取消对话框什么都不发生。手动选片的记录不进仓库、不发评论（见[提交验收意见](#提交验收意见)）。文件选择是可替换的出口（`server/pickers.ts`）：测试和默认启动用没有对话框的版本，**只有 `npm start` 才传真实的 macOS 对话框**，测试和 Docker 里绝不弹窗；对话框本身只能在真机上手动验证。只接受 H.264 + AAC 的 MP4，否则界面说明原因。
 
 **播放**：空格播放/暂停；`→` 或 `.` 前进一帧；`←` 或 `,` 后退一帧；速度 0.5–2×。时间显示为「帧号 · 秒」，秒 = 帧号 / 帧率。
 
@@ -31,7 +33,7 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 - 去向：本期修改（默认，橙色）/ 频道规则建议（蓝色）。时间轴上每条标注一个标记，时间段另有色条；点标记跳到起点、选中并显示框选。
 - 每次改动自动保存（文字停顿 0.4 秒后保存，失焦立即保存）；右下角显示保存状态。草稿按视频校验值存放在 `<状态目录>/drafts/<sha256>.json`，同一版本只有一份，换路径再打开同一内容的文件会回到这份草稿。
 
-**键盘与载入顺序**：打开视频后输入框要失焦，否则空格和方向键被吞。打开视频时网页读草稿，新建标注要等读取处理完才发出（否则慢到的草稿读取会盖掉刚新建的标注，这是 `e2e/submit.spec.ts` 里“经上传打开的视频”随机失败的根因）。
+**键盘与载入顺序**：打开视频后输入框要失焦，否则空格和方向键被吞。打开视频时网页读草稿，新建标注要等读取处理完才发出（否则慢到的草稿读取会盖掉刚新建的标注，这是 `e2e/submit.spec.ts` 里当时随机失败的那一项的根因）。
 
 ## 登记待审版本
 
@@ -60,7 +62,7 @@ npm run register -- \
 
 - 右侧「提交验收意见」：先选结论（通过 / 需返修），再点提交。存在“本期修改”标注时“通过”不可选（服务端同样拒绝）；每条标注必须有文字，否则提交被拒并指出是哪几条。
 - 提交成功后界面显示记录文件的完整路径，这份意见只读；「对这个版本再提交一份」回到空草稿，第一份不变。
-- 记录和截图存放位置：从待审列表进入的，写进登记的记录目录，截图在状态目录（见上节）；手动选片、按绝对路径打开的视频，存在视频文件旁边；经「选择本机 MP4」上传打开的视频没有原路径，存在 `<状态目录>/records/`。**手动选片不做 Git 提交，也不发评论。**
+- 记录和截图存放位置：从待审列表进入的，写进登记的记录目录，截图在状态目录（见上节）；手动选片（粘贴路径或经「选择本机 MP4…」）的视频，存在视频文件旁边。**手动选片不做 Git 提交，也不发评论。**
 - 文件名：`review-<校验值前 12 位>-<意见 id>.json`，截图 `review-<校验值前 12 位>-<意见 id>-<序号>.png`。意见 id 是 UUID，每份唯一，写在记录的 `id` 字段里；复审用它指向上一份意见。记录落盘后文件设为只读，不覆盖写入；“未送达”等状态必须另存（状态目录），不能写回记录。
 - 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`carriedFrom`、`screenshot` 截图文件名）、`previousReviewId`、`recheck`（后两项和 `carriedFrom` 见[返修登记与复审](#返修登记与复审)）；从列表进入的另有 `ticket`、`registrationId`。新增字段不必升 `formatVersion`。截图取标注起点帧。
 - 截图失败不回滚记录；接口返回 `screenshotErrors`，界面说明哪些图没生成。落盘后经 `afterRecordWritten` 回调清草稿，再截图。
@@ -160,7 +162,7 @@ npm run register -- \
 | 接口 | 说明 |
 |---|---|
 | `POST /api/videos/open` `{path, transcriptPath?}` | 探查并校验，返回 `sha256 / fps / fpsRational / duration / frameCount / width / height / vcodec / acodec`；不合格返回 `422 {error:{code,message}}`。时间表有问题也照常打开 |
-| `POST /api/videos/upload?name=[&transcript=<绝对路径>]` | 请求体为 MP4 原始字节，其余同上 |
+| `POST /api/videos/pick` | 由本机服务调起文件选择对话框，返回 `{path}`（取消为 `{path:null}`）；对话框已开着时 409 `picker_busy`；没有对话框的启动方式 501 `picker_unavailable`。之后用 `open` 按路径打开 |
 | `GET /api/videos/:sha256/stream` | 视频流，支持 Range |
 | `GET /api/videos/:sha256/transcript` | `{status:"none"|"ok"|"error", path, sentences:[{text,start,end}], message?}`；文件改动后下次读取用新内容 |
 | `PUT /api/videos/:sha256/transcript` `{path}` | 改指；`null` 清除；非绝对路径 400 |
@@ -195,7 +197,7 @@ npm run register -- \
 
 ## 测试
 
-- `npm test`：vitest，起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
+- `npm test`：vitest（含 `test/guard.test.ts` 请求防护、`test/picker.test.ts` 文件选择出口），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
 - `npm run typecheck`
 - 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）**不得在主 Mac 桌面运行**，经 `ai-test` 走 Docker：
 
@@ -211,7 +213,7 @@ npm run register -- \
 
 Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（版本与 ai-test 的镜像一致，1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式；`videos` 是校验值到路径的内存映射，从列表进入的版本重启后按校验值找回登记）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射，从列表进入的版本重启后按校验值找回登记）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
 
 实现备忘：
 

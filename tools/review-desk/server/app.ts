@@ -5,7 +5,9 @@ import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Delivery, GithubStatus } from "./delivery.ts";
 import { FakeCommentOutlet, type CommentOutlet } from "./outlets.ts";
+import { unavailablePicker, type FilePicker } from "./pickers.ts";
 import { DraftStore } from "./drafts.ts";
+import { guardRequest } from "./guard.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
 import { Transcripts } from "./transcripts.ts";
@@ -21,7 +23,7 @@ import { transcriptRoutes } from "./routes/transcripts.ts";
 import { videoRoutes } from "./routes/videos.ts";
 
 export interface ServerOptions {
-  /** 本机状态的固定位置：上传副本、草稿，以及经上传打开的视频的记录目录。 */
+  /** 本机状态的固定位置：草稿、登记、送达状态、截图等。 */
   stateDir?: string;
   port?: number;
   host?: string;
@@ -29,6 +31,8 @@ export interface ServerOptions {
   webDir?: string;
   /** 评论出口。缺省是假的（不碰真实 GitHub）；只有 `npm start` 传真实的 gh 出口。 */
   commentOutlet?: CommentOutlet;
+  /** 文件选择出口。缺省没有对话框（不会弹窗）；只有 `npm start` 传真实的 macOS 原生对话框。 */
+  filePicker?: FilePicker;
   /** 送达每一步的时限（毫秒）。 */
   deliveryTimeoutMs?: number;
 }
@@ -61,6 +65,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs });
   const ctx: Ctx = {
     stateDir,
+    filePicker: opts.filePicker ?? unavailablePicker,
     delivery,
     github,
     videos,
@@ -69,7 +74,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
     registrations,
     async openRegistered(reg) {
       if (!existsSync(reg.videoPath)) throw new MediaError("file_not_found", `找不到视频文件：${reg.videoPath}`, 404);
-      const info = await videos.open(reg.videoPath, "path", reg);
+      const info = await videos.open(reg.videoPath, reg);
       if (info.sha256 !== reg.sha256) {
         throw new MediaError("video_changed", `视频文件的内容和登记时不一样（校验值对不上）：${reg.videoPath}。请让 Agent 重新登记`, 409);
       }
@@ -92,8 +97,10 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   };
   const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];
 
+  let listenPort = 0; // 监听成功后才知道（端口可以是 0，由系统分配）
   const server = createServer(async (req, res) => {
     try {
+      guardRequest(req, listenPort);
       const url = new URL(req.url ?? "/", "http://localhost");
       const path = url.pathname;
       if (path === "/api/health") return sendJson(res, 200, { ok: true });
@@ -114,6 +121,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
       createReadStream(file).pipe(res);
     } catch (e) {
+      req.resume(); // 没读完请求体就回错误时，丢掉剩余部分，连接才能继续用
       if (e instanceof MediaError) return sendError(res, e);
       console.error(e);
       sendJson(res, 500, { error: { code: "internal", message: String(e) } });
@@ -122,6 +130,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
 
   await new Promise<void>((ok) => server.listen(opts.port ?? 0, opts.host ?? "127.0.0.1", ok));
   const addr = server.address() as { port: number };
+  listenPort = addr.port;
   return {
     url: `http://${opts.host ?? "127.0.0.1"}:${addr.port}`,
     close: () =>

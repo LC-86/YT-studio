@@ -7,7 +7,7 @@ import type { Route } from "./context.ts";
 /**
  * 验收意见：只有“提交”这一个写入口，落盘后的记录没有任何修改或删除入口。
  * 记录目录：从待审列表进入的版本放登记指定的记录目录（截图放状态目录 screenshots/<意见 id>）；
- * 手动选片按路径打开的放视频旁边；经上传打开的没有原路径，放状态目录的 records。
+ * 手动选片（粘贴路径，或经本机文件选择对话框拿到路径）的放视频旁边。
  */
 export const reviewRoutes: Route = async (ctx, req, res, url) => {
   const m = /^\/api\/videos\/([0-9a-f]{64})\/reviews(?:\/([\w-]+))?$/.exec(url.pathname);
@@ -18,7 +18,7 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
     if (!video) throw new MediaError("unknown_video", "这个版本还没有打开过", 404);
     const body = await readJson(req);
     const reg = video.registration ?? null;
-    const recordDir = reg ? reg.recordDir : video.origin === "path" ? dirname(video.path) : join(ctx.stateDir, "records");
+    const recordDir = reg ? reg.recordDir : dirname(video.path);
     const result = await submitReview({
       draft: ctx.drafts.get(sha, video.info),
       video: video.info,

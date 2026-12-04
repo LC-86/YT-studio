@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ghCommentOutlet } from "./outlets.ts";
+import { osascriptFilePicker } from "./pickers.ts";
 import { defaultStateDir, startServer } from "./app.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -17,6 +18,6 @@ if (!existsSync(`${root}dist/index.html`)) {
   );
 }
 
-const server = await startServer({ port: Number(portArg ?? 5174), stateDir: defaultStateDir(), commentOutlet: ghCommentOutlet() });
+const server = await startServer({ port: Number(portArg ?? 5174), stateDir: defaultStateDir(), commentOutlet: ghCommentOutlet(), filePicker: osascriptFilePicker() });
 console.log(`审片工作台已启动：${server.url}`);
 if (!noOpen) spawn(process.platform === "darwin" ? "open" : "xdg-open", [server.url], { stdio: "ignore", detached: true }).unref();

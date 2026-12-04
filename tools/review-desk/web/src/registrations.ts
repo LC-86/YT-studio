@@ -18,4 +18,4 @@ export async function loadPending(): Promise<PendingItem[]> {
   return body.registrations;
 }
 
-export const openRegistration = (id: string) => fetch(`/api/registrations/${id}/open`, { method: "POST" });
+export const openRegistration = (id: string) => fetch(`/api/registrations/${id}/open`, { method: "POST", headers: { "content-type": "application/json" } });

@@ -55,7 +55,7 @@ test("首页待审列表：没有登记时有提示；登记后出现并显示�
   await expect(page.getByTestId("pending-item")).toHaveCount(1);
   await expect(page.getByTestId("pending-ticket")).toHaveText("验收票 #19");
   await expect(page.getByTestId("path-input")).toBeVisible();
-  await expect(page.getByTestId("file-input")).toHaveCount(1);
+  await expect(page.getByTestId("pick-file")).toHaveCount(1);
 });
 
 test("从列表进入审片，提交后记录在登记的记录目录且带票号，该版本从列表消失", async ({ page }) => {

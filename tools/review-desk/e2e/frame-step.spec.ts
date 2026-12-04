@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { join } from "node:path";
 import { startServer, type RunningServer } from "../server/app.ts";
+import { FakeFilePicker } from "../server/pickers.ts";
 import { makeVideo, tempDir } from "../test/fixtures.ts";
 
 let server: RunningServer;
@@ -9,7 +10,9 @@ let video: string;
 test.beforeAll(async () => {
   const dir = tempDir();
   video = makeVideo(dir, "e2e.mp4", { fps: "25", seconds: 4 });
-  server = await startServer({ stateDir: join(dir, "state"), port: 0 });
+  const picker = new FakeFilePicker(); // 文件选择对话框用假的：绝不弹窗
+  picker.next = video;
+  server = await startServer({ stateDir: join(dir, "state"), port: 0, filePicker: picker });
 });
 test.afterAll(async () => {
   await server.close();
@@ -51,7 +54,7 @@ test("逐帧前进 10 次，帧号正好增加 10，且与浏览器呈现的画�
 
 test("空格播放暂停，速度可选 0.5–2，选文件按钮可用", async ({ page }) => {
   await page.goto(server.url);
-  await page.getByTestId("file-input").setInputFiles(video);
+  await page.getByTestId("pick-file").click();
   await expect(page.getByTestId("frame")).toHaveText("0");
   await page.getByTestId("speed").selectOption("2");
   expect(await page.evaluate(() => (document.querySelector("video") as HTMLVideoElement).playbackRate)).toBe(2);

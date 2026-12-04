@@ -24,5 +24,5 @@ async function json(res: Response) {
 }
 
 export const loadUndelivered = async (): Promise<DeliveryView[]> => (await json(await fetch("/api/deliveries"))).deliveries;
-export const retryDelivery = async (id: string): Promise<DeliveryView> => json(await fetch(`/api/deliveries/${id}/retry`, { method: "POST" }));
+export const retryDelivery = async (id: string): Promise<DeliveryView> => json(await fetch(`/api/deliveries/${id}/retry`, { method: "POST", headers: { "content-type": "application/json" } }));
 export const loadGithubStatus = async (): Promise<{ loggedIn: boolean; message: string }> => json(await fetch("/api/github/status"));

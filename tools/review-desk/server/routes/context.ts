@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Delivery, GithubStatus } from "../delivery.ts";
 import type { DraftStore } from "../drafts.ts";
+import type { FilePicker } from "../pickers.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
 import type { Registration, RegistrationStore } from "../registrations.ts";
 import type { VideoInfo } from "../media.ts";
@@ -8,6 +9,7 @@ import type { Transcripts } from "../transcripts.ts";
 
 export interface Ctx {
   stateDir: string;
+  filePicker: FilePicker;
   videos: VideoRegistry;
   drafts: DraftStore;
   registrations: RegistrationStore;

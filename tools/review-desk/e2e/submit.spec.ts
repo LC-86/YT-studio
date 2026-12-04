@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { copyFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { startServer, type RunningServer } from "../server/app.ts";
+import { FakeFilePicker } from "../server/pickers.ts";
 import { makeVideo, tempDir } from "../test/fixtures.ts";
 
 const dir = tempDir();
@@ -11,7 +12,9 @@ let stateDir = "";
 
 test.beforeEach(async () => {
   stateDir = join(dir, `state-${Math.random().toString(36).slice(2)}`);
-  server = await startServer({ stateDir, port: 0 });
+  const picker = new FakeFilePicker(); // 文件选择对话框用假的：绝不弹窗
+  picker.next = video;
+  server = await startServer({ stateDir, port: 0, filePicker: picker });
 });
 test.afterEach(async () => {
   await server.close();
@@ -107,7 +110,7 @@ test("提交成功：显示记录完整路径；意见只读；可再提交第�
   expect(readFileSync(recordPath, "utf8")).toBe(first);
 });
 
-// 随机失败“经上传打开的视频”的根因（产品问题）：打开视频时网页读草稿（GET）和主编按 N 新建标注（POST）是两个独立请求，
+// 随机失败（当时用“经上传打开的视频”复现）的根因（产品问题）：打开视频时网页读草稿（GET）和主编按 N 新建标注（POST）是两个独立请求，
 // GET 的回应如果晚于 POST 的回应到达，就会用“新建之前的空草稿”盖掉刚建好的标注。这里把 GET 的回应人为拖慢来稳定复现这个顺序。
 test("打开视频后立刻按 N：慢到的草稿读取不会盖掉刚新建的标注", async ({ page }) => {
   await page.route("**/api/videos/*/draft", async (route) => {
@@ -118,7 +121,7 @@ test("打开视频后立刻按 N：慢到的草稿读取不会盖掉刚新建的
   });
   await page.goto(server.url);
   const draftLoaded = page.waitForResponse((r) => r.request().method() === "GET" && r.url().endsWith("/draft"));
-  await page.getByTestId("file-input").setInputFiles(video);
+  await page.getByTestId("pick-file").click();
   await expect(page.getByTestId("frame")).toHaveText("0");
   await page.keyboard.press("n");
   await draftLoaded; // 草稿读取的回应已经到了
@@ -126,16 +129,18 @@ test("打开视频后立刻按 N：慢到的草稿读取不会盖掉刚新建的
   await expect(page.getByTestId("annotation-text").last()).toBeFocused();
 });
 
-test("经上传打开的视频：记录存到状态目录的 records，界面显示完整路径", async ({ page }) => {
+test("点“选择本机 MP4”选好文件后：记录存在视频旁边，状态目录里没有 uploads 和 records", async ({ page }) => {
   await page.goto(server.url);
-  await page.getByTestId("file-input").setInputFiles(video);
+  await page.getByTestId("pick-file").click();
   await expect(page.getByTestId("frame")).toHaveText("0");
-  await annotate(page, 1, "上传的版本");
+  await annotate(page, 1, "选文件打开的版本");
   await page.getByTestId("verdict-needs-revision").check();
   await page.getByTestId("submit").click();
   const recordPath = await page.getByTestId("record-path").innerText();
-  expect(dirname(recordPath)).toBe(join(stateDir, "records"));
+  expect(dirname(recordPath)).toBe(dirname(video));
   expect(statSync(recordPath).isFile()).toBe(true);
+  expect(existsSync(join(stateDir, "uploads"))).toBe(false);
+  expect(existsSync(join(stateDir, "records"))).toBe(false);
 });
 
 // 真实样片从选片到拿到记录：只在设置了 REVIEW_DESK_SAMPLE 时运行（样片先复制到仓库外的临时目录）。

@@ -79,6 +79,32 @@ export function App() {
     }
   };
 
+  const openByPath = (p: string) =>
+    load(() =>
+      fetch("/api/videos/open", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ path: p, transcriptPath: transcriptPath.trim() || undefined }),
+      }),
+    );
+  /** 由本机服务弹出文件选择对话框，拿到绝对路径后按路径打开（和粘贴路径是同一条路）。 */
+  const pickAndOpen = async () => {
+    setBusy(true);
+    setError(null);
+    let picked: string | null = null;
+    try {
+      const res = await fetch("/api/videos/pick", { method: "POST", headers: { "content-type": "application/json" } });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body?.error?.message ?? `请求失败（${res.status}）`);
+      picked = body.path;
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+    if (picked) await openByPath(picked);
+  };
+
   return (
     <main>
       <h1>审片工作台</h1>
@@ -103,34 +129,19 @@ export function App() {
       />
       <section className="open">
         <h2>手动选片</h2>
-        <label className="file">
-          选择本机 MP4
-          <input
-            type="file"
-            accept="video/mp4,.mp4"
-            data-testid="file-input"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file)
-                load(() => fetch(`/api/videos/upload?name=${encodeURIComponent(file.name)}${transcriptPath.trim() ? `&transcript=${encodeURIComponent(transcriptPath.trim())}` : ""}`, {
-                    method: "POST",
-                    body: file,
-                  }));
-              e.target.value = "";
-            }}
-          />
-        </label>
+        <button
+          className="file"
+          data-testid="pick-file"
+          disabled={busy}
+          title="由本机服务弹出 macOS 文件选择对话框；选好后按路径打开，记录会存在视频旁边"
+          onClick={() => void pickAndOpen()}
+        >
+          选择本机 MP4…
+        </button>
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (path.trim())
-              load(() =>
-                fetch("/api/videos/open", {
-                  method: "POST",
-                  headers: { "content-type": "application/json" },
-                  body: JSON.stringify({ path: path.trim(), transcriptPath: transcriptPath.trim() || undefined }),
-                }),
-              );
+            if (path.trim()) void openByPath(path.trim());
           }}
         >
           <input
@@ -148,7 +159,7 @@ export function App() {
           value={transcriptPath}
           onChange={(e) => setTranscriptPath(e.target.value)}
           data-testid="transcript-input"
-          title="不填则不显示口播句子；选文件或按路径打开时都会用到"
+          title="不填则这次打开没有时间表、不显示口播句子；选文件或按路径打开时都会用到"
         />
         {busy && <span>正在读取并计算校验值…</span>}
       </section>
