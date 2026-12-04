@@ -47,8 +47,8 @@ class V11FromTheZigLibrary(unittest.TestCase):
         ep = Episode.load(self.data)
         path = ep.route["zig"]["path"]
         on_path = lambda i: (sample_keys(path, ep.times[i], "x"), sample_keys(path, ep.times[i], "y"))  # noqa: E731
-        # 停住时（到达 852 帧之后）就在路线上
-        for i in (0, 852, 900, 1032, 1100):
+        # 停住时就在路线上：到达那一帧（852、1032）停步，收脚至多 0.25 秒（15 帧）后站定在停留点
+        for i in (0, 852 + 15, 900, 1032 + 15, 1100):
             self.assertAlmostEqual(ep.zig_feet[i][0], on_path(i)[0], places=2)
             self.assertAlmostEqual(ep.zig_feet[i][1], on_path(i)[1], places=2)
         # 15.5–17.2 秒这段动作库按步子走：段内不是匀速滑动

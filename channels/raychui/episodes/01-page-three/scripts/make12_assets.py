@@ -25,6 +25,13 @@
 - calendar-q3.png   季度日历第 2 版（藏青标题条，季会一格实心）；calendar-q4.png  下一季日历（末段拼贴）
 - past-q1.png / past-q2.png   往季复盘缩略图（末段拼贴，示意柱形）
 卡片和日历按显示大小存图（SAVE_K 倍），都做撕边与投影。
+
+第 3 版（按第二次复查）加 --v3，只新增文件，输出到 assets/opening-v3/，第 1、2 版的图不动：
+
+    RAYCHUI_MEDIA_ROOT=… uv run --with pillow python -I scripts/make12_assets.py --v3
+
+- card-decision-1/2/3.png   决定卡第 3 版：FOR 在上、AGAINST 在下，都靠左（三张叠着摊开时两个表头都露全）
+- *-shadow.png              41–72 秒各张白卡下面垫的深投影（卡面模糊放大，比撕边图自带的投影深、散得开）
 """
 
 import json
@@ -33,7 +40,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 MEDIA = Path(os.environ["RAYCHUI_MEDIA_ROOT"])
 FONTS = MEDIA / "reference/v11/assets/fonts"
@@ -426,6 +433,67 @@ def main_v2():
         print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {out_rel}/{p.name}")
 
 
+# ---------------------------------------------------------------- 第 3 版（#12 第二次复查）：决定卡上下排、白卡的深投影
+# 只新增文件，放在 assets/opening-v3/，第 1、2 版的图一张不动。
+DEC_VISIBLE = 168  # 三张决定卡叠着摊开时，被下一张压住之前露出来的宽度（卡面原尺寸，留出转角的余量）
+SHADOW_PAD, SHADOW_BLUR, SHADOW_ALPHA = 30, 8, 0.42  # 深投影：留白、模糊半径、最深处的不透明度
+
+
+def card_decision_v3(path: Path, n: int):
+    """决定卡第 3 版：FOR 在上、AGAINST 在下，都靠左写在露出来的那一条里，叠着时两个表头也都露全。"""
+    w, h = 250, 330
+    c = band_card(path, w, h, NAVY, f"DECISION {n}", 21)
+    faint = (236, 238, 241, 255)
+    c.text((18, 58), "FOR", font(800, 15), GREEN, spacing=1.2)
+    for y in (98, 128, 158):
+        c.line(18, y, DEC_VISIBLE, y, faint, 1)
+    c.line(16, 176, w - 16, 176, RULE, 2)
+    c.text((18, 190), "AGAINST", font(800, 15), RED, spacing=1.2)
+    for y in (230, 260, 290):
+        c.line(18, y, DEC_VISIBLE, y, faint, 1)
+    c.save(path)
+
+
+def deep_shadow(card: Path, out: Path):
+    """白卡叠白卡时的深投影：取卡面（撕边图里不透明的部分），放大留白后模糊，存成一张垫在卡下面的图。"""
+    im = Image.open(card).convert("RGBA")
+    paper = im.split()[-1].point(lambda a: 255 if a >= 128 else 0)
+    p = SHADOW_PAD
+    mask = Image.new("L", (im.width + 2 * p, im.height + 2 * p), 0)
+    mask.paste(paper, (p, p))
+    mask = mask.filter(ImageFilter.GaussianBlur(SHADOW_BLUR)).point(lambda a: round(a * SHADOW_ALPHA))
+    sh = Image.new("RGBA", mask.size, (40, 30, 20, 0))
+    sh.putalpha(mask)
+    sh.save(out)
+
+
+def main_v3():
+    out_rel = "episodes/01-page-three/assets/opening-v3"
+    out = MEDIA / out_rel
+    v2 = MEDIA / "episodes/01-page-three/assets/opening-v2"
+    out.mkdir(parents=True, exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    info = {}
+    global SAVE_K
+    for n, seed in ((1, "23"), (2, "24"), (3, "25")):  # 撕口种子同第 2 版，纸边形状不变
+        name = f"card-decision-{n}"
+        flat = WORK / f"v3-{name}-flat.png"
+        SAVE_K = 1.12
+        card_decision_v3(flat, n)
+        SAVE_K = 1.0
+        info[name] = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", seed, "--out", str(out / f"{name}.png"))
+    for name in ("card-meeting", "card-backtest", "card-parallel", "calendar-q3", "calendar-q4", "past-q1", "past-q2"):
+        deep_shadow(v2 / f"{name}.png", out / f"{name}-shadow.png")
+    for n in (1, 2, 3):
+        deep_shadow(out / f"card-decision-{n}.png", out / f"card-decision-{n}-shadow.png")
+    info["shadow"] = {"pad": SHADOW_PAD, "blur": SHADOW_BLUR, "alpha": SHADOW_ALPHA}
+    (out / "info.json").write_text(json.dumps(info, indent=1) + "\n")
+    import hashlib
+
+    for p in sorted(out.glob("*.png")):
+        print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {out_rel}/{p.name}")
+
+
 # ---------------------------------------------------------------- 工序
 def parts_make(*args: str) -> dict:
     r = subprocess.run([str(PARTS), "make", *args], capture_output=True, text=True)
@@ -458,4 +526,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main_v2() if "--v2" in sys.argv else main()
+    main_v3() if "--v3" in sys.argv else main_v2() if "--v2" in sys.argv else main()
