@@ -5,6 +5,7 @@ import {type Clock, sampleKeys} from "./anim";
 import {Captions} from "./Captions";
 import type {EpisodeData, Route} from "./contract/schema";
 import {ElementView, episodeAsset} from "./elements";
+import {paperTiles} from "./paper";
 import {resolveColor} from "./theme";
 import {ZigLayer} from "./Zig";
 import type {ZigPlan} from "./zigPlan";
@@ -42,10 +43,14 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
           willChange: "transform",
         }}
       >
-        <Img
-          src={episodeAsset(layout.canvas.paper.src)}
-          style={{position: "absolute", left: 0, top: 0, width: W, height: H, display: "block"}}
-        />
+        {layout.canvas.paper.tile ? (
+          <PaperTiles src={episodeAsset(layout.canvas.paper.src)} width={W} height={H} tile={layout.canvas.paper.tile} />
+        ) : (
+          <Img
+            src={episodeAsset(layout.canvas.paper.src)}
+            style={{position: "absolute", left: 0, top: 0, width: W, height: H, display: "block"}}
+          />
+        )}
         {layout.decor.map((d) => (
           <div
             key={d.id}
@@ -77,9 +82,13 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
       </div>
 
       <Captions sentences={words.sentences} />
-      {route.audio.map((a, i) => (
-        <Audio key={`${a.src}-${i}`} src={episodeAsset(a.src)} {...(a.volume === undefined ? {} : {volume: a.volume})} />
-      ))}
+      {route.audio.map((a, i) =>
+        a.end === undefined ? (
+          <Audio key={`${a.src}-${i}`} src={episodeAsset(a.src)} {...(a.volume === undefined ? {} : {volume: a.volume})} />
+        ) : (
+          <AudioUntil key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} endFrame={Math.round(a.end * fps)} />
+        ),
+      )}
       {route.sfx.map((s, i) => (
         <Sequence key={`${s.src}-${s.at}-${i}`} from={Math.round(s.at * fps)} layout="none">
           <Audio src={episodeAsset(s.src)} volume={s.volume} />
@@ -88,3 +97,30 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
     </AbsoluteFill>
   );
 };
+
+/** 纸张按贴图原始像素平铺：每块是贴图左上角 tile 大小的一块，接着排满画布 */
+const PaperTiles: React.FC<{src: string; width: number; height: number; tile: {width: number; height: number}}> = ({
+  src,
+  width,
+  height,
+  tile,
+}) => (
+  <div style={{position: "absolute", left: 0, top: 0, width, height, overflow: "hidden"}}>
+    {paperTiles(width, height, tile).map((c) => (
+      <div
+        key={`${c.x}-${c.y}`}
+        style={{position: "absolute", left: c.x, top: c.y, width: tile.width, height: tile.height, overflow: "hidden"}}
+      >
+        <Img src={src} style={{position: "absolute", left: 0, top: 0, display: "block", maxWidth: "none"}} />
+      </div>
+    ))}
+  </div>
+);
+
+/** 播到 endFrame 收住，最后 3 帧淡出，避免在声音中间硬切出咔声 */
+const FADE_FRAMES = 3;
+const AudioUntil: React.FC<{src: string; volume: number; endFrame: number}> = ({src, volume, endFrame}) => (
+  <Sequence durationInFrames={Math.max(1, endFrame)} layout="none">
+    <Audio src={src} volume={(f) => volume * Math.max(0, Math.min(1, (endFrame - f) / FADE_FRAMES))} />
+  </Sequence>
+);
