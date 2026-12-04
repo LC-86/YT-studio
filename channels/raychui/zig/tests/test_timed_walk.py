@@ -12,7 +12,7 @@ from tests.support import take
 from tests.test_actions import pixels, shoe_xs
 
 DEFAULT_SPEED = 186  # canvas px/s of the library walk at v11 size (CATALOG.md: about 188)
-STEP_BACK = 4.0  # canvas px: most a settling body may move back against his walk (see test_settling_never_steps_back)
+STEP_BACK = 10.0  # canvas px: most a settling body may move back against his walk (see test_settling_never_steps_back)
 
 
 def take_track(doc, tmp):
@@ -122,10 +122,12 @@ class TimedWalk(unittest.TestCase):
         # front shoe +47 -> +17, back shoe -36 -> -68 canvas px), mostly where he turns round to face back the way he
         # came, and in walks given only a distance (the last part-step was spread backwards over the settling).
         # Settling, his trailing foot comes up beside the other and his body (the root) does not move back.
-        # STEP_BACK: the reviewer judged settles that move back at most 5 screen px natural (27.3 s and others); at the
-        # episode's zooms (0.78-1.03) 4 canvas px stays under that (about 7 sprite px at v11 size). What is left is one
-        # frame early in the blend where both legs swing forward into the standing pose: keeping the trailing shoe put
-        # eases him back 2-4 px, where holding him would slide both shoes forward together (a hop).
+        # What can be left is a dip of one frame: the engine's blend keeps swinging the walk's legs, and in some
+        # frames (depending on the gait and where in his stride he stops) both feet swing forward under him; keeping
+        # one shoe put then eases him back up to ~8 px for that frame, where holding him would slide both shoes
+        # forward together (a hop). STEP_BACK: by this measure the v3 stops the reviewer judged natural dipped 12-14
+        # canvas px for a frame (51.4, 54.0, 56.0 s) and the ones flagged went back 29-52 px over 0.2 s; 10 px sits
+        # under the first and far under the second (17 sprite px at v11 size).
         cases = [  # (label, track, index of the walk)
             ("timed right -> present right", timed("right", 0.5, 2.5, 420, then="present"), 1),
             ("timed left, long -> talk left", timed("left", 0.5, 4.0, 900, then="talk"), 1),
@@ -136,6 +138,10 @@ class TimedWalk(unittest.TestCase):
             ("distance right -> present right", {"fps": 30, "actions": [
                 {"at": 0.0, "action": "walk", "facing": "right", "distance": 437.5},
                 {"action": "present", "facing": "right", "duration": 1.0}]}, 0),
+            ("timed right, fast (370 px/s) -> slap left (turns)",
+             timed("right", 0.5, 1.18, 250, then="slap", then_facing="left"), 1),
+            ("timed right, slow (120 px/s) -> present right", timed("right", 0.5, 2.58, 250, then="present"), 1),
+            ("timed right, very short (90 px) -> present right", timed("right", 0.5, 1.79, 90, then="present"), 1),
             ("distance left -> point right (turns)", {"fps": 30, "actions": [
                 {"at": 0.0, "action": "walk", "facing": "left", "distance": 300},
                 {"action": "point", "facing": "right", "duration": 1.0}]}, 0),
