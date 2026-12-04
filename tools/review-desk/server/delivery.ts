@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { join } from "node:path";
 import { buildCommentBody, commitSubject, reviewMarker } from "./comment.ts";
 import { MediaError } from "./media.ts";
-import type { CommentOutlet } from "./outlets.ts";
+import { CommentOutcomeUnknown, type CommentOutlet } from "./outlets.ts";
 import type { Registration } from "./registrations.ts";
 import { commitOnly, currentBranch, GitStepError, isAncestor, pushBranch, resolveTarget, verifyRemoteContains } from "./repo-outlet.ts";
 import type { ReviewRecord } from "./reviews.ts";
@@ -39,6 +39,8 @@ interface State {
   gitError: { code: string; message: string } | null;
   /** 开始发评论的时刻：发过但没确认（回执丢失、超时）的，重试前要先查这条评论是不是已经在票下了。 */
   commentPostStartedAt?: string | null;
+  /** 最近一次发评论的结局：unknown = 结果不明（评论可能已发出）；failed = 确定没发出。 */
+  commentOutcome?: "unknown" | "failed" | null;
   commentPostedAt: string | null;
   commentError: string | null;
   attempts: number;
@@ -47,7 +49,8 @@ interface State {
 }
 
 export interface StepView {
-  state: "done" | "failed" | "pending" | "waiting";
+  /** unknown：发评论的结果不明（超时、被终止、连接中断），评论可能已经发出。 */
+  state: "done" | "failed" | "pending" | "waiting" | "unknown";
   error: string | null;
   code?: string;
 }
@@ -64,7 +67,10 @@ export interface DeliveryView {
   /** 两步都成功才算已送达。 */
   delivered: boolean;
   git: StepView & { commit: string | null; branch: string | null; remote: string | null };
-  comment: StepView;
+  comment: StepView & {
+    /** 结果不明且查不到：要主编确认才会再发一次（retry 带 confirmResend）。 */
+    needsConfirm: boolean;
+  };
   attempts: number;
 }
 
@@ -73,6 +79,8 @@ export interface DeliveryOptions {
   outlet: CommentOutlet;
   /** 每一步（Git 提交推送、发评论）的时限。超时算这一步失败，不使提交失败。 */
   timeoutMs?: number;
+  /** 超时后终止发送，最多再等这么久让它结束；还没结束就不再等，但仍记着它在途（不会并发发第二次）。 */
+  abortGraceMs?: number;
 }
 
 const withTimeout = <T>(p: Promise<T>, ms: number, what: string): Promise<T> =>
@@ -89,11 +97,15 @@ export class Delivery {
   private outlet: CommentOutlet;
   private timeoutMs: number;
   private running = new Map<string, Promise<DeliveryView>>();
+  /** 每份意见至多一个在途的发评论操作：没结束（成功、失败或被终止）之前不发起下一个。 */
+  private posting = new Map<string, Promise<unknown>>();
+  private abortGraceMs: number;
 
   constructor(o: DeliveryOptions) {
     this.dir = join(o.stateDir, "delivery");
     this.outlet = o.outlet;
     this.timeoutMs = o.timeoutMs ?? 45_000;
+    this.abortGraceMs = o.abortGraceMs ?? Math.min(5000, Math.max(100, this.timeoutMs / 4));
   }
 
   /**
@@ -148,20 +160,20 @@ export class Delivery {
   }
 
   /** 重试：只补做没成功的步骤。两步都成功时什么都不做。 */
-  async retry(reviewId: string): Promise<DeliveryView> {
+  async retry(reviewId: string, opts: { confirmResend?: boolean } = {}): Promise<DeliveryView> {
     if (!this.load(reviewId)) throw new MediaError("delivery_not_found", "没有这份验收意见的送达记录", 404);
-    return this.attempt(reviewId);
+    return this.attempt(reviewId, opts);
   }
 
-  private attempt(reviewId: string): Promise<DeliveryView> {
+  private attempt(reviewId: string, opts: { confirmResend?: boolean } = {}): Promise<DeliveryView> {
     const running = this.running.get(reviewId);
     if (running) return running; // 同一份意见同时只跑一次
-    const p = this.run(reviewId).finally(() => this.running.delete(reviewId));
+    const p = this.run(reviewId, opts).finally(() => this.running.delete(reviewId));
     this.running.set(reviewId, p);
     return p;
   }
 
-  private async run(reviewId: string): Promise<DeliveryView> {
+  private async run(reviewId: string, opts: { confirmResend?: boolean } = {}): Promise<DeliveryView> {
     const s = this.load(reviewId)!;
     if (s.pushedAt && s.commentPostedAt) return this.view(s);
     s.attempts++;
@@ -176,8 +188,7 @@ export class Delivery {
     }
     if (s.pushedAt && !s.commentPostedAt) {
       try {
-        await this.commentStep(s); // 查询和发送各自有时限
-        s.commentError = null;
+        s.commentError = await this.commentStep(s, !!opts.confirmResend); // 查询和发送各自有时限
       } catch (e) {
         s.commentError = (e as Error).message;
       }
@@ -220,28 +231,78 @@ export class Delivery {
   }
 
   /**
-   * 第②步：发评论，幂等。评论正文末尾带含意见标识的隐藏标记；发过但没确认的（回执丢失、超时），
-   * 重试前先查这张票下有没有带标记的评论，有就直接记为已发出，查不了就不冒险重发。
+   * 第②步：发评论。评论正文末尾带含意见标识的隐藏标记。
+   * 结局分两类：确定没发出（未登录、命令报错退出）→ 可以直接重试；结果不明（超时、被终止、连接中断）→
+   * 评论可能已经发出，重试前必须先查票下有没有带标记的评论：查到就记为已发出；查不到也不自动再发
+   * （超时的发送可能迟到完成），要主编确认（confirmResend）才再发一次，确认时仍会先查一遍。
+   * 同一份意见任何时候至多一个在途的发送：上一个没结束就不发起下一个。
+   * 返回要显示的说明（没有则 null）；抛错表示这一步失败。
    */
-  private async commentStep(s: State): Promise<void> {
+  private async commentStep(s: State, confirmResend: boolean): Promise<string | null> {
+    if (this.posting.has(s.reviewId))
+      throw new Error("上一次发评论还没有结束（超时后对方可能还在处理），为避免重复发评论，这次没有再发；过一会儿再试");
     const record = JSON.parse(readFileSync(s.recordPath, "utf8")) as ReviewRecord;
-    if (s.commentPostStartedAt) {
+    const wasUnknown = s.commentOutcome === "unknown" || (!!s.commentPostStartedAt && s.commentOutcome == null && !s.commentPostedAt); // 旧状态没有结局字段：按结果不明处理
+    if (wasUnknown) {
       let found: boolean;
       try {
         found = await withTimeout(this.outlet.findComment({ repoPath: s.repoPath, ticket: s.ticket, marker: reviewMarker(s.reviewId) }), this.timeoutMs, "查询评论");
       } catch (e) {
-        throw new Error(`上次发评论没有确认成功，这次先查票下有没有这条评论，但查询失败（${(e as Error).message}）；为避免重复发评论，没有再发，请稍后重试`);
+        throw new Error(`上次发评论的结果不明，这次先查票下有没有这条评论，但查询失败（${(e as Error).message}）；为避免重复发评论，没有再发，请稍后重试`);
       }
       if (found) {
         s.commentPostedAt = new Date().toISOString();
-        return;
+        s.commentOutcome = null;
+        return null;
+      }
+      if (!confirmResend) {
+        s.commentOutcome = "unknown";
+        return "上次发评论结果不明，验收票下暂未查到。评论可能还在路上，不会自动再发；如果确认它没有发出，点“确认再发一次”";
       }
     }
     s.commentPostStartedAt = new Date().toISOString();
+    s.commentOutcome = null;
     this.save(s);
     const body = buildCommentBody({ record, relPath: s.relPath!, commit: s.commit! });
-    await withTimeout(this.outlet.post({ repoPath: s.repoPath, ticket: s.ticket, body }), this.timeoutMs, "发评论");
-    s.commentPostedAt = new Date().toISOString();
+    await this.sendComment(s, body);
+    return null;
+  }
+
+  /** 发一次评论（带时限，超时就终止）。成功则记为已发出；失败则按结局分类后抛错。 */
+  private async sendComment(s: State, body: string): Promise<void> {
+    const ac = new AbortController();
+    const settled: Promise<Error | null> = Promise.resolve()
+      .then(() => this.outlet.post({ repoPath: s.repoPath, ticket: s.ticket, body, signal: ac.signal }))
+      .then(
+        () => null,
+        (e) => (e instanceof Error ? e : new Error(String(e))),
+      );
+    this.posting.set(s.reviewId, settled);
+    void settled.then(() => this.posting.get(s.reviewId) === settled && this.posting.delete(s.reviewId));
+    const timedOut = Symbol("timeout");
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let result = await Promise.race([settled, new Promise<typeof timedOut>((ok) => (timer = setTimeout(() => ok(timedOut), this.timeoutMs)))]);
+    clearTimeout(timer);
+    if (result === timedOut) {
+      ac.abort(); // 超时必须终止底层发送，而不是只停止等待
+      let grace: ReturnType<typeof setTimeout> | undefined;
+      const late = await Promise.race([settled, new Promise<typeof timedOut>((ok) => (grace = setTimeout(() => ok(timedOut), this.abortGraceMs)))]);
+      clearTimeout(grace);
+      if (late === null) result = null; // 终止之前其实已经发出去了
+      else {
+        s.commentOutcome = "unknown";
+        throw new CommentOutcomeUnknown(
+          late === timedOut ? "发评论超时，发送还没结束，评论有没有发出不确定" : "发评论超时并已终止发送，评论有没有发出不确定",
+        );
+      }
+    }
+    if (result === null) {
+      s.commentPostedAt = new Date().toISOString();
+      s.commentOutcome = null;
+      return;
+    }
+    s.commentOutcome = result instanceof CommentOutcomeUnknown ? "unknown" : "failed";
+    throw result;
   }
 
   private view(s: State): DeliveryView {
@@ -267,8 +328,9 @@ export class Delivery {
         remote: s.remote,
       },
       comment: {
-        state: commentDone ? "done" : !gitDone ? "waiting" : s.commentError ? "failed" : "pending",
+        state: commentDone ? "done" : !gitDone ? "waiting" : s.commentOutcome === "unknown" ? "unknown" : s.commentError ? "failed" : "pending",
         error: commentDone ? null : s.commentError,
+        needsConfirm: !commentDone && gitDone && s.commentOutcome === "unknown",
       },
       attempts: s.attempts,
     };

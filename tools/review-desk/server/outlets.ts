@@ -5,9 +5,19 @@ import { execFile } from "node:child_process";
  * 测试和默认启动用假的（FakeCommentOutlet），只有 `npm start` 才用真实的 gh（ghCommentOutlet）。
  * 出口没有“关票”能力：工作台不关闭验收票。
  */
+/**
+ * 发评论“结果不明”：超时、被终止、连接中断——评论可能已经发出，也可能没有。和“确定没发出”（未登录、命令报错退出）区分开：
+ * 前者重试前必须先查，查不到也不能自动再发，要主编确认；后者可以直接重试。
+ */
+export class CommentOutcomeUnknown extends Error {}
+
 export interface CommentOutlet {
-  /** 在 repoPath 这个仓库检出所对应的 GitHub 仓库里，给 #ticket 发一条评论。失败就抛错。 */
-  post(args: { repoPath: string; ticket: number; body: string }): Promise<void>;
+  /**
+   * 在 repoPath 这个仓库检出所对应的 GitHub 仓库里，给 #ticket 发一条评论。
+   * 确定没发出就抛普通错误；结果不明（超时、被 signal 终止、连接中断）抛 CommentOutcomeUnknown。
+   * signal 被触发时必须终止底层发送（真实出口杀掉 gh 子进程），不能让它在后台继续。
+   */
+  post(args: { repoPath: string; ticket: number; body: string; signal?: AbortSignal }): Promise<void>;
   /** 只读：这张票下有没有正文里带这个标记的评论（重试前用它判断上次的评论是不是其实已经发出了）。 */
   findComment(args: { repoPath: string; ticket: number; marker: string }): Promise<boolean>;
   loginStatus(): Promise<{ loggedIn: boolean; message: string }>;
@@ -18,9 +28,9 @@ export function ghCommentOutlet(opts: { bin?: string; timeoutMs?: number } = {})
   const bin = opts.bin ?? "gh";
   const timeout = opts.timeoutMs ?? 30_000;
   const env = { ...process.env, GH_PROMPT_DISABLED: "1", GH_NO_UPDATE_NOTIFIER: "1", NO_COLOR: "1" };
-  const run = (args: string[], cwd: string, input?: string) =>
+  const run = (args: string[], cwd: string, input?: string, signal?: AbortSignal) =>
     new Promise<{ stdout: string; stderr: string }>((ok, fail) => {
-      const child = execFile(bin, args, { cwd, env, timeout, encoding: "utf8" }, (err, stdout, stderr) => {
+      const child = execFile(bin, args, { cwd, env, timeout, encoding: "utf8", signal }, (err, stdout, stderr) => {
         if (err) fail(Object.assign(err, { stderr }));
         else ok({ stdout, stderr });
       });
@@ -28,12 +38,13 @@ export function ghCommentOutlet(opts: { bin?: string; timeoutMs?: number } = {})
       child.stdin?.end(input ?? "");
     });
   return {
-    async post({ repoPath, ticket, body }) {
+    async post({ repoPath, ticket, body, signal }) {
       try {
-        await run(["issue", "comment", String(ticket), "--body-file", "-"], repoPath, body);
+        await run(["issue", "comment", String(ticket), "--body-file", "-"], repoPath, body, signal);
       } catch (e) {
         const err = e as Error & { stderr?: string; killed?: boolean; code?: string };
-        if (err.killed) throw new Error("gh 发评论超时");
+        // 超时或被终止：gh 子进程已被杀掉，但评论可能已经提交给 GitHub——结果不明
+        if (err.killed || err.name === "AbortError" || err.code === "ABORT_ERR") throw new CommentOutcomeUnknown("gh 发评论被终止（超时或取消），评论有没有发出不确定");
         if (err.code === "ENOENT") throw new Error("找不到 gh 命令（没有安装 GitHub CLI）");
         throw new Error(`gh 发评论失败：${(err.stderr ?? "").trim() || err.message}`);
       }
@@ -66,6 +77,18 @@ export function ghCommentOutlet(opts: { bin?: string; timeoutMs?: number } = {})
 /** 假出口：记录要发的内容，可模拟失败、卡住和未登录。服务默认用它，不会碰真实 GitHub。 */
 export class FakeCommentOutlet implements CommentOutlet {
   posts: { repoPath: string; ticket: number; body: string }[] = [];
+  /** 发起过的 post 次数（含没成功的）。 */
+  postStarts = 0;
+  /** 此刻还没结束的 post 数，和历史最大值（断言“同一份意见不会并发发两次”）。 */
+  inflight = 0;
+  maxInflight = 0;
+  /** post 不返回也不理 signal，直到 completeLate() 才完成并产生评论（模拟“超时后才完成”的不守规矩的出口）。 */
+  lateComplete = false;
+  private late: (() => void)[] = [];
+  /** 让所有“迟到”的 post 现在完成（评论出现）。 */
+  completeLate() {
+    this.late.splice(0).forEach((f) => f());
+  }
   /** 调用过的出口方法（用来断言没有做过发评论以外的事，如关票）。 */
   calls: string[] = [];
   /** 接下来的 N 次发评论失败。 */
@@ -78,8 +101,28 @@ export class FakeCommentOutlet implements CommentOutlet {
   findFails = 0;
   loggedIn = true;
 
-  async post(args: { repoPath: string; ticket: number; body: string }): Promise<void> {
-    if (this.hang) return new Promise<void>(() => {});
+  async post(args: { repoPath: string; ticket: number; body: string; signal?: AbortSignal }): Promise<void> {
+    this.postStarts++;
+    this.inflight++;
+    this.maxInflight = Math.max(this.maxInflight, this.inflight);
+    try {
+      return await this.doPost(args);
+    } finally {
+      this.inflight--;
+    }
+  }
+
+  private async doPost(args: { repoPath: string; ticket: number; body: string; signal?: AbortSignal }): Promise<void> {
+    if (this.lateComplete) {
+      await new Promise<void>((ok) => this.late.push(ok)); // 不理 signal
+      this.calls.push("post");
+      this.posts.push(args);
+      return;
+    }
+    if (this.hang) {
+      // 守规矩的卡住：signal 一触发就终止，没有产生评论
+      return new Promise<void>((_, fail) => args.signal?.addEventListener("abort", () => fail(new CommentOutcomeUnknown("发评论被终止（模拟）"))));
+    }
     if (!this.loggedIn) throw new Error("未登录 GitHub，无法发评论");
     if (this.failNext > 0) {
       this.failNext--;
@@ -89,7 +132,7 @@ export class FakeCommentOutlet implements CommentOutlet {
     this.posts.push(args);
     if (this.loseReceiptNext > 0) {
       this.loseReceiptNext--;
-      throw new Error("连接中断：评论已经发出，但没有收到回执（模拟）");
+      throw new CommentOutcomeUnknown("连接中断：评论已经发出，但没有收到回执（模拟）");
     }
   }
   async findComment(args: { repoPath: string; ticket: number; marker: string }): Promise<boolean> {

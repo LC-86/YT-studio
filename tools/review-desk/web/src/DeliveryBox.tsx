@@ -2,17 +2,17 @@ import { useState } from "react";
 import { FOLLOWUP_LABEL, retryDelivery, retryFollowup, type DeliveryView, type FollowUpStep, type FollowUpView, type StepView } from "./delivery.ts";
 import { VERDICT_LABEL } from "./reviews.ts";
 
-const STEP_TEXT: Record<StepView["state"], string> = { done: "已完成", failed: "未成功", pending: "进行中", waiting: "等推送成功后进行" };
+const STEP_TEXT: Record<StepView["state"], string> = { done: "已完成", failed: "未成功", pending: "进行中", waiting: "等推送成功后进行", unknown: "结果不明（评论可能已经发出）" };
 
 /** 一份验收意见的送达状态：两步各自的结果、未送达时的原因和重试按钮。 */
 export function DeliveryBox({ delivery, onChange, title }: { delivery: DeliveryView; onChange: (d: DeliveryView) => void; title?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const retry = async () => {
+  const retry = async (confirmResend = false) => {
     setBusy(true);
     setError(null);
     try {
-      onChange(await retryDelivery(delivery.reviewId));
+      onChange(await retryDelivery(delivery.reviewId, confirmResend));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -42,6 +42,11 @@ export function DeliveryBox({ delivery, onChange, title }: { delivery: DeliveryV
       {!delivery.delivered && (
         <button className="primary" data-testid="delivery-retry" disabled={busy} onClick={() => void retry()}>
           {busy ? "重试中…" : "重试（只补做没成功的步骤）"}
+        </button>
+      )}
+      {!delivery.delivered && delivery.comment.needsConfirm && (
+        <button data-testid="delivery-confirm-resend" disabled={busy} onClick={() => void retry(true)} title="上次发评论超时或中断，结果不明；先查票下有没有，查不到才会再发。确认它没发出再点">
+          确认再发一次
         </button>
       )}
       {error && (

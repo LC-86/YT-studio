@@ -1,6 +1,7 @@
 /** 送达（Git 推送 + 验收票评论）的接口客户端。规则都在服务端。 */
 export interface StepView {
-  state: "done" | "failed" | "pending" | "waiting";
+  /** unknown：发评论的结果不明（超时、被终止、连接中断），评论可能已经发出。 */
+  state: "done" | "failed" | "pending" | "waiting" | "unknown";
   error: string | null;
   code?: string;
 }
@@ -14,7 +15,7 @@ export interface DeliveryView {
   relPath: string | null;
   delivered: boolean;
   git: StepView & { commit: string | null; branch: string | null; remote: string | null };
-  comment: StepView;
+  comment: StepView & { needsConfirm: boolean };
 }
 
 /** 记录落盘之后没做完的后续步骤（清草稿、移出待审、记下待送达、截图）。 */
@@ -37,7 +38,9 @@ async function json(res: Response) {
 }
 
 export const loadUndelivered = async (): Promise<DeliveryView[]> => (await json(await fetch("/api/deliveries"))).deliveries;
-export const retryDelivery = async (id: string): Promise<DeliveryView> => json(await fetch(`/api/deliveries/${id}/retry`, { method: "POST", headers: { "content-type": "application/json" } }));
+/** confirmResend：主编确认“上次发评论结果不明、查不到、确认它没发出”，才会再发一次。 */
+export const retryDelivery = async (id: string, confirmResend = false): Promise<DeliveryView> =>
+  json(await fetch(`/api/deliveries/${id}/retry`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ confirmResend }) }));
 export const loadFollowups = async (): Promise<FollowUpView[]> => (await json(await fetch("/api/followups"))).followups;
 export const retryFollowup = async (id: string): Promise<FollowUpView> =>
   json(await fetch(`/api/followups/${id}/retry`, { method: "POST", headers: { "content-type": "application/json" } }));

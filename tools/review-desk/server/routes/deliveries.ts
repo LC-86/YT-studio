@@ -1,4 +1,4 @@
-import { sendJson } from "../http.ts";
+import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
 import type { Route } from "./context.ts";
 
@@ -27,7 +27,9 @@ export const deliveryRoutes: Route = async (ctx, req, res, url) => {
   const m = /^\/api\/deliveries\/([\w-]+)(\/retry)?$/.exec(url.pathname);
   if (!m) return false;
   if (m[2] && req.method === "POST") {
-    sendJson(res, 200, await ctx.delivery.retry(m[1]));
+    // confirmResend：主编确认“上次发评论结果不明、查不到、确认它没发出”，才会再发一次
+    const body = await readJson(req);
+    sendJson(res, 200, await ctx.delivery.retry(m[1], { confirmResend: body.confirmResend === true }));
     return true;
   }
   if (!m[2] && req.method === "GET") {

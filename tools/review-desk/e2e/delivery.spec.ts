@@ -198,3 +198,20 @@ test("C5：落盘后进程退出：重启服务后，这份意见出现在首页
   await expect(page.getByTestId("undelivered-list")).toHaveCount(0);
   expect(outlet.posts).toHaveLength(1);
 });
+
+test("F3：发评论超时、结果不明：界面显示结果不明；普通重试只查不发；确认再发一次后只有一条评论", async ({ page }) => {
+  await server.close();
+  server = await startServer({ stateDir, port: 0, commentOutlet: outlet, deliveryTimeoutMs: 1500 });
+  outlet.hang = true;
+  await reviewAndSubmit(page);
+  await expect(page.getByTestId("delivery-state")).toHaveText("未送达");
+  await expect(page.getByTestId("delivery-comment")).toHaveAttribute("data-state", "unknown");
+  await expect(page.getByTestId("delivery-comment")).toContainText("结果不明");
+  outlet.hang = false;
+  await page.getByTestId("delivery-retry").click(); // 只查，查不到不重发
+  await expect(page.getByTestId("delivery-comment-error")).toContainText("暂未查到");
+  expect(outlet.posts).toHaveLength(0);
+  await page.getByTestId("delivery-confirm-resend").click();
+  await expect(page.getByTestId("delivery-state")).toHaveText("已送达");
+  expect(outlet.posts).toHaveLength(1);
+});

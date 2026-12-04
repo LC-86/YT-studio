@@ -3,7 +3,7 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSy
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { FakeCommentOutlet, ghCommentOutlet } from "../server/outlets.ts";
+import { CommentOutcomeUnknown, FakeCommentOutlet, ghCommentOutlet } from "../server/outlets.ts";
 import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir();
@@ -263,10 +263,11 @@ describe("提交后自动送达：评论与重试", () => {
     const { res, body } = await t.submit();
     expect(res.status).toBe(201);
     expect(existsSync(body.recordPath)).toBe(true);
-    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "failed" } });
+    // 超时 = 结果不明（评论可能已经发出）：不是“确定没发出”，重试要先查、查不到要主编确认才再发（见 F3）
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "unknown" } });
     expect(body.delivery.comment.error).toContain("超时");
     t.outlet.hang = false;
-    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`, { confirmResend: true })).json();
     expect(ok.delivered).toBe(true);
   });
 
@@ -610,7 +611,7 @@ describe("评论幂等（C8）", () => {
     t.outlet.loseReceiptNext = 1;
     await oneNote(t);
     const { body } = await t.submit();
-    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "failed" } });
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "unknown" } }); // 回执丢了 = 结果不明
     expect(t.outlet.posts).toHaveLength(1); // 评论其实已经发出去了
     const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
     expect(ok).toMatchObject({ delivered: true, comment: { state: "done" } });
@@ -636,11 +637,152 @@ describe("评论幂等（C8）", () => {
     const { body } = await t.submit();
     t.outlet.findFails = 1;
     const stuck = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
-    expect(stuck).toMatchObject({ delivered: false, comment: { state: "failed" } });
+    expect(stuck).toMatchObject({ delivered: false, comment: { state: "unknown" } }); // 仍是结果不明，没有查到之前不重发
     expect(stuck.comment.error).toContain("查询");
     expect(t.outlet.posts).toHaveLength(1);
     const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
     expect(ok.delivered).toBe(true);
     expect(t.outlet.posts).toHaveLength(1);
+  });
+});
+
+describe("评论超时后迟到完成：结果不明，先查、不自动重发（F3）", () => {
+  const retry = async (t: T, id: string, body: object = {}) => (await t.call("POST", `/api/deliveries/${id}/retry`, body)).json();
+
+  it("超时终止了发送（出口守规矩）：评论步骤是“结果不明”，重试先查，查不到也不自动重发，主编确认后才再发一次，最终只有一条", async () => {
+    const t = await boot({ timeoutMs: 1000 });
+    t.outlet.hang = true;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "unknown", needsConfirm: true } });
+    expect(t.outlet.posts).toHaveLength(0);
+    t.outlet.hang = false;
+    const again = await retry(t, body.id); // 不带确认：只查，查不到不重发
+    expect(again).toMatchObject({ delivered: false, comment: { state: "unknown", needsConfirm: true } });
+    expect(again.comment.error).toContain("结果不明");
+    expect(again.comment.error).toContain("暂未查到");
+    expect(t.outlet.posts).toHaveLength(0);
+    expect(t.outlet.postStarts).toBe(1); // 没有第二次发送
+    const confirmed = await retry(t, body.id, { confirmResend: true });
+    expect(confirmed).toMatchObject({ delivered: true, comment: { state: "done" } });
+    expect(t.outlet.posts).toHaveLength(1);
+  });
+
+  it("出口不守规矩（超时后发送仍在途、之后才完成）：在途期间不会发起第二次发送；迟到的评论出现后重试直接记为已发出；最终只有一条", async () => {
+    const t = await boot({ timeoutMs: 1000 });
+    t.outlet.lateComplete = true;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, comment: { state: "unknown" } });
+    expect(t.outlet.posts).toHaveLength(0);
+    // 第一次发送还没结束：重试、确认再发都不会并发发第二次
+    for (const extra of [{}, { confirmResend: true }]) {
+      const r = await retry(t, body.id, extra);
+      expect(r.delivered).toBe(false);
+      expect(r.comment.error).toContain("还没有结束");
+    }
+    expect(t.outlet.postStarts).toBe(1);
+    expect(t.outlet.maxInflight).toBe(1);
+    t.outlet.completeLate(); // 迟到的评论出现了
+    await new Promise((r) => setTimeout(r, 50));
+    expect(t.outlet.posts).toHaveLength(1);
+    const ok = await retry(t, body.id); // 先查：查到了，直接记为已发出
+    expect(ok).toMatchObject({ delivered: true, comment: { state: "done" } });
+    expect(t.outlet.posts).toHaveLength(1);
+    expect(t.outlet.postStarts).toBe(1);
+  });
+
+  it("主编确认再发时评论其实已经迟到出现：确认也先查，查到就记为已发出，不重复", async () => {
+    const t = await boot({ timeoutMs: 1000 });
+    t.outlet.lateComplete = true;
+    await oneNote(t);
+    const { body } = await t.submit();
+    t.outlet.completeLate();
+    await new Promise((r) => setTimeout(r, 50));
+    const ok = await retry(t, body.id, { confirmResend: true });
+    expect(ok).toMatchObject({ delivered: true, comment: { state: "done" } });
+    expect(t.outlet.posts).toHaveLength(1);
+    expect(t.outlet.postStarts).toBe(1);
+  });
+
+  it("确定没发出的失败（未登录、命令报错）不是“结果不明”：可以直接重试，不需要确认，也不先查", async () => {
+    const t = await boot();
+    t.outlet.failNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery.comment).toMatchObject({ state: "failed", needsConfirm: false });
+    const ok = await retry(t, body.id);
+    expect(ok.delivered).toBe(true);
+    expect(t.outlet.calls).toEqual(["post"]); // 没有 find
+  });
+
+  it("回执丢失属于结果不明：评论其实已发出，重试先查到并记为已发出（不需要确认）", async () => {
+    const t = await boot();
+    t.outlet.loseReceiptNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery.comment).toMatchObject({ state: "unknown", needsConfirm: true });
+    const ok = await retry(t, body.id);
+    expect(ok).toMatchObject({ delivered: true });
+    expect(t.outlet.posts).toHaveLength(1);
+  });
+
+  it("结果不明期间推送状态不受影响，重试不会重复提交或重复推送", async () => {
+    const t = await boot({ timeoutMs: 1000 });
+    t.outlet.hang = true;
+    await oneNote(t);
+    const { body } = await t.submit();
+    const head = git(t.repo, "rev-parse", "HEAD");
+    t.outlet.hang = false;
+    await retry(t, body.id);
+    await retry(t, body.id, { confirmResend: true });
+    expect(git(t.repo, "rev-parse", "HEAD")).toBe(head);
+    expect(recordTouches(t.repo)).toHaveLength(1);
+  });
+});
+
+describe("真实评论出口的终止（F3，用 gh 替身，不碰真实 GitHub）", () => {
+  const sleeper = () => {
+    const dir = tempDir("gh-sleep-");
+    const pidFile = join(dir, "pid");
+    const bin = join(dir, "gh");
+    writeFileSync(bin, `#!/bin/sh\necho $$ > "${pidFile}"\nexec sleep 30\n`);
+    chmodSync(bin, 0o755);
+    return { bin, pidFile, dir };
+  };
+  const alive = (pid: number) => {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  it("signal 触发：杀掉 gh 子进程，抛“结果不明”", async () => {
+    const { bin, pidFile, dir } = sleeper();
+    const ac = new AbortController();
+    const p = ghCommentOutlet({ bin, timeoutMs: 20_000 }).post({ repoPath: dir, ticket: 1, body: "x", signal: ac.signal });
+    for (let i = 0; i < 100 && !existsSync(pidFile); i++) await new Promise((r) => setTimeout(r, 50)); // 等 gh 替身起来
+    await new Promise((r) => setTimeout(r, 100));
+    const pid = Number(readFileSync(pidFile, "utf8").trim());
+    expect(alive(pid)).toBe(true);
+    ac.abort();
+    await expect(p).rejects.toBeInstanceOf(CommentOutcomeUnknown);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(alive(pid)).toBe(false); // 子进程确实被终止了，不会在后台把评论发出去
+  });
+
+  it("自身超时同样杀掉 gh 并抛“结果不明”；gh 报错退出则是普通失败（确定没发出）", async () => {
+    const { bin, pidFile, dir } = sleeper();
+    await expect(ghCommentOutlet({ bin, timeoutMs: 1000 }).post({ repoPath: dir, ticket: 1, body: "x" })).rejects.toBeInstanceOf(CommentOutcomeUnknown);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(alive(Number(readFileSync(pidFile, "utf8").trim()))).toBe(false);
+    const bad = join(dir, "gh-bad");
+    writeFileSync(bad, "#!/bin/sh\necho 'not logged in' >&2\nexit 4\n");
+    chmodSync(bad, 0o755);
+    const err = await ghCommentOutlet({ bin: bad }).post({ repoPath: dir, ticket: 1, body: "x" }).catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err).not.toBeInstanceOf(CommentOutcomeUnknown);
   });
 });
