@@ -20,7 +20,8 @@ HP_X = HS_L + 140         # 首页成图左上角
 HP_Y = YH - 595           # 让标题带下沿比举高教鞭的尖高 20
 HS_R = 22046              # 首页右侧停留点
 E3 = 22650                # 四问板左侧
-G = 23510                 # 四问板右侧（任务卡、F 章转述答复都在这里）
+G = 23510                 # 四问板右侧（任务卡）
+G2 = G - 90               # F 章退开半步，在这里点出转述答复、圈三问（I 章回访这里）
 BOARD_Y = 1480            # 四问板成图上沿（上排两格对举高教鞭尖、下排两格对平举教鞭尖）
 UP = YH + L.UP_TIP[1]     # 举高教鞭尖的高度 1724
 PT = YH + L.POINTER_TIP[1]
@@ -82,7 +83,7 @@ def frames(id_, src, x, y, width, t, count=14, fps=30, rot=0.0):
 
 # 首页两个停留点到达时的取景（回访必须一模一样）
 F_HSL = L.frame_box((20270, 1330, 21990, YH - 10), zig=(HS_L, YH), s_max=0.9)
-F_HSR = L.frame_box((21080, 1380, 22600, YH - 10), zig=(HS_R, YH), s_max=0.9)
+F_HSR = L.frame_box((21200, 1360, 22720, YH - 10), zig=(HS_R, YH), s_max=0.9)
 F_E3 = L.frame_box((22150, 1420, 23420, YH - 10), zig=(E3, YH), s_max=0.95)
 F_G = L.frame_box((22740, 1300, 24220, YH - 10), zig=(G, YH), s_max=0.9)
 
@@ -96,7 +97,7 @@ def build(cx, t_end=267.0):
     tag = L.image("P14-hypo", L.FULL + "homepage/tag-hypothetical.png", 600, -46, 244.5, rotate=4)
     home, hbox = L.sheet("P14-home", "homepage", "home-base", HP_X, HP_Y, HP_W, shadow=True,
                          children=[headline("P14-hl-reconcile", "hl-reconcile", local=True), tag],
-                         tapes=[L.tape("cream", 40, -10, 110, -5), L.tape("cream", HP_W - 150, -10, 110, 6)])
+                         tapes=[L.tape("cream", 40, -10, 110, -5), L.tape("cream", HP_W * 0.52, -10, 110, 6)])
     home.update(L.slapped(t, rot1=0))
     cx.put(st, home, hbox, t)
 
@@ -134,7 +135,7 @@ def build(cx, t_end=267.0):
     cx.act("shrug", R_, t0 + 1.1, 221.5)
     cam.beats(203.6, 221.5, F_HSL, [(204.3, -40, 10, 0), (205.5, -60, -20, 0.02), (207.1, 30, 20, 0.02), (208.7, 60, 10, 0.02),
                                     (210.4, -40, 20, 0), (212.2, -70, 20, 0.02), (213.9, -10, 0, 0), (215.5, 90, -30, 0.05),
-                                    (217.8, -50, 20, 0.02), (219.4, 60, -20, 0.04), (220.7, 20, 0, 0.0)], move=1.0)
+                                    (217.8, -50, 20, 0.02), (219.4, 60, -20, 0.04), (220.4, 20, 0, 0.0)], move=1.0)
 
     # 走到首页右侧（P15 开头）
     cx.walk(HS_R, 221.52, 224.2, facing=R_)
@@ -203,7 +204,7 @@ def build(cx, t_end=267.0):
         L.BLOCKS.add(f"P16-dq{n}-read", (bx + r[0], BOARD_Y + r[1], bx + r[2], BOARD_Y + r[3]), flip_t[n] + 0.4, None, st)
     cam.beats(231.1, flip_t[2] + 0.7, F_E3, [(232.3, 60, 0, 0), (233.9, 20, -20, 0.02), (235.5, -40, 0, 0.0), (237.4, 0, 10, 0),
                                              (238.9, 60, 10, 0.02), (240.4, 30, -10, 0.0), (241.8, 70, -20, 0.02),
-                                             (flip_t[1] - 0.2, 40, -50, 0.05), (244.8, 80, -30, 0.04), (flip_t[2] - 0.2, 40, 40, 0.06)], move=1.0)
+                                             (flip_t[1] - 0.2, 40, -50, 0.05), (244.8, 80, -30, 0.04), (flip_t[2] - 0.35, 40, 40, 0.06)], move=1.0)
     # 走到右侧 G：取景 F_G（F 章、I 章回访都用它）
     ta = W.s("P16", "methods")
     fg2 = L.frame_box((bbox[0] + 250, bbox[1] - 20, G + 120, bbox[3] + 10), zig=(G, YH), s_max=1.05)
@@ -229,6 +230,6 @@ def build(cx, t_end=267.0):
     # “Watch what happens to the very first step”
     t0 = W.s("P17", "Watch") + 0.1
     cx.point(t0, t0 + 1.2, R_, "pointer")
-    fa = L.frame_box((G - 110, abx[1] - 40, abx[2] + 30, YH - 10), zig=(G, YH), s_max=1.25)
+    fa = L.frame_box((G - 110, abx[1] - 40, abx[2] + 30, YH - 10), zig=(G, YH), s_max=1.08)
     cam.beats(259.9, t_end, fa, [(260.4, 30, 10, 0.02), (261.9, 80, 20, 0.03), (263.3, 20, 0, 0.0), (264.4, 60, 30, 0.03), (265.8, 0, 10, 0)], move=1.0)
     return {"HS_L": HS_L, "HS_R": HS_R, "G": G, "E3": E3}

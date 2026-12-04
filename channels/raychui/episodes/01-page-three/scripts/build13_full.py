@@ -142,8 +142,9 @@ import b13_lib as L  # noqa: E402
 import b13_c  # noqa: E402
 import b13_d  # noqa: E402
 import b13_e  # noqa: E402
+import b13_f  # noqa: E402
 
-CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0)]
+CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0), ("F", b13_f, 326.9)]
 CANVAS_W = 24500  # #13：上排 C、D 往右排，首页一带在家路右段
 DURATION = 630.0
 

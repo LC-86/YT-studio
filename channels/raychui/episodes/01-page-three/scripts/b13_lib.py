@@ -278,6 +278,8 @@ class Camera:
             if t > ts + 1e-6:
                 self.hold(ts, t, at(*cur))
             cur, ts = (dx, dy, dz), t + move
+        if ts > t1 + 1e-6:
+            print(f"!! 镜头节拍 {t0}–{t1}：最后一次移动到 {ts:.2f} 才停，晚于段末")
         self.hold(ts, t1, at(*cur))
 
     def via(self, t, f):
