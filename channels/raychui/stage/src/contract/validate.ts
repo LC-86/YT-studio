@@ -215,6 +215,11 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
     if (!(h.item in route.zig.source.items)) add(c, `${p}.item`, `小炸来源里没有道具“${h.item}”`);
   });
   route.sfx.forEach((s, i) => inDur(`sfx[${i}].at`, s.at));
+  route.audio.forEach((a, i) => {
+    if (a.end === undefined) return;
+    if (a.end <= 0) add(c, `audio[${i}].end`, `收住时刻（${a.end}）必须大于 0`);
+    inDur(`audio[${i}].end`, a.end);
+  });
 };
 
 const checkWords = (words: Words, route: Route | null, out: Problem[]) => {

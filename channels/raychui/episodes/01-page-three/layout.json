@@ -5,10 +5,430 @@
   "height": 3700,
   "color": "paper",
   "paper": {
-   "src": "reference/v11/assets/paper/lab-notes-canvas.png"
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
   }
  },
- "decor": [],
+ "decor": [
+  {
+   "id": "trail",
+   "elements": [
+    {
+     "type": "path",
+     "id": "trail-scribble",
+     "x": 4560,
+     "y": 2000,
+     "width": 6710,
+     "height": 140,
+     "viewBox": "0 0 6710 140",
+     "paths": [
+      {
+       "d": "M 0.0 77.5 48.0 76.5 96.0 76.0 144.0 77.1 192.0 73.7 240.0 73.3 288.0 71.8 336.0 70.3 384.0 67.5 432.0 67.9 480.0 67.0 528.0 68.2 576.0 66.3 624.0 70.3 672.0 69.4 720.0 73.0 768.0 73.8 816.0 76.2 864.0 75.4 912.0 76.4 960.0 75.7 1008.0 77.2 1056.0 75.4 1104.0 73.0 1152.0 71.3 1200.0 69.3 1248.0 68.1 1296.0 68.0 1344.0 67.0 1392.0 67.6 1440.0 66.2 1488.0 69.5 1536.0 71.3 1584.0 72.2 1632.0 73.9 1680.0 75.8 1728.0 74.8 1776.0 76.7 1824.0 75.7 1872.0 77.5 1920.0 75.8 1968.0 73.2 2016.0 72.6 2064.0 71.9 2112.0 69.6 2160.0 67.0 2208.0 68.6 2256.0 65.7 2304.0 68.3 2352.0 69.5 2400.0 70.1 2448.0 72.3 2496.0 72.8 2544.0 73.5 2592.0 75.6 2640.0 77.3 2688.0 77.8 2736.0 76.5 2784.0 77.4 2832.0 73.5 2880.0 73.3 2928.0 70.2 2976.0 69.5 3024.0 70.0 3072.0 66.4 3120.0 68.5 3168.0 68.3 3216.0 68.3 3264.0 67.6 3312.0 70.3 3360.0 72.7 3408.0 72.6 3456.0 74.6 3504.0 75.1 3552.0 78.0 3600.0 78.2 3648.0 77.6 3696.0 76.0 3744.0 74.1 3792.0 70.9 3840.0 70.4 3888.0 69.7 3936.0 68.6 3984.0 65.7 4032.0 65.6 4080.0 66.3 4128.0 69.8 4176.0 68.7 4224.0 71.2 4272.0 73.2 4320.0 76.0 4368.0 74.9 4416.0 76.1 4464.0 77.8 4512.0 75.4 4560.0 74.7 4608.0 72.9 4656.0 74.1 4704.0 70.2 4752.0 69.4 4800.0 67.8 4848.0 68.7 4896.0 67.6 4944.0 67.6 4992.0 68.1 5040.0 68.7 5088.0 72.0 5136.0 71.5 5184.0 74.7 5232.0 75.1 5280.0 75.9 5328.0 76.9 5376.0 75.9 5424.0 76.3 5472.0 73.5 5520.0 71.8 5568.0 70.5 5616.0 68.7 5664.0 69.6 5712.0 67.5 5760.0 67.6 5808.0 68.0 5856.0 66.8 5904.0 70.3 5952.0 70.1 6000.0 72.0 6048.0 73.8 6096.0 75.9 6144.0 77.2 6192.0 76.0 6240.0 77.9 6288.0 76.1 6336.0 74.5 6384.0 74.9 6432.0 73.2 6480.0 71.5 6528.0 68.4 6576.0 69.0 6624.0 68.0 6672.0 68.4",
+       "stroke": "#C46A52",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "opacity": 0.22,
+       "draw": {
+        "keys": [
+         {
+          "t": 0.0,
+          "v": 0.2146
+         },
+         {
+          "t": 14.5,
+          "v": 0.2146
+         },
+         {
+          "t": 15.0,
+          "v": 0.2166
+         },
+         {
+          "t": 15.5,
+          "v": 0.2365
+         },
+         {
+          "t": 16.0,
+          "v": 0.2504
+         },
+         {
+          "t": 36.5,
+          "v": 0.2504
+         },
+         {
+          "t": 37.0,
+          "v": 0.257
+         },
+         {
+          "t": 37.5,
+          "v": 0.284
+         },
+         {
+          "t": 38.0,
+          "v": 0.311
+         },
+         {
+          "t": 38.5,
+          "v": 0.3379
+         },
+         {
+          "t": 39.0,
+          "v": 0.3487
+         },
+         {
+          "t": 40.0,
+          "v": 0.3487
+         },
+         {
+          "t": 40.5,
+          "v": 0.3736
+         },
+         {
+          "t": 41.0,
+          "v": 0.3984
+         },
+         {
+          "t": 41.5,
+          "v": 0.4083
+         },
+         {
+          "t": 45.0,
+          "v": 0.4083
+         },
+         {
+          "t": 45.5,
+          "v": 0.4343
+         },
+         {
+          "t": 46.0,
+          "v": 0.4602
+         },
+         {
+          "t": 46.5,
+          "v": 0.4861
+         },
+         {
+          "t": 47.0,
+          "v": 0.512
+         },
+         {
+          "t": 47.5,
+          "v": 0.5328
+         },
+         {
+          "t": 49.5,
+          "v": 0.5328
+         },
+         {
+          "t": 50.0,
+          "v": 0.5341
+         },
+         {
+          "t": 50.5,
+          "v": 0.5408
+         },
+         {
+          "t": 51.0,
+          "v": 0.5475
+         },
+         {
+          "t": 51.5,
+          "v": 0.5529
+         },
+         {
+          "t": 52.5,
+          "v": 0.5529
+         },
+         {
+          "t": 53.0,
+          "v": 0.5653
+         },
+         {
+          "t": 53.5,
+          "v": 0.5859
+         },
+         {
+          "t": 54.0,
+          "v": 0.6066
+         },
+         {
+          "t": 54.5,
+          "v": 0.6066
+         },
+         {
+          "t": 55.0,
+          "v": 0.6175
+         },
+         {
+          "t": 55.5,
+          "v": 0.6448
+         },
+         {
+          "t": 56.0,
+          "v": 0.6721
+         },
+         {
+          "t": 58.0,
+          "v": 0.6721
+         },
+         {
+          "t": 58.5,
+          "v": 0.6831
+         },
+         {
+          "t": 59.0,
+          "v": 0.7104
+         },
+         {
+          "t": 59.5,
+          "v": 0.7378
+         },
+         {
+          "t": 60.0,
+          "v": 0.7433
+         },
+         {
+          "t": 63.0,
+          "v": 0.7433
+         },
+         {
+          "t": 63.5,
+          "v": 0.7546
+         },
+         {
+          "t": 64.0,
+          "v": 0.7827
+         },
+         {
+          "t": 64.5,
+          "v": 0.8109
+         },
+         {
+          "t": 65.0,
+          "v": 0.8391
+         },
+         {
+          "t": 65.5,
+          "v": 0.8673
+         },
+         {
+          "t": 66.0,
+          "v": 0.8955
+         },
+         {
+          "t": 66.5,
+          "v": 0.9181
+         },
+         {
+          "t": 67.0,
+          "v": 0.9181
+         },
+         {
+          "t": 67.5,
+          "v": 0.9427
+         },
+         {
+          "t": 68.0,
+          "v": 0.9674
+         },
+         {
+          "t": 68.5,
+          "v": 0.9921
+         },
+         {
+          "t": 69.0,
+          "v": 0.997
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "margins",
+   "elements": [
+    {
+     "type": "image",
+     "id": "m-dot-coral",
+     "src": "reference/v11/assets/props/sticker-dot-coral.png",
+     "x": 4610,
+     "y": 1355,
+     "width": 26,
+     "rotate": 12
+    },
+    {
+     "type": "image",
+     "id": "m-tab-yellow",
+     "src": "reference/v11/assets/props/tab-yellow.png",
+     "x": 6990,
+     "y": 1530,
+     "width": 40,
+     "rotate": -12
+    },
+    {
+     "type": "text",
+     "id": "m-p3",
+     "text": "p.3",
+     "font": {
+      "family": "marker",
+      "size": 22,
+      "color": "#6B645C"
+     },
+     "x": 4580,
+     "y": 1950,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 8,
+     "opacity": 0.75
+    },
+    {
+     "type": "image",
+     "id": "m-dot-navy",
+     "src": "reference/v11/assets/props/sticker-dot-navy.png",
+     "x": 8620,
+     "y": 1480,
+     "width": 24,
+     "rotate": -14
+    },
+    {
+     "type": "image",
+     "id": "m-star-yellow",
+     "src": "reference/v11/assets/props/sticker-star-yellow.png",
+     "x": 9944.967784836579,
+     "y": 1665,
+     "width": 40,
+     "rotate": 16
+    },
+    {
+     "type": "image",
+     "id": "m-tab-navy",
+     "src": "reference/v11/assets/props/tab-navy.png",
+     "x": 6840,
+     "y": 1440,
+     "width": 36,
+     "rotate": -8
+    },
+    {
+     "type": "image",
+     "id": "m-dot-yellow",
+     "src": "reference/v11/assets/props/sticker-dot-yellow.png",
+     "x": 7010,
+     "y": 1620,
+     "width": 24,
+     "rotate": 10
+    },
+    {
+     "type": "image",
+     "id": "m-tape-a",
+     "src": "reference/v11/assets/paper/tape-sage-flat.png",
+     "x": 7200,
+     "y": 1470,
+     "width": 150,
+     "rotate": -6,
+     "opacity": 0.9
+    },
+    {
+     "type": "image",
+     "id": "m-star-coral",
+     "src": "reference/v11/assets/props/sticker-star-coral.png",
+     "x": 7560,
+     "y": 1440,
+     "width": 36,
+     "rotate": -10
+    },
+    {
+     "type": "image",
+     "id": "m-tape-c",
+     "src": "reference/v11/assets/paper/tape-cream.png",
+     "x": 7800,
+     "y": 1430,
+     "width": 130,
+     "rotate": 4,
+     "opacity": 0.9
+    },
+    {
+     "type": "image",
+     "id": "m-star-navy",
+     "src": "reference/v11/assets/props/sticker-star-navy.png",
+     "x": 8180,
+     "y": 1450,
+     "width": 40,
+     "rotate": -12
+    },
+    {
+     "type": "image",
+     "id": "m-tape-d",
+     "src": "reference/v11/assets/paper/tape-cream.png",
+     "x": 8470,
+     "y": 1440,
+     "width": 120,
+     "rotate": -10,
+     "opacity": 0.9
+    },
+    {
+     "type": "image",
+     "id": "m-dot-coral2",
+     "src": "reference/v11/assets/props/sticker-dot-coral.png",
+     "x": 8660,
+     "y": 1500,
+     "width": 24,
+     "rotate": -6
+    },
+    {
+     "type": "image",
+     "id": "m-clip-d",
+     "src": "reference/v11/assets/props/paperclip.png",
+     "x": 9297.967784836579,
+     "y": 1456.5,
+     "width": 30,
+     "rotate": 20
+    },
+    {
+     "type": "image",
+     "id": "m-cal-tab",
+     "src": "reference/v11/assets/props/tab-coral.png",
+     "x": 9085.967784836579,
+     "y": 1610,
+     "width": 34,
+     "rotate": -90
+    },
+    {
+     "type": "image",
+     "id": "m-cal-tab2",
+     "src": "reference/v11/assets/props/tab-yellow.png",
+     "x": 9849.967784836579,
+     "y": 1462,
+     "width": 32,
+     "rotate": 4
+    },
+    {
+     "type": "image",
+     "id": "m-coffee-d",
+     "src": "reference/v11/assets/props/coffee-ring.png",
+     "x": 9789.967784836579,
+     "y": 1350,
+     "width": 150,
+     "opacity": 0.4,
+     "rotate": -30
+    },
+    {
+     "type": "image",
+     "id": "m-dot-navy2",
+     "src": "reference/v11/assets/props/sticker-dot-navy.png",
+     "x": 10650,
+     "y": 1405,
+     "width": 22,
+     "rotate": 12
+    }
+   ]
+  }
+ ],
  "stations": [
   {
    "id": "page3",
@@ -21,643 +441,5220 @@
    },
    "elements": [
     {
-     "type": "placeholder",
-     "id": "P01-page",
-     "label": "P01 第三页（季报）",
-     "note": "两栏 Last quarter / This quarter，订单柱形下降；虚构的季度会议",
-     "x": 820,
-     "y": 70,
-     "width": 500,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 2.71,
-        "v": 0
-       },
-       {
-        "t": 3.11,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 2.71
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P01-number",
-     "label": "P01 那个数字",
-     "note": "老板指着问",
-     "x": 1080,
-     "y": 141,
-     "width": 200,
-     "height": 167,
-     "color": "coral",
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 7.12,
-        "v": 0
-       },
-       {
-        "t": 7.52,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 7.12
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P01-ask",
-     "label": "Why did this drop?",
-     "note": "老板的问题",
-     "x": 1620,
-     "y": 70,
-     "width": 320,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 9.3,
-        "v": 0
-       },
-       {
-        "t": 9.7,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 9.3
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P01-why",
-     "label": "P01 空栏",
-     "note": "两栏旁画出：连写原因的一栏都没有",
-     "x": 2240,
-     "y": 70,
-     "width": 300,
-     "height": 280,
-     "wipe": {
-      "keys": [
-       {
-        "t": 13.9,
-        "v": 0
-       },
-       {
-        "t": 14.6,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 13.9
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P02-rewind",
-     "label": "P02 倒回去想",
-     "note": "为这场对话，你原本可以让 AI 准备什么？",
-     "x": 2840,
-     "y": 70,
-     "width": 420,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 18.6,
-        "v": 0
-       },
-       {
-        "t": 19.0,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 18.6
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-felix",
-     "label": "P03 季报示例",
-     "note": "Quarterly review example · Felix Rieseberg（Felix 的假设季报）",
-     "x": 3560,
-     "y": 70,
-     "width": 440,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 22.7,
-        "v": 0
-       },
-       {
-        "t": 23.1,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 22.7
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-records",
-     "label": "P03 背后的记录",
-     "note": "幻灯片背后的材料",
-     "x": 4300,
-     "y": 70,
-     "width": 300,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 25.73,
-        "v": 0
-       },
-       {
-        "t": 26.13,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 25.73
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-change",
-     "label": "Change",
-     "note": "本季变了什么",
-     "x": 4900,
-     "y": 70,
-     "width": 420,
-     "height": 184,
-     "wipe": {
-      "keys": [
-       {
-        "t": 30.0,
-        "v": 0
-       },
-       {
-        "t": 30.7,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 30.0
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-cause",
-     "label": "Possible cause",
-     "note": "可能的原因",
-     "x": 4900,
-     "y": 275,
-     "width": 420,
-     "height": 184,
-     "wipe": {
-      "keys": [
-       {
-        "t": 31.56,
-        "v": 0
-       },
-       {
-        "t": 32.26,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 31.56
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-action",
-     "label": "Action",
-     "note": "可以做什么",
-     "x": 4900,
-     "y": 481,
-     "width": 420,
-     "height": 184,
-     "wipe": {
-      "keys": [
-       {
-        "t": 32.86,
-        "v": 0
-       },
-       {
-        "t": 33.56,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 32.86
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-check",
-     "label": "P03 对照数字",
-     "note": "团队有了能拿数字检验的解释",
-     "x": 5620,
-     "y": 70,
+     "type": "image",
+     "id": "P03-records-orders",
+     "src": "episodes/01-page-three/assets/opening/records-orders.png",
+     "x": 5500,
+     "y": 120,
      "width": 280,
-     "height": 280,
-     "opacity": {
+     "translateX": {
       "keys": [
        {
-        "t": 36.02,
-        "v": 0
+        "t": 25.75,
+        "v": -350
        },
        {
-        "t": 36.42,
-        "v": 1,
+        "t": 26.35,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 36.02
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-next",
-     "label": "P04 然后呢？",
-     "note": "What happens after that?",
-     "x": 6200,
-     "y": 70,
-     "width": 300,
-     "height": 280,
-     "opacity": {
+     "translateY": {
       "keys": [
        {
-        "t": 38.986,
-        "v": 0
+        "t": 25.75,
+        "v": 345
        },
        {
-        "t": 39.386,
-        "v": 1,
+        "t": 26.35,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 38.986
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-decision1",
-     "label": "P04 决定 1",
-     "note": "最先要处理的决定（示意）",
-     "x": 6800,
-     "y": 70,
-     "width": 320,
-     "height": 184,
-     "opacity": {
+     "rotate": {
       "keys": [
        {
-        "t": 43.506,
+        "t": 25.75,
         "v": 0
        },
        {
-        "t": 43.906,
-        "v": 1,
+        "t": 26.35,
+        "v": -5,
         "ease": "cubic"
        }
       ]
-     },
-     "show": [
-      {
-       "from": 43.506
-      }
-     ]
+     }
     },
     {
-     "type": "placeholder",
-     "id": "P04-decision2",
-     "label": "P04 决定 2",
-     "note": "最先要处理的决定（示意）",
-     "x": 6800,
-     "y": 275,
-     "width": 320,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 44.006,
-        "v": 0
-       },
-       {
-        "t": 44.406,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 44.006
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-decision3",
-     "label": "P04 决定 3",
-     "note": "最先要处理的决定（示意）",
-     "x": 6800,
-     "y": 481,
-     "width": 320,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 44.506,
-        "v": 0
-       },
-       {
-        "t": 44.906,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 44.506
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-case1",
-     "label": "For | Against",
-     "note": "支持与反对这种做法的理由",
-     "x": 7420,
-     "y": 70,
-     "width": 340,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 48.206,
-        "v": 0
-       },
-       {
-        "t": 48.606,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 48.206
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-case2",
-     "label": "For | Against",
-     "note": "支持与反对这种做法的理由",
-     "x": 7420,
-     "y": 275,
-     "width": 340,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 48.706,
-        "v": 0
-       },
-       {
-        "t": 49.106,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 48.706
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-case3",
-     "label": "For | Against",
-     "note": "支持与反对这种做法的理由",
-     "x": 7420,
-     "y": 481,
-     "width": 340,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 49.206,
-        "v": 0
-       },
-       {
-        "t": 49.606,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 49.206
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-disagree",
-     "label": "P04 分歧在哪",
-     "note": "走进会议室前就知道大家可能在哪里意见不同",
-     "x": 8060,
-     "y": 70,
+     "type": "image",
+     "id": "P03-records-tickets",
+     "src": "episodes/01-page-three/assets/opening/records-tickets.png",
+     "x": 5610,
+     "y": 180,
      "width": 280,
-     "height": 280,
-     "opacity": {
+     "translateX": {
       "keys": [
        {
-        "t": 52.706,
-        "v": 0
+        "t": 25.83,
+        "v": -470
        },
        {
-        "t": 53.106,
-        "v": 1,
+        "t": 26.43,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 52.706
-      }
-     ]
+     "translateY": {
+      "keys": [
+       {
+        "t": 25.83,
+        "v": 315
+       },
+       {
+        "t": 26.43,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.83,
+        "v": 0
+       },
+       {
+        "t": 26.43,
+        "v": 4,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
-     "type": "placeholder",
-     "id": "P05-quarter",
-     "label": "P05 季度日历",
-     "note": "为什么要等到季度会议？",
-     "x": 8640,
+     "type": "group",
+     "id": "P01-page3",
+     "x": 4320,
      "y": 70,
-     "width": 400,
-     "height": 280,
-     "opacity": {
+     "width": 1152,
+     "height": 672,
+     "rotate": {
       "keys": [
        {
-        "t": 59.042,
+        "t": 25.6,
+        "v": -0.8
+       },
+       {
+        "t": 26.2,
+        "v": -2.6,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 25.6,
         "v": 0
        },
        {
-        "t": 59.442,
+        "t": 26.2,
+        "v": -110,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "P01-sheet-paper",
+       "src": "episodes/01-page-three/assets/opening-v2/page3-sheet.png",
+       "x": 0,
+       "y": 0,
+       "width": 1152
+      },
+      {
+       "type": "image",
+       "id": "P01-q3",
+       "src": "episodes/01-page-three/assets/opening/page3-q3.png",
+       "x": 36,
+       "y": 36,
+       "width": 1080,
+       "wipe": {
+        "keys": [
+         {
+          "t": 3.4,
+          "v": 0
+         },
+         {
+          "t": 4.4,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 3.4
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P01-hypothetical",
+       "text": "HYPOTHETICAL\nQUARTERLY MEETING",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#D97757",
+        "lineHeight": 0.95
+       },
+       "x": 504,
+       "y": 106,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "rotate": -3
+      },
+      {
+       "type": "image",
+       "id": "P01-filled",
+       "src": "reference/v11/assets/props/check.png",
+       "x": 742,
+       "y": 416,
+       "width": 44,
+       "rotate": 10,
+       "opacity": {
+        "spring": {
+         "start": 4.5,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 4.5,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 4.5
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-circle",
+       "x": 605.0,
+       "y": 442.0,
+       "width": 176,
+       "height": 92,
+       "viewBox": "0 0 176 92",
+       "paths": [
+        {
+         "d": "M 42.8 18.2 51.7 15.4 61.6 13.3 72.0 11.5 83.1 11.4 94.1 11.0 103.9 14.1 114.7 14.3 125.9 15.1 134.1 18.5 143.4 21.2 146.9 26.2 154.4 29.6 157.6 34.2 162.4 38.5 164.2 43.3 160.9 48.0 160.7 52.7 158.3 57.3 157.4 62.4 150.8 66.4 141.1 69.0 135.7 73.5 124.6 74.7 116.3 77.9 105.3 78.1 94.9 78.5 84.4 81.0 74.2 78.6 64.0 77.4 52.2 77.5 43.1 74.7 36.9 70.4 26.5 68.1 22.4 63.4 16.8 59.2 16.1 54.3 9.8 49.9 10.9 44.9 10.3 40.0 13.4 35.2 20.8 31.3 25.8 27.1 33.2 23.8 40.9 20.6 49.6 18.0 58.2 15.3 67.7 12.9 78.8 13.6",
+         "stroke": "#D97757",
+         "strokeWidth": 5,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 7.45,
+            "v": 0
+           },
+           {
+            "t": 7.9,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 7.45
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P01-drop",
+       "text": "−19%",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#D97757"
+       },
+       "x": 788,
+       "y": 466,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "rotate": -6,
+       "opacity": {
+        "spring": {
+         "start": 7.95,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 7.95,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 7.95
+        }
+       ]
+      },
+      {
+       "type": "part",
+       "part": "sticky-note",
+       "id": "P01-ask",
+       "x": 821,
+       "y": 168,
+       "params": {
+        "paper": "yellow",
+        "width": 250,
+        "title": "your boss asks:",
+        "headline": "Why did\nthis drop?",
+        "ink": "navy"
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": 0
+         },
+         {
+          "t": 9.2,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": -36
+         },
+         {
+          "t": 9.2,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "rotate": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": -8
+         },
+         {
+          "t": 9.2,
+          "v": 4,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": 1.12
+         },
+         {
+          "t": 9.2,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 8.9
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-both-0",
+       "x": 404,
+       "y": 446,
+       "width": 126,
+       "height": 16,
+       "viewBox": "0 0 126 16",
+       "paths": [
+        {
+         "d": "M 5.3 8.6 16.7 9.3 26.8 8.4 40.7 9.2 51.4 6.9 62.7 9.6 73.5 7.4 88.0 7.8 97.5 7.4 111.5 7.5 121.8 8.4",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 11.1,
+            "v": 0
+           },
+           {
+            "t": 11.45,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 11.1
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-both-1",
+       "x": 608,
+       "y": 446,
+       "width": 132,
+       "height": 16,
+       "viewBox": "0 0 132 16",
+       "paths": [
+        {
+         "d": "M 2.9 8.6 16.8 7.9 27.9 8.9 42.2 8.0 53.6 7.2 64.4 7.6 78.7 6.6 91.7 7.1 102.3 6.5 117.2 8.8 129.2 8.4",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 11.4,
+            "v": 0
+           },
+           {
+            "t": 11.75,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 11.4
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-why-col",
+       "x": 886,
+       "y": 388,
+       "width": 202,
+       "height": 214,
+       "viewBox": "0 0 202 214",
+       "paths": [
+        {
+         "d": "M 200.0 142.0 200.0 211.0 4.0 212.0 3.0 3.0 199.0 4.0 200.0 142.0",
+         "stroke": "#1B2A4A",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 13.9,
+            "v": 0
+           },
+           {
+            "t": 14.6,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 4.4 50.8 24.7 52.6 42.8 50.8 62.1 52.8 80.9 52.8 101.5 50.8 120.1 51.8 138.7 53.6 156.7 50.5 178.4 51.7 195.0 51.5",
+         "stroke": "#1B2A4A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 14.5,
+            "v": 0
+           },
+           {
+            "t": 14.8,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 13.9
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P01-why",
+       "text": "Why?",
+       "font": {
+        "family": "marker",
+        "size": 34,
+        "color": "#D97757"
+       },
+       "x": 900,
+       "y": 394,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 14.42,
+          "v": 0
+         },
+         {
+          "t": 14.84,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 14.42
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P03-change",
+       "text": "Change",
+       "font": {
+        "family": "marker",
+        "size": 24,
+        "color": "#1B2A4A"
+       },
+       "x": 900,
+       "y": 450,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 30.0,
+          "v": 0
+         },
+         {
+          "t": 30.5,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 30.0
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-change-line",
+       "x": 900,
+       "y": 480,
+       "width": 172,
+       "height": 14,
+       "viewBox": "0 0 172 14",
+       "paths": [
+        {
+         "d": "M 2.0 6.7 11.8 4.0 18.8 10.0 27.6 4.6 34.8 9.4 42.5 4.0 52.4 4.6 61.1 7.8 68.9 10.0 75.4 7.7 81.5 10.0 87.8 7.1 97.4 9.5 103.5 9.4 113.1 5.8 122.4 5.3 128.7 4.8 135.8 9.1 143.6 10.1 153.5 5.1 161.2 4.2",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 30.45,
+            "v": 0
+           },
+           {
+            "t": 30.9,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 30.45
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P03-cause",
+       "text": "Possible cause",
+       "font": {
+        "family": "marker",
+        "size": 24,
+        "color": "#1B2A4A"
+       },
+       "x": 900,
+       "y": 500,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 31.56,
+          "v": 0
+         },
+         {
+          "t": 32.06,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 31.56
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-cause-line",
+       "x": 900,
+       "y": 530,
+       "width": 172,
+       "height": 14,
+       "viewBox": "0 0 172 14",
+       "paths": [
+        {
+         "d": "M 2.0 6.2 8.7 4.9 18.7 7.5 27.6 7.3 35.0 8.5 43.4 8.8 52.2 9.2 59.9 4.8 66.2 8.4 72.6 8.0 81.2 4.2 90.6 4.0 100.3 9.2 107.0 8.4 116.1 4.6 124.9 4.6 134.9 8.2 145.2 4.1 152.3 7.8 160.8 5.0",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 32.01,
+            "v": 0
+           },
+           {
+            "t": 32.46,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 32.01
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P03-action",
+       "text": "Action",
+       "font": {
+        "family": "marker",
+        "size": 24,
+        "color": "#1B2A4A"
+       },
+       "x": 900,
+       "y": 550,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 32.86,
+          "v": 0
+         },
+         {
+          "t": 33.36,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 32.86
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-action-line",
+       "x": 900,
+       "y": 580,
+       "width": 172,
+       "height": 14,
+       "viewBox": "0 0 172 14",
+       "paths": [
+        {
+         "d": "M 2.0 7.9 7.7 5.6 14.4 8.5 23.2 9.5 29.3 6.5 35.0 5.2 43.0 4.0 49.6 8.0 57.8 5.2 66.2 9.0 71.9 9.0 80.8 6.0 87.2 9.9 94.4 4.4 100.4 9.2 108.9 9.0 118.0 7.2 128.3 6.2 136.6 9.1 145.1 9.3 153.5 8.3 159.3 5.3",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 33.31,
+            "v": 0
+           },
+           {
+            "t": 33.76,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 33.31
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-check-arrow",
+       "x": 706,
+       "y": 506,
+       "width": 140,
+       "height": 60,
+       "viewBox": "0 0 140 60",
+       "paths": [
+        {
+         "d": "M 173.9 31.8 167.3 33.9 161.0 34.5 156.3 34.9 149.7 36.6 142.8 37.0 137.8 37.7 131.7 37.6 124.9 37.8 119.3 39.2 113.4 38.9 107.1 38.7 100.6 37.6 95.5 37.8 89.1 36.2 82.9 35.6 77.0 35.6 70.9 34.6 66.0 32.0 59.3 31.3 52.8 29.6 48.3 27.4 41.9 25.6 36.0 24.8 29.5 21.2",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 36.0,
+            "v": 0
+           },
+           {
+            "t": 36.35,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 45.8 19.5 L 30.0 22.0 L 40.1 34.4",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 36.3,
+            "v": 0
+           },
+           {
+            "t": 36.42,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 36.0
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "P03-check-1",
+       "src": "reference/v11/assets/props/check.png",
+       "x": 1036,
+       "y": 488,
+       "width": 42,
+       "rotate": -8,
+       "opacity": {
+        "spring": {
+         "start": 36.15,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 36.15,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 36.15
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "P03-check-2",
+       "src": "reference/v11/assets/props/check.png",
+       "x": 648,
+       "y": 542,
+       "width": 38,
+       "rotate": 12,
+       "opacity": {
+        "spring": {
+         "start": 36.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 36.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 36.45
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "P03-felix",
+       "x": 466,
+       "y": 614,
+       "width": 640,
+       "height": 56,
+       "rotate": -2.5,
+       "children": [
+        {
+         "type": "image",
+         "id": "P03-felix-tape",
+         "src": "@paper/tape/cream-long.png",
+         "x": 0,
+         "y": -10,
+         "width": 640,
+         "height": 76,
+         "style": {
+          "objectFit": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "id": "P03-felix-text",
+         "text": "Quarterly review example · Felix Rieseberg",
+         "font": {
+          "family": "hand",
+          "size": 24,
+          "color": "#1B2A4A"
+         },
+         "x": 34,
+         "y": 8,
+         "style": {
+          "whiteSpace": "pre-line"
+         }
+        }
+       ],
+       "opacity": {
+        "spring": {
+         "start": 22.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 22.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.85,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 22.45
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P02-link",
+       "x": 1070,
+       "y": 325,
+       "width": 140,
+       "height": 170,
+       "viewBox": "0 0 140 170",
+       "paths": [
+        {
+         "d": "M 106.0 147.5 102.2 143.0 97.4 139.9 92.8 135.2 87.4 131.8 84.4 127.6 79.8 123.7 76.3 120.6 71.6 116.6 67.2 112.1 64.7 106.7 60.7 103.0 57.5 98.0 53.3 94.6 50.0 89.2 45.7 85.5 43.1 80.9 39.4 75.8 37.3 71.2 33.0 65.4 30.2 61.0 27.8 56.3 25.1 50.9 23.2 44.8 20.1 40.7",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 18.95,
+            "v": 0
+           },
+           {
+            "t": 19.3,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 33.2 49.0 L 20.0 40.0 L 18.8 56.0",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 19.27,
+            "v": 0
+           },
+           {
+            "t": 19.37,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 18.95
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "P01-clip",
+       "src": "reference/v11/assets/props/paperclip.png",
+       "x": 120,
+       "y": -26,
+       "width": 34,
+       "rotate": 12
+      },
+      {
+       "type": "image",
+       "id": "P01-tab-coral",
+       "src": "reference/v11/assets/props/tab-coral.png",
+       "x": -20,
+       "y": 190,
+       "width": 36,
+       "rotate": -90
+      },
+      {
+       "type": "image",
+       "id": "P01-tab-yellow",
+       "src": "reference/v11/assets/props/tab-yellow.png",
+       "x": -18,
+       "y": 290,
+       "width": 34,
+       "rotate": -86
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "stamp",
+     "id": "A-lab",
+     "x": 4165,
+     "y": 135,
+     "width": 128,
+     "rotate": -9,
+     "opacity": 0.9,
+     "params": {
+      "src": "reference/v11/assets/props/stamp-lab.png"
+     }
+    },
+    {
+     "type": "image",
+     "id": "A-coffee",
+     "src": "reference/v11/assets/props/coffee-ring.png",
+     "x": 4125,
+     "y": 570,
+     "width": 190,
+     "opacity": 0.45,
+     "rotate": 20
+    },
+    {
+     "type": "path",
+     "id": "P03-records-arrow",
+     "x": 5248,
+     "y": 305,
+     "width": 320,
+     "height": 200,
+     "viewBox": "0 0 320 200",
+     "paths": [
+      {
+       "d": "M 271.6 30.1 259.8 32.8 248.4 34.8 235.7 39.2 224.5 41.5 214.2 45.5 202.6 49.4 191.1 53.0 180.0 58.5 168.9 62.9 158.3 66.6 147.8 72.6 136.5 77.0 126.9 83.3 116.4 89.8 106.2 95.9 95.6 102.0 85.8 108.8 76.7 114.3 65.8 121.5 57.6 129.2 47.7 136.5 38.2 144.5 28.8 152.8 20.1 161.6",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 28.7,
+          "v": 0
+         },
+         {
+          "t": 29.2,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 24.6 145.7 L 20.0 161.0 L 35.6 157.3",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 29.2,
+          "v": 0
+         },
+         {
+          "t": 29.32,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 28.7
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P02-ask",
+     "x": 5846,
+     "y": 199,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/card-ask.png",
+      "width": 492,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": -26,
+        "y": 10,
+        "width": 112,
+        "rotate": -26,
+        "z": 4
+       },
+       {
+        "color": "kraft",
+        "x": 380,
+        "y": 168,
+        "width": 104,
+        "rotate": 22,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "path",
+        "id": "P02-rewind-icon",
+        "x": 54.0,
+        "y": 52.0,
+        "width": 84,
+        "height": 46,
+        "viewBox": "0 0 84 46",
+        "paths": [
+         {
+          "d": "M 40 4 L 4 23 L 40 42 Z",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 5,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 15.9,
+             "v": 0
+            },
+            {
+             "t": 16.1,
+             "v": 1
+            }
+           ]
+          }
+         },
+         {
+          "d": "M 80 4 L 44 23 L 80 42 Z",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 5,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 16.05,
+             "v": 0
+            },
+            {
+             "t": 16.25,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 15.9
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "P02-before",
+        "text": "before the meeting",
+        "font": {
+         "family": "hand",
+         "size": 30,
+         "color": "#D97757"
+        },
+        "x": 152.0,
+        "y": 48.0,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": -2,
+        "wipe": {
+         "keys": [
+          {
+           "t": 16.1,
+           "v": 0
+          },
+          {
+           "t": 16.65,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 16.1
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P02-ask-typed",
+        "x": 70.0,
+        "y": 148.0,
+        "width": 260,
+        "height": 30,
+        "viewBox": "0 0 260 30",
+        "paths": [
+         {
+          "d": "M 2.0 10.4 12.5 10.2 22.6 19.8 31.4 19.7 42.2 18.8 49.3 17.4 59.4 16.0 68.7 19.8 79.6 17.3 90.7 15.5 102.6 16.2 113.0 11.4 123.3 11.5 133.8 14.3 145.4 15.9 154.6 15.2 162.9 19.8 175.0 14.0 183.3 14.5 194.2 14.5 206.8 10.5 215.9 15.2 223.1 14.7 233.6 13.0",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 3,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 17.45,
+             "v": 0
+            },
+            {
+             "t": 18.3,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 17.45
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P02-ask-cursor",
+        "x": 70.0,
+        "y": 146.0,
+        "width": 8,
+        "height": 46,
+        "viewBox": "0 0 8 46",
+        "paths": [
+         {
+          "d": "M 4 2 L 4 44",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round"
+         }
+        ],
+        "opacity": {
+         "keys": [
+          {
+           "t": 16.4,
+           "v": 0
+          },
+          {
+           "t": 16.6,
+           "v": 1
+          },
+          {
+           "t": 17.1,
+           "v": 1
+          },
+          {
+           "t": 17.14,
+           "v": 0
+          },
+          {
+           "t": 17.55,
+           "v": 0
+          },
+          {
+           "t": 17.59,
+           "v": 1
+          },
+          {
+           "t": 18.0,
+           "v": 1
+          },
+          {
+           "t": 18.04,
+           "v": 0
+          },
+          {
+           "t": 18.45,
+           "v": 0
+          },
+          {
+           "t": 18.49,
+           "v": 1
+          },
+          {
+           "t": 18.9,
+           "v": 1
+          },
+          {
+           "t": 18.94,
+           "v": 0
+          },
+          {
+           "t": 19.35,
+           "v": 0
+          },
+          {
+           "t": 19.39,
+           "v": 1
+          },
+          {
+           "t": 19.8,
+           "v": 1
+          },
+          {
+           "t": 19.84,
+           "v": 0
+          },
+          {
+           "t": 20.25,
+           "v": 0
+          },
+          {
+           "t": 20.29,
+           "v": 1
+          },
+          {
+           "t": 20.7,
+           "v": 1
+          },
+          {
+           "t": 20.74,
+           "v": 0
+          },
+          {
+           "t": 21.15,
+           "v": 0
+          },
+          {
+           "t": 21.19,
+           "v": 1
+          },
+          {
+           "t": 21.6,
+           "v": 1
+          },
+          {
+           "t": 21.64,
+           "v": 0
+          },
+          {
+           "t": 22.05,
+           "v": 0
+          },
+          {
+           "t": 22.09,
+           "v": 1
+          },
+          {
+           "t": 22.5,
+           "v": 1
+          },
+          {
+           "t": 22.54,
+           "v": 0
+          },
+          {
+           "t": 22.95,
+           "v": 0
+          },
+          {
+           "t": 22.99,
+           "v": 1
+          }
+         ]
+        },
+        "translateX": {
+         "keys": [
+          {
+           "t": 17.45,
+           "v": 0
+          },
+          {
+           "t": 18.3,
+           "v": 250
+          }
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "id": "P02-ask-q",
+        "text": "?",
+        "font": {
+         "family": "marker",
+         "size": 50,
+         "color": "#D97757"
+        },
+        "x": 336.0,
+        "y": 130.0,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 8,
+        "wipe": {
+         "keys": [
+          {
+           "t": 18.3,
+           "v": 0
+          },
+          {
+           "t": 18.6,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 18.3
+         }
+        ]
+       }
+      ]
+     },
+     "rotate": -1.5,
+     "opacity": {
+      "spring": {
+       "start": 15.9,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 15.9,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.8,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 15.9,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 24,
+      "to": 0
+     },
+     "show": [
+      {
+       "from": 15.9
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "P02-blot",
+     "src": "reference/v11/assets/paper/ink-blot.png",
+     "x": 6390,
+     "y": 291,
+     "width": 54,
+     "rotate": 18,
+     "opacity": 0.55
+    },
+    {
+     "type": "image",
+     "id": "P02-star",
+     "src": "reference/v11/assets/props/sticker-star-coral.png",
+     "x": 6336,
+     "y": 221,
+     "width": 46,
+     "rotate": 12
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P04-ask",
+     "x": 6090,
+     "y": 435,
+     "params": {
+      "paper": "yellow",
+      "width": 280,
+      "headline": "What happens\nafter that?",
+      "ink": "navy",
+      "children": [
+       {
+        "type": "part",
+        "part": "stamp",
+        "id": "P04-then",
+        "x": 146,
+        "y": -28,
+        "width": 120,
+        "rotate": 8,
+        "params": {
+         "src": "reference/v11/assets/props/stamp-then.png"
+        }
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 38.92,
+        "v": 0
+       },
+       {
+        "t": 39.04,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 38.92,
+        "v": -30
+       },
+       {
+        "t": 39.12,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 38.92,
+        "v": 1.14
+       },
+       {
+        "t": 39.16,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 38.92,
+        "v": 3
+       },
+       {
+        "t": 39.16,
+        "v": -3,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 59.042
+       "from": 38.92
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "part",
+     "part": "patch",
+     "id": "P04-invite",
+     "x": 6404,
+     "y": 414,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/card-meeting.png",
+      "width": 402,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 116,
+        "y": -18,
+        "width": 116,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P04-invite-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/card-meeting-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 462,
+        "z": -1
+       },
+       {
+        "type": "text",
+        "id": "P04-invite-q0",
+        "text": "?",
+        "font": {
+         "family": "marker",
+         "size": 26,
+         "color": "#D97757"
+        },
+        "x": 95.4,
+        "y": 183.4,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 6,
+        "opacity": {
+         "spring": {
+          "start": 42.03,
+          "damping": 12,
+          "stiffness": 220,
+          "mass": 0.45
+         },
+         "from": 0,
+         "to": 1
+        },
+        "scale": {
+         "spring": {
+          "start": 42.03,
+          "damping": 12,
+          "stiffness": 220,
+          "mass": 0.45
+         },
+         "from": 0.5,
+         "to": 1
+        },
+        "show": [
+         {
+          "from": 42.03
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "P04-invite-q1",
+        "text": "?",
+        "font": {
+         "family": "marker",
+         "size": 26,
+         "color": "#D97757"
+        },
+        "x": 95.4,
+        "y": 214.20000000000002,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 6,
+        "opacity": {
+         "spring": {
+          "start": 42.17,
+          "damping": 12,
+          "stiffness": 220,
+          "mass": 0.45
+         },
+         "from": 0,
+         "to": 1
+        },
+        "scale": {
+         "spring": {
+          "start": 42.17,
+          "damping": 12,
+          "stiffness": 220,
+          "mass": 0.45
+         },
+         "from": 0.5,
+         "to": 1
+        },
+        "show": [
+         {
+          "from": 42.17
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "P04-invite-q2",
+        "text": "?",
+        "font": {
+         "family": "marker",
+         "size": 26,
+         "color": "#D97757"
+        },
+        "x": 95.4,
+        "y": 245.00000000000003,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 6,
+        "opacity": {
+         "spring": {
+          "start": 42.31,
+          "damping": 12,
+          "stiffness": 220,
+          "mass": 0.45
+         },
+         "from": 0,
+         "to": 1
+        },
+        "scale": {
+         "spring": {
+          "start": 42.31,
+          "damping": 12,
+          "stiffness": 220,
+          "mass": 0.45
+         },
+         "from": 0.5,
+         "to": 1
+        },
+        "show": [
+         {
+          "from": 42.31
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 41.42,
+        "v": 0
+       },
+       {
+        "t": 41.54,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 41.42,
+        "v": -30
+       },
+       {
+        "t": 41.62,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 41.42,
+        "v": 1.14
+       },
+       {
+        "t": 41.66,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 41.42,
+        "v": 8.5
+       },
+       {
+        "t": 41.66,
+        "v": 2.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 41.42
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P04-card0",
+     "x": 6954,
+     "y": 249,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v3/card-decision-1.png",
+      "width": 352,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 92,
+        "y": -20,
+        "width": 110,
+        "rotate": -8,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P04-card0-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/card-decision-1-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 412,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-for0",
+        "x": 53.92,
+        "y": 127.84,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 6.6 10.2 9.2 20.4 7.2 28.6 7.2 36.8 10.0 47.2 10.6 57.3 5.3 64.0 10.7 72.3 5.9 80.9 10.6 87.6 7.1 94.1 10.9 100.6 6.6 106.6 5.6 112.3 5.0 120.4 6.8 127.8 8.5 134.9 9.4",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.21,
+             "v": 0
+            },
+            {
+             "t": 48.51,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.21
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-ag0",
+        "x": 53.92,
+        "y": 275.68000000000006,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 6.2 8.0 9.0 16.5 8.8 23.8 7.7 33.6 9.9 40.5 6.6 46.5 9.4 52.3 9.1 62.4 10.1 69.8 9.9 76.0 9.6 82.5 9.1 88.2 8.0 98.3 6.3 104.4 7.5",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.99,
+             "v": 0
+            },
+            {
+             "t": 49.29,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.99
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-for1",
+        "x": 53.92,
+        "y": 161.44,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 8.0 9.8 8.3 17.2 10.0 23.6 7.7 32.8 8.6 42.8 6.7 50.1 6.8 56.3 5.5 64.4 6.8 72.8 10.8 83.2 9.7 90.4 7.3 100.3 6.4 109.8 6.5 117.6 8.3",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.31,
+             "v": 0
+            },
+            {
+             "t": 48.61,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.31
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-ag1",
+        "x": 53.92,
+        "y": 309.28000000000003,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.5 8.4 9.1 14.8 10.7 24.5 9.5 32.3 10.0 39.1 8.6 46.4 7.9 56.7 6.3 65.9 9.6 71.9 11.0 79.7 8.3 86.7 8.3 96.9 7.1 106.0 9.7 115.8 9.1 123.5 7.0 130.9 7.2",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.09,
+             "v": 0
+            },
+            {
+             "t": 49.39,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.09
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-for2",
+        "x": 53.92,
+        "y": 195.04000000000002,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.9 10.0 8.0 20.2 9.9 29.6 9.1 35.9 10.5 43.6 8.5 49.7 6.8 59.3 5.7 65.4 7.0 72.6 7.9 80.6 6.1 86.2 7.1 93.2 8.2 101.5 9.3 109.2 7.3 117.9 10.4 126.7 5.2 133.7 10.8",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.41,
+             "v": 0
+            },
+            {
+             "t": 48.71,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.41
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-ag2",
+        "x": 53.92,
+        "y": 342.88000000000005,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 7.5 10.3 8.3 18.7 9.8 29.0 9.0 38.5 8.4 46.3 10.0 56.7 8.4 65.3 5.4 75.1 8.9 83.7 6.0 92.1 8.6 98.5 7.5 107.6 9.7",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.19,
+             "v": 0
+            },
+            {
+             "t": 49.49,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.19
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card0-clash",
+        "x": 148.0,
+        "y": 183.84,
+        "width": 67.2,
+        "height": 100.80000000000001,
+        "viewBox": "0 0 60 90",
+        "paths": [
+         {
+          "d": "M 36 4 L 12 42 L 38 44 L 16 86",
+          "stroke": "#E03A2F",
+          "strokeWidth": 6,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 52.51,
+             "v": 0
+            },
+            {
+             "t": 52.76,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 52.51
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 0
+       },
+       {
+        "t": 43.54,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": -30
+       },
+       {
+        "t": 43.62,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 1.14
+       },
+       {
+        "t": 43.66,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": -1
+       },
+       {
+        "t": 43.66,
+        "v": -6,
+        "ease": "cubic"
+       },
+       {
+        "t": 44.15,
+        "v": -6
+       },
+       {
+        "t": 44.65,
+        "v": -3.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 43.42
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P04-card1",
+     "x": 6954,
+     "y": 249,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v3/card-decision-2.png",
+      "width": 352,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 92,
+        "y": -20,
+        "width": 110,
+        "rotate": 6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P04-card1-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/card-decision-2-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 412,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-for0",
+        "x": 53.92,
+        "y": 127.84,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 6.2 8.0 9.0 16.5 8.8 23.8 7.7 33.6 9.9 40.5 6.6 46.5 9.4 52.3 9.1 62.4 10.1 69.8 9.9 76.0 9.6 82.5 9.1 88.2 8.0 98.3 6.3 104.4 7.5 110.0 5.5 118.7 10.9 129.0 9.9 136.7 9.7",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.26,
+             "v": 0
+            },
+            {
+             "t": 48.56,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.26
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-ag0",
+        "x": 53.92,
+        "y": 275.68000000000006,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.9 9.8 9.6 18.8 9.4 26.5 9.8 34.6 5.5 42.4 5.3 52.5 10.7 59.7 6.9 69.0 6.2 75.4 6.1 82.7 8.8 92.9 6.3 103.1 8.3",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.04,
+             "v": 0
+            },
+            {
+             "t": 49.34,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.04
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-for1",
+        "x": 53.92,
+        "y": 161.44,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.5 8.4 9.1 14.8 10.7 24.5 9.5 32.3 10.0 39.1 8.6 46.4 7.9 56.7 6.3 65.9 9.6 71.9 11.0 79.7 8.3 86.7 8.3 96.9 7.1 106.0 9.7 115.8 9.1",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.36,
+             "v": 0
+            },
+            {
+             "t": 48.66,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.36
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-ag1",
+        "x": 53.92,
+        "y": 309.28000000000003,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 8.5 8.5 10.8 18.6 7.8 27.4 6.3 34.0 6.7 42.9 6.3 53.2 5.4 59.7 5.5 69.0 7.2 76.9 7.0 85.6 7.4 92.2 7.6 99.2 5.7 108.8 9.1 117.6 10.3 125.0 7.3",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.14,
+             "v": 0
+            },
+            {
+             "t": 49.44,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.14
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-for2",
+        "x": 53.92,
+        "y": 195.04000000000002,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 7.5 10.3 8.3 18.7 9.8 29.0 9.0 38.5 8.4 46.3 10.0 56.7 8.4 65.3 5.4 75.1 8.9 83.7 6.0 92.1 8.6 98.5 7.5 107.6 9.7 116.6 9.0 126.8 9.7 132.7 7.2 138.5 10.4",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.46,
+             "v": 0
+            },
+            {
+             "t": 48.76,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.46
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-ag2",
+        "x": 53.92,
+        "y": 342.88000000000005,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.9 10.6 6.0 19.6 8.6 27.0 8.7 35.3 5.3 43.5 8.7 51.6 10.3 60.7 7.3 67.4 5.8 76.9 9.1 85.4 7.7 93.4 6.3 101.6 5.9",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.24,
+             "v": 0
+            },
+            {
+             "t": 49.54,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.24
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card1-clash",
+        "x": 148.0,
+        "y": 183.84,
+        "width": 67.2,
+        "height": 100.80000000000001,
+        "viewBox": "0 0 60 90",
+        "paths": [
+         {
+          "d": "M 36 4 L 12 42 L 38 44 L 16 86",
+          "stroke": "#E03A2F",
+          "strokeWidth": 6,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 52.23,
+             "v": 0
+            },
+            {
+             "t": 52.48,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 52.23
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 0
+       },
+       {
+        "t": 43.54,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": -30
+       },
+       {
+        "t": 43.62,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 1.14
+       },
+       {
+        "t": 43.66,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 10
+       },
+       {
+        "t": 43.66,
+        "v": 5,
+        "ease": "cubic"
+       },
+       {
+        "t": 44.15,
+        "v": 5
+       },
+       {
+        "t": 44.65,
+        "v": 1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 43.42
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 44.15,
+        "v": 0
+       },
+       {
+        "t": 44.65,
+        "v": 200,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P04-card2",
+     "x": 6954,
+     "y": 249,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v3/card-decision-3.png",
+      "width": 352,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 92,
+        "y": -20,
+        "width": 110,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P04-card2-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/card-decision-3-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 412,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-for0",
+        "x": 53.92,
+        "y": 127.84,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.9 9.8 9.6 18.8 9.4 26.5 9.8 34.6 5.5 42.4 5.3 52.5 10.7 59.7 6.9 69.0 6.2 75.4 6.1 82.7 8.8 92.9 6.3 103.1 8.3 113.0 9.9 119.4 8.9 125.6 5.0 133.1 9.6",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.31,
+             "v": 0
+            },
+            {
+             "t": 48.61,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.31
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-ag0",
+        "x": 53.92,
+        "y": 275.68000000000006,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 10.6 9.5 9.9 16.3 7.9 23.2 8.3 29.1 7.5 36.2 5.2 45.8 10.5 52.1 8.8 60.2 7.6 68.6 9.0 75.6 7.2 83.6 11.0 93.7 9.7 101.5 10.5",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.09,
+             "v": 0
+            },
+            {
+             "t": 49.39,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.09
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-for1",
+        "x": 53.92,
+        "y": 161.44,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 8.5 8.5 10.8 18.6 7.8 27.4 6.3 34.0 6.7 42.9 6.3 53.2 5.4 59.7 5.5 69.0 7.2 76.9 7.0 85.6 7.4 92.2 7.6 99.2 5.7 108.8 9.1 117.6 10.3",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.41,
+             "v": 0
+            },
+            {
+             "t": 48.71,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.41
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-ag1",
+        "x": 53.92,
+        "y": 309.28000000000003,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 10.0 8.6 10.7 16.6 7.4 25.2 6.0 31.7 7.5 38.4 9.0 46.0 7.3 52.9 6.3 62.0 10.4 69.2 9.8 76.3 9.6 83.1 8.4 90.6 10.2 99.9 5.6 106.0 7.8 112.6 6.4 122.8 10.6 128.5 5.1",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.19,
+             "v": 0
+            },
+            {
+             "t": 49.49,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.19
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-for2",
+        "x": 53.92,
+        "y": 195.04000000000002,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 5.9 10.6 6.0 19.6 8.6 27.0 8.7 35.3 5.3 43.5 8.7 51.6 10.3 60.7 7.3 67.4 5.8 76.9 9.1 85.4 7.7 93.4 6.3 101.6 5.9 110.1 8.8 119.0 6.5 125.0 7.0 133.9 8.1",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 48.51,
+             "v": 0
+            },
+            {
+             "t": 48.81,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 48.51
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-ag2",
+        "x": 53.92,
+        "y": 342.88000000000005,
+        "width": 168.00000000000003,
+        "height": 17.92,
+        "viewBox": "0 0 150 16",
+        "paths": [
+         {
+          "d": "M 2.0 7.9 10.8 8.7 19.8 10.4 29.0 6.0 35.6 7.7 43.1 10.8 52.2 7.8 59.5 6.4 68.0 10.5 74.4 7.7 81.6 8.7 88.5 5.4 97.3 6.8 106.0 10.4",
+          "stroke": "#1A1A1A",
+          "strokeWidth": 2.8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 49.29,
+             "v": 0
+            },
+            {
+             "t": 49.59,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 49.29
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "P04-card2-clash",
+        "x": 148.0,
+        "y": 183.84,
+        "width": 67.2,
+        "height": 100.80000000000001,
+        "viewBox": "0 0 60 90",
+        "paths": [
+         {
+          "d": "M 36 4 L 12 42 L 38 44 L 16 86",
+          "stroke": "#E03A2F",
+          "strokeWidth": 6,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 51.95,
+             "v": 0
+            },
+            {
+             "t": 52.2,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 51.95
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 0
+       },
+       {
+        "t": 43.54,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": -30
+       },
+       {
+        "t": 43.62,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 1.14
+       },
+       {
+        "t": 43.66,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 43.42,
+        "v": 2
+       },
+       {
+        "t": 43.66,
+        "v": -3,
+        "ease": "cubic"
+       },
+       {
+        "t": 44.15,
+        "v": -3
+       },
+       {
+        "t": 44.65,
+        "v": 4.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 43.42
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 44.15,
+        "v": 0
+       },
+       {
+        "t": 44.65,
+        "v": 400,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "P04-door",
+     "x": 7755,
+     "y": 375,
+     "width": 190,
+     "height": 410,
+     "viewBox": "0 0 190 410",
+     "paths": [
+      {
+       "d": "M 8 408 L 10 8 L 180 6 L 182 408 Z",
+       "stroke": "#1A1A1A",
+       "strokeWidth": 5,
+       "fill": "#D9B68C",
+       "linejoin": "round"
+      },
+      {
+       "d": "M 30 400 L 31 120 L 160 118 L 161 400",
+       "stroke": "#B8916A",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round"
+      },
+      {
+       "d": "M 150 250 m -8 0 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0",
+       "stroke": "#1A1A1A",
+       "strokeWidth": 3,
+       "fill": "#F2D27A"
+      },
+      {
+       "d": "M 26 22 L 164 20 L 166 92 L 24 94 Z",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 3,
+       "fill": "#1B2A4A",
+       "linejoin": "round"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P04-door-label",
+     "text": "MEETING\nROOM",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#FFFDF8",
+      "lineHeight": 0.95
+     },
+     "x": 7793,
+     "y": 401,
+     "style": {
+      "whiteSpace": "pre-line"
+     }
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P05-ask",
+     "x": 7850,
+     "y": 465,
+     "params": {
+      "paper": "mint",
+      "width": 250,
+      "headline": "Ask it\nonce more.",
+      "ink": "navy",
+      "children": [
+       {
+        "type": "part",
+        "part": "stamp",
+        "id": "P05-next",
+        "x": 128,
+        "y": -26,
+        "width": 116,
+        "rotate": -7,
+        "params": {
+         "src": "reference/v11/assets/props/stamp-next.png"
+        }
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 54.22,
+        "v": 0
+       },
+       {
+        "t": 54.34,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 54.22,
+        "v": -30
+       },
+       {
+        "t": 54.42,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 54.22,
+        "v": 1.14
+       },
+       {
+        "t": 54.46,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 54.22,
+        "v": 8
+       },
+       {
+        "t": 54.46,
+        "v": 2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 54.22
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P05-calendar",
+     "x": 8731.968,
+     "y": 185.5,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/calendar-q3.png",
+      "width": 872,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": -24,
+        "y": 4,
+        "width": 110,
+        "rotate": -28,
+        "z": 4
+       },
+       {
+        "color": "kraft",
+        "x": 762,
+        "y": 236,
+        "width": 110,
+        "rotate": 24,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P05-calendar-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/calendar-q3-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 932,
+        "z": -1
+       }
+      ]
+     },
+     "rotate": -0.6
+    },
+    {
+     "type": "path",
+     "id": "P05-flag",
+     "x": 8889.583,
+     "y": 367.0,
+     "width": 64,
+     "height": 94,
+     "viewBox": "0 0 64 94",
+     "paths": [
+      {
+       "d": "M 6 92 L 6 6",
+       "stroke": "#1A1A1A",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round"
+      },
+      {
+       "d": "M 8 8 L 56 20 L 8 36 Z",
+       "stroke": "#E03A2F",
+       "strokeWidth": 3,
+       "fill": "#E03A2F",
+       "linejoin": "round"
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 56.36,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 56.36,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.6,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 56.36
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-trouble",
+     "text": "trouble starts",
+     "font": {
+      "family": "hand",
+      "size": 24,
+      "color": "#E03A2F"
+     },
+     "x": 8887.583,
+     "y": 341.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -2,
+     "opacity": {
+      "spring": {
+       "start": 56.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 56.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.85,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 56.6
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-people",
+     "x": 8957.583,
+     "y": 375.0,
+     "width": 28,
+     "height": 46,
+     "viewBox": "0 0 28 46",
+     "paths": [
+      {
+       "d": "M 12 4 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 57.54,
+          "v": 0
+         },
+         {
+          "t": 57.79,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 12 12 L 12 30 M 2 20 L 22 20 M 12 30 L 4 42 M 12 30 L 20 42",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 57.54,
+          "v": 0
+         },
+         {
+          "t": 57.79,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 57.54
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-people-arrow",
+     "x": 8987.583,
+     "y": 387.0,
+     "width": 44,
+     "height": 20,
+     "viewBox": "0 0 44 20",
+     "paths": [
+      {
+       "d": "M 2 10 L 38 10",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 57.8,
+          "v": 0
+         },
+         {
+          "t": 57.95,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 30.2 14.5 L 38.0 10.0 L 30.2 5.5",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 57.95,
+          "v": 0
+         },
+         {
+          "t": 58.03,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 57.8
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-money",
+     "text": "$",
+     "font": {
+      "family": "marker",
+      "size": 38,
+      "color": "#3E7C59"
+     },
+     "x": 9041.583,
+     "y": 371.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "opacity": {
+      "spring": {
+       "start": 58.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 58.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.6,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 58.1
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-money-arrow",
+     "x": 9067.583,
+     "y": 387.0,
+     "width": 44,
+     "height": 20,
+     "viewBox": "0 0 44 20",
+     "paths": [
+      {
+       "d": "M 2 10 L 38 10",
+       "stroke": "#3E7C59",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 58.15,
+          "v": 0
+         },
+         {
+          "t": 58.27,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 30.2 14.5 L 38.0 10.0 L 30.2 5.5",
+       "stroke": "#3E7C59",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 58.25,
+          "v": 0
+         },
+         {
+          "t": 58.31,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 58.15
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-wait-arrow",
+     "x": 8875.583,
+     "y": 181.5,
+     "width": 587.3846153846152,
+     "height": 200,
+     "viewBox": "0 0 587.3846153846152 200",
+     "paths": [
+      {
+       "d": "M 30.0 133.8 50.6 129.3 69.8 126.3 90.6 123.9 111.5 120.9 131.6 118.6 151.3 116.2 171.6 115.1 191.8 113.6 212.1 112.2 232.8 111.0 253.9 109.9 273.0 111.2 294.0 110.0 315.1 111.9 334.0 111.8 354.3 112.8 375.4 114.0 395.9 115.5 415.3 118.8 436.0 120.6 456.6 123.4 476.6 125.7 497.4 130.6 518.1 133.8",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 59.0,
+          "v": 0
+         },
+         {
+          "t": 59.6,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 502.3 138.8 L 517.4 133.5 L 505.3 123.1",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 59.58,
+          "v": 0
+         },
+         {
+          "t": 59.68,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 59.0
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-wait",
+     "text": "why wait?",
+     "font": {
+      "family": "hand",
+      "size": 30,
+      "color": "#D97757"
+     },
+     "x": 9079.275,
+     "y": 177.5,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -2,
+     "wipe": {
+      "keys": [
+       {
+        "t": 59.1,
+        "v": 0
+       },
+       {
+        "t": 59.55,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 59.1
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-meeting-ring",
+     "x": 9337.968,
+     "y": 297.0,
+     "width": 225.0,
+     "height": 184.0,
+     "viewBox": "0 0 225.0 184.0",
+     "paths": [
+      {
+       "d": "M 51.8 24.7 61.8 14.8 75.9 10.1 90.0 4.8 105.8 7.7 120.6 7.9 136.1 6.5 150.5 10.5 162.9 17.8 177.3 22.2 187.1 31.6 199.5 39.2 202.9 51.8 209.9 62.2 219.8 72.6 217.5 85.3 216.8 97.2 219.3 109.8 213.8 121.4 204.0 131.0 199.1 142.7 190.1 152.6 176.1 158.1 166.0 167.6 150.6 169.5 137.1 174.5 122.3 174.8 107.7 175.9 91.9 179.7 78.4 172.8 62.3 171.7 51.6 162.1 39.0 155.3 27.0 147.4 19.5 136.5 17.2 124.0 8.6 113.6 5.5 101.6 8.8 89.4 11.0 77.8 8.1 64.7 16.7 54.2 26.5 44.9 34.0 34.4 46.1 27.3 55.4 17.0 70.1 13.1 85.2 11.7 98.7 4.5",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 59.94,
+          "v": 0
+         },
+         {
+          "t": 60.39,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 59.94
+      }
+     ]
+    },
+    {
+     "type": "path",
      "id": "P05-daily",
-     "label": "P05 逐日检查",
-     "note": "每天检查一次，只在重要变化时提醒",
-     "x": 9340,
-     "y": 70,
-     "width": 440,
-     "height": 280,
+     "x": 8791.968,
+     "y": 419.0,
+     "width": 552.0,
+     "height": 40,
+     "viewBox": "0 0 552.0 40",
+     "paths": [
+      {
+       "d": "M 7.2 26 L 10.2 34 L 15.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.12,
+          "v": 0
+         },
+         {
+          "t": 62.19,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 15.5 26 L 18.5 34 L 23.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.205,
+          "v": 0
+         },
+         {
+          "t": 62.275,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 23.8 26 L 26.8 34 L 31.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.29,
+          "v": 0
+         },
+         {
+          "t": 62.36,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 32.1 26 L 35.1 34 L 40.1 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.375,
+          "v": 0
+         },
+         {
+          "t": 62.445,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 40.4 26 L 43.4 34 L 48.4 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.46,
+          "v": 0
+         },
+         {
+          "t": 62.53,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 48.7 26 L 51.7 34 L 56.7 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.545,
+          "v": 0
+         },
+         {
+          "t": 62.615,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 57.0 26 L 60.0 34 L 65.0 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.63,
+          "v": 0
+         },
+         {
+          "t": 62.7,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 65.3 26 L 68.3 34 L 73.3 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.715,
+          "v": 0
+         },
+         {
+          "t": 62.785,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 73.6 26 L 76.6 34 L 81.6 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.8,
+          "v": 0
+         },
+         {
+          "t": 62.87,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 81.9 26 L 84.9 34 L 89.9 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.885,
+          "v": 0
+         },
+         {
+          "t": 62.955,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 90.2 26 L 93.2 34 L 98.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.97,
+          "v": 0
+         },
+         {
+          "t": 63.04,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 98.5 26 L 101.5 34 L 106.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.055,
+          "v": 0
+         },
+         {
+          "t": 63.125,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 106.8 26 L 109.8 34 L 114.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.3,
+          "v": 0
+         },
+         {
+          "t": 63.37,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 115.2 26 L 118.2 34 L 123.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.326,
+          "v": 0
+         },
+         {
+          "t": 63.396,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 123.5 26 L 126.5 34 L 131.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.352,
+          "v": 0
+         },
+         {
+          "t": 63.422,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 131.8 26 L 134.8 34 L 139.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.378,
+          "v": 0
+         },
+         {
+          "t": 63.448,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 140.1 26 L 143.1 34 L 148.1 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.404,
+          "v": 0
+         },
+         {
+          "t": 63.474,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 148.4 26 L 151.4 34 L 156.4 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.43,
+          "v": 0
+         },
+         {
+          "t": 63.5,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 156.7 26 L 159.7 34 L 164.7 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.456,
+          "v": 0
+         },
+         {
+          "t": 63.526,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 165.0 26 L 168.0 34 L 173.0 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.482,
+          "v": 0
+         },
+         {
+          "t": 63.552,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 173.3 26 L 176.3 34 L 181.3 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.508,
+          "v": 0
+         },
+         {
+          "t": 63.578,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 181.6 26 L 184.6 34 L 189.6 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.534,
+          "v": 0
+         },
+         {
+          "t": 63.604,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 189.9 26 L 192.9 34 L 197.9 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.56,
+          "v": 0
+         },
+         {
+          "t": 63.63,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 198.2 26 L 201.2 34 L 206.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.586,
+          "v": 0
+         },
+         {
+          "t": 63.656,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 206.5 26 L 209.5 34 L 214.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.612,
+          "v": 0
+         },
+         {
+          "t": 63.682,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 214.8 26 L 217.8 34 L 222.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.638,
+          "v": 0
+         },
+         {
+          "t": 63.708,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 223.2 26 L 226.2 34 L 231.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.664,
+          "v": 0
+         },
+         {
+          "t": 63.734,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 231.5 26 L 234.5 34 L 239.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.69,
+          "v": 0
+         },
+         {
+          "t": 63.76,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 239.8 26 L 242.8 34 L 247.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.716,
+          "v": 0
+         },
+         {
+          "t": 63.786,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 248.1 26 L 251.1 34 L 256.1 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.742,
+          "v": 0
+         },
+         {
+          "t": 63.812,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 256.4 26 L 259.4 34 L 264.4 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.768,
+          "v": 0
+         },
+         {
+          "t": 63.838,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 264.7 26 L 267.7 34 L 272.7 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.794,
+          "v": 0
+         },
+         {
+          "t": 63.864,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 273.0 26 L 276.0 34 L 281.0 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.82,
+          "v": 0
+         },
+         {
+          "t": 63.89,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 281.3 26 L 284.3 34 L 289.3 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.846,
+          "v": 0
+         },
+         {
+          "t": 63.916,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 289.6 26 L 292.6 34 L 297.6 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.872,
+          "v": 0
+         },
+         {
+          "t": 63.942,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 297.9 26 L 300.9 34 L 305.9 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.898,
+          "v": 0
+         },
+         {
+          "t": 63.968,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 306.2 26 L 309.2 34 L 314.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.924,
+          "v": 0
+         },
+         {
+          "t": 63.994,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 314.5 26 L 317.5 34 L 322.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.95,
+          "v": 0
+         },
+         {
+          "t": 64.02,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 322.8 26 L 325.8 34 L 330.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 63.976,
+          "v": 0
+         },
+         {
+          "t": 64.046,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 331.2 26 L 334.2 34 L 339.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.002,
+          "v": 0
+         },
+         {
+          "t": 64.072,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 339.5 26 L 342.5 34 L 347.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.028,
+          "v": 0
+         },
+         {
+          "t": 64.098,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 347.8 26 L 350.8 34 L 355.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.054,
+          "v": 0
+         },
+         {
+          "t": 64.124,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 356.1 26 L 359.1 34 L 364.1 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.08,
+          "v": 0
+         },
+         {
+          "t": 64.15,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 364.4 26 L 367.4 34 L 372.4 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.106,
+          "v": 0
+         },
+         {
+          "t": 64.176,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 372.7 26 L 375.7 34 L 380.7 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.132,
+          "v": 0
+         },
+         {
+          "t": 64.202,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 381.0 26 L 384.0 34 L 389.0 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.158,
+          "v": 0
+         },
+         {
+          "t": 64.228,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 389.3 26 L 392.3 34 L 397.3 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.184,
+          "v": 0
+         },
+         {
+          "t": 64.254,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 397.6 26 L 400.6 34 L 405.6 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.21,
+          "v": 0
+         },
+         {
+          "t": 64.28,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 405.9 26 L 408.9 34 L 413.9 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.236,
+          "v": 0
+         },
+         {
+          "t": 64.306,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 414.2 26 L 417.2 34 L 422.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.262,
+          "v": 0
+         },
+         {
+          "t": 64.332,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 422.5 26 L 425.5 34 L 430.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.288,
+          "v": 0
+         },
+         {
+          "t": 64.358,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 430.8 26 L 433.8 34 L 438.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.314,
+          "v": 0
+         },
+         {
+          "t": 64.384,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 439.2 26 L 442.2 34 L 447.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.34,
+          "v": 0
+         },
+         {
+          "t": 64.41,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 447.5 26 L 450.5 34 L 455.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.366,
+          "v": 0
+         },
+         {
+          "t": 64.436,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 455.8 26 L 458.8 34 L 463.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.392,
+          "v": 0
+         },
+         {
+          "t": 64.462,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 464.1 26 L 467.1 34 L 472.1 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.418,
+          "v": 0
+         },
+         {
+          "t": 64.488,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 472.4 26 L 475.4 34 L 480.4 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.444,
+          "v": 0
+         },
+         {
+          "t": 64.514,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 480.7 26 L 483.7 34 L 488.7 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.47,
+          "v": 0
+         },
+         {
+          "t": 64.54,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 489.0 26 L 492.0 34 L 497.0 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.496,
+          "v": 0
+         },
+         {
+          "t": 64.566,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 497.3 26 L 500.3 34 L 505.3 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.522,
+          "v": 0
+         },
+         {
+          "t": 64.592,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 505.6 26 L 508.6 34 L 513.6 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.548,
+          "v": 0
+         },
+         {
+          "t": 64.618,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 513.9 26 L 516.9 34 L 521.9 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.574,
+          "v": 0
+         },
+         {
+          "t": 64.644,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 522.2 26 L 525.2 34 L 530.2 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.6,
+          "v": 0
+         },
+         {
+          "t": 64.67,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 530.5 26 L 533.5 34 L 538.5 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.626,
+          "v": 0
+         },
+         {
+          "t": 64.696,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 538.8 26 L 541.8 34 L 546.8 16",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.652,
+          "v": 0
+         },
+         {
+          "t": 64.722,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 62.12
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-daily-label",
+     "text": "daily check",
+     "font": {
+      "family": "hand",
+      "size": 26,
+      "color": "#1B2A4A"
+     },
+     "x": 8801.968,
+     "y": 475.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
      "wipe": {
       "keys": [
        {
-        "t": 62.322,
+        "t": 62.4,
         "v": 0
        },
        {
-        "t": 63.022,
+        "t": 62.8,
         "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 62.322
+       "from": 62.4
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "group",
+     "id": "P05-alert",
+     "x": 8875.506,
+     "y": 421.0,
+     "width": 36,
+     "height": 36,
+     "children": [
+      {
+       "type": "path",
+       "id": "P05-alert-dot",
+       "x": 0,
+       "y": 0,
+       "width": 36,
+       "height": 36,
+       "viewBox": "0 0 36 36",
+       "paths": [
+        {
+         "d": "M 18 2 a 16 16 0 1 0 0.1 0 Z",
+         "stroke": "#E03A2F",
+         "strokeWidth": 3,
+         "fill": "#E03A2F"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P05-alert-mark",
+       "text": "!",
+       "font": {
+        "family": "marker",
+        "size": 28,
+        "color": "#FFFDF8"
+       },
+       "x": 11,
+       "y": -2,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 63.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 63.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.5,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 63.1
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-alert-label",
+     "text": "alert!",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "#E03A2F"
+     },
+     "x": 8803.506,
+     "y": 385.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -4,
+     "opacity": {
+      "spring": {
+       "start": 63.22,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 63.22,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.8,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 63.22
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "D-past-q1",
+     "x": 9773.297,
+     "y": 91,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/past-q1.png",
+      "width": 412,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 120,
+        "y": -18,
+        "width": 104,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "D-past-q1-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/past-q1-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 472,
+        "z": -1
+       }
+      ]
+     },
+     "rotate": -5
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "D-past-q2",
+     "x": 9823.297,
+     "y": 137,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/past-q2.png",
+      "width": 412,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 236,
+        "y": -16,
+        "width": 100,
+        "rotate": 7,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "D-past-q2-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/past-q2-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 472,
+        "z": -1
+       }
+      ]
+     },
+     "rotate": 3.5
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "D-cal-q4",
+     "x": 10284,
+     "y": 135,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/calendar-q4.png",
+      "width": 584,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": -22,
+        "y": 6,
+        "width": 96,
+        "rotate": -24,
+        "z": 4
+       },
+       {
+        "color": "sage-flat",
+        "x": 440,
+        "y": 0,
+        "width": 96,
+        "rotate": 18,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "D-cal-q4-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/calendar-q4-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 644,
+        "z": -1
+       }
+      ]
+     },
+     "rotate": 1.2
+    },
+    {
+     "type": "part",
+     "part": "patch",
      "id": "P05-backtest",
-     "label": "P05 历史回测",
-     "note": "Historical backtest（拟议）",
-     "x": 10080,
-     "y": 70,
-     "width": 288,
-     "height": 280,
+     "x": 9779.297,
+     "y": 339,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/card-backtest.png",
+      "width": 447,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 150,
+        "y": -20,
+        "width": 120,
+        "rotate": -6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P05-backtest-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/card-backtest-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 507,
+        "z": -1
+       },
+       {
+        "type": "text",
+        "id": "P05-bt-note",
+        "text": "to be measured",
+        "font": {
+         "family": "hand",
+         "size": 26,
+         "color": "#D97757"
+        },
+        "x": 58.5,
+        "y": 278.5,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": -2
+       },
+       {
+        "type": "image",
+        "id": "D-clip",
+        "src": "reference/v11/assets/props/paperclip.png",
+        "x": 56.0,
+        "y": 3.5,
+        "width": 32,
+        "rotate": -14
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 66.602,
+        "t": 66.62,
         "v": 0
        },
        {
-        "t": 67.002,
+        "t": 66.74,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 66.62,
+        "v": -30
+       },
+       {
+        "t": 66.82,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 66.62,
+        "v": 1.14
+       },
+       {
+        "t": 66.86,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 66.62,
+        "v": 3.5
+       },
+       {
+        "t": 66.86,
+        "v": -2.5,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 66.602
+       "from": 66.62
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "part",
+     "part": "patch",
      "id": "P05-parallel",
-     "label": "P05 并行一季",
-     "note": "Run side by side for one quarter · Proposed；提前天数、误报率留空",
-     "x": 10392,
-     "y": 70,
-     "width": 288,
-     "height": 280,
+     "x": 10334,
+     "y": 339,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/card-parallel.png",
+      "width": 422,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 120,
+        "y": -20,
+        "width": 120,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P05-parallel-shadow",
+        "src": "episodes/01-page-three/assets/opening-v3/card-parallel-shadow.png",
+        "x": -24,
+        "y": -20,
+        "width": 482,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "P05-sb-compare",
+        "x": 293.5,
+        "y": 183.5,
+        "width": 75.0,
+        "height": 137.5,
+        "viewBox": "0 0 60 110",
+        "paths": [
+         {
+          "d": "M 10 14 Q 48 56 10 98",
+          "stroke": "#D97757",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 70.7,
+             "v": 0
+            },
+            {
+             "t": 71.05,
+             "v": 1
+            }
+           ]
+          }
+         },
+         {
+          "d": "M 19.5 19.5 L 10.0 14.0 L 10.0 25.0",
+          "stroke": "#D97757",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 71.0,
+             "v": 0
+            },
+            {
+             "t": 71.1,
+             "v": 1
+            }
+           ]
+          }
+         },
+         {
+          "d": "M 10.0 87.0 L 10.0 98.0 L 19.5 92.5",
+          "stroke": "#D97757",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 71.0,
+             "v": 0
+            },
+            {
+             "t": 71.1,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 70.7
+         }
+        ]
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 68.082,
+        "t": 68.82,
         "v": 0
        },
        {
-        "t": 68.482,
+        "t": 68.94,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 68.82,
+        "v": -30
+       },
+       {
+        "t": 69.02,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 68.82,
+        "v": 1.14
+       },
+       {
+        "t": 69.06,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 68.82,
+        "v": 8.0
+       },
+       {
+        "t": 69.06,
+        "v": 2.0,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 68.082
+       "from": 68.82
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "stamp",
+     "id": "P05-proposed",
+     "x": 10520,
+     "y": 611,
+     "width": 190,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening/stamp-proposed.png"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 69.7,
+        "v": 0
+       },
+       {
+        "t": 69.8,
+        "v": 0.95,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 69.7,
+        "v": 1.45
+       },
+       {
+        "t": 69.84,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": -6,
+     "show": [
+      {
+       "from": 69.7
       }
      ]
     },
@@ -666,8 +5663,8 @@
      "id": "P10-altitude",
      "label": "P10 ALTITUDE 高度",
      "note": "回访：第三页（首见于 P01）；从“填好模板”到“为决定做准备”",
-     "x": 10080,
-     "y": 385,
+     "x": 10910,
+     "y": 45,
      "width": 288,
      "height": 280,
      "opacity": {
@@ -704,8 +5701,8 @@
      "id": "P10-need",
      "label": "P10 模型需要什么？",
      "note": "接下这项更大的任务要什么",
-     "x": 10392,
-     "y": 385,
+     "x": 10910,
+     "y": 347,
      "width": 288,
      "height": 280,
      "opacity": {
@@ -742,8 +5739,8 @@
      "id": "P30-card",
      "label": "P30 名词卡",
      "note": "回访：第三页（首见于 P01）；Quarterly report → 翻到空白面",
-     "x": 10080,
-     "y": 385,
+     "x": 10930,
+     "y": 45,
      "width": 240,
      "height": 280,
      "opacity": {
@@ -770,8 +5767,8 @@
      "id": "P30-blank",
      "label": "（空白面）",
      "note": "拿掉 slides 和 report",
-     "x": 10098,
-     "y": 415,
+     "x": 10948,
+     "y": 75,
      "width": 204,
      "height": 232,
      "z": 2,
@@ -799,8 +5796,8 @@
      "id": "P30-half",
      "label": "P30 半小时",
      "note": "",
-     "x": 10338,
-     "y": 385,
+     "x": 10910,
+     "y": 347,
      "width": 342,
      "height": 89,
      "opacity": {
@@ -827,8 +5824,8 @@
      "id": "P30-understand",
      "label": "P30 理解是什么引起了变化",
      "note": "",
-     "x": 10338,
-     "y": 481,
+     "x": 10910,
+     "y": 441,
      "width": 342,
      "height": 89,
      "opacity": {
@@ -855,8 +5852,8 @@
      "id": "P30-decision",
      "label": "P30 在事实未定时做决定",
      "note": "",
-     "x": 10338,
-     "y": 576,
+     "x": 10910,
+     "y": 535,
      "width": 342,
      "height": 89,
      "opacity": {
@@ -883,8 +5880,8 @@
      "id": "P40-email",
      "label": "P40 邮件",
      "note": "回访：第三页（首见于 P01）；Could you update these numbers for tomorrow?",
-     "x": 70,
-     "y": 70,
+     "x": 5660,
+     "y": 425,
      "width": 450,
      "height": 280,
      "opacity": {
@@ -911,8 +5908,8 @@
      "id": "P40-ours",
      "label": "P40 我们的问法",
      "note": "Who’s going to use this page tomorrow, and what do they need to decide?",
-     "x": 1620,
-     "y": 385,
+     "x": 4920,
+     "y": 130,
      "width": 320,
      "height": 280,
      "wipe": {
@@ -938,8 +5935,8 @@
      "id": "P41-altman",
      "label": "P41 Sam Altman",
      "note": "How to Be Successful · §5 Make it easy to take risks；先问一个问题，花几分钟和几个 token",
-     "x": 2240,
-     "y": 385,
+     "x": 6605,
+     "y": 165,
      "width": 300,
      "height": 280,
      "opacity": {
@@ -966,8 +5963,8 @@
      "id": "P42-final",
      "label": "Who will use this page, and what will they decide?",
      "note": "片尾一行（谁会用这页、要做什么决定？）",
-     "x": 2840,
-     "y": 385,
+     "x": 4360,
+     "y": 130,
      "width": 420,
      "height": 280,
      "wipe": {

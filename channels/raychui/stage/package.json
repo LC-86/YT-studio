@@ -30,6 +30,7 @@
     "validate": "tsx scripts/validate.ts",
     "render": "tsx scripts/render.ts",
     "previz": "tsx scripts/previz.ts",
+    "cut": "tsx scripts/cut.ts",
     "compare": "tsx scripts/compare.ts",
     "check:v11": "tsx scripts/check-v11.ts",
     "media": "tsx scripts/media.ts",

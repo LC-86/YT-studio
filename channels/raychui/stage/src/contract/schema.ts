@@ -259,7 +259,11 @@ export const layoutSchema = z.strictObject({
     /** 画布外露出的底色 */
     color,
     /** 整张纸的贴图，铺在画布 (0,0) 处，大小同画布 */
-    paper: z.strictObject({src: assetPath}),
+    paper: z.strictObject({
+      src: assetPath,
+      /** 可省：按贴图原始像素平铺，每 width×height 重复一次（取贴图左上角这一块）；不写时整张拉伸铺满画布 */
+      tile: z.strictObject({width: z.number().int().positive(), height: z.number().int().positive()}).optional(),
+    }),
   }),
   decor: z
     .array(z.strictObject({id: z.string().min(1), z: z.number().int().optional(), elements: z.array(element)}))
@@ -353,7 +357,8 @@ export const routeSchema = z.strictObject({
     holds: z.array(z.strictObject({item: z.string().min(1), start: time(), end: time()})).default([]),
     source: zigSource,
   }),
-  audio: z.array(z.strictObject({src: assetPath, volume: num().optional()})).default([]),
+  /** end 可省：播到这一时刻收住（末尾 3 帧淡出），交“开头部分”时让旁白停在句末 */
+  audio: z.array(z.strictObject({src: assetPath, volume: num().optional(), end: time().optional()})).default([]),
   sfx: z.array(z.strictObject({src: assetPath, at: time(), volume: num()})).default([]),
 });
 

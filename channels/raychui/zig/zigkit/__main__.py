@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from . import library, track
-from .actions import ACTIONS
+from .actions import TAKEABLE
 
 
 def main(argv=None):
@@ -16,7 +16,7 @@ def main(argv=None):
     tk = sub.add_parser("take", help="resolve a track (or one action) into OUT/zig.json and OUT/frames/")
     tk.add_argument("--out", required=True, type=Path)
     tk.add_argument("--track", type=Path, help="track JSON (see README.md)")
-    tk.add_argument("--action", choices=list(ACTIONS))
+    tk.add_argument("--action", choices=list(TAKEABLE))
     tk.add_argument("--facing", choices=list(track.FACING), default="right")
     tk.add_argument("--duration", type=float, help="seconds")
     tk.add_argument("--distance", type=float, help="walk only: canvas px")

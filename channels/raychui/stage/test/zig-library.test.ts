@@ -35,10 +35,16 @@ describe("按 v11 的路线用动作库行走", () => {
     plan = await takeZig(route);
   }, 300_000);
 
-  it("各停留点的到达时刻与原片相同", () => {
+  it("各停留点的到达时刻与原片相同：到点停步，0.25 秒内收脚站定在停留点", () => {
     for (const stop of V11_STOPS) {
-      expect(arrival((f) => sampleZig(v11Route.zig, f / 60), stop), `原片 ${stop.x},${stop.y}`).toBe(Math.round(stop.arrive));
-      expect(arrival((f) => zigAt(route.zig, plan, f / 60), stop), `动作库 ${stop.x},${stop.y}`).toBe(Math.round(stop.arrive));
+      const arrive = Math.round(stop.arrive);
+      expect(arrival((f) => sampleZig(v11Route.zig, f / 60), stop), `原片 ${stop.x},${stop.y}`).toBe(arrive);
+      // 走到这里的那段走路正好在原片的到达时刻停步；收脚（动作库的 settle 帧）至多 7 个 30 fps 帧
+      for (const w of plan.walks.filter((w) => Math.abs(w.end * 60 - arrive) < 1e-6)) expect(w.settle - w.last).toBeLessThanOrEqual(7);
+      const got = arrival((f) => zigAt(route.zig, plan, f / 60), stop);
+      expect(got, `动作库 ${stop.x},${stop.y}`).not.toBeNull();
+      expect(got! - arrive, `动作库 ${stop.x},${stop.y}`).toBeGreaterThanOrEqual(0);
+      expect(got! - arrive, `动作库 ${stop.x},${stop.y}`).toBeLessThanOrEqual(15);
     }
   });
 

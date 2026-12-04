@@ -147,9 +147,13 @@ def _describe(res: track.Resolved, source: dict) -> dict:
             own = [n - res.first for n in track._credited(res, i)]
         x0 = res.x[own[0] - 1] if own and own[0] else 0.0
         y0 = res.y[own[0] - 1] if own and own[0] else 0.0
-        moved = (round((res.x[own[-1]] - x0) * k, 3), round((res.y[own[-1]] - y0) * k, 3)) if own else (0.0, 0.0)
+        settle = track._settle(res, i)
+        upto = settle[-1] - res.first if settle else (own[-1] if own else None)
+        moved = (round((res.x[upto] - x0) * k, 3), round((res.y[upto] - y0) * k, 3)) if own else (0.0, 0.0)
         a = dict(action=e.action, facing=e.facing, start=e.start, end=e.end, firstFrame=e.first,
                  lastFrame=e.last, moved=moved)
+        if settle:  # the last frame of his settling after the walk (README: settleLast)
+            a["settleLast"] = settle[-1]
         if e.timed:
             a["gait"] = _gait_report(e, k)
         actions.append(a)

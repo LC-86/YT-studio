@@ -68,6 +68,8 @@ type TakeJson = {
     end: number;
     firstFrame: number;
     lastFrame: number;
+    /** 走路后接别的动作：收脚站定的最后一帧（含） */
+    settleLast?: number;
     gait?: {cadence: number; stride: number; speed: number; needed: number; slide: boolean};
   }>;
   frames: Array<{frame: number; file: string; x: number; facing: "right" | "left"; hands: {L: [number, number]; R: [number, number]}}>;
@@ -140,6 +142,7 @@ export const toPlan = (zig: Route["zig"], track: Track, take: TakeJson): ZigPlan
     }
     // 下一个动作的第一帧仍是走路的最后一个姿势，这一步算在走路里（动作库同样计入）
     const last = Math.min(i + 1 < zig.actions.length ? got.lastFrame : got.lastFrame - 1, lastFrame);
+    const settle = Math.min(Math.max(last, got.settleLast ?? last), lastFrame);
     const base = Math.max(got.firstFrame - 1, prevStepsLast);
     walks.push({
       action: i,
@@ -148,6 +151,7 @@ export const toPlan = (zig: Route["zig"], track: Track, take: TakeJson): ZigPlan
       end: a.end,
       base,
       last,
+      settle,
       mode,
       ...(reason ? {reason} : {}),
       from,
@@ -157,7 +161,7 @@ export const toPlan = (zig: Route["zig"], track: Track, take: TakeJson): ZigPlan
       stride: gait?.stride ?? 0,
       speed: gait?.speed ?? 0,
     });
-    if (mode === "steps") prevStepsLast = last;
+    if (mode === "steps") prevStepsLast = settle;
   });
   return {
     fps: take.fps,
