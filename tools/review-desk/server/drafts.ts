@@ -31,11 +31,17 @@ export interface Annotation {
   destination: Destination;
   /** 起始帧所在时刻的口播句子原文；由服务端填入，没有时间表或该时刻没有口播时为 null。 */
   spokenSentence: string | null;
-  /** 复审时从“仍有问题”的旧标注带入的：旧标注的 id。主编新写的标注为 null。带入的标注不能改去向、不能单独删除。 */
+  /** 复审时从“仍有问题”的旧标注带入的：旧标注的 id。主编新写的标注为 null。带入的标注在有效的复审上下文里不能改去向、不能单独删除。 */
   carriedFrom: string | null;
   createdAt: string;
   updatedAt: string;
 }
+
+/**
+ * 带入标注（复审“仍有问题”）是否锁定：参数是它带入自哪条旧标注。锁定只在有效的复审上下文里生效
+ * （从待审列表进入的返修版本，且那条旧标注仍在复审对照里），手动选片或复审已失效时带入的标注和普通标注一样。
+ */
+export type CarriedLock = (oldAnnotationId: string) => boolean;
 
 /** 一个版本（按校验值）唯一的一份草稿。 */
 export interface Draft {
@@ -143,12 +149,12 @@ export class DraftStore {
     return a;
   }
 
-  update(sha: string, id: string, input: unknown): Annotation {
+  update(sha: string, id: string, input: unknown, isLocked: CarriedLock = () => false): Annotation {
     const draft = this.load(sha, undefined);
     const a = draft.annotations.find((x) => x.id === id);
     if (!a) throw new MediaError("annotation_not_found", "没有这条标注", 404);
     if (!isObj(input)) throw bad("请求体必须是对象");
-    if (a.carriedFrom && "destination" in input && input.destination !== "this-episode")
+    if (a.carriedFrom && isLocked(a.carriedFrom) && "destination" in input && input.destination !== "this-episode")
       throw new MediaError("carried_annotation_locked", "这条是从上一份意见带入的“仍有问题”标注，去向只能是本期修改；要改成已解决，请在复审列表里改标", 409);
     const next = { ...a };
     this.apply(next, input, draft, false);
@@ -163,11 +169,12 @@ export class DraftStore {
     rmSync(this.file(sha), { force: true });
   }
 
-  remove(sha: string, id: string): void {
+  remove(sha: string, id: string, isLocked: CarriedLock = () => false): void {
     const draft = this.load(sha, undefined);
     const i = draft.annotations.findIndex((x) => x.id === id);
     if (i < 0) throw new MediaError("annotation_not_found", "没有这条标注", 404);
-    if (draft.annotations[i].carriedFrom)
+    const carriedFrom = draft.annotations[i].carriedFrom;
+    if (carriedFrom && isLocked(carriedFrom))
       throw new MediaError("carried_annotation_cannot_delete", "这条是从上一份意见带入的“仍有问题”标注，不能单独删除；要去掉它，请在复审列表里把那条旧标注改标为已解决", 409);
     draft.annotations.splice(i, 1);
     this.write(draft);

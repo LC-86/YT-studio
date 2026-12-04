@@ -314,7 +314,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
       const isText = "text" in fields && Object.keys(fields).length === 1;
       const send = async () => {
         timers.current.delete(id);
-        const updated = await track(() => patchAnnotation(sha256, id, fields));
+        const updated = await track(() => patchAnnotation(sha256, contextId, id, fields));
         if (!updated) return void reload().catch(() => {});
         if (!isText) setAnnotations((list) => list.map((a) => (a.id === id ? { ...updated, text: a.text } : a)));
       };
@@ -330,7 +330,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
         void send();
       }
     },
-    [sha256, track, reload],
+    [sha256, contextId, track, reload],
   );
 
   const removeAnnotation = useCallback(
@@ -341,9 +341,9 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
       timers.current.delete(id);
       setAnnotations((list) => list.filter((a) => a.id !== id));
       setSelectedId((s) => (s === id ? null : s));
-      void track(() => deleteAnnotation(sha256, id)).then((ok) => ok === undefined && void reload().catch(() => {}));
+      void track(() => deleteAnnotation(sha256, contextId, id)).then((ok) => ok === undefined && void reload().catch(() => {}));
     },
-    [sha256, track, reload],
+    [sha256, contextId, track, reload],
   );
 
   /** 提交前：发出还没发的文字，并等所有保存请求完成。 */
@@ -472,6 +472,9 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
     if (sel && covers) changeAnnotation(sel.id, { rect }, true); // 当前选中的标注就在这一帧：给它画框
     else void addAnnotation(rect); // 否则在当前帧新建一条带框的标注
   };
+
+  // 带入的标注只在有效的复审里锁定（服务端同一条规则）：复审有效且它对应的旧标注还在对照列表里
+  const lockedIds = new Set(recheck?.active ? recheck.items.flatMap((i) => (i.carriedAnnotationId ? [i.carriedAnnotationId] : [])) : []);
 
   const shownRects = annotations.filter((a) => a.rect && a.startFrame <= frame && frame <= (a.endFrame ?? a.startFrame));
 
@@ -635,6 +638,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
         {recheck?.active && <RecheckPanel view={recheck} readOnly={submitted !== null} onSeek={seek} onMark={(id, r) => void markCheck(id, r)} />}
         <AnnotationPanel
           readOnly={submitted !== null}
+          lockedIds={lockedIds}
           annotations={annotations}
           selectedId={selectedId}
           frame={frame}

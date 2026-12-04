@@ -5,6 +5,8 @@ interface Props {
   annotations: Annotation[];
   /** 已提交：只读展示。 */
   readOnly?: boolean;
+  /** 有效复审里带入的标注（不能改去向、不能单独删除）。 */
+  lockedIds?: Set<string>;
   selectedId: string | null;
   frame: number;
   focusRequest: { id: string; n: number };
@@ -16,7 +18,7 @@ interface Props {
 
 const fmt = (frame: number, seconds: number) => `帧 ${frame} · ${seconds.toFixed(2)} 秒`;
 
-export function AnnotationPanel({ annotations, readOnly = false, selectedId, frame, focusRequest, onSelect, onSeek, onChange, onDelete }: Props) {
+export function AnnotationPanel({ annotations, readOnly = false, lockedIds, selectedId, frame, focusRequest, onSelect, onSeek, onChange, onDelete }: Props) {
   const sorted = [...annotations].sort((a, b) => a.startFrame - b.startFrame);
   return (
     <aside className="annotations" data-testid="annotations">
@@ -27,6 +29,7 @@ export function AnnotationPanel({ annotations, readOnly = false, selectedId, fra
           key={a.id}
           a={a}
           readOnly={readOnly}
+          locked={lockedIds?.has(a.id) ?? false}
           selected={a.id === selectedId}
           frame={frame}
           focusRequest={a.id === focusRequest.id ? focusRequest.n : 0}
@@ -43,6 +46,7 @@ export function AnnotationPanel({ annotations, readOnly = false, selectedId, fra
 function Item({
   a,
   readOnly,
+  locked,
   selected,
   frame,
   focusRequest,
@@ -53,6 +57,7 @@ function Item({
 }: {
   a: Annotation;
   readOnly: boolean;
+  locked: boolean;
   selected: boolean;
   frame: number;
   focusRequest: number;
@@ -99,13 +104,13 @@ function Item({
             设终点
           </button>
         )}
-        {!readOnly && !a.carriedFrom && (
+        {!readOnly && !locked && (
           <button className="danger" data-testid="delete" onClick={onDelete}>
             删除
           </button>
         )}
       </div>
-      {a.carriedFrom && (
+      {locked && (
         <p className="hint" data-testid="carried-badge">
           带入：上一份意见里仍有问题的标注。可改写文字和位置；要去掉它，请在复审列表里改标为已解决。
         </p>
@@ -133,7 +138,7 @@ function Item({
         <select
           value={a.destination}
           data-testid="destination"
-          disabled={readOnly || !!a.carriedFrom}
+          disabled={readOnly || locked}
           onChange={(e) => {
             onChange(a.id, { destination: e.target.value as Destination }, true);
             e.target.blur(); // 选完立刻把键盘还给播放器

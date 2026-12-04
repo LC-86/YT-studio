@@ -283,7 +283,7 @@ describe("复审：逐条核对与带入的标注", () => {
     const t = await reviewing();
     await t.mark(t.A.id, "unresolved");
     const a = (await t.draft()).annotations[0];
-    const base = `/api/videos/${t.sha2}/draft/annotations/${a.id}`;
+    const base = `/api/videos/${t.sha2}/draft/annotations/${a.id}?context=${t.cur.contextId}`;
     const ok = await t.json("PATCH", base, { text: "字幕还是小，改到 60 号", startFrame: 12, rect: { x: 0.2, y: 0.2, w: 0.2, h: 0.2 } });
     expect(ok.status).toBe(200);
     expect(ok.body).toMatchObject({ text: "字幕还是小，改到 60 号", startFrame: 12, carriedFrom: t.A.id });
@@ -299,6 +299,31 @@ describe("复审：逐条核对与带入的标注", () => {
     // 改标为已解决：带入的标注随之移除
     await t.mark(t.A.id, "resolved");
     expect((await t.draft()).annotations).toEqual([]);
+  });
+
+  it("带入标注的锁定只在有效的复审上下文里生效：手动重开同一视频后，带入的标注可以像普通标注一样改去向、删除", async () => {
+    const t = await reviewing();
+    await t.mark(t.A.id, "unresolved");
+    await t.mark(t.B.id, "unresolved");
+    const [a, b] = (await t.draft()).annotations;
+    await t.openManual(t.v2); // 手动重开同一个视频：复审不再有效
+    const manual = `?context=${t.cur.contextId}`;
+    expect((await t.view()).active).toBe(false);
+    expect((await t.json("PATCH", `/api/videos/${t.sha2}/draft/annotations/${a.id}${manual}`, { destination: "channel-rule" })).status).toBe(200);
+    expect((await t.json("DELETE", `/api/videos/${t.sha2}/draft/annotations/${b.id}${manual}`)).status).toBe(204);
+    expect((await t.draft()).annotations).toHaveLength(1);
+  });
+
+  it("复审不再有效（同一版本重新登记成非返修登记）：带入的标注不再被锁定", async () => {
+    const t = await reviewing();
+    await t.mark(t.A.id, "unresolved");
+    const a = (await t.draft()).annotations[0];
+    const base = `/api/videos/${t.sha2}/draft/annotations/${a.id}?context=${t.cur.contextId}`;
+    expect((await t.json("DELETE", base)).status).toBe(409); // 复审有效时锁着
+    const re = await t.register(t.v2); // 同一版本、同一张票重新登记，不带上一份意见：复审作废
+    expect(re.status).toBe(200);
+    expect(re.body.previousReviewId).toBeNull();
+    expect((await t.json("DELETE", base)).status).toBe(204);
   });
 
   it("带入的标注的口播句子按新版本的时间表重新填，不沿用旧句子", async () => {

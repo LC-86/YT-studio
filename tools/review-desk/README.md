@@ -124,7 +124,7 @@ npm run register -- \
 
 - 每条旧的本期修改显示旧文字和 Agent 的回应；点击帧号跳到新版本的**同一帧号**，新版本比旧位置短时跳到最后一帧。旧标注的框选不画到新版本上，旧标注也不自动成为新版本的标注，不做两版并排。
 - 每条标「已解决」或「仍有问题」，结果是草稿，自动保存，重启后还在。**全部标完才能提交**（服务端拒绝没标完的提交：`recheck_incomplete`，409，`details.items` 列出没标的旧标注）。
-- 标为仍有问题：草稿里自动出现一条**本期修改**标注：文字沿用旧文字、帧号沿用旧帧号（超出新版本长度取最后一帧；旧终点仍在新版本内才保留）、不带框选，记下来自哪条旧标注（`carriedFrom`），口播句子按新版本的时间表重新填。主编可以改写它的文字、位置、框选，但**不能把去向改成频道规则建议（409 `carried_annotation_locked`），也不能单独删除它（409 `carried_annotation_cannot_delete`）**；改标为「已解决」（或清除核对结果）时它随之移除。
+- 标为仍有问题：草稿里自动出现一条**本期修改**标注：文字沿用旧文字、帧号沿用旧帧号（超出新版本长度取最后一帧；旧终点仍在新版本内才保留）、不带框选，记下来自哪条旧标注（`carriedFrom`），口播句子按新版本的时间表重新填。主编可以改写它的文字、位置、框选，但**不能把去向改成频道规则建议（409 `carried_annotation_locked`），也不能单独删除它（409 `carried_annotation_cannot_delete`）**；改标为「已解决」（或清除核对结果）时它随之移除。**这个锁定只在有效的复审上下文里生效**（请求带 `?context=<contextId>`，且是从待审列表进入的返修版本、那条旧标注仍在对照里）；手动选片重开同一视频、或登记已不是返修版本时，带入的标注和普通标注一样可以改去向、删除。
 - 因此只要有一条仍有问题，结论只能是需返修；全部已解决且没有新增本期修改时可以选通过（可带频道规则建议）。
 
 | 接口 | 说明 |
@@ -183,8 +183,8 @@ npm run register -- \
 |---|---|
 | `GET /api/videos/:sha256/draft` | 草稿 `{sha256, fps, frameCount, annotations}`；没写过则为空列表；既没打开过也没有草稿则 404 |
 | `POST /api/videos/:sha256/draft/annotations` | 新建，`{startFrame, endFrame?, rect?, text?, destination?}`，201 |
-| `PATCH …/annotations/:id` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除 |
-| `DELETE …/annotations/:id` | 删除，204 |
+| `PATCH …/annotations/:id[?context=<contextId>]` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除；带入标注的锁定见[返修登记与复审](#返修登记与复审) |
+| `DELETE …/annotations/:id[?context=<contextId>]` | 删除，204 |
 
 登记：
 
