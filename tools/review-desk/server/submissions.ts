@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Delivery } from "./delivery.ts";
 import type { DraftStore } from "./drafts.ts";
@@ -8,9 +8,10 @@ import { captureScreenshots, type ReviewRecord } from "./reviews.ts";
 /**
  * 记录落盘之后的后续步骤：清草稿、移出待审、记下待送达、截图。
  *
- * 记录一落盘，第一件事就是把这份“已落盘、后续步骤待做”的状态持久地写进状态目录（submissions/<意见 id>.json，
- * 含记录路径、审片上下文、每一步是否做完），然后才逐步做。每一步都是幂等的，失败只记下原因、不影响别的步骤；
- * 进程在任何一步退出，服务启动时扫描没做完的并补做。没做完的在首页“待补做”列表里，可以重试。
+ * 先持久化一条“预备提交”日志（submissions/<意见 id>.json：预先定好的意见标识、记录路径、审片上下文、每一步是否做完），
+ * 再落盘记录，然后才逐步做后续步骤。日志写不出来则整个提交失败、什么都没落盘；因此“记录在而日志不在”不可能出现。
+ * 每一步都是幂等的，失败只记下原因、不影响别的步骤；进程在任何一步退出，服务启动时扫描日志：
+ * 日志在、记录也在 → 续做没做完的步骤；日志在、记录不在 → 这次提交没有发生，清掉日志，草稿不动。没做完的在首页“待补做”列表里，可以重试。
  * 截图失败只影响截图（记在 screenshotErrors 里，不算没做完），不影响送达。
  */
 export const STEPS = ["draft", "registration", "delivery", "screenshots"] as const;
@@ -103,7 +104,7 @@ export class Submissions {
     renameSync(tmp, this.file(e.reviewId));
   }
 
-  /** 记录落盘后的第一件事：持久记下“已落盘、后续步骤待做”。 */
+  /** 记录落盘之前：持久记下“预备提交”日志。写不出来就抛错，调用方不得落盘记录。 */
   begin(input: Omit<Entry, "steps" | "errors" | "screenshotErrors" | "createdAt" | "updatedAt">): void {
     const now = new Date().toISOString();
     this.save({
@@ -116,17 +117,36 @@ export class Submissions {
     });
   }
 
+  /** 撤销日志（记录没能落盘时）。 */
+  abort(reviewId: string): void {
+    try {
+      rmSync(this.file(reviewId), { force: true });
+    } catch {
+      // 撤销不了也没关系：记录不在的日志启动时会被清掉，列表里也不显示
+    }
+  }
+
+  /** 记录落盘之前的崩溃测试点（只给测试）：日志已写、记录未写。 */
+  async beforeRecord(): Promise<void> {
+    await this.d.crashPoint?.("record");
+  }
+
+  private entries(): Entry[] {
+    if (!existsSync(this.dir)) return [];
+    return readdirSync(this.dir)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(join(this.dir, f), "utf8")) as Entry);
+  }
+
   get(reviewId: string): FollowUpView | null {
     const e = this.load(reviewId);
-    return e ? view(e) : null;
+    return e && existsSync(e.recordPath) ? view(e) : null;
   }
 
   /** 没做完的（首页“待补做”列表），按提交时间从新到旧。 */
   incomplete(): FollowUpView[] {
-    if (!existsSync(this.dir)) return [];
-    return readdirSync(this.dir)
-      .filter((f) => f.endsWith(".json"))
-      .map((f) => JSON.parse(readFileSync(join(this.dir, f), "utf8")) as Entry)
+    return this.entries()
+      .filter((e) => existsSync(e.recordPath)) // 记录不在的日志是还没落盘（或没发生）的提交，不算待补做
       .filter((e) => !STEPS.every((s) => e.steps[s]))
       .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
       .map(view);
@@ -141,9 +161,15 @@ export class Submissions {
     return p;
   }
 
-  /** 服务启动时：扫描没做完的，补做本地步骤（不做网络送达，送达在首页列表里由主编重试）。 */
+  /**
+   * 服务启动时扫描日志：记录在的，补做没做完的本地步骤（不做网络送达，送达在首页列表里由主编重试）；
+   * 记录不在的，这次提交没有发生，清掉日志（草稿不动）。
+   */
   async recoverAll(): Promise<void> {
-    for (const f of this.incomplete()) await this.run(f.reviewId);
+    for (const e of this.entries()) {
+      if (!existsSync(e.recordPath)) this.abort(e.reviewId);
+      else if (!STEPS.every((s) => e.steps[s])) await this.run(e.reviewId);
+    }
   }
 
   private async exec(reviewId: string): Promise<FollowUpView> {

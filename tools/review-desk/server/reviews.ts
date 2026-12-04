@@ -72,8 +72,6 @@ export interface SubmitInput {
   recheck?: { previousReviewIds: string[]; items: RecheckItem[] };
   verdict: unknown;
   now?: Date;
-  /** 记录目录的边界检查（登记版本：必须在仓库检出内、不碰 .git）。写入前和建目录后各调用一次，不通过就抛错、什么都不写。 */
-  checkRecordDir?: () => void;
 }
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -122,11 +120,18 @@ function writeNewFileAtomic(path: string, data: string) {
   }
 }
 
+/** 准备好的提交：意见标识、记录路径、记录内容都已定好，但还没有写任何文件。 */
+export interface PreparedReview extends WrittenReview {
+  /** 记录文件的内容（落盘时原样写入）。 */
+  json: string;
+}
+
 /**
- * 提交一份验收意见的第一步：校验 → 记录原子落盘（落盘即已提交）。同步完成，之后的一切（清草稿、移出待审、截图、送达）
- * 都是“落盘后的后续步骤”，由 submissions.ts 记成持久状态再逐步做，失败或进程退出都能找回。
+ * 提交的第一步：校验，并预先定好意见标识、记录路径和记录内容。不写任何文件。
+ * 调用方先把“预备提交”日志持久化（含这里定好的标识和路径），再调用 commitReview 落盘记录；
+ * 这样“记录在而日志不在”的状态不可能出现（见 submissions.ts）。
  */
-export function writeReview(input: SubmitInput): WrittenReview {
+export function prepareReview(input: SubmitInput): PreparedReview {
   const { draft, video, recordDir } = input;
   const { verdict, recheck } = checkSubmittable(draft, input.verdict, input.recheck);
   const submittedAt = (input.now ?? new Date()).toISOString();
@@ -162,14 +167,16 @@ export function writeReview(input: SubmitInput): WrittenReview {
     recheck,
     ...(input.registration ? { ticket: input.registration.ticket, registrationId: input.registration.id } : {}),
   };
+  return { id, verdict, submittedAt, recordPath: join(recordDir, `${base}.json`), recordDir, record, json: JSON.stringify(record, null, 2) + "\n" };
+}
 
-  input.checkRecordDir?.(); // 先查真实路径再建目录：不在仓库外创建目录
-  mkdirSync(recordDir, { recursive: true });
-  input.checkRecordDir?.(); // 建好后再查一次真实目标
-  const recordPath = join(recordDir, `${base}.json`);
-  writeNewFileAtomic(recordPath, JSON.stringify(record, null, 2) + "\n");
-  chmodSync(recordPath, 0o444); // 落盘即已提交：文件也设为只读
-  return { id, verdict, submittedAt, recordPath, recordDir, record };
+/** 提交的第二步：记录原子落盘（落盘即已提交）。 */
+export function commitReview(p: PreparedReview, checkRecordDir?: () => void): void {
+  checkRecordDir?.(); // 先查真实路径再建目录：不在仓库外创建目录
+  mkdirSync(p.recordDir, { recursive: true });
+  checkRecordDir?.(); // 建好后再查一次真实目标
+  writeNewFileAtomic(p.recordPath, p.json);
+  chmodSync(p.recordPath, 0o444); // 落盘即已提交：文件也设为只读
 }
 
 /** 逐条截图（起点帧）存进 dir；已经有的跳过（可重做）。失败只记下来，不抛错。 */

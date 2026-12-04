@@ -486,6 +486,77 @@ describe("落盘后的后续步骤可恢复（C5）", () => {
   });
 });
 
+describe("记录落盘与恢复日志的先后（F2）：先持久化预备日志，再落盘记录", () => {
+  const recordFiles = (t: T) => (existsSync(t.recordDir) ? readdirSync(t.recordDir).filter((f) => f.endsWith(".json")) : []);
+
+  it("状态目录里日志写不出来：提交整体失败，记录目录里没有新记录，草稿和待审原样；修好后再提交只有一份记录", async () => {
+    const t = await boot();
+    await oneNote(t);
+    writeFileSync(join(t.stateDir, "submissions"), "挡住日志目录的普通文件");
+    const { res } = await t.submit();
+    expect(res.status).toBe(500);
+    expect(recordFiles(t)).toEqual([]); // 什么都没落盘
+    expect(await draftOf(t)).toHaveLength(1); // 草稿不动
+    expect(await pendingRegs(t)).toHaveLength(1);
+    expect(await deliveries(t, true)).toEqual([]);
+    rmSync(join(t.stateDir, "submissions"));
+    const ok = await t.submit();
+    expect(ok.res.status).toBe(201);
+    expect(recordFiles(t)).toHaveLength(1);
+  });
+
+  it("手动选片同样：日志写不出来就不落盘，视频旁没有记录", async () => {
+    const t = await boot();
+    await t.openManual();
+    await t.note({ startFrame: 5, text: "手动的" });
+    writeFileSync(join(t.stateDir, "submissions"), "挡住日志目录的普通文件");
+    expect((await t.submit()).res.status).toBe(500);
+    expect(readdirSync(t.videoDir).filter((f) => f.endsWith(".json"))).toEqual([]);
+    expect(await draftOf(t)).toHaveLength(1);
+  });
+
+  it("日志已写、记录还没写时进程退出：重启后这次提交算没有发生——日志清掉，草稿不动，没有未送达或待补做；再提交只有一份", async () => {
+    const t = await boot({ crashAt: "record" });
+    await oneNote(t);
+    expect((await t.submit()).res.status).toBe(500);
+    expect(recordFiles(t)).toEqual([]);
+    expect(readdirSync(join(t.stateDir, "submissions")).filter((f) => f.endsWith(".json"))).toHaveLength(1); // 日志在
+    expect(await followups(t)).toEqual([]); // 记录不在的日志不当成待补做
+    await t.restart();
+    expect(readdirSync(join(t.stateDir, "submissions")).filter((f) => f.endsWith(".json"))).toEqual([]); // 清掉了
+    expect(await draftOf(t)).toHaveLength(1);
+    expect(await followups(t)).toEqual([]);
+    expect(await deliveries(t, true)).toEqual([]);
+    expect(await pendingRegs(t)).toHaveLength(1);
+    const ok = await t.submit();
+    expect(ok.res.status).toBe(201);
+    expect(recordFiles(t)).toHaveLength(1);
+    expect(ok.body.delivery.delivered).toBe(true);
+  });
+
+  it("记录写入本身失败（记录目录位置被普通文件占着）：日志随之撤销，不留下待补做，草稿不动", async () => {
+    const t = await boot();
+    await oneNote(t);
+    mkdirSync(join(t.repo, "episodes", "ep01"), { recursive: true });
+    writeFileSync(t.recordDir, "占着记录目录位置的普通文件");
+    expect((await t.submit()).res.status).toBe(500);
+    expect(await followups(t)).toEqual([]);
+    expect(readdirSync(join(t.stateDir, "submissions")).filter((f) => f.endsWith(".json"))).toEqual([]);
+    expect(await draftOf(t)).toHaveLength(1);
+  });
+
+  it("日志在、记录也在（记录已写、后续没做）时重启：续做后续步骤（草稿清空、记下待送达），不重复生成记录", async () => {
+    const t = await boot({ crashAt: "draft" });
+    await oneNote(t);
+    expect((await t.submit()).res.status).toBe(500);
+    expect(recordFiles(t)).toHaveLength(1);
+    await t.restart();
+    expect(recordFiles(t)).toHaveLength(1);
+    expect(await draftOf(t)).toEqual([]);
+    expect(await deliveries(t)).toHaveLength(1);
+  });
+});
+
 describe("送达目标固定，推送后验证（C7）", () => {
   it("推送失败后切到别的分支重试：不会把别的分支的推送当成送达；切回原分支重试才成功，远端确有记录", async () => {
     const t = await boot();
