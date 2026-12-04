@@ -14,7 +14,7 @@ afterAll(async () => {
 
 /** 每个测试自己的状态目录和视频副本（相同内容的视频校验值相同，不能共用草稿与记录目录）。 */
 const source = makeVideo(work, "source.mp4", { fps: "25", seconds: 4 }); // 100 帧
-async function boot(crashPoint?: (step: string, videoPath: string) => void) {
+async function boot(crashPoint?: (step: string, videoPath: string) => void | Promise<void>) {
   const n = counter++;
   const stateDir = join(work, `state-${n}`);
   const videoDir = join(work, `video-${n}`);
@@ -156,6 +156,25 @@ describe("提交：记录与截图", () => {
     expect(body.screenshotErrors).toHaveLength(1);
     expect(body.screenshotErrors[0].annotationId).toBe(a.id);
     expect(body.screenshotErrors[0].message).toBeTruthy();
+  });
+});
+
+describe("同一个版本同时到达的两个提交", () => {
+  it("第一个还在处理时（日志已写、记录未写）第二个到达：被拒 409 submit_in_progress；只有一份记录", async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const t = await boot(async (step) => {
+      if (step === "record") await gate; // 把第一个提交停在“日志已写、记录未写”
+    });
+    await t.note({ startFrame: 5, text: "甲" });
+    const first = t.submit("needs-revision");
+    await new Promise((r) => setTimeout(r, 200));
+    const second = await t.submit("needs-revision");
+    expect(second.status).toBe(409);
+    expect((await second.json()).error.code).toBe("submit_in_progress");
+    release();
+    expect((await first).status).toBe(201);
+    expect(readdirSync(t.videoDir).filter((f) => f.endsWith(".json"))).toHaveLength(1);
   });
 });
 
