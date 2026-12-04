@@ -6,10 +6,12 @@ import { fileURLToPath } from "node:url";
 import { DraftStore } from "./drafts.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
+import { Transcripts } from "./transcripts.ts";
 import { VideoRegistry } from "./registry.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { draftRoutes } from "./routes/drafts.ts";
 import { reviewRoutes } from "./routes/reviews.ts";
+import { transcriptRoutes } from "./routes/transcripts.ts";
 import { videoRoutes } from "./routes/videos.ts";
 
 export interface ServerOptions {
@@ -39,8 +41,10 @@ const MIME: Record<string, string> = {
 export async function startServer(opts: ServerOptions = {}): Promise<RunningServer> {
   const stateDir = resolve(opts.stateDir ?? defaultStateDir());
   const webDir = opts.webDir ?? fileURLToPath(new URL("../dist", import.meta.url));
-  const ctx: Ctx = { stateDir, videos: new VideoRegistry(), drafts: new DraftStore(stateDir) };
-  const routes: Route[] = [videoRoutes, draftRoutes, reviewRoutes];
+  const transcripts = new Transcripts(stateDir);
+  const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds));
+  const ctx: Ctx = { stateDir, videos: new VideoRegistry(), drafts, transcripts };
+  const routes: Route[] = [videoRoutes, transcriptRoutes, draftRoutes, reviewRoutes];
 
   const server = createServer(async (req, res) => {
     try {

@@ -4,6 +4,7 @@ import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation, type Rect } from "./drafts.ts";
 import type { ReviewResult } from "./reviews.ts";
+import { currentSentence, loadTranscript, setTranscript, type TranscriptView } from "./transcript.ts";
 import { clampFrame, frameSeekTime, frameToSeconds, secondsToFrame } from "./frames.ts";
 
 interface VideoInfo {
@@ -31,6 +32,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [path, setPath] = useState("");
+  const [transcriptPath, setTranscriptPath] = useState("");
 
   const load = async (task: () => Promise<Response>) => {
     setBusy(true);
@@ -59,7 +61,10 @@ export function App() {
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file)
-                load(() => fetch(`/api/videos/upload?name=${encodeURIComponent(file.name)}`, { method: "POST", body: file }));
+                load(() => fetch(`/api/videos/upload?name=${encodeURIComponent(file.name)}${transcriptPath.trim() ? `&transcript=${encodeURIComponent(transcriptPath.trim())}` : ""}`, {
+                    method: "POST",
+                    body: file,
+                  }));
               e.target.value = "";
             }}
           />
@@ -72,7 +77,7 @@ export function App() {
                 fetch("/api/videos/open", {
                   method: "POST",
                   headers: { "content-type": "application/json" },
-                  body: JSON.stringify({ path: path.trim() }),
+                  body: JSON.stringify({ path: path.trim(), transcriptPath: transcriptPath.trim() || undefined }),
                 }),
               );
           }}
@@ -86,6 +91,14 @@ export function App() {
           />
           <button type="submit">打开</button>
         </form>
+        <input
+          type="text"
+          placeholder="可选：逐词时间表的绝对路径"
+          value={transcriptPath}
+          onChange={(e) => setTranscriptPath(e.target.value)}
+          data-testid="transcript-input"
+          title="不填则不显示口播句子；选文件或按路径打开时都会用到"
+        />
         {busy && <span>正在读取并计算校验值…</span>}
       </section>
       {error && (
@@ -109,6 +122,15 @@ function Player({ info }: { info: VideoInfo }) {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const { fps, frameCount, sha256 } = info;
+
+  // ---- 逐词时间表（没有或有问题时按没有处理，不阻止审片）----
+  const [transcript, setTranscriptView] = useState<TranscriptView>({ status: "none", path: null, sentences: [] });
+  useEffect(() => {
+    void loadTranscript(sha256)
+      .then(setTranscriptView)
+      .catch((e) => setTranscriptView({ status: "error", path: "", sentences: [], message: (e as Error).message }));
+  }, [sha256]);
+  const spoken = currentSentence(transcript.sentences, (frame + 0.5) / fps);
 
   // ---- 标注草稿 ----
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
@@ -431,6 +453,23 @@ function Player({ info }: { info: VideoInfo }) {
               )}
             </div>
           </div>
+          {transcript.status === "ok" && (
+            <div className="sentence" data-testid="sentence-box">
+              <span className="label">口播</span>
+              <span className="text" data-testid="sentence">
+                {spoken?.text ?? ""}
+              </span>
+              <button title={transcript.path} onClick={() => void setTranscript(sha256, null).then(setTranscriptView)} data-testid="transcript-clear">
+                不用时间表
+              </button>
+            </div>
+          )}
+          {transcript.status === "error" && (
+            <div role="alert" className="error" data-testid="transcript-error">
+              逐词时间表用不了，已按没有时间表处理（播放和标注不受影响）：{transcript.message}{" "}
+              <button onClick={() => void setTranscript(sha256, null).then(setTranscriptView)}>不再提示</button>
+            </div>
+          )}
           <Timeline
             frameCount={frameCount}
             frame={frame}

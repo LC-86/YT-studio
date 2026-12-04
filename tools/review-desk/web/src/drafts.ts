@@ -17,6 +17,8 @@ export interface Annotation {
   rect: Rect | null;
   text: string;
   destination: Destination;
+  /** 起始帧所在的口播句子原文；服务端填入，没有时为 null。 */
+  spokenSentence: string | null;
 }
 
 export const DESTINATION_LABEL: Record<Destination, string> = {

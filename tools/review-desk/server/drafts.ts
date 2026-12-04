@@ -28,6 +28,8 @@ export interface Annotation {
   rect: Rect | null;
   text: string;
   destination: Destination;
+  /** 起始帧所在时刻的口播句子原文；由服务端填入，没有时间表或该时刻没有口播时为 null。 */
+  spokenSentence: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -67,10 +69,16 @@ function parseRect(v: unknown): Rect {
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
 
+/** 取某版本某一时刻（秒）的口播句子原文。 */
+export type SentenceLookup = (sha256: string, seconds: number) => string | null;
+
 /** 草稿存储：状态目录下 drafts/<校验值>.json，每次改动立即落盘。 */
 export class DraftStore {
   private dir: string;
-  constructor(stateDir: string) {
+  constructor(
+    stateDir: string,
+    private sentenceAt: SentenceLookup = () => null,
+  ) {
     this.dir = join(stateDir, "drafts");
   }
 
@@ -115,6 +123,7 @@ export class DraftStore {
       rect: null,
       text: "",
       destination: "this-episode",
+      spokenSentence: null,
       createdAt: now,
       updatedAt: now,
     };
@@ -158,6 +167,8 @@ export class DraftStore {
     if (a.endFrame !== null && a.endFrame <= a.startFrame) throw bad("endFrame 必须晚于 startFrame；时间点标注不要填 endFrame");
     a.startSeconds = round(a.startFrame / fps);
     a.endSeconds = a.endFrame === null ? null : round(a.endFrame / fps);
+    // 口播句子随起始帧：取这一帧画面中点的时刻（与网页跳帧落点一致）所在的句子
+    if (creating || "startFrame" in input) a.spokenSentence = this.sentenceAt(draft.sha256, (a.startFrame + 0.5) / fps);
     if ("rect" in input) a.rect = input.rect === null ? null : parseRect(input.rect);
     if ("text" in input) {
       if (typeof input.text !== "string") throw bad("text 必须是字符串");
