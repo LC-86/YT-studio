@@ -11526,8 +11526,8 @@
      "type": "frames",
      "id": "H-qr-flip",
      "src": "episodes/01-page-three/assets/full/ghj/qr-flip/f-%03d.png",
-     "fps": 30,
-     "count": 14,
+     "fps": 60,
+     "count": 28,
      "clock": {
       "start": 419.261,
       "end": 419.728

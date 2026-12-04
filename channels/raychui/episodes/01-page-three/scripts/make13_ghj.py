@@ -21,7 +21,8 @@ P30（季报：拿掉名词）
 - qr-front.png / qr-back.png   “Quarterly report” 名词卡与空白背面（三条写字的浅线）。撕边，同一撕口。
                     v2：正面是开头那张第三页的缩印（opening-v2/page3-sheet + opening/page3-q3，带 PAGE 3 页签和本季柱形），
                     上方藏青 NOUN 色带写 Quarterly report——观众一眼认出是开头的季报（v1 只有字）。
-- qr-flip/f-000…f-013.png      名词卡沿左边铰链翻到背面：14 帧、30 fps，第 7 帧换成背面；第 0 帧即 qr-front，第 13 帧即 qr-back。
+- qr-flip/f-000…f-027.png      名词卡沿左边铰链翻到背面：28 帧、60 fps（0.47 秒），第 14 帧换成背面；第 0 帧即 qr-front，第 27 帧即 qr-back。
+                    v2：原来 14 帧、30 fps；正面换成深色缩印后每一步变化太大，检查工具判成画面突变，改成每 1/60 秒一帧。
 P35（Dantzig）
 - blackboard.png    深色黑板（示意）：两道统计题的粉笔草写（只是记号和式子，不是真题、不写结论，每道以 “= ?” 收尾），
                     上方留标题位置，右下角粉笔小字 Berkeley · 1939；木框左下角印 Illustration。撕边。
@@ -611,7 +612,7 @@ def persp(im: Image.Image, dst, src) -> Image.Image:
     return im.transform(im.size, Image.PERSPECTIVE, solve(A, B), Image.BICUBIC)
 
 
-FLIP_N, FLIP_HINGE = 14, 18  # 帧数；铰链 x（成图像素，即撕边纸的左沿 = 投影留白 18）
+FLIP_N, FLIP_FPS, FLIP_HINGE = 28, 60, 18  # 帧数、帧率；铰链 x（成图像素，即撕边纸的左沿 = 投影留白 18）
 
 
 def flip_frames(front: Path, back: Path, outdir: Path):
@@ -943,7 +944,7 @@ def contact(reg: Reg, out: Path):
             tiles.append((Image.open(OUT / f).convert("RGBA"), f, it["display_width"]))
             im, label = b, "window.png + window-flashy.png"
         tiles.append((im, label, it["display_width"]))
-    for k in (0, 4, 6, 7, 9, 13):
+    for k in (0, 8, 12, 14, 18, 27):
         tiles.append((Image.open(OUT / f"qr-flip/f-{k:03d}.png").convert("RGBA"), f"qr-flip/f-{k:03d}.png", 230))
     sheet_w, pad, lab_h = 2200, 26, 30
     lf = ImageFont.truetype(str(FONTS / "Inter-500.ttf"), 17)
@@ -1041,7 +1042,7 @@ def main():
     swap = flip_frames(OUT / "qr-front.png", OUT / "qr-back.png", OUT / "qr-flip")
     reg.items.append({"file": "qr-flip/f-%03d.png", "size": made_f["size"], "window": made_f["window"], "display_width": round(made_f["size"][0] / K),
                       "nature": "illustration", "segments": ["P30"], "text": ["NOUN", "Quarterly report"],
-                      "frames": FLIP_N, "fps": 30, "swap_frame": swap, "frame_first": "f-000 = qr-front.png", "frame_last": f"f-{FLIP_N - 1:03d} = qr-back.png",
+                      "frames": FLIP_N, "fps": FLIP_FPS, "swap_frame": swap, "frame_first": "f-000 = qr-front.png", "frame_last": f"f-{FLIP_N - 1:03d} = qr-back.png",
                       "hinge": f"left edge of the paper (x = {FLIP_HINGE} px in the frame)", "spots": reg.items[-1]["spots"],
                       "note": f"沿左边铰链翻，中间压扁、变暗，自由边略放大；第 {swap} 帧起是背面。同 qr-front 的位置和 display_width 摆放。"})
 

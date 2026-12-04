@@ -155,12 +155,13 @@ def build(cx, t_end=436.4):
     cx.act("flip", R_, t_fl, t_fl + 1.2)
     t_q = r3(t_fl + 0.4 - 7 / 30)
     qf["show"] = [{"from": qf["show"][0]["from"], "to": t_q}]
-    fl = frames("H-qr-flip", L.FULL + "ghj/qr-flip/f-%03d.png", qf["x"], qf["y"], qf["params"]["width"], t_q, count=14, rot=-1)
-    fl["show"] = [{"from": t_q, "to": r3(t_q + 14 / 30)}]
+    # v2：翻面序列帧 28 张、60 fps（v1 14 张、30 fps；正面换成深色缩印后每一步变化太大，检查工具判成画面突变），时长不变
+    fl = frames("H-qr-flip", L.FULL + "ghj/qr-flip/f-%03d.png", qf["x"], qf["y"], qf["params"]["width"], t_q, count=28, fps=60, rot=-1)
+    fl["show"] = [{"from": t_q, "to": r3(t_q + 28 / 60)}]
     cx.put("home", fl)
     back, _ = L.sheet("H-qr-back", A, "qr-back", qf["x"], qf["y"], None, children=[_qr_shadow("H-qr-back")])
-    back.update({"rotate": -1, "show": L.show(t_q + 14 / 30)})
-    cx.put("home", back, qb, t_q + 14 / 30)
+    back.update({"rotate": -1, "show": L.show(t_q + 28 / 60)})
+    cx.put("home", back, qb, t_q + 28 / 60)
     cx.act("think", R_, W.s("P30", "What") + 0.1, W.e("P30", "do?") - 0.05)
     cx.walk(HQB, 423.0, 423.4, facing=L_)
     lines = [("half an hour", "half", 0.6), ("understand the cause", "understand", 0.8), ("decide under uncertainty", "make", 0.9)]
