@@ -18,7 +18,7 @@ from b13_e import YH, HS_L, HP_K, F_HSL, pointer_up, ring, frames, peel
 from b13_d import label
 from b13_lib import L_, R_, W, CORAL, RED, r3
 
-H1, H2, H2B, H3, H3B, HQ, HQB = 19400, 18700, 18640, 18400, 18300, 20200, 20140
+H1, H2, H2B, H3, H3B, HQ, HQB = 19400, 18700, 18640, 18400, 18300, 20100, 20040   # HQ 离首页区左界 150：镜头不算停进首页区（规则 4）
 HH = H2                    # 旧名（别的章引用）
 A = "ghj"
 
@@ -173,9 +173,10 @@ def build(cx, t_end=436.4):
         w_["wipe"] = L.wipe(tw, d)
         cx.put("home", w_, (qf["x"] + ln["x"], qf["y"] + ln["y_baseline"] - 31, qf["x"] + ln["x"] + ln["w"], qf["y"] + ln["y_baseline"] + 2), tw)
     cx.walk(HQ, 429.8, 430.2, facing=R_)
-    cx.act("nod", R_, W.s("P30", "That") + 0.05, 433.0)          # v2：点头不伸手（伸手会挡三行）；433.5 起走回 G2（3220 像素，限速内要 8.2 秒）
-    fq = L.frame_box((HQ - 70, qb[1] - 40, 21250, YH - 5), zig=(HQ, YH), s_max=0.95)
-    # 季报卡正面、空白面要静读（3 秒、4 秒），写三行时推近一点；433.5 小炸起步往右走，镜头先留到 434.4（他在画内走）
+    cx.act("nod", R_, W.s("P30", "That") + 0.05, 433.0)          # v2：点头不伸手（伸手会挡三行）；433.2 起走回 G2（3320 像素，限速内要 8.5 秒）
+    # 取景右边只带一点首页：画面一半以上落在首页区就算镜头先进了首页区（小炸还在 h 区），规则 4 不过
+    fq = L.frame_box((HQ - 70, qb[1] - 40, qb[2] + 120, YH - 5), zig=(HQ, YH), s_max=0.95)
+    # 季报卡正面、空白面要静读（3 秒、4 秒），写三行时推近一点；433.2 小炸起步往右走，镜头先留到 434.4（他在画内走）
     cam.beats(tq, 434.4, fq, [(418.6, 20, 0, 0.0), (424.2, -30, 0, 0.03), (426.6, -40, -10, 0.04)], move=1.0)
     return {"HH": HH, "HQ": HQ}
 

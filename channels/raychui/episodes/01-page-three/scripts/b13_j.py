@@ -4,7 +4,7 @@ P35：走到 J1，左边拍上黑板（Berkeley · 1939，示意），右边拍�
      交卷（呈上）；再举高教鞭，黑板标题换成 “Two unsolved statistics problems”；吃惊。
 P36：走到 J2（黑板左边），拍上一英里卡（One mile / May 1954 / 46 days later，留 3 秒）；圈 46 days later；
      左上点出伦敦马拉松计时牌（Sawe 1:59:30），第二名那行（Kejelcha 1:59:41）在 finished second 亮起（留 5 秒）。
-P37：想；举高教鞭圈第二行（a person who's already tried）；随后一路往左走到第三页正下方（K 章），途中拉远看见第三页。
+P37：想；举高教鞭圈第二行（a person who's already tried）；随后一路往左走到第三页正下方（K 章），途中经过一小块星空。
 """
 
 import b13_lib as L
@@ -12,7 +12,7 @@ from b13_c import sticky
 from b13_d import label
 from b13_e import up_card, pointer_up, ring
 from b13_i import YL, seat
-from b13_lib import L_, R_, W, MUTED, NAVY, r3
+from b13_lib import L_, R_, W, MUTED, NAVY, CORAL, GREEN, r3
 
 K1 = 10370                 # K 章第一站（第三页正下方的下排）
 
@@ -29,18 +29,59 @@ def overlay(cx, st, id_, name, base, t, d=0.6, area="ghj"):
     return e, box
 
 
+def _circle(cx_, cy_, r):
+    return f"M {cx_ - r} {cy_} a {r} {r} 0 1 0 {2 * r} 0 a {r} {r} 0 1 0 {-2 * r} 0 Z"
+
+
+def _fill(d, color, opacity=None):
+    f = {"d": d, "fill": color, "stroke": color, "strokeWidth": 3, "linejoin": "round"}
+    if opacity is not None:
+        f["opacity"] = opacity
+    return f
+
+
+PAPER = "#FBF8F1"
+
+
 def deco(cx, st):
     """v2 页边小件：三段长走路经过的空纸上放和故事有关的小东西（一直在墙上，不算新内容；开头 0–72 秒看不到）。
-    I→J 路上 Berkeley · 1939 小签（Dantzig 的统计课）；J1→J2 路上一段跑道线（一英里）；J→K 路上几颗连线的星（K 章业余天文）。"""
-    cx.put(st, sticky("J-deco-berkeley", 16820, 2470, 230, headline="Berkeley · 1939", body="statistics class", paper="kraft", rot=-4))
-    lanes = [L.stroke(f"M 0 {46 + 24 * k} C 200 {12 + 24 * k}, 440 {12 + 24 * k}, 640 {46 + 24 * k}", MUTED, 3) for k in range(4)]
-    cx.put(st, L.path("J-deco-track", 14360, 2600, 640, 150, lanes, opacity=0.6))
-    cx.put(st, label("J-deco-mile", "1 mile = 4 laps", 14560, 2560, 22, MUTED, None, -2))
-    stars = [(0, 60), (90, 18), (170, 70), (260, 30), (330, 96)]
-    pts = " L ".join(f"{x + 10} {y + 10}" for x, y in stars)
-    sk = [L.stroke(f"M {pts}", MUTED, 2, opacity=0.7)] + [
-        L.stroke(f"M {x + 10 - 7} {y + 10} L {x + 10 + 7} {y + 10} M {x + 10} {y + 10 - 7} L {x + 10} {y + 10 + 7}", NAVY, 3) for x, y in stars]
-    cx.put(st, L.path("J-deco-stars", 11420, 2470, 360, 130, sk))
+    v2 复查：细线小画墨量太少（497–500、548–552 仍有 3 秒多几乎白纸），换成实心的：
+    I→J 路上一面 Berkeley 1939 三角旗和一只“迟到”挂钟（口播 turned up late … at Berkeley in 1939）；
+    J1→J2 路上一段跑道线（一英里）；J→K 路上一小块星空（K 章业余天文，“an unlikely place”）。
+    摆在 J1、J2、K1 三处取景的画外（夹缝里），只在走路时看得见。"""
+    # 三角旗：16470–16900，挂在小炸头顶上方；上沿低于 J1 取景上沿（2264），走近黑板时不被切
+    px, py = 16470, 2300
+    flag = [_fill("M 8 10 Q 210 52 418 92 Q 210 132 8 176 Q 0 92 8 10 Z", NAVY),
+            L.stroke("M 2 -6 L 2 236", MUTED, 7)]
+    cx.put(st, L.path("J-deco-pennant", px, py, 430, 240, flag))
+    cx.put(st, label("J-deco-pennant-1", "BERKELEY", px + 34, py + 44, 40, PAPER, None, 6))
+    cx.put(st, label("J-deco-pennant-2", "1939", px + 60, py + 96, 32, PAPER, None, 6))
+    # 挂钟：圆心 (16340, 2400)，九点过一刻，旁边珊瑚色 late!
+    ccx, ccy, r = 92, 92, 84
+    ticks = " ".join(f"M {ccx + 58 * dx} {ccy + 58 * dy} L {ccx + 70 * dx} {ccy + 70 * dy}" for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
+    clock = [_fill(_circle(ccx, ccy, r), NAVY), _fill(_circle(ccx, ccy, r - 17), PAPER),
+             L.stroke(ticks, NAVY, 6), L.stroke(f"M {ccx} {ccy} L {ccx} {ccy - 50}", NAVY, 9), L.stroke(f"M {ccx} {ccy} L {ccx + 40} {ccy + 8}", NAVY, 9),
+             _fill(_circle(ccx, ccy, 9), CORAL)]
+    cx.put(st, L.path("J-deco-clock", 16340 - ccx, 2400 - ccy, 2 * ccx, 2 * ccy, clock))
+    cx.put(st, label("J-deco-late", "late!", 16190, 2492, 34, CORAL, None, -6))
+    # 跑道：14270–14590（J2 取景右沿 14240 与 J1 取景左沿 14630 之间的夹缝），珊瑚色跑道圈、绿色内场，同一英里卡上的小图
+    tw, th = 320, 140
+    track = [_fill(f"M 42 {th / 2} a 118 34 0 1 0 236 0 a 118 34 0 1 0 -236 0 Z", GREEN),
+             {"d": f"M 22 {th / 2} a 138 52 0 1 0 276 0 a 138 52 0 1 0 -276 0 Z", "stroke": CORAL, "strokeWidth": 34},
+             {"d": f"M 22 {th / 2} a 138 52 0 1 0 276 0 a 138 52 0 1 0 -276 0 Z", "stroke": PAPER, "strokeWidth": 2, "opacity": 0.8}]
+    cx.put(st, L.path("J-deco-track", 14270, 2215, tw, th, track))
+    cx.put(st, label("J-deco-mile", "1 mile = 4 laps", 14320, 2372, 24, NAVY, None, -2))
+    # 星空：11150–11610，深蓝底、奶油色星和连线、一弯黄月
+    sw, sh = 460, 262
+    sky = [_fill(f"M 14 6 Q {sw / 2} 0 {sw - 10} 10 Q {sw} {sh / 2} {sw - 6} {sh - 12} Q {sw / 2} {sh} 10 {sh - 6} Q 0 {sh / 2} 14 6 Z", NAVY)]
+    stars = [(70, 170), (150, 96), (238, 150), (318, 74), (392, 128)]
+    sky.append(L.stroke("M " + " L ".join(f"{x} {y}" for x, y in stars), PAPER, 3, opacity=0.55))
+    for x, y in stars:
+        sky.append(L.stroke(f"M {x - 11} {y} L {x + 11} {y} M {x} {y - 11} L {x} {y + 11}", PAPER, 5))
+    for x, y in ((40, 60), (210, 40), (280, 220), (430, 210), (120, 230), (360, 30)):
+        sky.append(_fill(_circle(x, y, 4), PAPER))
+    sky.append(_fill(f"M 400 34 a 30 30 0 1 0 22 52 a 24 24 0 1 1 -22 -52 Z", "#F2C14E"))
+    cx.put(st, L.path("J-deco-stars", 11150, 2205, sw, sh, sky))
 
 
 def build(cx, t_end=550.9):
@@ -50,7 +91,8 @@ def build(cx, t_end=550.9):
     # ------------------------------------------------------------------ P35：Dantzig
     tj = 500.55
     cx.walk(J1, 494.1, tj, facing=L_)
-    cam.via(498.3, (16900, 2520, 0.55))                                # 换章：右边还看得见 I 章末的卡，路上有 Berkeley · 1939 的页边小签
+    # 换章：镜头跟着小炸走，三角旗和挂钟在画里（v1/v2 初版拉远到 ×0.55，画面几乎白纸）
+    cam.via(498.4, L.frame_box((16180, 2290, 16900, YL), zig=(16450, YL), s_max=0.72))
     t = cx.slap(tj + 0.05, L_)
     bb, bbb = cx.slap_sheet(st, "J-blackboard", "ghj", "blackboard", t, L_, rot=-0.6,
                             tapes=[L.tape("cream", 60, -8, 110, -5), L.tape("cream", 560, -8, 110, 4)])
@@ -74,6 +116,8 @@ def build(cx, t_end=550.9):
     # ------------------------------------------------------------------ P36：一英里、马拉松
     tj2 = 519.7                                       # v2：黑板新标题写出（512.9）后留到 515.0 再走，读满 2.5 秒
     cx.walk(J2, 515.0, tj2, facing=L_)
+    cam.via(517.5, (14480, 2720, 0.6))                # 走向 J2 时略拉远：黑板还在画里，J2 那片墙也进来（不再是小炸一个人在白纸上）
+    cam.via(518.6, (13880, 2668, 0.72))               # 黑板出画后经过跑道小画
     t = cx.slap(tj2 + 0.05, L_)
     tr, trb = cx.slap_sheet(st, "J-track", "ghj", "track", t, L_, rot=-1, tapes=[L.tape("cream", 170, -10, 110, -3)])
     sp = L.asset("ghj", "track")["spots"][2]
@@ -99,7 +143,8 @@ def build(cx, t_end=550.9):
     cx.put(st, ring("J-row2-ring", (mr["x"] + r2["x"] + r2["w"] / 2, mr["y"] + r2["y"] + r2["h"] / 2), r2["w"] / 2 + 12, r2["h"] / 2 + 8, t0 + 0.3, 72))
     # “How far did they actually get? There's a good example in an unlikely place.”：一路往左走到 K 章（第三页正下方）
     cx.walk(K1, 543.55, 551.4, facing=L_)
-    cam.via(547.5, (11700, 2320, 0.5))                                 # 换章拉远：看见上面第三页那一排
+    # 换章：镜头跟着走，经过那一小块星空；上沿压在第三页那一排下面（v1 拉远到 ×0.5，第三页的卡被上沿切成半截）
+    cam.via(549.2, (11350, 2637, 0.72))
 
     # ------------------------------------------------------------------ 镜头
     # v2：镜头少动——黑板标题、一英里卡、比分牌各自落下后静住让人读
