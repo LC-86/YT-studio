@@ -169,7 +169,8 @@ test("v11 样片：选片、标注、选结论、提交、拿到记录和截图"
   await expect(page.getByTestId("verdict-approved")).toBeDisabled();
   await page.getByTestId("verdict-needs-revision").check();
   await page.getByTestId("submit").click();
-  await expect(page.getByTestId("submit-done")).toBeVisible();
+  // 真实样片提交要对 60 帧每秒的 1080p 视频逐条截图；整套并行重复跑时 ffmpeg 争抢 CPU，默认的 5 秒不够
+  await expect(page.getByTestId("submit-done")).toBeVisible({ timeout: 30_000 });
   const recordPath = await page.getByTestId("record-path").innerText();
   expect(dirname(recordPath)).toBe(dir);
   const record = JSON.parse(readFileSync(recordPath, "utf8"));

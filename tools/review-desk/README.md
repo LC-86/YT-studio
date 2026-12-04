@@ -214,7 +214,7 @@ npm run register -- \
 
 ## 测试
 
-- `npm test`：vitest（含 `test/guard.test.ts` 请求防护、`test/picker.test.ts` 文件选择出口），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
+- `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号、`video-change` 视频文件变化、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
 - 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
 - 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）**不得在主 Mac 桌面运行**，经 `ai-test` 走 Docker：
@@ -231,7 +231,7 @@ npm run register -- \
 
 Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（版本与 ai-test 的镜像一致，1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列，`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列，`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`、`draft-sync`、`video-change`；`draft-sync` 在浏览器里给请求注入延迟或失败，复现保存乱序、保存失败、提交等待期编辑等只有浏览器里才有的时序问题）。
 
 实现备忘：
 

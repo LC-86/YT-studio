@@ -90,6 +90,7 @@ test("时间表坏掉或不存在：界面给出提示，按没有时间表处�
     await expect(page.getByTestId("annotation")).toHaveCount(1);
     await expect(page.getByTestId("annotation-sentence")).toHaveCount(0);
     await page.getByTestId("delete").click();
+    await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存"); // 删除确认落盘后再离开页面，否则慢的机器上删除请求会被导航掐掉
   }
 });
 
