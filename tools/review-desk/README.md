@@ -15,7 +15,7 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
 可选：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N` / `REVIEW_DESK_PORT`；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（默认 `~/.review-desk`，仅在需要写入时才创建；测试指向临时目录）。需要本机有 `ffmpeg`/`ffprobe`。网页源码改动后运行 `npm run build`。
 
-本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
+本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
 
 **请求防护**：服务只监听 `127.0.0.1`，但浏览器里别的网站也能向它发请求，所以每个请求都先过 `server/guard.ts`：Host 必须是 `127.0.0.1`、`localhost` 或 `[::1]` 加本服务端口（否则 403 `forbidden_host`）；带 `Origin` 的请求其 Origin 必须与本服务同源（否则 403 `forbidden_origin`）；写请求（非 GET/HEAD）只收 `Content-Type: application/json`（否则 415 `unsupported_content_type`）。登记命令不带 Origin、发 JSON，照常可用；自己写脚本调接口时记得带 `content-type: application/json`（即使没有请求体）。
 
@@ -56,7 +56,17 @@ npm run register -- \
 - 登记存在 `<状态目录>/registrations/<标识>.json`，“已提交”存在 `<状态目录>/registration-status/<标识>.json`，都不在任何仓库检出里，也不写回记录。重启服务后待审列表还在。
 - 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`、`responses`、`recheckItems`（非返修登记依次为 `null`、`[]`、`[]`，返修登记见[返修登记与复审](#返修登记与复审)）、`registeredAt`、`updatedAt`。
 - 从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。
-- 从列表进入后重启服务：不用重新打开，按校验值找回登记，草稿、播放、提交照常（仍写进登记的记录目录）。登记带的时间表路径在打开时交给 `Transcripts.set`（`server/app.ts` 的 `ctx.openRegistered`）。
+- 从列表进入后重启服务：不用重新打开，草稿、播放照常（按校验值找回视频文件），提交带着打开时拿到的审片上下文标识，仍写进登记的记录目录（见[审片上下文](#审片上下文)）。登记带的时间表路径在打开时交给 `Transcripts.set`（`server/app.ts` 的 `ctx.openRegistered`）。
+
+## 审片上下文
+
+提交去哪里**不按视频校验值去猜**：同一个视频内容可以被手动打开，也可以登记到好几张验收票。所以每次打开视频（`POST /api/videos/open`、`POST /api/registrations/:id/open`）服务端都生成一个**审片上下文**，返回它的标识 `contextId`，记下是“手动”还是某条登记（`<状态目录>/contexts/<标识>.json`，含校验值、种类、登记标识、打开用的视频路径，重启后仍然有效）。
+
+- 提交 `POST /api/videos/:sha256/reviews` 必须带 `contextId`；提交目的地只由它决定：手动 → 记录在**这次打开的视频文件旁边**、不做 Git 提交、不发评论，登记仍是待审；登记 → 写进该登记的记录目录并送达。同一视频登记到两张票时，各自的页面提交到各自的票。
+- 不带 `contextId`：400 `bad_request`；找不到（状态目录里没有）：409 `review_context_not_found`；属于另一个版本：409 `review_context_mismatch`；绑定的登记没有了：409 `registration_not_found`——都不会写任何东西，界面提示重新打开视频。
+- 复审对照 `GET/PUT /api/videos/:sha256/recheck…` 带 `?context=<contextId>`：只有登记上下文且该登记是返修版本才有复审。
+- 草稿仍按校验值唯一，不受上下文影响；播放（`GET …/stream`）和草稿接口在服务重启后按最近一次打开该版本的上下文里记的路径找回视频文件，但**不决定**提交去哪里。
+- 网页每次打开视频都拿到新的上下文并重建整页状态（草稿、时间表、复审都重新读取）。
 
 ## 提交验收意见
 
@@ -119,8 +129,8 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/videos/:sha256/recheck` | `{active, previousReviewId, items:[{annotationId, text, startFrame, startSeconds, endFrame, response, jumpFrame, result, carriedAnnotationId}]}`；`result` 为 `null` / `resolved` / `unresolved`；非返修版本（含手动选片）`active:false` |
-| `PUT /api/videos/:sha256/recheck/:annotationId` `{result}` | `resolved` / `unresolved` / `null`（清除）；400 `invalid_result`；404 `recheck_item_not_found`；409 `not_a_recheck` |
+| `GET /api/videos/:sha256/recheck?context=<contextId>` | `{active, previousReviewId, items:[{annotationId, text, startFrame, startSeconds, endFrame, response, jumpFrame, result, carriedAnnotationId}]}`；`result` 为 `null` / `resolved` / `unresolved`；非返修版本（含手动选片）`active:false` |
+| `PUT /api/videos/:sha256/recheck/:annotationId?context=<contextId>` `{result}` | `resolved` / `unresolved` / `null`（清除）；400 `invalid_result`；404 `recheck_item_not_found`；409 `not_a_recheck` |
 
 **记录里的复审字段**（非复审的记录里为空）：`previousReviewId`（上一份意见的标识，非复审为 `null`）；`recheck`（对每条旧的本期修改的核对条目 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` / `unresolved`，非复审为 `[]`）；每条标注的 `carriedFrom`（带入时是旧标注 id，其余为 `null`）。
 
@@ -161,7 +171,7 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/videos/open` `{path, transcriptPath?}` | 探查并校验，返回 `sha256 / fps / fpsRational / duration / frameCount / width / height / vcodec / acodec`；不合格返回 `422 {error:{code,message}}`。时间表有问题也照常打开 |
+| `POST /api/videos/open` `{path, transcriptPath?}` | 探查并校验，返回 `contextId`（审片上下文，见上节）和 `sha256 / fps / fpsRational / duration / frameCount / width / height / vcodec / acodec`；不合格返回 `422 {error:{code,message}}`。时间表有问题也照常打开 |
 | `POST /api/videos/pick` | 由本机服务调起文件选择对话框，返回 `{path}`（取消为 `{path:null}`）；对话框已开着时 409 `picker_busy`；没有对话框的启动方式 501 `picker_unavailable`。之后用 `open` 按路径打开 |
 | `GET /api/videos/:sha256/stream` | 视频流，支持 Range |
 | `GET /api/videos/:sha256/transcript` | `{status:"none"|"ok"|"error", path, sentences:[{text,start,end}], message?}`；文件改动后下次读取用新内容 |
@@ -182,13 +192,13 @@ npm run register -- \
 |---|---|
 | `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, previousRecordPath?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
 | `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
-| `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并绑定登记，返回 `{video, registration}`。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
+| `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并生成绑定该登记的审片上下文，返回 `{video, registration}`（`video` 含 `contextId`）。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
 
 提交与送达：
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/videos/:sha256/reviews` `{verdict}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, record, screenshotErrors, delivery}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete`；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
+| `POST /api/videos/:sha256/reviews` `{verdict, contextId}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, record, screenshotErrors, delivery}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
 | `PUT/PATCH/DELETE /api/videos/:sha256/reviews/:id` | 一律 405：提交后的意见不能改 |
 | `GET /api/deliveries`、`GET /api/deliveries/:意见id`、`POST /api/deliveries/:意见id/retry` | 见[提交后自动送达](#提交后自动送达) |
 | `GET /api/github/status` | GitHub 登录状态 |
@@ -213,7 +223,7 @@ npm run register -- \
 
 Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（版本与 ai-test 的镜像一致，1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射，从列表进入的版本重启后按校验值找回登记）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`）。
 
 实现备忘：
 

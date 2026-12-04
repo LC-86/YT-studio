@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { homedir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ReviewContexts } from "./contexts.ts";
 import { Delivery, GithubStatus } from "./delivery.ts";
 import { FakeCommentOutlet, type CommentOutlet } from "./outlets.ts";
 import { unavailablePicker, type FilePicker } from "./pickers.ts";
@@ -12,7 +13,7 @@ import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
 import { Transcripts } from "./transcripts.ts";
 import { VideoRegistry } from "./registry.ts";
-import { RegistrationStore } from "./registrations.ts";
+import { RegistrationStore, type Registration } from "./registrations.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { deliveryRoutes } from "./routes/deliveries.ts";
 import { draftRoutes } from "./routes/drafts.ts";
@@ -57,6 +58,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const webDir = opts.webDir ?? fileURLToPath(new URL("../dist", import.meta.url));
   const videos = new VideoRegistry();
   const registrations = new RegistrationStore(stateDir);
+  const contexts = new ReviewContexts(stateDir);
   const transcripts = new Transcripts(stateDir);
   const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds));
   const commentOutlet = opts.commentOutlet ?? new FakeCommentOutlet();
@@ -72,27 +74,47 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
     drafts,
     transcripts,
     registrations,
+    async openManual(path, transcriptPath) {
+      const info = await videos.open(path);
+      if (transcriptPath) transcripts.set(info.sha256, transcriptPath);
+      const context = contexts.create({ sha256: info.sha256, kind: "manual", registrationId: null, videoPath: path });
+      return { ...info, contextId: context.id };
+    },
     async openRegistered(reg) {
       if (!existsSync(reg.videoPath)) throw new MediaError("file_not_found", `找不到视频文件：${reg.videoPath}`, 404);
-      const info = await videos.open(reg.videoPath, reg);
+      const info = await videos.open(reg.videoPath);
       if (info.sha256 !== reg.sha256) {
         throw new MediaError("video_changed", `视频文件的内容和登记时不一样（校验值对不上）：${reg.videoPath}。请让 Agent 重新登记`, 409);
       }
       // 登记带了逐词时间表就交给时间表读取（本票只传路径，格式由 transcripts 负责）；没带则不改动
       if (reg.wordTimingPath) transcripts.set(info.sha256, reg.wordTimingPath);
-      return info;
+      const context = contexts.create({ sha256: info.sha256, kind: "registered", registrationId: reg.id, videoPath: reg.videoPath });
+      return { ...info, contextId: context.id };
     },
     async resolveVideo(sha) {
       const open = videos.get(sha);
       if (open) return open;
-      const reg = registrations.findBySha(sha);
-      if (!reg || !existsSync(reg.videoPath)) return undefined;
+      const last = contexts.latestForSha(sha);
+      if (!last || !existsSync(last.videoPath)) return undefined;
       try {
-        await ctx.openRegistered(reg);
+        if ((await videos.open(last.videoPath)).sha256 !== sha) return undefined;
       } catch {
         return undefined;
       }
       return videos.get(sha);
+    },
+    resolveContext(contextId, sha) {
+      const reopen = "请重新打开这个视频（手动选片或从待审列表进入）后再提交";
+      if (typeof contextId !== "string" || !contextId) throw new MediaError("bad_request", `请求里缺少 contextId（打开视频时返回的审片上下文标识）。${reopen}`, 400);
+      const context = contexts.get(contextId);
+      if (!context) throw new MediaError("review_context_not_found", `找不到这个审片上下文（可能是服务的状态目录换了）。${reopen}`, 409);
+      if (context.sha256 !== sha) throw new MediaError("review_context_mismatch", `这个审片上下文属于另一个版本的视频。${reopen}`, 409);
+      let registration: Registration | null = null;
+      if (context.kind === "registered") {
+        registration = registrations.get(context.registrationId ?? "");
+        if (!registration) throw new MediaError("registration_not_found", `这个审片上下文绑定的登记已经没有了。${reopen}`, 409);
+      }
+      return { context, registration };
     },
   };
   const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];

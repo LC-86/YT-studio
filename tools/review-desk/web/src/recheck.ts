@@ -22,15 +22,15 @@ export interface RecheckView {
 
 export const CHECK_LABEL: Record<CheckResult, string> = { resolved: "已解决", unresolved: "仍有问题" };
 
-export async function loadRecheck(sha: string): Promise<RecheckView> {
-  const res = await fetch(`/api/videos/${sha}/recheck`);
+export async function loadRecheck(sha: string, contextId: string): Promise<RecheckView> {
+  const res = await fetch(`/api/videos/${sha}/recheck?context=${encodeURIComponent(contextId)}`);
   const body = await res.json();
   if (!res.ok) throw new Error(body?.error?.message ?? `读取复审对照失败（${res.status}）`);
   return body;
 }
 
-export async function putCheck(sha: string, annotationId: string, result: CheckResult | null): Promise<void> {
-  const res = await fetch(`/api/videos/${sha}/recheck/${annotationId}`, {
+export async function putCheck(sha: string, contextId: string, annotationId: string, result: CheckResult | null): Promise<void> {
+  const res = await fetch(`/api/videos/${sha}/recheck/${annotationId}?context=${encodeURIComponent(contextId)}`, {
     method: "PUT",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ result }),

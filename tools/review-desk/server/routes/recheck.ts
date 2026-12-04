@@ -12,7 +12,9 @@ export const recheckRoutes: Route = async (ctx, req, res, url) => {
   if (!m) return false;
   const [, sha, oldId] = m;
   const video = await ctx.resolveVideo(sha);
-  const reg = video?.registration;
+  // 复审只在从待审列表进入的返修版本里有：由审片上下文（?context=）决定，不按校验值猜
+  const contextId = url.searchParams.get("context");
+  const reg = contextId ? ctx.resolveContext(contextId, sha).registration : null;
   const active = !!reg && reg.previousReviewId !== null;
 
   if (req.method === "GET" && !oldId) {

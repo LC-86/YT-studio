@@ -14,15 +14,17 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
   if (!m) return false;
   const [, sha, id] = m;
   if (req.method === "POST" && !id) {
-    const video = await ctx.resolveVideo(sha);
-    if (!video) throw new MediaError("unknown_video", "这个版本还没有打开过", 404);
     const body = await readJson(req);
-    const reg = video.registration ?? null;
-    const recordDir = reg ? reg.recordDir : dirname(video.path);
+    // 提交去哪里只由审片上下文决定：手动 → 视频旁边、不送达；登记 → 登记的记录目录并送达
+    const { context, registration: reg } = ctx.resolveContext(body.contextId, sha);
+    const video = await ctx.resolveVideo(sha);
+    if (!video) throw new MediaError("unknown_video", "这个版本的视频文件找不到了，请重新打开", 404);
+    const videoPath = context.videoPath;
+    const recordDir = reg ? reg.recordDir : dirname(videoPath);
     const result = await submitReview({
       draft: ctx.drafts.get(sha, video.info),
       video: video.info,
-      videoPath: video.path,
+      videoPath,
       recordDir,
       screenshotDirFor: reg ? (reviewId) => join(ctx.stateDir, "screenshots", reviewId) : undefined,
       registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,

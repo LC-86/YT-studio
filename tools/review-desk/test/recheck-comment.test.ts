@@ -41,11 +41,16 @@ async function boot() {
     return { status: res.status, body: res.status === 204 ? null : await res.json() };
   };
   const register = (videoPath: string, ticket: number, over: object = {}) => call("POST", "/api/registrations", { videoPath, ticket, recordDir, repoPath: repo, ...over });
+  const cur = { contextId: "" };
+  const openReg = async (regId: string) => {
+    const res = await call("POST", `/api/registrations/${regId}/open`);
+    cur.contextId = res.body.video.contextId;
+  };
   const open = async (videoPath: string, ticket: number, over: object = {}) => {
     const reg = (await register(videoPath, ticket, over)).body;
-    await call("POST", `/api/registrations/${reg.id}/open`);
+    await openReg(reg.id);
   };
-  return { call, register, open, outlet, v1, v2, sha1: shasum(v1), sha2: shasum(v2) };
+  return { call, register, open, openReg, cur, outlet, v1, v2, sha1: shasum(v1), sha2: shasum(v2) };
 }
 
 describe("复审的验收票评论：上次意见的核对", () => {
@@ -54,17 +59,17 @@ describe("复审的验收票评论：上次意见的核对", () => {
     await t.open(t.v1, 22);
     const A = (await t.call("POST", `/api/videos/${t.sha1}/draft/annotations`, { startFrame: 10, text: "字幕太小" })).body;
     const B = (await t.call("POST", `/api/videos/${t.sha1}/draft/annotations`, { startFrame: 60, text: "结尾黑屏" })).body;
-    const first = await t.call("POST", `/api/videos/${t.sha1}/reviews`, { verdict: "needs-revision" });
+    const first = await t.call("POST", `/api/videos/${t.sha1}/reviews`, { verdict: "needs-revision", contextId: t.cur.contextId });
     expect(first.body.delivery.delivered).toBe(true);
     expect(t.outlet.posts).toHaveLength(1);
     expect(t.outlet.posts[0]!.body).not.toContain("上次意见的核对");
 
     const revised = await t.register(t.v2, 22, { previousRecordPath: first.body.recordPath, responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" } });
     expect(revised.status).toBeLessThan(300);
-    await t.call("POST", `/api/registrations/${revised.body.id}/open`);
-    await t.call("PUT", `/api/videos/${t.sha2}/recheck/${A.id}`, { result: "resolved" });
-    await t.call("PUT", `/api/videos/${t.sha2}/recheck/${B.id}`, { result: "unresolved" });
-    const second = await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "needs-revision" });
+    await t.openReg(revised.body.id);
+    await t.call("PUT", `/api/videos/${t.sha2}/recheck/${A.id}?context=${t.cur.contextId}`, { result: "resolved" });
+    await t.call("PUT", `/api/videos/${t.sha2}/recheck/${B.id}?context=${t.cur.contextId}`, { result: "unresolved" });
+    const second = await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "needs-revision", contextId: t.cur.contextId });
     expect(second.status).toBe(201);
     expect(second.body.delivery.delivered).toBe(true);
 

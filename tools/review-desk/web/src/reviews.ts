@@ -35,11 +35,11 @@ export class SubmitError extends Error {
   }
 }
 
-export async function submitReview(sha: string, verdict: Verdict): Promise<ReviewResult> {
+export async function submitReview(sha: string, contextId: string, verdict: Verdict): Promise<ReviewResult> {
   const res = await fetch(`/api/videos/${sha}/reviews`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ verdict }),
+    body: JSON.stringify({ verdict, contextId }),
   });
   const json = await res.json();
   if (!res.ok) {

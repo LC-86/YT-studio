@@ -16,7 +16,7 @@ async function boot(stateDir = join(work, `state-${counter++}`)) {
     fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
   const open = async (file: string, transcriptPath?: string) => {
     const res = await call("POST", "/api/videos/open", { path: file, ...(transcriptPath ? { transcriptPath } : {}) });
-    return (await res.json()) as { sha256: string };
+    return (await res.json()) as { sha256: string; contextId: string };
   };
   const transcript = async (sha: string) => (await call("GET", `/api/videos/${sha}/transcript`)).json();
   const annotate = async (sha: string, body: object) => (await call("POST", `/api/videos/${sha}/draft/annotations`, body)).json();
@@ -109,10 +109,10 @@ describe("标注自动记下口播句子", () => {
 
   it("提交后的记录里每条标注都带口播句子字段，原样保留", async () => {
     const { open, annotate, call } = await boot();
-    const { sha256 } = await open(video, goodFile);
+    const { sha256, contextId } = await open(video, goodFile);
     await annotate(sha256, { startFrame: 15, text: "a" });
     await annotate(sha256, { startFrame: 5, text: "b" });
-    const res = await call("POST", `/api/videos/${sha256}/reviews`, { verdict: "needs-revision" });
+    const res = await call("POST", `/api/videos/${sha256}/reviews`, { verdict: "needs-revision", contextId });
     expect(res.status).toBe(201);
     const onDisk = JSON.parse(readFileSync((await res.json()).recordPath, "utf8"));
     expect(onDisk.annotations.map((a: any) => [a.startFrame, a.spokenSentence])).toEqual([
@@ -125,12 +125,12 @@ describe("标注自动记下口播句子", () => {
 describe("没有时间表", () => {
   it("不显示这一栏（状态 none），标注、草稿、提交照常，口播句子字段为空", async () => {
     const { open, annotate, call, transcript } = await boot();
-    const { sha256 } = await open(video);
+    const { sha256, contextId } = await open(video);
     expect(await transcript(sha256)).toEqual({ status: "none", path: null, sentences: [] });
     const a = await annotate(sha256, { startFrame: 15, text: "x" });
     expect(a.spokenSentence).toBeNull();
     expect((await (await call("GET", `/api/videos/${sha256}/draft`)).json()).annotations).toHaveLength(1);
-    const res = await call("POST", `/api/videos/${sha256}/reviews`, { verdict: "needs-revision" });
+    const res = await call("POST", `/api/videos/${sha256}/reviews`, { verdict: "needs-revision", contextId });
     expect(res.status).toBe(201);
     expect(JSON.parse(readFileSync((await res.json()).recordPath, "utf8")).annotations[0].spokenSentence).toBeNull();
   });
@@ -148,13 +148,13 @@ describe("时间表文件有问题", () => {
     it(`${name}：照常打开，状态为 error 并给出原因；标注和提交按没有时间表处理`, async () => {
       const file = make();
       const { open, annotate, call, transcript } = await boot();
-      const { sha256 } = await open(video, file);
+      const { sha256, contextId } = await open(video, file);
       expect(sha256).toMatch(/^[0-9a-f]{64}$/);
       const t = await transcript(sha256);
       expect(t).toMatchObject({ status: "error", path: file, sentences: [] });
       expect(t.message).toContain(file.includes("nope") ? "不存在" : "时间表");
       expect((await annotate(sha256, { startFrame: 15, text: "x" })).spokenSentence).toBeNull();
-      expect((await call("POST", `/api/videos/${sha256}/reviews`, { verdict: "needs-revision" })).status).toBe(201);
+      expect((await call("POST", `/api/videos/${sha256}/reviews`, { verdict: "needs-revision", contextId })).status).toBe(201);
     });
   }
 });

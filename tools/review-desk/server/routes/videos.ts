@@ -10,10 +10,8 @@ export const videoRoutes: Route = async (ctx, req, res, url) => {
   if (req.method === "POST" && path === "/api/videos/open") {
     const body = await readJson(req);
     if (typeof body.path !== "string" || !body.path) throw new MediaError("bad_request", "缺少 path", 400);
-    const info = await ctx.videos.open(resolve(body.path));
-    if (body.transcriptPath !== undefined && body.transcriptPath !== null && body.transcriptPath !== "")
-      ctx.transcripts.set(info.sha256, resolve(String(body.transcriptPath)));
-    sendJson(res, 200, info);
+    const transcriptPath = body.transcriptPath === undefined || body.transcriptPath === null || body.transcriptPath === "" ? null : resolve(String(body.transcriptPath));
+    sendJson(res, 200, await ctx.openManual(resolve(body.path), transcriptPath));
     return true;
   }
   if (req.method === "POST" && path === "/api/videos/pick") {

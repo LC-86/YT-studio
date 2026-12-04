@@ -47,9 +47,21 @@ async function boot() {
   };
   const register = (videoPath: string, over: Record<string, unknown> = {}) =>
     json("POST", "/api/registrations", { videoPath, ticket: 22, recordDir, repoPath: repo, ...over });
+  const cur = { contextId: "" }; // 最近一次打开视频得到的审片上下文：复审、提交都要带它
+  const openReg = async (regId: string) => {
+    const res = await call("POST", `/api/registrations/${regId}/open`);
+    const body = await res.json();
+    if (res.status === 200) cur.contextId = body.video.contextId;
+    return { status: res.status, body };
+  };
+  const openManual = async (path: string) => {
+    const res = await json("POST", "/api/videos/open", { path });
+    cur.contextId = res.body.contextId;
+    return res;
+  };
   const open = async (videoPath: string) => {
     const reg = (await register(videoPath)).body;
-    await call("POST", `/api/registrations/${reg.id}/open`);
+    await openReg(reg.id);
     return reg;
   };
 
@@ -60,13 +72,13 @@ async function boot() {
   const A = await note(sha1, { startFrame: 10, text: "字幕太小", rect: { x: 0.1, y: 0.1, w: 0.3, h: 0.2 } });
   const B = await note(sha1, { startFrame: 90, endFrame: 95, text: "结尾黑屏" });
   const C = await note(sha1, { startFrame: 20, text: "以后统一配色", destination: "channel-rule" });
-  const first = await (await call("POST", `/api/videos/${sha1}/reviews`, { verdict: "needs-revision" })).json();
+  const first = await (await call("POST", `/api/videos/${sha1}/reviews`, { verdict: "needs-revision", contextId: cur.contextId })).json();
   const previousRecordPath: string = first.recordPath;
 
   const sha2 = shasum(v2);
   const revise = (over: Record<string, unknown> = {}) =>
     register(v2, { previousRecordPath, responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" }, ...over });
-  return { url: () => s.url, call, json, restart, register, revise, open, stateDir, repo, recordDir, dir, v1, v2, sha1, sha2, A, B, C, first, previousRecordPath, note };
+  return { url: () => s.url, call, json, restart, register, revise, open, openReg, openManual, cur, stateDir, repo, recordDir, dir, v1, v2, sha1, sha2, A, B, C, first, previousRecordPath, note };
 }
 
 describe("返修登记：对上一份意见逐条回应", () => {
@@ -118,7 +130,7 @@ describe("返修登记：对上一份意见逐条回应", () => {
     // 另做一份只有频道规则建议的意见（对 v2 审，通过），再对 v3 做返修登记
     const reg = await t.open(t.v2);
     const R = await t.note(t.sha2, { startFrame: 3, text: "只是规则建议", destination: "channel-rule" });
-    const ok = await (await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved" })).json();
+    const ok = await (await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved", contextId: t.cur.contextId })).json();
     expect(reg.sha256).toBe(t.sha2);
     const v3 = join(t.dir, "v3.mp4");
     copyFileSync(v3Source, v3);
@@ -181,9 +193,9 @@ describe("返修登记：对上一份意见逐条回应", () => {
     rmSync(t.previousRecordPath);
     expect(existsSync(t.previousRecordPath)).toBe(false);
     await t.restart();
-    const open = await t.call("POST", `/api/registrations/${reg.id}/open`);
+    const open = await t.openReg(reg.id);
     expect(open.status).toBe(200);
-    const view = (await t.json("GET", `/api/videos/${t.sha2}/recheck`)).body;
+    const view = (await t.json("GET", `/api/videos/${t.sha2}/recheck?context=${t.cur.contextId}`)).body;
     expect(view.items.map((i: any) => [i.annotationId, i.text, i.response])).toEqual([
       [t.A.id, "字幕太小", "已放大到 48 号"],
       [t.B.id, "结尾黑屏", "补了结尾画面"],
@@ -201,12 +213,12 @@ describe("返修登记：对上一份意见逐条回应", () => {
 async function reviewing() {
   const t = await boot();
   const reg = (await t.revise()).body;
-  const opened = await t.call("POST", `/api/registrations/${reg.id}/open`);
+  const opened = await t.openReg(reg.id);
   expect(opened.status).toBe(200);
-  const view = async () => (await t.json("GET", `/api/videos/${t.sha2}/recheck`)).body;
-  const mark = (id: string, result: unknown) => t.json("PUT", `/api/videos/${t.sha2}/recheck/${id}`, { result });
+  const view = async () => (await t.json("GET", `/api/videos/${t.sha2}/recheck?context=${t.cur.contextId}`)).body;
+  const mark = (id: string, result: unknown) => t.json("PUT", `/api/videos/${t.sha2}/recheck/${id}?context=${t.cur.contextId}`, { result });
   const draft = async () => (await t.json("GET", `/api/videos/${t.sha2}/draft`)).body;
-  const submit = (verdict: unknown) => t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict });
+  const submit = (verdict: unknown) => t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict, contextId: t.cur.contextId });
   return { ...t, reg, view, mark, draft, submit };
 }
 
@@ -230,14 +242,15 @@ describe("复审：对照列表", () => {
   it("非返修的登记、手动选片没有复审", async () => {
     const t = await boot();
     const reg = await t.open(t.v2); // 没带上一份意见的登记
-    expect((await t.json("GET", `/api/videos/${reg.sha256}/recheck`)).body).toMatchObject({ active: false, items: [] });
+    expect((await t.json("GET", `/api/videos/${reg.sha256}/recheck?context=${t.cur.contextId}`)).body).toMatchObject({ active: false, items: [] });
     const r = await t.revise(); // 再登记成返修版本，但手动选片打开同一文件
     expect(r.status).toBe(200);
-    await t.json("POST", "/api/videos/open", { path: t.v2 });
-    expect((await t.json("GET", `/api/videos/${t.sha2}/recheck`)).body.active).toBe(false);
-    expect((await t.json("PUT", `/api/videos/${t.sha2}/recheck/${t.A.id}`, { result: "resolved" })).status).toBe(409);
+    await t.openManual(t.v2);
+    const ctxQ = `?context=${t.cur.contextId}`;
+    expect((await t.json("GET", `/api/videos/${t.sha2}/recheck${ctxQ}`)).body.active).toBe(false);
+    expect((await t.json("PUT", `/api/videos/${t.sha2}/recheck/${t.A.id}${ctxQ}`, { result: "resolved" })).status).toBe(409);
     await t.note(t.sha2, { startFrame: 1, text: "随便", destination: "channel-rule" });
-    expect((await t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved" })).status).toBe(201);
+    expect((await t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved", contextId: t.cur.contextId })).status).toBe(201);
   });
 });
 
@@ -294,8 +307,8 @@ describe("复审：逐条核对与带入的标注", () => {
     // 新版本第 10 帧中点 0.42 秒：时间表里这时在说“新版本的句子。”
     writeFileSync(words, JSON.stringify({ words: [{ text: "新版本的句子。", start: 0.1, end: 1.0 }] }));
     const reg = (await t.revise({ wordTimingPath: words })).body;
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
-    await t.json("PUT", `/api/videos/${t.sha2}/recheck/${t.A.id}`, { result: "unresolved" });
+    await t.openReg(reg.id);
+    await t.json("PUT", `/api/videos/${t.sha2}/recheck/${t.A.id}?context=${t.cur.contextId}`, { result: "unresolved" });
     const a = (await t.json("GET", `/api/videos/${t.sha2}/draft`)).body.annotations[0];
     expect(a.spokenSentence).toBe("新版本的句子。");
   });
@@ -389,14 +402,14 @@ describe("复审：提交规则（服务端强制）", () => {
     const t = await boot();
     await t.open(t.v2);
     await t.note(t.sha2, { startFrame: 3, text: "规则", destination: "channel-rule" });
-    const ok = await (await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved" })).json();
+    const ok = await (await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved", contextId: t.cur.contextId })).json();
     const v3 = join(t.dir, "v3.mp4");
     copyFileSync(v3Source, v3);
     const reg = (await t.register(v3, { previousRecordPath: ok.recordPath })).body;
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.openReg(reg.id);
     const sha3 = shasum(v3);
-    expect((await t.json("GET", `/api/videos/${sha3}/recheck`)).body).toMatchObject({ active: true, items: [] });
-    const res = await t.json("POST", `/api/videos/${sha3}/reviews`, { verdict: "approved" });
+    expect((await t.json("GET", `/api/videos/${sha3}/recheck?context=${t.cur.contextId}`)).body).toMatchObject({ active: true, items: [] });
+    const res = await t.json("POST", `/api/videos/${sha3}/reviews`, { verdict: "approved", contextId: t.cur.contextId });
     expect(res.status).toBe(201);
     const record = JSON.parse(readFileSync(res.body.recordPath, "utf8"));
     expect(record).toMatchObject({ previousReviewId: ok.id, recheck: [] });

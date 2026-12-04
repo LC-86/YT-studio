@@ -2,10 +2,14 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Delivery, GithubStatus } from "../delivery.ts";
 import type { DraftStore } from "../drafts.ts";
 import type { FilePicker } from "../pickers.ts";
+import type { ReviewContext } from "../contexts.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
 import type { Registration, RegistrationStore } from "../registrations.ts";
 import type { VideoInfo } from "../media.ts";
 import type { Transcripts } from "../transcripts.ts";
+
+/** 打开视频的结果：视频信息加这次审片上下文的标识。 */
+export type OpenedVideo = VideoInfo & { contextId: string };
 
 export interface Ctx {
   stateDir: string;
@@ -13,10 +17,14 @@ export interface Ctx {
   videos: VideoRegistry;
   drafts: DraftStore;
   registrations: RegistrationStore;
-  /** 本次运行里打开过的版本；服务重启后，按登记找回（从列表进入过的版本不用重新打开）。 */
+  /** 本次运行里打开过的版本；服务重启后，按最近一次打开的上下文找回视频文件（只管播放和草稿，不决定提交去哪里）。 */
   resolveVideo(sha: string): Promise<OpenVideo | undefined>;
-  /** 从待审列表进入：打开登记的视频并绑定登记；视频内容变了（校验值对不上）则拒绝。 */
-  openRegistered(reg: Registration): Promise<VideoInfo>;
+  /** 手动选片：打开视频，生成“手动”上下文。 */
+  openManual(path: string, transcriptPath: string | null): Promise<OpenedVideo>;
+  /** 从待审列表进入：打开登记的视频，生成绑定该登记的上下文；视频内容变了（校验值对不上）则拒绝。 */
+  openRegistered(reg: Registration): Promise<OpenedVideo>;
+  /** 按上下文标识取回上下文（及它绑定的登记）；找不到、或不是这个版本的，抛 409 要求重新打开。 */
+  resolveContext(contextId: unknown, sha: string): { context: ReviewContext; registration: Registration | null };
   transcripts: Transcripts;
   delivery: Delivery;
   github: GithubStatus;

@@ -6,6 +6,8 @@ import { submitReview, SubmitError, VERDICT_LABEL, type RejectedAnnotation, type
 
 interface Props {
   sha256: string;
+  /** 审片上下文标识：提交带上它，目的地由它决定。 */
+  contextId: string;
   annotations: Annotation[];
   /** 复审时还没核对的旧标注条数（0 或不是复审）。服务端同样拒绝没标完的提交。 */
   unchecked?: number;
@@ -19,7 +21,7 @@ interface Props {
   onDeliveryChange?: (d: DeliveryView) => void;
 }
 
-export function SubmitPanel({ sha256, annotations, unchecked = 0, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange }: Props) {
+export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,7 +73,7 @@ export function SubmitPanel({ sha256, annotations, unchecked = 0, settle, submit
     setRejected([]);
     try {
       await settle();
-      onSubmitted(await submitReview(sha256, chosen));
+      onSubmitted(await submitReview(sha256, contextId, chosen));
     } catch (e) {
       setError((e as Error).message);
       if (e instanceof SubmitError && e.annotations.length > 0) {

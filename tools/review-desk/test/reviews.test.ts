@@ -25,9 +25,9 @@ async function boot() {
   servers.push(s);
   const call = (method: string, path: string, body?: unknown) =>
     fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
-  const info = (await (await call("POST", "/api/videos/open", { path: videoPath })).json()) as { sha256: string; fps: number; duration: number };
+  const info = (await (await call("POST", "/api/videos/open", { path: videoPath })).json()) as { sha256: string; fps: number; duration: number; contextId: string };
   const note = (body: object) => call("POST", `/api/videos/${info.sha256}/draft/annotations`, body).then((r) => r.json());
-  const submit = (verdict?: unknown) => call("POST", `/api/videos/${info.sha256}/reviews`, verdict === undefined ? {} : { verdict });
+  const submit = (verdict?: unknown) => call("POST", `/api/videos/${info.sha256}/reviews`, { contextId: info.contextId, ...(verdict === undefined ? {} : { verdict }) });
   return { s, call, info, stateDir, videoDir, videoPath, note, submit, sha: info.sha256 };
 }
 

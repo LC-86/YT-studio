@@ -47,8 +47,16 @@ async function boot() {
   };
   const sha = shasum(videoPath);
   const note = (body: object) => call("POST", `/api/videos/${sha}/draft/annotations`, body).then((r) => r.json());
-  const submit = (verdict: unknown) => call("POST", `/api/videos/${sha}/reviews`, { verdict });
-  return { call, register, list, restart, stateDir, repo, videoDir, videoPath, recordDir, sha, note, submit, url: () => s.url };
+  let contextId = ""; // 最近一次打开视频得到的审片上下文
+  const open = async (regId?: string) => {
+    const res = regId ? await call("POST", `/api/registrations/${regId}/open`) : await call("POST", "/api/videos/open", { path: videoPath });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    contextId = (regId ? body.video : body).contextId;
+    return body;
+  };
+  const submit = (verdict: unknown) => call("POST", `/api/videos/${sha}/reviews`, { verdict, contextId });
+  return { call, register, list, restart, open,  stateDir, repo, videoDir, videoPath, recordDir, sha, note, submit, url: () => s.url };
 }
 
 describe("登记待审版本", () => {
@@ -217,7 +225,7 @@ describe("从列表进入、提交", () => {
   it("提交时记录写进登记指定的记录目录（目录不存在则创建），带验收票号；截图在状态目录，不在仓库检出", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     await t.note({ startFrame: 10, text: "字幕太小" });
     const res = await t.submit("needs-revision");
     expect(res.status).toBe(201);
@@ -240,7 +248,7 @@ describe("从列表进入、提交", () => {
   it("提交后该版本不再显示为待审（状态存状态目录，重启后仍是），记录里没有这个状态", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     const body = await (await t.submit("approved")).json();
     expect(await t.list()).toHaveLength(0);
     const all = await t.list(true);
@@ -255,7 +263,7 @@ describe("从列表进入、提交", () => {
   it("提交被拒（如没选结论）时仍是待审", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     expect((await t.submit(undefined)).status).toBe(400);
     expect(await t.list()).toHaveLength(1);
   });
@@ -263,7 +271,7 @@ describe("从列表进入、提交", () => {
   it("服务重启后不用重新打开：直接继续标注（草稿还在）并提交到登记的记录目录", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     await t.note({ startFrame: 3, text: "重启前写的" });
     await t.restart();
     const draft = await (await t.call("GET", `/api/videos/${t.sha}/draft`)).json();
@@ -281,7 +289,7 @@ describe("从列表进入、提交", () => {
   it("已提交的版本重新登记同一张票：更新原登记，仍不算待审", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     await t.submit("approved");
     const again = await (await t.register()).json();
     expect(again.id).toBe(reg.id);
@@ -296,7 +304,7 @@ describe("登记带逐词时间表（#21 接线）", () => {
   it("登记带时间表：从列表进入后标注带句子，提交的记录里有句子，并且重启后仍然有", async () => {
     const t = await boot();
     const reg = await (await t.register({ wordTimingPath: timing })).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     const transcript = await (await t.call("GET", `/api/videos/${t.sha}/transcript`)).json();
     expect(transcript).toMatchObject({ status: "ok", path: timing });
     expect((await t.note({ startFrame: 15, text: "有口播" })).spokenSentence).toBe("Hello there.");
@@ -311,7 +319,7 @@ describe("登记带逐词时间表（#21 接线）", () => {
   it("登记不带时间表：不显示口播栏，标注和记录里句子字段为空", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();
-    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    await t.open(reg.id);
     expect(await (await t.call("GET", `/api/videos/${t.sha}/transcript`)).json()).toMatchObject({ status: "none", sentences: [] });
     expect((await t.note({ startFrame: 15, text: "x" })).spokenSentence).toBeNull();
     const body = await (await t.submit("needs-revision")).json();
@@ -323,7 +331,7 @@ describe("手动选片不受登记影响", () => {
   it("手动打开：记录仍在视频旁边，不带验收票号，不改变待审列表", async () => {
     const t = await boot();
     await t.register();
-    await t.call("POST", "/api/videos/open", { path: t.videoPath });
+    await t.open();
     await t.note({ startFrame: 2, text: "手动" });
     const body = await (await t.submit("needs-revision")).json();
     expect(dirname(body.recordPath)).toBe(t.videoDir);

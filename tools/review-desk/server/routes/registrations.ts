@@ -21,7 +21,7 @@ export const registrationRoutes: Route = async (ctx, req, res, url) => {
   if (m && req.method === "POST") {
     const reg = ctx.registrations.get(m[1]);
     if (!reg) throw new MediaError("registration_not_found", "没有这条登记", 404);
-    const video = await ctx.openRegistered(reg);
+    const video = await ctx.openRegistered(reg); // 含这次审片上下文标识 contextId
     sendJson(res, 200, { video, registration: ctx.registrations.view(reg) });
     return true;
   }

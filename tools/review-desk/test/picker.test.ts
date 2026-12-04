@@ -37,7 +37,7 @@ describe("选择本机 MP4：由本机服务调起文件选择（出口可替换
     const info = await (await t.call("POST", "/api/videos/open", { path: picked.path })).json();
     expect(info.sha256).toBe(shasum(t.videoPath));
     await t.call("POST", `/api/videos/${info.sha256}/draft/annotations`, { startFrame: 3, text: "甲" });
-    const res = await t.call("POST", `/api/videos/${info.sha256}/reviews`, { verdict: "needs-revision" });
+    const res = await t.call("POST", `/api/videos/${info.sha256}/reviews`, { verdict: "needs-revision", contextId: info.contextId });
     expect(res.status).toBe(201);
     const body = await res.json();
     expect(dirname(body.recordPath)).toBe(t.videoDir);

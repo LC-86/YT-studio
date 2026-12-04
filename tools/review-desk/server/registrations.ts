@@ -180,12 +180,6 @@ export class RegistrationStore {
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
 
-  /** 服务重启后按校验值找回登记：优先待审的，其次最近更新的。 */
-  findBySha(sha: string): Registration | null {
-    const hits = this.list(true).filter((v) => v.sha256 === sha);
-    return hits.find((v) => v.status === "pending") ?? hits[0] ?? null;
-  }
-
   markSubmitted(id: string, reviewId: string, at: string): void {
     const old = this.status(id);
     mkdirSync(this.statusDir, { recursive: true });

@@ -14,6 +14,8 @@ import { currentSentence, loadTranscript, setTranscript, type TranscriptView } f
 import { clampFrame, frameSeekTime, frameToSeconds, secondsToFrame } from "./frames.ts";
 
 interface VideoInfo {
+  /** 这次打开的审片上下文标识：提交去哪里只由它决定。每次打开都是新的。 */
+  contextId: string;
   sha256: string;
   fps: number;
   fpsRational: string;
@@ -173,7 +175,7 @@ export function App() {
           正在审：验收票 #{ticket}（记录会写进登记指定的记录目录）
         </p>
       )}
-      {info && <Player key={info.sha256} info={info} onSubmitted={() => { refreshPending(); refreshDeliveries(); }} onDeliveryChange={refreshDeliveries} />}
+      {info && <Player key={info.contextId} info={info} onSubmitted={() => { refreshPending(); refreshDeliveries(); }} onDeliveryChange={refreshDeliveries} />}
     </main>
   );
 }
@@ -188,7 +190,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const { fps, frameCount, sha256 } = info;
+  const { fps, frameCount, sha256, contextId } = info;
 
   // ---- 逐词时间表（没有或有问题时按没有处理，不阻止审片）----
   const [transcript, setTranscriptView] = useState<TranscriptView>({ status: "none", path: null, sentences: [] });
@@ -201,7 +203,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
 
   // ---- 复审对照（只有从待审列表进入的返修版本才有）----
   const [recheck, setRecheck] = useState<RecheckView | null>(null);
-  const refreshRecheck = useCallback(() => loadRecheck(sha256).then(setRecheck), [sha256]);
+  const refreshRecheck = useCallback(() => loadRecheck(sha256, contextId).then(setRecheck), [sha256, contextId]);
 
   // ---- 标注草稿 ----
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
@@ -249,10 +251,10 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const markCheck = useCallback(
     async (annotationId: string, result: CheckResult) => {
       if (readOnlyRef.current) return;
-      await track(() => putCheck(sha256, annotationId, result));
+      await track(() => putCheck(sha256, contextId, annotationId, result));
       await Promise.all([reload(), refreshRecheck()]).catch(() => {});
     },
-    [sha256, track, reload, refreshRecheck],
+    [sha256, contextId, track, reload, refreshRecheck],
   );
 
   // 打开时读草稿。新建标注要等这次读取处理完再发：否则读取的回应晚于新建的回应到达时，
@@ -613,6 +615,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
         <div className="side">
         <SubmitPanel
           sha256={sha256}
+          contextId={contextId}
           annotations={annotations}
           unchecked={recheck?.active ? recheck.items.filter((i) => i.result === null).length : 0}
           settle={settle}

@@ -78,22 +78,29 @@ async function boot(o: BootOpts = {}) {
     return res.json();
   };
   const sha = shasum(videoPath);
+  let contextId = ""; // 最近一次打开视频得到的审片上下文
   const open = async () => {
     const r = await reg();
     const res = await call("POST", `/api/registrations/${r.id}/open`);
     expect(res.status).toBe(200);
+    contextId = (await res.json()).video.contextId;
     return r;
+  };
+  const openManual = async () => {
+    const res = await call("POST", "/api/videos/open", { path: videoPath });
+    expect(res.status).toBe(200);
+    contextId = (await res.json()).contextId;
   };
   const note = (body: object) => call("POST", `/api/videos/${sha}/draft/annotations`, body).then((r) => r.json());
   const submit = async (verdict = "needs-revision") => {
-    const res = await call("POST", `/api/videos/${sha}/reviews`, { verdict });
+    const res = await call("POST", `/api/videos/${sha}/reviews`, { verdict, contextId });
     return { res, body: await res.json() };
   };
   const restart = async () => {
     await s.close();
     await start();
   };
-  return { call, open, note, submit, restart, outlet, repo, bare, stateDir, videoDir, videoPath, recordDir, sha, branch, url: () => s.url };
+  return { call, open, openManual, note, submit, restart, outlet, repo, bare, stateDir, videoDir, videoPath, recordDir, sha, branch, url: () => s.url };
 }
 type T = Awaited<ReturnType<typeof boot>>;
 const recordTouches = (repo: string) => git(repo, "log", "--format=%H", "--", "episodes").split("\n").filter(Boolean);
@@ -300,8 +307,7 @@ describe("提交后自动送达：评论与重试", () => {
 describe("手动选片与登录状态", () => {
   it("手动选片的提交不产生 Git 提交，也不发评论，响应里没有送达信息", async () => {
     const t = await boot();
-    const opened = await t.call("POST", "/api/videos/open", { path: t.videoPath });
-    expect(opened.status).toBe(200);
+    await t.openManual();
     await t.note({ startFrame: 5, text: "临时想法" });
     const before = git(t.repo, "rev-parse", "HEAD");
     const { res, body } = await t.submit();
