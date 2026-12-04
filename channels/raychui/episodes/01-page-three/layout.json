@@ -5,10 +5,279 @@
   "height": 3700,
   "color": "paper",
   "paper": {
-   "src": "reference/v11/assets/paper/lab-notes-canvas.png"
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
   }
  },
- "decor": [],
+ "decor": [
+  {
+   "id": "trail",
+   "elements": [
+    {
+     "type": "path",
+     "id": "trail-scribble",
+     "x": 4560,
+     "y": 2000,
+     "width": 6710,
+     "height": 140,
+     "viewBox": "0 0 6710 140",
+     "paths": [
+      {
+       "d": "M 0.0 77.5 48.0 76.5 96.0 76.0 144.0 77.1 192.0 73.7 240.0 73.3 288.0 71.8 336.0 70.3 384.0 67.5 432.0 67.9 480.0 67.0 528.0 68.2 576.0 66.3 624.0 70.3 672.0 69.4 720.0 73.0 768.0 73.8 816.0 76.2 864.0 75.4 912.0 76.4 960.0 75.7 1008.0 77.2 1056.0 75.4 1104.0 73.0 1152.0 71.3 1200.0 69.3 1248.0 68.1 1296.0 68.0 1344.0 67.0 1392.0 67.6 1440.0 66.2 1488.0 69.5 1536.0 71.3 1584.0 72.2 1632.0 73.9 1680.0 75.8 1728.0 74.8 1776.0 76.7 1824.0 75.7 1872.0 77.5 1920.0 75.8 1968.0 73.2 2016.0 72.6 2064.0 71.9 2112.0 69.6 2160.0 67.0 2208.0 68.6 2256.0 65.7 2304.0 68.3 2352.0 69.5 2400.0 70.1 2448.0 72.3 2496.0 72.8 2544.0 73.5 2592.0 75.6 2640.0 77.3 2688.0 77.8 2736.0 76.5 2784.0 77.4 2832.0 73.5 2880.0 73.3 2928.0 70.2 2976.0 69.5 3024.0 70.0 3072.0 66.4 3120.0 68.5 3168.0 68.3 3216.0 68.3 3264.0 67.6 3312.0 70.3 3360.0 72.7 3408.0 72.6 3456.0 74.6 3504.0 75.1 3552.0 78.0 3600.0 78.2 3648.0 77.6 3696.0 76.0 3744.0 74.1 3792.0 70.9 3840.0 70.4 3888.0 69.7 3936.0 68.6 3984.0 65.7 4032.0 65.6 4080.0 66.3 4128.0 69.8 4176.0 68.7 4224.0 71.2 4272.0 73.2 4320.0 76.0 4368.0 74.9 4416.0 76.1 4464.0 77.8 4512.0 75.4 4560.0 74.7 4608.0 72.9 4656.0 74.1 4704.0 70.2 4752.0 69.4 4800.0 67.8 4848.0 68.7 4896.0 67.6 4944.0 67.6 4992.0 68.1 5040.0 68.7 5088.0 72.0 5136.0 71.5 5184.0 74.7 5232.0 75.1 5280.0 75.9 5328.0 76.9 5376.0 75.9 5424.0 76.3 5472.0 73.5 5520.0 71.8 5568.0 70.5 5616.0 68.7 5664.0 69.6 5712.0 67.5 5760.0 67.6 5808.0 68.0 5856.0 66.8 5904.0 70.3 5952.0 70.1 6000.0 72.0 6048.0 73.8 6096.0 75.9 6144.0 77.2 6192.0 76.0 6240.0 77.9 6288.0 76.1 6336.0 74.5 6384.0 74.9 6432.0 73.2 6480.0 71.5 6528.0 68.4 6576.0 69.0 6624.0 68.0 6672.0 68.4",
+       "stroke": "#C46A52",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "opacity": 0.22,
+       "draw": {
+        "keys": [
+         {
+          "t": 0.0,
+          "v": 0.2146
+         },
+         {
+          "t": 15.5,
+          "v": 0.2146
+         },
+         {
+          "t": 16.0,
+          "v": 0.2275
+         },
+         {
+          "t": 16.5,
+          "v": 0.2534
+         },
+         {
+          "t": 17.0,
+          "v": 0.2793
+         },
+         {
+          "t": 17.5,
+          "v": 0.3052
+         },
+         {
+          "t": 18.0,
+          "v": 0.313
+         },
+         {
+          "t": 38.0,
+          "v": 0.313
+         },
+         {
+          "t": 38.5,
+          "v": 0.3388
+         },
+         {
+          "t": 39.0,
+          "v": 0.3683
+         },
+         {
+          "t": 39.5,
+          "v": 0.392
+         },
+         {
+          "t": 40.5,
+          "v": 0.392
+         },
+         {
+          "t": 41.0,
+          "v": 0.4218
+         },
+         {
+          "t": 41.5,
+          "v": 0.4516
+         },
+         {
+          "t": 42.0,
+          "v": 0.4814
+         },
+         {
+          "t": 42.5,
+          "v": 0.5112
+         },
+         {
+          "t": 43.0,
+          "v": 0.541
+         },
+         {
+          "t": 43.5,
+          "v": 0.5529
+         },
+         {
+          "t": 50.5,
+          "v": 0.5529
+         },
+         {
+          "t": 51.0,
+          "v": 0.5697
+         },
+         {
+          "t": 51.5,
+          "v": 0.5864
+         },
+         {
+          "t": 52.5,
+          "v": 0.5864
+         },
+         {
+          "t": 53.0,
+          "v": 0.597
+         },
+         {
+          "t": 53.5,
+          "v": 0.6147
+         },
+         {
+          "t": 54.0,
+          "v": 0.6323
+         },
+         {
+          "t": 54.5,
+          "v": 0.65
+         },
+         {
+          "t": 55.0,
+          "v": 0.6677
+         },
+         {
+          "t": 58.0,
+          "v": 0.6677
+         },
+         {
+          "t": 58.5,
+          "v": 0.6738
+         },
+         {
+          "t": 59.0,
+          "v": 0.7044
+         },
+         {
+          "t": 59.5,
+          "v": 0.735
+         },
+         {
+          "t": 60.0,
+          "v": 0.7656
+         },
+         {
+          "t": 60.5,
+          "v": 0.7962
+         },
+         {
+          "t": 61.0,
+          "v": 0.8268
+         },
+         {
+          "t": 61.5,
+          "v": 0.839
+         },
+         {
+          "t": 65.5,
+          "v": 0.839
+         },
+         {
+          "t": 66.0,
+          "v": 0.8616
+         },
+         {
+          "t": 66.5,
+          "v": 0.8898
+         },
+         {
+          "t": 67.0,
+          "v": 0.918
+         },
+         {
+          "t": 67.5,
+          "v": 0.9462
+         },
+         {
+          "t": 68.0,
+          "v": 0.9745
+         },
+         {
+          "t": 68.5,
+          "v": 0.997
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "margins",
+   "elements": [
+    {
+     "type": "image",
+     "id": "m-dot-coral",
+     "src": "reference/v11/assets/props/sticker-dot-coral.png",
+     "x": 4610,
+     "y": 1355,
+     "width": 26,
+     "rotate": 12
+    },
+    {
+     "type": "image",
+     "id": "m-tab-yellow",
+     "src": "reference/v11/assets/props/tab-yellow.png",
+     "x": 7180,
+     "y": 1968,
+     "width": 40,
+     "rotate": -12
+    },
+    {
+     "type": "image",
+     "id": "m-smudge",
+     "src": "reference/v11/assets/props/ink-smudge.png",
+     "x": 8680,
+     "y": 1968,
+     "width": 110,
+     "opacity": 0.35,
+     "rotate": -8
+    },
+    {
+     "type": "text",
+     "id": "m-p3",
+     "text": "p.3",
+     "font": {
+      "family": "marker",
+      "size": 22,
+      "color": "#6B645C"
+     },
+     "x": 4580,
+     "y": 1950,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 8,
+     "opacity": 0.75
+    },
+    {
+     "type": "image",
+     "id": "m-dot-navy",
+     "src": "reference/v11/assets/props/sticker-dot-navy.png",
+     "x": 8620,
+     "y": 1480,
+     "width": 24,
+     "rotate": -14
+    },
+    {
+     "type": "image",
+     "id": "m-star-yellow",
+     "src": "reference/v11/assets/props/sticker-star-yellow.png",
+     "x": 10090,
+     "y": 1880,
+     "width": 40,
+     "rotate": 16
+    }
+   ]
+  }
+ ],
  "stations": [
   {
    "id": "page3",
@@ -21,163 +290,1448 @@
    },
    "elements": [
     {
-     "type": "placeholder",
-     "id": "P01-page",
-     "label": "P01 第三页（季报）",
-     "note": "两栏 Last quarter / This quarter，订单柱形下降；虚构的季度会议",
-     "x": 820,
-     "y": 70,
-     "width": 500,
-     "height": 280,
-     "opacity": {
+     "type": "image",
+     "id": "P03-records-orders",
+     "src": "episodes/01-page-three/assets/opening/records-orders.png",
+     "x": 5405,
+     "y": 127,
+     "width": 280,
+     "translateX": {
       "keys": [
        {
-        "t": 2.71,
-        "v": 0
+        "t": 25.7,
+        "v": -365
        },
        {
-        "t": 3.11,
-        "v": 1,
+        "t": 26.25,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 2.71
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P01-number",
-     "label": "P01 那个数字",
-     "note": "老板指着问",
-     "x": 1080,
-     "y": 141,
-     "width": 200,
-     "height": 167,
-     "color": "coral",
-     "z": 2,
-     "opacity": {
+     "translateY": {
       "keys": [
        {
-        "t": 7.12,
-        "v": 0
+        "t": 25.7,
+        "v": 28
        },
        {
-        "t": 7.52,
-        "v": 1,
+        "t": 26.25,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 7.12
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P01-ask",
-     "label": "Why did this drop?",
-     "note": "老板的问题",
-     "x": 1620,
-     "y": 70,
-     "width": 320,
-     "height": 280,
-     "opacity": {
+     "rotate": {
       "keys": [
        {
-        "t": 9.3,
+        "t": 25.7,
         "v": 0
        },
        {
-        "t": 9.7,
-        "v": 1,
+        "t": 26.25,
+        "v": -5,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "P03-records-tickets",
+     "src": "episodes/01-page-three/assets/opening/records-tickets.png",
+     "x": 5605,
+     "y": 181,
+     "width": 280,
+     "translateX": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": -515
+       },
+       {
+        "t": 26.35,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
+     "translateY": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": 34
+       },
+       {
+        "t": 26.35,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": 0
+       },
+       {
+        "t": 26.35,
+        "v": 4,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "id": "P01-page3",
+     "x": 4320,
+     "y": 70,
+     "width": 1152,
+     "height": 672,
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.6,
+        "v": -0.8
+       },
+       {
+        "t": 26.2,
+        "v": -1.6,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 25.6,
+        "v": 0
+       },
+       {
+        "t": 26.2,
+        "v": -80,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "children": [
       {
-       "from": 9.3
+       "type": "image",
+       "id": "P01-sheet-paper",
+       "src": "episodes/01-page-three/assets/opening/page3-sheet.png",
+       "x": 0,
+       "y": 0,
+       "width": 1152
+      },
+      {
+       "type": "image",
+       "id": "P01-q3",
+       "src": "episodes/01-page-three/assets/opening/page3-q3.png",
+       "x": 36,
+       "y": 36,
+       "width": 1080,
+       "wipe": {
+        "keys": [
+         {
+          "t": 3.4,
+          "v": 0
+         },
+         {
+          "t": 4.4,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 3.4
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P01-hypothetical",
+       "text": "HYPOTHETICAL\nQUARTERLY MEETING",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#D97757",
+        "lineHeight": 0.95
+       },
+       "x": 504,
+       "y": 106,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "rotate": -3
+      },
+      {
+       "type": "image",
+       "id": "P01-filled",
+       "src": "reference/v11/assets/props/check.png",
+       "x": 742,
+       "y": 416,
+       "width": 44,
+       "rotate": 10,
+       "opacity": {
+        "spring": {
+         "start": 4.5,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 4.5,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 4.5
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-circle",
+       "x": 598.0,
+       "y": 440.0,
+       "width": 190,
+       "height": 96,
+       "viewBox": "0 0 190 96",
+       "paths": [
+        {
+         "d": "M 46.3 18.6 55.8 15.6 66.5 13.3 77.7 11.5 89.7 11.4 101.6 10.9 112.1 14.2 123.8 14.4 135.8 15.3 144.8 18.8 154.8 21.7 158.5 27.0 166.6 30.7 170.1 35.5 175.3 40.1 177.2 45.1 173.7 50.1 173.5 55.1 170.8 59.9 169.9 65.4 162.8 69.6 152.3 72.3 146.5 77.1 134.5 78.4 125.5 81.8 113.6 82.0 102.5 82.4 91.1 85.0 80.1 82.5 69.1 81.3 56.4 81.3 46.5 78.3 39.9 73.8 28.7 71.4 24.2 66.4 18.2 62.0 17.5 56.8 10.6 52.1 11.8 46.9 11.2 41.6 14.5 36.6 22.5 32.4 27.9 28.0 35.9 24.4 44.2 21.1 53.6 18.4 62.9 15.5 73.1 13.0 85.1 13.7",
+         "stroke": "#D97757",
+         "strokeWidth": 5,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 7.45,
+            "v": 0
+           },
+           {
+            "t": 7.9,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 7.45
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P01-drop",
+       "text": "−19%",
+       "font": {
+        "family": "marker",
+        "size": 26,
+        "color": "#D97757"
+       },
+       "x": 578,
+       "y": 424,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "rotate": -8,
+       "opacity": {
+        "spring": {
+         "start": 7.95,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 7.95,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 7.95
+        }
+       ]
+      },
+      {
+       "type": "part",
+       "part": "sticky-note",
+       "id": "P01-ask",
+       "x": 821,
+       "y": 168,
+       "params": {
+        "paper": "yellow",
+        "width": 250,
+        "title": "your boss asks:",
+        "headline": "Why did\nthis drop?",
+        "ink": "navy"
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": 0
+         },
+         {
+          "t": 9.2,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": -36
+         },
+         {
+          "t": 9.2,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "rotate": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": -8
+         },
+         {
+          "t": 9.2,
+          "v": 4,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 8.9,
+          "v": 1.12
+         },
+         {
+          "t": 9.2,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 8.9
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-both-0",
+       "x": 404,
+       "y": 446,
+       "width": 126,
+       "height": 16,
+       "viewBox": "0 0 126 16",
+       "paths": [
+        {
+         "d": "M 5.3 8.6 16.7 9.3 26.8 8.4 40.7 9.2 51.4 6.9 62.7 9.6 73.5 7.4 88.0 7.8 97.5 7.4 111.5 7.5 121.8 8.4",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 11.1,
+            "v": 0
+           },
+           {
+            "t": 11.45,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 11.1
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-both-1",
+       "x": 608,
+       "y": 446,
+       "width": 132,
+       "height": 16,
+       "viewBox": "0 0 132 16",
+       "paths": [
+        {
+         "d": "M 2.9 8.6 16.8 7.9 27.9 8.9 42.2 8.0 53.6 7.2 64.4 7.6 78.7 6.6 91.7 7.1 102.3 6.5 117.2 8.8 129.2 8.4",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 11.4,
+            "v": 0
+           },
+           {
+            "t": 11.75,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 11.4
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P01-why-col",
+       "x": 801,
+       "y": 388,
+       "width": 275,
+       "height": 214,
+       "viewBox": "0 0 275 214",
+       "paths": [
+        {
+         "d": "M 3.0 3.0 272.0 4.0 273.0 211.0 4.0 212.0 3.0 3.0",
+         "stroke": "#1B2A4A",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 13.9,
+            "v": 0
+           },
+           {
+            "t": 14.6,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 4.4 50.8 32.0 52.6 57.4 50.8 84.0 52.8 110.1 52.8 138.0 50.8 163.9 51.8 189.8 53.6 215.1 50.5 244.1 51.7 268.0 51.5",
+         "stroke": "#1B2A4A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 14.5,
+            "v": 0
+           },
+           {
+            "t": 14.8,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 13.9
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P01-why",
+       "text": "Why?",
+       "font": {
+        "family": "marker",
+        "size": 34,
+        "color": "#D97757"
+       },
+       "x": 815,
+       "y": 394,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 14.42,
+          "v": 0
+         },
+         {
+          "t": 14.84,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 14.42
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P03-change",
+       "text": "Change",
+       "font": {
+        "family": "marker",
+        "size": 24,
+        "color": "#1B2A4A"
+       },
+       "x": 815,
+       "y": 450,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 30.0,
+          "v": 0
+         },
+         {
+          "t": 30.5,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 30.0
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-change-line",
+       "x": 815,
+       "y": 480,
+       "width": 245,
+       "height": 14,
+       "viewBox": "0 0 245 14",
+       "paths": [
+        {
+         "d": "M 2.0 6.7 11.8 4.0 18.8 10.0 27.6 4.6 34.8 9.4 42.5 4.0 52.4 4.6 61.1 7.8 68.9 10.0 75.4 7.7 81.5 10.0 87.8 7.1 97.4 9.5 103.5 9.4 113.1 5.8 122.4 5.3 128.7 4.8 135.8 9.1 143.6 10.1 153.5 5.1 161.2 4.2 169.6 7.7 178.0 4.4 186.5 4.5 196.2 6.8 202.2 10.1 212.4 5.9 222.4 5.6 230.6 7.5",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 30.45,
+            "v": 0
+           },
+           {
+            "t": 30.9,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 30.45
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P03-cause",
+       "text": "Possible cause",
+       "font": {
+        "family": "marker",
+        "size": 24,
+        "color": "#1B2A4A"
+       },
+       "x": 815,
+       "y": 500,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 31.56,
+          "v": 0
+         },
+         {
+          "t": 32.06,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 31.56
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-cause-line",
+       "x": 815,
+       "y": 530,
+       "width": 245,
+       "height": 14,
+       "viewBox": "0 0 245 14",
+       "paths": [
+        {
+         "d": "M 2.0 6.2 8.7 4.9 18.7 7.5 27.6 7.3 35.0 8.5 43.4 8.8 52.2 9.2 59.9 4.8 66.2 8.4 72.6 8.0 81.2 4.2 90.6 4.0 100.3 9.2 107.0 8.4 116.1 4.6 124.9 4.6 134.9 8.2 145.2 4.1 152.3 7.8 160.8 5.0 170.7 9.2 177.7 4.7 186.5 6.4 195.3 7.0 202.8 3.9 209.1 6.7 218.2 6.5 227.3 7.3",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 32.01,
+            "v": 0
+           },
+           {
+            "t": 32.46,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 32.01
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P03-action",
+       "text": "Action",
+       "font": {
+        "family": "marker",
+        "size": 24,
+        "color": "#1B2A4A"
+       },
+       "x": 815,
+       "y": 550,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 32.86,
+          "v": 0
+         },
+         {
+          "t": 33.36,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 32.86
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-action-line",
+       "x": 815,
+       "y": 580,
+       "width": 245,
+       "height": 14,
+       "viewBox": "0 0 245 14",
+       "paths": [
+        {
+         "d": "M 2.0 7.9 7.7 5.6 14.4 8.5 23.2 9.5 29.3 6.5 35.0 5.2 43.0 4.0 49.6 8.0 57.8 5.2 66.2 9.0 71.9 9.0 80.8 6.0 87.2 9.9 94.4 4.4 100.4 9.2 108.9 9.0 118.0 7.2 128.3 6.2 136.6 9.1 145.1 9.3 153.5 8.3 159.3 5.3 166.3 4.3 173.0 4.4 180.0 7.9 187.3 6.2 193.9 5.5 204.0 7.9 212.5 4.9 221.6 4.8 229.1 10.1",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 33.31,
+            "v": 0
+           },
+           {
+            "t": 33.76,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 33.31
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P03-check-arrow",
+       "x": 636,
+       "y": 416,
+       "width": 200,
+       "height": 140,
+       "viewBox": "0 0 200 140",
+       "paths": [
+        {
+         "d": "M 160.9 106.8 159.0 104.8 157.4 101.6 157.3 98.4 155.1 97.0 152.6 94.5 152.0 92.6 150.2 90.4 147.6 88.7 146.1 88.5 144.2 87.0 141.8 85.8 139.2 84.1 137.9 84.0 135.3 82.4 132.7 82.1 130.3 82.8 127.7 82.8 126.3 81.5 122.9 82.4 119.6 82.7 118.3 82.7 115.0 83.5 112.1 85.6 108.5 85.2",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 36.0,
+            "v": 0
+           },
+           {
+            "t": 36.35,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 119.1 73.6 L 109.0 86.0 L 124.8 88.5",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 36.3,
+            "v": 0
+           },
+           {
+            "t": 36.42,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 36.0
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "P03-check-1",
+       "src": "reference/v11/assets/props/check.png",
+       "x": 1026,
+       "y": 488,
+       "width": 42,
+       "rotate": -8,
+       "opacity": {
+        "spring": {
+         "start": 36.15,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 36.15,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 36.15
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "P03-check-2",
+       "src": "reference/v11/assets/props/check.png",
+       "x": 736,
+       "y": 556,
+       "width": 38,
+       "rotate": 12,
+       "opacity": {
+        "spring": {
+         "start": 36.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 36.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 36.45
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "P03-felix",
+       "x": 466,
+       "y": 614,
+       "width": 640,
+       "height": 56,
+       "rotate": -2.5,
+       "children": [
+        {
+         "type": "image",
+         "id": "P03-felix-tape",
+         "src": "@paper/tape/cream-long.png",
+         "x": 0,
+         "y": -10,
+         "width": 640,
+         "height": 76,
+         "style": {
+          "objectFit": "fill"
+         }
+        },
+        {
+         "type": "text",
+         "id": "P03-felix-text",
+         "text": "Quarterly review example · Felix Rieseberg",
+         "font": {
+          "family": "hand",
+          "size": 24,
+          "color": "#1B2A4A"
+         },
+         "x": 34,
+         "y": 8,
+         "style": {
+          "whiteSpace": "pre-line"
+         }
+        }
+       ],
+       "opacity": {
+        "spring": {
+         "start": 22.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 22.45,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.85,
+        "to": 1
+       },
+       "show": [
+        {
+         "from": 22.45
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "P01-clip",
+       "src": "reference/v11/assets/props/paperclip.png",
+       "x": 120,
+       "y": -26,
+       "width": 34,
+       "rotate": 12
+      },
+      {
+       "type": "image",
+       "id": "P01-tab-coral",
+       "src": "reference/v11/assets/props/tab-coral.png",
+       "x": -20,
+       "y": 190,
+       "width": 36,
+       "rotate": -90
+      },
+      {
+       "type": "image",
+       "id": "P01-tab-yellow",
+       "src": "reference/v11/assets/props/tab-yellow.png",
+       "x": -18,
+       "y": 290,
+       "width": 34,
+       "rotate": -86
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P01-why",
-     "label": "P01 空栏",
-     "note": "两栏旁画出：连写原因的一栏都没有",
-     "x": 2240,
-     "y": 70,
+     "type": "part",
+     "part": "stamp",
+     "id": "A-lab",
+     "x": 4165,
+     "y": 135,
+     "width": 128,
+     "rotate": -9,
+     "opacity": 0.9,
+     "params": {
+      "src": "reference/v11/assets/props/stamp-lab.png"
+     }
+    },
+    {
+     "type": "image",
+     "id": "A-coffee",
+     "src": "reference/v11/assets/props/coffee-ring.png",
+     "x": 4125,
+     "y": 570,
+     "width": 190,
+     "opacity": 0.45,
+     "rotate": 20
+    },
+    {
+     "type": "path",
+     "id": "P03-records-arrow",
+     "x": 5180,
+     "y": 295,
      "width": 300,
-     "height": 280,
-     "wipe": {
-      "keys": [
-       {
-        "t": 13.9,
-        "v": 0
-       },
-       {
-        "t": 14.6,
-        "v": 1
+     "height": 220,
+     "viewBox": "0 0 300 220",
+     "paths": [
+      {
+       "d": "M 239.6 50.1 232.1 52.8 224.9 54.9 216.6 59.2 209.8 61.5 204.0 65.4 197.0 69.1 190.1 72.5 183.6 77.7 177.2 81.8 171.4 85.3 165.7 90.9 159.3 94.9 154.7 100.8 149.2 106.8 144.0 112.4 138.6 118.0 133.9 124.1 130.1 129.0 124.5 135.5 121.6 142.5 117.1 149.1 113.1 156.2 109.2 163.7 106.1 171.6",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 28.7,
+          "v": 0
+         },
+         {
+          "t": 29.2,
+          "v": 1
+         }
+        ]
        }
-      ]
-     },
+      },
+      {
+       "d": "M 104.3 155.1 L 106.0 171.0 L 118.9 161.6",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 29.2,
+          "v": 0
+         },
+         {
+          "t": 29.32,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
      "show": [
       {
-       "from": 13.9
+       "from": 28.7
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "path",
+     "id": "P02-rewind-icon",
+     "x": 6000,
+     "y": 197,
+     "width": 92,
+     "height": 56,
+     "viewBox": "0 0 92 56",
+     "paths": [
+      {
+       "d": "M 44 6 L 6 28 L 44 50 Z",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 15.9,
+          "v": 0
+         },
+         {
+          "t": 16.15,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 86 6 L 48 28 L 86 50 Z",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 16.1,
+          "v": 0
+         },
+         {
+          "t": 16.35,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 15.9
+      }
+     ]
+    },
+    {
+     "type": "text",
      "id": "P02-rewind",
-     "label": "P02 倒回去想",
-     "note": "为这场对话，你原本可以让 AI 准备什么？",
-     "x": 2840,
-     "y": 70,
-     "width": 420,
-     "height": 280,
-     "opacity": {
+     "text": "Rewind.",
+     "font": {
+      "family": "marker",
+      "size": 60,
+      "color": "#1B2A4A",
+      "stroke": {
+       "width": 1.8,
+       "color": "#1B2A4A"
+      }
+     },
+     "x": 6104,
+     "y": 179,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
       "keys": [
        {
-        "t": 18.6,
+        "t": 15.95,
         "v": 0
        },
        {
-        "t": 19.0,
-        "v": 1,
-        "ease": "cubic"
+        "t": 16.45,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 18.6
+       "from": 15.95
       }
-     ]
+     ],
+     "rotate": -3
     },
     {
-     "type": "placeholder",
-     "id": "P03-felix",
-     "label": "P03 季报示例",
-     "note": "Quarterly review example · Felix Rieseberg（Felix 的假设季报）",
-     "x": 3560,
-     "y": 70,
+     "type": "inkCard",
+     "id": "P02-ask",
+     "x": 6012,
+     "y": 281,
      "width": 440,
-     "height": 280,
+     "height": 140,
+     "seed": 41,
+     "fill": "card",
+     "strokeWidth": 4,
+     "jag": 3,
+     "rotate": -1.5,
+     "children": [
+      {
+       "type": "text",
+       "id": "P02-ask-label",
+       "text": "Ask AI",
+       "font": {
+        "family": "hand",
+        "size": 24,
+        "color": "#6B645C"
+       },
+       "x": 22,
+       "y": 12,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P02-ask-line",
+       "x": 20,
+       "y": 100,
+       "width": 400,
+       "height": 12,
+       "viewBox": "0 0 400 12",
+       "paths": [
+        {
+         "d": "M 0.7 5.0 42.2 4.9 82.6 7.1 121.6 5.9 161.4 5.2 200.3 5.6 239.6 7.5 278.3 6.8 319.7 4.7 360.0 5.8 398.1 5.4",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P02-ask-cursor",
+       "x": 30,
+       "y": 52,
+       "width": 8,
+       "height": 44,
+       "viewBox": "0 0 8 44",
+       "paths": [
+        {
+         "d": "M 4 2 L 4 42",
+         "stroke": "#1B2A4A",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 16.75,
+          "v": 0
+         },
+         {
+          "t": 16.95,
+          "v": 1
+         },
+         {
+          "t": 17.45,
+          "v": 1
+         },
+         {
+          "t": 17.49,
+          "v": 0
+         },
+         {
+          "t": 17.9,
+          "v": 0
+         },
+         {
+          "t": 17.94,
+          "v": 1
+         },
+         {
+          "t": 18.35,
+          "v": 1
+         },
+         {
+          "t": 18.39,
+          "v": 0
+         },
+         {
+          "t": 18.8,
+          "v": 0
+         },
+         {
+          "t": 18.84,
+          "v": 1
+         },
+         {
+          "t": 19.25,
+          "v": 1
+         },
+         {
+          "t": 19.29,
+          "v": 0
+         },
+         {
+          "t": 19.7,
+          "v": 0
+         },
+         {
+          "t": 19.74,
+          "v": 1
+         },
+         {
+          "t": 20.15,
+          "v": 1
+         },
+         {
+          "t": 20.19,
+          "v": 0
+         },
+         {
+          "t": 20.6,
+          "v": 0
+         },
+         {
+          "t": 20.64,
+          "v": 1
+         },
+         {
+          "t": 21.05,
+          "v": 1
+         },
+         {
+          "t": 21.09,
+          "v": 0
+         },
+         {
+          "t": 21.5,
+          "v": 0
+         },
+         {
+          "t": 21.54,
+          "v": 1
+         },
+         {
+          "t": 21.95,
+          "v": 1
+         },
+         {
+          "t": 21.99,
+          "v": 0
+         },
+         {
+          "t": 22.4,
+          "v": 0
+         },
+         {
+          "t": 22.44,
+          "v": 1
+         },
+         {
+          "t": 22.85,
+          "v": 1
+         },
+         {
+          "t": 22.89,
+          "v": 0
+         },
+         {
+          "t": 23.3,
+          "v": 0
+         },
+         {
+          "t": 23.34,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "id": "P02-ask-q",
+       "text": "?",
+       "font": {
+        "family": "marker",
+        "size": 52,
+        "color": "#D97757"
+       },
+       "x": 380,
+       "y": 40,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "rotate": 8,
+       "wipe": {
+        "keys": [
+         {
+          "t": 18.3,
+          "v": 0
+         },
+         {
+          "t": 18.6,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 18.3
+        }
+       ]
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 16.75,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 16.75,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.8,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 16.75,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -20,
+      "to": 0
+     },
+     "show": [
+      {
+       "from": 16.75
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "P02-blot",
+     "src": "reference/v11/assets/paper/ink-blot.png",
+     "x": 5910,
+     "y": 660,
+     "width": 60,
+     "rotate": 18,
      "opacity": {
       "keys": [
        {
-        "t": 22.7,
+        "t": 16.4,
         "v": 0
        },
        {
-        "t": 23.1,
+        "t": 16.8,
+        "v": 0.55,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 16.4
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P02-prepare",
+     "x": 6492,
+     "y": 187,
+     "params": {
+      "paper": "kraft",
+      "width": 262,
+      "title": "rewind…",
+      "headline": "What could\nyou have asked\nthe AI to prepare?",
+      "ink": "navy"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.44,
+        "v": 0
+       },
+       {
+        "t": 18.74,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 18.44,
+        "v": -30
+       },
+       {
+        "t": 18.74,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 18.44,
+        "v": 4
+       },
+       {
+        "t": 18.74,
+        "v": -4,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 18.44,
+        "v": 1.12
+       },
+       {
+        "t": 18.74,
         "v": 1,
         "ease": "cubic"
        }
@@ -185,479 +1739,2744 @@
      },
      "show": [
       {
-       "from": 22.7
+       "from": 18.44
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P03-records",
-     "label": "P03 背后的记录",
-     "note": "幻灯片背后的材料",
-     "x": 4300,
-     "y": 70,
+     "type": "image",
+     "id": "P02-star",
+     "src": "reference/v11/assets/props/sticker-star-coral.png",
+     "x": 6728,
+     "y": 175,
+     "width": 52,
+     "rotate": 12,
+     "opacity": {
+      "spring": {
+       "start": 18.9,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 18.9,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.7,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 18.9
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "stamp",
+     "id": "P04-then",
+     "x": 6740,
+     "y": 111,
+     "width": 138,
+     "params": {
+      "src": "reference/v11/assets/props/stamp-then.png"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 38.83,
+        "v": 0
+       },
+       {
+        "t": 38.93,
+        "v": 0.95,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 38.83,
+        "v": 1.45
+       },
+       {
+        "t": 38.97,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": -7,
+     "show": [
+      {
+       "from": 38.83
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P04-title",
+     "text": "What happens after that?",
+     "font": {
+      "family": "marker",
+      "size": 72,
+      "color": "#1A1A1A",
+      "stroke": {
+       "width": 2.2,
+       "color": "#1A1A1A"
+      },
+      "letterSpacing": 0.01
+     },
+     "x": 6910,
+     "y": 97,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 38.95,
+        "v": 0
+       },
+       {
+        "t": 39.85,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 38.95
+      }
+     ]
+    },
+    {
+     "type": "inkCard",
+     "id": "P04-invite",
+     "x": 7180,
+     "y": 213,
      "width": 300,
-     "height": 280,
+     "height": 190,
+     "seed": 45,
+     "fill": "card",
+     "strokeWidth": 3,
+     "jag": 2,
+     "rotate": 2.5,
+     "children": [
+      {
+       "type": "text",
+       "id": "P04-invite-title",
+       "text": "MEETING",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#1B2A4A"
+       },
+       "x": 20,
+       "y": 12,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P04-invite-when",
+       "text": "Thu 10:00 · decisions",
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#6B645C"
+       },
+       "x": 20,
+       "y": 52,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P04-invite-n0",
+       "text": "1.",
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#1B2A4A"
+       },
+       "x": 22,
+       "y": 88,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 42.03,
+          "v": 0
+         },
+         {
+          "t": 42.15,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 42.03
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-invite-l0",
+       "x": 48,
+       "y": 104,
+       "width": 200,
+       "height": 8,
+       "viewBox": "0 0 200 8",
+       "paths": [
+        {
+         "d": "M 1.4 4.6 21.3 4.7 41.8 4.1 60.9 3.1 81.2 4.6 99.7 3.1 119.5 4.3 139.8 3.5 158.4 3.5 178.2 3.4 198.7 3.5",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 42.08,
+            "v": 0
+           },
+           {
+            "t": 42.28,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 42.08
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P04-invite-n1",
+       "text": "2.",
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#1B2A4A"
+       },
+       "x": 22,
+       "y": 118,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 42.17,
+          "v": 0
+         },
+         {
+          "t": 42.29,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 42.17
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-invite-l1",
+       "x": 48,
+       "y": 134,
+       "width": 200,
+       "height": 8,
+       "viewBox": "0 0 200 8",
+       "paths": [
+        {
+         "d": "M 1.7 4.7 21.3 3.1 41.1 4.5 61.2 3.1 80.4 3.4 99.1 5.0 120.0 3.7 139.8 4.6 157.8 3.8 178.0 3.1 198.5 4.7",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 42.22,
+            "v": 0
+           },
+           {
+            "t": 42.42,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 42.22
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P04-invite-n2",
+       "text": "3.",
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#1B2A4A"
+       },
+       "x": 22,
+       "y": 148,
+       "style": {
+        "whiteSpace": "pre-line"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": 42.31,
+          "v": 0
+         },
+         {
+          "t": 42.43,
+          "v": 1
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 42.31
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-invite-l2",
+       "x": 48,
+       "y": 164,
+       "width": 200,
+       "height": 8,
+       "viewBox": "0 0 200 8",
+       "paths": [
+        {
+         "d": "M 1.8 3.4 21.0 3.5 41.7 3.5 60.6 4.4 80.5 4.9 100.0 3.8 119.8 3.4 140.0 3.7 158.6 4.4 177.7 4.3 198.7 3.7",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 42.36,
+            "v": 0
+           },
+           {
+            "t": 42.56,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 42.36
+        }
+       ]
+      }
+     ],
      "opacity": {
-      "keys": [
-       {
-        "t": 25.73,
-        "v": 0
-       },
-       {
-        "t": 26.13,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
+      "spring": {
+       "start": 41.45,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 41.45,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.75,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 41.45,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -24,
+      "to": 0
      },
      "show": [
       {
-       "from": 25.73
+       "from": 41.45
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P03-change",
-     "label": "Change",
-     "note": "本季变了什么",
-     "x": 4900,
-     "y": 70,
-     "width": 420,
-     "height": 184,
-     "wipe": {
-      "keys": [
-       {
-        "t": 30.0,
-        "v": 0
-       },
-       {
-        "t": 30.7,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 30.0
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-cause",
-     "label": "Possible cause",
-     "note": "可能的原因",
-     "x": 4900,
-     "y": 275,
-     "width": 420,
-     "height": 184,
-     "wipe": {
-      "keys": [
-       {
-        "t": 31.56,
-        "v": 0
-       },
-       {
-        "t": 32.26,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 31.56
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-action",
-     "label": "Action",
-     "note": "可以做什么",
-     "x": 4900,
-     "y": 481,
-     "width": 420,
-     "height": 184,
-     "wipe": {
-      "keys": [
-       {
-        "t": 32.86,
-        "v": 0
-       },
-       {
-        "t": 33.56,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 32.86
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P03-check",
-     "label": "P03 对照数字",
-     "note": "团队有了能拿数字检验的解释",
-     "x": 5620,
-     "y": 70,
-     "width": 280,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 36.02,
-        "v": 0
-       },
-       {
-        "t": 36.42,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 36.02
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-next",
-     "label": "P04 然后呢？",
-     "note": "What happens after that?",
-     "x": 6200,
-     "y": 70,
+     "type": "inkCard",
+     "id": "P04-card0",
+     "x": 6870,
+     "y": 307,
      "width": 300,
-     "height": 280,
+     "height": 400,
+     "seed": 21,
+     "fill": "card",
+     "strokeWidth": 4,
+     "jag": 3,
+     "children": [
+      {
+       "type": "text",
+       "id": "P04-card0-title",
+       "text": "DECISION 1",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#1B2A4A"
+       },
+       "x": 24,
+       "y": 20,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-rule",
+       "x": 18,
+       "y": 66,
+       "width": 264,
+       "height": 12,
+       "viewBox": "0 0 264 12",
+       "paths": [
+        {
+         "d": "M 1.4 6.2 27.2 7.0 53.9 5.5 81.3 6.9 107.2 6.5 131.0 5.6 157.2 6.9 182.4 6.9 208.9 5.4 236.4 6.6 262.0 6.2",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P04-card0-for",
+       "text": "For",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#3E7C59"
+       },
+       "x": 28,
+       "y": 82,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P04-card0-against",
+       "text": "Against",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#E03A2F"
+       },
+       "x": 160,
+       "y": 82,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-split",
+       "x": 146,
+       "y": 84,
+       "width": 10,
+       "height": 290,
+       "viewBox": "0 0 10 290",
+       "paths": [
+        {
+         "d": "M 6.0 1.5 4.9 29.7 6.2 58.4 5.4 88.0 5.5 116.2 4.7 144.8 4.0 173.2 4.5 202.9 4.9 229.8 3.9 259.0 6.2 286.9",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-for0",
+       "x": 26,
+       "y": 132,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 6.6 10.2 9.2 20.4 7.2 28.6 7.2 36.8 10.0 47.2 10.6 57.3 5.3 64.0 10.7 72.3 5.9 80.9 10.6 87.6 7.1 94.1 10.9 100.6 6.6",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.21,
+            "v": 0
+           },
+           {
+            "t": 48.51,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.21
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-ag0",
+       "x": 160,
+       "y": 132,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 6.2 8.0 9.0 16.5 8.8 23.8 7.7 33.6 9.9 40.5 6.6 46.5 9.4 52.3 9.1 62.4 10.1 69.8 9.9 76.0 9.6 82.5 9.1 88.2 8.0",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.99,
+            "v": 0
+           },
+           {
+            "t": 49.29,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.99
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-for1",
+       "x": 26,
+       "y": 176,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 8.0 9.8 8.3 17.2 10.0 23.6 7.7 32.8 8.6 42.8 6.7 50.1 6.8 56.3 5.5 64.4 6.8 72.8 10.8 83.2 9.7 90.4 7.3",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.33,
+            "v": 0
+           },
+           {
+            "t": 48.63,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.33
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-ag1",
+       "x": 160,
+       "y": 176,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.5 8.4 9.1 14.8 10.7 24.5 9.5 32.3 10.0 39.1 8.6 46.4 7.9 56.7 6.3 65.9 9.6 71.9 11.0 79.7 8.3 86.7 8.3 96.9 7.1 106.0 9.7",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.11,
+            "v": 0
+           },
+           {
+            "t": 49.41,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.11
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-for2",
+       "x": 26,
+       "y": 220,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.9 10.0 8.0 20.2 9.9 29.6 9.1 35.9 10.5 43.6 8.5 49.7 6.8 59.3 5.7 65.4 7.0 72.6 7.9 80.6 6.1 86.2 7.1 93.2 8.2 101.5 9.3",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.45,
+            "v": 0
+           },
+           {
+            "t": 48.75,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.45
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-ag2",
+       "x": 160,
+       "y": 220,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 7.5 10.3 8.3 18.7 9.8 29.0 9.0 38.5 8.4 46.3 10.0 56.7 8.4 65.3 5.4 75.1 8.9 83.7 6.0",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.23,
+            "v": 0
+           },
+           {
+            "t": 49.53,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.23
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card0-clash",
+       "x": 116,
+       "y": 250,
+       "width": 70,
+       "height": 110,
+       "viewBox": "0 0 70 110",
+       "paths": [
+        {
+         "d": "M 40 4 L 16 50 L 44 52 L 22 104",
+         "stroke": "#E03A2F",
+         "strokeWidth": 6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 51.95,
+            "v": 0
+           },
+           {
+            "t": 52.2,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 51.95
+        }
+       ]
+      }
+     ],
+     "rotate": -6,
      "opacity": {
+      "spring": {
+       "start": 43.51,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 43.51,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.75,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 43.51,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -28,
+      "to": 0
+     },
+     "show": [
+      {
+       "from": 43.51
+      }
+     ]
+    },
+    {
+     "type": "inkCard",
+     "id": "P04-card1",
+     "x": 7125,
+     "y": 283,
+     "width": 300,
+     "height": 400,
+     "seed": 22,
+     "fill": "card",
+     "strokeWidth": 4,
+     "jag": 3,
+     "children": [
+      {
+       "type": "text",
+       "id": "P04-card1-title",
+       "text": "DECISION 2",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#1B2A4A"
+       },
+       "x": 24,
+       "y": 20,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-rule",
+       "x": 18,
+       "y": 66,
+       "width": 264,
+       "height": 12,
+       "viewBox": "0 0 264 12",
+       "paths": [
+        {
+         "d": "M 2.0 6.2 29.0 5.4 53.4 6.6 80.0 5.5 105.7 5.5 130.9 6.4 159.3 6.6 184.4 5.5 209.8 4.9 236.7 5.3 261.3 7.5",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P04-card1-for",
+       "text": "For",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#3E7C59"
+       },
+       "x": 28,
+       "y": 82,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P04-card1-against",
+       "text": "Against",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#E03A2F"
+       },
+       "x": 160,
+       "y": 82,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-split",
+       "x": 146,
+       "y": 84,
+       "width": 10,
+       "height": 290,
+       "viewBox": "0 0 10 290",
+       "paths": [
+        {
+         "d": "M 4.6 2.3 3.8 31.8 5.8 60.4 4.4 87.1 3.9 115.7 3.9 145.5 4.7 174.4 5.6 201.8 4.2 230.4 3.9 259.8 4.3 287.2",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-for0",
+       "x": 26,
+       "y": 132,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 6.2 8.0 9.0 16.5 8.8 23.8 7.7 33.6 9.9 40.5 6.6 46.5 9.4 52.3 9.1 62.4 10.1 69.8 9.9 76.0 9.6 82.5 9.1 88.2 8.0 98.3 6.3 104.4 7.5",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.31,
+            "v": 0
+           },
+           {
+            "t": 48.61,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.31
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-ag0",
+       "x": 160,
+       "y": 132,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.9 9.8 9.6 18.8 9.4 26.5 9.8 34.6 5.5 42.4 5.3 52.5 10.7 59.7 6.9 69.0 6.2 75.4 6.1 82.7 8.8",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.09,
+            "v": 0
+           },
+           {
+            "t": 49.39,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.09
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-for1",
+       "x": 26,
+       "y": 176,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.5 8.4 9.1 14.8 10.7 24.5 9.5 32.3 10.0 39.1 8.6 46.4 7.9 56.7 6.3 65.9 9.6 71.9 11.0 79.7 8.3 86.7 8.3",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.43,
+            "v": 0
+           },
+           {
+            "t": 48.73,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.43
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-ag1",
+       "x": 160,
+       "y": 176,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 8.5 8.5 10.8 18.6 7.8 27.4 6.3 34.0 6.7 42.9 6.3 53.2 5.4 59.7 5.5 69.0 7.2 76.9 7.0 85.6 7.4 92.2 7.6 99.2 5.7 108.8 9.1",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.21,
+            "v": 0
+           },
+           {
+            "t": 49.51,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.21
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-for2",
+       "x": 26,
+       "y": 220,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 7.5 10.3 8.3 18.7 9.8 29.0 9.0 38.5 8.4 46.3 10.0 56.7 8.4 65.3 5.4 75.1 8.9 83.7 6.0 92.1 8.6 98.5 7.5",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.55,
+            "v": 0
+           },
+           {
+            "t": 48.85,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.55
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-ag2",
+       "x": 160,
+       "y": 220,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.9 10.6 6.0 19.6 8.6 27.0 8.7 35.3 5.3 43.5 8.7 51.6 10.3 60.7 7.3 67.4 5.8 76.9 9.1 85.4 7.7",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.33,
+            "v": 0
+           },
+           {
+            "t": 49.63,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.33
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card1-clash",
+       "x": 116,
+       "y": 250,
+       "width": 70,
+       "height": 110,
+       "viewBox": "0 0 70 110",
+       "paths": [
+        {
+         "d": "M 40 4 L 16 50 L 44 52 L 22 104",
+         "stroke": "#E03A2F",
+         "strokeWidth": 6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 52.23,
+            "v": 0
+           },
+           {
+            "t": 52.48,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 52.23
+        }
+       ]
+      }
+     ],
+     "rotate": 2,
+     "opacity": {
+      "spring": {
+       "start": 43.95,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 43.95,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.75,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 43.95,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -28,
+      "to": 0
+     },
+     "show": [
+      {
+       "from": 43.95
+      }
+     ]
+    },
+    {
+     "type": "inkCard",
+     "id": "P04-card2",
+     "x": 7375,
+     "y": 315,
+     "width": 300,
+     "height": 400,
+     "seed": 23,
+     "fill": "card",
+     "strokeWidth": 4,
+     "jag": 3,
+     "children": [
+      {
+       "type": "text",
+       "id": "P04-card2-title",
+       "text": "DECISION 3",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#1B2A4A"
+       },
+       "x": 24,
+       "y": 20,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-rule",
+       "x": 18,
+       "y": 66,
+       "width": 264,
+       "height": 12,
+       "viewBox": "0 0 264 12",
+       "paths": [
+        {
+         "d": "M 3.4 5.0 29.5 5.2 53.9 7.3 79.5 6.0 104.9 7.5 133.6 4.9 156.8 5.9 184.1 6.9 209.5 6.3 234.9 5.1 260.7 6.1",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P04-card2-for",
+       "text": "For",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#3E7C59"
+       },
+       "x": 28,
+       "y": 82,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P04-card2-against",
+       "text": "Against",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#E03A2F"
+       },
+       "x": 160,
+       "y": 82,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-split",
+       "x": 146,
+       "y": 84,
+       "width": 10,
+       "height": 290,
+       "viewBox": "0 0 10 290",
+       "paths": [
+        {
+         "d": "M 4.0 2.2 6.2 30.2 5.1 58.9 5.6 88.2 5.2 117.5 5.5 144.6 4.7 173.9 5.5 201.5 5.7 230.7 5.7 258.4 4.6 286.8",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-for0",
+       "x": 26,
+       "y": 132,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.9 9.8 9.6 18.8 9.4 26.5 9.8 34.6 5.5 42.4 5.3 52.5 10.7 59.7 6.9 69.0 6.2 75.4 6.1 82.7 8.8 92.9 6.3 103.1 8.3",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.41,
+            "v": 0
+           },
+           {
+            "t": 48.71,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.41
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-ag0",
+       "x": 160,
+       "y": 132,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 10.6 9.5 9.9 16.3 7.9 23.2 8.3 29.1 7.5 36.2 5.2 45.8 10.5 52.1 8.8 60.2 7.6 68.6 9.0 75.6 7.2 83.6 11.0",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.19,
+            "v": 0
+           },
+           {
+            "t": 49.49,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.19
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-for1",
+       "x": 26,
+       "y": 176,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 8.5 8.5 10.8 18.6 7.8 27.4 6.3 34.0 6.7 42.9 6.3 53.2 5.4 59.7 5.5 69.0 7.2 76.9 7.0 85.6 7.4",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.53,
+            "v": 0
+           },
+           {
+            "t": 48.83,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.53
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-ag1",
+       "x": 160,
+       "y": 176,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 10.0 8.6 10.7 16.6 7.4 25.2 6.0 31.7 7.5 38.4 9.0 46.0 7.3 52.9 6.3 62.0 10.4 69.2 9.8 76.3 9.6 83.1 8.4 90.6 10.2 99.9 5.6 106.0 7.8",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.31,
+            "v": 0
+           },
+           {
+            "t": 49.61,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.31
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-for2",
+       "x": 26,
+       "y": 220,
+       "width": 112,
+       "height": 16,
+       "viewBox": "0 0 112 16",
+       "paths": [
+        {
+         "d": "M 2.0 5.9 10.6 6.0 19.6 8.6 27.0 8.7 35.3 5.3 43.5 8.7 51.6 10.3 60.7 7.3 67.4 5.8 76.9 9.1 85.4 7.7 93.4 6.3 101.6 5.9",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 48.65,
+            "v": 0
+           },
+           {
+            "t": 48.95,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 48.65
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-ag2",
+       "x": 160,
+       "y": 220,
+       "width": 116,
+       "height": 16,
+       "viewBox": "0 0 116 16",
+       "paths": [
+        {
+         "d": "M 2.0 7.9 10.8 8.7 19.8 10.4 29.0 6.0 35.6 7.7 43.1 10.8 52.2 7.8 59.5 6.4 68.0 10.5 74.4 7.7 81.6 8.7 88.5 5.4",
+         "stroke": "#6B645C",
+         "strokeWidth": 2.6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 49.43,
+            "v": 0
+           },
+           {
+            "t": 49.73,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 49.43
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "P04-card2-clash",
+       "x": 116,
+       "y": 250,
+       "width": 70,
+       "height": 110,
+       "viewBox": "0 0 70 110",
+       "paths": [
+        {
+         "d": "M 40 4 L 16 50 L 44 52 L 22 104",
+         "stroke": "#E03A2F",
+         "strokeWidth": 6,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 52.51,
+            "v": 0
+           },
+           {
+            "t": 52.76,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 52.51
+        }
+       ]
+      }
+     ],
+     "rotate": 5.5,
+     "opacity": {
+      "spring": {
+       "start": 44.4,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 44.4,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.75,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 44.4,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -28,
+      "to": 0
+     },
+     "show": [
+      {
+       "from": 44.4
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P04-door",
+     "x": 7980,
+     "y": 375,
+     "width": 190,
+     "height": 410,
+     "viewBox": "0 0 190 410",
+     "paths": [
+      {
+       "d": "M 8 408 L 10 8 L 180 6 L 182 408",
+       "stroke": "#1A1A1A",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 41.37,
+          "v": 0
+         },
+         {
+          "t": 41.77,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 150 220 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0",
+       "stroke": "#1A1A1A",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 41.72,
+          "v": 0
+         },
+         {
+          "t": 41.82,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 41.37
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P04-door-label",
+     "text": "MEETING\nROOM",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#1B2A4A",
+      "lineHeight": 0.95
+     },
+     "x": 8008,
+     "y": 397,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
       "keys": [
        {
-        "t": 38.986,
+        "t": 41.5,
         "v": 0
        },
        {
-        "t": 39.386,
-        "v": 1,
-        "ease": "cubic"
+        "t": 41.85,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 38.986
+       "from": 41.5
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P04-decision1",
-     "label": "P04 决定 1",
-     "note": "最先要处理的决定（示意）",
-     "x": 6800,
-     "y": 70,
-     "width": 320,
-     "height": 184,
+     "type": "image",
+     "id": "C-dot",
+     "src": "reference/v11/assets/props/sticker-dot-yellow.png",
+     "x": 7816,
+     "y": 139,
+     "width": 30,
+     "rotate": -8,
+     "opacity": {
+      "spring": {
+       "start": 39.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 39.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.7,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 39.6
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "C-tab",
+     "src": "reference/v11/assets/props/tab-navy.png",
+     "x": 7682,
+     "y": 291,
+     "width": 36,
+     "rotate": 14,
+     "opacity": {
+      "spring": {
+       "start": 44.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 44.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.7,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 44.6
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "stamp",
+     "id": "P05-next",
+     "x": 8720,
+     "y": 107,
+     "width": 140,
+     "params": {
+      "src": "reference/v11/assets/props/stamp-next.png"
+     },
      "opacity": {
       "keys": [
        {
-        "t": 43.506,
+        "t": 53.82,
         "v": 0
        },
        {
-        "t": 43.906,
+        "t": 53.92,
+        "v": 0.95,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 53.82,
+        "v": 1.45
+       },
+       {
+        "t": 53.96,
         "v": 1,
         "ease": "cubic"
        }
       ]
      },
+     "rotate": -6,
      "show": [
       {
-       "from": 43.506
+       "from": 53.82
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P04-decision2",
-     "label": "P04 决定 2",
-     "note": "最先要处理的决定（示意）",
-     "x": 6800,
-     "y": 275,
-     "width": 320,
-     "height": 184,
-     "opacity": {
+     "type": "text",
+     "id": "P05-title",
+     "text": "Ask it once more.",
+     "font": {
+      "family": "marker",
+      "size": 56,
+      "color": "#1A1A1A",
+      "stroke": {
+       "width": 2,
+       "color": "#1A1A1A"
+      }
+     },
+     "x": 8890,
+     "y": 101,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
       "keys": [
        {
-        "t": 44.006,
+        "t": 53.95,
         "v": 0
        },
        {
-        "t": 44.406,
-        "v": 1,
-        "ease": "cubic"
+        "t": 54.75,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 44.006
+       "from": 53.95
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P04-decision3",
-     "label": "P04 决定 3",
-     "note": "最先要处理的决定（示意）",
-     "x": 6800,
-     "y": 481,
-     "width": 320,
-     "height": 184,
+     "type": "image",
+     "id": "P05-calendar",
+     "src": "episodes/01-page-three/assets/opening/calendar-q3.png",
+     "x": 8700,
+     "y": 175,
+     "width": 1020,
+     "rotate": -0.6,
      "opacity": {
+      "spring": {
+       "start": 55.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 55.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.85,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 55.1
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-flag",
+     "x": 8886.397,
+     "y": 310.613,
+     "width": 60,
+     "height": 72,
+     "viewBox": "0 0 60 72",
+     "paths": [
+      {
+       "d": "M 6 70 L 6 4",
+       "stroke": "#1A1A1A",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round"
+      },
+      {
+       "d": "M 8 6 L 50 16 L 8 30 Z",
+       "stroke": "#E03A2F",
+       "strokeWidth": 3,
+       "fill": "#E03A2F",
+       "linejoin": "round"
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 56.36,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 56.36,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.6,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 56.36
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-trouble",
+     "text": "trouble starts",
+     "font": {
+      "family": "hand",
+      "size": 26,
+      "color": "#E03A2F"
+     },
+     "x": 8942.397,
+     "y": 312.613,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -2,
+     "opacity": {
+      "spring": {
+       "start": 56.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 56.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.85,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 56.6
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-wait-arrow",
+     "x": 8870,
+     "y": 155,
+     "width": 800,
+     "height": 300,
+     "viewBox": "0 0 800 300",
+     "paths": [
+      {
+       "d": "M 82.4 129.9 105.5 125.7 127.3 123.1 150.6 121.0 174.1 118.3 196.7 116.4 218.8 114.3 241.7 113.6 264.3 112.3 287.2 111.4 310.4 110.4 334.0 109.7 355.5 111.3 379.0 110.5 402.6 112.6 424.0 112.9 446.8 114.2 470.3 115.7 493.2 117.6 515.1 121.3 538.3 123.4 561.3 126.5 583.7 129.2 607.0 134.4 630.2 137.9",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 59.0,
+          "v": 0
+         },
+         {
+          "t": 59.7,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 614.3 143.0 L 629.4 137.6 L 617.2 127.2",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 59.7,
+          "v": 0
+         },
+         {
+          "t": 59.82,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 59.0
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-wait",
+     "text": "why wait?",
+     "font": {
+      "family": "hand",
+      "size": 28,
+      "color": "#D97757"
+     },
+     "x": 9165,
+     "y": 197,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -2,
+     "wipe": {
       "keys": [
        {
-        "t": 44.506,
+        "t": 59.05,
         "v": 0
        },
        {
-        "t": 44.906,
-        "v": 1,
-        "ease": "cubic"
+        "t": 59.55,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 44.506
+       "from": 59.05
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P04-case1",
-     "label": "For | Against",
-     "note": "支持与反对这种做法的理由",
-     "x": 7420,
-     "y": 70,
-     "width": 340,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 48.206,
-        "v": 0
-       },
-       {
-        "t": 48.606,
-        "v": 1,
-        "ease": "cubic"
+     "type": "path",
+     "id": "P05-meeting-ring",
+     "x": 9449.395,
+     "y": 281.613,
+     "width": 232.7419354838712,
+     "height": 183.66935483870975,
+     "viewBox": "0 0 232.7419354838712 183.66935483870975",
+     "paths": [
+      {
+       "d": "M 53.5 24.6 63.8 14.8 78.4 10.1 93.1 4.8 109.5 7.7 124.8 7.9 140.8 6.5 155.8 10.5 168.6 17.8 183.5 22.1 193.7 31.6 206.5 39.1 210.1 51.7 217.3 62.1 227.5 72.4 225.1 85.1 224.4 97.0 227.1 109.6 221.3 121.1 211.2 130.8 206.1 142.4 196.7 152.3 182.3 157.8 171.8 167.3 155.9 169.2 141.9 174.2 126.5 174.4 111.4 175.6 95.0 179.4 81.0 172.4 64.4 171.4 53.3 161.8 40.2 155.0 27.7 147.2 20.0 136.2 17.6 123.7 8.7 113.4 5.5 101.4 8.9 89.3 11.2 77.6 8.2 64.6 17.1 54.1 27.3 44.8 35.0 34.3 47.5 27.2 57.2 16.9 72.4 13.1 88.1 11.7 102.1 4.5",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 59.94,
+          "v": 0
+         },
+         {
+          "t": 60.39,
+          "v": 1
+         }
+        ]
        }
-      ]
-     },
+      }
+     ],
      "show": [
       {
-       "from": 48.206
+       "from": 59.94
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P04-case2",
-     "label": "For | Against",
-     "note": "支持与反对这种做法的理由",
-     "x": 7420,
-     "y": 275,
-     "width": 340,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 48.706,
-        "v": 0
-       },
-       {
-        "t": 49.106,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 48.706
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-case3",
-     "label": "For | Against",
-     "note": "支持与反对这种做法的理由",
-     "x": 7420,
-     "y": 481,
-     "width": 340,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 49.206,
-        "v": 0
-       },
-       {
-        "t": 49.606,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 49.206
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P04-disagree",
-     "label": "P04 分歧在哪",
-     "note": "走进会议室前就知道大家可能在哪里意见不同",
-     "x": 8060,
-     "y": 70,
-     "width": 280,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 52.706,
-        "v": 0
-       },
-       {
-        "t": 53.106,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 52.706
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P05-quarter",
-     "label": "P05 季度日历",
-     "note": "为什么要等到季度会议？",
-     "x": 8640,
-     "y": 70,
-     "width": 400,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 59.042,
-        "v": 0
-       },
-       {
-        "t": 59.442,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 59.042
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
+     "type": "path",
      "id": "P05-daily",
-     "label": "P05 逐日检查",
-     "note": "每天检查一次，只在重要变化时提醒",
-     "x": 9340,
-     "y": 70,
-     "width": 440,
-     "height": 280,
+     "x": 8761.863,
+     "y": 312.613,
+     "width": 700.9112903225796,
+     "height": 96,
+     "viewBox": "0 0 700.9112903225796 96",
+     "paths": [
+      {
+       "d": "M 8.3 70 L 11.3 78 L 16.3 60 M 18.9 70 L 21.9 78 L 26.9 60 M 29.5 70 L 32.5 78 L 37.5 60 M 40.1 70 L 43.1 78 L 48.1 60 M 50.7 70 L 53.7 78 L 58.7 60 M 61.3 70 L 64.3 78 L 69.3 60 M 71.9 70 L 74.9 78 L 79.9 60 M 82.5 70 L 85.5 78 L 90.5 60 M 93.1 70 L 96.1 78 L 101.1 60 M 103.7 70 L 106.7 78 L 111.7 60 M 114.3 70 L 117.3 78 L 122.3 60 M 124.9 70 L 127.9 78 L 132.9 60 M 135.5 70 L 138.5 78 L 143.5 60 M 146.1 70 L 149.1 78 L 154.1 60 M 156.7 70 L 159.7 78 L 164.7 60 M 167.3 70 L 170.3 78 L 175.3 60 M 177.9 70 L 180.9 78 L 185.9 60 M 188.5 70 L 191.5 78 L 196.5 60 M 199.1 70 L 202.1 78 L 207.1 60 M 209.7 70 L 212.7 78 L 217.7 60 M 220.3 70 L 223.3 78 L 228.3 60 M 230.9 70 L 233.9 78 L 238.9 60 M 241.5 70 L 244.5 78 L 249.5 60 M 252.1 70 L 255.1 78 L 260.1 60 M 262.7 70 L 265.7 78 L 270.7 60 M 273.3 70 L 276.3 78 L 281.3 60 M 283.9 70 L 286.9 78 L 291.9 60 M 294.5 70 L 297.5 78 L 302.5 60 M 305.1 70 L 308.1 78 L 313.1 60 M 315.7 70 L 318.7 78 L 323.7 60 M 326.3 70 L 329.3 78 L 334.3 60 M 336.9 70 L 339.9 78 L 344.9 60 M 347.5 70 L 350.5 78 L 355.5 60 M 358.1 70 L 361.1 78 L 366.1 60 M 368.7 70 L 371.7 78 L 376.7 60 M 379.3 70 L 382.3 78 L 387.3 60 M 389.9 70 L 392.9 78 L 397.9 60 M 400.4 70 L 403.4 78 L 408.4 60 M 411.0 70 L 414.0 78 L 419.0 60 M 421.6 70 L 424.6 78 L 429.6 60 M 432.2 70 L 435.2 78 L 440.2 60 M 442.8 70 L 445.8 78 L 450.8 60 M 453.4 70 L 456.4 78 L 461.4 60 M 464.0 70 L 467.0 78 L 472.0 60 M 474.6 70 L 477.6 78 L 482.6 60 M 485.2 70 L 488.2 78 L 493.2 60 M 495.8 70 L 498.8 78 L 503.8 60 M 506.4 70 L 509.4 78 L 514.4 60 M 517.0 70 L 520.0 78 L 525.0 60 M 527.6 70 L 530.6 78 L 535.6 60 M 538.2 70 L 541.2 78 L 546.2 60 M 548.8 70 L 551.8 78 L 556.8 60 M 559.4 70 L 562.4 78 L 567.4 60 M 570.0 70 L 573.0 78 L 578.0 60 M 580.6 70 L 583.6 78 L 588.6 60 M 591.2 70 L 594.2 78 L 599.2 60 M 601.8 70 L 604.8 78 L 609.8 60 M 612.4 70 L 615.4 78 L 620.4 60 M 623.0 70 L 626.0 78 L 631.0 60 M 633.6 70 L 636.6 78 L 641.6 60 M 644.2 70 L 647.2 78 L 652.2 60 M 654.8 70 L 657.8 78 L 662.8 60 M 665.4 70 L 668.4 78 L 673.4 60 M 676.0 70 L 679.0 78 L 684.0 60 M 686.6 70 L 689.6 78 L 694.6 60",
+       "stroke": "#1B2A4A",
+       "strokeWidth": 2.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 62.12,
+          "v": 0
+         },
+         {
+          "t": 63.32,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 62.12
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-daily-label",
+     "text": "daily check",
+     "font": {
+      "family": "hand",
+      "size": 24,
+      "color": "#1B2A4A"
+     },
+     "x": 9308.393,
+     "y": 396.613,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
      "wipe": {
       "keys": [
        {
-        "t": 62.322,
+        "t": 62.4,
         "v": 0
        },
        {
-        "t": 63.022,
+        "t": 62.8,
         "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 62.322
+       "from": 62.4
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "group",
+     "id": "P05-alert",
+     "x": 8865.747,
+     "y": 358.613,
+     "width": 48,
+     "height": 48,
+     "children": [
+      {
+       "type": "path",
+       "id": "P05-alert-dot",
+       "x": 0,
+       "y": 0,
+       "width": 48,
+       "height": 48,
+       "viewBox": "0 0 48 48",
+       "paths": [
+        {
+         "d": "M 24 3 a 21 21 0 1 0 0.1 0 Z",
+         "stroke": "#E03A2F",
+         "strokeWidth": 3,
+         "fill": "#E03A2F"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P05-alert-mark",
+       "text": "!",
+       "font": {
+        "family": "marker",
+        "size": 34,
+        "color": "#FFFDF8"
+       },
+       "x": 16,
+       "y": 2,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 63.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 63.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.5,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 63.1
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P05-alert-label",
+     "text": "alert!",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "#E03A2F"
+     },
+     "x": 8917.747,
+     "y": 398.613,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -4,
+     "opacity": {
+      "spring": {
+       "start": 63.3,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 63.3,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.8,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 63.3
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P05-move",
+     "x": 8744,
+     "y": 521,
+     "params": {
+      "paper": "yellow",
+      "width": 236,
+      "title": "early enough to",
+      "headline": "move people\nor money",
+      "ink": "navy"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 57.62,
+        "v": 0
+       },
+       {
+        "t": 57.92,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 57.62,
+        "v": -26
+       },
+       {
+        "t": 57.92,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 57.62,
+        "v": 6
+       },
+       {
+        "t": 57.92,
+        "v": 3,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 57.62,
+        "v": 1.12
+       },
+       {
+        "t": 57.92,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 57.62
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P05-alert-ring",
+     "x": 8843.747,
+     "y": 336.613,
+     "width": 92,
+     "height": 92,
+     "viewBox": "0 0 92 92",
+     "paths": [
+      {
+       "d": "M 22.7 14.0 27.3 10.7 32.5 8.6 37.9 7.0 43.5 6.4 49.1 5.6 54.5 7.7 60.3 8.2 64.5 12.3 69.6 14.5 73.9 18.1 77.1 22.6 81.7 26.3 82.8 32.0 85.9 37.0 87.3 42.7 85.1 48.4 86.4 54.3 84.6 59.8 81.8 64.9 77.2 68.6 74.7 73.7 70.8 77.9 65.5 80.2 60.4 82.4 55.2 84.3 49.7 85.0 44.1 86.9 38.6 84.8 33.2 83.6 27.7 82.1 22.2 79.9 19.1 74.7 15.9 70.1 10.3 67.2 8.1 61.7 6.4 56.2 6.2 50.4 6.9 44.8 7.7 39.3 8.5 33.9 10.2 28.5 14.0 24.3 15.9 18.7 20.0 14.6 25.9 13.2 29.6 8.3 35.4 7.5 40.8 5.0",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 64.6,
+          "v": 0
+         },
+         {
+          "t": 65.0,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 64.6
+      }
+     ]
+    },
+    {
+     "type": "inkCard",
      "id": "P05-backtest",
-     "label": "P05 历史回测",
-     "note": "Historical backtest（拟议）",
-     "x": 10080,
-     "y": 70,
-     "width": 288,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 66.602,
-        "v": 0
+     "x": 9795,
+     "y": 187,
+     "width": 380,
+     "height": 380,
+     "seed": 51,
+     "fill": "card",
+     "strokeWidth": 4,
+     "jag": 3,
+     "rotate": -3,
+     "children": [
+      {
+       "type": "text",
+       "id": "P05-bt-title",
+       "text": "HISTORICAL\nBACKTEST",
+       "font": {
+        "family": "marker",
+        "size": 32,
+        "color": "#1B2A4A",
+        "lineHeight": 0.95
        },
-       {
-        "t": 67.002,
-        "v": 1,
-        "ease": "cubic"
+       "x": 26,
+       "y": 20,
+       "style": {
+        "whiteSpace": "pre-line"
        }
-      ]
+      },
+      {
+       "type": "text",
+       "id": "P05-bt-sub",
+       "text": "try it against past data",
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#6B645C"
+       },
+       "x": 26,
+       "y": 100,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P05-bt-rule",
+       "x": 20,
+       "y": 138,
+       "width": 340,
+       "height": 10,
+       "viewBox": "0 0 340 10",
+       "paths": [
+        {
+         "d": "M 2.0 4.9 35.8 4.6 70.3 3.9 102.6 5.8 136.7 6.3 169.3 4.5 203.0 3.8 235.8 5.0 270.2 5.3 305.9 6.6 338.9 4.5",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P05-bt-lead",
+       "text": "Lead time:  ____ days",
+       "font": {
+        "family": "hand",
+        "size": 28,
+        "color": "#1B2A4A"
+       },
+       "x": 26,
+       "y": 166,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P05-bt-false",
+       "text": "False alarms:  ____",
+       "font": {
+        "family": "hand",
+        "size": 28,
+        "color": "#1B2A4A"
+       },
+       "x": 26,
+       "y": 226,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P05-bt-note",
+       "text": "to be measured",
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#D97757"
+       },
+       "x": 26,
+       "y": 300,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 66.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 66.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.75,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 66.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -28,
+      "to": 0
      },
      "show": [
       {
-       "from": 66.602
+       "from": 66.6
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "inkCard",
      "id": "P05-parallel",
-     "label": "P05 并行一季",
-     "note": "Run side by side for one quarter · Proposed；提前天数、误报率留空",
-     "x": 10392,
-     "y": 70,
-     "width": 288,
-     "height": 280,
+     "x": 10205,
+     "y": 201,
+     "width": 400,
+     "height": 360,
+     "seed": 52,
+     "fill": "card",
+     "strokeWidth": 4,
+     "jag": 3,
+     "rotate": 2.5,
+     "children": [
+      {
+       "type": "text",
+       "id": "P05-sb-title",
+       "text": "RUN SIDE BY SIDE",
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#1B2A4A"
+       },
+       "x": 26,
+       "y": 20,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P05-sb-sub",
+       "text": "for one quarter",
+       "font": {
+        "family": "hand",
+        "size": 24,
+        "color": "#6B645C"
+       },
+       "x": 26,
+       "y": 62,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P05-sb-rule",
+       "x": 20,
+       "y": 100,
+       "width": 360,
+       "height": 10,
+       "viewBox": "0 0 360 10",
+       "paths": [
+        {
+         "d": "M 0.9 5.0 37.6 6.5 74.2 5.9 109.4 3.9 145.7 4.8 180.3 3.7 215.0 6.1 250.0 3.7 286.2 4.5 322.4 5.0 357.0 3.4",
+         "stroke": "#1A1A1A",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "P05-sb-daily",
+       "text": "Daily check",
+       "font": {
+        "family": "hand",
+        "size": 28,
+        "color": "#1B2A4A"
+       },
+       "x": 26,
+       "y": 124,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P05-sb-daily-n",
+       "text": "caught:  ____",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#1B2A4A"
+       },
+       "x": 46,
+       "y": 160,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P05-sb-q",
+       "text": "Quarterly report",
+       "font": {
+        "family": "hand",
+        "size": 28,
+        "color": "#1B2A4A"
+       },
+       "x": 26,
+       "y": 214,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "text",
+       "id": "P05-sb-q-n",
+       "text": "caught:  ____",
+       "font": {
+        "family": "hand",
+        "size": 26,
+        "color": "#1B2A4A"
+       },
+       "x": 46,
+       "y": 250,
+       "style": {
+        "whiteSpace": "pre-line"
+       }
+      },
+      {
+       "type": "path",
+       "id": "P05-sb-compare",
+       "x": 300,
+       "y": 150,
+       "width": 60,
+       "height": 130,
+       "viewBox": "0 0 60 130",
+       "paths": [
+        {
+         "d": "M 10 14 Q 52 64 10 116",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 70.7,
+            "v": 0
+           },
+           {
+            "t": 71.05,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 20.4 20.0 L 10.0 14.0 L 10.0 26.0",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 71.0,
+            "v": 0
+           },
+           {
+            "t": 71.1,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M 10.0 104.0 L 10.0 116.0 L 20.4 110.0",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 71.0,
+            "v": 0
+           },
+           {
+            "t": 71.1,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "show": [
+        {
+         "from": 70.7
+        }
+       ]
+      }
+     ],
+     "opacity": {
+      "spring": {
+       "start": 68.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 68.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.75,
+      "to": 1
+     },
+     "translateY": {
+      "spring": {
+       "start": 68.1,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -28,
+      "to": 0
+     },
+     "show": [
+      {
+       "from": 68.1
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "stamp",
+     "id": "P05-proposed",
+     "x": 10320,
+     "y": 127,
+     "width": 236,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening/stamp-proposed.png"
+     },
      "opacity": {
       "keys": [
        {
-        "t": 68.082,
+        "t": 69.6,
         "v": 0
        },
        {
-        "t": 68.482,
+        "t": 69.7,
+        "v": 0.95,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 69.6,
+        "v": 1.45
+       },
+       {
+        "t": 69.74,
         "v": 1,
         "ease": "cubic"
        }
       ]
      },
+     "rotate": -6,
      "show": [
       {
-       "from": 68.082
+       "from": 69.6
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "D-clip",
+     "src": "reference/v11/assets/props/paperclip.png",
+     "x": 9850,
+     "y": 163,
+     "width": 30,
+     "rotate": -14,
+     "opacity": {
+      "spring": {
+       "start": 66.75,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 66.75,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.7,
+      "to": 1
+     },
+     "show": [
+      {
+       "from": 66.75
       }
      ]
     },
@@ -666,8 +4485,8 @@
      "id": "P10-altitude",
      "label": "P10 ALTITUDE 高度",
      "note": "回访：第三页（首见于 P01）；从“填好模板”到“为决定做准备”",
-     "x": 10080,
-     "y": 385,
+     "x": 10910,
+     "y": 45,
      "width": 288,
      "height": 280,
      "opacity": {
@@ -704,8 +4523,8 @@
      "id": "P10-need",
      "label": "P10 模型需要什么？",
      "note": "接下这项更大的任务要什么",
-     "x": 10392,
-     "y": 385,
+     "x": 10910,
+     "y": 347,
      "width": 288,
      "height": 280,
      "opacity": {
@@ -742,8 +4561,8 @@
      "id": "P30-card",
      "label": "P30 名词卡",
      "note": "回访：第三页（首见于 P01）；Quarterly report → 翻到空白面",
-     "x": 10080,
-     "y": 385,
+     "x": 10930,
+     "y": 45,
      "width": 240,
      "height": 280,
      "opacity": {
@@ -770,8 +4589,8 @@
      "id": "P30-blank",
      "label": "（空白面）",
      "note": "拿掉 slides 和 report",
-     "x": 10098,
-     "y": 415,
+     "x": 10948,
+     "y": 75,
      "width": 204,
      "height": 232,
      "z": 2,
@@ -799,8 +4618,8 @@
      "id": "P30-half",
      "label": "P30 半小时",
      "note": "",
-     "x": 10338,
-     "y": 385,
+     "x": 10910,
+     "y": 347,
      "width": 342,
      "height": 89,
      "opacity": {
@@ -827,8 +4646,8 @@
      "id": "P30-understand",
      "label": "P30 理解是什么引起了变化",
      "note": "",
-     "x": 10338,
-     "y": 481,
+     "x": 10910,
+     "y": 441,
      "width": 342,
      "height": 89,
      "opacity": {
@@ -855,8 +4674,8 @@
      "id": "P30-decision",
      "label": "P30 在事实未定时做决定",
      "note": "",
-     "x": 10338,
-     "y": 576,
+     "x": 10910,
+     "y": 535,
      "width": 342,
      "height": 89,
      "opacity": {
@@ -883,8 +4702,8 @@
      "id": "P40-email",
      "label": "P40 邮件",
      "note": "回访：第三页（首见于 P01）；Could you update these numbers for tomorrow?",
-     "x": 70,
-     "y": 70,
+     "x": 5660,
+     "y": 425,
      "width": 450,
      "height": 280,
      "opacity": {
@@ -911,8 +4730,8 @@
      "id": "P40-ours",
      "label": "P40 我们的问法",
      "note": "Who’s going to use this page tomorrow, and what do they need to decide?",
-     "x": 1620,
-     "y": 385,
+     "x": 4920,
+     "y": 130,
      "width": 320,
      "height": 280,
      "wipe": {
@@ -938,8 +4757,8 @@
      "id": "P41-altman",
      "label": "P41 Sam Altman",
      "note": "How to Be Successful · §5 Make it easy to take risks；先问一个问题，花几分钟和几个 token",
-     "x": 2240,
-     "y": 385,
+     "x": 6605,
+     "y": 165,
      "width": 300,
      "height": 280,
      "opacity": {
@@ -966,8 +4785,8 @@
      "id": "P42-final",
      "label": "Who will use this page, and what will they decide?",
      "note": "片尾一行（谁会用这页、要做什么决定？）",
-     "x": 2840,
-     "y": 385,
+     "x": 4360,
+     "y": 130,
      "width": 420,
      "height": 280,
      "wipe": {

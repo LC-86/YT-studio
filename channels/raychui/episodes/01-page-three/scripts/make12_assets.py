@@ -1,0 +1,267 @@
+"""第 07 步（#12，开头部分 P01–P05）：烤出开头要用的本期素材。
+
+    RAYCHUI_MEDIA_ROOT=… uv run --with pillow python -I scripts/make12_assets.py
+
+输出到 $RAYCHUI_MEDIA_ROOT/episodes/01-page-three/assets/opening/，打印 shasum 格式的清单行（相对 RAYCHUI_MEDIA_ROOT），
+抄进期目录 media.sha256。印出来的字用 v11 素材里的 Inter（SIL OFL），纸边和印章用部件库的贴图工序（parts make）。
+
+- page3-sheet.png   第三页（假设的季度复盘第 3 页）：上季数字、柱形和表格，本季一栏空着，右侧留白；撕边与投影
+- page3-q3.png      本季的柱形和数字（透明底，叠在 page3-sheet 的 window 上，用 wipe 写进去）
+- records-orders.png / records-tickets.png   幻灯片背后的记录（两张打印件，只有标题可读，行是灰条）；撕边与投影
+- calendar-q3.png   季度日历：JUL / AUG / SEP 三个月逐周格子，季末一格是 QUARTERLY MEETING；撕边与投影
+- stamp-proposed.png  红色方章 PROPOSED（v11 七枚印章里没有这个词，本期新做）
+- pointer.png       教鞭：小炸手上的道具（route.json 的 zig.source.items），和 v11 的笔同一画法，本期新做
+
+全部数字为示意（假设的季度会议），页脚印 “Illustrative figures”。
+"""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+MEDIA = Path(os.environ["RAYCHUI_MEDIA_ROOT"])
+FONTS = MEDIA / "reference/v11/assets/fonts"
+OUT_REL = "episodes/01-page-three/assets/opening"
+OUT = MEDIA / OUT_REL
+WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt12-assets"
+PARTS = Path(__file__).resolve().parents[3] / "parts" / "parts"
+
+SS = 2  # 先按 2 倍画，再缩小，字边更干净
+PAPER = (253, 252, 248, 255)
+NAVY = (27, 42, 74, 255)
+INK = (40, 44, 52, 255)
+GREY = (107, 114, 128, 255)
+LIGHT = (156, 163, 175, 255)
+RULE = (209, 213, 219, 255)
+LAST = (168, 179, 199, 255)
+THIS = (47, 74, 122, 255)
+ROWBAR = (222, 225, 230, 255)
+
+
+def font(weight: int, size: float) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONTS / f"Inter-{weight}.ttf"), int(round(size * SS)))
+
+
+class Canvas:
+    def __init__(self, w: int, h: int, bg=PAPER):
+        self.w, self.h = w, h
+        self.im = Image.new("RGBA", (w * SS, h * SS), bg)
+        self.d = ImageDraw.Draw(self.im)
+
+    def text(self, xy, s, f, fill=INK, anchor="la", spacing=0.0):
+        x, y = xy
+        if spacing:
+            # 字距：逐字画
+            cx = x * SS
+            for ch in s:
+                self.d.text((cx, y * SS), ch, font=f, fill=fill, anchor=anchor)
+                cx += f.getlength(ch) + spacing * SS
+            return
+        self.d.text((x * SS, y * SS), s, font=f, fill=fill, anchor=anchor)
+
+    def rect(self, x0, y0, x1, y1, fill=None, outline=None, width=1, radius=0):
+        box = [x0 * SS, y0 * SS, x1 * SS, y1 * SS]
+        if radius:
+            self.d.rounded_rectangle(box, radius=radius * SS, fill=fill, outline=outline, width=width * SS)
+        else:
+            self.d.rectangle(box, fill=fill, outline=outline, width=width * SS)
+
+    def line(self, x0, y0, x1, y1, fill=RULE, width=1):
+        self.d.line([x0 * SS, y0 * SS, x1 * SS, y1 * SS], fill=fill, width=max(1, int(width * SS)))
+
+    def save(self, path: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.im.resize((self.w, self.h), Image.LANCZOS).save(path)
+
+
+# ---------------------------------------------------------------- 第三页
+SHEET_W, SHEET_H = 1080, 600
+ORDERS = (4820, 3910)
+REVENUE = (1.21, 1.18)
+CUSTOMERS = (640, 655)
+TABLE = [("Orders", "4,820", "3,910"), ("Revenue", "$1.21M", "$1.18M"), ("New customers", "640", "655")]
+# 表格的列：指标 40–300，上季右对齐 490，本季右对齐 700
+COL_LAST_R, COL_THIS_R = 490, 700
+ROW_Y0, ROW_H = 432, 44  # 第一行数字的上沿、行高
+CHARTS = [  # (标题, 左, 右, 上季值, 本季值, 刻度上限, 写法)
+    ("Orders", 40, 360, ORDERS[0], ORDERS[1], 6000, lambda v: f"{v:,}"),
+    ("Revenue", 400, 720, REVENUE[0], REVENUE[1], 1.5, lambda v: f"${v:.2f}M"),
+]
+CH_TOP, CH_BASE = 168, 358  # 柱形区上沿和底线
+
+
+def bar_geom(left, right):
+    mid = (left + right) / 2
+    return (mid - 92, mid - 12), (mid + 12, mid + 92)  # 上季柱、本季柱的左右
+
+
+def page3_sheet(path: Path):
+    c = Canvas(SHEET_W, SHEET_H)
+    c.text((40, 22), "Q3 BUSINESS REVIEW", font(600, 17), GREY, spacing=2.2)
+    c.text((SHEET_W - 40, 22), "Page 3", font(600, 17), GREY, anchor="ra")
+    c.line(40, 56, SHEET_W - 40, 56, RULE, 2)
+    c.text((40, 74), "Orders & revenue", font(700, 34), NAVY)
+    # 图例
+    c.rect(40, 130, 56, 146, fill=LAST)
+    c.text((64, 129), "Last quarter", font(500, 15), GREY)
+    c.rect(186, 130, 202, 146, fill=THIS)
+    c.text((210, 129), "This quarter", font(500, 15), GREY)
+    for title, left, right, last, _this, top, fmt in CHARTS:
+        c.text((left, CH_TOP - 4), title, font(600, 16), GREY)
+        for k in range(1, 4):  # 浅色刻度线
+            y = CH_BASE - (CH_BASE - CH_TOP - 24) * k / 3
+            c.line(left, y, right, y, (236, 238, 241, 255), 1)
+        c.line(left, CH_BASE, right, CH_BASE, RULE, 2)
+        (l0, l1), _ = bar_geom(left, right)
+        h = (CH_BASE - CH_TOP - 24) * last / top
+        c.rect(l0, CH_BASE - h, l1, CH_BASE, fill=LAST)
+        c.text(((l0 + l1) / 2, CH_BASE - h - 6), fmt(last), font(600, 16), GREY, anchor="md")
+    # 表格
+    c.text((COL_LAST_R, 396), "Last quarter", font(600, 16), GREY, anchor="ra")
+    c.text((COL_THIS_R, 396), "This quarter", font(600, 16), GREY, anchor="ra")
+    c.line(40, 422, 720, 422, RULE, 2)
+    for i, (name, last, _this) in enumerate(TABLE):
+        y = ROW_Y0 + i * ROW_H
+        c.text((40, y + 4), name, font(500, 22), INK)
+        c.text((COL_LAST_R, y), last, font(600, 26), INK, anchor="ra")
+        c.line(40, y + ROW_H - 6, 720, y + ROW_H - 6, (236, 238, 241, 255), 1)
+    c.text((40, SHEET_H - 34), "Illustrative figures", font(500, 17), LIGHT)
+    c.text((SHEET_W - 40, SHEET_H - 34), "3", font(600, 17), LIGHT, anchor="ra")
+    c.save(path)
+
+
+def page3_q3(path: Path):
+    """本季的柱形和数字，和 page3_sheet 同尺寸、同坐标，透明底。"""
+    c = Canvas(SHEET_W, SHEET_H, bg=(0, 0, 0, 0))
+    for _title, left, right, _last, this, top, fmt in CHARTS:
+        _, (t0, t1) = bar_geom(left, right)
+        h = (CH_BASE - CH_TOP - 24) * this / top
+        c.rect(t0, CH_BASE - h, t1, CH_BASE, fill=THIS)
+        c.text(((t0 + t1) / 2, CH_BASE - h - 6), fmt(this), font(700, 16), NAVY, anchor="md")
+    for i, (_name, _last, this) in enumerate(TABLE):
+        y = ROW_Y0 + i * ROW_H
+        c.text((COL_THIS_R, y), this, font(700, 26), NAVY, anchor="ra")
+    c.save(path)
+
+
+# ---------------------------------------------------------------- 幻灯片背后的记录
+def records(path: Path, title: str, sub: str, cols: list[tuple[str, int]], seed: int):
+    w, h = 380, 250
+    c = Canvas(w, h)
+    c.text((22, 18), title, font(700, 22), NAVY)
+    c.text((22, 48), sub, font(500, 14), GREY)
+    c.line(22, 74, w - 22, 74, RULE, 2)
+    x = 22
+    for name, cw in cols:
+        c.text((x, 82), name, font(600, 12), LIGHT)
+        x += cw
+    import random
+
+    rnd = random.Random(seed)
+    for r in range(8):
+        y = 106 + r * 17
+        x = 22
+        for _name, cw in cols:
+            c.rect(x, y, x + rnd.randint(int(cw * 0.35), int(cw * 0.8)), y + 7, fill=ROWBAR, radius=3)
+            x += cw
+    c.save(path)
+
+
+# ---------------------------------------------------------------- 季度日历
+CAL_W, CAL_H = 920, 270
+CAL_X0, CAL_X1 = 30, 700  # 13 周的格子
+CAL_WEEKS = 13
+CAL_ROW = (92, 222)  # 格子上下沿
+MEET_BOX = (722, 92, 890, 222)
+
+
+def week_x(i: float) -> float:
+    return CAL_X0 + (CAL_X1 - CAL_X0) * i / CAL_WEEKS
+
+
+def calendar(path: Path):
+    c = Canvas(CAL_W, CAL_H)
+    c.text((30, 18), "Q3 CALENDAR", font(700, 22), NAVY, spacing=1.5)
+    c.text((CAL_W - 30, 22), "Jul – Sep", font(500, 16), GREY, anchor="ra")
+    c.line(30, 54, CAL_W - 30, 54, RULE, 2)
+    months = [("JUL", 0, 4.33), ("AUG", 4.33, 8.66), ("SEP", 8.66, 13)]
+    for name, a, b in months:
+        c.text(((week_x(a) + week_x(b)) / 2, 64), name, font(700, 16), GREY, anchor="ma")
+    for i in range(CAL_WEEKS + 1):
+        x = week_x(i)
+        c.line(x, CAL_ROW[0], x, CAL_ROW[1], RULE, 2 if i in (0, CAL_WEEKS) else 1)
+    for y in CAL_ROW:
+        c.line(CAL_X0, y, CAL_X1, y, RULE, 2)
+    for i in range(CAL_WEEKS):
+        c.text((week_x(i) + 6, CAL_ROW[0] + 6), f"W{i + 1}", font(500, 11), LIGHT)
+    x0, y0, x1, y1 = MEET_BOX
+    c.rect(x0, y0, x1, y1, fill=(238, 242, 248, 255), outline=THIS, width=2, radius=6)
+    c.text(((x0 + x1) / 2, (y0 + y1) / 2 - 16), "QUARTERLY", font(700, 19), NAVY, anchor="mm")
+    c.text(((x0 + x1) / 2, (y0 + y1) / 2 + 12), "MEETING", font(700, 19), NAVY, anchor="mm")
+    c.text((30, CAL_H - 32), "Illustrative timeline", font(500, 14), LIGHT)
+    c.save(path)
+
+
+# ---------------------------------------------------------------- 教鞭（小炸手上的道具，和 v11 的笔同一画法）
+def pointer(path: Path):
+    """平涂、粗黑边的木头教鞭：左端握把（珊瑚色缠带），右端黑色鞭尖。原图 560×64，握点在左起约 9%。"""
+    import random
+
+    rnd = random.Random(4)
+    w, h = 560, 64
+    im = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    k = SS
+
+    def wob(pts):
+        return [((x + rnd.uniform(-1.2, 1.2)) * k, (y + rnd.uniform(-1.2, 1.2)) * k) for x, y in pts]
+
+    body = wob([(10, 20), (150, 18), (300, 22), (470, 25), (520, 27), (520, 37), (470, 39), (300, 42), (150, 46), (10, 44)])
+    d.polygon(body, fill=(214, 172, 112, 255))
+    d.line(body + [body[0]], fill=(28, 28, 28, 255), width=7 * k, joint="curve")
+    grip = wob([(14, 21), (92, 19), (92, 45), (14, 43)])
+    d.polygon(grip, fill=(217, 119, 87, 255))
+    d.line(grip + [grip[0]], fill=(28, 28, 28, 255), width=5 * k, joint="curve")
+    tip = wob([(512, 24), (548, 29), (550, 35), (512, 40)])
+    d.polygon(tip, fill=(28, 28, 28, 255))
+    d.line([(120 * k, 28 * k), (440 * k, 31 * k)], fill=(250, 246, 236, 220), width=2 * k)  # 高光，同笔
+    im.resize((w, h), Image.LANCZOS).save(path)
+
+
+# ---------------------------------------------------------------- 工序
+def parts_make(*args: str) -> dict:
+    r = subprocess.run([str(PARTS), "make", *args], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(r.stderr or r.stdout)
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def main():
+    WORK.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    info = {}
+    page3_sheet(WORK / "page3-flat.png")
+    info["page3-sheet"] = parts_make("edge", "--style", "torn", "--in", str(WORK / "page3-flat.png"), "--seed", "3", "--out", str(OUT / "page3-sheet.png"))
+    page3_q3(OUT / "page3-q3.png")
+    records(WORK / "orders-flat.png", "ORDER RECORDS", "Jul – Sep · every order", [("DATE", 70), ("ORDER", 90), ("REGION", 90), ("AMOUNT", 90)], 7)
+    info["records-orders"] = parts_make("edge", "--style", "torn", "--in", str(WORK / "orders-flat.png"), "--seed", "11", "--out", str(OUT / "records-orders.png"))
+    records(WORK / "tickets-flat.png", "SUPPORT TICKETS", "Jul – Sep · customer notes", [("DATE", 70), ("TOPIC", 150), ("STATUS", 120)], 13)
+    info["records-tickets"] = parts_make("edge", "--style", "torn", "--in", str(WORK / "tickets-flat.png"), "--seed", "17", "--out", str(OUT / "records-tickets.png"))
+    calendar(WORK / "calendar-flat.png")
+    info["calendar-q3"] = parts_make("edge", "--style", "torn", "--in", str(WORK / "calendar-flat.png"), "--seed", "5", "--out", str(OUT / "calendar-q3.png"))
+    pointer(OUT / "pointer.png")
+    info["stamp-proposed"] = parts_make("stamp", "--text", "PROPOSED", "--ink", "red", "--size", "40", "--rotate", "-6", "--out", str(OUT / "stamp-proposed.png"))
+    (OUT / "info.json").write_text(json.dumps(info, indent=1) + "\n")
+    print(json.dumps(info, indent=1), file=sys.stderr)
+    import hashlib
+
+    for p in sorted(OUT.glob("*.png")):
+        print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {OUT_REL}/{p.name}")
+
+
+if __name__ == "__main__":
+    main()

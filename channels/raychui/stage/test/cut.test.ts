@@ -79,6 +79,36 @@ describe("截出开头部分", () => {
     expect(() => cutEpisode(v11(), 12.0)).toThrow(/句子/);
   });
 
+  it("句子分界记在下一句第一个词之前：截在分界之后、第一个词出声之前也行，下一句整句去掉", () => {
+    const d = v11();
+    const all = d.words.sentences;
+    const i = all.findIndex((s: any) => s.end <= END && all.indexOf(s) + 1 < all.length && all[all.indexOf(s) + 1].start >= END);
+    const next = all[i + 1];
+    const firstWord = next.lines.flat()[0];
+    const lastWord = all[i].lines.flat().at(-1);
+    const end = Math.round(((lastWord.end + firstWord.start) / 2) * 1000) / 1000;
+    next.start = end - 0.02; // 分界记得比截止时刻早
+    const cut = parsed(cutEpisode(d, end) as ReturnType<typeof v11>);
+    expect(cut.words.sentences.length).toBe(i + 1);
+    expect(cut.words.sentences.every((s) => s.end <= end)).toBe(true);
+  });
+
+  it("speechEnd：字幕和旁白收在句末，画面多留一段无声的尾巴", () => {
+    const d = v11();
+    d.route.audio = [{src: "audio/narration.wav"}];
+    const all = parsed(v11()).words.sentences;
+    // 截在下一句的词中间（画面），旁白和字幕收在两句之间
+    const nextWords = all.find((s) => s.start >= END)!.lines.flat();
+    const end = Math.round((nextWords[0].start + 0.3) * 1000) / 1000;
+    expect(() => cutEpisode(d, end)).toThrow(/句子/);
+    const cut = parsed(cutEpisode(d, end, END) as ReturnType<typeof v11>);
+    expect(cut.route.duration).toBe(end);
+    expect(cut.words.sentences).toEqual(all.filter((s) => s.end <= END));
+    expect(cut.route.audio[0].end as number).toBeLessThanOrEqual(END);
+    expect(cut.route.audio[0].end as number).toBeLessThan(nextWords[0].start);
+    expect(() => cutEpisode(v11(), 13, 14)).toThrow(/旁白/);
+  });
+
   it("截止时刻不在片内：报错", () => {
     expect(() => cutEpisode(v11(), 0)).toThrow();
     expect(() => cutEpisode(v11(), 99)).toThrow();

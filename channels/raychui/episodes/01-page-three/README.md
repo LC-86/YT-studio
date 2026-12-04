@@ -23,9 +23,13 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | 05 | [本期选定配音.md](本期选定配音.md) | 剪辑、字幕和动画取用哪条音轨 |
 | 06 | [留白记录.md](留白记录.md) | #11 开工先定的 31 处句间留白（共 +14.64 秒）：位置、原停顿、新停顿、理由 |
 | 06 | [pauses.json](pauses.json)、[scripts/insert_pauses.py](scripts/insert_pauses.py) | 留白计划和插入脚本，重现 `full-final-paced.wav` 与移动后的逐词、段级时间 |
-| 06 | [layout.json](layout.json)、[route.json](route.json) | 本期数据：全片画布布局和路线（7 个站点、54 个停留点，内容沿路逐栏铺开，是占位块），交第 08 步 |
+| 06 | [layout.json](layout.json)、[route.json](route.json) | 本期数据：全片画布布局和路线（7 个站点）。开头 P01–P05 已换成正式内容（#12），P06 起仍是 06 的占位块 |
 | 06 | [素材单.md](素材单.md) | 回访关系表、短段底账、三类素材、交接；交第 07、08 步 |
 | 06 | [scripts/build06.py](scripts/build06.py)、[scripts/build06_engine.py](scripts/build06_engine.py) | 生成布局和路线的脚本（首次排与路线返工都用它）；之后直接改 JSON |
+| 07 | [素材交接.md](素材交接.md) | 开头部分（P01–P05）的屏显英文、素材文件和写法片段、本期新做的动作和部件（#12） |
+| 07 | [scripts/make12_assets.py](scripts/make12_assets.py) | 生成开头的数据图、教鞭和 PROPOSED 章 |
+| 08 | [整片制作记录.md](整片制作记录.md) | 开头部分成片：位置和校验值、相对 06 的改动、底座和动作库改动、自查、留意时段（#12） |
+| 08 | [scripts/build12_opening.py](scripts/build12_opening.py) | 在全片数据上重排开头 0–71.95 秒和回访 L；之后直接改 JSON |
 | — | `media.sha256` | 大文件清单，见下 |
 
 大文件库 `narration/` 下登记的音频：
@@ -39,6 +43,13 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | `approved-opening-p01-p02.wav`、`approved-middle-p22-p26.wav` | 主编认可的开场、中段样音 |
 
 大文件库 `previz/` 下是第 06 步的预演：`previz.mp4`（全片预演，占位块加真实旁白）、`previz.report.md` 和 `previz.report.json`（预演报告，同一份内容）、`review.mp4`（检查审看片）。预演结论和仍不满意的时段写在《素材单》第 6 节。
+
+大文件库 `assets/opening/` 下是开头部分的素材（第 07 步，见《素材交接》）。`opening-v1/` 下是开头部分的成片（第 08 步，见《整片制作记录》）：
+- `01-page-three-opening-p01-p05-v1.mp4`：成片
+- `01-page-three-opening-p01-p05-v1.review.mp4`：检查审看片
+- `data/`：截出的数据，中间件
+- `check/`：检查报告
+- `previz/`：改过站点后重出的全片预演和报告
 
 频道参考录音在大文件库 `voice/`，清单在 `channels/raychui/voice/media.sha256`。
 
@@ -56,3 +67,7 @@ cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 -c /绝对路径/channels/raychui/epis
 
 - #8：第 18、25 段去掉源视频创作者的名字和指代，改为不指明操作者的说法；提纲、时间表的屏显标注同步改写；节奏风格名改为“追问连讲”。用 RayChui 音色重录 P18 和 P25 末尾两句，拼成最终整轨，更新段级时间表和《本期选定配音》，新增逐词时间表（`words.json` 和按段号平铺的 TSV）以及中段试听文件。
 - #11：开工先在 31 处句间插入留白（整轨 10:06.092 → 10:20.732），同步逐词、段级时间表和《本期选定配音》；排出全片画布与路线（`layout.json`、`route.json`）、渲出全片预演，写《素材单》。路线返工：内容沿路逐栏铺开，小炸一步一栏引出内容、镜头跟走，镜头不再锁死（全片完全静止约 2%）。
+- #12：开头部分（P01–P05，0–72.5 秒）做到成片质量：
+  - 重排开头的布局和路线：第三页做成主角；镜头跟随向 v11 靠拢，明显运动从 33.9% 提到 57.3%（v11 是 58.4%）。
+  - 回访 L 改停到新的停留点。
+  - 补做素材和“贴”动作，渲出开头成片。

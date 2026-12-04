@@ -32,7 +32,7 @@ npm run validate -- --data <数据目录> --expanded <文件>          # 校验�
 npm run validate -- --data <数据目录> --zig <文件>               # 校验，并写出小炸每帧（60 fps）的脚底位置（检查工具用；按动作库取用时先取用）
 npm run render   -- --data <数据目录> --assets <素材根> --out <输出.mp4> [--manifest <期目录的 media.sha256>] [--frames 0-599] [--sequence]
 npm run previz   -- --data <数据目录> --assets <素材根> --out <预演片.mp4> [--manifest …]   # 同 render，另写预演报告
-npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目录>   # 截出 0 到截止时刻的一份（交“开头部分”时用）
+npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目录> [--speech-end <秒>]   # 截出 0 到截止时刻的一份（交“开头部分”时用）
 npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm test                                                        # 数据校验与渲染命令的报错检查
@@ -44,7 +44,7 @@ npm test                                                        # 数据校验�
 npm run render -- --data fixtures/v11 --assets $RAYCHUI_MEDIA_ROOT/reference/v11/assets --out out/v11.mp4
 ```
 
-`cut` 从全片数据截出开头：画布布局原样，片长改为截止时刻，之后的镜头和小炸关键帧、动作、道具、音效、字幕句子去掉；截止时刻落在一段移动中间时按帧补关键帧（截出的每一帧与全片同一时刻相同）；旁白在最后一个保留的词之后收住（`audio[].end`）。截止时刻落在一句字幕中间时报错。全片数据目录不动，`--out` 已有文件时不覆盖。截出的数据交 `render` 渲染、交检查工具检查。
+`cut` 从全片数据截出开头：画布布局原样，片长改为截止时刻，之后的镜头和小炸关键帧、动作、道具、音效、字幕句子去掉；截止时刻落在一段移动中间时按帧补关键帧（截出的每一帧与全片同一时刻相同）；旁白在最后一个保留的词之后收住（`audio[].end`）。截止时刻落在一句正在说的字幕中间时报错（按每句第一个词和最后一个词算）。下一句紧跟在句末时，用 `--speech-end <句末秒>` 让字幕和旁白收在句末、画面截到 `--end`，多留一段无声的尾巴。全片数据目录不动，`--out` 已有文件时不覆盖。截出的数据交 `render` 渲染、交检查工具检查。
 
 `render` 先校验数据和素材，不合法时列出全部问题、退出码 1、不写输出文件；加 `--sequence` 时 `--out` 是目录，存 PNG 帧。小炸按动作库取用（`zig.source.kind` 为 `library`）时，`render` 先调动作库 `channels/raychui/zig/zig take` 取用（需要 `uv`；结果缓存在 `.work/zig/`），不需要序列帧素材。`compare` 依赖系统 ffmpeg（带 ssim、psnr 滤镜）。`check:v11` 默认在 Docker 的 linux/amd64 里渲染，约 7 分钟，标准和理由见 docs/v11-parity.md。
 

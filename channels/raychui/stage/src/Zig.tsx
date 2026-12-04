@@ -7,6 +7,7 @@ import {type Clock, sampleKeys} from "./anim";
 import type {Route} from "./contract/schema";
 import {framePath} from "./contract/validate";
 import {episodeAsset} from "./elements";
+import {holdPlacement} from "./holdPlacement";
 import {PUBLIC, ZIG_Z} from "./theme";
 import {type ZigPlan, planFrame, zigAt} from "./zigPlan";
 
@@ -70,13 +71,6 @@ const SequenceZig: React.FC<{zig: Zig; source: SequenceSource; c: Clock}> = ({zi
   );
 };
 
-/** 镜像 transform-origin 的横向百分比（"14% 55%" → "86% 55%"） */
-const mirrorOrigin = (o: string | undefined) => {
-  if (o === undefined) return undefined;
-  const m = /^(-?\d+(?:\.\d+)?)%(.*)$/.exec(o.trim());
-  return m ? `${100 - Number(m[1])}%${m[2]}` : o;
-};
-
 const LibraryZig: React.FC<{zig: Zig; source: LibrarySource; plan: ZigPlan; c: Clock}> = ({zig, source, plan, c}) => {
   const s = plan.spriteScale;
   const displayW = plan.sprite.width * s;
@@ -103,25 +97,22 @@ const LibraryZig: React.FC<{zig: Zig; source: LibrarySource; plan: ZigPlan; c: C
         const item = source.items[h.item];
         const hand = item.hand ?? (facing > 0 ? "R" : "L");
         const [hx, hy] = hand === "L" ? [lx, ly] : [rx, ry];
-        const left = facing > 0 ? hx * s + item.dx : hx * s - item.dx - item.width;
-        const rotate = item.rotate === undefined ? undefined : facing > 0 ? item.rotate : -item.rotate;
-        const origin = facing > 0 ? item.transformOrigin : mirrorOrigin(item.transformOrigin);
+        const p = holdPlacement(item, hx * s, hy * s, facing);
         return (
-          <Img
+          <div
             key={`${h.item}-${h.start}`}
-            src={episodeAsset(item.src)}
             style={{
               position: "absolute",
-              left,
-              top: hy * s + item.dy,
-              width: item.width,
-              height: "auto",
-              ...(facing > 0 ? {} : {scale: "-1 1"}),
-              ...(rotate === undefined ? {} : {rotate: `${rotate}deg`}),
-              ...(origin === undefined ? {} : {transformOrigin: origin}),
+              left: p.left,
+              top: p.top,
+              width: p.width,
+              ...(p.rotate === undefined ? {} : {rotate: `${p.rotate}deg`}),
+              ...(p.transformOrigin === undefined ? {} : {transformOrigin: p.transformOrigin}),
               zIndex: 2,
             }}
-          />
+          >
+            <Img src={episodeAsset(item.src)} style={{width: "100%", height: "auto", display: "block", ...(p.flip ? {transform: "scaleX(-1)"} : {})}} />
+          </div>
         );
       })}
     </div>

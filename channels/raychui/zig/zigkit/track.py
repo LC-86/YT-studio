@@ -9,7 +9,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import draw
-from .actions import ACTIONS
+from .actions import TAKEABLE
 
 FACING = {"right": 1, "left": -1}
 V11_SPRITE_SCALE = 500 / 874  # v11 drew the 874 px sprite 500 canvas px tall
@@ -81,8 +81,8 @@ def parse(doc: dict) -> tuple[int, float, list[dict], float | None]:
         raise TrackError("a track needs at least one action")
     for i, a in enumerate(acts):
         name = a.get("action")
-        if name not in ACTIONS:
-            raise TrackError(f"actions[{i}]: unknown action {name!r}; known: {', '.join(ACTIONS)}")
+        if name not in TAKEABLE:
+            raise TrackError(f"actions[{i}]: unknown action {name!r}; known: {', '.join(TAKEABLE)}")
         if a.get("facing", "right") not in FACING:
             raise TrackError(f"actions[{i}]: facing must be 'right' or 'left'")
         if name != "walk" and ("distance" in a or "dy" in a):

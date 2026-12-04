@@ -1,6 +1,8 @@
 // 从全片数据截出到某一时刻为止的一份，写进新目录（流程第 08 步交“开头部分”时用）。全片数据目录不动。
 //
-//   npm run cut -- --data <全片数据目录> --end <截止秒> --out <新目录>
+//   npm run cut -- --data <全片数据目录> --end <截止秒> --out <新目录> [--speech-end <旁白收住的秒>]
+//
+// --speech-end：字幕和旁白截到这一刻（要在句与句之间），画面截到 --end，中间是无声的尾巴。
 //
 // 规则见 scripts/lib/cut.ts。截出的数据先校验，合法才写；--out 已有文件时不覆盖。
 import {existsSync, mkdirSync, readdirSync, writeFileSync} from "node:fs";
@@ -15,10 +17,12 @@ const fail = (msg: string): never => {
   process.exit(1);
 };
 
-const {values: a} = parseArgs({options: {data: {type: "string"}, end: {type: "string"}, out: {type: "string"}}});
-if (!a.data || !a.end || !a.out) fail("用法：npm run cut -- --data <全片数据目录> --end <截止秒> --out <新目录>");
+const {values: a} = parseArgs({options: {data: {type: "string"}, end: {type: "string"}, out: {type: "string"}, "speech-end": {type: "string"}}});
+if (!a.data || !a.end || !a.out) fail("用法：npm run cut -- --data <全片数据目录> --end <截止秒> --out <新目录> [--speech-end <秒>]");
 const end = Number(a.end);
 if (!Number.isFinite(end)) fail(`--end 要是秒数：${a.end}`);
+const speechEnd = a["speech-end"] === undefined ? end : Number(a["speech-end"]);
+if (!Number.isFinite(speechEnd)) fail(`--speech-end 要是秒数：${a["speech-end"]}`);
 const out = path.resolve(a.out as string);
 if (existsSync(out) && readdirSync(out).length) fail(`输出目录不是空的，不覆盖：${out}`);
 
@@ -27,7 +31,7 @@ if (!loaded.ok) fail(`全片数据不合法：\n${formatProblems(loaded.problems
 const raw = (loaded as {raw: Record<string, unknown>}).raw;
 let cut: ReturnType<typeof cutEpisode>;
 try {
-  cut = cutEpisode({layout: raw.layout, route: raw.route, words: raw.words}, end);
+  cut = cutEpisode({layout: raw.layout, route: raw.route, words: raw.words}, end, speechEnd);
 } catch (err) {
   fail((err as Error).message);
 }

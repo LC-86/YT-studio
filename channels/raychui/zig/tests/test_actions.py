@@ -43,6 +43,16 @@ class TakeByName(unittest.TestCase):
                     self.assertEqual({f["action"] for f in got["frames"]}, {action})
 
 
+    def test_an_episode_action_outside_the_library_is_drawn_on_take(self):
+        # 01-page-three（#12）新做的 slap：能按名字取用，库里没有它的片段，当场补画；库清单不收它
+        with tempfile.TemporaryDirectory() as tmp:
+            got = take(["--action", "slap", "--facing", "left", "--duration", "1.5", "--out", tmp])
+            self.assertEqual({f["action"] for f in got["frames"]}, {"slap"})
+            self.assertIn("drawn", {f["source"] for f in got["frames"]})
+        clips = json.loads((LIBRARY / "clips.json").read_text())["clips"]
+        self.assertNotIn("slap", clips)
+
+
 class Facing(unittest.TestCase):
     def test_facing_left_turns_the_pose_but_draws_the_same_head(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
