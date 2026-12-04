@@ -20,6 +20,8 @@ export interface RecordAnnotation {
   rect: Rect | null;
   text: string;
   destination: Destination;
+  /** 起始帧所在的口播句子原文；没有时间表或该时刻没有口播时为 null。 */
+  spokenSentence: string | null;
   /** 截图文件名（与记录在同一目录）。 */
   screenshot: string;
 }
@@ -130,6 +132,7 @@ export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
       rect: a.rect,
       text: a.text,
       destination: a.destination,
+      spokenSentence: a.spokenSentence ?? null,
       screenshot: `${base}-${String(i + 1).padStart(2, "0")}.png`,
     }));
   const record: ReviewRecord = {

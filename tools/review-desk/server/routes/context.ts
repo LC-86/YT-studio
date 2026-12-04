@@ -3,6 +3,7 @@ import type { DraftStore } from "../drafts.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
 import type { Registration, RegistrationStore } from "../registrations.ts";
 import type { VideoInfo } from "../media.ts";
+import type { Transcripts } from "../transcripts.ts";
 
 export interface Ctx {
   stateDir: string;
@@ -13,6 +14,7 @@ export interface Ctx {
   resolveVideo(sha: string): Promise<OpenVideo | undefined>;
   /** 从待审列表进入：打开登记的视频并绑定登记；视频内容变了（校验值对不上）则拒绝。 */
   openRegistered(reg: Registration): Promise<VideoInfo>;
+  transcripts: Transcripts;
 }
 
 /** 路由模块：认领了这个请求就处理并返回 true，否则返回 false。 */

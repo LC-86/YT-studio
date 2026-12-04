@@ -6,12 +6,14 @@ import { fileURLToPath } from "node:url";
 import { DraftStore } from "./drafts.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
+import { Transcripts } from "./transcripts.ts";
 import { VideoRegistry } from "./registry.ts";
 import { RegistrationStore } from "./registrations.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { draftRoutes } from "./routes/drafts.ts";
 import { registrationRoutes } from "./routes/registrations.ts";
 import { reviewRoutes } from "./routes/reviews.ts";
+import { transcriptRoutes } from "./routes/transcripts.ts";
 import { videoRoutes } from "./routes/videos.ts";
 
 export interface ServerOptions {
@@ -43,10 +45,13 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const webDir = opts.webDir ?? fileURLToPath(new URL("../dist", import.meta.url));
   const videos = new VideoRegistry();
   const registrations = new RegistrationStore(stateDir);
+  const transcripts = new Transcripts(stateDir);
+  const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds));
   const ctx: Ctx = {
     stateDir,
     videos,
-    drafts: new DraftStore(stateDir),
+    drafts,
+    transcripts,
     registrations,
     async openRegistered(reg) {
       if (!existsSync(reg.videoPath)) throw new MediaError("file_not_found", `找不到视频文件：${reg.videoPath}`, 404);
@@ -69,7 +74,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       return videos.get(sha);
     },
   };
-  const routes: Route[] = [videoRoutes, registrationRoutes, draftRoutes, reviewRoutes];
+  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, reviewRoutes];
 
   const server = createServer(async (req, res) => {
     try {

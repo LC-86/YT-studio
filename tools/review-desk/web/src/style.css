@@ -54,3 +54,7 @@ main { max-width: 1500px; }
 .pending li { display: flex; gap: 0.75rem; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
 .pending .path { font-family: ui-monospace, monospace; font-size: 0.85em; word-break: break-all; flex: 1 1 20rem; }
 .ticket { font-weight: 600; }
+.sentence { display: flex; gap: 10px; align-items: center; margin: 8px 0; padding: 8px 12px; border-radius: 6px; background: #1d2430; min-height: 2.6em; }
+.sentence .label { color: #8aa; font-size: 12px; flex: none; }
+.sentence .text { flex: 1; font-size: 16px; line-height: 1.4; }
+.spoken { margin: 4px 0; font-size: 12px; color: #9ab; }

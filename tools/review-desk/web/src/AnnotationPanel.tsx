@@ -105,6 +105,11 @@ function Item({
           </button>
         )}
       </div>
+      {a.spokenSentence && (
+        <p className="spoken" data-testid="annotation-sentence">
+          口播：{a.spokenSentence}
+        </p>
+      )}
       <textarea
         ref={ta}
         data-testid="annotation-text"

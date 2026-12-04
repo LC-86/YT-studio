@@ -10,7 +10,10 @@ export const videoRoutes: Route = async (ctx, req, res, url) => {
   if (req.method === "POST" && path === "/api/videos/open") {
     const body = await readJson(req);
     if (typeof body.path !== "string" || !body.path) throw new MediaError("bad_request", "缺少 path", 400);
-    sendJson(res, 200, await ctx.videos.open(resolve(body.path), "path"));
+    const info = await ctx.videos.open(resolve(body.path), "path");
+    if (body.transcriptPath !== undefined && body.transcriptPath !== null && body.transcriptPath !== "")
+      ctx.transcripts.set(info.sha256, resolve(String(body.transcriptPath)));
+    sendJson(res, 200, info);
     return true;
   }
   if (req.method === "POST" && path === "/api/videos/upload") {
@@ -21,7 +24,10 @@ export const videoRoutes: Route = async (ctx, req, res, url) => {
     await pipeline(req, createWriteStream(tmp));
     const final = tmp.replace(/\.part$/, `-${name}`);
     renameSync(tmp, final);
-    sendJson(res, 200, await ctx.videos.open(final, "upload"));
+    const info = await ctx.videos.open(final, "upload");
+    const transcript = url.searchParams.get("transcript");
+    if (transcript) ctx.transcripts.set(info.sha256, resolve(transcript));
+    sendJson(res, 200, info);
     return true;
   }
   const m = /^\/api\/videos\/([0-9a-f]{64})\/stream$/.exec(path);
