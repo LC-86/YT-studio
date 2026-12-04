@@ -59,6 +59,8 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       if (info.sha256 !== reg.sha256) {
         throw new MediaError("video_changed", `视频文件的内容和登记时不一样（校验值对不上）：${reg.videoPath}。请让 Agent 重新登记`, 409);
       }
+      // 登记带了逐词时间表就交给时间表读取（本票只传路径，格式由 transcripts 负责）；没带则不改动
+      if (reg.wordTimingPath) transcripts.set(info.sha256, reg.wordTimingPath);
       return info;
     },
     async resolveVideo(sha) {

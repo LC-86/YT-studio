@@ -291,6 +291,36 @@ describe("从列表进入、提交", () => {
   });
 });
 
+describe("登记带逐词时间表（#21 接线）", () => {
+  const timing = join(work, "reg.words.json");
+  writeFileSync(timing, JSON.stringify({ words: [{ text: "Hello", start: 0.4, end: 0.8 }, { text: "there.", start: 0.8, end: 1.2 }] }));
+
+  it("登记带时间表：从列表进入后标注带句子，提交的记录里有句子，并且重启后仍然有", async () => {
+    const t = await boot();
+    const reg = await (await t.register({ wordTimingPath: timing })).json();
+    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    const transcript = await (await t.call("GET", `/api/videos/${t.sha}/transcript`)).json();
+    expect(transcript).toMatchObject({ status: "ok", path: timing });
+    expect((await t.note({ startFrame: 15, text: "有口播" })).spokenSentence).toBe("Hello there.");
+    expect((await t.note({ startFrame: 80, text: "无口播" })).spokenSentence).toBeNull();
+    await t.restart();
+    expect((await t.note({ startFrame: 16, text: "重启后" })).spokenSentence).toBe("Hello there.");
+    const body = await (await t.submit("needs-revision")).json();
+    const record = JSON.parse(readFileSync(body.recordPath, "utf8"));
+    expect(record.annotations.map((a: { spokenSentence: string | null }) => a.spokenSentence)).toEqual(["Hello there.", "Hello there.", null]);
+  });
+
+  it("登记不带时间表：不显示口播栏，标注和记录里句子字段为空", async () => {
+    const t = await boot();
+    const reg = await (await t.register()).json();
+    await t.call("POST", `/api/registrations/${reg.id}/open`);
+    expect(await (await t.call("GET", `/api/videos/${t.sha}/transcript`)).json()).toMatchObject({ status: "none", sentences: [] });
+    expect((await t.note({ startFrame: 15, text: "x" })).spokenSentence).toBeNull();
+    const body = await (await t.submit("needs-revision")).json();
+    expect(JSON.parse(readFileSync(body.recordPath, "utf8")).annotations[0].spokenSentence).toBeNull();
+  });
+});
+
 describe("手动选片不受登记影响", () => {
   it("手动打开：记录仍在视频旁边，不带验收票号，不改变待审列表", async () => {
     const t = await boot();

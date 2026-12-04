@@ -45,7 +45,7 @@ npm run register -- \
 - 同一个版本（同校验值）重复登记同一张验收票：更新原登记，标识不变，不出现两条；登记到另一张票则是另一条登记。已提交的版本重新登记同一张票，仍不再算待审。
 - 记录目录必须在仓库检出之内（符号链接和 `..` 绕出去的也拒，`.git` 里也不行）；目录不存在时登记不创建，提交时才创建。
 - 登记存在 `<状态目录>/registrations/<标识>.json`，“已提交”存在 `<状态目录>/registration-status/<标识>.json`，都不在任何仓库检出里，也不写回记录。重启服务后待审列表还在。
-- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；只保存，不读取）、`previousReviewId`（本票恒为 `null`）、`responses`（本票恒为 `[]`）、`registeredAt`、`updatedAt`。返修登记（上一份意见与逐条回应）属于 #22，现在传这两个字段会被拒（`revision_not_supported_yet`）。
+- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时只保存，从列表进入时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`（本票恒为 `null`）、`responses`（本票恒为 `[]`）、`registeredAt`、`updatedAt`。返修登记（上一份意见与逐条回应）属于 #22，现在传这两个字段会被拒（`revision_not_supported_yet`）。
 - 主编：首页是待审版本列表（显示验收票号），点「审片」进入；播放、标注、草稿、提交与手动选片一样。从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。手动选片的入口仍在，记录仍在视频旁边，没有 `ticket`。
 - 从列表进入后重启服务：不用重新打开，按校验值找回登记，草稿、播放、提交照常（仍写进登记的记录目录）。
 - 本票不做 Git 提交、推送、评论。记录落盘之后的接入点是 `server/delivery.ts` 的 `afterRecordPersisted`（#20 接在这里）。
