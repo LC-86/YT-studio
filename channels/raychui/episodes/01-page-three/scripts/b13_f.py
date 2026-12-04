@@ -71,7 +71,7 @@ def build(cx, t_end=326.9):
     def still(t0, t1):
         cam.hold(t0, t1, B, still=True)
 
-    cx.walk(HS_L, 287.6, 290.25, facing=L_)
+    cx.walk(HS_L, 287.3, 290.25, facing=L_)   # 2.95 秒走 1106 像素，步子跟得上（2.65 秒会滑步）
     # “going back to what people actually said and did”：先把 P14 留在左边的分析卡、提示词卡、追踪代码卡揭掉（v1 新卡压旧卡，左边一堆半截字）
     cx.act("flip", L_, 290.3, 291.5)
     for el in PEEL:
@@ -116,11 +116,11 @@ def build(cx, t_end=326.9):
     cx.put(st, l2, (sub[0] + 236, sub[1] + 4, sub[0] + 380, sub[1] + 32), th, until=t_peel)
 
     # ------------------------------------------------------------------ P21：揭掉热力图；顾客原话剪下来当标题
-    cx.act("flip", R_, t_peel - 0.25, t_peel + 1.05)
+    cx.act("flip", R_, t_peel - 0.25, t_peel + 0.75)   # 1.0 秒，后面迈步要 0.8 秒
     # 朝客服卡迈半步再收回，摊手指向原话那一格（不用教鞭，v1 教鞭横穿气泡）
     calm(295.4, 301.75, [(296.9, 60, -10, 0), (t_peel, 0, 0, 0)])
     still(301.8, 302.3)
-    fidget(cx, 301.8, -40, 0.5)
+    fidget(cx, 301.5, -70)   # 70 像素 0.3 秒一步（40 像素 0.15 秒会滑步）
     t0 = 302.35
     cx.act("present", L_, t0, t0 + 1.0)
     tc = t0 + 0.3

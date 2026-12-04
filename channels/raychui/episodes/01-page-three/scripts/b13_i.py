@@ -10,7 +10,7 @@ P34：走到 I5，右上点出 Self-efficacy 旁注，左边拍上 Collison 的 
 import b13_f
 import b13_lib as L
 from b13_c import sticky
-from b13_e import YH, G2, up_card, pointer_up, ring, sway
+from b13_e import YH, G2, up_card, pointer_up, ring, sway, fidget
 from b13_d import label
 from b13_lib import L_, R_, W, NAVY, CORAL, r3
 
@@ -83,8 +83,7 @@ def build(cx, t_end=496.6):
     # ------------------------------------------------------------------ P32：说做不到就问要改什么；比较改法；测
     cx.act("shrug", R_, W.s("P32", "says") - 0.1, W.e("P32", "impossible") + 0.15)
     cx.act("think", R_, W.s("P32", "ask"), 459.15)
-    cx.walk(I2 + 60, 459.25, 459.45, facing=R_)                     # 往尺子那边迈一小步再收回（拆开长站；不进 Stretch 签下方）
-    cx.walk(I2, 459.5, 459.75, facing=L_)
+    fidget(cx, 459.2, 70)                                            # 往尺子那边迈一小步再收回（拆开长站；70 像素 0.3 秒，步子踩得实）
     t0 = W.s("P32", "seconds") - 0.4
     pointer_up(cx, t0, R_, 1.1)
     cx.put(st, ring("I-goal-ring", (ru["x"] + at_s(5), rb[1] - 33), 78, 26, t0 + 0.3, 62, dur=0.4))

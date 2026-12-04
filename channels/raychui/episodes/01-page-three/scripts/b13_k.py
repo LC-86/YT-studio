@@ -94,7 +94,7 @@ def build(cx, t_end=587.5):
     ticks = [L.stroke(f"M 10 20 L {x3 - x0 + 10:.1f} 20", CORAL, 3, t=t_reg + 0.75, dur=0.45)] + [
         L.stroke(f"M {10 + i * gap:.1f} 8 L {10 + i * gap:.1f} 30", CORAL, 3, t=t_reg + 0.75 + i * 0.12, dur=0.15) for i in range(4)]
     cx.put(st, L.path("K-dip-ticks", lc["x"] + x0 - 10, lc["y"] + ty - 20, x3 - x0 + 20, 40, ticks, show=L.show(t_reg + 0.75)))
-    fidget(cx, 571.2, 60, d=0.78)                                    # 拆开 K2 的站
+    fidget(cx, 571.2, 70)                                    # 拆开 K2 的站
     t = cx.slap(572.05, R_, d=0.55)
     ck, ckb = cx.slap_sheet(st, "K-checklist", "ikl", "checklist", t, R_, rot=1.5, tapes=[L.tape("kraft", 140, -10, 90, -4)])
     cx.point(t + 0.3, W.s("P39", "candidates") + 0.4, R_, "pen")
@@ -107,7 +107,7 @@ def build(cx, t_end=587.5):
     pointer_up(cx, t0, L_, 1.1)
     d = dips["dip_3"]
     cx.put(st, ring("K-dip-one", (lc["x"] + d["at"][0], lc["y"] + d["at"][1]), d["radius"] + 18, d["radius"] + 18, t0 + 0.3, 89, color=GREEN, w=6))
-    fidget(cx, 576.7, 60, d=0.78)
+    fidget(cx, 576.7, 70)
     # 印章：v2 提前到 “possible” 落下，镜头和小炸都不动，独留 4 秒（v1 落下 0.5 秒镜头就走）
     t = cx.slap(578.05, L_, d=0.55)
     w, h, dx, dy, cw, ch, _ = L.sheet_box("main", "stamp-candidate-coral")

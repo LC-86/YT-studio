@@ -90,12 +90,12 @@ def build(cx, t_end=151.308):
     # ------------------------------------------------------------------ P07：抱负与了解；Felix 的文章；复杂任务 vs 搜索框；X 帖 5.4m
     c3 = 14330
     cx.walk(c3, 91.7, 93.75)   # v2：突破卡落下后留 2.8 秒再走
-    t = cx.slap(93.8, R_)
+    t = cx.slap(93.8, R_, d=0.7)   # v2：缩到 0.7 秒，给后面退两步留够时间（不滑步）
     e, box = cx.slap_sheet(st, "P07-ambition", "cd", "ambition", t, R_, rot=1, tapes=[L.tape("sage", 200, -8, 120, -3)])
     amb = box
     # v2：退后两步再点：教鞭尖停在卡左边，不横在 AMBITION / WHAT YOU KNOW 上
     c3b = c3 - 200
-    cx.walk(c3b, 94.6, 95.15, facing=L_)
+    cx.walk(c3b, 94.5, 95.15, facing=L_)
     cx.act("point", R_, 95.2, 96.6)
     cx.r.hold("pointer-up", 95.25, 96.55)
     cx.point(97.0, 100.3, R_, "pointer")
