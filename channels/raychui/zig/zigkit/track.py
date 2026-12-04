@@ -6,8 +6,10 @@ when no gait in range can, Zig slides the difference, as v11 did.
 
 When a walk ends in another action, Zig settles: over the blend out of the walk's last pose the root moves so his feet
 stay where the walk put them (the planted foot while he still stands side-on, the pair of feet once he turns to the
-front), instead of the feet sliding or popping under a still root. The walk covers the distance less that settling
-move, so he still stands exactly at the distance once settled."""
+front), instead of the feet sliding or popping under a still root. He never moves back while settling: where keeping
+the feet put would take him back (turning round to face the way he came, the blend walks him the other way), his
+front foot stays and the trailing one comes up beside it. The walk covers the distance less that settling move, so he
+still stands exactly at the distance once settled."""
 from __future__ import annotations
 
 import math
@@ -128,6 +130,8 @@ def resolve(doc: dict, record_all) -> Resolved:
     res = Resolved(fps, scale, 0, [])
     entries = res.entries
     for i, a in enumerate(acts):
+        if entries and entries[-1].distance is not None and not entries[-1].timed:
+            entries[-1].end = _walk_end(res, i - 1, a)  # now that the action he settles into is known
         start = _sec(a["at"]) if "at" in a else (entries[-1].end if entries else 0.0)
         if entries and start <= entries[-1].start:
             raise TrackError(f"actions[{i}] starts at {start}s, not after actions[{i - 1}] ({entries[-1].start}s)")
@@ -141,7 +145,7 @@ def resolve(doc: dict, record_all) -> Resolved:
         entries.append(e)
         if i == 0:
             res.first = _frame_at(max(0.0, start), fps)
-        if e.distance is not None and not e.timed:
+        if e.distance is not None and not e.timed and i == len(acts) - 1:
             e.end = _walk_end(res, i)
     if entries[-1].end is None:
         entries[-1].end = end
@@ -163,7 +167,25 @@ def _owner(entries: list[Entry], n: int, fps: int) -> int:
 def _state(entries: list[Entry], i: int, t: float) -> draw.State:
     e = entries[i]
     acts = ((entries[i - 1].start, entries[i - 1].act), (e.start, e.act)) if i else ((e.start, e.act),)
-    return draw.State(t, acts, e.sign, draw.WALK_VX if e.action == "walk" else 0)
+    return draw.State(t, acts, _facing(entries, i, t), draw.WALK_VX if e.action == "walk" else 0)
+
+
+def _settles(entries: list[Entry], i: int) -> bool:
+    """Whether Zig settles after entry i: a walk with a distance that ends in an action other than a walk."""
+    e = entries[i]
+    return e.action == "walk" and e.distance is not None and i + 1 < len(entries) and entries[i + 1].action != "walk"
+
+
+def _facing(entries: list[Entry], i: int, t: float) -> int:
+    """Engine facing at t. Turning round as he settles after a walk, he keeps the walk's facing while the blend still
+    draws him side-on (its first half, as canvas/hero.py pose_at switches view): drawn side-on facing back, the blend
+    would walk his legs back the way he came, and his shoes (drawn ahead of his feet side-on) would jump forward under
+    him as he turns to the front, so settling could keep them put only by stepping him back. Walks without a distance
+    (v11) turn as before."""
+    e = entries[i]
+    if i and _settles(entries, i - 1) and e.facing != entries[i - 1].facing and (t - e.start) / draw.BLEND < .5:
+        return entries[i - 1].sign
+    return e.sign
 
 
 def _step(prev, cur, walking: bool) -> float:
@@ -185,12 +207,10 @@ def _settle(res: Resolved, i: int) -> range:
     walk its first frame still shows that pose and is credited to the walk). Empty unless walk i has a distance and
     ends in an action other than a walk."""
     entries = res.entries
-    e = entries[i]
-    if e.action != "walk" or e.distance is None or i + 1 >= len(entries) or entries[i + 1].action == "walk":
+    if not _settles(entries, i):
         return range(0)
     nxt = entries[i + 1]
-    turns = nxt.facing != e.facing  # then his first frame already faces the other way: it settles too
-    start = nxt.first + (1 if e.timed and not turns else 0)
+    start = nxt.first + (1 if entries[i].timed else 0)  # turning round too: he still faces the walk's way (_facing)
     stop = min(nxt.first + round(draw.BLEND * res.fps) + 1, nxt.last, entries[-1].last)
     return range(start, max(start, stop))
 
@@ -217,8 +237,48 @@ def _settle_step(prev, cur) -> float:
     return -sum(d) / len(d)
 
 
-def _walk_end(res: Resolved, i: int) -> float:
-    """End time of walk i: the frame whose travel lands closest to its distance."""
+def _settle_advance(prev, cur, sign: int) -> float:
+    """Root advance into a settling frame after a walk along sign: as _settle_step (the shoes stay put on the page),
+    but never back against the walk. Where keeping the shoes put would take him back (turned round, the blend still
+    walks his legs, now the other way; or the new pose swings both legs forward), the front shoe stays and the trailing
+    one comes up beside it; failing that, the shoes part or close about their middle. Either way one shoe or their
+    middle stays put, so it never reads as a hop. Only if every one of those moves him back is the least of them
+    taken."""
+    step = _settle_step(prev, cur)
+    if sign * step >= 0:
+        return step
+    a = [sign * (q - p) for p, q in zip(_shoes(*prev), _shoes(*cur))]  # each shoe's move along the walk, root still
+    front = 1 if sign > 0 else 0  # the shoes are left to right on the page
+    # Root advance along the walk keeping put: the front shoe, the middle of the two, the trailing shoe.
+    keep = [-a[front], -sum(a) / 2, -a[1 - front]]
+    return sign * next((k for k in keep if k >= 0), max(keep))
+
+
+def _spread(res: Resolved, dx: list, settle: list, gain: float, sign: int) -> bool:
+    """Add gain (sprite px along the walk, either way) to the root over these settling frames (indices into res.states),
+    none moving back: a gain is spread evenly, a loss taken from the frames that move forward, in proportion. Frames
+    in which he turns (to the front, or round) are left alone where possible: they keep the middle of his shoes put,
+    and moving him there reads as a hop. False (dx untouched) when the frames do not move forward far enough to give
+    the loss back."""
+    frames = [k for k in settle if res.states[k - 1].facing == res.states[k].facing
+              and res.records[k - 1].view == res.records[k].view] or settle
+    if gain >= 0:
+        for k in frames:
+            dx[k] += sign * gain / len(frames)
+        return True
+    ahead = sum(max(0.0, sign * dx[k]) for k in frames)
+    if ahead < -gain:
+        return False
+    for k in frames:
+        if sign * dx[k] > 0:
+            dx[k] *= 1 + gain / ahead
+    return True
+
+
+def _walk_end(res: Resolved, i: int, nxt: dict | None = None) -> float:
+    """End time of walk i: the frame whose travel lands closest to its distance. When it ends in another action (nxt:
+    that action as in the track), he moves on a little while settling into it; the walk then ends where his steps and
+    his settling together land closest to the distance (so settling never has to take him back)."""
     entries, fps, e = res.entries, res.fps, res.entries[i]
     n = _frame_at(e.start, fps)
     prev = None
@@ -226,16 +286,52 @@ def _walk_end(res: Resolved, i: int) -> float:
         s = _state(entries, i - 1, (n - 1) / fps)
         prev = (s, draw.record(s))
     travelled, best = 0.0, None
+    walked = {}  # end frame -> (travel up to it, the walk's last frame as (State, Recorded))
     while n < (e.start + 600) * fps:
         s = _state(entries, i, n / fps)
         cur = (s, draw.record(s))
         travelled += abs(_step(prev, cur, True))
+        walked[n + 1] = (travelled, cur)
         if best is None or abs(travelled - e.distance) < abs(best[1] - e.distance):
             best = (n + 1, travelled)
         if travelled >= e.distance:
-            return _sec(best[0] / fps)
+            break
         prev, n = cur, n + 1
-    raise TrackError(f"walk at {e.start}s cannot cover {e.distance * res.sprite_scale:.0f} px in 10 minutes")
+    else:
+        raise TrackError(f"walk at {e.start}s cannot cover {e.distance * res.sprite_scale:.0f} px in 10 minutes")
+    if nxt is None or nxt["action"] == "walk":
+        return _sec(best[0] / fps)
+    # Settling moves him on by up to about a stride: try ending the walk up to that much earlier. (A walk too short to
+    # settle within ends as if he did not settle; _fill then does not settle him either.)
+    choice = None
+    for m in sorted(walked, reverse=True):
+        got, last = walked[m]
+        if got < e.distance - SETTLE_REACH:
+            break
+        settled = _settled_from(res, i, m, last, nxt)
+        if settled <= 0.5 * e.distance:
+            choice = min(choice or (math.inf, m), (abs(got + settled - e.distance), m))
+    return _sec((choice[1] if choice else best[0]) / fps)
+
+
+SETTLE_REACH = 160.0  # sprite px: farthest a settle moves him on (about a stride and a half at the fastest gait)
+
+
+def _settled_from(res: Resolved, i: int, m: int, last, nxt: dict) -> float:
+    """Sprite px (along the walk) walk i moves on while settling into nxt if the walk ends at frame m; last is the
+    walk's last frame (State, Recorded)."""
+    e = res.entries[i]
+    t = _sec(m / res.fps)
+    walk = Entry(e.action, e.facing, e.start, t, e.distance, e.dy, _frame_at(e.start, res.fps), m)
+    then = Entry(nxt["action"], nxt.get("facing", "right"), t, _sec(t + float(nxt.get("duration", 1.0))))
+    then.first, then.last = m, _frame_at(then.end, res.fps)
+    trial = Resolved(res.fps, res.sprite_scale, res.first, res.entries[:i] + [walk, then])
+    frames = list(_settle(trial, i))
+    if not frames:
+        return 0.0
+    states = [_state(trial.entries, i + 1, n / res.fps) for n in frames]
+    pairs = [last] + [(s, draw.record(s)) for s in states]
+    return e.sign * sum(_settle_advance(a, b, e.sign) for a, b in zip(pairs, pairs[1:]))
 
 
 def gait(s: float) -> tuple[float, float]:
@@ -269,7 +365,8 @@ def _travel(res: Resolved, i: int, record_all) -> float:
     states = [_state(entries, _owner(entries, n, fps), n / fps) for n in frames]
     recs = record_all(states)
     pairs = list(zip(states, recs))
-    steps = [0.0] + [_settle_step(a, b) if n in settle else _step(a, b, True)
+    sign = entries[i].sign
+    steps = [0.0] + [_settle_advance(a, b, sign) if n in settle else _step(a, b, True)
                      for a, b, n in zip(pairs, pairs[1:], frames[1:])]
     return entries[i].sign * sum(steps)
 
@@ -322,11 +419,11 @@ def _fill(res: Resolved, record_all) -> None:
     dx = [0.0] * len(res.states)
     dy = [0.0] * len(res.states)
     credited = {n - res.first for i, e in enumerate(entries) if e.timed for n in _credited(res, i)}
-    settling = {n - res.first for i in range(len(entries)) for n in _settle(res, i)}
+    settling = {n - res.first: entries[i].sign for i in range(len(entries)) for n in _settle(res, i)}
     for k in range(1, len(res.states)):
         prev, cur = (res.states[k - 1], res.records[k - 1]), (res.states[k], res.records[k])
         if k in settling:
-            dx[k] = _settle_step(prev, cur)
+            dx[k] = _settle_advance(prev, cur, settling[k])
         else:
             dx[k] = _step(prev, cur, entries[res.owners[k]].action == "walk" or k in credited)
     blend = max(1, round(draw.BLEND * fps))
@@ -346,11 +443,10 @@ def _fill(res: Resolved, record_all) -> None:
         if e.timed:  # cover exactly the distance (less the settling) by the end; any shortfall or excess is the slide
             net = e.sign * sum(dx[k] for k in own)
             target = e.distance - settled
-            if settle and net > 0 and abs(target - net) <= SETTLE_ABSORB:
+            gap = target - net
+            if settle and net > 0 and abs(gap) <= SETTLE_ABSORB and _spread(res, dx, settle, gap, e.sign):
                 # How far the last step has to close jumps a little with the gait, so the best gait can still miss by
-                # a few px: close that while he settles rather than sliding every step.
-                for k in settle:
-                    dx[k] += e.sign * (target - net) / len(settle)
+                # a few px: close that while he settles rather than sliding every step (never moving him back).
                 e.fit["scale"] = 1.0
             elif net > 0:
                 for k in own:
@@ -366,6 +462,8 @@ def _fill(res: Resolved, record_all) -> None:
                 dy[k] += e.dy * (abs(dx[k]) / travelled if travelled else (k == own[-1]))
         if e.distance is not None and not e.timed:  # settle the last part-step while he stops (or over his last steps if he never does)
             rest = (e.distance - travelled - settled) * e.sign
+            if settled and _spread(res, dx, settle, rest * e.sign, e.sign):
+                continue
             after = [k for k, o in enumerate(res.owners) if o == i + 1][:blend] or own[-blend:]
             for k in after:
                 dx[k] += rest / len(after)

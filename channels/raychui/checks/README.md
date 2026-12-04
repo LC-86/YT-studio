@@ -72,6 +72,6 @@ $C review --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-
 
 ## 限制
 
-- 小炸位置只认 `zig.source.kind: "sequence"`（按 `zig.path` 插值）。接动作库后的新来源（位置来自 `zig.json` 累计位移）要在 `checkkit/episode.py` 的 `zig_feet` 补上，现在遇到会报错停下。
+- 小炸位置认两种来源（`checkkit/episode.py` 的 `zig_feet`）：`zig.source.kind: "sequence"` 按 `zig.path` 插值；`"library"`（按动作库取用）由底座 `npm run validate -- --data <目录> --zig <文件>` 算出逐帧脚底位置（停留点、到达时刻同 `zig.path`，走路段内按动作库的步子前进），所以只查数据也要先在底座 `npm ci`，并设好 `RAYCHUI_MEDIA_ROOT`、装好 `uv`（首次取用约 2 分钟/十分钟路线，之后走底座 `.work/zig/` 的缓存）。其他来源报错停下。
 - 显现检测按 data-format.md 重算动画轨道；弹簧只区分起点前后，`wave` 让值在 0 上下来回穿越的写法不会逐次报出。
 - 小炸“在画内”按精灵外框算（含透明边），比画出的身体略宽。
