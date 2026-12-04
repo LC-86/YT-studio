@@ -66,10 +66,17 @@ W = Words()
 _INFO = {}
 
 
+def adir(area):
+    """素材区的目录（相对素材根）：#13 的区在 assets/full/ 下，开头的几版在 assets/ 下。"""
+    if area.startswith("opening"):
+        return "episodes/01-page-three/assets/" + area + "/"
+    return FULL + area + "/"
+
+
 def info(area):
     """各区 info.json 的格式不一（按名字的字典、files 列表、items），统一成 {文件名（不带 .png）: 项}。"""
     if area not in _INFO:
-        p = MEDIA / FULL / area / "info.json"
+        p = MEDIA / adir(area) / "info.json"
         raw = json.loads(p.read_text()) if p.exists() else {}
         idx = {}
 
@@ -105,10 +112,12 @@ def asset(area, name):
 
 
 def img_size(rel):
-    from PIL import Image  # noqa: PLC0415  只在需要读图大小时用
+    """PNG 的宽高（读文件头，不用图像库）。"""
+    import struct  # noqa: PLC0415
 
-    with Image.open(MEDIA / rel) as im:
-        return im.size
+    with open(MEDIA / rel, "rb") as f:
+        head = f.read(24)
+    return struct.unpack(">II", head[16:24])
 
 
 # ======================================================================
@@ -164,13 +173,13 @@ def sheet(id_, area, name, x, y, width=None, tapes=(), children=(), extra=None, 
     返回 (元素, 卡面外框)。卡面外框按撕边工序的 window 换算（没有 window 时取整张图）。
     shadow：True 时卡下垫一层深投影（info 里要有 <名>-shadow，或同目录 <名>-shadow.png）。"""
     a = asset(area, name)
-    size = a.get("size") or img_size(FULL + area + "/" + a.get("file", name + ".png"))
+    size = a.get("size") or img_size(adir(area) + a.get("file", name + ".png"))
     width = width or a.get("display_width") or size[0]
     k = width / size[0]
-    rel = src or FULL + area + "/" + Path(a.get("file", name + ".png")).name
+    rel = src or adir(area) + Path(a.get("file", name + ".png")).name
     kids = list(children)
     if shadow:
-        sh_rel = FULL + area + "/" + Path(rel).stem + "-shadow.png"
+        sh_rel = adir(area) + Path(rel).stem + "-shadow.png"
         if (MEDIA / sh_rel).exists():
             sw, _ = img_size(sh_rel)
             pad = (sw - size[0]) / 2
@@ -187,7 +196,7 @@ def sheet(id_, area, name, x, y, width=None, tapes=(), children=(), extra=None, 
 def sheet_box(area, name, width=None):
     """不摆放，只算：(显示宽, 显示高, 卡面相对成图左上角的偏移 dx, dy, 卡面宽, 卡面高, 倍数 k)。"""
     a = asset(area, name)
-    size = a.get("size") or img_size(FULL + area + "/" + a.get("file", name + ".png"))
+    size = a.get("size") or img_size(adir(area) + a.get("file", name + ".png"))
     width = width or a.get("display_width") or size[0]
     k = width / size[0]
     win = a.get("window") or {"x": 0, "y": 0, "width": size[0], "height": size[1]}
@@ -258,6 +267,18 @@ class Camera:
         if f1 is None:
             f1 = f0 if still else None
         self.segs.append(["hold", t0, t1, tuple(f0), tuple(f1) if f1 else None])
+
+    def beats(self, t0, t1, f, marks, move=1.1):
+        """一站里随内容落下的小幅镜头移动：marks = [(t, dx, dy, dz)]，t 起 move 秒移到 基准取景 + (dx, dy 画面像素, 缩放 ×(1+dz))。
+        相邻两次的位移差不到 160 画面像素、缩放差不到 2%（检查工具算“微移”，小炸在做动作就行）；推近更多要他在指。"""
+        def at(dx, dy, dz):
+            return (f[0] + dx / f[2], f[1] + dy / f[2], round(f[2] * (1 + dz), 4))
+        cur, ts = (0.0, 0.0, 0.0), t0
+        for t, dx, dy, dz in marks:
+            if t > ts + 1e-6:
+                self.hold(ts, t, at(*cur))
+            cur, ts = (dx, dy, dz), t + move
+        self.hold(ts, t1, at(*cur))
 
     def via(self, t, f):
         self.segs.append(["via", t, t, tuple(f), tuple(f)])

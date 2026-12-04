@@ -5660,223 +5660,6 @@
     },
     {
      "type": "placeholder",
-     "id": "P10-altitude",
-     "label": "P10 ALTITUDE 高度",
-     "note": "回访：第三页（首见于 P01）；从“填好模板”到“为决定做准备”",
-     "x": 10910,
-     "y": 45,
-     "width": 288,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 141.092,
-        "v": 0
-       },
-       {
-        "t": 141.492,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 404.65,
-        "v": 1
-       },
-       {
-        "t": 405.0,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 141.092,
-       "to": 405.0
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P10-need",
-     "label": "P10 模型需要什么？",
-     "note": "接下这项更大的任务要什么",
-     "x": 10910,
-     "y": 347,
-     "width": 288,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 148.052,
-        "v": 0
-       },
-       {
-        "t": 148.452,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 404.65,
-        "v": 1
-       },
-       {
-        "t": 405.0,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 148.052,
-       "to": 405.0
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P30-card",
-     "label": "P30 名词卡",
-     "note": "回访：第三页（首见于 P01）；Quarterly report → 翻到空白面",
-     "x": 10930,
-     "y": 45,
-     "width": 240,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 417.35,
-        "v": 0
-       },
-       {
-        "t": 417.75,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 417.35
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P30-blank",
-     "label": "（空白面）",
-     "note": "拿掉 slides 和 report",
-     "x": 10948,
-     "y": 75,
-     "width": 204,
-     "height": 232,
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 419.594,
-        "v": 0
-       },
-       {
-        "t": 419.994,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 419.594
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P30-half",
-     "label": "P30 半小时",
-     "note": "",
-     "x": 10910,
-     "y": 347,
-     "width": 342,
-     "height": 89,
-     "opacity": {
-      "keys": [
-       {
-        "t": 424.464,
-        "v": 0
-       },
-       {
-        "t": 424.864,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 424.464
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P30-understand",
-     "label": "P30 理解是什么引起了变化",
-     "note": "",
-     "x": 10910,
-     "y": 441,
-     "width": 342,
-     "height": 89,
-     "opacity": {
-      "keys": [
-       {
-        "t": 425.444,
-        "v": 0
-       },
-       {
-        "t": 425.844,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 425.444
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P30-decision",
-     "label": "P30 在事实未定时做决定",
-     "note": "",
-     "x": 10910,
-     "y": 535,
-     "width": 342,
-     "height": 89,
-     "opacity": {
-      "keys": [
-       {
-        "t": 428.224,
-        "v": 0
-       },
-       {
-        "t": 428.624,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 428.224
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
      "id": "P40-email",
      "label": "P40 邮件",
      "note": "回访：第三页（首见于 P01）；Could you update these numbers for tomorrow?",
@@ -5988,88 +5771,523 @@
    ]
   },
   {
-   "id": "gap",
-   "title": "C：我们习惯交给 AI 多大的事",
+   "id": "c",
    "region": {
-    "x": 11060,
-    "y": 415,
-    "width": 2940,
-    "height": 815
+    "x": 12250,
+    "y": 335,
+    "width": 6800,
+    "height": 845
    },
    "elements": [
     {
-     "type": "placeholder",
-     "id": "P06-stop",
-     "label": "P06 停在“填模板”",
-     "note": "为什么这么容易停在这一步？",
-     "x": 2410,
-     "y": 70,
-     "width": 460,
-     "height": 184,
+     "type": "part",
+     "part": "patch",
+     "id": "P06-receipt",
+     "x": 42.4,
+     "y": 349.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/receipt.png",
+      "width": 255.2,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 70,
+        "y": -6,
+        "width": 110,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P06-receipt-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/receipt-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 319.2,
+        "z": -1
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 81.55,
+        "t": 77.964,
         "v": 0
        },
        {
-        "t": 81.95,
+        "t": 78.084,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 77.964,
+        "v": -30
+       },
+       {
+        "t": 78.164,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 77.964,
+        "v": 1.14
+       },
+       {
+        "t": 78.204,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 77.964,
+        "v": 3
+       },
+       {
+        "t": 78.204,
+        "v": -3,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 81.55
+       "from": 77.964
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P06-soften",
-     "label": "P06 把措辞改柔和",
-     "note": "邮件语气太重，请每月付费的模型改柔和",
-     "x": 2410,
-     "y": 275,
-     "width": 460,
-     "height": 184,
+     "type": "part",
+     "part": "patch",
+     "id": "P06-email",
+     "x": 468.0,
+     "y": 405.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/email.png",
+      "width": 465.6,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 180,
+        "y": -8,
+        "width": 120,
+        "rotate": 3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P06-email-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/email-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 529.6,
+        "z": -1
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 83.824,
+        "t": 80.604,
         "v": 0
        },
        {
-        "t": 84.224,
+        "t": 80.724,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 80.604,
+        "v": -30
+       },
+       {
+        "t": 80.804,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 80.604,
+        "v": 1.14
+       },
+       {
+        "t": 80.844,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 80.604,
+        "v": 7.5
+       },
+       {
+        "t": 80.844,
+        "v": 1.5,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 83.824
+       "from": 80.604
       }
      ]
     },
     {
-     "type": "placeholder",
+     "type": "path",
+     "id": "P06-strike",
+     "x": 518.0,
+     "y": 571.475,
+     "width": 338.0,
+     "height": 20,
+     "viewBox": "0 0 338.0 20",
+     "paths": [
+      {
+       "d": "M 2.0 10.2 36.4 9.3 68.2 10.4 102.2 9.2 135.3 9.1 167.9 9.9 203.7 10.0 236.2 8.8 269.0 8.1 303.3 8.4 335.3 10.5",
+       "stroke": "#E03A2F",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 81.634,
+          "v": 0
+         },
+         {
+          "t": 82.084,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 81.634
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P06-soft",
+     "text": "Could we find a new date?",
+     "font": {
+      "family": "hand",
+      "size": 25,
+      "color": "#1B2A4A"
+     },
+     "x": 524.0,
+     "y": 607.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 83.724,
+        "v": 0
+       },
+       {
+        "t": 84.524,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 83.724
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P06-receipt2",
+     "x": 862.4,
+     "y": 349.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/receipt.png",
+      "width": 255.2,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 60,
+        "y": -8,
+        "width": 110,
+        "rotate": 6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P06-receipt2-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/receipt-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 319.2,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 87.404,
+        "v": 0
+       },
+       {
+        "t": 87.524,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 87.404,
+        "v": -30
+       },
+       {
+        "t": 87.604,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 87.404,
+        "v": 1.14
+       },
+       {
+        "t": 87.644,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 87.404,
+        "v": 10
+       },
+       {
+        "t": 87.644,
+        "v": 4,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 87.404
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
      "id": "P06-breakthrough",
-     "label": "P06 医学或数学突破",
-     "note": "同样的模型、同样的账单，另一个人在探索突破",
-     "x": 2410,
-     "y": 481,
-     "width": 460,
-     "height": 184,
+     "x": 1291.2,
+     "y": 308.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/breakthrough.png",
+      "width": 637.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 40,
+        "y": -10,
+        "width": 120,
+        "rotate": -8,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 520,
+        "y": -6,
+        "width": 110,
+        "rotate": 7,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P06-breakthrough-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/breakthrough-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 701.6,
+        "z": -1
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 90.064,
+        "t": 88.864,
         "v": 0
        },
        {
-        "t": 90.464,
+        "t": 88.984,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 88.864,
+        "v": -30
+       },
+       {
+        "t": 89.064,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 88.864,
+        "v": 1.14
+       },
+       {
+        "t": 89.104,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 88.864,
+        "v": 4.5
+       },
+       {
+        "t": 89.104,
+        "v": -1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 88.864
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P07-ambition",
+     "x": 2161.2,
+     "y": 408.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/ambition.png",
+      "width": 517.6,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 200,
+        "y": -8,
+        "width": 120,
+        "rotate": -3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P07-ambition-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/ambition-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 581.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 93.52,
+        "v": 0
+       },
+       {
+        "t": 93.64,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 93.52,
+        "v": -30
+       },
+       {
+        "t": 93.72,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 93.52,
+        "v": 1.14
+       },
+       {
+        "t": 93.76,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 93.52,
+        "v": 7
+       },
+       {
+        "t": 93.76,
         "v": 1,
         "ease": "cubic"
        }
@@ -6077,3204 +6295,1530 @@
      },
      "show": [
       {
-       "from": 90.064
+       "from": 93.52
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P07-idea",
-     "label": "P07 抱负与了解",
-     "note": "抱负决定你会尝试什么，了解决定你对模型要求多高",
-     "x": 1650,
-     "y": 70,
-     "width": 460,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 96.047,
-        "v": 0
-       },
-       {
-        "t": 96.447,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 96.047
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
+     "type": "part",
+     "part": "patch",
      "id": "P07-essay",
-     "label": "P07 文章卡",
-     "note": "How to be more ambitious: A tutorial for humans with models · Felix Rieseberg · felixrieseberg.com · 2026-10-13",
-     "x": 1650,
-     "y": 275,
-     "width": 460,
-     "height": 184,
+     "x": 1408.8,
+     "y": 329.0,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/essay-title.png",
+      "width": 600,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 30,
+        "y": -10,
+        "width": 120,
+        "rotate": -10,
+        "z": 4
+       },
+       {
+        "color": "kraft",
+        "x": 470,
+        "y": -8,
+        "width": 110,
+        "rotate": 9,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P07-essay-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/essay-title-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 648.0,
+        "z": -1
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 100.86,
+        "t": 100.78,
         "v": 0
        },
        {
-        "t": 101.26,
+        "t": 100.9,
         "v": 1,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 100.86
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P07-use",
-     "label": "P07 复杂任务 vs 搜索框",
-     "note": "有人交给 Claude 复杂的工作，很多人仍当搜索框或打字助手",
-     "x": 1650,
-     "y": 481,
-     "width": 460,
-     "height": 184,
-     "opacity": {
+     "translateY": {
       "keys": [
        {
-        "t": 105.587,
-        "v": 0
+        "t": 100.78,
+        "v": -30
        },
        {
-        "t": 105.987,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 105.587
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P07-post",
-     "label": "P07 X 帖子截图",
-     "note": "分享这篇文章的帖子",
-     "x": 650,
-     "y": 70,
-     "width": 392,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 111.347,
-        "v": 0
-       },
-       {
-        "t": 111.747,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 111.347
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P07-views",
-     "label": "5.4M views",
-     "note": "截图时约 540 万次浏览",
-     "x": 685,
-     "y": 213,
-     "width": 322,
-     "height": 119,
-     "color": "coral",
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 113.307,
-        "v": 0
-       },
-       {
-        "t": 113.707,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 113.307
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P08-four",
-     "label": "P08 四种重想方式",
-     "note": "交出任务之前，甚至决定自己做之前",
-     "x": 1070,
-     "y": 70,
-     "width": 280,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 117.327,
-        "v": 0
-       },
-       {
-        "t": 117.727,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 117.327
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P08-speed",
-     "label": "Speed",
-     "note": "减少耗时",
-     "x": 902,
-     "y": 385,
-     "width": 106,
-     "height": 125,
-     "opacity": {
-      "keys": [
-       {
-        "t": 123.987,
-        "v": 0
-       },
-       {
-        "t": 124.387,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 123.987
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P08-altitude",
-     "label": "Altitude",
-     "note": "提高交付目标",
-     "x": 1015,
-     "y": 385,
-     "width": 106,
-     "height": 125,
-     "opacity": {
-      "keys": [
-       {
-        "t": 124.76,
-        "v": 0
-       },
-       {
-        "t": 125.16,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 124.76
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P08-depth",
-     "label": "Depth",
-     "note": "借专家做事方法",
-     "x": 1129,
-     "y": 385,
-     "width": 106,
-     "height": 125,
-     "opacity": {
-      "keys": [
-       {
-        "t": 125.48,
-        "v": 0
-       },
-       {
-        "t": 125.88,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 125.48
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P08-range",
-     "label": "Range",
-     "note": "跨行业借法",
-     "x": 1242,
-     "y": 385,
-     "width": 106,
-     "height": 125,
-     "opacity": {
-      "keys": [
-       {
-        "t": 126.087,
-        "v": 0
-       },
-       {
-        "t": 126.487,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 126.087
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P09-speed",
-     "label": "P09 2 hours → 5 minutes",
-     "note": "Speed：写一段代码两小时到五分钟（Suppose… 假设）；自动化例行工作也省时间",
-     "x": 902,
-     "y": 528,
-     "width": 448,
-     "height": 137,
-     "opacity": {
-      "keys": [
-       {
-        "t": 129.03,
-        "v": 0
-       },
-       {
-        "t": 129.43,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 129.03
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "crash",
-   "title": "D：交给它持续维护，需要什么",
-   "region": {
-    "x": 12467,
-    "y": 2565,
-    "width": 3200,
-    "height": 815
-   },
-   "elements": [
-    {
-     "type": "placeholder",
-     "id": "P11-edit",
-     "label": "P11 改这一段",
-     "note": "一步一步带着模型做",
-     "x": 70,
-     "y": 70,
-     "width": 380,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 155.95,
-        "v": 0
-       },
-       {
-        "t": 156.35,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 155.95
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P11-write",
-     "label": "P11 写这封信",
-     "note": "一步一步带着模型做",
-     "x": 70,
-     "y": 275,
-     "width": 380,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 157.36,
-        "v": 0
-       },
-       {
-        "t": 157.76,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 157.36
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P11-fix",
-     "label": "P11 修这行代码",
-     "note": "一步一步带着模型做",
-     "x": 70,
-     "y": 481,
-     "width": 380,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 158.66,
-        "v": 0
-       },
-       {
-        "t": 159.06,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 158.66
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P11-guess",
-     "label": "P11 每个要求里的猜测",
-     "note": "你已经替它猜好了怎么解决",
-     "x": 750,
-     "y": 70,
-     "width": 520,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 162.568,
-        "v": 0
-       },
-       {
-        "t": 162.968,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 162.568
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P12-shift",
-     "label": "P12 一次修一个崩溃 → 让应用不再崩溃",
-     "note": "Felix’s account（Felix 自述）；目标是持续减少崩溃，原文没有给崩溃率",
-     "x": 750,
-     "y": 385,
-     "width": 520,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 168.18,
-        "v": 0
-       },
-       {
-        "t": 168.58,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 168.18
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P12-reports",
-     "label": "P12 崩溃报告",
-     "note": "Crash reports",
-     "x": 1570,
-     "y": 70,
-     "width": 520,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 176.12,
-        "v": 0
-       },
-       {
-        "t": 176.52,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 176.12
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P12-commit",
-     "label": "P12 版本 ↔ 提交",
-     "note": "每个 App 版本对上发布它的 Git commit",
-     "x": 1570,
-     "y": 275,
-     "width": 520,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 178.94,
-        "v": 0
-       },
-       {
-        "t": 179.34,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 178.94
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P12-os",
-     "label": "P12 三种系统",
-     "note": "Windows / macOS / Linux：复现崩溃、验证修复",
-     "x": 1570,
-     "y": 481,
-     "width": 520,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 181.8,
-        "v": 0
-       },
-       {
-        "t": 182.2,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 181.8
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P13-ladder",
-     "label": "P13 一直问：然后呢？",
-     "note": "能检查到哪一层，就交到哪一层",
-     "x": 2390,
-     "y": 70,
-     "width": 460,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 188.155,
-        "v": 0
-       },
-       {
-        "t": 188.555,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 188.155
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P13-step",
-     "label": "P13 退一级台阶",
-     "note": "交不出结果时，退回到你还能检查它工作的上一层",
-     "x": 2390,
-     "y": 275,
-     "width": 460,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 190.72,
-        "v": 0
-       },
-       {
-        "t": 191.12,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 190.72
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P13-fable",
-     "label": "Fable 300",
-     "note": "“去给我赚一百万美元”（玩笑便签）",
-     "x": 2390,
-     "y": 481,
-     "width": 460,
-     "height": 184,
-     "color": "coral",
-     "opacity": {
-      "keys": [
-       {
-        "t": 196.475,
-        "v": 0
-       },
-       {
-        "t": 196.875,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 196.475
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "home",
-   "title": "假设首页：E、F、G、H；I 的 P31–P32 回到“网站变慢了？”",
-   "region": {
-    "x": 11860,
-    "y": 1265,
-    "width": 9990,
-    "height": 815
-   },
-   "elements": [
-    {
-     "type": "placeholder",
-     "id": "HOME",
-     "label": "假设首页",
-     "note": "Hypothetical home page；标题 Reconcile your accounts（E 到 H 一直在这里）",
-     "x": 4950,
-     "y": 70,
-     "width": 950,
-     "height": 595,
-     "opacity": {
-      "keys": [
-       {
-        "t": 204.04,
-        "v": 0
-       },
-       {
-        "t": 204.44,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 204.04
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P14-drop",
-     "label": "P14 转化率下降",
-     "note": "每百名访客的购买次数变少；页边 Why are sales down?",
-     "x": 5539,
-     "y": 94,
-     "width": 332,
-     "height": 155,
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 207.865,
-        "v": 0
-       },
-       {
-        "t": 208.265,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 313.679,
-        "v": 1
-       },
-       {
-        "t": 314.029,
+        "t": 100.98,
         "v": 0,
         "ease": "cubic"
        }
       ]
      },
+     "scale": {
+      "keys": [
+       {
+        "t": 100.78,
+        "v": 1.14
+       },
+       {
+        "t": 101.02,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 100.78,
+        "v": 4
+       },
+       {
+        "t": 101.02,
+        "v": -2,
+        "ease": "cubic"
+       }
+      ]
+     },
      "show": [
       {
-       "from": 207.865,
-       "to": 314.029
+       "from": 100.78
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P14-role",
-     "label": "P14 角色提示",
-     "note": "Act as a marketing expert with ten years of experience",
-     "x": 4978,
-     "y": 463,
-     "width": 418,
-     "height": 167,
-     "z": 2,
+     "type": "part",
+     "part": "patch",
+     "id": "P07-complex",
+     "x": 2341.2,
+     "y": 388.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/complex-jobs.png",
+      "width": 477.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 180,
+        "y": -10,
+        "width": 120,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P07-complex-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/complex-jobs-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 541.6,
+        "z": -1
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 211.945,
+        "t": 105.507,
         "v": 0
        },
        {
-        "t": 212.345,
+        "t": 105.627,
         "v": 1,
         "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 105.507,
+        "v": -30
        },
        {
-        "t": 301.038,
-        "v": 1
-       },
-       {
-        "t": 301.388,
+        "t": 105.707,
         "v": 0,
         "ease": "cubic"
        }
       ]
      },
-     "show": [
-      {
-       "from": 211.945,
-       "to": 301.388
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P14-headline",
-     "label": "P14 更漂亮的标题",
-     "note": "Reconcile your accounts → Effortless financial harmony（示意）",
-     "x": 4998,
-     "y": 147,
-     "width": 504,
-     "height": 119,
-     "z": 2,
-     "wipe": {
+     "scale": {
       "keys": [
        {
-        "t": 216.345,
-        "v": 0
+        "t": 105.507,
+        "v": 1.14
        },
        {
-        "t": 217.045,
-        "v": 1
+        "t": 105.747,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 105.507,
+        "v": 4.5
+       },
+       {
+        "t": 105.747,
+        "v": -1.5,
+        "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 216.345,
-       "to": 305.348
+       "from": 105.507
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P07-search",
+     "x": 2978.0,
+     "y": 576.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/searchbox.png",
+      "width": 405.6,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 130,
+        "y": -12,
+        "width": 90,
+        "rotate": -6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P07-search-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/searchbox-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 469.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 108.787,
+        "v": 0
+       },
+       {
+        "t": 108.907,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 108.787,
+        "v": -30
+       },
+       {
+        "t": 108.987,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 108.787,
+        "v": 1.14
+       },
+       {
+        "t": 109.027,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 108.787,
+        "v": 8
+       },
+       {
+        "t": 109.027,
+        "v": 2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 108.787
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P07-typing",
+     "x": 2978.0,
+     "y": 431.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/typing-aid.png",
+      "width": 385.6,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 120,
+        "y": -10,
+        "width": 90,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P07-typing-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/typing-aid-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 449.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 109.727,
+        "v": 0
+       },
+       {
+        "t": 109.847,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 109.727,
+        "v": -30
+       },
+       {
+        "t": 109.927,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 109.727,
+        "v": 1.14
+       },
+       {
+        "t": 109.967,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 109.727,
+        "v": 3.5
+       },
+       {
+        "t": 109.967,
+        "v": -2.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 109.727
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P07-xpost",
+     "x": 3507.086,
+     "y": 54.257,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/xpost.png",
+      "width": 640,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 60,
+        "y": -10,
+        "width": 130,
+        "rotate": -6,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 470,
+        "y": -8,
+        "width": 120,
+        "rotate": 8,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P07-xpost-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/xpost-shadow.png",
+        "x": -21.429,
+        "y": -17.429,
+        "width": 694.857,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 112.09,
+        "v": 0
+       },
+       {
+        "t": 112.21,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 112.09,
+        "v": -30
+       },
+       {
+        "t": 112.29,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 112.09,
+        "v": 1.14
+       },
+       {
+        "t": 112.33,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 112.09,
+        "v": 6.8
+       },
+       {
+        "t": 112.33,
+        "v": 0.8,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 112.09
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P07-views-ring",
+     "x": 3670.8,
+     "y": 568.714,
+     "width": 125.82857142857142,
+     "height": 64.8,
+     "viewBox": "0 0 125.82857142857142 64.8",
+     "paths": [
+      {
+       "d": "M 32.2 14.5 37.9 12.4 45.7 12.2 51.7 9.6 59.5 9.5 67.2 9.2 74.2 10.9 81.1 11.9 87.5 13.5 93.9 14.9 98.9 17.2 105.8 18.7 108.8 21.7 113.6 24.3 115.6 27.4 115.0 30.6 114.3 33.7 114.1 36.9 110.8 39.7 110.3 43.0 104.7 45.2 99.9 47.5 96.4 50.6 89.0 51.7 83.1 54.0 75.8 55.0 68.0 55.0 60.5 54.3 53.3 53.8 46.2 53.2 38.5 52.7 32.5 50.8 27.3 48.5 23.2 45.9 17.9 43.7 14.5 40.9 13.4 37.8 11.4 34.8 10.9 31.7 11.1 28.6 12.6 25.5 15.1 22.5 17.9 19.5 24.4 17.6 30.2 15.7 35.7 13.6 42.3 12.3 48.8 10.7 56.2 10.2",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 113.817,
+          "v": 0
+         },
+         {
+          "t": 114.367,
+          "v": 1
+         }
+        ]
+       }
       }
      ],
+     "show": [
+      {
+       "from": 113.817
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P08-folder-back",
+     "x": 4242.4,
+     "y": 299.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/folder-back.png",
+      "width": 635.2,
+      "tapes": [],
+      "children": []
+     },
      "opacity": {
       "keys": [
        {
-        "t": 304.998,
-        "v": 1
+        "t": 118.12,
+        "v": 0
        },
        {
-        "t": 305.348,
+        "t": 118.24,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 118.12,
+        "v": -30
+       },
+       {
+        "t": 118.32,
         "v": 0,
         "ease": "cubic"
        }
       ]
-     }
-    },
-    {
-     "type": "placeholder",
-     "id": "P14-tracking",
-     "label": "P14 追踪代码坏了？",
-     "note": "更漂亮的标题能告诉你吗？",
-     "x": 6500,
-     "y": 70,
-     "width": 400,
-     "height": 131,
-     "color": "coral",
-     "opacity": {
+     },
+     "scale": {
       "keys": [
        {
-        "t": 220.3,
-        "v": 0
+        "t": 118.12,
+        "v": 1.14
        },
        {
-        "t": 220.7,
+        "t": 118.36,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 118.12,
+        "v": 6
+       },
+       {
+        "t": 118.36,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 220.3
+       "from": 118.12
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P15-pain",
-     "label": "P15 头痛 → 止痛药",
-     "note": "类比：先想到止痛",
-     "x": 7200,
-     "y": 70,
-     "width": 400,
-     "height": 131,
+     "type": "part",
+     "part": "patch",
+     "id": "P08-tab-speed",
+     "x": 4268.4,
+     "y": 148.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/tab-speed.png",
+      "width": 295.2,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P08-tab-speed-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/tab-speed-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 359.2,
+        "z": -1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 123.867,
+        "v": 309.0
+       },
+       {
+        "t": 124.287,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": -2.5,
+     "show": [
+      {
+       "from": 123.867
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P08-tab-altitude",
+     "x": 4553.4,
+     "y": 148.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/tab-altitude.png",
+      "width": 295.2,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P08-tab-altitude-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/tab-altitude-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 359.2,
+        "z": -1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 124.64,
+        "v": 309.0
+       },
+       {
+        "t": 125.06,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": 1.5,
+     "show": [
+      {
+       "from": 124.64
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P08-tab-depth",
+     "x": 4268.4,
+     "y": 273.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/tab-depth.png",
+      "width": 295.2,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P08-tab-depth-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/tab-depth-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 359.2,
+        "z": -1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 125.36,
+        "v": 184.0
+       },
+       {
+        "t": 125.78,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": 1.0,
+     "show": [
+      {
+       "from": 125.36
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P08-tab-range",
+     "x": 4553.4,
+     "y": 273.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/tab-range.png",
+      "width": 295.2,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P08-tab-range-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/tab-range-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 359.2,
+        "z": -1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 125.967,
+        "v": 184.0
+       },
+       {
+        "t": 126.387,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": -1.8,
+     "show": [
+      {
+       "from": 125.967
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P08-folder-front",
+     "x": 4242.4,
+     "y": 299.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/folder-front.png",
+      "width": 635.2,
+      "tapes": [],
+      "children": []
+     },
      "opacity": {
       "keys": [
        {
-        "t": 224.515,
+        "t": 118.12,
         "v": 0
        },
        {
-        "t": 224.915,
+        "t": 118.24,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 118.12,
+        "v": -30
+       },
+       {
+        "t": 118.32,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 118.12,
+        "v": 1.14
+       },
+       {
+        "t": 118.36,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 118.12,
+        "v": 6
+       },
+       {
+        "t": 118.36,
+        "v": 0,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 224.515
+       "from": 118.12
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P15-specialist",
-     "label": "P15 专科医生",
-     "note": "先看检查结果，弄清病因",
-     "x": 7200,
-     "y": 219,
-     "width": 400,
-     "height": 131,
+     "type": "part",
+     "part": "patch",
+     "id": "P09-ruler",
+     "x": 4950,
+     "y": 621.211,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/main/ruler-2h.png",
+      "width": 600,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 8,
+        "y": 20,
+        "width": 70,
+        "rotate": -40,
+        "z": 4
+       },
+       {
+        "color": "kraft",
+        "x": 530,
+        "y": 20,
+        "width": 70,
+        "rotate": 38,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P09-ruler-shadow",
+        "src": "episodes/01-page-three/assets/full/main/ruler-2h-shadow.png",
+        "x": -12.947,
+        "y": -8.947,
+        "width": 637.895,
+        "z": -1
+       },
+       {
+        "type": "part",
+        "part": "stamp",
+        "id": "P09-suppose",
+        "x": 410,
+        "y": -64,
+        "width": 180,
+        "rotate": 6,
+        "params": {
+         "src": "episodes/01-page-three/assets/full/cd/stamp-suppose.png"
+        }
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 225.775,
+        "t": 131.52,
         "v": 0
        },
        {
-        "t": 226.175,
+        "t": 131.64,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 131.52,
+        "v": -30
+       },
+       {
+        "t": 131.72,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 131.52,
+        "v": 1.14
+       },
+       {
+        "t": 131.76,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 131.52,
+        "v": 5.4
+       },
+       {
+        "t": 131.76,
+        "v": -0.6,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 225.775
+       "from": 131.52
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P15-depth",
-     "label": "DEPTH 深度",
-     "note": "借专家的做事方法",
-     "x": 7900,
-     "y": 70,
-     "width": 380,
-     "height": 131,
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P09-flag-2h",
+     "x": 5380,
+     "y": 463.211,
+     "params": {
+      "paper": "yellow",
+      "width": 170,
+      "ink": "navy",
+      "headline": "2 hours",
+      "body": "writing it yourself",
+      "children": [
+       {
+        "type": "path",
+        "id": "P09-flag-2h-arrow",
+        "x": 120.4210526315801,
+        "y": 128,
+        "width": 30,
+        "height": 40,
+        "viewBox": "0 0 30 40",
+        "paths": [
+         {
+          "d": "M 15 2 L 15 34 M 5 24 L 15 36 L 25 24",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round"
+         }
+        ]
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 237.375,
+        "t": 132.32,
         "v": 0
        },
        {
-        "t": 237.775,
+        "t": 132.44,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 132.32,
+        "v": -30
+       },
+       {
+        "t": 132.52,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 132.32,
+        "v": 1.14
+       },
+       {
+        "t": 132.56,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 132.32,
+        "v": 3
+       },
+       {
+        "t": 132.56,
+        "v": -3,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 237.375
+       "from": 132.32
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P16-four",
-     "label": "P16 给模型的四个问题",
-     "note": "Felix’s depth questions",
-     "x": 7900,
-     "y": 219,
-     "width": 380,
-     "height": 131,
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P09-flag-5m",
+     "x": 4910,
+     "y": 463.211,
+     "params": {
+      "paper": "mint",
+      "width": 180,
+      "ink": "navy",
+      "headline": "~5 minutes",
+      "body": "with Claude",
+      "children": [
+       {
+        "type": "path",
+        "id": "P09-flag-5m-arrow",
+        "x": 78.9473684210534,
+        "y": 128,
+        "width": 30,
+        "height": 40,
+        "viewBox": "0 0 30 40",
+        "paths": [
+         {
+          "d": "M 15 2 L 15 34 M 5 24 L 15 36 L 25 24",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round"
+         }
+        ]
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
-        "t": 241.405,
+        "t": 135.112,
         "v": 0
        },
        {
-        "t": 241.805,
+        "t": 135.232,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 135.112,
+        "v": -30
+       },
+       {
+        "t": 135.312,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 135.112,
+        "v": 1.14
+       },
+       {
+        "t": 135.352,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 135.112,
+        "v": 9
+       },
+       {
+        "t": 135.352,
+        "v": 3,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 241.405
+       "from": 135.112
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P16-expert",
-     "label": "P16 多做哪步",
-     "note": "Extra step：专家会多做而我没要求的",
-     "x": 8580,
-     "y": 70,
-     "width": 380,
-     "height": 131,
-     "opacity": {
-      "keys": [
+     "type": "part",
+     "part": "patch",
+     "id": "P09-routine",
+     "x": 4805.617,
+     "y": 229.874,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/routine.png",
+      "width": 317.6,
+      "tapes": [
        {
-        "t": 244.0,
-        "v": 0
-       },
+        "color": "sage",
+        "x": 80,
+        "y": -10,
+        "width": 100,
+        "rotate": -5,
+        "z": 4
+       }
+      ],
+      "children": [
        {
-        "t": 244.4,
-        "v": 1,
-        "ease": "cubic"
+        "type": "image",
+        "id": "P09-routine-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/routine-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 381.6,
+        "z": -1
        }
       ]
      },
-     "show": [
-      {
-       "from": 244.0
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P16-original",
-     "label": "P16 一手材料",
-     "note": "Original material",
-     "x": 8580,
-     "y": 219,
-     "width": 380,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 246.645,
-        "v": 0
-       },
-       {
-        "t": 247.045,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 246.645
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P16-methods",
-     "label": "P16 方法工具",
-     "note": "Methods and tools",
-     "x": 9260,
-     "y": 70,
-     "width": 380,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 249.445,
-        "v": 0
-       },
-       {
-        "t": 249.845,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 249.445
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P16-evidence",
-     "label": "P16 外部证据",
-     "note": "Outside evidence：对话之外怎么判断做得好",
-     "x": 9260,
-     "y": 219,
-     "width": 380,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 251.705,
-        "v": 0
-       },
-       {
-        "t": 252.105,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 251.705
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P17-rewrite",
-     "label": "P17 据此重写任务要求",
-     "note": "Rewrite the assignment",
-     "x": 6500,
-     "y": 219,
-     "width": 400,
-     "height": 131,
      "wipe": {
       "keys": [
        {
-        "t": 259.352,
+        "t": 136.902,
         "v": 0
        },
        {
-        "t": 260.052,
+        "t": 137.402,
         "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 259.352
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P18-reply",
-     "label": "P18 Claude 的答复（据转述）",
-     "note": "Claude’s reply, as reported；先找原因",
-     "x": 3970,
-     "y": 70,
-     "width": 380,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 273.4,
-        "v": 0
-       },
-       {
-        "t": 273.8,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 273.4
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P19-audience",
-     "label": "P19 受众变了？",
-     "note": "答复里的三问",
-     "x": 3230,
-     "y": 70,
-     "width": 440,
-     "height": 83,
-     "opacity": {
-      "keys": [
-       {
-        "t": 277.022,
-        "v": 0
-       },
-       {
-        "t": 277.422,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 277.022
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P19-slowed",
-     "label": "P19 网站变慢了？",
-     "note": "答复里的三问",
-     "x": 3230,
-     "y": 163,
-     "width": 440,
-     "height": 83,
-     "opacity": {
-      "keys": [
-       {
-        "t": 278.342,
-        "v": 0
-       },
-       {
-        "t": 278.742,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 278.342
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P19-tracking",
-     "label": "P19 追踪代码还在统计？",
-     "note": "答复里的三问",
-     "x": 3230,
-     "y": 257,
-     "width": 440,
-     "height": 83,
-     "opacity": {
-      "keys": [
-       {
-        "t": 279.582,
-        "v": 0
-       },
-       {
-        "t": 279.982,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 279.582
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P20-support",
-     "label": "P20 客服对话",
-     "note": "Support conversations",
-     "x": 4978,
-     "y": 296,
-     "width": 266,
-     "height": 131,
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 292.562,
-        "v": 0
-       },
-       {
-        "t": 292.962,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 313.679,
-        "v": 1
-       },
-       {
-        "t": 314.029,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 292.562,
-       "to": 314.029
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P20-reviews",
-     "label": "P20 评论",
-     "note": "Reviews",
-     "x": 5273,
-     "y": 296,
-     "width": 266,
-     "height": 131,
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 293.902,
-        "v": 0
-       },
-       {
-        "t": 294.302,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 313.679,
-        "v": 1
-       },
-       {
-        "t": 314.029,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 293.902,
-       "to": 314.029
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P20-recordings",
-     "label": "P20 访问录像",
-     "note": "Session recordings",
-     "x": 5568,
-     "y": 296,
-     "width": 304,
-     "height": 131,
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 296.942,
-        "v": 0
-       },
-       {
-        "t": 297.342,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 313.679,
-        "v": 1
-       },
-       {
-        "t": 314.029,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 296.942,
-       "to": 314.029
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P20-heat",
-     "label": "P20 热图",
-     "note": "Heat maps：看访客在哪里离开",
-     "x": 5425,
-     "y": 463,
-     "width": 446,
-     "height": 167,
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 297.682,
-        "v": 0
-       },
-       {
-        "t": 298.082,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 313.679,
-        "v": 1
-       },
-       {
-        "t": 314.029,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 297.682,
-       "to": 314.029
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P21-quote",
-     "label": "P21 客服卡",
-     "note": "I still reconcile everything by hand",
-     "x": 4978,
-     "y": 463,
-     "width": 418,
-     "height": 167,
-     "z": 3,
-     "opacity": {
-      "keys": [
-       {
-        "t": 301.438,
-        "v": 0
-       },
-       {
-        "t": 301.838,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 313.679,
-        "v": 1
-       },
-       {
-        "t": 314.029,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 301.438,
-       "to": 314.029
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P21-own",
-     "label": "P21 用他们自己的话",
-     "note": "标题改用客户的原话（Illustration 措辞示意）",
-     "x": 4998,
-     "y": 147,
-     "width": 504,
-     "height": 119,
-     "z": 3,
-     "wipe": {
-      "keys": [
-       {
-        "t": 305.398,
-        "v": 0
-       },
-       {
-        "t": 306.098,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 305.398
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P22-value",
-     "label": "Value proposition",
-     "note": "LIFT",
-     "x": 4950,
-     "y": 70,
-     "width": 238,
-     "height": 60,
-     "z": 4,
-     "opacity": {
-      "keys": [
-       {
-        "t": 314.029,
-        "v": 0
-       },
-       {
-        "t": 314.429,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 326.129,
-        "v": 1
-       },
-       {
-        "t": 326.479,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 314.029,
-       "to": 326.479
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P22-relevance",
-     "label": "Relevance",
-     "note": "LIFT",
-     "x": 5202,
-     "y": 70,
-     "width": 238,
-     "height": 60,
-     "z": 4,
-     "opacity": {
-      "keys": [
-       {
-        "t": 314.329,
-        "v": 0
-       },
-       {
-        "t": 314.729,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 326.129,
-        "v": 1
-       },
-       {
-        "t": 326.479,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 314.329,
-       "to": 326.479
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P22-clarity",
-     "label": "Clarity",
-     "note": "LIFT",
-     "x": 5454,
-     "y": 70,
-     "width": 238,
-     "height": 60,
-     "z": 4,
-     "opacity": {
-      "keys": [
-       {
-        "t": 314.629,
-        "v": 0
-       },
-       {
-        "t": 315.029,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 326.129,
-        "v": 1
-       },
-       {
-        "t": 326.479,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 314.629,
-       "to": 326.479
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P22-anxiety",
-     "label": "Anxiety",
-     "note": "LIFT",
-     "x": 4950,
-     "y": 605,
-     "width": 238,
-     "height": 60,
-     "z": 4,
-     "opacity": {
-      "keys": [
-       {
-        "t": 315.629,
-        "v": 0
-       },
-       {
-        "t": 316.029,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 326.129,
-        "v": 1
-       },
-       {
-        "t": 326.479,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 315.629,
-       "to": 326.479
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P22-distraction",
-     "label": "Distraction",
-     "note": "LIFT",
-     "x": 5202,
-     "y": 605,
-     "width": 238,
-     "height": 60,
-     "z": 4,
-     "opacity": {
-      "keys": [
-       {
-        "t": 315.929,
-        "v": 0
-       },
-       {
-        "t": 316.329,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 326.129,
-        "v": 1
-       },
-       {
-        "t": 326.479,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 315.929,
-       "to": 326.479
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P22-urgency",
-     "label": "Urgency",
-     "note": "LIFT",
-     "x": 5454,
-     "y": 605,
-     "width": 238,
-     "height": 60,
-     "z": 4,
-     "opacity": {
-      "keys": [
-       {
-        "t": 316.229,
-        "v": 0
-       },
-       {
-        "t": 316.629,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 326.129,
-        "v": 1
-       },
-       {
-        "t": 326.479,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 316.229,
-       "to": 326.479
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P23-five",
-     "label": "P23 第一次来",
-     "note": "首页独留五秒：Reconcile your accounts automatically every day · For small-business owners",
-     "x": 4969,
-     "y": 70,
-     "width": 456,
-     "height": 71,
-     "z": 5,
-     "opacity": {
-      "keys": [
-       {
-        "t": 326.779,
-        "v": 0
-       },
-       {
-        "t": 327.179,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 331.429,
-        "v": 1
-       },
-       {
-        "t": 331.779,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 326.779,
-       "to": 331.779
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P23-timer",
-     "label": "P23 五秒",
-     "note": "Did they understand?",
-     "x": 5710,
-     "y": 308,
-     "width": 190,
-     "height": 131,
-     "z": 5,
-     "opacity": {
-      "keys": [
-       {
-        "t": 327.079,
-        "v": 0
-       },
-       {
-        "t": 327.479,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 373.583,
-        "v": 1
-       },
-       {
-        "t": 373.933,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 327.079,
-       "to": 373.933
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P24-cover",
-     "label": "P24 页面收起",
-     "note": "盖住首页后才问",
-     "x": 4950,
-     "y": 70,
-     "width": 741,
-     "height": 595,
-     "z": 6,
-     "opacity": {
-      "keys": [
-       {
-        "t": 333.2,
-        "v": 0
-       },
-       {
-        "t": 333.6,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 343.81,
-        "v": 1
-       },
-       {
-        "t": 344.16,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 333.2,
-       "to": 344.16
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P24-q1",
-     "label": "P24 做什么？",
-     "note": "",
-     "x": 5026,
-     "y": 82,
-     "width": 589,
-     "height": 89,
-     "z": 7,
-     "opacity": {
-      "keys": [
-       {
-        "t": 333.949,
-        "v": 0
-       },
-       {
-        "t": 334.349,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 343.81,
-        "v": 1
-       },
-       {
-        "t": 344.16,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 333.949,
-       "to": 344.16
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P24-q2",
-     "label": "P24 给谁？",
-     "note": "",
-     "x": 5026,
-     "y": 415,
-     "width": 589,
-     "height": 89,
-     "z": 7,
-     "opacity": {
-      "keys": [
-       {
-        "t": 334.46,
-        "v": 0
-       },
-       {
-        "t": 334.86,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 343.81,
-        "v": 1
-       },
-       {
-        "t": 344.16,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 334.46,
-       "to": 344.16
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P24-q3",
-     "label": "P24 为何选？",
-     "note": "",
-     "x": 5026,
-     "y": 522,
-     "width": 589,
-     "height": 89,
-     "z": 7,
-     "opacity": {
-      "keys": [
-       {
-        "t": 335.29,
-        "v": 0
-       },
-       {
-        "t": 335.69,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 343.81,
-        "v": 1
-       },
-       {
-        "t": 344.16,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 335.29,
-       "to": 344.16
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P25-old",
-     "label": "P25 旧版 · 50%",
-     "note": "Proposed A/B test：一半访客看旧页面",
-     "x": 4950,
-     "y": 70,
-     "width": 361,
-     "height": 512,
-     "z": 6,
-     "opacity": {
-      "keys": [
-       {
-        "t": 346.893,
-        "v": 0
-       },
-       {
-        "t": 347.293,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 370.4,
-        "v": 1
-       },
-       {
-        "t": 370.75,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 346.893,
-       "to": 370.75
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P25-new",
-     "label": "P25 新版 · 50% ✓",
-     "note": "Illustration only（原片动画示意）",
-     "x": 5330,
-     "y": 70,
-     "width": 361,
-     "height": 512,
-     "z": 6,
-     "opacity": {
-      "keys": [
-       {
-        "t": 348.933,
-        "v": 0
-       },
-       {
-        "t": 349.333,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 370.4,
-        "v": 1
-       },
-       {
-        "t": 370.75,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 348.933,
-       "to": 370.75
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P25-none",
-     "label": "No results reported",
-     "note": "两版都没有报告实际销量",
-     "x": 4969,
-     "y": 439,
-     "width": 703,
-     "height": 131,
-     "color": "coral",
-     "z": 7,
-     "opacity": {
-      "keys": [
-       {
-        "t": 357.133,
-        "v": 0
-       },
-       {
-        "t": 357.533,
-        "v": 1,
-        "ease": "cubic"
-       },
-       {
-        "t": 370.4,
-        "v": 1
-       },
-       {
-        "t": 370.75,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 357.133,
-       "to": 370.75
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P26-checks",
-     "label": "P26 两项检查写进任务要求",
-     "note": "看懂了吗（五秒测试）＋销量（A/B 测试）；接 P17 的重写要求",
-     "x": 4969,
-     "y": 594,
-     "width": 703,
-     "height": 71,
-     "z": 7,
-     "wipe": {
-      "keys": [
-       {
-        "t": 361.774,
-        "v": 0
-       },
-       {
-        "t": 362.474,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 361.774,
-       "to": 370.75
+       "from": 136.902
       }
      ],
+     "rotate": -2
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P10-template",
+     "x": 6008.125,
+     "y": 487.208,
+     "params": {
+      "src": "episodes/01-page-three/assets/opening-v2/page3-sheet.png",
+      "width": 380,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 20,
+        "y": -6,
+        "width": 90,
+        "rotate": -8,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 270,
+        "y": -6,
+        "width": 90,
+        "rotate": 8,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
      "opacity": {
       "keys": [
        {
-        "t": 370.4,
-        "v": 1
+        "t": 140.35,
+        "v": 0
        },
        {
-        "t": 370.75,
+        "t": 140.47,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 140.35,
+        "v": -30
+       },
+       {
+        "t": 140.55,
         "v": 0,
         "ease": "cubic"
        }
       ]
-     }
-    },
-    {
-     "type": "placeholder",
-     "id": "P27-stop",
-     "label": "P27 愿意停吗？",
-     "note": "计时器从 Did they understand? 翻成 Would they stop?",
-     "x": 5710,
-     "y": 308,
-     "width": 190,
-     "height": 131,
-     "z": 6,
-     "opacity": {
+     },
+     "scale": {
       "keys": [
        {
-        "t": 373.933,
-        "v": 0
+        "t": 140.35,
+        "v": 1.14
        },
        {
-        "t": 374.333,
+        "t": 140.59,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 140.35,
+        "v": 7.2
+       },
+       {
+        "t": 140.59,
+        "v": 1.2,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 373.933
+       "from": 140.35
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P27-index",
-     "label": "P27 行业索引",
-     "note": "Web design：常见的页面布局、幻灯片",
-     "x": 2510,
-     "y": 70,
-     "width": 420,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 381.4,
-        "v": 0
-       },
-       {
-        "t": 381.8,
-        "v": 1,
-        "ease": "cubic"
+     "type": "path",
+     "id": "P10-tick",
+     "x": 6109,
+     "y": 600,
+     "width": 60,
+     "height": 46,
+     "viewBox": "0 0 60 46",
+     "paths": [
+      {
+       "d": "M 4 24 L 20 40 L 56 4",
+       "stroke": "#3E7C59",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 143.322,
+          "v": 0
+         },
+         {
+          "t": 143.672,
+          "v": 1
+         }
+        ]
        }
-      ]
-     },
+      }
+     ],
      "show": [
       {
-       "from": 381.4
+       "from": 143.322
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P27-book",
-     "label": "The Art of Innovation",
-     "note": "Tom Kelley and Jonathan Littman",
-     "x": 2510,
-     "y": 219,
-     "width": 202,
-     "height": 131,
-     "opacity": {
+     "type": "text",
+     "id": "P10-tpl-label",
+     "text": "filled-in template",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "#6B645C"
+     },
+     "x": 6026.0,
+     "y": 703.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
       "keys": [
        {
-        "t": 386.333,
+        "t": 143.622,
         "v": 0
        },
        {
-        "t": 386.733,
-        "v": 1,
-        "ease": "cubic"
+        "t": 144.122,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 386.333
+       "from": 143.622
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P27-verb",
-     "label": "P27 名词 → 动词",
-     "note": "做首页 → 想让这一页做到什么？",
-     "x": 2728,
-     "y": 219,
-     "width": 202,
-     "height": 131,
-     "opacity": {
+     "type": "group",
+     "id": "P10-decisions",
+     "x": 6125.583,
+     "y": 265.434,
+     "width": 419.84,
+     "height": 209.64,
+     "children": [
+      {
+       "type": "image",
+       "id": "P10-dec-0",
+       "src": "episodes/01-page-three/assets/opening-v3/card-decision-1.png",
+       "x": 36,
+       "y": 16,
+       "width": 147.84,
+       "rotate": -5
+      },
+      {
+       "type": "image",
+       "id": "P10-dec-1",
+       "src": "episodes/01-page-three/assets/opening-v3/card-decision-2.png",
+       "x": 154,
+       "y": 6,
+       "width": 147.84,
+       "rotate": 2
+      },
+      {
+       "type": "image",
+       "id": "P10-dec-2",
+       "src": "episodes/01-page-three/assets/opening-v3/card-decision-3.png",
+       "x": 272,
+       "y": 20,
+       "width": 147.84,
+       "rotate": 6
+      }
+     ],
+     "wipe": {
       "keys": [
        {
-        "t": 388.313,
+        "t": 145.542,
         "v": 0
        },
        {
-        "t": 388.713,
-        "v": 1,
-        "ease": "cubic"
+        "t": 146.092,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 388.313
+       "from": 145.542
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P28-trailer",
-     "label": "P28 电影预告片",
-     "note": "让陌生人停下、好奇",
-     "x": 1770,
-     "y": 70,
-     "width": 440,
-     "height": 131,
-     "opacity": {
+     "type": "text",
+     "id": "P10-dec-label",
+     "text": "preparing a decision",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#1B2A4A"
+     },
+     "x": 6165.583,
+     "y": 225.434,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "wipe": {
       "keys": [
        {
-        "t": 395.419,
+        "t": 145.942,
         "v": 0
        },
        {
-        "t": 395.819,
-        "v": 1,
-        "ease": "cubic"
+        "t": 146.442,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 395.419
+       "from": 145.942
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P28-short",
-     "label": "P28 短视频",
-     "note": "Short-form video creator",
-     "x": 1770,
-     "y": 219,
-     "width": 440,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 397.679,
-        "v": 0
-       },
-       {
-        "t": 398.079,
-        "v": 1,
-        "ease": "cubic"
+     "type": "path",
+     "id": "P10-alt-arrow",
+     "x": 6390.25,
+     "y": 285.434,
+     "width": 40,
+     "height": 223.64950241257668,
+     "viewBox": "0 0 40 223.64950241257668",
+     "paths": [
+      {
+       "d": "M 20 218 L 20 8 M 6 24 L 20 6 L 34 24",
+       "stroke": "#D97757",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 145.592,
+          "v": 0
+         },
+         {
+          "t": 146.092,
+          "v": 1
+         }
+        ]
        }
-      ]
-     },
+      }
+     ],
      "show": [
       {
-       "from": 397.679
+       "from": 145.592
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P28-window",
-     "label": "P28 百货橱窗",
-     "note": "抓住往别处去的路人",
-     "x": 1050,
-     "y": 70,
-     "width": 420,
-     "height": 131,
-     "opacity": {
+     "type": "text",
+     "id": "P10-alt-word",
+     "text": "ALTITUDE",
+     "font": {
+      "family": "marker",
+      "size": 28,
+      "color": "#D97757"
+     },
+     "x": 6428.25,
+     "y": 364.259,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -90,
+     "wipe": {
       "keys": [
        {
-        "t": 401.899,
+        "t": 145.842,
         "v": 0
        },
        {
-        "t": 402.299,
-        "v": 1,
-        "ease": "cubic"
+        "t": 146.242,
+        "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 401.899
+       "from": 145.842
       }
      ]
     },
     {
-     "type": "placeholder",
-     "id": "P29-first",
-     "label": "第一帧",
-     "note": "预告片先放什么",
-     "x": 1050,
-     "y": 219,
-     "width": 202,
-     "height": 131,
-     "color": "coral",
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P10-need",
+     "x": 5570,
+     "y": 517,
+     "params": {
+      "paper": "yellow",
+      "width": 230,
+      "ink": "navy",
+      "headline": "What would\nthe model need?"
+     },
      "opacity": {
       "keys": [
        {
-        "t": 407.244,
+        "t": 148.052,
         "v": 0
        },
        {
-        "t": 407.644,
+        "t": 148.172,
         "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 148.052,
+        "v": -30
+       },
+       {
+        "t": 148.252,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 148.052,
+        "v": 1.14
+       },
+       {
+        "t": 148.292,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 148.052,
+        "v": 2
+       },
+       {
+        "t": 148.292,
+        "v": -4,
         "ease": "cubic"
        }
       ]
      },
      "show": [
       {
-       "from": 407.244
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P29-leave",
-     "label": "拿掉一件",
-     "note": "橱窗省略什么",
-     "x": 1268,
-     "y": 219,
-     "width": 202,
-     "height": 131,
-     "color": "coral",
-     "opacity": {
-      "keys": [
-       {
-        "t": 409.704,
-        "v": 0
-       },
-       {
-        "t": 410.104,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 409.704
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P29-back",
-     "label": "P29 带回首页",
-     "note": "把这些问题带回首页",
-     "x": 350,
-     "y": 70,
-     "width": 400,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 412.6,
-        "v": 0
-       },
-       {
-        "t": 413.0,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 412.6
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P29-range",
-     "label": "RANGE 广度",
-     "note": "跨行业借法",
-     "x": 350,
-     "y": 219,
-     "width": 400,
-     "height": 131,
-     "opacity": {
-      "keys": [
-       {
-        "t": 414.444,
-        "v": 0
-       },
-       {
-        "t": 414.844,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 414.444
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P31-ten",
-     "label": "P31 现状 10 秒",
-     "note": "回访：答复里的“网站变慢了？”（首见于 P19）；Current: 10 s（假设）",
-     "x": 3230,
-     "y": 385,
-     "width": 141,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 444.882,
-        "v": 0
-       },
-       {
-        "t": 445.282,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 444.882
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P31-five",
-     "label": "P31 目标 5 秒",
-     "note": "Goal: 5 s",
-     "x": 3380,
-     "y": 385,
-     "width": 141,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 447.282,
-        "v": 0
-       },
-       {
-        "t": 447.682,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 447.282
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P31-two",
-     "label": "P31 挑战 200 毫秒",
-     "note": "Stretch: 200 ms = 0.2 秒",
-     "x": 3529,
-     "y": 385,
-     "width": 141,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 452.922,
-        "v": 0
-       },
-       {
-        "t": 453.322,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 452.922
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P32-change",
-     "label": "P32 要改变什么？",
-     "note": "听起来不可能时，问要做到得改变什么",
-     "x": 2510,
-     "y": 385,
-     "width": 202,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 458.44,
-        "v": 0
-       },
-       {
-        "t": 458.84,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 458.44
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P32-compare",
-     "label": "P32 比较几种办法",
-     "note": "选一种试，再实测页面加载多快",
-     "x": 2728,
-     "y": 385,
-     "width": 202,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 465.04,
-        "v": 0
-       },
-       {
-        "t": 465.44,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 465.04
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "goals",
-   "title": "I：人也有类似的情况",
-   "region": {
-    "x": 9471,
-    "y": 2565,
-    "width": 1560,
-    "height": 815
-   },
-   "elements": [
-    {
-     "type": "placeholder",
-     "id": "P33-research",
-     "label": "P33 35 年目标设定研究",
-     "note": "Edwin Locke & Gary Latham；研究对象是人",
-     "x": 1050,
-     "y": 70,
-     "width": 440,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 476.634,
-        "v": 0
-       },
-       {
-        "t": 477.034,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 476.634
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P33-people",
-     "label": "P33 具体而难的目标",
-     "note": "比“尽力而为”表现更好（People）",
-     "x": 1050,
-     "y": 275,
-     "width": 440,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 479.53,
-        "v": 0
-       },
-       {
-        "t": 479.93,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 479.53
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P33-efficacy",
-     "label": "P33 自我效能",
-     "note": "Self-efficacy: belief in your ability to do the task",
-     "x": 1050,
-     "y": 481,
-     "width": 440,
-     "height": 184,
-     "opacity": {
-      "keys": [
-       {
-        "t": 481.454,
-        "v": 0
-       },
-       {
-        "t": 481.854,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 481.454
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P34-fast",
-     "label": "P34 Patrick Collison 的 Fast",
-     "note": "Ambitious goals, tight deadlines, human achievements",
-     "x": 350,
-     "y": 70,
-     "width": 400,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 486.373,
-        "v": 0
-       },
-       {
-        "t": 486.773,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 486.373
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P34-ask",
-     "label": "P34 还没开口，就认定办不到？",
-     "note": "有多少次？",
-     "x": 350,
-     "y": 385,
-     "width": 400,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 491.693,
-        "v": 0
-       },
-       {
-        "t": 492.093,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 491.693
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "labels",
-   "title": "J：谁给难题贴上了标签",
-   "region": {
-    "x": 5721,
-    "y": 2565,
-    "width": 3720,
-    "height": 815
-   },
-   "elements": [
-    {
-     "type": "placeholder",
-     "id": "P35-dantzig",
-     "label": "P35 George Dantzig",
-     "note": "Rieseberg 讲的故事",
-     "x": 3270,
-     "y": 70,
-     "width": 380,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 498.933,
-        "v": 0
-       },
-       {
-        "t": 499.333,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 498.933
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P35-tag",
-     "label": "Berkeley · 1939",
-     "note": "统计课迟到的学生",
-     "x": 3270,
-     "y": 385,
-     "width": 380,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 502.013,
-        "v": 0
-       },
-       {
-        "t": 502.413,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 502.013
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P35-board",
-     "label": "P35 黑板上的两道题",
-     "note": "Homework?（作业？）",
-     "x": 2490,
-     "y": 70,
-     "width": 480,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 505.813,
-        "v": 0
-       },
-       {
-        "t": 506.213,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 505.813
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P35-notebook",
-     "label": "P35 抄进本子、解出来",
-     "note": "以为是家庭作业",
-     "x": 2490,
-     "y": 385,
-     "width": 480,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 507.373,
-        "v": 0
-       },
-       {
-        "t": 507.773,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 507.373
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P35-unsolved",
-     "label": "Two unsolved statistics problems",
-     "note": "交卷后才知道：两道未解统计题",
-     "x": 2510,
-     "y": 88,
-     "width": 442,
-     "height": 244,
-     "color": "coral",
-     "z": 2,
-     "opacity": {
-      "keys": [
-       {
-        "t": 511.943,
-        "v": 0
-       },
-       {
-        "t": 512.343,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 511.943
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P36-mile",
-     "label": "P36 一英里四分钟内",
-     "note": "One mile · May 1954 · Roger Bannister",
-     "x": 1770,
-     "y": 70,
-     "width": 420,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 519.168,
-        "v": 0
-       },
-       {
-        "t": 519.568,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 519.168
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P36-46",
-     "label": "46 days later",
-     "note": "另一名跑者也做到了",
-     "x": 1770,
-     "y": 385,
-     "width": 420,
-     "height": 280,
-     "color": "coral",
-     "opacity": {
-      "keys": [
-       {
-        "t": 524.36,
-        "v": 0
-       },
-       {
-        "t": 524.76,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 524.36
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P36-marathon",
-     "label": "London Marathon 2026",
-     "note": "Sabastian Sawe 1:59:30 · Yomif Kejelcha 1:59:41",
-     "x": 1050,
-     "y": 70,
-     "width": 420,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 528.168,
-        "v": 0
-       },
-       {
-        "t": 528.568,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 528.168
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P36-second",
-     "label": "第二名也破两小时",
-     "note": "同一场比赛",
-     "x": 1050,
-     "y": 385,
-     "width": 420,
-     "height": 280,
-     "color": "coral",
-     "opacity": {
-      "keys": [
-       {
-        "t": 534.408,
-        "v": 0
-       },
-       {
-        "t": 534.808,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 534.408
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P37-close",
-     "label": "P37 找已经试过类似事情的人",
-     "note": "觉得想法远超自己时，先找人",
-     "x": 350,
-     "y": 70,
-     "width": 400,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 542.573,
-        "v": 0
-       },
-       {
-        "t": 542.973,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 542.573
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P37-far",
-     "label": "P37 他们实际做到了哪一步？",
-     "note": "How far did they actually get?",
-     "x": 350,
-     "y": 385,
-     "width": 400,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 545.633,
-        "v": 0
-       },
-       {
-        "t": 546.033,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 545.633
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "planet",
-   "title": "K：没有望远镜的人能问什么",
-   "region": {
-    "x": 2651,
-    "y": 2565,
-    "width": 3040,
-    "height": 815
-   },
-   "elements": [
-    {
-     "type": "placeholder",
-     "id": "P38-page",
-     "label": "P38 Gizmodo 报道题页",
-     "note": "Did Claude Help an Amateur Astronomer Discover a New Planet? · Webb Wright · 2026-10-09",
-     "x": 2510,
-     "y": 70,
-     "width": 460,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 551.878,
-        "v": 0
-       },
-       {
-        "t": 552.278,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 551.878
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P38-who",
-     "label": "P38 28 岁产品经理",
-     "note": "住在西班牙",
-     "x": 2510,
-     "y": 385,
-     "width": 460,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 554.378,
-        "v": 0
-       },
-       {
-        "t": 554.778,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 554.378
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P38-telescope",
-     "label": "P38 没有望远镜",
-     "note": "没受过天文训练，也没有自己的望远镜",
-     "x": 1830,
-     "y": 70,
-     "width": 380,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 559.038,
-        "v": 0
-       },
-       {
-        "t": 559.438,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 559.038
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P38-stars",
-     "label": "P38 12 万多颗恒星",
-     "note": "公开观测数据（口播 more than 120,000；审稿屏显 126,000+，07 核定）",
-     "x": 1830,
-     "y": 385,
-     "width": 380,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 564.702,
-        "v": 0
-       },
-       {
-        "t": 565.102,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 564.702
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P39-tools",
-     "label": "P39 工具",
-     "note": "Claude Code / Jev / Codex",
-     "x": 1090,
-     "y": 385,
-     "width": 211,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 568.788,
-        "v": 0
-       },
-       {
-        "t": 569.188,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 568.788
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P39-curve",
-     "label": "P39 光变曲线（示意）",
-     "note": "按固定间隔变暗的恒星，圈出周期性变暗",
-     "x": 1090,
-     "y": 70,
-     "width": 440,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 570.308,
-        "v": 0
-       },
-       {
-        "t": 570.708,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 570.308
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P39-checks",
-     "label": "P39 自己选检验",
-     "note": "亲自核查候选对象",
-     "x": 1319,
-     "y": 385,
-     "width": 211,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 573.928,
-        "v": 0
-       },
-       {
-        "t": 574.328,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 573.928
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P39-candidate",
-     "label": "Planet candidate · follow-up needed",
-     "note": "行星候选，仍需后续确认；还没解开的问题：是什么让那颗星变暗？",
-     "x": 350,
-     "y": 70,
-     "width": 440,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 579.268,
-        "v": 0
-       },
-       {
-        "t": 579.668,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 579.268
+       "from": 148.052
       }
      ]
     }

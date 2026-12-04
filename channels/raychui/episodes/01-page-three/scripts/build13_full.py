@@ -136,23 +136,104 @@ def fmt_motion(name, m):
 
 
 # ======================================================================
+# 章节：按顺序搭上去
+# ======================================================================
+import b13_lib as L  # noqa: E402
+import b13_c  # noqa: E402
+import b13_d  # noqa: E402
+
+CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605)]
+CANVAS_W = 24500  # #13：上排 C、D 往右排，首页一带在家路右段
+DURATION = 630.0
+
+
+def fill_talk(route, t0, t1):
+    """动作排序、查重叠，空档补 talk（朝向跟上一个动作）。"""
+    acts = sorted(route.acts, key=lambda a: (a["start"], a["end"]))
+    out = []
+    for a in acts:
+        if out and a["start"] < out[-1]["end"] - 1e-6:
+            raise SystemExit(f"动作重叠：{out[-1]} 与 {a}")
+        if out and a["start"] > out[-1]["end"] + 1e-6 and a["start"] > t0 - 1e-6:
+            out.append({"action": "talk", "facing": out[-1]["facing"], "start": out[-1]["end"], "end": a["start"]})
+        out.append(a)
+    route.acts = out
+
+
+def build_route_layout(layout, route, op, upto=None):
+    """开头（镜头换成 SHOTS13）+ 已做的章节。upto：只搭到第几章（含），其后小炸站着、镜头停住到片尾。"""
+    R = L.Route(0)
+    R.path = [p for p in route["zig"]["path"] if p["t"] <= OUT_T + 1e-9]
+    R.acts = [a for a in route["zig"]["actions"] if a["end"] <= OUT_T + 1e-9]
+    R.holds = [h for h in route["zig"]["holds"] if h["end"] <= OUT_T + 1e-9]
+    R.sfx = [x for x in route["sfx"] if x["at"] <= OUT_T + 1e-9]
+    cam = L.Camera(R, op.cam)
+    stations = {
+        "c": L.Station("c", 12250, 335, 6500, 845),
+        "d": L.Station("d", 18750, 335, 4400, 845),
+    }
+    cx = L.Ctx(R, cam, stations)
+    t_last = OUT_T
+    for name, mod, t_end in CHAPTERS[: (upto or len(CHAPTERS))]:
+        mod.build(cx, t_end)
+        t_last = t_end
+    fill_talk(R, OUT_T, t_last)
+    if t_last < DURATION:
+        last = R.acts[-1]
+        if last["end"] < DURATION:
+            R.act("idle", last["facing"], last["end"], DURATION)
+        R.stay(DURATION)
+    keys = cam.build(DURATION)
+    route = dict(route)
+    route["camera"] = {**route["camera"], "keys": keys}
+    route["zig"] = {**route["zig"], "path": R.path, "actions": R.acts, "holds": R.holds}
+    route["sfx"] = sorted(R.sfx, key=lambda x: x["at"])
+    # 布局：第三页去掉 #11 的 P10、P30 回访占位（改到别处讲），#11 的其余站点换成本期站点
+    layout = dict(layout)
+    layout["canvas"] = {**layout["canvas"], "width": CANVAS_W}
+    page3 = dict(layout["stations"][0])
+    page3["elements"] = [e for e in page3["elements"] if not e.get("id", "").startswith(("P10-", "P30-"))]
+    layout["stations"] = [page3] + [s.out() for s in stations.values()]
+    return layout, route, t_last
+
+
+def selfcheck13(layout, route, t0, t1):
+    words = json.loads((EP / "words.json").read_text())
+    probs = []
+    probs += L.check_walks(route, t0, t1)
+    probs += L.check_zig_in_frame(route, t0, t1)
+    probs += L.check_reveals(route, t0, t1)
+    probs += L.check_caption_band(route, words, t0, t1)
+    rv, stops = L.check_revisits(layout, route)
+    probs += rv
+    probs += L.stands(route, t0, t1)
+    return probs
+
+
 def main():
     check_only = "--check" in sys.argv
+    upto = None
+    for a in sys.argv[1:]:
+        if a.startswith("--upto="):
+            upto = int(a.split("=")[1])
     layout, route = base("layout.json"), base("route.json")
     op0, op = opening()
     check_base_opening(route, op0)
-
-    cam = route["camera"]["keys"]
-    route["camera"]["keys"] = op.cam + [k for k in cam if k["t"] > OUT_T + 1e-9]
+    cam_v3 = route["camera"]["keys"]
+    layout, route, t_last = build_route_layout(layout, route, op, upto)
 
     probs = b.selfcheck(route)
     for pr in probs:
+        print("自查（开头）：", pr)
+    for pr in selfcheck13(layout, route, OUT_T, t_last):
         print("自查：", pr)
-    for name, keys in (("开头 v3", cam), ("开头 #13", route["camera"]["keys"])):
-        print(fmt_motion(name, motion_stats(keys, 0, OUT_T)))
-    m = motion_stats(route["camera"]["keys"], 0, OUT_T)
-    long_still = [(round(a, 2), round(c, 2)) for a, c in m["runs_still"] if c - a >= 0.5]
-    print("开头完全静止 ≥0.5 秒的段：", long_still or "无")
+    for name, keys, a, z in (("开头 v3", cam_v3, 0, OUT_T), ("开头 #13", route["camera"]["keys"], 0, OUT_T)):
+        print(fmt_motion(name, motion_stats(keys, a, z)))
+    t0 = OUT_T
+    for name, _mod, t_end in CHAPTERS[: (upto or len(CHAPTERS))]:
+        print(fmt_motion(f"{name} 章", motion_stats(route["camera"]["keys"], t0, t_end)))
+        t0 = t_end
+    print(f"已搭到 {t_last} 秒")
     if not check_only:
         (EP / "layout.json").write_text(json.dumps(layout, ensure_ascii=False, indent=1) + "\n")
         (EP / "route.json").write_text(json.dumps(route, ensure_ascii=False, indent=1) + "\n")
