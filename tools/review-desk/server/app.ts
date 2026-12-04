@@ -7,8 +7,10 @@ import { DraftStore } from "./drafts.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
 import { VideoRegistry } from "./registry.ts";
+import { RegistrationStore } from "./registrations.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { draftRoutes } from "./routes/drafts.ts";
+import { registrationRoutes } from "./routes/registrations.ts";
 import { reviewRoutes } from "./routes/reviews.ts";
 import { videoRoutes } from "./routes/videos.ts";
 
@@ -39,8 +41,35 @@ const MIME: Record<string, string> = {
 export async function startServer(opts: ServerOptions = {}): Promise<RunningServer> {
   const stateDir = resolve(opts.stateDir ?? defaultStateDir());
   const webDir = opts.webDir ?? fileURLToPath(new URL("../dist", import.meta.url));
-  const ctx: Ctx = { stateDir, videos: new VideoRegistry(), drafts: new DraftStore(stateDir) };
-  const routes: Route[] = [videoRoutes, draftRoutes, reviewRoutes];
+  const videos = new VideoRegistry();
+  const registrations = new RegistrationStore(stateDir);
+  const ctx: Ctx = {
+    stateDir,
+    videos,
+    drafts: new DraftStore(stateDir),
+    registrations,
+    async openRegistered(reg) {
+      if (!existsSync(reg.videoPath)) throw new MediaError("file_not_found", `找不到视频文件：${reg.videoPath}`, 404);
+      const info = await videos.open(reg.videoPath, "path", reg);
+      if (info.sha256 !== reg.sha256) {
+        throw new MediaError("video_changed", `视频文件的内容和登记时不一样（校验值对不上）：${reg.videoPath}。请让 Agent 重新登记`, 409);
+      }
+      return info;
+    },
+    async resolveVideo(sha) {
+      const open = videos.get(sha);
+      if (open) return open;
+      const reg = registrations.findBySha(sha);
+      if (!reg || !existsSync(reg.videoPath)) return undefined;
+      try {
+        await ctx.openRegistered(reg);
+      } catch {
+        return undefined;
+      }
+      return videos.get(sha);
+    },
+  };
+  const routes: Route[] = [videoRoutes, registrationRoutes, draftRoutes, reviewRoutes];
 
   const server = createServer(async (req, res) => {
     try {

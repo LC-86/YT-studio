@@ -1,0 +1,65 @@
+// 登记待审版本：本机服务 POST /api/registrations 的薄封装，规则全在服务端。
+// 用法见下面的 USAGE。服务没在运行时只给提示，不自己写任何状态文件。
+import { resolve } from "node:path";
+import { parseArgs } from "node:util";
+
+const USAGE = `用法：npm run register -- --video <视频绝对路径> --ticket <验收票号> --record-dir <记录目录> --repo <仓库检出路径> [--word-timing <逐词时间表路径>] [--server <地址>]
+
+  --video        成片 MP4 的绝对路径（必须是 H.264 + AAC）
+  --ticket       验收票号，如 19 或 #19
+  --record-dir   验收意见记录写到哪个目录，必须在 --repo 之内（提交时才创建）
+  --repo         要提交到的仓库检出（Git 工作区）的路径
+  --word-timing  逐词时间表路径，可不填
+  --server       工作台地址，默认 $REVIEW_DESK_URL，再默认 http://127.0.0.1:5174
+
+退出码：0 登记成功（标准输出打印登记标识）；1 登记被拒；2 参数不对或工作台服务没有运行。`;
+
+const fail = (code: number, msg: string): never => {
+  console.error(msg);
+  process.exit(code);
+};
+
+let values: Record<string, string | undefined>;
+try {
+  values = parseArgs({
+    options: {
+      video: { type: "string" },
+      ticket: { type: "string" },
+      "record-dir": { type: "string" },
+      repo: { type: "string" },
+      "word-timing": { type: "string" },
+      server: { type: "string" },
+    },
+    strict: true,
+  }).values;
+} catch (e) {
+  fail(2, `${(e as Error).message}\n\n${USAGE}`);
+}
+const missing = (["video", "ticket", "record-dir", "repo"] as const).filter((k) => !values![k]);
+if (missing.length > 0) fail(2, `缺少参数：${missing.map((k) => `--${k}`).join("、")}\n\n${USAGE}`);
+
+const server = (values!.server ?? process.env.REVIEW_DESK_URL ?? "http://127.0.0.1:5174").replace(/\/$/, "");
+// 相对路径按当前目录转成绝对路径再交给服务（服务端只认绝对路径）
+const abs = (p: string | undefined) => (p === undefined ? undefined : resolve(p));
+
+let res: Response;
+try {
+  res = await fetch(`${server}/api/registrations`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      videoPath: abs(values!.video),
+      ticket: values!.ticket,
+      recordDir: abs(values!["record-dir"]),
+      repoPath: abs(values!.repo),
+      wordTimingPath: abs(values!["word-timing"]),
+    }),
+  });
+} catch {
+  fail(2, `连不上审片工作台（${server}）。请先在 tools/review-desk 下运行 npm start 启动服务，再登记。`);
+  process.exit(2);
+}
+const body = await res!.json().catch(() => null);
+if (!res!.ok) fail(1, `登记被拒：${body?.error?.message ?? `服务返回 ${res!.status}`}${body?.error?.code ? `（${body.error.code}）` : ""}`);
+console.log(`登记标识：${body.id}`);
+console.log(`${res!.status === 201 ? "已登记" : "已更新原登记"}：验收票 #${body.ticket}，校验值 ${String(body.sha256).slice(0, 12)}…，记录目录 ${body.recordDir}`);

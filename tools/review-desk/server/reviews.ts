@@ -35,6 +35,9 @@ export interface ReviewRecord {
   verdict: Verdict;
   submittedAt: string;
   annotations: RecordAnnotation[];
+  /** 从待审列表进入时才有：验收票号和登记标识。手动选片的记录没有这两项。 */
+  ticket?: number;
+  registrationId?: string;
 }
 
 export interface SubmitResult {
@@ -43,6 +46,8 @@ export interface SubmitResult {
   submittedAt: string;
   recordPath: string;
   recordDir: string;
+  /** 截图所在目录：手动选片与记录同目录；登记版本在状态目录，不进仓库检出。 */
+  screenshotDir: string;
   record: ReviewRecord;
   screenshotErrors: { annotationId: string; message: string }[];
 }
@@ -54,10 +59,14 @@ export interface SubmitInput {
   videoPath: string;
   /** 记录和截图存放的目录（由调用方决定）。 */
   recordDir: string;
+  /** 截图存放目录（按意见 id），缺省与记录同目录。 */
+  screenshotDirFor?: (reviewId: string) => string;
+  /** 写进记录的登记信息。 */
+  registration?: { id: string; ticket: number };
   verdict: unknown;
   now?: Date;
   /** 落盘之后、截图之前调用（例如清空草稿）。 */
-  afterRecordWritten?: () => void;
+  afterRecordWritten?: (record: ReviewRecord) => void;
 }
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -133,21 +142,24 @@ export async function submitReview(input: SubmitInput): Promise<SubmitResult> {
     verdict,
     submittedAt,
     annotations,
+    ...(input.registration ? { ticket: input.registration.ticket, registrationId: input.registration.id } : {}),
   };
 
   mkdirSync(recordDir, { recursive: true });
   const recordPath = join(recordDir, `${base}.json`);
   writeNewFileAtomic(recordPath, JSON.stringify(record, null, 2) + "\n");
   chmodSync(recordPath, 0o444); // 落盘即已提交：文件也设为只读
-  input.afterRecordWritten?.();
+  input.afterRecordWritten?.(record);
 
+  const screenshotDir = input.screenshotDirFor?.(id) ?? recordDir;
+  if (annotations.length > 0) mkdirSync(screenshotDir, { recursive: true });
   const screenshotErrors: SubmitResult["screenshotErrors"] = [];
   for (const a of annotations) {
     try {
-      await captureFrame(videoPath, a.startFrame, video.fps, join(recordDir, a.screenshot));
+      await captureFrame(videoPath, a.startFrame, video.fps, join(screenshotDir, a.screenshot));
     } catch (e) {
       screenshotErrors.push({ annotationId: a.id, message: (e as Error).message });
     }
   }
-  return { id, verdict, submittedAt, recordPath, recordDir, record, screenshotErrors };
+  return { id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors };
 }

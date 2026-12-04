@@ -1,6 +1,6 @@
 # 审片工作台（review-desk）
 
-主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）、#17（标注与自动保存的草稿）和 #18（选结论并提交，生成验收意见记录）。
+主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）、#17（标注与自动保存的草稿）、#18（选结论并提交，生成验收意见记录）和 #19（Agent 登记待审版本，主编从列表进入）。
 
 ## 启动
 
@@ -26,11 +26,41 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 - 去向：本期修改（默认，橙色）/ 频道规则建议（蓝色）。时间轴上每条标注一个标记，时间段另有色条；点标记跳到起点、选中并显示框选。
 - 每次改动自动保存（文字停顿 0.4 秒后保存，失焦立即保存）；右下角显示保存状态。草稿按视频校验值存放在 `<状态目录>/drafts/<sha256>.json`，同一版本只有一份，换路径再打开同一内容的文件会回到这份草稿。
 
+## 登记待审版本（#19）
+
+交付成片的 Agent 用一条命令登记；登记命令只是本机服务 `POST /api/registrations` 的薄封装，规则全在服务端。**服务必须在运行**（`npm start`），否则命令提示先启动服务并以退出码 2 结束，不会自己写任何状态文件。
+
+```bash
+cd tools/review-desk
+npm run register -- \
+  --video /abs/path/ep01-final-v2.mp4 \
+  --ticket 19 \
+  --record-dir /abs/path/to/checkout/episodes/ep01/reviews \
+  --repo /abs/path/to/checkout \
+  [--word-timing /abs/path/words.json] [--server http://127.0.0.1:5174]
+# 成功：标准输出第一行  登记标识：reg-19-3f2a9c1b7d44   退出码 0
+```
+
+- 退出码：0 成功；1 被拒（打印原因：视频不存在 / 不是 H.264 + AAC 的 MP4 / 仓库检出不是 Git 仓库 / 记录目录不在仓库检出之内 / 票号不对）；2 参数不对或服务没有运行。
+- 同一个版本（同校验值）重复登记同一张验收票：更新原登记，标识不变，不出现两条；登记到另一张票则是另一条登记。已提交的版本重新登记同一张票，仍不再算待审。
+- 记录目录必须在仓库检出之内（符号链接和 `..` 绕出去的也拒，`.git` 里也不行）；目录不存在时登记不创建，提交时才创建。
+- 登记存在 `<状态目录>/registrations/<标识>.json`，“已提交”存在 `<状态目录>/registration-status/<标识>.json`，都不在任何仓库检出里，也不写回记录。重启服务后待审列表还在。
+- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；只保存，不读取）、`previousReviewId`（本票恒为 `null`）、`responses`（本票恒为 `[]`）、`registeredAt`、`updatedAt`。返修登记（上一份意见与逐条回应）属于 #22，现在传这两个字段会被拒（`revision_not_supported_yet`）。
+- 主编：首页是待审版本列表（显示验收票号），点「审片」进入；播放、标注、草稿、提交与手动选片一样。从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。手动选片的入口仍在，记录仍在视频旁边，没有 `ticket`。
+- 从列表进入后重启服务：不用重新打开，按校验值找回登记，草稿、播放、提交照常（仍写进登记的记录目录）。
+- 本票不做 Git 提交、推送、评论。记录落盘之后的接入点是 `server/delivery.ts` 的 `afterRecordPersisted`（#20 接在这里）。
+
+| 接口 | 说明 |
+|---|---|
+| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo` / `revision_not_supported_yet`；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
+| `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
+| `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并绑定登记，返回 `{video, registration}`。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
+
 ## 提交验收意见（#18）
 
 - 右侧「提交验收意见」：先选结论（通过 / 需返修），再点提交。存在“本期修改”标注时“通过”不可选（服务端同样拒绝）；每条标注必须有文字，否则提交被拒并指出是哪几条。
 - 提交成功后界面显示记录文件的完整路径，这份意见只读；「对这个版本再提交一份」回到空草稿，第一份不变。
-- 记录和截图存放位置：按绝对路径打开的视频，存在视频文件旁边；经「选择本机 MP4」上传打开的视频没有原路径，存在 `<状态目录>/records/`。本票不做 Git 提交，也不发评论。
+- 记录和截图存放位置（手动选片；从待审列表进入的见上一节）：按绝对路径打开的视频，存在视频文件旁边；经「选择本机 MP4」上传打开的视频没有原路径，存在 `<状态目录>/records/`。本票不做 Git 提交，也不发评论。
 - 文件名：`review-<校验值前 12 位>-<意见 id>.json`，截图 `review-<校验值前 12 位>-<意见 id>-<序号>.png`。意见 id 是 UUID，每份唯一，写在记录的 `id` 字段里；#22 复审用它指向上一份意见。记录落盘后文件设为只读。
 - 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`screenshot` 截图文件名）。截图取标注起点帧。
 - 截图失败不回滚记录；接口返回 `screenshotErrors`，界面说明哪些图没生成。
@@ -69,10 +99,10 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
   ```bash
   ai-test run --project tools/review-desk -- \
-    'apt-get update >/dev/null 2>&1; apt-get install -y -qq ffmpeg >/dev/null 2>&1; npm ci && npm run test:e2e'
+    'apt-get update >/dev/null 2>&1; apt-get install -y -qq ffmpeg git >/dev/null 2>&1; npm ci && npm run test:e2e'
   ```
 
-  容器里要装 ffmpeg（用来生成测试视频）。检查样片：把工具目录和样片复制到临时目录（不要放进仓库），加 `--env REVIEW_DESK_SAMPLE=/work/<样片名>.mp4`。
+  容器里要装 ffmpeg（生成测试视频）和 git（登记检查用）。检查样片：把工具目录和样片复制到临时目录（不要放进仓库），加 `--env REVIEW_DESK_SAMPLE=/work/<样片名>.mp4`。
 
 ## 选型
 
@@ -80,4 +110,4 @@ Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务�
 
 ## 目录
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`drafts`、`reviews` 三组路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式）、`drafts.ts`（标注规则与草稿存储）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`web/src/`：网页，`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`drafts`、`reviews` 三组路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的接入点，#20）、`routes/registrations.ts`、`drafts.ts`（标注规则与草稿存储）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表），`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`registrations`）。

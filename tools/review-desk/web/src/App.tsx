@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
+import { PendingList } from "./PendingList.tsx";
+import { loadPending, openRegistration, type PendingItem } from "./registrations.ts";
 import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation, type Rect } from "./drafts.ts";
@@ -31,12 +33,26 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [path, setPath] = useState("");
+  const [ticket, setTicket] = useState<number | null>(null); // 从待审列表进入时的验收票号；手动选片为 null
+  const [pending, setPending] = useState<PendingItem[] | null>(null);
+  const [pendingError, setPendingError] = useState<string | null>(null);
 
-  const load = async (task: () => Promise<Response>) => {
+  const refreshPending = useCallback(() => {
+    loadPending()
+      .then((items) => {
+        setPending(items);
+        setPendingError(null);
+      })
+      .catch((e) => setPendingError((e as Error).message));
+  }, []);
+  useEffect(refreshPending, [refreshPending]);
+
+  const load = async (task: () => Promise<Response>, fromTicket: number | null = null) => {
     setBusy(true);
     setError(null);
     try {
       setInfo(await readResponse(await task()));
+      setTicket(fromTicket);
       (document.activeElement as HTMLElement | null)?.blur(); // 让空格和方向键直接作用于播放器
     } catch (e) {
       setInfo(null);
@@ -49,7 +65,21 @@ export function App() {
   return (
     <main>
       <h1>审片工作台</h1>
+      <PendingList
+        items={pending}
+        error={pendingError}
+        busy={busy}
+        onOpen={(item) =>
+          load(async () => {
+            const res = await openRegistration(item.id);
+            const body = await res.json();
+            // 把 {video, registration} 还原成和手动打开一样的响应：成功时只取视频信息
+            return new Response(JSON.stringify(res.ok ? body.video : body), { status: res.status });
+          }, item.ticket)
+        }
+      />
       <section className="open">
+        <h2>手动选片</h2>
         <label className="file">
           选择本机 MP4
           <input
@@ -93,7 +123,12 @@ export function App() {
           无法打开：{error}
         </div>
       )}
-      {info && <Player key={info.sha256} info={info} />}
+      {info && ticket !== null && (
+        <p className="ticket" data-testid="current-ticket">
+          正在审：验收票 #{ticket}（记录会写进登记指定的记录目录）
+        </p>
+      )}
+      {info && <Player key={info.sha256} info={info} onSubmitted={refreshPending} />}
     </main>
   );
 }
@@ -101,7 +136,7 @@ export function App() {
 type SaveState = "saved" | "saving" | "failed";
 const TEXT_DELAY = 400;
 
-function Player({ info }: { info: VideoInfo }) {
+function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const target = useRef(0); // 逐帧操作的目标帧，连续按键时以它为准
@@ -485,6 +520,7 @@ function Player({ info }: { info: VideoInfo }) {
           onSubmitted={(r) => {
             setSubmitted(r);
             setSave("saved");
+            onSubmitted();
           }}
           onStartAnother={startAnother}
           onFocusAnnotation={focusAnnotation}

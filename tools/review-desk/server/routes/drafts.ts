@@ -6,7 +6,7 @@ export const draftRoutes: Route = async (ctx, req, res, url) => {
   const d = /^\/api\/videos\/([0-9a-f]{64})\/draft(?:\/annotations(?:\/([\w-]+))?)?$/.exec(path);
   if (!d) return false;
   const [, sha, id] = d;
-  const info = ctx.videos.get(sha)?.info;
+  const info = (await ctx.resolveVideo(sha))?.info;
   const isCollection = path.endsWith("/annotations");
   if (req.method === "GET" && path.endsWith("/draft")) {
     sendJson(res, 200, ctx.drafts.get(sha, info));

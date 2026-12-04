@@ -26,7 +26,7 @@ export const videoRoutes: Route = async (ctx, req, res, url) => {
   }
   const m = /^\/api\/videos\/([0-9a-f]{64})\/stream$/.exec(path);
   if (m && (req.method === "GET" || req.method === "HEAD")) {
-    const video = ctx.videos.get(m[1]);
+    const video = await ctx.resolveVideo(m[1]);
     if (!video) throw new MediaError("unknown_video", "这个版本还没有打开过", 404);
     streamVideo(req, res, video.path);
     return true;
