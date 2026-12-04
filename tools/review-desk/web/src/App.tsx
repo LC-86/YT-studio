@@ -10,7 +10,7 @@ import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation, type Rect } from "./drafts.ts";
 import type { ReviewResult } from "./reviews.ts";
-import { currentSentence, loadTranscript, setTranscript, type TranscriptView } from "./transcript.ts";
+import { currentSentence, loadTranscript, type TranscriptView } from "./transcript.ts";
 import { clampFrame, frameSeekTime, frameToSeconds, secondsToFrame } from "./frames.ts";
 
 interface VideoInfo {
@@ -559,15 +559,11 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
               <span className="text" data-testid="sentence">
                 {spoken?.text ?? ""}
               </span>
-              <button title={transcript.path} onClick={() => void setTranscript(sha256, null).then(setTranscriptView)} data-testid="transcript-clear">
-                不用时间表
-              </button>
             </div>
           )}
           {transcript.status === "error" && (
             <div role="alert" className="error" data-testid="transcript-error">
-              逐词时间表用不了，已按没有时间表处理（播放和标注不受影响）：{transcript.message}{" "}
-              <button onClick={() => void setTranscript(sha256, null).then(setTranscriptView)}>不再提示</button>
+              逐词时间表用不了，已按没有时间表处理（播放和标注不受影响）：{transcript.message}
             </div>
           )}
           <Timeline

@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
@@ -160,16 +161,42 @@ describe("时间表文件有问题", () => {
 });
 
 describe("按版本取时间表路径", () => {
-  it("手动指定的路径按版本记在状态目录，重启后仍在；重新打开不带路径不会丢", async () => {
+  it("手动指定的路径按版本记在状态目录，重启后仍在（还没重新打开也能取到）", async () => {
     const stateDir = join(work, "persist-state");
     const first = await boot(stateDir);
     const { sha256 } = await first.open(video, goodFile);
     await first.s.close();
     const second = await boot(stateDir);
-    expect((await second.transcript(sha256)).status).toBe("ok"); // 还没重新打开视频也能取到
-    await second.open(video);
-    const a = await second.annotate(sha256, { startFrame: 15 });
-    expect(a.spokenSentence).toBe("Hello there.");
+    expect((await second.transcript(sha256)).status).toBe("ok");
+  });
+
+  it("每次打开都以这次的选择为准：指定了就用本次的，换另一个就换，没指定就没有（不沿用旧路径）", async () => {
+    const other = join(work, "other.words.json");
+    writeFileSync(other, JSON.stringify({ words: [{ text: "NEW PHRASE.", start: 0.4, end: 1.2 }] }));
+    const { open, transcript, annotate } = await boot();
+    const { sha256 } = await open(video, goodFile);
+    expect((await annotate(sha256, { startFrame: 15 })).spokenSentence).toBe("Hello there.");
+    await open(video, other); // 同一视频，换了时间表
+    expect(await transcript(sha256)).toMatchObject({ status: "ok", path: other });
+    expect((await annotate(sha256, { startFrame: 16 })).spokenSentence).toBe("NEW PHRASE.");
+    await open(video); // 这次没指定：没有时间表
+    expect(await transcript(sha256)).toEqual({ status: "none", path: null, sentences: [] });
+    expect((await annotate(sha256, { startFrame: 17 })).spokenSentence).toBeNull();
+  });
+
+  it("从待审列表打开：用登记里的时间表路径，登记没带就没有（即使这个版本之前手动指定过）", async () => {
+    const { open, call, transcript } = await boot();
+    const repo = join(work, `reg-repo-${counter}`);
+    mkdirSync(repo, { recursive: true });
+    execFileSync("git", ["init", "-q"], { cwd: repo });
+    const reg = async (wordTimingPath?: string) =>
+      (await (await call("POST", "/api/registrations", { videoPath: video, ticket: 5, recordDir: join(repo, "r"), repoPath: repo, wordTimingPath })).json()).id as string;
+    const { sha256 } = await open(video, goodFile); // 手动指定过
+    expect((await transcript(sha256)).status).toBe("ok");
+    await call("POST", `/api/registrations/${await reg()}/open`); // 登记没带时间表
+    expect((await transcript(sha256)).status).toBe("none");
+    await call("POST", `/api/registrations/${await reg(goodFile)}/open`);
+    expect(await transcript(sha256)).toMatchObject({ status: "ok", path: goodFile });
   });
 
   it("PUT 可以改指或清除；清除后这一栏消失；路径必须是绝对路径", async () => {

@@ -76,7 +76,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
     registrations,
     async openManual(path, transcriptPath) {
       const info = await videos.open(path);
-      if (transcriptPath) transcripts.set(info.sha256, transcriptPath);
+      transcripts.set(info.sha256, transcriptPath); // 以这次打开的选择为准：没指定就没有时间表，不沿用旧路径
       const context = contexts.create({ sha256: info.sha256, kind: "manual", registrationId: null, videoPath: path });
       return { ...info, contextId: context.id };
     },
@@ -86,8 +86,8 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       if (info.sha256 !== reg.sha256) {
         throw new MediaError("video_changed", `视频文件的内容和登记时不一样（校验值对不上）：${reg.videoPath}。请让 Agent 重新登记`, 409);
       }
-      // 登记带了逐词时间表就交给时间表读取（本票只传路径，格式由 transcripts 负责）；没带则不改动
-      if (reg.wordTimingPath) transcripts.set(info.sha256, reg.wordTimingPath);
+      // 以登记为准：登记带了逐词时间表路径就用它（格式由 transcripts 负责），没带就没有时间表
+      transcripts.set(info.sha256, reg.wordTimingPath);
       const context = contexts.create({ sha256: info.sha256, kind: "registered", registrationId: reg.id, videoPath: reg.videoPath });
       return { ...info, contextId: context.id };
     },
