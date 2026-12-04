@@ -73,7 +73,7 @@ def build(cx, t_end=587.5):
                  "show": [{"from": r3(t_s0), "to": r3(t_s1 + 0.05)}], "rotate": 0.6})
     cx.put(st, scan)
     t_lc = W.s("P39", "dimmed") - 0.3
-    lc, lcb = up_card(cx, st, "K-lightcurve", "ikl", "lightcurve", t_lc, L_, (K2, YL), right_of_tip=120, lift=130, rot=-0.8)
+    lc, lcb = up_card(cx, st, "K-lightcurve", "ikl", "lightcurve", t_lc, L_, (K2, YL), right_of_tip=460, lift=130, rot=-0.8)   # 往右多伸出：L 章结尾从 S3 看过来，卡在字幕带右边之外
     dips = L.asset("ikl", "lightcurve")["spots"]
     for k in range(1, 5):
         d = dips[f"dip_{k}"]

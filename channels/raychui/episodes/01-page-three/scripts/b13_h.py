@@ -90,9 +90,10 @@ def build(cx, t_end=436.4):
     flashy = L.image("H-flashy", L.FULL + "ghj/window-flashy.png", pw["x"], pw["y"], 246)
     t_ko = W.s("P29", "leave")                        # 教鞭敲到摆设
     flashy.update({
-        "translateX": {"keys": [{"t": r3(t_ko), "v": 0}, {"t": r3(t_ko + 0.3), "v": 60}, {"t": r3(t_ko + 0.8), "v": 150}]},
-        "translateY": {"keys": [{"t": r3(t_ko), "v": 0}, {"t": r3(t_ko + 0.3), "v": -36, "ease": "cubic"}, {"t": r3(t_ko + 0.8), "v": 620}]},
-        "rotate": {"keys": [{"t": r3(t_ko), "v": 0}, {"t": r3(t_ko + 0.3), "v": -10}, {"t": r3(t_ko + 0.8), "v": 40}]},
+        # 教鞭从左边敲：往右上弹起，再朝右下飞出画面（不从字幕带里穿过去）
+        "translateX": {"keys": [{"t": r3(t_ko), "v": 0}, {"t": r3(t_ko + 0.3), "v": 140}, {"t": r3(t_ko + 0.8), "v": 620}]},
+        "translateY": {"keys": [{"t": r3(t_ko), "v": 0}, {"t": r3(t_ko + 0.3), "v": -50, "ease": "cubic"}, {"t": r3(t_ko + 0.8), "v": 520}]},
+        "rotate": {"keys": [{"t": r3(t_ko), "v": 0}, {"t": r3(t_ko + 0.3), "v": -10}, {"t": r3(t_ko + 0.8), "v": 60}]},
         "show": [{"from": 0, "to": r3(t_ko + 0.8)}],
     })
     win, wb = cx.slap_sheet(st, "H-window", A, "window", t, R_, rot=1, children=[flashy], tapes=[L.tape("cream", 200, -10, 110, 2)])

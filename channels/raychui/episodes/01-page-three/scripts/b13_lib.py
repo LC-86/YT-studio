@@ -645,8 +645,19 @@ def stands(route, t0, t1, longest=10.0):
 # 一章的工作台：小炸动作 + 由他送到的内容
 # ======================================================================
 HAND_DY, PEN_TIP, POINTER_TIP, UP_TIP, SLAP_REACH = b.HAND_DY, b.PEN_TIP, b.POINTER_TIP, b.UP_TIP, b.SLAP_REACH
-slapped, fade, wipe, draw, spring, show, pop, slam, land = b.slapped, b.fade, b.wipe, b.draw, b.spring, b.show, b.pop, b.slam, b.land
+fade, wipe, draw, spring, show, pop, slam, land = b.fade, b.wipe, b.draw, b.spring, b.show, b.pop, b.slam, b.land
 text, image, path, stroke = b.text, b.image, b.path, b.stroke
+
+
+def slapped(t, rot1=0.0, rot0=None, dy=-30, s0=1.14):
+    """P06 起的“贴”：同开头的 b.slapped（落下、压平、转正），但不透明度在 0.2 秒里匀速变满。
+    开头那版 0.12 秒、缓动，大卡（整页剪报、黑板）会在一帧里变化太多，检查工具第 1 条判成画面突变。"""
+    a = b.slapped(t, rot1, rot0, dy, s0)
+    a["opacity"] = {"keys": [{"t": r3(t - 0.12), "v": 0}, {"t": r3(t + 0.08), "v": 1}]}
+    for k in ("translateY", "scale", "rotate"):
+        a[k]["keys"][0]["t"] = r3(t - 0.12)
+    a["show"] = show(t - 0.12)
+    return a
 wobbly_ellipse, wobbly_line, curve_arrow, arrow_head, scribble, pts_d = b.wobbly_ellipse, b.wobbly_line, b.curve_arrow, b.arrow_head, b.scribble, b.pts_d
 
 
