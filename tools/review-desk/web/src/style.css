@@ -1,0 +1,13 @@
+body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 0; background: #16181d; color: #e8eaed; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; }
+.open { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.open form { display: flex; gap: 6px; }
+.open input[type="text"] { width: 380px; padding: 4px 8px; }
+.error { background: #5b1d1d; border: 1px solid #c0392b; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+video { width: 100%; background: #000; max-height: 70vh; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; margin: 0 0 10px; }
+.meta dt { color: #9aa0a6; }
+.meta dd { margin: 0; font-family: ui-monospace, monospace; word-break: break-all; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.time { margin-left: auto; font-family: ui-monospace, monospace; font-size: 16px; }
