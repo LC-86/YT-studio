@@ -17,6 +17,9 @@ def keys(pairs):
     return {"keys": [{"t": r3(t), "v": r3(v)} for t, v in pairs]}
 
 
+REPLY = {}          # I 章回访 G2 用：答复卡元素、到达时的取景
+
+
 def build(cx, t_end=326.9):
     cam, st = cx.cam, "ef"
 
@@ -27,6 +30,7 @@ def build(cx, t_end=326.9):
     pointer_up(cx, t0, R_, 1.3)
     e, rep = up_card(cx, st, "P18-reply", "ef", "reply", t0, R_, (G2, YH), right_of_tip=440, lift=24, rot=-0.8)
     fr = L.frame_box((G2 - 140, rep[1] - 40, rep[2] + 40, YH - 10), zig=(G2, YH), s_max=1.1)
+    REPLY.update(fr=fr, el=e)
     cam.beats(268.45, 280.15, fr, [(272.4, 40, -20, 0.02), (274.6, -10, 0, 0.0), (276.4, 50, 0, 0.03), (278.0, 60, 10, 0.04),
                                    (279.0, 40, 10, 0.03)], move=1.0)
 
@@ -155,6 +159,5 @@ def build(cx, t_end=326.9):
     cam.beats(309.3, tw0, F_HSL, [(310.0, 0, -30, 0), (311.4, gx * 0.5, gy * 0.6, gz * 0.5), (t1 - 0.1, gx, gy, gz)], move=1.0)
     fr2 = L.frame_box((21100, 1260, 22500, YH - 10), zig=(HS_R, YH), s_max=0.9)
     ox, oy, oz = (fr2[0] - F_HSR[0]) * F_HSR[2], (fr2[1] - F_HSR[1]) * F_HSR[2], fr2[2] / F_HSR[2] - 1
-    cam.beats(tw1, t_end, F_HSR, [(tw1 + 0.2, ox, oy, oz), (320.4, ox - 40, oy - 10, oz), (322.0, ox + 10, oy - 10, oz),
-                                  (323.8, ox - 50, oy - 10, oz + 0.01), (325.4, ox - 20, oy, oz)], move=1.0)
+    cam.beats(tw1, 322.7, F_HSR, [(tw1 + 0.2, ox, oy, oz), (320.2, ox - 40, oy - 10, oz), (321.6, ox + 10, oy - 10, oz)], move=1.0)
     return {}

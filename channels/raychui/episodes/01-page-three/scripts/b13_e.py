@@ -225,8 +225,6 @@ def build(cx, t_end=267.0):
     w_ = label("P17-rewrite", "Rewrite the assignment", tx0, by0 - 30, 26, CORAL, t0 + 0.2)
     w_["wipe"] = L.wipe(t0 + 0.2, 0.9)
     cx.put(st, w_, (tx0, by0 - 32, tx0 + 330, by0 + 2), t0 + 0.2)
-    sub = label("P17-rewrite-sub", "(use the four answers)", tx0 + 6, by0 + 8, 18, MUTED, t0 + 1.1)
-    cx.put(st, sub, (tx0 + 6, by0 + 6, tx0 + 250, by0 + 32), t0 + 1.1)
     # “Watch what happens to the very first step”
     t0 = W.s("P17", "Watch") + 0.1
     cx.point(t0, t0 + 1.2, R_, "pointer")

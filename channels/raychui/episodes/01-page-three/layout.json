@@ -10707,6 +10707,794 @@
        "from": 317.839
       }
      ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "G-stopwatch",
+     "x": 309.2,
+     "y": 377.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/homepage/stopwatch.png",
+      "width": 289.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "G-stopwatch-shadow",
+        "src": "episodes/01-page-three/assets/full/homepage/stopwatch-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 337.6,
+        "z": -1
+       },
+       {
+        "type": "image",
+        "id": "G-sw-hand",
+        "src": "episodes/01-page-three/assets/full/homepage/stopwatch-hand.png",
+        "x": 56.8,
+        "y": 100.8,
+        "width": 176,
+        "rotate": {
+         "keys": [
+          {
+           "t": 326.8,
+           "v": 0
+          },
+          {
+           "t": 331.8,
+           "v": 360
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 325.64,
+        "v": 0
+       },
+       {
+        "t": 325.76,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 325.64,
+        "v": -30
+       },
+       {
+        "t": 325.84,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 325.64,
+        "v": 1.14
+       },
+       {
+        "t": 325.88,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 325.64,
+        "v": 3
+       },
+       {
+        "t": 325.88,
+        "v": -3,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 325.64
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "G-hl-5s",
+     "src": "episodes/01-page-three/assets/full/homepage/hl-5s.png",
+     "x": 881.2,
+     "y": 329.16,
+     "width": 457.6,
+     "wipe": {
+      "keys": [
+       {
+        "t": 326.3,
+        "v": 0
+       },
+       {
+        "t": 326.75,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 326.3
+      }
+     ]
+    },
+    {
+     "type": "frames",
+     "id": "G-flap",
+     "src": "episodes/01-page-three/assets/full/homepage/flap-close/f-%03d.png",
+     "fps": 30,
+     "count": 15,
+     "clock": {
+      "start": 331.3,
+      "end": 331.8
+     },
+     "x": 766.0,
+     "y": 169.8,
+     "width": 979.2,
+     "show": [
+      {
+       "from": 331.3,
+       "to": 371.82
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "G-q1",
+     "text": "What does it do?",
+     "font": {
+      "family": "marker",
+      "size": 40,
+      "color": "#1B2A4A"
+     },
+     "x": 918.8,
+     "y": 423.8,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 333.549,
+        "v": 0
+       },
+       {
+        "t": 334.099,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 333.549,
+       "to": 372.07
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 371.87,
+        "v": 1
+       },
+       {
+        "t": 372.02,
+        "v": 0
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 371.82,
+        "v": 0
+       },
+       {
+        "t": 372.02,
+        "v": -60
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "id": "G-q2",
+     "text": "Who's it for?",
+     "font": {
+      "family": "marker",
+      "size": 40,
+      "color": "#1B2A4A"
+     },
+     "x": 918.8,
+     "y": 501.8,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 334.51,
+        "v": 0
+       },
+       {
+        "t": 335.06,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 334.51,
+       "to": 372.07
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 371.87,
+        "v": 1
+       },
+       {
+        "t": 372.02,
+        "v": 0
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 371.82,
+        "v": 0
+       },
+       {
+        "t": 372.02,
+        "v": -60
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "id": "G-q3",
+     "text": "Why choose it?",
+     "font": {
+      "family": "marker",
+      "size": 40,
+      "color": "#1B2A4A"
+     },
+     "x": 918.8,
+     "y": 579.8,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 335.34,
+        "v": 0
+       },
+       {
+        "t": 335.89,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 335.34,
+       "to": 372.07
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 371.87,
+        "v": 1
+       },
+       {
+        "t": 372.02,
+        "v": 0
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 371.82,
+        "v": 0
+       },
+       {
+        "t": 372.02,
+        "v": -60
+       }
+      ]
+     }
+    },
+    {
+     "type": "frames",
+     "id": "G-timer",
+     "src": "episodes/01-page-three/assets/full/homepage/timer-label/f-%03d.png",
+     "fps": 30,
+     "count": 14,
+     "clock": {
+      "start": 374.48,
+      "end": 374.946
+     },
+     "x": 254.017,
+     "y": 319.274,
+     "width": 310.40000000000003,
+     "wipe": {
+      "keys": [
+       {
+        "t": 341.139,
+        "v": 0
+       },
+       {
+        "t": 341.589,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 341.139
+      }
+     ],
+     "rotate": -2
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "G-ab",
+     "x": 1907.2,
+     "y": 193.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/homepage/ab-test.png",
+      "width": 777.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 280,
+        "y": -12,
+        "width": 110,
+        "rotate": 3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "G-ab-shadow",
+        "src": "episodes/01-page-three/assets/full/homepage/ab-test-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 825.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 346.5,
+        "v": 0
+       },
+       {
+        "t": 346.62,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 346.5,
+        "v": -30
+       },
+       {
+        "t": 346.7,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 346.5,
+        "v": 1.14
+       },
+       {
+        "t": 346.74,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 346.5,
+        "v": 5
+       },
+       {
+        "t": 346.74,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 346.5
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "G-ab-check",
+     "src": "episodes/01-page-three/assets/full/homepage/ab-check.png",
+     "x": 2525.2,
+     "y": 353.2,
+     "width": 149.6,
+     "show": [
+      {
+       "from": 349.243
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 349.243,
+        "v": 0.4
+       },
+       {
+        "t": 349.443,
+        "v": 1.1
+       },
+       {
+        "t": 349.563,
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "G-ab-ring0",
+     "x": 1972.0,
+     "y": 576.0,
+     "width": 308.0,
+     "height": 96.0,
+     "viewBox": "0 0 308.0 96.0",
+     "paths": [
+      {
+       "d": "M 70.1 17.6 88.0 15.2 106.4 13.2 123.7 9.6 144.8 9.8 165.3 9.5 185.4 10.8 204.3 12.8 224.5 14.1 240.9 17.4 258.0 20.5 270.6 24.9 283.6 29.2 288.0 34.6 290.6 39.9 293.5 45.1 300.3 50.4 291.3 55.5 291.2 61.0 282.6 65.9 266.5 69.5 259.9 75.0 239.1 76.9 227.6 82.0 208.6 84.3 187.0 84.1 167.9 86.5 147.2 86.7 127.9 84.2 106.8 84.5 90.7 80.9 68.6 80.1 54.0 76.1 37.4 72.7 34.5 66.7 22.9 62.4 13.2 57.6 9.6 52.2 13.7 46.9 7.7 41.3 13.2 36.0 26.7 31.6 38.2 27.3 46.0 22.1 62.8 19.0 77.7 15.2 96.7 13.2 116.2 11.7 136.5 11.7",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 357.083,
+          "v": 0
+         },
+         {
+          "t": 357.533,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 357.083
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "G-ab-ring1",
+     "x": 2312.0,
+     "y": 576.0,
+     "width": 308.0,
+     "height": 96.0,
+     "viewBox": "0 0 308.0 96.0",
+     "paths": [
+      {
+       "d": "M 68.3 16.9 89.1 15.7 106.0 12.9 125.3 11.6 144.7 9.4 165.3 9.6 186.3 9.7 203.1 13.6 222.8 14.9 237.1 18.7 253.4 21.7 269.1 25.1 275.3 30.4 285.4 34.9 296.2 39.6 298.1 45.0 294.5 50.3 296.0 55.7 292.9 61.2 276.3 65.1 273.4 70.9 259.1 74.8 241.2 77.6 223.5 80.1 209.1 84.6 187.3 84.5 167.2 84.6 147.6 84.7 126.4 86.4 107.1 84.3 87.1 82.7 69.8 79.7 55.2 75.8 37.4 72.7 31.3 67.2 20.5 62.6 10.9 57.7 9.5 52.2 5.9 46.8 11.2 41.5 14.8 36.1 29.3 31.9 37.4 27.1 49.2 22.9 65.2 19.7 80.3 16.3 98.5 14.3 116.6 12.0 135.6 9.9",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 357.583,
+          "v": 0
+         },
+         {
+          "t": 358.033,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 357.583
+      }
+     ]
+    },
+    {
+     "type": "frames",
+     "id": "H-flap-open",
+     "src": "episodes/01-page-three/assets/full/homepage/flap-open/f-%03d.png",
+     "fps": 30,
+     "count": 15,
+     "clock": {
+      "start": 371.82,
+      "end": 372.32
+     },
+     "x": 766.0,
+     "y": 169.8,
+     "width": 979.2,
+     "show": [
+      {
+       "from": 371.82
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-qr-front",
+     "x": 170.826,
+     "y": 422.563,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/qr-front.png",
+      "width": 438,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "H-qr-front-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/qr-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 486,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 416.434,
+        "v": 0
+       },
+       {
+        "t": 416.554,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 416.434,
+        "v": -30
+       },
+       {
+        "t": 416.634,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 416.434,
+        "v": 1.14
+       },
+       {
+        "t": 416.674,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 416.434,
+        "v": 5
+       },
+       {
+        "t": 416.674,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 416.434,
+       "to": 419.261
+      }
+     ]
+    },
+    {
+     "type": "frames",
+     "id": "H-qr-flip",
+     "src": "episodes/01-page-three/assets/full/ghj/qr-flip/f-%03d.png",
+     "fps": 30,
+     "count": 14,
+     "clock": {
+      "start": 419.261,
+      "end": 419.728
+     },
+     "x": 170.826,
+     "y": 422.563,
+     "width": 438,
+     "rotate": -1,
+     "show": [
+      {
+       "from": 419.261,
+       "to": 419.728
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-qr-back",
+     "x": 170.826,
+     "y": 422.563,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/qr-back.png",
+      "width": 438,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "H-qr-back-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/qr-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 486,
+        "z": -1
+       }
+      ]
+     },
+     "rotate": -1,
+     "show": [
+      {
+       "from": 419.728
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "H-qr-1",
+     "text": "half an hour",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "#D97757"
+     },
+     "x": 233.726,
+     "y": 502.463,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 424.514,
+        "v": 0
+       },
+       {
+        "t": 425.114,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 424.514
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "H-qr-2",
+     "text": "understand the cause",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "#D97757"
+     },
+     "x": 233.726,
+     "y": 560.563,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 425.494,
+        "v": 0
+       },
+       {
+        "t": 426.294,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 425.494
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "H-qr-3",
+     "text": "decide under uncertainty",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "#D97757"
+     },
+     "x": 233.726,
+     "y": 618.563,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 428.254,
+        "v": 0
+       },
+       {
+        "t": 429.154,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 428.254
+      }
+     ]
     }
    ]
   },
@@ -11141,39 +11929,6 @@
      ]
     },
     {
-     "type": "text",
-     "id": "P17-rewrite-sub",
-     "text": "(use the four answers)",
-     "font": {
-      "family": "marker",
-      "size": 18,
-      "color": "#6B645C"
-     },
-     "x": 1694.0,
-     "y": 608.0,
-     "style": {
-      "whiteSpace": "pre-line"
-     },
-     "rotate": 0,
-     "wipe": {
-      "keys": [
-       {
-        "t": 261.072,
-        "v": 0
-       },
-       {
-        "t": 261.522,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 261.072
-      }
-     ]
-    },
-    {
      "type": "part",
      "part": "patch",
      "id": "P18-reply",
@@ -11306,6 +12061,595 @@
      "show": [
       {
        "from": 279.632
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "G-assign-1",
+     "text": "+ 5-second test: did they get it?",
+     "font": {
+      "family": "marker",
+      "size": 22,
+      "color": "#D97757"
+     },
+     "x": 1688.0,
+     "y": 611.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 362.764,
+        "v": 0
+       },
+       {
+        "t": 363.564,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 362.764
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "G-assign-2",
+     "text": "+ A/B test: share who buy",
+     "font": {
+      "family": "marker",
+      "size": 22,
+      "color": "#D97757"
+     },
+     "x": 1688.0,
+     "y": 649.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 364.314,
+        "v": 0
+       },
+       {
+        "t": 365.114,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 364.314
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "region": {
+    "x": 18900,
+    "y": 1250,
+    "width": 1600,
+    "height": 810
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-web-index",
+     "x": 405.24,
+     "y": 131.01,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/web-index.png",
+      "width": 498,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "H-web-index-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/web-index-shadow.png",
+        "x": -18.019,
+        "y": -14.019,
+        "width": 546.039,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 379.273,
+        "v": 0
+       },
+       {
+        "t": 379.723,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 379.273
+      }
+     ],
+     "rotate": -1.5
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-book",
+     "x": 996.412,
+     "y": 231.044,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/book.png",
+      "width": 398,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "H-book-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/book-shadow.png",
+        "x": -18.024,
+        "y": -14.024,
+        "width": 446.048,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 383.493,
+        "v": 0
+       },
+       {
+        "t": 383.943,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 383.493
+      }
+     ],
+     "rotate": 1.5
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-noun-verb",
+     "x": 360.822,
+     "y": 433.008,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/noun-verb.png",
+      "width": 518,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 220,
+        "y": -10,
+        "width": 110,
+        "rotate": -3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "H-noun-verb-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/noun-verb-shadow.png",
+        "x": -18.019,
+        "y": -14.019,
+        "width": 566.037,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 387.67,
+        "v": 0
+       },
+       {
+        "t": 387.79,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 387.67,
+        "v": -30
+       },
+       {
+        "t": 387.87,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 387.67,
+        "v": 1.14
+       },
+       {
+        "t": 387.91,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 387.67,
+        "v": 5
+       },
+       {
+        "t": 387.91,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 387.67
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "H-strike",
+     "x": 505.722,
+     "y": 505.928,
+     "width": 262.7,
+     "height": 28,
+     "viewBox": "0 0 262.7 28",
+     "paths": [
+      {
+       "d": "M 2 16 L 261 11",
+       "stroke": "#E03A2F",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 388.32,
+          "v": 0
+         },
+         {
+          "t": 388.57,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 388.32
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "H-verb-1",
+     "text": "get a stranger to stop",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#D97757"
+     },
+     "x": 517.722,
+     "y": 583.908,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 392.199,
+        "v": 0
+       },
+       {
+        "t": 393.099,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 392.199
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "H-verb-2",
+     "text": "and get curious",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#D97757"
+     },
+     "x": 517.722,
+     "y": 630.008,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 393.579,
+        "v": 0
+       },
+       {
+        "t": 394.379,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 393.579
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-trailer",
+     "x": 623.24,
+     "y": 272.723,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/trailer.png",
+      "width": 498,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 395.099,
+        "v": 0
+       },
+       {
+        "t": 395.549,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 395.099
+      }
+     ],
+     "rotate": -1
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-phone",
+     "x": 1156.432,
+     "y": 24.687,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/phone-video.png",
+      "width": 238,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 398.299,
+        "v": 0
+       },
+       {
+        "t": 398.749,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 398.299
+      }
+     ],
+     "rotate": 3
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "H-window",
+     "x": 1081.177,
+     "y": 352.936,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/window.png",
+      "width": 498,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 200,
+        "y": -10,
+        "width": 110,
+        "rotate": 2,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "H-flashy",
+        "src": "episodes/01-page-three/assets/full/ghj/window-flashy.png",
+        "x": 128.1,
+        "y": 92.1,
+        "width": 246,
+        "translateX": {
+         "keys": [
+          {
+           "t": 409.704,
+           "v": 0
+          },
+          {
+           "t": 410.004,
+           "v": 60
+          },
+          {
+           "t": 410.504,
+           "v": 150
+          }
+         ]
+        },
+        "translateY": {
+         "keys": [
+          {
+           "t": 409.704,
+           "v": 0
+          },
+          {
+           "t": 410.004,
+           "v": -36,
+           "ease": "cubic"
+          },
+          {
+           "t": 410.504,
+           "v": 620
+          }
+         ]
+        },
+        "rotate": {
+         "keys": [
+          {
+           "t": 409.704,
+           "v": 0
+          },
+          {
+           "t": 410.004,
+           "v": -10
+          },
+          {
+           "t": 410.504,
+           "v": 40
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 0,
+          "to": 410.504
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 401.719,
+        "v": 0
+       },
+       {
+        "t": 401.839,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 401.719,
+        "v": -30
+       },
+       {
+        "t": 401.919,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 401.719,
+        "v": 1.14
+       },
+       {
+        "t": 401.959,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 401.719,
+        "v": 7
+       },
+       {
+        "t": 401.959,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 401.719
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "H-tr-ring",
+     "x": 642.14,
+     "y": 317.303,
+     "width": 144.0,
+     "height": 126.64,
+     "viewBox": "0 0 144.0 126.64",
+     "paths": [
+      {
+       "d": "M 36.3 21.1 42.9 16.2 51.5 14.5 59.0 9.8 68.1 11.3 76.8 9.9 85.9 9.5 93.7 13.8 102.9 14.8 109.9 19.9 116.0 25.4 122.1 30.9 126.7 37.4 129.3 44.6 134.9 51.2 133.3 59.1 136.3 66.7 134.4 74.4 128.2 80.7 125.8 87.7 122.1 94.6 117.7 101.3 109.1 104.3 103.1 110.0 94.6 112.4 86.9 116.3 78.1 118.2 69.1 117.7 60.7 114.4 51.6 114.8 44.0 110.6 35.4 108.1 29.7 102.1 22.1 97.8 16.6 91.6 13.3 84.3 10.4 77.0 8.8 69.4 9.6 61.7 12.5 54.4 10.7 46.2 16.5 40.0 22.7 34.5 26.3 27.7 32.7 22.5 40.3 19.0 46.4 12.6 56.1 13.5 63.9 8.7",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 407.244,
+          "v": 0
+         },
+         {
+          "t": 407.744,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 407.244
       }
      ]
     }
