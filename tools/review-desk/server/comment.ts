@@ -16,7 +16,7 @@ export const commitSubject = (ticket: number, verdict: ReviewRecord["verdict"], 
 /**
  * 评论正文：记录的可读版本。纯函数：同样的记录得到同样的文字。
  * 含结论、版本校验值前 12 位、按去向分组的条数、逐条（时间码、帧号、口播句子、文字）、
- * 记录文件在仓库里的相对路径和所在提交号。
+ * 记录文件在仓库里的相对路径和所在提交号。复审的记录另有「上次意见的核对」一节。
  */
 export function buildCommentBody(args: { record: ReviewRecord; relPath: string; commit: string }): string {
   const { record, relPath, commit } = args;
@@ -34,6 +34,23 @@ export function buildCommentBody(args: { record: ReviewRecord; relPath: string; 
     return lines.join("\n");
   };
   const group = (title: string, list: typeof fixes) => (list.length ? [`### ${title}（${list.length} 条）`, "", ...list.map(item), ""] : []);
+  const recheck = record.recheck ?? [];
+  const resolved = recheck.filter((r) => r.result === "resolved").length;
+  const recheckSection = recheck.length
+    ? [
+        "### 上次意见的核对",
+        "",
+        `共 ${recheck.length} 条：已解决 ${resolved} 条 · 仍有问题 ${recheck.length - resolved} 条`,
+        "",
+        ...recheck.flatMap((r, i) => [
+          `${i + 1}. 帧 ${r.startFrame}`,
+          `   - 旧意见：${r.text.trim().replace(/\s*\n\s*/g, " ")}`,
+          `   - 回应：${r.response.trim().replace(/\s*\n\s*/g, " ")}`,
+          `   - 核对：${r.result === "resolved" ? "已解决" : "仍有问题"}`,
+        ]),
+        "",
+      ]
+    : [];
   return [
     `## 验收意见：${VERDICT_TEXT[record.verdict]}（${record.annotations.length} 条）`,
     "",
@@ -42,6 +59,7 @@ export function buildCommentBody(args: { record: ReviewRecord; relPath: string; 
     `- 条数：共 ${record.annotations.length} 条（本期修改 ${fixes.length} 条 · 频道规则建议 ${rules.length} 条）`,
     `- 记录文件：\`${relPath}\`（提交 \`${commit.slice(0, 12)}\`）`,
     "",
+    ...recheckSection,
     ...group("本期修改", fixes),
     ...group("频道规则建议", rules),
     "_由审片工作台自动发出；结构化记录以仓库里的记录文件为准。_",

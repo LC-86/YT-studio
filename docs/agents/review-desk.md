@@ -1,0 +1,131 @@
+# 审片工作台：Agent 说明
+
+主编只验收成片，验收意见经审片工作台记录。本说明面向交付成片的 Agent 和返修 Agent；术语（标注、去向、验收意见、结论、提交、待审版本、回应）见根目录 `GLOSSARY.md`。命令都在仓库的 `tools/review-desk/` 下运行；服务接口、状态目录、浏览器检查等实现细节见 `tools/review-desk/README.md`。
+
+## 1. 交付成片：登记待审版本
+
+成片渲染完成、自检通过后登记，然后告诉主编：**打开工作台**。主编不用自己找文件。
+
+登记前确认工作台服务在运行（主编的 Mac 上 `npm start`）。服务没运行时命令退出码为 2，什么都不会登记。
+
+```bash
+cd tools/review-desk
+npm run register -- \
+  --video /abs/path/ep01-final-v1.mp4 \
+  --ticket 12 \
+  --record-dir /abs/path/to/checkout/episodes/ep01/reviews \
+  --repo /abs/path/to/checkout \
+  [--word-timing /abs/path/words.json]
+```
+
+成功时标准输出第一行是 `登记标识：reg-12-<校验值前 12 位>`，退出码 0。
+
+| 参数 | 含义 |
+|---|---|
+| `--video` | 成片 MP4 的路径。必须是 H.264 视频加 AAC 音频的 MP4 |
+| `--ticket` | 验收票号，`12` 或 `#12` 都行。主编的结论和意见摘要会发到这张票 |
+| `--record-dir` | 验收意见记录写到哪个目录，必须在 `--repo` 之内，按本期目录放（如 `episodes/ep01/reviews`）。目录不存在时登记不创建，提交时才创建 |
+| `--repo` | 记录要提交到的 Git 仓库检出，即你当前工作的 worktree 根目录。记录会提交到**该检出的当前分支** |
+| `--word-timing` | 逐词时间表路径，可不填。填了，主编看片时视频旁显示正在说的句子，标注也记下该句 |
+
+- 一个版本由视频文件内容的校验值标识。同一视频内容、同一张票重复登记，只更新原登记。
+- 常见拒绝（退出码 1，错误信息写明原因，什么都不登记）：视频文件不存在；视频不是 H.264 + AAC 的 MP4（含没有音轨、可变帧率）；`--repo` 不是 Git 仓库；`--record-dir` 不在 `--repo` 之内（`..` 和符号链接绕出去的也拒）；票号不是正整数。路径参数写相对路径时，按当前目录转成绝对路径。
+- 登记之后，主编在首页待审列表里看到这个版本；提交后它从列表消失。
+
+## 2. 读验收意见记录
+
+主编提交后，记录是一个 JSON 文件，落在登记的 `--record-dir` 里：`review-<校验值前 12 位>-<意见 id>.json`，只读。验收票下也会有一条评论，是它的可读版本；**以记录文件为准**，不要解析评论。
+
+记录由工作台直接提交到你登记的检出的当前分支并推送，文件已经在 `--record-dir` 里，不需要 `git pull`。
+
+同一版本可以有多份记录（主编补充提交过）。读取这个版本的全部记录，按 `submittedAt` 从早到晚，每份都要处理：
+
+```bash
+ls <record-dir>/review-<校验值前 12 位>-*.json
+```
+
+记录字段：
+
+| 字段 | 含义 |
+|---|---|
+| `id` | 这份意见的标识 |
+| `sha256` | 被审版本的校验值，对应 `--video` 文件内容 |
+| `fps`、`duration`、`frameCount` | 帧率、时长（秒）、总帧数 |
+| `verdict` | `approved`（通过）或 `needs-revision`（需返修）。收库判断以 `approved` 为依据 |
+| `submittedAt` | 提交时间，ISO 格式 |
+| `ticket`、`registrationId` | 验收票号、登记标识 |
+| `annotations[]` | 全部标注，按起点帧排序（见下） |
+| `previousReviewId`、`recheck[]` | 复审才有，见第 3 节；首审为 `null` 和 `[]` |
+
+`annotations[]` 每条：
+
+| 字段 | 含义 |
+|---|---|
+| `id` | 标注标识。返修时回应文件用它做键 |
+| `startFrame`、`startSeconds` | 起点帧号和秒。**帧号为准**，秒是按帧率换算的 |
+| `endFrame`、`endSeconds` | 终点；时间点标注为 `null`，时间段标注是起止两个时刻 |
+| `rect` | 画面上框出的区域 `{x, y, w, h}`，是画面宽高的 0–1 比例，与分辨率无关；没框选为 `null` |
+| `text` | 主编写的意见 |
+| `destination` | 去向：`this-episode`（本期修改）或 `channel-rule`（频道规则建议） |
+| `spokenSentence` | 起点所在的口播句子原文；没有逐词时间表或该时刻没有口播为 `null` |
+| `carriedFrom` | 复审时由上次「仍有问题」带入的标注，值是旧标注 id；其余为 `null` |
+| `screenshot` | 该标注起点帧的截图文件名，截图只在主编本机，不在仓库里 |
+
+读出一份记录里的全部标注、只取需要处理的两类：
+
+```bash
+jq '.annotations[] | {id, startFrame, startSeconds, rect, spokenSentence, text, destination}' review-<…>.json
+# 本期要改的
+jq '.annotations[] | select(.destination=="this-episode")' review-<…>.json
+# 频道规则建议（收库 Agent 集中取出，整理成规则修改建议交主编）
+jq '.annotations[] | select(.destination=="channel-rule")' review-<…>.json
+```
+
+- 结论是 `needs-revision`：逐条处理 `this-episode` 的标注，进入第 3 节。
+- 结论是 `approved`：本期没有要改的标注，仍可能带有 `channel-rule` 的建议。工作台**不关闭验收票**，其余验收标准由你核对完再关票。
+
+## 3. 返修：登记带回应的版本
+
+返修后渲染出新版本（内容必须与上一版不同），登记时带上：上一份验收意见的记录文件，以及对其中每条 `destination` 为 `this-episode` 的标注写的回应。
+
+1. 写回应文件，JSON 对象，键是上一份记录里的标注 `id`，值是一句话：改了什么，或为什么没改。
+
+```json
+{
+  "19eeb899-021d-45f2-9d1f-af5f383a3196": "已把字幕放大到 48 号并移到画面下方",
+  "412dbe54-d992-4c4e-9784-9f0d02f02d17": "结尾画面延长了 2 秒"
+}
+```
+
+2. 登记，在第 1 节的参数后加两个：
+
+```bash
+npm run register -- \
+  --video /abs/path/ep01-final-v2.mp4 --ticket 12 \
+  --record-dir /abs/path/to/checkout/episodes/ep01/reviews --repo /abs/path/to/checkout \
+  --previous-record /abs/path/to/checkout/episodes/ep01/reviews/review-<校验值前 12 位>-<意见 id>.json \
+  --responses /abs/path/responses.json
+```
+
+- `--previous-record`：上一份验收意见的记录文件。若同一版本有多份记录，指向最新的一份（它的本期修改标注包含此前仍未解决的）。
+- 去向为 `channel-rule` 的标注不要求回应。上一份意见没有本期修改标注时，不带 `--responses` 即可。
+- **缺回应时登记被拒**（退出码 1），错误信息列出缺的标注 id 和原文字，什么都不登记；补齐后重新登记。其余拒绝：回应为空（`response_empty`）；回应里有上一份意见中不存在的标注 id（`response_unknown_annotation`）；记录文件读不到或不像验收意见记录（`previous_record_invalid`）；新视频和上一份意见审的是同一个版本，校验值相同（`same_version_as_previous`）。
+- 登记成功后，主编复审时逐条看到你的回应，标「已解决」或「仍有问题」；仍有问题的标注自动进入新一份意见。复审的记录里 `recheck[]` 每条是 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` 或 `unresolved`；验收票评论里有「上次意见的核对」一节，写明已解决几条、仍有问题几条。
+
+## 4. 送达：提交之后发生什么
+
+主编提交后，工作台自动做两步：① 只把这一个记录文件做成一次 Git 提交，推送到登记检出的**当前分支**的同名远端分支；② 到验收票下发评论。
+
+- 推送的是**整个当前分支**：该分支上本地已有、还没推送的提交会一起上去。登记前把不想公开的本地提交留在别的分支上。
+- 工作台**不关闭验收票**，也不判断其余验收标准。
+- 失败（断网、推送被拒、评论失败）算**未送达**：记录文件仍在主编本机的 `--record-dir`，意见不丢。主编在工作台首页点重试即可；推送被拒（你的分支落后远端）时工作台不会自动合并，你先把分支同步好再让主编重试。没收到记录和评论时，先问主编首页有没有未送达的意见。
+
+## 5. 主编：启动工作台
+
+```bash
+cd tools/review-desk
+npm install   # 第一次
+npm start     # 在浏览器打开 http://127.0.0.1:5174
+```
+
+首页是待审版本列表，点「审片」进入；空格播放暂停，`N` 在当前帧新建标注。本机需要 `ffmpeg`，并已登录 GitHub（`gh auth login`），否则评论发不出去。操作细节见 `tools/review-desk/README.md`。
