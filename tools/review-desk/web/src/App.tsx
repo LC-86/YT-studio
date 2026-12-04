@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
+import { UndeliveredList } from "./DeliveryBox.tsx";
+import { loadGithubStatus, loadUndelivered, type DeliveryView } from "./delivery.ts";
 import { PendingList } from "./PendingList.tsx";
 import { loadPending, openRegistration, type PendingItem } from "./registrations.ts";
 import { RecheckPanel } from "./RecheckPanel.tsx";
@@ -51,6 +53,17 @@ export function App() {
   }, []);
   useEffect(refreshPending, [refreshPending]);
 
+  // ---- 送达：未送达的意见（重启后仍在）与 GitHub 登录提醒 ----
+  const [undelivered, setUndelivered] = useState<DeliveryView[]>([]);
+  const [ghWarning, setGhWarning] = useState<string | null>(null);
+  const refreshDeliveries = useCallback(() => {
+    loadUndelivered().then(setUndelivered).catch(() => {});
+    loadGithubStatus()
+      .then((s) => setGhWarning(s.loggedIn ? null : s.message))
+      .catch(() => {});
+  }, []);
+  useEffect(refreshDeliveries, [refreshDeliveries]);
+
   const load = async (task: () => Promise<Response>, fromTicket: number | null = null) => {
     setBusy(true);
     setError(null);
@@ -69,6 +82,12 @@ export function App() {
   return (
     <main>
       <h1>审片工作台</h1>
+      {ghWarning && (
+        <div role="alert" className="warning" data-testid="gh-login-warning">
+          {ghWarning}
+        </div>
+      )}
+      {!info && <UndeliveredList items={undelivered} onChange={refreshDeliveries} />}
       <PendingList
         items={pending}
         error={pendingError}
@@ -143,7 +162,7 @@ export function App() {
           正在审：验收票 #{ticket}（记录会写进登记指定的记录目录）
         </p>
       )}
-      {info && <Player key={info.sha256} info={info} onSubmitted={refreshPending} />}
+      {info && <Player key={info.sha256} info={info} onSubmitted={() => { refreshPending(); refreshDeliveries(); }} onDeliveryChange={refreshDeliveries} />}
     </main>
   );
 }
@@ -151,7 +170,7 @@ export function App() {
 type SaveState = "saved" | "saving" | "failed";
 const TEXT_DELAY = 400;
 
-function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => void }) {
+function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSubmitted: () => void; onDeliveryChange: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const target = useRef(0); // 逐帧操作的目标帧，连续按键时以它为准
@@ -593,6 +612,10 @@ function Player({ info, onSubmitted }: { info: VideoInfo; onSubmitted: () => voi
             onSubmitted();
           }}
           onStartAnother={startAnother}
+          onDeliveryChange={(d) => {
+            setSubmitted((r) => (r ? { ...r, delivery: d } : r));
+            onDeliveryChange();
+          }}
           onFocusAnnotation={focusAnnotation}
         />
         {recheck?.active && <RecheckPanel view={recheck} readOnly={submitted !== null} onSeek={seek} onMark={(id, r) => void markCheck(id, r)} />}

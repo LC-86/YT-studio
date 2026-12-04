@@ -1,0 +1,107 @@
+import { execFile } from "node:child_process";
+import { mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative } from "node:path";
+
+/** 仓库出口：把一份记录文件单独做成一次 Git 提交并推送。绝不强推，不合并，不变基。 */
+export class GitStepError extends Error {
+  constructor(
+    public code: "detached_head" | "no_remote" | "ambiguous_remote" | "commit_failed" | "push_rejected" | "push_failed",
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+const ZERO = "0000000000000000000000000000000000000000";
+
+function git(repo: string, args: string[], opts: { env?: Record<string, string>; timeoutMs?: number } = {}): Promise<string> {
+  return new Promise((ok, fail) => {
+    execFile(
+      "git",
+      ["-C", repo, ...args],
+      { encoding: "utf8", timeout: opts.timeoutMs ?? 60_000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0", ...opts.env } },
+      (err, stdout, stderr) => {
+        if (err) fail(Object.assign(err, { stderr: stderr.trim() }));
+        else ok(stdout.trim());
+      },
+    );
+  });
+}
+const maybe = (repo: string, args: string[]) => git(repo, args).catch(() => null);
+const detail = (e: unknown) => ((e as { stderr?: string }).stderr || (e as Error).message || "").trim();
+
+/** 推送目标：检出当前分支，和它在远端的同名分支。分离头指针或没有远端时抛带原因的错，不做任何改动。 */
+export async function resolveTarget(repo: string): Promise<{ branch: string; remote: string }> {
+  const branch = await maybe(repo, ["symbolic-ref", "--short", "-q", "HEAD"]);
+  if (!branch) throw new GitStepError("detached_head", "这个检出处于分离头指针状态（没有当前分支），无法推送到同名分支；请切换到一个分支后重试");
+  const configured = await maybe(repo, ["config", "--get", `branch.${branch}.remote`]);
+  if (configured && configured !== ".") return { branch, remote: configured };
+  const remotes = (await git(repo, ["remote"])).split("\n").filter(Boolean);
+  if (remotes.length === 0) throw new GitStepError("no_remote", "这个仓库检出没有配置远端，没有地方可推送；请添加远端后重试");
+  if (remotes.includes("origin")) return { branch, remote: "origin" };
+  if (remotes.length === 1) return { branch, remote: remotes[0] };
+  throw new GitStepError("ambiguous_remote", `分支 ${branch} 没有指定远端，仓库有多个远端（${remotes.join("、")}）且没有 origin，无法确定推送到哪个`);
+}
+
+/**
+ * 只把 file 这一个路径做成一次提交，接在当前分支顶端。
+ * 做法：用临时索引（只含 HEAD 加这个文件）生成提交，再把这一个路径写进真实索引并移动分支；
+ * 真实索引里其他已暂存的内容、工作区里未暂存和未跟踪的内容都不会被碰。不运行提交钩子。
+ * 这个文件已经在 HEAD 里（上次提交过）就不再产生新提交。返回提交号与文件在仓库里的相对路径。
+ */
+export async function commitOnly(repo: string, file: string, message: string, branch: string): Promise<{ sha: string; relPath: string }> {
+  const top = realpathSync(await git(repo, ["rev-parse", "--show-toplevel"]));
+  const relPath = relative(top, realpathSync(file)).split("\\").join("/");
+  const blob = await git(repo, ["hash-object", "-w", "--", file]);
+  const parent = await maybe(repo, ["rev-parse", "-q", "--verify", `refs/heads/${branch}^{commit}`]);
+  if (parent) {
+    const inHead = await maybe(repo, ["rev-parse", "-q", "--verify", `${parent}:${relPath}`]);
+    if (inHead === blob) return { sha: (await lastCommitFor(repo, relPath)) ?? parent, relPath };
+  }
+  const tmp = mkdtempSync(join(tmpdir(), "review-desk-index-"));
+  try {
+    const env = { GIT_INDEX_FILE: join(tmp, "index") };
+    if (parent) await git(repo, ["read-tree", parent], { env });
+    await git(repo, ["update-index", "--add", "--cacheinfo", `100644,${blob},${relPath}`], { env });
+    const tree = await git(repo, ["write-tree"], { env });
+    let sha: string;
+    try {
+      sha = await git(repo, ["commit-tree", tree, ...(parent ? ["-p", parent] : []), "-m", message]);
+    } catch (e) {
+      throw new GitStepError("commit_failed", `生成 Git 提交失败：${detail(e)}`);
+    }
+    const cacheinfo = ["update-index", "--add", "--cacheinfo", `100644,${blob},${relPath}`];
+    try {
+      await git(repo, cacheinfo);
+    } catch (e) {
+      throw new GitStepError("commit_failed", `更新索引失败（可能有别的 Git 操作正在进行）：${detail(e)}`);
+    }
+    try {
+      await git(repo, ["update-ref", "-m", message, `refs/heads/${branch}`, sha, parent ?? ZERO]);
+    } catch (e) {
+      await maybe(repo, ["update-index", "--force-remove", "--", relPath]);
+      throw new GitStepError("commit_failed", `移动分支失败（分支在提交过程中被改动？）：${detail(e)}`);
+    }
+    return { sha, relPath };
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** 普通推送（绝不加 --force）：当前分支 → 远端同名分支，远端没有就创建。被拒时带上远端的拒绝原因。 */
+export async function pushBranch(repo: string, target: { branch: string; remote: string }, timeoutMs = 60_000): Promise<void> {
+  try {
+    await git(repo, ["push", target.remote, `refs/heads/${target.branch}:refs/heads/${target.branch}`], { timeoutMs });
+  } catch (e) {
+    const err = e as Error & { killed?: boolean };
+    if (err.killed) throw new GitStepError("push_failed", "git push 超时");
+    const text = detail(e);
+    if (/\[(remote )?rejected\]|non-fast-forward|fetch first|stale info/.test(text)) {
+      throw new GitStepError("push_rejected", `推送被远端拒绝：分支落后于远端。工作台不会自动合并，请先同步分支（如 git pull --rebase）再点重试。远端说：${text}`);
+    }
+    throw new GitStepError("push_failed", `git push 失败：${text}`);
+  }
+}
+
+export const lastCommitFor = (repo: string, relPath: string) => maybe(repo, ["log", "-1", "--format=%H", "--", relPath]).then((s) => s || null);

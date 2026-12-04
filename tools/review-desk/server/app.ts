@@ -3,6 +3,8 @@ import { createServer } from "node:http";
 import { homedir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Delivery, GithubStatus } from "./delivery.ts";
+import { FakeCommentOutlet, type CommentOutlet } from "./outlets.ts";
 import { DraftStore } from "./drafts.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
@@ -10,6 +12,7 @@ import { Transcripts } from "./transcripts.ts";
 import { VideoRegistry } from "./registry.ts";
 import { RegistrationStore } from "./registrations.ts";
 import type { Ctx, Route } from "./routes/context.ts";
+import { deliveryRoutes } from "./routes/deliveries.ts";
 import { draftRoutes } from "./routes/drafts.ts";
 import { recheckRoutes } from "./routes/recheck.ts";
 import { registrationRoutes } from "./routes/registrations.ts";
@@ -24,6 +27,10 @@ export interface ServerOptions {
   host?: string;
   /** 已构建网页的目录。 */
   webDir?: string;
+  /** 评论出口。缺省是假的（不碰真实 GitHub）；只有 `npm start` 传真实的 gh 出口。 */
+  commentOutlet?: CommentOutlet;
+  /** 送达每一步的时限（毫秒）。 */
+  deliveryTimeoutMs?: number;
 }
 
 export interface RunningServer {
@@ -48,8 +55,14 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const registrations = new RegistrationStore(stateDir);
   const transcripts = new Transcripts(stateDir);
   const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds));
+  const commentOutlet = opts.commentOutlet ?? new FakeCommentOutlet();
+  const github = new GithubStatus(commentOutlet);
+  void github.check(); // 启动时检查一次本机 GitHub 登录状态
+  const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs });
   const ctx: Ctx = {
     stateDir,
+    delivery,
+    github,
     videos,
     drafts,
     transcripts,
@@ -77,7 +90,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       return videos.get(sha);
     },
   };
-  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, recheckRoutes, reviewRoutes];
+  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];
 
   const server = createServer(async (req, res) => {
     try {
