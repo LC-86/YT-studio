@@ -55,7 +55,7 @@ npm run register -- \
 - 同一个版本（同校验值）重复登记同一张验收票：更新原登记，标识不变，不出现两条；登记到另一张票则是另一条登记。已提交的版本重新登记同一张票，仍不再算待审。
 - 记录目录必须在仓库检出之内：符号链接和 `..` 绕出去的拒，**路径任意一段是 `.git`（任意层级、大小写不论）也拒**；字面路径和真实路径（解开符号链接）各查一次。目录不存在时登记不创建，提交时才创建；**提交时在写入前、建目录后各再查一次真实路径**（登记之后目录可能被换成指向仓库外或 `.git` 的符号链接），不通过就 400 `record_dir_outside_repo`、什么都不写。
 - 登记存在 `<状态目录>/registrations/<标识>.json`，“已提交”存在 `<状态目录>/registration-status/<标识>.json`，都不在任何仓库检出里，也不写回记录。重启服务后待审列表还在。
-- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`、`responses`、`recheckItems`（非返修登记依次为 `null`、`[]`、`[]`，返修登记见[返修登记与复审](#返修登记与复审)）、`registeredAt`、`updatedAt`。
+- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`、`previousReviewIds`、`responses`、`recheckItems`（非返修登记依次为 `null`、`[]`、`[]`、`[]`，返修登记见[返修登记与复审](#返修登记与复审)）、`registeredAt`、`updatedAt`。
 - 从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。
 - 从列表进入后重启服务：不用重新打开，草稿、播放照常（按校验值找回视频文件），提交带着打开时拿到的审片上下文标识，仍写进登记的记录目录（见[审片上下文](#审片上下文)）。登记带的时间表路径在打开时交给 `Transcripts.set`（`server/app.ts` 的 `ctx.openRegistered`）。
 
@@ -80,7 +80,7 @@ npm run register -- \
 - 提交成功后界面显示记录文件的完整路径，这份意见只读，**展示的标注以返回的记录为准**；「对这个版本再提交一份」回到空草稿，第一份不变。
 - 记录和截图存放位置：从待审列表进入的，写进登记的记录目录，截图在状态目录（见上节）；手动选片（粘贴路径或经「选择本机 MP4…」）的视频，存在视频文件旁边。**手动选片不做 Git 提交，也不发评论。**
 - 文件名：`review-<校验值前 12 位>-<意见 id>.json`，截图 `review-<校验值前 12 位>-<意见 id>-<序号>.png`。意见 id 是 UUID，每份唯一，写在记录的 `id` 字段里；复审用它指向上一份意见。记录落盘后文件设为只读，不覆盖写入；“未送达”等状态必须另存（状态目录），不能写回记录。
-- 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`carriedFrom`、`screenshot` 截图文件名）、`previousReviewId`、`recheck`（后两项和 `carriedFrom` 见[返修登记与复审](#返修登记与复审)）；从列表进入的另有 `ticket`、`registrationId`。新增字段不必升 `formatVersion`。截图取标注起点帧。
+- 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`carriedFrom`、`screenshot` 截图文件名）、`previousReviewId`、`previousReviewIds`、`recheck`（后三项和 `carriedFrom` 见[返修登记与复审](#返修登记与复审)）；从列表进入的另有 `ticket`、`registrationId`。新增字段不必升 `formatVersion`。截图取标注起点帧。
 - **落盘后的后续步骤可恢复**（`server/submissions.ts`）：记录一落盘，第一件事是把“已落盘、后续步骤待做”持久写进 `<状态目录>/submissions/<意见 id>.json`（含记录路径、审片上下文、每一步是否做完），然后才依次做：清草稿（只在草稿仍是提交时的那一版才清）→ 移出待审 → 记下待送达（登记版本）→ 截图。每一步幂等、失败只记下原因、不影响别的步骤；**进程在任何一步退出，服务启动时扫描没做完的并补做**（不做网络送达）。没做完的出现在首页“未送达 / 待补做”列表里，点重试补做（`GET /api/followups`、`POST /api/followups/:意见id/retry`）；提交响应里的 `followUps` 说明哪些步骤没做完及原因。截图失败只影响截图，不回滚记录、不影响送达：接口返回 `screenshotErrors`，界面说明哪些图没生成（截图目录建不出来、视频文件没了都算截图失败）。
 - 标注字段（草稿接口同）：`id`、`startFrame`/`startSeconds`、`endFrame`/`endSeconds`（时间点为 `null`）、`rect`（`{x,y,w,h}`，占画面宽高的 0–1 比例，或 `null`）、`text`、`destination`（`this-episode` / `channel-rule`）、`spokenSentence`（服务端填入，见[口播句子](#口播句子与逐词时间表)）、`createdAt`、`updatedAt`。帧号为准，秒由服务端按帧率换算。
 
@@ -111,7 +111,7 @@ npm run register -- \
   --responses /abs/path/responses.json
 ```
 
-- `--previous-record`：上一份验收意见的记录文件（Agent 从仓库里读到的那份）。服务端读它，取其中的意见标识和标注做校验，并把复审要用的旧标注内容连同回应**存进登记**（状态目录），之后记录文件被移走或删掉也不影响复审。不要直接传意见标识（传了会被拒）。
+- `--previous-record`：上一份验收意见的记录文件（Agent 从仓库里读到的那份）。**同一版本有多份意见（主编补充提交过）时重复给**：`--previous-record a.json --previous-record b.json`（HTTP 字段是数组 `previousRecordPaths`）。所有给出的记录必须是同一版本（同校验值，否则 422 `previous_records_mixed_versions`）；重复给的同一份只算一份；回应必须覆盖**全部**记录里的本期修改；复审列表列出全部。若服务端状态里知道该登记还有未被包含的已提交意见（按记录里的登记标识，查 `registration-status` 里该登记的已提交意见），拒绝并列出缺的记录（409 `previous_records_incomplete`，`error.details.missing` 是 `[{reviewId, recordPath}]`）。服务端读它们，取其中的意见标识和标注做校验，并把复审要用的旧标注内容连同回应**存进登记**（状态目录），之后记录文件被移走或删掉也不影响复审。不要直接传意见标识（传了会被拒）。
 - `--responses`：回应文件，JSON 对象，键是上一份意见里的**标注 id**（记录里 `annotations[].id`），值是回应文字：
 
 ```json
@@ -122,9 +122,9 @@ npm run register -- \
 ```
 
 - 去向为频道规则建议的标注不要求回应；写了也照存，但复审列表只列本期修改。上一份意见没有本期修改标注时，不带 `--responses` 即可登记。
-- 被拒（退出码 1，标准错误里写明原因；HTTP 返回 `error.code`）：`previous_record_invalid`（记录文件读不到、不是合法 JSON 或不像验收意见记录，422）；`responses_missing`（缺回应，422，`error.details.missing` 列出缺的 `{annotationId, text}`，消息里也列出标注 id 和原文字）；`response_empty`（回应为空，`details.annotationIds`）；`response_unknown_annotation`（回应里有上一份意见中不存在的标注 id）；`same_version_as_previous`（新版本和上一份意见审的是同一个版本，校验值相同，409）。拒绝时什么都不登记。
+- 被拒（退出码 1，标准错误里写明原因；HTTP 返回 `error.code`）：`previous_record_invalid`（记录文件读不到、不是合法 JSON 或不像验收意见记录，422）；`responses_missing`（缺回应，422，`error.details.missing` 列出缺的 `{annotationId, text}`，消息里也列出标注 id 和原文字）；`response_empty`（回应为空，`details.annotationIds`）；`response_unknown_annotation`（回应里有上一份意见中不存在的标注 id）；`same_version_as_previous`（新版本和上一份意见审的是同一个版本，校验值相同，409）；`previous_records_mixed_versions`（给出的记录不是同一版本，422）；`previous_records_incomplete`（漏了该登记已提交的意见，409）。拒绝时什么都不登记。
 - 同一版本、同一张票重复登记会更新原登记：返修信息以最后一次登记为准。
-- `POST /api/registrations` 的返修字段：`previousRecordPath`（绝对路径）、`responses`（对象 `{标注 id: 回应}`）；返回的登记多出 `previousReviewId`、`responses`（`[{annotationId, text}]`）、`recheckItems`（`[{annotationId, text, startFrame, startSeconds, endFrame, response}]`，只含本期修改）。
+- `POST /api/registrations` 的返修字段：`previousRecordPaths`（绝对路径数组，非空；旧的单数写法 `previousRecordPath` 已去掉，传了 400）、`responses`（对象 `{标注 id: 回应}`）；返回的登记多出 `previousReviewId`（多份时是提交时间最晚的一份）、`previousReviewIds`（全部，按提交先后）、`responses`（`[{annotationId, text}]`）、`recheckItems`（`[{annotationId, text, startFrame, startSeconds, endFrame, response}]`，只含本期修改）。
 
 **复审（主编）**：从待审列表进入返修版本后，右侧出现“复审：对照上一份意见”。复审只对从待审列表进入的返修版本生效，手动选片没有。
 
@@ -135,10 +135,10 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/videos/:sha256/recheck?context=<contextId>` | `{active, previousReviewId, items:[{annotationId, text, startFrame, startSeconds, endFrame, response, jumpFrame, result, carriedAnnotationId}]}`；`result` 为 `null` / `resolved` / `unresolved`；非返修版本（含手动选片）`active:false` |
+| `GET /api/videos/:sha256/recheck?context=<contextId>` | `{active, previousReviewId, previousReviewIds, items:[{annotationId, text, startFrame, startSeconds, endFrame, response, jumpFrame, result, carriedAnnotationId}]}`；`result` 为 `null` / `resolved` / `unresolved`；非返修版本（含手动选片）`active:false` |
 | `PUT /api/videos/:sha256/recheck/:annotationId?context=<contextId>&baseRevision=N` `{result}` | `resolved` / `unresolved` / `null`（清除）；400 `invalid_result`；404 `recheck_item_not_found`；409 `not_a_recheck` |
 
-**记录里的复审字段**（非复审的记录里为空）：`previousReviewId`（上一份意见的标识，非复审为 `null`）；`recheck`（对每条旧的本期修改的核对条目 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` / `unresolved`，非复审为 `[]`）；每条标注的 `carriedFrom`（带入时是旧标注 id，其余为 `null`）。
+**记录里的复审字段**（非复审的记录里为空）：`previousReviewId`（上一份意见的标识，多份时是最新一份，非复审为 `null`）；`previousReviewIds`（全部上一份意见的标识，按提交先后，非复审为 `[]`）；`recheck`（对每条旧的本期修改的核对条目 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` / `unresolved`，非复审为 `[]`）；每条标注的 `carriedFrom`（带入时是旧标注 id，其余为 `null`）。
 
 示例（首审需返修 → 返修登记 → 复审，结论需返修）：
 
@@ -196,7 +196,7 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, previousRecordPath?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
+| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, previousRecordPaths?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
 | `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
 | `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并生成绑定该登记的审片上下文，返回 `{video, registration}`（`video` 含 `contextId`）。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
 

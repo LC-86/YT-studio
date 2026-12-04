@@ -256,7 +256,8 @@ describe("提交后自动送达：评论与重试", () => {
   });
 
   it("评论出口超时算未送达，不使提交失败；记录仍在", async () => {
-    const t = await boot({ timeoutMs: 300 });
+    // 时限同样约束 Git 那一步（十几个 git 子进程）；300 毫秒在整套并行跑时会让 Git 步骤先超时，所以放宽到 2 秒（评论出口永远卡住，照样超时）
+    const t = await boot({ timeoutMs: 2000 });
     t.outlet.hang = true;
     await oneNote(t);
     const { res, body } = await t.submit();

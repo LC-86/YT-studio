@@ -40,8 +40,10 @@ export interface ReviewRecord {
   verdict: Verdict;
   submittedAt: string;
   annotations: RecordAnnotation[];
-  /** 复审：上一份验收意见的标识；不是复审时为 null。 */
+  /** 复审：上一份验收意见的标识（多份时是其中最新一份）；不是复审时为 null。 */
   previousReviewId: string | null;
+  /** 复审：全部上一份验收意见的标识，按提交先后（同一版本可以有多份）；不是复审时为 []。 */
+  previousReviewIds: string[];
   /** 复审：对上一份意见里每条本期修改的核对条目（旧标注 id、旧文字、旧帧号、Agent 的回应、核对结果）；不是复审时为空列表。 */
   recheck: RecheckEntry[];
   /** 从待审列表进入时才有：验收票号和登记标识。手动选片的记录没有这两项。 */
@@ -67,7 +69,7 @@ export interface SubmitInput {
   /** 写进记录的登记信息。 */
   registration?: { id: string; ticket: number };
   /** 复审：返修登记带来的上一份意见标识和要核对的旧标注。 */
-  recheck?: { previousReviewId: string; items: RecheckItem[] };
+  recheck?: { previousReviewIds: string[]; items: RecheckItem[] };
   verdict: unknown;
   now?: Date;
   /** 记录目录的边界检查（登记版本：必须在仓库检出内、不碰 .git）。写入前和建目录后各调用一次，不通过就抛错、什么都不写。 */
@@ -155,7 +157,8 @@ export function writeReview(input: SubmitInput): WrittenReview {
     verdict,
     submittedAt,
     annotations,
-    previousReviewId: input.recheck?.previousReviewId ?? null,
+    previousReviewId: input.recheck?.previousReviewIds.at(-1) ?? null,
+    previousReviewIds: input.recheck?.previousReviewIds ?? [],
     recheck,
     ...(input.registration ? { ticket: input.registration.ticket, registrationId: input.registration.id } : {}),
   };

@@ -55,7 +55,7 @@ ls <record-dir>/review-<校验值前 12 位>-*.json
 | `submittedAt` | 提交时间，ISO 格式 |
 | `ticket`、`registrationId` | 验收票号、登记标识 |
 | `annotations[]` | 全部标注，按起点帧排序（见下） |
-| `previousReviewId`、`recheck[]` | 复审才有，见第 3 节；首审为 `null` 和 `[]` |
+| `previousReviewId`、`previousReviewIds[]`、`recheck[]` | 复审才有，见第 3 节；首审为 `null`、`[]` 和 `[]` |
 
 `annotations[]` 每条：
 
@@ -107,10 +107,19 @@ npm run register -- \
   --responses /abs/path/responses.json
 ```
 
-- `--previous-record`：上一份验收意见的记录文件。若同一版本有多份记录，指向最新的一份（它的本期修改标注包含此前仍未解决的）。
+- `--previous-record`：上一份验收意见的记录文件。**同一版本有多份记录（主编补充提交过）时，把它们全部给出，重复这个参数**：
+
+```bash
+npm run register -- … \
+  --previous-record /abs/…/reviews/review-<校验值前 12 位>-<第一份意见 id>.json \
+  --previous-record /abs/…/reviews/review-<校验值前 12 位>-<第二份意见 id>.json \
+  --responses /abs/path/responses.json
+```
+
+  工作台不会把前面的意见累计进最新一份（每份意见只含当时那次提交的标注），所以每份都要给：回应文件要覆盖**所有给出的记录里**每条 `this-episode` 标注；主编复审时这些旧标注全部列出来逐条核对。给出的记录必须是同一版本（校验值相同）；若工作台已知该登记还有没给全的已提交意见，登记被拒并列出缺哪几份。
 - 去向为 `channel-rule` 的标注不要求回应。上一份意见没有本期修改标注时，不带 `--responses` 即可。
-- **缺回应时登记被拒**（退出码 1），错误信息列出缺的标注 id 和原文字，什么都不登记；补齐后重新登记。其余拒绝：回应为空（`response_empty`）；回应里有上一份意见中不存在的标注 id（`response_unknown_annotation`）；记录文件读不到或不像验收意见记录（`previous_record_invalid`）；新视频和上一份意见审的是同一个版本，校验值相同（`same_version_as_previous`）。
-- 登记成功后，主编复审时逐条看到你的回应，标「已解决」或「仍有问题」；仍有问题的标注自动进入新一份意见。复审的记录里 `recheck[]` 每条是 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` 或 `unresolved`；验收票评论里有「上次意见的核对」一节，写明已解决几条、仍有问题几条。
+- **缺回应时登记被拒**（退出码 1），错误信息列出缺的标注 id 和原文字，什么都不登记；补齐后重新登记。其余拒绝：给出的记录不是同一版本（`previous_records_mixed_versions`）；漏了该登记已提交的意见（`previous_records_incomplete`，错误信息列出缺的记录）；回应为空（`response_empty`）；回应里有上一份意见中不存在的标注 id（`response_unknown_annotation`）；记录文件读不到或不像验收意见记录（`previous_record_invalid`）；新视频和上一份意见审的是同一个版本，校验值相同（`same_version_as_previous`）。
+- 登记成功后，主编复审时逐条看到你的回应，标「已解决」或「仍有问题」；仍有问题的标注自动进入新一份意见。复审的记录里 `previousReviewIds` 是全部上一份意见的标识（按提交先后，`previousReviewId` 是其中最新一份），`recheck[]` 每条是 `{annotationId, text, startFrame, response, result}`，`result` 为 `resolved` 或 `unresolved`；验收票评论里有「上次意见的核对」一节，写明已解决几条、仍有问题几条。
 
 ## 4. 送达：提交之后发生什么
 

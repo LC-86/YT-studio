@@ -31,6 +31,10 @@ interface PreviousAnnotation {
 export interface PreviousRecord {
   id: string;
   sha256: string;
+  /** 提交时间（ISO）；用来把多份意见按提交先后排序。记录里没有则为 null。 */
+  submittedAt: string | null;
+  /** 记录所属的登记标识（从待审列表进入提交的才有）；服务端用它核对是否漏了同一登记的其他已提交意见。 */
+  registrationId: string | null;
   annotations: PreviousAnnotation[];
 }
 
@@ -62,7 +66,33 @@ export function readPreviousRecord(path: string): PreviousRecord {
       endFrame: typeof a.endFrame === "number" ? a.endFrame : null,
     };
   });
-  return { id: raw.id, sha256: raw.sha256, annotations };
+  return {
+    id: raw.id,
+    sha256: raw.sha256,
+    submittedAt: typeof raw.submittedAt === "string" ? raw.submittedAt : null,
+    registrationId: typeof raw.registrationId === "string" ? raw.registrationId : null,
+    annotations,
+  };
+}
+
+/**
+ * 同一版本可以有多份验收意见（主编补充提交过）。返修登记可以一次给多份：它们必须是同一版本（同校验值），
+ * 重复给的同一份只算一份；返回去重后按提交先后（没有提交时间的保持给定顺序排在后面）排好的记录。
+ */
+export function mergePrevious(records: PreviousRecord[]): { records: PreviousRecord[]; sha256: string } {
+  const seen = new Set<string>();
+  const unique = records.filter((r) => !seen.has(r.id) && !!seen.add(r.id));
+  const shas = [...new Set(unique.map((r) => r.sha256))];
+  if (shas.length > 1)
+    throw new MediaError(
+      "previous_records_mixed_versions",
+      `给出的上一份意见不是同一个版本（校验值不同：${shas.map((s) => s.slice(0, 12)).join("、")}）；一次返修登记只能对应同一版本的意见`,
+      422,
+      { sha256s: shas },
+    );
+  const order = new Map(unique.map((r, i) => [r.id, i]));
+  unique.sort((a, b) => (a.submittedAt && b.submittedAt ? a.submittedAt.localeCompare(b.submittedAt) : 0) || order.get(a.id)! - order.get(b.id)!);
+  return { records: unique, sha256: shas[0] };
 }
 
 /**
@@ -70,17 +100,18 @@ export function readPreviousRecord(path: string): PreviousRecord {
  * 拒绝：回应里有不存在的标注 id；回应文字为空或不是字符串；缺任何一条本期修改的回应。
  * 频道规则建议不要求回应，写了也照存（只是不进复审条目）。
  */
-export function buildRecheck(previous: PreviousRecord, responsesInput: unknown): { items: RecheckItem[]; responses: { annotationId: string; text: string }[] } {
+export function buildRecheck(previous: PreviousRecord[], responsesInput: unknown): { items: RecheckItem[]; responses: { annotationId: string; text: string }[] } {
   if (responsesInput !== undefined && !isObj(responsesInput)) throw new MediaError("bad_request", "responses 必须是对象：{ 标注 id: 回应文字 }", 400);
   const given = (responsesInput ?? {}) as Record<string, unknown>;
-  const known = new Set(previous.annotations.map((a) => a.id));
+  const annotations = previous.flatMap((p) => p.annotations);
+  const known = new Set(annotations.map((a) => a.id));
   const unknown = Object.keys(given).filter((id) => !known.has(id));
   if (unknown.length > 0)
     throw new MediaError("response_unknown_annotation", `回应里有上一份意见中不存在的标注 id：${unknown.join("、")}`, 422, { annotationIds: unknown });
   const empty = Object.keys(given).filter((id) => typeof given[id] !== "string" || (given[id] as string).trim() === "");
   if (empty.length > 0) throw new MediaError("response_empty", `这些标注的回应文字为空：${empty.join("、")}`, 422, { annotationIds: empty });
 
-  const fixes = previous.annotations.filter((a) => a.destination === "this-episode");
+  const fixes = annotations.filter((a) => a.destination === "this-episode"); // 全部记录里的本期修改，按记录先后排
   const missing = fixes.filter((a) => !(a.id in given));
   if (missing.length > 0)
     throw new MediaError(

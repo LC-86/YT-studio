@@ -45,7 +45,7 @@ test.beforeEach(async () => {
     ticket: 22,
     recordDir,
     repoPath: repo,
-    previousRecordPath: first.recordPath,
+    previousRecordPaths: [first.recordPath],
     responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" },
   });
   expect(reg2.status).toBe(201);
@@ -229,7 +229,7 @@ test("v11 样片：首审需返修 → 返修登记 → 复审", async ({ page }
 
   // 返修登记：回应文件按标注 id 写
   const responses = Object.fromEntries(firstRecord.annotations.map((a: any, i: number) => [a.id, i === 0 ? "已把字幕移到画面下方" : "已延长结尾画面"]));
-  const reg2 = await post("/api/registrations", { videoPath: v2, ticket: 22, recordDir, repoPath: repo, previousRecordPath: firstPath, responses });
+  const reg2 = await post("/api/registrations", { videoPath: v2, ticket: 22, recordDir, repoPath: repo, previousRecordPaths: [firstPath], responses });
   expect(reg2.status, JSON.stringify(reg2.body)).toBe(201);
   expect(reg1.id).not.toBe(reg2.body.id);
 

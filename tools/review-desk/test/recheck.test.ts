@@ -73,11 +73,11 @@ async function boot() {
   const B = await note(sha1, { startFrame: 90, endFrame: 95, text: "结尾黑屏" });
   const C = await note(sha1, { startFrame: 20, text: "以后统一配色", destination: "channel-rule" });
   const first = await (await call("POST", `/api/videos/${sha1}/reviews`, { verdict: "needs-revision", contextId: cur.contextId })).json();
-  const previousRecordPath: string = first.recordPath;
+  const previousRecordPath: string = first.recordPath; // 上一份意见的记录文件路径（测试里的变量名）
 
   const sha2 = shasum(v2);
   const revise = (over: Record<string, unknown> = {}) =>
-    register(v2, { previousRecordPath, responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" }, ...over });
+    register(v2, { previousRecordPaths: [previousRecordPath], responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" }, ...over });
   return { url: () => s.url, call, json, restart, register, revise, open, openReg, openManual, cur, stateDir, repo, recordDir, dir, v1, v2, sha1, sha2, A, B, C, first, previousRecordPath, note };
 }
 
@@ -134,7 +134,7 @@ describe("返修登记：对上一份意见逐条回应", () => {
     expect(reg.sha256).toBe(t.sha2);
     const v3 = join(t.dir, "v3.mp4");
     copyFileSync(v3Source, v3);
-    const res = await t.register(v3, { previousRecordPath: ok.recordPath });
+    const res = await t.register(v3, { previousRecordPaths: [ok.recordPath] });
     expect(res.status).toBe(201);
     expect(res.body.previousReviewId).toBe(ok.id);
     expect(res.body.recheckItems).toEqual([]);
@@ -168,11 +168,11 @@ describe("返修登记：对上一份意见逐条回应", () => {
     const noAnn = join(t.dir, "no-ann.json");
     writeFileSync(noAnn, JSON.stringify({ id: "x", sha256: t.sha1, annotations: [{ id: "a" }] })); // 标注缺字段
     for (const p of [join(t.dir, "没有这个文件.json"), bad, notRecord, noAnn, t.dir]) {
-      const res = await t.revise({ previousRecordPath: p });
+      const res = await t.revise({ previousRecordPaths: [p] });
       expect(res.status, p).toBe(422);
       expect(res.body.error.code).toBe("previous_record_invalid");
     }
-    expect((await t.revise({ previousRecordPath: "relative.json" })).body.error.code).toBe("path_not_absolute");
+    expect((await t.revise({ previousRecordPaths: ["relative.json"] })).body.error.code).toBe("path_not_absolute");
     const noResp = await t.register(t.v2, { responses: { a: "b" } }); // 有回应没有记录路径
     expect(noResp.status).toBe(400);
   });
@@ -181,7 +181,7 @@ describe("返修登记：对上一份意见逐条回应", () => {
     const t = await boot();
     const same = join(t.dir, "copy-of-v1.mp4");
     copyFileSync(t.v1, same);
-    const res = await t.register(same, { previousRecordPath: t.previousRecordPath, responses: { [t.A.id]: "a", [t.B.id]: "b" } });
+    const res = await t.register(same, { previousRecordPaths: [t.previousRecordPath], responses: { [t.A.id]: "a", [t.B.id]: "b" } });
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe("same_version_as_previous");
   });
@@ -206,6 +206,94 @@ describe("返修登记：对上一份意见逐条回应", () => {
     const t = await boot();
     const res = await t.register(t.v2, { previousReviewId: t.first.id });
     expect(res.status).toBe(400);
+  });
+});
+
+describe("同一版本有多份意见的返修登记（C14）", () => {
+  /** v1 已有第一份意见（A、B 本期修改，C 规则建议）；再补充提交第二份（D 本期修改，E 规则建议）。 */
+  async function twoReviews() {
+    const t = await boot();
+    const D = await t.note(t.sha1, { startFrame: 40, text: "中段音乐太响" });
+    const E = await t.note(t.sha1, { startFrame: 41, text: "以后音量统一", destination: "channel-rule" });
+    const second = await (await t.call("POST", `/api/videos/${t.sha1}/reviews`, { verdict: "needs-revision", contextId: t.cur.contextId })).json();
+    return { t, D, E, second, all: { [t.A.id]: "已放大到 48 号", [t.B.id]: "补了结尾画面", [D.id]: "音乐降了 6dB" } };
+  }
+
+  it("--previous-record 可给多份：回应要覆盖全部记录里的本期修改；记录标识按提交先后全记下，previousReviewId 是最新一份", async () => {
+    const { t, D, second, all } = await twoReviews();
+    const res = await t.register(t.v2, { previousRecordPaths: [second.recordPath, t.previousRecordPath], responses: all }); // 给的顺序不重要
+    expect(res.status).toBe(201);
+    expect(res.body.previousReviewIds).toEqual([t.first.id, second.id]); // 按提交先后
+    expect(res.body.previousReviewId).toBe(second.id); // 最新一份（兼容旧字段）
+    expect(res.body.recheckItems.map((i: any) => i.annotationId)).toEqual([t.A.id, t.B.id, D.id]);
+    expect(res.body.responses).toHaveLength(3);
+  });
+
+  it("缺任何一份记录里的回应：被拒，指出缺哪条", async () => {
+    const { t, D, second, all } = await twoReviews();
+    const { [D.id]: _omit, ...partial } = all;
+    const res = await t.register(t.v2, { previousRecordPaths: [t.previousRecordPath, second.recordPath], responses: partial });
+    expect(res.status).toBe(422);
+    expect(res.body.error.code).toBe("responses_missing");
+    expect(res.body.error.details.missing).toEqual([{ annotationId: D.id, text: "中段音乐太响" }]);
+  });
+
+  it("所有给出的记录必须是同一版本：不同校验值被拒", async () => {
+    const { t, second, all } = await twoReviews();
+    // 另一个版本（v3）手动审一份，得到校验值不同的记录
+    const v3 = join(t.dir, "v3.mp4");
+    copyFileSync(v3Source, v3);
+    await t.openManual(v3);
+    const other = await (await t.call("POST", `/api/videos/${shasum(v3)}/reviews`, { verdict: "approved", contextId: t.cur.contextId })).json();
+    const res = await t.register(t.v2, { previousRecordPaths: [second.recordPath, other.recordPath], responses: all });
+    expect(res.status).toBe(422);
+    expect(res.body.error.code).toBe("previous_records_mixed_versions");
+  });
+
+  it("服务端知道该登记还有未被包含的已提交意见：拒绝并列出缺的记录", async () => {
+    const { t, second, all } = await twoReviews();
+    const res = await t.register(t.v2, { previousRecordPaths: [second.recordPath], responses: all }); // 漏了第一份
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe("previous_records_incomplete");
+    expect(res.body.error.details.missing).toEqual([{ reviewId: t.first.id, recordPath: t.previousRecordPath }]);
+    expect(res.body.error.message).toContain(t.first.id);
+    // 补上就行
+    expect((await t.register(t.v2, { previousRecordPaths: [second.recordPath, t.previousRecordPath], responses: all })).status).toBe(201);
+  });
+
+  it("同一份记录给两次只算一份；复审列表列出全部，每条都要核对，核对完才能提交；新记录写全部上一份意见的标识", async () => {
+    const { t, D, second, all } = await twoReviews();
+    const reg = (await t.register(t.v2, { previousRecordPaths: [t.previousRecordPath, second.recordPath, t.previousRecordPath], responses: all })).body;
+    expect(reg.previousReviewIds).toEqual([t.first.id, second.id]);
+    expect(reg.recheckItems).toHaveLength(3);
+    await t.openReg(reg.id);
+    const q = `?context=${t.cur.contextId}`;
+    const view = (await t.json("GET", `/api/videos/${t.sha2}/recheck${q}`)).body;
+    expect(view).toMatchObject({ active: true, previousReviewId: second.id, previousReviewIds: [t.first.id, second.id] });
+    expect(view.items.map((i: any) => i.annotationId)).toEqual([t.A.id, t.B.id, D.id]);
+    const submit = (verdict: string) => t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict, contextId: t.cur.contextId });
+    expect((await submit("approved")).body.error.code).toBe("recheck_incomplete");
+    for (const id of [t.A.id, t.B.id, D.id]) await t.json("PUT", `/api/videos/${t.sha2}/recheck/${id}${q}`, { result: "resolved" });
+    const ok = await submit("approved");
+    expect(ok.status).toBe(201);
+    const record = JSON.parse(readFileSync(ok.body.recordPath, "utf8"));
+    expect(record).toMatchObject({ previousReviewId: second.id, previousReviewIds: [t.first.id, second.id] });
+    expect(record.recheck.map((r: any) => r.annotationId)).toEqual([t.A.id, t.B.id, D.id]);
+  });
+
+  it("只有一份上一份意见时：previousReviewIds 是只含它的数组，和 previousReviewId 一致", async () => {
+    const t = await boot();
+    const res = await t.revise();
+    expect(res.body.previousReviewIds).toEqual([t.first.id]);
+    expect(res.body.previousReviewId).toBe(t.first.id);
+  });
+
+  it("旧写法 previousRecordPath（单个路径）不再接受：提示改用 previousRecordPaths；previousRecordPaths 必须是非空数组", async () => {
+    const t = await boot();
+    const old = await t.register(t.v2, { previousRecordPath: t.previousRecordPath, responses: { [t.A.id]: "a", [t.B.id]: "b" } });
+    expect(old.status).toBe(400);
+    expect(old.body.error.message).toContain("previousRecordPaths");
+    for (const bad of ["x", [], [1]]) expect((await t.register(t.v2, { previousRecordPaths: bad })).status, JSON.stringify(bad)).toBe(400);
   });
 });
 
@@ -430,7 +518,7 @@ describe("复审：提交规则（服务端强制）", () => {
     const ok = await (await t.call("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "approved", contextId: t.cur.contextId })).json();
     const v3 = join(t.dir, "v3.mp4");
     copyFileSync(v3Source, v3);
-    const reg = (await t.register(v3, { previousRecordPath: ok.recordPath })).body;
+    const reg = (await t.register(v3, { previousRecordPaths: [ok.recordPath] })).body;
     await t.openReg(reg.id);
     const sha3 = shasum(v3);
     expect((await t.json("GET", `/api/videos/${sha3}/recheck?context=${t.cur.contextId}`)).body).toMatchObject({ active: true, items: [] });
@@ -464,6 +552,23 @@ describe("返修登记命令", () => {
       return { status: x.code, stdout: x.stdout, stderr: x.stderr };
     }
   };
+
+  it("--previous-record 可以重复给多份：同一版本的多份意见一起登记", async () => {
+    const t = await boot();
+    const D = await t.note(t.sha1, { startFrame: 40, text: "中段音乐太响" });
+    const second = await (await t.call("POST", `/api/videos/${t.sha1}/reviews`, { verdict: "needs-revision", contextId: t.cur.contextId })).json();
+    const responses = join(t.dir, "responses-all.json");
+    writeFileSync(responses, JSON.stringify({ [t.A.id]: "a", [t.B.id]: "b", [D.id]: "d" }));
+    const common = ["--video", t.v2, "--ticket", "22", "--record-dir", t.recordDir, "--repo", t.repo, "--responses", responses];
+    const onlyLatest = await run([...common, "--previous-record", second.recordPath], t.url());
+    expect(onlyLatest.status).toBe(1);
+    expect(onlyLatest.stderr).toContain("previous_records_incomplete");
+    expect(onlyLatest.stderr).toContain(t.first.id);
+    const both = await run([...common, "--previous-record", t.previousRecordPath, "--previous-record", second.recordPath], t.url());
+    expect(both.status, both.stderr).toBe(0);
+    expect(both.stdout).toContain("2 份");
+    expect((await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2).previousReviewIds).toEqual([t.first.id, second.id]);
+  });
 
   it("--previous-record 加 --responses：缺回应退出码 1 并列出缺哪条；齐全退出码 0", async () => {
     const t = await boot();

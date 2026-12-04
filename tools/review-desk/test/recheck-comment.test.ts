@@ -66,7 +66,7 @@ describe("复审的验收票评论：上次意见的核对", () => {
     expect(t.outlet.posts).toHaveLength(1);
     expect(t.outlet.posts[0]!.body).not.toContain("上次意见的核对");
 
-    const revised = await t.register(t.v2, 22, { previousRecordPath: first.body.recordPath, responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" } });
+    const revised = await t.register(t.v2, 22, { previousRecordPaths: [first.body.recordPath], responses: { [A.id]: "已放大到 48 号", [B.id]: "补了结尾画面" } });
     expect(revised.status).toBeLessThan(300);
     await t.openReg(revised.body.id);
     await t.call("PUT", `/api/videos/${t.sha2}/recheck/${A.id}?context=${t.cur.contextId}`, { result: "resolved" });

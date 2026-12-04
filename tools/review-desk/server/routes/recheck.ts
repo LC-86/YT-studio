@@ -18,11 +18,12 @@ export const recheckRoutes: Route = async (ctx, req, res, url) => {
   const active = !!reg && reg.previousReviewId !== null;
 
   if (req.method === "GET" && !oldId) {
-    if (!video || !reg || !active) return sendJson(res, 200, { active: false, previousReviewId: null, items: [] }), true;
+    if (!video || !reg || !active) return sendJson(res, 200, { active: false, previousReviewId: null, previousReviewIds: [], items: [] }), true;
     const draft = ctx.drafts.get(sha, video.info);
     sendJson(res, 200, {
       active: true,
       previousReviewId: reg.previousReviewId,
+      previousReviewIds: reg.previousReviewIds,
       items: reg.recheckItems.map((i) => ({
         ...i,
         jumpFrame: jumpFrame(i, video.info.frameCount),

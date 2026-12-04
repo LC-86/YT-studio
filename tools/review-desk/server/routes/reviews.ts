@@ -37,7 +37,7 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
       recordDir,
       checkRecordDir: reg ? () => checkRecordDir(reg.recordDir, reg.repoPath) : undefined,
       registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
-      recheck: reg?.previousReviewId ? { previousReviewId: reg.previousReviewId, items: reg.recheckItems } : undefined,
+      recheck: reg?.previousReviewId ? { previousReviewIds: reg.previousReviewIds, items: reg.recheckItems } : undefined,
       verdict: body.verdict,
     });
     // 记录一落盘，第一件事：持久记下“已落盘、后续步骤待做”，然后才清草稿、移出待审、记下待送达、截图。

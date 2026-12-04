@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameS
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { promisify } from "node:util";
 import { inspectVideo, MediaError } from "./media.ts";
-import { buildRecheck, readPreviousRecord, type RecheckItem } from "./recheck.ts";
+import { buildRecheck, mergePrevious, readPreviousRecord, type RecheckItem } from "./recheck.ts";
 
 const run = promisify(execFile);
 
@@ -21,7 +21,10 @@ export interface Registration {
   recordDir: string;
   repoPath: string;
   wordTimingPath: string | null;
+  /** 上一份验收意见的标识（多份时是其中最新一份，兼容旧字段）。 */
   previousReviewId: string | null;
+  /** 全部上一份验收意见的标识，按提交先后；同一版本可以有多份。非返修登记为 []。 */
+  previousReviewIds: string[];
   /** 全部回应（含对频道规则建议写的回应）。 */
   responses: { annotationId: string; text: string }[];
   /** 复审要核对的条目：上一份意见里去向为本期修改的标注，连同回应。 */
@@ -93,7 +96,7 @@ export function checkRecordDir(recordDir: string, repoPath: string): void {
 }
 
 /** 旧登记（#19 时存的）没有返修字段：补默认值。 */
-const withDefaults = (r: Registration): Registration => ({ ...r, previousReviewId: r.previousReviewId ?? null, responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
+const withDefaults = (r: Registration): Registration => ({ ...r, previousReviewId: r.previousReviewId ?? null, previousReviewIds: r.previousReviewIds ?? (r.previousReviewId ? [r.previousReviewId] : []), responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
 
 export class RegistrationStore {
   private dir: string;
@@ -106,8 +109,14 @@ export class RegistrationStore {
   /** 登记（或更新）一个待审版本。校验不通过就抛错，什么都不写。 */
   async register(input: unknown): Promise<{ registration: Registration; created: boolean }> {
     if (!isObj(input)) throw bad("bad_request", "请求体必须是对象");
-    if ("previousReviewId" in input) throw bad("bad_request", "不要直接传 previousReviewId：传 previousRecordPath（上一份验收意见的记录文件路径），上一份意见的标识由记录确定");
-    if (input.previousRecordPath === undefined && input.responses !== undefined) throw bad("bad_request", "给了 responses 就必须同时给 previousRecordPath（上一份验收意见的记录文件路径）");
+    if ("previousReviewId" in input || "previousReviewIds" in input)
+      throw bad("bad_request", "不要直接传 previousReviewId(s)：传 previousRecordPaths（上一份验收意见的记录文件路径数组），上一份意见的标识由记录确定");
+    if ("previousRecordPath" in input)
+      throw bad("bad_request", "previousRecordPath 已改为 previousRecordPaths（数组）：同一版本有多份意见时一次给全；只有一份就给只含它的数组");
+    if (input.previousRecordPaths === undefined && input.responses !== undefined)
+      throw bad("bad_request", "给了 responses 就必须同时给 previousRecordPaths（上一份验收意见的记录文件路径数组）");
+    if (input.previousRecordPaths !== undefined && (!Array.isArray(input.previousRecordPaths) || input.previousRecordPaths.length === 0))
+      throw bad("bad_request", "previousRecordPaths 必须是非空数组，元素是上一份验收意见的记录文件路径");
     const ticket = parseTicket(input.ticket);
     const videoPath = parseAbsolute(input.videoPath, "videoPath", "视频的绝对路径");
     const recordDir = parseAbsolute(input.recordDir, "recordDir", "记录目录");
@@ -120,14 +129,18 @@ export class RegistrationStore {
     await checkRepo(repoPath);
     checkRecordDir(recordDir, repoPath);
     let previousReviewId: string | null = null;
+    let previousReviewIds: string[] = [];
     let responses: Registration["responses"] = [];
     let recheckItems: RecheckItem[] = [];
-    if (input.previousRecordPath !== undefined && input.previousRecordPath !== null) {
-      const previous = readPreviousRecord(parseAbsolute(input.previousRecordPath, "previousRecordPath", "上一份验收意见的记录文件"));
+    if (input.previousRecordPaths !== undefined) {
+      const paths = (input.previousRecordPaths as unknown[]).map((p) => parseAbsolute(p, "previousRecordPaths", "上一份验收意见的记录文件"));
+      const previous = mergePrevious(paths.map(readPreviousRecord)); // 必须同一版本；重复给的同一份只算一份；按提交先后排
       if (previous.sha256 === info.sha256)
         throw bad("same_version_as_previous", "这个视频和上一份验收意见审的是同一个版本（校验值相同），没有新版本可审；请先重新渲染再登记", 409);
-      const built = buildRecheck(previous, input.responses);
-      previousReviewId = previous.id;
+      this.checkNoneMissed(previous.records);
+      const built = buildRecheck(previous.records, input.responses);
+      previousReviewIds = previous.records.map((r) => r.id);
+      previousReviewId = previousReviewIds[previousReviewIds.length - 1];
       responses = built.responses;
       recheckItems = built.items;
     }
@@ -144,6 +157,7 @@ export class RegistrationStore {
       repoPath,
       wordTimingPath,
       previousReviewId,
+      previousReviewIds,
       responses,
       recheckItems,
       registeredAt: old?.registeredAt ?? now,
@@ -154,6 +168,30 @@ export class RegistrationStore {
     writeFileSync(`${file}.${process.pid}.tmp`, JSON.stringify(registration, null, 2) + "\n");
     renameSync(`${file}.${process.pid}.tmp`, file);
     return { registration, created: !old };
+  }
+
+  /**
+   * 服务端状态里知道的该登记的已提交意见，必须都在给出的记录里：漏了就拒绝并列出缺的记录
+   * （只对记录里带登记标识的有效；手动选片提交的意见不属于任何登记，服务端不知道）。
+   */
+  private checkNoneMissed(given: { id: string; sha256: string; registrationId: string | null }[]): void {
+    const ids = new Set(given.map((r) => r.id));
+    const missing: { reviewId: string; recordPath: string | null }[] = [];
+    for (const regId of new Set(given.flatMap((r) => (r.registrationId ? [r.registrationId] : [])))) {
+      const reg = this.get(regId);
+      for (const reviewId of this.status(regId)?.submittedReviewIds ?? []) {
+        if (ids.has(reviewId)) continue;
+        const path = reg ? join(reg.recordDir, `review-${reg.sha256.slice(0, 12)}-${reviewId}.json`) : null;
+        missing.push({ reviewId, recordPath: path && existsSync(path) ? path : null });
+      }
+    }
+    if (missing.length > 0)
+      throw new MediaError(
+        "previous_records_incomplete",
+        `这个版本还有 ${missing.length} 份已提交的验收意见没有包含进来：${missing.map((m) => (m.recordPath ? `${m.reviewId}（${m.recordPath}）` : m.reviewId)).join("；")}。同一版本的多份意见要用 --previous-record 全部给出（可重复），并对其中每条本期修改写回应`,
+        409,
+        { missing },
+      );
   }
 
   get(id: string): Registration | null {

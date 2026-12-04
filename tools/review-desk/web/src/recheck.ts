@@ -19,6 +19,7 @@ export interface RecheckItem {
 export interface RecheckView {
   active: boolean;
   previousReviewId: string | null;
+  previousReviewIds: string[];
   items: RecheckItem[];
 }
 
