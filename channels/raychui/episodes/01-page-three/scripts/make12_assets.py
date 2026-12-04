@@ -13,6 +13,18 @@
 - pointer.png       教鞭：小炸手上的道具（route.json 的 zig.source.items），和 v11 的笔同一画法，本期新做
 
 全部数字为示意（假设的季度会议），页脚印 “Illustrative figures”。
+
+第 2 版（按《成片检查记录》返工）加 --v2，只新增文件，输出到 assets/opening-v2/，第 1 版的图不动：
+
+    RAYCHUI_MEDIA_ROOT=… uv run --with pillow python -I scripts/make12_assets.py --v2
+
+- page3-sheet.png   同第 1 版，右上角页码换成藏青色 PAGE 3 页签
+- card-ask.png      P02 要问 AI 的输入框（倒带图形、手写字和问号由布局叠上去）
+- card-meeting.png  P04 会议邀请；card-decision-1/2/3.png  三张决定卡（FOR / AGAINST 两栏）
+- card-backtest.png / card-parallel.png   P05 末两张卡（提前天数、误报率留空）
+- calendar-q3.png   季度日历第 2 版（藏青标题条，季会一格实心）；calendar-q4.png  下一季日历（末段拼贴）
+- past-q1.png / past-q2.png   往季复盘缩略图（末段拼贴，示意柱形）
+卡片和日历按显示大小存图（SAVE_K 倍），都做撕边与投影。
 """
 
 import json
@@ -31,6 +43,7 @@ WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt12-assets"
 PARTS = Path(__file__).resolve().parents[3] / "parts" / "parts"
 
 SS = 2  # 先按 2 倍画，再缩小，字边更干净
+SAVE_K = 1.0  # 存图时再放大的倍数（第 2 版的卡片按显示大小存，仍是从 2 倍缩下来）
 PAPER = (253, 252, 248, 255)
 NAVY = (27, 42, 74, 255)
 INK = (40, 44, 52, 255)
@@ -75,7 +88,7 @@ class Canvas:
 
     def save(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.im.resize((self.w, self.h), Image.LANCZOS).save(path)
+        self.im.resize((round(self.w * SAVE_K), round(self.h * SAVE_K)), Image.LANCZOS).save(path)
 
 
 # ---------------------------------------------------------------- 第三页
@@ -232,6 +245,187 @@ def pointer(path: Path):
     im.resize((w, h), Image.LANCZOS).save(path)
 
 
+# ---------------------------------------------------------------- 第 2 版（#12 返工）：纸卡、日历、第三页页码
+# 只新增文件，放在 assets/opening-v2/，第 1 版的图一张不动（第 1 版成片仍能按原数据重渲）。
+CREAM = (255, 253, 246, 255)
+CORAL = (217, 119, 87, 255)
+GREEN = (62, 124, 89, 255)
+RED = (224, 58, 47, 255)
+WHITE = (255, 255, 255, 255)
+
+
+def page3_sheet_v2(path: Path):
+    """同第 1 版，只把右上角的页码做成藏青色的 PAGE 3 页签（口播 “turns to page three” 时一眼能读到）。"""
+    page3_sheet(path)
+    c = Canvas(SHEET_W, SHEET_H)
+    c.im = Image.open(path).convert("RGBA").resize((SHEET_W * SS, SHEET_H * SS), Image.LANCZOS)
+    c.d = ImageDraw.Draw(c.im)
+    c.rect(SHEET_W - 200, 8, SHEET_W - 30, 50, fill=PAPER)  # 盖掉原来的小页码
+    c.rect(SHEET_W - 176, 6, SHEET_W - 34, 50, fill=NAVY, radius=8)
+    c.text((SHEET_W - 105, 28), "PAGE 3", font(800, 24), WHITE, anchor="mm", spacing=0)
+    c.save(path)
+
+
+def band_card(path: Path, w: int, h: int, band, title: str, title_size=20, band_h=44):
+    """一张白卡：顶上一条色带，带上印白字标题。返回画布，调用方再画其余内容。"""
+    c = Canvas(w, h, bg=CREAM)
+    c.rect(0, 0, w, band_h, fill=band)
+    c.text((18, band_h / 2), title, font(800, title_size), WHITE, anchor="lm", spacing=1.2)
+    return c
+
+
+def card_ask(path: Path):
+    """P02：倒回去时要问 AI 的那个输入框（像截下来的一小块界面）。手写的 Rewind. 和问号由布局叠上去。"""
+    w, h = 420, 190
+    c = Canvas(w, h, bg=CREAM)
+    c.text((20, 78), "Ask AI", font(600, 16), GREY)
+    c.rect(16, 102, w - 16, 166, fill=WHITE, outline=LIGHT, width=2, radius=14)
+    c.d.ellipse([(w - 58) * SS, 114 * SS, (w - 22) * SS, 150 * SS], fill=NAVY)
+    ax, ay = w - 40, 132
+    c.d.polygon([((ax - 7) * SS, (ay + 6) * SS), (ax * SS, (ay - 7) * SS), ((ax + 7) * SS, (ay + 6) * SS)], fill=WHITE)
+    c.save(path)
+
+
+def card_meeting(path: Path):
+    w, h = 300, 236
+    c = band_card(path, w, h, CORAL, "MEETING", 20)
+    c.text((18, 58), "Thu 10:00 · Room 3", font(600, 16), INK)
+    c.text((18, 84), "Q3 review", font(500, 14), GREY)
+    c.line(18, 110, w - 18, 110, RULE, 2)
+    c.text((18, 120), "AGENDA", font(700, 12), LIGHT, spacing=1.5)
+    for j in range(3):
+        y = 150 + j * 28
+        c.text((20, y), f"{j + 1}.", font(700, 16), NAVY, anchor="lm")
+        c.line(44, y + 9, w - 24, y + 9, RULE, 1)
+    c.save(path)
+
+
+def card_decision(path: Path, n: int):
+    w, h = 250, 330
+    c = band_card(path, w, h, NAVY, f"DECISION {n}", 21)
+    c.text((18, 62), "FOR", font(800, 15), GREEN, spacing=1.2)
+    c.text((136, 62), "AGAINST", font(800, 15), RED, spacing=1.2)
+    c.line(124, 60, 124, h - 18, RULE, 2)
+    for j in range(5):
+        y = 120 + j * 40
+        c.line(16, y, 112, y, (236, 238, 241, 255), 1)
+        c.line(136, y, w - 16, y, (236, 238, 241, 255), 1)
+    c.save(path)
+
+
+def card_backtest(path: Path):
+    w, h = 300, 236
+    c = band_card(path, w, h, NAVY, "HISTORICAL BACKTEST", 17)
+    c.text((18, 58), "against past data", font(500, 14), GREY)
+    c.line(18, 84, w - 18, 84, RULE, 2)
+    c.text((18, 104), "Lead time", font(700, 17), INK)
+    c.line(124, 124, 214, 124, INK, 2)
+    c.text((222, 104), "days", font(500, 16), GREY)
+    c.text((18, 150), "False alarms", font(700, 17), INK)
+    c.line(150, 170, 240, 170, INK, 2)
+    c.save(path)
+
+
+def card_parallel(path: Path):
+    w, h = 280, 236
+    c = band_card(path, w, h, CORAL, "RUN SIDE BY SIDE", 17)
+    c.text((18, 58), "for one quarter", font(500, 14), GREY)
+    c.line(18, 84, w - 18, 84, RULE, 2)
+    for j, name in enumerate(["Daily check", "Quarterly report"]):
+        y = 100 + j * 62
+        c.text((18, y), name, font(700, 17), INK)
+        c.text((30, y + 26), "caught:", font(500, 15), GREY)
+        c.line(96, y + 42, 190, y + 42, INK, 2)
+    c.save(path)
+
+
+CAL2_W, CAL2_H = 640, 200
+CAL2_X0, CAL2_X1 = 24, 456  # 13 周的格子
+CAL2_ROW = (78, 190)
+CAL2_MEET = (476, 78, 616, 190)
+
+
+def cal2_week_x(i: float) -> float:
+    return CAL2_X0 + (CAL2_X1 - CAL2_X0) * i / CAL_WEEKS
+
+
+def calendar_v2(path: Path, title="Q3 CALENDAR", months=("JUL", "AUG", "SEP"), note="Jul – Sep · illustrative"):
+    """季度日历第 2 版：字放大；格子底边正好在小炸举高教鞭能点到的高度（按 1.25 倍存）。"""
+    c = Canvas(CAL2_W, CAL2_H)
+    c.rect(0, 0, CAL2_W, 42, fill=NAVY)  # 藏青色的标题条（和卡片一套）
+    c.text((24, 21), title, font(800, 22), WHITE, anchor="lm", spacing=1.5)
+    c.text((CAL2_W - 24, 21), note, font(500, 14), (200, 208, 224, 255), anchor="rm")
+    for name, a, b in zip(months, (0, 4.33, 8.66), (4.33, 8.66, 13)):
+        c.text(((cal2_week_x(a) + cal2_week_x(b)) / 2, 54), name, font(700, 15), GREY, anchor="ma")
+    for i in range(CAL_WEEKS + 1):
+        x = cal2_week_x(i)
+        c.line(x, CAL2_ROW[0], x, CAL2_ROW[1], RULE, 2 if i in (0, CAL_WEEKS) else 1)
+    for y in CAL2_ROW:
+        c.line(CAL2_X0, y, CAL2_X1, y, RULE, 2)
+    for i in range(CAL_WEEKS):
+        c.text((cal2_week_x(i) + 4, CAL2_ROW[0] + 4), f"W{i + 1}", font(600, 11), LIGHT)
+    x0, y0, x1, y1 = CAL2_MEET
+    c.rect(x0, y0, x1, y1, fill=THIS, outline=NAVY, width=2, radius=8)  # 季会那一格实心，一眼看到“要等到这天”
+    c.text(((x0 + x1) / 2, (y0 + y1) / 2 - 12), "QUARTERLY", font(800, 16), WHITE, anchor="mm")
+    c.text(((x0 + x1) / 2, (y0 + y1) / 2 + 12), "MEETING", font(800, 16), WHITE, anchor="mm")
+    c.save(path)
+
+
+def past_report(path: Path, q: str, bars):
+    """P05 “against past data”：往季的复盘页缩略图（钉在回测卡上方，一开始就在纸上）。"""
+    w, h = 340, 230
+    c = Canvas(w, h)
+    c.text((18, 14), f"{q} BUSINESS REVIEW", font(800, 17), NAVY, spacing=1.0)
+    c.text((w - 18, 18), "illustrative", font(500, 12), LIGHT, anchor="ra")
+    c.line(18, 42, w - 18, 42, RULE, 2)
+    base = 150
+    for i, (a, b) in enumerate(bars):
+        x = 34 + i * 92
+        c.rect(x, base - a, x + 30, base, fill=LAST)
+        c.rect(x + 34, base - b, x + 64, base, fill=THIS)
+    c.line(24, base, w - 24, base, RULE, 2)
+    for j in range(3):
+        y = 172 + j * 18
+        c.line(24, y, 150, y, ROWBAR, 6)
+        c.line(220, y, 300, y, ROWBAR, 6)
+    c.save(path)
+
+
+def main_v2():
+    out_rel = "episodes/01-page-three/assets/opening-v2"
+    out = MEDIA / out_rel
+    out.mkdir(parents=True, exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    info = {}
+    global SAVE_K
+    jobs = [  # (名字, 画法, 撕边种子, 存图倍数)
+        ("page3-sheet", page3_sheet_v2, "3", 1.0),
+        ("card-ask", card_ask, "21", 1.0),
+        ("card-meeting", card_meeting, "22", 1.1),
+        ("card-decision-1", lambda p: card_decision(p, 1), "23", 1.12),
+        ("card-decision-2", lambda p: card_decision(p, 2), "24", 1.12),
+        ("card-decision-3", lambda p: card_decision(p, 3), "25", 1.12),
+        ("card-backtest", card_backtest, "26", 1.25),
+        ("card-parallel", card_parallel, "27", 1.25),
+        ("calendar-q3", calendar_v2, "28", 1.25),
+        ("calendar-q4", lambda p: calendar_v2(p, "Q4 CALENDAR", ("OCT", "NOV", "DEC"), "Oct – Dec · illustrative"), "29", 0.8),
+        ("past-q1", lambda p: past_report(p, "Q1", [(70, 84), (52, 60), (88, 80)]), "30", 1.0),
+        ("past-q2", lambda p: past_report(p, "Q2", [(84, 96), (60, 66), (80, 92)]), "31", 1.0),
+    ]
+    for name, fn, seed, k in jobs:
+        flat = WORK / f"v2-{name}-flat.png"
+        SAVE_K = k
+        fn(flat)
+        SAVE_K = 1.0
+        info[name] = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", seed, "--out", str(out / f"{name}.png"))
+    (out / "info.json").write_text(json.dumps(info, indent=1) + "\n")
+    print(json.dumps({k: {"size": v["size"], "window": v["window"]} for k, v in info.items()}), file=sys.stderr)
+    import hashlib
+
+    for p in sorted(out.glob("*.png")):
+        print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {out_rel}/{p.name}")
+
+
 # ---------------------------------------------------------------- 工序
 def parts_make(*args: str) -> dict:
     r = subprocess.run([str(PARTS), "make", *args], capture_output=True, text=True)
@@ -264,4 +458,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main_v2() if "--v2" in sys.argv else main()

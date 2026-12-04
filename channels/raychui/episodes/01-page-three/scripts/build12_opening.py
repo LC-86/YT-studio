@@ -1,19 +1,25 @@
-"""第 08 步（#12，开头部分 P01–P05）：在全片数据上重排开头 0–71.95 秒，并把回访 L 改停到新的停留点。
+"""第 08 步（#12，开头部分 P01–P05）第 2 版：在全片数据上重排开头 0–71.95 秒，并把回访 L 改停到新的停留点。
 
     python3 scripts/build12_opening.py            # 写 layout.json、route.json，打印自查
     python3 scripts/build12_opening.py --check    # 只自查，不写文件
 
 输入是 #11 交付时的全片数据（Git 提交 02c1aa3），输出写回期目录；P06 起（71.95 秒以后）原样保留，只有：
-- 回访 L（580.2 秒起）改停到开头新的停留点（同一位置、同一取景），L 的四个占位块挪到第三页旁边；
+- 回访 L（580.2 秒起）改停到开头的停留点（同一位置、同一取景），L 的四个占位块挪到第三页旁边；
 - P10、P30 回访 c15 的位置和取景不变（开头最后一站仍停 c15、取景相同），它们的六个占位块挪到小炸右侧空处。
 之后的修改直接改两份 JSON，不必再跑本脚本（再跑会从 02c1aa3 重来）。
 
+第 2 版按《成片检查记录.md》返工（第 1 版的数据在媒体目录 opening-v1/data）：
+- 当贴片用的卡（问 AI 的输入框、会议邀请、三张决定卡、回测卡、并行卡、季度日历）都换成撕边带投影的贴片，
+  贴胶带、带转角、互相压叠（素材 assets/opening-v2/，由 make12_assets.py --v2 生成）；
+- 每样内容都由小炸送到：标题便签和卡片由他“贴”上去（贴的动作开始后 0.3 秒落下，落点在手边），
+  推一下摊开卡片、推开幻灯片露出记录，日历上的旗、箭头、逐日的勾从他的教鞭尖或笔尖画出来；
+- 镜头跟着小炸：关键帧写成相对小炸（前后 0.3 秒平均位置）的偏移，走路时和他同速，不抢跑；
+- 不再有远处自己出现的标题、长时间不动的定镜头；第三页右上角加 PAGE 3 页签，−19% 挨着 3,910。
+
 画面（画布像素，地面线 y=2050，小炸画出来约 325 高、手在脚底上方约 158）：
-- A 第三页（P01–P03）：一张撕下来的季度复盘第 3 页（4700–5852 × 1335–2007），本季一栏由 AI 写进去；
-  小炸在页右侧和页前走动：指数字、贴老板的便签、画出空栏、退到页边想、推开幻灯片露出背后的记录、把三项写进空栏。
-- C 三项决定（P04）：THEN 章 + 标题，三张正反理由卡叠着贴在页边，小炸走进“会议室”门，指出分歧。
-- D 再问一次（P05）：NEXT 章 + 季度日历（标出早期的问题和季末会议），逐日检查一格格画出来，报警落在早期那天；
-  走到 c15，历史回测、并行一季两张卡，盖 PROPOSED 章，提前天数和误报率留空。
+- A 第三页（P01–P03）：撕下来的季度复盘第 3 页（4700–5852 × 1335–2007），P02 倒回去问 AI 的输入框，P03 推开露出的记录。
+- C 三项决定（P04）：问题便签（THEN 章）、会议邀请、三张正反理由卡，会议室的门。
+- D 再问一次（P05）：问题便签（NEXT 章）、季度日历（旗、为什么要等、逐日检查和报警），回测卡、并行卡和 PROPOSED 章。
 """
 
 import json
@@ -31,10 +37,11 @@ L_T = 580.2  # 回访 L 从这一刻起重排
 
 G = 2050
 A = "episodes/01-page-three/assets/opening/"
+A2 = "episodes/01-page-three/assets/opening-v2/"
 V = "reference/v11/assets/"
 REG = (380, 1265)  # page3 站点区域左上角
 
-INK, NAVY, CORAL, RED, MUTED = "#1A1A1A", "#1B2A4A", "#D97757", "#E03A2F", "#6B645C"
+INK, NAVY, CORAL, RED, MUTED, GREEN = "#1A1A1A", "#1B2A4A", "#D97757", "#E03A2F", "#6B645C", "#3E7C59"
 
 
 def base(name):
@@ -190,12 +197,115 @@ def curve_arrow(p0, p1, bend, seed):
     return pts_d(pts), arrow_head(x1, y1, ang)
 
 
+
+
+# ======================================================================
+# 第 2 版：小炸手的位置（画布像素，以脚底为准；朝右为正）
+# ======================================================================
+HAND_DY = -158  # point / slap 时手在脚底上方
+PEN_TIP = (205, -185)  # 拿笔 point：笔尖
+POINTER_TIP = (318, -235)  # 拿教鞭 point（转 −22°）：鞭尖
+UP_ANGLE = 55  # 举高的教鞭（pointer-up）转的角度
+UP_TIP = (128 + 205 * math.cos(math.radians(UP_ANGLE)), HAND_DY - 205 * math.sin(math.radians(UP_ANGLE)))
+SLAP_REACH = 110  # 贴卡片时卡面靠近小炸的那条边离脚底的横向距离
+
+
+def tip(feet, facing, off):
+    s = 1 if facing == "right" else -1
+    return feet + s * off[0], G + off[1]
+
+
+def slapped(t, rot1=0.0, rot0=None, dy=-30, s0=1.14):
+    """小炸“贴”上去：t 是落到纸上的时刻（贴的动作开始后 0.3 秒），0.2 秒内压平。"""
+    rot0 = rot1 + 6 if rot0 is None else rot0
+    return {
+        "opacity": {"keys": [{"t": r3(t - 0.08), "v": 0}, {"t": r3(t + 0.04), "v": 1, "ease": "cubic"}]},
+        "translateY": {"keys": [{"t": r3(t - 0.08), "v": dy}, {"t": r3(t + 0.12), "v": 0, "ease": "cubic"}]},
+        "scale": {"keys": [{"t": r3(t - 0.08), "v": s0}, {"t": r3(t + 0.16), "v": 1, "ease": "cubic"}]},
+        "rotate": {"keys": [{"t": r3(t - 0.08), "v": rot0}, {"t": r3(t + 0.16), "v": rot1, "ease": "cubic"}]},
+        "show": show(t - 0.08),
+    }
+
+
+CARD = {  # 卡面原尺寸宽、存图倍数（make12_assets.py --v2）
+    "card-ask": (420, 1.0), "card-meeting": (300, 1.1), "card-decision-1": (250, 1.12), "card-decision-2": (250, 1.12),
+    "card-decision-3": (250, 1.12), "card-backtest": (300, 1.25), "card-parallel": (280, 1.25), "calendar-q3": (640, 1.25),
+    "calendar-q4": (640, 0.8), "past-q1": (340, 1.0), "past-q2": (340, 1.0),
+}
+EDGE = 36  # 撕边图里卡面的偏移
+
+
+def card_w(name):
+    w, k = CARD[name]
+    return round(w * k) + 2 * EDGE
+
+
+def cc(x, y, k=1.0):
+    """卡面原尺寸坐标 → 贴片组里的坐标。"""
+    return EDGE + x * k, EDGE + y * k
+
+
+def kpath(id_, x, y, w, h, strokes, k, **kw):
+    """按卡片倍数放大的笔迹：viewBox 用原尺寸。"""
+    e = path(id_, x, y, w * k, h * k, strokes, **kw)
+    e["viewBox"] = f"0 0 {w} {h}"
+    return e
+
+
+def card(id_, name, vx, vy, children, tapes, extra):
+    """撕边纸卡（部件库 patch）：vx vy 是卡面（不含撕边留白）左上角的画布坐标。"""
+    e = {"type": "part", "part": "patch", "id": id_, "x": vx - EDGE, "y": vy - EDGE,
+         "params": {"src": A2 + name + ".png", "width": card_w(name), "tapes": tapes, "children": children}}
+    e.update(extra)
+    return e
+
+
+def tape(color, x, y, width, rot, **kw):
+    t = {"color": color, "x": x, "y": y, "width": width, "rotate": rot, "z": 4}
+    t.update(kw)
+    return t
+
+
+# ======================================================================
+# 停留点（小炸脚底 x，地面 y = 2050）
+# ======================================================================
+A0, A1, A2_, A3, A5 = 5960, 5725, 6200, 6050, 6100  # 第三页一带（A2_ 是倒回去问 AI 的地方）
+C1 = 6600  # P04：问题便签
+C2 = C1 + 440  # 会议邀请
+C3 = C2 + 440  # 三张决定卡
+SPREAD = 200  # 三张卡推开后的间距
+DEC_K = CARD["card-decision-1"][1]
+DEC_W, DEC_H = round(250 * DEC_K), round(330 * DEC_K)
+C4 = C3 + SLAP_REACH + 2 * SPREAD + DEC_W + 45  # 写正反理由（第三张卡右边）
+DOOR_X = C4 + 40  # 会议室门的左边
+DOOR = C4 + 135  # 小炸走进门里
+D1 = DOOR + 430  # P05：问题便签
+STICKY5_W = 250
+D2 = D1 + SLAP_REACH + STICKY5_W + 60  # 举高教鞭插旗
+FLAG_X = tip(D2, "right", UP_TIP)[0]
+CAL_K = CARD["calendar-q3"][1]
+CAL_L = FLAG_X - (24 + 432 * 2.35 / 13) * CAL_K  # 日历卡面左边
+CAL_T = round(tip(0, "right", UP_TIP)[1]) - 190 * CAL_K  # 日历卡面上边：格子底边正好在举高的鞭尖
+D3 = CAL_L + 476 * CAL_K + 10 - UP_TIP[0]  # 鞭尖点到季会那一格的左沿
+C15 = 11210
+P_ = D3 + (C15 - D3) * 3.1 / 4.5  # 回测卡（左）和并行卡（右）之间
+C15_FRAME = (10847.5, 1737.5, 0.8)
+END_FRAME = (10934.228, 1737.591, 0.8504)  # P06 起第一帧镜头（71.95 秒，原样保留）
+
+
+def cal_x(week):
+    return CAL_L + (24 + 432 * week / 13) * CAL_K
+
+
+GRID_T, GRID_B = CAL_T + 78 * CAL_K, CAL_T + 190 * CAL_K
+
+
 # ======================================================================
 # 第三页（A）：纸的位置和纸上内容的坐标
 # ======================================================================
 SHEET = (4700, 1335)  # 撕边图左上角（画布）
 WIN = 36  # 撕边图里原图内容的偏移
-SHIFT = -80  # P03 小炸把幻灯片推开的距离
+SHIFT = -110  # P03 小炸把幻灯片推开的距离
 
 
 def C(x, y):
@@ -204,47 +314,39 @@ def C(x, y):
 
 
 def canvas_of(x, y, shifted=False):
-    """第三页内容坐标 → 画布坐标（不计 1° 的转角）。"""
+    """第三页内容坐标 → 画布坐标（不计转角）。"""
     return SHEET[0] + WIN + x + (SHIFT if shifted else 0), SHEET[1] + WIN + y
 
 
-# 本季一栏 “3,910” 在内容坐标 (610–705, 432–470)
-NUM = (657, 452)
-# 空栏（Why?）在内容坐标 765–1040 × 352–566
-COL = (765, 352, 1040, 566)
+NUM = (657, 452)  # 本季一栏 “3,910”
+COL = (850, 352, 1052, 566)  # 空栏（Why?）：让出 3,910 右边给 −19%
 
 
 def page3_elements():
-    kids = [image("P01-sheet-paper", A + "page3-sheet.png", 0, 0, 1152)]
-    # 本季的数字由 AI 写进去（“this quarter’s numbers”）
+    kids = [image("P01-sheet-paper", A2 + "page3-sheet.png", 0, 0, 1152)]
     kids.append(image("P01-q3", A + "page3-q3.png", WIN, WIN, 1080, wipe=wipe(3.4, 1.0), show=show(3.4)))
-    # 首帧就在：假设的季度会议
     x, y = C(468, 70)
     kids.append(text("P01-hypothetical", "HYPOTHETICAL\nQUARTERLY MEETING", x, y, size=30, color=CORAL, rotate=-3,
                      font={"lineHeight": 0.95}))
-    # 填好了：本季表头旁打个勾
     x, y = C(706, 380)
     kids.append(image("P01-filled", V + "props/check.png", x, y, 44, rotate=10, **pop(4.5)))
-    # 指着这个数字：圈出来，写 −19%
-    w, h = 190, 96
+    w, h = 176, 92
     cx, cy = C(*NUM)
     kids.append(path("P01-circle", cx - w / 2, cy - h / 2, w, h,
-                     [stroke(wobbly_ellipse(w / 2, h / 2, 82, 36, 5), CORAL, 5, t=7.45, dur=0.45)], show=show(7.45)))
-    x, y = C(612, 392)
-    kids.append(text("P01-drop", "−19%", x - 70, y - 4, size=26, color=CORAL, rotate=-8, **pop(7.95)))
-    # 老板的问题：便签贴在页右上空白处
+                     [stroke(wobbly_ellipse(w / 2, h / 2, 76, 34, 5), CORAL, 5, t=7.45, dur=0.45)], show=show(7.45)))
+    # −19% 紧挨着被圈的 3,910（只有订单降了），不贴表头
+    x, y = C(752, 430)
+    kids.append(text("P01-drop", "−19%", x, y, size=30, color=CORAL, rotate=-6, **pop(7.95)))
     x, y = C(785, 132)
     sticky = {"type": "part", "part": "sticky-note", "id": "P01-ask", "x": x, "y": y,
               "params": {"paper": "yellow", "width": 250, "title": "your boss asks:", "headline": "Why did\nthis drop?", "ink": "navy"}}
     sticky.update(land(8.9, dy=-36, rot0=-8, rot1=4))
     kids.append(sticky)
-    # 两个季度都在页上：表头下划线
     for i, (x0, x1) in enumerate([(372, 490), (576, 700)]):
         a, b = C(x0, 418)
         kids.append(path(f"P01-both-{i}", a - 4, b - 8, x1 - x0 + 8, 16,
                          [stroke(wobbly_line(4, 8, x1 - x0 + 4, 8, 20 + i), CORAL, 4, t=11.1 + 0.3 * i, dur=0.35)],
                          show=show(11.1 + 0.3 * i)))
-    # 连写原因的一栏都没有：画出空栏，写 Why?
     x0, y0, x1, y1 = COL
     a, b = C(x0, y0)
     w, h = x1 - x0, y1 - y0
@@ -253,262 +355,251 @@ def page3_elements():
                      [stroke(pts_d(box), NAVY, 4, t=13.9, dur=0.7), stroke(wobbly_line(6, 52, w - 6, 52, 31), NAVY, 3, t=14.5, dur=0.3)],
                      show=show(13.9)))
     kids.append(text("P01-why", "Why?", a + 14, b + 6, size=34, color=CORAL, wipe=wipe(14.42, 0.42), show=show(14.42)))
-    # P03 写进空栏：Change / Possible cause / Action，下面各一行模型写的字
     for i, (label, t) in enumerate([("Change", 30.0), ("Possible cause", 31.56), ("Action", 32.86)]):
         ry = b + 62 + i * 50
         kids.append(text(f"P03-{label.split()[-1].lower()}", label, a + 14, ry, size=24, color=NAVY, wipe=wipe(t, 0.5), show=show(t)))
         kids.append(path(f"P03-{label.split()[-1].lower()}-line", a + 14, ry + 30, w - 30, 14,
                          [stroke(scribble(2, 7, w - 40, 40 + i, amp=3.2, step=8), MUTED, 2.4, t=t + 0.45, dur=0.45)], show=show(t + 0.45)))
-    # 能拿数字检验：从“可能的原因”拉一条线回到数字，打勾
-    p0 = (x0 - 4, y0 + 135)
-    p1 = (NUM[0] + 52, NUM[1] + 14)
-    ln, hd = curve_arrow((p0[0] - 600, p0[1] - 380), (p1[0] - 600, p1[1] - 380), 26, 9)
-    ox, oy = C(600, 380)
-    kids.append(path("P03-check-arrow", ox, oy, 200, 140, [stroke(ln, CORAL, 4, t=36.0, dur=0.35), stroke(hd, CORAL, 4, t=36.3, dur=0.12)],
+    # 能拿数字检验：从空栏左边（可能的原因）拉一条线到 3,910 下沿，打勾
+    ox, oy = C(670, 470)
+    ln, hd = curve_arrow((x0 - 6 - 670, y0 + 150 - 470), (700 - 670, 492 - 470), -22, 9)
+    kids.append(path("P03-check-arrow", ox, oy, 140, 60, [stroke(ln, CORAL, 4, t=36.0, dur=0.35), stroke(hd, CORAL, 4, t=36.3, dur=0.12)],
                      show=show(36.0)))
-    x, y = C(990, 452)
+    x, y = C(1000, 452)
     kids.append(image("P03-check-1", V + "props/check.png", x, y, 42, rotate=-8, **pop(36.15)))
-    x, y = C(700, 520)
+    x, y = C(612, 506)
     kids.append(image("P03-check-2", V + "props/check.png", x, y, 38, rotate=12, **pop(36.45)))
-    # 页脚：Felix 的季度复盘示例（胶带标签）
     x, y = C(430, 578)
     kids.append({"type": "group", "id": "P03-felix", "x": x, "y": y, "width": 640, "height": 56, "rotate": -2.5,
                  "children": [image("P03-felix-tape", "@paper/tape/cream-long.png", 0, -10, 640, height=76, style={"objectFit": "fill"}),
                               text("P03-felix-text", "Quarterly review example · Felix Rieseberg", 34, 8, family="hand", size=24, color=NAVY)],
                  **pop(22.45, 0.85)})
-    # 页上的小东西（首帧就在）
+    # “for that conversation”：小炸回身用教鞭指老板的便签，从鞭尖画一条箭头过去（放在纸这个组里，推开幻灯片时跟着纸走）
+    tx, ty = tip(A2_, "left", POINTER_TIP)
+    ox, oy = 5770 - SHEET[0], 1660 - SHEET[1]
+    gx, gy = tx - SHEET[0], ty - SHEET[1]
+    ln, hd = curve_arrow((gx - 6 - ox, gy - 8 - oy), (5790 - SHEET[0] - ox, 1700 - SHEET[1] - oy), -16, 17)
+    kids.append(path("P02-link", ox, oy, 140, 170, [stroke(ln, CORAL, 4, t=18.95, dur=0.35), stroke(hd, CORAL, 4, t=19.27, dur=0.1)],
+                     show=show(18.95)))
     kids.append(image("P01-clip", V + "props/paperclip.png", 120, -26, 34, rotate=12))
     kids.append(image("P01-tab-coral", V + "props/tab-coral.png", -20, 190, 36, rotate=-90))
     kids.append(image("P01-tab-yellow", V + "props/tab-yellow.png", -18, 290, 34, rotate=-86))
-    group = {
+    # P03 小炸一推：幻灯片明显往左歪开
+    return {
         "type": "group", "id": "P01-page3", "x": SHEET[0], "y": SHEET[1], "width": 1152, "height": 672,
-        "rotate": {"keys": [{"t": 25.6, "v": -0.8}, {"t": 26.2, "v": -1.6, "ease": "cubic"}]},
+        "rotate": {"keys": [{"t": 25.6, "v": -0.8}, {"t": 26.2, "v": -2.6, "ease": "cubic"}]},
         "translateX": {"keys": [{"t": 25.6, "v": 0}, {"t": 26.2, "v": SHIFT, "ease": "cubic"}]},
         "children": kids,
     }
-    return group
 
 
 def records_elements():
-    """幻灯片背后的记录：一开始整张藏在第三页后面，P03 小炸一推，从页右边滑出来，停在小炸头顶上方。"""
+    """幻灯片背后的记录：藏在第三页右下、小炸推的那只手底下；一推，从他手边滑出来，升到他头顶右上方。"""
     out = []
-    for i, (name, fx, fy, rot, sx, sy) in enumerate([("orders", 5785, 1392, -5, 5420, 1420), ("tickets", 5985, 1446, 4, 5470, 1480)]):
-        t0 = 25.7 + 0.1 * i
+    for i, (name, fx, fy, rot, sx, sy) in enumerate([("orders", 5880, 1385, -5, 5530, 1730), ("tickets", 5990, 1445, 4, 5520, 1760)]):
+        t0 = 25.75 + 0.08 * i
         out.append(image(f"P03-records-{name}", A + f"records-{name}.png", fx, fy, 280,
-                         translateX={"keys": [{"t": t0, "v": sx - fx}, {"t": t0 + 0.55, "v": 0, "ease": "cubic"}]},
-                         translateY={"keys": [{"t": t0, "v": sy - fy}, {"t": t0 + 0.55, "v": 0, "ease": "cubic"}]},
-                         rotate={"keys": [{"t": t0, "v": 0}, {"t": t0 + 0.55, "v": rot, "ease": "cubic"}]}))
+                         translateX={"keys": [{"t": t0, "v": sx - fx}, {"t": t0 + 0.6, "v": 0, "ease": "cubic"}]},
+                         translateY={"keys": [{"t": t0, "v": sy - fy}, {"t": t0 + 0.6, "v": 0, "ease": "cubic"}]},
+                         rotate={"keys": [{"t": t0, "v": 0}, {"t": t0 + 0.6, "v": rot, "ease": "cubic"}]}))
     return out
 
 
 def zone_a_extras():
     out = []
-    # 页边：LAB NOTES 章、咖啡渍（首帧就在）
     out.append({"type": "part", "part": "stamp", "id": "A-lab", "x": 4545, "y": 1400, "width": 128, "rotate": -9,
                 "opacity": 0.9, "params": {"src": V + "props/stamp-lab.png"}})
     out.append(image("A-coffee", V + "props/coffee-ring.png", 4505, 1835, 190, opacity=0.45, rotate=20))
     # 记录 → 空栏的箭头（P03 “use those records”）
-    p0 = (5800, 1610)
+    p0 = (5900, 1600)
     col_top = canvas_of(COL[2] - 30, COL[1] + 8, shifted=True)
-    ln, hd = curve_arrow((p0[0] - 5560, p0[1] - 1560), (col_top[0] - 5560, col_top[1] - 1560), 40, 3)
-    out.append(path("P03-records-arrow", 5560, 1560, 300, 220, [stroke(ln, CORAL, 5, t=28.7, dur=0.5), stroke(hd, CORAL, 5, t=29.2, dur=0.12)],
+    ox, oy = col_top[0] - 20, p0[1] - 30
+    ln, hd = curve_arrow((p0[0] - ox, p0[1] - oy), (col_top[0] - ox, col_top[1] - oy), 40, 3)
+    out.append(path("P03-records-arrow", ox, oy, 320, 200, [stroke(ln, CORAL, 5, t=28.7, dur=0.5), stroke(hd, CORAL, 5, t=29.2, dur=0.12)],
                     show=show(28.7)))
-    # P02 倒回去：小炸边走，上方写出 Rewind.；他头顶上一只空着的提问框（光标在闪），旁边落下问题便签
-    out.append(path("P02-rewind-icon", 6380, 1462, 92, 56,
-                    [stroke("M 44 6 L 6 28 L 44 50 Z", NAVY, 5, t=15.9, dur=0.25), stroke("M 86 6 L 48 28 L 86 50 Z", NAVY, 5, t=16.1, dur=0.25)],
-                    show=show(15.9)))
-    out.append(text("P02-rewind", "Rewind.", 6484, 1444, size=60, color=NAVY, wipe=wipe(15.95, 0.5), show=show(15.95),
-                    font={"stroke": {"width": 1.8, "color": NAVY}}, rotate=-3))
-    blink = [{"t": 16.75, "v": 0}, {"t": 16.95, "v": 1}]
-    tt = 17.45
+    # P02 倒回去：教鞭一点，鞭尖上方弹出要问 AI 的那个输入框（撕下来的一小块界面）
+    blink = [{"t": 16.4, "v": 0}, {"t": 16.6, "v": 1}]
+    tt = 17.1
     while tt < 23.0:
         blink += [{"t": r3(tt), "v": 1}, {"t": r3(tt + 0.04), "v": 0}, {"t": r3(tt + 0.45), "v": 0}, {"t": r3(tt + 0.49), "v": 1}]
         tt += 0.9
-    box = [
-        text("P02-ask-label", "Ask AI", 22, 12, family="hand", size=24, color=MUTED),
-        path("P02-ask-line", 20, 100, 400, 12, [stroke(wobbly_line(2, 6, 398, 6, 91), INK, 3)]),
-        path("P02-ask-cursor", 30, 52, 8, 44, [stroke("M 4 2 L 4 42", NAVY, 4)], opacity={"keys": blink}),
-        text("P02-ask-q", "?", 380, 40, size=52, color=CORAL, rotate=8, wipe=wipe(18.3, 0.3), show=show(18.3)),
+    ix, iy = cc(18, 16)
+    kids = [
+        # ◀◀ 倒带的图形 + “会前”：不抄字幕里的 Rewind
+        path("P02-rewind-icon", ix, iy, 84, 46, [stroke("M 40 4 L 4 23 L 40 42 Z", NAVY, 5, t=15.9, dur=0.2),
+                                                 stroke("M 80 4 L 44 23 L 80 42 Z", NAVY, 5, t=16.05, dur=0.2)], show=show(15.9)),
+        text("P02-before", "before the meeting", *cc(116, 12), family="hand", size=30, color=CORAL, rotate=-2,
+             wipe=wipe(16.1, 0.55), show=show(16.1)),
+        # 输入框里一行字随着 “asked the AI to prepare” 打出来，光标跟着走，最后一个问号
+        path("P02-ask-typed", *cc(34, 112), 260, 30, [stroke(scribble(2, 15, 244, 57, amp=5, step=10), NAVY, 3, t=17.45, dur=0.85)],
+             show=show(17.45)),
+        path("P02-ask-cursor", *cc(34, 110), 8, 46, [stroke("M 4 2 L 4 44", NAVY, 4)], opacity={"keys": blink},
+             translateX={"keys": [{"t": 17.45, "v": 0}, {"t": 18.3, "v": 250}]}),
+        text("P02-ask-q", "?", *cc(300, 94), size=50, color=CORAL, rotate=8, wipe=wipe(18.3, 0.3), show=show(18.3)),
     ]
-    out.append({"type": "inkCard", "id": "P02-ask", "x": 6392, "y": 1546, "width": 440, "height": 140, "seed": 41, "fill": "card",
-                "strokeWidth": 4, "jag": 3, "rotate": -1.5, "children": box,
-                "opacity": spring(16.75, 0, 1), "scale": spring(16.75, 0.8, 1), "translateY": spring(16.75, -20, 0), "show": show(16.75)})
-    out.append(image("P02-blot", V + "paper/ink-blot.png", 6290, 1925, 60, rotate=18, **{"opacity": fade(16.4, 0.4, 0.55), "show": show(16.4)}))
-    sticky = {"type": "part", "part": "sticky-note", "id": "P02-prepare", "x": 6872, "y": 1452,
-              "params": {"paper": "kraft", "width": 262, "title": "rewind…", "headline": "What could\nyou have asked\nthe AI to prepare?", "ink": "navy"}}
-    sticky.update(land(18.44, dy=-30, rot0=4, rot1=-4))
-    out.append(sticky)
-    out.append(image("P02-star", V + "props/sticker-star-coral.png", 7108, 1440, 52, rotate=12, **pop(18.9)))
+    tapes = [tape("sage", -26, 10, 112, -26), tape("kraft", 380, 168, 104, 22)]
+    out.append(card("P02-ask", "card-ask", 6262, 1500, kids, tapes,
+                    {"rotate": -1.5, "opacity": spring(15.9, 0, 1), "scale": spring(15.9, 0.8, 1), "translateY": spring(15.9, 24, 0),
+                     "show": show(15.9)}))
+    out.append(image("P02-blot", V + "paper/ink-blot.png", 6770, 1556, 54, rotate=18, opacity=0.55))
+    out.append(image("P02-star", V + "props/sticker-star-coral.png", 6716, 1486, 46, rotate=12))
     return out
 
 
 # ======================================================================
 # C 三项决定（P04）
 # ======================================================================
-CARDS = [(7250, 1572, -6, 43.51), (7505, 1548, 2, 43.95), (7755, 1580, 5.5, 44.40)]
+DEC_X, DEC_Y = C3 + SLAP_REACH, 1550  # 三张卡落下时的卡面左上角
+DEC_ROT = [(-6, -3.5), (5, 1.5), (-3, 4.0)]  # 叠着时 / 推开后的转角
 
 
-def decision_card(i, x, y, rot, t):
-    w, h = 300, 400
-    kids = [
-        text(f"P04-card{i}-title", f"DECISION {i + 1}", 24, 20, size=30, color=NAVY),
-        path(f"P04-card{i}-rule", 18, 66, w - 36, 12, [stroke(wobbly_line(2, 6, w - 38, 6, 60 + i), INK, 3)]),
-        text(f"P04-card{i}-for", "For", 28, 82, family="hand", size=26, color="#3E7C59"),
-        text(f"P04-card{i}-against", "Against", 160, 82, family="hand", size=26, color=RED),
-        path(f"P04-card{i}-split", 146, 84, 10, 290, [stroke(wobbly_line(5, 2, 5, 288, 70 + i, amp=1.2), INK, 3)]),
-    ]
-    for j in range(3):
-        kids.append(path(f"P04-card{i}-for{j}", 26, 132 + j * 44, 112, 16,
-                         [stroke(scribble(2, 8, 104 - 14 * (j % 2), 80 + 10 * i + j, amp=3, step=8), MUTED, 2.6, t=48.21 + 0.12 * j + 0.1 * i, dur=0.3)],
-                         show=show(48.21 + 0.12 * j + 0.1 * i)))
-        kids.append(path(f"P04-card{i}-ag{j}", 160, 132 + j * 44, 116, 16,
-                         [stroke(scribble(2, 8, 108 - 18 * ((j + 1) % 2), 90 + 10 * i + j, amp=3, step=8), MUTED, 2.6, t=48.99 + 0.12 * j + 0.1 * i, dur=0.3)],
-                         show=show(48.99 + 0.12 * j + 0.1 * i)))
-    # 分歧：红色闪电压在正反两栏的分界上（P04 “where people might disagree”）
-    td = 51.95 + 0.28 * i
-    kids.append(path(f"P04-card{i}-clash", 116, 250, 70, 110,
-                     [stroke("M 40 4 L 16 50 L 44 52 L 22 104", RED, 6, t=td, dur=0.25)], show=show(td)))
-    card = {"type": "inkCard", "id": f"P04-card{i}", "x": x, "y": y, "width": w, "height": h, "seed": 21 + i, "fill": "card",
-            "strokeWidth": 4, "jag": 3, "children": kids, "rotate": rot,
-            "opacity": spring(t, 0, 1), "scale": spring(t, 0.75, 1),
-            "translateY": spring(t, -28, 0), "show": show(t)}
-    return card
+def decision_card(i):
+    k = DEC_K
+    kids = []
+    order = 2 - i  # 小炸在第三张卡右边写，离笔近的先写
+    for j in range(5):
+        tf = 48.21 + 0.09 * j + 0.06 * order
+        ta = 48.99 + 0.09 * j + 0.06 * order
+        kids.append(kpath(f"P04-card{i}-for{j}", *cc(16, 104 + 40 * j, k), 100, 16,
+                          [stroke(scribble(2, 8, 92 - 14 * (j % 2), 80 + 10 * i + j, amp=3, step=8), INK, 2.8, t=tf, dur=0.3)], k, show=show(tf)))
+        kids.append(kpath(f"P04-card{i}-ag{j}", *cc(136, 104 + 40 * j, k), 104, 16,
+                          [stroke(scribble(2, 8, 96 - 16 * ((j + 1) % 2), 90 + 10 * i + j, amp=3, step=8), INK, 2.8, t=ta, dur=0.3)], k,
+                          show=show(ta)))
+    td = 51.95 + 0.28 * order
+    kids.append(kpath(f"P04-card{i}-clash", *cc(96, 236, k), 60, 90, [stroke("M 36 4 L 12 42 L 38 44 L 16 86", RED, 6, t=td, dur=0.25)], k,
+                      show=show(td)))
+    tapes = [tape(["sage", "kraft", "cream"][i], 92, -20, 110, [-8, 6, -4][i])]
+    r0, r1 = DEC_ROT[i]
+    t = 43.5
+    anim = slapped(t, rot1=r0, rot0=r0 + 5)
+    if i:
+        anim["translateX"] = {"keys": [{"t": 44.15, "v": 0}, {"t": 44.65, "v": SPREAD * i, "ease": "cubic"}]}
+    anim["rotate"]["keys"] += [{"t": 44.15, "v": r0}, {"t": 44.65, "v": r1, "ease": "cubic"}]
+    return card(f"P04-card{i}", f"card-decision-{i + 1}", DEC_X, DEC_Y, kids, tapes, anim)
 
 
 def zone_c():
-    out = [{"type": "part", "part": "stamp", "id": "P04-then", "x": 7120, "y": 1376, "width": 138, "params": {"src": V + "props/stamp-then.png"},
-            **slam(38.83, -7)}]
-    out.append(text("P04-title", "What happens after that?", 7290, 1362, size=72, color=INK, wipe=wipe(38.95, 0.9), show=show(38.95),
-                    font={"stroke": {"width": 2.2, "color": INK}, "letterSpacing": 0.01}))
-    # “called a meeting to make decisions”：一张会议邀请先贴上来，议程三行空着；三张决定卡随后叠在它前面
-    inv = [text("P04-invite-title", "MEETING", 20, 12, size=30, color=NAVY),
-           text("P04-invite-when", "Thu 10:00 · decisions", 20, 52, family="hand", size=22, color=MUTED)]
+    out = []
+    # “What happens after that?”：小炸把问题便签拍在身旁，上面盖着 THEN 章
+    sticky = {"type": "part", "part": "sticky-note", "id": "P04-ask", "x": C1 + SLAP_REACH, "y": 1662,
+              "params": {"paper": "yellow", "width": 300, "headline": "What happens\nafter that?", "ink": "navy",
+                         "children": [{"type": "part", "part": "stamp", "id": "P04-then", "x": 160, "y": -28, "width": 120, "rotate": 8,
+                                       "params": {"src": V + "props/stamp-then.png"}}]}}
+    sticky.update(slapped(38.85, rot1=-3))
+    out.append(sticky)
+    # “called a meeting to make decisions”：会议邀请拍上来；“make decisions” 时议程三行各冒出一个问号
+    kids = []
     for j in range(3):
         tj = 42.03 + 0.14 * j
-        inv.append(text(f"P04-invite-n{j}", f"{j + 1}.", 22, 88 + j * 30, family="hand", size=22, color=NAVY, wipe=wipe(tj, 0.12), show=show(tj)))
-        inv.append(path(f"P04-invite-l{j}", 48, 104 + j * 30, 200, 8, [stroke(wobbly_line(2, 4, 198, 4, 97 + j, amp=1), MUTED, 2.4, t=tj + 0.05, dur=0.2)],
-                        show=show(tj + 0.05)))
-    out.append({"type": "inkCard", "id": "P04-invite", "x": 7560, "y": 1478, "width": 300, "height": 190, "seed": 45, "fill": "card",
-                "strokeWidth": 3, "jag": 2, "rotate": 2.5, "children": inv,
-                "opacity": spring(41.45, 0, 1), "scale": spring(41.45, 0.75, 1), "translateY": spring(41.45, -24, 0), "show": show(41.45)})
-    for i, (x, y, rot, t) in enumerate(CARDS):
-        out.append(decision_card(i, x, y, rot, t))
-    # 会议室的门：“called a meeting” 时画出来；“You can walk in” 时小炸走进去
-    out.append(path("P04-door", 8360, 1640, 190, 410,
-                    [stroke("M 8 408 L 10 8 L 180 6 L 182 408", INK, 5, t=41.37, dur=0.4),
-                     stroke("M 150 220 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0", INK, 4, t=41.72, dur=0.1)],
-                    show=show(41.37)))
-    out.append(text("P04-door-label", "MEETING\nROOM", 8388, 1662, size=26, color=NAVY, font={"lineHeight": 0.95}, wipe=wipe(41.5, 0.35),
-                    show=show(41.5)))
-    out.append(image("C-dot", V + "props/sticker-dot-yellow.png", 8196, 1404, 30, rotate=-8, **pop(39.6)))
-    out.append(image("C-tab", V + "props/tab-navy.png", 8062, 1556, 36, rotate=14, **pop(44.6)))
+        kids.append(text(f"P04-invite-q{j}", "?", *cc(54, 134 + 28 * j, 1.1), size=26, color=CORAL, rotate=6, **pop(tj, 0.5)))
+    out.append(card("P04-invite", "card-meeting", C2 + SLAP_REACH, 1665, kids, [tape("cream", 116, -18, 116, -4)],
+                    slapped(41.37, rot1=2.5)))
+    # 三张决定卡：一叠拍下来（43.5），再一推摊开；z 小的在下面，推得最远的在最上面
+    for i in range(3):
+        out.append(decision_card(i))
+    # 会议室的门：一开始就画在纸上；“You can walk in” 时小炸走进去
+    out.append(path("P04-door", DOOR_X, 1640, 190, 410,
+                    [{"d": "M 8 408 L 10 8 L 180 6 L 182 408 Z", "stroke": INK, "strokeWidth": 5, "fill": "#D9B68C", "linejoin": "round"},
+                     stroke("M 30 400 L 31 120 L 160 118 L 161 400", "#B8916A", 3),
+                     {"d": "M 150 250 m -8 0 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0", "stroke": INK, "strokeWidth": 3, "fill": "#F2D27A"},
+                     {"d": "M 26 22 L 164 20 L 166 92 L 24 94 Z", "stroke": NAVY, "strokeWidth": 3, "fill": NAVY, "linejoin": "round"}]))
+    out.append(text("P04-door-label", "MEETING\nROOM", DOOR_X + 38, 1666, size=26, color="#FFFDF8", font={"lineHeight": 0.95}))
     return out
 
 
 # ======================================================================
 # D 再问一次（P05）
 # ======================================================================
-CAL = (9080, 1440)  # 日历撕边图左上角
-CAL_W = 1020
-CAL_K = CAL_W / 992
-
-
-def cal_xy(x, y):
-    """日历原图内容坐标（920×270）→ 画布坐标。"""
-    return CAL[0] + (36 + x) * CAL_K, CAL[1] + (36 + y) * CAL_K
-
-
-def week_x(i):
-    return cal_xy(30 + (700 - 30) * i / 13, 0)[0]
-
-
 def zone_d():
-    out = [{"type": "part", "part": "stamp", "id": "P05-next", "x": 9100, "y": 1372, "width": 140, "params": {"src": V + "props/stamp-next.png"},
-            **slam(53.82, -6)}]
-    out.append(text("P05-title", "Ask it once more.", 9270, 1366, size=56, color=INK, wipe=wipe(53.95, 0.8), show=show(53.95),
-                    font={"stroke": {"width": 2, "color": INK}}))
-    out.append(image("P05-calendar", A + "calendar-q3.png", CAL[0], CAL[1], CAL_W, rotate=-0.6, **pop(55.1, 0.85)))
-    gy0, gy1 = cal_xy(0, 92)[1], cal_xy(0, 222)[1]
-    # 早期的问题（W3）
-    fx = week_x(2.35)
-    out.append(path("P05-flag", fx - 6, gy0 + 4, 60, 72,
-                    [stroke("M 6 70 L 6 4", INK, 4), {"d": "M 8 6 L 50 16 L 8 30 Z", "stroke": RED, "strokeWidth": 3, "fill": RED, "linejoin": "round"}],
-                    **pop(56.36, 0.6)))
-    out.append(text("P05-trouble", "trouble starts", fx + 50, gy0 + 6, family="hand", size=26, color=RED, rotate=-2, **pop(56.6, 0.85)))
-    # 为什么要等到季末开会？
-    mx0, my0 = cal_xy(722, 92)
-    mx1, my1 = cal_xy(890, 222)
-    ox, oy = 9250, 1420
-    ln, hd = curve_arrow((fx + 60 - ox, gy0 - 22 - oy), (mx0 + 20 - ox, my0 - 14 - oy), -46, 12)
-    out.append(path("P05-wait-arrow", ox, oy, 800, 300, [stroke(ln, CORAL, 4, t=59.0, dur=0.7), stroke(hd, CORAL, 4, t=59.7, dur=0.12)],
-                    show=show(59.0)))
-    out.append(text("P05-wait", "why wait?", 9545, 1462, family="hand", size=28, color=CORAL, rotate=-2, wipe=wipe(59.05, 0.5), show=show(59.05)))
-    w, h = (mx1 - mx0) + 60, (my1 - my0) + 50
-    out.append(path("P05-meeting-ring", mx0 - 30, my0 - 25, w, h,
-                    [stroke(wobbly_ellipse(w / 2, h / 2, w / 2 - 6, h / 2 - 6, 14), CORAL, 5, t=59.94, dur=0.45)], show=show(59.94)))
-    # 逐日检查：13 周 × 5 天的小勾一格格画出来
-    ticks = []
-    gx0, gx1 = week_x(0), week_x(13)
-    for d in range(65):
-        x = gx0 + (gx1 - gx0) * (d + 0.5) / 65 - gx0 + 6
-        ticks.append(f"M {x - 3:.1f} 70 L {x:.1f} 78 L {x + 5:.1f} 60")
-    out.append(path("P05-daily", gx0 - 6, gy0 + 6, gx1 - gx0 + 12, 96, [stroke(" ".join(ticks), NAVY, 2.6, t=62.12, dur=1.2)], show=show(62.12)))
-    out.append(text("P05-daily-label", "daily check", week_x(10.2), gy0 + 90, family="hand", size=24, color=NAVY, wipe=wipe(62.4, 0.4), show=show(62.4)))
-    # 只在重要变化时报警：落在早期那一天
-    ax = gx0 + (gx1 - gx0) * (11 + 0.5) / 65
-    out.append({"type": "group", "id": "P05-alert", "x": ax - 24, "y": gy0 + 52, "width": 48, "height": 48,
-                "children": [path("P05-alert-dot", 0, 0, 48, 48, [{"d": "M 24 3 a 21 21 0 1 0 0.1 0 Z", "stroke": RED, "strokeWidth": 3, "fill": RED}]),
-                             text("P05-alert-mark", "!", 16, 2, size=34, color="#FFFDF8")],
-                **pop(63.10, 0.5)})
-    out.append(text("P05-alert-label", "alert!", ax + 28, gy0 + 92, family="marker", size=24, color=RED, rotate=-4, **pop(63.3, 0.8)))
-    # “early enough to move people or money”：小炸把便签拍在身旁、日历下方
-    sticky = {"type": "part", "part": "sticky-note", "id": "P05-move", "x": 9124, "y": 1786,
-              "params": {"paper": "yellow", "width": 236, "title": "early enough to", "headline": "move people\nor money", "ink": "navy"}}
-    sticky.update(land(57.62, dy=-26, rot0=6, rot1=3))
+    out = []
+    sticky = {"type": "part", "part": "sticky-note", "id": "P05-ask", "x": D1 + SLAP_REACH, "y": 1684,
+              "params": {"paper": "kraft", "width": STICKY5_W, "headline": "Ask it\nonce more.", "ink": "navy",
+                         "children": [{"type": "part", "part": "stamp", "id": "P05-next", "x": 128, "y": -26, "width": 116, "rotate": -7,
+                                       "params": {"src": V + "props/stamp-next.png"}}]}}
+    sticky.update(slapped(54.3, rot1=2))
     out.append(sticky)
-    w2, h2 = 92, 92
-    out.append(path("P05-alert-ring", ax - w2 / 2, gy0 + 76 - h2 / 2, w2, h2,
-                    [stroke(wobbly_ellipse(w2 / 2, h2 / 2, 40, 40, 16), CORAL, 4, t=64.6, dur=0.4)], show=show(64.6)))
+    # 季度日历一开始就钉在纸上（不是凭空出现），格子底边在小炸举高教鞭能点到的高度
+    K = CAL_K
+    out.append(card("P05-calendar", "calendar-q3", CAL_L, CAL_T, [],
+                    [tape("sage", -24, 4, 110, -28), tape("kraft", card_w("calendar-q3") - 110, 236, 110, 24)], {"rotate": -0.6}))
+    # 早期的问题（W3）：教鞭尖插一面旗
+    fx = FLAG_X
+    out.append(path("P05-flag", fx - 6, GRID_B - 92, 64, 94,
+                    [stroke("M 6 92 L 6 6", INK, 4), {"d": "M 8 8 L 56 20 L 8 36 Z", "stroke": RED, "strokeWidth": 3, "fill": RED, "linejoin": "round"}],
+                    **pop(56.36, 0.6)))
+    out.append(text("P05-trouble", "trouble starts", fx - 8, GRID_T + 22, family="hand", size=24, color=RED, rotate=-2, **pop(56.6, 0.85)))
+    # “move people or money”：旗旁边画一个小人和一个 $，各带一个往前挪的箭头（不抄字幕）
+    px0, py0 = fx + 62, GRID_T + 56
+    person = ["M 12 4 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0", "M 12 12 L 12 30 M 2 20 L 22 20 M 12 30 L 4 42 M 12 30 L 20 42"]
+    out.append(path("P05-people", px0, py0, 28, 46, [stroke(d, NAVY, 3, t=57.54, dur=0.25) for d in person], show=show(57.54)))
+    out.append(path("P05-people-arrow", px0 + 30, py0 + 12, 44, 20, [stroke("M 2 10 L 38 10", NAVY, 3, t=57.8, dur=0.15),
+                                                                     stroke(arrow_head(38, 10, 0, 9), NAVY, 3, t=57.95, dur=0.08)], show=show(57.8)))
+    out.append(text("P05-money", "$", px0 + 84, py0 - 4, size=38, color=GREEN, **pop(58.1, 0.6)))
+    out.append(path("P05-money-arrow", px0 + 110, py0 + 12, 44, 20, [stroke("M 2 10 L 38 10", GREEN, 3, t=58.15, dur=0.12),
+                                                                     stroke(arrow_head(38, 10, 0, 9), GREEN, 3, t=58.25, dur=0.06)], show=show(58.15)))
+    # 为什么要等到季末开会？小炸沿着日历走过去，箭头跟着他从旗画到季会那一格
+    mx0, mx1 = CAL_L + 476 * K, CAL_L + 616 * K
+    ox, oy = fx - 20, CAL_T - 40
+    ln, hd = curve_arrow((fx + 10 - ox, GRID_T - 4 - oy), (mx0 + 30 - ox, GRID_T - 4 - oy), -46, 12)
+    out.append(path("P05-wait-arrow", ox, oy, mx0 - fx + 120, 200, [stroke(ln, CORAL, 4, t=59.0, dur=0.6), stroke(hd, CORAL, 4, t=59.58, dur=0.1)],
+                    show=show(59.0)))
+    out.append(text("P05-wait", "why wait?", (fx + mx0) / 2 - 50, CAL_T - 44, family="hand", size=30, color=CORAL, rotate=-2,
+                    wipe=wipe(59.1, 0.45), show=show(59.1)))
+    w, h = (mx1 - mx0) + 50, (GRID_B - GRID_T) + 44
+    out.append(path("P05-meeting-ring", mx0 - 25, GRID_T - 22, w, h,
+                    [stroke(wobbly_ellipse(w / 2, h / 2, w / 2 - 6, h / 2 - 6, 14), CORAL, 5, t=59.94, dur=0.45)], show=show(59.94)))
+    # 逐日检查：小炸回身，鞭尖点在头几周，65 个小勾从那里一格格往右画
+    ticks = []
+    gx0, gx1 = cal_x(0), cal_x(13)
+    for d in range(65):
+        x = (gx1 - gx0) * (d + 0.5) / 65 + 6
+        ticks.append(f"M {x - 3:.1f} 26 L {x:.1f} 34 L {x + 5:.1f} 16")
+    out.append(path("P05-daily", gx0 - 6, GRID_B - 40, gx1 - gx0 + 12, 40, [stroke(" ".join(ticks), NAVY, 2.6, t=62.12, dur=1.2)], show=show(62.12)))
+    out.append(text("P05-daily-label", "daily check", gx0 + 4, GRID_B + 16, family="hand", size=26, color=NAVY, wipe=wipe(62.4, 0.4),
+                    show=show(62.4)))
+    # 报警落在早期那一天（旗杆脚下），不等季会
+    ax = gx0 + (gx1 - gx0) * (11 + 0.5) / 65
+    out.append({"type": "group", "id": "P05-alert", "x": ax - 18, "y": GRID_B - 38, "width": 36, "height": 36,
+                "children": [path("P05-alert-dot", 0, 0, 36, 36, [{"d": "M 18 2 a 16 16 0 1 0 0.1 0 Z", "stroke": RED, "strokeWidth": 3, "fill": RED}]),
+                             text("P05-alert-mark", "!", 11, -2, size=28, color="#FFFDF8")],
+                **pop(63.10, 0.5)})
+    out.append(text("P05-alert-label", "alert!", ax - 90, GRID_B - 74, family="marker", size=24, color=RED, rotate=-4, **pop(63.22, 0.8)))
     return out
+
+
+BT_K = CARD["card-backtest"][1]
+BT_W, BT_H = round(300 * BT_K), round(236 * BT_K)
+PL_K = CARD["card-parallel"][1]
+PL_W = round(280 * PL_K)
+FINAL_T = 1640  # 末两张卡的上沿
 
 
 def final_cards():
     out = []
-    bt = [
-        text("P05-bt-title", "HISTORICAL\nBACKTEST", 26, 20, size=32, color=NAVY, font={"lineHeight": 0.95}),
-        text("P05-bt-sub", "try it against past data", 26, 100, family="hand", size=22, color=MUTED),
-        path("P05-bt-rule", 20, 138, 340, 10, [stroke(wobbly_line(2, 5, 338, 5, 81), INK, 3)]),
-        text("P05-bt-lead", "Lead time:  ____ days", 26, 166, family="hand", size=28, color=NAVY),
-        text("P05-bt-false", "False alarms:  ____", 26, 226, family="hand", size=28, color=NAVY),
-        text("P05-bt-note", "to be measured", 26, 300, family="hand", size=22, color=CORAL),
-    ]
-    out.append({"type": "inkCard", "id": "P05-backtest", "x": 10175, "y": 1452, "width": 380, "height": 380, "seed": 51, "fill": "card",
-                "strokeWidth": 4, "jag": 3, "rotate": -3, "children": bt,
-                "opacity": spring(66.6, 0, 1), "scale": spring(66.6, 0.75, 1), "translateY": spring(66.6, -28, 0), "show": show(66.6)})
-    sb = [
-        text("P05-sb-title", "RUN SIDE BY SIDE", 26, 20, size=30, color=NAVY),
-        text("P05-sb-sub", "for one quarter", 26, 62, family="hand", size=24, color=MUTED),
-        path("P05-sb-rule", 20, 100, 360, 10, [stroke(wobbly_line(2, 5, 358, 5, 82), INK, 3)]),
-        text("P05-sb-daily", "Daily check", 26, 124, family="hand", size=28, color=NAVY),
-        text("P05-sb-daily-n", "caught:  ____", 46, 160, family="hand", size=26, color=NAVY),
-        text("P05-sb-q", "Quarterly report", 26, 214, family="hand", size=28, color=NAVY),
-        text("P05-sb-q-n", "caught:  ____", 46, 250, family="hand", size=26, color=NAVY),
-        path("P05-sb-compare", 300, 150, 60, 130, [stroke("M 10 14 Q 52 64 10 116", CORAL, 4, t=70.7, dur=0.35),
-                                                   stroke(arrow_head(10, 14, math.radians(-120), 12), CORAL, 4, t=71.0, dur=0.1),
-                                                   stroke(arrow_head(10, 116, math.radians(120), 12), CORAL, 4, t=71.0, dur=0.1)],
-             show=show(70.7)),
-    ]
-    out.append({"type": "inkCard", "id": "P05-parallel", "x": 10585, "y": 1466, "width": 400, "height": 360, "seed": 52, "fill": "card",
-                "strokeWidth": 4, "jag": 3, "rotate": 2.5, "children": sb,
-                "opacity": spring(68.1, 0, 1), "scale": spring(68.1, 0.75, 1), "translateY": spring(68.1, -28, 0), "show": show(68.1)})
-    out.append({"type": "part", "part": "stamp", "id": "P05-proposed", "x": 10700, "y": 1392, "width": 236,
-                "params": {"src": A + "stamp-proposed.png"}, **slam(69.6, -6)})
-    out.append(image("D-clip", V + "props/paperclip.png", 10230, 1428, 30, rotate=-14, **pop(66.75)))
+    bx = P_ - SLAP_REACH - BT_W
+    sx = C15 - SLAP_REACH - PL_W
+    # “against past data”：往季的两页复盘缩略图、下一季的日历，一开始就钉在纸上
+    out.append(card("D-past-q1", "past-q1", bx - 6, 1392, [], [tape("cream", 120, -18, 104, -4)], {"rotate": -5}))
+    out.append(card("D-past-q2", "past-q2", bx + 44, 1438, [], [tape("sage", 236, -16, 100, 7)], {"rotate": 3.5}))
+    out.append(card("D-cal-q4", "calendar-q4", sx - 50, 1436, [], [tape("kraft", -22, 6, 96, -24), tape("sage-flat", 440, 0, 96, 18)],
+                    {"rotate": 1.2}))
+    # “Try it against past data”：小炸回身把回测卡拍在身后（左边），压在往季复盘上
+    kids = [text("P05-bt-note", "to be measured", *cc(18, 194, BT_K), family="hand", size=26, color=CORAL, rotate=-2),
+            image("D-clip", V + "props/paperclip.png", *cc(16, -26, BT_K), 32, rotate=-14)]
+    out.append(card("P05-backtest", "card-backtest", bx, FINAL_T, kids, [tape("sage", 150, -20, 120, -6)], slapped(66.7, rot1=-2.5)))
+    # “run it alongside the quarterly report”：走到 c15，把并行卡拍在回测卡旁边
+    kids = [kpath("P05-sb-compare", *cc(206, 118, PL_K), 60, 110, [stroke("M 10 14 Q 48 56 10 98", CORAL, 4, t=70.7, dur=0.35),
+                                                                stroke(arrow_head(10, 14, math.radians(-120), 11), CORAL, 4, t=71.0, dur=0.1),
+                                                                stroke(arrow_head(10, 98, math.radians(120), 11), CORAL, 4, t=71.0, dur=0.1)],
+                  PL_K, show=show(70.7))]
+    out.append(card("P05-parallel", "card-parallel", sx, FINAL_T, kids, [tape("kraft", 120, -20, 120, 5)], slapped(68.9, rot1=2.0)))
+    out.append({"type": "part", "part": "stamp", "id": "P05-proposed", "x": sx + 150, "y": 1876, "width": 190,
+                "params": {"src": A + "stamp-proposed.png"}, **slam(69.7, -6)})
     return out
 
 
 # ======================================================================
-# 路线：小炸的走位、动作、道具，镜头
+# 路线：小炸的走位、动作、道具；镜头
 # ======================================================================
 class Plan:
     def __init__(self, x0):
@@ -548,7 +639,7 @@ class Plan:
         return k
 
     def glide(self, t1, x, y, sc, step=0.1):
-        """从上一个镜头关键帧平滑漂到 (x, y, sc)：密集的 linear 关键帧，按 smoothstep 走（两端慢、中段快，不顿）。"""
+        """从上一个镜头关键帧平滑漂到 (x, y, sc)：密集的 linear 关键帧，按 smoothstep 走。"""
         k0 = self.cam[-1]
         t0 = k0["t"]
         n = max(2, int(round((t1 - t0) / step)))
@@ -562,126 +653,184 @@ class Plan:
         self.sfx.append({"src": V + f"sfx/{name}.wav", "at": r3(at), "volume": vol})
 
 
-A0, A1, A2, A4, A5 = 5960, 5725, 6620, 5880, 6100
-C1a, C1, C1d = 7150, 8230, 8455
-D1, D2, C15 = 9000, 10150, 11210
-C15_FRAME = (10847.5, 1737.5, 0.8)
-END_FRAME = (10934.228, 1737.591, 0.8504)  # P06 起第一帧镜头（71.95 秒，原样保留）
+def zig_smooth(path, t, w=0.3, n=7):
+    return sum(sample_path(path, t - w + 2 * w * i / (n - 1))[0] for i in range(n)) / n
+
+
+def cam_track(path, anchors, t0, t1, step=0.1):
+    """镜头跟着小炸：anchors 是 (t, kind, x 或偏移, y, scale)。kind 为 "abs" 时 x 是画布坐标，"rel" 时是相对小炸（平滑后）的横向偏移。
+    相邻两个锚点之间偏移、y、缩放按 smoothstep 过渡，x = 小炸平滑位置 + 偏移：走路时镜头和他一起走，不抢跑。"""
+    pts = []
+    for t, kind, v, y, s in anchors:
+        zx = zig_smooth(path, t)
+        pts.append((t, v - zx if kind == "abs" else v, y, s, kind == "abs", v))
+    times = sorted(set([r3(t0 + i * step) for i in range(int(round((t1 - t0) / step)) + 1)] + [r3(p[0]) for p in pts]))
+    keys = []
+    for t in times:
+        if t < pts[0][0] - 1e-9 or t > pts[-1][0] + 1e-9:
+            continue
+        for a, b in zip(pts, pts[1:]):
+            if a[0] - 1e-9 <= t <= b[0] + 1e-9:
+                break
+        u = smoothstep((t - a[0]) / (b[0] - a[0]))
+        off = a[1] + (b[1] - a[1]) * u
+        y = a[2] + (b[2] - a[2]) * u
+        s = math.exp(math.log(a[3]) + (math.log(b[3]) - math.log(a[3])) * u)
+        x = zig_smooth(path, t) + off
+        if abs(t - a[0]) < 1e-9 and a[4]:
+            x = a[5]
+        if abs(t - b[0]) < 1e-9 and b[4]:
+            x = b[5]
+        keys.append({"t": r3(t), "x": r3(x), "y": r3(y), "scale": round(s, 4), "ease": "linear"})
+    keys[0].pop("ease", None)
+    return keys
 
 
 def opening_route():
     p = Plan(A0)
     L, R = "left", "right"
     # ---- P01 -------------------------------------------------------
-    p.key(0, 5250, 1800, 0.78)  # 首帧：第三页居中
     p.act("talk", L, 0, 1.5)
     p.act("present", L, 1.5, 3.2)
-    p.glide(1.6, 5340, 1800, 0.78)  # 开口时镜头缓缓往小炸这边带
     p.act("point", L, 3.2, 4.75)
-    p.key(4.7, 5450, 1820, 0.88, "cubic")  # 推近：AI 把本季数字写进模板
     p.act("talk", L, 4.75, 5.3)
     p.walk(A1, 5.3, 6.9)  # 走到页前，教鞭够得着那个数字
-    p.key(7.3, 5480, 1835, 1.0, "cubic")
     p.act("point", L, 6.9, 8.6)
     p.hold("pointer", 6.9, 8.55)
-    p.key(8.6, 5482, 1836, 1.03)
     p.act("slap", L, 8.6, 9.4)  # 老板的便签拍上去（8.9）
     p.act("point", L, 9.4, 10.85)
     p.hold("pointer", 9.45, 10.85)
-    p.glide(9.7, 5530, 1820, 1.03)  # 便签拍上去时镜头往便签那边带
-    p.walk(A0, 10.85, 11.95)  # 退开 → 拉远
-    p.key(12.3, 5360, 1800, 0.80, "cubic")
+    p.walk(A0, 10.85, 11.95)
     p.act("present", L, 11.95, 13.4)
-    p.glide(13.4, 5410, 1798, 0.81)
-    p.act("point", L, 13.4, 15.75)
-    p.hold("pen", 13.45, 15.6)
-    p.key(15.0, 5560, 1800, 0.90, "cubic")  # 推近空栏
+    p.act("point", L, 13.4, 14.95)  # 用笔画出空栏
+    p.hold("pen", 13.45, 14.9)
     # ---- P02 -------------------------------------------------------
-    p.glide(15.75, 5590, 1800, 0.90)
-    p.walk(A2, 15.75, 17.65)
-    p.key(17.95, 6560, 1790, 0.82, "cubic")
-    p.act("think", L, 17.65, 20.45)
-    p.glide(20.45, 6690, 1780, 0.82)  # 想的时候镜头慢慢移向问题便签
+    p.walk(A2_, 14.95, 15.85)
+    p.act("point", R, 15.85, 17.2)  # 举高教鞭一点，鞭尖上方弹出要问 AI 的输入框
+    p.hold("pointer-up", 15.85, 17.15)
+    p.act("think", R, 17.2, 18.75)
+    p.act("point", L, 18.75, 20.45)  # 回身指老板的便签（that conversation）
+    p.hold("pointer", 18.8, 20.4)
     # ---- P03 -------------------------------------------------------
     p.walk(A0, 20.45, 22.15)
-    p.key(22.45, 5400, 1800, 0.80, "cubic")
-    p.act("slap", L, 22.15, 23.05)  # Felix 的标签拍上去（22.45）
-    p.act("talk", L, 23.05, 25.45)
-    p.key(25.45, 5470, 1800, 0.80)  # 讲话时缓缓平移
-    p.act("push", L, 25.45, 26.6)  # 推开幻灯片，背后的记录滑出来
-    p.key(26.7, 5620, 1790, 0.86, "cubic")
-    p.walk(A4, 26.6, 27.3)
-    p.key(27.6, 5600, 1795, 0.865, "cubic")
-    p.act("talk", L, 27.3, 28.4)
-    p.act("point", R, 28.4, 29.45)  # 指身后的记录，箭头连到空栏
-    p.glide(29.45, 5630, 1780, 0.90)
-    p.act("point", L, 29.45, 34.05)
-    p.hold("pen", 29.55, 33.5)
-    p.key(33.4, 5560, 1810, 0.98, "cubic")  # 写进空栏时推近
-    p.key(34.05, 5560, 1810, 0.98)
-    p.walk(A5, 34.05, 34.9)  # 退开 → 拉远
-    p.key(35.2, 5480, 1795, 0.78, "cubic")
-    p.act("talk", L, 34.9, 35.7)
-    p.act("point", L, 35.7, 36.75)
-    p.key(36.75, 5640, 1795, 0.80, "cubic")  # 打勾时镜头往右带一点，给下一段走路留出画面
+    p.act("slap", L, 22.15, 22.95)  # Felix 的标签拍上去（22.45）
+    p.act("present", L, 22.95, 24.3)
+    p.act("talk", L, 24.3, 25.45)
+    p.act("push", L, 25.45, 26.5)  # 推开幻灯片，记录从他手边滑出来
+    p.walk(A3, 26.5, 27.3)  # 90 像素走 0.8 秒（112 像素/秒；动作库在这里最快约 123）
+    p.act("present", R, 27.3, 28.6)  # 抬手指头顶右上的记录
+    p.walk(A0, 28.6, 29.4)
+    p.act("point", L, 29.4, 33.5)  # 把三项写进空栏
+    p.hold("pen", 29.5, 33.45)
+    p.act("talk", L, 33.5, 34.05)
+    p.walk(A5, 34.05, 34.9)
+    p.act("present", L, 34.9, 36.0)
+    p.act("point", L, 36.0, 36.6)  # 鞭尖点在空栏上，箭头拉回 3,910
+    p.hold("pointer", 36.0, 36.55)
     # ---- P04 -------------------------------------------------------
-    p.walk(C1a, 36.75, 39.4)
-    p.key(39.7, 7600, 1790, 0.80, "cubic")
-    p.act("present", R, 39.4, 40.5)
-    p.key(40.5, 7610, 1790, 0.80)
-    p.walk(C1, 40.5, 43.2)  # 走向会议室，门和议程在前面画出来
-    p.key(43.5, 7880, 1790, 0.80, "cubic")
-    p.act("present", L, 43.2, 45.4)
-    p.act("talk", L, 45.4, 47.6)
-    p.key(47.6, 7870, 1792, 0.82)
-    p.act("point", L, 47.6, 50.1)
-    p.hold("pen", 47.65, 50.0)
-    p.key(49.8, 7820, 1800, 0.94, "cubic")
-    p.act("idle", L, 50.1, 50.6)
-    p.glide(50.6, 7852, 1795, 0.94)
-    p.walk(C1d, 50.6, 51.4)  # 走进“会议室”
-    p.key(51.7, 7930, 1795, 0.86, "cubic")
-    p.act("point", L, 51.4, 52.7)  # 回头指出分歧
-    p.key(52.7, 7940, 1795, 0.86)
+    p.walk(C1, 36.6, 38.55)
+    p.act("slap", R, 38.55, 39.35)  # 问题便签（38.85）
+    p.walk(C2, 39.35, 41.07)
+    p.act("slap", R, 41.07, 41.87)  # 会议邀请（41.37）
+    p.walk(C3, 41.87, 43.2)
+    p.act("slap", R, 43.2, 44.0)  # 三张决定卡一叠拍下（43.5）
+    p.act("push", R, 44.0, 45.0)  # 一推摊开（44.15–44.65）
+    p.walk(C4, 45.0, 47.4)  # “For each one”：沿着三张卡走到最右边
+    p.act("point", L, 47.4, 49.9)  # 拿笔，正反理由写上去
+    p.hold("pen", 47.45, 49.85)
+    p.walk(DOOR, 49.9, 51.4)  # “You can walk in”
+    p.act("point", L, 51.4, 52.7)  # 从门里回头指出分歧
+    p.hold("pointer", 51.45, 52.65)
     # ---- P05 -------------------------------------------------------
-    p.walk(D1, 52.7, 55.0)
-    p.key(55.3, 9420, 1790, 0.80, "cubic")
-    p.act("present", R, 55.0, 56.1)
-    p.act("point", R, 56.1, 57.3)
-    p.key(57.3, 9440, 1790, 0.80)
-    p.act("slap", R, 57.3, 58.4)  # 拍上“move people or money”（57.6）
-    p.key(58.4, 9452, 1790, 0.80)
-    p.walk(D2, 58.4, 61.2)
-    p.key(61.5, 9700, 1790, 0.80, "cubic")
-    p.act("talk", L, 61.2, 61.6)
-    p.act("point", L, 61.6, 65.0)
-    p.hold("pen", 61.65, 63.45)
-    p.key(63.6, 9660, 1790, 0.92, "cubic")
-    p.act("talk", L, 65.0, 65.6)
-    p.key(65.6, 9800, 1795, 0.92)  # 讲话时镜头往右带，给走去 c15 留出画面
-    p.walk(C15, 65.6, 68.4)
-    p.key(68.4, *C15_FRAME, "cubic")
-    p.act("present", L, 68.4, 69.4)
-    p.act("point", L, 69.4, 70.8)
-    p.act("talk", L, 70.8, OUT_T)
-    p.key(OUT_T, *END_FRAME, "cubic")
+    p.walk(D1, 52.7, 54.0)
+    p.act("slap", R, 54.0, 54.8)  # 问题便签（54.3）
+    p.walk(D2, 54.8, 56.0)
+    p.act("point", R, 56.0, 58.3)  # 举高教鞭：插旗、画小人和 $
+    p.hold("pointer-up", 56.05, 58.25)
+    p.walk(D3, 58.3, 59.6)  # “why wait”：沿着日历走到季会那一格
+    p.act("point", R, 59.6, 60.9)
+    p.hold("pointer-up", 59.65, 60.85)
+    p.act("talk", L, 60.9, 61.8)
+    p.act("point", L, 61.8, 63.3)  # 回身点第 1 周，逐日的勾往右画
+    p.hold("pointer-up", 61.85, 63.25)
+    p.walk(P_, 63.3, 66.4)
+    p.act("slap", L, 66.4, 67.2)  # 回测卡拍在身后（66.7）
+    p.walk(C15, 67.2, 68.6)
+    p.act("slap", L, 68.6, 69.4)  # 并行卡（68.9）
+    p.act("slap", L, 69.4, 70.2)  # PROPOSED 章（69.7）
+    p.act("point", L, 70.2, OUT_T)  # 拿笔在并行卡上画比较的箭头
+    p.hold("pen", 70.25, 71.9)
     p.stay(OUT_T)
+
+    # ---- 镜头 -------------------------------------------------------
+    ab = lambda t, x, y, s: (t, "abs", x, y, s)  # noqa: E731
+    rl = lambda t, o, y, s: (t, "rel", o, y, s)  # noqa: E731
+    anchors = [
+        ab(0, 5290, 1800, 0.83), ab(1.6, 5370, 1798, 0.83), ab(3.0, 5420, 1790, 0.85),
+        ab(4.7, 5420, 1768, 0.86),  # 推近，PAGE 3 页签在画内
+        ab(5.3, 5432, 1765, 0.86), ab(6.9, 5450, 1774, 0.88),
+        ab(7.6, 5450, 1808, 0.96),  # 指数字：推近
+        ab(8.6, 5464, 1808, 0.96), ab(9.6, 5500, 1800, 0.96), ab(10.85, 5470, 1806, 0.95),
+        ab(12.2, 5390, 1798, 0.82),  # 退开：拉远
+        ab(13.4, 5420, 1796, 0.84), ab(14.95, 5640, 1802, 0.92),  # 画空栏：推近
+        # P02
+        rl(15.85, -230, 1796, 0.89), ab(16.4, 6010, 1790, 0.87), ab(17.6, 6050, 1788, 0.88), ab(18.75, 6020, 1790, 0.88), ab(20.4, 5930, 1792, 0.86),
+        # P03
+        ab(22.4, 5560, 1802, 0.84), ab(23.0, 5540, 1806, 0.84), ab(24.3, 5520, 1800, 0.87), ab(25.45, 5560, 1795, 0.87),
+        ab(26.6, 5680, 1762, 0.90),  # 推：抬向滑出来的记录
+        ab(27.3, 5760, 1762, 0.90), ab(28.6, 5800, 1760, 0.93), ab(29.4, 5690, 1790, 0.90),
+        ab(31.5, 5640, 1805, 0.97), ab(33.5, 5610, 1808, 0.99), ab(34.05, 5600, 1806, 0.98),
+        ab(35.0, 5640, 1796, 0.80), ab(36.0, 5720, 1796, 0.81), ab(36.6, 5800, 1798, 0.83),
+        # P04（比第 1 版推近：卡片和小炸占满画面）
+        rl(38.55, -10, 1815, 0.93), rl(39.35, 40, 1818, 0.93), rl(41.07, 150, 1822, 0.94), rl(41.87, 170, 1822, 0.94),
+        rl(43.2, 300, 1822, 0.93), rl(44.0, 330, 1822, 0.93), rl(45.0, 250, 1822, 0.94),
+        rl(47.4, -250, 1822, 0.95), rl(49.9, -280, 1820, 0.98), rl(51.4, -280, 1820, 0.93), rl(52.7, -200, 1820, 0.93),
+        # P05
+        rl(54.0, -20, 1818, 0.95), rl(54.8, 40, 1815, 0.95), rl(56.0, 100, 1808, 0.95), rl(58.3, 280, 1806, 0.96),
+        rl(59.6, 130, 1802, 0.95), rl(60.9, 100, 1802, 0.97), rl(61.8, 60, 1802, 0.97), rl(63.3, -20, 1802, 0.975),
+        rl(66.4, -200, 1792, 0.88), rl(67.2, -180, 1790, 0.88),
+        ab(68.6, *C15_FRAME), ab(70.2, 10880, 1738, 0.815), ab(OUT_T, *END_FRAME),
+    ]
+    p.cam = cam_track(p.path, anchors, 0, OUT_T)
 
     # ---- 音效（v11 的五种，跟手和镜头走） -------------------------
     for at, name, vol in [
-        (3.45, "pop", 0.26), (4.5, "pop-hi", 0.3), (5.35, "whoosh", 0.22), (7.45, "pop", 0.3), (8.9, "thump", 0.46),
-        (11.1, "pop", 0.22), (13.9, "pop", 0.28), (14.45, "pop-hi", 0.3), (15.85, "whoosh", 0.36), (16.75, "pop", 0.24), (18.44, "pop", 0.32),
-        (18.9, "pop-hi", 0.22), (20.5, "whoosh", 0.3), (22.45, "thump", 0.42), (25.55, "whoosh", 0.34), (25.95, "pop", 0.3),
-        (28.7, "pop", 0.24), (30.0, "pop", 0.26), (31.56, "pop-hi", 0.24), (32.86, "pop", 0.26), (36.15, "pop-hi", 0.34),
-        (36.45, "pop", 0.24), (36.85, "whoosh", 0.3), (38.83, "thump", 0.48), (43.51, "pop", 0.34), (43.95, "pop", 0.3),
-        (44.4, "pop-hi", 0.32), (48.21, "pop", 0.22), (48.99, "pop", 0.22), (41.37, "click", 0.36), (41.45, "pop", 0.3), (42.03, "pop-hi", 0.2), (51.95, "pop-hi", 0.26),
-        (52.23, "pop-hi", 0.24), (52.51, "pop-hi", 0.24), (52.8, "whoosh", 0.32), (53.82, "thump", 0.48), (55.1, "pop", 0.32),
-        (56.36, "pop-hi", 0.32), (57.62, "thump", 0.42), (58.45, "whoosh", 0.3), (59.94, "pop", 0.26), (62.12, "click", 0.36), (63.1, "pop-hi", 0.38),
-        (64.6, "pop", 0.24), (65.65, "whoosh", 0.3), (66.6, "pop", 0.32), (68.1, "pop", 0.32), (69.6, "thump", 0.5),
-        (70.7, "pop", 0.22),
+        (3.45, "pop", 0.26), (4.5, "pop-hi", 0.3), (5.35, "whoosh", 0.22), (7.45, "pop", 0.3), (7.95, "pop-hi", 0.22), (8.9, "thump", 0.46),
+        (11.1, "pop", 0.22), (13.9, "pop", 0.28), (14.45, "pop-hi", 0.3), (15.0, "whoosh", 0.3), (15.9, "pop", 0.3),
+        (18.3, "pop-hi", 0.26), (18.95, "click", 0.3), (20.5, "whoosh", 0.3), (22.45, "thump", 0.42), (25.55, "whoosh", 0.34),
+        (25.95, "pop", 0.3), (28.7, "pop", 0.24), (30.0, "pop", 0.26), (31.56, "pop-hi", 0.24), (32.86, "pop", 0.26), (36.15, "pop-hi", 0.34),
+        (36.45, "pop", 0.24), (36.85, "whoosh", 0.3), (38.85, "thump", 0.46), (41.37, "thump", 0.42), (42.03, "pop-hi", 0.22),
+        (43.5, "thump", 0.48), (44.15, "whoosh", 0.3), (48.21, "pop", 0.22), (48.99, "pop", 0.22), (49.95, "whoosh", 0.24),
+        (51.95, "pop-hi", 0.26), (52.23, "pop-hi", 0.24), (52.51, "pop-hi", 0.24), (52.75, "whoosh", 0.3), (54.3, "thump", 0.46),
+        (56.36, "pop-hi", 0.32), (57.54, "pop", 0.24), (58.1, "pop", 0.26), (58.35, "whoosh", 0.26), (59.0, "click", 0.28),
+        (59.94, "pop", 0.26), (62.12, "click", 0.36), (63.1, "pop-hi", 0.38), (63.35, "whoosh", 0.3), (66.7, "thump", 0.44),
+        (67.25, "whoosh", 0.28), (68.9, "thump", 0.44), (69.7, "thump", 0.5), (70.7, "pop", 0.22),
     ]:
         p.sound(at, name, vol)
     return p
+
+
+# ======================================================================
+# 页边小件：贴纸、胶带、页签、票根、咖啡渍（放在内容上方的空处，不进地面一带）
+# ======================================================================
+def margin_bits():
+    P = V + "props/"
+    return [
+        image("m-tab-navy", P + "tab-navy.png", 6840, 1440, 36, rotate=-8),
+        image("m-dot-yellow", P + "sticker-dot-yellow.png", 7010, 1620, 24, rotate=10),
+        image("m-tape-a", V + "paper/tape-sage-flat.png", 7200, 1470, 150, rotate=-6, opacity=0.9),
+        image("m-star-coral", P + "sticker-star-coral.png", 7560, 1440, 36, rotate=-10),
+        image("m-tape-c", V + "paper/tape-cream.png", 7800, 1430, 130, rotate=4, opacity=0.9),
+        image("m-star-navy", P + "sticker-star-navy.png", 8180, 1450, 40, rotate=-12),
+        image("m-ticket", P + "ticket-stub.png", 8440, 1430, 130, rotate=8),
+        image("m-dot-coral2", P + "sticker-dot-coral.png", 8930, 1500, 24, rotate=-6),
+        image("m-clip-d", P + "paperclip.png", 9150, 1640, 30, rotate=20),
+        image("m-cal-tab", P + "tab-coral.png", 9356, 1610, 34, rotate=-90),
+        image("m-cal-tab2", P + "tab-yellow.png", 10120, 1462, 32, rotate=4),
+        image("m-coffee-d", P + "coffee-ring.png", 10060, 1350, 150, opacity=0.4, rotate=-30),
+        image("m-dot-navy2", P + "sticker-dot-navy.png", 10650, 1405, 22, rotate=12),
+    ]
+
 
 
 def first_key_in(plan_cam, t0, t1):
@@ -774,29 +923,29 @@ def l_route(op, base_route):
     p.hold("pen", 597.9, 599.362)
     p.act("talk", "left", 599.362, 600.6)
     p.glide(600.6, frame[A1][0] + 60, frame[A1][1] - 4, frame[A1][2])
-    p.walk(A2, 600.6, 602.9)
-    p.key(602.9, *frame[A2], "cubic")
+    p.walk(A2_, 600.6, 602.9)
+    p.key(602.9, *frame[A2_], "cubic")
     p.act("present", "left", 602.9, 603.4)
     p.act("talk", "left", 603.4, 604.12)
     p.act("point", "left", 604.12, 605.12)
     p.act("talk", "left", 605.12, 609.1)
-    # 往左漂，正对接下来要走的方向；回 A4 的路放宽到 2.5 秒（296 像素/秒，步子跟得上）
-    p.glide(609.1, frame[A2][0] - 110, frame[A2][1] + 4, frame[A2][2])
-    p.walk(A4, 609.1, 611.6)
-    p.key(611.6, *frame[A4], "cubic")
+    # 往左漂，正对接下来要走的方向；回 A1 的路放宽到 2.5 秒（190 像素/秒）
+    p.glide(609.1, frame[A2_][0] - 110, frame[A2_][1] + 4, frame[A2_][2])
+    p.walk(A1, 609.1, 611.6)
+    p.key(611.6, *frame[A1], "cubic")
     p.act("talk", "left", 611.6, 613.157)
     p.act("point", "left", 613.157, 615.157)
     p.hold("pen", 613.157, 615.157)
     p.act("talk", "left", 615.157, 620.5)
-    p.glide(616.0, frame[A4][0] + 90, frame[A4][1] - 6, frame[A4][2])
-    p.glide(620.5, frame[A4][0] + 170, frame[A4][1] - 2, frame[A4][2])
-    p.walk(A5, 620.5, 622.7)
-    p.key(622.7, *frame[A5], "cubic")
+    p.glide(616.0, frame[A1][0] + 90, frame[A1][1] - 6, frame[A1][2])
+    p.glide(620.5, frame[A1][0] + 170, frame[A1][1] - 2, frame[A1][2])
+    p.walk(A3, 620.5, 622.7)
+    p.key(622.7, *frame[A3], "cubic")
     p.act("talk", "left", 622.7, 625.0)
     p.act("wave", "right", 625.0, 629.8)
     p.act("idle", "right", 629.8, 630.0)
     p.stay(630.0)
-    p.glide(625.2, frame[A5][0] + 50, frame[A5][1] - 4, frame[A5][2])
+    p.glide(625.2, frame[A3][0] + 50, frame[A3][1] - 4, frame[A3][2])
     # 收尾全景：挥手时一路拉远到整张画布（原 L 的终点取景）
     f0, f1 = (p.cam[-1]["x"], p.cam[-1]["y"], p.cam[-1]["scale"]), (11100.0, 1850.0, 0.0601)
     n = 22
@@ -905,11 +1054,11 @@ def main():
                            "draw": {"keys": tk}}]}
     margins = [
         image("m-dot-coral", V + "props/sticker-dot-coral.png", 4610, 1355, 26, rotate=12),
-        image("m-tab-yellow", V + "props/tab-yellow.png", 7180, 1968, 40, rotate=-12),
-        image("m-smudge", V + "props/ink-smudge.png", 8680, 1968, 110, opacity=0.35, rotate=-8),
+        image("m-tab-yellow", V + "props/tab-yellow.png", 6990, 1530, 40, rotate=-12),
         text("m-p3", "p.3", 4580, 1950, size=22, color=MUTED, rotate=8, opacity=0.75),
         image("m-dot-navy", V + "props/sticker-dot-navy.png", 8620, 1480, 24, rotate=-14),
-        image("m-star-yellow", V + "props/sticker-star-yellow.png", 10090, 1880, 40, rotate=16),
+        image("m-star-yellow", V + "props/sticker-star-yellow.png", 10215, 1665, 40, rotate=16),
+    ] + margin_bits() + [
     ]
     layout["decor"] = [{"id": "trail", "elements": [trail_el]}, {"id": "margins", "elements": margins}]
 
@@ -924,6 +1073,8 @@ def main():
     z["holds"] = op.holds + [h for h in z["holds"] if h["start"] >= OUT_T and h["end"] <= L_T] + lp.holds
     z["source"]["items"]["pointer"] = {"src": A + "pointer.png", "dx": -21, "dy": -13, "width": 230, "rotate": -22,
                                        "transformOrigin": "9% 50%"}
+    z["source"]["items"]["pointer-up"] = {"src": A + "pointer.png", "dx": -21, "dy": -13, "width": 230, "rotate": -UP_ANGLE,
+                                          "transformOrigin": "9% 50%"}
     route["sfx"] = sorted(op.sfx, key=lambda s: s["at"])
 
     probs = selfcheck(route) + selfcheck(route, 580.2, 625.0)
