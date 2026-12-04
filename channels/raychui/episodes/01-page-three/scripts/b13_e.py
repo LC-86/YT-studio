@@ -209,8 +209,8 @@ def build(cx, t_end=267.0):
     ta = W.s("P16", "methods")
     fg2 = L.frame_box((bbox[0] + 250, bbox[1] - 20, G + 120, bbox[3] + 10), zig=(G, YH), s_max=1.05)
     gx, gy, gz = (fg2[0] - F_G[0]) * F_G[2], (fg2[1] - F_G[1]) * F_G[2], fg2[2] / F_G[2] - 1
-    cam.beats(ta, 258.8, F_G, [(ta + 0.3, gx, gy, gz), (flip_t[4] - 0.2, gx - 50, gy + 30, gz + 0.02), (253.4, gx - 20, gy, gz),
-                               (255.1, gx - 80, gy - 10, gz + 0.02), (256.9, gx + 10, gy, gz)], move=1.0)
+    cam.beats(ta, 260.0, F_G, [(ta + 0.3, gx, gy, gz), (flip_t[4] - 0.2, gx - 50, gy + 30, gz + 0.02), (253.4, gx - 20, gy, gz),
+                               (255.1, gx + 60, gy - 10, gz + 0.02), (256.9, gx + 170, gy, gz + 0.02)], move=1.0)
 
     # ------------------------------------------------------------------ P17：用这些答案重写任务
     t = cx.slap(W.s("P17", "assignment") - 0.3, R_, d=0.55)
@@ -229,5 +229,5 @@ def build(cx, t_end=267.0):
     t0 = W.s("P17", "Watch") + 0.1
     cx.point(t0, t0 + 1.2, R_, "pointer")
     fa = L.frame_box((G - 110, abx[1] - 40, abx[2] + 30, YH - 10), zig=(G, YH), s_max=1.08)
-    cam.beats(259.9, t_end, fa, [(260.4, 30, 10, 0.02), (261.9, 80, 20, 0.03), (263.3, 20, 0, 0.0), (264.4, 60, 30, 0.03), (265.8, 0, 10, 0)], move=1.0)
+    cam.beats(261.0, t_end, fa, [(261.9, 50, 20, 0.0), (263.3, 20, 0, 0.0), (264.4, 60, 30, 0.01), (265.8, 0, 10, 0)], move=1.0)
     return {"HS_L": HS_L, "HS_R": HS_R, "G": G, "E3": E3}

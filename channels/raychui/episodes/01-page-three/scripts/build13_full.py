@@ -145,8 +145,12 @@ import b13_e  # noqa: E402
 import b13_f  # noqa: E402
 import b13_g  # noqa: E402
 import b13_h  # noqa: E402
+import b13_i  # noqa: E402
+import b13_j  # noqa: E402
+import b13_k  # noqa: E402
+import b13_l  # noqa: E402
 
-CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0), ("F", b13_f, 326.9), ("G", b13_g, 370.75), ("H", b13_h, 436.4)]
+CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0), ("F", b13_f, 326.9), ("G", b13_g, 370.75), ("H", b13_h, 436.4), ("I", b13_i, 496.6), ("J", b13_j, 550.9), ("K", b13_k, 587.5), ("L", b13_l, 630.0)]
 CANVAS_W = 24500  # #13：上排 C、D 往右排，首页一带在家路右段
 DURATION = 630.0
 
@@ -178,6 +182,10 @@ def build_route_layout(layout, route, op, upto=None):
         "home": L.Station("home", 20250, 1250, 1950, 810),
         "ef": L.Station("ef", 21990, 1250, 2460, 810),
         "h": L.Station("h", 18900, 1250, 1600, 810),
+        "i": L.Station("i", 17500, 2150, 4900, 760),
+        "j": L.Station("j", 12900, 2150, 3400, 760),
+        "k": L.Station("k", 8550, 2080, 2350, 830),
+        "l": L.Station("l", 5500, 1350, 4100, 700),
     }
     cx = L.Ctx(R, cam, stations)
     t_last = OUT_T
@@ -195,13 +203,44 @@ def build_route_layout(layout, route, op, upto=None):
     route["camera"] = {**route["camera"], "keys": keys}
     route["zig"] = {**route["zig"], "path": R.path, "actions": R.acts, "holds": R.holds}
     route["sfx"] = sorted(R.sfx, key=lambda x: x["at"])
-    # 布局：第三页去掉 #11 的 P10、P30 回访占位（改到别处讲），#11 的其余站点换成本期站点
+    # 布局：第三页去掉 #11 的 P10、P30、P40–P42 占位（P10、P30 改到别处讲，P40–P42 由 L 章 l 站接手），#11 的其余站点换成本期站点
     layout = dict(layout)
     layout["canvas"] = {**layout["canvas"], "width": CANVAS_W}
     page3 = dict(layout["stations"][0])
-    page3["elements"] = [e for e in page3["elements"] if not e.get("id", "").startswith(("P10-", "P30-"))]
+    page3["elements"] = [e for e in page3["elements"] if not e.get("id", "").startswith(("P10-", "P30-", "P40-", "P41-", "P42-"))]
     layout["stations"] = [page3] + [s.out() for s in stations.values()]
     return layout, route, t_last
+
+
+MARGIN_KINDS = [("props/sticker-dot-coral.png", 24, 0), ("props/tab-yellow.png", 38, 0), ("props/sticker-star-navy.png", 38, 0),
+                ("paper/tape-cream.png", 130, 0.9), ("props/sticker-dot-navy.png", 22, 0), ("props/tab-coral.png", 34, 0),
+                ("props/sticker-star-yellow.png", 40, 0), ("paper/tape-sage-flat.png", 140, 0.9), ("props/coffee-ring.png", 140, 0.4),
+                ("props/paperclip.png", 30, 0), ("props/sticker-dot-yellow.png", 24, 0), ("props/sticker-star-coral.png", 36, 0),
+                ("props/tab-navy.png", 36, 0)]
+
+
+def margins13(route, x0=7400, x1=18100, step=330):
+    """下排（地面 y 2900）几段长走路经过的空纸：照开头 margin_bits 补素面页边小件（都没有字）。
+    避开登记过的内容块（四周留 60 像素），也避开开头 0–72 秒任何一帧看得到的地方（开头画面不变）。"""
+    ys = [2430, 2610, 2500, 2700, 2560]
+    rots = [-8, 10, -14, 6, 12, -4]
+    keys = [k for k in route["camera"]["keys"] if k["t"] < OUT_T]
+    out, i, x = [], 0, x0
+    while x <= x1:
+        src, w, op = MARGIN_KINDS[i % len(MARGIN_KINDS)]
+        y = ys[i % len(ys)]
+        bx = (x - 60, y - 60, x + w + 60, y + w + 60)
+        hit = any(q["box"][0] < bx[2] and q["box"][2] > bx[0] and q["box"][1] < bx[3] and q["box"][3] > bx[1] for q in L.BLOCKS.items)
+        seen = any((x + w - k["x"]) * k["scale"] + 640 > 0 and (x - k["x"]) * k["scale"] + 640 < 1280
+                   and (y + w - k["y"]) * k["scale"] + 360 > 0 and (y - k["y"]) * k["scale"] + 360 < 720 for k in keys)
+        if not hit and not seen:
+            e = b.image(f"m13-{len(out) + 1}", b.V + src, x, y, w, rotate=rots[i % len(rots)])
+            if op:
+                e["opacity"] = op
+            out.append(e)
+        i += 1
+        x += step + (i * 37) % 90
+    return out
 
 
 def selfcheck13(layout, route, t0, t1):
@@ -210,6 +249,7 @@ def selfcheck13(layout, route, t0, t1):
     probs += L.check_walks(route, t0, t1)
     probs += L.check_zig_in_frame(route, t0, t1)
     probs += L.check_reveals(route, t0, t1)
+    probs += L.check_camera_moves(route, t0, t1)
     probs += L.check_caption_band(route, words, t0, t1)
     rv, stops = L.check_revisits(layout, route)
     probs += rv
@@ -228,6 +268,9 @@ def main():
     check_base_opening(route, op0)
     cam_v3 = route["camera"]["keys"]
     layout, route, t_last = build_route_layout(layout, route, op, upto)
+    m13 = margins13(route)
+    layout["decor"] = list(layout.get("decor", [])) + [{"id": "margins13", "elements": m13}]
+    print(f"下排空纸补页边小件 {len(m13)} 样（素面，没有字）")
 
     probs = b.selfcheck(route)
     for pr in probs:

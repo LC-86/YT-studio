@@ -427,6 +427,165 @@
      "rotate": 12
     }
    ]
+  },
+  {
+   "id": "margins13",
+   "elements": [
+    {
+     "type": "image",
+     "id": "m13-1",
+     "src": "reference/v11/assets/props/sticker-dot-coral.png",
+     "x": 7400,
+     "y": 2430,
+     "width": 24,
+     "rotate": -8
+    },
+    {
+     "type": "image",
+     "id": "m13-2",
+     "src": "reference/v11/assets/props/tab-yellow.png",
+     "x": 7767,
+     "y": 2610,
+     "width": 38,
+     "rotate": 10
+    },
+    {
+     "type": "image",
+     "id": "m13-3",
+     "src": "reference/v11/assets/props/sticker-star-navy.png",
+     "x": 8171,
+     "y": 2500,
+     "width": 38,
+     "rotate": -14
+    },
+    {
+     "type": "image",
+     "id": "m13-4",
+     "src": "reference/v11/assets/paper/tape-cream.png",
+     "x": 8522,
+     "y": 2700,
+     "width": 130,
+     "rotate": 6,
+     "opacity": 0.9
+    },
+    {
+     "type": "image",
+     "id": "m13-5",
+     "src": "reference/v11/assets/props/sticker-dot-yellow.png",
+     "x": 11115,
+     "y": 2430,
+     "width": 24,
+     "rotate": 12
+    },
+    {
+     "type": "image",
+     "id": "m13-6",
+     "src": "reference/v11/assets/props/sticker-star-coral.png",
+     "x": 11492,
+     "y": 2610,
+     "width": 36,
+     "rotate": -4
+    },
+    {
+     "type": "image",
+     "id": "m13-7",
+     "src": "reference/v11/assets/props/tab-navy.png",
+     "x": 11906,
+     "y": 2500,
+     "width": 36,
+     "rotate": -8
+    },
+    {
+     "type": "image",
+     "id": "m13-8",
+     "src": "reference/v11/assets/props/sticker-dot-coral.png",
+     "x": 12267,
+     "y": 2700,
+     "width": 24,
+     "rotate": 10
+    },
+    {
+     "type": "image",
+     "id": "m13-9",
+     "src": "reference/v11/assets/props/tab-yellow.png",
+     "x": 12665,
+     "y": 2560,
+     "width": 38,
+     "rotate": -14
+    },
+    {
+     "type": "image",
+     "id": "m13-10",
+     "src": "reference/v11/assets/props/sticker-dot-navy.png",
+     "x": 13811,
+     "y": 2500,
+     "width": 22,
+     "rotate": -4
+    },
+    {
+     "type": "image",
+     "id": "m13-11",
+     "src": "reference/v11/assets/props/tab-coral.png",
+     "x": 14177,
+     "y": 2700,
+     "width": 34,
+     "rotate": -8
+    },
+    {
+     "type": "image",
+     "id": "m13-12",
+     "src": "reference/v11/assets/props/sticker-star-yellow.png",
+     "x": 14580,
+     "y": 2560,
+     "width": 40,
+     "rotate": 10
+    },
+    {
+     "type": "image",
+     "id": "m13-13",
+     "src": "reference/v11/assets/props/sticker-star-coral.png",
+     "x": 16430,
+     "y": 2560,
+     "width": 36,
+     "rotate": -8
+    },
+    {
+     "type": "image",
+     "id": "m13-14",
+     "src": "reference/v11/assets/props/tab-navy.png",
+     "x": 16785,
+     "y": 2430,
+     "width": 36,
+     "rotate": 10
+    },
+    {
+     "type": "image",
+     "id": "m13-15",
+     "src": "reference/v11/assets/props/sticker-dot-coral.png",
+     "x": 17177,
+     "y": 2610,
+     "width": 24,
+     "rotate": -14
+    },
+    {
+     "type": "image",
+     "id": "m13-16",
+     "src": "reference/v11/assets/props/tab-yellow.png",
+     "x": 17516,
+     "y": 2500,
+     "width": 38,
+     "rotate": 6
+    },
+    {
+     "type": "image",
+     "id": "m13-17",
+     "src": "reference/v11/assets/props/sticker-star-navy.png",
+     "x": 17892,
+     "y": 2700,
+     "width": 38,
+     "rotate": 12
+    }
+   ]
   }
  ],
  "stations": [
@@ -5657,116 +5816,6 @@
        "from": 69.7
       }
      ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P40-email",
-     "label": "P40 邮件",
-     "note": "回访：第三页（首见于 P01）；Could you update these numbers for tomorrow?",
-     "x": 5660,
-     "y": 425,
-     "width": 450,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 589.612,
-        "v": 0
-       },
-       {
-        "t": 590.012,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 589.612
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P40-ours",
-     "label": "P40 我们的问法",
-     "note": "Who’s going to use this page tomorrow, and what do they need to decide?",
-     "x": 4920,
-     "y": 130,
-     "width": 320,
-     "height": 280,
-     "wipe": {
-      "keys": [
-       {
-        "t": 598.162,
-        "v": 0
-       },
-       {
-        "t": 598.862,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 598.162
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P41-altman",
-     "label": "P41 Sam Altman",
-     "note": "How to Be Successful · §5 Make it easy to take risks；先问一个问题，花几分钟和几个 token",
-     "x": 6605,
-     "y": 165,
-     "width": 300,
-     "height": 280,
-     "opacity": {
-      "keys": [
-       {
-        "t": 602.5,
-        "v": 0
-       },
-       {
-        "t": 602.9,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 602.5
-      }
-     ]
-    },
-    {
-     "type": "placeholder",
-     "id": "P42-final",
-     "label": "Who will use this page, and what will they decide?",
-     "note": "片尾一行（谁会用这页、要做什么决定？）",
-     "x": 4360,
-     "y": 130,
-     "width": 420,
-     "height": 280,
-     "wipe": {
-      "keys": [
-       {
-        "t": 613.457,
-        "v": 0
-       },
-       {
-        "t": 614.157,
-        "v": 1
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 613.457
-      }
-     ]
     }
    ]
   },
@@ -10458,11 +10507,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 315.369,
+        "t": 315.199,
         "v": 0
        },
        {
-        "t": 315.489,
+        "t": 315.319,
         "v": 1,
         "ease": "cubic"
        }
@@ -10471,11 +10520,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 315.369,
+        "t": 315.199,
         "v": -18
        },
        {
-        "t": 315.569,
+        "t": 315.399,
         "v": 0,
         "ease": "cubic"
        }
@@ -10484,11 +10533,11 @@
      "scale": {
       "keys": [
        {
-        "t": 315.369,
+        "t": 315.199,
         "v": 1.1
        },
        {
-        "t": 315.609,
+        "t": 315.439,
         "v": 1,
         "ease": "cubic"
        }
@@ -10497,11 +10546,11 @@
      "rotate": {
       "keys": [
        {
-        "t": 315.369,
+        "t": 315.199,
         "v": 4
        },
        {
-        "t": 315.609,
+        "t": 315.439,
         "v": -2,
         "ease": "cubic"
        }
@@ -10509,7 +10558,7 @@
      },
      "show": [
       {
-       "from": 315.369
+       "from": 315.199
       }
      ]
     },
@@ -10538,11 +10587,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 316.069,
+        "t": 315.899,
         "v": 0
        },
        {
-        "t": 316.189,
+        "t": 316.019,
         "v": 1,
         "ease": "cubic"
        }
@@ -10551,11 +10600,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 316.069,
+        "t": 315.899,
         "v": -18
        },
        {
-        "t": 316.269,
+        "t": 316.099,
         "v": 0,
         "ease": "cubic"
        }
@@ -10564,11 +10613,11 @@
      "scale": {
       "keys": [
        {
-        "t": 316.069,
+        "t": 315.899,
         "v": 1.1
        },
        {
-        "t": 316.309,
+        "t": 316.139,
         "v": 1,
         "ease": "cubic"
        }
@@ -10577,11 +10626,11 @@
      "rotate": {
       "keys": [
        {
-        "t": 316.069,
+        "t": 315.899,
         "v": 8
        },
        {
-        "t": 316.309,
+        "t": 316.139,
         "v": 2,
         "ease": "cubic"
        }
@@ -10589,7 +10638,7 @@
      },
      "show": [
       {
-       "from": 316.069
+       "from": 315.899
       }
      ]
     },
@@ -10618,11 +10667,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 316.769,
+        "t": 316.599,
         "v": 0
        },
        {
-        "t": 316.889,
+        "t": 316.719,
         "v": 1,
         "ease": "cubic"
        }
@@ -10631,11 +10680,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 316.769,
+        "t": 316.599,
         "v": -18
        },
        {
-        "t": 316.969,
+        "t": 316.799,
         "v": 0,
         "ease": "cubic"
        }
@@ -10644,11 +10693,11 @@
      "scale": {
       "keys": [
        {
-        "t": 316.769,
+        "t": 316.599,
         "v": 1.1
        },
        {
-        "t": 317.009,
+        "t": 316.839,
         "v": 1,
         "ease": "cubic"
        }
@@ -10657,11 +10706,11 @@
      "rotate": {
       "keys": [
        {
-        "t": 316.769,
+        "t": 316.599,
         "v": 3
        },
        {
-        "t": 317.009,
+        "t": 316.839,
         "v": -3,
         "ease": "cubic"
        }
@@ -10669,7 +10718,7 @@
      },
      "show": [
       {
-       "from": 316.769
+       "from": 316.599
       }
      ]
     },
@@ -10691,11 +10740,11 @@
        "draw": {
         "keys": [
          {
-          "t": 317.839,
+          "t": 317.849,
           "v": 0
          },
          {
-          "t": 318.339,
+          "t": 318.349,
           "v": 1
          }
         ]
@@ -10704,7 +10753,7 @@
      ],
      "show": [
       {
-       "from": 317.839
+       "from": 317.849
       }
      ]
     },
@@ -12129,6 +12178,41 @@
        "from": 364.314
       }
      ]
+    },
+    {
+     "type": "path",
+     "id": "I-slow-ring",
+     "x": 1741.583,
+     "y": 219.574,
+     "width": 216.5,
+     "height": 73.5,
+     "viewBox": "0 0 216.5 73.5",
+     "paths": [
+      {
+       "d": "M 50.5 15.1 62.0 13.0 74.1 11.0 88.5 10.9 102.1 10.4 116.0 9.7 129.6 10.7 142.5 12.0 155.1 13.5 166.4 15.6 175.8 18.3 187.6 20.5 197.0 23.4 201.5 27.1 205.1 30.8 204.9 34.7 205.8 38.4 201.7 42.0 202.4 46.0 193.7 49.0 186.5 52.2 181.6 56.1 167.8 57.6 158.9 60.9 144.8 61.8 131.8 63.3 117.7 63.7 103.8 62.8 89.6 63.5 77.1 61.6 64.1 60.4 53.5 58.0 43.4 55.6 32.4 53.3 27.0 49.9 18.3 46.9 10.4 43.6 6.7 39.8 10.7 35.9 14.5 32.3 15.9 28.6 23.1 25.4 28.8 22.1 34.8 18.6 45.0 16.0 58.8 14.8 69.2 12.2 82.4 11.1 96.0 10.4",
+       "stroke": "#D97757",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 441.92,
+          "v": 0
+         },
+         {
+          "t": 442.32,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 441.92
+      }
+     ]
     }
    ]
   },
@@ -12650,6 +12734,3769 @@
      "show": [
       {
        "from": 407.244
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i",
+   "region": {
+    "x": 17500,
+    "y": 2150,
+    "width": 4900,
+    "height": 760
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-ruler",
+     "x": 3690.0,
+     "y": 536.0,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/main/ruler-10s.png",
+      "width": 900,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 120,
+        "y": -8,
+        "width": 90,
+        "rotate": -4,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 690,
+        "y": -8,
+        "width": 90,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-ruler-shadow",
+        "src": "episodes/01-page-three/assets/full/main/ruler-10s-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 948.0,
+        "z": -1
+       },
+       {
+        "type": "text",
+        "id": "I-ruler-cur",
+        "text": "Current: 10 s",
+        "font": {
+         "family": "marker",
+         "size": 29,
+         "color": "#1B2A4A"
+        },
+        "x": 646.0,
+        "y": -52,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0
+       },
+       {
+        "type": "path",
+        "id": "I-ruler-cur-t",
+        "x": 854.0,
+        "y": -14,
+        "width": 12,
+        "height": 34,
+        "viewBox": "0 0 12 34",
+        "paths": [
+         {
+          "d": "M 6 0 L 6 34.0",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "I-ruler-goal",
+        "text": "Goal: 5 s",
+        "font": {
+         "family": "marker",
+         "size": 29,
+         "color": "#1B2A4A"
+        },
+        "x": 380.0,
+        "y": -52,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0
+       },
+       {
+        "type": "path",
+        "id": "I-ruler-goal-t",
+        "x": 444.0,
+        "y": -14,
+        "width": 12,
+        "height": 34,
+        "viewBox": "0 0 12 34",
+        "paths": [
+         {
+          "d": "M 6 0 L 6 34.0",
+          "stroke": "#1B2A4A",
+          "strokeWidth": 4,
+          "linecap": "round",
+          "linejoin": "round"
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 447.02,
+        "v": 0
+       },
+       {
+        "t": 447.14,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 447.02,
+        "v": -30
+       },
+       {
+        "t": 447.22,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 447.02,
+        "v": 1.14
+       },
+       {
+        "t": 447.26,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 447.02,
+        "v": 5.5
+       },
+       {
+        "t": 447.26,
+        "v": -0.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 447.02
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "I-stretch-t",
+     "x": 3740.4,
+     "y": 484.0,
+     "width": 12,
+     "height": 66.0,
+     "viewBox": "0 0 12 66.0",
+     "paths": [
+      {
+       "d": "M 6 0 L 6 66.0",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 452.872,
+          "v": 0
+         },
+         {
+          "t": 453.122,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 452.872
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "I-stretch",
+     "text": "Stretch: 200 ms",
+     "font": {
+      "family": "marker",
+      "size": 32,
+      "color": "#D97757"
+     },
+     "x": 3646.4,
+     "y": 436.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 452.972,
+        "v": 0
+       },
+       {
+        "t": 453.422,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 452.972
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "I-goal-ring",
+     "x": 4052.0,
+     "y": 467.0,
+     "width": 176,
+     "height": 72,
+     "viewBox": "0 0 176 72",
+     "paths": [
+      {
+       "d": "M 40.5 14.3 52.4 13.6 60.5 10.6 72.4 11.1 83.0 10.1 94.2 9.3 104.8 10.9 115.5 11.7 124.5 13.8 136.5 14.4 145.2 16.9 148.7 20.8 154.3 23.8 160.8 26.8 164.2 30.3 167.5 33.9 164.9 37.6 164.9 41.3 159.4 44.5 155.4 47.9 149.0 50.7 144.3 54.1 136.1 56.6 127.1 58.8 117.8 61.0 106.0 60.9 95.3 61.6 84.4 61.9 72.9 62.5 63.2 60.2 53.2 58.8 43.5 57.2 33.8 55.3 28.2 52.0 22.7 48.9 14.6 46.2 12.0 42.5 10.0 38.9 13.1 35.2 12.7 31.6 16.2 28.2 18.7 24.7 21.4 20.9 28.0 17.8 36.8 15.4 47.6 14.1 56.8 12.0 66.7 10.1 78.3 10.5",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 461.08,
+          "v": 0
+         },
+         {
+          "t": 461.48,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 461.08
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "I-stretch-ring",
+     "x": 3626.4,
+     "y": 420.0,
+     "width": 284,
+     "height": 80,
+     "viewBox": "0 0 284 80",
+     "paths": [
+      {
+       "d": "M 64.7 15.9 81.1 13.9 95.7 10.9 115.2 10.7 133.9 11.0 152.4 9.5 169.7 11.7 187.4 12.6 203.3 14.6 222.0 15.7 237.8 18.2 248.4 21.8 255.0 25.8 268.8 29.1 274.6 33.2 271.8 37.7 271.4 41.8 273.1 46.1 270.9 50.5 262.6 54.5 252.1 58.1 238.5 61.2 221.2 63.2 208.1 66.3 190.4 67.7 173.3 69.5 154.5 69.8 136.0 69.3 116.6 70.4 100.9 67.3 82.9 66.4 67.2 64.2 48.4 62.7 42.2 58.2 27.7 55.4 15.8 51.9 13.0 47.6 6.3 43.4 11.2 39.1 12.6 34.9 17.7 30.9 24.7 27.0 34.1 23.4 47.6 20.5 54.5 16.0 71.6 14.0 88.7 12.1 107.0 11.0 125.7 11.0",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 463.16,
+          "v": 0
+         },
+         {
+          "t": 463.56,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 463.16
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-approach-3",
+     "x": 3021.2,
+     "y": 443.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/approach-3.png",
+      "width": 297.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-approach-3-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/approach-3-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 345.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 0
+       },
+       {
+        "t": 465.94,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": -30
+       },
+       {
+        "t": 466.02,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 1.14
+       },
+       {
+        "t": 466.06,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 5.0
+       },
+       {
+        "t": 466.06,
+        "v": -1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 465.82
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-approach-2",
+     "x": 2771.2,
+     "y": 443.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/approach-2.png",
+      "width": 297.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-approach-2-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/approach-2-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 345.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 0
+       },
+       {
+        "t": 465.94,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": -30
+       },
+       {
+        "t": 466.02,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 1.14
+       },
+       {
+        "t": 466.06,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 8.0
+       },
+       {
+        "t": 466.06,
+        "v": 2.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 465.82
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 465.9,
+        "v": 250
+       },
+       {
+        "t": 466.55,
+        "v": 250
+       },
+       {
+        "t": 466.95,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-approach-1",
+     "x": 2521.2,
+     "y": 443.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/approach-1.png",
+      "width": 297.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-approach-1-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/approach-1-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 345.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 0
+       },
+       {
+        "t": 465.94,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": -30
+       },
+       {
+        "t": 466.02,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 1.14
+       },
+       {
+        "t": 466.06,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 465.82,
+        "v": 3.0
+       },
+       {
+        "t": 466.06,
+        "v": -3.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 465.82
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 465.9,
+        "v": 500
+       },
+       {
+        "t": 466.55,
+        "v": 500
+       },
+       {
+        "t": 466.95,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "I-approach-ring",
+     "x": 3026.0,
+     "y": 450.0,
+     "width": 288.0,
+     "height": 204.0,
+     "viewBox": "0 0 288.0 204.0",
+     "paths": [
+      {
+       "d": "M 65.3 27.8 80.5 19.9 98.8 16.1 115.8 8.9 135.8 13.7 154.8 6.7 173.6 10.7 192.4 13.8 210.0 19.4 222.4 30.1 241.1 35.2 252.4 46.0 258.1 58.9 272.9 68.5 274.1 81.9 279.9 94.6 273.3 107.5 277.1 120.8 265.1 131.9 258.3 143.5 249.1 154.3 236.8 163.6 226.8 175.2 209.0 180.1 192.2 185.4 176.2 193.7 157.0 195.6 137.9 193.1 119.6 190.3 99.9 190.8 83.0 184.3 67.9 176.5 53.8 168.1 40.6 159.0 28.8 148.9 23.4 136.4 19.4 124.0 11.2 112.1 13.1 99.3 16.7 86.8 18.8 74.1 21.9 61.0 30.2 49.0 48.5 42.5 56.4 29.4 75.0 24.8 89.2 15.2 107.4 10.5 127.4 12.2",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 468.4,
+          "v": 0
+         },
+         {
+          "t": 468.9,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 468.4
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-load-meter",
+     "x": 3416.783,
+     "y": 230.874,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/load-meter.png",
+      "width": 377.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-load-meter-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/load-meter-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 425.6,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 469.86,
+        "v": 0
+       },
+       {
+        "t": 470.31,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 469.86
+      }
+     ],
+     "rotate": 1.5
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-essay",
+     "x": 1732.914,
+     "y": 278.171,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/essay-excerpt.png",
+      "width": 640,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 40,
+        "y": -10,
+        "width": 110,
+        "rotate": -6,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 490,
+        "y": -10,
+        "width": 110,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-essay-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/essay-excerpt-shadow.png",
+        "x": -21.429,
+        "y": -17.429,
+        "width": 694.857,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 474.19,
+        "v": 0
+       },
+       {
+        "t": 474.31,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 474.19,
+        "v": -30
+       },
+       {
+        "t": 474.39,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 474.19,
+        "v": 1.14
+       },
+       {
+        "t": 474.43,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 474.19,
+        "v": 5.2
+       },
+       {
+        "t": 474.43,
+        "v": -0.8,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 474.19
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "I-essay-hl1",
+     "x": 2198.171,
+     "y": 407.971,
+     "width": 84.34285714285714,
+     "height": 22.685714285714283,
+     "viewBox": "0 0 84.34285714285714 22.685714285714283",
+     "paths": [
+      {
+       "d": "M 4 11.3 L 80.3 11.3",
+       "stroke": "#f2c94c",
+       "strokeWidth": 20.685714285714283,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 474.684,
+          "v": 0
+         },
+         {
+          "t": 474.984,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 474.684
+      }
+     ],
+     "opacity": 0.55
+    },
+    {
+     "type": "path",
+     "id": "I-essay-hl2",
+     "x": 1775.657,
+     "y": 433.8,
+     "width": 65.94285714285715,
+     "height": 22.685714285714283,
+     "viewBox": "0 0 65.94285714285715 22.685714285714283",
+     "paths": [
+      {
+       "d": "M 4 11.3 L 61.9 11.3",
+       "stroke": "#f2c94c",
+       "strokeWidth": 20.685714285714283,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 475.424,
+          "v": 0
+         },
+         {
+          "t": 475.724,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 475.424
+      }
+     ],
+     "opacity": 0.55
+    },
+    {
+     "type": "path",
+     "id": "I-essay-hl3",
+     "x": 1923.771,
+     "y": 433.8,
+     "width": 67.65714285714286,
+     "height": 22.685714285714283,
+     "viewBox": "0 0 67.65714285714286 22.685714285714283",
+     "paths": [
+      {
+       "d": "M 4 11.3 L 63.7 11.3",
+       "stroke": "#f2c94c",
+       "strokeWidth": 20.685714285714283,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 476.484,
+          "v": 0
+         },
+         {
+          "t": 476.784,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 476.484
+      }
+     ],
+     "opacity": 0.55
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-journals",
+     "x": 2366.783,
+     "y": 101.274,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/journals.png",
+      "width": 477.6,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 477.514,
+        "v": 0
+       },
+       {
+        "t": 477.964,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 477.514
+      }
+     ],
+     "rotate": 1.2
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "I-goal-note",
+     "x": 2560,
+     "y": 492,
+     "params": {
+      "paper": "yellow",
+      "width": 360,
+      "ink": "navy",
+      "headline": "Specific, difficult goal",
+      "body": "often beat “do your best”"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 482.654,
+        "v": 0
+       },
+       {
+        "t": 482.774,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 482.654,
+        "v": -30
+       },
+       {
+        "t": 482.854,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 482.654,
+        "v": 1.14
+       },
+       {
+        "t": 482.894,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 482.654,
+        "v": 8
+       },
+       {
+        "t": 482.894,
+        "v": 2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 482.654
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-self-efficacy",
+     "x": 1486.783,
+     "y": 155.674,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/self-efficacy.png",
+      "width": 457.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-self-efficacy-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/self-efficacy-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 505.6,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 486.623,
+        "v": 0
+       },
+       {
+        "t": 487.073,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 486.623
+      }
+     ],
+     "rotate": -1.5
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-fast",
+     "x": 948.8,
+     "y": 281.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/fast.png",
+      "width": 520,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 200,
+        "y": -10,
+        "width": 100,
+        "rotate": -3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "I-fast-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/fast-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 568.0,
+        "z": -1
+       },
+       {
+        "type": "image",
+        "id": "I-fast-tag",
+        "src": "episodes/01-page-three/assets/full/ikl/fast-tag.png",
+        "x": 11.0,
+        "y": 148.8,
+        "width": 497.6,
+        "rotate": -1.5
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 487.573,
+        "v": 0
+       },
+       {
+        "t": 487.693,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 487.573,
+        "v": -30
+       },
+       {
+        "t": 487.773,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 487.573,
+        "v": 1.14
+       },
+       {
+        "t": 487.813,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 487.573,
+        "v": 7.2
+       },
+       {
+        "t": 487.813,
+        "v": 1.2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 487.573
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "I-out-of-reach",
+     "x": 195.617,
+     "y": 121.274,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/out-of-reach.png",
+      "width": 357.6,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 493.353,
+        "v": 0
+       },
+       {
+        "t": 493.803,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 493.353
+      }
+     ],
+     "rotate": -2
+    }
+   ]
+  },
+  {
+   "id": "j",
+   "region": {
+    "x": 12900,
+    "y": 2150,
+    "width": 3400,
+    "height": 760
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-blackboard",
+     "x": 1870.817,
+     "y": 222.966,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/blackboard.png",
+      "width": 698,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 60,
+        "y": -8,
+        "width": 110,
+        "rotate": -5,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 560,
+        "y": -8,
+        "width": 110,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 500.693,
+        "v": 0
+       },
+       {
+        "t": 500.813,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 500.693,
+        "v": -30
+       },
+       {
+        "t": 500.893,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 500.693,
+        "v": 1.14
+       },
+       {
+        "t": 500.933,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 500.693,
+        "v": 5.4
+       },
+       {
+        "t": 500.933,
+        "v": -0.6,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 500.693
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-notebook",
+     "x": 2731.172,
+     "y": 353.333,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/notebook.png",
+      "width": 418,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 150,
+        "y": -10,
+        "width": 90,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "J-notebook-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/notebook-shadow.png",
+        "x": -18.023,
+        "y": -14.023,
+        "width": 466.046,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 504.553,
+        "v": 0
+       },
+       {
+        "t": 504.673,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 504.553,
+        "v": -30
+       },
+       {
+        "t": 504.753,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 504.553,
+        "v": 1.14
+       },
+       {
+        "t": 504.793,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 504.553,
+        "v": 8
+       },
+       {
+        "t": 504.793,
+        "v": 2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 504.553
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-bb-homework",
+     "x": 1870.817,
+     "y": 222.966,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/bb-homework.png",
+      "width": 698,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 60,
+        "y": -8,
+        "width": 110,
+        "rotate": -5,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 560,
+        "y": -8,
+        "width": 110,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 506.21,
+        "v": 0
+       },
+       {
+        "t": 506.66,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 506.21,
+       "to": 511.843
+      }
+     ],
+     "rotate": -0.6
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-notebook-written",
+     "x": 2731.172,
+     "y": 353.333,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/notebook-written.png",
+      "width": 418,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 150,
+        "y": -10,
+        "width": 90,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 507.15,
+        "v": 0
+       },
+       {
+        "t": 508.35,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 507.15
+      }
+     ],
+     "rotate": 2
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-bb-unsolved",
+     "x": 1870.817,
+     "y": 222.966,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/bb-unsolved.png",
+      "width": 698,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 60,
+        "y": -8,
+        "width": 110,
+        "rotate": -5,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 560,
+        "y": -8,
+        "width": 110,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 511.843,
+        "v": 0
+       },
+       {
+        "t": 512.343,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 511.843
+      }
+     ],
+     "rotate": -0.6
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-track",
+     "x": 160.824,
+     "y": 342.958,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/track.png",
+      "width": 478,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 170,
+        "y": -10,
+        "width": 110,
+        "rotate": -3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "J-track-shadow",
+        "src": "episodes/01-page-three/assets/full/ghj/track-shadow.png",
+        "x": -18.02,
+        "y": -14.02,
+        "width": 526.04,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 518.768,
+        "v": 0
+       },
+       {
+        "t": 518.888,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 518.768,
+        "v": -30
+       },
+       {
+        "t": 518.968,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 518.768,
+        "v": 1.14
+       },
+       {
+        "t": 519.008,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 518.768,
+        "v": 5
+       },
+       {
+        "t": 519.008,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 518.768
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "J-46-ring",
+     "x": 373.824,
+     "y": 544.958,
+     "width": 243.7,
+     "height": 68.0,
+     "viewBox": "0 0 243.7 68.0",
+     "paths": [
+      {
+       "d": "M 57.0 14.9 68.9 12.6 85.4 12.3 98.2 9.6 114.5 9.4 130.9 9.1 145.7 11.0 160.3 12.1 173.7 13.7 187.3 15.3 197.9 17.7 212.6 19.4 218.8 22.5 229.1 25.3 233.3 28.6 232.0 32.1 230.5 35.4 230.1 38.8 223.2 41.8 221.9 45.3 210.1 47.7 200.0 50.2 192.6 53.5 177.1 54.7 164.6 57.1 149.1 58.2 132.6 58.2 116.8 57.5 101.6 56.9 86.4 56.3 70.2 55.8 57.6 53.7 46.6 51.2 38.0 48.4 26.8 46.1 19.4 43.1 17.3 39.8 12.9 36.6 11.9 33.3 12.4 29.9 15.5 26.6 20.8 23.4 26.7 20.2 40.4 18.1 52.8 16.1 64.2 13.9 78.3 12.5 92.1 10.7 107.8 10.2",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 524.26,
+          "v": 0
+         },
+         {
+          "t": 524.76,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 524.26
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-marathon",
+     "x": 85.238,
+     "y": 105.074,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/marathon.png",
+      "width": 538,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 527.668,
+        "v": 0
+       },
+       {
+        "t": 528.118,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 527.668
+      }
+     ],
+     "rotate": 1
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-marathon-row2",
+     "x": 85.238,
+     "y": 105.074,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/marathon-row2.png",
+      "width": 538,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 533.528,
+        "v": 0
+       },
+       {
+        "t": 534.028,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 533.528
+      }
+     ],
+     "rotate": 1
+    },
+    {
+     "type": "path",
+     "id": "J-row2-ring",
+     "x": 110.038,
+     "y": 269.974,
+     "width": 488.3,
+     "height": 102.0,
+     "viewBox": "0 0 488.3 102.0",
+     "paths": [
+      {
+       "d": "M 111.1 19.0 133.6 14.5 161.5 10.9 197.1 11.4 229.2 9.9 262.1 10.5 296.0 10.2 327.9 12.1 357.7 14.8 389.9 16.9 412.3 21.5 428.9 26.7 447.3 31.4 465.5 36.3 476.1 41.9 472.4 47.8 483.6 53.6 472.5 59.2 469.3 65.2 444.4 69.5 430.9 74.7 406.0 78.4 386.9 83.2 358.1 85.9 329.5 88.6 297.8 90.0 267.0 93.0 233.2 92.4 201.0 90.8 168.5 89.8 140.7 86.6 104.9 85.8 78.8 81.9 60.5 76.8 48.3 71.3 20.1 67.3 22.5 61.0 19.7 55.4 11.6 49.8 15.7 44.1 15.2 38.0 39.7 33.5 57.2 28.8 71.6 23.6 100.2 20.6 120.0 15.6 151.1 13.4 180.3 10.3 213.6 8.9",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 542.573,
+          "v": 0
+         },
+         {
+          "t": 543.073,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 542.573
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "region": {
+    "x": 8550,
+    "y": 2080,
+    "width": 2350,
+    "height": 830
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-gizmodo",
+     "x": 1195.084,
+     "y": 168.271,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/gizmodo.png",
+      "width": 540,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 60,
+        "y": -10,
+        "width": 110,
+        "rotate": -5,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 380,
+        "y": -10,
+        "width": 110,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "K-gizmodo-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/gizmodo-shadow.png",
+        "x": -14.903,
+        "y": -10.903,
+        "width": 581.806,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 551.67,
+        "v": 0
+       },
+       {
+        "t": 551.79,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 551.67,
+        "v": -30
+       },
+       {
+        "t": 551.87,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 551.67,
+        "v": 1.14
+       },
+       {
+        "t": 551.91,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 551.67,
+        "v": 5.2
+       },
+       {
+        "t": 551.91,
+        "v": -0.8,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 551.67
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-byline-hl",
+     "x": 1232.629,
+     "y": 598.839,
+     "width": 437.8225806451613,
+     "height": 17.496774193548386,
+     "viewBox": "0 0 437.8225806451613 17.496774193548386",
+     "paths": [
+      {
+       "d": "M 4 8.7 L 433.8 8.7",
+       "stroke": "#f2c94c",
+       "strokeWidth": 15.496774193548386,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 552.3,
+          "v": 0
+         },
+         {
+          "t": 552.6,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 552.3
+      }
+     ],
+     "opacity": 0.55
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-pm",
+     "x": 1936.783,
+     "y": 151.274,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/pm.png",
+      "width": 277.6,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 554.178,
+        "v": 0
+       },
+       {
+        "t": 554.628,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 554.178
+      }
+     ],
+     "rotate": 2
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-no-telescope",
+     "x": 1901.2,
+     "y": 503.6,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/no-telescope.png",
+      "width": 277.6,
+      "tapes": [],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 558.958,
+        "v": 0
+       },
+       {
+        "t": 559.078,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 558.958,
+        "v": -30
+       },
+       {
+        "t": 559.158,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 558.958,
+        "v": 1.14
+       },
+       {
+        "t": 559.198,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 558.958,
+        "v": 4
+       },
+       {
+        "t": 559.198,
+        "v": -2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 558.958
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-starfield",
+     "x": 168.0,
+     "y": 341.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/starfield.png",
+      "width": 605.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 50,
+        "y": -10,
+        "width": 100,
+        "rotate": -4,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 450,
+        "y": -10,
+        "width": 100,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "K-starfield-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/starfield-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 653.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 562.37,
+        "v": 0
+       },
+       {
+        "t": 562.49,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 562.37,
+        "v": -30
+       },
+       {
+        "t": 562.57,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 562.37,
+        "v": 1.14
+       },
+       {
+        "t": 562.61,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 562.37,
+        "v": 6.6
+       },
+       {
+        "t": 562.61,
+        "v": 0.6,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 562.37
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "K-126k",
+     "text": "126,000+ stars",
+     "font": {
+      "family": "marker",
+      "size": 32,
+      "color": "#fdf3dc"
+     },
+     "x": 472.0,
+     "y": 628.4,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 564.652,
+        "v": 0
+       },
+       {
+        "t": 565.252,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 564.652
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-tool-jev",
+     "x": 931.2,
+     "y": 495.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/tool-jev.png",
+      "width": 241.6,
+      "tapes": [],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 566.688,
+        "v": 0
+       },
+       {
+        "t": 566.808,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 566.688,
+        "v": -30
+       },
+       {
+        "t": 566.888,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 566.688,
+        "v": 1.14
+       },
+       {
+        "t": 566.928,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 566.688,
+        "v": 3
+       },
+       {
+        "t": 566.928,
+        "v": -3,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 566.688
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-tool-claude-code",
+     "x": 931.2,
+     "y": 557.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/tool-claude-code.png",
+      "width": 241.6,
+      "tapes": [],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 566.748,
+        "v": 0
+       },
+       {
+        "t": 566.868,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 566.748,
+        "v": -30
+       },
+       {
+        "t": 566.948,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 566.748,
+        "v": 1.14
+       },
+       {
+        "t": 566.988,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 566.748,
+        "v": 8
+       },
+       {
+        "t": 566.988,
+        "v": 2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 566.748
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-tool-codex",
+     "x": 931.2,
+     "y": 619.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/tool-codex.png",
+      "width": 241.6,
+      "tapes": [],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 566.808,
+        "v": 0
+       },
+       {
+        "t": 566.928,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 566.808,
+        "v": -30
+       },
+       {
+        "t": 567.008,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 566.808,
+        "v": 1.14
+       },
+       {
+        "t": 567.048,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 566.808,
+        "v": 5
+       },
+       {
+        "t": 567.048,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 566.808
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-cc-ring",
+     "x": 936.0,
+     "y": 566.0,
+     "width": 232.0,
+     "height": 94.39999999999964,
+     "viewBox": "0 0 232.0 94.39999999999964",
+     "paths": [
+      {
+       "d": "M 53.6 17.1 66.5 14.5 79.8 12.0 94.6 11.1 109.1 9.1 124.0 11.1 138.9 11.0 154.2 11.7 167.4 14.3 181.6 16.5 189.6 21.3 199.7 25.1 207.4 29.5 212.2 34.4 215.9 39.3 221.8 44.2 220.1 49.5 220.5 54.8 219.4 60.2 213.4 65.3 203.7 69.5 191.2 72.7 180.4 76.3 170.3 80.5 154.3 81.0 141.5 84.3 125.9 83.5 111.1 84.2 96.1 83.9 80.5 83.7 67.1 81.0 53.5 78.5 44.4 74.0 34.3 70.2 22.1 66.7 17.4 61.6 11.6 56.6 14.0 51.2 13.8 46.1 12.2 40.9 16.7 35.9 22.5 31.2 26.1 25.8 34.9 21.3 49.9 19.2 62.3 16.5 74.9 13.9 88.6 12.2 102.4 9.6",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 568.108,
+          "v": 0
+         },
+         {
+          "t": 568.608,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 568.108
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "K-scanline",
+     "src": "episodes/01-page-three/assets/full/ikl/scanline.png",
+     "x": 168.0,
+     "y": 372.4,
+     "width": 64.0,
+     "translateX": {
+      "keys": [
+       {
+        "t": 569.208,
+        "v": 0
+       },
+       {
+        "t": 570.608,
+        "v": 540.0
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 569.208,
+       "to": 570.658
+      }
+     ],
+     "rotate": 0.6
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-lightcurve",
+     "x": 155.617,
+     "y": 45.674,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/lightcurve.png",
+      "width": 597.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "K-lightcurve-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/lightcurve-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 645.6,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 570.208,
+        "v": 0
+       },
+       {
+        "t": 570.658,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 570.208
+      }
+     ],
+     "rotate": -0.8
+    },
+    {
+     "type": "path",
+     "id": "K-dip1",
+     "x": 302.817,
+     "y": 179.674,
+     "width": 84,
+     "height": 84,
+     "viewBox": "0 0 84 84",
+     "paths": [
+      {
+       "d": "M 23.2 16.1 26.6 12.9 31.5 12.9 35.5 11.0 40.0 11.2 44.5 9.7 48.8 11.5 53.1 12.5 57.8 13.2 60.5 17.3 64.0 20.0 67.2 23.1 70.7 26.2 71.9 30.7 73.5 34.9 74.9 39.4 73.2 43.9 73.2 48.4 71.3 52.5 70.9 57.3 66.9 60.1 65.5 64.7 61.4 67.0 58.0 69.9 53.5 71.0 49.8 74.2 45.0 73.4 40.5 73.8 35.8 74.5 31.6 72.5 27.7 70.1 24.0 67.6 19.4 66.1 16.6 62.4 14.2 58.5 12.3 54.3 10.0 50.3 11.1 45.4 10.3 41.0 9.7 36.4 11.2 32.0 13.0 27.8 15.2 23.8 18.4 20.5 21.5 17.2 25.4 14.9 28.8 11.6 33.7 11.7 38.0 10.9",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 570.748,
+          "v": 0
+         },
+         {
+          "t": 570.968,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 570.748
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-dip2",
+     "x": 393.917,
+     "y": 179.674,
+     "width": 84,
+     "height": 84,
+     "viewBox": "0 0 84 84",
+     "paths": [
+      {
+       "d": "M 22.8 15.6 26.5 12.8 31.5 13.0 35.7 11.9 39.9 8.8 44.4 10.6 48.8 11.5 53.3 12.1 57.5 13.8 61.6 15.9 64.8 19.2 67.7 22.7 70.6 26.2 71.4 30.9 73.1 35.0 74.9 39.4 74.5 44.0 73.6 48.5 71.2 52.5 71.3 57.5 67.0 60.1 65.6 64.8 61.1 66.6 57.9 69.8 54.0 72.2 49.5 73.2 44.9 72.6 40.6 73.2 36.1 73.2 31.8 71.8 27.9 69.6 24.2 67.4 19.7 65.8 17.0 62.1 14.5 58.3 13.6 53.8 10.4 50.2 8.9 45.7 9.4 41.0 10.5 36.5 11.0 32.0 13.0 27.8 16.3 24.6 18.2 20.4 21.4 17.1 25.7 15.4 29.5 13.2 33.7 11.6 38.0 10.6",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 570.928,
+          "v": 0
+         },
+         {
+          "t": 571.148,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 570.928
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-dip3",
+     "x": 484.917,
+     "y": 179.674,
+     "width": 84,
+     "height": 84,
+     "viewBox": "0 0 84 84",
+     "paths": [
+      {
+       "d": "M 23.6 16.7 26.9 13.5 31.5 12.8 35.3 9.7 40.0 10.9 44.5 10.2 49.1 10.1 53.7 11.1 57.5 13.8 61.5 16.0 64.7 19.3 68.3 22.2 69.4 26.9 72.4 30.5 73.5 34.9 73.8 39.5 73.8 44.0 72.1 48.2 72.3 52.9 70.1 56.9 68.2 61.0 64.9 64.2 62.3 68.1 58.1 70.2 53.9 72.1 49.3 72.4 45.0 73.6 40.5 75.1 36.1 73.1 31.9 71.5 27.6 70.3 24.1 67.5 19.5 66.0 16.7 62.3 15.1 58.0 11.4 54.7 11.1 50.0 10.6 45.5 9.0 41.0 11.3 36.7 12.1 32.3 13.4 28.0 14.7 23.5 18.6 20.7 21.5 17.3 25.7 15.5 29.5 13.2 33.6 11.5 37.9 9.7",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 571.108,
+          "v": 0
+         },
+         {
+          "t": 571.328,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 571.108
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-dip4",
+     "x": 576.017,
+     "y": 179.674,
+     "width": 84,
+     "height": 84,
+     "viewBox": "0 0 84 84",
+     "paths": [
+      {
+       "d": "M 22.7 15.5 27.6 14.8 30.8 11.1 35.6 11.1 40.0 11.3 44.4 11.2 49.0 10.8 53.4 11.7 57.8 13.2 61.7 15.7 63.9 20.1 68.3 22.2 69.1 27.1 72.7 30.4 73.1 35.0 74.1 39.4 74.6 44.0 72.6 48.3 71.1 52.4 71.2 57.4 67.2 60.3 64.6 63.9 61.0 66.4 57.7 69.5 53.6 71.3 49.5 73.1 45.1 75.0 40.5 74.0 36.1 73.3 31.4 72.9 27.3 71.0 24.1 67.6 19.5 66.0 16.5 62.5 15.0 58.0 12.4 54.3 10.6 50.1 10.5 45.5 9.6 41.0 10.2 36.5 11.7 32.2 12.6 27.6 16.2 24.5 17.9 20.1 21.1 16.8 25.0 14.4 28.9 11.7 33.3 10.4 38.0 10.4",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 571.288,
+          "v": 0
+         },
+         {
+          "t": 571.508,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 571.288
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "K-checklist",
+     "x": 931.2,
+     "y": 503.6,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/checklist.png",
+      "width": 397.6,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 140,
+        "y": -10,
+        "width": 90,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "K-checklist-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/checklist-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 445.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 572.088,
+        "v": 0
+       },
+       {
+        "t": 572.208,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 572.088,
+        "v": -30
+       },
+       {
+        "t": 572.288,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 572.088,
+        "v": 1.14
+       },
+       {
+        "t": 572.328,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 572.088,
+        "v": 7.5
+       },
+       {
+        "t": 572.328,
+        "v": 1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 572.088
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-tick1",
+     "x": 976.0,
+     "y": 582.4,
+     "width": 44,
+     "height": 40,
+     "viewBox": "0 0 44 40",
+     "paths": [
+      {
+       "d": "M 4 20 L 16 34 L 40 4",
+       "stroke": "#3E7C59",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 572.798,
+          "v": 0
+         },
+         {
+          "t": 573.048,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 572.798
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-tick2",
+     "x": 976.0,
+     "y": 634.4,
+     "width": 44,
+     "height": 40,
+     "viewBox": "0 0 44 40",
+     "paths": [
+      {
+       "d": "M 4 20 L 16 34 L 40 4",
+       "stroke": "#3E7C59",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 574.518,
+          "v": 0
+         },
+         {
+          "t": 574.768,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 574.518
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "K-dip-one",
+     "x": 474.917,
+     "y": 169.674,
+     "width": 104,
+     "height": 104,
+     "viewBox": "0 0 104 104",
+     "paths": [
+      {
+       "d": "M 28.1 19.2 32.1 14.6 37.2 10.9 43.7 12.1 49.3 8.9 55.2 11.3 61.1 11.3 67.3 11.5 71.9 15.8 77.6 17.9 80.7 23.3 86.5 26.0 88.7 31.8 89.7 37.7 91.8 43.1 93.7 48.7 94.9 54.7 93.3 60.5 93.0 66.7 87.9 71.0 85.8 76.5 81.2 80.2 78.5 86.1 73.2 89.2 68.1 92.6 61.5 91.2 56.1 95.1 50.1 92.8 44.3 92.4 38.9 90.5 33.2 89.0 27.3 87.2 23.6 82.3 19.1 78.4 15.2 73.8 12.2 68.5 11.1 62.5 10.1 56.7 10.4 50.7 9.8 44.7 12.1 39.1 12.8 32.9 16.1 27.6 21.4 24.2 24.2 18.4 29.3 15.0 35.2 13.3 40.5 10.2 46.8 11.0",
+       "stroke": "#3E7C59",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 575.83,
+          "v": 0
+         },
+         {
+          "t": 576.33,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 575.83
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "K-stamp",
+     "src": "episodes/01-page-three/assets/full/main/stamp-candidate-coral.png",
+     "x": 422.8,
+     "y": 396.4,
+     "width": 303.2,
+     "opacity": {
+      "keys": [
+       {
+        "t": 578.888,
+        "v": 0
+       },
+       {
+        "t": 579.008,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 578.888,
+        "v": -30
+       },
+       {
+        "t": 579.088,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 578.888,
+        "v": 1.3
+       },
+       {
+        "t": 579.128,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 578.888,
+        "v": 0
+       },
+       {
+        "t": 579.128,
+        "v": -6,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 578.888
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l",
+   "region": {
+    "x": 5500,
+    "y": 1350,
+    "width": 4100,
+    "height": 700
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "L-email",
+     "x": 199.05,
+     "y": 375.045,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/email-l.png",
+      "width": 432,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 170,
+        "y": -10,
+        "width": 110,
+        "rotate": -3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "L-email-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/email-l-shadow.png",
+        "x": -15.709,
+        "y": -11.709,
+        "width": 475.417,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "L-email-hl1",
+        "x": 38.33165829145728,
+        "y": 113.50251256281408,
+        "width": 236.39195979899495,
+        "height": 28.2964824120603,
+        "viewBox": "0 0 236.39195979899495 28.2964824120603",
+        "paths": [
+         {
+          "d": "M 4 14.1 L 232.4 14.1",
+          "stroke": "#f2c94c",
+          "strokeWidth": 26.2964824120603,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 590.942,
+             "v": 0
+            },
+            {
+             "t": 591.242,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 590.942
+         }
+        ],
+        "opacity": 0.55
+       },
+       {
+        "type": "path",
+        "id": "L-email-hl2",
+        "x": 38.33165829145728,
+        "y": 143.03517587939697,
+        "width": 290.66331658291455,
+        "height": 28.2964824120603,
+        "viewBox": "0 0 290.66331658291455 28.2964824120603",
+        "paths": [
+         {
+          "d": "M 4 14.1 L 286.7 14.1",
+          "stroke": "#f2c94c",
+          "strokeWidth": 26.2964824120603,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 591.602,
+             "v": 0
+            },
+            {
+             "t": 591.902,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 591.602
+         }
+        ],
+        "opacity": 0.55
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 589.282,
+        "v": 0
+       },
+       {
+        "t": 589.402,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 589.282,
+        "v": -30
+       },
+       {
+        "t": 589.482,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 589.282,
+        "v": 1.14
+       },
+       {
+        "t": 589.522,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 589.282,
+        "v": 4.5
+       },
+       {
+        "t": 589.522,
+        "v": -1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 589.282
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "L-ask",
+     "x": 810,
+     "y": 351.643,
+     "params": {
+      "paper": "wide",
+      "width": 400,
+      "ink": "navy",
+      "title": "ASK FIRST",
+      "children": [
+       {
+        "type": "text",
+        "id": "L-ask-1",
+        "text": "Who’s going to use",
+        "font": {
+         "family": "marker",
+         "size": 29,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 48,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 597.08,
+           "v": 0
+          },
+          {
+           "t": 597.68,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 597.08
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "L-ask-2",
+        "text": "this page tomorrow,",
+        "font": {
+         "family": "marker",
+         "size": 29,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 88,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 597.862,
+           "v": 0
+          },
+          {
+           "t": 598.462,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 597.862
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "L-ask-3",
+        "text": "and what do they need",
+        "font": {
+         "family": "marker",
+         "size": 29,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 128,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 599.19,
+           "v": 0
+          },
+          {
+           "t": 599.79,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 599.19
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "L-ask-4",
+        "text": "to decide?",
+        "font": {
+         "family": "marker",
+         "size": 29,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 168,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 600.022,
+           "v": 0
+          },
+          {
+           "t": 600.322,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 600.022
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 596.17,
+        "v": 0
+       },
+       {
+        "t": 596.29,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 596.17,
+        "v": -30
+       },
+       {
+        "t": 596.37,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 596.17,
+        "v": 1.14
+       },
+       {
+        "t": 596.41,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 596.17,
+        "v": 7.5
+       },
+       {
+        "t": 596.41,
+        "v": 1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 596.17
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "L-altman-title",
+     "x": 1196.599,
+     "y": 118.843,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/altman-title.png",
+      "width": 560,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "L-altman-title-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/altman-title-shadow.png",
+        "x": -19.846,
+        "y": -15.846,
+        "width": 611.692,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 602.47,
+        "v": 0
+       },
+       {
+        "t": 602.92,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 602.47
+      }
+     ],
+     "rotate": -1
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "L-altman",
+     "x": 1436.769,
+     "y": 341.077,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/sources/altman.png",
+      "width": 600,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 240,
+        "y": -10,
+        "width": 110,
+        "rotate": 3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "L-altman-shadow",
+        "src": "episodes/01-page-three/assets/full/sources/altman-shadow.png",
+        "x": -21.692,
+        "y": -17.692,
+        "width": 655.385,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "L-altman-hl1",
+        "x": 51.61538461538461,
+        "y": 46.96153846153845,
+        "width": 228.15384615384616,
+        "height": 22.73076923076923,
+        "viewBox": "0 0 228.15384615384616 22.73076923076923",
+        "paths": [
+         {
+          "d": "M 4 11.4 L 224.2 11.4",
+          "stroke": "#f2c94c",
+          "strokeWidth": 20.73076923076923,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 603.85,
+             "v": 0
+            },
+            {
+             "t": 604.15,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 603.85
+         }
+        ],
+        "opacity": 0.55
+       },
+       {
+        "type": "path",
+        "id": "L-altman-hl2",
+        "x": 51.61538461538461,
+        "y": 99.92307692307692,
+        "width": 448.6538461538461,
+        "height": 22.73076923076923,
+        "viewBox": "0 0 448.6538461538461 22.73076923076923",
+        "paths": [
+         {
+          "d": "M 4 11.4 L 444.7 11.4",
+          "stroke": "#f2c94c",
+          "strokeWidth": 20.73076923076923,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 604.37,
+             "v": 0
+            },
+            {
+             "t": 604.67,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 604.37
+         }
+        ],
+        "opacity": 0.55
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 603.42,
+        "v": 0
+       },
+       {
+        "t": 603.54,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 603.42,
+        "v": -30
+       },
+       {
+        "t": 603.62,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 603.42,
+        "v": 1.14
+       },
+       {
+        "t": 603.66,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 603.42,
+        "v": 7
+       },
+       {
+        "t": 603.66,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 603.42
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "L-receipt",
+     "x": 1016.817,
+     "y": 42.474,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/cost-receipt.png",
+      "width": 235.2,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "L-receipt-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/cost-receipt-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 283.2,
+        "z": -1
+       },
+       {
+        "type": "path",
+        "id": "L-receipt-tick",
+        "x": 175.6,
+        "y": 127.6,
+        "width": 44,
+        "height": 40,
+        "viewBox": "0 0 44 40",
+        "paths": [
+         {
+          "d": "M 4 20 L 16 34 L 40 4",
+          "stroke": "#D97757",
+          "strokeWidth": 5,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 610.402,
+             "v": 0
+            },
+            {
+             "t": 610.652,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 610.402
+         }
+        ]
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 608.05,
+        "v": 0
+       },
+       {
+        "t": 608.5,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 608.05
+      }
+     ],
+     "rotate": -2
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "L-steps",
+     "x": 3200,
+     "y": 351.643,
+     "params": {
+      "paper": "wide",
+      "width": 400,
+      "ink": "navy",
+      "title": "THEN",
+      "children": [
+       {
+        "type": "text",
+        "id": "L-step-1",
+        "text": "1  Look at what comes back",
+        "font": {
+         "family": "marker",
+         "size": 25,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 52,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 615.65,
+           "v": 0
+          },
+          {
+           "t": 616.15,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 615.65
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "L-step-2",
+        "text": "2  Check it",
+        "font": {
+         "family": "marker",
+         "size": 25,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 94,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 616.05,
+           "v": 0
+          },
+          {
+           "t": 616.35,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 616.05
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "L-step-3",
+        "text": "3  Decide how much",
+        "font": {
+         "family": "marker",
+         "size": 25,
+         "color": "#1B2A4A"
+        },
+        "x": 22,
+        "y": 136,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 617.337,
+           "v": 0
+          },
+          {
+           "t": 617.937,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 617.337
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "id": "L-step-4",
+        "text": "to hand over",
+        "font": {
+         "family": "marker",
+         "size": 25,
+         "color": "#1B2A4A"
+        },
+        "x": 52,
+        "y": 178,
+        "style": {
+         "whiteSpace": "pre-line"
+        },
+        "rotate": 0,
+        "wipe": {
+         "keys": [
+          {
+           "t": 618.157,
+           "v": 0
+          },
+          {
+           "t": 618.657,
+           "v": 1
+          }
+         ]
+        },
+        "show": [
+         {
+          "from": 618.157
+         }
+        ]
+       },
+       {
+        "type": "path",
+        "id": "L-step-check",
+        "x": 196,
+        "y": 82,
+        "width": 80,
+        "height": 64,
+        "viewBox": "0 0 80 64",
+        "paths": [
+         {
+          "d": "M 6 34 L 28 58 L 74 6",
+          "stroke": "#3E7C59",
+          "strokeWidth": 8,
+          "linecap": "round",
+          "linejoin": "round",
+          "draw": {
+           "keys": [
+            {
+             "t": 616.4,
+             "v": 0
+            },
+            {
+             "t": 616.62,
+             "v": 1
+            }
+           ]
+          }
+         }
+        ],
+        "show": [
+         {
+          "from": 616.4
+         }
+        ]
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 615.24,
+        "v": 0
+       },
+       {
+        "t": 615.36,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 615.24,
+        "v": -30
+       },
+       {
+        "t": 615.44,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 615.24,
+        "v": 1.14
+       },
+       {
+        "t": 615.48,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 615.24,
+        "v": 5
+       },
+       {
+        "t": 615.48,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 615.24
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "L-final",
+     "x": 2192.8,
+     "y": 367.6,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ikl/final-card.png",
+      "width": 809.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 90,
+        "y": -10,
+        "width": 120,
+        "rotate": -4,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 589.6,
+        "y": -10,
+        "width": 120,
+        "rotate": 3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "L-final-shadow",
+        "src": "episodes/01-page-three/assets/full/ikl/final-card-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 857.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 619.9,
+        "v": 0
+       },
+       {
+        "t": 620.02,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 619.9,
+        "v": -30
+       },
+       {
+        "t": 620.1,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 619.9,
+        "v": 1.14
+       },
+       {
+        "t": 620.14,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 619.9,
+        "v": 5.2
+       },
+       {
+        "t": 620.14,
+        "v": -0.8,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 619.9
       }
      ]
     }

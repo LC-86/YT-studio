@@ -25,7 +25,7 @@ def build(cx, t_end=326.9):
 
     # ------------------------------------------------------------------ P18：转述的答复（在 G，任务卡上方）
     # 退开半步（镜头随之拉远到答复那一片），举高教鞭点出答复
-    cx.walk(G2, 267.05, 268.45, facing=L_)
+    cx.walk(G2, 267.35, 268.45, facing=L_)             # 90 像素：最慢的步子也要 1.1 秒；到达时刻不变（I 章回访同一取景）
     t0 = W.s("P18", "home") - 0.3
     pointer_up(cx, t0, R_, 1.3)
     e, rep = up_card(cx, st, "P18-reply", "ef", "reply", t0, R_, (G2, YH), right_of_tip=440, lift=24, rot=-0.8)
@@ -125,18 +125,18 @@ def build(cx, t_end=326.9):
     cx.put(st, quote)
     pointer_up(cx, tf0 - 0.3, R_, 1.35)
     cx.put(st, headline("P21-hl-quote", "hl-quote", tf1 - 0.05), hb, tf1)
-    cam.beats(299.5, 309.0, F_HSL, [(300.0, 40, -10, 0.02), (301.8, -60, 20, 0.02), (303.4, -90, 30, 0.04), (tf0 - 0.2, 20, -20, 0.03),
-                                    (306.6, 80, -40, 0.05), (307.9, 0, 0, 0)], move=1.0)
+    cam.beats(299.5, 309.0, F_HSL, [(300.0, 40, -10, 0.02), (301.8, -60, 20, 0.02), (303.4, -90, 30, 0.03), (tf0 - 0.2, 20, -20, 0.03),
+                                    (306.6, 80, -40, 0.03), (307.9, 0, 0, 0.015)], move=1.0)
 
     # ------------------------------------------------------------------ P22：LIFT 六项分两组出现在首页上方
     t0 = W.s("P22", "LIFT") - 0.45
     pointer_up(cx, t0, R_, 1.3)
     tags = [("lift-title", 21090, 1290, -3, t0 + 0.3)]
     t1 = W.s("P22", "checks") - 0.35
-    pointer_up(cx, t1, R_, 1.5)
+    pointer_up(cx, t1, R_, 1.35)
     tags += [("lift-value-proposition", 21310, 1300, 2, t1 + 0.3), ("lift-relevance", 21640, 1292, -2, t1 + 0.6), ("lift-clarity", 21880, 1302, 3, t1 + 0.9)]
-    tw0 = t1 + 1.55
-    tw1 = tw0 + 2.66
+    tw0 = t1 + 1.38
+    tw1 = tw0 + 2.84                 # 1106 像素按步子走（≤ 395 像素/秒），不滑步
     cx.walk(HS_R, tw0, tw1, facing=R_)
     tags += [("lift-anxiety", 21300, 1375, -2, tw0 + 0.5), ("lift-distraction", 21560, 1382, 2, tw0 + 1.2), ("lift-urgency", 21810, 1376, -3, tw0 + 1.9)]
     for nm, x, y, rot, t in tags:
@@ -153,11 +153,11 @@ def build(cx, t_end=326.9):
     t0 = max(tw1 + 0.86, W.s("P22", "trying") - 0.1)
     pointer_up(cx, t0, L_, 1.3)
     t0 = W.s("P22", "specific") - 0.2
-    cx.act("nod", L_, t0, t0 + 1.2)
+    cx.act("nod", L_, t0, t0 + 1.0)
     ft = L.frame_box((21040, 1250, 22040, YH - 10), zig=(HS_L, YH), s_max=0.9)
     gx, gy, gz = (ft[0] - F_HSL[0]) * F_HSL[2], (ft[1] - F_HSL[1]) * F_HSL[2], ft[2] / F_HSL[2] - 1
     cam.beats(309.3, tw0, F_HSL, [(310.0, 0, -30, 0), (311.4, gx * 0.5, gy * 0.6, gz * 0.5), (t1 - 0.1, gx, gy, gz)], move=1.0)
     fr2 = L.frame_box((21100, 1260, 22500, YH - 10), zig=(HS_R, YH), s_max=0.9)
     ox, oy, oz = (fr2[0] - F_HSR[0]) * F_HSR[2], (fr2[1] - F_HSR[1]) * F_HSR[2], fr2[2] / F_HSR[2] - 1
-    cam.beats(tw1, 322.7, F_HSR, [(tw1 + 0.2, ox, oy, oz), (320.2, ox - 40, oy - 10, oz), (321.6, ox + 10, oy - 10, oz)], move=1.0)
+    cam.beats(tw1, 322.5, F_HSR, [(tw1 + 0.2, ox, oy, oz), (320.2, ox - 40, oy - 10, oz), (321.4, ox + 10, oy - 10, oz)], move=1.0)
     return {}

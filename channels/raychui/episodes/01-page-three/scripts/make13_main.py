@@ -9,6 +9,7 @@
 - ruler-2h.png    P09：0 → 2 h，每 15 分钟一格，标 0 / 30 min / 1 h / 1 h 30 / 2 h（示意：讲者假设的例子）
 - ruler-10s.png   P31：0 → 10 s，每 1 秒一格，标 0 s / 2 s … 10 s，0–1 秒之间加 0.1 秒细刻度（200 ms 落在第二格）
 - *-shadow.png    深投影（同 make12_assets.py 的 deep_shadow）
+- stamp-candidate-coral.png  P39：ikl 区 stamp-candidate（藏青）换成珊瑚红，透明度照旧——盖在深色星图上藏青看不见
 """
 
 import hashlib
@@ -71,6 +72,16 @@ def main():
         info[name].update({"file": f"{name}.png", "size": list(im.size), "display_width": info[name]["length"],
                            "window": {"x": 0, "y": 0, "width": im.size[0], "height": im.size[1]},
                            "nature": "illustration", "note": "x0、x1 是 0 和满格在显示宽里的位置（显示像素）"})
+    src = m.MEDIA / "episodes/01-page-three/assets/full/ikl/stamp-candidate.png"
+    im = m.Image.open(src).convert("RGBA")
+    a = im.getchannel("A")
+    out = m.Image.new("RGBA", im.size, (239, 111, 83, 0))
+    out.putalpha(a.point(lambda v: min(255, int(v * 1.15))))
+    out.save(OUT / "stamp-candidate-coral.png")
+    info["stamp-candidate-coral"] = {"file": "stamp-candidate-coral.png", "size": list(im.size), "display_width": 303.2,
+                                     "window": {"x": 0, "y": 0, "width": im.size[0], "height": im.size[1]}, "nature": "illustration",
+                                     "segments": ["P39"], "text": ["PLANET CANDIDATE", "FOLLOW-UP NEEDED"],
+                                     "note": "ikl/stamp-candidate.png 换成珊瑚红（239,111,83），透明度 ×1.15；盖在深色星图上用"}
     (OUT / "info.json").write_text(json.dumps(info, indent=1) + "\n")
     for p in sorted(OUT.glob("*.png")):
         print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {OUT_REL}/{p.name}")

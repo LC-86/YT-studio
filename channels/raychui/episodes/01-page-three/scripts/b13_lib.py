@@ -273,10 +273,22 @@ class Camera:
         相邻两次的位移差不到 160 画面像素、缩放差不到 2%（检查工具算“微移”，小炸在做动作就行）；推近更多要他在指。"""
         def at(dx, dy, dz):
             return (f[0] + dx / f[2], f[1] + dy / f[2], round(f[2] * (1 + dz), 4))
+
+        def acts(a, b):
+            return {x["action"] for x in self.route.acts if x["start"] < b and x["end"] > a}
         cur, ts = (0.0, 0.0, 0.0), t0
         for t, dx, dy, dz in marks:
             if t > ts + 1e-6:
                 self.hold(ts, t, at(*cur))
+            elif cur != (0.0, 0.0, 0.0) or t < ts - 1e-6:
+                print(f"!! 镜头节拍 {t0}–{t1}：{t} 处上一次移动还没停（到 {ts:.2f}），两次连成一次")
+            # 检查工具第 2 条：站着时缩放一次变不到 2%；推近更多要他在指，拉远要他在走或挥手
+            names = acts(t, t + move)
+            r = (1 + dz) / (1 + cur[2])
+            if r < 0.982 and not names & {"walk", "wave", "cheer"}:
+                dz = round((1 + cur[2]) * 0.982 - 1, 4)
+            elif r > 1.018 and not names & {"walk", "point", "present", "push"}:
+                dz = round((1 + cur[2]) * 1.018 - 1, 4)
             cur, ts = (dx, dy, dz), t + move
         if ts > t1 + 1e-6:
             print(f"!! 镜头节拍 {t0}–{t1}：最后一次移动到 {ts:.2f} 才停，晚于段末")
@@ -284,6 +296,10 @@ class Camera:
 
     def via(self, t, f):
         self.segs.append(["via", t, t, tuple(f), tuple(f)])
+
+    def curve(self, t0, t1, fn):
+        """自定义一段镜头：fn(u) → (中心 x, 中心 y, 缩放)，u 从 0 到 1（片尾围着一点拉远看全貌用）。"""
+        self.segs.append(["curve", t0, t1, tuple(fn(0.0)), tuple(fn(1.0)), fn])
 
     def walking(self, t0, t1):
         """t0–t1 里小炸走路的时长占比。"""
@@ -308,14 +324,19 @@ class Camera:
         prev = (k_last["t"], (k_last["x"], k_last["y"], k_last["scale"]))
         step = 1 / 30
         for s in segs:
-            kind, t0, t1, f0, f1 = s
+            kind, t0, t1, f0, f1 = s[:5]
             # 过渡 prev → (t0, f0)
             ta, fa = prev
             if t0 > ta + 1e-6:
                 self._transition(ta, fa, t0, f0, step)
             elif abs(t0 - ta) < 1e-6 and max(abs(fa[0] - f0[0]), abs(fa[1] - f0[1])) > 0.5:
                 raise SystemExit(f"镜头 {t0} 处首尾相接但取景不同：{fa} → {f0}")
-            if kind == "hold" and t1 > t0 + 1e-6:
+            if kind == "curve":
+                n = max(1, int(round((t1 - t0) / step)))
+                for i in range(1, n + 1):
+                    self._add(t0 + (t1 - t0) * i / n, s[5](i / n))
+                prev = (t1, f1)
+            elif kind == "hold" and t1 > t0 + 1e-6:
                 n = max(1, int(round((t1 - t0) / step)))
                 for i in range(1, n + 1):
                     u = i / n
@@ -432,6 +453,72 @@ def check_zig_in_frame(route, t0, t1, step=1 / 30):
             bad.append(f"{t:.2f}s x={sx:.0f} 头={head:.0f} 脚={feet:.0f}")
         t += step
     return [f"小炸出画 {len(bad)} 帧，例：" + "；".join(bad[:5])] if bad else []
+
+
+def check_camera_moves(route, t0, t1, fps=60):
+    """同检查工具第 2 条（镜头只因小炸而动）的口径，在构建时先查一遍（小炸位置按路线，不按动作库的步子）。"""
+    keys, path, acts = route["camera"]["keys"], route["zig"]["path"], route["zig"]["actions"]
+    n = int(round((t1 - t0) * fps))
+    ts = [t0 + i / fps for i in range(n + 1)]
+    cs = [cam_at(keys, t) for t in ts]
+    still = []
+    for a, c in zip(cs, cs[1:]):
+        pan = math.hypot(c[0] - a[0], c[1] - a[1]) * c[2] * fps
+        z = math.log(c[2] / a[2]) * fps
+        still.append(pan < 30.0 and abs(z) < 0.02)
+    probs, i = [], 0
+    while i < len(still):
+        if still[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(still) and not still[j]:
+            j += 1
+        c0 = cs[i]
+        seg = cs[i: j + 1]
+        pans = [math.hypot(c[0] - c0[0], c[1] - c0[1]) * (c[2] + c0[2]) / 2 for c in seg]
+        lzs = [math.log(c[2] / c0[2]) for c in seg]
+        k = max(range(len(seg)), key=lambda q: pans[q])
+        kz = max(range(len(seg)), key=lambda q: abs(lzs[q]))
+        pan, lz = pans[k], lzs[kz]
+        ta, tb = ts[i], ts[j]
+        i = j
+        if pan < 32.0 and abs(lz) < 0.02:
+            continue
+
+        def view(c):
+            hw, hh = 640 / c[2], 360 / c[2]
+            return (c[0] - hw, c[1] - hh, c[0] + hw, c[1] + hh)
+
+        def contain(a, b):
+            ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+            return ix / ((a[2] - a[0]) * (a[3] - a[1]))
+        va, vz = view(c0), view(seg[kz])
+        zoom_like = abs(lz) >= 0.02 and (contain(vz, va) if lz > 0 else contain(va, vz)) >= 0.85
+        names = {a["action"] for a in acts if a["start"] < tb and a["end"] > ta}
+        plen = 0.0
+        prev = b.sample_path(path, ta)
+        for q in range(1, 21):
+            cur = b.sample_path(path, ta + (tb - ta) * q / 20)
+            plen += math.hypot(cur[0] - prev[0], cur[1] - prev[1])
+            prev = cur
+        moved = plen >= 20 or "walk" in names
+        if pan >= 160 and not zoom_like:
+            ca, cb = cs[0 + int(round((ta - t0) * fps))], seg[k]
+            fa, fb = b.sample_path(path, ta), b.sample_path(path, ta + k / fps)
+            cl = math.hypot(cb[0] - ca[0], cb[1] - ca[1])
+            along = ((fb[0] - fa[0]) * (cb[0] - ca[0]) + (fb[1] - fa[1]) * (cb[1] - ca[1])) / cl
+            if along < 0.25 * cl:
+                probs.append(f"镜头 {ta:.2f}–{tb:.2f} 平移 {pan:.0f} 画面像素，小炸沿镜头方向只走 {max(along, 0):.0f}（要 {0.25 * cl:.0f}）")
+        elif lz >= 0.02:
+            if not (moved or names & {"point", "present", "push"}):
+                probs.append(f"镜头 {ta:.2f}–{tb:.2f} 推近 ×{math.exp(lz):.3f}，小炸没走也没指（{sorted(names)}）")
+        elif lz <= -0.02:
+            if not (moved or names & {"wave", "cheer"}):
+                probs.append(f"镜头 {ta:.2f}–{tb:.2f} 拉远 ×{math.exp(lz):.3f}，小炸没走（{sorted(names)}）")
+        elif not (moved or names - {"idle"}):
+            probs.append(f"镜头 {ta:.2f}–{tb:.2f} 微移，小炸没有动作")
+    return probs
 
 
 def check_reveals(route, t0, t1, delay=0.9):
