@@ -141,8 +141,9 @@ def fmt_motion(name, m):
 import b13_lib as L  # noqa: E402
 import b13_c  # noqa: E402
 import b13_d  # noqa: E402
+import b13_e  # noqa: E402
 
-CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605)]
+CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0)]
 CANVAS_W = 24500  # #13：上排 C、D 往右排，首页一带在家路右段
 DURATION = 630.0
 
@@ -171,6 +172,8 @@ def build_route_layout(layout, route, op, upto=None):
     stations = {
         "c": L.Station("c", 12250, 335, 6500, 845),
         "d": L.Station("d", 18750, 335, 4400, 845),
+        "home": L.Station("home", 20250, 1250, 1950, 810),
+        "ef": L.Station("ef", 21990, 1250, 2460, 810),
     }
     cx = L.Ctx(R, cam, stations)
     t_last = OUT_T

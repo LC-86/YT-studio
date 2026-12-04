@@ -1,7 +1,7 @@
 {
  "version": 1,
  "canvas": {
-  "width": 22200,
+  "width": 24500,
   "height": 3700,
   "color": "paper",
   "paper": {
@@ -5775,7 +5775,7 @@
    "region": {
     "x": 12250,
     "y": 335,
-    "width": 6800,
+    "width": 6500,
     "height": 845
    },
    "elements": [
@@ -7115,18 +7115,18 @@
       "tapes": [
        {
         "color": "kraft",
-        "x": 8,
-        "y": 20,
-        "width": 70,
-        "rotate": -40,
+        "x": -26,
+        "y": 30,
+        "width": 64,
+        "rotate": -62,
         "z": 4
        },
        {
         "color": "kraft",
-        "x": 530,
-        "y": 20,
-        "width": 70,
-        "rotate": 38,
+        "x": 564,
+        "y": 30,
+        "width": 64,
+        "rotate": 60,
         "z": 4
        }
       ],
@@ -7144,10 +7144,10 @@
         "type": "part",
         "part": "stamp",
         "id": "P09-suppose",
-        "x": 410,
-        "y": -64,
-        "width": 180,
-        "rotate": 6,
+        "x": 216.0,
+        "y": -66,
+        "width": 170,
+        "rotate": -5,
         "params": {
          "src": "episodes/01-page-three/assets/full/cd/stamp-suppose.png"
         }
@@ -7687,14 +7687,14 @@
     {
      "type": "path",
      "id": "P10-alt-arrow",
-     "x": 6390.25,
+     "x": 6555.423,
      "y": 285.434,
      "width": 40,
-     "height": 223.64950241257668,
-     "viewBox": "0 0 40 223.64950241257668",
+     "height": 283.6495024125767,
+     "viewBox": "0 0 40 283.6495024125767",
      "paths": [
       {
-       "d": "M 20 218 L 20 8 M 6 24 L 20 6 L 34 24",
+       "d": "M 20 278 L 20 8 M 6 24 L 20 6 L 34 24",
        "stroke": "#D97757",
        "strokeWidth": 6,
        "linecap": "round",
@@ -7728,8 +7728,8 @@
       "size": 28,
       "color": "#D97757"
      },
-     "x": 6428.25,
-     "y": 364.259,
+     "x": 6597.423,
+     "y": 412.259,
      "style": {
       "whiteSpace": "pre-line"
      },
@@ -7819,6 +7819,2166 @@
      "show": [
       {
        "from": 148.052
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "region": {
+    "x": 18750,
+    "y": 335,
+    "width": 4400,
+    "height": 845
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P11-paragraph",
+     "x": 151.2,
+     "y": 468.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/step-paragraph.png",
+      "width": 357.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 110,
+        "y": -10,
+        "width": 90,
+        "rotate": -5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P11-paragraph-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/step-paragraph-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 421.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 155.87,
+        "v": 0
+       },
+       {
+        "t": 155.99,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 155.87,
+        "v": -30
+       },
+       {
+        "t": 156.07,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 155.87,
+        "v": 1.14
+       },
+       {
+        "t": 156.11,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 155.87,
+        "v": 4.5
+       },
+       {
+        "t": 156.11,
+        "v": -1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 155.87
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P11-letter",
+     "x": 441.2,
+     "y": 468.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/step-letter.png",
+      "width": 357.6,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 110,
+        "y": -10,
+        "width": 90,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P11-letter-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/step-letter-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 421.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 157.28,
+        "v": 0
+       },
+       {
+        "t": 157.4,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 157.28,
+        "v": -30
+       },
+       {
+        "t": 157.48,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 157.28,
+        "v": 1.14
+       },
+       {
+        "t": 157.52,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 157.28,
+        "v": 7.2
+       },
+       {
+        "t": 157.52,
+        "v": 1.2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 157.28
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P11-code",
+     "x": 731.2,
+     "y": 468.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/step-code.png",
+      "width": 357.6,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 110,
+        "y": -10,
+        "width": 90,
+        "rotate": -3,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P11-code-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/step-code-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 421.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 158.58,
+        "v": 0
+       },
+       {
+        "t": 158.7,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 158.58,
+        "v": -30
+       },
+       {
+        "t": 158.78,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 158.58,
+        "v": 1.14
+       },
+       {
+        "t": 158.82,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 158.58,
+        "v": 5.2
+       },
+       {
+        "t": 158.82,
+        "v": -0.8,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 158.58
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P11-guess",
+     "x": 775.583,
+     "y": 285.074,
+     "params": {
+      "paper": "kraft",
+      "width": 250,
+      "ink": "navy",
+      "headline": "Each request\n= your guess\nat the fix"
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 162.318,
+        "v": 0
+       },
+       {
+        "t": 162.768,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 162.318
+      }
+     ],
+     "rotate": 3
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P12-dialog",
+     "x": 1428.0,
+     "y": 465.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/crash-dialog.png",
+      "width": 425.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 140,
+        "y": -10,
+        "width": 100,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-dialog-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/crash-dialog-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 489.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 167.9,
+        "v": 0
+       },
+       {
+        "t": 168.02,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 167.9,
+        "v": -30
+       },
+       {
+        "t": 168.1,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 167.9,
+        "v": 1.14
+       },
+       {
+        "t": 168.14,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 167.9,
+        "v": 5
+       },
+       {
+        "t": 168.14,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 167.9
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P12-goal",
+     "x": 1485.583,
+     "y": 275.074,
+     "params": {
+      "paper": "yellow",
+      "width": 280,
+      "ink": "navy",
+      "headline": "keep the apps\nfrom crashing",
+      "title": "Goal",
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-felix",
+        "src": "episodes/01-page-three/assets/full/cd/tag-felix-account.png",
+        "x": -30,
+        "y": -46,
+        "width": 230,
+        "rotate": -6
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 171.64,
+        "v": 0
+       },
+       {
+        "t": 172.09,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 171.64
+      }
+     ],
+     "rotate": -2
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P12-reports",
+     "x": 2081.2,
+     "y": 397.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/crash-reports.png",
+      "width": 437.6,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 150,
+        "y": -12,
+        "width": 110,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-reports-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/crash-reports-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 501.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 175.66,
+        "v": 0
+       },
+       {
+        "t": 175.78,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 175.66,
+        "v": -30
+       },
+       {
+        "t": 175.86,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 175.66,
+        "v": 1.14
+       },
+       {
+        "t": 175.9,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 175.66,
+        "v": 7.5
+       },
+       {
+        "t": 175.9,
+        "v": 1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 175.66
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P12-version",
+     "x": 1421.2,
+     "y": 458.6,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/version-commit.png",
+      "width": 497.6,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 170,
+        "y": -12,
+        "width": 110,
+        "rotate": -6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-version-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/version-commit-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 561.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 177.26,
+        "v": 0
+       },
+       {
+        "t": 177.38,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 177.26,
+        "v": -30
+       },
+       {
+        "t": 177.46,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 177.26,
+        "v": 1.14
+       },
+       {
+        "t": 177.5,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 177.26,
+        "v": 4.8
+       },
+       {
+        "t": 177.5,
+        "v": -1.2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 177.26
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P12-os-windows",
+     "x": 2678.0,
+     "y": 515.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/os-windows.png",
+      "width": 285.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-os-windows-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/os-windows-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 349.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 181.52,
+        "v": 0
+       },
+       {
+        "t": 181.64,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 181.52,
+        "v": -30
+       },
+       {
+        "t": 181.72,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 181.52,
+        "v": 1.14
+       },
+       {
+        "t": 181.76,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 181.52,
+        "v": 4
+       },
+       {
+        "t": 181.76,
+        "v": -2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 181.52
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P12-os-macos",
+     "x": 2913.0,
+     "y": 515.4,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/os-macos.png",
+      "width": 285.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-os-macos-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/os-macos-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 349.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 182.08,
+        "v": 0
+       },
+       {
+        "t": 182.2,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 182.08,
+        "v": -30
+       },
+       {
+        "t": 182.28,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 182.08,
+        "v": 1.14
+       },
+       {
+        "t": 182.32,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 182.08,
+        "v": 8.5
+       },
+       {
+        "t": 182.32,
+        "v": 2.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 182.08
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P12-os-linux",
+     "x": 2796.0,
+     "y": 355.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/os-linux.png",
+      "width": 285.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P12-os-linux-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/os-linux-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 349.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 182.8,
+        "v": 0
+       },
+       {
+        "t": 182.92,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 182.8,
+        "v": -30
+       },
+       {
+        "t": 183.0,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 182.8,
+        "v": 1.14
+       },
+       {
+        "t": 183.04,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 182.8,
+        "v": 5
+       },
+       {
+        "t": 183.04,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 182.8
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P13-stairs",
+     "x": 3181.2,
+     "y": 288.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/staircase.png",
+      "width": 617.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 30,
+        "y": -8,
+        "width": 110,
+        "rotate": -6,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 477.6,
+        "y": -8,
+        "width": 110,
+        "rotate": 6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P13-stairs-shadow",
+        "src": "episodes/01-page-three/assets/full/cd/staircase-shadow.png",
+        "x": -26.0,
+        "y": -22.0,
+        "width": 681.6,
+        "z": -1
+       },
+       {
+        "type": "text",
+        "id": "P13-step1",
+        "text": "fix one crash",
+        "font": {
+         "family": "marker",
+         "size": 19,
+         "color": "#1B2A4A"
+        },
+        "x": 62.8,
+        "y": 324.8,
+        "style": {
+         "whiteSpace": "pre-line",
+         "lineHeight": 0.95
+        }
+       },
+       {
+        "type": "text",
+        "id": "P13-step2",
+        "text": "keep apps\nstable",
+        "font": {
+         "family": "marker",
+         "size": 17,
+         "color": "#1B2A4A"
+        },
+        "x": 162.8,
+        "y": 264.8,
+        "style": {
+         "whiteSpace": "pre-line",
+         "lineHeight": 0.95
+        }
+       },
+       {
+        "type": "text",
+        "id": "P13-step3",
+        "text": "…",
+        "font": {
+         "family": "marker",
+         "size": 19,
+         "color": "#1B2A4A"
+        },
+        "x": 262.8,
+        "y": 204.8,
+        "style": {
+         "whiteSpace": "pre-line",
+         "lineHeight": 0.95
+        }
+       },
+       {
+        "type": "text",
+        "id": "P13-step4",
+        "text": "…",
+        "font": {
+         "family": "marker",
+         "size": 19,
+         "color": "#1B2A4A"
+        },
+        "x": 362.8,
+        "y": 144.8,
+        "style": {
+         "whiteSpace": "pre-line",
+         "lineHeight": 0.95
+        }
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 186.975,
+        "v": 0
+       },
+       {
+        "t": 187.095,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 186.975,
+        "v": -30
+       },
+       {
+        "t": 187.175,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 186.975,
+        "v": 1.14
+       },
+       {
+        "t": 187.215,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 186.975,
+        "v": 6
+       },
+       {
+        "t": 187.215,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 186.975
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P13-cant",
+     "x": 3669.583,
+     "y": 429.074,
+     "width": 52,
+     "height": 52,
+     "viewBox": "0 0 52 52",
+     "paths": [
+      {
+       "d": "M 6 6 L 46 46",
+       "stroke": "#E03A2F",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 189.495,
+          "v": 0
+         },
+         {
+          "t": 189.695,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 46 6 L 6 46",
+       "stroke": "#E03A2F",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 189.695,
+          "v": 0
+         },
+         {
+          "t": 189.895,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 189.495
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "P13-ok",
+     "x": 3362.0,
+     "y": 590,
+     "width": 60,
+     "height": 48,
+     "viewBox": "0 0 60 48",
+     "paths": [
+      {
+       "d": "M 4 26 L 22 42 L 56 4",
+       "stroke": "#3E7C59",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 192.345,
+          "v": 0
+         },
+         {
+          "t": 192.645,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 192.345
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P13-ok-word",
+     "text": "you can check here",
+     "font": {
+      "family": "marker",
+      "size": 20,
+      "color": "#3E7C59"
+     },
+     "x": 3422.0,
+     "y": 604,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 192.595,
+        "v": 0
+       },
+       {
+        "t": 193.045,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 192.595
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P13-moneybag",
+     "x": 3576.783,
+     "y": 110.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/cd/moneybag.png",
+      "width": 257.6,
+      "tapes": [],
+      "children": []
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 194.475,
+        "v": 0
+       },
+       {
+        "t": 194.875,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 194.475
+      }
+     ],
+     "rotate": 4
+    },
+    {
+     "type": "text",
+     "id": "P13-1m",
+     "text": "“make me $1M”",
+     "font": {
+      "family": "marker",
+      "size": 22,
+      "color": "#D97757"
+     },
+     "x": 3595.583,
+     "y": 105.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 194.675,
+        "v": 0
+       },
+       {
+        "t": 195.125,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 194.675
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "P13-fable",
+     "x": 3560,
+     "y": 547,
+     "params": {
+      "paper": "mint",
+      "width": 210,
+      "ink": "navy",
+      "headline": "Fable 300?",
+      "body": "(joke)"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 196.395,
+        "v": 0
+       },
+       {
+        "t": 196.515,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 196.395,
+        "v": -30
+       },
+       {
+        "t": 196.595,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 196.395,
+        "v": 1.14
+       },
+       {
+        "t": 196.635,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 196.395,
+        "v": 11
+       },
+       {
+        "t": 196.635,
+        "v": 5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 196.395
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "region": {
+    "x": 20250,
+    "y": 1250,
+    "width": 1950,
+    "height": 810
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P14-home",
+     "x": 830,
+     "y": 205,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/homepage/home-base.png",
+      "width": 852.48,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 40,
+        "y": -10,
+        "width": 110,
+        "rotate": -5,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 702.48,
+        "y": -10,
+        "width": 110,
+        "rotate": 6,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P14-hl-reconcile",
+        "src": "episodes/01-page-three/assets/full/homepage/hl-reconcile.png",
+        "x": 51.2,
+        "y": 124.16,
+        "width": 457.6
+       },
+       {
+        "type": "image",
+        "id": "P14-hypo",
+        "src": "episodes/01-page-three/assets/full/homepage/tag-hypothetical.png",
+        "x": 600,
+        "y": -46,
+        "width": 244.5,
+        "rotate": 4
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 203.84,
+        "v": 0
+       },
+       {
+        "t": 203.96,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 203.84,
+        "v": -30
+       },
+       {
+        "t": 204.04,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 203.84,
+        "v": 1.14
+       },
+       {
+        "t": 204.08,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 203.84,
+        "v": 6
+       },
+       {
+        "t": 204.08,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 203.84
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P14-analytics",
+     "x": 75.617,
+     "y": 151.274,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/analytics.png",
+      "width": 517.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P14-analytics-shadow",
+        "src": "episodes/01-page-three/assets/full/ef/analytics-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 565.6,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 204.75,
+        "v": 0
+       },
+       {
+        "t": 205.2,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 204.75
+      }
+     ],
+     "rotate": -1.2
+    },
+    {
+     "type": "path",
+     "id": "P14-drop-ring",
+     "x": 384.417,
+     "y": 273.674,
+     "width": 182.2,
+     "height": 142.2,
+     "viewBox": "0 0 182.2 142.2",
+     "paths": [
+      {
+       "d": "M 45.2 23.6 54.3 18.8 63.8 14.1 74.3 10.4 86.1 11.9 97.2 12.1 108.3 12.7 120.3 12.7 129.0 19.0 140.7 21.3 149.1 27.3 154.0 35.4 162.3 41.5 166.6 49.5 169.7 57.8 175.2 66.1 169.4 74.8 167.5 83.0 170.1 92.5 162.3 99.4 155.2 106.1 148.6 113.0 140.3 118.8 132.8 126.1 120.3 126.6 109.7 129.2 98.9 132.3 87.3 132.4 75.4 133.3 64.2 130.5 54.8 124.9 45.6 119.9 34.1 116.9 25.4 110.8 24.0 101.1 14.8 95.0 10.3 86.8 9.5 77.9 11.9 69.3 9.3 60.4 12.5 51.9 20.0 44.9 23.2 36.4 32.4 30.9 41.2 25.8 49.2 19.7 59.3 15.8 69.8 12.7 80.7 9.8",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 205.175,
+          "v": 0
+         },
+         {
+          "t": 205.675,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 205.175
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P14-why",
+     "text": "Why are sales down?",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#D97757"
+     },
+     "x": 891,
+     "y": 560,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -2,
+     "wipe": {
+      "keys": [
+       {
+        "t": 207.865,
+        "v": 0
+       },
+       {
+        "t": 208.765,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 207.865
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P14-prompt",
+     "x": 68.0,
+     "y": 490.8,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/role-prompt.png",
+      "width": 545.6,
+      "tapes": [
+       {
+        "color": "sage",
+        "x": 150,
+        "y": -12,
+        "width": 110,
+        "rotate": -4,
+        "z": 4
+       }
+      ],
+      "children": [
+       {
+        "type": "image",
+        "id": "P14-prompt-shadow",
+        "src": "episodes/01-page-three/assets/full/ef/role-prompt-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 593.6,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 210.385,
+        "v": 0
+       },
+       {
+        "t": 210.505,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 210.385,
+        "v": -30
+       },
+       {
+        "t": 210.585,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 210.385,
+        "v": 1.14
+       },
+       {
+        "t": 210.625,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 210.385,
+        "v": 4.5
+       },
+       {
+        "t": 210.625,
+        "v": -1.5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 210.385
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "P14-hl-harmony",
+     "src": "episodes/01-page-three/assets/full/homepage/hl-harmony.png",
+     "x": 881.2,
+     "y": 329.16,
+     "width": 457.6,
+     "wipe": {
+      "keys": [
+       {
+        "t": 216.245,
+        "v": 0
+       },
+       {
+        "t": 216.695,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 216.245
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P14-tracking",
+     "x": 211.2,
+     "y": 453.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/tracking-code.png",
+      "width": 397.6,
+      "tapes": [
+       {
+        "color": "kraft",
+        "x": 120,
+        "y": -12,
+        "width": 100,
+        "rotate": 5,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 218.025,
+        "v": 0
+       },
+       {
+        "t": 218.145,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 218.025,
+        "v": -30
+       },
+       {
+        "t": 218.225,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 218.025,
+        "v": 1.14
+       },
+       {
+        "t": 218.265,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 218.025,
+        "v": 8.0
+       },
+       {
+        "t": 218.265,
+        "v": 2.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 218.025
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ef",
+   "region": {
+    "x": 21990,
+    "y": 1250,
+    "width": 2460,
+    "height": 810
+   },
+   "elements": [
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P15-painkiller",
+     "x": 167.2,
+     "y": 483.6,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/painkiller.png",
+      "width": 297.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 90,
+        "y": -10,
+        "width": 90,
+        "rotate": -6,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 224.485,
+        "v": 0
+       },
+       {
+        "t": 224.605,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 224.485,
+        "v": -30
+       },
+       {
+        "t": 224.685,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 224.485,
+        "v": 1.14
+       },
+       {
+        "t": 224.725,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 224.485,
+        "v": 9
+       },
+       {
+        "t": 224.725,
+        "v": 3,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 224.485
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P15-lab",
+     "x": 192.783,
+     "y": 171.274,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/lab-results.png",
+      "width": 377.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P15-lab-shadow",
+        "src": "episodes/01-page-three/assets/full/ef/lab-results-shadow.png",
+        "x": -18.0,
+        "y": -14.0,
+        "width": 425.6,
+        "z": -1
+       }
+      ]
+     },
+     "wipe": {
+      "keys": [
+       {
+        "t": 227.455,
+        "v": 0
+       },
+       {
+        "t": 227.905,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 227.455
+      }
+     ],
+     "rotate": 1.2
+    },
+    {
+     "type": "path",
+     "id": "P15-hl",
+     "x": 229.583,
+     "y": 366.074,
+     "width": 304.0,
+     "height": 32.0,
+     "viewBox": "0 0 304.0 32.0",
+     "paths": [
+      {
+       "d": "M 4 16.0 L 300.0 16.0",
+       "stroke": "#F5D547",
+       "strokeWidth": 22,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 228.695,
+          "v": 0
+         },
+         {
+          "t": 229.195,
+          "v": 1
+         }
+        ]
+       },
+       "opacity": 0.55
+      }
+     ],
+     "show": [
+      {
+       "from": 228.695
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P15-board",
+     "x": 741.2,
+     "y": 230,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/depth-board.png",
+      "width": 677.6,
+      "tapes": [],
+      "children": [
+       {
+        "type": "frames",
+        "id": "P16-dq1",
+        "src": "episodes/01-page-three/assets/full/ef/dq-1/f-%03d.png",
+        "fps": 30,
+        "count": 14,
+        "clock": {
+         "start": 243.415,
+         "end": 243.882
+        },
+        "x": 29.8,
+        "y": 74.8,
+        "width": 332,
+        "rotate": -1.2
+       },
+       {
+        "type": "frames",
+        "id": "P16-dq2",
+        "src": "episodes/01-page-three/assets/full/ef/dq-2/f-%03d.png",
+        "fps": 30,
+        "count": 14,
+        "clock": {
+         "start": 246.495,
+         "end": 246.962
+        },
+        "x": 29.8,
+        "y": 262.8,
+        "width": 332,
+        "rotate": 0.8
+       },
+       {
+        "type": "frames",
+        "id": "P16-dq3",
+        "src": "episodes/01-page-three/assets/full/ef/dq-3/f-%03d.png",
+        "fps": 30,
+        "count": 14,
+        "clock": {
+         "start": 249.645,
+         "end": 250.112
+        },
+        "x": 315.8,
+        "y": 74.8,
+        "width": 332,
+        "rotate": 1.0
+       },
+       {
+        "type": "frames",
+        "id": "P16-dq4",
+        "src": "episodes/01-page-three/assets/full/ef/dq-4/f-%03d.png",
+        "fps": 30,
+        "count": 14,
+        "clock": {
+         "start": 251.555,
+         "end": 252.022
+        },
+        "x": 315.8,
+        "y": 262.8,
+        "width": 332,
+        "rotate": -0.6
+       },
+       {
+        "type": "part",
+        "part": "sticky-note",
+        "id": "P15-depth-tab",
+        "x": 440.8,
+        "y": 16.8,
+        "params": {
+         "paper": "kraft",
+         "width": 150,
+         "ink": "navy",
+         "headline": "DEPTH"
+        },
+        "rotate": 3
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 237.195,
+        "v": 0
+       },
+       {
+        "t": 237.315,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 237.195,
+        "v": -30
+       },
+       {
+        "t": 237.395,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 237.195,
+        "v": 1.14
+       },
+       {
+        "t": 237.435,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 237.195,
+        "v": 6
+       },
+       {
+        "t": 237.435,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 237.195
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P17-assignment",
+     "x": 1601.2,
+     "y": 435.2,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ef/assignment.png",
+      "width": 517.6,
+      "tapes": [
+       {
+        "color": "cream",
+        "x": 60,
+        "y": -10,
+        "width": 100,
+        "rotate": -5,
+        "z": 4
+       },
+       {
+        "color": "cream",
+        "x": 347.6,
+        "y": -10,
+        "width": 100,
+        "rotate": 4,
+        "z": 4
+       }
+      ],
+      "children": []
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 259.612,
+        "v": 0
+       },
+       {
+        "t": 259.732,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 259.612,
+        "v": -30
+       },
+       {
+        "t": 259.812,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 259.612,
+        "v": 1.14
+       },
+       {
+        "t": 259.852,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 259.612,
+        "v": 5
+       },
+       {
+        "t": 259.852,
+        "v": -1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 259.612
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P17-rewrite",
+     "text": "Rewrite the assignment",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#D97757"
+     },
+     "x": 1688.0,
+     "y": 570.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 260.172,
+        "v": 0
+       },
+       {
+        "t": 261.072,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 260.172
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "P17-rewrite-sub",
+     "text": "(use the four answers)",
+     "font": {
+      "family": "marker",
+      "size": 18,
+      "color": "#6B645C"
+     },
+     "x": 1694.0,
+     "y": 608.0,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 261.072,
+        "v": 0
+       },
+       {
+        "t": 261.522,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 261.072
       }
      ]
     }
