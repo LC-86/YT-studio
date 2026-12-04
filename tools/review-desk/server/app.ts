@@ -94,6 +94,8 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       }
       // 以登记为准：登记带了逐词时间表路径就用它（格式由 transcripts 负责），没带就没有时间表
       transcripts.set(info.sha256, reg.wordTimingPath);
+      // 进入有效的复审：核对不变量（每条“仍有问题”的旧标注必有对应的本期修改带入标注），被手动模式删掉或改了去向的补回来
+      if (reg.previousReviewId) drafts.restoreCarried(info.sha256, reg.recheckItems);
       const context = contexts.create({ sha256: info.sha256, kind: "registered", registrationId: reg.id, videoPath: reg.videoPath });
       return { ...info, contextId: context.id };
     },

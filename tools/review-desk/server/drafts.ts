@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { MediaError } from "./media.ts";
-import type { CheckResult } from "./recheck.ts";
+import { carriedFrom as carriedContent, type CheckResult, type RecheckItem } from "./recheck.ts";
 
 /** 去向：本期修改 / 频道规则建议。 */
 export const DESTINATIONS = ["this-episode", "channel-rule"] as const;
@@ -245,6 +245,32 @@ export class DraftStore {
     draft.annotations.splice(i, 1);
     this.remember(draft, w, null);
     this.write(draft);
+  }
+
+  /**
+   * 复审不变量：每条结果为“仍有问题”的旧标注，草稿里必须有一条对应的、去向为本期修改的带入标注。
+   * 手动选片下可以自由删除和修改带入标注（C13），所以进入有效的复审时由服务端核对并补回：缺了就按原带入规则补（旧文字、
+   * 旧位置、不带框选），去向被改掉的改回本期修改；主编改写过的文字和位置保留。没有要补的不写草稿。返回是否改动了草稿。
+   */
+  restoreCarried(sha: string, items: RecheckItem[]): boolean {
+    const draft = this.read(sha);
+    if (!draft) return false; // 没有草稿也就没有核对结果
+    let changed = false;
+    for (const item of items) {
+      if (draft.checks?.[item.annotationId] !== "unresolved") continue;
+      const a = draft.annotations.find((x) => x.carriedFrom === item.annotationId);
+      if (!a) {
+        const c = carriedContent(item, draft.frameCount);
+        this.build(draft, { startFrame: c.startFrame, endFrame: c.endFrame, text: c.text }, item.annotationId);
+        changed = true;
+      } else if (a.destination !== "this-episode") {
+        a.destination = "this-episode";
+        a.updatedAt = new Date().toISOString();
+        changed = true;
+      }
+    }
+    if (changed) this.write(draft);
+    return changed;
   }
 
   /**

@@ -443,6 +443,109 @@ describe("复审：逐条核对与带入的标注", () => {
   });
 });
 
+describe("复审不变量：仍有问题的旧标注必有对应的本期修改带入标注（F5）", () => {
+  /** 在返修登记里把 A 标为仍有问题（带入一条），再手动重开同一视频并用 act 改带入标注，然后回到原返修登记。 */
+  async function manualThenBack(act: (t: Awaited<ReturnType<typeof reviewing>>, carried: any, q: string) => Promise<void>) {
+    const t = await reviewing();
+    await t.mark(t.A.id, "unresolved");
+    const carried = (await t.draft()).annotations[0];
+    const registeredCtx = t.cur.contextId;
+    await t.openManual(t.v2);
+    await act(t, carried, `?context=${t.cur.contextId}`);
+    return { t, carried, registeredCtx };
+  }
+  const del = (t: any, id: string, q: string) => t.json("DELETE", `/api/videos/${t.sha2}/draft/annotations/${id}${q}`);
+  const patch = (t: any, id: string, q: string, body: object) => t.json("PATCH", `/api/videos/${t.sha2}/draft/annotations/${id}${q}`, body);
+
+  it("手动删除带入标注 → 回到原返修登记：带入标注已补回 → 提交的记录含它 → 用它登记下一版，复审列表仍有这一条", async () => {
+    const { t } = await manualThenBack(async (t, carried, q) => {
+      expect((await del(t, carried.id, q)).status).toBe(204);
+      expect((await t.draft()).annotations).toEqual([]); // 手动模式下确实可以删（C13 不变）
+    });
+    const reg = (await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2);
+    await t.openReg(reg.id); // 回到有效的复审：服务端补回不变量
+    const restored = (await t.draft()).annotations;
+    expect(restored).toHaveLength(1);
+    expect(restored[0]).toMatchObject({ carriedFrom: t.A.id, text: "字幕太小", startFrame: 10, endFrame: null, rect: null, destination: "this-episode" });
+    expect((await t.view()).items.find((i: any) => i.annotationId === t.A.id)).toMatchObject({ result: "unresolved", carriedAnnotationId: restored[0].id });
+    // 补回的标注在有效复审里照旧被锁定
+    expect((await t.json("DELETE", `/api/videos/${t.sha2}/draft/annotations/${restored[0].id}?context=${t.cur.contextId}`)).status).toBe(409);
+    await t.mark(t.B.id, "resolved");
+    const sub = await t.submit("needs-revision");
+    expect(sub.status).toBe(201);
+    const record = JSON.parse(readFileSync(sub.body.recordPath, "utf8"));
+    expect(record.annotations).toHaveLength(1);
+    expect(record.annotations[0]).toMatchObject({ carriedFrom: t.A.id, destination: "this-episode" });
+    expect(record.recheck.find((r: any) => r.annotationId === t.A.id).result).toBe("unresolved");
+    // 用这份记录登记下一版：复审列表里仍有这一条（要求对它写回应）
+    const v3 = join(t.dir, "v3.mp4");
+    copyFileSync(v3Source, v3);
+    const noResp = await t.register(v3, { previousRecordPaths: [sub.body.recordPath] });
+    expect(noResp.status).toBe(422);
+    expect(noResp.body.error.code).toBe("responses_missing");
+    const next = await t.register(v3, { previousRecordPaths: [sub.body.recordPath], responses: { [record.annotations[0].id]: "已修" } });
+    expect(next.status).toBe(201);
+    expect(next.body.recheckItems.map((i: any) => i.annotationId)).toEqual([record.annotations[0].id]);
+  });
+
+  it("手动把带入标注的去向改成频道规则建议 → 回到原返修登记：去向被改回本期修改，主编改写的文字保留", async () => {
+    const { t } = await manualThenBack(async (t, carried, q) => {
+      const r = await patch(t, carried.id, q, { destination: "channel-rule", text: "手动改写的文字", startFrame: 12 });
+      expect(r.status).toBe(200);
+    });
+    const reg = (await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2);
+    await t.openReg(reg.id);
+    const a = (await t.draft()).annotations;
+    expect(a).toHaveLength(1);
+    expect(a[0]).toMatchObject({ carriedFrom: t.A.id, destination: "this-episode", text: "手动改写的文字", startFrame: 12 });
+    await t.mark(t.B.id, "resolved");
+    const sub = await t.submit("needs-revision");
+    expect(sub.status).toBe(201);
+    expect(JSON.parse(readFileSync(sub.body.recordPath, "utf8")).annotations[0].destination).toBe("this-episode");
+  });
+
+  it("提交时服务端再校验一次：没回到登记就直接用登记上下文提交（带入标注已被手动删掉）被拒，什么都不写；重新打开补回后可提交", async () => {
+    const { t, registeredCtx } = await manualThenBack(async (t, carried, q) => {
+      expect((await del(t, carried.id, q)).status).toBe(204);
+    });
+    t.cur.contextId = registeredCtx; // 页面还在登记上下文里（没有重新打开）
+    await t.mark(t.B.id, "resolved");
+    const before = readdirSync(t.recordDir).length;
+    const rejected = await t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "needs-revision", contextId: registeredCtx });
+    expect(rejected.status).toBe(409);
+    expect(rejected.body.error.code).toBe("carried_annotation_missing");
+    expect(rejected.body.error.message).toContain("字幕太小");
+    expect(readdirSync(t.recordDir).length).toBe(before); // 没写任何记录
+    const reg = (await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2);
+    await t.openReg(reg.id);
+    expect((await t.draft()).annotations).toHaveLength(1);
+    expect((await t.submit("needs-revision")).status).toBe(201);
+  });
+
+  it("相邻路径：已标为已解决的不会被补回；没有“仍有问题”时进入复审不改草稿（修订号不变）", async () => {
+    const t = await reviewing();
+    await t.mark(t.A.id, "unresolved");
+    await t.mark(t.A.id, "resolved"); // 正当地解除：带入标注随之移除
+    const rev = (await t.draft()).revision;
+    const reg = (await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2);
+    await t.openReg(reg.id);
+    const d = await t.draft();
+    expect(d.annotations).toEqual([]);
+    expect(d.revision).toBe(rev);
+  });
+
+  it("相邻路径：手动模式下把带入标注当普通标注提交（手动上下文没有复审）：照常成功，之后回到登记，核对结果已随草稿清空、需重新核对", async () => {
+    const { t } = await manualThenBack(async () => {});
+    const manualSub = await t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "needs-revision", contextId: t.cur.contextId });
+    expect(manualSub.status).toBe(201);
+    const reg = (await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2);
+    await t.openReg(reg.id);
+    const v = await t.view();
+    expect(v.items.map((i: any) => i.result)).toEqual([null, null]);
+    expect((await t.draft()).annotations).toEqual([]); // 没有“仍有问题”，也就不需要带入
+  });
+});
+
 describe("复审：提交规则（服务端强制）", () => {
   it("没有全部标完不能提交，指出还没标的旧标注；什么都不写", async () => {
     const t = await reviewing();

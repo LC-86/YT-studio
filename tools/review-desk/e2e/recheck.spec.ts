@@ -174,6 +174,33 @@ test("C13：带入标注的锁定只在有效的复审里生效：手动重开�
   expect((await (await fetch(`${server.url}/api/videos/${sha}/draft`)).json()).annotations).toEqual([]);
 });
 
+test("F5：手动重开删掉带入标注，再回到原返修登记：带入标注被补回，提交的记录仍含它", async ({ page }) => {
+  await openRecheck(page);
+  await item(page, 0).getByTestId("recheck-unresolved").click();
+  await item(page, 1).getByTestId("recheck-resolved").click();
+  await expect(page.getByTestId("annotation")).toHaveCount(1);
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  // 手动选片重开同一个视频，把带入标注删掉
+  await page.goto(server.url);
+  await page.getByTestId("path-input").fill(ctx.v2);
+  await page.getByTestId("path-input").press("Enter");
+  await expect(page.getByTestId("frame")).toHaveText("0");
+  await page.getByTestId("delete").click();
+  await expect(page.getByTestId("annotation")).toHaveCount(0);
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  // 回到原返修登记：服务端补回不变量
+  await openRecheck(page);
+  await expect(page.getByTestId("annotation")).toHaveCount(1);
+  await expect(page.getByTestId("annotation-text")).toHaveValue("字幕太小");
+  await expect(page.getByTestId("delete")).toHaveCount(0); // 复审有效：照旧锁定
+  await page.getByTestId("verdict-needs-revision").check();
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("submit-done")).toBeVisible();
+  const record = JSON.parse(readFileSync(await page.getByTestId("record-path").innerText(), "utf8"));
+  expect(record.annotations).toHaveLength(1);
+  expect(record.annotations[0]).toMatchObject({ carriedFrom: ctx.A.id, destination: "this-episode" });
+});
+
 // 真实样片：首审需返修 → 返修登记 → 复审，完整走一遍。只在设置了 REVIEW_DESK_SAMPLE 时运行。
 // 返修版本用 ffmpeg 对样片裁掉最后 12 帧再重新封装得到（校验值不同，比原片短，让“跳到最后一帧”真实发生）。
 test("v11 样片：首审需返修 → 返修登记 → 复审", async ({ page }) => {
