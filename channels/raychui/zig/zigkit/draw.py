@@ -21,6 +21,7 @@ from PIL import Image, ImageFont, features  # noqa: E402
 
 from canvas import hero, kids  # noqa: E402
 from canvas.hero import ACTS, BLEND  # noqa: E402,F401
+from . import episode_poses  # noqa: E402,F401  this episode's new acts (flip, cover), registered in ACTS
 from doodle.engine import SS, H, Painter, W  # noqa: E402
 
 # v11 render settings (scripts/render_zig.py). The sprite and its anchor are what v11's ZigActor placed on the canvas.

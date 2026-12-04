@@ -53,6 +53,62 @@ class TakeByName(unittest.TestCase):
         self.assertNotIn("slap", clips)
 
 
+NEW_IN_13 = ["flip", "cover", "shrug", "surprise", "nod"]  # 01-page-three 全片（#13）新做和新登记的动作
+
+
+class EpisodeActions(unittest.TestCase):
+    def test_new_actions_are_taken_alone_both_ways_and_drawn_on_take(self):
+        clips = json.loads((LIBRARY / "clips.json").read_text())["clips"]
+        for action in NEW_IN_13:
+            self.assertFalse({f"{action}:right", f"{action}:left"} & set(clips))  # 库清单不收（收库时再定）
+            for facing in ("right", "left"):
+                with self.subTest(action=action, facing=facing), tempfile.TemporaryDirectory() as tmp:
+                    got = take(["--action", action, "--facing", facing, "--duration", "1.5", "--out", tmp])
+                    self.assertEqual(len(got["frames"]), 45)
+                    self.assertEqual({f["action"] for f in got["frames"]}, {action})
+                    self.assertEqual({f["facing"] for f in got["frames"]}, {facing})
+                    self.assertEqual({f["source"] for f in got["frames"]}, {"drawn"})
+
+    def test_new_actions_are_taken_from_a_track(self):
+        doc = {"fps": 30, "end": 9.0, "actions": [
+            {"at": 0.0, "action": "idle"},
+            {"at": 0.5, "action": "flip", "facing": "right"},
+            {"at": 2.0, "action": "walk", "facing": "left", "distance": 200},
+            {"at": 3.5, "action": "cover", "facing": "left"},
+            {"at": 5.0, "action": "shrug", "facing": "right"},
+            {"at": 6.0, "action": "surprise", "facing": "left"},
+            {"at": 7.0, "action": "nod", "facing": "right"},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            track = Path(tmp) / "track.json"
+            track.write_text(json.dumps(doc))
+            got = take(["--track", str(track), "--out", str(Path(tmp) / "out")])
+            taken = [(a["action"], a["facing"], a["start"]) for a in got["actions"]]
+            self.assertEqual(taken, [(a["action"], a.get("facing", "right"), a["at"]) for a in doc["actions"]])
+            self.assertEqual(len(got["frames"]), 270)
+            for a in got["actions"]:
+                frames = [f for f in got["frames"] if a["firstFrame"] <= f["frame"] < a["lastFrame"]]
+                self.assertEqual({(f["action"], f["facing"]) for f in frames}, {(a["action"], a["facing"])})
+
+    def test_flip_and_cover_work_a_sheet_with_both_hands_in_front_on_the_side_he_faces(self):
+        # The canvas hangs a sheet on the hands: at the sheet's lower edge (flip 0.2 s, cover pressed 0.5 s) both
+        # hands are level and apart on the side he faces, one crossing in front of him; up at his chin (flip done
+        # 0.6 s, cover taking it 0.2 s) they are a good 80 sprite px higher.
+        for facing, sign in (("right", 1), ("left", -1)):
+            with tempfile.TemporaryDirectory() as a:
+                rest = take(["--action", "idle", "--facing", facing, "--duration", "1", "--out", a])["frames"][0]
+                middle = sum(x for x, _ in rest["hands"].values()) / 2  # the middle of his body (sprite px)
+            for action, low_at, high_at in (("flip", 0.2, 0.6), ("cover", 0.5, 0.2)):
+                with self.subTest(action=action, facing=facing), tempfile.TemporaryDirectory() as tmp:
+                    frames = take(["--action", action, "--facing", facing, "--duration", "1.5", "--out", tmp])["frames"]
+                    low, high = frames[round(low_at * 30)]["hands"], frames[round(high_at * 30)]["hands"]
+                    for hands in (low, high):
+                        self.assertTrue(all(sign * (x - middle) > 10 for x, _ in hands.values()), hands)
+                    self.assertLess(abs(low["L"][1] - low["R"][1]), 10)
+                    self.assertGreater(abs(low["L"][0] - low["R"][0]), 60)
+                    self.assertGreater(min(y for _, y in low.values()) - max(y for _, y in high.values()), 80)
+
+
 class Facing(unittest.TestCase):
     def test_facing_left_turns_the_pose_but_draws_the_same_head(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
