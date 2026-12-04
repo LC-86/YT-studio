@@ -14,14 +14,14 @@ afterAll(async () => {
 
 /** 每个测试自己的状态目录和视频副本（相同内容的视频校验值相同，不能共用草稿与记录目录）。 */
 const source = makeVideo(work, "source.mp4", { fps: "25", seconds: 4 }); // 100 帧
-async function boot() {
+async function boot(crashPoint?: (step: string, videoPath: string) => void) {
   const n = counter++;
   const stateDir = join(work, `state-${n}`);
   const videoDir = join(work, `video-${n}`);
   mkdirSync(videoDir, { recursive: true });
   const videoPath = join(videoDir, "成片.mp4");
   copyFileSync(source, videoPath);
-  const s = await startServer({ stateDir, port: 0 });
+  const s = await startServer({ stateDir, port: 0, crashPoint: crashPoint && ((step) => crashPoint(step, videoPath)) });
   servers.push(s);
   const call = autoRevision((method, path, body) =>
     fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
@@ -144,9 +144,11 @@ describe("提交：记录与截图", () => {
   });
 
   it("截图失败不回滚记录：记录在，界面据 screenshotErrors 说明", async () => {
-    const t = await boot();
+    // 视频文件在记录落盘之后、截图之前没了（提交前视频不在会被直接拒绝，见 video-change.test.ts），ffmpeg 截不出图
+    const t = await boot((step, videoPath) => {
+      if (step === "screenshots") rmSync(videoPath);
+    });
     const a = await t.note({ startFrame: 7, text: "甲" });
-    rmSync(t.videoPath); // 视频文件没了，ffmpeg 截不出图
     const res = await t.submit("needs-revision");
     expect(res.status).toBe(201);
     const body = await res.json();

@@ -70,6 +70,8 @@ export interface SubmitInput {
   recheck?: { previousReviewId: string; items: RecheckItem[] };
   verdict: unknown;
   now?: Date;
+  /** 记录目录的边界检查（登记版本：必须在仓库检出内、不碰 .git）。写入前和建目录后各调用一次，不通过就抛错、什么都不写。 */
+  checkRecordDir?: () => void;
 }
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -158,7 +160,9 @@ export function writeReview(input: SubmitInput): WrittenReview {
     ...(input.registration ? { ticket: input.registration.ticket, registrationId: input.registration.id } : {}),
   };
 
+  input.checkRecordDir?.(); // 先查真实路径再建目录：不在仓库外创建目录
   mkdirSync(recordDir, { recursive: true });
+  input.checkRecordDir?.(); // 建好后再查一次真实目标
   const recordPath = join(recordDir, `${base}.json`);
   writeNewFileAtomic(recordPath, JSON.stringify(record, null, 2) + "\n");
   chmodSync(recordPath, 0o444); // 落盘即已提交：文件也设为只读

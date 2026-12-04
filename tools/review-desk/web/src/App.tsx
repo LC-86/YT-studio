@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
 import { UndeliveredList } from "./DeliveryBox.tsx";
 import { loadFollowups, loadGithubStatus, loadUndelivered, type DeliveryView, type FollowUpView } from "./delivery.ts";
@@ -118,7 +118,14 @@ export function App() {
           {ghWarning}
         </div>
       )}
-      {!info && <UndeliveredList items={undelivered} followUps={followUps} onChange={refreshDeliveries} />}
+      {!info && <UndeliveredList
+          items={undelivered}
+          followUps={followUps}
+          onChange={() => {
+            refreshDeliveries();
+            refreshPending(); // 补做“移出待审”之后，待审列表也要刷新
+          }}
+        />}
       <PendingList
         items={pending}
         error={pendingError}
@@ -211,6 +218,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusRequest, setFocusRequest] = useState<{ id: string; n: number }>({ id: "", n: 0 });
+  const [videoError, setVideoError] = useState<string | null>(null);
   const [syncState, setSyncState] = useState<SyncState>({ status: "saved", error: null });
   const [notice, setNotice] = useState<string | null>(null); // 服务端按规则拒绝了一次改动、读草稿失败等的说明
   const [submitting, setSubmitting] = useState(false); // 点了提交、响应还没回来：界面冻结，不能再改
@@ -395,7 +403,8 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
     return () => v.cancelVideoFrameCallback(id);
   }, [playing, syncFromVideo]);
 
-  useEffect(() => {
+  // 用布局副作用挂键盘监听：画面一出现、监听就已经在了（否则刚打开就按键，可能落在监听挂上之前）
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") return;
@@ -505,9 +514,14 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
                 if (video.current?.paused) syncFromVideo();
               }}
               onError={() => {
-                /* 服务端已按编码把关；这里只处理浏览器仍无法解码的情况 */
+                // 取流被服务端拒绝（如视频文件已变化，409）时把原因显示出来；否则是浏览器自己无法解码
                 const code = video.current?.error?.code;
-                alert(`浏览器无法播放这个视频（错误码 ${code}）`);
+                void fetch(`/api/videos/${sha256}/stream`, { headers: { range: "bytes=0-0" } })
+                  .then(async (res) => {
+                    if (res.ok) return setVideoError(`浏览器无法播放这个视频（错误码 ${code}）`);
+                    setVideoError((await res.json().catch(() => null))?.error?.message ?? `视频读取失败（${res.status}）`);
+                  })
+                  .catch(() => setVideoError("没有连上审片工作台服务，无法读取视频"));
               }}
             />
             <div
@@ -544,6 +558,11 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
               )}
             </div>
           </div>
+          {videoError && (
+            <div role="alert" className="error" data-testid="video-error">
+              {videoError}
+            </div>
+          )}
           {transcript.status === "ok" && (
             <div className="sentence" data-testid="sentence-box">
               <span className="label">口播</span>

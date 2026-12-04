@@ -153,6 +153,7 @@ test("手动选片：提交后说明没有 Git 提交和评论，没有重试按
 });
 
 test("C5：落盘后某个后续步骤失败：提交成功面板提示待补做；首页待补做列表里有它，修好后点重试补做", async ({ page }) => {
+  mkdirSync(stateDir, { recursive: true });
   writeFileSync(join(stateDir, "registration-status"), "挡住目录的普通文件"); // “移出待审”这一步会失败
   await reviewAndSubmit(page);
   await expect(page.getByTestId("submit-done")).toBeVisible(); // 记录已保存，提交是成功的

@@ -29,6 +29,7 @@ export const videoRoutes: Route = async (ctx, req, res, url) => {
   if (m && (req.method === "GET" || req.method === "HEAD")) {
     const video = await ctx.resolveVideo(m[1]);
     if (!video) throw new MediaError("unknown_video", "这个版本还没有打开过", 404);
+    await ctx.videos.verify(video.path, m[1]); // 文件被覆盖了就不再返回新内容
     streamVideo(req, res, video.path);
     return true;
   }

@@ -65,6 +65,8 @@ export interface SubmissionDeps {
   drafts: DraftStore;
   registrations: RegistrationStore;
   delivery: Delivery;
+  /** 截图前确认视频文件还是提交时的那个版本（变了就抛错）。 */
+  verifyVideo: (path: string, sha256: string) => Promise<void>;
   /** 故障注入（只给测试）：每一步开始前调用，抛错就中断整个流程，相当于进程在这一步退出。 */
   crashPoint?: (step: string) => void | Promise<void>;
 }
@@ -181,6 +183,13 @@ export class Submissions {
         return;
       }
       case "screenshots": {
+        try {
+          await this.d.verifyVideo(e.videoPath, e.sha256);
+        } catch (err) {
+          // 视频在落盘后变了：不拿新画面冒充这个版本的截图
+          e.screenshotErrors = e.annotations.map((a) => ({ annotationId: a.id, message: `截图没有生成：${(err as Error).message}` }));
+          return;
+        }
         e.screenshotErrors = await captureScreenshots({ videoPath: e.videoPath, fps: e.fps, dir: e.screenshotDir, annotations: e.annotations });
         return;
       }

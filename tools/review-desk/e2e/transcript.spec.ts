@@ -93,6 +93,26 @@ test("时间表坏掉或不存在：界面给出提示，按没有时间表处�
   }
 });
 
+test("C15：重开同一视频换时间表，显示的句子和之后标注记下的句子都用这一次的；不指定就没有", async ({ page }) => {
+  const other = join(dir, "other.words.json");
+  writeFileSync(other, JSON.stringify({ words: [{ text: "NEW", start: 0.4, end: 0.8 }, { text: "PHRASE.", start: 0.8, end: 1.2 }] }));
+  await openVideo(page, video, good);
+  await forward(page, 15);
+  await expect(page.getByTestId("sentence")).toHaveText("Hello there.");
+  // 重开同一个视频，换了时间表
+  await openVideo(page, video, other);
+  await forward(page, 15);
+  await expect(page.getByTestId("sentence")).toHaveText("NEW PHRASE.");
+  await page.keyboard.press("n");
+  await expect(page.getByTestId("annotation")).toHaveCount(1);
+  await expect(page.getByTestId("annotation-sentence")).toHaveText("口播：NEW PHRASE.");
+  const sha = await page.getByTestId("sha256").innerText();
+  expect((await (await fetch(`${server.url}/api/videos/${sha}/draft`)).json()).annotations[0].spokenSentence).toBe("NEW PHRASE."); // 显示的和记录的一致
+  // 这次不指定：没有时间表，不沿用上次的路径
+  await openVideo(page, video);
+  await expect(page.getByTestId("sentence-box")).toHaveCount(0);
+});
+
 // 真实样片检查：样片和它的时间表不进仓库，由环境变量给出（容器内路径）。
 test("v11 样片 + 样例时间表：播放时显示整句，按 N 记下句子", async ({ page }) => {
   const sample = process.env.REVIEW_DESK_SAMPLE;

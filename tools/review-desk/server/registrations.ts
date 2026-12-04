@@ -78,12 +78,18 @@ async function checkRepo(repoPath: string): Promise<void> {
   }
 }
 
-function checkRecordDir(recordDir: string, repoPath: string): void {
-  const repoReal = realpathSync(repoPath);
-  const rel = relative(repoReal, realpathLoose(recordDir));
-  const inside = rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
-  if (!inside || rel.split(sep)[0] === ".git")
-    throw bad("record_dir_outside_repo", `记录目录必须在仓库检出之内（且不能在 .git 里）：${recordDir} 不在 ${repoPath} 里`);
+/**
+ * 记录目录必须在仓库检出之内，且路径任意一段都不能是 .git（任意层级的 .git、大小写不论）。
+ * 字面路径和真实路径（解开符号链接）各查一次；登记时查，提交写入前、建目录后还会再查（登记之后目录可能被换成符号链接）。
+ */
+export function checkRecordDir(recordDir: string, repoPath: string): void {
+  const fail = () => bad("record_dir_outside_repo", `记录目录必须在仓库检出之内（且路径里不能有 .git）：${recordDir} 不在 ${repoPath} 里，或经符号链接指到了别处`);
+  const ok = (root: string, target: string) => {
+    const rel = relative(root, target);
+    return (rel === "" || (!rel.startsWith("..") && !isAbsolute(rel))) && !rel.split(sep).some((seg) => seg.toLowerCase() === ".git");
+  };
+  if (!ok(resolve(repoPath), resolve(recordDir))) throw fail();
+  if (!ok(realpathSync(repoPath), realpathLoose(recordDir))) throw fail();
 }
 
 /** 旧登记（#19 时存的）没有返修字段：补默认值。 */

@@ -68,7 +68,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const github = new GithubStatus(commentOutlet);
   void github.check(); // 启动时检查一次本机 GitHub 登录状态
   const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs });
-  const submissions = new Submissions({ stateDir, drafts, registrations, delivery, crashPoint: opts.crashPoint });
+  const submissions = new Submissions({ stateDir, drafts, registrations, delivery, verifyVideo: (p, sha) => videos.verify(p, sha), crashPoint: opts.crashPoint });
   await submissions.recoverAll(); // 上次进程在记录落盘后、后续步骤做完前退出的，启动时补做
   const ctx: Ctx = {
     stateDir,

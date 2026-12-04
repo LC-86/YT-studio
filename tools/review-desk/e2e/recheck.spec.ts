@@ -151,6 +151,29 @@ test("仍有问题的提交为需返修：新记录里带入的标注写明来�
   await expect(page.getByTestId("recheck-resolved").first()).toBeDisabled(); // 提交后只读
 });
 
+test("C13：带入标注的锁定只在有效的复审里生效：手动重开同一视频后，带入的标注可以改去向、删除", async ({ page }) => {
+  await openRecheck(page);
+  await item(page, 0).getByTestId("recheck-unresolved").click();
+  await expect(page.getByTestId("annotation")).toHaveCount(1);
+  await expect(page.getByTestId("delete")).toHaveCount(0); // 复审有效：锁定
+  await expect(page.getByTestId("destination")).toBeDisabled();
+  // 手动选片重开同一个视频：复审不再有效
+  await page.goto(server.url);
+  await page.getByTestId("path-input").fill(ctx.v2);
+  await page.getByTestId("path-input").press("Enter");
+  await expect(page.getByTestId("frame")).toHaveText("0");
+  await expect(page.getByTestId("recheck-panel")).toHaveCount(0);
+  await expect(page.getByTestId("annotation")).toHaveCount(1); // 草稿里的带入标注还在
+  await expect(page.getByTestId("destination")).toBeEnabled();
+  await page.getByTestId("destination").selectOption("channel-rule");
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  await page.getByTestId("delete").click();
+  await expect(page.getByTestId("annotation")).toHaveCount(0);
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  const sha = await page.getByTestId("sha256").innerText();
+  expect((await (await fetch(`${server.url}/api/videos/${sha}/draft`)).json()).annotations).toEqual([]);
+});
+
 // 真实样片：首审需返修 → 返修登记 → 复审，完整走一遍。只在设置了 REVIEW_DESK_SAMPLE 时运行。
 // 返修版本用 ffmpeg 对样片裁掉最后 12 帧再重新封装得到（校验值不同，比原片短，让“跳到最后一帧”真实发生）。
 test("v11 样片：首审需返修 → 返修登记 → 复审", async ({ page }) => {

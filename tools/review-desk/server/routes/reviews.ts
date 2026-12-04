@@ -1,6 +1,7 @@
 import { dirname, join } from "node:path";
 import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
+import { checkRecordDir } from "../registrations.ts";
 import { writeReview } from "../reviews.ts";
 import type { Route } from "./context.ts";
 
@@ -20,6 +21,7 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
     const video = await ctx.resolveVideo(sha);
     if (!video) throw new MediaError("unknown_video", "这个版本的视频文件找不到了，请重新打开", 404);
     const videoPath = context.videoPath;
+    await ctx.videos.verify(videoPath, sha); // 视频文件变了就拒绝，绝不以旧校验值记录新内容
     const recordDir = reg ? reg.recordDir : dirname(videoPath);
     // 网页提交时看到的草稿修订号必须就是服务端当前的：不一致说明草稿在别处被改过，提交的不是主编看到的内容
     const draft = ctx.drafts.get(sha, video.info);
@@ -33,6 +35,7 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
       draft,
       video: video.info,
       recordDir,
+      checkRecordDir: reg ? () => checkRecordDir(reg.recordDir, reg.repoPath) : undefined,
       registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
       recheck: reg?.previousReviewId ? { previousReviewId: reg.previousReviewId, items: reg.recheckItems } : undefined,
       verdict: body.verdict,

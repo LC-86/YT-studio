@@ -192,14 +192,15 @@ export class Delivery {
    * 不会把别的分支的推送当成这份意见送达了。
    */
   private async gitStep(s: State): Promise<void> {
-    if (!s.branch || !s.remote) {
+    const firstAttempt = !s.branch || !s.remote;
+    if (firstAttempt) {
       const target = await resolveTarget(s.repoPath);
       s.branch = target.branch;
       s.remote = target.remote;
       this.save(s);
     }
-    const target = { branch: s.branch, remote: s.remote };
-    const now = await currentBranch(s.repoPath);
+    const target = { branch: s.branch!, remote: s.remote! };
+    const now = firstAttempt ? target.branch : await currentBranch(s.repoPath); // 第一次刚按当前分支解析出目标，不必再查
     if (now !== target.branch)
       throw new GitStepError(
         "branch_changed",

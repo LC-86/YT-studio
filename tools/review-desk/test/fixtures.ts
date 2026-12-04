@@ -26,6 +26,22 @@ export function makeVideo(
   return out;
 }
 
+/**
+ * 可变帧率的 H.264 + AAC MP4：先 25 帧每秒走 1 秒，之后每 5 帧只留 1 帧（时间戳不均匀），按帧时间戳播放。
+ * 平均帧率和逐帧时间对不上，按“帧号 / 帧率”定位会错位。
+ */
+export function makeVfrVideo(dir: string, name: string): string {
+  const out = join(dir, name);
+  execFileSync("ffmpeg", [
+    "-v", "error", "-y",
+    "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=25:duration=4",
+    "-f", "lavfi", "-i", "sine=frequency=440:duration=4",
+    "-vf", "select='lt(n,25)+not(mod(n,5))'", "-fps_mode", "vfr",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", out,
+  ]);
+  return out;
+}
+
 export function shasum(file: string): string {
   return execFileSync("shasum", ["-a", "256", file], { encoding: "utf8" }).split(" ")[0];
 }
