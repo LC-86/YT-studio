@@ -1,7 +1,8 @@
 """Walks whose speed is set by the route: a distance to cover in a fixed time.
 
 The library adapts cadence and stride so the planted foot stays put; outside the range it can adapt, Zig slides
-(as in v11) and the walk is flagged."""
+(as in v11) and the walk is flagged. When the walk ends in another action he stops at the route's time and settles
+his feet over the blend into it, standing exactly at the distance once settled, without a hop."""
 import json
 import tempfile
 import unittest
@@ -19,12 +20,29 @@ def take_track(doc, tmp):
     return take(["--track", str(track), "--out", str(Path(tmp) / "out")])
 
 
-def timed(facing, start, end, distance, total=None):
+def timed(facing, start, end, distance, total=None, then="idle", then_facing=None):
     return {"fps": 30, "end": total or end + 1.0, "actions": [
         {"at": 0.0, "action": "idle", "facing": facing},
         {"at": start, "action": "walk", "facing": facing, "distance": distance},
-        {"at": end, "action": "idle", "facing": facing},
+        {"at": end, "action": then, "facing": then_facing or facing},
     ]}
+
+
+def worst_hop(out, frames, k):
+    """Largest move (sprite px) of the middle of the two shoes between consecutive frames in which neither shoe stays
+    where a shoe was: both feet leaving the ground at once, a hop. Stepping (one shoe stays) and the stance widening
+    as he turns to the front (the shoes part about their middle) are not hops."""
+    worst, measured = 0.0, 0
+    for a, b in zip(frames, frames[1:]):
+        sa, sb = shoe_xs(pixels(out, a)), shoe_xs(pixels(out, b))
+        if not sa or not sb or len(sa) != 2 or len(sb) != 2:
+            continue
+        xa = [x + a["x"] / k for x in sa]
+        xb = [x + b["x"] / k for x in sb]
+        measured += 1
+        if min(abs(p - q) for p in xa for q in xb) > 3:
+            worst = max(worst, abs(sum(xb) - sum(xa)) / 2)
+    return worst, measured
 
 
 def worst_slide(out, frames, k):
@@ -51,13 +69,19 @@ class TimedWalk(unittest.TestCase):
             frames, k = got["frames"], got["spriteScale"]
             sign = 1 if facing == "right" else -1
             walk = got["actions"][1]
-            # The route sets the time: he starts and arrives when it says, and has covered exactly the distance.
+            # The route sets the time: he starts and stops when it says; settled (within the 0.22 s blend into the
+            # next action) he stands exactly at the distance, and stays there.
             self.assertEqual((walk["start"], walk["end"]), (start, end))
             arrive = round(end * 30)
+            settled = walk["settleLast"]
+            self.assertTrue(arrive < settled <= arrive + 7)
             by_frame = {f["frame"]: f for f in frames}
-            self.assertAlmostEqual(by_frame[arrive]["x"], sign * distance, places=2)
+            self.assertAlmostEqual(by_frame[settled]["x"], sign * distance, places=2)
+            self.assertAlmostEqual(walk["moved"][0], sign * distance, places=2)
             self.assertNotAlmostEqual(by_frame[arrive - 1]["x"], sign * distance, places=0)
-            self.assertAlmostEqual(frames[-1]["x"], sign * distance, places=2)
+            # stopping, his trailing foot comes up beside the other: less than a stride to settle (canvas px)
+            self.assertLess(abs(by_frame[arrive]["x"] - sign * distance), walk["gait"]["stride"])
+            self.assertTrue(all(abs(f["x"] - sign * distance) < 1e-3 for f in frames if f["frame"] >= settled))
             self.assertFalse(walk["gait"]["slide"])
             # Feet stay planted while striding.
             striding = [by_frame[n] for n in range(round(start * 30) + 9, arrive - 1)]
@@ -76,6 +100,22 @@ class TimedWalk(unittest.TestCase):
         self.assertLess(gait["cadence"], 3.0)
         self.assertLess(gait["stride"], 63)
 
+    def test_stopping_into_another_action_settles_the_feet_without_a_hop(self):
+        # The blend out of the walk turns him to the front (and for "point" left, round); before the library settled,
+        # the shoes jumped 20-50 sprite px together there, read as a little hop (#12 review, 27.3 s and others).
+        for facing, then, then_facing in (("right", "present", "right"), ("left", "talk", "left"),
+                                          ("right", "point", "left")):
+            with self.subTest(facing=facing, then=then, then_facing=then_facing), tempfile.TemporaryDirectory() as tmp:
+                got = take_track(timed(facing, 0.5, 2.5, 420, then=then, then_facing=then_facing), tmp)
+                walk = got["actions"][1]
+                by_frame = {f["frame"]: f for f in got["frames"]}
+                sign = 1 if facing == "right" else -1
+                self.assertAlmostEqual(by_frame[walk["settleLast"]]["x"], sign * 420, places=2)
+                stop = [by_frame[n] for n in range(walk["lastFrame"] - 2, walk["settleLast"] + 4)]
+                worst, measured = worst_hop(Path(tmp) / "out", stop, got["spriteScale"])
+                self.assertGreaterEqual(measured, 4)
+                self.assertLess(worst, 2.0, "both shoes moved together as he stopped (sprite px)")
+
     def test_too_fast_to_keep_the_feet_planted_slides_but_still_arrives_on_time(self):
         with tempfile.TemporaryDirectory() as tmp:
             got = take_track(timed("right", 1.0, 2.9, 960, total=4.0), tmp)  # v11's first walk: 505 px/s
@@ -84,7 +124,7 @@ class TimedWalk(unittest.TestCase):
             self.assertTrue(walk["gait"]["slide"])
             self.assertGreater(walk["gait"]["needed"], walk["gait"]["speed"])
             by_frame = {f["frame"]: f for f in got["frames"]}
-            self.assertAlmostEqual(by_frame[87]["x"], 960, places=2)
+            self.assertAlmostEqual(by_frame[walk["settleLast"]]["x"], 960, places=2)
 
 
 if __name__ == "__main__":
