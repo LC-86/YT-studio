@@ -1,4 +1,8 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
+import type { Sentence } from "../shared/sentences.ts";
+
+// 句子类型和“某一时刻在说哪一句”的判断在 shared/sentences.ts（服务端和网页共用），这里只负责读文件、归并成句。
+export { sentenceAt, type Sentence } from "../shared/sentences.ts";
 
 /**
  * 逐词时间表的读取：全工具里唯一认识时间表文件格式的地方。
@@ -6,15 +10,6 @@ import { existsSync, readFileSync, statSync } from "node:fs";
  *
  * 临时格式（见 README）：{"words":[{"text":"Hello","start":0.4,"end":0.8}, …]}，单位秒，按时间排序。
  */
-export interface Sentence {
-  /** 句子原文：词按顺序用空格连接。 */
-  text: string;
-  /** 第一个词的起始秒。 */
-  start: number;
-  /** 最后一个词的结束秒。 */
-  end: number;
-}
-
 export class TranscriptError extends Error {}
 
 interface Word {
@@ -72,9 +67,4 @@ export function readSentences(path: string): Sentence[] {
     return fail(`时间表无法解析：${path} 不是有效的 JSON`);
   }
   return groupSentences(parseWords(json));
-}
-
-/** 某一时刻正在说的句子：起 ≤ t < 止（句中词间停顿仍属于该句）；没有口播时为 null。 */
-export function sentenceAt(sentences: readonly Sentence[], seconds: number): Sentence | null {
-  return sentences.find((s) => s.start <= seconds && seconds < s.end) ?? null;
 }

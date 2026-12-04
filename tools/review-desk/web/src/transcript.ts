@@ -1,9 +1,7 @@
 /** 逐词时间表的接口客户端。归并成句在服务端完成，这里只拿句子列表，并在显示时找出当前句。 */
-export interface Sentence {
-  text: string;
-  start: number;
-  end: number;
-}
+import { sentenceAt, type Sentence } from "../../shared/sentences.ts";
+
+export type { Sentence };
 
 export type TranscriptView =
   | { status: "none"; path: null; sentences: [] }
@@ -16,6 +14,5 @@ export async function loadTranscript(sha256: string): Promise<TranscriptView> {
   return res.json();
 }
 
-/** 当前画面所在时刻正在说的句子（只用于显示）。 */
-export const currentSentence = (sentences: Sentence[], seconds: number): Sentence | null =>
-  sentences.find((s) => s.start <= seconds && seconds < s.end) ?? null;
+/** 当前画面所在时刻正在说的句子（只用于显示）；判断规则和服务端共用 shared/sentences.ts。 */
+export const currentSentence = sentenceAt;
