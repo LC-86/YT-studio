@@ -161,10 +161,21 @@ def build(cx, t_end=DURATION):
     P = ((fcb[0] + fcb[2]) / 2, (fcb[1] + fcb[3]) / 2)
     sp = L.to_screen(f0, *P)
 
+    END_LEFT = 70                                      # v3：拉远时再往左带 70 画布像素，最后一帧 Q3 BUSINESS REVIEW 标题完整（开头不动）
+
+    def ease(u, a=0.25):
+        """匀加速、匀速、匀减速（v3：多了往左带，换成峰值低的缓动，片尾卡四角屏速仍不到 60 px/s）。"""
+        vm = 1 / (1 - a)
+        if u < a:
+            return vm * u * u / (2 * a)
+        if u > 1 - a:
+            return 1 - vm * (1 - u) ** 2 / (2 * a)
+        return vm * (u - a / 2)
+
     def pull(u):
-        e = L.smootherstep(u)
+        e = ease(u)
         s = f0[2] * (END_SCALE / f0[2]) ** e
-        return (P[0] - (sp[0] - 640) / s, P[1] - (sp[1] - 360) / s, s)
+        return (P[0] - (sp[0] - 640) / s - END_LEFT * e, P[1] - (sp[1] - 360) / s, s)
 
     t_pull_end = 622.6
     cam.curve(t_pull, t_pull_end, pull)

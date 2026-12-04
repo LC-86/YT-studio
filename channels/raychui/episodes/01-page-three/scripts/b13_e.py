@@ -229,7 +229,9 @@ def build(cx, t_end=267.0):
         slots[i] = r
     # 第 n 问放在哪一格（slot 1 左上、2 右上、3 左下、4 右下）。小炸在左边翻 1、2，读第 2 问时走到右边（从板前走过，只经过已读的 2 和还没翻的 4，
     # 上排在头顶以上不挡），再翻 3、4
-    order = {1: 1, 2: 3, 3: 2, 4: 4}   # v2：1 号左上、2 号左下、3 号右上、4 号右下（v1 1 号在左下，观众先看到 2）
+    # v3：按读的顺序摆——1 左上、2 右上、3 左下、4 右下。读第 2 问时它在上排（高过小炸头顶），他走向右边只经过还没翻的下排两张
+    #     （v2 第 2 问在左下，小炸念到它时正好从它前面走过）
+    order = {1: 1, 2: 2, 3: 3, 4: 4}
     flip_t = {}
     for n in range(1, 5):
         r = slots[order[n]]
@@ -253,10 +255,10 @@ def build(cx, t_end=267.0):
     # v2：板落下后退开一步看全板（E3 不再原地站 16 秒）；1 号在左上（举高教鞭）、2 号在左下（平指），再走到右边翻 3、4
     cx.walk(E3 - 60, 238.6, 239.2, facing=L_)
     flip_t[1] = flip_at(1, "expert", R_, True)
-    flip_t[2] = flip_at(2, "original", R_, False)
+    flip_t[2] = flip_at(2, "original", R_, True, d=0.95)     # v3：第 2 问在右上，举高教鞭
     t_m = W.s("P16", "methods") + 0.3
     cx.walk(G, flip_t[2] + 0.7, t_m - 0.05, facing=R_)
-    pointer_up(cx, t_m, L_, 1.3)
+    cx.point(t_m, t_m + 1.0, L_, "pointer")                  # v3：第 3 问在左下，平指
     flip_t[3] = t_m + 0.3
     flip_t[4] = flip_at(4, "evidence", L_, False)
     cards = [frames(f"P16-dq{c['n']}", L.FULL + f"ef/dq-{c['n']}/f-%03d.png", c["x"], c["y"], 332, flip_t[c["n"]],
@@ -295,7 +297,7 @@ def build(cx, t_end=267.0):
     cx.put(st, w_, (tx0, by0 - 32, tx0 + 330, by0 + 2), t0 + 0.2)
     # “Watch what happens to the very first step”
     t0 = W.s("P17", "Watch") + 0.1
-    cx.point(t0, t0 + 1.2, R_, "pointer")
+    cx.act("present", R_, t0, t0 + 1.2)                       # v3：摊手指向任务卡（v2 教鞭横过 Rewrite the assignment）
     fa = L.frame_box((ga - 110, abx[1] - 40, abx[2] + 30, YH - 10), zig=(ga, YH), s_max=1.08)
     # v2：任务卡写完先静住（独留 2 秒连续读满），再慢挪两拍
     cam.beats(259.6, 266.5, fa, [(262.8, 40, 10, 0.0), (265.25, 0, 10, 0)], move=1.2)

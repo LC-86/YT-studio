@@ -46,11 +46,17 @@ def build(cx, t_end=151.308):
     cam.via(73.9, (11850, 1640, 0.68))   # 拉远时左边还留着第三页尾的几张卡；y 同 v1 不往上提太多：左下 PROPOSED 章的下沿不扫进字幕带（规则 7）
     t0 = 75.9
     pointer_up(cx, t0, L_, 0.95)
-    tk0 = 250 / 1152
-    tpl_kids = [L.text("P06-stop", "easy place to stop?", -8, 600 * tk0 + 30, "marker", 21, CORAL, rotate=-3)]
-    tpl, tbox0 = up_card(cx, st, "P06-template", "opening-v2", "page3-sheet", t0, L_, (c0, YU), right_of_tip=20, lift=70, rot=-1.5,
-                         width=250, kids=tpl_kids)
-    L.BLOCKS.items[-1]["box"] = (tbox0[0] - 8, tbox0[1], tbox0[2], tbox0[3] + 64)
+    # v3：模板卡放大（250 → 352）、挪到坡顶小炸身旁、收据左边（v2 小卡在左上角，宽约 80 画面像素，还被上沿切）；
+    #     镜头在 76.1 就到 P06 的取景，卡一出来就整张在画内
+    TW = 400
+    tpl, tbox0 = up_card(cx, st, "P06-template", "opening-v2", "page3-sheet", t0, L_, (c0, YU), right_of_tip=56, lift=-10, rot=-1.5,
+                         width=TW)
+    # 卡下一行珊瑚色手写问句（v2 写成卡的子件，落在卡图外被裁掉，从没露出来）
+    sx0, sy0 = tbox0[0] + 6, tbox0[3] + 6
+    stop = L.text("P06-stop", "easy place to stop?", sx0, sy0, "marker", 26, CORAL, rotate=-3)
+    stop.update({"wipe": L.wipe(t0 + 0.55, 0.5), "show": L.show(t0 + 0.55)})
+    cx.put(st, stop, (sx0, sy0, sx0 + 270, sy0 + 34), t0 + 0.55)
+    TB_V2 = (12030.04, 623.87, 12264.42, 754.07)     # v2 小卡的卡面：P06 取景照旧按它算（不动 P06 的画面）
 
     # ------------------------------------------------------------------ P06：账单、邮件，同样的钱有人在做突破
     c1 = 12640
@@ -73,8 +79,11 @@ def build(cx, t_end=151.308):
     cx.put(st, L.text("P06-soft", "Could we find a new date?", ex + sw["x"] + 2, ey + sw["lines_y"][0] - 30, "hand", 25, NAVY,
                       wipe=L.wipe(tw, 0.75), show=L.show(tw)),
            (ex + sw["x"], ey + sw["lines_y"][0] - 32, ex + sw["x"] + 330, ey + sw["lines_y"][0] + 4), tw)
-    f1 = L.frame_box((tbox0[0] - 10, tbox0[1] - 10, box[2], LOW), zig=(c1, YU), s_max=0.98)
+    f1 = L.frame_box((TB_V2[0] - 10, TB_V2[1] - 10, box[2], LOW), zig=(c1, YU), s_max=0.98)
+    cam.via(76.1, f1)
     cam.beats(77.45, 85.5, f1, [(77.55, -40, 0, 0), (80.3, 30, 0, 0), (81.45, 40, -10, 0.012)])
+    fl, ft = f1[0] - 640 / f1[2], f1[1] - 360 / f1[2]
+    print(f"v3 自查：P06 取景左上 ({fl:.0f}, {ft:.0f})，模板卡 {tuple(round(v) for v in tbox0)}")
 
     # 走到 c2：另一个人、同样的账单，突破（receipt2 不再压邮件右边）
     c2 = 13560
@@ -124,7 +133,7 @@ def build(cx, t_end=151.308):
 
     c5 = 15680
     cx.walk(c5, 111.0, 112.35)
-    t = cx.slap(112.38, R_)
+    t = cx.slap(112.38, R_, d=0.45)     # v3：拍得快一点，好让笔马上指上去、镜头推近
     XW = 560   # v2：整张帖子（含首行、账号）放得进画面
     e, box = cx.slap_sheet(st, "P07-xpost", "sources", "xpost", t, R_, width=XW, rot=0.8,
                            tapes=[L.tape("cream", 50, -10, 120, -6), L.tape("cream", 410, -8, 110, 8)])
@@ -132,21 +141,24 @@ def build(cx, t_end=151.308):
     circ = L.spot("sources", "xpost", "views_5.4m")["circle"]
     ccx, ccy = e["x"] + circ["center"][0] * k, e["y"] + circ["center"][1] * k
     rx, ry = circ["rx"] * k + 8, circ["ry"] * k + 8
-    t0 = W.s("P07", "views") - 0.45
-    cx.point(t0, t0 + 1.0, R_, "pen")
+    # v3：帖子落下就举高教鞭指着它（教鞭不横过 5.4m 那行），口播 “five” 时圈出 5.4m Views，镜头同时推近（v2 到 116.5 才推近）
+    pointer_up(cx, 112.85, R_, 1.5)
+    t0 = W.s("P07", "five") - 0.2
     cx.put(st, L.path("P07-views-ring", ccx - rx - 10, ccy - ry - 10, 2 * rx + 20, 2 * ry + 20,
                       [L.stroke(L.wobbly_ellipse(rx + 10, ry + 10, rx, ry, 71), CORAL, 5, t=t0 + 0.2, dur=0.55)], show=L.show(t0 + 0.2)))
-    # v2：一个取景装下头顶两张卡和整张帖子，不再推近（推近时帖子首行出画）
+    # v2：一个取景装下头顶两张卡和整张帖子（推近时帖子首行出画）
     f5 = L.frame_box((min(sbox[0], tbox[0]) - 10, e["y"] + 6, box[2] + 20, LOW), zig=(c5, YU), s_max=0.95)
-    cam.hold(112.35, 115.3, f5)
-    # 整张帖子读过以后，教鞭点着推近 5.4m Views（这行字原图只有 9 像素高，要推近到 1.3 倍才读得清），停 3 秒
-    cx.point(115.25, 116.6, R_, "pointer")
-    fz = (r3(ccx - 60), r3(ccy - 40), 1.2)
-    cam.hold(116.5, 119.4, fz)
+    # v3：先推近 5.4m Views（这行字原图只有 9 像素高，要推近到 1.1 倍以上才读得清），停 3 秒；
+    #     小炸往后退小半步看全帖，镜头随他拉回整张帖子，读 2.6 秒再走
+    fz = (r3(ccx - 60), r3(ccy - 40), 1.15)
+    cam.hold(112.35, 112.85, f5)
+    cam.hold(113.33, 116.33, fz)
+    cx.walk(c5 - 28, 116.33, 116.78, facing=L_)
+    cam.hold(116.83, 119.33, f5)
 
     # ------------------------------------------------------------------ P08：文件夹里的四张分隔卡
     c6 = 16400
-    cx.walk(c6, 119.4, 121.25)
+    cx.walk(c6, 119.33, 121.25)
     t = cx.slap(121.3, R_)
     FW = 635.2
     fb, fbox = L.sheet("P08-folder-back", "cd", "folder-back", c6 + 110 - 17.6, LOW - 380 - 17.6, FW, shadow=True)

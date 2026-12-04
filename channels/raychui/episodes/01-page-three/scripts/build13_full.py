@@ -203,6 +203,12 @@ def build_route_layout(layout, route, op, upto=None):
     route["duration"] = DURATION
     route["camera"] = {**route["camera"], "keys": keys}
     route["zig"] = {**route["zig"], "path": R.path, "actions": R.acts, "holds": R.holds}
+    # v3：P29 手里拿着季报卡走回首页（卡的正面朝外，握在上沿左角）
+    items = dict(route["zig"]["source"]["items"])
+    items["qr-card"] = {"src": L.FULL + "ghj/qr-front.png", "dx": -46, "dy": -34, "width": 200, "rotate": -6}
+    items["notebook"] = {"src": L.FULL + "ghj/notebook.png", "dx": -90, "dy": -80, "width": 300, "rotate": -8}   # v3：P35 交卷
+    items["notebook-written"] = {**items["notebook"], "src": L.FULL + "ghj/notebook-written.png"}   # 同尺寸叠图：手里的本子也有抄的题
+    route["zig"]["source"] = {**route["zig"]["source"], "items": items}
     route["sfx"] = sorted(R.sfx, key=lambda x: x["at"])
     # 布局：第三页去掉 #11 的 P10、P30、P40–P42 占位（P10、P30 改到别处讲，P40–P42 由 L 章 l 站接手），#11 的其余站点换成本期站点
     layout = dict(layout)

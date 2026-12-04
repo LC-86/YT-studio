@@ -8,6 +8,8 @@ P39：右边拍上三张工具签（按审稿排 Claude Code / Jev / Codex），
      “the question that's still open”：耸肩，光变曲线上冒出一个问号；随后往左上走回第三页，镜头先拉远，
      问句 “what's causing that star to dim?” 说的时候画面里还是光变曲线、问号和印章（v1 配的是白纸）。
 v2：K1、K2 各用一两次小挪步拆开长站（v1 在 K2 原地站 17 秒）。
+v3：K2 不再“迈一步再收回”：工具、扫描、光变曲线在 K2 讲完，走到清单右边（K2R）贴清单、逐项打勾，再走回 K2 圈信号、盖章；
+    星图往左挪 50（小炸头发不再压星图右缘）。
 """
 
 import b13_lib as L
@@ -18,6 +20,7 @@ from b13_d import label
 from b13_lib import L_, R_, W, CORAL, GREEN, r3
 
 K2 = 9400
+K2R = 10000                # v3：清单右边（头发不压清单）
 S1 = 6200                  # L 章第一站：开头 15.85 秒停过的位置
 CREAM = "#fdf3dc"
 T_ARR_L = 591.35           # 走到 S1 的时刻：L 章邮件要在回答（ASK FIRST）出现前独留 4 秒
@@ -46,7 +49,7 @@ def build(cx, t_end=587.5):
     t_k2 = 563.95
     cx.walk(K2, 561.6, t_k2, facing=L_)
     t = cx.slap(t_k2 + 0.05, L_, d=0.55)
-    sf, sfb = cx.slap_sheet(st, "K-starfield", "ikl", "starfield", t, L_, rot=0.6,
+    sf, sfb = cx.slap_sheet(st, "K-starfield", "ikl", "starfield", t, L_, rot=0.6, gap=50,
                             tapes=[L.tape("cream", 50, -10, 100, -4), L.tape("cream", 450, -10, 100, 5)])
     na = L.asset("ikl", "starfield")["spots"]["number_area"]
     t0 = t_k2 + 0.65
@@ -94,20 +97,22 @@ def build(cx, t_end=587.5):
     ticks = [L.stroke(f"M 10 20 L {x3 - x0 + 10:.1f} 20", CORAL, 3, t=t_reg + 0.75, dur=0.45)] + [
         L.stroke(f"M {10 + i * gap:.1f} 8 L {10 + i * gap:.1f} 30", CORAL, 3, t=t_reg + 0.75 + i * 0.12, dur=0.15) for i in range(4)]
     cx.put(st, L.path("K-dip-ticks", lc["x"] + x0 - 10, lc["y"] + ty - 20, x3 - x0 + 20, 40, ticks, show=L.show(t_reg + 0.75)))
-    fidget(cx, 571.2, 70)                                    # 拆开 K2 的站
-    t = cx.slap(572.05, R_, d=0.55)
-    ck, ckb = cx.slap_sheet(st, "K-checklist", "ikl", "checklist", t, R_, rot=1.5, tapes=[L.tape("kraft", 140, -10, 90, -4)])
-    cx.point(t + 0.3, W.s("P39", "candidates") + 0.4, R_, "pen")
+    # v3：走到清单右边，朝左贴清单（位置同 v2：盖在工具签上），笔逐项打勾
+    cx.walk(K2R, 571.4, 572.95, facing=R_)
+    t = cx.slap(573.0, L_, d=0.55)
+    ck, ckb = cx.slap_sheet(st, "K-checklist", "ikl", "checklist", t, L_, feet=(K2R, YL), gap=11, rot=1.5, tapes=[L.tape("kraft", 140, -10, 90, -4)])
+    cx.point(t + 0.25, W.s("P39", "candidates") + 0.4, L_, "pen")
     for i, word in enumerate(["tests", "candidates"]):
         bxy = L.asset("ikl", "checklist")["spots"][f"box_{i + 1}"]["at"]
         cxk, cyk = ck["x"] + bxy[0], ck["y"] + bxy[1]
-        tw = W.s("P39", word) + 0.05
+        tw = max(W.s("P39", word) + 0.05, t + 0.35)
         cx.put(st, L.path(f"K-tick{i + 1}", cxk - 18, cyk - 26, 44, 40, [L.stroke("M 4 20 L 16 34 L 40 4", GREEN, 6, t=tw, dur=0.25)], show=L.show(tw)))
-    t0 = W.s("P39", "One", after=575) - 0.3
+    # v3：走回 K2，举高教鞭在光变曲线上绿圈一个凹陷（“promising”）
+    cx.walk(K2, 574.95, 576.5, facing=L_)
+    t0 = 576.55
     pointer_up(cx, t0, L_, 1.1)
     d = dips["dip_3"]
     cx.put(st, ring("K-dip-one", (lc["x"] + d["at"][0], lc["y"] + d["at"][1]), d["radius"] + 18, d["radius"] + 18, t0 + 0.3, 89, color=GREEN, w=6))
-    fidget(cx, 576.7, 70)
     # 印章：v2 提前到 “possible” 落下，镜头和小炸都不动，独留 4 秒（v1 落下 0.5 秒镜头就走）
     t = cx.slap(578.05, L_, d=0.55)
     w, h, dx, dy, cw, ch, _ = L.sheet_box("main", "stamp-candidate-coral")
@@ -132,8 +137,9 @@ def build(cx, t_end=587.5):
     k1 = seat(L.frame_box((gb[0] - 40, pmb[1] - 30, max(pmb[2], ntb[2]) + 40, YL - 10), zig=(K1, YL), s_max=1.0))
     cam.beats(551.4, 561.6, k1, [(551.6, -30, -10, 0.02), (553.9, 0, -40, 0.04), (556.6, 30, -30, 0.05)], move=1.4)
     k2 = seat(L.frame_box((sfb[0] - 40, lcb[1] - 30, ckb[2] + 30, YL - 10), zig=(K2, YL), s_max=1.0))
-    cam.beats(t_k2, tw0, k2, [(t_k2 + 0.15, -30, 20, 0.02), (568.9, -10, -10, 0.03), (572.1, 20, 0, 0.03),
-                              (575.5, 10, -25, 0.04), (577.2, -15, -5, 0.04)], move=1.6)
+    # v3：小炸去清单右边时镜头往右带一点，回来再带回；印章落下（578.35）前停稳
+    cam.beats(t_k2, tw0, k2, [(t_k2 + 0.15, -30, 20, 0.02), (568.9, -10, -10, 0.03), (571.5, 40, 0, 0.03),
+                              (575.0, 0, -25, 0.04), (576.6, -15, -5, 0.04)], move=1.5)
     # 往左上走：先拉远，问句时画面里还有光变曲线、问号、印章；再跟着走到第三页
     cam.via(586.2, (8850, 2640, 0.62))               # 星图下沿在字幕带之上；上沿在会议室门底以下（v1 门和卡片在画顶露半截）
     cam.via(587.4, (7850, 2480, 0.55))               # 星图先移出字幕带右端，镜头再往上抬

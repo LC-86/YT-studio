@@ -2,6 +2,8 @@
 
 P35：走到 J1，左边拍上黑板（Berkeley · 1939，示意），右边拍上空本子；举高教鞭，黑板标题写出 “Homework?”；笔在本子上抄两道题；
      交卷（呈上）；再举高教鞭，黑板标题换成 “Two unsolved statistics problems”；吃惊。
+     v3：交卷做实——本子写完读满 2.5 秒后，小炸把它从墙上取下、拿着走到右边地上的 HOMEWORK IN 收件盘、放进去；
+     回身举高教鞭，黑板标题才换成 “Two unsolved…”（口播 no one had solved）；吃惊后走回黑板前。
 P36：走到 J2（黑板左边），拍上一英里卡（One mile / May 1954 / 46 days later，留 3 秒）；圈 46 days later；
      左上点出伦敦马拉松计时牌（Sawe 1:59:30），第二名那行（Kejelcha 1:59:41）在 finished second 亮起（留 5 秒）。
 P37：想；举高教鞭圈第二行（a person who's already tried）；随后一路往左走到第三页正下方（K 章），途中经过一小块星空。
@@ -10,7 +12,7 @@ P37：想；举高教鞭圈第二行（a person who's already tried）；随后�
 import b13_lib as L
 from b13_c import sticky
 from b13_d import label
-from b13_e import up_card, pointer_up, ring
+from b13_e import up_card, pointer_up, ring, peel
 from b13_i import YL, seat
 from b13_lib import L_, R_, W, MUTED, NAVY, CORAL, GREEN, r3
 
@@ -41,6 +43,31 @@ def _fill(d, color, opacity=None):
 
 
 PAPER = "#FBF8F1"
+TRAY_X, TRAY_Y, TRAY_W, TRAY_H = 15790, 2792, 240, 106     # v3：收件盘（墙上本子的正下方，地上）
+KRAFT, KRAFT_D = "#C8965F", "#8E6238"
+
+
+def tray(cx, st, t_drop):
+    """v3：HOMEWORK IN 收件盘，一直在地上（不算新内容）；t_drop 起本子从上面滑进盘里（夹在盘的后板和前板之间）。"""
+    w, h = TRAY_W, TRAY_H
+    back = [_fill(f"M 14 0 L {w - 14} 0 L {w - 10} {h} L 10 {h} Z", KRAFT_D)]
+    cx.put(st, L.path("J-tray-back", TRAY_X, TRAY_Y, w, h, back))
+    nw = 270
+    _, _, dx, dy, cw, ch, _ = L.sheet_box("ghj", "notebook", nw)
+    for id_, name in (("J-tray-notebook", "notebook"), ("J-tray-notebook-written", "notebook-written")):   # 本子 + 写的字（同尺寸叠图）
+        e, box = L.sheet(id_, "ghj", name, TRAY_X + (w - cw) / 2 - dx, TRAY_Y - 78 - dy, nw, shadow=False)
+        e["rotate"] = -3
+        e["show"] = L.show(t_drop)
+        e["opacity"] = {"keys": [{"t": r3(t_drop), "v": 0}, {"t": r3(t_drop + 0.08), "v": 1}]}
+        e["translateY"] = {"keys": [{"t": r3(t_drop), "v": -70}, {"t": r3(t_drop + 0.3), "v": 0, "ease": "cubic"}]}
+        cx.put(st, e, box, t_drop)
+    front = [_fill(f"M 0 40 L {w} 40 L {w - 10} {h} L 10 {h} Z", KRAFT),
+             L.stroke(f"M 0 40 L {w} 40", KRAFT_D, 5)]
+    cx.put(st, L.path("J-tray-front", TRAY_X, TRAY_Y, w, h, front))
+    lab = [_fill(f"M 0 0 L 204 0 L 204 38 L 0 38 Z", PAPER)]
+    cx.put(st, L.path("J-tray-label", TRAY_X + 18, TRAY_Y + 54, 204, 38, lab))
+    cx.put(st, label("J-tray-text", "HOMEWORK IN", TRAY_X + 30, TRAY_Y + 58, 23, NAVY, None, 0))
+    return (TRAY_X, TRAY_Y - 78, TRAY_X + w, TRAY_Y + h)
 
 
 def deco(cx, st):
@@ -99,19 +126,30 @@ def build(cx, t_end=550.9):
     t = cx.slap(W.s("P35", "problems") - 0.2, R_, d=0.55)
     nb, nbb = cx.slap_sheet(st, "J-notebook", "ghj", "notebook", t, R_, rot=2, tapes=[L.tape("kraft", 150, -10, 90, -4)])
     t0 = W.s("P35", "took") - 0.05
-    pointer_up(cx, t0, L_, 1.0)
+    pointer_up(cx, t0, L_, 0.65)
     hw, _ = overlay(cx, st, "J-bb-homework", "bb-homework", bb, t0 + 0.3, 0.45)
-    t0 = W.s("P35", "and", after=507) - 0.1
-    cx.point(t0, t0 + 1.4, R_, "pen")
-    overlay(cx, st, "J-notebook-written", "notebook-written", nb, t0 + 0.1, 1.2)
-    cx.walk(J1 + 60, t0 + 1.5, t0 + 1.9, facing=R_)                     # 往本子那边挪半步（拆开长站），交卷
-    cx.act("present", R_, W.s("P35", "handed") - 0.3, W.e("P35", "solutions") + 0.1)
-    cx.walk(J1, W.e("P35", "solutions") + 0.2, W.e("P35", "solutions") + 0.6, facing=L_)
-    t0 = W.s("P35", "no", after=511) - 0.3
+    # v3：笔在 “homework, and solved them” 时抄题（比 v2 早 0.5 秒写完），本子写完后读满 2.5 秒
+    t0 = W.s("P35", "homework") + 0.2
+    cx.point(t0, t0 + 1.2, R_, "pen")
+    nw_, _ = overlay(cx, st, "J-notebook-written", "notebook-written", nb, t0 + 0.1, 0.85)
+    # 交卷：取下本子，拿着走到收件盘，放进去
+    t_take = 510.1
+    cx.act("push", R_, t_take, t_take + 0.3)
+    peel(nb, t_take + 0.1, 0.2)
+    peel(nw_, t_take + 0.1, 0.2)
+    for item in ("notebook", "notebook-written"):    # 本子和抄的题（同尺寸叠图）一起拿在手里，后加的画在上面
+        cx.r.hold(item, t_take + 0.15, 511.1)
+    xd = TRAY_X - 95
+    cx.walk(xd, t_take + 0.3, 511.0, facing=R_)
+    cx.act("push", R_, 511.0, 511.4)
+    tray(cx, st, 511.1)
+    # 交上去之后才知道：回身举高教鞭，黑板标题换成 Two unsolved…（口播 no one had solved）
+    t0 = 511.55
     pointer_up(cx, t0, L_, 1.0)
     hw["show"] = [{"from": hw["show"][0]["from"], "to": r3(t0 + 0.3)}]      # 擦掉 Homework?，再写新标题
     overlay(cx, st, "J-bb-unsolved", "bb-unsolved", bb, t0 + 0.3, 0.5)
-    cx.act("surprise", L_, W.s("P35", "either") - 0.1, 513.7)
+    cx.act("surprise", L_, W.s("P35", "either") + 0.1, 513.7)
+    cx.walk(J1, 513.75, 514.45, facing=L_)
 
     # ------------------------------------------------------------------ P36：一英里、马拉松
     tj2 = 519.7                                       # v2：黑板新标题写出（512.9）后留到 515.0 再走，读满 2.5 秒
@@ -150,7 +188,9 @@ def build(cx, t_end=550.9):
     # v2：镜头少动——黑板标题、一英里卡、比分牌各自落下后静住让人读
     fj1 = seat(L.frame_box((bbb[0] - 40, bbb[1] - 30, nbb[2] + 40, YL - 10), zig=(J1, YL), s_max=1.0))
     # 黑板标题在卡面最上沿：镜头只横移、略往上（v1 推近把标题顶出画面上沿）
-    cam.beats(tj, 515.0, fj1, [(tj + 0.1, -70, -40, 0.0), (504.6, 50, -40, 0.0), (509.4, 10, -40, 0.0), (511.3, -60, -50, 0.0)], move=0.9)
+    # v3：小炸拿本子往右走时镜头跟过去一点，回身指黑板时带回来
+    cam.beats(tj, 515.0, fj1, [(tj + 0.1, -70, -40, 0.0), (504.6, 50, -40, 0.0), (507.0, 0, -40, 0.0),
+                               (510.4, 70, -40, 0.0), (511.45, -30, -50, 0.0)], move=0.9)
     fj2 = seat(L.frame_box((mrb[0] - 40, mrb[1] - 30, J2 + 160, YL - 10), zig=(J2, YL), s_max=1.0))
     cam.beats(tj2, 543.55, fj2, [(tj2 + 0.1, -50, 20, 0.04), (523.9, -20, 30, 0.05), (527.2, 10, -50, 0.06),
                                  (533.0, -50, -40, 0.08), (537.2, -40, -20, 0.08), (541.9, -70, -40, 0.1)], move=0.9)

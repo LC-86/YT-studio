@@ -31,7 +31,7 @@ def build(cx, t_end=370.75):
     cam, st = cx.cam, "home"
 
     # ------------------------------------------------------------------ P22 末：回 HS_L，拍上秒表，换 5 秒测试用的标题
-    # v2：P22 起小炸一直在 HS_L（F 章末已迈步收回），不再从右侧走回来
+    # v3：小炸 F 章末从 HS_R 走回 HS_L（325.1 到站）
     for id_ in ("P20-chat", "P21-chat-cut", "P20-reviews"):      # v2：先揭掉左边的旧卡，秒表贴在干净的纸面上
         peel(_el(cx, st, id_), 325.05)
     t = cx.slap(325.42, L_, d=0.55)
@@ -43,7 +43,7 @@ def build(cx, t_end=370.75):
     t0 = 326.0
     pointer_up(cx, t0, R_, 1.3)
     blank_band(cx, st, "G-hl-5s", t0 + 0.05, 270)   # v2 盖纸换字
-    for id_ in ("P14-why", "P22-bubble"):            # v2：五秒首页是“第一次来”的视角，页上不留批注
+    for id_ in ("P14-why", "P22-bubble", "P22-magnifier"):   # v2：五秒首页是“第一次来”的视角，页上不留批注（v3 加放大镜）
         peel(_el(cx, st, id_), t0 + 0.05)
     cx.put(st, headline("G-hl-5s", "hl-5s", t0 + 0.35), hp_box("headline_band"), t0 + 0.35)
     f5 = L.frame_box((swb[0] - 30, HP_Y - 10, HP_X + 852.48 + 20, YH - 5), zig=(HS_L, YH), s_max=1.0)

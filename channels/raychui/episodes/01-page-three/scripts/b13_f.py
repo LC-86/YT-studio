@@ -5,6 +5,9 @@ P19 末走回首页右侧 HS_R：一周改五版标题的卡压在止痛药上�
 P20 走到 HS_L：客服对话（左下）、评论（左上）；举高教鞭在首页上画访问录像的鼠标轨迹、铺热力图。
 P21：揭掉热力图；客服卡里那句原话剪下来，飞到标题位置，成了新标题（Illustration）。
 P22：LIFT 六项分两组出现在首页上方，走到 HS_R 圈出右下角的客服气泡（分心的候选）。
+v3（F 后半取景 32 秒几乎不动）：新标题写出后小炸从 HS_L 走到 HS_R（“新访客认不认得这个问题”），镜头跟到 F_HSR；
+    在 HS_R 举高教鞭点出 LIFT 两组（两排往下挪 30，F_HSR 画顶装得下）；圈客服气泡，“investigate” 时用笔在旁边画放大镜；
+    再走回 HS_L 接 G 章。5:02 迈步改成往右（v2 往左迈，挡住客服卡右半）。
 """
 
 import b13_lib as L
@@ -120,7 +123,7 @@ def build(cx, t_end=326.9):
     # 朝客服卡迈半步再收回，摊手指向原话那一格（不用教鞭，v1 教鞭横穿气泡）
     calm(295.4, 301.75, [(296.9, 60, -10, 0), (t_peel, 0, 0, 0)])
     still(301.8, 302.3)
-    fidget(cx, 301.5, -70)   # 70 像素 0.3 秒一步（40 像素 0.15 秒会滑步）
+    fidget(cx, 301.5, 70)    # 70 像素 0.3 秒一步（40 像素 0.15 秒会滑步）；v3 往右迈，不挡客服卡
     t0 = 302.35
     cx.act("present", L_, t0, t0 + 1.0)
     tc = t0 + 0.3
@@ -161,9 +164,11 @@ def build(cx, t_end=326.9):
     il.update({"wipe": L.wipe(tf1 + 0.45, 0.3), "show": L.show(tf1 + 0.45)})
     cx.put(st, il, (ix0 + 2, iy0 - 4, ix0 + 104, iy0 + 26), tf1 + 0.45)
     # 原话揭起、飞向标题这几秒镜头只缓摆（原话气泡要静着读 2.5 秒）
-    sway(cam, 302.3, 307.7, B, 12)
-    # “Would a new visitor recognize that problem?”：迈一步看看新标题，收回
-    fidget(cx, 306.9, 70)
+    sway(cam, 302.3, 306.6, B, 12)
+    # v3 “Would a new visitor recognize that problem?”：沿首页下沿走到 HS_R 看新标题，镜头跟到 F_HSR（到站那一刻正好 F_HSR，回访规则）
+    cx.walk(HS_R, 306.6, 309.55, facing=R_)
+    cam.hold(306.6, 309.55, B, F_HSR)
+    cx.act("think", L_, 309.6, 310.6)
 
     # ------------------------------------------------------------------ P22：LIFT 六项分两组出现在首页上方
     # v2：两排都在“Hypothetical home page”章以上、以左（v1 第二排压章）；主标签和第一组一起点出，单独留 4 秒；
@@ -179,28 +184,37 @@ def build(cx, t_end=326.9):
         return box
 
     t0 = W.s("P22", "LIFT") - 0.45
-    pointer_up(cx, t0, R_, 1.5)
-    r1, r2 = 1330, 1394               # 两排卡面上沿：都在 F_HSL 画顶（1300）以下；章的卡面约 21703–21901 × 1432–1502，第二排只到 21675
+    pointer_up(cx, t0, L_, 1.5)       # v3：在 HS_R 朝左上举
+    r1, r2 = 1356, 1412               # v3：两排卡面上沿往下挪（F_HSR 画顶 1330）；章的卡面约 21703–21901 × 1432–1502，第二排只到 21675
     tag("lift-title", 21119, r1, -3, t0 + 0.3)
     tag("lift-value-proposition", 21296, r1 + 4, 2, t0 + 0.56)
     tag("lift-relevance", 21558, r1, -2, t0 + 0.76)
     tag("lift-clarity", 21742, r1 + 4, 3, t0 + 0.96)
-    calm(307.7, 311.45, [(309.0, 40, -15, 0.012), (310.4, 0, 0, 0)])
-    sway(cam, 311.5, 317.1, B, 10)
-    fidget(cx, 316.3, 70)
-    t1 = 317.15
-    pointer_up(cx, t1, R_, 1.0)
+    BR = F_HSR
+    cam.hold(309.55, 311.8, BR, still=True)
+    sway(cam, 311.8, 316.3, BR, -14)
+    fidget(cx, 315.5, -70)            # “pick one”：朝页面探一步再收回（收回那一刻镜头正好 F_HSR）
+    t1 = 316.95
+    pointer_up(cx, t1, L_, 1.0)
     tag("lift-anxiety", 21130, r2, -2, t1 + 0.3)
     tag("lift-distraction", 21314, r2 + 4, 2, t1 + 0.5)
     tag("lift-urgency", 21505, r2, -3, t1 + 0.7)
-    # “pulling your eye away”：举高教鞭朝首页右下一指，圈出客服气泡（分心的候选）
+    # “pulling your eye away”：教鞭朝左下一指，圈出就在身旁的客服气泡（分心的候选）
     cb = L.spot("homepage", "home-base", "chat_bubble")
     bx, by = hp(cb["x"], cb["y"])
-    t0 = t1 + 1.1
-    pointer_up(cx, t0, R_, 1.2)
+    t0 = t1 + 1.3
+    cx.point(t0, t0 + 1.2, L_, "pointer")
     cx.put(st, ring("P22-bubble", (bx, by), cb["r"] * HP_K + 22, cb["r"] * HP_K + 18, t0 + 0.3, 23))
-    t0 = W.s("P22", "specific") - 0.2
-    cx.act("nod", R_, t0, t0 + 1.0)
-    sway(cam, 317.1, 325.2, B, 12)
-    fidget(cx, 324.4, 70)
+    # v3 “a specific thing to investigate”：用笔在气泡圈左上画一个放大镜
+    t0 = W.s("P22", "specific") - 0.1
+    cx.point(t0, t0 + 0.5, L_, "pen")
+    mx, my, mr = bx - 70, by - 62, 22
+    mag = [L.stroke(f"M {mr + 12} 12 a {mr} {mr} 0 1 0 0.1 0", CORAL, 5, t=t0 + 0.1, dur=0.25),
+           L.stroke(f"M {12 + mr - mr * 0.72} {12 + mr + mr * 0.72} L {12 + mr - mr * 0.72 - 26} {12 + mr + mr * 0.72 + 26}", CORAL, 7, t=t0 + 0.35, dur=0.12)]
+    cx.put(st, L.path("P22-magnifier", mx - mr - 12, my - mr - 12, 2 * mr + 50, 2 * mr + 50, mag, show=L.show(t0 + 0.1)))
+    sway(cam, 316.3, 322.15, BR, -12)
+    # “You still need a way to tell whether changing it helped”：走回 HS_L 接 G 章（到站那一刻镜头正好 F_HSL）
+    cx.walk(HS_L, 322.15, 325.1, facing=L_)
+    cam.hold(322.15, 325.1, BR, B)
+    cam.hold(325.1, 325.4, B, still=True)
     return {}

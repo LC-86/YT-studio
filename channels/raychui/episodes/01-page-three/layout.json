@@ -461,16 +461,6 @@
     {
      "type": "image",
      "id": "m13-4",
-     "src": "reference/v11/assets/paper/tape-cream.png",
-     "x": 8522,
-     "y": 2700,
-     "width": 130,
-     "rotate": 6,
-     "opacity": 0.9
-    },
-    {
-     "type": "image",
-     "id": "m13-5",
      "src": "reference/v11/assets/props/sticker-dot-yellow.png",
      "x": 11115,
      "y": 2430,
@@ -479,7 +469,7 @@
     },
     {
      "type": "image",
-     "id": "m13-6",
+     "id": "m13-5",
      "src": "reference/v11/assets/props/sticker-star-coral.png",
      "x": 11492,
      "y": 2610,
@@ -488,7 +478,7 @@
     },
     {
      "type": "image",
-     "id": "m13-7",
+     "id": "m13-6",
      "src": "reference/v11/assets/props/tab-navy.png",
      "x": 11906,
      "y": 2500,
@@ -497,7 +487,7 @@
     },
     {
      "type": "image",
-     "id": "m13-8",
+     "id": "m13-7",
      "src": "reference/v11/assets/props/sticker-dot-coral.png",
      "x": 12267,
      "y": 2700,
@@ -506,7 +496,7 @@
     },
     {
      "type": "image",
-     "id": "m13-9",
+     "id": "m13-8",
      "src": "reference/v11/assets/props/tab-yellow.png",
      "x": 12665,
      "y": 2560,
@@ -515,7 +505,7 @@
     },
     {
      "type": "image",
-     "id": "m13-10",
+     "id": "m13-9",
      "src": "reference/v11/assets/props/sticker-dot-navy.png",
      "x": 13811,
      "y": 2500,
@@ -524,7 +514,7 @@
     },
     {
      "type": "image",
-     "id": "m13-11",
+     "id": "m13-10",
      "src": "reference/v11/assets/props/tab-coral.png",
      "x": 14177,
      "y": 2700,
@@ -533,7 +523,7 @@
     },
     {
      "type": "image",
-     "id": "m13-12",
+     "id": "m13-11",
      "src": "reference/v11/assets/props/sticker-star-yellow.png",
      "x": 14580,
      "y": 2560,
@@ -542,7 +532,7 @@
     },
     {
      "type": "image",
-     "id": "m13-13",
+     "id": "m13-12",
      "src": "reference/v11/assets/props/sticker-star-coral.png",
      "x": 16430,
      "y": 2560,
@@ -551,7 +541,7 @@
     },
     {
      "type": "image",
-     "id": "m13-14",
+     "id": "m13-13",
      "src": "reference/v11/assets/props/tab-navy.png",
      "x": 16785,
      "y": 2430,
@@ -560,7 +550,7 @@
     },
     {
      "type": "image",
-     "id": "m13-15",
+     "id": "m13-14",
      "src": "reference/v11/assets/props/sticker-dot-coral.png",
      "x": 17177,
      "y": 2610,
@@ -569,7 +559,7 @@
     },
     {
      "type": "image",
-     "id": "m13-16",
+     "id": "m13-15",
      "src": "reference/v11/assets/props/tab-yellow.png",
      "x": 17516,
      "y": 2500,
@@ -578,7 +568,7 @@
     },
     {
      "type": "image",
-     "id": "m13-17",
+     "id": "m13-16",
      "src": "reference/v11/assets/props/sticker-star-navy.png",
      "x": 17892,
      "y": 2700,
@@ -5832,30 +5822,13 @@
      "type": "part",
      "part": "patch",
      "id": "P06-template",
-     "x": -227.771,
-     "y": 281.053,
+     "x": -337.083,
+     "y": 278.24,
      "params": {
       "src": "episodes/01-page-three/assets/opening-v2/page3-sheet.png",
-      "width": 250,
+      "width": 400,
       "tapes": [],
-      "children": [
-       {
-        "type": "text",
-        "id": "P06-stop",
-        "text": "easy place to stop?",
-        "font": {
-         "family": "marker",
-         "size": 21,
-         "color": "#D97757"
-        },
-        "x": -8,
-        "y": 160.20833333333334,
-        "style": {
-         "whiteSpace": "pre-line"
-        },
-        "rotate": -3
-       }
-      ]
+      "children": []
      },
      "wipe": {
       "keys": [
@@ -5875,6 +5848,39 @@
       }
      ],
      "rotate": -1.5
+    },
+    {
+     "type": "text",
+     "id": "P06-stop",
+     "text": "easy place to stop?",
+     "font": {
+      "family": "marker",
+      "size": 26,
+      "color": "#D97757"
+     },
+     "x": -318.583,
+     "y": 505.074,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": -3,
+     "wipe": {
+      "keys": [
+       {
+        "t": 76.45,
+        "v": 0
+       },
+       {
+        "t": 76.95,
+        "v": 1
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 76.45
+      }
+     ]
     },
     {
      "type": "part",
@@ -6771,11 +6777,11 @@
        "draw": {
         "keys": [
          {
-          "t": 113.817,
+          "t": 113.307,
           "v": 0
          },
          {
-          "t": 114.367,
+          "t": 113.857,
           "v": 1
          }
         ]
@@ -6784,7 +6790,7 @@
      ],
      "show": [
       {
-       "from": 113.817
+       "from": 113.307
       }
      ]
     },
@@ -10204,7 +10210,7 @@
      "part": "patch",
      "id": "P22-lift-title",
      "x": 844.52,
-     "y": 55.52,
+     "y": 81.52,
      "params": {
       "src": "episodes/01-page-three/assets/full/homepage/lift-title.png",
       "width": 212.16,
@@ -10283,7 +10289,7 @@
      "part": "patch",
      "id": "P22-lift-value-proposition",
      "x": 1021.52,
-     "y": 59.52,
+     "y": 85.52,
      "params": {
       "src": "episodes/01-page-three/assets/full/homepage/lift-value-proposition.png",
       "width": 297.16,
@@ -10362,7 +10368,7 @@
      "part": "patch",
      "id": "P22-lift-relevance",
      "x": 1283.52,
-     "y": 55.52,
+     "y": 81.52,
      "params": {
       "src": "episodes/01-page-three/assets/full/homepage/lift-relevance.png",
       "width": 218.96,
@@ -10441,7 +10447,7 @@
      "part": "patch",
      "id": "P22-lift-clarity",
      "x": 1467.52,
-     "y": 59.52,
+     "y": 85.52,
      "params": {
       "src": "episodes/01-page-three/assets/full/homepage/lift-clarity.png",
       "width": 218.96,
@@ -10520,7 +10526,7 @@
      "part": "patch",
      "id": "P22-lift-anxiety",
      "x": 855.52,
-     "y": 119.52,
+     "y": 137.52,
      "params": {
       "src": "episodes/01-page-three/assets/full/homepage/lift-anxiety.png",
       "width": 218.96,
@@ -10533,6 +10539,85 @@
         "x": -14.4,
         "y": -10.4,
         "width": 259.76,
+        "z": -1
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 317.13,
+        "v": 0
+       },
+       {
+        "t": 317.33,
+        "v": 1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 317.13,
+        "v": -18
+       },
+       {
+        "t": 317.37,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 317.13,
+        "v": 1.1
+       },
+       {
+        "t": 317.41,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 317.13,
+        "v": 4
+       },
+       {
+        "t": 317.41,
+        "v": -2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 317.13
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "P22-lift-distraction",
+     "x": 1039.52,
+     "y": 141.52,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/homepage/lift-distraction.png",
+      "width": 225.76,
+      "tapes": [],
+      "children": [
+       {
+        "type": "image",
+        "id": "P22-lift-distraction-shadow",
+        "src": "episodes/01-page-three/assets/full/homepage/lift-distraction-shadow.png",
+        "x": -14.4,
+        "y": -10.4,
+        "width": 266.56,
         "z": -1
        }
       ]
@@ -10579,11 +10664,11 @@
       "keys": [
        {
         "t": 317.33,
-        "v": 4
+        "v": 8
        },
        {
         "t": 317.61,
-        "v": -2,
+        "v": 2,
         "ease": "cubic"
        }
       ]
@@ -10597,21 +10682,21 @@
     {
      "type": "part",
      "part": "patch",
-     "id": "P22-lift-distraction",
-     "x": 1039.52,
-     "y": 123.52,
+     "id": "P22-lift-urgency",
+     "x": 1230.52,
+     "y": 137.52,
      "params": {
-      "src": "episodes/01-page-three/assets/full/homepage/lift-distraction.png",
-      "width": 225.76,
+      "src": "episodes/01-page-three/assets/full/homepage/lift-urgency.png",
+      "width": 218.96,
       "tapes": [],
       "children": [
        {
         "type": "image",
-        "id": "P22-lift-distraction-shadow",
-        "src": "episodes/01-page-three/assets/full/homepage/lift-distraction-shadow.png",
+        "id": "P22-lift-urgency-shadow",
+        "src": "episodes/01-page-three/assets/full/homepage/lift-urgency-shadow.png",
         "x": -14.4,
         "y": -10.4,
-        "width": 266.56,
+        "width": 259.76,
         "z": -1
        }
       ]
@@ -10658,89 +10743,10 @@
       "keys": [
        {
         "t": 317.53,
-        "v": 8
-       },
-       {
-        "t": 317.81,
-        "v": 2,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 317.53
-      }
-     ]
-    },
-    {
-     "type": "part",
-     "part": "patch",
-     "id": "P22-lift-urgency",
-     "x": 1230.52,
-     "y": 119.52,
-     "params": {
-      "src": "episodes/01-page-three/assets/full/homepage/lift-urgency.png",
-      "width": 218.96,
-      "tapes": [],
-      "children": [
-       {
-        "type": "image",
-        "id": "P22-lift-urgency-shadow",
-        "src": "episodes/01-page-three/assets/full/homepage/lift-urgency-shadow.png",
-        "x": -14.4,
-        "y": -10.4,
-        "width": 259.76,
-        "z": -1
-       }
-      ]
-     },
-     "opacity": {
-      "keys": [
-       {
-        "t": 317.73,
-        "v": 0
-       },
-       {
-        "t": 317.93,
-        "v": 1
-       }
-      ]
-     },
-     "translateY": {
-      "keys": [
-       {
-        "t": 317.73,
-        "v": -18
-       },
-       {
-        "t": 317.97,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "scale": {
-      "keys": [
-       {
-        "t": 317.73,
-        "v": 1.1
-       },
-       {
-        "t": 318.01,
-        "v": 1,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "rotate": {
-      "keys": [
-       {
-        "t": 317.73,
         "v": 3
        },
        {
-        "t": 318.01,
+        "t": 317.81,
         "v": -3,
         "ease": "cubic"
        }
@@ -10748,7 +10754,7 @@
      },
      "show": [
       {
-       "from": 317.73
+       "from": 317.53
       }
      ]
     },
@@ -10784,6 +10790,84 @@
      "show": [
       {
        "from": 318.55
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 326.05,
+        "v": 1
+       },
+       {
+        "t": 326.4,
+        "v": 0
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 326.05,
+        "v": 0
+       },
+       {
+        "t": 326.4,
+        "v": -24
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "P22-magnifier",
+     "x": 1506.8,
+     "y": 601.16,
+     "width": 94,
+     "height": 94,
+     "viewBox": "0 0 94 94",
+     "paths": [
+      {
+       "d": "M 34 12 a 22 22 0 1 0 0.1 0",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 321.669,
+          "v": 0
+         },
+         {
+          "t": 321.919,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 18.16 49.84 L -7.84 75.84",
+       "stroke": "#D97757",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 321.919,
+          "v": 0
+         },
+         {
+          "t": 322.039,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 321.669
       }
      ],
      "opacity": {
@@ -10864,11 +10948,11 @@
         "v": 1
        },
        {
-        "t": 415.2,
+        "t": 416.4,
         "v": 1
        },
        {
-        "t": 415.55,
+        "t": 416.75,
         "v": 0
        }
       ]
@@ -10885,11 +10969,11 @@
         "ease": "cubic"
        },
        {
-        "t": 415.2,
+        "t": 416.4,
         "v": 0
        },
        {
-        "t": 415.55,
+        "t": 416.75,
         "v": -24
        }
       ]
@@ -11214,11 +11298,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 415.2,
+        "t": 416.4,
         "v": 1
        },
        {
-        "t": 415.55,
+        "t": 416.75,
         "v": 0
        }
       ]
@@ -11226,11 +11310,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 415.2,
+        "t": 416.4,
         "v": 0
        },
        {
-        "t": 415.55,
+        "t": 416.75,
         "v": -24
        }
       ]
@@ -11446,7 +11530,7 @@
      "type": "part",
      "part": "patch",
      "id": "H-qr-front",
-     "x": -38.822,
+     "x": 30.822,
      "y": 323.323,
      "params": {
       "src": "episodes/01-page-three/assets/full/ghj/qr-front.png",
@@ -11467,11 +11551,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 415.73,
+        "t": 416.93,
         "v": 0
        },
        {
-        "t": 415.93,
+        "t": 417.13,
         "v": 1
        }
       ]
@@ -11479,11 +11563,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 415.73,
+        "t": 416.93,
         "v": -30
        },
        {
-        "t": 415.97,
+        "t": 417.17,
         "v": 0,
         "ease": "cubic"
        }
@@ -11492,11 +11576,11 @@
      "scale": {
       "keys": [
        {
-        "t": 415.73,
+        "t": 416.93,
         "v": 1.14
        },
        {
-        "t": 416.01,
+        "t": 417.21,
         "v": 1,
         "ease": "cubic"
        }
@@ -11505,11 +11589,11 @@
      "rotate": {
       "keys": [
        {
-        "t": 415.73,
+        "t": 416.93,
         "v": 5
        },
        {
-        "t": 416.01,
+        "t": 417.21,
         "v": -1,
         "ease": "cubic"
        }
@@ -11517,8 +11601,8 @@
      },
      "show": [
       {
-       "from": 415.73,
-       "to": 419.261
+       "from": 416.93,
+       "to": 419.747
       }
      ]
     },
@@ -11529,17 +11613,17 @@
      "fps": 60,
      "count": 28,
      "clock": {
-      "start": 419.261,
-      "end": 419.728
+      "start": 419.747,
+      "end": 420.214
      },
-     "x": -38.822,
+     "x": 30.822,
      "y": 323.323,
      "width": 518,
      "rotate": -1,
      "show": [
       {
-       "from": 419.261,
-       "to": 419.728
+       "from": 419.747,
+       "to": 420.214
       }
      ]
     },
@@ -11547,7 +11631,7 @@
      "type": "part",
      "part": "patch",
      "id": "H-qr-back",
-     "x": -38.822,
+     "x": 30.822,
      "y": 323.323,
      "params": {
       "src": "episodes/01-page-three/assets/full/ghj/qr-back.png",
@@ -11568,7 +11652,7 @@
      "rotate": -1,
      "show": [
       {
-       "from": 419.728
+       "from": 420.214
       }
      ]
     },
@@ -11581,7 +11665,7 @@
       "size": 26,
       "color": "#D97757"
      },
-     "x": 30.078,
+     "x": 99.722,
      "y": 435.223,
      "style": {
       "whiteSpace": "pre-line"
@@ -11614,7 +11698,7 @@
       "size": 26,
       "color": "#D97757"
      },
-     "x": 30.078,
+     "x": 99.722,
      "y": 513.323,
      "style": {
       "whiteSpace": "pre-line"
@@ -11647,7 +11731,7 @@
       "size": 26,
       "color": "#D97757"
      },
-     "x": 30.078,
+     "x": 99.722,
      "y": 591.323,
      "style": {
       "whiteSpace": "pre-line"
@@ -11937,8 +12021,8 @@
          "start": 246.495,
          "end": 246.962
         },
-        "x": 29.8,
-        "y": 262.8,
+        "x": 315.8,
+        "y": 74.8,
         "width": 332,
         "rotate": 0.8
        },
@@ -11952,8 +12036,8 @@
          "start": 249.945,
          "end": 250.412
         },
-        "x": 315.8,
-        "y": 74.8,
+        "x": 29.8,
+        "y": 262.8,
         "width": 332,
         "rotate": 1.0
        },
@@ -13787,7 +13871,7 @@
      "type": "part",
      "part": "patch",
      "id": "I-essay",
-     "x": 1632.914,
+     "x": 1582.914,
      "y": 278.171,
      "params": {
       "src": "episodes/01-page-three/assets/full/sources/essay-excerpt.png",
@@ -13882,7 +13966,7 @@
     {
      "type": "path",
      "id": "I-essay-hl1",
-     "x": 2098.171,
+     "x": 2048.171,
      "y": 407.971,
      "width": 84.34285714285714,
      "height": 22.685714285714283,
@@ -13918,7 +14002,7 @@
     {
      "type": "path",
      "id": "I-essay-hl2",
-     "x": 1675.657,
+     "x": 1625.657,
      "y": 433.8,
      "width": 65.94285714285715,
      "height": 22.685714285714283,
@@ -13954,7 +14038,7 @@
     {
      "type": "path",
      "id": "I-essay-hl3",
-     "x": 1823.771,
+     "x": 1773.771,
      "y": 433.8,
      "width": 67.65714285714286,
      "height": 22.685714285714283,
@@ -14022,13 +14106,13 @@
      "type": "part",
      "part": "sticky-note",
      "id": "I-goal-note",
-     "x": 1880,
-     "y": 155.086,
+     "x": 1929.583,
+     "y": 109.086,
      "params": {
-      "paper": "yellow",
-      "width": 360,
+      "paper": "wide",
+      "width": 330,
       "ink": "navy",
-      "headline": "Specific, difficult goal",
+      "headline": "Specific,\ndifficult goal",
       "body": "often beat “do your best”"
      },
      "opacity": {
@@ -14093,7 +14177,7 @@
      "part": "patch",
      "id": "I-self-efficacy",
      "x": 1386.783,
-     "y": 155.674,
+     "y": 115.674,
      "params": {
       "src": "episodes/01-page-three/assets/full/ikl/self-efficacy.png",
       "width": 457.6,
@@ -14675,6 +14759,14 @@
        {
         "t": 504.713,
         "v": 1
+       },
+       {
+        "t": 510.2,
+        "v": 1
+       },
+       {
+        "t": 510.4,
+        "v": 0
        }
       ]
      },
@@ -14688,6 +14780,14 @@
         "t": 504.753,
         "v": 0,
         "ease": "cubic"
+       },
+       {
+        "t": 510.2,
+        "v": 0
+       },
+       {
+        "t": 510.4,
+        "v": -24
        }
       ]
      },
@@ -14767,7 +14867,7 @@
      "show": [
       {
        "from": 506.21,
-       "to": 511.843
+       "to": 511.85
       }
      ],
      "rotate": -0.6
@@ -14796,21 +14896,210 @@
      "wipe": {
       "keys": [
        {
-        "t": 507.15,
+        "t": 506.713,
         "v": 0
        },
        {
-        "t": 508.35,
+        "t": 507.563,
         "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 507.15
+       "from": 506.713
       }
      ],
-     "rotate": 2
+     "rotate": 2,
+     "opacity": {
+      "keys": [
+       {
+        "t": 510.2,
+        "v": 1
+       },
+       {
+        "t": 510.4,
+        "v": 0
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 510.2,
+        "v": 0
+       },
+       {
+        "t": 510.4,
+        "v": -24
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "J-tray-back",
+     "x": 2890,
+     "y": 642,
+     "width": 240,
+     "height": 106,
+     "viewBox": "0 0 240 106",
+     "paths": [
+      {
+       "d": "M 14 0 L 226 0 L 230 106 L 10 106 Z",
+       "fill": "#8E6238",
+       "stroke": "#8E6238",
+       "strokeWidth": 3,
+       "linejoin": "round"
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-tray-notebook",
+     "x": 2875.0,
+     "y": 545.379,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/notebook.png",
+      "width": 270,
+      "tapes": [],
+      "children": []
+     },
+     "rotate": -3,
+     "show": [
+      {
+       "from": 511.1
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 511.1,
+        "v": 0
+       },
+       {
+        "t": 511.18,
+        "v": 1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 511.1,
+        "v": -70
+       },
+       {
+        "t": 511.4,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "part",
+     "part": "patch",
+     "id": "J-tray-notebook-written",
+     "x": 2875.0,
+     "y": 545.379,
+     "params": {
+      "src": "episodes/01-page-three/assets/full/ghj/notebook-written.png",
+      "width": 270,
+      "tapes": [],
+      "children": []
+     },
+     "rotate": -3,
+     "show": [
+      {
+       "from": 511.1
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 511.1,
+        "v": 0
+       },
+       {
+        "t": 511.18,
+        "v": 1
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 511.1,
+        "v": -70
+       },
+       {
+        "t": 511.4,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "J-tray-front",
+     "x": 2890,
+     "y": 642,
+     "width": 240,
+     "height": 106,
+     "viewBox": "0 0 240 106",
+     "paths": [
+      {
+       "d": "M 0 40 L 240 40 L 230 106 L 10 106 Z",
+       "fill": "#C8965F",
+       "stroke": "#C8965F",
+       "strokeWidth": 3,
+       "linejoin": "round"
+      },
+      {
+       "d": "M 0 40 L 240 40",
+       "stroke": "#8E6238",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round"
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "J-tray-label",
+     "x": 2908,
+     "y": 696,
+     "width": 204,
+     "height": 38,
+     "viewBox": "0 0 204 38",
+     "paths": [
+      {
+       "d": "M 0 0 L 204 0 L 204 38 L 0 38 Z",
+       "fill": "#FBF8F1",
+       "stroke": "#FBF8F1",
+       "strokeWidth": 3,
+       "linejoin": "round"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "J-tray-text",
+     "text": "HOMEWORK IN",
+     "font": {
+      "family": "marker",
+      "size": 23,
+      "color": "#1B2A4A"
+     },
+     "x": 2920,
+     "y": 700,
+     "style": {
+      "whiteSpace": "pre-line"
+     },
+     "rotate": 0
     },
     {
      "type": "part",
@@ -14844,18 +15133,18 @@
      "wipe": {
       "keys": [
        {
-        "t": 511.843,
+        "t": 511.85,
         "v": 0
        },
        {
-        "t": 512.343,
+        "t": 512.35,
         "v": 1
        }
       ]
      },
      "show": [
       {
-       "from": 511.843
+       "from": 511.85
       }
      ],
      "rotate": -0.6
@@ -15327,7 +15616,7 @@
      "type": "part",
      "part": "patch",
      "id": "K-starfield",
-     "x": 168.0,
+     "x": 118.0,
      "y": 341.2,
      "params": {
       "src": "episodes/01-page-three/assets/full/ikl/starfield.png",
@@ -15428,7 +15717,7 @@
       "size": 32,
       "color": "#fdf3dc"
      },
-     "x": 472.0,
+     "x": 422.0,
      "y": 628.4,
      "style": {
       "whiteSpace": "pre-line"
@@ -15698,7 +15987,7 @@
      "type": "image",
      "id": "K-scanline",
      "src": "episodes/01-page-three/assets/full/ikl/scanline.png",
-     "x": 168.0,
+     "x": 118.0,
      "y": 372.4,
      "width": 64.0,
      "translateX": {
@@ -16017,7 +16306,7 @@
      "type": "part",
      "part": "patch",
      "id": "K-checklist",
-     "x": 931.2,
+     "x": 960.2,
      "y": 503.6,
      "params": {
       "src": "episodes/01-page-three/assets/full/ikl/checklist.png",
@@ -16047,11 +16336,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 572.23,
+        "t": 573.18,
         "v": 0
        },
        {
-        "t": 572.43,
+        "t": 573.38,
         "v": 1
        }
       ]
@@ -16059,11 +16348,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 572.23,
+        "t": 573.18,
         "v": -30
        },
        {
-        "t": 572.47,
+        "t": 573.42,
         "v": 0,
         "ease": "cubic"
        }
@@ -16072,11 +16361,11 @@
      "scale": {
       "keys": [
        {
-        "t": 572.23,
+        "t": 573.18,
         "v": 1.14
        },
        {
-        "t": 572.51,
+        "t": 573.46,
         "v": 1,
         "ease": "cubic"
        }
@@ -16085,11 +16374,11 @@
      "rotate": {
       "keys": [
        {
-        "t": 572.23,
+        "t": 573.18,
         "v": 7.5
        },
        {
-        "t": 572.51,
+        "t": 573.46,
         "v": 1.5,
         "ease": "cubic"
        }
@@ -16097,14 +16386,14 @@
      },
      "show": [
       {
-       "from": 572.23
+       "from": 573.18
       }
      ]
     },
     {
      "type": "path",
      "id": "K-tick1",
-     "x": 976.0,
+     "x": 1005.0,
      "y": 582.4,
      "width": 44,
      "height": 40,
@@ -16119,11 +16408,11 @@
        "draw": {
         "keys": [
          {
-          "t": 572.798,
+          "t": 573.65,
           "v": 0
          },
          {
-          "t": 573.048,
+          "t": 573.9,
           "v": 1
          }
         ]
@@ -16132,14 +16421,14 @@
      ],
      "show": [
       {
-       "from": 572.798
+       "from": 573.65
       }
      ]
     },
     {
      "type": "path",
      "id": "K-tick2",
-     "x": 976.0,
+     "x": 1005.0,
      "y": 634.4,
      "width": 44,
      "height": 40,
@@ -16189,11 +16478,11 @@
        "draw": {
         "keys": [
          {
-          "t": 575.83,
+          "t": 576.85,
           "v": 0
          },
          {
-          "t": 576.33,
+          "t": 577.35,
           "v": 1
          }
         ]
@@ -16202,7 +16491,7 @@
      ],
      "show": [
       {
-       "from": 575.83
+       "from": 576.85
       }
      ]
     },
@@ -16210,7 +16499,7 @@
      "type": "image",
      "id": "K-stamp",
      "src": "episodes/01-page-three/assets/full/main/stamp-candidate-coral.png",
-     "x": 422.8,
+     "x": 372.8,
      "y": 396.4,
      "width": 303.2,
      "opacity": {

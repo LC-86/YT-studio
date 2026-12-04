@@ -8,6 +8,7 @@ P34：走到 I5，右上点出 Self-efficacy 旁注，左边拍上 Collison 的 
 """
 
 import b13_f
+import b13_h
 import b13_lib as L
 from b13_c import sticky
 from b13_e import YH, G2, up_card, pointer_up, ring, sway, fidget
@@ -39,9 +40,9 @@ def build(cx, t_end=496.6):
     fr, rep = b13_f.REPLY["fr"], b13_f.REPLY["el"]
 
     # ------------------------------------------------------------------ P31：回 G2，再圈 slowed down
-    # v2：从首页旁 HQ（h 区）走回 G2，3320 像素按限速走 8.5 秒；到达取景与 F 章第一次来时一样，教鞭圈完镜头静住 2.6 秒
+    # v3：从首页左侧 HS_L 走回 G2（2480 像素，8.9 秒）；到达取景与 F 章第一次来时一样，教鞭圈完镜头静住 2.6 秒
     ta = 441.7
-    cx.walk(G2, 433.2, ta, facing=R_)
+    cx.walk(G2, b13_h.T_LEAVE, ta, facing=R_)
     cam.via(437.9, L.frame_box((21000, 1300, 23500, YH - 10)))          # 途中拉远：首页、四问板、任务卡一排
     t0 = ta + 0.02
     pointer_up(cx, t0, R_, 1.25)
@@ -117,7 +118,7 @@ def build(cx, t_end=496.6):
     cx.walk(I4, 472.8, t4, facing=L_)
     t = cx.slap(t4 + 0.05, L_, d=0.5)
     ew = 640
-    es, eb = cx.slap_sheet(st, "I-essay", "sources", "essay-excerpt", t, L_, width=ew, rot=-0.8,
+    es, eb = cx.slap_sheet(st, "I-essay", "sources", "essay-excerpt", t, L_, width=ew, rot=-0.8, gap=50,   # v3：离小炸头发远一点
                            tapes=[L.tape("cream", 40, -10, 110, -6), L.tape("cream", ew - 150, -10, 110, 5)])
     sk = ew / 560
     pointer_up(cx, t4 + 0.6, L_, 477.1 - (t4 + 0.6))
@@ -127,21 +128,23 @@ def build(cx, t_end=496.6):
     t0 = W.s("P33", "research") - 0.3
     pointer_up(cx, t0, R_, 1.3)
     e, jb = up_card(cx, st, "I-journals", "ikl", "journals", t0, R_, (I4, YL), right_of_tip=120, rot=1.2)
-    # v2：结论便签在 “specific, difficult goal” 时举高教鞭点在文章截段上方（v1 拍在三张改法卡上，压住它们）
+    # v3：结论便签缩到字的大小（宽备忘纸 330），贴在文章截段上方、研究页左边的空处——不压截图（v2 压住截图右半 10 秒）
     t0 = W.s("P33", "specific") - 0.4
     pointer_up(cx, t0, L_, 1.2)
     t = t0 + 0.3
-    gx0, gy1 = I4 - 470, eb[1] - 16
-    nt = sticky("I-goal-note", gx0, gy1 - 140, 360, headline="Specific, difficult goal", body="often beat “do your best”",
-                paper="yellow", t=t, rot=2)
-    cx.put(st, nt, (gx0, gy1 - 140, gx0 + 360, gy1), t)
+    gw = 330
+    gh = round(gw * 258 / 448)                    # 宽备忘纸 448×258
+    gx0, gy1 = jb[0] - 36 - gw, eb[1] - 12
+    nt = sticky("I-goal-note", gx0, gy1 - gh, gw, headline="Specific,\ndifficult goal", body="often beat “do your best”",
+                paper="wide", t=t, rot=2)
+    cx.put(st, nt, (gx0, gy1 - gh, gx0 + gw, gy1), t)
     cx.act("nod", L_, W.s("P33", "instruction") - 0.2, 483.65)
 
     # ------------------------------------------------------------------ P34：Rieseberg 把它用在模型上；我们自己呢
     cx.walk(I5, 483.75, 486.3, facing=L_)
     t0 = W.s("P34", "idea") - 0.05
     pointer_up(cx, t0, R_, 1.0)
-    up_card(cx, st, "I-self-efficacy", "ikl", "self-efficacy", t0, R_, (I5, YL), right_of_tip=120, lift=110, rot=-1.5)
+    up_card(cx, st, "I-self-efficacy", "ikl", "self-efficacy", t0, R_, (I5, YL), right_of_tip=120, lift=150, rot=-1.5)   # v3：抬高，不压截图左上角
     t = cx.slap(W.s("P34", "target") - 0.3, L_)
     tag = L.image("I-fast-tag", L.FULL + "ikl/fast-tag.png", 11.0, 148.8, 497.6, rotate=-1.5)
     fe, fb = cx.slap_sheet(st, "I-fast", "sources", "fast", t, L_, top=2460, rot=1.2, children=[tag],
@@ -164,7 +167,7 @@ def build(cx, t_end=496.6):
     cam.beats(466.0, 473.0, f3, [(466.2, -40, 10, 0.02), (467.1, -100, 10, 0.03), (468.4, 0, 10, 0.03)], move=0.8)
     f4 = seat(L.frame_box((eb[0] - 40, jb[1] - 30, jb[2] + 50, YL - 10), zig=(I4, YL), s_max=1.0))
     cam.beats(t4, 483.75, f4, [(t4 + 0.2, -60, 10, 0.03), (476.2, -110, 10, 0.04), (477.6, -20, -30, 0.04)], move=0.8)
-    f5 = seat(L.frame_box((fb[0] - 40, 2300, eb[2] + 40, YL - 10), zig=(I5, YL), s_max=1.0))
+    f5 = seat(L.frame_box((fb[0] - 40, min(2300, gy1 - gh - 30), eb[2] + 40, YL - 10), zig=(I5, YL), s_max=1.0))   # v3：带上便签
     cam.beats(486.3, 491.0, f5, [(486.45, 30, -20, 0.03)], move=0.8)
     # 够不着的小画落下后镜头静住 2.8 秒；小炸 494.3 起步往左走，先在画内走两秒（取景左边留出他的路）
     f6 = seat(L.frame_box((17280, ob[1] - 30, I6 + 120, YL - 10), zig=(I6, YL), s_max=1.0))

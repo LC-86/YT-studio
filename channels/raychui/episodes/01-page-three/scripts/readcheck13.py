@@ -6,11 +6,12 @@
 
 只读数据，不看成片。必读内容（审稿点名的数字、引语、署名、示意或假设标注、卡片标题、印章）登记在下面的 ITEMS 里。
 每 0.1 秒取一帧，四个条件同时满足才算“可读”：
-1. 显现完毕：自己和上层都在显示，不透明度 ≥ 0.95，擦出（wipe）≥ 0.98；
+1. 显现完毕：自己和上层都在显示，不透明度 ≥ 0.95，擦出（wipe）≥ 0.98；认帧动画（frames：翻卡、翻牌等）要播到 clock 结束才算（v3 起）；
 2. 整块在画内：离画边 8 像素以内不算；有字幕的时候，不进最宽三行字幕胶带（130–1150 × 572–716，偏严）；
 3. 屏幕速度 < 60 像素/秒（看外框两个对角，取快的那个）；
-4. 没被挡：画在它上面的贴片、图、字（不算投影和细线批注）或小炸（身体加手里的笔、教鞭）盖住的面积 ≤ 2%。
+4. 没被挡：画在它上面的贴片、图、字（不算投影和细线批注）或小炸（头含头发、身体，加手里的笔、教鞭）盖住的面积 ≤ 2%。
 “要求秒数”：审稿写了“留 N 秒”的按 N（硬要求）；其余必读内容默认 2.5 秒。
+判过按“最长连续可读”（v3 起；被挡、出画、移动太快的帧都会打断），累计只作参考。
 “独留”的项只在窗口里数：从它显现到下一件新内容出现（不算细线批注和它自己的部件）。
 """
 
@@ -37,7 +38,14 @@ SPEED_MAX = 60.0
 COVER_MAX = 0.02
 DT = 0.1
 DEFAULT_REQ = 2.5
-ZIG_HALF_W, ZIG_TOP = 55, 335
+# 小炸外框（相对脚底，画布像素；v3 起按实际轮廓）：把动作库取用的全片精灵（18,699 帧）按出现次数叠起来，
+# 取一半以上的帧都有像素的地方，每 15 像素一行记左右边，朝右、朝左取并集。头发照朝右原样画（朝左不镜像），所以头部偏左，
+# 最宽处 −114…+76（v2 用的固定 ±55 × 335 漏了头发两侧）。手里的笔、教鞭另按细条算。
+ZIG_SHAPE = [(-77, -15, 38, 0), (-77, -30, 38, -15), (-78, -45, 38, -30), (-47, -60, 12, -45), (-43, -75, 7, -60), (-76, -90, 2, -75),
+             (-76, -105, 19, -90), (-57, -120, 20, -105), (-59, -135, 21, -120), (-62, -150, 24, -135), (-68, -165, 88, -150),
+             (-66, -180, 30, -165), (-76, -195, 61, -180), (-112, -210, 74, -195), (-114, -225, 75, -210), (-114, -240, 76, -225),
+             (-114, -255, 73, -240), (-110, -270, 75, -255), (-108, -285, 72, -270), (-104, -300, 66, -285), (-105, -315, 47, -300),
+             (-80, -330, 29, -315)]
 HAND = (60, -170)
 TIPS = {"pointer": b.POINTER_TIP, "pen": b.PEN_TIP, "pointer-up": b.UP_TIP}
 PROP_W = 8
@@ -566,13 +574,19 @@ def _placed(n, t):
             cb = (tx, ty, tx + s * m.w * wp, ty + s * m.h)
             clip = cb if clip is None else (max(clip[0], cb[0]), max(clip[1], cb[1]), min(clip[2], cb[2]), min(clip[3], cb[3]))
     full = (tx, ty, tx + s * n.w, ty + s * n.h)
+    # 认帧动画（翻卡等）播完 clock 才算显现完毕：之前画的是前面的帧（v2 漏了，P16、P27 从 clock 开始前就算）
+    done = 1.0
+    for m in n.chain:
+        ck = m.el.get("clock") if m.el.get("type") == "frames" else None
+        if ck and t < ck["end"] - 1e-6:
+            done = 0.0
     if clip is None:
-        return full, op, 1.0, full
+        return full, op, done, full
     box = (max(full[0], clip[0]), max(full[1], clip[1]), min(full[2], clip[2]), min(full[3], clip[3]))
     if box[2] <= box[0] or box[3] <= box[1]:
         return None
     fa = max(1e-9, (full[2] - full[0]) * (full[3] - full[1]))
-    return box, op, (box[2] - box[0]) * (box[3] - box[1]) / fa, full
+    return box, op, min(done, (box[2] - box[0]) * (box[3] - box[1]) / fa), full
 
 
 # ======================================================================
@@ -582,7 +596,7 @@ def zig_boxes(route, t):
     """小炸身体和手里道具（细条）在画布上的外框。"""
     path = route["zig"]["path"]
     x, y = b.sample_path(path, t)
-    out = [(x - ZIG_HALF_W, y - ZIG_TOP, x + ZIG_HALF_W, y)]
+    out = [(x + b_[0], y + b_[1], x + b_[2], y + b_[3]) for b_ in ZIG_SHAPE]
     act = next((a for a in route["zig"]["actions"] if a["start"] <= t < a["end"]), None)
     hold = next((h for h in route["zig"]["holds"] if h["start"] <= t < h["end"]), None)
     if act and hold and hold["item"] in TIPS:
@@ -829,12 +843,12 @@ class Checker:
         top_block = sorted(blockers.items(), key=lambda kv: -kv[1])[:2]
         return {"para": para, "name": name, "req": req, "src": src, "t0": round(t0, 2), "t1": round(t1, 2),
                 "ok": round(ok_t, 1), "run": round(best_run, 1), "inframe": round(inframe_t, 1),
-                "blocked": [(k, round(v, 1)) for k, v in top_block], "pass": ok_t + 1e-6 >= req}
+                "blocked": [(k, round(v, 1)) for k, v in top_block], "pass": best_run + 1e-6 >= req}
 
 
 def report(results, st, dur, longest=10.0):
     lines = ["# 必读内容自查（readcheck13）", "",
-             f"条件：显现完毕、整块在画内（不进字幕胶带）、屏幕速度 < {SPEED_MAX:.0f} 像素/秒、被挡 ≤ {COVER_MAX:.0%}；每 {DT} 秒取一帧。",
+             f"条件：显现完毕（认帧动画播完）、整块在画内（不进字幕胶带）、屏幕速度 < {SPEED_MAX:.0f} 像素/秒、被挡 ≤ {COVER_MAX:.0%}（小炸按实际轮廓，含头发）；每 {DT} 秒取一帧。按最长连续可读判过。",
              "", "| 段 | 必读内容 | 要求 | 来源 | 数的时段 | 可读累计 | 最长连续 | 在画内 | 主要遮挡（秒） | 结论 |", "|---|---|---|---|---|---|---|---|---|---|"]
     bad = 0
     for r in results:

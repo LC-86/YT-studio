@@ -7,18 +7,22 @@ P27：回到 HS_L，掀开 P24 盖下的牛皮纸（flip），首页重新露出
      挪半步，右下拍上名词/动词卡，教鞭划掉 home page。
 P28：笔在 VERB 两行写 get a stranger to stop / and get curious；左上点出预告片；走到 H3，右下拍上短视频手机；
      退半步，左下拍上橱窗——三个场景并排在一处，名词/动词卡一直在画内。
-P29：回半步，举高教鞭圈预告片第一帧；平举教鞭把橱窗里抢眼的摆设敲出去（leave out）；一路走回首页旁（HQ，还在 h 区，首页左边）。
-P30：揭掉首页左边的秒表和计时牌，在那里拍上季报卡——正面是开头第三页的缩印（PAGE 3 页签、柱形），NOUN 色带写 Quarterly report；
-     翻到空白面，问完留 4 秒，再写三行。中间挪一步再收回。I 章从 HQ 出发走回 G2。
+P29：回半步，举高教鞭圈预告片第一帧；平举教鞭把橱窗里抢眼的摆设敲出去（leave out）；
+     v3：手里拿着季报卡一路走回首页左侧（HS_L，首页站第一次来时停过的位置），途中镜头拉远，说到 home page 时整张首页在画内。
+P30：揭掉首页左边的秒表和计时牌，在那里拍上季报卡（贴在首页旁）——正面是开头第三页的缩印（PAGE 3 页签、柱形），NOUN 色带写 Quarterly report；
+     翻到空白面，空白面独留 4 秒时小炸在首页前踱步想问题（镜头不动，不挡卡），回到卡旁写三行，点头，再往右走回 G2（I 章）。
 """
 
 import b13_g
 import b13_lib as L
-from b13_e import YH, HS_L, HP_K, F_HSL, pointer_up, ring, frames, peel
+from b13_e import YH, HS_L, HP_K, HP_X, HP_W, F_HSL, pointer_up, ring, frames, peel, sway
 from b13_d import label
 from b13_lib import L_, R_, W, CORAL, RED, r3
 
-H1, H2, H2B, H3, H3B, HQ, HQB = 19400, 18700, 18640, 18400, 18300, 20100, 20040   # HQ 离首页区左界 150：镜头不算停进首页区（规则 4）
+H1, H2, H2B, H3, H3B = 19400, 18700, 18640, 18400, 18300
+HQ = HS_L                  # v3：P30 在首页站 HS_L（v2 在 h 区 20100，取景带不上首页）
+T_GO, T_ARR = 410.0, 416.7   # v3：拿卡走回 HS_L（2540 像素，379 像素/秒，步子踩得实）
+T_LEAVE = 432.8            # 往右走回 G2（I 章）
 HH = H2                    # 旧名（别的章引用）
 A = "ghj"
 
@@ -136,23 +140,30 @@ def build(cx, t_end=436.4):
     c = _sp("trailer", 0)["circle"]
     trx, try_ = tr[0] - 36 * k_tr, tr[1] - 36 * k_tr       # 成图左上角
     cx.put(st, ring("H-tr-ring", (trx + c["cx"], try_ + c["cy"]), c["r"], c["r"] * 0.86, t0 + 0.3, 51), None)
-    cx.point(t_ko - 0.3, t_ko + 0.75, L_, "pointer")
+    cx.point(t_ko - 0.3, t_ko + 0.25, L_, "pointer")          # v3：敲完就走（拿卡回首页要 6.7 秒）
     cx.sound(t_ko + 0.05, "thump", 0.3)
     f3 = L.frame_box((wb[0] - 30, tr[1] - 30, nvb[2] + 30, YH - 5), zig=(H3, YH), s_max=0.95)
-    cam.beats(t3, 410.5, f3, [(398.3, 20, 10, 0.0), (401.9, -30, 10, 0.0), (404.4, 0, -10, 0.0),
-                              (407.1, -40, -20, 0.018), (409.5, -60, 10, 0.018)], move=1.0)
+    cam.beats(t3, T_GO, f3, [(398.3, 20, 10, 0.0), (401.9, -30, 10, 0.0), (404.4, 0, -10, 0.0),
+                              (407.1, -40, -20, 0.018), (408.9, -60, 10, 0.018)], move=1.0)
 
-    # ------------------------------------------------------------------ 走回首页旁（HQ）
-    tq = 415.45
-    cx.walk(HQ, 410.5, tq, facing=R_)
+    # ------------------------------------------------------------------ v3：拿着季报卡走回首页左侧
+    # HS_L 是首页站第一次来时停过的位置（预演回访要回到同一位置和取景），镜头到站时正好是 F_HSL（整张首页在画内）
+    cx.walk(HS_L, T_GO, T_ARR, facing=R_)
+    # 说到 “back to the home page”（411.8–412.9）时镜头拉远：小炸在左、整张首页在右；画面上沿在首页上方（1300），不切上排 D 章的卡
+    def wide(t, s_, u):
+        zx = cx.r.pos(t)[0]
+        return (r3(zx + (640 - u) / s_), r3(1300 + 360 / s_), s_)
+    cam.via(411.5, wide(411.5, 0.6, 300))
+    cam.via(412.9, wide(412.9, 0.45, 140))
 
-    # ------------------------------------------------------------------ P30：季报卡（开头第三页的缩印），翻面，写三行
+    # ------------------------------------------------------------------ P30：季报卡贴在首页旁，翻面，踱步想，写三行
     for id_ in ("G-stopwatch", "G-timer"):            # 揭掉秒表和计时牌，季报卡贴在它们的位置
-        peel(_el(cx, "home", id_), tq - 0.25)
-    t = cx.slap(tq + 0.1, R_)
-    qf, qb = cx.slap_sheet("home", "H-qr-front", A, "qr-front", t, R_, rot=-1, gap=30, children=[_qr_shadow("H-qr-front")])
-    t_fl = W.s("P30", "report", nth=2) - 0.4
-    cx.act("flip", R_, t_fl, t_fl + 1.2)
+        peel(_el(cx, "home", id_), T_ARR - 0.3)
+    t = cx.slap(T_ARR + 0.05, L_)
+    cx.r.hold("qr-card", T_GO, t)                     # 手里的卡到贴上墙那一刻
+    qf, qb = cx.slap_sheet("home", "H-qr-front", A, "qr-front", t, L_, rot=-1, gap=60, children=[_qr_shadow("H-qr-front")])
+    t_fl = 419.58                                     # “report.” 说完翻面：正面留够 2.5 秒，空白面在写第一行前独留 4 秒
+    cx.act("flip", L_, t_fl, t_fl + 1.2)
     t_q = r3(t_fl + 0.4 - 7 / 30)
     qf["show"] = [{"from": qf["show"][0]["from"], "to": t_q}]
     # v2：翻面序列帧 28 张、60 fps（v1 14 张、30 fps；正面换成深色缩印后每一步变化太大，检查工具判成画面突变），时长不变
@@ -162,23 +173,28 @@ def build(cx, t_end=436.4):
     back, _ = L.sheet("H-qr-back", A, "qr-back", qf["x"], qf["y"], None, children=[_qr_shadow("H-qr-back")])
     back.update({"rotate": -1, "show": L.show(t_q + 28 / 60)})
     cx.put("home", back, qb, t_q + 28 / 60)
-    cx.act("think", R_, W.s("P30", "What") + 0.1, W.e("P30", "do?") - 0.05)
-    cx.walk(HQB, 423.0, 423.4, facing=L_)
+    # “What are the people in the room actually trying to do?”：在首页前踱步想（往右 260 再回来，中间停 0.45 秒想；镜头不动，卡不被挡）
+    tp0 = t_fl + 1.27
+    cx.walk(HS_L + 260, tp0, tp0 + 1.1, facing=R_)
+    cx.act("think", R_, tp0 + 1.1, tp0 + 1.5)
+    t_back = tp0 + 2.65
+    cx.walk(HS_L, tp0 + 1.55, t_back, facing=L_)                    # 中间只停 0.45 秒（不到 0.5 秒，不算停留点）
     lines = [("half an hour", "half", 0.6), ("understand the cause", "understand", 0.8), ("decide under uncertainty", "make", 0.9)]
-    cx.point(W.s("P30", "half") - 0.3, W.s("P30", "understand") + 1.2, R_, "pen")
-    cx.point(W.s("P30", "make") - 0.3, W.s("P30", "make") + 1.4, R_, "pen")
+    cx.point(W.s("P30", "half") - 0.3, W.s("P30", "understand") + 1.2, L_, "pen")
+    cx.point(W.s("P30", "make") - 0.3, W.s("P30", "make") + 1.4, L_, "pen")
     for i, (s, word, d) in enumerate(lines):
         ln = _sp("qr-back", i)
         tw = W.s("P30", word) + 0.05
         w_ = label(f"H-qr-{i + 1}", s, qf["x"] + ln["x"] + 4, qf["y"] + ln["y_baseline"] - 29, 26, CORAL, tw)
         w_["wipe"] = L.wipe(tw, d)
         cx.put("home", w_, (qf["x"] + ln["x"], qf["y"] + ln["y_baseline"] - 31, qf["x"] + ln["x"] + ln["w"], qf["y"] + ln["y_baseline"] + 2), tw)
-    cx.walk(HQ, 429.8, 430.2, facing=R_)
-    cx.act("nod", R_, W.s("P30", "That") + 0.05, 433.0)          # v2：点头不伸手（伸手会挡三行）；433.2 起走回 G2（3320 像素，限速内要 8.5 秒）
-    # 取景右边只带一点首页：画面一半以上落在首页区就算镜头先进了首页区（小炸还在 h 区），规则 4 不过
-    fq = L.frame_box((HQ - 70, qb[1] - 40, qb[2] + 120, YH - 5), zig=(HQ, YH), s_max=0.95)
-    # 季报卡正面、空白面要静读（3 秒、4 秒），写三行时推近一点；433.2 小炸起步往右走，镜头先留到 434.4（他在画内走）
-    cam.beats(tq, 434.4, fq, [(418.6, 20, 0, 0.0), (424.2, -30, 0, 0.03), (426.6, -40, -10, 0.04)], move=1.0)
+    cx.act("nod", L_, W.s("P30", "That") + 0.05, T_LEAVE - 0.2)   # 点头不伸手（伸手会挡三行）；T_LEAVE 起往右走回 G2（I 章）
+    # 镜头：到站、正面、翻面、踱步都定在 F_HSL（停留开始那一刻要和首访同一取景）；写字时推近一点
+    # v3：翻面起镜头随小炸踱步缓摆 12 画面像素再回来（两头正好在 F_HSL），不再完全静止 6.8 秒
+    t_sw = t_fl - 0.1
+    cam.hold(T_ARR, t_sw, F_HSL, still=True)
+    sway(cam, t_sw, t_back, F_HSL, 12)
+    cam.beats(t_back, T_LEAVE, F_HSL, [(W.s("P30", "half") - 0.2, -110, 0, 0.05)], move=1.2)
     return {"HH": HH, "HQ": HQ}
 
 
