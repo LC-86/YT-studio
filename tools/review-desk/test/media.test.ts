@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
@@ -52,5 +52,42 @@ describe("可变帧率视频被拒绝（C11）：Remotion 导出是固定帧率�
       const res = await post("/api/videos/open", { path: file });
       expect(res.status, fps).toBe(200);
     }
+  });
+
+  // N2：旧判据累计“舍入后的中位帧间隔”，在十分钟级的合法固定帧率视频上漂移超过半帧而误拒。极小分辨率、放临时目录。
+  it("长的固定帧率视频照常接受：10 分钟 60 帧每秒、10 分钟 30000/1001、10 分钟 25（时间基不同、舍入不同）", { timeout: 120_000 }, async () => {
+    for (const [fps, seconds] of [["60", 600], ["30000/1001", 600], ["25", 600], ["24000/1001", 600]] as const) {
+      const out = join(work, `long-${fps.replace("/", "_")}.mp4`);
+      execFileSync("ffmpeg", [
+        "-v", "error", "-y",
+        "-f", "lavfi", "-i", `color=size=16x16:rate=${fps}:duration=${seconds}`,
+        "-f", "lavfi", "-i", "anullsrc=r=8000:cl=mono",
+        "-t", String(seconds), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", out,
+      ]);
+      const res = await post("/api/videos/open", { path: out });
+      expect(res.status, `${fps} fps ${seconds} 秒：${JSON.stringify(await res.clone().json().catch(() => null))}`).toBe(200);
+    }
+  });
+
+  it("固定帧率但整体有起始偏移（第一帧不在 0 秒）、120 帧每秒、B 帧重排：照常接受", async () => {
+    const shifted = join(work, "shifted.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=64x64:rate=30:duration=20", "-f", "lavfi", "-i", "sine=duration=20", "-vf", "setpts=PTS+3.3/TB", "-c:v", "libx264", "-bf", "3", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", shifted]);
+    expect((await post("/api/videos/open", { path: shifted })).status).toBe(200);
+    const fast = makeVideo(work, "fps120.mp4", { fps: "120", seconds: 20 });
+    expect((await post("/api/videos/open", { path: fast })).status).toBe(200);
+  });
+
+  it("长视频里中途换帧率（前半 25、后半 24，时间戳累计偏差越来越大）仍被拒绝", { timeout: 120_000 }, async () => {
+    const a = join(work, "mix-a.mp4");
+    const b = join(work, "mix-b.mp4");
+    const list = join(work, "mix.txt");
+    for (const [file, fps] of [[a, "25"], [b, "24"]] as const)
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `testsrc2=size=64x64:rate=${fps}:duration=60`, "-f", "lavfi", "-i", "sine=duration=60", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", file]);
+    writeFileSync(list, `file '${a}'\nfile '${b}'\n`);
+    const out = join(work, "mix.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", out]);
+    const res = await post("/api/videos/open", { path: out });
+    expect(res.status).toBe(422);
+    expect((await res.json()).error.code).toBe("variable_frame_rate");
   });
 });

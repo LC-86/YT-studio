@@ -44,6 +44,7 @@ interface ProbeStream {
   codec_name?: string;
   avg_frame_rate?: string;
   r_frame_rate?: string;
+  time_base?: string;
   width?: number;
   height?: number;
   nb_frames?: string;
@@ -63,38 +64,44 @@ async function ffprobe(path: string) {
 }
 
 /**
- * 视频轨每一帧的显示时刻（秒，升序）。取不到（容器里没有时间戳）返回 null。
+ * 视频轨每一帧的显示时间戳（整数，单位是流的时间基，升序）。取不到（容器里没有时间戳）返回 null。
  * 只读包头，不解码，长视频也很快。
  */
-async function frameTimes(path: string): Promise<number[] | null> {
+async function framePts(path: string): Promise<number[] | null> {
   try {
-    const { stdout } = await run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time", "-of", "csv=p=0", path], {
+    const { stdout } = await run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts", "-of", "csv=p=0", path], {
       maxBuffer: 64 * 1024 * 1024,
     });
-    const times = stdout.split("\n").map((l) => l.trim()).filter(Boolean).map(Number);
-    return times.length > 0 && times.every(Number.isFinite) ? times.sort((a, b) => a - b) : null;
+    const pts = stdout.split("\n").map((l) => l.trim()).filter(Boolean).map(Number);
+    return pts.length > 0 && pts.every(Number.isInteger) ? pts.sort((a, b) => a - b) : null;
   } catch {
     return null;
   }
 }
 
+const ratio = (r: string | undefined): [number, number] | null => {
+  const [n, d] = (r ?? "").split("/").map(Number);
+  return n > 0 && d > 0 ? [n, d] : null;
+};
+
 /**
  * 固定帧率检查：工作台按“帧号 / 帧率”定位（跳帧、截图、记录里的秒），只对固定帧率成立。
  * Remotion 导出是固定帧率；可变帧率视频的平均帧率和逐帧时间对不上，定位会错位，所以打开和登记时就拒绝。
- * 判据：逐帧时间间隔都接近中位数（容差取 10% 与 1.6 毫秒的较大者），累计偏差不超过半帧，且中位数对应的帧率与读到的帧率一致。
+ * 判据：用整数时间戳和时间基换算出每帧的实际时刻 t_i，与按有理帧率（num/den）算出的期望时刻 i·den/num 比较
+ * （以第一帧为起点），每一帧的偏差都不能超过 max(2 个时间戳刻度, 四分之一帧)。期望值是直接乘出来的，
+ * 不累计任何舍入后的帧间隔，所以视频再长也不会产生不存在的漂移；真正的可变帧率或丢帧，偏差会超过四分之一帧。
  */
-function isConstantFrameRate(times: number[] | null, fps: number, avg: string, rFrame: string | undefined): boolean {
-  if (!times || times.length < 3) {
+function isConstantFrameRate(pts: number[] | null, timeBase: string | undefined, fps: [number, number], rFrame: string | undefined): boolean {
+  const tb = ratio(timeBase);
+  if (!pts || pts.length < 3 || !tb) {
     // 没有逐帧时间戳可查：退而比较容器声明的两个帧率
-    const [rn, rd] = (rFrame ?? avg).split("/").map(Number);
-    return !rn || !rd || Math.abs(rn / rd - fps) / fps < 0.01;
+    const r = ratio(rFrame);
+    return !r || Math.abs(r[0] / r[1] - fps[0] / fps[1]) / (fps[0] / fps[1]) < 0.01;
   }
-  const deltas = times.slice(1).map((t, i) => t - times[i]);
-  const median = [...deltas].sort((a, b) => a - b)[Math.floor(deltas.length / 2)];
-  if (!(median > 0) || Math.abs(1 / median - fps) / fps > 0.01) return false;
-  const tolerance = Math.max(0.1 * median, 0.0016);
-  if (deltas.some((d) => Math.abs(d - median) > tolerance)) return false;
-  return times.every((t, i) => Math.abs(t - times[0] - i * median) <= 0.5 * median);
+  const tick = tb[0] / tb[1];
+  const frameDuration = fps[1] / fps[0];
+  const tolerance = Math.max(2 * tick, 0.25 * frameDuration);
+  return pts.every((p, i) => Math.abs((p - pts[0]) * tick - (i * fps[1]) / fps[0]) <= tolerance);
 }
 
 /** 探查并校验：只接受 H.264 + AAC 的 MP4。 */
@@ -119,7 +126,7 @@ export async function inspectVideo(path: string): Promise<VideoInfo> {
   const [num, den] = fpsRational.split("/").map(Number);
   if (!num || !den) throw new MediaError("unknown_frame_rate", "无法读出视频的帧率（可能是可变帧率）");
   const fps = num / den;
-  if (!isConstantFrameRate(await frameTimes(path), fps, fpsRational, video.r_frame_rate))
+  if (!isConstantFrameRate(await framePts(path), video.time_base, [num, den], video.r_frame_rate))
     throw new MediaError(
       "variable_frame_rate",
       "这个视频是可变帧率（逐帧时间不均匀，平均帧率和实际帧时间对不上）。工作台按“帧号 / 帧率”定位，只支持固定帧率；Remotion 导出是固定帧率，请重新导出（或用 ffmpeg 转成固定帧率）后再审",
