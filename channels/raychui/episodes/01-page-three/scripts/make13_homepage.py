@@ -29,7 +29,7 @@ spots 里的坐标是相对成图左上角、按显示大小换算后的画布�
 - timer-label/f-000…013.png  计时器下面的标签卡翻面（14 帧）：正面 “Did they understand?”（藏青）→ 背面 “Would they stop?”（珊瑚）
 - timer-label-front.png / timer-label-back.png  两面的静态图（与第 0 帧、末帧相同）
 - ab-test.png          P25 拟议 A/B 测试卡（深藏青打印件，撕边）：Proposed A/B test、Visitors 分两路各 50%、Old page / New page
-                       两张首页缩略图（hl-reconcile / hl-quote 版）、两格 Orders · No results reported、角上 Illustration only
+                       两张首页缩略图（hl-reconcile / hl-5s 版；v2 起新版用 P23 五秒测试那一版，审稿第 18 条“新版示意标题”）、两格 Orders · No results reported、角上 Illustration only
 - ab-check.png         新版旁边的绿勾（单独一张，主制作者在口播时让它落下；卡上没烤这个勾）
 - lift-title.png / lift-value-proposition.png / lift-relevance.png / lift-clarity.png / lift-anxiety.png /
   lift-distraction.png / lift-urgency.png     P22 LIFT 题签和六个吊牌（第一组藏青、第二组珊瑚；diecut）
@@ -1025,8 +1025,8 @@ def main():
     for name, variant, nature, seg in (
         ("hl-reconcile", "reconcile", "hypothetical", "P14（原标题）；P25 旧版缩略图"),
         ("hl-harmony", "harmony", "illustration", "P14（营销专家改的“更漂亮”的标题，示意）"),
-        ("hl-quote", "quote", "illustration", "P21（客户原话试放进标题，措辞示意）；P25 新版缩略图"),
-        ("hl-5s", "5s", "hypothetical", "P23（五秒测试那一版，完整可见 5 秒）"),
+        ("hl-quote", "quote", "illustration", "P21（客户原话试放进标题，措辞示意）"),
+        ("hl-5s", "5s", "hypothetical", "P23（五秒测试那一版，完整可见 5 秒）；P25 新版缩略图"),
     ):
         flat, meta = page_flat(variant)
         flat.save(WORK / f"{name}-flat.png")
@@ -1129,7 +1129,7 @@ def main():
 
     # ---- A/B 测试卡与绿勾
     old_full, _ = page_flat("reconcile")
-    new_full, _ = page_flat("quote")
+    new_full, _ = page_flat("5s")   # v2：新版 = P23 五秒测试那一版（审稿第 18 条），不再用 P21 客户原话版
     ab_test_flat(WORK / "ab-flat.png", old_full, new_full)
     ab = parts_edge(WORK / "ab-flat.png", "ab-test.png", "torn", "71")
     aox, aoy = dsp(ab["window"]["x"]), dsp(ab["window"]["y"])
@@ -1141,7 +1141,7 @@ def main():
     item("ab-test.png", None, window=ab["window"], nature="illustration", segments="P25（拟议测试，没有报告结果）",
          text=["Proposed A/B test", "Visitors", "50%", "50%", "Old page", "New page", "Orders", "No results reported",
                "Orders", "No results reported", "Illustration only"],
-         note="缩略图是 home-base + hl-reconcile（旧）和 hl-quote（新）缩小；卡上没烤绿勾，绿勾单独一张 ab-check.png",
+         note="缩略图是 home-base + hl-reconcile（旧）和 hl-5s（新，同 P23）缩小；卡上没烤绿勾，绿勾单独一张 ab-check.png",
          spots={"check_center": {"x": ck_spot[0], "y": ck_spot[1]}, "old_thumb": rect_spot(*AB_OLD, aox, aoy),
                 "new_thumb": rect_spot(*AB_NEW, aox, aoy), "pill_old": {"x": aox + AB_PILLS[0][0], "y": aoy + AB_PILLS[0][1]},
                 "pill_new": {"x": aox + AB_PILLS[1][0], "y": aoy + AB_PILLS[1][1]},

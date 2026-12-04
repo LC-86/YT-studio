@@ -8,9 +8,11 @@ P37：想；举高教鞭圈第二行（a person who's already tried）；随后�
 """
 
 import b13_lib as L
+from b13_c import sticky
+from b13_d import label
 from b13_e import up_card, pointer_up, ring
 from b13_i import YL, seat
-from b13_lib import L_, R_, W, r3
+from b13_lib import L_, R_, W, MUTED, NAVY, r3
 
 K1 = 10370                 # K 章第一站（第三页正下方的下排）
 
@@ -27,13 +29,29 @@ def overlay(cx, st, id_, name, base, t, d=0.6, area="ghj"):
     return e, box
 
 
+def deco(cx, st):
+    """v2 页边小件：三段长走路经过的空纸上放和故事有关的小东西（一直在墙上，不算新内容；开头 0–72 秒看不到）。
+    I→J 路上 Berkeley · 1939 小签（Dantzig 的统计课）；J1→J2 路上一段跑道线（一英里）；J→K 路上几颗连线的星（K 章业余天文）。"""
+    cx.put(st, sticky("J-deco-berkeley", 16820, 2470, 230, headline="Berkeley · 1939", body="statistics class", paper="kraft", rot=-4))
+    lanes = [L.stroke(f"M 0 {46 + 24 * k} C 200 {12 + 24 * k}, 440 {12 + 24 * k}, 640 {46 + 24 * k}", MUTED, 3) for k in range(4)]
+    cx.put(st, L.path("J-deco-track", 14360, 2600, 640, 150, lanes, opacity=0.6))
+    cx.put(st, label("J-deco-mile", "1 mile = 4 laps", 14560, 2560, 22, MUTED, None, -2))
+    stars = [(0, 60), (90, 18), (170, 70), (260, 30), (330, 96)]
+    pts = " L ".join(f"{x + 10} {y + 10}" for x, y in stars)
+    sk = [L.stroke(f"M {pts}", MUTED, 2, opacity=0.7)] + [
+        L.stroke(f"M {x + 10 - 7} {y + 10} L {x + 10 + 7} {y + 10} M {x + 10} {y + 10 - 7} L {x + 10} {y + 10 + 7}", NAVY, 3) for x, y in stars]
+    cx.put(st, L.path("J-deco-stars", 11420, 2470, 360, 130, sk))
+
+
 def build(cx, t_end=550.9):
     cam, st = cx.cam, "j"
+    deco(cx, st)
 
     # ------------------------------------------------------------------ P35：Dantzig
-    cx.walk(J1, 494.05, 500.45, facing=L_)
-    cam.via(497.25, (17350, 2500, 0.45))                               # 换章拉远：右半边留着 I 章刚讲完的材料，小炸从那里往左走；脚在屏幕 y≈540
-    t = cx.slap(W.s("P35", "statistics") - 0.3, L_)
+    tj = 500.55
+    cx.walk(J1, 494.1, tj, facing=L_)
+    cam.via(498.3, (16900, 2520, 0.55))                                # 换章：右边还看得见 I 章末的卡，路上有 Berkeley · 1939 的页边小签
+    t = cx.slap(tj + 0.05, L_)
     bb, bbb = cx.slap_sheet(st, "J-blackboard", "ghj", "blackboard", t, L_, rot=-0.6,
                             tapes=[L.tape("cream", 60, -8, 110, -5), L.tape("cream", 560, -8, 110, 4)])
     t = cx.slap(W.s("P35", "problems") - 0.2, R_, d=0.55)
@@ -44,7 +62,9 @@ def build(cx, t_end=550.9):
     t0 = W.s("P35", "and", after=507) - 0.1
     cx.point(t0, t0 + 1.4, R_, "pen")
     overlay(cx, st, "J-notebook-written", "notebook-written", nb, t0 + 0.1, 1.2)
+    cx.walk(J1 + 60, t0 + 1.5, t0 + 1.9, facing=R_)                     # 往本子那边挪半步（拆开长站），交卷
     cx.act("present", R_, W.s("P35", "handed") - 0.3, W.e("P35", "solutions") + 0.1)
+    cx.walk(J1, W.e("P35", "solutions") + 0.2, W.e("P35", "solutions") + 0.6, facing=L_)
     t0 = W.s("P35", "no", after=511) - 0.3
     pointer_up(cx, t0, L_, 1.0)
     hw["show"] = [{"from": hw["show"][0]["from"], "to": r3(t0 + 0.3)}]      # 擦掉 Homework?，再写新标题
@@ -52,21 +72,26 @@ def build(cx, t_end=550.9):
     cx.act("surprise", L_, W.s("P35", "either") - 0.1, 513.7)
 
     # ------------------------------------------------------------------ P36：一英里、马拉松
-    cx.walk(J2, 513.75, 518.45, facing=L_)
-    t = cx.slap(W.s("P36", "Roger") - 0.2, L_)
+    tj2 = 519.7                                       # v2：黑板新标题写出（512.9）后留到 515.0 再走，读满 2.5 秒
+    cx.walk(J2, 515.0, tj2, facing=L_)
+    t = cx.slap(tj2 + 0.05, L_)
     tr, trb = cx.slap_sheet(st, "J-track", "ghj", "track", t, L_, rot=-1, tapes=[L.tape("cream", 170, -10, 110, -3)])
     sp = L.asset("ghj", "track")["spots"][2]
     t0 = W.s("P36", "Forty-six") - 0.3
     cx.point(t0, t0 + 1.1, L_, "pointer")
     cx.put(st, ring("J-46-ring", (tr["x"] + sp["x"] + sp["w"] / 2, tr["y"] + sp["y"] + sp["h"] / 2), sp["w"] / 2 + 16, sp["h"] / 2 + 10, t0 + 0.3, 71))
+    cx.walk(J2 - 60, t0 + 1.25, t0 + 1.65, facing=L_)                  # 在一英里卡和比分牌之间挪一步
     t0 = W.s("P36", "London") - 0.3
     pointer_up(cx, t0, L_, 1.1)
-    mr, mrb = up_card(cx, st, "J-marathon", "ghj", "marathon", t0, L_, (J2, YL), right_of_tip=120, lift=50, rot=1)
+    # v2：比分牌往上提 45（v1 压住一英里卡上缘）
+    mr, mrb = up_card(cx, st, "J-marathon", "ghj", "marathon", t0, L_, (J2, YL), right_of_tip=120, lift=95, rot=1)
+    cx.walk(J2 - 130, 530.4, 530.8, facing=L_)
     t0 = W.s("P36", "finished") - 0.3
     pointer_up(cx, t0, L_, 1.0)
     overlay(cx, st, "J-marathon-row2", "marathon-row2", mr, t0 + 0.3, 0.5)
 
     # ------------------------------------------------------------------ P37：找一个已经试过的人
+    cx.walk(J2 - 60, 536.6, 537.0, facing=R_)
     cx.act("think", L_, W.s("P37", "So") + 0.1, W.e("P37", "league") - 0.1)
     t0 = W.s("P37", "person") - 0.3
     pointer_up(cx, t0, L_, 1.2)
@@ -77,13 +102,11 @@ def build(cx, t_end=550.9):
     cam.via(547.5, (11700, 2320, 0.5))                                 # 换章拉远：看见上面第三页那一排
 
     # ------------------------------------------------------------------ 镜头
+    # v2：镜头少动——黑板标题、一英里卡、比分牌各自落下后静住让人读
     fj1 = seat(L.frame_box((bbb[0] - 40, bbb[1] - 30, nbb[2] + 40, YL - 10), zig=(J1, YL), s_max=1.0))
-    cam.beats(500.45, 513.7, fj1, [(500.6, -80, -10, 0.04), (502.0, -40, 0, 0.05), (504.3, 90, 10, 0.05),
-                                   (505.9, -40, -30, 0.06), (507.0, 70, 10, 0.08), (509.3, 30, 0, 0.08), (511.4, -80, -20, 0.09),
-                                   (512.6, -40, 0, 0.09)], move=0.8)
+    # 黑板标题在卡面最上沿：镜头只横移、略往上（v1 推近把标题顶出画面上沿）
+    cam.beats(tj, 515.0, fj1, [(tj + 0.1, -70, -40, 0.0), (504.6, 50, -40, 0.0), (509.4, 10, -40, 0.0), (511.3, -60, -50, 0.0)], move=0.9)
     fj2 = seat(L.frame_box((mrb[0] - 40, mrb[1] - 30, J2 + 160, YL - 10), zig=(J2, YL), s_max=1.0))
-    cam.beats(518.45, 543.55, fj2, [(518.5, -60, 20, 0.04), (520.5, 40, 10, 0.04), (522.4, -60, 30, 0.05),
-                                  (524.0, 30, 50, 0.07), (525.8, -60, 20, 0.07), (527.4, 20, -60, 0.07), (529.4, -80, -40, 0.08),
-                                  (531.3, 20, -60, 0.09), (533.2, -80, -30, 0.1), (535.0, 10, -40, 0.1), (537.4, -70, 0, 0.1),
-                                  (539.4, 30, -20, 0.11), (541.9, -80, -40, 0.12)], move=0.8)
+    cam.beats(tj2, 543.55, fj2, [(tj2 + 0.1, -50, 20, 0.04), (523.9, -20, 30, 0.05), (527.2, 10, -50, 0.06),
+                                 (533.0, -50, -40, 0.08), (537.2, -40, -20, 0.08), (541.9, -70, -40, 0.1)], move=0.9)
     return {"J2": J2}

@@ -47,6 +47,57 @@ def headline(id_, name, t=None, local=False):
     return e
 
 
+def blank_band(cx, sid, id_, t, h_img=195):
+    """盖纸换字的第一步：在标题带上从左往右刷一条空白（0.25 秒），盖住旧标题。"""
+    x, y = hp(64.0, 155.2)
+    w = 572 * HP_K
+    hh = max(h_img, 195) * w / 715
+    cx.put(sid, L.path(f"{id_}-blank", x, y, w, hh,
+                       [{"d": f"M 0 {hh / 2:.1f} L {w:.1f} {hh / 2:.1f}", "stroke": "#FBFAF6", "strokeWidth": r3(hh), "linecap": "butt",
+                         "linejoin": "round", "draw": L.b.draw(t, 0.25)}], show=L.show(t)))
+
+
+def swap_headline(cx, sid, id_, name, t, box, h_img=195):
+    """盖纸换字：先刷空白，0.3 秒后从左往右擦出新标题。
+    过渡帧里只有半截旧字或半截新字（v1 直接擦出，新旧半截拼成“Efforncile your finanunts”）。"""
+    blank_band(cx, sid, id_, t, h_img)
+    cx.put(sid, headline(id_, name, t + 0.3), box, t + 0.3)
+
+
+def fidget(cx, t0, dx, d=0.8):
+    """回访站点里拆开长站：往旁边迈一步再收回。中间停顿 0.2 秒（不到 0.5 秒，预演报告不算停留点，回访仍只停在首访的位置）。"""
+    x0 = cx.r.path[-1]["x"]
+    out = (d - 0.2) / 2
+    cx.walk(x0 + dx, t0, t0 + out)
+    cx.walk(x0, t0 + out + 0.2, t0 + d)
+    return t0 + d
+
+
+def sway(cam, t0, t1, f, dx=10):
+    """回访站点里镜头的缓摆：t0、t1 两头正好在取景 f 上（回访停留点要和首访同一取景），中间横移 dx 画面像素再回来。"""
+    tm = (t0 + t1) / 2
+    fm = (f[0] + dx / f[2], f[1], f[2])
+    cam.hold(t0, tm, f, fm)
+    cam.hold(tm, t1, fm, f)
+
+
+PEEL = []   # P20 开头小炸揭掉的 P14 左侧旧卡（分析卡、圈、提示词卡、追踪代码卡）
+
+
+def peel(e, t, d=0.35):
+    """揭掉：t 起 d 秒里往上提一点、淡出。e 已有不透明度关键帧时接在后面。"""
+    op = e.get("opacity")
+    if isinstance(op, dict) and "keys" in op:
+        op["keys"] += [{"t": r3(t), "v": 1}, {"t": r3(t + d), "v": 0}]
+    else:
+        e["opacity"] = {"keys": [{"t": r3(t), "v": 1}, {"t": r3(t + d), "v": 0}]}
+    ty = e.get("translateY")
+    if isinstance(ty, dict) and "keys" in ty:
+        ty["keys"] += [{"t": r3(t), "v": 0}, {"t": r3(t + d), "v": -24}]
+    else:
+        e["translateY"] = {"keys": [{"t": r3(t), "v": 0}, {"t": r3(t + d), "v": -24}]}
+
+
 def up_card(cx, sid, id_, area, name, t0, facing, feet, right_of_tip=120, lift=14, rot=-1.5, width=None, until=None, kids=()):
     """举高教鞭点出来的纸卡：卡面下沿在教鞭尖上方 lift，朝向一侧伸出 right_of_tip。返回 (元素, 卡面外框)。"""
     w, h, dx, dy, cw, ch, k = L.sheet_box(area, name, width)
@@ -93,7 +144,7 @@ def build(cx, t_end=267.0):
 
     # ------------------------------------------------------------------ P14：假设的首页
     # 到达 HS_L（203.6，朝左）→ 回身把首页剪报拍在右边：原标题 Reconcile your accounts、Hypothetical 角标随页落下
-    t = cx.slap(203.62, R_)
+    t = cx.slap(202.6, R_)   # v2：提前 1 秒，小炸一落地就拍（v1 202–203.6 秒是空纸）
     tag = L.image("P14-hypo", L.FULL + "homepage/tag-hypothetical.png", 600, -46, 244.5, rotate=4)
     home, hbox = L.sheet("P14-home", "homepage", "home-base", HP_X, HP_Y, HP_W, shadow=True,
                          children=[headline("P14-hl-reconcile", "hl-reconcile", local=True), tag],
@@ -108,7 +159,9 @@ def build(cx, t_end=267.0):
     drop = L.spot("ef", "analytics", "drop")
     ax0, ay0 = e["x"], e["y"]
     dc = (ax0 + drop["center"][0], ay0 + drop["center"][1])
-    cx.put(st, ring("P14-drop-ring", dc, drop["r"] + 6, drop["r"] - 14, W.s("P14", "drop") + 0.05, 31))
+    dring = ring("P14-drop-ring", dc, drop["r"] + 6, drop["r"] - 14, W.s("P14", "drop") + 0.05, 31)
+    cx.put(st, dring)
+    PEEL.extend([e, dring])
 
     # “fewer purchases per hundred visitors”：笔在首页下边写页边问题（一直留着）
     t0 = W.s("P14", "fewer") - 0.2
@@ -118,24 +171,30 @@ def build(cx, t_end=267.0):
     q["wipe"] = L.wipe(t0 + 0.2, 0.9)
     cx.put(st, q, (px - 4, 1808, px + 276, 1844), t0 + 0.2)
 
-    # “act like a marketing expert … rewrite the home page”：提示词卡拍在左下
+    # “act like a marketing expert … rewrite the home page”：往左走一步，提示词卡拍在左下（v2：走开再回来，P14 不再原地站 19 秒；
+    # 提示词卡也离追踪代码卡远一些，后者只压住它右边一小半）
+    hs_p = HS_L - 150
+    cx.walk(hs_p, 209.15, 209.75, facing=L_)
     t = cx.slap(W.s("P14", "ask") - 0.3, L_)
-    cx.slap_sheet(st, "P14-prompt", "ef", "role-prompt", t, L_, rot=-1.5, tapes=[L.tape("sage", 150, -12, 110, -4)])
-    # “a slicker headline”：回身举高教鞭点标题，新标题从左往右擦出
+    e, _ = cx.slap_sheet(st, "P14-prompt", "ef", "role-prompt", t, L_, feet=(hs_p, YH), rot=-1.5, tapes=[L.tape("sage", 150, -12, 110, -4)])
+    PEEL.append(e)
+    cx.walk(HS_L, 213.6, 214.2, facing=R_)
+    # “a slicker headline”：回身举高教鞭点标题，盖纸换字
     t0 = W.s("P14", "slicker") - 0.4
     pointer_up(cx, t0, R_, 1.2)
-    cx.put(st, headline("P14-hl-harmony", "hl-harmony", t0 + 0.3), hp_box("headline_band"), t0 + 0.3)
-    # “if your tracking code broke”：追踪代码卡拍在左下，压住提示词卡大半
-    t = cx.slap(W.s("P14", "tracking") - 0.42, L_)
-    cx.slap_sheet(st, "P14-tracking", "ef", "tracking-code", t, L_, rot=2.0, tapes=[L.tape("kraft", 120, -12, 100, 5)])
+    swap_headline(cx, st, "P14-hl-harmony", "hl-harmony", t0 + 0.3, hp_box("headline_band"))
+    # “if your tracking code broke”：追踪代码卡拍在左下，压住提示词卡右边；推到 broke，新标题单独留够 2 秒
+    t = cx.slap(W.s("P14", "broke") + 0.1, L_, d=0.6)
+    e, _ = cx.slap_sheet(st, "P14-tracking", "ef", "tracking-code", t, L_, rot=2.0, tapes=[L.tape("kraft", 120, -12, 100, 5)])
+    PEEL.append(e)
     # “can a prettier headline tell you that?”：再点一下标题，摊手
-    t0 = W.s("P14", "prettier") - 0.45
-    pointer_up(cx, t0, R_, 1.05)
+    t0 = W.s("P14", "prettier") - 0.35
+    pointer_up(cx, t0, R_, 1.0)
     t1 = W.e("P14", "that", after=220.5)
     cx.act("shrug", R_, t0 + 1.1, 221.5)
-    cam.beats(203.6, 221.5, F_HSL, [(204.3, -40, 10, 0), (205.5, -60, -20, 0.02), (207.1, 30, 20, 0.02), (208.7, 60, 10, 0.02),
-                                    (210.4, -40, 20, 0), (212.2, -70, 20, 0.02), (213.9, -10, 0, 0), (215.5, 90, -30, 0.05),
-                                    (217.8, -50, 20, 0.02), (219.4, 60, -20, 0.04), (220.4, 20, 0, 0.0)], move=1.0)
+    cam.beats(202.45, 222.0, F_HSL, [(204.3, -40, 10, 0), (205.5, -60, -20, 0.02), (207.1, 30, 20, 0.02), (208.7, 60, 10, 0.02),
+                                    (210.4, -40, 20, 0), (212.2, -70, 20, 0.02), (213.9, -10, 0, 0), (215.5, 90, -30, 0.05)], move=1.0)
+    # v2：换标题后镜头不再动——新标题单独留 2 秒、追踪代码卡落下后留 2.5 秒都要镜头静止
 
     # 走到首页右侧（P15 开头）
     cx.walk(HS_R, 221.52, 224.2, facing=R_)
@@ -168,9 +227,9 @@ def build(cx, t_end=267.0):
     for i in range(1, 5):
         r = L.spot("ef", "depth-board", f"slot_{i}")["rect"]
         slots[i] = r
-    # 第 n 问放在哪一格：左下 1、左上 2、右上 3、右下 4。小炸在左边翻 1、2，读第 2 问时走到右边（从板前走过，只经过已读的 1 和还没翻的 4，
+    # 第 n 问放在哪一格（slot 1 左上、2 右上、3 左下、4 右下）。小炸在左边翻 1、2，读第 2 问时走到右边（从板前走过，只经过已读的 2 和还没翻的 4，
     # 上排在头顶以上不挡），再翻 3、4
-    order = {1: 3, 2: 1, 3: 2, 4: 4}
+    order = {1: 1, 2: 3, 3: 2, 4: 4}   # v2：1 号左上、2 号左下、3 号右上、4 号右下（v1 1 号在左下，观众先看到 2）
     flip_t = {}
     for n in range(1, 5):
         r = slots[order[n]]
@@ -191,10 +250,14 @@ def build(cx, t_end=267.0):
             cx.point(t0, t0 + 1.0, facing, "pointer")
         return t0 + 0.3
 
-    flip_t[1] = flip_at(1, "expert", R_, False)
-    flip_t[2] = flip_at(2, "original", R_, True, 1.0)
-    cx.walk(G, flip_t[2] + 0.7, W.s("P16", "methods"), facing=R_)
-    flip_t[3] = flip_at(3, "methods", L_, True)
+    # v2：板落下后退开一步看全板（E3 不再原地站 16 秒）；1 号在左上（举高教鞭）、2 号在左下（平指），再走到右边翻 3、4
+    cx.walk(E3 - 60, 238.6, 239.2, facing=L_)
+    flip_t[1] = flip_at(1, "expert", R_, True)
+    flip_t[2] = flip_at(2, "original", R_, False)
+    t_m = W.s("P16", "methods") + 0.3
+    cx.walk(G, flip_t[2] + 0.7, t_m - 0.05, facing=R_)
+    pointer_up(cx, t_m, L_, 1.3)
+    flip_t[3] = t_m + 0.3
     flip_t[4] = flip_at(4, "evidence", L_, False)
     cards = [frames(f"P16-dq{c['n']}", L.FULL + f"ef/dq-{c['n']}/f-%03d.png", c["x"], c["y"], 332, flip_t[c["n"]],
                     rot=[0, -1.2, 0.8, 1.0, -0.6][c["n"]]) for c in kids]
@@ -208,18 +271,21 @@ def build(cx, t_end=267.0):
                                              (238.9, 60, 10, 0.02), (240.4, 30, -10, 0.0), (241.8, 70, -20, 0.02),
                                              (flip_t[1] - 0.2, 40, -50, 0.05), (244.8, 80, -30, 0.04), (flip_t[2] - 0.35, 40, 40, 0.06)], move=1.0)
     # 走到右侧 G：取景 F_G（F 章、I 章回访都用它）
-    ta = W.s("P16", "methods")
+    ta = t_m - 0.05    # 到达 G 的时刻（回访同一取景）
     fg2 = L.frame_box((bbox[0] + 250, bbox[1] - 20, G + 120, bbox[3] + 10), zig=(G, YH), s_max=1.05)
     gx, gy, gz = (fg2[0] - F_G[0]) * F_G[2], (fg2[1] - F_G[1]) * F_G[2], fg2[2] / F_G[2] - 1
-    cam.beats(ta, 260.0, F_G, [(ta + 0.3, gx, gy, gz), (flip_t[4] - 0.2, gx - 50, gy + 30, gz + 0.02), (253.4, gx - 20, gy, gz),
-                               (255.1, gx + 60, gy - 10, gz + 0.02), (256.9, gx + 170, gy, gz + 0.02)], move=1.0)
+    # v2：第 4 问翻开后微调一次（DEPTH 标签留在画内），四问齐静住 4 秒（v1 一直漂、往下压，DEPTH 标签出顶，四问齐连续读不满 4 秒）
+    cam.beats(ta, 257.6, F_G, [(ta + 0.3, gx, gy, gz), (flip_t[4] - 0.2, gx - 40, gy - 20, gz), (256.5, gx + 130, gy - 10, gz + 0.02)], move=1.0)
 
     # ------------------------------------------------------------------ P17：用这些答案重写任务
-    t = cx.slap(W.s("P17", "assignment") - 0.3, R_, d=0.55)
+    # v2：往右挪一步再拍任务卡（G 不再原地站 18 秒）
+    ga = G + 120
+    cx.walk(ga, 257.6, 258.7, facing=R_)
+    t = cx.slap(W.s("P17", "rewrite") - 0.3, R_, d=0.55)
     aw, ah, adx, ady, acw, ach, ak = L.sheet_box("ef", "assignment")
     blank = L.spot("ef", "assignment", "blank_lines")
     a_top_img = 1850 - blank["baselines"][0]
-    e, abx = cx.slap_sheet(st, "P17-assignment", "ef", "assignment", t, R_, feet=(G, YH), top=a_top_img + ady, rot=-1,
+    e, abx = cx.slap_sheet(st, "P17-assignment", "ef", "assignment", t, R_, feet=(ga, YH), top=a_top_img + ady, rot=-1,
                            tapes=[L.tape("cream", 60, -10, 100, -5), L.tape("cream", aw - 170, -10, 100, 4)])
     t0 = t - 0.3 + 0.58
     cx.point(t0, t0 + 1.3, R_, "pen")
@@ -230,6 +296,7 @@ def build(cx, t_end=267.0):
     # “Watch what happens to the very first step”
     t0 = W.s("P17", "Watch") + 0.1
     cx.point(t0, t0 + 1.2, R_, "pointer")
-    fa = L.frame_box((G - 110, abx[1] - 40, abx[2] + 30, YH - 10), zig=(G, YH), s_max=1.08)
-    cam.beats(261.0, t_end, fa, [(261.9, 50, 20, 0.0), (263.3, 20, 0, 0.0), (264.4, 60, 30, 0.01), (265.8, 0, 10, 0)], move=1.0)
+    fa = L.frame_box((ga - 110, abx[1] - 40, abx[2] + 30, YH - 10), zig=(ga, YH), s_max=1.08)
+    # v2：任务卡写完先静住（独留 2 秒连续读满），再慢挪两拍
+    cam.beats(259.6, 266.5, fa, [(262.8, 40, 10, 0.0), (265.25, 0, 10, 0)], move=1.2)
     return {"HS_L": HS_L, "HS_R": HS_R, "G": G, "E3": E3}

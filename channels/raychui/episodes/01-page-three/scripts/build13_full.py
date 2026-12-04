@@ -150,9 +150,9 @@ import b13_j  # noqa: E402
 import b13_k  # noqa: E402
 import b13_l  # noqa: E402
 
-CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0), ("F", b13_f, 326.9), ("G", b13_g, 370.75), ("H", b13_h, 436.4), ("I", b13_i, 496.6), ("J", b13_j, 550.9), ("K", b13_k, 587.5), ("L", b13_l, 630.0)]
+CHAPTERS = [("C", b13_c, 151.308), ("D", b13_d, 203.605), ("E", b13_e, 267.0), ("F", b13_f, 326.9), ("G", b13_g, 370.75), ("H", b13_h, 436.4), ("I", b13_i, 496.6), ("J", b13_j, 550.9), ("K", b13_k, 587.5), ("L", b13_l, 623.3)]
 CANVAS_W = 24500  # #13：上排 C、D 往右排，首页一带在家路右段
-DURATION = 630.0
+DURATION = 623.3                # v2：最后一个词 620.23 结束，片尾卡独留 5 秒后收（v1 630.0，9.7 秒静音）
 
 
 def fill_talk(route, t0, t1):
@@ -178,12 +178,12 @@ def build_route_layout(layout, route, op, upto=None):
     cam = L.Camera(R, op.cam)
     stations = {
         "c": L.Station("c", 12250, 335, 6500, 845),
-        "d": L.Station("d", 18750, 335, 4400, 845),
+        "d": L.Station("d", 18750, 335, 4700, 845),
         "home": L.Station("home", 20250, 1250, 1950, 810),
         "ef": L.Station("ef", 21990, 1250, 2460, 810),
-        "h": L.Station("h", 18900, 1250, 1600, 810),
+        "h": L.Station("h", 17500, 1250, 3000, 810),   # v2：往左放宽（H 章沿墙走，卡不再叠）
         "i": L.Station("i", 17500, 2150, 4900, 760),
-        "j": L.Station("j", 12900, 2150, 3400, 760),
+        "j": L.Station("j", 12900, 2150, 4400, 760),   # v2：往右放宽到 17300（I→J 路上的 Berkeley · 1939 小签）
         "k": L.Station("k", 8550, 2080, 2350, 830),
         "l": L.Station("l", 5500, 1350, 4100, 700),
     }
@@ -200,6 +200,7 @@ def build_route_layout(layout, route, op, upto=None):
         R.stay(DURATION)
     keys = cam.build(DURATION)
     route = dict(route)
+    route["duration"] = DURATION
     route["camera"] = {**route["camera"], "keys": keys}
     route["zig"] = {**route["zig"], "path": R.path, "actions": R.acts, "holds": R.holds}
     route["sfx"] = sorted(R.sfx, key=lambda x: x["at"])

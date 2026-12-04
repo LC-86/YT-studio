@@ -39,99 +39,115 @@ def build(cx, t_end=151.308):
     E = {}
 
     # ------------------------------------------------------------------ 进场：从 c15 往右上爬到上排
-    c1 = 12640
-    cx.walk_pts([(12490, YU), (c1, YU)], 71.95, 76.25, R_)
-    # 镜头：开头最后一帧 → 爬坡途中拉远看见上排 → 到站
-    cam.via(74.1, (11980, 1640, 0.68))   # y 不再往上提太多：拉远时左下季报卡的下沿不扫进字幕带
+    # v2：坡顶举高教鞭点出一张“填好的模板”（问句“为什么停在填模板”），C 章开头不再是一个人站在白纸上
+    from b13_e import up_card, pointer_up     # b13_e 引用本模块，只能在这里取
+    c0 = 12490
+    cx.walk_pts([(c0, YU)], 71.95, 75.85, R_)   # 坡上沿路程约 400 像素/秒（同 v1），不滑步
+    cam.via(73.9, (11850, 1530, 0.68))   # 拉远时左边还留着第三页尾的几张卡
+    t0 = 75.9
+    pointer_up(cx, t0, L_, 0.95)
+    tk0 = 250 / 1152
+    tpl_kids = [L.text("P06-stop", "easy place to stop?", -8, 600 * tk0 + 30, "marker", 21, CORAL, rotate=-3)]
+    tpl, tbox0 = up_card(cx, st, "P06-template", "opening-v2", "page3-sheet", t0, L_, (c0, YU), right_of_tip=20, lift=70, rot=-1.5,
+                         width=250, kids=tpl_kids)
+    L.BLOCKS.items[-1]["box"] = (tbox0[0] - 8, tbox0[1], tbox0[2], tbox0[3] + 64)
 
     # ------------------------------------------------------------------ P06：账单、邮件，同样的钱有人在做突破
+    c1 = 12640
+    cx.walk(c1, 76.9, 77.45)
     t = cx.slap(W.s("P06", "pay") - 0.3, L_)
     E["receipt"] = cx.slap_sheet(st, "P06-receipt", "cd", "receipt", t, L_, rot=-3,
                                  tapes=[L.tape("cream", 70, -6, 110, -4)])
     t = cx.slap(W.s("P06", "email") - 0.3, R_)
     e, box = cx.slap_sheet(st, "P06-email", "cd", "email", t, R_, rot=1.5, tapes=[L.tape("sage", 180, -8, 120, 3)])
-    # 笔：划掉狠话、写一句软的（spots 是成图左上角起的显示坐标）
+    # 笔：划掉狠话、接着写一句软的（v2：一口气写完，写完多留 2.6 秒再走）
     ex, ey = e["x"], e["y"]
     sp = L.spot("cd", "email", "strike")
     t0 = W.s("P06", "harsher") - 0.25
-    cx.point(t0, t0 + 1.0, R_, "pen")
+    cx.point(t0, t0 + 1.55, R_, "pen")
     x0, y0 = ex + sp["x"] - 4, ey + sp["y"] + sp["height"] * 0.55
     cx.put(st, L.path("P06-strike", x0, y0 - 10, sp["width"] + 8, 20,
                       [L.stroke(L.wobbly_line(2, 10, sp["width"] + 6, 9, 61), RED, 5, t=t0 + 0.2, dur=0.45)], show=L.show(t0 + 0.2)))
     sw = L.spot("cd", "email", "write")
-    t0 = W.s("P06", "soften") - 0.3
-    cx.point(t0, t0 + 1.1, R_, "pen")
+    tw = t0 + 0.75
     cx.put(st, L.text("P06-soft", "Could we find a new date?", ex + sw["x"] + 2, ey + sw["lines_y"][0] - 30, "hand", 25, NAVY,
-                      wipe=L.wipe(t0 + 0.2, 0.8), show=L.show(t0 + 0.2)),
-           (ex + sw["x"], ey + sw["lines_y"][0] - 32, ex + sw["x"] + 330, ey + sw["lines_y"][0] + 4), t0 + 0.2)
-    f1 = L.frame_box((12290, 700, 13170, LOW), zig=(c1, YU), s_max=0.98)
-    cam.beats(76.25, 84.65, f1, [(77.7, -70, 0, 0), (80.4, 70, 0, 0), (81.45, 80, -10, 0.018), (83.55, 100, -15, 0.035)])
+                      wipe=L.wipe(tw, 0.75), show=L.show(tw)),
+           (ex + sw["x"], ey + sw["lines_y"][0] - 32, ex + sw["x"] + 330, ey + sw["lines_y"][0] + 4), tw)
+    f1 = L.frame_box((tbox0[0] - 10, tbox0[1] - 10, box[2], LOW), zig=(c1, YU), s_max=0.98)
+    cam.beats(77.45, 85.5, f1, [(77.55, -40, 0, 0), (80.3, 30, 0, 0), (81.45, 40, -10, 0.012)])
 
-    # 走到 c2：另一个人、同样的账单，突破
-    c2 = 13460
-    cx.walk(c2, 84.65, 86.9)
-    t = cx.slap(W.s("P06", "bill") - 0.3, L_)
+    # 走到 c2：另一个人、同样的账单，突破（receipt2 不再压邮件右边）
+    c2 = 13560
+    cx.walk(c2, 85.5, 87.85)
+    t = cx.slap(87.9, L_)
     cx.slap_sheet(st, "P06-receipt2", "cd", "receipt", t, L_, rot=4, tapes=[L.tape("kraft", 60, -8, 110, 6)])
-    t = cx.slap(W.s("P06", "medical") - 0.3, R_)
+    t = cx.slap(88.75, R_)
     E["bt"] = cx.slap_sheet(st, "P06-breakthrough", "cd", "breakthrough", t, R_, rot=-1.5,
                             tapes=[L.tape("cream", 40, -10, 120, -8), L.tape("cream", 520, -6, 110, 7)])
-    f2 = L.frame_box((13120, 660, 14160, LOW), zig=(c2, YU), s_max=0.98)
-    cam.beats(86.9, 89.45, f2, [(87.2, -60, 0, 0), (88.3, 70, 0, 0)])
+    f2 = L.frame_box((13195, 660, E["bt"][1][2], LOW), zig=(c2, YU), s_max=0.98)
+    cam.beats(87.85, 91.7, f2, [(88.0, -30, 0, 0)])
 
     # ------------------------------------------------------------------ P07：抱负与了解；Felix 的文章；复杂任务 vs 搜索框；X 帖 5.4m
     c3 = 14330
-    cx.walk(c3, 89.45, 92.0)
-    t = cx.slap(93.3, R_)
+    cx.walk(c3, 91.7, 93.75)   # v2：突破卡落下后留 2.8 秒再走
+    t = cx.slap(93.8, R_)
     e, box = cx.slap_sheet(st, "P07-ambition", "cd", "ambition", t, R_, rot=1, tapes=[L.tape("sage", 200, -8, 120, -3)])
-    # 教鞭举高点第一行（AMBITION），平举点第二行（WHAT YOU KNOW）
-    cx.act("point", R_, 94.45, 96.35)
-    cx.r.hold("pointer-up", 94.5, 96.3)
+    amb = box
+    # v2：退后两步再点：教鞭尖停在卡左边，不横在 AMBITION / WHAT YOU KNOW 上
+    c3b = c3 - 200
+    cx.walk(c3b, 94.6, 95.15, facing=L_)
+    cx.act("point", R_, 95.2, 96.6)
+    cx.r.hold("pointer-up", 95.25, 96.55)
     cx.point(97.0, 100.3, R_, "pointer")
-    t = cx.slap(100.56, L_)
-    E["essay"] = cx.slap_sheet(st, "P07-essay", "sources", "essay-title", t, L_, rot=-2, gap=-10,
-                               tapes=[L.tape("kraft", 30, -10, 120, -10), L.tape("kraft", 470, -8, 110, 9)])
-    f3 = L.frame_box((13660, 680, 14910, LOW), zig=(c3, YU), s_max=1.0)
-    cam.beats(92.0, 102.8, f3, [(93.2, 80, 0, 0), (94.5, 100, -10, 0.04), (97.0, 110, 10, 0.04), (100.4, -30, 0, 0.04)])
+    t = cx.slap(100.35, L_)
+    E["essay"] = cx.slap_sheet(st, "P07-essay", "sources", "essay-title", t, L_, rot=-2, width=560, gap=-10,
+                               tapes=[L.tape("kraft", 30, -10, 120, -10), L.tape("kraft", 430, -8, 110, 9)])
+    f3 = L.frame_box((E["essay"][1][0], 680, amb[2], LOW), zig=(c3b, YU), s_max=1.0)
+    # v2：最后一拍提早 0.25 秒停稳、镜头晚 0.15 秒走，文章卡读满 2.5 秒（v1 末尾整画布拉远时多算了 0.3 秒，实际只有 2.4）
+    cam.beats(93.75, 103.55, f3, [(93.9, 40, 0, 0), (95.2, 50, -10, 0.015), (97.0, 30, 0, 0.015), (99.95, -20, 0, 0.0)])
 
+    # 走到 c4：文章卡落下后留 2.7 秒（镜头比小炸晚走一点）
     c4 = 15150
-    cx.walk(c4, 102.8, 105.0)
-    t = cx.slap(W.s("P07", "complex") - 0.3, L_)
+    cx.walk(c4, 103.0, 105.65)
+    t = cx.slap(105.7, L_)
     cx.slap_sheet(st, "P07-complex", "cd", "complex-jobs", t, L_, rot=-1.5, tapes=[L.tape("cream", 180, -10, 120, 4)])
-    t = cx.slap(W.s("P07", "search") - 0.3, R_)
-    cx.slap_sheet(st, "P07-search", "cd", "searchbox", t, R_, rot=2, tapes=[L.tape("sage", 130, -12, 90, -6)])
-    from b13_e import up_card, pointer_up     # b13_e 引用本模块，只能在这里取
+    # v2：搜索框、打字助手都举到头顶上方贴住，他往右走到 X 帖时从卡下面过，不挡字
+    t0 = W.s("P07", "search") - 0.45
+    pointer_up(cx, t0, R_, 0.85)
+    sbox = up_card(cx, st, "P07-search", "cd", "searchbox", t0, R_, (c4, YU), right_of_tip=160, lift=24, rot=2)[1]
     t0 = W.s("P07", "typing") - 0.35
     pointer_up(cx, t0, R_, 0.9)
-    # 举到头顶上方贴住：随后他往右走到 X 帖，从卡下面过，不挡字
-    up_card(cx, st, "P07-typing", "cd", "typing-aid", t0, R_, (c4, YU), right_of_tip=120, lift=20, rot=-2.5)
-    f4 = L.frame_box((14590, 650, 15620, LOW), zig=(c4, YU), s_max=1.0)
-    cam.beats(105.0, 110.45, f4, [(105.3, -80, 0, 0), (108.55, 60, 0, 0)])
+    # 打字助手叠在搜索框上方（同一处，往上 lift），右边留给 X 帖
+    tbox = up_card(cx, st, "P07-typing", "cd", "typing-aid", t0, R_, (c4, YU), right_of_tip=150, lift=24 + 89.6 + 22, rot=-2.5)[1]
+    f4 = L.frame_box((14562, min(sbox[1], tbox[1]) - 10, tbox[2], LOW), zig=(c4, YU), s_max=1.0)
+    cam.beats(105.9, 111.0, f4, [(106.0, -50, 0, 0), (108.4, 30, 0, 0)])
 
     c5 = 15680
-    cx.walk(c5, 110.45, 111.85)
-    t = cx.slap(111.87, R_)
-    XW = 640
+    cx.walk(c5, 111.0, 112.35)
+    t = cx.slap(112.38, R_)
+    XW = 560   # v2：整张帖子（含首行、账号）放得进画面
     e, box = cx.slap_sheet(st, "P07-xpost", "sources", "xpost", t, R_, width=XW, rot=0.8,
-                           tapes=[L.tape("cream", 60, -10, 130, -6), L.tape("cream", 470, -8, 120, 8)])
-    L.BLOCKS.items[-1]["box"] = (box[0], box[1] + 120, box[2], box[3])  # 要读的是帖子下半（正文和 5.4m Views），上半配图可以出画
+                           tapes=[L.tape("cream", 50, -10, 120, -6), L.tape("cream", 410, -8, 110, 8)])
     k = XW / 560
     circ = L.spot("sources", "xpost", "views_5.4m")["circle"]
     ccx, ccy = e["x"] + circ["center"][0] * k, e["y"] + circ["center"][1] * k
     rx, ry = circ["rx"] * k + 8, circ["ry"] * k + 8
     t0 = W.s("P07", "views") - 0.45
-    cx.point(t0, t0 + 1.3, R_, "pen")
+    cx.point(t0, t0 + 1.0, R_, "pen")
     cx.put(st, L.path("P07-views-ring", ccx - rx - 10, ccy - ry - 10, 2 * rx + 20, 2 * ry + 20,
                       [L.stroke(L.wobbly_ellipse(rx + 10, ry + 10, rx, ry, 71), CORAL, 5, t=t0 + 0.2, dur=0.55)], show=L.show(t0 + 0.2)))
-    f5 = L.frame_box((15770, box[1] + 120, box[2] + 20, LOW), zig=(c5, YU), s_max=0.95)
-    cam.hold(111.85, t0, f5)
-    # “five million views”：笔圈数字时镜头推近（他在指），停 3 秒
-    fz = (r3(ccx - 60), r3(ccy - 40), 1.32)
-    cam.hold(t0 + 0.75, 116.0, fz)
+    # v2：一个取景装下头顶两张卡和整张帖子，不再推近（推近时帖子首行出画）
+    f5 = L.frame_box((min(sbox[0], tbox[0]) - 10, e["y"] + 6, box[2] + 20, LOW), zig=(c5, YU), s_max=0.95)
+    cam.hold(112.35, 115.3, f5)
+    # 整张帖子读过以后，教鞭点着推近 5.4m Views（这行字原图只有 9 像素高，要推近到 1.3 倍才读得清），停 3 秒
+    cx.point(115.25, 116.6, R_, "pointer")
+    fz = (r3(ccx - 60), r3(ccy - 40), 1.2)
+    cam.hold(116.5, 119.4, fz)
 
     # ------------------------------------------------------------------ P08：文件夹里的四张分隔卡
     c6 = 16400
-    cx.walk(c6, 116.0, 117.8)
-    t = cx.slap(117.9, R_)
+    cx.walk(c6, 119.4, 121.25)
+    t = cx.slap(121.3, R_)
     FW = 635.2
     fb, fbox = L.sheet("P08-folder-back", "cd", "folder-back", c6 + 110 - 17.6, LOW - 380 - 17.6, FW, shadow=True)
     fb.update(L.slapped(t, rot1=0))
@@ -154,15 +170,19 @@ def build(cx, t_end=151.308):
     ff.update(L.slapped(t, rot1=0))
     cx.put(st, ff)
     cx.point(W.s("P08", "speed") - 0.3, W.e("P08", "range") + 0.25, R_, "pointer")
+    cx.walk(c6 - 90, 126.9, 127.95, facing=L_)   # v2：点完退半步（P08 一段不再原地站 10 秒以上）
     f6 = L.frame_box((c6 + 100, pocket - 176 - 125 - 10, c6 + 760, LOW), zig=(c6, YU), s_max=0.9)
-    cam.beats(117.8, 127.55, f6, [(118.0, 40, 0, 0), (123.7, 60, -20, 0.03), (126.0, 90, -30, 0.045)])
+    # v2：四张标签亮起前把镜头摆好，亮起时和亮完都不动（审稿留 3 秒）
+    cam.beats(121.6, 129.45, f6, [(121.7, 40, 0, 0), (122.85, 70, -25, 0.04)])   # v2：镜头晚走 0.25 秒，四标签读满 3 秒
 
     # ------------------------------------------------------------------ P09：两小时 → 五分钟（时间尺），例行工作
+    # v2：小炸一直站在尺子左边（标签亮完 3 秒后才从文件夹前走过去），不挡尺子、角标和两张旗；
+    # 2 小时的旗用举高的教鞭点出来，5 分钟的旗就近贴，例行任务卡举到两张旗上方
     RW = 600  # 时间尺显示宽（素材 760，缩小，刻度与单位照旧）
     R0 = 17200
-    c7 = R0 + RW + 110
-    cx.walk(c7, 127.55, 131.3)
-    t = cx.slap(131.3, L_)
+    c7 = R0 - 110
+    cx.walk(c7, 129.2, 131.25)
+    t = cx.slap(131.3, R_)
     rk = RW / 760
     stamp = {"type": "part", "part": "stamp", "id": "P09-suppose", "x": RW * 0.36, "y": -66, "width": 170, "rotate": -5,
              "params": {"src": L.FULL + "cd/stamp-suppose.png"}}
@@ -171,47 +191,46 @@ def build(cx, t_end=151.308):
     e.update(L.slapped(t, rot1=-0.6))
     cx.put(st, e, (rbox[0], rbox[1] - 64, rbox[2], rbox[3]), t)
     x_of = lambda sec: R0 + (40 + (RW / rk - 80) * sec / 7200) * rk  # noqa: E731
-    t = cx.slap(132.1, L_)
+    t0 = 132.12
+    pointer_up(cx, t0, R_, 1.0)
     m2 = x_of(7200)
-    cx.put(st, sticky("P09-flag-2h", c7 - 110 - 170, rbox[1] - 158, 170, headline="2 hours", body="writing it yourself", t=t, rot=-3,
-                      kids=[L.path("P09-flag-2h-arrow", 170 - 18 - (c7 - 110 - m2), 128, 30, 40,
+    fx2 = m2 + 18 - 170
+    cx.put(st, sticky("P09-flag-2h", fx2, rbox[1] - 158, 170, headline="2 hours", body="writing it yourself", rot=-3,
+                      anim={"wipe": L.wipe(t0 + 0.3, 0.4), "show": L.show(t0 + 0.3), "rotate": -3},
+                      kids=[L.path("P09-flag-2h-arrow", 170 - 18 - 15, 128, 30, 40,
                                    [L.stroke("M 15 2 L 15 34 M 5 24 L 15 36 L 25 24", NAVY, 4)])]),
-           (c7 - 110 - 170, rbox[1] - 158, c7 - 110, rbox[1] - 10), t)
-    c7b = R0 + 250
-    cx.walk(c7b, 133.0, 134.6)
-    t = cx.slap(W.s("P09", "five") - 0.3, L_)
+           (fx2, rbox[1] - 158, fx2 + 170, rbox[1] - 10), t0 + 0.3)
+    t = cx.slap(W.s("P09", "five") - 0.3, R_)
     m5 = x_of(300)
-    cx.put(st, sticky("P09-flag-5m", c7b - 110 - 180, rbox[1] - 158, 180, headline="~5 minutes", body="with Claude", paper="mint", t=t, rot=3,
-                      kids=[L.path("P09-flag-5m-arrow", m5 - (c7b - 110 - 180) - 15, 128, 30, 40,
-                                   [L.stroke("M 15 2 L 15 34 M 5 24 L 15 36 L 25 24", NAVY, 4)])]),
-           (c7b - 110 - 180, rbox[1] - 158, c7b - 110, rbox[1] - 10), t)
-    # 例行工作：举高教鞭从 5 分钟旗上方点出来
-    t0 = W.s("P09", "routine") - 0.35
-    cx.act("point", L_, t0, t0 + 1.2)
-    cx.r.hold("pointer-up", t0 + 0.05, t0 + 1.15)
-    tipx, tipy = L.tip((c7b, YU), L_, L.UP_TIP)
-    rw_, rh_, rdx, rdy, rcw, rch, _ = L.sheet_box("cd", "routine")
-    e, box = L.sheet("P09-routine", "cd", "routine", tipx + 140 - rcw - rdx, tipy - 40 - rch - rdy, None, shadow=True,
-                     tapes=[L.tape("sage", 80, -10, 100, -5)])
-    e.update({"wipe": L.wipe(t0 + 0.3, 0.5), "show": L.show(t0 + 0.3), "rotate": -2})
-    cx.put(st, e, box, t0 + 0.3)
-    f7 = L.frame_box((box[0] - 20, box[1] - 20, c7 + 60, LOW), zig=(c7, YU), s_max=0.92)
-    cam.beats(131.3, 138.3, f7, [(131.4, 50, 0, 0), (133.0, -70, 0, 0), (136.5, -90, -40, 0)])
+    fx5 = c7 + 110 + 10
+    # 5 分钟的旗比 2 小时的高 40（箭头长 40），举高的教鞭从它下面过
+    cx.put(st, sticky("P09-flag-5m", fx5, rbox[1] - 198, 180, headline="~5 minutes", body="with Claude", paper="mint", t=t, rot=3,
+                      kids=[L.path("P09-flag-5m-arrow", m5 - fx5 - 15, 128, 30, 80,
+                                   [L.stroke("M 15 2 L 15 74 M 5 64 L 15 76 L 25 64", NAVY, 4)])]),
+           (fx5, rbox[1] - 198, fx5 + 180, rbox[1] - 50), t)
+    # 例行工作：先退一步（教鞭不从 5 分钟旗前面过），举高教鞭点出来，卡贴在两张旗上方
+    # 例行工作：张开手“呈上”，卡出现在两张旗上方、他头顶右上（不用教鞭，免得教鞭从 5 分钟旗前面过）
+    t0 = W.s("P09", "automating") - 0.1
+    cx.act("present", R_, t0, t0 + 1.1)
+    e, box = up_card(cx, st, "P09-routine", "cd", "routine", t0, R_, (c7, YU), right_of_tip=170, lift=92, rot=-2)
+    f7 = L.frame_box((c7 - 120, box[1] - 20, rbox[2] + 30, LOW), zig=(c7, YU), s_max=0.92)
+    cam.beats(131.25, 139.15, f7, [(131.4, 40, 0, 0), (133.4, 20, -10, 0)])      # v2：再晚 0.2 秒，例行任务卡读满 2.5 秒
 
     # ------------------------------------------------------------------ P10：高度——从填模板到为决定做准备
     c8 = 18160
-    cx.walk(c8, 138.3, 140.05)
-    t = cx.slap(140.13, R_)
+    cx.walk(c8, 137.9, 140.95)   # 镜头晚走：例行任务卡、两张旗读完再跟
+    t = cx.slap(141.0, R_)
     TW = 380
     tk = TW / 1152
     e, tbox = L.sheet("P10-template", "opening-v2", "page3-sheet", c8 + 110 - 36 * tk, LOW - 600 * tk - 36 * tk, TW, shadow=False,
                       tapes=[L.tape("cream", 20, -6, 90, -8), L.tape("cream", TW - 110, -6, 90, 8)])
     e.update(L.slapped(t, rot1=1.2))
     cx.put(st, e, tbox, t)
+    c8p = c8   # v2：到站 140.95，P10 原地站 9.75 秒（不超过 10 秒），不用再挪
     # 笔：在模板上打勾、写 “filled-in template”
     t0 = W.s("P10", "filled-in") - 0.3
     cx.point(t0, t0 + 1.0, R_, "pen")
-    px, py = L.tip((c8, YU), R_, L.PEN_TIP)
+    px, py = L.tip((c8p, YU), R_, L.PEN_TIP)
     cx.put(st, L.path("P10-tick", px - 6, py - 30, 60, 46, [L.stroke("M 4 24 L 20 40 L 56 4", GREEN, 6, t=t0 + 0.15, dur=0.35)], show=L.show(t0 + 0.15)))
     cx.put(st, L.text("P10-tpl-label", "filled-in template", tbox[0] + 6, tbox[3] + 6, "marker", 24, MUTED,
                       wipe=L.wipe(t0 + 0.45, 0.5), show=L.show(t0 + 0.45)), (tbox[0], tbox[3] + 4, tbox[0] + 230, tbox[3] + 36), t0 + 0.45)
@@ -219,7 +238,7 @@ def build(cx, t_end=151.308):
     t0 = W.s("P10", "help") - 0.35
     cx.act("point", R_, t0, t0 + 1.5)
     cx.r.hold("pointer-up", t0 + 0.05, t0 + 1.45)
-    ux, uy = L.tip((c8, YU), R_, L.UP_TIP)
+    ux, uy = L.tip((c8p, YU), R_, L.UP_TIP)
     dk = 0.42
     kids = []
     for i in range(3):
@@ -239,9 +258,9 @@ def build(cx, t_end=151.308):
     cx.put(st, L.text("P10-alt-word", "ALTITUDE", ax + 22, (gy + tbox[1]) / 2 + 30, "marker", 28, CORAL, rotate=-90,
                       wipe=L.wipe(t0 + 0.6, 0.4), show=L.show(t0 + 0.6)))
     # “What would the model need…?”：问题便签拍在身后
-    t = cx.slap(W.s("P10", "model") - 0.3, L_)
-    cx.put(st, sticky("P10-need", c8 - 110 - 230, LOW - 180, 230, headline="What would\nthe model need?", t=t, rot=-4),
-           (c8 - 110 - 230, LOW - 180, c8 - 110, LOW), t)
-    f8 = L.frame_box((c8 - 360, gy - 60, ax + 80, LOW), zig=(c8, YU), s_max=0.95)
-    cam.beats(140.05, t_end, f8, [(140.1, 60, 0, 0), (143.2, 80, 10, 0.03), (145.3, 90, -30, 0.03), (147.9, -30, -20, 0.03)])
-    return {"c8": c8, "f8": f8}
+    t = cx.slap(W.s("P10", "What") - 0.3, L_)   # v2：从 model 提前到 What，镜头 150.55 起跟着走之前留够 2.5 秒
+    cx.put(st, sticky("P10-need", c8p - 110 - 230, LOW - 180, 230, headline="What would\nthe model need?", t=t, rot=-4),
+           (c8p - 110 - 230, LOW - 180, c8 - 110, LOW), t)
+    f8 = L.frame_box((c8p - 360, gy - 60, ax + 80, LOW), zig=(c8p, YU), s_max=0.95)
+    cam.beats(141.3, 150.55, f8, [(141.4, 60, 0, 0), (143.2, 80, 10, 0.03), (145.3, 90, -30, 0.03)])
+    return {"c8": c8p, "f8": f8}

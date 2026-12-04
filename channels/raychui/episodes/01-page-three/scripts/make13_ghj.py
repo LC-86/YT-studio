@@ -18,7 +18,9 @@ P28–P29（借别的行业）
 - window.png        百货橱窗（示意）：条纹遮阳篷、玻璃、两个模特、手袋和鞋，不画最抢眼的那件。撕边。
 - window-flashy.png 那件最抢眼的摆设：一大团亮闪闪的气球（P29 小炸把它拿开），diecut；摆放位置写在 info.json。
 P30（季报：拿掉名词）
-- qr-front.png / qr-back.png   “Quarterly report” 名词卡（藏青 NOUN 色带、印刷大字）与空白背面（三条写字的浅线）。撕边，同一撕口。
+- qr-front.png / qr-back.png   “Quarterly report” 名词卡与空白背面（三条写字的浅线）。撕边，同一撕口。
+                    v2：正面是开头那张第三页的缩印（opening-v2/page3-sheet + opening/page3-q3，带 PAGE 3 页签和本季柱形），
+                    上方藏青 NOUN 色带写 Quarterly report——观众一眼认出是开头的季报（v1 只有字）。
 - qr-flip/f-000…f-013.png      名词卡沿左边铰链翻到背面：14 帧、30 fps，第 7 帧换成背面；第 0 帧即 qr-front，第 13 帧即 qr-back。
 P35（Dantzig）
 - blackboard.png    深色黑板（示意）：两道统计题的粉笔草写（只是记号和式子，不是真题、不写结论，每道以 “= ?” 收尾），
@@ -543,20 +545,38 @@ def balloons(path: Path):
 
 
 # ================================================================ P30
-QR = (380, 230)
-QR_LINES = [(30, 80, 320), (30, 138, 320), (30, 196, 320)]  # 背面三行：左、基线 y、宽
+QR = (460, 330)
+QR_LINES = [(36, 112, 388), (36, 190, 388), (36, 268, 388)]  # 背面三行：左、基线 y、宽
+P3_DIR = MEDIA / "episodes/01-page-three/assets"
+
+
+def mini_page3(width: float) -> Image.Image:
+    """开头第三页（本季数字已写进去的样子）缩到显示宽 width，超采样 SS 倍；撕边纸连同投影一起缩。"""
+    sheet = Image.open(P3_DIR / "opening-v2/page3-sheet.png").convert("RGBA")
+    q3 = Image.open(P3_DIR / "opening/page3-q3.png").convert("RGBA")
+    sheet.alpha_composite(q3, (36, 36))
+    w = round(width * SS)
+    return sheet.resize((w, round(sheet.height * w / sheet.width)), Image.LANCZOS)
 
 
 def qr_front(path: Path):
     w, h = QR
     c = Cv(w, h, bg=CREAM)
-    c.rect(0, 0, w, 50, fill=NAVY)
-    c.text((22, 25), "NOUN", font(800, 22), WHITE, anchor="lm", spacing=1.5)
-    f, _ = fit("Quarterly", lambda s: font(800, s), 58, w - 44)
-    c.text((22, 66), "Quarterly", f, NAVY)
-    c.text((22, 136), "report", f, NAVY)
+    c.rect(0, 0, w, 52, fill=NAVY)
+    c.text((20, 26), "NOUN", font(800, 15), (196, 206, 226, 255), anchor="lm", spacing=1.5)
+    c.text((86, 26), "Quarterly report", font(800, 27), WHITE, anchor="lm")
+    mw = 404
+    mini = mini_page3(mw)
+    mx, my = (w - mw) / 2, 62
+    c.im.alpha_composite(mini, (round(mx * SS), round(my * SS)))
+    # 缩印上的 PAGE 3 页签放大一号贴在原处（缩到这么小原页签的字只有 8 像素，认不出）
+    tx1, ty0 = mx + mw * 1082 / 1152, my + mw * 40 / 1152
+    tf = font(800, 17)
+    tw = text_w("PAGE 3", tf)
+    c.rect(tx1 - tw - 22, ty0, tx1, ty0 + 30, fill=NAVY, radius=6)
+    c.text((tx1 - 11 - tw, ty0 + 15), "PAGE 3", tf, WHITE, anchor="lm")
     c.save(path)
-    return {"text": ["NOUN", "Quarterly report"]}
+    return {"text": ["NOUN", "Quarterly report", "PAGE 3", "Q3 BUSINESS REVIEW", "Orders & revenue", "3,910", "$1.18M"]}
 
 
 def qr_back(path: Path):
