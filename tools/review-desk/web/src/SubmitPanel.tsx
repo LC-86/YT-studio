@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { DeliveryBox } from "./DeliveryBox.tsx";
+import type { DeliveryView } from "./delivery.ts";
 import type { Annotation } from "./drafts.ts";
 import { submitReview, SubmitError, VERDICT_LABEL, type RejectedAnnotation, type ReviewResult, type Verdict } from "./reviews.ts";
 
@@ -11,9 +13,11 @@ interface Props {
   onSubmitted: (r: ReviewResult) => void;
   onStartAnother: () => void;
   onFocusAnnotation: (id: string) => void;
+  /** 送达状态变了（例如重试成功）。 */
+  onDeliveryChange?: (d: DeliveryView) => void;
 }
 
-export function SubmitPanel({ sha256, annotations, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation }: Props) {
+export function SubmitPanel({ sha256, annotations, settle, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +39,13 @@ export function SubmitPanel({ sha256, annotations, settle, submitted, onSubmitte
           <div role="alert" className="error" data-testid="screenshot-errors">
             记录已保存，但有 {submitted.screenshotErrors.length} 张截图没有生成：{submitted.screenshotErrors[0].message}
           </div>
+        )}
+        {submitted.delivery ? (
+          <DeliveryBox delivery={submitted.delivery} onChange={(d) => onDeliveryChange?.(d)} />
+        ) : (
+          <p className="hint" data-testid="no-delivery">
+            手动选片：记录只存在视频旁边，没有做 Git 提交，也没有发评论。
+          </p>
         )}
         <button
           data-testid="start-another"

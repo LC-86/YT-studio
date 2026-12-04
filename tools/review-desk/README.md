@@ -1,6 +1,6 @@
 # 审片工作台（review-desk）
 
-主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）、#17（标注与自动保存的草稿）、#18（选结论并提交，生成验收意见记录）、#19（Agent 登记待审版本，主编从列表进入）和 #21（显示口播句子并记入标注）。
+主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15，本目录目前实现 #16（启动、播放、逐帧）、#17（标注与自动保存的草稿）、#18（选结论并提交，生成验收意见记录）、#19（Agent 登记待审版本，主编从列表进入）#21（显示口播句子并记入标注）和 #20（提交后自动送达：Git 推送与验收票评论）。
 
 ## 启动
 
@@ -48,13 +48,27 @@ npm run register -- \
 - 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时只保存，从列表进入时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`（本票恒为 `null`）、`responses`（本票恒为 `[]`）、`registeredAt`、`updatedAt`。返修登记（上一份意见与逐条回应）属于 #22，现在传这两个字段会被拒（`revision_not_supported_yet`）。
 - 主编：首页是待审版本列表（显示验收票号），点「审片」进入；播放、标注、草稿、提交与手动选片一样。从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。手动选片的入口仍在，记录仍在视频旁边，没有 `ticket`。
 - 从列表进入后重启服务：不用重新打开，按校验值找回登记，草稿、播放、提交照常（仍写进登记的记录目录）。
-- 本票不做 Git 提交、推送、评论。记录落盘之后的接入点是 `server/delivery.ts` 的 `afterRecordPersisted`（#20 接在这里）。
+- 记录落盘之后的送达见下一节「提交后自动送达」。
 
 | 接口 | 说明 |
 |---|---|
 | `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo` / `revision_not_supported_yet`；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
 | `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
 | `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并绑定登记，返回 `{video, registration}`。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
+
+## 提交后自动送达（#20）
+
+从待审列表进入的审片，提交（记录落盘）之后自动做两步，各自记状态，状态存 `<状态目录>/delivery/<意见 id>.json`（不写回记录）：
+
+1. **Git 提交并推送**：只把记录文件这一个路径做成一次提交（提交说明如「验收意见：#12 需返修（3 条）」），推送到登记指定检出的**当前分支在远端的同名分支**，远端没有就创建。提交用临时索引生成，真实索引里已暂存的内容、工作区里未暂存和未跟踪的内容原样保留；不运行提交钩子。远端：分支配置的远端，否则 `origin`，否则唯一的远端。注意：推送的是整个分支，分支上本地早就有、还没推送的提交会一起推上去。绝不强推，不自动合并或变基；分离头指针、没有远端、推送被拒（分支落后，界面显示远端给的拒绝原因）都算未送达。
+2. **发评论**：到验收票下发一条评论（结论、版本校验值前 12 位、按去向分组的条数、逐条时间码/帧号/口播句子/文字、记录文件相对路径和所在提交号）。第 1 步没成功时不做第 2 步。工作台不关闭验收票。评论发到哪个仓库由登记的检出决定：在该检出目录里运行 `gh issue comment <票号> --body-file -`。
+
+- 提交接口 `POST /api/videos/:sha256/reviews` 记录落盘即 201；送达在响应前同步做（每一步默认限时 45 秒），响应里多 `delivery`（手动选片为 `null`）。超时或失败只算未送达，不使提交失败，标注和记录都不丢。
+- `delivery`：`{reviewId, ticket, verdict, annotationCount, recordPath, relPath, delivered, git:{state, error, code, commit, branch, remote}, comment:{state, error}}`。`state` 为 `done`/`failed`/`pending`/`waiting`（评论在等推送成功）。`git.code`：`detached_head`/`no_remote`/`ambiguous_remote`/`commit_failed`/`push_rejected`/`push_failed`。
+- 重试：`POST /api/deliveries/:意见id/retry`，幂等，只补做没成功的步骤（推送成功、评论失败时只发评论，不产生第二次提交；两步都成功时什么都不做）。`GET /api/deliveries`（只列未送达的，`?status=all` 含已送达）、`GET /api/deliveries/:意见id`。
+- 界面：提交完成面板显示“已送达/未送达”、两步各自的状态和原因、重试按钮；首页（没有打开视频时）列出所有未送达的意见，服务重启后仍在，可重试。手动选片的提交只说明没有 Git 提交和评论。
+- GitHub 登录：服务启动时检查一次，`GET /api/github/status` 每次查询都重新检查；未登录时首页显示提醒。未登录不影响标注、落盘和 Git 推送，只会让评论这一步未送达（登录后重试）。
+- 评论出口可替换（`server/outlets.ts`）：`startServer` 默认用假出口（记录要发的内容，可模拟失败、卡住、未登录），**只有 `npm start`（`server/main.ts`）才传真实的 `ghCommentOutlet()`**。测试和浏览器检查绝不碰真实 GitHub。
 
 ## 提交验收意见（#18）
 
@@ -138,4 +152,4 @@ Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务�
 
 ## 目录
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`reviews` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的接入点，#20）、`drafts.ts`（标注规则与草稿存储）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表），`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`reviews` 路由）、`http.ts`（响应与 Range 流）、`registry.ts`（已打开的视频与打开方式）、`registrations.ts`（待审版本登记的校验与持久化）、`delivery.ts`（记录落盘后的送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘、截图；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）；`cli/register.ts`：登记命令；`web/src/`：网页（`PendingList.tsx` 首页待审列表），`frames.ts` 为帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts`（接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`）。

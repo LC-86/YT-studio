@@ -1,5 +1,4 @@
 import { dirname, join } from "node:path";
-import { afterRecordPersisted } from "../delivery.ts";
 import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
 import { submitReview } from "../reviews.ts";
@@ -34,8 +33,8 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
         if (reg) ctx.registrations.markSubmitted(reg.id, record.id, record.submittedAt);
       },
     });
-    await afterRecordPersisted({ result, registration: reg });
-    sendJson(res, 201, { ...result, ...(reg ? { ticket: reg.ticket, registrationId: reg.id } : {}) });
+    const delivery = await ctx.delivery.afterRecordPersisted({ result, registration: reg });
+    sendJson(res, 201, { ...result, delivery, ...(reg ? { ticket: reg.ticket, registrationId: reg.id } : {}) });
     return true;
   }
   if (id) throw new MediaError("method_not_allowed", "已提交的验收意见不能修改或删除；要补充请对同一版本再提交一份", 405);

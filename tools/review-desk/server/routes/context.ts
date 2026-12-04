@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import type { Delivery, GithubStatus } from "../delivery.ts";
 import type { DraftStore } from "../drafts.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
 import type { Registration, RegistrationStore } from "../registrations.ts";
@@ -15,6 +16,8 @@ export interface Ctx {
   /** 从待审列表进入：打开登记的视频并绑定登记；视频内容变了（校验值对不上）则拒绝。 */
   openRegistered(reg: Registration): Promise<VideoInfo>;
   transcripts: Transcripts;
+  delivery: Delivery;
+  github: GithubStatus;
 }
 
 /** 路由模块：认领了这个请求就处理并返回 true，否则返回 false。 */

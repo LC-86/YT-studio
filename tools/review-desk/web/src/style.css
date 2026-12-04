@@ -58,3 +58,13 @@ main { max-width: 1500px; }
 .sentence .label { color: #8aa; font-size: 12px; flex: none; }
 .sentence .text { flex: 1; font-size: 16px; line-height: 1.4; }
 .spoken { margin: 4px 0; font-size: 12px; color: #9ab; }
+
+.warning { background: #4a3b12; border: 1px solid #d4a72c; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+.undelivered { border: 1px solid #d4a72c; border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.undelivered h2 { margin: 0 0 4px; font-size: 16px; }
+.delivery { border-top: 1px solid #333a46; margin-top: 8px; padding-top: 6px; }
+.delivery ul { margin: 4px 0 8px; padding-left: 18px; }
+.delivery p { margin: 4px 0; font-weight: 600; }
+.delivery.ok p { color: #66bb6a; }
+.delivery .error-text { color: #ff8a80; }
+.delivery .reason { color: #ffab91; font-size: 12px; white-space: pre-wrap; word-break: break-all; }

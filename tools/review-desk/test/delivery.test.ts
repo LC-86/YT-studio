@@ -1,0 +1,374 @@
+import { execFileSync } from "node:child_process";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import { startServer, type RunningServer } from "../server/app.ts";
+import { FakeCommentOutlet, ghCommentOutlet } from "../server/outlets.ts";
+import { makeVideo, shasum, tempDir } from "./fixtures.ts";
+
+const work = tempDir();
+const servers: RunningServer[] = [];
+afterAll(async () => {
+  await Promise.all(servers.map((s) => s.close()));
+});
+let counter = 0;
+const source = makeVideo(work, "source.mp4", { fps: "25", seconds: 4 }); // 100 帧
+
+const git = (cwd: string, ...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+const gitDir = (dir: string, ...args: string[]) => execFileSync("git", ["--git-dir", dir, ...args], { encoding: "utf8" }).trim();
+
+interface BootOpts {
+  branch?: string;
+  remote?: boolean;
+  /** 远端是否已有该分支（默认有） */
+  remoteHasBranch?: boolean;
+  outlet?: FakeCommentOutlet;
+  timeoutMs?: number;
+  wordTiming?: boolean;
+}
+
+/** 临时仓库 + 本机裸仓库做远端；评论出口是假的。 */
+async function boot(o: BootOpts = {}) {
+  const n = counter++;
+  const branch = o.branch ?? "main";
+  const stateDir = join(work, `state-${n}`);
+  const repo = join(work, `repo-${n}`);
+  const bare = join(work, `remote-${n}.git`);
+  mkdirSync(repo, { recursive: true });
+  git(repo, "init", "-q", "-b", "main");
+  git(repo, "config", "user.name", "测试");
+  git(repo, "config", "user.email", "t@example.com");
+  writeFileSync(join(repo, "README.md"), "hello\n");
+  writeFileSync(join(repo, "tracked.txt"), "one\n");
+  git(repo, "add", "."); git(repo, "commit", "-q", "-m", "初始");
+  if (o.remote !== false) {
+    execFileSync("git", ["init", "-q", "--bare", "-b", "main", bare]);
+    git(repo, "remote", "add", "origin", bare);
+    git(repo, "push", "-q", "origin", "main");
+  }
+  if (branch !== "main") git(repo, "checkout", "-q", "-b", branch);
+  else if (o.remote !== false) git(repo, "branch", "-q", "--set-upstream-to=origin/main");
+  if (o.remote !== false && branch !== "main" && o.remoteHasBranch) git(repo, "push", "-q", "origin", branch);
+
+  const videoDir = join(work, `video-${n}`);
+  mkdirSync(videoDir, { recursive: true });
+  const videoPath = join(videoDir, "成片.mp4");
+  copyFileSync(source, videoPath);
+  const recordDir = join(repo, "episodes", "ep01", "reviews");
+  const outlet = o.outlet ?? new FakeCommentOutlet();
+  let s: RunningServer;
+  const start = async () => {
+    s = await startServer({ stateDir, port: 0, commentOutlet: outlet, deliveryTimeoutMs: o.timeoutMs });
+    servers.push(s);
+  };
+  await start();
+  const call = (method: string, path: string, body?: unknown) =>
+    fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  let wordTimingPath: string | undefined;
+  if (o.wordTiming) {
+    wordTimingPath = join(videoDir, "words.json");
+    writeFileSync(
+      wordTimingPath,
+      JSON.stringify({ words: [{ text: "这里", start: 0.0, end: 0.5 }, { text: "有问题。", start: 0.5, end: 1.5 }, { text: "下一句。", start: 2.0, end: 3.0 }] }),
+    );
+  }
+  const reg = async (ticket = 12) => {
+    const res = await call("POST", "/api/registrations", { videoPath, ticket, recordDir, repoPath: repo, wordTimingPath });
+    expect(res.status).toBeLessThan(300);
+    return res.json();
+  };
+  const sha = shasum(videoPath);
+  const open = async () => {
+    const r = await reg();
+    const res = await call("POST", `/api/registrations/${r.id}/open`);
+    expect(res.status).toBe(200);
+    return r;
+  };
+  const note = (body: object) => call("POST", `/api/videos/${sha}/draft/annotations`, body).then((r) => r.json());
+  const submit = async (verdict = "needs-revision") => {
+    const res = await call("POST", `/api/videos/${sha}/reviews`, { verdict });
+    return { res, body: await res.json() };
+  };
+  const restart = async () => {
+    await s.close();
+    await start();
+  };
+  return { call, open, note, submit, restart, outlet, repo, bare, stateDir, videoDir, videoPath, recordDir, sha, branch, url: () => s.url };
+}
+type T = Awaited<ReturnType<typeof boot>>;
+const recordTouches = (repo: string) => git(repo, "log", "--format=%H", "--", "episodes").split("\n").filter(Boolean);
+
+async function oneNote(t: T, over: object = {}) {
+  await t.open();
+  await t.note({ startFrame: 10, text: "字幕遮住了图", ...over });
+}
+
+describe("提交后自动送达：Git 提交与推送", () => {
+  it("提交产生一次提交，只含记录文件；中文说明含票号和结论；远端收到；通过评论出口发评论", async () => {
+    const t = await boot();
+    await oneNote(t);
+    await t.note({ startFrame: 30, text: "建议统一字体", destination: "channel-rule" });
+    const before = git(t.repo, "rev-parse", "HEAD");
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(body.delivery).toMatchObject({ delivered: true, git: { state: "done" }, comment: { state: "done" } });
+
+    const head = git(t.repo, "rev-parse", "HEAD");
+    expect(git(t.repo, "rev-parse", "HEAD~1")).toBe(before);
+    const rel = `episodes/ep01/reviews/${body.recordPath.split("/").pop()}`;
+    expect(git(t.repo, "show", "--name-status", "--format=%s", head)).toBe(`验收意见：#12 需返修（2 条）\n\nA\t${rel}`);
+    expect(gitDir(t.bare, "rev-parse", "main")).toBe(head); // 远端收到
+    expect(t.outlet.posts).toHaveLength(1);
+    expect(t.outlet.posts[0]).toMatchObject({ ticket: 12, repoPath: t.repo });
+    expect(t.outlet.calls).toEqual(["post"]); // 只发评论，不关票
+  });
+
+  it("工作区里已暂存、未暂存、未跟踪的改动原样保留，不被带进提交", async () => {
+    const t = await boot();
+    await oneNote(t);
+    writeFileSync(join(t.repo, "staged.txt"), "staged\n");
+    git(t.repo, "add", "staged.txt");
+    writeFileSync(join(t.repo, "tracked.txt"), "one\nmodified\n");
+    writeFileSync(join(t.repo, "untracked.txt"), "u\n");
+    writeFileSync(join(t.repo, "README.md"), "hello\nstaged-edit\n");
+    git(t.repo, "add", "README.md");
+    writeFileSync(join(t.repo, "README.md"), "hello\nstaged-edit\nunstaged-edit\n");
+    const status = git(t.repo, "status", "--porcelain");
+    const cached = git(t.repo, "diff", "--cached", "--name-status");
+    const cachedPatch = git(t.repo, "diff", "--cached");
+    const worktreePatch = git(t.repo, "diff");
+
+    const { body } = await t.submit();
+    expect(body.delivery.delivered).toBe(true);
+    expect(git(t.repo, "show", "--name-only", "--format=", "HEAD").split("\n")).toHaveLength(1);
+    expect(git(t.repo, "status", "--porcelain")).toBe(status);
+    expect(git(t.repo, "diff", "--cached", "--name-status")).toBe(cached);
+    expect(git(t.repo, "diff", "--cached")).toBe(cachedPatch);
+    expect(git(t.repo, "diff")).toBe(worktreePatch);
+    expect(readFileSync(join(t.repo, "untracked.txt"), "utf8")).toBe("u\n");
+  });
+
+  it("推送到当前分支的同名分支；远端没有该分支时创建它", async () => {
+    const t = await boot({ branch: "feature-x" });
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery.delivered).toBe(true);
+    expect(body.delivery.git.branch).toBe("feature-x");
+    expect(gitDir(t.bare, "rev-parse", "feature-x")).toBe(git(t.repo, "rev-parse", "HEAD"));
+    expect(gitDir(t.bare, "rev-parse", "main")).not.toBe(git(t.repo, "rev-parse", "HEAD"));
+  });
+
+  it("分离头指针：按未送达处理并说明原因，不提交、不发评论", async () => {
+    const t = await boot();
+    git(t.repo, "checkout", "-q", "--detach");
+    const head = git(t.repo, "rev-parse", "HEAD");
+    await oneNote(t);
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(existsSync(body.recordPath)).toBe(true);
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "failed", code: "detached_head" }, comment: { state: "waiting" } });
+    expect(body.delivery.git.error).toContain("分离头指针");
+    expect(git(t.repo, "rev-parse", "HEAD")).toBe(head);
+    expect(t.outlet.posts).toHaveLength(0);
+  });
+
+  it("仓库没有远端：按未送达处理并说明原因，不发评论", async () => {
+    const t = await boot({ remote: false });
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "failed", code: "no_remote" } });
+    expect(body.delivery.git.error).toContain("没有配置远端");
+    expect(t.outlet.posts).toHaveLength(0);
+  });
+
+  it("推送被远端拒绝（分支落后）：未送达，显示拒绝原因，不自动合并，不发评论；同步后重试送达，只有一次提交", async () => {
+    const t = await boot();
+    const other = join(work, `other-${counter}`);
+    execFileSync("git", ["clone", "-q", t.bare, other]);
+    git(other, "config", "user.name", "别人"); git(other, "config", "user.email", "o@example.com");
+    writeFileSync(join(other, "x.txt"), "x\n");
+    git(other, "add", "."); git(other, "commit", "-q", "-m", "远端新提交"); git(other, "push", "-q", "origin", "main");
+    const remoteTip = gitDir(t.bare, "rev-parse", "main");
+
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "failed", code: "push_rejected" } });
+    expect(body.delivery.git.error).toMatch(/落后|拒绝/);
+    expect(body.delivery.git.error).toMatch(/rejected|fetch first|non-fast-forward/);
+    expect(t.outlet.posts).toHaveLength(0);
+    expect(gitDir(t.bare, "rev-parse", "main")).toBe(remoteTip);
+    expect(git(t.repo, "log", "--format=%s", "-3")).not.toContain("Merge"); // 没有自动合并
+
+    const again = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(again.git.state).toBe("failed"); // 还没同步，仍被拒，且不产生第二次提交
+    expect(recordTouches(t.repo)).toHaveLength(1);
+
+    git(t.repo, "pull", "-q", "--rebase", "origin", "main"); // 主编/Agent 自己同步
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok).toMatchObject({ delivered: true, git: { state: "done" }, comment: { state: "done" } });
+    expect(recordTouches(t.repo)).toHaveLength(1);
+    expect(gitDir(t.bare, "rev-parse", "main")).toBe(git(t.repo, "rev-parse", "HEAD"));
+    expect(t.outlet.posts).toHaveLength(1);
+    expect(t.outlet.posts[0].body).toContain(ok.git.commit.slice(0, 12)); // 变基后评论里是现在的提交号
+  });
+});
+
+describe("提交后自动送达：评论与重试", () => {
+  it("评论失败：记录与推送都在，标未送达；重试只发评论，不产生第二次提交；之后再重试什么都不做", async () => {
+    const t = await boot();
+    t.outlet.failNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "failed" } });
+    expect(body.delivery.comment.error).toContain("模拟");
+    const head = git(t.repo, "rev-parse", "HEAD");
+    expect(gitDir(t.bare, "rev-parse", "main")).toBe(head);
+    expect(t.outlet.posts).toHaveLength(0);
+
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok).toMatchObject({ delivered: true, git: { state: "done" }, comment: { state: "done" } });
+    expect(git(t.repo, "rev-parse", "HEAD")).toBe(head);
+    expect(recordTouches(t.repo)).toHaveLength(1);
+    expect(t.outlet.posts).toHaveLength(1);
+
+    const third = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(third.delivered).toBe(true);
+    expect(t.outlet.posts).toHaveLength(1);
+  });
+
+  it("评论出口超时算未送达，不使提交失败；记录仍在", async () => {
+    const t = await boot({ timeoutMs: 300 });
+    t.outlet.hang = true;
+    await oneNote(t);
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(existsSync(body.recordPath)).toBe(true);
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "failed" } });
+    expect(body.delivery.comment.error).toContain("超时");
+    t.outlet.hang = false;
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok.delivered).toBe(true);
+  });
+
+  it("服务重启后未送达的意见还能列出并重试；已送达的默认不列", async () => {
+    const t = await boot();
+    t.outlet.failNext = 1;
+    await oneNote(t);
+    const { body } = await t.submit();
+    await t.restart();
+    const list = (await (await t.call("GET", "/api/deliveries")).json()).deliveries;
+    expect(list.map((d: any) => d.reviewId)).toEqual([body.id]);
+    expect(list[0]).toMatchObject({ ticket: 12, verdict: "needs-revision", annotationCount: 1, delivered: false });
+    const ok = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json();
+    expect(ok.delivered).toBe(true);
+    expect((await (await t.call("GET", "/api/deliveries")).json()).deliveries).toEqual([]);
+    expect((await (await t.call("GET", "/api/deliveries?status=all")).json()).deliveries).toHaveLength(1);
+    expect((await (await t.call("GET", `/api/deliveries/${body.id}`)).json()).delivered).toBe(true);
+    expect((await t.call("GET", "/api/deliveries/nope")).status).toBe(404);
+    expect((await t.call("POST", "/api/deliveries/nope/retry")).status).toBe(404);
+  });
+
+  it("通过的结论同样只发评论，不关票；评论正文是记录的可读版本", async () => {
+    const t = await boot({ wordTiming: true });
+    await t.open();
+    await t.note({ startFrame: 12, text: "统一字体", destination: "channel-rule" }); // 0.48 秒，在第一句里
+    await t.note({ startFrame: 60, endFrame: 70, text: "第二处\n换行", destination: "channel-rule" });
+    const { body } = await t.submit("approved");
+    expect(body.delivery.delivered).toBe(true);
+    expect(t.outlet.calls).toEqual(["post"]);
+    const text = t.outlet.posts[0].body;
+    const rel = `episodes/ep01/reviews/${body.recordPath.split("/").pop()}`;
+    const commit = git(t.repo, "rev-parse", "HEAD");
+    expect(text).toContain("验收意见：通过（2 条）");
+    expect(text).toContain(t.sha.slice(0, 12));
+    expect(text).not.toContain(t.sha); // 只写前 12 位
+    expect(text).toContain("频道规则建议 2 条");
+    expect(text).toContain("本期修改 0 条");
+    expect(text).toContain("00:00.480");
+    expect(text).toContain("帧 12");
+    expect(text).toContain("这里 有问题。"); // 口播句子
+    expect(text).toContain("统一字体");
+    expect(text).toContain("帧 60–70");
+    expect(text).toContain("00:02.400–00:02.800");
+    expect(text).toContain("第二处");
+    expect(text).toContain("换行");
+    expect(text).toContain(rel);
+    expect(text).toContain(commit.slice(0, 12));
+  });
+});
+
+describe("手动选片与登录状态", () => {
+  it("手动选片的提交不产生 Git 提交，也不发评论，响应里没有送达信息", async () => {
+    const t = await boot();
+    const opened = await t.call("POST", "/api/videos/open", { path: t.videoPath });
+    expect(opened.status).toBe(200);
+    await t.note({ startFrame: 5, text: "临时想法" });
+    const before = git(t.repo, "rev-parse", "HEAD");
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(body.delivery ?? null).toBeNull();
+    expect(body.recordPath.startsWith(t.videoDir)).toBe(true);
+    expect(git(t.repo, "rev-parse", "HEAD")).toBe(before);
+    expect(t.outlet.posts).toHaveLength(0);
+    expect((await (await t.call("GET", "/api/deliveries?status=all")).json()).deliveries).toEqual([]);
+  });
+
+  it("未登录：状态接口报未登录；写标注、落盘、Git 推送不受影响，只有评论未送达；登录后重试送达", async () => {
+    const outlet = new FakeCommentOutlet();
+    outlet.loggedIn = false;
+    const t = await boot({ outlet });
+    const st = await (await t.call("GET", "/api/github/status")).json();
+    expect(st).toMatchObject({ loggedIn: false });
+    expect(st.message).toEqual(expect.any(String));
+    await oneNote(t);
+    const { res, body } = await t.submit();
+    expect(res.status).toBe(201);
+    expect(existsSync(body.recordPath)).toBe(true);
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "failed" } });
+    expect(gitDir(t.bare, "rev-parse", "main")).toBe(git(t.repo, "rev-parse", "HEAD"));
+    outlet.loggedIn = true;
+    expect((await (await t.call("GET", "/api/github/status")).json()).loggedIn).toBe(true);
+    expect((await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json()).delivered).toBe(true);
+  });
+});
+
+describe("真实评论出口的命令拼装（用 gh 的替身可执行文件，不碰真实 GitHub）", () => {
+  function stub(exitForAuth: number) {
+    const dir = join(tempDir(), "bin");
+    mkdirSync(dir, { recursive: true });
+    const bin = join(dir, "gh");
+    const log = join(dir, "log.txt");
+    writeFileSync(
+      bin,
+      `#!/bin/sh\n{ echo "ARGS:$*"; echo "CWD:$(pwd)"; echo "STDIN:"; cat; } >> "${log}"\n[ "$1" = auth ] && exit ${exitForAuth}\nexit 0\n`,
+    );
+    chmodSync(bin, 0o755);
+    return { bin, log };
+  }
+
+  it("在登记的仓库检出目录里运行 gh issue comment <票号>，正文走标准输入；不含关票参数", async () => {
+    const { bin, log } = stub(0);
+    const repo = tempDir("gh-cwd-");
+    await ghCommentOutlet({ bin }).post({ repoPath: repo, ticket: 12, body: "正文第一行\n第二行" });
+    const out = readFileSync(log, "utf8");
+    expect(out).toContain("ARGS:issue comment 12 --body-file -");
+    expect(out).not.toMatch(/close|--repo|-R /);
+    expect(out).toContain(`CWD:${execFileSync("sh", ["-c", "cd '" + repo + "' && pwd -P"], { encoding: "utf8" }).trim()}`);
+    expect(out).toContain("STDIN:\n正文第一行\n第二行");
+  });
+
+  it("登录检查：gh auth status 退出码 0 为已登录，否则未登录；gh 不存在也算未登录", async () => {
+    expect((await ghCommentOutlet({ bin: stub(0).bin }).loginStatus()).loggedIn).toBe(true);
+    const out = await ghCommentOutlet({ bin: stub(1).bin }).loginStatus();
+    expect(out.loggedIn).toBe(false);
+    expect((await ghCommentOutlet({ bin: "/nonexistent/gh" }).loginStatus()).loggedIn).toBe(false);
+  });
+
+  it("gh 失败时 post 抛错并带上原因", async () => {
+    const dir = tempDir();
+    const bin = join(dir, "gh");
+    writeFileSync(bin, "#!/bin/sh\necho 'HTTP 404: Not Found' >&2\nexit 1\n");
+    chmodSync(bin, 0o755);
+    await expect(ghCommentOutlet({ bin }).post({ repoPath: dir, ticket: 1, body: "x" })).rejects.toThrow(/404/);
+  });
+});
