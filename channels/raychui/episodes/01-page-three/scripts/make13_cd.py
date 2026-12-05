@@ -66,7 +66,9 @@ MEDIA = m12.MEDIA
 OUT_REL = "episodes/01-page-three/assets/full/cd"
 OUT = MEDIA / OUT_REL
 WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt13-cd"
-K = 1.25  # 成图像素 / 显示像素
+K = m12.HD_K  # 成图像素 / 显示像素（1080P 成片按 2.0 存；原来 1.25）
+K0 = 1.25  # 旧版倍数：撕边、纸边、留白、投影的像素数按它生成，再放大 S = K / K0 倍，显示几何不变
+S = K / K0
 m12.SAVE_K = K
 SS = m12.SS
 
@@ -203,7 +205,8 @@ def outline_inside(mask: Image.Image, px: int) -> Image.Image:
 
 
 def own_shadow(flat: Path, out: Path, pad=22, ox=5, oy=7, blur=5, alpha=58) -> dict:
-    """自带外形的实物：不加贴纸边，只垫投影（参数同部件库 diecut）。返回和 parts make 一样的 size / window。"""
+    """自带外形的实物：不加贴纸边，只垫投影（参数同部件库 diecut，是 K0 时的像素数，这里乘 S）。返回和 parts make 一样的 size / window。"""
+    pad, ox, oy, blur = round(pad * S), round(ox * S), round(oy * S), blur * S
     fg = Image.open(flat).convert("RGBA")
     W, H = fg.width + 2 * pad, fg.height + 2 * pad
     a = Image.new("L", (W, H), 0)
@@ -215,12 +218,15 @@ def own_shadow(flat: Path, out: Path, pad=22, ox=5, oy=7, blur=5, alpha=58) -> d
     return {"size": [W, H], "window": {"x": pad, "y": pad, "width": fg.width, "height": fg.height}}
 
 
-DEEP_PAD, DEEP_BLUR, DEEP_ALPHA = 40, 10, 0.42  # 成图像素：显示时留白 32、模糊 8（同 make12 第 3 版的观感）
+DEEP_PAD, DEEP_BLUR, DEEP_ALPHA = 40, 10, 0.42  # K0 时的成图像素：显示时留白 32、模糊 8（同 make12 第 3 版的观感）。
+# 深投影不要高清：*-shadow.png 仍按 K0 存（脚本里先把卡面缩回 K0 再做，几何同旧图；已出的旧图直接留用）
 DEEP_OFF = (6, 10)  # 显示像素：深投影相对卡片的偏移（同 build12）
 
 
 def deep_shadow(card: Path, out: Path) -> dict:
     im = Image.open(card).convert("RGBA")
+    if S != 1:
+        im = im.resize((round(im.width / S), round(im.height / S)), Image.LANCZOS)
     p = DEEP_PAD
     mask = Image.new("L", (im.width + 2 * p, im.height + 2 * p), 0)
     mask.paste(im.split()[-1].point(lambda a: 255 if a >= 128 else 0), (p, p))
@@ -974,8 +980,8 @@ def entry(name, res, nature, segments, text, spots):
 
 
 def shadow_entry(name, card_entry, sres):
-    return {"file": f"{name}-shadow.png", "size": sres["size"], "display_width": round(card_entry["display_width"] + 2 * DEEP_PAD / K, 1),
-            "under": card_entry["file"], "offset": [round(DEEP_OFF[0] - DEEP_PAD / K, 1), round(DEEP_OFF[1] - DEEP_PAD / K, 1)],
+    return {"file": f"{name}-shadow.png", "size": sres["size"], "display_width": round(card_entry["display_width"] + 2 * DEEP_PAD / K0, 1),
+            "under": card_entry["file"], "offset": [round(DEEP_OFF[0] - DEEP_PAD / K0, 1), round(DEEP_OFF[1] - DEEP_PAD / K0, 1)],
             "note": "垫在卡下面（z 比卡低），左上角放在卡图左上角 + offset（显示像素）"}
 
 
@@ -1024,11 +1030,11 @@ def main():
             res = own_shadow(flat, out)
         elif edge == "diecut":
             hgt = Image.open(flat).height
-            res = parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", str(hgt), "--seed", str(seed), "--out", str(out))
+            res = parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", repr(hgt / S), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(out))
             fw = Image.open(flat).width
-            res["window"] = {"x": 36, "y": 36, "width": fw, "height": hgt}
+            res["window"] = {"x": 2 * round(18 * S), "y": 2 * round(18 * S), "width": fw, "height": hgt}
         else:
-            res = parts_make("edge", "--style", edge, "--in", str(flat), "--seed", str(seed), "--out", str(out))
+            res = parts_make("edge", "--style", edge, "--in", str(flat), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(out))
         e = entry(name, res, nature, segs, meta["text"], meta["spots"])
         e["edge"] = {"own": "自带外形 + 投影（无贴纸边）", "torn": "parts make edge --style torn", "scissor": "parts make edge --style scissor",
                      "diecut": "parts make edge --style diecut"}[edge] + (f"，seed {seed}" if seed else "")
@@ -1065,7 +1071,7 @@ def main():
     if not only or "stamp-suppose" in only:
         r = parts_make("stamp", "--text", "SUPPOSE…", "--ink", "coral", "--size", "50", "--rotate", "-5", "--seed", "4",
                        "--out", str(OUT / "stamp-suppose.png"))
-        info.append({"file": "stamp-suppose.png", "size": r["size"], "window": None, "display_width": disp(r["size"][0]),
+        info.append({"file": "stamp-suppose.png", "size": r["size"], "window": None, "display_width": round(r["size"][0] / K0, 1),  # 印章像素数与 K 无关，仍按 K0 折算
                      "nature": "illustration", "segments": ["P09"], "text": ["SUPPOSE…"], "spots": {},
                      "edge": "parts make stamp --ink coral --size 50 --rotate -5 --seed 4（印章自带墨色缺口，无纸边）"})
         shown.append(("stamp-suppose", OUT / "stamp-suppose.png"))
@@ -1075,7 +1081,7 @@ def main():
         fb_im = Image.open(OUT / "folder-back.png").convert("RGBA")
         comp = Image.new("RGBA", fb_im.size, (0, 0, 0, 0))
         comp.alpha_composite(fb_im)
-        pad = 22
+        pad = round(22 * S)
         for i, t in enumerate(TABS):
             tab = Image.open(OUT / f"tab-{t[0]}.png").convert("RGBA")
             x = round(i * 110 * K)  # 两张图的投影留白都是 pad，卡面落在口袋 0–590 之间

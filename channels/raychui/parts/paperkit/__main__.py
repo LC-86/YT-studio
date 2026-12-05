@@ -45,10 +45,14 @@ def main(argv=None):
     e.add_argument("--style", choices=["torn", "scissor", "diecut"], required=True,
                    help="torn 撕边照片（v11 earth 照片）；scissor 剪边照片加衬纸（v11 电视）；diecut 抠好的物件加奶油色贴纸边（v11 手机）")
     e.add_argument("--in", dest="src", type=Path, required=True)
-    e.add_argument("--width", type=int, help="torn/scissor：照片内容宽（像素），默认原图宽")
-    e.add_argument("--height", type=int, default=560, help="diecut：物件高（像素），默认 560")
+    e.add_argument("--width", type=float, help="torn/scissor：照片内容宽（像素），默认原图宽")
+    e.add_argument("--height", type=float, default=560, help="diecut：物件高（像素），默认 560")
     e.add_argument("--crop", type=_box, help="先裁原图：x,y,宽,高")
     e.add_argument("--seed", type=int, help="撕口形状，换一个数换一种")
+    e.add_argument("--scale", type=float, default=1.0,
+                   help="出图放大倍数，默认 1（输出与不加这个参数时逐字节相同）。大于 1 时：撕口、纸边、留白、投影按原尺寸的数字生成再放大 scale 倍"
+                        "（同一个 seed 形状不变），--in 应是原尺寸图的 scale 倍像素；--width/--height 仍写原尺寸的数，不写时 torn/scissor 取 图宽÷scale。"
+                        "输出的 size、window 是放大后的像素")
     e.add_argument("--out", type=Path, required=True)
 
     st = rs.add_parser("stamp", help="印章：方章（一行字）或椭圆章（一到几行字）")
@@ -111,19 +115,30 @@ def main(argv=None):
         src = Image.open(a.src)
         if a.crop:
             src = src.crop(a.crop)
+        k = a.scale
+        if k <= 0:
+            sys.exit("--scale 要大于 0")
         if a.style == "torn":
-            w = a.width or src.width
-            im = recipes.torn_photo(src, w, border=18, seed=a.seed if a.seed is not None else 5, jag=8)
-            h = int(w * src.height / src.width)
-            info = _save(im, a.out) | {"window": {"x": 18 + 18, "y": 18 + 18, "width": w, "height": h}}
+            if k == 1:
+                w = int(a.width) if a.width else src.width
+                im = recipes.torn_photo(src, w, border=18, seed=a.seed if a.seed is not None else 5, jag=8)
+                h = int(w * src.height / src.width)
+                info = _save(im, a.out) | {"window": {"x": 18 + 18, "y": 18 + 18, "width": w, "height": h}}
+            else:
+                w = a.width or src.width / k
+                im = recipes.torn_photo(src, w, border=18, seed=a.seed if a.seed is not None else 5, jag=8, scale=k)
+                pad = recipes._px(18, k)
+                cw = recipes._px(w, k)
+                info = _save(im, a.out) | {"window": {"x": pad + pad, "y": pad + pad, "width": cw, "height": round(cw * src.height / src.width)}}
         elif a.style == "scissor":
-            w = a.width or src.width
-            im = recipes.photo_cutout(src, w, seed=a.seed if a.seed is not None else 8, border=12, backer=10, jag=6)
-            info = _save(im, a.out) | {"window": recipes.cutout_window(w, src.width, src.height, border=12, backer=10)}
+            w = a.width or (src.width if k == 1 else src.width / k)
+            w = int(w) if k == 1 else w
+            im = recipes.photo_cutout(src, w, seed=a.seed if a.seed is not None else 8, border=12, backer=10, jag=6, scale=k)
+            info = _save(im, a.out) | {"window": recipes.cutout_window(w, src.width, src.height, border=12, backer=10, scale=k)}
         else:
             if src.mode != "RGBA" or src.getextrema()[3][0] == 255:
                 sys.exit("diecut 要一张抠好背景（带透明）的图")
-            info = _save(recipes.diecut(src, a.height, seed=a.seed if a.seed is not None else 4), a.out)
+            info = _save(recipes.diecut(src, int(a.height) if k == 1 else a.height, seed=a.seed if a.seed is not None else 4, scale=k), a.out)
     elif a.recipe == "stamp":
         ink = _rgb(a.ink, recipes.INKS)
         font = media.font("PermanentMarker-Regular.ttf")

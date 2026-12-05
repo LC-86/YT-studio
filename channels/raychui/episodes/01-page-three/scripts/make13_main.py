@@ -28,7 +28,8 @@ WOOD_EDGE = (196, 168, 118, 255)
 INK = (34, 34, 34, 255)
 MARGIN = 40  # 尺子两端 0 和满格离尺边的距离（显示像素）
 H = 96  # 尺子高（显示像素）
-SAVE = 1.25  # 存图倍数
+SAVE = m.HD_K  # 存图倍数（1080P 成片按 2.0 存；原来 1.25）
+SAVE0 = 1.25  # 旧倍数：深投影仍按它存（投影不要高清）
 
 
 def ruler(path: Path, length: int, total: float, major: list[tuple[float, str]], minor_step: float, fine: tuple[float, float] | None = None):
@@ -67,7 +68,7 @@ def main():
     info["ruler-2h"] = ruler(OUT / "ruler-2h.png", 760, 7200, [(0, "0"), (1800, "30 min"), (3600, "1 h"), (5400, "1 h 30"), (7200, "2 h")], 900)
     info["ruler-10s"] = ruler(OUT / "ruler-10s.png", 900, 10, [(v, f"{v} s" if v else "0 s") for v in range(0, 11, 2)], 1, fine=(1, 0.1))
     for name in ("ruler-2h", "ruler-10s"):
-        m.deep_shadow(OUT / f"{name}.png", OUT / f"{name}-shadow.png")
+        m.deep_shadow(OUT / f"{name}.png", OUT / f"{name}-shadow.png", shrink=SAVE / SAVE0)
         im = m.Image.open(OUT / f"{name}.png")
         info[name].update({"file": f"{name}.png", "size": list(im.size), "display_width": info[name]["length"],
                            "window": {"x": 0, "y": 0, "width": im.size[0], "height": im.size[1]},

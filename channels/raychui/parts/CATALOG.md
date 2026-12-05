@@ -106,7 +106,7 @@ parts make edge --style scissor --in tv.jpg   --width 520 --out <本期素材根
 parts make edge --style diecut  --in phone-cutout.png --height 560 --out <本期素材根>/live/phone.png
 ```
 
-`--width` 是照片内容的宽（像素），`--crop x,y,宽,高` 先裁原图，`--seed` 换撕口形状。`diecut` 要一张已经抠掉背景（带透明）的图。命令输出一行 JSON：`size` 是成图大小，`window` 是原图内容在成图里的位置，正好是会动贴纸的 `window` 和 `frameSize`。
+`--width` 是照片内容的宽（像素），`--crop x,y,宽,高` 先裁原图，`--seed` 换撕口形状。`diecut` 要一张已经抠掉背景（带透明）的图。`--scale k`（默认 1，不写时输出与以前逐字节相同）出高清图：撕口、纸边、留白、投影按原尺寸的数字生成（同一个 seed 形状不变）再放大 k 倍，`--in` 给 k 倍像素的原图，`--width` / `--height` 仍写原尺寸的数（`torn` `scissor` 不写 `--width` 时取图宽 ÷ k），输出的 `size` `window` 是放大后的像素。命令输出一行 JSON：`size` 是成图大小，`window` 是原图内容在成图里的位置，正好是会动贴纸的 `window` 和 `frameSize`。
 
 ## `live-sticker` 会动的贴纸
 

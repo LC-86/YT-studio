@@ -51,6 +51,9 @@ PARTS = Path(__file__).resolve().parents[3] / "parts" / "parts"
 
 SS = 2  # 先按 2 倍画，再缩小，字边更干净
 SAVE_K = 1.0  # 存图时再放大的倍数（第 2 版的卡片按显示大小存，仍是从 2 倍缩下来）
+# 成片 1080P（镜头放大 1.5 倍）后，画面上放得大的图按 HD_K 倍存（SS = 2，所以 2.0 是不缩小的原画）。
+# 显示几何不变：存图倍数从旧倍数 k0 升到 k 时，`parts make edge --scale k/k0`，撕口、纸边、留白、投影按 k0 时的样子放大。
+HD_K = 2.0
 PAPER = (253, 252, 248, 255)
 NAVY = (27, 42, 74, 255)
 INK = (40, 44, 52, 255)
@@ -405,26 +408,27 @@ def main_v2():
     WORK.mkdir(parents=True, exist_ok=True)
     info = {}
     global SAVE_K
-    jobs = [  # (名字, 画法, 撕边种子, 存图倍数)
-        ("page3-sheet", page3_sheet_v2, "3", 1.0),
-        ("card-ask", card_ask, "21", 1.0),
-        ("card-meeting", card_meeting, "22", 1.1),
-        ("card-decision-1", lambda p: card_decision(p, 1), "23", 1.12),
-        ("card-decision-2", lambda p: card_decision(p, 2), "24", 1.12),
-        ("card-decision-3", lambda p: card_decision(p, 3), "25", 1.12),
-        ("card-backtest", card_backtest, "26", 1.25),
-        ("card-parallel", card_parallel, "27", 1.25),
-        ("calendar-q3", calendar_v2, "28", 1.25),
-        ("calendar-q4", lambda p: calendar_v2(p, "Q4 CALENDAR", ("OCT", "NOV", "DEC"), "Oct – Dec · illustrative"), "29", 0.8),
-        ("past-q1", lambda p: past_report(p, "Q1", [(70, 84), (52, 60), (88, 80)]), "30", 1.0),
-        ("past-q2", lambda p: past_report(p, "Q2", [(84, 96), (60, 66), (80, 92)]), "31", 1.0),
+    # (名字, 画法, 撕边种子, 存图倍数 k, 旧版存图倍数 k0)：k 比 k0 高的，撕边按 k0 的样子放大 k/k0 倍（--scale）
+    jobs = [
+        ("page3-sheet", page3_sheet_v2, "3", HD_K, 1.0),
+        ("card-ask", card_ask, "21", HD_K, 1.0),
+        ("card-meeting", card_meeting, "22", HD_K, 1.1),
+        ("card-decision-1", lambda p: card_decision(p, 1), "23", 1.12, 1.12),
+        ("card-decision-2", lambda p: card_decision(p, 2), "24", 1.12, 1.12),
+        ("card-decision-3", lambda p: card_decision(p, 3), "25", 1.12, 1.12),
+        ("card-backtest", card_backtest, "26", HD_K, 1.25),
+        ("card-parallel", card_parallel, "27", HD_K, 1.25),
+        ("calendar-q3", calendar_v2, "28", HD_K, 1.25),
+        ("calendar-q4", lambda p: calendar_v2(p, "Q4 CALENDAR", ("OCT", "NOV", "DEC"), "Oct – Dec · illustrative"), "29", 1.4, 0.8),
+        ("past-q1", lambda p: past_report(p, "Q1", [(70, 84), (52, 60), (88, 80)]), "30", HD_K, 1.0),
+        ("past-q2", lambda p: past_report(p, "Q2", [(84, 96), (60, 66), (80, 92)]), "31", HD_K, 1.0),
     ]
-    for name, fn, seed, k in jobs:
+    for name, fn, seed, k, k0 in jobs:
         flat = WORK / f"v2-{name}-flat.png"
         SAVE_K = k
         fn(flat)
         SAVE_K = 1.0
-        info[name] = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", seed, "--out", str(out / f"{name}.png"))
+        info[name] = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", seed, *scale_args(k, k0), "--out", str(out / f"{name}.png"))
     (out / "info.json").write_text(json.dumps(info, indent=1) + "\n")
     print(json.dumps({k: {"size": v["size"], "window": v["window"]} for k, v in info.items()}), file=sys.stderr)
     import hashlib
@@ -454,9 +458,12 @@ def card_decision_v3(path: Path, n: int):
     c.save(path)
 
 
-def deep_shadow(card: Path, out: Path):
-    """白卡叠白卡时的深投影：取卡面（撕边图里不透明的部分），放大留白后模糊，存成一张垫在卡下面的图。"""
+def deep_shadow(card: Path, out: Path, shrink: float = 1.0):
+    """白卡叠白卡时的深投影：取卡面（撕边图里不透明的部分），放大留白后模糊，存成一张垫在卡下面的图。
+    shrink > 1：卡图是高清重出的（像素多 shrink 倍），先缩回旧倍数再做——投影不要高清，几何和旧图一致。"""
     im = Image.open(card).convert("RGBA")
+    if shrink != 1:
+        im = im.resize((round(im.width / shrink), round(im.height / shrink)), Image.LANCZOS)
     paper = im.split()[-1].point(lambda a: 255 if a >= 128 else 0)
     p = SHADOW_PAD
     mask = Image.new("L", (im.width + 2 * p, im.height + 2 * p), 0)
@@ -478,10 +485,10 @@ def main_v3():
     for n, seed in ((1, "23"), (2, "24"), (3, "25")):  # 撕口种子同第 2 版，纸边形状不变
         name = f"card-decision-{n}"
         flat = WORK / f"v3-{name}-flat.png"
-        SAVE_K = 1.12
+        SAVE_K = HD_K  # 原来 1.12；画面上放大到 1.51 倍
         card_decision_v3(flat, n)
         SAVE_K = 1.0
-        info[name] = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", seed, "--out", str(out / f"{name}.png"))
+        info[name] = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", seed, *scale_args(HD_K, 1.12), "--out", str(out / f"{name}.png"))
     for name in ("card-meeting", "card-backtest", "card-parallel", "calendar-q3", "calendar-q4", "past-q1", "past-q2"):
         deep_shadow(v2 / f"{name}.png", out / f"{name}-shadow.png")
     for n in (1, 2, 3):
@@ -495,6 +502,11 @@ def main_v3():
 
 
 # ---------------------------------------------------------------- 工序
+def scale_args(k: float, k0: float) -> list:
+    """存图倍数从 k0 升到 k：撕边按 k0 时的样子放大 k/k0 倍；没升就不加参数（输出与以前逐字节相同）。"""
+    return [] if k == k0 else ["--scale", repr(k / k0)]
+
+
 def parts_make(*args: str) -> dict:
     r = subprocess.run([str(PARTS), "make", *args], capture_output=True, text=True)
     if r.returncode != 0:
@@ -508,7 +520,10 @@ def main():
     info = {}
     page3_sheet(WORK / "page3-flat.png")
     info["page3-sheet"] = parts_make("edge", "--style", "torn", "--in", str(WORK / "page3-flat.png"), "--seed", "3", "--out", str(OUT / "page3-sheet.png"))
+    global SAVE_K
+    SAVE_K = HD_K  # page3-q3 叠在第三页上，画面上放大到 1.46 倍，按 2 倍存（原来 1 倍）
     page3_q3(OUT / "page3-q3.png")
+    SAVE_K = 1.0
     records(WORK / "orders-flat.png", "ORDER RECORDS", "Jul – Sep · every order", [("DATE", 70), ("ORDER", 90), ("REGION", 90), ("AMOUNT", 90)], 7)
     info["records-orders"] = parts_make("edge", "--style", "torn", "--in", str(WORK / "orders-flat.png"), "--seed", "11", "--out", str(OUT / "records-orders.png"))
     records(WORK / "tickets-flat.png", "SUPPORT TICKETS", "Jul – Sep · customer notes", [("DATE", 70), ("TOPIC", 150), ("STATUS", 120)], 13)
