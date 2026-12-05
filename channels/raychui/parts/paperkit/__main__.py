@@ -1,4 +1,4 @@
-"""parts make <edge|stamp|sticky|tape|clip> ... | parts media <verify|sync>   (run through channels/raychui/parts/parts; see README.md)"""
+"""parts make <edge|stamp|sticky|tape|clip|plane> ... | parts media <verify|sync>   (run through channels/raychui/parts/parts; see README.md)"""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import clip, media, recipes
+from . import clip, media, plane, recipes
 
 
 def _rgb(value: str, named: dict) -> tuple:
@@ -86,6 +86,12 @@ def main(argv=None):
     cp.add_argument("--loop-fade", type=int, default=12, help="视频比要播的短时，循环接缝处交叉淡化的帧数")
     cp.add_argument("--out", type=Path, required=True, help="输出目录，写 f-000.png …")
 
+    pl = rs.add_parser("plane", help="纸飞机道具（01-page-three）：方格纸折的纸飞机，前后两层，小炸站在里面飞")
+    pl.add_argument("--width", type=int, default=1400, help="出图宽（像素），默认 1400（1080 高画面里最大显示约 700 的两倍）")
+    pl.add_argument("--zig-height", type=float, default=500, help="按小炸显示高（画布像素，route.json 的 zig.height）算道具的挂法，默认 500")
+    pl.add_argument("--seed", type=int, default=13, help="笔触抖动")
+    pl.add_argument("--out", type=Path, required=True, help="输出目录：front.png、back.png、preview.png")
+
     md = sub.add_parser("media", help="部件库贴图（频道大文件库 paper/）")
     md.add_argument("action", choices=["verify", "sync"])
 
@@ -135,6 +141,12 @@ def main(argv=None):
     elif a.recipe == "tape":
         rgb = _rgb(a.color, recipes.TAPES)
         info = _save(recipes.tape(rgb, w=a.length, h=a.thickness, rot=a.angle, seed=a.seed), a.out)
+    elif a.recipe == "plane":
+        front, back, meta = plane.paper_plane(a.width, seed=a.seed)
+        a.out.mkdir(parents=True, exist_ok=True)
+        for name, im in (("front", front), ("back", back), ("preview", plane.preview(front, back))):
+            im.save(a.out / f"{name}.png")
+        info = {"out": str(a.out), **meta, "items": {"zigHeight": a.zig_height, **plane.item_params(meta, a.zig_height)}}
     else:
         info = clip.make(a.src, a.out, a.size, a.seconds, fps=a.fps, fit=a.fit, mask=a.mask, loop_fade=a.loop_fade)
     print(json.dumps(info, ensure_ascii=False))

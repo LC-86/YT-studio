@@ -36,4 +36,6 @@
 
 share、save 不另做手势，用 `present` 或 `talk` 带过。
 
+第一期本期新做的纸飞机动作 `plane_takeoff`、`plane_fly`、`plane_land`（不进库，预览 `previews/plane_*.png`）和纸飞机道具的写法见期目录 `episodes/01-page-three/plane/README.md`。
+
 库里没有的动作（例如贴、揭、盖）记入素材单，由 07 补做。

@@ -43,6 +43,15 @@ EPISODE_ACTIONS = {
     "shrug": dict(clip=4.0, preview=(0.0, 0.1, 0.2, 0.4, 0.8, 2.0)),
     "surprise": dict(clip=4.0, preview=(0.0, 0.08, 0.16, 0.3, 0.6, 1.2)),
     "nod": dict(clip=4.0, preview=(0.0, 0.1, 0.22, 0.45, 0.67, 1.4)),
+    # 纸飞机（#13，全片只用一次）：K 章之后坐纸飞机回到第一行。姿势在 zigkit/plane_poses.py，侧身、朝飞行方向；
+    # 纸飞机是挂在脚底点上的前后两层道具（parts make plane），他站在里面，手扶两翼与机身的折痕。
+    # - plane_takeoff 起飞（约 1.2 秒）：站在铺在脚边的纸飞机里，0.3 秒蹲下扶住折痕，0.42 秒跳到最高，0.55 秒落回、
+    #   0.75 秒蹲稳，0.9 秒起出现速度线（路线从这时起让他离地）。
+    # - plane_fly 飞（约 5.5 秒）：蹲着扶住、前倾，慢慢摇摆起伏，头后有速度线；没有走路步态。
+    # - plane_land 落地（约 1.2 秒）：0.2 秒随飞机触地一沉，0.6 秒松手站起，两臂张开晃两下，1 秒站稳；飞机留在脚边。
+    "plane_takeoff": dict(clip=1.2, preview=(0.0, 0.2, 0.42, 0.6, 0.8, 1.1)),
+    "plane_fly": dict(clip=5.5, preview=(0.0, 0.5, 1.0, 1.5, 2.0, 2.5)),
+    "plane_land": dict(clip=1.2, preview=(0.0, 0.15, 0.35, 0.6, 0.8, 1.1)),
 }
 # 片尾结束语（频道固定资产，#13）：小炸从全景跳到镜头前，面向观众说结束语，各句配一个手势，挥手收尾。姿势写在
 # zigkit/outro_poses.py，同 episode_poses.py 的做法，不改 engine/。库里没有片段，取用时当场补画；结束语里他画得大，
@@ -56,3 +65,6 @@ OUTRO_ACTIONS = {
 }
 # 取用时认的动作 = 库里的 + 本期新做的 + 片尾的；zig build、库清单只管 ACTIONS。
 TAKEABLE = {**ACTIONS, **EPISODE_ACTIONS, **OUTRO_ACTIONS}
+
+# `zig previews` 出预览图的动作（库里没有片段、当场补画的）：结束语五个、纸飞机三个
+EXTRA_PREVIEWS = {**OUTRO_ACTIONS, **{k: EPISODE_ACTIONS[k] for k in ("plane_takeoff", "plane_fly", "plane_land")}}

@@ -97,7 +97,7 @@ channels/raychui/zig/zig take --track <本期目录>/zig-track.json --out <本�
 ```bash
 channels/raychui/zig/zig build    # 把 11 个动作 × 两个朝向画进 $RAYCHUI_MEDIA_ROOT/zig/frames，重写 media.sha256、library/、previews/
 channels/raychui/zig/zig verify   # 逐个核对大文件库里的帧与 media.sha256
-channels/raychui/zig/zig previews # 画片尾结束语动作的预览图（previews/，库里没有这些动作，不进库清单）
+channels/raychui/zig/zig previews # 画片尾结束语动作和纸飞机动作的预览图（previews/，库里没有这些动作，不进库清单）
 channels/raychui/zig/zig test     # 全部检查，约 30 秒
 ```
 
