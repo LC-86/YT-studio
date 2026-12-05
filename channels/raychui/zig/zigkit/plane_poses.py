@@ -12,7 +12,7 @@ Points below are engine units from his feet: x toward the way he faces, y up.
 """
 import math
 
-from canvas.hero import ACTS, _f, _p
+from canvas.hero import ACTS, BLEND, _f, _p
 from canvas.kids import KID
 from doodle.engine import clamp, eio, lerp
 
@@ -116,6 +116,24 @@ def plane_land(u):
     pose = _arms(_p(hip=2 * dip, **legs), hands)
     face = _f(eyes="happy", mouth="open") if u < L["up"] else _f(mouth="smile")
     return pose, face, "side", ["speed"] if u < L["touch"] else []
+
+
+PLANE_ACTS = frozenset(("plane_takeoff", "plane_fly", "plane_land"))
+
+
+def draws_plane(acts, t):
+    """True when the frame at film time t draws a paper-plane act, mirroring canvas.hero.pose_at: the current act, or
+    the previous one while the current one is still blending out of it (u < BLEND). Such a frame has no ground shadow
+    (the plane prop sits on his feet, and the soft grey ellipse showed through under its body)."""
+    cur = None
+    for i, (t0, _) in enumerate(acts):
+        if t >= t0:
+            cur = i
+    if cur is None:
+        return False
+    if acts[cur][1] in PLANE_ACTS:
+        return True
+    return cur > 0 and t - acts[cur][0] < BLEND and acts[cur - 1][1] in PLANE_ACTS
 
 
 ACTS.update(plane_takeoff=plane_takeoff, plane_fly=plane_fly, plane_land=plane_land)

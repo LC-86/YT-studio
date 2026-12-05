@@ -175,7 +175,15 @@ def _to_sprite(pt):
 def _draw(p, s: State):
     for _, name in s.acts:
         ensure_act(name)
-    info = kids.kid(p, s.t, CX, GY, list(s.acts), design=DESIGN, facing=s.facing, vx=s.vx, seed=SEED, scale=SC)
+    if plane_poses.draws_plane(s.acts, s.t):
+        # No ground shadow under the paper plane: kids.kid() draws it as the only black alpha-.08 poly, so skip that
+        # one call (engine untouched; every other frame, and its fingerprint, is unchanged).
+        orig_poly = p.poly
+        p.poly = lambda pts, c, a=1.0, seed=3: None if (c == (0, 0, 0) and a == .08) else orig_poly(pts, c, a, seed)
+    try:
+        info = kids.kid(p, s.t, CX, GY, list(s.acts), design=DESIGN, facing=s.facing, vx=s.vx, seed=SEED, scale=SC)
+    finally:
+        p.__dict__.pop("poly", None)
     # The outro's acts add a few strokes on top (a thumb, a finger, a speech bubble); every other act draws nothing
     # here, so its fingerprint and pixels are unchanged.
     outro_poses.overlay(p, s, info, CX, GY, SC)
