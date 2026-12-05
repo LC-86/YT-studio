@@ -4,7 +4,7 @@
 
 输出到 $RAYCHUI_MEDIA_ROOT/episodes/01-page-three/assets/full/ghj/，结束时打印 shasum 格式的清单行（路径相对
 RAYCHUI_MEDIA_ROOT），由主制作者统一登记进期目录 media.sha256（本脚本不改它）。每张图先按“显示尺寸”排版，
-再按 1.25 倍存平面原图（2 倍超采样画再缩小），最后用部件库 `parts make edge` 加纸边与投影；坐标、字号都按显示尺寸写。
+再按 2 倍存平面原图（K = 2.0，即 2 倍超采样的原画；原来 1.25 倍），最后用部件库 `parts make edge` 加纸边与投影；坐标、字号都按显示尺寸写。
 印刷字用 v11 素材里的 Inter，粉笔字和手写痕迹用 v11 字体目录里的 Kalam（SIL OFL）。屏上一律英文，依据《中英对照审稿》H、J 两节。
 
 P27（名词变动词）
@@ -52,7 +52,9 @@ import make12_assets as m12  # noqa: E402
 from make12_assets import CORAL, CREAM, FONTS, INK, LIGHT, MEDIA, NAVY, RULE, SS, WHITE, deep_shadow, font  # noqa: E402
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
-K = 1.25  # 平面原图 = 显示尺寸 × 1.25
+K = m12.HD_K  # 平面原图 = 显示尺寸 × 2（1080P 成片；原来 1.25）
+K0 = 1.25  # 旧倍数：撕边、纸边、留白、投影的像素数按它生成，再放大 HS = K / K0 倍，显示几何不变
+HS = K / K0
 OUT_REL = "episodes/01-page-three/assets/full/ghj"
 OUT = MEDIA / OUT_REL
 WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt13-ghj"
@@ -89,7 +91,7 @@ def noise_l(w: int, h: int, seed: int) -> Image.Image:
     return Image.frombytes("L", (w, h), random.Random(seed).randbytes(w * h))
 
 
-# ---------------------------------------------------------------- 画布（显示坐标，存图时 ×1.25）
+# ---------------------------------------------------------------- 画布（显示坐标，存图时 ×K）
 class Cv(m12.Canvas):
     def __init__(self, w, h, bg=CREAM):
         super().__init__(w, h, bg)
@@ -555,7 +557,9 @@ def mini_page3(width: float) -> Image.Image:
     """开头第三页（本季数字已写进去的样子）缩到显示宽 width，超采样 SS 倍；撕边纸连同投影一起缩。"""
     sheet = Image.open(P3_DIR / "opening-v2/page3-sheet.png").convert("RGBA")
     q3 = Image.open(P3_DIR / "opening/page3-q3.png").convert("RGBA")
-    sheet.alpha_composite(q3, (36, 36))
+    win = json.loads((P3_DIR / "opening-v2/info.json").read_text())["page3-sheet"]["window"]  # 撕边图里纸面的位置（成图像素）
+    assert q3.width == win["width"], (q3.size, win)  # 两张都按同一倍数存（make12 的 HD_K）
+    sheet.alpha_composite(q3, (win["x"], win["y"]))
     w = round(width * SS)
     return sheet.resize((w, round(sheet.height * w / sheet.width)), Image.LANCZOS)
 
@@ -612,7 +616,8 @@ def persp(im: Image.Image, dst, src) -> Image.Image:
     return im.transform(im.size, Image.PERSPECTIVE, solve(A, B), Image.BICUBIC)
 
 
-FLIP_N, FLIP_FPS, FLIP_HINGE = 28, 60, 18  # 帧数、帧率；铰链 x（成图像素，即撕边纸的左沿 = 投影留白 18）
+FLIP_N, FLIP_FPS = 28, 60  # 帧数、帧率
+FLIP_HINGE = round(18 * HS)  # 铰链 x（成图像素，即撕边纸的左沿 = 投影留白 18（K0 时）× HS）
 
 
 def flip_frames(front: Path, back: Path, outdir: Path):
@@ -868,14 +873,15 @@ def marathon_row2(path: Path):
 
 # ================================================================ 工序与登记
 def edge(flat: Path, out: Path, style: str, seed: str, flat_h: int | None = None) -> dict:
-    args = ["edge", "--style", style, "--in", str(flat), "--seed", seed, "--out", str(out)]
+    args = ["edge", "--style", style, "--in", str(flat), "--seed", seed, *m12.scale_args(K, K0), "--out", str(out)]
     if style == "diecut":
-        args += ["--height", str(flat_h)]
+        args += ["--height", repr(flat_h / HS)]
     made = m12.parts_make(*args)
     if style == "diecut" and "window" not in made:
-        # diecut 不报 window：物件按 --height 缩放后，四周各留 18（贴纸边）+ 18（投影）
+        # diecut 不报 window：物件按 --height 缩放后，四周各留 18（贴纸边）+ 18（投影）（K0 时的像素数，乘 HS）
         src = Image.open(flat)
-        made["window"] = {"x": 36, "y": 36, "width": int(src.width * flat_h / src.height), "height": flat_h}
+        pad = 2 * round(18 * HS)
+        made["window"] = {"x": pad, "y": pad, "width": int(src.width * flat_h / src.height), "height": flat_h}
     return made
 
 
@@ -1015,9 +1021,13 @@ def main():
     bp = WORK / "window-flashy-full.png"
     balloons(bp)
     full = Image.open(bp)
-    bb = full.getchannel("A").getbbox()
+    # 裁框按 K0 倍数的图量（高清图里极淡的光晕也算不透明，会把框撑大），再按 HS 放回高清图上裁
+    small = full.resize((round(full.width / HS), round(full.height / HS)), Image.LANCZOS) if HS != 1 else full
+    bb = small.getchannel("A").getbbox()
     bx0, by0 = max(0, bb[0] - 4), max(0, bb[1] - 4)
-    crop = full.crop((bx0, by0, min(full.width, bb[2] + 4), min(full.height, bb[3] + 4)))
+    box0 = (bx0, by0, min(small.width, bb[2] + 4), min(small.height, bb[3] + 4))
+    crop = full.crop(tuple(round(v * HS) for v in box0))
+    bx0, by0 = round(bx0 * HS), round(by0 * HS)
     cp = WORK / "window-flashy-flat.png"
     crop.save(cp)
     made = edge(cp, OUT / "window-flashy.png", "diecut", "137", crop.height)
@@ -1088,17 +1098,17 @@ def main():
 
     # ---- 深投影（压在别的白卡上时垫在下面）
     for name, sh in (("web-index", "web-index"), ("book", "book"), ("noun-verb", "noun-verb"), ("qr-front", "qr"), ("track", "track"), ("notebook", "notebook")):
-        deep_shadow(OUT / f"{name}.png", OUT / f"{sh}-shadow.png")
+        deep_shadow(OUT / f"{name}.png", OUT / f"{sh}-shadow.png", shrink=HS)  # 深投影不要高清，仍按 K0 存
         im = Image.open(OUT / f"{sh}-shadow.png")
         base = next(i for i in reg.items if i["file"] == f"{name}.png")
-        s = base["display_width"] / base["size"][0]
+        s = 1 / K0
         reg.items.append({"file": f"{sh}-shadow.png", "size": list(im.size), "display_width": round(im.width * s), "nature": base["nature"],
                           "segments": base["segments"], "text": [], "spots": [],
                           "place": {"x": round(-SHADOW_PAD * s + 6, 1), "y": round(-SHADOW_PAD * s + 10, 1), "z": -1,
                                     "note": f"相对 {'qr-front / qr-back / qr-flip 首尾帧' if sh == 'qr' else name + '.png'} 左上角（显示坐标），垫在卡下面；"
                                             "同 make12 第 3 版：模糊 8、不透明度 0.42、向右下偏 (6, 10)"}})
 
-    (OUT / "info.json").write_text(json.dumps({"scale_note": "平面原图 = 显示尺寸 × 1.25；display_width = 成图宽 ÷ 1.25；spots 坐标相对成图左上角、按 display_width 换算",
+    (OUT / "info.json").write_text(json.dumps({"scale_note": f"平面原图 = 显示尺寸 × {K:g}；display_width = 成图宽 ÷ {K:g}；spots 坐标相对成图左上角、按 display_width 换算",
                                                "files": reg.items}, ensure_ascii=False, indent=1) + "\n")
     contact(reg, OUT / "contact.png")
     for p in sorted(OUT.rglob("*")):

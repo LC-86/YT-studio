@@ -6,7 +6,7 @@
 由主制作者统一登记进期目录 media.sha256（本脚本不改它）。复用 make12_assets.py 的 Canvas（2 倍超采样）、font()（v11 的 Inter）、
 配色、band_card()、deep_shadow()、parts_make()（部件库贴图工序：撕边 torn / 剪边 scissor / 贴纸边 diecut）。
 
-所有卡片按显示大小的 1.25 倍存平面原图（字边干净），再加纸边与投影；info.json 里 display_width = 成图宽 / 1.25，
+所有卡片按显示大小的 2 倍存平面原图（K = 2.0，即 2 倍超采样的原画；原来 1.25 倍），再加纸边与投影；info.json 里 display_width = 成图宽 / K，
 spots 的坐标都按显示宽度换算（相对成图左上角）。屏上一律英文；数字、署名、确定程度以《中英对照审稿》I、K、L 三节为准。
 
 P32（比较它想出的几种办法，再实测）—— 示意
@@ -83,7 +83,9 @@ ZONE = "ikl"
 OUT_REL = f"episodes/01-page-three/assets/full/{ZONE}"
 OUT = MEDIA / OUT_REL
 WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt13-ikl"
-K = 1.25  # 平面原图 = 显示大小 × 1.25
+K = m12.HD_K  # 平面原图 = 显示大小 × 2（1080P 成片；原来 1.25）
+K0 = 1.25  # 旧倍数：撕边、纸边、留白、投影的像素数按它生成，再放大 HS = K / K0 倍，显示几何不变
+HS = K / K0
 SS = m12.SS
 CLEAR = (0, 0, 0, 0)
 
@@ -250,16 +252,17 @@ def edge(c: Canvas, name: str, style: str, seed: int) -> dict:
     out = OUT / f"{name}.png"
     if style == "diecut":
         h = Image.open(flat).height
-        r = parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", str(h), "--seed", str(seed), "--out", str(out))
-        # diecut：物件四周先留 18 像素（贴纸边在里面），投影再留 18 像素
-        r["window"] = {"x": 36, "y": 36, "width": Image.open(flat).width, "height": h}
+        r = parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", repr(h / HS), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(out))
+        # diecut：物件四周先留 18 像素（贴纸边在里面），投影再留 18 像素（K0 时的像素数，乘 HS）
+        pad = 2 * round(18 * HS)
+        r["window"] = {"x": pad, "y": pad, "width": Image.open(flat).width, "height": h}
     else:
-        r = parts_make("edge", "--style", style, "--in", str(flat), "--seed", str(seed), "--out", str(out))
+        r = parts_make("edge", "--style", style, "--in", str(flat), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(out))
     return r
 
 
 def with_shadow(name: str):
-    deep_shadow(OUT / f"{name}.png", OUT / f"{name}-shadow.png")
+    deep_shadow(OUT / f"{name}.png", OUT / f"{name}-shadow.png", shrink=HS)  # 深投影不要高清，仍按 K0 存
 
 
 def card(name, c, seed, nature, segments, text, spots_fn=None, note=None, style="torn", shadow=True):
@@ -620,15 +623,15 @@ def starfield():
 
 
 def scanline(height_px: int):
-    """发光竖线：透明底，宽 80（显示 64），高与 starfield 画面相同（成图像素）。"""
-    w = 80
+    """发光竖线：透明底，宽 80（显示 64），高与 starfield 画面相同（成图像素）。宽和笔触是 K0 时的像素数，乘 HS。"""
+    w = round(80 * HS)
     im = Image.new("RGBA", (w * SS, height_px * SS), CLEAR)
     cx = w * SS / 2
-    for width, alpha, blur in ((44, 46, 14), (16, 120, 5), (5, 230, 1.2)):
+    for width, alpha, blur in ((44 * HS, 46, 14 * HS), (16 * HS, 120, 5 * HS), (5 * HS, 230, 1.2 * HS)):
         layer = Image.new("RGBA", im.size, CLEAR)
         ImageDraw.Draw(layer).rectangle([cx - width * SS / 2, 0, cx + width * SS / 2, im.height], fill=(130, 200, 255, alpha))
         im.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur * SS)))
-    ImageDraw.Draw(im).rectangle([cx - 1.2 * SS, 0, cx + 1.2 * SS, im.height], fill=(232, 246, 255, 255))
+    ImageDraw.Draw(im).rectangle([cx - 1.2 * HS * SS, 0, cx + 1.2 * HS * SS, im.height], fill=(232, 246, 255, 255))
     return im.resize((w, height_px), Image.LANCZOS)
 
 
@@ -800,7 +803,8 @@ def altman_card():
 
 
 def drop_shadow_on(paper: Image.Image, pad=22, off=(5, 7), blur=4.5, alpha=0.30) -> tuple[Image.Image, dict]:
-    """自己画外形的纸（小票、厚卡纸）：加一圈留白和柔和投影，和撕边工序的投影同一手感。"""
+    """自己画外形的纸（小票、厚卡纸）：加一圈留白和柔和投影，和撕边工序的投影同一手感。pad、off、blur 是 K0 时的像素数，这里乘 HS。"""
+    pad, off, blur = round(pad * HS), (round(off[0] * HS), round(off[1] * HS)), blur * HS
     a = paper.split()[-1]
     canvas = Image.new("RGBA", (paper.width + pad * 2, paper.height + pad * 2), CLEAR)
     sh = Image.new("RGBA", paper.size, (40, 30, 20, 255))
@@ -881,7 +885,7 @@ def final_card():
     ImageDraw.Draw(m).rounded_rectangle([0, 0, face.width - 1, face.height - 1], radius=rad, fill=255)
     face.putalpha(m)
     # 厚卡纸：两层纸板错开露出厚度
-    t1, t2 = (3, 5), (6, 10)
+    t1, t2 = (round(3 * HS), round(5 * HS)), (round(6 * HS), round(10 * HS))  # K0 时的像素数乘 HS
     board = Image.new("RGBA", (face.width + t2[0], face.height + t2[1]), CLEAR)
     for off, col in ((t2, (190, 172, 138, 255)), (t1, (226, 210, 178, 255))):
         layer = Image.new("RGBA", face.size, col)

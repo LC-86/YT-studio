@@ -5,7 +5,7 @@
 输出到 $RAYCHUI_MEDIA_ROOT/episodes/01-page-three/assets/full/homepage/，结束时打印 shasum 格式的清单行
 （路径相对 RAYCHUI_MEDIA_ROOT），由主制作者统一登记进期目录 media.sha256（本脚本不改它）。
 
-尺寸约定：所有图都按显示大小的 1.25 倍存（成图 1 像素 = 显示 0.8 像素），info.json 的 display_width = 成图宽 × 0.8，
+尺寸约定：所有图都按显示大小的 2 倍存（K = 2.0，成图 1 像素 = 显示 0.5 像素；原来 1.25 倍），info.json 的 display_width = 成图宽 ÷ K，
 spots 里的坐标是相对成图左上角、按显示大小换算后的画布像素。印刷字用 v11 素材里的 Inter（SIL OFL）；
 纸边、贴纸边和投影用部件库的贴图工序（parts make edge）；盖板和标签卡的翻转是本脚本按透视投影逐帧烤出来的。
 
@@ -63,7 +63,9 @@ OUT_REL = "episodes/01-page-three/assets/full/homepage"
 OUT = MEDIA / OUT_REL
 WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt13-homepage"
 
-K = 1.25  # 成图像素 / 显示像素
+K = m12.HD_K  # 成图像素 / 显示像素（1080P 成片按 2.0 存；原来 1.25）
+K0 = 1.25  # 旧倍数：撕边、纸边、留白、投影的像素数按它生成，再放大 HS = K / K0 倍，显示几何不变
+HS = K / K0
 SS = 2  # 再超采样一倍画，缩小后字边干净
 F = K * SS  # 画布像素 / 显示像素
 DISP = 1 / K  # 成图像素 → 显示像素
@@ -88,6 +90,11 @@ def font(weight: int, size: float) -> ImageFont.FreeTypeFont:
 
 def tw(s: str, weight: int, size: float) -> float:
     return font(weight, size).getlength(s) / F
+
+
+def tw0(s: str, weight: int, size: float) -> float:
+    """按旧倍数 K0 量字宽：吊牌、标签的宽度向上取整到 4，用旧倍数量才与旧图宽度一致（高清下字宽的取整会差一点，跨过 4 的边界）。"""
+    return _font(weight, round(size * K0 * SS)).getlength(s) / (K0 * SS)
 
 
 class Cv:
@@ -273,10 +280,11 @@ def parts_edge(flat: Path, name: str, style: str, seed: str) -> dict:
     out = OUT / name
     if style == "diecut":
         src = Image.open(flat)
-        info = m12.parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", str(src.height), "--seed", seed, "--out", str(out))
-        info["window"] = {"x": 36, "y": 36, "width": src.width, "height": src.height}  # diecut：内留白 18 + 投影留白 18
+        info = m12.parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", repr(src.height / HS), "--seed", seed, *m12.scale_args(K, K0), "--out", str(out))
+        pad = 2 * round(18 * HS)
+        info["window"] = {"x": pad, "y": pad, "width": src.width, "height": src.height}  # diecut：内留白 18 + 投影留白 18（K0 时的像素数，乘 HS）
     else:
-        info = m12.parts_make("edge", "--style", style, "--in", str(flat), "--seed", seed, "--out", str(out))
+        info = m12.parts_make("edge", "--style", style, "--in", str(flat), "--seed", seed, *m12.scale_args(K, K0), "--out", str(out))
     info.pop("out", None)
     return info
 
@@ -729,7 +737,7 @@ LIFT_SIZE, LIFT_H, LIFT_TX = 26, 64, 42
 def lift_tag_flat(path: Path, text: str, group: int):
     col = NAVY if group == 1 else CORAL
     dark = (12, 20, 38, 255) if group == 1 else (120, 54, 34, 255)
-    W = max(200, math.ceil((LIFT_TX + tw(text, 700, LIFT_SIZE) + 22) / 4) * 4)
+    W = max(200, math.ceil((LIFT_TX + tw0(text, 700, LIFT_SIZE) + 22) / 4) * 4)
     H = LIFT_H
     c = Cv(W, H)
     c.rect(12, 0, W, H, fill=col, radius=9)
@@ -742,7 +750,7 @@ def lift_tag_flat(path: Path, text: str, group: int):
 
 
 def lift_title_flat(path: Path):
-    W = math.ceil((20 + tw("LIFT Model", 800, 28) + 20) / 4) * 4
+    W = math.ceil((20 + tw0("LIFT Model", 800, 28) + 20) / 4) * 4
     H = 56
     c = Cv(W, H)
     c.rect(0, 0, W, H, fill=YELLOW, radius=6)
@@ -1191,11 +1199,11 @@ def main():
 
     # ---- 贴在首页上的卡片垫的深投影
     for nm in ["tag-hypothetical", "stopwatch", "ab-test", "heatmap-card", "session-rec", "lift-title"] + [x[0] for x in LIFT]:
-        m12.deep_shadow(OUT / f"{nm}.png", OUT / f"{nm}-shadow.png")
+        m12.deep_shadow(OUT / f"{nm}.png", OUT / f"{nm}-shadow.png", shrink=HS)  # 深投影不要高清，仍按 K0 存
         im = Image.open(OUT / f"{nm}-shadow.png")
         p = m12.SHADOW_PAD
-        item(f"{nm}-shadow.png", None, nature="illustration", segments="同 " + nm,
-             note=f"垫在 {nm}.png 下面（z −1）：左上角放在卡片左上角往左、往上各 {dsp(p)} 显示像素处，再向右下偏 (6, 10)（同开头第 3 版的做法）",
+        item(f"{nm}-shadow.png", None, display_width=round(im.width / K0, 1), nature="illustration", segments="同 " + nm,
+             note=f"垫在 {nm}.png 下面（z −1）：左上角放在卡片左上角往左、往上各 {round(p / K0, 1)} 显示像素处，再向右下偏 (6, 10)（同开头第 3 版的做法）",
              window={"x": p, "y": p, "width": im.width - 2 * p, "height": im.height - 2 * p}, text=[], spots={})
 
     # ---- 总览图（按 info.json 的位置合成，顺带核对对位）
@@ -1238,7 +1246,7 @@ def main():
     contact_sheet(sheet, OUT / "contact.png")
     item("contact.png", None, nature="illustration", segments="总览（不进片）", text=[], window=None, spots={})
 
-    meta = {"scale": "成图 1 像素 = 显示 0.8 像素（所有图按显示大小 1.25 倍存）；display_width = 成图宽 × 0.8；spots 坐标是显示像素，相对成图左上角",
+    meta = {"scale": f"成图 1 像素 = 显示 {1 / K:g} 像素（所有图按显示大小 {K:g} 倍存；*-shadow.png 仍按 {K0:g} 倍）；display_width = 成图宽 ÷ {K:g}；spots 坐标是显示像素，相对成图左上角",
             "brand": "页面只有抽象标志，没有品牌名；地址栏 example.com（保留域名）",
             "script": "channels/raychui/episodes/01-page-three/scripts/make13_homepage.py"}
     (OUT / "info.json").write_text(json.dumps({"meta": meta, "items": items}, ensure_ascii=False, indent=1) + "\n")

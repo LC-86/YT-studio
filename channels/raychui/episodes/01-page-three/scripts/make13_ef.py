@@ -7,7 +7,7 @@ RAYCHUI_MEDIA_ROOT），由主制作者统一登记进期目录 media.sha256（�
 访问录屏不在这里（另一个子任务）。
 
 印刷字用 v11 素材里的 Inter（复用 make12_assets 的 Canvas、font、配色、deep_shadow、parts_make）。每张卡按显示
-大小的 1.25 倍存图（2 倍超采样画再缩小），再用部件库 `parts make edge` 加纸边与投影。屏上文字以《中英对照审稿》
+大小的 2 倍存图（K = 2.0，即 2 倍超采样的原画；原来 1.25 倍，成片改 1080P 后重出），再用部件库 `parts make edge` 加纸边与投影。屏上文字以《中英对照审稿》
 E、F 两节为准；自编的示意内容不写具体数，烤上 Illustration / Hypothetical 小字。
 
 P14
@@ -77,7 +77,9 @@ from make12_assets import (  # noqa: E402
 )
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
-K = 1.25  # 存图倍数：平面原图按显示大小的 1.25 倍
+K = m12.HD_K  # 存图倍数：平面原图按显示大小的 2 倍（1080P 成片；原来 1.25）
+K0 = 1.25  # 旧倍数：撕边、纸边、留白、投影的像素数按它生成，再放大 HS = K / K0 倍，显示几何不变
+HS = K / K0  # 高清放大倍数（S 在本文件里已是别的函数）
 m12.SAVE_K = K
 MEDIA = m12.MEDIA
 OUT_REL = "episodes/01-page-three/assets/full/ef"
@@ -415,7 +417,7 @@ DQ = [
     ("4", ["Outside", "evidence"], "What evidence outside this conversation would show the work was good?"),
 ]
 DQ_FRAMES, DQ_FPS = 14, 30
-DQ_MARGIN = 24  # 帧画布比撕边图四周各多 24 像素（翻到中间时下沿变宽、投影拉长）
+DQ_MARGIN = round(24 * HS)  # 帧画布比撕边图四周各多 24 像素（K0 时；翻到中间时下沿变宽、投影拉长）
 
 
 def draw_dq_front(path: Path, n: str, key: list[str], q: str):
@@ -445,7 +447,8 @@ def paper_layer(im: Image.Image) -> Image.Image:
 
 
 def torn_shadow(alpha: Image.Image, dx=5.0, dy=6.0, blur=4.0, strength=70) -> Image.Image:
-    """同撕边工序（paperkit torn_photo）的投影：纸面外形 × 70/255，模糊 4，往右下偏 (5, 6)。"""
+    """同撕边工序（paperkit torn_photo）的投影：纸面外形 × 70/255，模糊 4，往右下偏 (5, 6)（K0 时的像素数，这里乘 HS）。"""
+    dx, dy, blur = dx * HS, dy * HS, blur * HS
     a = alpha.point(lambda v: round(v * strength / 255))
     a = ImageChops.offset(a, round(dx), round(dy)).filter(ImageFilter.GaussianBlur(blur))
     sh = Image.new("RGBA", alpha.size, (40, 30, 20, 0))
@@ -459,11 +462,11 @@ def kraft_back(paper: Image.Image, n: str, seed: int) -> Image.Image:
     rnd = random.Random(seed)
     big = Image.new("RGBA", (w * SS, h * SS), KRAFT)
     d = ImageDraw.Draw(big)
-    for _ in range(int(w * h / 90)):
+    for _ in range(int(w * h / (90 * HS * HS))):  # 纤维的数量、长短、粗细按 K0 时的样子随 HS 放大
         x, y = rnd.uniform(0, w) * SS, rnd.uniform(0, h) * SS
-        a, L = rnd.uniform(0, math.pi), rnd.uniform(3, 9) * SS
+        a, L = rnd.uniform(0, math.pi), rnd.uniform(3, 9) * SS * HS
         col = rnd.choice([(178, 140, 92, 120), (218, 184, 136, 120), (160, 122, 78, 90)])
-        d.line([x, y, x + L * math.cos(a), y + L * math.sin(a)], fill=col, width=SS)
+        d.line([x, y, x + L * math.cos(a), y + L * math.sin(a)], fill=col, width=round(SS * HS))
     bb = paper.split()[-1].point(lambda v: 255 if v >= 128 else 0).getbbox()
     cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
     ins = 12 * K
@@ -521,7 +524,7 @@ def make_dq(n: str, key: list[str], q: str, seed: int):
     flat = WORK / f"dq-{n}-front-flat.png"
     qlines = draw_dq_front(flat, n, key, q)
     raw_path = WORK / f"dq-{n}-front-torn.png"
-    meta = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", str(seed), "--out", str(raw_path))
+    meta = parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(raw_path))
     raw = Image.open(raw_path).convert("RGBA")
     m = DQ_MARGIN
     W, H = raw.width + 2 * m, raw.height + 2 * m
@@ -742,14 +745,14 @@ def cut_hole(card: Path, out: Path, rect_png, seed=9):
     x0, y0, x1, y1 = rect_png
     pts = []
     for (ax, ay), (bx, by) in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        n = max(2, int(math.hypot(bx - ax, by - ay) / 26))
+        n = max(2, int(math.hypot(bx - ax, by - ay) / (26 * HS)))
         for i in range(n):
-            pts.append((ax + (bx - ax) * i / n + rnd.uniform(-1.5, 1.5), ay + (by - ay) * i / n + rnd.uniform(-1.5, 1.5)))
+            pts.append((ax + (bx - ax) * i / n + rnd.uniform(-1.5, 1.5) * HS, ay + (by - ay) * i / n + rnd.uniform(-1.5, 1.5) * HS))
     mask = Image.new("L", im.size, 0)
     ImageDraw.Draw(mask).polygon(pts, fill=255)
     # 窟窿是透明的（透出底下的首页），只有左上两边落一道纸的投影
     paper = ImageChops.invert(mask)
-    sh = ImageChops.darker(mask, ImageChops.offset(paper, 3, 4)).filter(ImageFilter.GaussianBlur(1.6))
+    sh = ImageChops.darker(mask, ImageChops.offset(paper, round(3 * HS), round(4 * HS))).filter(ImageFilter.GaussianBlur(1.6 * HS))
     hole = Image.new("RGBA", im.size, (40, 30, 20, 0))
     hole.putalpha(sh.point(lambda v: round(v * 0.5)))
     Image.composite(hole, im, mask).save(out)
@@ -757,7 +760,7 @@ def cut_hole(card: Path, out: Path, rect_png, seed=9):
 
 # ---------------------------------------------------------------- 出图
 def to_display(spots: dict, ox: float, oy: float) -> dict:
-    """平面原图的显示坐标 → 成图的显示坐标（成图像素 ÷ 1.25）。"""
+    """平面原图的显示坐标 → 成图的显示坐标（成图像素 ÷ K）。"""
     out = {}
     for k, v in spots.items():
         v = dict(v)
@@ -782,12 +785,13 @@ def card(name, fn, style, seed, nature, segments, shadow=False, notes=None):
     out = OUT / f"{name}.png"
     if style == "diecut":
         h = Image.open(flat).height
-        meta = parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", str(h), "--seed", str(seed), "--out", str(out))
+        meta = parts_make("edge", "--style", "diecut", "--in", str(flat), "--height", repr(h / HS), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(out))
         fw, fh = Image.open(flat).size
-        meta["window"] = {"x": 36, "y": 36, "width": fw, "height": fh}  # diecut：物件四周 18 留白 + 18 投影
-        assert meta["size"] == [fw + 72, fh + 72], meta
+        pad = 2 * round(18 * HS)
+        meta["window"] = {"x": pad, "y": pad, "width": fw, "height": fh}  # diecut：物件四周 18 留白 + 18 投影（K0 时的像素数）
+        assert meta["size"] == [fw + 2 * pad, fh + 2 * pad], meta
     else:
-        meta = parts_make("edge", "--style", style, "--in", str(flat), "--seed", str(seed), "--out", str(out))
+        meta = parts_make("edge", "--style", style, "--in", str(flat), "--seed", str(seed), *m12.scale_args(K, K0), "--out", str(out))
     win = meta["window"]
     entry = {"file": f"{name}.png", "size": meta["size"], "window": win, "display_width": round(meta["size"][0] / K, 1),
              "card_display": [round(win["width"] / K), round(win["height"] / K)], "edge": style,
@@ -803,11 +807,11 @@ def card(name, fn, style, seed, nature, segments, shadow=False, notes=None):
 def add_shadow(name):
     src = OUT / f"{name}.png"
     dst = OUT / f"{name}-shadow.png"
-    deep_shadow(src, dst)
+    deep_shadow(src, dst, shrink=HS)  # 深投影不要高清，仍按 K0 存
     im = Image.open(dst)
-    INFO.append({"file": dst.name, "size": list(im.size), "window": None, "display_width": round(im.width / K, 1),
+    INFO.append({"file": dst.name, "size": list(im.size), "window": None, "display_width": round(im.width / K0, 1),
                  "nature": "shadow", "segments": [], "text": [], "spots": {},
-                 "notes": f"垫在 {name}.png 下面（z 低一层）：四周比卡图各大 {m12.SHADOW_PAD} 像素（显示 {m12.SHADOW_PAD / K:g}），"
+                 "notes": f"垫在 {name}.png 下面（z 低一层）：四周比卡图各大 {m12.SHADOW_PAD} 像素（显示 {m12.SHADOW_PAD / K0:g}），"
                           "与卡图同心放，再照开头做法往右下偏 (6, 10)"})
 
 
@@ -875,7 +879,7 @@ def main():
     sup = card("support-chat", draw_support, "torn", 60, "illustration", ["P20", "P21"], shadow=True)
     win = sup["window"]
     qr = sup["spots"]["quote_bubble"]["rect"]
-    pad = 3
+    pad = 3 * HS
     rect_png = [qr[0] * K - pad, qr[1] * K - pad, qr[2] * K + pad, qr[3] * K + pad]
     cut_hole(OUT / "support-chat.png", OUT / "support-chat-cut.png", rect_png)
     INFO.append({**{k: sup[k] for k in ("size", "window", "display_width", "card_display", "edge", "nature")},
@@ -885,8 +889,8 @@ def main():
     card("reviews", draw_reviews, "torn", 61, "illustration", ["P20"], shadow=True)
     card("quote", draw_quote, "scissor", 62, "illustration", ["P21"], shadow=True)
     doc = {"zone": "ef", "episode": "01-page-three", "issue": 13, "scale": K,
-           "conventions": "size/window 是成图像素；display_width 是整张成图的建议显示宽（画布像素，= 成图宽 ÷ 1.25）；"
-                          "card_display 是卡面（window）的显示大小；spots 的坐标相对成图左上角、已按显示宽换算（成图像素 ÷ 1.25）",
+           "conventions": f"size/window 是成图像素；display_width 是整张成图的建议显示宽（画布像素，= 成图宽 ÷ {K:g}）；"
+                          f"card_display 是卡面（window）的显示大小；spots 的坐标相对成图左上角、已按显示宽换算（成图像素 ÷ {K:g}）",
            "files": INFO}
     (OUT / "info.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     contact_sheet(slots_png)

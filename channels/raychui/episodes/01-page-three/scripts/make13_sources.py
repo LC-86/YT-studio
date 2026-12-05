@@ -45,6 +45,7 @@ sys.dont_write_bytecode = True  # import make12_assets 时不在脚本目录留 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PIL import Image, ImageDraw  # noqa: E402
 
+import make12_assets as m12  # noqa: E402
 from make12_assets import CREAM, GREY, INK, MEDIA, SS, deep_shadow, font, parts_make  # noqa: E402
 
 OUT_REL = "episodes/01-page-three/assets/full/sources"
@@ -54,8 +55,9 @@ WORK = Path(os.environ.get("TMPDIR", "/tmp")) / "yt13-sources"
 SOURCES_DIR = Path(os.environ.get("YT_SOURCES", "/Volumes/MySSD/10-Projects/apps/YT-studio/sources"))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 CAPTURED = "2026-12-04"
-K = 1.25  # 按显示宽度的 1.25 倍画
-EDGE_PAD = 36  # parts make edge torn 在内容四周加的纸边加投影（成图 = 内容 + 2×36）
+K = 1.25  # 默认存图倍数：按显示宽度的 1.25 倍画（原始像素不够 2 倍显示宽的，只能照抄，仍是 1.25）
+HD_K = m12.HD_K  # 原始截图够用的几张（ITEMS 里写了 k=HD_K）按 2.0 重出：1080P 成片里它们放得更大
+EDGE_PAD = 36  # parts make edge torn 在内容四周加的纸边加投影（K=1.25 时成图 = 内容 + 2×36；k 变了按 k/1.25 放大）
 CAP_PX = 14  # 页脚网址的显示字号
 CAP_H = 26  # 页脚那一条的显示高度
 
@@ -69,6 +71,8 @@ def video_path() -> Path:
 
 # 每项：名字、显示宽度（整张成图，画布像素）、性质、段落、来源、裁切框（原帧/截图像素 x0,y0,x1,y1）、圆角半径（原像素）、
 # 页脚网址、撕边种子、印在卡上的字、spots（名字 → 原像素框；circle=True 的另给圆心和半径）
+# k：存图倍数，不写就是 K（1.25）。写 k=HD_K 的是原始裁片 ≥ 内容宽 2 倍的（essay-title 2.2×、altman 3.2×、altman-title 3.2×、
+# essay-excerpt 1.99×），不放大像素；xpost（原片只有 1.31 倍）、xpost-views、gizmodo（600 像素宽）等不够的不重出。
 ITEMS = [
     dict(
         name="xpost", display=560, segments=["P07"], seed="131",
@@ -86,14 +90,14 @@ ITEMS = [
                "date": dict(box=(1122, 724, 1267, 736), note="“23:02 · 13 Oct 2026”")},
     ),
     dict(
-        name="essay-title", display=600, segments=["P07"], seed="133",
+        name="essay-title", k=HD_K, display=600, segments=["P07"], seed="133",
         source=dict(kind="video", t=48.000), crop=(362, 122, 1558, 813), radius=14, caption="felixrieseberg.com",
         text="How to be more ambitious: A tutorial for humans with models · PUBLISHED 13 October 2026 · READING TIME 8 min · TOPICS claude；纸边页脚 felixrieseberg.com",
         spots={"title": dict(box=(427, 324, 1314, 549), note="三行标题"),
                "date_row": dict(box=(427, 616, 622, 673), note="PUBLISHED / 13 October 2026")},
     ),
     dict(
-        name="essay-excerpt", display=560, segments=["P33", "P34"], seed="134",
+        name="essay-excerpt", k=HD_K, display=560, segments=["P33", "P34"], seed="134",
         source=dict(kind="video", t=544.800), crop=(460, 200, 1460, 708), radius=18, caption="felixrieseberg.com",
         text="“While researching the problem of ambition, I learned that psychology has a name for this: self-efficacy. In short, people with high self-efficacy believe in their own abilities more, and in turn actually accomplish more. There’s evidence that self-efficacy can be hacked: Locke and Latham pored over 35 years of goal-setting research to confidently proclaim that humans who are given specific hard goals perform better than those who are simply told to try their best. Stripe founder Patrick Collison maintains a “Fast” list, chronicling the many things humans have accomplished when given both audacious goals and tight deadlines. Some hacks that are well documented:”；纸边页脚 felixrieseberg.com",
         spots={"locke_line": dict(box=(483, 374, 1353, 403), note="第 4 行 “more. There’s evidence that self-efficacy can be hacked: Locke and”"),
@@ -121,7 +125,7 @@ ITEMS = [
         spots={"lead": dict(box=(17, 652, 876, 676), note="开头一句 “Some examples of people quickly accomplishing ambitious things together.”")},
     ),
     dict(
-        name="altman-title", display=520, segments=["P41"], seed="137",
+        name="altman-title", k=HD_K, display=520, segments=["P41"], seed="137",
         source=dict(kind="web", url="http://blog.samaltman.com/how-to-be-successful", window=(500, 4400), dsf=3),
         crop=(0, 130, 1500, 680), radius=0, caption="blog.samaltman.com/how-to-be-successful",
         text="Sam Altman · « Back to blog · How To Be Successful（页面原文 “To” 大写）；纸边页脚 blog.samaltman.com/how-to-be-successful",
@@ -129,7 +133,7 @@ ITEMS = [
                "title": dict(box=(63, 576, 706, 629), note="How To Be Successful")},
     ),
     dict(
-        name="altman", display=520, segments=["P41"], seed="138",
+        name="altman", k=HD_K, display=520, segments=["P41"], seed="138",
         source=dict(kind="web", url="http://blog.samaltman.com/how-to-be-successful", window=(500, 4400), dsf=3),
         crop=(0, 11830, 1500, 12330), radius=0, caption="blog.samaltman.com/how-to-be-successful",
         text="5. Make it easy to take risks · Most people overestimate risk and underestimate reward. Taking risks is important because it’s impossible to be right all the time—you have to try many things and adapt quickly as you learn more.；纸边页脚 blog.samaltman.com/how-to-be-successful",
@@ -170,8 +174,18 @@ def capture_web(it, path: Path):
 
 
 # ---------------------------------------------------------------- 成图
+def kk(it) -> float:
+    return it.get("k", K)
+
+
+def edge_pad(it) -> int:
+    """撕边工序在内容四周加的纸边加投影（像素）：K=1.25 时 36，存图倍数高了按 k / 1.25 放大（--scale）。"""
+    s = kk(it) / K
+    return EDGE_PAD if s == 1 else 2 * round(18 * s)
+
+
 def face_width(it) -> int:
-    return round(it["display"] * K) - 2 * EDGE_PAD
+    return round(it["display"] * kk(it)) - 2 * edge_pad(it)
 
 
 def flat(it, raw: Image.Image, path: Path) -> dict:
@@ -185,12 +199,13 @@ def flat(it, raw: Image.Image, path: Path) -> dict:
         m = Image.new("L", (fw * 4, fh * 4), 0)
         ImageDraw.Draw(m).rounded_rectangle([0, 0, fw * 4 - 1, fh * 4 - 1], radius=r * 4, fill=255)
         page.putalpha(m.resize((fw, fh), Image.LANCZOS))
-    cap_h = round(CAP_H * K)
+    k = kk(it)
+    cap_h = round(CAP_H * k)
     im = Image.new("RGBA", (fw, fh + cap_h), (0, 0, 0, 0))
     im.paste(page, (0, 0))
     # 页脚：灰色网址，2 倍超采样画
     t = Image.new("RGBA", (fw * SS, cap_h * SS), GREY[:3] + (0,))
-    f = font(500, CAP_PX * K)
+    f = font(500, CAP_PX * k)
     ImageDraw.Draw(t).text((2 * SS, (cap_h - 4) * SS), it["caption"], font=f, fill=GREY, anchor="ls")
     cap_w = f.getlength(it["caption"]) / SS + 2
     im.alpha_composite(t.resize((fw, cap_h), Image.LANCZOS), (0, fh))
@@ -198,8 +213,8 @@ def flat(it, raw: Image.Image, path: Path) -> dict:
     return dict(scale=s, page_h=fh, cap_h=cap_h, cap_w=cap_w)
 
 
-def to_display(win, geo, crop, box):
-    """原像素框 → 成图显示坐标（成图像素 / 1.25）。"""
+def to_display(win, geo, crop, box, K=K):
+    """原像素框 → 成图显示坐标（成图像素 / 存图倍数）。"""
     x0, y0, x1, y1 = box
     s = geo["scale"]
     fx0, fy0 = win["x"] + (x0 - crop[0]) * s, win["y"] + (y0 - crop[1]) * s
@@ -215,14 +230,19 @@ def build(it, recapture: bool) -> dict:
     fp = WORK / f"{it['name']}-flat.png"
     geo = flat(it, raw, fp)
     out = OUT / f"{it['name']}.png"
-    r = parts_make("edge", "--style", "torn", "--in", str(fp), "--width", str(face_width(it)), "--seed", it["seed"], "--out", str(out))
-    deep_shadow(out, OUT / f"{it['name']}-shadow.png")
+    kq = kk(it)
+    s = kq / K
+    if s == 1:
+        r = parts_make("edge", "--style", "torn", "--in", str(fp), "--width", str(face_width(it)), "--seed", it["seed"], "--out", str(out))
+    else:  # --width 写原尺寸（K=1.25 时）的宽，--scale 放大 s 倍
+        r = parts_make("edge", "--style", "torn", "--in", str(fp), "--width", repr(face_width(it) / s), "--seed", it["seed"], "--scale", repr(s), "--out", str(out))
+    deep_shadow(out, OUT / f"{it['name']}-shadow.png", shrink=s)  # 深投影不要高清，仍按 K（1.25）存
     win = r["window"]
     spots = {}
     for k, sp in it["spots"].items():
         if sp["box"] is None:
             continue
-        b = to_display(win, geo, it["crop"], sp["box"])
+        b = to_display(win, geo, it["crop"], sp["box"], kq)
         d = dict(box=b, note=sp["note"])
         if sp.get("circle"):
             pad = 8  # 圈比字框四周各宽出 8 像素；字是横长的，给椭圆
@@ -230,7 +250,7 @@ def build(it, recapture: bool) -> dict:
                                rx=round(b[2] / 2 + pad, 1), ry=round(b[3] / 2 + pad, 1))
         spots[k] = d
     cy = win["y"] + geo["page_h"]
-    spots["caption"] = dict(box=[round(win["x"] / K, 1), round(cy / K, 1), round(geo["cap_w"] / K, 1), CAP_H],
+    spots["caption"] = dict(box=[round(win["x"] / kq, 1), round(cy / kq, 1), round(geo["cap_w"] / kq, 1), CAP_H],
                             note=f"纸边页脚网址 “{it['caption']}”（灰字 {CAP_PX} 像素，不是页面内容）")
     s = it["source"]
     if s["kind"] == "video":
@@ -247,7 +267,7 @@ def build(it, recapture: bool) -> dict:
         file=f"{it['name']}.png", shadow=f"{it['name']}-shadow.png", src=f"src/{it['name']}.png",
         size=r["size"], window=win,
         page={"x": win["x"], "y": win["y"], "width": win["width"], "height": geo["page_h"]},
-        display_width=it["display"], display_size=[round(r["size"][0] / K), round(r["size"][1] / K)],
+        display_width=it["display"], display_size=[round(r["size"][0] / kq), round(r["size"][1] / kq)], save_k=kq,
         nature="real-source", segments=it["segments"], text=it["text"], spots=spots, source=src,
     )
 
@@ -291,7 +311,7 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     info = {it["name"]: build(it, recapture) for it in ITEMS}
     info["_notes"] = {
-        "display": "display_width 是整张成图（含撕边纸和投影）的建议显示宽度，画布像素；成图像素 = 显示 × 1.25。spots 坐标相对成图左上角、已按显示宽度换算。",
+        "display": "display_width 是整张成图（含撕边纸和投影）的建议显示宽度，画布像素；成图像素 = 显示 × save_k（默认 1.25；essay-title、essay-excerpt、altman-title、altman 是 2.0）。spots 坐标相对成图左上角、已按显示宽度换算。",
         "page": "page 是第三方页面本身在成图里的位置（成图像素）；window 是撕边工序给的内容窗，比 page 多下方页脚一条。",
         "caption": "每张图下方纸边上印的灰色网址是本期加的出处页脚，不是页面内容。",
         "shadow": "<名>-shadow.png 是 deep_shadow 做的深投影，比成图四周各多 30 像素，压在白卡上时垫在下面（z: -1），向右下偏 (6, 10)。",
