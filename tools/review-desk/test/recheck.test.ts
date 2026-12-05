@@ -457,6 +457,34 @@ describe("复审不变量：仍有问题的旧标注必有对应的本期修改�
   const del = (t: any, id: string, q: string) => t.json("DELETE", `/api/videos/${t.sha2}/draft/annotations/${id}${q}`);
   const patch = (t: any, id: string, q: string, body: object) => t.json("PATCH", `/api/videos/${t.sha2}/draft/annotations/${id}${q}`, body);
 
+  it("A1：同一复审上下文在两次改登记之间删除带入标注，恢复返修登记后提交被拒", async () => {
+    const t = await reviewing();
+    expect((await t.mark(t.A.id, "unresolved")).status).toBe(200);
+    expect((await t.mark(t.B.id, "resolved")).status).toBe(200);
+    const [carried] = (await t.draft()).annotations;
+    expect(carried).toMatchObject({ carriedFrom: t.A.id, destination: "this-episode" });
+
+    const plain = await t.register(t.v2);
+    expect(plain.status).toBe(200);
+    expect(plain.body).toMatchObject({ id: t.reg.id, recheckItems: [] });
+    expect((await del(t, carried.id, `?context=${t.cur.contextId}`)).status).toBe(204);
+    const restored = await t.revise();
+    expect(restored.status).toBe(200);
+    expect(restored.body.id).toBe(t.reg.id);
+    expect((await t.view()).items[0]).toMatchObject({ annotationId: t.A.id, result: "unresolved", carriedAnnotationId: null });
+    expect((await t.draft()).annotations).toEqual([]);
+
+    const before = readdirSync(t.recordDir).sort();
+    const sub = await t.submit("needs-revision");
+    expect(sub.status).toBe(409);
+    expect(sub.body.error).toMatchObject({
+      code: "carried_annotation_missing",
+      details: { items: [{ annotationId: t.A.id, text: "字幕太小", startFrame: 10 }] },
+    });
+    expect(sub.body.error.message).toContain("字幕太小");
+    expect(readdirSync(t.recordDir).sort()).toEqual(before);
+  });
+
   it("手动删除带入标注 → 回到原返修登记：带入标注已补回 → 提交的记录含它 → 用它登记下一版，复审列表仍有这一条", async () => {
     const { t } = await manualThenBack(async (t, carried, q) => {
       expect((await del(t, carried.id, q)).status).toBe(204);

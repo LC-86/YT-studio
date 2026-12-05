@@ -136,7 +136,7 @@ npm run register -- \
 - 每条旧的本期修改显示旧文字和 Agent 的回应；点击帧号跳到新版本的**同一帧号**，新版本比旧位置短时跳到最后一帧。旧标注的框选不画到新版本上，旧标注也不自动成为新版本的标注，不做两版并排。
 - 每条标「已解决」或「仍有问题」，结果是草稿，自动保存，重启后还在。**全部标完才能提交**（服务端拒绝没标完的提交：`recheck_incomplete`，409，`details.items` 列出没标的旧标注）。
 - 标为仍有问题：草稿里自动出现一条**本期修改**标注：文字沿用旧文字、帧号沿用旧帧号（超出新版本长度取最后一帧；旧终点仍在新版本内才保留）、不带框选，记下来自哪条旧标注（`carriedFrom`），口播句子按新版本的时间表重新填。主编可以改写它的文字、位置、框选，但**不能把去向改成频道规则建议（409 `carried_annotation_locked`），也不能单独删除它（409 `carried_annotation_cannot_delete`）**；改标为「已解决」（或清除核对结果）时它随之移除。**这个锁定只在有效的复审上下文里生效**（请求带 `?context=<contextId>`，且是从待审列表进入的返修版本、那条旧标注仍在对照里）；手动选片重开同一视频、或登记已不是返修版本时，带入的标注和普通标注一样可以改去向、删除。
-- **复审不变量**：每条结果为“仍有问题”的旧标注，草稿里必须有一条对应的、去向为本期修改的带入标注。手动选片下带入标注可以自由删除和修改（见下），所以**取得有效复审的编辑权时**（从待审列表打开返修登记，或在返修页面点“在这里继续编辑”）服务端核对并补回——缺的按原带入规则补（旧文字、旧位置、不带框选），去向被改掉的改回本期修改，主编改写过的文字和位置保留，没有要补的不写草稿。手动模式要删改带入标注，就得先取得编辑权，这个页面上的复审页随即失去编辑权，回来时必经补回，所以提交时不需要再校验一遍。这样“手动删掉 → 回到返修 → 提交 → 登记下一版”不会让未解决项从返修里消失。
+- **复审不变量**：每条结果为“仍有问题”的旧标注，草稿里必须有一条对应的、去向为本期修改的带入标注。手动选片下带入标注可以自由删除和修改（见下），所以**取得有效复审的编辑权时**（从待审列表打开返修登记，或在返修页面点“在这里继续编辑”）服务端核对并补回——缺的按原带入规则补（旧文字、旧位置、不带框选），去向被改掉的改回本期修改，主编改写过的文字和位置保留，没有要补的不写草稿。提交时服务端再核对一次。若缺对应的本期修改标注（例如同一页面保有编辑权期间，登记经过两次更新又变回返修），返回 409 `carried_annotation_missing`，`details.items` 列出涉及的旧标注 `{annotationId, text, startFrame}`。重新从待审列表打开这个版本即可补回，再确认草稿后提交。
 - 因此只要有一条仍有问题，结论只能是需返修；全部已解决且没有新增本期修改时可以选通过（可带频道规则建议）。
 
 | 接口 | 说明 |
@@ -210,7 +210,7 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/videos/:sha256/reviews` `{verdict, contextId, draftRevision}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors, delivery, followUps}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）、409 `draft_revision_mismatch`、400 `bad_request`（没带 `draftRevision`）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
+| `POST /api/videos/:sha256/reviews` `{verdict, contextId, draftRevision}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors, delivery, followUps}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete` / `carried_annotation_missing`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）、409 `draft_revision_mismatch`、400 `bad_request`（没带 `draftRevision`）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
 | `PUT/PATCH/DELETE /api/videos/:sha256/reviews/:id` | 一律 405：提交后的意见不能改 |
 | `GET /api/deliveries`、`GET /api/deliveries/:意见id`、`POST /api/deliveries/:意见id/retry` | 见[提交后自动送达](#提交后自动送达) |
 | `GET /api/followups`、`POST /api/followups/:意见id/retry` | 落盘后没做完的后续步骤：列出、补做（见[提交验收意见](#提交验收意见)） |

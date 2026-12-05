@@ -83,6 +83,17 @@ export function checkSubmittable(draft: Draft, verdict: unknown, recheck?: Submi
     throw new MediaError("invalid_verdict", "必须选结论：approved（通过）或 needs-revision（需返修）", 400);
   }
   const entries = recheck ? checkRecheckComplete(recheck.items, draft.checks) : [];
+  // 同一页面还持有编辑权时，重新登记可能恢复复审而不触发自动补回。
+  const missing = entries.filter(
+    (e) => e.result === "unresolved" && !draft.annotations.some((a) => a.carriedFrom === e.annotationId && a.destination === "this-episode"),
+  );
+  if (missing.length > 0)
+    throw new MediaError(
+      "carried_annotation_missing",
+      `上一份意见里有 ${missing.length} 条标为“仍有问题”的旧标注，草稿里没有对应的本期修改标注：${missing.map((e) => `「${e.text}」`).join("、")}。请重新从待审列表打开这个版本，工作台会把它们补回，再提交`,
+      409,
+      { items: missing.map((e) => ({ annotationId: e.annotationId, text: e.text, startFrame: e.startFrame })) },
+    );
   const empty = draft.annotations.filter((a) => a.text.trim() === "").sort((a, b) => a.startFrame - b.startFrame);
   if (empty.length > 0) {
     throw new MediaError("annotation_text_empty", `有 ${empty.length} 条标注没有写文字，请补上或删除后再提交`, 400, {
