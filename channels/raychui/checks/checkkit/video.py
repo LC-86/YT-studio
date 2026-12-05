@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .episode import DATA_FILES, FPS, FRAME_H, FRAME_W
+from .episode import BASE_H, DATA_FILES, FPS, FRAME_H, FRAME_W
 from .stage import STAGE
 
 
@@ -145,7 +145,7 @@ def caption_free_variants(data_dir: Path) -> tuple[dict, dict]:
 
 # ---------- 字幕胶带下面的站点内容 ----------
 
-BAND = 240  # 只看画面底部 240 像素（三行胶带约 210）
+BAND = 240  # 只看画面底部 240 像素（三行胶带约 210）。以下画面像素量按 720 高定义，按画面高 / 720 折算
 HALF = 2  # 降一半分辨率计算
 TEXT_DIFF = 60  # 字幕字迹与底下画面的差（RGB 最大通道）
 CONTENT_DIFF = 40  # 站点内容与空白纸的差
@@ -163,22 +163,28 @@ class CaptionFrame:
     mismatch: bool = False  # 成片这一帧和按数据渲出的画面对不上，没法判定
 
 
-def band_frames(video: Path):
-    w, h = FRAME_W // HALF, BAND // HALF
-    return read_frames(video, f"crop={FRAME_W}:{BAND}:0:{FRAME_H - BAND},scale={w}:{h}:flags=area", w, h, 3)
+def band_px(frame_h: int) -> int:
+    return int(round(BAND * frame_h / BASE_H / HALF)) * HALF
 
 
-def caption_coverage(video: Path, clean: Path, bare: Path, active: list[bool]) -> list[CaptionFrame]:
+def band_frames(video: Path, frame_w: int = FRAME_W, frame_h: int = FRAME_H):
+    band = band_px(frame_h)
+    w, h = frame_w // HALF, band // HALF
+    return read_frames(video, f"crop={frame_w}:{band}:0:{frame_h - band},scale={w}:{h}:flags=area", w, h, 3)
+
+
+def caption_coverage(video: Path, clean: Path, bare: Path, active: list[bool], frame_w: int = FRAME_W, frame_h: int = FRAME_H) -> list[CaptionFrame]:
     """逐帧：字幕胶带在哪（成片 vs 无字幕片的差），胶带下面有多少站点内容（无字幕片 vs 无内容片的差）。"""
     out: list[CaptionFrame] = []
-    ys0 = FRAME_H - BAND
-    for i, (v, c, b) in enumerate(zip(band_frames(video), band_frames(clean), band_frames(bare))):
+    k = frame_h / BASE_H
+    ys0 = frame_h - band_px(frame_h)
+    for i, (v, c, b) in enumerate(zip(band_frames(video, frame_w, frame_h), band_frames(clean, frame_w, frame_h), band_frames(bare, frame_w, frame_h))):
         if i >= len(active) or not active[i]:
             continue
         v16, c16, b16 = v.astype(np.int16), c.astype(np.int16), b.astype(np.int16)
         text = np.abs(v16 - c16).max(axis=2) > TEXT_DIFF
-        top = (TAPE_TOP_MIN - ys0) // HALF
-        if int(text[:top].sum()) * HALF * HALF > MISMATCH_PX:
+        top = (int(round(TAPE_TOP_MIN * k)) - ys0) // HALF
+        if int(text[:top].sum()) * HALF * HALF > MISMATCH_PX * k * k:
             out.append(CaptionFrame(i, None, 0, 0.0, mismatch=True))
             continue
         ys, xs = np.nonzero(text)
@@ -187,8 +193,8 @@ def caption_coverage(video: Path, clean: Path, bare: Path, active: list[bool]) -
             continue
         x0, x1 = np.percentile(xs, 0.5), np.percentile(xs, 99.5)
         y0, y1 = np.percentile(ys, 0.5), np.percentile(ys, 99.5)
-        tx0 = max(0, int(x0 - TAPE_PAD_X / HALF)); tx1 = min(text.shape[1], int(x1 + TAPE_PAD_X / HALF) + 1)
-        ty0 = max(0, int(y0 - TAPE_PAD_Y / HALF)); ty1 = min(text.shape[0], int(y1 + TAPE_PAD_Y / HALF) + 1)
+        tx0 = max(0, int(x0 - TAPE_PAD_X * k / HALF)); tx1 = min(text.shape[1], int(x1 + TAPE_PAD_X * k / HALF) + 1)
+        ty0 = max(0, int(y0 - TAPE_PAD_Y * k / HALF)); ty1 = min(text.shape[0], int(y1 + TAPE_PAD_Y * k / HALF) + 1)
         content = np.abs(c16 - b16).max(axis=2) > CONTENT_DIFF
         covered = int(content[ty0:ty1, tx0:tx1].sum())
         area = (tx1 - tx0) * (ty1 - ty0)

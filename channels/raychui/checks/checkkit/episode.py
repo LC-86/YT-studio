@@ -13,7 +13,8 @@ from pathlib import Path
 import numpy as np
 
 FPS = 60
-FRAME_W, FRAME_H = 1280, 720
+FRAME_W, FRAME_H = 1280, 720  # 不写 frame 时的默认画面；各处以 Episode.frame_w/frame_h 为准
+BASE_H = 720  # 阈值和字幕量按这个高度定义，k = 画面高 / BASE_H
 DATA_FILES = ("layout.json", "route.json", "words.json")
 
 
@@ -106,6 +107,21 @@ class Episode:
         raw = {name: json.loads((data_dir / name).read_text()) for name in DATA_FILES}
         return cls(data_dir, layout if layout is not None else raw["layout.json"], raw["route.json"], raw["words.json"])
 
+    # ---------- 画面尺寸 ----------
+
+    @cached_property
+    def frame_w(self) -> int:
+        return int(self.route.get("frame", {}).get("width", FRAME_W))
+
+    @cached_property
+    def frame_h(self) -> int:
+        return int(self.route.get("frame", {}).get("height", FRAME_H))
+
+    @cached_property
+    def k(self) -> float:
+        """画面折算系数：画面高 / 720。单位是“画面像素”的阈值乘 k（面积乘 k²）。"""
+        return self.frame_h / BASE_H
+
     # ---------- 时间轴 ----------
 
     @property
@@ -133,10 +149,9 @@ class Episode:
         keys = self.route["camera"]["keys"]
         return tuple(sample_keys(keys, t, f) for f in ("x", "y", "scale"))  # type: ignore[return-value]
 
-    @staticmethod
-    def view_of(x: float, y: float, s: float) -> Rect:
+    def view_of(self, x: float, y: float, s: float) -> Rect:
         """镜头看到的画布范围。"""
-        hw, hh = FRAME_W / 2 / s, FRAME_H / 2 / s
+        hw, hh = self.frame_w / 2 / s, self.frame_h / 2 / s
         return (x - hw, y - hh, x + hw, y + hh)
 
     @cached_property
