@@ -52,6 +52,17 @@ describe("接结束语", () => {
     if (!r.ok) throw new Error(formatProblems(r.problems));
   });
 
+  it("结束语自带的音效整体移 at，并进本期音效；本期原有的不动", () => {
+    const before = v11();
+    const n = before.route.sfx.length;
+    const {data} = attachOutro(before, {...outro, sfx: [{src: "reference/v11/assets/sfx/whoosh.wav", at: 0.3, volume: 0.3}, {src: "reference/v11/assets/sfx/pop.wav", at: 9, volume: 0.2}]}, words, {at: 39});
+    expect(data.route.sfx.length).toBe(n + 1);
+    expect(data.route.sfx.filter((x: {at: number}) => x.at > 38)).toEqual([{src: "reference/v11/assets/sfx/whoosh.wav", at: 39.3, volume: 0.3}]);
+    expect(data.route.sfx.slice(0, n)).toEqual(before.route.sfx);
+    const r = validateEpisode(data as never);
+    if (!r.ok) throw new Error(formatProblems(r.problems));
+  });
+
   it("本期原有的字幕一个字不动，结束语的句子接在后面、移 at + voice.at", () => {
     const before = v11();
     const {data} = attachOutro(before, outro, words, {at: 39});

@@ -3,6 +3,7 @@
 // 结束语的时间都相对它自己的开头；接上时整体移到 at（本期里结束语开始的时刻：全景停稳后小炸起跳的那一刻）：
 // - 路线：追加一条从 at + voice.at 开始播的结束语录音（audio[].at），本期原有的音轨不动；加上前景小炸 front
 //   （动作和关键帧移 at，最后一个动作延到片尾）；片长定为口播说完后 tail 秒（1–2 秒）。
+//   结束语自带的音效（sfx）移 at 后接在本期音效之后（片长之外的去掉）。
 // - 逐词时间表：结束语的字幕句移 at + voice.at，接在本期最后一句之后，作为独立的一段；本期原有的句子一个字不动。
 // - 画布布局原样。
 // 镜头、画布上的小炸不动：全景和小炸停在哪里由本期路线负责（结束语开始时镜头要已停在全景，小炸站着）。
@@ -18,6 +19,8 @@ export type Outro = {
   duration: number;
   speechEnd: number;
   front: {frame?: {width: number; height: number}; resolution?: number; actions: any[]; keys: any[]};
+  /** 可省：结束语自带的音效（起跳、落地、挥手等），at 相对结束语开头；src 相对本期素材根，同 route.sfx */
+  sfx?: Array<{src: string; at: number; volume: number}>;
 };
 
 export type OutroWords = {version: 1; sentences: any[]};
@@ -78,6 +81,9 @@ export const attachOutro = (d: Raw, outro: Outro, outroWords: OutroWords, o: Att
   // 路线：片长、录音、前景小炸
   route.duration = duration;
   route.audio = [...(route.audio ?? []), {src: o.audioSrc ?? outro.voice.src, at: speechAt}];
+  const sfx = (outro.sfx ?? []).map((x) => ({...x, at: r3(x.at + at)})).filter((x) => x.at < duration);
+  if (sfx.length < (outro.sfx ?? []).length) notes.push(`结束语有 ${(outro.sfx ?? []).length - sfx.length} 条音效落在片长之外，已去掉`);
+  route.sfx = [...(route.sfx ?? []), ...sfx].sort((a: any, b: any) => a.at - b.at);
   const actions = outro.front.actions
     .map((a: any) => ({...a, start: r3(a.start + at), end: r3(a.end + at)}))
     .filter((a: any) => a.start < duration);

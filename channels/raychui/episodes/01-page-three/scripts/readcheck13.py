@@ -15,6 +15,8 @@
 “要求秒数”：审稿写了“留 N 秒”的按 N（硬要求）；其余必读内容默认 2.5 秒。
 判过按“最长连续可读”（v3 起；被挡、出画、移动太快的帧都会打断），累计只作参考。
 “独留”的项只在窗口里数：从它显现到下一件新内容出现（不算细线批注和它自己的部件）。
+（v5 起）片尾拉到全景的那段不算：从镜头连续拉远、直到全景（画面高 ≥ 画布高）的这段运动开始那一刻起不再数（全景里字太小，
+只当总览看）。没有拉到全景的数据照旧数到片尾。
 """
 
 import argparse
@@ -628,8 +630,9 @@ def zig_boxes(route, t):
     return out
 
 
-def stands(route):
-    """小炸每次原地站（脚底不动）的起止。"""
+def stands(route, stop=None):
+    """小炸每次原地站（脚底不动）的起止。stop（v5 加）：片尾拉向全景开始的时刻，之后不算（全景里小炸只是总览上的一个小人，
+    接着是结束语）。"""
     path = route["zig"]["path"]
     out, cur = [], None
     for a, c in zip(path, path[1:]):
@@ -657,6 +660,8 @@ def stands(route):
             if s1 > f1:
                 cut.append((f1, s1))
         out = cut
+    if stop is not None:
+        out = [(s0, min(s1, stop)) for s0, s1 in out if s0 < stop]
     return out
 
 
@@ -700,6 +705,7 @@ class Checker:
         self.sents = [(s["start"], s["end"]) for s in words["sentences"]]
         self.keys = route["camera"]["keys"]
         self.dur = route["duration"]
+        self.stop = pull_start(route, layout)  # 片尾拉远开始：之后不数
         self.occluders = [n for n in self.nodes if n.kind in ("image", "tape", "frames", "text") and n.kind != "shadow"]
         self._env = {}
         self._cam = {}
@@ -755,7 +761,7 @@ class Checker:
             for n in self.nodes:
                 if m in n.chain:
                     own.add(n)
-        best = self.dur
+        best = min(self.dur, self.stop)
         for n in self.nodes:
             if n.parent is not None or n.kind == "path" or n in own:
                 continue
@@ -790,6 +796,7 @@ class Checker:
             a, c = win
             t0 = max(t_all, words_time(self.words, a) if isinstance(a, str) else a)
             t1 = words_time(self.words, c) if isinstance(c, str) else c
+        t1 = min(t1, self.stop)
         # 候选遮挡：画在上面、范围有交叠；整块看时不算自己的胶带和子件，也不算同列的另几件
         cands = {}
         for m, frac in members:
@@ -886,9 +893,27 @@ class Checker:
                 "blocked": [(k, round(v, 1)) for k, v in top_block], "pass": best_run + 1e-6 >= req}
 
 
-def report(results, st, dur, longest=10.0):
+def pull_start(route, layout):
+    """片尾拉到全景那段镜头运动开始的时刻：第一个全景关键帧（画面高 ≥ 画布高的 99%）往前，镜头一直在动的那段的起点。
+    没有拉到全景时返回片长。"""
+    keys = route["camera"]["keys"]
+    full_s = SCREEN_H / layout["canvas"]["height"] * 1.01
+    i = next((j for j, k in enumerate(keys) if k["scale"] <= full_s), None)
+    if i is None:
+        return route["duration"]
+
+    def moving(a, c):
+        return abs(a["scale"] - c["scale"]) > 1e-6 or abs(a["x"] - c["x"]) > 0.05 or abs(a["y"] - c["y"]) > 0.05
+
+    while i > 0 and moving(keys[i - 1], keys[i]):
+        i -= 1
+    return keys[i]["t"]
+
+
+def report(results, st, dur, longest=10.0, stop=None):
     lines = ["# 必读内容自查（readcheck13）", "",
-             f"条件：显现完毕（认帧动画播完）、整块在画内（不进字幕胶带）、屏幕速度 < {SPEED_MAX:.0f} 像素/秒、被挡 ≤ {COVER_MAX:.0%}（小炸按实际轮廓，含头发）；每 {DT} 秒取一帧。按最长连续可读判过。",
+             f"条件：显现完毕（认帧动画播完）、整块在画内（不进字幕胶带）、屏幕速度 < {SPEED_MAX:.0f} 像素/秒、被挡 ≤ {COVER_MAX:.0%}（小炸按实际轮廓，含头发）；每 {DT} 秒取一帧。按最长连续可读判过。"
+             + (f"片尾 {stop:g} 秒起镜头拉向全景，之后不数。" if stop is not None and stop < dur else ""),
              "", "| 段 | 必读内容 | 要求 | 来源 | 数的时段 | 可读累计 | 最长连续 | 在画内 | 主要遮挡（秒） | 结论 |", "|---|---|---|---|---|---|---|---|---|---|"]
     bad = 0
     for r in results:
@@ -925,7 +950,7 @@ def main():
     ck = Checker(layout, route, words)
     items = [i for i in ITEMS if not a.only or a.only in i[1] or a.only == i[0]]
     results = [ck.measure(i) for i in items]
-    text, bad = report(results, stands(route), route["duration"])
+    text, bad = report(results, stands(route, ck.stop), route["duration"], stop=ck.stop)
     print(text)
     if a.out:
         Path(a.out).write_text(text + "\n")

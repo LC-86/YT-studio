@@ -120,6 +120,12 @@ export const onPageNow = (h: {onPage?: boolean | "before" | "after"; start: numb
   return t < h.start ? h.onPage !== "after" : h.onPage !== "before";
 };
 
+/** holds[].fade：放下后留在纸上的最后 fade 秒，不透明度从 1 线性降到 0（到 until 正好看不见）；其余时刻为 1 */
+export const pageFade = (h: {end: number; until?: number; fade?: number}, t: number): number => {
+  if (h.until === undefined || h.fade === undefined || t < h.end) return 1;
+  return Math.max(0, Math.min(1, (h.until - t) / h.fade));
+};
+
 /** holds[].onPage：拿起之前、放下之后，道具留在纸上（拿起、放下那一刻的位置、朝向和转角） */
 const PageItems: React.FC<{zig: Zig; source: LibrarySource; plan: ZigPlan; c: Clock; behind: boolean}> = ({zig, source, plan, c, behind}) => {
   const out: React.ReactNode[] = [];
@@ -140,7 +146,7 @@ const PageItems: React.FC<{zig: Zig; source: LibrarySource; plan: ZigPlan; c: Cl
         key={`page-${h.item}-${i}`}
         item={item}
         p={{...p, left: pos.x - plan.sprite.feetX * s + p.left, top: pos.y - plan.sprite.feetY * s + p.top}}
-        style={{zIndex: ZIG_Z, pointerEvents: "none"}}
+        style={{zIndex: ZIG_Z, pointerEvents: "none", ...(pageFade(h, c.t) < 1 ? {opacity: pageFade(h, c.t)} : {})}}
       />,
     );
   });

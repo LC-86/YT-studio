@@ -15,6 +15,11 @@ K 讲完后小炸坐纸飞机飞回第 1 行第三页（全片唯一一次快速
 v4 针对可读性自查另做的几处小改（各自在常数旁写了原因）：FREE / NUDGE / SHIFT（个别卡的位置）、
 ZIG_STEPS（小炸补一步）、CLOCKS（计时牌翻牌时刻）、REVEAL_AT（J 站装饰到站才显现）、LINGER（镜头在计时牌上多停）、
 SOFTEN_WINDOWS（三段站内小摆放缓）、ACCENT（F 章 HS_R 那一站镜头缓推）。
+
+v5（第二轮检查后）另加：PLACE / MOVE（镜像站里几件物件改位，让显现物在手边、读序和口播一致）、APPROACH_FROM_LEFT（I 站三张方案卡
+改从左边铺开）、J_DECO（J 站装饰缩小挪进取景）、BEATS（几段站内走位改写，见 reach16.py 自查）、DOODLES（转场空纸上的小物件）、
+站标题和大图标只在片尾拉远时淡入（TITLES_IN）、纸飞机改成放在 K 站旁边、问句说完才起飞（PLANE_*）、落地后展开成邮件卡（EMAIL_*）、
+片尾取景（FINAL_FRAME）、全景多停（OUTRO_AT）、纸飞机和片尾的音效（plane_sfx / END_SFX）。
 """
 
 import bisect
@@ -323,6 +328,124 @@ def walk_els(els):
         yield from walk_els(e.get("children", []))
 
 
+# ----------------------------------------------------------------------
+# v5：镜像站里的改位。镜像只把物件组整组换到对面、组内次序不翻，小炸却翻了朝向，于是有几件显现在他身后或离手很远，
+# 也有几组读序和口播反了（第二轮检查 A 的必须修 M1、建议 1 和 5；reach16.py 列出的各项）。
+# ----------------------------------------------------------------------
+# 写死画布位置（左上角，画布像素）的物件；宽改了的写在 PLACE_W。
+# C 站开头（76–85 秒，镜头见 LINGER）：口播先讲模板、再讲月费、再讲邮件。v4 三张从左到右是邮件、收据、模板（读序反过来）。
+# 改成模板缩小放在上面一排（他 75.9 秒朝左上指出），下面一排收据在他左边、邮件在他右边（77.7 秒朝左拍收据、80.4 秒朝右拍邮件）。
+PLACE = {
+    "P06-template": (11300, 2524),
+    "P06-stop": (11150, 2565),  # 手写批注放在模板左边：他朝左上指模板时批注也在前面（放右边就在他身后）
+    "P06-receipt": (11034, 2716),
+    "P06-email": (11500, 2716),
+    "P06-strike": (11550, 2881.7),
+    "P06-soft": (11556, 2917.2),
+}
+PLACE_W = {"P06-template": 320}  # 400 → 320：上下两排要在取景里放得下
+TEXT = {"P06-stop": "easy place\nto stop?"}  # 原来是被站点右沿挤成四行，改成两行放在模板左边
+REGION_W = {"c": 6950}  # C 站区域往右放宽 450：邮件下面的手写字不被站点右沿折行
+# 相对挪动（画布像素）：
+MOVE = {
+    "P12-os-windows": (-235, 0),  # 三平台卡：口播 Windows、macOS、Linux，Windows 先出现，换到左边（他朝右拍，在手边）
+    "P12-os-macos": (235, 0),
+    "P10-tick": (120, 0),  # 模板卡里的绿勾挪到卡右半，笔尖点得到（他站在卡右边朝左点）
+    "I-approach-ring": (-500, 0),  # “try one of those approaches” 的圈改圈离他最近的第一张
+}
+APPROACH_FROM_LEFT = ("I-approach-1", "I-approach-2", "I-approach-3")  # 叠在第一张的位置出现，2、3 往右铺开（v4 叠在最远的第三张往左铺）
+
+# J 站装饰（锦旗、钟、late!）：v4 在取景右边外面，整组缩到 0.6 挪进黑板右上的空纸，他到站拍出黑板时一起显现（REVEAL_AT）
+J_DECO = ("J-deco-pennant", "J-deco-pennant-1", "J-deco-pennant-2", "J-deco-clock", "J-deco-late")
+J_DECO_AT, J_DECO_SCALE = (9433, 5982), 0.6  # 组的左上角（缩放前），绕组中心缩放后约 9575–10001 × 6030–6174
+
+
+def place_units(st):
+    """PLACE / MOVE / APPROACH_FROM_LEFT（各站镜像或平移之后再做）。"""
+    rx, ry = st["region"]["x"], st["region"]["y"]
+    els = []
+    for e in st["elements"]:
+        i = e.get("id")
+        if i in PLACE or i in MOVE or i in PLACE_W or i in TEXT or i in APPROACH_FROM_LEFT:
+            e = copy.deepcopy(e)
+            if i in PLACE:
+                e["x"], e["y"] = round(PLACE[i][0] - rx, 1), round(PLACE[i][1] - ry, 1)
+            if i in MOVE:
+                e["x"], e["y"] = round(e["x"] + MOVE[i][0], 1), round(e["y"] + MOVE[i][1], 1)
+            if i in PLACE_W:
+                e["params"] = {**e["params"], "width": PLACE_W[i]}
+            if i in TEXT:
+                e["text"] = TEXT[i]
+            if i in APPROACH_FROM_LEFT:
+                k = APPROACH_FROM_LEFT.index(i)
+                ref = next(x for x in st["elements"] if x.get("id") == "I-approach-1")["translateX"]  # v4：第一张从第三张的位置滑过来（+500）
+                if k == 0:
+                    e.pop("translateX", None)
+                else:
+                    tr = copy.deepcopy(ref)
+                    for kk in tr["keys"]:
+                        kk["v"] = round(-kk["v"] * k / 2, 1)
+                    e["translateX"] = tr
+        els.append(e)
+    st = dict(st, elements=els)
+    if st["id"] in REGION_W:
+        st["region"] = {**st["region"], "width": REGION_W[st["id"]]}
+    if st["id"] == "j":
+        st = group_j_deco(st)
+    return st
+
+
+def group_j_deco(st):
+    rx, ry = st["region"]["x"], st["region"]["y"]
+    picked = [e for e in st["elements"] if e.get("id") in J_DECO]
+    boxes = [top_box(e, rx, ry) for e in picked]
+    x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    w, h = max(b[2] for b in boxes) - x0, max(b[3] for b in boxes) - y0
+    kids = [dict(e, x=round(e["x"] + rx - x0, 1), y=round(e["y"] + ry - y0, 1)) for e in picked]
+    grp = {"type": "group", "id": "J-deco", "x": round(J_DECO_AT[0] - rx, 1), "y": round(J_DECO_AT[1] - ry, 1),
+           "width": round(w), "height": round(h), "scale": J_DECO_SCALE, "show": [{"from": REVEAL_AT["J-deco-pennant"]}], "children": kids}
+    out, done = [], False
+    for e in st["elements"]:
+        if e.get("id") in J_DECO:
+            if not done:
+                out.append(grp)
+                done = True
+            continue
+        out.append(e)
+    return dict(st, elements=out)
+
+
+# 邮件卡（L 章 590.85 秒）从落地的纸飞机那儿展开：起点缩到 EMAIL_FROM_SCALE、中心在飞机中心，0.4 秒长到原位原大；飞机同时淡出（plane_holds）
+EMAIL_AT, EMAIL_GROW = 590.85, 0.4
+EMAIL_FROM_SCALE = 0.4
+
+
+def email_unfold(layout):
+    """L-email 的入场动画改成从纸飞机展开（原来 591.58 秒原地弹出）。"""
+    for st in layout["stations"]:
+        rx, ry = st["region"]["x"], st["region"]["y"]
+        for e in st["elements"]:
+            if e.get("id") != "L-email":
+                continue
+            (w, h), _ = rc.expand(e)
+            cx, cy = rx + e["x"] + w / 2, ry + e["y"] + h / 2
+            px, py = plane_rest_center()
+            t0, t1 = EMAIL_AT, round(EMAIL_AT + EMAIL_GROW, 3)
+
+            def entry(name, keys):  # 换掉入场那几帧（592 秒前的关键帧），613 秒退场的保留
+                old = [k for k in e.get(name, {}).get("keys", []) if k["t"] > 592.0]
+                e[name] = {"keys": keys + old}
+
+            e["show"] = [{"from": t0}]
+            entry("opacity", [{"t": t0, "v": 0}, {"t": round(t0 + 0.15, 3), "v": 1}])
+            entry("scale", [{"t": t0, "v": EMAIL_FROM_SCALE}, {"t": t1, "v": 1, "ease": "cubic"}])
+            entry("translateX", [{"t": t0, "v": round(px - cx, 1)}, {"t": t1, "v": 0, "ease": "cubic"}])
+            entry("translateY", [{"t": t0, "v": round(py - cy, 1)}, {"t": t1, "v": 0, "ease": "cubic"}])
+            entry("rotate", [{"t": t0, "v": 4.5}, {"t": t1, "v": -1.5, "ease": "cubic"}])
+            return
+    raise KeyError("L-email")
+
+
 def relayout(layout):
     layout = copy.deepcopy(layout)
     layout["canvas"] = {**layout["canvas"], "width": W, "height": H}
@@ -331,17 +454,18 @@ def relayout(layout):
     for st in layout["stations"]:
         b = BLOCKS[owner[st["id"]]]
         if b["kind"] == "mirror":
-            stations.append(mirror_station(st, b["A"], b["dy"], MIRROR_GROUPS.get(st["id"], ())))
+            st = mirror_station(st, b["A"], b["dy"], MIRROR_GROUPS.get(st["id"], ()))
         else:
-            stations.append(shift_units(move_station(st, b["dx"], b["dy"])))
+            st = shift_units(move_station(st, b["dx"], b["dy"]))
+        stations.append(place_units(st))
     for st in stations:
         for e in walk_els(st["elements"]):
             if e.get("id") in CLOCKS:
                 e["clock"] = dict(zip(("start", "end"), CLOCKS[e["id"]]))
-            if e.get("id") in REVEAL_AT:
-                assert "show" not in e, e["id"]
+            if e.get("id") in REVEAL_AT and "show" not in e:
                 e["show"] = [{"from": REVEAL_AT[e["id"]]}]
     layout["stations"] = stations
+    email_unfold(layout)
     decor = []
     for d in layout.get("decor", []):
         if d["id"] == "margins13":  # v3 下排空纸的页边小件，新画布另补
@@ -428,9 +552,9 @@ def d_of(pts):
     return "M " + " ".join(f"{x:.0f} {y:.0f}" for x, y in pts)
 
 
-# 纸飞机航线（小炸脚底点）：K 的出口贴着地面往左滑出、起飞，沿画布左侧空纸往上，从片名和 D 标题之间往右，
-# 在第三页左沿落到地面，滑到 L 章第一个停留点。全程不压在要读的东西上（placement_report 核对）。
-PLANE = [(3476, 6600), (2150, 6620), (1300, 6420), (650, 5800), (440, 4900), (420, 2500), (560, 1800), (950, 1480),
+# 纸飞机航线（小炸脚底点）：v5 起点是飞机在 K 站旁边平放的位置（星图左边，不压清单），起飞后往左再沿画布左侧空纸往上，
+# 从第 1 行上方往右，在第三页左沿落到地面，滑到 L 章第一个停留点。全程不压在要读的东西上（placement_report 核对）。
+PLANE = [(2440, 6600), (1700, 6500), (1000, 6150), (560, 5500), (430, 4700), (420, 2500), (560, 1800), (950, 1480),
          (5500, 1430), (6250, 1800), (8100, 1800)]
 
 
@@ -457,7 +581,8 @@ def resample(pts, step):
 
 def trail_decor(route, below=28):
     """v11 式轨迹涂线：走路段一条连续线（两笔：深珊瑚 + 珊瑚），纸飞机那段画虚线。全景尺度下要看得见，线宽按全景算。"""
-    walk = d_of(trail_points(route, 0, 583.4)) + " " + d_of(trail_points(route, 591.35, END))  # 纸飞机那段断开
+    to_plane = trail_points(route, 0, PLANE_WALK[0], below=below) + [(PLANE[0][0], PLANE[0][1] + below)]  # 走到平放的飞机那儿
+    walk = d_of(to_plane) + " " + d_of(trail_points(route, T7[2], END, below=below))  # 纸飞机那段断开
     pts = [(x, y + below) for x, y in resample(PLANE, 60)]
     dash = " ".join(f"M {pts[i][0]:.0f} {pts[i][1]:.0f} L {pts[i + 1][0]:.0f} {pts[i + 1][1]:.0f}" for i in range(0, len(pts) - 1, 2))
     paths = [
@@ -483,7 +608,7 @@ LABELS = [  # (id, 文字, x, y, 字号, 对齐)：对齐 right 时 x 是右沿
     ("label-d", "Keep the apps\nfrom crashing", 5600, 1880, LABEL, "right"),  # D 从 C/D 交界（小炸 5663）往左讲
     ("label-c", "Speed,\naltitude,\ndepth,\nrange", 12300, 2600, LABEL, "left"),  # C 从第 2 行右端开始
     ("label-home", "The home page", 2950, 3500, LABEL, "left"),  # 首页一组（E–H），入口 4036
-    ("label-i", "A much harder\ntarget", 8550, 5180, LABEL, "left"),  # I 从左端 7916 开始
+    ("label-i", "A much harder\ntarget", 8550, 3640, LABEL, "left"),  # I 从左端 7916 开始。v5 从第 3 行下面挪到上面（和首页标题同样放在本行上方），免得读成第 4 行 J 的标题
     ("label-j", "Out of your league?", 11150, 5850, LABEL, "left"),  # J 从右端 9626 开始
     ("label-k", "No telescope of his own", 4840, 7090, LABEL, "right"),  # K 从右端 4649 开始
 ]
@@ -505,14 +630,41 @@ def icons():
         dd.stairs("icon-d", 3150, 1880, k=0.85),  # 一级一级往上
         dd.tab_folder("icon-c", 12780, 3470, k=0.9),  # 四个页签：速度、高度、深度、广度
         dd.browser("icon-home", 4700, 3450, w=820, h=480),  # 网站首页
-        dd.stopwatch("icon-i", 10100, 5150, k=0.85),  # 秒表
+        dd.stopwatch("icon-i", 10100, 3540, k=0.85),  # 秒表（v5 随标题挪到第 3 行上方）
         dd.blackboard_track("icon-j", 11150, 6170, k=1.35),  # 黑板 + 跑道
         dd.starfield("icon-k", 5050, 7090, w=2800, h=480),  # 星空 + 光变曲线
     ]
 
 
-def titles_decor():
-    return {"id": "station-labels", "elements": [label_el(*row) for row in LABELS] + icons()}
+# v5：站标题、片名、大图标是全景的注解，片中不在纸上（v4 在换行斜坡和飞行时从画面里掠过），片尾拉远时和轨迹涂线一起淡入
+TITLES_IN = (624.2, 625.9)
+
+
+def titles_decor(fade=True):
+    els = [label_el(*row) for row in LABELS] + icons()
+    if fade:
+        for e in els:
+            e["opacity"] = {"keys": [{"t": TITLES_IN[0], "v": 0}, {"t": TITLES_IN[1], "v": 1}]}
+    return {"id": "station-labels", "elements": els}
+
+
+# v5：转场里只有小炸和空纸的几段（第二轮检查 A 建议 3、B 新问题 6），放一件和下一章有关的小物件（不写字），从头就在纸上，
+# 位置只在那段走路时进画（vis 自查）。全景里也看得到，当作沿途的小记号。
+# 摆位还核对过：放上纸后在画内时，小炸身体（含头发）离它 30 画布像素以上；有字幕时不进胶带区；离全片其他内容（含片尾才出的标题、图标）70 以上。
+# 网页小图在 D → 首页斜坡（200.3–201.8 秒）会从画面左下角、贴着字幕胶带左端滑过：这块空纸正是斜坡镜头斜着扫过的地方，
+# 挪到哪里都躲不开（扫过 H 站和首页之间的空纸）。所以它等斜坡走完、镜头停在首页（取景 x ≥ 3314，拍不到它）、小炸在说话时才放上纸，
+# 之后到 377 秒前镜头都拍不到它。页边装饰的显现只要求小炸在做动作（规则 3）。
+DOODLE_H_FROM = 203.5
+
+
+def doodles():
+    import doodle16 as dd  # noqa: PLC0415
+    return {"id": "transition-doodles", "elements": [
+        dd.tab_folder("doodle-c", 11480, 2230, k=0.42),  # T1 第三页 → C（73.5–75.1 秒进画；C 站开头的取景上沿 2506 之上，不跟模板挤在一起；小炸 74.9 秒从它右下角走过，往左上让开）：四个页签，C 章讲速度、高度、深度、广度
+        dd.quarterly_report("doodle-e", 3600, 3775, k=0.36, page_no=False),  # T3 D → 首页（200.0–202.1 秒进画；小炸 201 秒从它左边走过，不碰；在 THE HOME PAGE 标题框下方 75，全景里不顶着标题）：柱子掉下去，E 章问转化率为什么掉
+        {**dd.browser("doodle-h", 2760, 4220, k=0.4), "show": [{"from": DOODLE_H_FROM}]},  # H 章开头（377.3–382.4 秒进画，走向 H 站；在小炸头顶之上，他走过和 413 秒回来时都不碰它）：网站首页，H 章讲做首页、做演示
+        dd.chalkboard("doodle-j", 9720, 5350, k=0.45),  # T5 I → J 斜坡（约 498.1–499.5 秒，从画面左边进、上边出，不经过字幕带；在斜坡线左上方，不贴小炸头发）：J 章讲黑板上的两道题
+    ]}
 
 
 # ======================================================================
@@ -682,18 +834,35 @@ FPS_KEYS = 30  # 生成的镜头关键帧密度（每秒）
 LAST_WORD = 620.58  # 本期最后一个词说完
 HOLD_FROM = 620.0  # v3 在这之后已开始收尾拉远；新片在这里先停住
 PULL = (623.2, 625.9)  # 拉到全景（小炸欢呼引出，检查规则 2 认 wave / cheer 为拉远的原因）。最后的卡 618.1 出现，审稿要独留 5 秒
-OUTRO_AT = 627.4  # 全景停 1.5 秒后小炸起跳（npm run outro --at）
+OUTRO_AT = 628.9  # 全景停 3 秒后小炸起跳（npm run outro --at）。v4 停 1.5 秒，第一眼看全图的时间偏短
 TRAIL_DRAW = (623.3, 625.9)  # 轨迹涂线在拉远时一笔画出来
+# 最后一句到拉远前的取景（617.6 秒起）：第三页整张（左沿的 Q3 BUSINESS REVIEW、上沿的 PAGE 3 页签）、末卡、小炸都在画内，
+# 末卡底边 1806 在字幕胶带上沿 1813 之上。v4 沿用 v3 的取景，切掉了标题开头和页签上半
+FINAL_FRAME = (7272, 1534, 1.14)
+END_SFX = [  # 片尾：欢呼（起跳最高点）、拉远（音量与片中同类一致）。起跳、挥手等在结束语素材 outro.json 里
+    {"src": "reference/v11/assets/sfx/pop-hi.wav", "at": round(PULL[0] - 0.3 + 0.45, 3), "volume": 0.3},
+    {"src": "reference/v11/assets/sfx/whoosh.wav", "at": round(PULL[0] + 0.25, 3), "volume": 0.24},
+]
 # 小炸先起步、镜头停在站内最后的取景等到 hold 再跟：站末的卡要读够（T3：D 章 FABLE 300? 195.6 出现，要读到 198.1；
 # T5：I 章够不着的小人 493.8 出现，要读到 496.3）。等的时候小炸先沿本行地面平走，再拐下坡（坡度 BENT_SLOPE、横向 BENT_SPEED），
 # 这样他不会在镜头动之前就从画面底边走出去。zoom：等的那段镜头绕 anchor（画面坐标）慢慢拉远到原来的几倍（小炸走开，规则 2 允许）。
 BENT_SLOPE, BENT_SPEED = 0.92, 415.0
 CAM_HOLD = {"T3": {"hold": 198.1}, "T5": {"hold": 496.3, "zoom": 0.6, "anchor": (760, 256)}}
 T7 = next(t for t in TRANSITIONS if t[0] == "T7")
-# 纸飞机（动作库 plane_takeoff / plane_fly / plane_land，道具图见期目录 plane/README.md）：
-# 起飞 1.2 秒（0.9 秒起离地）、飞（path 沿航线走）、落地 1.2 秒（动作开始时 path 落地停住）。
-PLANE_BEATS = {"takeoff": (583.4, 584.6), "fly": (584.3, 590.15), "land": (590.15, 591.35)}
-PLANE_GONE = 591.58  # L 章小炸一拍（591.4 起）拍下去，纸飞机不见、邮件便签出现（591.58）：飞机捎来了这封信
+# 纸飞机（动作库 plane_takeoff / plane_fly / plane_land，道具图见期目录 plane/README.md），v5：
+# - 飞机从头就折好平放在 K 站星图左边（holds 的 onPage：拿起之前放在拿起那一刻的位置），他平时站在纸上；
+# - 583.4 起边问 “what’s causing that star to dim?” 边走到飞机那儿（镜头跟着左移，光变曲线和问号还在画内），
+#   问句说完（586.19）的下一拍 586.2 踩进飞机起跳；起飞 0.7 秒（约 586.72 离地）、飞、落地 0.6 秒（590.32 触地，
+#   正好在 “Somebody emails you:” 和引语 “Could you…” 之间的停顿里）；
+# - 飞行段受口播卡着：要等问句说完才起飞，落地要在 “Somebody emails you:” 说完（589.91）前后、邮件卡出现之前，
+#   全程只有约 3.5 秒，所以比 v4（5.85 秒）快，镜头拉得更远（PLANE_SCALE），拉远、推回也更快（plane_cam）；
+# - 落地后放下（PLANE_PUT），飞机在纸上 0.3 秒淡出（PLANE_FADE），同时邮件卡从飞机的位置展开（EMAIL_AT，layout 里的 email_unfold）。
+PLANE_WALK = (583.4, 586.2)
+PLANE_BEATS = {"takeoff": (586.2, 586.9), "fly": (586.72, 590.2), "land": (590.2, 590.8)}
+PLANE_PUT, PLANE_FADE = 590.8, 0.3
+PLANE_GONE = round(PLANE_PUT + PLANE_FADE, 3)
+PLANE_PAN = (2953, 6303.4, 0.973)  # 走到飞机那儿时的取景：小炸和飞机（2187–2725）、光变曲线和问号（到 3719）都在画内
+PLANE_TA, PLANE_TD = 0.6, 0.9  # 飞行段加速、减速时长
 PLANE_ITEMS = {  # zig.height 500 时的挂法（plane/README.md）
     "plane-back": {"src": "episodes/01-page-three/assets/plane/back.png", "anchor": "feet", "behind": True,
                    "dx": -285.13, "dy": -173.0, "width": 538.22, "transformOrigin": "52.976% 83.026%"},
@@ -701,6 +870,14 @@ PLANE_ITEMS = {  # zig.height 500 时的挂法（plane/README.md）
                     "dx": -285.13, "dy": -173.0, "width": 538.22, "transformOrigin": "52.976% 83.026%"},
 }
 PITCH_K, PITCH_MAX = 0.35, 14.0  # 俯仰 = 航线切线角 × 0.35，不超过 ±14°（他本人不跟着转）
+
+
+def plane_rest_center():
+    """落地放下时飞机（朝右、俯仰 0）在画布上的中心：脚底在航线终点，挂法见 PLANE_ITEMS（zig.height 500 时单位即画布像素）。"""
+    it = PLANE_ITEMS["plane-front"]
+    x, y = PLANE[-1]
+    h = it["width"] * 542 / 1400  # 道具图 1400×542
+    return x + it["dx"] + it["width"] / 2, y + it["dy"] + h / 2
 
 
 def smoother(u):
@@ -732,14 +909,14 @@ def in_transition(t):
 
 
 def plane_s(t):
-    """纸飞机沿航线走过的长度（0..L）：起飞那拍不动，飞行段加速 0.8 秒、匀速、减速 1.2 秒（最后一段是贴地滑行）。"""
+    """纸飞机沿航线走过的长度（0..L）：起飞那拍不动，飞行段加速 PLANE_TA、匀速、减速 PLANE_TD（最后一段是贴地滑行）。"""
     L = polyline_len(PLANE)
     f0, f1 = PLANE_BEATS["fly"]
     if t <= f0:
         return 0.0
     if t >= f1:
         return L
-    ta, td, T = 0.8, 1.6, f1 - f0
+    ta, td, T = PLANE_TA, PLANE_TD, f1 - f0
     v = L / (T - (ta + td) / 2)
     u = t - f0
     if u < ta:
@@ -794,7 +971,7 @@ def camera_keys(route):
                 keys.append(ckey(t, *plane_cam(route, t, A, B)))
                 continue
             keys.append(ckey(t, *walk_cam(route, name, t, A, B)))
-    c0 = cam_block(route, "P", HOLD_FROM)  # 最后一句之后镜头停在 v3 10:20 的取景上，等小炸欢呼再拉远
+    c0 = FINAL_FRAME  # 最后一句之后镜头停在第三页整张的取景上（LINGER 从 617.6 起并过来），等小炸欢呼再拉远
     keys.append(ckey(PULL[0], *c0))
     for t in frange(PULL[0], PULL[1], 1 / FPS_KEYS):
         keys.append(ckey(t, *pull_cam(c0, full_view_rect(), smoother((t - PULL[0]) / (PULL[1] - PULL[0])))))
@@ -877,10 +1054,17 @@ def accent(keys):
     return out
 
 
-# 镜头在某个取景上多停一会（v4 加）：(渐入起, 停起, 停止, 渐出止, 取景取自哪一刻)。渐入：从原镜头平滑并到那个取景；
-# 停住；渐出：从那个取景平滑并回原镜头（smootherstep 权重，起止速度连续）。
+# 镜头在某个取景上多停一会（v4 加）：(渐入起, 停起, 停止, 渐出止, 取景)。取景写时刻（取那一刻原镜头的取景）或 (x, y, scale)。
+# 渐入：从原镜头平滑并到那个取景；停住；渐出：从那个取景平滑并回原镜头（smootherstep 权重，起止速度连续）。渐出止 = 停止时不渐出。
 LINGER = [
     (372.6, 372.6, 376.2, 378.6, 372.6),  # 停在 372.6 到站那一刻的取景（回访首页，和第一次来时相同；镜头不另推近，免得小炸只在翻牌时镜头自己动）；P27 计时牌 373.47 翻完后留 2.7 秒；小炸 375.5 起往左走，镜头 376.2 起追上
+    # v5 C 站开头：上排模板、下排收据和邮件，取景略放宽、停住（v4 跟着 v3 小摆，模板右沿出画）。斜坡走下来时并过来，85.5 起往左走时并回
+    (74.5, 75.85, 85.5, 87.85, (11500, 2912, 1.33)),
+    # v5 I 站开头：他在 7916 原地讲完时间尺（v4 走到 9096 再回头指，尺子的 0.2 秒那头在他身后远处），镜头停在尺子和他都在画内的取景
+    # （T4 走过来时并过来，到站那一刻到位），457.15 起他往右走时并回原镜头
+    (446.0, 447.45, 457.15, 460.0, (8402, 4669, 1.533)),
+    # v5 片尾：最后一句、末卡到拉远前，第三页整张的取景（FINAL_FRAME）。原镜头 616.6–617.6 跟着小炸挪到第三页左半，同一段并过来
+    (616.62, 617.62, PULL[0], PULL[0], FINAL_FRAME),
 ]
 
 
@@ -898,7 +1082,7 @@ def linger(keys):
         t = k["t"]
         for a, h0, h1, d, src in LINGER:
             if a <= t <= d:
-                C = at(src)
+                C = src if isinstance(src, tuple) else at(src)
                 w = smoother((t - a) / (h0 - a)) if t < h0 else (1.0 if t <= h1 else 1 - smoother((t - h1) / (d - h1)))
                 b_ = (k["x"], k["y"], k["scale"])
                 k = ckey(t, b_[0] + (C[0] - b_[0]) * w, b_[1] + (C[1] - b_[1]) * w,
@@ -1018,22 +1202,26 @@ def walk_cam_follow(route, name, t, A, B, t0, t1, x0, y0, x1, y1):
     return zx + ox, zy + oy, cam_v3(route, t)[2] * KS
 
 
-PLANE_SCALE = 0.34  # 飞行途中镜头拉到的 scale（1080 高）：画面约 5650×3180 画布像素
+PLANE_SCALE = 0.27  # 飞行途中镜头拉到的 scale（1080 高）：画面约 7100×4000 画布像素（v5 飞得快，比 v4 的 0.34 拉远一点，画面上的移动慢些）
+
+
+def blend_cam(P, Q, e):
+    return P[0] + (Q[0] - P[0]) * e, P[1] + (Q[1] - P[1]) * e, math.exp(math.log(P[2]) + (math.log(Q[2]) - math.log(P[2])) * e)
 
 
 def plane_cam(route, t, A, B):
-    """飞行段镜头：跟纸飞机（前后 0.5 秒平均，转弯不甩），起飞、落地各 0.9 秒从站内镜头过渡过来/过渡回去。"""
-    t0, t1 = T7[1], T7[2]
-    pts = [plane_xy(t + d) for d in (-0.5, -0.25, 0, 0.25, 0.5)]
-    fxp = sum(p[0] for p in pts) / len(pts)
-    fyp = sum(p[1] for p in pts) / len(pts) - 250  # 小炸身体中心在脚底上方
+    """纸飞机段镜头：先跟着小炸走到飞机那儿（A → PLANE_PAN）；飞行时跟纸飞机（前后 0.25 秒平均，转弯不甩），
+    离地前 0.35 秒起 1.3 秒内拉远到 PLANE_SCALE，停下前 1.6 秒起推回 L 章的取景 B（停下那一刻到位：预演分析按小炸停下那一刻核对回访取景）。"""
+    w0, w1 = PLANE_WALK
+    if t <= w1:
+        return blend_cam(A, PLANE_PAN, smoother((t - w0) / (w1 - w0)))
+    pts = [plane_xy(t + d) for d in (-0.25, -0.125, 0, 0.125, 0.25)]
+    follow = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts) - 250, PLANE_SCALE)  # 小炸身体中心在脚底上方
     f0, f1 = PLANE_BEATS["fly"]
-    w_in = smoother((t - f0 + 0.6) / 1.4)  # 起飞那拍后半就开始拉远
-    w_out = smoother((f1 - t) / 2.2)  # 停下那一刻镜头已回到 L 章的取景（回访取景一致），落地那拍镜头不动
-    w = min(w_in, w_out)
-    base = A if (t - t0) < (t1 - t) else B
-    sc = math.exp(math.log(base[2]) + (math.log(PLANE_SCALE) - math.log(base[2])) * w)
-    return base[0] + (fxp - base[0]) * w, base[1] + (fyp - base[1]) * w, sc
+    w_in = smoother((t - (f0 - 0.35)) / 1.3)
+    w_out = smoother((f1 - t) / 1.6)
+    base = PLANE_PAN if t < (f0 + f1) / 2 else B
+    return blend_cam(base, follow, min(w_in, w_out))
 
 
 def zig_path(route):
@@ -1057,7 +1245,9 @@ def zig_path(route):
             out.append({"t": round(t, 4), "x": round(x, 1), "y": round(y, 1), "ease": "linear"})
         if name == "T7":
             f0, f1 = PLANE_BEATS["fly"]
-            out.append({"t": f0, "x": round(x0, 1), "y": round(y0, 1)})  # 起飞那拍前 0.9 秒原地
+            px, py = PLANE[0]
+            out.append({"t": PLANE_WALK[1], "x": px, "y": py, "ease": "linear"})  # 走到平放的飞机那儿，踩进去
+            out.append({"t": f0, "x": px, "y": py})  # 起飞那拍离地前原地
             for t in frange(f0, f1, 1 / FPS_KEYS):
                 x, y = plane_xy(t)
                 out.append({"t": round(t, 4), "x": round(x, 1), "y": round(y, 1), "ease": "linear"})
@@ -1072,7 +1262,7 @@ def zig_path(route):
                 q["x"] = round(q["x"] + dx, 1)
         out += [{"t": t0, "x": x0, "y": y0}, {"t": t1, "x": round(x0 + dx, 1), "y": y0, "ease": "linear"}]
         out.sort(key=lambda q: q["t"])
-    return out
+    return beat_path(out)
 
 
 # 站内补一步（v4 加）：(起, 止, 横移画布像素, 停到哪个路线点为止, 原因)。起止之间换成 walk，之后站在新位置，
@@ -1080,6 +1270,84 @@ def zig_path(route):
 ZIG_STEPS = [
     (218.705, 219.005, 60, 221.52, "P14 Tracking code 卡在他左边出现，原来站位挡卡 7%：拍卡前往右挪一步"),
 ]
+
+
+# 站内走位改写（v5）：(起, 止, 路线关键帧 [(t, x)…] 或 None（路线不动、只改动作）, 动作 [(起, 止, 动作, 朝向)…], 原因)。
+# 起止之间的路线点和动作整段换掉；关键帧首尾必须和原路线同一位置（之后接原路线），动作要首尾相接铺满起止。
+# 显现时刻、口播都不动；每段改完 reach16.py 量手（教鞭尖、笔尖）到显现物的距离和朝向。
+BEATS = [
+    (75.85, 85.5, None, [
+        (75.85, 75.9, "talk", "left"), (75.9, 76.85, "point", "left"), (76.85, 76.9, "talk", "left"), (76.9, 77.45, "walk", "left"),
+        (77.45, 77.74, "talk", "left"), (77.74, 78.54, "slap", "left"), (78.54, 80.38, "talk", "left"), (80.38, 81.18, "slap", "right"),
+        (81.18, 81.43, "talk", "right"), (81.43, 82.98, "point", "right"), (82.98, 85.5, "talk", "right")],
+     "C 站开头三张卡改位（PLACE）后：朝左上指模板、朝左拍收据、朝右拍邮件、朝右用笔划掉"),
+    (133.12, 145.24, [(133.12, 6960), (135.0, 6174), (137.9, 6174), (140.95, 5560), (144.17, 5560), (145.2, 5890)], [
+        (133.12, 135.0, "walk", "left"), (135.0, 135.8, "slap", "right"), (135.8, 135.85, "talk", "right"),
+        (135.85, 136.9, "present", "right"), (136.9, 137.9, "talk", "right"), (137.9, 140.95, "walk", "left"),
+        (140.95, 141.0, "talk", "left"), (141.0, 141.8, "slap", "left"), (141.8, 143.17, "talk", "left"),
+        (143.17, 144.17, "point", "left"), (144.17, 145.2, "walk", "right"), (145.2, 145.24, "talk", "left")],
+     "P09 尺子不能翻：走过尺子到 5 MINUTES 那头左边，朝右拍出小旗、例行任务卡（站在尺子外，不挡刻度）；"
+     "P10 站到模板右边拍出模板、用笔点绿勾，再回原位指决定卡"),
+    (153.65, 161.53, [(153.65, 5230), (155.5, 4600), (157.56, 4600), (158.31, 4780), (160.9, 4780), (161.45, 4650)], [
+        (153.65, 155.5, "walk", "left"), (155.5, 155.6, "talk", "left"), (155.6, 156.2, "point", "left"),
+        (156.2, 157.01, "talk", "right"), (157.01, 157.56, "point", "right"), (157.56, 158.31, "walk", "right"),
+        (158.31, 159.51, "point", "right"), (159.51, 160.9, "talk", "right"), (160.9, 161.45, "walk", "left"),
+        (161.45, 161.53, "talk", "left")],
+     "P11 三张改写卡：走到段落卡和信之间，朝左指段落、朝右指信，往右一步朝右指代码（M1：v4 朝左指着段落卡，代码卡在身后弹出）；"
+     "站位都在 ONE STEP AT A TIME 便签左边，不挡它"),
+    (190.05, 193.71, [(190.05, 1850), (190.6, 1850), (191.85, 1650), (193.15, 1650), (193.71, 1850)], [
+        (190.05, 190.6, "talk", "left"), (190.6, 191.85, "walk", "left"), (191.85, 191.94, "talk", "left"),
+        (191.94, 193.15, "point", "left"), (193.15, 193.71, "walk", "right")],
+     "P13 往台阶走近一步，用平举的教鞭点出绿勾和 YOU CAN CHECK HERE"),
+    (447.5, 449.3, None, [(447.5, 448.35, "slap", "right"), (448.35, 449.3, "think", "right")],
+     "I 站开头：拍出尺子后直接接思考，去掉中间 0.05 秒的 talk。镜头这时完全静止（LINGER），短于动作混合时长的 talk "
+     "打断了 slap 的收势，手臂一帧跳位，分段查规则 1 报 448.37 画面突变"),
+    (449.3, 466.0, [(449.3, 7916), (457.15, 7916), (460.3, 8760), (463.9, 8760), (466.0, 9416)], [
+        (449.3, 452.75, "talk", "right"), (452.75, 453.95, "point", "right"), (453.95, 455.24, "talk", "right"),
+        (455.24, 457.09, "shrug", "right"), (457.09, 457.15, "talk", "right"),
+        (457.15, 460.3, "walk", "right"), (460.3, 460.78, "talk", "left"), (460.78, 461.88, "point", "left"),
+        (461.88, 462.86, "talk", "left"), (462.86, 463.86, "point", "left"), (463.86, 463.9, "talk", "left"),
+        (463.9, 466.0, "walk", "right")],
+     "I 时间尺：留在尺子左端朝右指出 0.2 秒（v4 走到右端再回头指，目标在身后远处），之后走到尺子中段朝左圈 Goal、Stretch"),
+    (591.35, 592.0, None, [(591.35, 592.0, "talk", "left")],
+     "邮件卡改在 590.85 从飞机展开（他落地后那一拍拍出），原来 591.4 这一拍拍出邮件的动作不要了"),
+]
+HOLD_ITEM = {192.0: "pointer"}  # P13 指绿勾：v4 举高的教鞭（pointer-up）换成平举，尖落在绿勾旁
+
+
+def beat_path(out):
+    for t0, t1, keys, _, why in BEATS:
+        if keys is None:
+            continue
+        def pos(t):  # noqa: E306
+            x, y = zig_pos(out, t)
+            return x, y
+        (xa, y), (xb, _) = pos(t0), pos(t1)
+        assert abs(keys[0][0] - t0) < 1e-6 and abs(keys[0][1] - xa) < 1, (why, xa)
+        assert keys[-1][0] <= t1 + 1e-6 and abs(keys[-1][1] - xb) < 1, (why, xb)  # 最后一个关键帧之后站着不动，到 t1 接原路线
+        out = [q for q in out if not (t0 - 1e-6 <= q["t"] <= t1 + 1e-6)]
+        keys = keys + ([(t1, keys[-1][1])] if keys[-1][0] < t1 - 1e-6 else [])
+        out += [{"t": t, "x": x, "y": y, **({"ease": "linear"} if i else {})} for i, (t, x) in enumerate(keys)]
+        out.sort(key=lambda q: q["t"])
+    return out
+
+
+def beat_actions(acts):
+    for t0, t1, _, new, why in BEATS:
+        assert abs(new[0][0] - t0) < 1e-6 and abs(new[-1][1] - t1) < 1e-6, why
+        assert all(abs(a[1] - b[0]) < 1e-6 for a, b in zip(new, new[1:])), why
+        kept = []
+        for a in acts:
+            if a["end"] <= t0 + 1e-6 or a["start"] >= t1 - 1e-6:
+                kept.append(a)
+                continue
+            if a["start"] < t0 - 1e-6:
+                kept.append({**a, "end": t0})
+            if a["end"] > t1 + 1e-6:
+                kept.append({**a, "start": t1})
+        kept += [{"action": n, "facing": f, "start": s, "end": e} for s, e, n, f in new]
+        acts = sorted(kept, key=lambda a: a["start"])
+    return acts
 
 
 def apply_steps(acts):
@@ -1136,7 +1404,7 @@ def zig_actions(route):
         {"action": "cheer", "facing": "right", "start": PULL[0] - 0.3, "end": PULL[0] + 1.2},  # 下蹲起跳、双手高举：镜头随之拉远
         {"action": "idle", "facing": "right", "start": PULL[0] + 1.2, "end": OUTRO_AT},
     ]
-    return apply_steps(acts)
+    return beat_actions(apply_steps(acts))
 
 
 def plane_turn_t():
@@ -1155,15 +1423,33 @@ def plane_turn_t():
 
 
 def plane_actions(x0, x1):
-    """纸飞机段的动作：朝左起飞、往左再沿左侧通道爬升，到顶往右时转身朝右，落地。"""
+    """纸飞机段的动作：走到飞机那儿，朝左起飞、往左再沿左侧通道爬升，到顶往右时转身朝右，落地；
+    放下飞机后转身朝左拍一下，邮件卡从飞机那儿展开（EMAIL_AT）。"""
     t0, t1 = PLANE_BEATS["takeoff"]
     l0, l1 = PLANE_BEATS["land"]
     turn = plane_turn_t()
     return [
+        {"action": "walk", "facing": "left", "start": PLANE_WALK[0], "end": PLANE_WALK[1]},
         {"action": "plane_takeoff", "facing": "left", "start": t0, "end": t1},
         {"action": "plane_fly", "facing": "left", "start": t1, "end": turn},
         {"action": "plane_fly", "facing": "right", "start": turn, "end": l0},
         {"action": "plane_land", "facing": "right", "start": l0, "end": l1},
+        {"action": "slap", "facing": "left", "start": l1, "end": round(l1 + 0.5, 3)},
+        {"action": "talk", "facing": "left", "start": round(l1 + 0.5, 3), "end": T7[2]},
+    ]
+
+
+def plane_sfx():
+    """纸飞机：离地 whoosh、到顶转向 whoosh（轻一点）、触地 thump；邮件卡展开 pop。音量照片中同类音效。"""
+    f0, _ = PLANE_BEATS["fly"]
+    l0, l1 = PLANE_BEATS["land"]
+    touch = l0 + 0.2 * (l1 - l0)  # plane_land 的 touch = 0.2
+    sfx = "reference/v11/assets/sfx/"
+    return [
+        {"src": sfx + "whoosh.wav", "at": round(f0, 3), "volume": 0.3},
+        {"src": sfx + "whoosh.wav", "at": round(plane_turn_t(), 3), "volume": 0.22},
+        {"src": sfx + "thump.wav", "at": round(touch, 3), "volume": 0.44},
+        {"src": sfx + "pop.wav", "at": round(EMAIL_AT + 0.05, 3), "volume": 0.26},
     ]
 
 
@@ -1190,11 +1476,11 @@ def plane_pitch_keys():
 
 def plane_holds():
     rot = {"keys": plane_pitch_keys()}
-    t0 = PLANE_BEATS["takeoff"][0]
-    # 落地那拍结束（591.35，他还朝右）就放下、留在原地，到 PLANE_GONE 他拍下去时才不见：
-    # 一直拿到 PLANE_GONE 的话，他 591.35 转身朝左，拿着的飞机跟着翻面（成片检查规则 1 报画面突变）
-    t1 = PLANE_BEATS["land"][1]
-    return [{"item": k, "start": t0, "end": t1, "onPage": True, "until": PLANE_GONE, "rotate": rot} for k in ("plane-back", "plane-front")]
+    t0 = PLANE_BEATS["takeoff"][0]  # 拿起那一刻他正好走到飞机上：之前飞机平放在这个位置
+    # 落地那拍结束（他还朝右）就放下、留在原地淡出（fade），同时邮件卡从这儿展开：
+    # 一直拿着的话，他转身朝左拍邮件时，拿着的飞机会跟着翻面（成片检查规则 1 报画面突变）
+    return [{"item": k, "start": t0, "end": PLANE_PUT, "onPage": True, "until": PLANE_GONE, "fade": PLANE_FADE, "rotate": rot}
+            for k in ("plane-back", "plane-front")]
 
 
 def transform_route(route):
@@ -1204,9 +1490,12 @@ def transform_route(route):
     r["camera"] = {"keys": camera_keys(route)}
     r["zig"]["path"] = zig_path(route)
     r["zig"]["actions"] = zig_actions(route)
-    r["zig"]["holds"] = sorted([h for h in route["zig"]["holds"] if h["start"] < 620.0] + plane_holds(), key=lambda h: h["start"])
+    holds = [dict(h, item=HOLD_ITEM.get(round(h["start"], 2), h["item"])) for h in route["zig"]["holds"] if h["start"] < 620.0]
+    r["zig"]["holds"] = sorted(holds + plane_holds(), key=lambda h: h["start"])
     r["zig"]["source"] = {**r["zig"]["source"], "items": {**r["zig"]["source"]["items"], **PLANE_ITEMS}}
-    r["sfx"] = [x for x in route.get("sfx", []) if not (T7[1] <= x["at"] <= T7[2]) and x["at"] < OUTRO_AT]
+    # 原有音效：纸飞机那段的去掉；591.7 那下 thump 是 v3 拍出邮件卡的声音，邮件卡改成从飞机展开（plane_sfx 里的 pop）
+    old = [x for x in route.get("sfx", []) if not (T7[1] <= x["at"] <= T7[2]) and abs(x["at"] - 591.7) > 1e-6 and x["at"] < OUTRO_AT]
+    r["sfx"] = sorted(old + plane_sfx() + END_SFX, key=lambda x: x["at"])
     return r
 
 
@@ -1229,7 +1518,7 @@ def main():
     if "--still" in args:
         out = Path(args[args.index("--still") + 1])
         out.mkdir(parents=True, exist_ok=True)
-        new_layout["decor"] = [trail_decor(route)] + new_layout["decor"] + [titles_decor()]
+        new_layout["decor"] = [trail_decor(route)] + new_layout["decor"] + [doodles(), titles_decor(fade=False)]
         (out / "layout.json").write_text(json.dumps(new_layout, ensure_ascii=False, indent=1) + "\n")
         (out / "route.json").write_text(json.dumps(still_route(route), ensure_ascii=False, indent=1) + "\n")
         (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n")
@@ -1237,7 +1526,7 @@ def main():
     if "--full" in args:
         out = Path(args[args.index("--full") + 1])
         out.mkdir(parents=True, exist_ok=True)
-        new_layout["decor"] = [trail_with_draw(route)] + new_layout["decor"] + [titles_decor()]
+        new_layout["decor"] = [trail_with_draw(route)] + new_layout["decor"] + [doodles(), titles_decor()]
         (out / "layout.json").write_text(json.dumps(new_layout, ensure_ascii=False, indent=1) + "\n")
         (out / "route.json").write_text(json.dumps(transform_route(route), ensure_ascii=False, indent=1) + "\n")
         (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n")

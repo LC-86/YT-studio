@@ -366,7 +366,48 @@ def performance(words: dict, perf: dict) -> dict:
     keys = [dict(t=jump["takeoff"], **{"from": "canvas"}),
             dict(t=jump["land"], x=stand["x"], y=stand["y"], height=stand["height"], hop=jump["hop"], ease="linear")]
     front = dict(frame=perf["frame"], resolution=perf["resolution"], actions=actions, keys=keys)
-    return dict(duration=duration, speechEnd=round(end_speech, 3), front=front)
+    # 音效：对准某个动作开始后 offset 秒（重录后手势时刻变了，音效跟着动作走）
+    sfx = []
+    for x in perf.get("sfx", []):
+        act = next((a for a in actions if a["action"] == x["action"]), None)
+        if act is None:
+            sys.exit(f"performance.json：音效 {x['src']} 要对准的动作 {x['action']} 在表演里没有")
+        at = round(act["start"] + x["offset"], 3)
+        if not 0 <= at < duration:
+            sys.exit(f"performance.json：音效 {x['src']}（{at} 秒）落在结束语之外（0–{duration} 秒）")
+        sfx.append(dict(src=x["src"], at=at, volume=x["volume"]))
+    return dict(duration=duration, speechEnd=round(end_speech, 3), front=front, sfx=sorted(sfx, key=lambda x: x["at"]))
+
+
+def perform_lines(outro: dict) -> list[str]:
+    """录音记录里“小炸的表演”一节（含音效）。"""
+    lines = ["## 小炸的表演（相对结束语开头）", "", f"录音从 {outro['voice']['at']} 秒开始，口播在 {outro['speechEnd']} 秒说完，结束语共 {outro['duration']} 秒。", ""]
+    for act in outro["front"]["actions"]:
+        lines.append(f"- {act['start']:.3f}–{act['end']:.3f}　`{act['action']}`（{act['facing']}）")
+    if outro.get("sfx"):
+        lines += ["", "音效（素材取大文件库，音量同正片）：", ""]
+        lines += [f"- {x['at']:.3f}　`{x['src']}`　音量 {x['volume']}" for x in outro["sfx"]]
+    return lines
+
+
+def outro_doc(text: str, voice: dict, show: dict) -> dict:
+    doc = dict(version=1, text=text, voice=voice, words="words.json", duration=show["duration"], speechEnd=show["speechEnd"], front=show["front"])
+    if show["sfx"]:
+        doc["sfx"] = show["sfx"]
+    return doc
+
+
+def perform_only() -> None:
+    """只按 performance.json 重算表演和音效：录音、逐词时间不动（沿用现有 words.json 和 outro.json 的 voice）。"""
+    words = json.loads((HERE / "words.json").read_text())
+    old = json.loads((HERE / "outro.json").read_text())
+    show = performance(words, json.loads((HERE / "performance.json").read_text()))
+    outro = outro_doc(old["text"], old["voice"], show)
+    (HERE / "outro.json").write_text(json.dumps(outro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    rec = HERE / "录音记录.md"
+    head = rec.read_text(encoding="utf-8").split("## 小炸的表演")[0]
+    rec.write_text(head + "\n".join(perform_lines(outro)) + "\n", encoding="utf-8")
+    print(f"完成：outro.json（{outro['duration']} 秒，{len(outro['front']['actions'])} 个动作、{len(show['sfx'])} 条音效），录音记录.md 的表演一节")
 
 
 # ---------- 主流程 ----------
@@ -378,7 +419,11 @@ def main() -> None:
     ap.add_argument("--reference-track", type=Path, help="对齐响度用的整轨（默认本期 full-final-paced.wav）")
     ap.add_argument("--reference-words", type=Path, default=EPISODE / "words.json", help="整轨的逐词时间表（取末尾几句的时段）")
     ap.add_argument("--reference-sentences", type=int, default=4, help="取整轨末尾几句对齐响度（默认 4）")
+    ap.add_argument("--perform-only", action="store_true", help="只按 performance.json 重算表演和音效（录音、逐词时间不动，不需要 TTS 环境）")
     a = ap.parse_args()
+    if a.perform_only:
+        perform_only()
+        return
 
     media = os.environ.get("RAYCHUI_MEDIA_ROOT")
     if not media:
@@ -479,9 +524,7 @@ def main() -> None:
     perf = json.loads((HERE / "performance.json").read_text())
     show = performance(words, perf)
     digest = hashlib.sha256(out_wav.read_bytes()).hexdigest()
-    outro = dict(version=1, text=text,
-                 voice=dict(src=OUT_WAV_REL, at=perf["speechAt"], seconds=seconds, sha256=digest),
-                 words="words.json", duration=show["duration"], speechEnd=show["speechEnd"], front=show["front"])
+    outro = outro_doc(text, dict(src=OUT_WAV_REL, at=perf["speechAt"], seconds=seconds, sha256=digest), show)
     (HERE / "outro.json").write_text(json.dumps(outro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (HERE / "media.sha256").write_text(f"{digest}  {OUT_WAV_REL}\n")
 
@@ -541,9 +584,7 @@ def write_record(r: dict) -> None:
     lines += ["", "## 字幕胶带", ""]
     for s in r["words"]["sentences"]:
         lines.append(f"- {s['start']:.3f}–{s['end']:.3f}：" + " / ".join(" ".join(w["text"] for w in line) for line in s["lines"]))
-    lines += ["", "## 小炸的表演（相对结束语开头）", "", f"录音从 {r['outro']['voice']['at']} 秒开始，口播在 {r['outro']['speechEnd']} 秒说完，结束语共 {r['outro']['duration']} 秒。", ""]
-    for act in r["outro"]["front"]["actions"]:
-        lines.append(f"- {act['start']:.3f}–{act['end']:.3f}　`{act['action']}`（{act['facing']}）")
+    lines += [""] + perform_lines(r["outro"])
     (HERE / "录音记录.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

@@ -220,6 +220,9 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
       if (h.onPage !== true && h.onPage !== "after") add(c, `${p}.until`, "until 只和 onPage: true 或 \"after\" 一起用（放下后留在纸上到这一刻）");
       if (h.until <= h.end) add(c, `${p}.until`, `until（${h.until}）必须晚于放下的时刻 end（${h.end}）`);
       inDur(`${p}.until`, h.until);
+      if (h.fade !== undefined && h.until - h.fade < h.end) add(c, `${p}.fade`, `fade（${h.fade}）不能长过放下到 until 之间（${Math.round((h.until - h.end) * 1000) / 1000} 秒）`);
+    } else if (h.fade !== undefined) {
+      add(c, `${p}.fade`, "fade 只和 until 一起用（留在纸上的最后几秒淡出）");
     }
     checkTrack(c, `${p}.rotate`, h.rotate);
   });

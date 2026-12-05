@@ -35,6 +35,7 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | 08 | [plane/](plane/README.md) | 纸飞机道具：出图命令、素材清单、写法说明和演示路线（#13） |
 | 08 | [scripts/relayout16.py](scripts/relayout16.py)、[scripts/doodle16.py](scripts/doodle16.py) | 全片第 4 版：把第 3 版数据搬到 16:9 四行蛇形画布（13600×7650）、1920×1080 成片，加章标题、大图标、纸飞机和片尾拉全景；`--full <目录>` 出数据（#13） |
 | 08 | [scripts/readcheck13.py](scripts/readcheck13.py)、[scripts/clarity16.py](scripts/clarity16.py) | 必读内容自查（能读多久、被什么挡住）；位图清晰度审计（每张图在成片里最大放大倍数）（#13） |
+| 08 | [scripts/reach16.py](scripts/reach16.py) | 显现时小炸的朝向和手到内容的距离自查：列出朝向反了、比 v3 明显远的显现，读序反的列作参考（第 5 版，#13） |
 | — | `media.sha256` | 大文件清单，见下 |
 
 大文件库 `narration/` 下登记的音频：
@@ -58,7 +59,7 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 
 第 1 版的检查结论在期目录《成片检查记录.md》（退回）。`assets/opening-v2/` 下是第 2 版新做的纸卡、日历和缩略图（见《素材交接》“第 2 版改了什么”）。`opening-v2/` 下是第 2 版成片，文件同上，名字里的 `v1` 换成 `v2`；另有 `compare/`：逐条检查意见的改前改后对照帧。第 2 版的复查也记在《成片检查记录.md》。`assets/opening-v3/` 下是第 3 版新做的决定卡和白卡投影（见《素材交接》“第 3 版改了什么”）。`opening-v3/` 下是第 3 版成片，文件同 `opening-v2/`，名字里换成 `v3`；`compare/` 是左 v2、右 v3 的对照帧和镜头速度曲线。
 
-全片（#13）的成片在 `full-v1/` 到 `full-v4/`，每版文件见《整片制作记录》对应一节。`full-v4/` 是 16:9、1920×1080 的第 4 版：成片、审看片、`check/`（检查报告）、`previz/`（预演分析）、`data/`（渲染所用的三份数据）、`layout/`（全景静帧和草稿）、`compare/`（v3 / v4 对照帧），以及 `full-view.png`（全景帧）和 `outro.png`（片尾结束语帧）。`outro/outro.wav` 是片尾结束语录音，`assets/plane/` 是纸飞机道具图。
+全片（#13）的成片在 `full-v1/` 到 `full-v5/`，每版文件见《整片制作记录》对应一节。`full-v5/` 是按 v4 检查意见改的第 5 版，文件同 `full-v4/`（没有 `layout/`，多了 `selfcheck/`：朝向与距离表、可读性自查表），`compare/` 是左 v4、右 v5 的对照帧。`full-v4/` 是 16:9、1920×1080 的第 4 版：成片、审看片、`check/`（检查报告）、`previz/`（预演分析）、`data/`（渲染所用的三份数据）、`layout/`（全景静帧和草稿）、`compare/`（v3 / v4 对照帧），以及 `full-view.png`（全景帧）和 `outro.png`（片尾结束语帧）。`outro/outro.wav` 是片尾结束语录音，`assets/plane/` 是纸飞机道具图。
 
 频道参考录音在大文件库 `voice/`，清单在 `channels/raychui/voice/media.sha256`。
 
@@ -99,3 +100,8 @@ cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 -c /绝对路径/channels/raychui/epis
   - 片尾拉到整张画布的全景，小炸跳到镜头前说结束语（`outro/`，可复用）。
   - 自制位图按 2 倍重出。
   - 修好 v3 自查不过的 8 项，以及 F 章 HS_R 近乎静止和 6:52 首页只露一角。
+- #13 全片第 5 版（`full-v5/`，按两位检查者的 v4 意见改）：
+  - D 章 "Fix this line of code" 小炸朝向和代码卡位置改对；C、D、I 三个镜像站的朝向、手到内容的距离、出现次序系统排查后逐项改（`scripts/reach16.py`）。
+  - 章标题、片名和大图标只在片尾后拉时随轨迹淡入；换行处放与下一章有关的小图。
+  - K 章小炸站在纸上讲，最后一问说完才踏上纸飞机起飞，落地后飞机展开成邮件卡；补纸飞机和片尾音效。
+  - 片尾干净全景停 3 秒再跳；最后一帧不切季报标题和 PAGE 3 页签；J 站三角旗、挂钟、late! 挪进取景。

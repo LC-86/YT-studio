@@ -74,5 +74,37 @@
     "ease": "linear"
    }
   ]
- }
+ },
+ "sfx": [
+  {
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "at": 0.24,
+   "volume": 0.3
+  },
+  {
+   "src": "reference/v11/assets/sfx/thump.wav",
+   "at": 0.78,
+   "volume": 0.44
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop.wav",
+   "at": 3.34,
+   "volume": 0.26
+  },
+  {
+   "src": "reference/v11/assets/sfx/click.wav",
+   "at": 5.12,
+   "volume": 0.3
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "at": 9.72,
+   "volume": 0.26
+  },
+  {
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "at": 11.19,
+   "volume": 0.22
+  }
+ ]
 }

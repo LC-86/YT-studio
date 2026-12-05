@@ -414,6 +414,8 @@ export const routeSchema = z.strictObject({
           onPage: z.union([z.boolean(), z.enum(["before", "after"])]).optional(),
           /** 可省（和 onPage: true / "after" 一起用）：放下后留在纸上到这一刻（秒）为止，之后不再画（例如被别的东西换掉） */
           until: time().optional(),
+          /** 可省（和 until 一起用）：留在纸上的最后这么多秒淡出（不透明度 1 → 0，到 until 正好看不见），不一帧消失 */
+          fade: num().refine((v) => v > 0, "fade 必须大于 0").optional(),
         }),
       )
       .default([]),

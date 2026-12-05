@@ -9,7 +9,7 @@ import {analyzeRoute} from "../scripts/lib/previz-report";
 import {takeZig} from "../scripts/lib/zig-take";
 import {routeSchema} from "../src/contract/schema";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
-import {onPageNow} from "../src/Zig";
+import {onPageNow, pageFade} from "../src/Zig";
 import {ROOT, readFixture, v11LibraryRouteRaw} from "./support";
 
 const MEDIA = process.env.RAYCHUI_MEDIA_ROOT;
@@ -84,6 +84,24 @@ describe("纸飞机：格式与校验", () => {
     Object.assign(before.zig.holds[before.zig.holds.length - 1], {onPage: "before", until: 46.2});
     const b = validateEpisode(data(before));
     expect(b.ok ? "" : formatProblems(b.problems)).toMatch(/until 只和 onPage: true 或 "after" 一起用/);
+  });
+
+  it("fade：留在纸上的最后几秒淡出；只和 until 一起用，不长过放下到 until 之间", () => {
+    const h = {item: "plane-front", start: 38, end: 45.9, onPage: "after" as const, until: 46.3, fade: 0.2};
+    expect([30, 45.9, 46.1, 46.2, 46.3].map((t) => Math.round(pageFade(h, t) * 100) / 100)).toEqual([1, 1, 1, 0.5, 0]);
+    expect(pageFade({end: 45.9, until: 46.3}, 46.2)).toBe(1);
+    const ok = flight();
+    for (const x of ok.zig.holds.slice(-2)) Object.assign(x, {onPage: "after", until: 46.3, fade: 0.3});
+    const v = validateEpisode(data(ok));
+    if (!v.ok) throw new Error(formatProblems(v.problems));
+    const long = flight();
+    Object.assign(long.zig.holds[long.zig.holds.length - 1], {onPage: "after", until: 46.3, fade: 1});
+    const a = validateEpisode(data(long));
+    expect(a.ok ? "" : formatProblems(a.problems)).toMatch(/zig\.holds\[\d+\]\.fade：fade（1）不能长过放下到 until 之间/);
+    const alone = flight();
+    Object.assign(alone.zig.holds[alone.zig.holds.length - 1], {onPage: "after", fade: 0.3});
+    const b = validateEpisode(data(alone));
+    expect(b.ok ? "" : formatProblems(b.problems)).toMatch(/fade 只和 until 一起用/);
   });
 
   it("rotate 关键帧倒序、整段序列帧的小炸用 rotate/onPage 都报出位置", () => {

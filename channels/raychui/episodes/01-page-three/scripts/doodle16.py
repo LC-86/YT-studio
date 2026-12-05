@@ -65,8 +65,8 @@ def icon(id_, x, y, w, h, paths, texts=(), k=1.0):
     return {"type": "group", "id": id_, "x": x, "y": y, "width": round(w * k), "height": round(h * k), "children": kids}
 
 
-def quarterly_report(id_, x, y, w=700, h=730, k=1.0):
-    """季报第三页：纸页 + 折角 + 柱状图（最后一根掉下去）+ 珊瑚色下降箭头 + 页码 3。"""
+def quarterly_report(id_, x, y, w=700, h=730, k=1.0, page_no=True):
+    """季报第三页：纸页 + 折角 + 柱状图（最后一根掉下去）+ 珊瑚色下降箭头 + 页码 3（page_no=False 时不写页码）。"""
     p = Pen(31)
     paths = [
         stroke(p.line([(30, 20), (w - 150, 20), (w - 30, 140), (w - 30, h - 20), (30, h - 20), (30, 22)]), fill=PAPER),
@@ -80,7 +80,7 @@ def quarterly_report(id_, x, y, w=700, h=730, k=1.0):
         stroke(p.line([(300, 260), (450, 330), (520, 430)]), color=CORAL, width=20),
         stroke(p.line([(470, 420), (522, 436), (530, 380)]), color=CORAL, width=20),
     ]
-    return icon(id_, x, y, w, h, paths, [("3", w - 120, h - 150, 110, CORAL)], k=k)
+    return icon(id_, x, y, w, h, paths, [("3", w - 120, h - 150, 110, CORAL)] if page_no else [], k=k)
 
 
 def tab_folder(id_, x, y, w=740, h=520, k=1.0):
@@ -166,6 +166,20 @@ def blackboard_track(id_, x, y, w=1700, h=560, k=1.0):
         stroke(p.ellipse(bw + 400, h / 2, 330, 170), color=CORAL, width=40),
         stroke(p.ellipse(bw + 400, h / 2, 250, 105), color=PAPER, width=10),
         stroke(p.ellipse(bw + 400, h / 2, 180, 60), color=SAGE, width=24, fill="#BFD3B7"),
+    ]
+    return icon(id_, x, y, w, h, paths, k=k)
+
+
+def chalkboard(id_, x, y, w=940, h=560, k=1.0):
+    """一块小黑板：木框、两道粉笔题（只有线，不写字）。"""
+    p = Pen(43)
+    paths = [
+        stroke(p.rect(20, 20, w - 40, h - 40), color="#6B4E2E", width=26, fill=BOARD),
+        stroke(p.line([(90, 130), (520, 130)]), color=CHALK, width=12),
+        stroke(p.line([(90, 200), (430, 200), (480, 170)]), color=CHALK, width=12),
+        stroke(p.line([(90, 330), (580, 330)]), color=CHALK, width=12),
+        stroke(p.line([(90, 400), (370, 400)]), color=CHALK, width=12),
+        stroke(p.line([(w - 200, h - 70), (w - 90, h - 70)]), color=CHALK, width=16),  # 板槽上一截粉笔
     ]
     return icon(id_, x, y, w, h, paths, k=k)
 
