@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 重出纸飞机道具（前后两层）到本期素材根并更新清单；见同目录 README.md。需要 RAYCHUI_MEDIA_ROOT。
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+: "${RAYCHUI_MEDIA_ROOT:?需要环境变量 RAYCHUI_MEDIA_ROOT}"
+REL="episodes/01-page-three/assets/plane"
+"$HERE/../../../parts/parts" make plane --out "$RAYCHUI_MEDIA_ROOT/$REL" --zig-height "${ZIG_HEIGHT:-500}" "$@"
+rm -f "$RAYCHUI_MEDIA_ROOT/$REL/preview.png"  # 合成预览只在调试时看，不进本期素材
+(cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 "$REL/front.png" "$REL/back.png") > "$HERE/media.sha256"
+cat "$HERE/media.sha256"
