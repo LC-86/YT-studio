@@ -9,6 +9,7 @@ import {analyzeRoute} from "../scripts/lib/previz-report";
 import {takeZig} from "../scripts/lib/zig-take";
 import {routeSchema} from "../src/contract/schema";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
+import {onPageNow} from "../src/Zig";
 import {ROOT, readFixture, v11LibraryRouteRaw} from "./support";
 
 const MEDIA = process.env.RAYCHUI_MEDIA_ROOT;
@@ -46,6 +47,25 @@ describe("纸飞机：格式与校验", () => {
     const plain = routeSchema.parse(v11LibraryRouteRaw());
     expect(plain.zig.holds[0].onPage).toBeUndefined();
     expect(plain.zig.holds[0].rotate).toBeUndefined();
+  });
+
+  it("onPage 可只要一头：before 只在拿起之前留在纸上，after 只在放下之后；拿着的时候都不算；别的写法不合法", () => {
+    const h = (onPage?: boolean | "before" | "after") => ({item: "plane-front", start: 38, end: 45.9, onPage});
+    const at = (o: boolean | "before" | "after" | undefined) => [10, 38, 42, 45.89, 45.9, 60].map((t) => onPageNow(h(o), t));
+    expect(at(true)).toEqual([true, false, false, false, true, true]);
+    expect(at("before")).toEqual([true, false, false, false, false, false]);
+    expect(at("after")).toEqual([false, false, false, false, true, true]);
+    expect(at(undefined)).toEqual([false, false, false, false, false, false]);
+    expect(at(false)).toEqual([false, false, false, false, false, false]);
+    for (const o of ["before", "after"] as const) {
+      const r = flight();
+      for (const x of r.zig.holds.slice(-2)) x.onPage = o as never;
+      const v = validateEpisode(data(r));
+      if (!v.ok) throw new Error(formatProblems(v.problems));
+    }
+    const bad = flight();
+    bad.zig.holds[bad.zig.holds.length - 1].onPage = "both" as never;
+    expect(validateEpisode(data(bad)).ok).toBe(false);
   });
 
   it("rotate 关键帧倒序、整段序列帧的小炸用 rotate/onPage 都报出位置", () => {

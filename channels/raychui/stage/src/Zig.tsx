@@ -113,11 +113,17 @@ const ItemView: React.FC<{item: Item; p: ReturnType<typeof holdPlacement>; style
   </div>
 );
 
+/** holds[].onPage 的道具此刻是否留在纸上：拿着的时候不算；拿起之前看 true / "before"，放下之后看 true / "after" */
+export const onPageNow = (h: {onPage?: boolean | "before" | "after"; start: number; end: number}, t: number): boolean => {
+  if (!h.onPage || (t >= h.start && t < h.end)) return false;
+  return t < h.start ? h.onPage !== "after" : h.onPage !== "before";
+};
+
 /** holds[].onPage：拿起之前、放下之后，道具留在纸上（拿起、放下那一刻的位置、朝向和转角） */
 const PageItems: React.FC<{zig: Zig; source: LibrarySource; plan: ZigPlan; c: Clock; behind: boolean}> = ({zig, source, plan, c, behind}) => {
   const out: React.ReactNode[] = [];
   zig.holds.forEach((h, i) => {
-    if (!h.onPage || (c.t >= h.start && c.t < h.end)) return;
+    if (!onPageNow(h, c.t)) return;
     const item = source.items[h.item];
     if (!!item.behind !== behind) return;
     // 拿起前取拿起那一帧；放下后取还拿着的最后一帧

@@ -1,0 +1,1229 @@
+"""#13 全片 v4：把 build13_full 搭好的数据（v3 的 24500×3700 三行画布）搬到 16:9 画布上，四行蛇形。
+
+    python3 scripts/relayout16.py --still <输出目录>     # 只出全景静帧用的数据（镜头停在全景、小炸站在片尾位置）
+    python3 scripts/relayout16.py --full <输出目录>      # 全片数据（layout、route、words），之后用 npm run outro 接片尾结束语
+
+画布 13600×7650（16:9），成片 1920×1080。四行，相邻行方向相反：
+    第 1 行 →  第三页（开头 P01–P05 整段平移，取景不变；片尾 L 章回到这里）
+    第 2 行 ←  C、D（站内横向镜像：停留点、物件组的次序左右翻过来，组内和物件本身不翻）
+    第 3 行 →  首页一组（H、首页、速度线索，平移）、I（镜像）
+    第 4 行 ←  J、K（平移）
+K 讲完后小炸坐纸飞机飞回第 1 行第三页（全片唯一一次快速移动），其余换行都是行尾走斜坡到下一行行首。
+
+镜头 scale 按画面高度乘 1.5（1080 高；画布 1 像素对画面 1 像素），同一取景覆盖的画布范围不变。
+
+v4 针对可读性自查另做的几处小改（各自在常数旁写了原因）：FREE / NUDGE / SHIFT（个别卡的位置）、
+ZIG_STEPS / ZIG_SHIFTS（小炸补一步、落点右挪）、CLOCKS（计时牌翻牌时刻）、LINGER（镜头在计时牌上多停）、
+SOFTEN_WINDOWS（三段站内小摆放缓）、ACCENT（F 章 HS_R 那一站镜头缓推）。
+"""
+
+import bisect
+import copy
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EP = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import readcheck13 as rc  # noqa: E402  元素尺寸（部件、文字）沿用自查脚本的算法
+
+W, H = 13600, 7650
+FRAME = {"width": 1920, "height": 1080}
+KS = FRAME["height"] / 720  # 镜头 scale 倍数
+ROW = {1: 1800, 2: 3100, 3: 4850, 4: 6600}  # 各行地面 y。第 1、2 行间距受 T1（3.9 秒）的坡度限制，其余两档相同；整体下移 200 让上下留白相当
+LANE_X = 420  # 画布左侧留给纸飞机的竖向通道（小炸脚底 x）
+Y3 = {"page": 2050, "up": 1150, "low": 2900}  # v3 的三条地面
+
+# ----------------------------------------------------------------------
+# 各块的搬法：move = 平移 (dx, dy)；mirror = x' = A − x、y' = y + dy
+# 时间窗：小炸和镜头在这段时间里按本块搬
+# ----------------------------------------------------------------------
+DX_P = 1900  # 第三页右沿镜头 11687 → 13587
+A_CD = 24050  # C 的入口 12490 → 11560：第三页出口 13110 往左下 1550（坡度 0.84）
+DX_H = -16904  # 首页入口 20940 → 4036：D 出口 1850 往右下 2186（T3 先平走一小段再下坡，见 CAM_HOLD）
+A_I = 30116  # I：入口 22200 → 7916（首页出口 6516 往右 1400，同一行；和速度线索一站隔开 700，互不入镜）
+DX_JK = -5924  # J 入口 15550 → 9626（I 出口 11916 往左下 2290，先平走再下坡，见 CAM_HOLD）
+
+BLOCKS = {
+    "P": {"kind": "move", "dx": DX_P, "dy": ROW[1] - Y3["page"], "stations": ["page3", "l"], "decor": ["trail", "margins"]},
+    "CD": {"kind": "mirror", "A": A_CD, "dy": ROW[2] - Y3["up"], "stations": ["c", "d"]},
+    "HOME": {"kind": "move", "dx": DX_H, "dy": ROW[3] - Y3["page"], "stations": ["home", "ef", "h"]},
+    "I": {"kind": "mirror", "A": A_I, "dy": ROW[3] - Y3["low"], "stations": ["i"]},
+    "JK": {"kind": "move", "dx": DX_JK, "dy": ROW[4] - Y3["low"], "stations": ["j", "k"]},
+}
+
+# 时间窗（秒）。站间走路段另算（TRANSITIONS）。
+OUT_T = 71.95
+END = 623.3
+WINDOWS = [
+    ("P", 0.0, OUT_T),
+    ("CD", 75.85, 196.175),
+    ("HOME", 202.45, 443.8),
+    ("I", 447.45, 494.1),
+    ("JK", 500.55, 583.4),
+    ("P", 591.35, END),
+]
+# 站间：起止时刻、从哪块到哪块（起点按前一块搬、终点按后一块搬）
+TRANSITIONS = [
+    ("T1", 71.95, 75.85, "P", "CD"),
+    ("T3", 196.175, 202.45, "CD", "HOME"),  # 提前 1.625 秒起步：D 章 present 做完、原来站着说话的那段改成边走边说
+    ("T4", 443.8, 447.45, "HOME", "I"),  # 同一行往右 700
+    ("T5", 494.1, 500.55, "I", "JK"),
+    ("T7", 583.4, 591.35, "JK", "P"),  # 纸飞机
+]
+
+
+def fx(block, x):
+    b = BLOCKS[block]
+    return b["A"] - x if b["kind"] == "mirror" else x + b["dx"]
+
+
+def fy(block, y):
+    return y + BLOCKS[block]["dy"]
+
+
+def block_at(t):
+    for name, a, z in WINDOWS:
+        if a - 1e-9 <= t <= z + 1e-9:
+            return name
+    return None
+
+
+# ======================================================================
+# 布局
+# ======================================================================
+def top_box(el, ox, oy):
+    """顶层元素的画布外框（不含动画）。"""
+    (w, h), _ = rc.expand(el)
+    x = ox + (el.get("x", 0) if isinstance(el.get("x", 0), (int, float)) else 0)
+    y = oy + (el.get("y", 0) if isinstance(el.get("y", 0), (int, float)) else 0)
+    return [x, y, x + w, y + h]
+
+
+def flip_path(el):
+    """路径元素左右翻转几何（线条不是文字，可以翻）。d 里只有 M/L/C/Q 绝对坐标数对。"""
+    vb = el.get("viewBox")
+    vw = float(vb.split()[2]) if vb else el["width"]
+    for p in el["paths"]:
+        toks = p["d"].replace(",", " ").split()
+        out, nums = [], []
+        for tk in toks:
+            if tk[0].isalpha():
+                out.append(tk)
+            else:
+                nums.append(tk)
+                out.append(None)
+        k = 0
+        for i, tk in enumerate(out):
+            if tk is None:
+                v = float(nums[k])
+                out[i] = f"{vw - v:.1f}" if k % 2 == 0 else nums[k]
+                k += 1
+        p["d"] = " ".join(out)
+
+
+def neg_track(tr):
+    if isinstance(tr, (int, float)):
+        return -tr
+    if isinstance(tr, dict) and "keys" in tr:
+        tr = copy.deepcopy(tr)
+        for k in tr["keys"]:
+            k["v"] = -k["v"]
+        return tr
+    return tr
+
+
+FREE = {  # 叠放在别的卡上、但自己单独定位的卡（不跟着下面那张走）
+    "P07-essay",
+}
+
+
+def anchors(boxes, els, groups=()):
+    """每个物件跟着谁走：返回 根下标列表。
+    - groups 里列的一组：整组当一个单位（组内左到右次序不变）；
+    - 贴在别的物件上的（外框 ≥70% 落在一个更大的物件里：圈、划线、高亮、叠放的卡）跟着那个物件；
+    - 紧贴在卡上方或下方的字（上下间隙 ≤ 40、横向 ≥ 50% 在卡的范围内）是卡的标注，跟着卡。
+    其余各自为单位。"""
+    n = len(boxes)
+    area = [(b[2] - b[0]) * (b[3] - b[1]) for _, b in boxes]
+    ids = {boxes[i][0]: i for i in range(n)}
+    parent = list(range(n))
+    in_group = {}
+    for gi, g in enumerate(groups):
+        idx = [ids[e] for e in g if e in ids]
+        for k in idx:
+            in_group[k] = idx[0]
+            parent[k] = idx[0]
+    for i in range(n):
+        if i in in_group or boxes[i][0] in FREE:
+            continue
+        bi = boxes[i][1]
+        best = None
+        for j in range(n):
+            if j == i or area[j] <= area[i]:
+                continue
+            bj = boxes[j][1]
+            ov = max(0, min(bi[2], bj[2]) - max(bi[0], bj[0])) * max(0, min(bi[3], bj[3]) - max(bi[1], bj[1]))
+            if ov >= 0.7 * area[i]:
+                if best is None or area[j] < area[best]:
+                    best = j
+        if best is None and els[i]["type"] == "text":
+            for j in range(n):
+                if j == i or els[j]["type"] == "text" or area[j] <= area[i]:
+                    continue
+                bj = boxes[j][1]
+                gap = max(bj[1] - bi[3], bi[1] - bj[3])
+                hx = max(0, min(bi[2], bj[2]) - max(bi[0], bj[0]))
+                if gap <= 40 and hx >= 0.5 * (bi[2] - bi[0]):
+                    if best is None or area[j] < area[best]:
+                        best = j
+        if best is not None:
+            parent[i] = best
+
+    def root(i):
+        seen = set()
+        while parent[i] != i and i not in seen:
+            seen.add(i)
+            i = parent[i]
+        return i
+
+    return [root(i) for i in range(n)]
+
+
+NUDGE = {  # 镜像后个别单位的横向微调（画布像素）：小炸的轮廓左右不对称（头发偏一边），镜像后挡字的多少会变
+    "P06-breakthrough": -35,  # 小炸站在它右边，挡 3%（v3 刚好不挡）
+    "P07-essay": 0,  # 镜像后小炸朝右拍出这张卡，卡挪到他右手边（v3 里他站在卡前挡 15%）
+}
+
+
+def mirror_station(st, A, dy, groups=()):
+    """站内横向镜像：每个单位（单个物件，或 groups 里的一组）的外框换到镜像位置，物件本身不翻（字、截图照常读）；
+    贴在单位上的圈、划线、标注跟着单位平移。单独镜像的线条（箭头等）翻转几何；单独镜像的物件横向滑入（translateX）方向取反。"""
+    r = st["region"]
+    rx, ry = r["x"], r["y"]
+    els = st["elements"]
+    boxes = [(e.get("id", f"#{i}"), top_box(e, rx, ry)) for i, e in enumerate(els)]
+    new_rx = A - (rx + r["width"])
+    new_w = r["width"]
+    if new_rx < 0:  # 站点区域比物件宽，镜像后伸出画布左沿：收到画布内（物件位置不变）
+        new_w += new_rx
+        new_rx = 0
+    roots = anchors(boxes, els, groups)
+    units = {}
+    for i, rt in enumerate(roots):
+        units.setdefault(rt, []).append(i)
+    grouped = {i for g in groups for i in range(len(els)) if boxes[i][0] in g}
+    out = [None] * len(els)
+    for rt, members in units.items():
+        core = [i for i in members if i in grouped] or [rt]  # 组：按整组外框镜像；单个物件：按它自己的外框
+        gx0 = min(boxes[i][1][0] for i in core)
+        gx1 = max(boxes[i][1][2] for i in core)
+        shift = (A - gx1) - gx0 + NUDGE.get(boxes[rt][0], 0)
+        alone = len(members) == 1 and rt not in grouped
+        for i in members:
+            e = copy.deepcopy(els[i])
+            e["x"] = round(boxes[i][1][0] + shift - new_rx, 1)
+            if alone and e["type"] == "path":
+                flip_path(e)
+            if alone and "translateX" in e:
+                e["translateX"] = neg_track(e["translateX"])
+            out[i] = e
+    st = dict(st)
+    st["region"] = {**r, "x": new_rx, "y": ry + dy, "width": new_w}
+    st["elements"] = out
+    return st
+
+
+def move_station(st, dx, dy):
+    st = dict(st)
+    st["region"] = {**st["region"], "x": st["region"]["x"] + dx, "y": st["region"]["y"] + dy}
+    return st
+
+
+SHIFT = {  # 不镜像的站里个别单位的横向微调（画布像素）：贴在上面的圈、高亮、阴影跟着走（同 anchors 的判法）
+    "K-gizmodo": -30,  # 小炸站在它右边（4446），头发挡 2%；他之后要走到起飞点，站位往右挪会超过走路速度上限
+}
+
+
+def shift_units(st):
+    els = st["elements"]
+    ids = [e.get("id", f"#{i}") for i, e in enumerate(els)]
+    if not any(i in SHIFT for i in ids):
+        return st
+    rx, ry = st["region"]["x"], st["region"]["y"]
+    boxes = [(ids[i], top_box(e, rx, ry)) for i, e in enumerate(els)]
+    roots = anchors(boxes, els)
+    st = dict(st)
+    st["elements"] = [dict(e, x=round(e.get("x", 0) + SHIFT[ids[roots[i]]], 1)) if ids[roots[i]] in SHIFT else e
+                      for i, e in enumerate(els)]
+    return st
+
+
+def move_decor_el(e, dx, dy):
+    e = dict(e)
+    e["x"] = e.get("x", 0) + dx
+    e["y"] = e.get("y", 0) + dy
+    return e
+
+
+MIRROR_GROUPS = {  # 镜像时要保持左到右次序的物件组（逐站核对）：整组换到镜像位置，组内不翻
+    "c": [
+        ["P08-folder-back", "P08-tab-speed", "P08-tab-altitude", "P08-tab-depth", "P08-tab-range", "P08-folder-front"],  # 四页签：速度、高度 / 深度、广度
+        ["P09-ruler", "P09-flag-5m", "P09-flag-2h", "P09-routine"],  # 刻度尺：5 分钟 → 2 小时
+        ["P10-template", "P10-tick", "P10-tpl-label", "P10-decisions", "P10-dec-label", "P10-alt-arrow", "P10-alt-word"],  # 模板 ↑ 决定，旁注 altitude
+    ],
+    "d": [
+        ["P11-paragraph", "P11-letter", "P11-code"],  # 三张并列的卡：段落、信、代码（下面两张便签不属于哪一张卡，各自镜像）
+        ["P12-goal", "P12-dialog", "P12-felix"],
+        ["P12-version", "P12-reports"],
+        ["P12-os-macos", "P12-os-linux", "P12-os-windows"],
+        ["P13-moneybag", "P13-1m", "P13-fable"],  # 钱袋，右边 FABLE 300?
+    ],
+    "i": [
+        ["I-ruler", "I-stretch-t", "I-stretch", "I-stretch-ring", "I-goal-ring"],  # 刻度尺：10 秒、5 秒 … 0.2 秒
+        ["I-approach-1", "I-approach-2", "I-approach-3", "I-approach-ring"],  # 三种做法 1、2、3
+    ],
+}
+
+
+CLOCKS = {  # v4 改的认帧动画时刻（id → clock 起止）
+    # P27 计时牌：原来 “attention” 时才翻（374.48），375.5 镜头就跟小炸走了。改在两句之间翻
+    # （“…tested comprehension.” 373.49 说完、“Now it’s about earning attention” 373.73 开口），正对上小炸的翻牌动作（372.62–373.62）
+    "G-timer": (373.0, 373.466),
+}
+
+
+def walk_els(els):
+    for e in els:
+        yield e
+        yield from walk_els(e.get("children", []))
+
+
+def relayout(layout):
+    layout = copy.deepcopy(layout)
+    layout["canvas"] = {**layout["canvas"], "width": W, "height": H}
+    owner = {s: k for k, b in BLOCKS.items() for s in b["stations"]}
+    stations = []
+    for st in layout["stations"]:
+        b = BLOCKS[owner[st["id"]]]
+        if b["kind"] == "mirror":
+            stations.append(mirror_station(st, b["A"], b["dy"], MIRROR_GROUPS.get(st["id"], ())))
+        else:
+            stations.append(shift_units(move_station(st, b["dx"], b["dy"])))
+    for st in stations:
+        for e in walk_els(st["elements"]):
+            if e.get("id") in CLOCKS:
+                e["clock"] = dict(zip(("start", "end"), CLOCKS[e["id"]]))
+    layout["stations"] = stations
+    decor = []
+    for d in layout.get("decor", []):
+        if d["id"] == "margins13":  # v3 下排空纸的页边小件，新画布另补
+            continue
+        b = BLOCKS["P"]
+        decor.append({**d, "elements": [move_decor_el(e, b["dx"], b["dy"]) for e in d["elements"]]})
+    layout["decor"] = decor
+    return layout
+
+
+# ======================================================================
+# 路线（小炸、镜头）：块内按块搬，站间另排
+# ======================================================================
+def zig_pos(path, t):
+    if t <= path[0]["t"]:
+        return path[0]["x"], path[0]["y"]
+    for a, c in zip(path, path[1:]):
+        if a["t"] <= t <= c["t"]:
+            u = (t - a["t"]) / max(1e-9, c["t"] - a["t"])
+            return a["x"] + u * (c["x"] - a["x"]), a["y"] + u * (c["y"] - a["y"])
+    return path[-1]["x"], path[-1]["y"]
+
+
+def walk_pts(route, name):
+    """站间走路的折线 [(t, x, y)…]：起点、（CAM_HOLD 的段）平走后的拐点、终点。"""
+    _, t0, t1, _, _ = next(x for x in TRANSITIONS if x[0] == name)
+    (x0, y0), (x1, y1) = endpoints(route)[name]
+    if name not in CAM_HOLD:
+        return [(t0, x0, y0), (t1, x1, y1)]
+    sign = 1 if x1 > x0 else -1
+    leg2 = abs(y1 - y0) / BENT_SLOPE
+    tw = t1 - leg2 / BENT_SPEED
+    return [(t0, x0, y0), (tw, x1 - sign * leg2, y0), (t1, x1, y1)]
+
+
+def walk_xy(route, name, t):
+    pts = walk_pts(route, name)
+    for (ta, xa, ya), (tb, xb, yb) in zip(pts, pts[1:]):
+        if ta - 1e-9 <= t <= tb + 1e-9:
+            u = (t - ta) / (tb - ta)
+            return xa + u * (xb - xa), ya + u * (yb - ya)
+    return pts[-1][1], pts[-1][2]
+
+
+def endpoints(route):
+    """各站间走路段新的起点、终点（画布坐标）。"""
+    P = route["zig"]["path"]
+    out = {}
+    for name, t0, t1, b0, b1 in TRANSITIONS:
+        x0, y0 = zig_pos(P, t0)
+        x1, y1 = zig_pos(P, t1)
+        out[name] = ((fx(b0, x0), fy(b0, y0)), (fx(b1, x1), fy(b1, y1)))
+    return out
+
+
+# ======================================================================
+# 全景用的轨迹涂线与章标题
+# ======================================================================
+def new_zig_xy(route, t):
+    """新画布上小炸在 t 时的脚底位置：块内按块搬；站间直线（纸飞机另画）。"""
+    P = route["zig"]["path"]
+    blk = block_at(t)
+    if blk:
+        x, y = zig_pos(P, t)
+        return fx(blk, x), fy(blk, y)
+    for name, t0, t1, b0, b1 in TRANSITIONS:
+        if t0 <= t <= t1:
+            return walk_xy(route, name, t)
+    return new_zig_xy(route, END)
+
+
+def trail_points(route, t0, t1, step=0.25, below=28):
+    pts = []
+    t = t0
+    while t <= t1 + 1e-9:
+        x, y = new_zig_xy(route, t)
+        if not pts or math.hypot(x - pts[-1][0], y + below - pts[-1][1]) > 40:
+            pts.append((x, y + below))
+        t += step
+    return pts
+
+
+def d_of(pts):
+    return "M " + " ".join(f"{x:.0f} {y:.0f}" for x, y in pts)
+
+
+# 纸飞机航线（小炸脚底点）：K 的出口贴着地面往左滑出、起飞，沿画布左侧空纸往上，从片名和 D 标题之间往右，
+# 在第三页左沿落到地面，滑到 L 章第一个停留点。全程不压在要读的东西上（placement_report 核对）。
+PLANE = [(3476, 6600), (2150, 6620), (1300, 6420), (650, 5800), (440, 4900), (420, 2500), (560, 1800), (950, 1480),
+         (5500, 1430), (6250, 1800), (8140, 1800)]  # 落点比 v3 的 L 站位右挪 40（见 ZIG_SHIFTS）
+
+
+def polyline_len(pts):
+    return sum(math.hypot(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in zip(pts, pts[1:]))
+
+
+def resample(pts, step):
+    """沿折线每 step 取一点（含两端）。"""
+    out = [pts[0]]
+    carry = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        d = step - carry
+        while d <= seg:
+            u = d / seg
+            out.append((x0 + u * (x1 - x0), y0 + u * (y1 - y0)))
+            d += step
+        carry = seg - (d - step)
+    if out[-1] != pts[-1]:
+        out.append(pts[-1])
+    return out
+
+
+def trail_decor(route, below=28):
+    """v11 式轨迹涂线：走路段一条连续线（两笔：深珊瑚 + 珊瑚），纸飞机那段画虚线。全景尺度下要看得见，线宽按全景算。"""
+    walk = d_of(trail_points(route, 0, 583.4)) + " " + d_of(trail_points(route, 591.35, END))  # 纸飞机那段断开
+    pts = [(x, y + below) for x, y in resample(PLANE, 60)]
+    dash = " ".join(f"M {pts[i][0]:.0f} {pts[i][1]:.0f} L {pts[i + 1][0]:.0f} {pts[i + 1][1]:.0f}" for i in range(0, len(pts) - 1, 2))
+    paths = [
+        {"d": dash, "stroke": "#C46A52", "strokeWidth": 22, "linecap": "round", "opacity": 0.8},
+        {"d": walk, "stroke": "#C46A52", "strokeWidth": 30, "linecap": "round", "linejoin": "round", "opacity": 0.85},
+        {"d": walk, "stroke": "coral", "strokeWidth": 17, "linecap": "round", "linejoin": "round", "opacity": 0.9},
+    ]
+    return {"id": "route-trail", "elements": [{"type": "path", "id": "route-trail-full", "x": 0, "y": 0, "width": W, "height": H,
+                                                "viewBox": f"0 0 {W} {H}", "paths": paths}]}
+
+
+# ----------------------------------------------------------------------
+# 站标题与大图标：按站标（全景里看得出的 7 处），每站一个标题、一个大图标，成组放在各行镜头都拍不到的空纸上，
+# 紧挨该站的起点一侧（小炸进站的那头）。标题用频道手写标题字体（marker = Permanent Marker），字号一致；片名大一级。
+# 文字全部取自审稿正文里已有的说法。
+# ----------------------------------------------------------------------
+INK = "#22324F"
+LABEL = 200
+EPISODE = 380
+LABELS = [  # (id, 文字, x, y, 字号, 对齐)：对齐 right 时 x 是右沿
+    ("label-episode", "Page three", 1300, 300, EPISODE, "left"),  # 片名；“Your boss turns to page three” / “Back to page three.”
+    ("label-page3", "\u201cWhy did this drop?\u201d", 1340, 760, LABEL, "left"),  # 第三页（A、B、L）
+    ("label-d", "Keep the apps\nfrom crashing", 5600, 1880, LABEL, "right"),  # D 从 C/D 交界（小炸 5663）往左讲
+    ("label-c", "Speed,\naltitude,\ndepth,\nrange", 12300, 2600, LABEL, "left"),  # C 从第 2 行右端开始
+    ("label-home", "The home page", 2950, 3500, LABEL, "left"),  # 首页一组（E–H），入口 4036
+    ("label-i", "A much harder\ntarget", 8550, 5180, LABEL, "left"),  # I 从左端 7916 开始
+    ("label-j", "Out of your league?", 11150, 5850, LABEL, "left"),  # J 从右端 9626 开始
+    ("label-k", "No telescope of his own", 4840, 7090, LABEL, "right"),  # K 从右端 4649 开始
+]
+
+
+def label_el(id_, text, x, y, size, align):
+    el = {"type": "text", "id": id_, "text": text, "x": x, "y": y,
+          "font": {"family": "marker", "size": size, "color": INK, "lineHeight": 1.0}, "style": {"whiteSpace": "pre-line"}}
+    if align == "right":
+        w, _ = rc.text_size(el)
+        el["x"] = round(x - w)
+    return el
+
+
+def icons():
+    import doodle16 as dd  # noqa: PLC0415
+    return [
+        dd.quarterly_report("icon-page3", 4500, 290),  # 季报第三页
+        dd.stairs("icon-d", 3150, 1880, k=0.85),  # 一级一级往上
+        dd.tab_folder("icon-c", 12780, 3470, k=0.9),  # 四个页签：速度、高度、深度、广度
+        dd.browser("icon-home", 4700, 3450, w=820, h=480),  # 网站首页
+        dd.stopwatch("icon-i", 10100, 5150, k=0.85),  # 秒表
+        dd.blackboard_track("icon-j", 11150, 6170, k=1.35),  # 黑板 + 跑道
+        dd.starfield("icon-k", 5050, 7090, w=2800, h=480),  # 星空 + 光变曲线
+    ]
+
+
+def titles_decor():
+    return {"id": "station-labels", "elements": [label_el(*row) for row in LABELS] + icons()}
+
+
+# ======================================================================
+# 全景静帧
+# ======================================================================
+def full_view_key(t=0.0):
+    return {"t": t, "x": W / 2, "y": H / 2, "scale": FRAME["height"] / H}
+
+
+def still_route(route):
+    """镜头停在全景、小炸站在片尾位置（第三页 L 章最后一个停留点）做 idle：只用来渲全景静帧。"""
+    x, y = zig_pos(route["zig"]["path"], END)
+    r = copy.deepcopy(route)
+    r["frame"] = FRAME
+    r["camera"] = {"keys": [full_view_key()]}
+    r["zig"]["path"] = [{"t": 0, "x": fx("P", x), "y": fy("P", y)}]
+    r["zig"]["actions"] = [{"action": "idle", "facing": "left", "start": 0, "end": route["duration"]}]
+    r["zig"]["holds"] = []
+    r["sfx"] = []
+    r.pop("audio", None)
+    return r
+
+
+# ======================================================================
+# 镜头覆盖图：各站停留期间镜头看到过的画布范围（站间走路和片尾全景不算），用来找放章标题、大物件和纸飞机航线的空纸
+# ======================================================================
+def new_camera(route, t):
+    """块内时刻的新镜头 (x, y, scale@1080)。站间返回 None。"""
+    import build12_opening as b  # noqa: PLC0415
+    blk = block_at(t)
+    if not blk:
+        return None
+    x, y, s = b.sample_cam(route["camera"]["keys"], t)
+    return fx(blk, x), fy(blk, y), s * KS
+
+
+def coverage_map(layout_new, route, out_png, cell=25, step=0.1):
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    gw, gh = W // cell, H // cell
+    cov = np.zeros((gh, gw), bool)
+    t = 0.0
+    while t <= END:
+        c = new_camera(route, t)
+        if c:
+            x, y, s = c
+            hw, hh = FRAME["width"] / 2 / s, FRAME["height"] / 2 / s
+            x0, x1 = max(0, int((x - hw) / cell)), min(gw, int((x + hw) / cell) + 1)
+            y0, y1 = max(0, int((y - hh) / cell)), min(gh, int((y + hh) / cell) + 1)
+            cov[y0:y1, x0:x1] = True
+        t += step
+    img = Image.new("RGB", (gw, gh), (250, 246, 236))
+    px = img.load()
+    for j in range(gh):
+        for i in range(gw):
+            if cov[j, i]:
+                px[i, j] = (215, 215, 225)
+    d = ImageDraw.Draw(img)
+    for st in layout_new["stations"]:
+        rx, ry = st["region"]["x"], st["region"]["y"]
+        for e in st["elements"]:
+            bx = top_box(e, rx, ry)
+            d.rectangle([bx[0] / cell, bx[1] / cell, bx[2] / cell, bx[3] / cell], outline=(40, 70, 160))
+    for k, v in ROW.items():
+        d.line([0, v / cell, gw, v / cell], fill=(200, 120, 90))
+    img = img.resize((gw * 3, gh * 3), Image.NEAREST)
+    img.save(out_png)
+    return cov
+
+
+# ======================================================================
+# 摆放自查：标题、图标是否落在镜头拍不到的空纸上；航线和站间斜坡有没有压到内容；各行镜头有没有拍进别的行
+# ======================================================================
+def deco_boxes():
+    out = []
+    for e in titles_decor()["elements"]:
+        if e["type"] == "text":
+            w, h = rc.text_size(e)
+        else:
+            w, h = e["width"], e["height"]
+        out.append((e["id"], [e["x"], e["y"], e["x"] + w, e["y"] + h]))
+    return out
+
+
+def seg_box_dist(p, q, b):
+    """线段 pq 到矩形 b 的最近距离（采样）。"""
+    n = max(2, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 10))
+    best = 1e9
+    for i in range(n + 1):
+        u = i / n
+        x, y = p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])
+        dx = max(b[0] - x, 0, x - b[2])
+        dy = max(b[1] - y, 0, y - b[3])
+        best = min(best, math.hypot(dx, dy))
+    return best
+
+
+def element_boxes(layout_new, at=None):
+    """各站元素外框；at 给时刻时只算那时在画面上的（show 窗口）。"""
+    out = []
+    for st in layout_new["stations"]:
+        rx, ry = st["region"]["x"], st["region"]["y"]
+        for e in st["elements"]:
+            if at is not None and e.get("show"):
+                if not any(w.get("from", -1) <= at <= w.get("to", 1e9) for w in e["show"]):
+                    continue
+            out.append((st["id"], e["id"], top_box(e, rx, ry)))
+    return out
+
+
+def placement_report(layout_new, route, cov, cell=25):
+    lines = []
+    els = element_boxes(layout_new)
+    deco = deco_boxes()
+    walks = {k: v for k, v in endpoints(route).items() if k != "T7"}
+    for did, b in deco:
+        x0, y0 = max(0, int(b[0] / cell)), max(0, int(b[1] / cell))
+        x1, y1 = min(cov.shape[1], int(b[2] / cell) + 1), min(cov.shape[0], int(b[3] / cell) + 1)
+        seen = int(cov[y0:y1, x0:x1].sum())
+        hit = [e for s, e, eb in els if eb[0] < b[2] + 40 and eb[2] > b[0] - 40 and eb[1] < b[3] + 40 and eb[3] > b[1] - 40]
+        d_plane = min(seg_box_dist(p, q, b) for p, q in zip(PLANE, PLANE[1:]))
+        d_walk = min((seg_box_dist(p, q, b), k) for k, (p, q) in walks.items())
+        bad = seen or hit or b[0] < 0 or b[1] < 0 or b[2] > W or b[3] > H or d_plane < 80 or d_walk[0] < 80
+        lines.append(f"{'✗' if bad else '✓'} {did:14s} {[round(v) for v in b]}  镜头拍到格数 {seen}  贴近元素 {hit[:3]}  "
+                     f"离航线 {d_plane:.0f}  离斜坡 {d_walk[0]:.0f}({d_walk[1]})")
+    for (a, ba), (c, bc) in [(x, y) for i, x in enumerate(deco) for y in deco[i + 1:]]:
+        if ba[0] < bc[2] and ba[2] > bc[0] and ba[1] < bc[3] and ba[3] > bc[1]:
+            lines.append(f"✗ 重叠：{a} 与 {c}")
+    # 航线压到的元素（全景时刻在画面上的）
+    hits = set()
+    for x, y in resample(PLANE, 20):
+        for s, e, eb in element_boxes(layout_new, at=END):
+            if eb[0] - 20 <= x <= eb[2] + 20 and eb[1] - 20 <= y + 28 <= eb[3] + 20:
+                hits.add(e)
+    lines.append(f"{'✗' if hits else '✓'} 纸飞机航线压到的元素：{sorted(hits) or '无'}  航线长 {polyline_len(PLANE):.0f}")
+    # 各块停留期间镜头拍进别的块的元素
+    owner = {s: k for k, b in BLOCKS.items() for s in b["stations"]}
+    worst = {}
+    t = 0.0
+    while t <= END:
+        c = new_camera(route, t)
+        if c:
+            x, y, sc = c
+            hw, hh = FRAME["width"] / 2 / sc, FRAME["height"] / 2 / sc
+            blk = block_at(t)
+            for s, e, eb in element_boxes(layout_new, at=t):
+                if owner[s] == blk:
+                    continue
+                ox = min(eb[2], x + hw) - max(eb[0], x - hw)
+                oy = min(eb[3], y + hh) - max(eb[1], y - hh)
+                if ox > 0 and oy > 0:
+                    key = (blk, s, e)
+                    worst[key] = max(worst.get(key, (0, 0))[0], ox * oy), round(t, 1)
+        t += 0.1
+    if worst:
+        for (blk, s, e), (area, tt) in sorted(worst.items(), key=lambda kv: -kv[1][0])[:12]:
+            lines.append(f"✗ {blk} 停留时镜头拍进 {s}/{e}：最大 {area:.0f} 平方像素（{tt}s）")
+    else:
+        lines.append("✓ 各块停留期间镜头没拍进别的块")
+    return lines
+
+
+# ======================================================================
+# 整条路线：块内按块搬（镜头 scale × KS、镜像块小炸朝向翻转），站间斜坡重排，K→第三页纸飞机，片尾拉到全景
+# ======================================================================
+FPS_KEYS = 30  # 生成的镜头关键帧密度（每秒）
+LAST_WORD = 620.58  # 本期最后一个词说完
+HOLD_FROM = 620.0  # v3 在这之后已开始收尾拉远；新片在这里先停住
+PULL = (623.2, 625.9)  # 拉到全景（小炸欢呼引出，检查规则 2 认 wave / cheer 为拉远的原因）。最后的卡 618.1 出现，审稿要独留 5 秒
+OUTRO_AT = 627.4  # 全景停 1.5 秒后小炸起跳（npm run outro --at）
+TRAIL_DRAW = (623.3, 625.9)  # 轨迹涂线在拉远时一笔画出来
+# 小炸先起步、镜头停在站内最后的取景等到 hold 再跟：站末的卡要读够（T3：D 章 FABLE 300? 195.6 出现，要读到 198.1；
+# T5：I 章够不着的小人 493.8 出现，要读到 496.3）。等的时候小炸先沿本行地面平走，再拐下坡（坡度 BENT_SLOPE、横向 BENT_SPEED），
+# 这样他不会在镜头动之前就从画面底边走出去。zoom：等的那段镜头绕 anchor（画面坐标）慢慢拉远到原来的几倍（小炸走开，规则 2 允许）。
+BENT_SLOPE, BENT_SPEED = 0.92, 415.0
+CAM_HOLD = {"T3": {"hold": 198.1}, "T5": {"hold": 496.3, "zoom": 0.6, "anchor": (760, 256)}}
+T7 = next(t for t in TRANSITIONS if t[0] == "T7")
+# 纸飞机（动作库 plane_takeoff / plane_fly / plane_land，道具图见期目录 plane/README.md）：
+# 起飞 1.2 秒（0.9 秒起离地）、飞（path 沿航线走）、落地 1.2 秒（动作开始时 path 落地停住）。
+PLANE_BEATS = {"takeoff": (583.4, 584.6), "fly": (584.3, 590.15), "land": (590.15, 591.35)}
+PLANE_GONE = 591.58  # L 章小炸一拍（591.4 起）拍下去，纸飞机不见、邮件便签出现（591.58）：飞机捎来了这封信
+PLANE_ITEMS = {  # zig.height 500 时的挂法（plane/README.md）
+    "plane-back": {"src": "episodes/01-page-three/assets/plane/back.png", "anchor": "feet", "behind": True,
+                   "dx": -285.13, "dy": -173.0, "width": 538.22, "transformOrigin": "52.976% 83.026%"},
+    "plane-front": {"src": "episodes/01-page-three/assets/plane/front.png", "anchor": "feet",
+                    "dx": -285.13, "dy": -173.0, "width": 538.22, "transformOrigin": "52.976% 83.026%"},
+}
+PITCH_K, PITCH_MAX = 0.35, 14.0  # 俯仰 = 航线切线角 × 0.35，不超过 ±14°（他本人不跟着转）
+
+
+def smoother(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * u * (u * (6 * u - 15) + 10)
+
+
+def cam_v3(route, t):
+    import build12_opening as b  # noqa: PLC0415
+    return b.sample_cam(route["camera"]["keys"], t)
+
+
+def cam_block(route, blk, t):
+    x, y, sc = cam_v3(route, t)
+    return fx(blk, x), fy(blk, y), sc * KS
+
+
+def frange(t0, t1, step):
+    n = int(math.floor((t1 - t0) / step + 1e-9))
+    return [t0 + i * step for i in range(1, n + 1) if t0 + i * step < t1 - 1e-6]
+
+
+def ckey(t, x, y, sc):
+    return {"t": round(t, 4), "x": round(x, 1), "y": round(y, 1), "scale": round(sc, 5), "ease": "linear"}
+
+
+def in_transition(t):
+    return any(t0 + 1e-6 < t < t1 - 1e-6 for _, t0, t1, _, _ in TRANSITIONS)
+
+
+def plane_s(t):
+    """纸飞机沿航线走过的长度（0..L）：起飞那拍不动，飞行段加速 0.8 秒、匀速、减速 1.2 秒（最后一段是贴地滑行）。"""
+    L = polyline_len(PLANE)
+    f0, f1 = PLANE_BEATS["fly"]
+    if t <= f0:
+        return 0.0
+    if t >= f1:
+        return L
+    ta, td, T = 0.8, 1.6, f1 - f0
+    v = L / (T - (ta + td) / 2)
+    u = t - f0
+    if u < ta:
+        return 0.5 * v / ta * u * u
+    if u < T - td:
+        return 0.5 * v * ta + v * (u - ta)
+    r = T - u
+    return L - 0.5 * v / td * r * r
+
+
+def point_at(pts, s_):
+    acc = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        if acc + seg >= s_:
+            u = (s_ - acc) / seg if seg else 0
+            return x0 + u * (x1 - x0), y0 + u * (y1 - y0)
+        acc += seg
+    return pts[-1]
+
+
+def plane_xy(t):
+    return point_at(PLANE, plane_s(t))
+
+
+def full_view_rect():
+    return W / 2, H / 2, FRAME["height"] / H
+
+
+def pull_cam(c0, c1, e):
+    """从 c0 拉到 c1：画面框的大小按对数插值（缩放速度均匀），中心按框的增长比例走。"""
+    (x0, y0, s0), (x1, y1, s1) = c0, c1
+    sc = s0 * (s1 / s0) ** e
+    g = (1 / sc - 1 / s0) / (1 / s1 - 1 / s0) if s1 != s0 else e
+    return x0 + (x1 - x0) * g, y0 + (y1 - y0) * g, sc
+
+
+def camera_keys(route):
+    keys = []
+    for k in route["camera"]["keys"]:
+        t = k["t"]
+        if t > HOLD_FROM + 1e-6 or in_transition(t):
+            continue
+        blk = block_at(t)
+        if not blk:
+            continue
+        keys.append(ckey(t, fx(blk, k["x"]), fy(blk, k["y"]), k["scale"] * KS))
+    for name, t0, t1, b0, b1 in TRANSITIONS:
+        A, B = cam_block(route, b0, t0), cam_block(route, b1, t1)
+        for t in frange(t0, t1, 1 / FPS_KEYS):
+            if name == "T7":
+                keys.append(ckey(t, *plane_cam(route, t, A, B)))
+                continue
+            keys.append(ckey(t, *walk_cam(route, name, t, A, B)))
+    c0 = cam_block(route, "P", HOLD_FROM)  # 最后一句之后镜头停在 v3 10:20 的取景上，等小炸欢呼再拉远
+    keys.append(ckey(PULL[0], *c0))
+    for t in frange(PULL[0], PULL[1], 1 / FPS_KEYS):
+        keys.append(ckey(t, *pull_cam(c0, full_view_rect(), smoother((t - PULL[0]) / (PULL[1] - PULL[0])))))
+    keys.append(ckey(PULL[1], *full_view_rect()))
+    keys.sort(key=lambda k: k["t"])
+    return soften_nudges(linger(accent(reroute(keys))))
+
+
+# 镜头一段改走新的关键帧（v4 加）：(起, 止, [(t, x, y, scale)…], 原因)。两头接原镜头（位置、速度都连续），
+# 中间经过给的关键帧，x、y、ln scale 按三次 Hermite（Catmull-Rom 切线）插值。
+REROUTE = [
+    (410.0, 412.9, [(411.75, 3500, 4880, 0.61)],
+     "6:52 “back to the home page”（411.8–412.9）：v3 的镜头 412.6 才把首页带进画，说这句时只露一角。"
+     "小炸起步后更快拉远，411.75 起首页整张和走过来的小炸都在画内，412.9 并回原镜头"),
+]
+
+
+def reroute(keys):
+    ts = [k["t"] for k in keys]
+
+    def at(t):
+        i = max(0, min(len(keys) - 2, bisect.bisect_right(ts, t) - 1))
+        a, b = keys[i], keys[i + 1]
+        u = 0.0 if b["t"] == a["t"] else max(0.0, min(1.0, (t - a["t"]) / (b["t"] - a["t"])))
+        return (t, a["x"] + (b["x"] - a["x"]) * u, a["y"] + (b["y"] - a["y"]) * u,
+                math.log(a["scale"]) + (math.log(b["scale"]) - math.log(a["scale"])) * u)
+
+    for t0, t1, mids, _ in REROUTE:
+        pts = [at(t0)] + [(t, x, y, math.log(sc)) for t, x, y, sc in mids] + [at(t1)]
+        h = 1 / FPS_KEYS
+        v0 = [(q - p) / h for p, q in zip(at(t0 - h)[1:], at(t0)[1:])]
+        v1 = [(q - p) / h for p, q in zip(at(t1)[1:], at(t1 + h)[1:])]
+        vel = [v0] + [[(c[j] - a[j]) / (c[0] - a[0]) for j in (1, 2, 3)] for a, c in zip(pts, pts[2:])] + [v1]
+        new = []
+        for t in frange(t0, t1, 1 / FPS_KEYS):
+            i = max(j for j in range(len(pts) - 1) if pts[j][0] <= t)
+            (ta, *pa), (tb, *pb) = pts[i], pts[i + 1]
+            d = tb - ta
+            u = (t - ta) / d
+            h00, h10, h01, h11 = 2 * u**3 - 3 * u**2 + 1, u**3 - 2 * u**2 + u, -2 * u**3 + 3 * u**2, u**3 - u**2
+            x, y, ls = (h00 * pa[j] + h10 * d * vel[i][j] + h01 * pb[j] + h11 * d * vel[i + 1][j] for j in range(3))
+            new.append(ckey(t, x, y, math.exp(ls)))
+        keys = [k for k in keys if not (t0 - 1e-6 <= k["t"] <= t1 + 1e-6)] + new + [ckey(t1, *at(t1)[1:3], math.exp(at(t1)[3]))]
+        keys.sort(key=lambda k: k["t"])
+        ts = [k["t"] for k in keys]
+    return keys
+
+
+# 镜头叠一层缓慢的变化（v4 加）：关键帧 (t, 推近倍数, 上抬画布像素)，相邻两帧之间 smootherstep，首尾为原镜头。
+# 推近时画面上 ACCENT_ANCHOR 那一点不动。
+# F 章 HS_R 那一站 v3 镜头 12.6 秒几乎不动（309.5–322.1，只缓摆 14 像素），LIFT 卡还贴着画面上沿：
+# LIFT 第一组出来时镜头略抬，让卡离开上沿；第二组、气泡、放大镜陆续出来时以左上为定点缓缓推近；走回首页时并回原镜头。
+ACCENT_ANCHOR = (60, 60)
+ACCENT = [
+    (311.8, 1.0, 0),
+    (313.8, 1.0, -32),
+    (316.9, 1.0, -32),
+    (319.0, 1.035, -32),
+    (321.9, 1.06, -32),
+    (323.6, 1.0, 0),
+]
+
+
+def accent(keys):
+    ax, ay = ACCENT_ANCHOR[0] - FRAME["width"] / 2, ACCENT_ANCHOR[1] - FRAME["height"] / 2
+    out = []
+    for k in keys:
+        t = k["t"]
+        if ACCENT[0][0] < t < ACCENT[-1][0]:
+            i = max(j for j in range(len(ACCENT) - 1) if ACCENT[j][0] <= t)
+            (t0, z0, u0), (t1, z1, u1) = ACCENT[i], ACCENT[i + 1]
+            e = smoother((t - t0) / (t1 - t0))
+            z = math.exp(math.log(z0) + (math.log(z1) - math.log(z0)) * e)
+            up = u0 + (u1 - u0) * e
+            s0, s1 = k["scale"], k["scale"] * z
+            k = ckey(t, k["x"] + ax * (1 / s0 - 1 / s1), k["y"] + ay * (1 / s0 - 1 / s1) + up, s1)
+        out.append(k)
+    return out
+
+
+# 镜头在某个取景上多停一会（v4 加）：(渐入起, 停起, 停止, 渐出止, 取景取自哪一刻)。渐入：从原镜头平滑并到那个取景；
+# 停住；渐出：从那个取景平滑并回原镜头（smootherstep 权重，起止速度连续）。
+LINGER = [
+    (372.0, 373.47, 376.2, 378.6, 375.5),  # P27 计时牌翻完（373.47）停 2.7 秒；小炸 375.5 起往左走，镜头 376.2 起追上（他一直在画内）
+]
+
+
+def linger(keys):
+    ts = [k["t"] for k in keys]
+
+    def at(t):
+        i = max(0, min(len(keys) - 2, bisect.bisect_right(ts, t) - 1))
+        a, b = keys[i], keys[i + 1]
+        u = 0.0 if b["t"] == a["t"] else max(0.0, min(1.0, (t - a["t"]) / (b["t"] - a["t"])))
+        return tuple(a[k] + (b[k] - a[k]) * u for k in ("x", "y", "scale"))
+
+    out = []
+    for k in keys:
+        t = k["t"]
+        for a, h0, h1, d, src in LINGER:
+            if a <= t <= d:
+                C = at(src)
+                w = smoother((t - a) / (h0 - a)) if t < h0 else (1.0 if t <= h1 else 1 - smoother((t - h1) / (d - h1)))
+                b_ = (k["x"], k["y"], k["scale"])
+                k = ckey(t, b_[0] + (C[0] - b_[0]) * w, b_[1] + (C[1] - b_[1]) * w,
+                         math.exp(math.log(b_[2]) + (math.log(C[2]) - math.log(b_[2])) * w))
+        out.append(k)
+    return out
+
+
+# 站内镜头的小幅挪动：v3 跟着小炸挪一步时镜头 0.5 秒左右小摆一下，放大到 1080 后峰值常过 90 画面像素/秒，
+# 陆续出现的卡因此在“快”上一段段断开。只在下面几段里，把画面位移小于 NUDGE_MAX 的小摆拉长到峰值不超过 V_TARGET
+# （往前摊进前面的静止处，到位时刻不变，smootherstep；紧挨着摊不开就并成一段）。全片都这么放会把别的卡提早挪出画（试过）。
+SOFTEN_WINDOWS = [
+    (105.8, 111.0),  # P07 Complex jobs 卡
+    (203.5, 209.9),  # P14 转化率卡
+    (224.0, 247.3),  # P15 止痛药卡
+]
+V_FAST, V_REST, V_TARGET, NUDGE_MAX = 80.0, 12.0, 55.0, 160.0
+ZOOM_PX = 1100.0  # scale 变化折成画面位移：|Δln scale| × 半对角线
+SOFTENED = []
+
+
+def soften_nudges(ks):
+    n = len(ks)
+
+    def disp(i, j):
+        a, b = ks[i], ks[j]
+        sc = (a["scale"] + b["scale"]) / 2
+        return math.hypot(b["x"] - a["x"], b["y"] - a["y"]) * sc + abs(math.log(b["scale"] / a["scale"])) * ZOOM_PX
+
+    def ok(i):
+        t = ks[i]["t"]
+        return any(a <= t <= b for a, b in SOFTEN_WINDOWS) and not in_transition(t) and block_at(t) is not None
+
+    v = [0.0] * n
+    for i in range(1, n):
+        dt = ks[i]["t"] - ks[i - 1]["t"]
+        v[i] = disp(i - 1, i) / dt if dt > 1e-9 else 0.0
+    SOFTENED.clear()
+    floor, floor_a = 0, None  # 上一处改过的末尾、开头：后面的不往回伸进去（摊不开时并成一段）
+    i = 1
+    while i < n:
+        if not (v[i] > V_FAST and ok(i) and ok(i - 1)):
+            i += 1
+            continue
+        a = i - 1
+        while a > floor and v[a] > V_REST and ok(a - 1):
+            a -= 1
+        b = i
+        while b + 1 < n and v[b + 1] > V_REST and ok(b + 1):
+            b += 1
+        d = disp(a, b)
+        if d >= NUDGE_MAX:
+            i = b + 1
+            continue
+        # 只往前摊（提早起步、慢慢挪），到位时刻照 v3：v3 的小摆多是赶在新卡出现时到位
+        ta = ks[b]["t"] - 1.875 * d / V_TARGET
+        while a > floor and ks[a - 1]["t"] >= ta and ok(a - 1) and v[a] <= V_FAST:
+            a -= 1
+        if a == floor and SOFTENED and ks[a]["t"] > ta and floor_a is not None and disp(floor_a, b) < 2 * NUDGE_MAX:
+            a = floor_a  # 紧挨着上一处、摊不开：两处并成一段
+            SOFTENED.pop()
+        A, B = ks[a], ks[b]
+        t0, t1 = A["t"], B["t"]
+        for j in range(a + 1, b):
+            e = smoother((ks[j]["t"] - t0) / (t1 - t0))
+            ks[j] = ckey(ks[j]["t"], A["x"] + (B["x"] - A["x"]) * e, A["y"] + (B["y"] - A["y"]) * e,
+                         math.exp(math.log(A["scale"]) + (math.log(B["scale"]) - math.log(A["scale"])) * e))
+        SOFTENED.append((round(t0, 2), round(t1, 2), round(disp(a, b))))
+        floor, floor_a = b, a
+        i = b + 1
+    return ks
+
+
+def walk_cam(route, name, t, A, B):
+    """站间斜坡的镜头跟着小炸走：镜头 = 小炸（起步、收步处略缓）+ 偏移（从前一站的取景偏移渐变到后一站的），scale 沿用 v3 的起落。"""
+    _, t0, t1, _, _ = next(x for x in TRANSITIONS if x[0] == name)
+    (x0, y0), (x1, y1) = endpoints(route)[name]
+    hold = CAM_HOLD.get(name)
+    if hold is not None:  # 镜头先停在 A（可绕 anchor 慢慢拉远），h 之后从那里平滑接到“跟着小炸”的镜头
+        h = hold["hold"]
+
+        def held(tt):
+            z = hold.get("zoom", 1.0)
+            r_ = 1 + (z - 1) * smoother((tt - t0) / (h - t0))
+            sx, sy = hold.get("anchor", (FRAME["width"] / 2, FRAME["height"] / 2))
+            ax, ay = A[0] + (sx - FRAME["width"] / 2) / A[2], A[1] + (sy - FRAME["height"] / 2) / A[2]
+            return ax - (ax - A[0]) / r_, ay - (ay - A[1]) / r_, A[2] * r_
+
+        if t <= h:
+            return held(t)
+        # 放开后：小炸在画面上的位置从放开那一刻渐变到 B 里的位置，scale 从放开时渐变到 v3 的起落（都按剩下的时间缓缓过去）；
+        # 镜头 = 小炸 − 画面偏移 / scale；起步 0.4 秒内从静止加速
+        Ah = held(h)
+        zx, zy = walk_xy(route, name, t)
+        hx, hy = walk_xy(route, name, h)
+        e = smoother((t - h) / (t1 - h))
+        sx0, sy0 = (hx - Ah[0]) * Ah[2], (hy - Ah[1]) * Ah[2]
+        sx1, sy1 = (x1 - B[0]) * B[2], (y1 - B[1]) * B[2]
+        sc = math.exp(math.log(Ah[2]) + (math.log(cam_v3(route, t)[2] * KS) - math.log(Ah[2])) * e)
+        fxc = zx - (sx0 + (sx1 - sx0) * e) / sc
+        fyc = zy - (sy0 + (sy1 - sy0) * e) / sc
+        r = smoother((t - h) / 0.4)
+        return Ah[0] + (fxc - Ah[0]) * r, Ah[1] + (fyc - Ah[1]) * r, sc
+    return walk_cam_follow(route, name, t, A, B, t0, t1, x0, y0, x1, y1)
+
+
+def walk_cam_follow(route, name, t, A, B, t0, t1, x0, y0, x1, y1):
+    u = (t - t0) / (t1 - t0)
+    if name in CAM_HOLD:
+        zx, zy = walk_xy(route, name, t)  # 有拐点：按实际折线跟（起步由 CAM_HOLD 缓冲）
+    else:
+        zu = 0.7 * u + 0.3 * smoother(u)  # 起步、收步处略缓
+        zx, zy = x0 + (x1 - x0) * zu, y0 + (y1 - y0) * zu
+    e = smoother(u)
+    ox = (A[0] - x0) + ((B[0] - x1) - (A[0] - x0)) * e
+    oy = (A[1] - y0) + ((B[1] - y1) - (A[1] - y0)) * e
+    return zx + ox, zy + oy, cam_v3(route, t)[2] * KS
+
+
+PLANE_SCALE = 0.34  # 飞行途中镜头拉到的 scale（1080 高）：画面约 5650×3180 画布像素
+
+
+def plane_cam(route, t, A, B):
+    """飞行段镜头：跟纸飞机（前后 0.5 秒平均，转弯不甩），起飞、落地各 0.9 秒从站内镜头过渡过来/过渡回去。"""
+    t0, t1 = T7[1], T7[2]
+    pts = [plane_xy(t + d) for d in (-0.5, -0.25, 0, 0.25, 0.5)]
+    fxp = sum(p[0] for p in pts) / len(pts)
+    fyp = sum(p[1] for p in pts) / len(pts) - 250  # 小炸身体中心在脚底上方
+    f0, f1 = PLANE_BEATS["fly"]
+    w_in = smoother((t - f0 + 0.6) / 1.4)  # 起飞那拍后半就开始拉远
+    w_out = smoother((f1 - t) / 2.2)  # 停下那一刻镜头已回到 L 章的取景（回访取景一致），落地那拍镜头不动
+    w = min(w_in, w_out)
+    base = A if (t - t0) < (t1 - t) else B
+    sc = math.exp(math.log(base[2]) + (math.log(PLANE_SCALE) - math.log(base[2])) * w)
+    return base[0] + (fxp - base[0]) * w, base[1] + (fyp - base[1]) * w, sc
+
+
+def zig_path(route):
+    P = route["zig"]["path"]
+    out = []
+    for p in P:
+        t = p["t"]
+        if in_transition(t) or t > END + 1e-9:
+            continue
+        blk = block_at(t)
+        q = {"t": t, "x": round(fx(blk, p["x"]), 1), "y": round(fy(blk, p["y"]), 1)}
+        if "ease" in p:
+            q["ease"] = p["ease"]
+        out.append(q)
+    ends = endpoints(route)
+    for name, t0, t1, b0, b1 in TRANSITIONS:
+        (x0, y0), (x1, y1) = ends[name]
+        out = [q for q in out if abs(q["t"] - t0) > 1e-6 and abs(q["t"] - t1) > 1e-6]
+        out.append({"t": t0, "x": round(x0, 1), "y": round(y0, 1)})
+        for t, x, y in walk_pts(route, name)[1:-1]:
+            out.append({"t": round(t, 4), "x": round(x, 1), "y": round(y, 1), "ease": "linear"})
+        if name == "T7":
+            f0, f1 = PLANE_BEATS["fly"]
+            out.append({"t": f0, "x": round(x0, 1), "y": round(y0, 1)})  # 起飞那拍前 0.9 秒原地
+            for t in frange(f0, f1, 1 / FPS_KEYS):
+                x, y = plane_xy(t)
+                out.append({"t": round(t, 4), "x": round(x, 1), "y": round(y, 1), "ease": "linear"})
+            out.append({"t": f1, "x": round(x1, 1), "y": round(y1, 1), "ease": "linear"})  # 落地动作开始时到落点停住
+        out.append({"t": t1, "x": round(x1, 1), "y": round(y1, 1), "ease": "linear"})
+    out.sort(key=lambda q: q["t"])
+    for a, z, dx, _ in ZIG_SHIFTS:
+        for q in out:
+            if a - 1e-6 <= q["t"] <= z + 1e-6:
+                q["x"] = round(q["x"] + dx, 1)
+    for t0, t1, dx, until, _ in ZIG_STEPS:
+        x0 = next(q["x"] for q in reversed(out) if q["t"] <= t0)
+        y0 = next(q["y"] for q in reversed(out) if q["t"] <= t0)
+        for q in out:
+            if t1 < q["t"] <= until + 1e-6:
+                q["x"] = round(q["x"] + dx, 1)
+        out += [{"t": t0, "x": x0, "y": y0}, {"t": t1, "x": round(x0 + dx, 1), "y": y0, "ease": "linear"}]
+        out.sort(key=lambda q: q["t"])
+    return out
+
+
+# 一段时间里站位整体横移（v4 加）：(起, 止, 画布像素, 原因)；起止两头要接得上前后的路线
+ZIG_SHIFTS = [
+    (PLANE_BEATS["fly"][1], 600.5, 40, "P40 邮件卡在他左边出现，v3 站位挡 4.4 秒：纸飞机落点和落地后的站位右挪 40"),
+]
+
+
+# 站内补一步（v4 加）：(起, 止, 横移画布像素, 停到哪个路线点为止, 原因)。起止之间换成 walk，之后站在新位置，
+# 到 until 那个路线点（下一段走路的起点）为止都跟着挪；步长、时长照 v3 的“挪一步”（约 0.3 秒 60–70 像素）。
+ZIG_STEPS = [
+    (218.705, 219.005, 60, 221.52, "P14 Tracking code 卡在他左边出现，原来站位挡卡 7%：拍卡前往右挪一步"),
+]
+
+
+def apply_steps(acts):
+    for t0, t1, dx, _, _ in ZIG_STEPS:
+        kept = []
+        for a in acts:
+            if a["end"] <= t0 + 1e-6 or a["start"] >= t1 - 1e-6:
+                kept.append(a)
+                continue
+            if a["start"] < t0 - 1e-6:
+                kept.append({**a, "end": t0})
+            if a["end"] > t1 + 1e-6:
+                kept.append({**a, "start": t1})
+        kept.append({"action": "walk", "facing": "right" if dx > 0 else "left", "start": t0, "end": t1})
+        acts = sorted(kept, key=lambda a: a["start"])
+    return acts
+
+
+def zig_actions(route):
+    acts = []
+    for a in route["zig"]["actions"]:
+        a = dict(a)
+        if a["start"] >= 620.0 - 1e-6:
+            continue
+        mid = (a["start"] + a["end"]) / 2
+        blk = block_at(mid)
+        if blk and BLOCKS[blk]["kind"] == "mirror" and not in_transition(mid):
+            a["facing"] = "left" if a["facing"] == "right" else "right"
+        acts.append(a)
+    ends = endpoints(route)
+    for name, t0, t1, b0, b1 in TRANSITIONS:
+        kept = []
+        for a in acts:
+            if a["end"] <= t0 + 1e-6 or a["start"] >= t1 - 1e-6:
+                kept.append(a)
+                continue
+            if a["start"] < t0 - 1e-6:
+                kept.append({**a, "end": t0})
+            if a["end"] > t1 + 1e-6:
+                kept.append({**a, "start": t1})
+        (x0, _), (x1, _) = ends[name]
+        if name == "T7":
+            kept += plane_actions(x0, x1)
+        else:
+            kept.append({"action": "walk", "facing": "right" if x1 > x0 else "left", "start": t0, "end": t1})
+        acts = sorted(kept, key=lambda a: a["start"])
+    last = acts[-1]
+    if last["end"] < 620.0:
+        acts.append({"action": "idle", "facing": last["facing"], "start": last["end"], "end": 620.0})
+    else:
+        last["end"] = 620.0
+    acts += [
+        {"action": "idle", "facing": "left", "start": 620.0, "end": PULL[0] - 0.3},
+        {"action": "cheer", "facing": "right", "start": PULL[0] - 0.3, "end": PULL[0] + 1.2},  # 下蹲起跳、双手高举：镜头随之拉远
+        {"action": "idle", "facing": "right", "start": PULL[0] + 1.2, "end": OUTRO_AT},
+    ]
+    return apply_steps(acts)
+
+
+def plane_turn_t():
+    """飞行中由朝左换成朝右的时刻：航线第一次往右走的那一段开始时。"""
+    acc = 0.0
+    for (x0, y0), (x1, y1) in zip(PLANE, PLANE[1:]):
+        if x1 > x0 + 1e-6:
+            break
+        acc += math.hypot(x1 - x0, y1 - y0)
+    f0, f1 = PLANE_BEATS["fly"]
+    lo, hi = f0, f1
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if plane_s(mid) < acc else (lo, mid)
+    return round(hi, 3)
+
+
+def plane_actions(x0, x1):
+    """纸飞机段的动作：朝左起飞、往左再沿左侧通道爬升，到顶往右时转身朝右，落地。"""
+    t0, t1 = PLANE_BEATS["takeoff"]
+    l0, l1 = PLANE_BEATS["land"]
+    turn = plane_turn_t()
+    return [
+        {"action": "plane_takeoff", "facing": "left", "start": t0, "end": t1},
+        {"action": "plane_fly", "facing": "left", "start": t1, "end": turn},
+        {"action": "plane_fly", "facing": "right", "start": turn, "end": l0},
+        {"action": "plane_land", "facing": "right", "start": l0, "end": l1},
+    ]
+
+
+def plane_pitch_keys():
+    """俯仰关键帧（按朝右写，朝左时底座自动镜像；机头朝上为负）：航线切线角 × PITCH_K，前后 0.3 秒平均，起落为 0。"""
+    f0, f1 = PLANE_BEATS["fly"]
+
+    def raw(t):
+        (xa, ya), (xb, yb) = plane_xy(t - 0.05), plane_xy(t + 0.05)
+        dx, dy = xb - xa, yb - ya
+        if math.hypot(dx, dy) < 1e-6:
+            return 0.0
+        return math.degrees(math.atan2(dy, abs(dx))) * PITCH_K
+
+    keys = [{"t": PLANE_BEATS["takeoff"][0], "v": 0}, {"t": f0, "v": 0}]
+    t = f0 + 0.25
+    while t < f1 - 0.2:
+        v = sum(raw(t + d) for d in (-0.3, -0.15, 0, 0.15, 0.3)) / 5
+        keys.append({"t": round(t, 3), "v": round(max(-PITCH_MAX, min(PITCH_MAX, v)), 2)})
+        t += 0.25
+    keys.append({"t": f1, "v": 0})
+    return keys
+
+
+def plane_holds():
+    rot = {"keys": plane_pitch_keys()}
+    t0 = PLANE_BEATS["takeoff"][0]
+    return [{"item": k, "start": t0, "end": PLANE_GONE, "onPage": "before", "rotate": rot} for k in ("plane-back", "plane-front")]
+
+
+def transform_route(route):
+    r = copy.deepcopy(route)
+    r["frame"] = FRAME
+    r["duration"] = OUTRO_AT
+    r["camera"] = {"keys": camera_keys(route)}
+    r["zig"]["path"] = zig_path(route)
+    r["zig"]["actions"] = zig_actions(route)
+    r["zig"]["holds"] = sorted([h for h in route["zig"]["holds"] if h["start"] < 620.0] + plane_holds(), key=lambda h: h["start"])
+    r["zig"]["source"] = {**r["zig"]["source"], "items": {**r["zig"]["source"]["items"], **PLANE_ITEMS}}
+    r["sfx"] = [x for x in route.get("sfx", []) if not (T7[1] <= x["at"] <= T7[2]) and x["at"] < OUTRO_AT]
+    return r
+
+
+def trail_with_draw(route):
+    d = trail_decor(route)
+    for p in d["elements"][0]["paths"]:
+        p["draw"] = {"keys": [{"t": TRAIL_DRAW[0], "v": 0}, {"t": TRAIL_DRAW[1], "v": 1}]}
+    return d
+
+
+def main():
+    args = sys.argv[1:]
+    layout = json.loads((EP / "layout.json").read_text())
+    route = json.loads((EP / "route.json").read_text())
+    words = json.loads((EP / "words.json").read_text())
+    new_layout = relayout(layout)
+    ends = endpoints(route)
+    for k, ((x0, y0), (x1, y1)) in ends.items():
+        print(f"{k}: ({x0:.0f},{y0:.0f}) → ({x1:.0f},{y1:.0f})  dx={x1 - x0:.0f} dy={y1 - y0:.0f}")
+    if "--still" in args:
+        out = Path(args[args.index("--still") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        new_layout["decor"] = [trail_decor(route)] + new_layout["decor"] + [titles_decor()]
+        (out / "layout.json").write_text(json.dumps(new_layout, ensure_ascii=False, indent=1) + "\n")
+        (out / "route.json").write_text(json.dumps(still_route(route), ensure_ascii=False, indent=1) + "\n")
+        (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n")
+        print(f"已写 {out}")
+    if "--full" in args:
+        out = Path(args[args.index("--full") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        new_layout["decor"] = [trail_with_draw(route)] + new_layout["decor"] + [titles_decor()]
+        (out / "layout.json").write_text(json.dumps(new_layout, ensure_ascii=False, indent=1) + "\n")
+        (out / "route.json").write_text(json.dumps(transform_route(route), ensure_ascii=False, indent=1) + "\n")
+        (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n")
+        print(f"已写 {out}；站内小摆放缓 {len(SOFTENED)} 处：" + "、".join(f"{a}–{b}（{d}px）" for a, b, d in SOFTENED))
+
+
+if __name__ == "__main__":
+    main()

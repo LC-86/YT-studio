@@ -9,6 +9,8 @@
 1. 显现完毕：自己和上层都在显示，不透明度 ≥ 0.95，擦出（wipe）≥ 0.98；认帧动画（frames：翻卡、翻牌等）要播到 clock 结束才算（v3 起）；
 2. 整块在画内：离画边 8 像素以内不算；有字幕的时候，不进最宽三行字幕胶带（130–1150 × 572–716，偏严）；
 3. 屏幕速度 < 60 像素/秒（看外框两个对角，取快的那个）；
+（v4 起）画面尺寸从 route.json 的 frame 读，不写时 1280×720。上面的像素数都是 720 高的数，画面更高时按高度等比折算
+（1080 高：离边 12、胶带 195–1725 × 858–1074、速度 90；第 8 项“最小镜头缩放”也乘 1.5，因为 1080 高的镜头 scale 本身大 1.5 倍）；
 4. 没被挡：画在它上面的贴片、图、字（不算投影和细线批注）或小炸（头含头发、身体，加手里的笔、教鞭）盖住的面积 ≤ 2%。
 “要求秒数”：审稿写了“留 N 秒”的按 N（硬要求）；其余必读内容默认 2.5 秒。
 判过按“最长连续可读”（v3 起；被挡、出画、移动太快的帧都会打断），累计只作参考。
@@ -31,10 +33,25 @@ import build12_opening as b  # noqa: E402
 EP = HERE.parent
 MEDIA = Path(os.environ.get("RAYCHUI_MEDIA_ROOT", "/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media"))
 LIB = "@paper/"
-SCREEN_W, SCREEN_H = 1280, 720
+SCREEN_W, SCREEN_H = 1280, 720  # 当前画面尺寸；Checker 按 route.json 的 frame 改写（use_frame）
 TAPE = (130, 572, 1150, 716)
 EDGE = 8
 SPEED_MAX = 60.0
+FRAME_K = 1.0  # 画面高 / 720
+_BASE = {"tape": (130, 572, 1150, 716), "edge": 8, "speed": 60.0}  # 720 高画面的数（v3 起）
+
+
+def use_frame(route):
+    """按 route.json 的 frame 设画面尺寸，像素阈值按高度等比折算；不写 frame 时为 1280×720，数值与 v3 相同。"""
+    global SCREEN_W, SCREEN_H, TAPE, EDGE, SPEED_MAX, FRAME_K
+    f = route.get("frame") or {"width": 1280, "height": 720}
+    SCREEN_W, SCREEN_H = f["width"], f["height"]
+    k = FRAME_K = SCREEN_H / 720
+    x0, y0, x1, y1 = _BASE["tape"]
+    half = (x1 - x0) / 2 * k
+    TAPE = (SCREEN_W / 2 + (x0 + (x1 - x0) / 2 - 640) * k - half, y0 * k, SCREEN_W / 2 + (x0 + (x1 - x0) / 2 - 640) * k + half, y1 * k)
+    EDGE = _BASE["edge"] * k
+    SPEED_MAX = _BASE["speed"] * k
 COVER_MAX = 0.02
 DT = 0.1
 DEFAULT_REQ = 2.5
@@ -627,6 +644,19 @@ def stands(route):
     end = route["duration"]
     if out and abs(out[-1][1] - path[-1]["t"]) < 1e-6 and path[-1]["t"] < end:
         out[-1] = (out[-1][0], end)
+    # v4 加：坐纸飞机的起飞、落地两拍脚底不动，但人和飞机都在动，不算原地站（扣掉这几段）
+    fly = [(a["start"], a["end"]) for a in route["zig"]["actions"] if a["action"].startswith("plane_")]
+    for f0, f1 in fly:
+        cut = []
+        for s0, s1 in out:
+            if s1 <= f0 or s0 >= f1:
+                cut.append((s0, s1))
+                continue
+            if s0 < f0:
+                cut.append((s0, f0))
+            if s1 > f1:
+                cut.append((f1, s1))
+        out = cut
     return out
 
 
@@ -646,7 +676,8 @@ def sub_box(box, frac):
 
 def to_screen(c, box):
     cx, cy, s = c
-    return ((box[0] - cx) * s + 640, (box[1] - cy) * s + 360, (box[2] - cx) * s + 640, (box[3] - cy) * s + 360)
+    hw, hh = SCREEN_W / 2, SCREEN_H / 2
+    return ((box[0] - cx) * s + hw, (box[1] - cy) * s + hh, (box[2] - cx) * s + hw, (box[3] - cy) * s + hh)
 
 
 def words_time(words, spec):
@@ -659,6 +690,7 @@ def words_time(words, spec):
 
 class Checker:
     def __init__(self, layout, route, words):
+        use_frame(route)
         self.layout, self.route, self.words = layout, route, words
         self.nodes = flatten(layout)
         self.by_id = {}
@@ -732,10 +764,11 @@ class Checker:
                 best = sh[0]["from"]
         return best
 
-    def measure(self, item):
+    def measure(self, item, trace=None):
+        """trace：给一个列表时，逐帧记下 (t, 原因)（调试用；原因为空表示可读）。"""
         para, name, parts, req, src, win = item[:6]
         ignore = set(item[6]) if len(item) > 6 else set()
-        min_scale = item[7] if len(item) > 7 else 0.0
+        min_scale = (item[7] if len(item) > 7 else 0.0) * FRAME_K
         members = []
         for p in parts:
             pid, frac = (p, None) if isinstance(p, str) else p
@@ -780,10 +813,12 @@ class Checker:
         while t < t1 - 1e-9:
             c, c1, c2 = self.cam(t), self.cam(t - DT / 2), self.cam(t + DT / 2)
             good, all_in = c[2] >= min_scale, True
+            why = [] if good else ["镜头太远"]
             for m, frac in members:
                 pl = placed(m, t)
                 if not pl or pl[1] < 0.95 or pl[2] < 0.98:
                     good = all_in = False
+                    why.append("未显现")
                     continue
                 full = pl[3]
                 r = sub_box(full, frac)
@@ -796,11 +831,13 @@ class Checker:
                 bottom = TAPE[1] if self.caption_on(t) and sb[2] > TAPE[0] and sb[0] < TAPE[2] else SCREEN_H - EDGE
                 if sb[0] < EDGE or sb[1] < EDGE or sb[2] > SCREEN_W - EDGE or sb[3] > bottom:
                     good = all_in = False
+                    why.append(f"出画{tuple(round(v) for v in sb)}")
                     continue
                 s1, s2 = to_screen(c1, bb), to_screen(c2, bb)
                 v = max(math.hypot(s2[0] - s1[0], s2[1] - s1[1]), math.hypot(s2[2] - s1[2], s2[3] - s1[3])) / DT
                 if v >= SPEED_MAX:
                     good = False
+                    why.append(f"快{v:.0f}")
                 cov, who = 0.0, None
                 for o in cands[m]:
                     q = placed(o, t)
@@ -830,7 +867,10 @@ class Checker:
                             who = ("小炸", za)
                 if cov / total > COVER_MAX:
                     good = False
+                    why.append(f"挡{who[0]}{cov / total:.0%}")
                     blockers[who[0]] = blockers.get(who[0], 0.0) + DT
+            if trace is not None:
+                trace.append((round(t, 2), "；".join(why)))
             if all_in:
                 inframe_t += DT
             if good:
