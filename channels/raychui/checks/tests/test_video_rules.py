@@ -62,5 +62,49 @@ class ReviewFilm(unittest.TestCase):
         self.assertGreater(float(np.abs(panel[0].astype(int) - panel[1].astype(int)).mean()), 1.0)
 
 
+@unittest.skipUnless(os.environ.get("CHECKS_VIDEO") == "1" and os.environ.get("RAYCHUI_MEDIA_ROOT"), "设 CHECKS_VIDEO=1 和 RAYCHUI_MEDIA_ROOT 才跑")
+class Film1080(unittest.TestCase):
+    def test_v11_rendered_at_1080_passes_every_rule_like_v11(self):
+        """v11 加 frame 1920×1080、scale 乘 1.5，用底座渲成 1080 片：不切镜、字幕安全区的结果与 v11 一致。"""
+        import json
+
+        from checkkit.episode import DATA_FILES
+        from checkkit.video import render_variant, probe
+        from tests.support_frame import v11_1080
+
+        data = v11_1080()
+        docs = {f: json.loads((data / f).read_text()) for f in DATA_FILES}
+        film = render_variant(docs, fixtures.v11_assets(), "film-1080")
+        info = probe(film)
+        self.assertEqual((info.width, info.height), (1920, 1080))
+        report = run_checks(data, video=film, assets=fixtures.v11_assets())
+        base = run_checks(V11_DATA, video=fixtures.v11_film(), assets=fixtures.v11_assets())
+        for rid in AUTOMATED:
+            with self.subTest(rule=rid):
+                r = rule(report, rid)
+                self.assertEqual(r.problems, [])
+                self.assertEqual(r.status, rule(base, rid).status)
+        self.assertTrue(any("成片" in n for n in rule(report, "caption-safe-area").notes))
+
+
+    def test_review_film_panel_is_as_tall_as_the_1080_frame(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from checkkit.episode import DATA_FILES
+        from checkkit.review import make_review
+        from checkkit.video import probe, render_variant
+        from tests.support_frame import v11_1080
+
+        data = v11_1080()
+        docs = {f: json.loads((data / f).read_text()) for f in DATA_FILES}
+        film = render_variant(docs, fixtures.v11_assets(), "film-1080")
+        out = Path(tempfile.mkdtemp(prefix="review-1080-")) / "v11-1080-review.mp4"
+        make_review(data, film, out)
+        info = probe(out)
+        self.assertEqual((info.width, info.height, info.fps), (1920 + 600, 1080, 60))
+        self.assertTrue(info.has_audio)
+
 if __name__ == "__main__":
     unittest.main()

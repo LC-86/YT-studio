@@ -61,7 +61,7 @@ def _contain(inner, outer) -> float:
 def camera_still(ep: Episode) -> list[bool]:
     """逐帧（第 i 帧到第 i+1 帧）镜头是否静止。"""
     pan, zoom = ep.camera_speed
-    return [bool(p < K.STILL_PAN_SPEED and abs(z) < K.STILL_ZOOM_SPEED) for p, z in zip(pan, zoom)]
+    return [bool(p < K.STILL_PAN_SPEED * ep.k and abs(z) < K.STILL_ZOOM_SPEED) for p, z in zip(pan, zoom)]
 
 
 def camera_moves(ep: Episode) -> list[tuple[int, int]]:
@@ -85,11 +85,11 @@ def classify_camera_move(ep: Episode, i0: int, i1: int) -> CameraMove | None:
     lzs = np.log(c[:, 2] / c[0, 2])
     k, kz = int(np.argmax(pans)), int(np.argmax(np.abs(lzs)))
     pan, lz = float(pans[k]), float(lzs[kz])
-    if pan < K.STILL_PAN_PX and abs(lz) < K.STILL_ZOOM:
+    if pan < K.STILL_PAN_PX * ep.k and abs(lz) < K.STILL_ZOOM:
         return None
     va, vz = ep.view_of(*c[0]), ep.view_of(*c[kz])
     zoom_like = abs(lz) >= K.STILL_ZOOM and (_contain(vz, va) if lz > 0 else _contain(va, vz)) >= K.ZOOM_CONTAIN
-    if pan >= K.FOLLOW_PAN_PX and not zoom_like:
+    if pan >= K.FOLLOW_PAN_PX * ep.k and not zoom_like:
         kind = "平移"
     elif lz >= K.STILL_ZOOM:
         kind = "推近"
