@@ -6,7 +6,7 @@ import {Captions} from "./Captions";
 import type {EpisodeData, Route} from "./contract/schema";
 import {ElementView, episodeAsset} from "./elements";
 import {paperTiles} from "./paper";
-import {resolveColor} from "./theme";
+import {resolveColor, VIDEO} from "./theme";
 import {ZigLayer} from "./Zig";
 import type {ZigPlan} from "./zigPlan";
 
@@ -81,7 +81,7 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
         <ZigLayer zig={route.zig} c={c} plan={zig} />
       </div>
 
-      <Captions sentences={words.sentences} />
+      <Captions sentences={words.sentences} k={height / VIDEO.height} frameWidth={width} />
       {route.audio.map((a, i) =>
         a.end === undefined ? (
           <Audio key={`${a.src}-${i}`} src={episodeAsset(a.src)} {...(a.volume === undefined ? {} : {volume: a.volume})} />

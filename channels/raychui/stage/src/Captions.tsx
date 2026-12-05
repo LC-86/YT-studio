@@ -2,7 +2,7 @@
 import React from "react";
 import {Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import type {Words} from "./contract/schema";
-import {CAPTION, PUBLIC} from "./theme";
+import {CAPTION, captionMetrics, PUBLIC} from "./theme";
 
 type Word = Words["sentences"][number]["lines"][number][number];
 
@@ -39,7 +39,15 @@ const WordView: React.FC<{word: Word; t: number}> = ({word, t}) => {
   );
 };
 
-export const Captions: React.FC<{sentences: Words["sentences"]}> = ({sentences}) => {
+/**
+ * k：画面高度相对 720 的倍数（1280×720 为 1，1920×1080 为 1.5）。字幕的全部像素量按 k 等比放大，
+ * 宽度另外不超过画面宽减去两边各 CAPTION.maxWidthMargin × k（见 theme.ts 的 captionMetrics）。k = 1 时与原来逐像素相同。
+ */
+export const Captions: React.FC<{sentences: Words["sentences"]; k?: number; frameWidth?: number}> = ({
+  sentences,
+  k = 1,
+  frameWidth,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -60,7 +68,8 @@ export const Captions: React.FC<{sentences: Words["sentences"]}> = ({sentences})
     extrapolateRight: "clamp",
   });
   const opacity = Math.min(enter, leave);
-  const y = interpolate(enter, [0, 1], [8, 0]);
+  const m = captionMetrics(k, frameWidth);
+  const y = interpolate(enter, [0, 1], [m.enterShift, 0]);
 
   return (
     <div
@@ -68,7 +77,7 @@ export const Captions: React.FC<{sentences: Words["sentences"]}> = ({sentences})
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: CAPTION.bottom,
+        bottom: m.bottom,
         zIndex: 50,
         display: "flex",
         justifyContent: "center",
@@ -80,9 +89,9 @@ export const Captions: React.FC<{sentences: Words["sentences"]}> = ({sentences})
           translate: `0px ${y}px`,
           opacity,
           position: "relative",
-          maxWidth: CAPTION.maxWidth,
+          maxWidth: m.maxWidth,
           rotate: `${CAPTION.rotateDeg}deg`,
-          filter: "drop-shadow(2px 4px 3px rgba(40, 30, 16, 0.26))",
+          filter: m.shadow,
         }}
       >
         <div style={{position: "relative", display: "inline-block"}}>
@@ -93,10 +102,10 @@ export const Captions: React.FC<{sentences: Words["sentences"]}> = ({sentences})
           <div
             style={{
               position: "relative",
-              padding: "8px 28px 10px",
+              padding: m.padding,
               fontFamily: CAPTION.font,
               fontWeight: CAPTION.weightUnsaid,
-              fontSize: CAPTION.size,
+              fontSize: m.fontSize,
               lineHeight: CAPTION.lineHeight,
               letterSpacing: "0.01em",
               textAlign: "center",

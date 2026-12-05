@@ -6,6 +6,7 @@
 // 小炸位置相差不到 0.5 像素，镜头中心相差不到 0.5 像素、缩放相差不到 0.001。
 import {sampleKeys} from "../../src/anim";
 import type {Layout, Route} from "../../src/contract/schema";
+import {frameScale} from "../../src/theme";
 import type {ZigPlan, ZigWalk} from "../../src/zigPlan";
 
 const MIN_STOP = 0.5;
@@ -100,7 +101,7 @@ export const analyzeRoute = (layout: Layout, route: Route, plan?: ZigPlan): Rout
 
 const MOTION_FPS = 60;
 const STILL_EPS = 1e-6; // 两帧之间画面像素 / ln 缩放比，只容浮点误差
-const SLOW_PAN = 30; // 画面像素/秒
+const SLOW_PAN = 30; // 画面像素/秒（720 高的画面；画面更高时按高度折算：1080 高为 45）
 const SLOW_ZOOM = 0.02; // 每秒 2%
 export const LONG_STILL = 6; // 秒，超过的静止段逐段列出
 
@@ -123,6 +124,7 @@ const longest = <T extends Span>(xs: T[]): T | null => xs.reduce<T | null>((m, s
 
 export const analyzeMotion = (route: Route, fps = MOTION_FPS): Motion => {
   const n = Math.round(route.duration * fps);
+  const slowPan = SLOW_PAN * frameScale(route);
   const cams = Array.from({length: n + 1}, (_, i) => cameraAt(route, i / fps));
   let still = 0;
   let slow = 0;
@@ -137,7 +139,7 @@ export const analyzeMotion = (route: Route, fps = MOTION_FPS): Motion => {
       const last = stills[stills.length - 1];
       if (last && Math.abs(last.end - i / fps) < 1e-9) last.end = (i + 1) / fps;
       else stills.push({start: i / fps, end: (i + 1) / fps});
-    } else if (move * fps < SLOW_PAN && zoom * fps < SLOW_ZOOM) slow++;
+    } else if (move * fps < slowPan && zoom * fps < SLOW_ZOOM) slow++;
   }
   const keys = route.zig.path;
   const end = route.duration;
@@ -200,7 +202,7 @@ const stand = (m: Motion) =>
 export const formatMotion = (film: Motion, reference?: Motion): string[] => {
   const lines = ["## 镜头与小炸的运动", ""];
   lines.push(
-    "镜头逐帧分三类：完全静止（两帧之间一点没动）、缓移（平移不到 30 画面像素/秒且缩放不到每秒 2%）、明显运动。原地站立指小炸脚底位置不变的时段。",
+    "镜头逐帧分三类：完全静止（两帧之间一点没动）、缓移（平移不到 30 画面像素/秒且缩放不到每秒 2%；30 是 720 高画面的数，画面更高时按高度等比折算，1080 高为 45）、明显运动。原地站立指小炸脚底位置不变的时段。",
     "",
     "| | 镜头完全静止 | 缓移 | 明显运动 | 最长静止段 | 静止段（超过 6 秒的） | 小炸最长原地站立 |",
     "|---|---:|---:|---:|---|---:|---|",
