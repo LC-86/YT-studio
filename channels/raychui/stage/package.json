@@ -34,7 +34,8 @@
     "compare": "tsx scripts/compare.ts",
     "check:v11": "tsx scripts/check-v11.ts",
     "media": "tsx scripts/media.ts",
-    "studio": "remotion studio"
+    "studio": "remotion studio",
+    "outro": "tsx scripts/outro.ts"
   },
   "allowScripts": {
     "esbuild": false

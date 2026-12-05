@@ -9,7 +9,9 @@ import {PUBLIC} from "../../src/theme";
 import type {ZigPlan} from "../../src/zigPlan";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
-import {takeZigWithDir, ZigTakeError} from "./zig-take";
+import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
+import {FRONT_PUBLIC} from "../../src/FrontZig";
+import type {FrontPlan} from "../../src/front";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -31,7 +33,7 @@ export type RenderOptions = {
 export type Timings = {check: number; zig: number; bundle: number; render: number; total: number};
 
 export type RenderResult =
-  | {ok: true; data: EpisodeData; zig?: ZigPlan; frames: number; timings: Timings}
+  | {ok: true; data: EpisodeData; zig?: ZigPlan; front?: FrontPlan; frames: number; timings: Timings}
   | {ok: false; message: string};
 
 const since = (t: number) => (Date.now() - t) / 1000;
@@ -65,6 +67,23 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
     log(`  ${zig.frames.length} 帧，走路 ${zig.walks.length} 段${slides ? `，其中 ${slides} 段滑步（见预演报告）` : ""}（${timings.zig.toFixed(1)} 秒）`);
   }
 
+  let front: FrontPlan | undefined;
+  let frontDir: string | undefined;
+  if (loaded.data.route.front) {
+    const tf = Date.now();
+    log("前景小炸：从动作库按大尺寸重画取用…");
+    try {
+      const got = await takeFrontWithDir(loaded.data.route.front, o.zigCache);
+      front = got.plan;
+      frontDir = got.dir;
+    } catch (err) {
+      if (err instanceof ZigTakeError) return {ok: false, message: `本期数据不合法，未渲染：\n${formatProblems(err.problems)}`};
+      throw err;
+    }
+    log(`  ${front.frames.length} 帧，精灵 ${front.sprite.width}×${front.sprite.height}（${since(tf).toFixed(1)} 秒）`);
+    timings.zig += since(tf);
+  }
+
   // 临时 public：episode → 本期素材根，stage → 底座素材，paper → 部件库贴图，zig-take → 小炸取用结果。符号链接直接转进打包结果，不复制大文件。
   const work = path.join(ROOT, ".work", `public-${process.pid}`);
   rmSync(work, {recursive: true, force: true});
@@ -73,6 +92,7 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
   symlinkSync(path.join(mediaRoot(), "stage"), path.join(work, PUBLIC.stage));
   symlinkSync(path.join(mediaRoot(), "paper"), path.join(work, PUBLIC.paper));
   if (zigDir) symlinkSync(zigDir, path.join(work, PUBLIC.zig));
+  if (frontDir) symlinkSync(frontDir, path.join(work, FRONT_PUBLIC));
 
   const tmpOut = `${o.out}.part-${process.pid}.mp4`;
   try {
@@ -85,7 +105,7 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
       publicDir: work,
       onSymlinkDetected: () => {},
     });
-    const inputProps = {...loaded.raw, ...(zig ? {zig} : {})};
+    const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {})};
     const composition = await selectComposition({serveUrl, id: "Stage", inputProps});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
@@ -132,7 +152,7 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
     }
     timings.render = since(tr);
     timings.total = since(t0);
-    return {ok: true, data: loaded.data, zig, frames: nFrames, timings};
+    return {ok: true, data: loaded.data, zig, ...(front ? {front} : {}), frames: nFrames, timings};
   } finally {
     rmSync(tmpOut, {force: true});
     rmSync(work, {recursive: true, force: true});

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# 从 outro.txt 重做片尾结束语：录音、逐词时间、outro.json（见同目录 README.md）。需要 RAYCHUI_MEDIA_ROOT、uv、ffmpeg。
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec uv run --no-project --quiet --python 3.13 --with "numpy==2.5.5" python -B "$HERE/make_outro.py" "$@"

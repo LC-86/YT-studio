@@ -48,6 +48,7 @@ channels/raychui/zig/zig take --track <本期目录>/zig-track.json --out <本�
   - **只给距离**（下一个动作不写 `at`）：按库里的步子走，走到落点的时刻由步子决定，在输出的 `actions[].end` 里。
   - **只给时间**：按库里的步子走，走多远由步子决定，在输出的 `actions[].moved` 里。
   - **距离和时间都给**（`distance` 加上 `duration`、下一个动作的 `at` 或轨道 `end`）：路线定速度。动作库随速度调步频和步幅，让这段时间里的步子正好走完这段距离、脚踩实，到达时刻就是结束时刻。速度超出可调范围时按最接近的步态走，差额滑过去（同 v11），输出里标 `slide`。见下「路线定速的行走」。
+- `resolution` 可省：精灵按库里尺寸的几倍重画（1–4，默认 1），见下「画得更大」。
 - `spriteScale`：画布上 1 个精灵像素合几个画布像素，默认 v11 的 500/874（小炸显示高 500）。`distance`、`dy` 和输出的位移都按它换算。
 - `fps` 只能是 30。v11 的完整例子：[tests/v11/track.json](tests/v11/track.json)。
 
@@ -71,6 +72,15 @@ channels/raychui/zig/zig take --track <本期目录>/zig-track.json --out <本�
 - 走路后面接别的动作时，`actions[]` 里这段走路多一项 `settleLast`：收脚的最后一帧（含）。`moved` 算到这一帧；`lastFrame` 仍是停步那一帧。
 - 路线定速的走路在 `actions[]` 里多一项 `gait`：`cadence`（每秒几步）、`stride`（每步多少画布像素）、`swing`（大腿摆幅，弧度）、`speed`（步子走出的速度）、`needed`（路线要的速度，画布像素/秒）、`slide`（步子跟不上或收不住，要滑步）。
 
+### 画得更大
+
+小炸显示得比库里的精灵还大时（片尾结束语前景里，他在 1080 高的画面里占一半以上），轨道加 `"resolution": 2`（命令行 `--resolution 2`）：每帧按 2 倍重画，精灵 1288×1748，不是把 644×874 的图拉大。
+
+- 引擎照库里的比例（`SC=2.8`）画同样的笔画，`zigkit/draw.py` 在引擎外再套一层变换放大到 2 倍画布，所以线宽、抖动、字号一起放大，形象和笔触与库里的完全一样，只是分辨率高。（直接把 `SC` 调大不行：引擎画得越大线条越细。）
+- 输出 `zig.json` 多一项 `resolution`；`sprite` 的宽高和 `anchor`、每帧的 `hands` 都按放大后的精灵像素给；`spriteScale` 是画布像素每“放大后的精灵像素”（轨道里的 `spriteScale` 除以 `resolution`）。照上面“放到画布上”的公式放（公式里的 322、849、644、874 换成 `anchor` 和 `sprite` 的值），位置和大小与库里的精灵完全相同。轨道里的 `spriteScale`、`distance`、`dy` 和输出的 `x` `y`、`moved` 不变，仍按库里的精灵算。
+- 放大的帧全部当场补画（每帧约 0.15 秒 CPU，并行），文件名是指纹加 `@2x`。动作、过渡、位移与 `resolution` 1 的逐帧相同。
+- 不写 `resolution`（或写 1）时取用结果与以前逐字节相同。
+
 ### 路线定速的行走
 
 库里的走路每秒 3 步、每步约 63 画布像素（v11 显示尺寸，约 188 像素/秒）。给定距离和时间时，速度是库里的 s 倍，步频和步幅各约放大 √s 倍：步频在库里的 0.6–1.6 倍之间（每秒 1.8–4.8 步），大腿摆幅在 0.22–0.62 弧度之间（库里 0.42），手臂摆动和身体起伏随摆幅变化；一项到头时另一项补足。合起来能踩实的速度约为库里的 0.32–2.28 倍，即 v11 显示尺寸下约 60–420 画布像素/秒（起步那 0.2 秒还在转身，实际略低）。
@@ -87,6 +97,7 @@ channels/raychui/zig/zig take --track <本期目录>/zig-track.json --out <本�
 ```bash
 channels/raychui/zig/zig build    # 把 11 个动作 × 两个朝向画进 $RAYCHUI_MEDIA_ROOT/zig/frames，重写 media.sha256、library/、previews/
 channels/raychui/zig/zig verify   # 逐个核对大文件库里的帧与 media.sha256
+channels/raychui/zig/zig previews # 画片尾结束语动作的预览图（previews/，库里没有这些动作，不进库清单）
 channels/raychui/zig/zig test     # 全部检查，约 30 秒
 ```
 

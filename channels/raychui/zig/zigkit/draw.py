@@ -22,6 +22,7 @@ from PIL import Image, ImageFont, features  # noqa: E402
 from canvas import hero, kids  # noqa: E402
 from canvas.hero import ACTS, BLEND  # noqa: E402,F401
 from . import episode_poses  # noqa: E402,F401  this episode's new acts (flip, cover), registered in ACTS
+from . import outro_poses  # noqa: E402  the outro's acts (jump_in, thumbs_up, subscribe, comment, wave_big), in ACTS
 from doodle.engine import SS, H, Painter, W  # noqa: E402
 
 # v11 render settings (scripts/render_zig.py). The sprite and its anchor are what v11's ZigActor placed on the canvas.
@@ -173,7 +174,11 @@ def _to_sprite(pt):
 def _draw(p, s: State):
     for _, name in s.acts:
         ensure_act(name)
-    return kids.kid(p, s.t, CX, GY, list(s.acts), design=DESIGN, facing=s.facing, vx=s.vx, seed=SEED, scale=SC)
+    info = kids.kid(p, s.t, CX, GY, list(s.acts), design=DESIGN, facing=s.facing, vx=s.vx, seed=SEED, scale=SC)
+    # The outro's acts add a few strokes on top (a thumb, a finger, a speech bubble); every other act draws nothing
+    # here, so its fingerprint and pixels are unchanged.
+    outro_poses.overlay(p, s, info, CX, GY, SC)
+    return info
 
 
 def record(s: State) -> Recorded:
@@ -223,9 +228,34 @@ def _paperize(im: Image.Image) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
-def save(s: State, dest: Path) -> None:
-    im = render(s)
-    assert im.size == SIZE, im.size
+# ---------- drawn larger ----------
+# A sprite drawn `resolution` times the library size (README: "resolution"), for Zig shown large (the outro's
+# foreground). The engine draws him exactly as for the library (same scale SC, so the same pen weights, which
+# canvas/kids.py thins with the drawing scale); one more transform outside the engine's own maps the library sprite's
+# frame onto a canvas `resolution` times as big, so every stroke, its width and its wobble scale together and the
+# picture is the library sprite at a higher resolution, not the library sprite enlarged. resolution 1 is the library.
+def sprite_size(resolution: float = 1.0) -> tuple[int, int]:
+    return SIZE if resolution == 1 else (round(SIZE[0] * resolution), round(SIZE[1] * resolution))
+
+
+def sprite_anchor(resolution: float = 1.0) -> tuple[float, float]:
+    return ANCHOR if resolution == 1 else (ANCHOR[0] * resolution, ANCHOR[1] * resolution)
+
+
+def render_large(s: State, resolution: float) -> Image.Image:
+    w, h = sprite_size(resolution)
+    img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    p = Painter(img, PAINTER_TIME)
+    # Painter maps world (x, y) to image px ((x, y) * SS) with its default camera; this push takes the library
+    # crop's corner to the origin and scales by `resolution`, outside every transform the engine pushes.
+    p.push(CROP[0], CROP[1], resolution, -CROP[0], -CROP[1])
+    _draw(p, s)
+    return _paperize(img.resize((w, h), Image.LANCZOS))
+
+
+def save(s: State, dest: Path, resolution: float = 1.0) -> None:
+    im = render(s) if resolution == 1 else render_large(s, resolution)
+    assert im.size == sprite_size(resolution), im.size
     tmp = dest.with_name(dest.name + f".{os.getpid()}.tmp")
     im.save(tmp, format="PNG", optimize=False)
     os.replace(tmp, dest)

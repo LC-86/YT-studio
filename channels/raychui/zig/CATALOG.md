@@ -20,4 +20,20 @@
 | `wave` 挥手 | ![wave](previews/wave.png) | 打招呼、告别 | facing、duration | 举手挥动。手举到头后时大部分被头挡住，只有抬手的约 0.2 秒看得清，v11 原样如此。v11：片尾 34.9 s |
 | `idle` 待机 | ![idle](previews/idle.png) | 站着等、停住让观众读 | facing、duration | 站立，轻微呼吸，眨眼。v11：收尾 36.6 s |
 
+## 片尾结束语的动作（#13）
+
+频道固定的片尾结束语用的动作：小炸从全景跳到镜头前，面向观众说结束语，说到点赞、订阅、评论、再见时各做一个手势，最后挥手。姿势在 `zigkit/outro_poses.py`，同一个小炸、同一套笔触，引擎没改。库里没有它们的片段，取用时当场补画；结束语里小炸画得大，取用时加 `resolution`（见 README「画得更大」）。预览用 `zig previews` 生成。
+
+都是正面动作，朝左时镜像姿势、用左手做手势（站在画面右侧时朝左，手势伸向画面中间）。拇指、手指、对话框是画在手上的几笔，由 `outro_poses.overlay` 用引擎的笔画法画上去。
+
+| 动作 | 预览 | 适用场合 | 可调参数 | 说明 |
+|---|---|---|---|---|
+| `jump_in` 跳到前面 | ![jump_in](previews/jump_in.png) | 从全景朝镜头跳过来 | facing、duration | 0–0.18 秒下蹲、双臂后摆；0.24 秒起跳，双臂向上张开（伸到耳朵外侧，看得见），腿收起；0.78 秒落地压低、两臂平伸保持平衡；1.1 秒站定微笑。小炸在精灵里不离开脚底点：往哪跳、变多大由画布底座的前景层按关键帧做（底座 docs/data-format.md「前景小炸」） |
+| `thumbs_up` 点赞 | ![thumbs_up](previews/thumbs_up.png) | 说到 like | facing、duration | 0.3 秒内手伸到肩高、身体外侧，竖起拇指，0.3 秒再往上一顶；眨一只眼，嘴随全片时间开合（边说边做） |
+| `subscribe` 订阅 | ![subscribe](previews/subscribe.png) | 说到 subscribe | facing、duration | 手伸向身体外侧下方、手指朝下指（视频下方的订阅按钮），0.35、0.75 秒各按一下，指尖冒红色点击线；挑眉，嘴开合 |
+| `comment` 评论 | ![comment](previews/comment.png) | 说到 comments | facing、duration | 手抬到肩高外侧，指向头边；0.2 秒起头边弹出一个对话框，0.4–0.6 秒里面依次出现三个点；嘴开合 |
+| `wave_big` 挥手（看得见） | ![wave_big](previews/wave_big.png) | 再见、收尾 | facing、duration | 上臂平伸到身体外侧、前臂向上，手在头和耳朵外侧、低于耳朵来回挥（库里的 `wave` 举到头后大半被挡）；0.3 秒后眯眼张嘴笑 |
+
+share、save 不另做手势，用 `present` 或 `talk` 带过。
+
 库里没有的动作（例如贴、揭、盖）记入素材单，由 07 补做。

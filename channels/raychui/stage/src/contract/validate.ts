@@ -216,10 +216,28 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
   });
   route.sfx.forEach((s, i) => inDur(`sfx[${i}].at`, s.at));
   route.audio.forEach((a, i) => {
+    if (a.at !== undefined) inDur(`audio[${i}].at`, a.at);
     if (a.end === undefined) return;
-    if (a.end <= 0) add(c, `audio[${i}].end`, `收住时刻（${a.end}）必须大于 0`);
+    if (a.at === undefined && a.end <= 0) add(c, `audio[${i}].end`, `收住时刻（${a.end}）必须大于 0`);
+    if (a.at !== undefined && a.end <= a.at) add(c, `audio[${i}].end`, `收住时刻（${a.end}）必须晚于开始播放的时刻（${a.at}）`);
     inDur(`audio[${i}].end`, a.end);
   });
+  if (route.front) checkFront(c, route.front, inDur);
+};
+
+/** 前景小炸：动作首尾相接、不走路；关键帧时间递增；都在片长以内 */
+const checkFront = (c: Ctx, front: NonNullable<Route["front"]>, inDur: (path: string, t: number) => void) => {
+  front.actions.forEach((a, i) => {
+    const p = `front.actions[${i}]`;
+    if (a.end <= a.start) add(c, `${p}.end`, `动作结束（${a.end}）必须晚于开始（${a.start}）`);
+    inDur(`${p}.end`, a.end);
+    if (a.action === "walk") add(c, `${p}.action`, "前景小炸没有路线，不能走路（位置用 front.keys 写）");
+    if (i > 0 && a.start !== front.actions[i - 1].end) {
+      add(c, `${p}.start`, `前景小炸的动作要首尾相接（${a.start} 不等于上一个动作结束 ${front.actions[i - 1].end}）`);
+    }
+  });
+  checkAscending(c, "front.keys", front.keys.map((k) => k.t), "前景小炸关键帧");
+  front.keys.forEach((k, i) => inDur(`front.keys[${i}].t`, k.t));
 };
 
 const checkWords = (words: Words, route: Route | null, out: Problem[]) => {

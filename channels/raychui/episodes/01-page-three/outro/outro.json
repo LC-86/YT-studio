@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "text": "If you enjoyed this video, please like, share, save, and subscribe — it's what keeps me going. If there's something you'd like me to cover, leave it in the comments. See you next time.",
+ "voice": {
+  "src": "episodes/01-page-three/outro/outro.wav",
+  "at": 1.3,
+  "seconds": 10.836,
+  "sha256": "7c7240c8f78f18d298fea447362f887962001528f12cba8a6e8c0811b51644b8"
+ },
+ "words": "words.json",
+ "duration": 13.635,
+ "speechEnd": 12.135,
+ "front": {
+  "frame": {
+   "width": 1920,
+   "height": 1080
+  },
+  "resolution": 2,
+  "actions": [
+   {
+    "action": "jump_in",
+    "facing": "left",
+    "start": 0.0,
+    "end": 1.1
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 1.1,
+    "end": 3.09
+   },
+   {
+    "action": "thumbs_up",
+    "facing": "left",
+    "start": 3.09,
+    "end": 4.82
+   },
+   {
+    "action": "subscribe",
+    "facing": "left",
+    "start": 4.82,
+    "end": 6.02
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 6.02,
+    "end": 9.42
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 9.42,
+    "end": 10.94
+   },
+   {
+    "action": "wave_big",
+    "facing": "left",
+    "start": 10.94,
+    "end": 13.635
+   }
+  ],
+  "keys": [
+   {
+    "t": 0.24,
+    "from": "canvas"
+   },
+   {
+    "t": 0.78,
+    "x": 1390,
+    "y": 930,
+    "height": 1010,
+    "hop": 260,
+    "ease": "linear"
+   }
+  ]
+ }
+}

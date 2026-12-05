@@ -9,7 +9,8 @@ import {createHash} from "node:crypto";
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync} from "node:fs";
 import path from "node:path";
 import {promisify} from "node:util";
-import type {Route} from "../../src/contract/schema";
+import type {Front, Route} from "../../src/contract/schema";
+import {DEFAULT_FRONT_RESOLUTION, type FrontPlan} from "../../src/front";
 import type {Problem} from "../../src/contract/validate";
 import {type ZigPlan, type ZigWalk, pathAt} from "../../src/zigPlan";
 
@@ -28,7 +29,7 @@ export class ZigTakeError extends Error {
 }
 
 type TrackAction = {at: number; action: string; facing: "right" | "left"; distance?: number};
-export type Track = {fps: 30; spriteScale: number; end: number; actions: TrackAction[]};
+export type Track = {fps: 30; spriteScale: number; end: number; actions: TrackAction[]; resolution?: number};
 
 /** 路线 → 动作库轨道 */
 export const buildTrack = (zig: Route["zig"]): Track => ({
@@ -61,6 +62,7 @@ type TakeJson = {
   firstFrame: number;
   spriteScale: number;
   sprite: {width: number; height: number; anchor: [number, number]};
+  resolution?: number;
   actions: Array<{
     action: string;
     facing: "right" | "left";
@@ -76,7 +78,11 @@ type TakeJson = {
 };
 
 /** 取用目录（已有就直接用）。返回目录和其中 zig.json 的内容 */
-export const runTake = async (track: Track, cacheRoot = path.join(ROOT, ".work/zig")): Promise<{dir: string; take: TakeJson}> => {
+export const runTake = async (
+  track: Track,
+  cacheRoot = path.join(ROOT, ".work/zig"),
+  problemPath = "zig",
+): Promise<{dir: string; take: TakeJson}> => {
   const dir = path.join(cacheRoot, fingerprint(track));
   if (!existsSync(path.join(dir, "zig.json"))) {
     const tmp = `${dir}.part-${process.pid}`;
@@ -93,8 +99,8 @@ export const runTake = async (track: Track, cacheRoot = path.join(ROOT, ".work/z
       const m = /track error: actions\[(\d+)\]: (.*)/.exec(msg);
       throw new ZigTakeError([
         m
-          ? {file: "route.json", path: `zig.actions[${m[1]}]`, message: `动作库不能取用：${m[2]}`}
-          : {file: "route.json", path: "zig", message: `动作库取用失败：${msg}`},
+          ? {file: "route.json", path: `${problemPath}.actions[${m[1]}]`, message: `动作库不能取用：${m[2]}`}
+          : {file: "route.json", path: problemPath, message: `动作库取用失败：${msg}`},
       ]);
     }
     rmSync(dir, {recursive: true, force: true});
@@ -182,3 +188,41 @@ export const takeZigWithDir = async (route: Route, cacheRoot?: string) => {
 };
 
 export const takeZig = async (route: Route, cacheRoot?: string): Promise<ZigPlan> => (await takeZigWithDir(route, cacheRoot)).plan;
+
+// ---------- 前景小炸（route.json 的 front） ----------
+
+/** front → 动作库轨道：动作照抄，按 resolution 倍重画（默认 2） */
+export const buildFrontTrack = (front: Front): Track => ({
+  fps: 30,
+  spriteScale: 500 / ZIG_SPRITE.height, // 不走路，用不到；按 v11 的显示尺寸写
+  end: front.actions[front.actions.length - 1].end,
+  resolution: front.resolution ?? DEFAULT_FRONT_RESOLUTION,
+  actions: front.actions.map((a) => ({at: a.start, action: a.action, facing: a.facing})),
+});
+
+export const toFrontPlan = (take: TakeJson): FrontPlan => {
+  const files: string[] = [];
+  const index = new Map<string, number>();
+  const frames = take.frames.map((f) => {
+    let i = index.get(f.file);
+    if (i === undefined) {
+      i = files.length;
+      files.push(f.file);
+      index.set(f.file, i);
+    }
+    return i;
+  });
+  return {
+    fps: take.fps,
+    first: take.firstFrame,
+    sprite: {width: take.sprite.width, height: take.sprite.height, feetX: take.sprite.anchor[0], feetY: take.sprite.anchor[1]},
+    files,
+    frames,
+  };
+};
+
+/** front → 取用 → FrontPlan，以及取用目录 */
+export const takeFrontWithDir = async (front: Front, cacheRoot?: string) => {
+  const {dir, take} = await runTake(buildFrontTrack(front), cacheRoot, "front");
+  return {dir, plan: toFrontPlan(take)};
+};

@@ -62,6 +62,7 @@ class Resolved:
     sprite_scale: float
     first: int
     entries: list[Entry]
+    resolution: float = 1.0  # sprites drawn this many times the library size (README: "resolution")
     states: list[draw.State] = field(default_factory=list)
     owners: list[int] = field(default_factory=list)  # entry index per frame
     records: list[draw.Recorded] = field(default_factory=list)
@@ -79,10 +80,22 @@ def _frame_at(t: float, fps: int) -> int:
     return n if n / fps >= t else n + 1
 
 
+MAX_RESOLUTION = 4.0
+
+
+def resolution(doc: dict) -> float:
+    """How many times the library size to draw the sprites (1: the library itself)."""
+    r = doc.get("resolution", 1)
+    if isinstance(r, bool) or not isinstance(r, (int, float)) or not 1 <= r <= MAX_RESOLUTION:
+        raise TrackError(f"resolution must be a number from 1 to {MAX_RESOLUTION:g} (got {r!r})")
+    return float(r)
+
+
 def parse(doc: dict) -> tuple[int, float, list[dict], float | None]:
     fps = int(doc.get("fps", 30))
     if fps != 30:
         raise TrackError("the library is drawn at 30 fps")
+    resolution(doc)
     scale = float(doc.get("spriteScale", V11_SPRITE_SCALE))
     acts = doc.get("actions") or []
     if not acts:
@@ -127,7 +140,7 @@ def resolve(doc: dict, record_all) -> Resolved:
 
     record_all(states) -> [draw.Recorded] does the per-frame engine pass (the caller may run it in parallel)."""
     fps, scale, acts, end = parse(doc)
-    res = Resolved(fps, scale, 0, [])
+    res = Resolved(fps, scale, 0, [], resolution=resolution(doc))
     entries = res.entries
     for i, a in enumerate(acts):
         if entries and entries[-1].distance is not None and not entries[-1].timed:

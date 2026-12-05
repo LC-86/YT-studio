@@ -12,6 +12,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="zig")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build", help="draw the library into $RAYCHUI_MEDIA_ROOT/zig and rewrite media.sha256, library/, previews/")
+    sub.add_parser("previews", help="draw the preview sheets of the outro's actions into previews/ (not in the library)")
     sub.add_parser("verify", help="check $RAYCHUI_MEDIA_ROOT/zig against media.sha256")
     tk = sub.add_parser("take", help="resolve a track (or one action) into OUT/zig.json and OUT/frames/")
     tk.add_argument("--out", required=True, type=Path)
@@ -21,11 +22,14 @@ def main(argv=None):
     tk.add_argument("--duration", type=float, help="seconds")
     tk.add_argument("--distance", type=float, help="walk only: canvas px")
     tk.add_argument("--dy", type=float, help="walk only: canvas px down (negative: up)")
+    tk.add_argument("--resolution", type=float, help="draw the sprites this many times the library size (1-4; default 1)")
     tk.add_argument("--sprite-scale", type=float, help=f"canvas px per sprite px (default v11: {track.V11_SPRITE_SCALE:.4f})")
     a = ap.parse_args(argv)
 
     if a.cmd == "build":
         print(json.dumps(library.build()))
+    elif a.cmd == "previews":
+        print(json.dumps(library.outro_previews()))
     elif a.cmd == "verify":
         problems = library.verify()
         for p in problems:
@@ -48,6 +52,8 @@ def main(argv=None):
             doc = dict(actions=[act])
         if a.sprite_scale:
             doc["spriteScale"] = a.sprite_scale
+        if a.resolution is not None:
+            doc["resolution"] = a.resolution
         try:
             out = library.take(doc, a.out)
         except track.TrackError as e:
