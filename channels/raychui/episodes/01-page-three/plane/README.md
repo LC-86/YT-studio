@@ -9,7 +9,7 @@
 | 道具图（前后两层） | 大文件库 `episodes/01-page-three/assets/plane/front.png`、`back.png`，校验值在本目录 `media.sha256` | 方格纸折的纸飞机，1400×542（1080 高画面里最大显示约 700 的两倍）。`front` 是机身侧板和近侧机翼，画在小炸身前；`back` 是远侧机翼，画在他身后。他站在飞机里，腿被机身挡住，手扶两翼与机身的折痕 |
 | 生成脚本 | `channels/raychui/parts/paperkit/plane.py`（`parts make plane`）；本目录 `make` 重出到本期素材根并重写 `media.sha256` | 同样的参数重跑，结果逐字节相同 |
 | 演示路线 | 本目录 `demo_route.py` | 生成一份 14 秒的演示数据，写路线时照着改 |
-| 动作 | 动作库 `zigkit/plane_poses.py`：`plane_takeoff`、`plane_fly`、`plane_land` | 本期新做，不进库，取用时当场补画，`engine/` 没改。预览 `zig/previews/plane_*.png`（只画小炸，不含飞机） |
+| 动作 | 动作库 `zigkit/plane_poses.py`：`plane_takeoff`、`plane_fly`、`plane_land` | 本期新做，不进库，取用时当场补画，`engine/` 没改。这三个动作的帧不画脚下的地面阴影（机身下不透出淡灰影）；动作切换的混合帧只要画的是纸飞机动作也不画。预览 `zig/previews/plane_*.png`（只画小炸，不含飞机） |
 | 底座能力 | `route.json` 的 `zig.source.items[].anchor: "feet"`、`behind`，`zig.holds[].rotate`、`onPage` | 都是可省的新字段，不写时渲染不变。见底座 `docs/data-format.md`「route.json」 |
 
 ## 动作

@@ -90,5 +90,36 @@ class PlaneActions(unittest.TestCase):
             self.assertEqual({(f["x"], f["y"]) for f in got["frames"]}, {(0.0, 0.0)})
 
 
+def shadow_pixels(out, frame):
+    """Pixels in the band just below his feet (sprite rows 834-844): only the ground shadow (black, alpha .08) reaches
+    there, ink does not."""
+    a = np.array(Image.open(Path(out) / frame["file"]).convert("RGBA"))[834:845, :, 3]
+    return int((a > 0).sum())
+
+
+class PlaneHasNoGroundShadow(unittest.TestCase):
+    def test_plane_frames_have_no_ground_shadow_but_ordinary_ones_do(self):
+        for action, secs in (("idle", 1.0), ("walk", 1.0), ("plane_takeoff", 1.2), ("plane_fly", 1.0), ("plane_land", 1.2)):
+            with self.subTest(action=action), tempfile.TemporaryDirectory() as tmp:
+                frames = take(["--action", action, "--duration", str(secs), "--out", tmp])["frames"]
+                shadows = [shadow_pixels(tmp, f) for f in frames]
+                if action.startswith("plane"):
+                    self.assertEqual(max(shadows), 0)
+                else:
+                    self.assertTrue(all(n > 1000 for n in shadows), min(shadows))
+
+    def test_blends_with_a_plane_act_have_no_shadow_either_way(self):
+        doc = {"fps": 30, "end": 3.0, "actions": [
+            {"at": 0.0, "action": "idle"}, {"at": 1.0, "action": "plane_fly"}, {"at": 2.0, "action": "idle"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            track = Path(tmp) / "track.json"
+            track.write_text(json.dumps(doc))
+            frames = take(["--track", str(track), "--out", str(Path(tmp) / "out")])["frames"]
+            shadows = [shadow_pixels(Path(tmp) / "out", f) for f in frames]
+            self.assertTrue(all(n > 1000 for n in shadows[:30]))  # idle
+            self.assertEqual(max(shadows[30:67]), 0)  # blend in, flight, blend out (2.0 s + .22 s = frame 66)
+            self.assertTrue(all(n > 1000 for n in shadows[68:]))  # idle again
+
+
 if __name__ == "__main__":
     unittest.main()
