@@ -146,4 +146,6 @@ npm start     # 在浏览器打开 http://127.0.0.1:5174
 
 启动选项：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N`（或 `REVIEW_DESK_PORT`）换端口——换了端口后，Agent 登记要用 `REVIEW_DESK_URL` 或 `--server` 指到新地址；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（草稿、登记、送达状态都在里面，默认 `~/.review-desk`）。完整说明见 `tools/review-desk/README.md` 的「启动」。
 
+**只能有一个工作台在用一个状态目录**：已经启动着，再 `npm start`（哪怕换了端口）会被拒绝并打印已在运行的进程和地址，不会改动任何状态；直接用已在运行的那个即可。进程异常退出留下的锁，下次启动会自动接管。
+
 首页是待审版本列表，点「审片」进入；也可以点「选择本机 MP4…」（macOS 文件选择对话框）或粘贴绝对路径手动选片，手动选片的记录存在视频旁边，不做 Git 提交、不发评论。空格播放暂停，`N` 在当前帧新建标注。本机需要 `ffmpeg`，并已登录 GitHub（`gh auth login`），否则评论发不出去。操作细节见 `tools/review-desk/README.md`。

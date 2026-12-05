@@ -388,7 +388,7 @@ describe("登记命令", () => {
     const r = await run(["--video", t.videoPath, "--ticket", "19", "--record-dir", t.recordDir, "--repo", t.repo], url);
     expect(r.status).toBe(2);
     expect(r.stderr).toContain("npm start");
-    expect(existsSync(join(work, "dead"))).toBe(false);
+    expect(readdirSync(join(work, "dead"))).toEqual([]); // 登记命令什么都没写（服务关闭后锁也已释放）
     expect(existsSync(join(t.stateDir, "registrations"))).toBe(false);
   });
 

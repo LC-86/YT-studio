@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
@@ -84,12 +84,13 @@ describe("打开本机 MP4", () => {
 });
 
 describe("状态目录配置", () => {
-  it("不使用状态时不创建状态目录", async () => {
+  it("不使用状态时状态目录里不产生任何状态：除了运行期间的锁文件，关闭后目录是空的（锁在启动时必须建，G2）", async () => {
     const other = join(work, "unused-state");
     const s = await startServer({ stateDir: other, port: 0 });
     await fetch(s.url + "/api/health");
+    expect(readdirSync(other)).toEqual(["server.lock"]);
     await s.close();
-    expect(existsSync(other)).toBe(false);
+    expect(readdirSync(other)).toEqual([]);
   });
 });
 

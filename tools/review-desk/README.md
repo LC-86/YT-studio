@@ -13,7 +13,9 @@ npm install        # 第一次
 npm start          # 构建网页（首次）、启动服务并在浏览器打开 http://127.0.0.1:5174
 ```
 
-可选：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N` / `REVIEW_DESK_PORT`；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（默认 `~/.review-desk`，仅在需要写入时才创建；测试指向临时目录）。需要本机有 `ffmpeg`/`ffprobe`。网页源码改动后运行 `npm run build`。
+可选：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N` / `REVIEW_DESK_PORT`；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（默认 `~/.review-desk`；测试指向临时目录）。需要本机有 `ffmpeg`/`ffprobe`。网页源码改动后运行 `npm run build`。
+
+**状态目录独占**（`server/lock.ts`）：服务启动的第一件事，在任何恢复、清理、监听之前，对状态目录取得独占锁——原子创建 `<状态目录>/server.lock`（记进程号和地址）。锁被存活进程持有时（哪怕端口不同，只要用同一个状态目录），后来的服务打印“已有审片工作台在运行（进程号、地址）”并以非零码退出，**不改动状态目录里的任何东西**（否则它会把前一个服务正在进行的提交日志当成遗留清掉）；持有者已不存在的陈旧锁（含写了一半的损坏锁文件）自动接管；正常关闭（含 Ctrl-C）时释放，启动中途失败（如端口被占）也释放。因此状态目录在启动时就会被创建，里面只有 `server.lock`，用到状态时才有别的文件。
 
 本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、落盘后的后续步骤（`submissions/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
 

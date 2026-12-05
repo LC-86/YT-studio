@@ -10,6 +10,7 @@ import { unavailablePicker, type FilePicker } from "./pickers.ts";
 import { DraftStore } from "./drafts.ts";
 import { Editors } from "./editors.ts";
 import { guardRequest } from "./guard.ts";
+import { acquireStateLock, type StateLock } from "./lock.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
 import { Transcripts } from "./transcripts.ts";
@@ -59,6 +60,16 @@ const MIME: Record<string, string> = {
 
 export async function startServer(opts: ServerOptions = {}): Promise<RunningServer> {
   const stateDir = resolve(opts.stateDir ?? defaultStateDir());
+  const lock = await acquireStateLock(stateDir); // 第一件事：独占状态目录（在任何恢复、清理、监听之前）；被占用就在这里抛错
+  try {
+    return await start(opts, stateDir, lock);
+  } catch (e) {
+    lock.release(); // 启动中途失败（如端口被占）也要释放
+    throw e;
+  }
+}
+
+async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Promise<RunningServer> {
   const webDir = opts.webDir ?? fileURLToPath(new URL("../dist", import.meta.url));
   const videos = new VideoRegistry();
   const registrations = new RegistrationStore(stateDir);
@@ -168,15 +179,23 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
     }
   });
 
-  await new Promise<void>((ok) => server.listen(opts.port ?? 0, opts.host ?? "127.0.0.1", ok));
+  await new Promise<void>((ok, fail) => {
+    server.once("error", fail); // 端口被占等：抛给调用方（启动失败会释放状态目录锁）
+    server.listen(opts.port ?? 0, opts.host ?? "127.0.0.1", ok);
+  });
   const addr = server.address() as { port: number };
   listenPort = addr.port;
+  const url = `http://${opts.host ?? "127.0.0.1"}:${addr.port}`;
+  lock.setUrl(url);
   return {
-    url: `http://${opts.host ?? "127.0.0.1"}:${addr.port}`,
+    url,
     close: () =>
       new Promise<void>((ok) => {
         server.closeAllConnections();
-        server.close(() => ok());
+        server.close(() => {
+          lock.release();
+          ok();
+        });
       }),
   };
 }

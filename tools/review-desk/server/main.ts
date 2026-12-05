@@ -18,6 +18,15 @@ if (!existsSync(`${root}dist/index.html`)) {
   );
 }
 
-const server = await startServer({ port: Number(portArg ?? 5174), stateDir: defaultStateDir(), commentOutlet: ghCommentOutlet(), filePicker: osascriptFilePicker() });
+let server;
+try {
+  server = await startServer({ port: Number(portArg ?? 5174), stateDir: defaultStateDir(), commentOutlet: ghCommentOutlet(), filePicker: osascriptFilePicker() });
+} catch (e) {
+  // 状态目录已被另一个工作台占用、端口被占等：打印原因，非零退出（没有改动任何状态）
+  console.error((e as Error).message);
+  process.exit(1);
+}
+// Ctrl-C / 被终止时正常关闭，释放状态目录锁（崩溃留下的陈旧锁下次启动会自动接管）
+for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, () => void server.close().then(() => process.exit(0)));
 console.log(`审片工作台已启动：${server.url}`);
 if (!noOpen) spawn(process.platform === "darwin" ? "open" : "xdg-open", [server.url], { stdio: "ignore", detached: true }).unref();
