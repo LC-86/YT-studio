@@ -1,4 +1,4 @@
-"""前景小炸（片尾结束语，route.front）：规则 1 扣掉他占的画面再比帧差，规则 7 在他出场后不查。没有前景小炸时一切照旧。"""
+"""前景小炸（片尾结束语，route.front）：规则 1 扣掉他占的画面再比帧差，规则 7 在他出场后只豁免压站点内容一项。没有前景小炸时一切照旧。"""
 import json
 import subprocess
 import tempfile
@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from checkkit import video as V
+from checkkit import film, video as V
+from checkkit.episode import FPS
 from checkkit.episode import Episode
 from tests.support import V11_DATA
 from tests.support_frame import v11_1080
@@ -81,6 +82,57 @@ class FrontCuts(unittest.TestCase):
         self.assertFalse(keep[0, V.CUT_W - 1])
         self.assertTrue(keep[V.CUT_H - 1, 0])
         self.assertEqual(int(keep.sum()), V.CUT_W * V.CUT_H - (V.CUT_W // 2) * (V.CUT_H // 2))
+
+
+def cf(frame: int, share: float = 0.0, mismatch: bool = False) -> V.CaptionFrame:
+    return V.CaptionFrame(frame, None if mismatch else (0, 900, 100, 1000), 0, share, mismatch)
+
+
+class FrontCaptionCover(unittest.TestCase):
+    front = 30.0
+    f0 = int(30.0 * FPS)
+
+    def span(self, start: int, n: int = 10, share: float = 0.2) -> list[V.CaptionFrame]:
+        return [cf(i, share) for i in range(start, start + n)]
+
+    def test_cover_before_front_start_is_still_reported(self):
+        runs = film.cover_runs(self.span(self.f0 - 20), self.front)
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0][0][0], self.f0 - 20)
+
+    def test_cover_after_front_start_is_exempt(self):
+        self.assertEqual(film.cover_runs(self.span(self.f0 + 5), self.front), [])
+
+    def test_run_straddling_front_start_only_counts_before(self):
+        # 跨过起点的一段：只算起点之前的帧，不足 6 帧不报
+        self.assertEqual(film.cover_runs(self.span(self.f0 - 3), self.front), [])
+        self.assertEqual(len(film.cover_runs(self.span(self.f0 - 8), self.front)), 1)
+
+    def test_without_front_everything_counts(self):
+        self.assertEqual(len(film.cover_runs(self.span(self.f0 + 5), None)), 1)
+
+    def test_mismatch_after_front_start_is_not_filtered(self):
+        # mismatch 不进 cover_runs，由 check_caption_cover 照常统计；这里确认它不会被当作压内容，也不被豁免吞掉
+        frames = [cf(i, mismatch=True) for i in range(self.f0 + 5, self.f0 + 15)]
+        self.assertEqual(film.cover_runs(frames, self.front), [])
+        self.assertEqual([f.frame for f in frames if f.mismatch], list(range(self.f0 + 5, self.f0 + 15)))
+
+
+class FrontCaptionCoverFilm(unittest.TestCase):
+    def test_check_caption_cover_keeps_mismatch_after_front_start(self):
+        from unittest import mock
+        from checkkit.report import RuleResult
+        ep = Episode.load(with_front([{"t": 30, "x": 1390, "y": 930, "height": 1010}]))  # 视频函数全部 mock，不渲片
+        f0 = ep.frame(ep.front_start)
+        frames = [cf(i, 0.3) for i in range(f0 + 5, f0 + 20)] + [cf(i, mismatch=True) for i in range(f0 + 20, f0 + 30)]
+        r = RuleResult("caption-safe-area", 7, "字幕安全区")
+        with mock.patch.object(V, "caption_free_variants", return_value=({}, {})), mock.patch.object(V, "render_variant", return_value=None), \
+                mock.patch.object(V, "caption_coverage", return_value=frames):
+            film.check_caption_cover(ep, Path("x.mp4"), Path("."), r)
+        self.assertNotEqual(r.status, "fail")  # 压内容被豁免
+        self.assertEqual(r.status, "skipped")  # mismatch 照报
+        self.assertTrue(any("对不上" in n for n in r.notes))
+        self.assertTrue(any("豁免" in n for n in r.notes))
 
 
 if __name__ == "__main__":

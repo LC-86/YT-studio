@@ -39,22 +39,26 @@ def _stations_under(ep: Episode, frame: int, tape) -> str:
     return "、".join(ids) or "（不在任何站点内）"
 
 
+def cover_runs(frames: list[V.CaptionFrame], front_start: float | None = None) -> list[tuple[list[int], V.CaptionFrame]]:
+    """压住站点内容的连续段（≥ COVER_MIN_FRAMES 帧），每段附占比最大的一帧。不读视频，便于单测。
+    front_start（秒，片尾结束语前景小炸出场）及之后的帧豁免：身后是整张全景，字幕必然压在上面。"""
+    by_frame = {f.frame: f for f in frames}
+    bad = [f.frame for f in frames if f.share > COVER_SHARE and (front_start is None or f.frame / FPS < front_start)]
+    return [(run, max((by_frame[i] for i in run), key=lambda f: f.share)) for run in runs(bad) if len(run) >= COVER_MIN_FRAMES]
+
+
 def check_caption_cover(ep: Episode, video: Path, assets: Path, r: RuleResult) -> None:
     clean_docs, bare_docs = V.caption_free_variants(ep.data_dir)
     clean = V.render_variant(clean_docs, assets, "clean")
     bare = V.render_variant(bare_docs, assets, "bare")
-    # 前景小炸在场（片尾结束语）时画面是整张画布的全景、他在镜头前说话，全景只是背景，字幕压到它不算
-    front = ep.front_start if ep.front_start is not None else float("inf")
-    active = [i / FPS < front and any(s["start"] <= i / FPS < s["end"] for s in ep.words["sentences"]) for i in range(ep.n_frames)]
+    # 前景小炸在场（片尾结束语）的帧照常算、照常认胶带，只豁免“压住站点内容”这一项（见 cover_runs）
+    active = [any(s["start"] <= i / FPS < s["end"] for s in ep.words["sentences"]) for i in range(ep.n_frames)]
     if ep.front_start is not None:
-        r.notes.append(f"前景小炸在场（结束语，{ep.front_start:g} 秒起）时身后是全景，不查字幕压内容")
+        r.notes.append(f"前景小炸在场（结束语，{ep.front_start:g} 秒起）：只豁免“字幕胶带压住身后全景的站点内容”这一项，"
+                       "因为此时身后是整张画布的全景、站点内容铺满画面，字幕必然压在全景上，前景小炸本身不是站点内容；"
+                       "胶带位置、成片与数据是否对得上照常查")
     frames = V.caption_coverage(video, clean, bare, active, ep.frame_w, ep.frame_h)
-    by_frame = {f.frame: f for f in frames}
-    bad = [f.frame for f in frames if f.share > COVER_SHARE]
-    for run in runs(bad):
-        if len(run) < COVER_MIN_FRAMES:
-            continue
-        worst = max((by_frame[i] for i in run), key=lambda f: f.share)
+    for run, worst in cover_runs(frames, ep.front_start):
         r.fail(run[0] / FPS, run[-1] / FPS,
                f"字幕胶带压住了站点内容：最多占胶带面积 {worst.share:.1%}（{worst.frame / FPS:.2f} 秒，胶带在画面 {worst.tape}，"
                f"底下是站点 {_stations_under(ep, worst.frame, worst.tape)}）")
