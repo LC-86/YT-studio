@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "frame": {
+    "width": 1920,
+    "height": 1080
+  },
+  "resolution": 2,
+  "facing": "left",
+  "jump": {
+    "action": "jump_in",
+    "takeoff": 0.24,
+    "land": 0.78,
+    "duration": 1.1,
+    "hop": 260
+  },
+  "speechAt": 1.3,
+  "stand": {
+    "x": 1390,
+    "y": 930,
+    "height": 1010
+  },
+  "between": "talk",
+  "gestureHold": 1.2,
+  "gestures": [
+    {
+      "word": "like",
+      "action": "thumbs_up",
+      "lead": 0.25
+    },
+    {
+      "word": "subscribe",
+      "action": "subscribe",
+      "lead": 0.3
+    },
+    {
+      "word": "comments",
+      "action": "comment",
+      "lead": 1.1
+    },
+    {
+      "word": "see",
+      "action": "wave_big",
+      "lead": 0.2,
+      "toEnd": true
+    }
+  ],
+  "tail": 1.5
+}
