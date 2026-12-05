@@ -1,25 +1,24 @@
 // 画布底座：一张画布、一个镜头。镜头看向画布上的 (x, y)，按 scale 缩放；不切镜。
 import React from "react";
 import {AbsoluteFill, Audio, Img, Sequence, useCurrentFrame, useVideoConfig} from "remotion";
-import {type Clock, sampleKeys} from "./anim";
+import type {Clock} from "./anim";
+import {sampleCamera} from "./camera";
 import {Captions} from "./Captions";
-import type {EpisodeData, Route} from "./contract/schema";
+import type {EpisodeData} from "./contract/schema";
+import type {FrontPlan} from "./front";
+import {FrontZigLayer} from "./FrontZig";
 import {ElementView, episodeAsset} from "./elements";
 import {paperTiles} from "./paper";
 import {resolveColor, VIDEO} from "./theme";
 import {ZigLayer} from "./Zig";
 import type {ZigPlan} from "./zigPlan";
 
-/** 底座的输入：三份本期数据，加上小炸按动作库取用时渲染脚本取好的结果 */
-export type StageProps = EpisodeData & {zig?: ZigPlan};
+/** 底座的输入：三份本期数据，加上小炸按动作库取用时渲染脚本取好的结果（front：前景小炸的取用结果） */
+export type StageProps = EpisodeData & {zig?: ZigPlan; front?: FrontPlan};
 
-export const sampleCamera = (camera: Route["camera"], t: number) => {
-  const ch = (f: (k: Route["camera"]["keys"][number]) => number) =>
-    sampleKeys(camera.keys.map((k) => ({t: k.t, v: f(k), ease: k.ease})), t);
-  return {x: ch((k) => k.x), y: ch((k) => k.y), scale: ch((k) => k.scale)};
-};
+export {sampleCamera};
 
-export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
+export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const c: Clock = {t: frame / fps, frame, fps};
@@ -78,12 +77,16 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig}) => {
             ))}
           </div>
         ))}
-        <ZigLayer zig={route.zig} c={c} plan={zig} />
+        {route.front && c.t >= route.front.actions[0].start ? null : <ZigLayer zig={route.zig} c={c} plan={zig} />}
       </div>
+
+      {route.front ? <FrontZigLayer route={route} front={route.front} c={c} plan={front} zigPlan={zig} /> : null}
 
       <Captions sentences={words.sentences} k={height / VIDEO.height} frameWidth={width} />
       {route.audio.map((a, i) =>
-        a.end === undefined ? (
+        a.at !== undefined ? (
+          <AudioFrom key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} at={a.at} end={a.end} fps={fps} />
+        ) : a.end === undefined ? (
           <Audio key={`${a.src}-${i}`} src={episodeAsset(a.src)} {...(a.volume === undefined ? {} : {volume: a.volume})} />
         ) : (
           <AudioUntil key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} endFrame={Math.round(a.end * fps)} />
@@ -124,3 +127,21 @@ const AudioUntil: React.FC<{src: string; volume: number; endFrame: number}> = ({
     <Audio src={src} volume={(f) => volume * Math.max(0, Math.min(1, (endFrame - f) / FADE_FRAMES))} />
   </Sequence>
 );
+
+/** 从 at 秒开始播（追加在整轨之后的录音，例如片尾结束语）；写了 end 时同样在 end 收住、末尾 3 帧淡出 */
+const AudioFrom: React.FC<{src: string; volume: number; at: number; end?: number; fps: number}> = ({src, volume, at, end, fps}) => {
+  const from = Math.round(at * fps);
+  if (end === undefined) {
+    return (
+      <Sequence from={from} layout="none">
+        <Audio src={src} volume={volume} />
+      </Sequence>
+    );
+  }
+  const len = Math.max(1, Math.round(end * fps) - from);
+  return (
+    <Sequence from={from} durationInFrames={len} layout="none">
+      <Audio src={src} volume={(f) => volume * Math.max(0, Math.min(1, (len - f) / FADE_FRAMES))} />
+    </Sequence>
+  );
+};

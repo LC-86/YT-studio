@@ -17,12 +17,15 @@ export const calculateMetadata: CalculateMetadataFunction<StageProps> = ({props}
   if (r.data.route.zig.source.kind === "library" && !props.zig) {
     throw new Error("小炸按动作库取用（zig.source.kind = library），缺少取用结果；请用 npm run render 渲染");
   }
+  if (r.data.route.front && !props.front) {
+    throw new Error("有前景小炸（route.json 的 front），缺少取用结果；请用 npm run render 渲染");
+  }
   const frame = frameOf(r.data.route);
   return {
     durationInFrames: Math.round(r.data.route.duration * VIDEO.fps),
     width: frame.width,
     height: frame.height,
-    props: {...r.data, ...(props.zig ? {zig: props.zig} : {})},
+    props: {...r.data, ...(props.zig ? {zig: props.zig} : {}), ...(props.front ? {front: props.front} : {})},
   };
 };
 

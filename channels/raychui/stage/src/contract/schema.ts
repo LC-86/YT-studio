@@ -332,6 +332,42 @@ const zigSource = z.discriminatedUnion("kind", [
   }),
 ]);
 
+// ---------- 前景小炸 route.json 的 front ----------
+// 画在画面坐标里（不随镜头动），压在画布之上、字幕之下；画面从动作库按 resolution 倍重画取用。
+
+const frontKey = z.union([
+  z.strictObject({
+    t: time(),
+    /** 脚底在画面上的位置（画面像素，按 front.frame 写） */
+    x: num(),
+    y: num(),
+    /** 精灵的显示高度（画面像素，同 zig.height 的含义：整张精灵的高，不是人的身高） */
+    height: num().refine((v) => v > 0, "height 必须大于 0"),
+    ease: ease.optional(),
+    /** 可省：从上一个关键帧到这一个的路上向上拱起的高度（画面像素），跳起来的弧线 */
+    hop: num().optional(),
+  }),
+  z.strictObject({
+    t: time(),
+    /** 这一刻画布上的小炸在画面上的位置和大小（由镜头和 zig.path 算出），用来从全景里接过他 */
+    from: z.literal("canvas"),
+    ease: ease.optional(),
+    hop: num().optional(),
+  }),
+]);
+
+export const front = z.strictObject({
+  /** 可省：关键帧按这个画面尺寸写；实际画面尺寸不同时按高度等比缩放、水平居中。不写时就是实际画面像素 */
+  frame: z.strictObject({width: num().refine((v) => v > 0, "宽必须大于 0"), height: num().refine((v) => v > 0, "高必须大于 0")}).optional(),
+  /** 可省：动作库按几倍重画（1–4，默认 2；动作库 README「画得更大」） */
+  resolution: num().refine((v) => v >= 1 && v <= 4, "resolution 要在 1 到 4 之间").optional(),
+  /** 表演：同 zig.actions，首尾相接。第一个动作开始时前景小炸出现、画布上的小炸同时消失，之后一直在 */
+  actions: z
+    .array(z.strictObject({action: z.string().min(1), facing: z.enum(["right", "left"]), start: time(), end: time()}))
+    .min(1),
+  keys: z.array(frontKey).min(1),
+});
+
 export const routeSchema = z.strictObject({
   version: z.literal(FORMAT_VERSION),
   /** 成片总长（秒） */
@@ -364,8 +400,10 @@ export const routeSchema = z.strictObject({
     holds: z.array(z.strictObject({item: z.string().min(1), start: time(), end: time()})).default([]),
     source: zigSource,
   }),
-  /** end 可省：播到这一时刻收住（末尾 3 帧淡出），交“开头部分”时让旁白停在句末 */
-  audio: z.array(z.strictObject({src: assetPath, volume: num().optional(), end: time().optional()})).default([]),
+  /** front 可省：前景小炸（片尾结束语）。见说明「前景小炸」 */
+  front: front.optional(),
+  /** end 可省：播到这一时刻收住（末尾 3 帧淡出），交“开头部分”时让旁白停在句末。at 可省：从这一时刻开始播（默认 0） */
+  audio: z.array(z.strictObject({src: assetPath, volume: num().optional(), end: time().optional(), at: time().optional()})).default([]),
   sfx: z.array(z.strictObject({src: assetPath, at: time(), volume: num()})).default([]),
 });
 
@@ -392,3 +430,5 @@ export type Layout = z.output<typeof layoutSchema>;
 export type Route = z.output<typeof routeSchema>;
 export type Words = z.output<typeof wordsSchema>;
 export type EpisodeData = {layout: Layout; route: Route; words: Words};
+export type Front = z.output<typeof front>;
+export type FrontKey = z.output<typeof frontKey>;
