@@ -25,7 +25,7 @@ WHITE = (255, 255, 255)
 RED = (222, 64, 58)
 
 # Seconds after each act starts (CATALOG.md describes them for the people choosing them).
-JUMP = dict(crouch=0.18, takeoff=0.24, land=0.62, settle=0.95)
+JUMP = dict(crouch=0.18, takeoff=0.24, land=0.78, settle=1.1)
 TAPS = (0.35, 0.75)  # subscribe: the finger presses at these moments
 BUBBLE = 0.2  # comment: the bubble pops up from here
 
@@ -75,8 +75,8 @@ def _legs(c):
 
 # ---------- acts ----------
 def jump_in(u):
-    """Jump toward the viewer: crouch (to .18 s), spring up with arms flung wide (off the ground .24-.62 s, legs
-    tucked), land squashed with arms out for balance, stand ready by .95 s. Where he goes and how big he gets is the
+    """Jump toward the viewer: crouch (to .18 s), spring up with arms flung wide (off the ground .24-.78 s, legs
+    tucked), land squashed with arms out for balance, stand ready by 1.1 s. Where he goes and how big he gets is the
     canvas's part (the stage's front layer moves and grows him along a hop); here he stays on his feet point."""
     c, to, ld, st = JUMP["crouch"], JUMP["takeoff"], JUMP["land"], JUMP["settle"]
     if u < c:

@@ -48,7 +48,7 @@ EPISODE_ACTIONS = {
 # zigkit/outro_poses.py，同 episode_poses.py 的做法，不改 engine/。库里没有片段，取用时当场补画；结束语里他画得大，
 # 按 resolution 重画（README「画得更大」）。预览由 `zig previews` 生成（不进库清单）。各动作的时刻见 CATALOG.md。
 OUTRO_ACTIONS = {
-    "jump_in": dict(clip=1.5, preview=(0.1, 0.2, 0.35, 0.5, 0.7, 1.0)),
+    "jump_in": dict(clip=1.5, preview=(0.1, 0.2, 0.4, 0.6, 0.85, 1.2)),
     "thumbs_up": dict(clip=2.0, preview=(0.0, 0.1, 0.2, 0.35, 0.5, 1.0)),
     "subscribe": dict(clip=2.0, preview=(0.0, 0.15, 0.3, 0.45, 0.6, 0.9)),
     "comment": dict(clip=2.0, preview=(0.0, 0.15, 0.25, 0.4, 0.6, 1.0)),
