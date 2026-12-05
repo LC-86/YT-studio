@@ -2,6 +2,13 @@
 
 export const VIDEO = {width: 1280, height: 720, fps: 60} as const;
 
+/** 画面尺寸：route.json 的 frame，不写时为 VIDEO。以像素计的画面量（字幕尺寸、屏速阈值）按 1280×720 定，按画面高度折算 */
+export const frameOf = (route: {frame?: {width: number; height: number}}): {width: number; height: number} =>
+  route.frame ?? {width: VIDEO.width, height: VIDEO.height};
+
+/** 画面高度相对 720 的倍数：1280×720 时为 1，1920×1080 时为 1.5 */
+export const frameScale = (route: {frame?: {width: number; height: number}}): number => frameOf(route).height / VIDEO.height;
+
 /** 实验室手账调色板；数据里的颜色可写这些名字 */
 export const PALETTE = {
   paper: "#FAF6EC",
@@ -41,10 +48,13 @@ export const FONT_FACES = [
  * 字幕：整句写在米白胶带上，Caveat；未读到的字深灰 600，读到的字酒红并加粗到 700。
  * 安全区：胶带贴画面底边（bottom 16px），每行约 51px，加上下内边距 18px。
  * 两行句子占底部约 150px，三行约 210px，镜头要给这条带留位置。
+ * 以上像素都按 720 高的画面定；画面更高时（route.json 的 frame）全部按 frameScale 等比放大，1080 高时是 1.5 倍。
+ * maxWidth 另外不超过画面宽减去两边各 maxWidthMargin（按 720 高折算后）。
  */
 export const CAPTION = {
   bottom: 16,
   maxWidth: 1100,
+  maxWidthMargin: 40,
   rotateDeg: 1.4,
   font: "Caveat",
   size: 44,
@@ -70,3 +80,20 @@ export const PAPER_PREFIX = "@paper/";
 
 /** 小炸压在所有纸面内容之上 */
 export const ZIG_Z = 30;
+
+/**
+ * 字幕在给定画面下的像素量：CAPTION 里的像素数按 720 高定义，乘 k（画面高 / 720）。
+ * 宽度另外不超过画面宽减去两边各 maxWidthMargin × k。k = 1、画面 1280 宽时与原来的常数完全相同。
+ */
+export const captionMetrics = (k = 1, frameWidth?: number) => {
+  const px = (v: number) => v * k;
+  const maxWidth = px(CAPTION.maxWidth);
+  return {
+    bottom: px(CAPTION.bottom),
+    maxWidth: frameWidth === undefined ? maxWidth : Math.min(maxWidth, frameWidth - 2 * px(CAPTION.maxWidthMargin)),
+    enterShift: px(8),
+    padding: `${px(8)}px ${px(28)}px ${px(10)}px`,
+    fontSize: px(CAPTION.size),
+    shadow: `drop-shadow(${px(2)}px ${px(4)}px ${px(3)}px rgba(40, 30, 16, 0.26))`,
+  };
+};

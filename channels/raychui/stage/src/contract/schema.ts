@@ -336,6 +336,13 @@ export const routeSchema = z.strictObject({
   version: z.literal(FORMAT_VERSION),
   /** 成片总长（秒） */
   duration: num().refine((v) => v > 0, "duration 必须大于 0"),
+  /** 画面尺寸（像素），可省：不写时为频道默认 1280×720（theme.ts 的 VIDEO）。镜头 scale 1 = 画布 1 像素对画面 1 像素 */
+  frame: z
+    .strictObject({
+      width: z.number().int("画面宽必须是整数").refine((v) => v > 0 && v % 2 === 0, "画面宽必须是正偶数"),
+      height: z.number().int("画面高必须是整数").refine((v) => v > 0 && v % 2 === 0, "画面高必须是正偶数"),
+    })
+    .optional(),
   camera: z.strictObject({
     keys: z.array(z.strictObject({t: time(), x: num(), y: num(), scale: num().refine((v) => v > 0, "scale 必须大于 0"), ease: ease.optional()})).min(1),
   }),
