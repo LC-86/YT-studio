@@ -31,7 +31,7 @@ async function boot() {
   const revOf = (res: Response) => Number(res.headers.get("x-draft-revision"));
   /** op 是客户端生成的操作标识；null 表示故意不带（测“缺少”）。 */
   const q = (baseRevision: number | string | undefined, op: string | null) =>
-    [baseRevision === undefined ? "" : `baseRevision=${baseRevision}`, op === null ? "" : `opId=${op}`].filter(Boolean).join("&").replace(/^/, "?");
+    [baseRevision === undefined ? "" : `baseRevision=${baseRevision}`, op === null ? "" : `opId=${op}`, `context=${info.contextId}`].filter(Boolean).join("&").replace(/^/, "?");
   const create = (baseRevision: number | string | undefined, body: object = { startFrame: 5, text: "原文" }, op: string | null = randomUUID()) =>
     call("POST", `${base}/annotations${q(baseRevision, op)}`, body);
   const patch = (id: string, baseRevision: number | undefined, body: object, op: string | null = randomUUID()) =>

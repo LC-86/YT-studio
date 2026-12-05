@@ -219,49 +219,126 @@ for (const mode of ["500", "abort"] as const) {
   });
 }
 
-// ---- 真正的修订冲突：别处改了同一份草稿 ----
-async function conflictSetup(page: Page) {
+// ---- G1：同一个版本同时只有一个页面能编辑（第 3 轮 N4 的两个复现）----
+const openIn = async (p: Page) => {
+  await p.goto(server.url);
+  await p.getByTestId("path-input").fill(video);
+  await p.getByTestId("path-input").press("Enter");
+  await expect(p.getByTestId("frame")).toHaveText("0");
+};
+
+test("N4 复现 A：回执丢失的重试时另一页已接管：第一页被拒并只读，没确认的输入显示给主编，记录里不会出现它没显示的内容；继续编辑后载入完整草稿再提交", async ({ page }) => {
   await openVideo(page);
   await newAnnotation(page, 1);
-  await page.getByTestId("annotation-text").fill("原文");
+  await page.getByTestId("annotation-text").fill("BASE");
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
-  const sha = await page.getByTestId("sha256").innerText();
-  const draft = await (await fetch(`${server.url}/api/videos/${sha}/draft`)).json();
-  const other = await fetch(`${server.url}/api/videos/${sha}/draft/annotations/${draft.annotations[0].id}?baseRevision=${draft.revision}&opId=${crypto.randomUUID()}`, {
-    method: "PATCH",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ text: "别处改的" }),
-  }); // 另一个页面改了同一份草稿
-  expect(other.status).toBe(200);
-  await page.getByTestId("annotation-text").fill("我的改动");
+  let release!: () => void;
+  const gate = new Promise<void>((r) => (release = r));
+  let held = false;
+  await page.route("**/api/videos/*/draft/annotations/*", async (route) => {
+    const text = JSON.parse(route.request().postData() ?? "{}").text;
+    if (route.request().method() === "PATCH" && text === "MY CONFIRMED CONTENT" && !held) {
+      held = true;
+      await route.fetch(); // 真的落盘了
+      await gate;
+      return route.abort("connectionreset"); // 回执丢了
+    }
+    return route.continue();
+  });
+  await page.getByTestId("annotation-text").fill("MY CONFIRMED CONTENT");
   await page.keyboard.press("Escape");
-  await expect(page.getByTestId("save-state")).toContainText("草稿在别处被改过");
-  await expect(page.getByTestId("annotation-text")).toHaveValue("我的改动"); // 本地输入原样保留，不是服务端的
+  await page.waitForTimeout(500);
+  // 第二个页面打开同一个版本（接管编辑权）并改了同一条标注
+  const page2 = await page.context().newPage();
+  await openIn(page2);
+  await expect(page2.getByTestId("annotation")).toHaveCount(1);
+  await page2.getByTestId("annotation-text").fill("OTHER PAGE CONTENT");
+  await page2.keyboard.press("Escape");
+  await expect(page2.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  release(); // 第一页的回执断开
+  await expect(page.getByTestId("save-state")).toContainText("未保存");
+  await page.getByTestId("save-retry").click(); // 重试：已经被接管
+  await expect(page.getByTestId("lost-editor")).toBeVisible();
+  await expect(page.getByTestId("lost-unconfirmed")).toContainText("MY CONFIRMED CONTENT"); // 没确认的输入给主编看
+  await expect(page.getByTestId("annotation-text")).not.toBeEditable();
+  await expect(page.getByTestId("new-annotation")).toBeDisabled();
   await page.getByTestId("verdict-needs-revision").check();
-  await expect(page.getByTestId("submit")).toBeDisabled(); // 不做选择就不能提交
-  expect(records()).toEqual([]);
-  return sha;
-}
-
-test("真正的修订冲突：本地输入保留、标为未保存、阻断提交；选“用我的内容覆盖”后以我的内容保存并可提交", async ({ page }) => {
-  const sha = await conflictSetup(page);
-  await page.getByTestId("conflict-overwrite").click();
+  await expect(page.getByTestId("submit")).toBeDisabled();
+  expect(records()).toEqual([]); // 它没显示的内容（OTHER PAGE CONTENT）也没被它定稿
+  // 继续编辑：重新取得编辑权并载入完整草稿
+  await page.getByTestId("take-edit").click();
+  await expect(page.getByTestId("annotation-text")).toHaveValue("OTHER PAGE CONTENT");
+  await expect(page.getByTestId("lost-editor")).toHaveCount(0);
   await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
-  expect((await (await fetch(`${server.url}/api/videos/${sha}/draft`)).json()).annotations[0].text).toBe("我的改动");
   await page.getByTestId("submit").click();
   await expect(page.getByTestId("submit-done")).toBeVisible();
-  expect(JSON.parse(readFileSync(join(dirname(video), records()[0]), "utf8")).annotations[0].text).toBe("我的改动");
+  expect(JSON.parse(readFileSync(join(dirname(video), records()[0]), "utf8")).annotations[0].text).toBe("OTHER PAGE CONTENT"); // 提交的就是页面显示的
+  // 第二页现在是被接管的一方：它也不能再改
+  await page2.getByTestId("annotation-text").fill("第二页晚到的输入").catch(() => {});
 });
 
-test("真正的修订冲突：选“放弃我的改动”后载入服务端内容并可提交", async ({ page }) => {
-  await conflictSetup(page);
-  await page.getByTestId("conflict-discard").click();
-  await expect(page.getByTestId("annotation-text")).toHaveValue("别处改的");
+test("N4 复现 B：另一页新增了标注，本页编辑被拒、只读；继续编辑后看到完整草稿（两条）再提交，记录就是页面显示的两条", async ({ page }) => {
+  await openVideo(page);
+  await newAnnotation(page, 1);
+  await page.getByTestId("annotation-text").fill("A 标注");
+  await page.keyboard.press("Escape");
   await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  const page2 = await page.context().newPage();
+  await openIn(page2);
+  await expect(page2.getByTestId("annotation")).toHaveCount(1);
+  await forward(page2, 5);
+  await page2.keyboard.press("n");
+  await expect(page2.getByTestId("annotation")).toHaveCount(2);
+  await page2.getByTestId("annotation-text").last().fill("HIDDEN OTHER NOTE");
+  await page2.keyboard.press("Escape");
+  await expect(page2.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  await page.getByTestId("annotation-text").fill("A 标注（本页改的）");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("lost-editor")).toBeVisible();
+  await expect(page.getByTestId("annotation")).toHaveCount(1); // 本页不知道另一条
+  await page.getByTestId("take-edit").click();
+  await expect(page.getByTestId("annotation")).toHaveCount(2); // 完整草稿
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  await page.getByTestId("verdict-needs-revision").check();
   await page.getByTestId("submit").click();
   await expect(page.getByTestId("submit-done")).toBeVisible();
-  expect(JSON.parse(readFileSync(join(dirname(video), records()[0]), "utf8")).annotations[0].text).toBe("别处改的");
+  const texts = JSON.parse(readFileSync(join(dirname(video), records()[0]), "utf8")).annotations.map((a: any) => a.text);
+  expect(texts.sort()).toEqual(["A 标注", "HIDDEN OTHER NOTE"]); // 本页没确认的修改不写回；记录 = 页面显示的两条
+  await expect(page.getByTestId("annotation")).toHaveCount(2);
+});
+
+test("被接管的页面直接点提交：被拒，页面变成只读，没有记录", async ({ page }) => {
+  await openVideo(page);
+  await newAnnotation(page, 1);
+  await page.getByTestId("annotation-text").fill("甲");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  const page2 = await page.context().newPage();
+  await openIn(page2);
+  await page.getByTestId("verdict-needs-revision").check();
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("lost-editor")).toBeVisible();
+  expect(records()).toEqual([]);
+});
+
+// ---- G6：重新载入草稿失败时不显示“草稿已自动保存”，保留失败状态和重试入口 ----
+test("G6：打开时读草稿失败：显示未保存/读取失败和重试，不是“已保存”；重试成功后才显示已保存", async ({ page }) => {
+  let failing = true;
+  await page.route("**/api/videos/*/draft", async (route) => {
+    if (route.request().method() === "GET" && failing)
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { code: "unavailable", message: "草稿暂时读不了（测试注入）" } }) });
+    return route.continue();
+  });
+  await openVideo(page);
+  await expect(page.getByTestId("save-state")).toContainText("未保存");
+  await expect(page.getByTestId("save-state")).not.toHaveText("草稿已自动保存");
+  await page.getByTestId("verdict-needs-revision").check();
+  await page.getByTestId("submit").click(); // 草稿没读到，不能提交
+  await expect(page.getByTestId("submit-error")).toContainText("没有保存成功");
+  failing = false;
+  await page.getByTestId("save-retry").click();
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
 });
 
 // ---- 相邻路径：新建标注的回执丢了；有改动被服务端拒绝作废后的第一次提交 ----

@@ -34,6 +34,8 @@ export const recheckRoutes: Route = async (ctx, req, res, url) => {
     return true;
   }
   if (req.method === "PUT" && oldId) {
+    if (!contextId) throw new MediaError("context_required", "核对复审要带 context（打开视频时返回的审片上下文标识）", 400);
+    ctx.editors.check(sha, contextId); // 复审核对是写草稿：必须是当前编辑上下文
     if (!video || !reg || !active) throw new MediaError("not_a_recheck", "这个版本不是从待审列表进入的返修版本，没有复审", 409);
     const item = reg.recheckItems.find((i) => i.annotationId === oldId);
     if (!item) throw new MediaError("recheck_item_not_found", "上一份意见里没有这条需要核对的本期修改标注", 404);

@@ -504,21 +504,24 @@ describe("复审不变量：仍有问题的旧标注必有对应的本期修改�
     expect(JSON.parse(readFileSync(sub.body.recordPath, "utf8")).annotations[0].destination).toBe("this-episode");
   });
 
-  it("提交时服务端再校验一次：没回到登记就直接用登记上下文提交（带入标注已被手动删掉）被拒，什么都不写；重新打开补回后可提交", async () => {
+  it("手动接管后，原登记页面不能核对也不能提交（not_editor）；点“在这里继续编辑”重新取得编辑权时带入标注被补回，再提交成功", async () => {
     const { t, registeredCtx } = await manualThenBack(async (t, carried, q) => {
       expect((await del(t, carried.id, q)).status).toBe(204);
     });
     t.cur.contextId = registeredCtx; // 页面还在登记上下文里（没有重新打开）
-    await t.mark(t.B.id, "resolved");
+    const markRes = await t.mark(t.B.id, "resolved");
+    expect(markRes.status).toBe(409);
+    expect(markRes.body.error.code).toBe("not_editor");
     const before = readdirSync(t.recordDir).length;
     const rejected = await t.json("POST", `/api/videos/${t.sha2}/reviews`, { verdict: "needs-revision", contextId: registeredCtx });
     expect(rejected.status).toBe(409);
-    expect(rejected.body.error.code).toBe("carried_annotation_missing");
-    expect(rejected.body.error.message).toContain("字幕太小");
+    expect(rejected.body.error.code).toBe("not_editor");
     expect(readdirSync(t.recordDir).length).toBe(before); // 没写任何记录
-    const reg = (await t.json("GET", "/api/registrations")).body.registrations.find((r: any) => r.sha256 === t.sha2);
-    await t.openReg(reg.id);
-    expect((await t.draft()).annotations).toHaveLength(1);
+    expect((await t.call("POST", `/api/videos/${t.sha2}/edit`, { contextId: registeredCtx })).status).toBe(200);
+    const restored = (await t.draft()).annotations;
+    expect(restored).toHaveLength(1); // 取得编辑权时守住不变量：带入标注补回
+    expect(restored[0]).toMatchObject({ carriedFrom: t.A.id, destination: "this-episode" });
+    await t.mark(t.B.id, "resolved");
     expect((await t.submit("needs-revision")).status).toBe(201);
   });
 

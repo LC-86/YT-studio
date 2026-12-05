@@ -8,6 +8,7 @@ import { Delivery, GithubStatus } from "./delivery.ts";
 import { FakeCommentOutlet, type CommentOutlet } from "./outlets.ts";
 import { unavailablePicker, type FilePicker } from "./pickers.ts";
 import { DraftStore } from "./drafts.ts";
+import { Editors } from "./editors.ts";
 import { guardRequest } from "./guard.ts";
 import { sendError, sendJson } from "./http.ts";
 import { MediaError } from "./media.ts";
@@ -62,6 +63,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const videos = new VideoRegistry();
   const registrations = new RegistrationStore(stateDir);
   const contexts = new ReviewContexts(stateDir);
+  const editors = new Editors(stateDir);
   const transcripts = new Transcripts(stateDir);
   const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds));
   const commentOutlet = opts.commentOutlet ?? new FakeCommentOutlet();
@@ -73,6 +75,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
   const ctx: Ctx = {
     stateDir,
     submissions,
+    editors,
     filePicker: opts.filePicker ?? unavailablePicker,
     delivery,
     github,
@@ -84,6 +87,7 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       const info = await videos.open(path);
       transcripts.set(info.sha256, transcriptPath); // 以这次打开的选择为准：没指定就没有时间表，不沿用旧路径
       const context = contexts.create({ sha256: info.sha256, kind: "manual", registrationId: null, videoPath: path });
+      ctx.takeEdit(context.id, info.sha256);
       return { ...info, contextId: context.id };
     },
     async openRegistered(reg) {
@@ -94,9 +98,8 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
       }
       // 以登记为准：登记带了逐词时间表路径就用它（格式由 transcripts 负责），没带就没有时间表
       transcripts.set(info.sha256, reg.wordTimingPath);
-      // 进入有效的复审：核对不变量（每条“仍有问题”的旧标注必有对应的本期修改带入标注），被手动模式删掉或改了去向的补回来
-      if (reg.previousReviewId) drafts.restoreCarried(info.sha256, reg.recheckItems);
       const context = contexts.create({ sha256: info.sha256, kind: "registered", registrationId: reg.id, videoPath: reg.videoPath });
+      ctx.takeEdit(context.id, info.sha256);
       return { ...info, contextId: context.id };
     },
     async resolveVideo(sha) {
@@ -110,6 +113,13 @@ export async function startServer(opts: ServerOptions = {}): Promise<RunningServ
         return undefined;
       }
       return videos.get(sha);
+    },
+    takeEdit(contextId, sha) {
+      const { context, registration } = ctx.resolveContext(contextId, sha);
+      editors.acquire(sha, context.id);
+      // 进入有效的复审：核对不变量（每条“仍有问题”的旧标注必有对应的本期修改带入标注）。手动选片下带入标注可以删改，
+      // 所以回到复审（打开或重新取得编辑权）时，被删掉或改了去向的由服务端补回来。
+      if (registration?.previousReviewId) drafts.restoreCarried(sha, registration.recheckItems);
     },
     resolveContext(contextId, sha) {
       const reopen = "请重新打开这个视频（手动选片或从待审列表进入）后再提交";

@@ -1,23 +1,23 @@
-import { ApiError, createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation } from "./drafts.ts";
+import { acquireEdit, ApiError, createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation } from "./drafts.ts";
 import { putCheck, type CheckResult } from "./recheck.ts";
 
 /**
- * 草稿同步：页面和服务端草稿之间的所有读写经这一个队列，一次只发一个请求，按顺序，每个请求带上它基于的修订号
- * 和一个客户端生成的操作标识（opId）。
+ * 草稿同步：页面和服务端草稿之间的所有读写经这一个队列，一次只发一个请求，按顺序，每个请求带上它基于的修订号、
+ * 一个客户端生成的操作标识（opId）和审片上下文。
  *
- * - 不会有两次保存乱序到达（#15 R3）。
- * - “已写成功但回执丢了”：保存请求保留原样（同一个 opId、同样内容）留在队列里重试，服务端认出已应用过的操作，
- *   直接返回当时的结果和当前修订号；已发出过的请求不再和后来的编辑合并（否则同一个 opId 会对应不同内容）。
- * - 真正的修订冲突（409，别处改了同一份草稿）绝不能靠丢弃本地改动变成“保存成功”：本地输入原样保留，
- *   队列暂停，状态是 conflict，必须选择“用我的覆盖”（基于最新修订重发）或“放弃我的改动”（载入服务端内容）之后才继续，
- *   不选择就不能提交。
- * - 服务端按规则拒绝的其他改动（4xx）作废并重新读草稿，同时记一笔：下一次 flush() 会抛错一次，
- *   让主编先看到提示、确认页面内容再提交。flush() 只有在本地内容确实已被服务端确认时才成功，队列因丢弃而清空不算。
+ * 同一个版本同时只有一个页面能编辑（服务端的编辑权，见 server/editors.ts）。所以：
+ * - 不会有两次保存乱序到达；“已写成功但回执丢了”的保存请求原样（同一个 opId、同样内容）留在队列里重试，
+ *   服务端认出已应用过的操作，返回当时的结果。已发出过的请求不再和后来的编辑合并。
+ * - 失去编辑权（别的页面打开了同一个版本，服务端回 not_editor；或草稿修订对不上）：本页整体变只读（lost），队列暂停，
+ *   没确认的输入原样留着给主编看，**不自动写回**。主编点“在这里继续编辑”才重新取得编辑权，并重新载入完整草稿，之后才能编辑和提交。
+ * - 服务端按规则拒绝的其他改动（4xx）作废并重新读草稿，同时记一笔：下一次 flush() 会抛错一次，让主编先看到提示。
+ * - 读草稿失败也是失败：保留失败状态和重试入口，不显示“已保存”。
+ * flush() 只有在本地内容确实已被服务端确认时才成功。
  */
-export type SaveStatus = "saved" | "saving" | "failed" | "conflict";
+export type SaveStatus = "saved" | "saving" | "failed" | "lost";
 export interface SyncState {
   status: SaveStatus;
-  /** failed / conflict 时的原因。 */
+  /** failed / lost 时的原因。 */
   error: string | null;
 }
 
@@ -29,6 +29,8 @@ export interface SyncHandlers {
   onSaved(id: string, annotation: Annotation): void;
   /** 服务端按规则拒绝了一次改动（这次改动作废，页面随后会重新读草稿）。 */
   onRejected(message: string): void;
+  /** 重新取得了编辑权并载入了完整草稿。 */
+  onAcquired(): void;
 }
 
 type Base = { opId: string; attempted: boolean };
@@ -38,14 +40,15 @@ type Op = Base &
     | { kind: "delete"; id: string }
     | { kind: "create"; fields: Partial<Annotation>; resolve: (a: Annotation) => void; reject: (e: unknown) => void }
     | { kind: "check"; annotationId: string; result: CheckResult | null; resolve: () => void; reject: (e: unknown) => void }
-    | { kind: "reload"; resolve: () => void; reject: (e: unknown) => void }
-    /** 只采纳服务端当前的修订号（“用我的覆盖”时用），不动页面内容。 */
-    | { kind: "adopt" }
+    | { kind: "reload" }
+    /** 重新取得编辑权（“在这里继续编辑”）。 */
+    | { kind: "acquire" }
   );
 type PatchOp = Extract<Op, { kind: "patch" }>;
 
 const newOp = () => ({ opId: crypto.randomUUID(), attempted: false });
-const STALE = "stale_draft_revision";
+/** 失去编辑权：别的页面接管了（not_editor），或草稿修订已不是本页所见（stale）。 */
+const LOST = new Set(["not_editor", "stale_draft_revision"]);
 
 export class DraftSync {
   /** 最近一次确认的服务端草稿修订号。 */
@@ -54,7 +57,7 @@ export class DraftSync {
   private held = new Map<string, { fields: Partial<Annotation>; timer: ReturnType<typeof setTimeout> }>();
   private busy = false;
   private failed: string | null = null;
-  private conflict: string | null = null;
+  private lost: string | null = null;
   /** 自上次 flush 以来有改动被服务端拒绝作废。 */
   private dropped: string | null = null;
   private waiters: (() => void)[] = [];
@@ -67,7 +70,7 @@ export class DraftSync {
   ) {}
 
   get state(): SyncState {
-    if (this.conflict) return { status: "conflict", error: this.conflict };
+    if (this.lost) return { status: "lost", error: this.lost };
     if (this.failed) return { status: "failed", error: this.failed };
     return { status: this.busy || this.queue.length > 0 || this.held.size > 0 ? "saving" : "saved", error: null };
   }
@@ -112,12 +115,10 @@ export class DraftSync {
     });
   }
 
-  /** 排在已有操作之后重新读草稿（也用来采纳服务端当前的修订号）。 */
-  reload(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      this.queue.push({ ...newOp(), kind: "reload", resolve, reject });
-      void this.pump();
-    });
+  /** 排在已有操作之后重新读草稿（也用来采纳服务端当前的修订号）。失败会进入失败状态，可重试。 */
+  reload(): void {
+    this.queue.push({ ...newOp(), kind: "reload" });
+    void this.pump();
   }
 
   /** 还没落盘的本地改动（停顿等待中的、排着队的），按标注。 */
@@ -131,23 +132,33 @@ export class DraftSync {
     void this.pump();
   }
 
+  /** 服务端在别处（如提交）告诉本页已失去编辑权。 */
+  markLost(message: string) {
+    this.lost = message;
+    this.emit();
+  }
+
+  /** 失去编辑权时，本页还没被服务端确认的文字改动（只读提示里原样显示给主编看，不自动写回）。 */
+  unconfirmed(): { annotationId: string; fields: Partial<Annotation> }[] {
+    const ids = new Set<string>([...this.held.keys(), ...this.queue.flatMap((op) => (op.kind === "patch" ? [op.id] : []))]);
+    return [...ids].map((annotationId) => ({ annotationId, fields: this.pendingFor(annotationId) }));
+  }
+
   /**
-   * 冲突之后必须二选一：overwrite = 用我的内容覆盖（采纳服务端当前修订号后把我的改动重发）；
-   * discard = 放弃我的改动（清掉还没确认的，载入服务端内容）。
+   * “在这里继续编辑”：丢掉本页没确认的改动（不写回），重新取得编辑权并重新载入完整草稿，之后才能编辑和提交。
+   * 取得或载入失败则保留失败状态，可再点。
    */
-  resolveConflict(choice: "overwrite" | "discard"): void {
-    if (!this.conflict) return;
-    this.conflict = null;
-    if (choice === "overwrite") {
-      this.queue.unshift({ ...newOp(), kind: "adopt" });
-    } else {
-      for (const h of this.held.values()) clearTimeout(h.timer);
-      this.held.clear();
-      for (const op of this.queue) if (op.kind === "create" || op.kind === "check") op.reject(new Error("已放弃这次改动"));
-      this.queue = [];
-      this.queue.push({ ...newOp(), kind: "reload", resolve: () => {}, reject: () => {} });
-    }
+  reacquire(): void {
+    if (!this.lost) return;
+    this.lost = null;
+    for (const h of this.held.values()) clearTimeout(h.timer);
+    this.held.clear();
+    for (const op of this.queue) if (op.kind === "create" || op.kind === "check") op.reject(new Error("已放弃这次改动"));
     this.dropped = null;
+    this.queue = [
+      { ...newOp(), kind: "acquire" },
+      { ...newOp(), kind: "reload" },
+    ];
     void this.pump();
   }
 
@@ -168,7 +179,7 @@ export class DraftSync {
       this.waiters.push(resolve);
       this.notify();
     });
-    if (this.conflict) throw new Error(`草稿在别处被改过，你的改动还没保存，没有提交：${this.conflict}。请先选择“用我的内容覆盖”或“放弃我的改动”`);
+    if (this.lost) throw new Error(`这个版本已在另一个页面打开，本页的改动没有保存，没有提交：${this.lost}`);
     if (this.failed) throw new Error(`草稿没有保存成功，没有提交：${this.failed}。输入的内容还留在页面上，点“重试保存”或稍后再提交`);
     if (this.dropped) {
       const why = this.dropped;
@@ -207,43 +218,42 @@ export class DraftSync {
   }
 
   private notify() {
-    const idle = this.failed !== null || this.conflict !== null || (!this.busy && this.queue.length === 0 && this.held.size === 0);
+    const idle = this.failed !== null || this.lost !== null || (!this.busy && this.queue.length === 0 && this.held.size === 0);
     if (idle) this.waiters.splice(0).forEach((w) => w());
   }
 
   private async pump() {
-    if (this.busy || this.conflict) return;
+    if (this.busy || this.lost) return;
     this.busy = true;
     this.failed = null;
     this.emit();
     try {
-      while (this.queue.length > 0 && !this.conflict) {
+      while (this.queue.length > 0 && !this.lost) {
         const op = this.queue.shift()!;
         op.attempted = true;
         try {
           await this.run(op);
         } catch (e) {
           const err = e instanceof ApiError ? e : new ApiError((e as Error).message, 0, "error");
-          // 除了读取，所有写操作都保留：可能已经写成功只是回执丢了，丢掉它页面和服务端就对不上了
-          const keepable = op.kind !== "reload" && op.kind !== "adopt";
-          if (err.retryable && (keepable || op.kind === "adopt")) {
-            // 保存失败（可能已经写成功只是回执丢了）：原样留在队列最前面，同一个 opId 重试；界面显示未保存，不丢内容
-            this.queue.unshift(op);
-            this.failed = err.message;
+          if (LOST.has(err.code)) {
+            // 失去编辑权：队列暂停，没确认的输入留着给主编看；等主编点“在这里继续编辑”
+            if (op.kind === "acquire") this.queue = [];
+            else this.queue.unshift(op);
+            this.lost = err.message;
             break;
           }
-          if (err.code === STALE) {
-            // 真正的修订冲突：不丢弃本地改动，也不把它变成“保存成功”。暂停队列，等主编选择。
-            if (keepable) this.queue.unshift(op);
-            this.conflict = err.message;
+          if (err.retryable || op.kind === "reload" || op.kind === "acquire") {
+            // 可能已经写成功只是回执丢了（或读不到草稿）：原样留在队列最前面、同一个 opId 重试；界面显示未保存，不丢内容
+            this.queue.unshift(op);
+            this.failed = err.message;
             break;
           }
           if (op.kind === "patch" || op.kind === "delete") {
             this.dropped = err.message;
             if (!this.disposed) this.h.onRejected(err.message); // 服务端按规则拒绝：这次改动作废
-          } else if (op.kind !== "adopt") op.reject(err); // 新建、核对、读取被拒：调用方自己提示
+          } else if (op.kind === "create" || op.kind === "check") op.reject(err); // 新建、核对被拒：调用方自己提示
           // 服务端拒绝后，重新读一次草稿，页面回到服务端的样子，并采纳它的修订号
-          if (op.kind !== "reload" && !err.retryable) this.queue.unshift({ ...newOp(), kind: "reload", resolve: () => {}, reject: () => {} });
+          this.queue.unshift({ ...newOp(), kind: "reload" });
         }
         this.emit();
       }
@@ -282,11 +292,11 @@ export class DraftSync {
         const draft = await loadDraft(sha);
         this.revision = draft.revision;
         if (!this.disposed) this.h.onReload(draft.annotations.map((a) => ({ ...a, ...this.pendingFor(a.id) })));
-        op.resolve();
         return;
       }
-      case "adopt": {
-        this.revision = (await loadDraft(sha)).revision;
+      case "acquire": {
+        await acquireEdit(sha, contextId);
+        if (!this.disposed) this.h.onAcquired();
         return;
       }
     }

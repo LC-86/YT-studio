@@ -14,7 +14,7 @@ async function boot(stateDir = freshState()) {
   servers.push(s);
   const call = autoRevision((method, path, body) =>
     fetch(s.url + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }));
-  const open = async (file: string) => (await (await call("POST", "/api/videos/open", { path: file })).json()) as { sha256: string };
+  const open = async (file: string) => (await (await call("POST", "/api/videos/open", { path: file })).json()) as { sha256: string; contextId: string };
   return { s, call, open, stateDir };
 }
 afterAll(async () => {
@@ -124,7 +124,7 @@ describe("草稿保存", () => {
     const file = makeVideo(work, "persist.mp4", { fps: "25", seconds: 4 });
     const first = await boot();
     const stateDir = first.stateDir;
-    const { sha256 } = await first.open(file);
+    const { sha256, contextId } = await first.open(file);
     const url = `/api/videos/${sha256}/draft/annotations`;
     const sent = [
       { startFrame: 5, text: "第一条" },
@@ -141,8 +141,8 @@ describe("草稿保存", () => {
     expect(draft.sha256).toBe(sha256);
     expect(draft.annotations).toEqual(created);
     expect(draft.annotations[1]).toMatchObject({ startFrame: 20, endFrame: 45, rect: { x: 0.1, y: 0.2, w: 0.3, h: 0.4 }, text: "第二条，带框和时间段", destination: "channel-rule" });
-    // 重启后无需重新打开也能继续改
-    const res = await second.call("PATCH", `${url}/${created[0].id}`, { text: "改过" });
+    // 重启后无需重新打开也能继续改（页面带着打开时的审片上下文；编辑权持久化在状态目录）
+    const res = await second.call("PATCH", `${url}/${created[0].id}?context=${contextId}`, { text: "改过" });
     expect(res.status).toBe(200);
   });
 

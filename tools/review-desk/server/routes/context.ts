@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Delivery, GithubStatus } from "../delivery.ts";
 import type { DraftStore } from "../drafts.ts";
+import type { Editors } from "../editors.ts";
 import type { FilePicker } from "../pickers.ts";
 import type { ReviewContext } from "../contexts.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
@@ -25,6 +26,10 @@ export interface Ctx {
   openManual(path: string, transcriptPath: string | null): Promise<OpenedVideo>;
   /** 从待审列表进入：打开登记的视频，生成绑定该登记的上下文；视频内容变了（校验值对不上）则拒绝。 */
   openRegistered(reg: Registration): Promise<OpenedVideo>;
+  /** 编辑权：每个版本一个当前编辑上下文。 */
+  editors: Editors;
+  /** 让这个上下文取得它那个版本的编辑权（后开的接管）；复审上下文同时守住“仍有问题的旧标注必有带入标注”的不变量。 */
+  takeEdit(contextId: string, sha: string): void;
   /** 按上下文标识取回上下文（及它绑定的登记）；找不到、或不是这个版本的，抛 409 要求重新打开。 */
   resolveContext(contextId: unknown, sha: string): { context: ReviewContext; registration: Registration | null };
   transcripts: Transcripts;

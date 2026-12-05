@@ -224,7 +224,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const [submitting, setSubmitting] = useState(false); // 点了提交、响应还没回来：界面冻结，不能再改
   const [submitted, setSubmitted] = useState<ReviewResult | null>(null); // 提交后这份意见只读
   const readOnlyRef = useRef(false);
-  readOnlyRef.current = submitting || submitted !== null;
+  readOnlyRef.current = submitting || submitted !== null || syncState.status === "lost"; // 失去编辑权也是只读
   const annotationsRef = useRef(annotations);
   annotationsRef.current = annotations;
   const selectedRef = useRef(selectedId);
@@ -236,8 +236,9 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
         onReload: setAnnotations,
         onSaved: (id, saved) => setAnnotations((list) => list.map((a) => (a.id === id ? saved : a))),
         onRejected: (message) => setNotice(`这次改动被服务端拒绝，已恢复成服务端的内容：${message}`),
+        onAcquired: () => void refreshRecheck().catch(() => {}), // 取得编辑权时复审的带入标注可能被补回
       }),
-    [sha256, contextId],
+    [sha256, contextId, refreshRecheck],
   );
   useEffect(() => () => sync.dispose(), [sync]);
 
@@ -257,7 +258,8 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
       } catch (e) {
         setNotice(`保存核对结果失败：${(e as Error).message}`);
       }
-      await Promise.all([reload(), refreshRecheck()]).catch(() => {});
+      reload();
+      await refreshRecheck().catch(() => {});
     },
     [sync, reload, refreshRecheck],
   );
@@ -265,7 +267,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   // 打开时读草稿。新建标注排在这次读取之后发（同一个队列）：否则读取的回应晚于新建的回应到达时，
   // 会用“新建之前的草稿”盖掉刚建好的标注（#22 查出的随机失败的根因）。
   useEffect(() => {
-    sync.reload().catch((e) => setNotice(`读取草稿失败：${(e as Error).message}`));
+    sync.reload(); // 读失败会进入“未保存/读取失败”状态并给重试入口，不会显示已保存
   }, [sync]);
 
   const seek = useCallback(
@@ -349,7 +351,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
     setSubmitted(null);
     setAnnotations([]);
     setSelectedId(null);
-    void reload().catch(() => {});
+    reload();
     void refreshRecheck().catch(() => {});
   }, [reload, refreshRecheck]);
 
@@ -474,7 +476,15 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   // 带入的标注只在有效的复审里锁定（服务端同一条规则）：复审有效且它对应的旧标注还在对照列表里
   const lockedIds = new Set(recheck?.active ? recheck.items.flatMap((i) => (i.carriedAnnotationId ? [i.carriedAnnotationId] : [])) : []);
 
-  const frozen = submitting || submitted !== null; // 提交开始起冻结：不能新增、修改、删除标注
+  const frozen = submitting || submitted !== null || syncState.status === "lost";
+  // 失去编辑权时，本页没确认的文字输入（只读提示里原样显示，不自动写回）
+  const lostInputs =
+    syncState.status === "lost"
+      ? sync.unconfirmed().flatMap((u) => {
+          const a = annotations.find((x) => x.id === u.annotationId);
+          return typeof u.fields.text === "string" ? [{ annotationId: u.annotationId, text: `${a ? `帧 ${a.startFrame}：` : ""}${u.fields.text}` }] : [];
+        })
+      : []; // 提交开始起冻结：不能新增、修改、删除标注
 
   const shownRects = annotations.filter((a) => a.rect && a.startFrame <= frame && frame <= (a.endFrame ?? a.startFrame));
 
@@ -619,26 +629,36 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
             <span className={`save ${syncState.status}`} data-testid="save-state">
               {syncState.status === "saving"
                 ? "保存中…"
-                : syncState.status === "conflict"
-                  ? `未保存：草稿在别处被改过（${syncState.error ?? ""}）。你的输入还在页面上，请选择下面两个办法之一，选择之前不能提交`
+                : syncState.status === "lost"
+                  ? "未保存：这个版本已在另一个页面打开，本页已变成只读"
                   : syncState.status === "failed"
                     ? `未保存：${syncState.error ?? ""}（输入的内容还在页面上，继续编辑会自动重试）`
                     : "草稿已自动保存"}
             </span>
-            {syncState.status === "conflict" && (
-              <>
-                <button data-testid="conflict-overwrite" onClick={() => sync.resolveConflict("overwrite")} title="基于服务端最新的草稿，把我这次的改动重发一遍（会盖掉别处对同一份草稿的改动）">
-                  用我的内容覆盖
-                </button>
-                <button data-testid="conflict-discard" onClick={() => sync.resolveConflict("discard")} title="丢掉我还没保存的改动，载入服务端的草稿">
-                  放弃我的改动
-                </button>
-              </>
-            )}
             {syncState.status === "failed" && (
               <button data-testid="save-retry" onClick={() => sync.retry()}>
                 重试保存
               </button>
+            )}
+            {syncState.status === "lost" && (
+              <div role="alert" className="error" data-testid="lost-editor">
+                这个版本已在另一个页面打开，本页已变成只读，不能再改草稿或提交（{syncState.error}）。
+                {lostInputs.length > 0 && (
+                  <>
+                    {" "}
+                    本页还没保存的输入如下（不会自动写回）：
+                    <ul data-testid="lost-unconfirmed">
+                      {lostInputs.map((l) => (
+                        <li key={l.annotationId}>{l.text}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <button data-testid="take-edit" onClick={() => sync.reacquire()}>
+                  在这里继续编辑
+                </button>
+                <span className="hint">会丢掉本页没保存的输入，重新载入完整草稿后才能编辑和提交</span>
+              </div>
             )}
             {notice && (
               <span role="alert" className="error" data-testid="save-notice">
@@ -653,13 +673,14 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           contextId={contextId}
           annotations={annotations}
           unchecked={recheck?.active ? recheck.items.filter((i) => i.result === null).length : 0}
-          blocked={syncState.status === "conflict"}
+          blocked={syncState.status === "lost"}
           beginSubmit={beginSubmit}
           endSubmit={endSubmit}
           submitted={submitted}
           onSubmitFailed={(code) => {
-            // 草稿在别处变了：重新读一次，让页面回到服务端的样子
-            if (code === "draft_revision_mismatch" || code === "stale_draft_revision") void reload().catch(() => {});
+            // 失去编辑权：本页整体只读；草稿修订对不上：重新读一次，让页面回到服务端的样子
+            if (code === "not_editor") sync.markLost("提交时服务端告知这个版本已在另一个页面打开");
+            else if (code === "draft_revision_mismatch" || code === "stale_draft_revision") reload();
           }}
           onSubmitted={(r) => {
             // 成功后只读展示以返回的记录为准（不是页面上的本地状态）

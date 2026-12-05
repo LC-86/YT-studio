@@ -11,7 +11,7 @@ interface Props {
   annotations: Annotation[];
   /** 复审时还没核对的旧标注条数（0 或不是复审）。服务端同样拒绝没标完的提交。 */
   unchecked?: number;
-  /** 草稿有没解决的冲突：不能提交。 */
+  /** 本页失去了编辑权：不能提交。 */
   blocked?: boolean;
   /** 点提交：冻结界面，把还没发出的改动存好，全部确认落盘后返回草稿修订号；保存失败就抛错（不提交）。 */
   beginSubmit: () => Promise<number>;
@@ -145,8 +145,8 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, blo
       </button>
       {!chosen && <span className="hint"> 先选结论</span>}
       {blocked && (
-        <p className="hint" data-testid="conflict-blocked">
-          草稿在别处被改过、你的改动还没保存：先在上方选择“用我的内容覆盖”或“放弃我的改动”，才能提交。
+        <p className="hint" data-testid="lost-blocked">
+          这个版本已在另一个页面打开，本页只读：先点“在这里继续编辑”（会重新载入完整草稿），才能提交。
         </p>
       )}
       {unchecked > 0 && (

@@ -87,11 +87,17 @@ describe("审片上下文：提交目的地只由上下文决定", () => {
     const r12 = await t.register(12, t.repo12);
     const r13 = await t.register(13, t.repo13);
     const ctx12 = await t.openRegistered(r12.id);
-    const ctx13 = await t.openRegistered(r13.id); // 后打开的是 #13；旧页面（#12）不能被带到 #13
+    const ctx13 = await t.openRegistered(r13.id); // 后开的 #13 接管编辑权；旧页面（#12）不能提交，更不会被带到 #13
     await t.note("共用草稿");
+    const old = await t.submit(ctx12);
+    expect(old.status).toBe(409);
+    expect((await old.json()).error.code).toBe("not_editor");
+    expect(existsSync(join(t.repo12, "reviews"))).toBe(false);
+    expect((await t.call("POST", `/api/videos/${t.sha}/edit`, { contextId: ctx12 })).status).toBe(200); // 在 #12 的页面点“在这里继续编辑”
     const first = await (await t.submit(ctx12)).json();
     expect(first).toMatchObject({ ticket: 12, registrationId: r12.id });
     expect(dirname(first.recordPath)).toBe(join(t.repo12, "reviews"));
+    expect((await t.call("POST", `/api/videos/${t.sha}/edit`, { contextId: ctx13 })).status).toBe(200);
     const second = await (await t.submit(ctx13)).json();
     expect(second).toMatchObject({ ticket: 13, registrationId: r13.id });
     expect(dirname(second.recordPath)).toBe(join(t.repo13, "reviews"));

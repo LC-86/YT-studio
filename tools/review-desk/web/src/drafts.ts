@@ -79,3 +79,6 @@ export const patchAnnotation = (sha: string, contextId: string, baseRevision: nu
   call<Annotation>("PATCH", `${base(sha)}/annotations/${id}${q(contextId, baseRevision, opId)}`, body);
 export const deleteAnnotation = (sha: string, contextId: string, baseRevision: number, opId: string, id: string) =>
   call<void>("DELETE", `${base(sha)}/annotations/${id}${q(contextId, baseRevision, opId)}`);
+
+/** “在这里继续编辑”：重新取得这个版本的编辑权（后开的接管），之后要重新载入完整草稿。 */
+export const acquireEdit = (sha: string, contextId: string) => call<{ ok: true }>("POST", `/api/videos/${sha}/edit`, { contextId });

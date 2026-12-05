@@ -54,12 +54,25 @@ export type Caller = (method: string, path: string, body?: unknown) => Promise<R
  * 提交自动带上 draftRevision。要测修订号规则（陈旧、缺少）的测试不用它，自己拼请求。
  */
 export function autoRevision(call: Caller): Caller {
+  /** 每个版本最近一次打开得到的审片上下文（编辑权在它手里）：模拟“最后打开的那个页面在写”。 */
+  const editors = new Map<string, string>();
   const current = async (sha: string): Promise<number | null> => {
     const res = await call("GET", `/api/videos/${sha}/draft`);
     return res.ok ? ((await res.json()) as { revision: number }).revision : null;
   };
   return async (method, path, body) => {
+    if (method === "POST" && (path === "/api/videos/open" || /^\/api\/registrations\/[\w-]+\/open$/.test(path))) {
+      const res = await call(method, path, body);
+      if (res.ok) {
+        const j = (await res.clone().json()) as { sha256?: string; contextId?: string; video?: { sha256: string; contextId: string } };
+        const v = j.video ?? (j as { sha256: string; contextId: string });
+        if (v?.sha256 && v.contextId) editors.set(v.sha256, v.contextId);
+      }
+      return res;
+    }
     const sha = /^\/api\/videos\/([0-9a-f]{64})\//.exec(path)?.[1];
+    if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("context=") && editors.has(sha))
+      path += `${path.includes("?") ? "&" : "?"}context=${editors.get(sha)}`;
     if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("baseRevision=")) {
       const rev = await current(sha);
       if (rev !== null) path += `${path.includes("?") ? "&" : "?"}baseRevision=${rev}`;

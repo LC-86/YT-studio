@@ -35,6 +35,7 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
 async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<string, unknown>): Promise<true> {
   // 提交去哪里只由审片上下文决定：手动 → 视频旁边、不送达；登记 → 登记的记录目录并送达
   const { context, registration: reg } = ctx.resolveContext(body.contextId, sha);
+  ctx.editors.check(sha, context.id); // 只有当前编辑上下文能提交：别的页面接管后，旧页面不能把它没显示的内容定稿
   const video = await ctx.resolveVideo(sha);
   if (!video) throw new MediaError("unknown_video", "这个版本的视频文件找不到了，请重新打开", 404);
   const videoPath = context.videoPath;
