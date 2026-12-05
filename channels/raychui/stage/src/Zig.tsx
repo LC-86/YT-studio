@@ -113,9 +113,10 @@ const ItemView: React.FC<{item: Item; p: ReturnType<typeof holdPlacement>; style
   </div>
 );
 
-/** holds[].onPage 的道具此刻是否留在纸上：拿着的时候不算；拿起之前看 true / "before"，放下之后看 true / "after" */
-export const onPageNow = (h: {onPage?: boolean | "before" | "after"; start: number; end: number}, t: number): boolean => {
+/** holds[].onPage 的道具此刻是否留在纸上：拿着的时候不算；拿起之前看 true / "before"，放下之后看 true / "after"（写了 until 时只到那一刻） */
+export const onPageNow = (h: {onPage?: boolean | "before" | "after"; start: number; end: number; until?: number}, t: number): boolean => {
   if (!h.onPage || (t >= h.start && t < h.end)) return false;
+  if (h.until !== undefined && t >= h.until) return false;
   return t < h.start ? h.onPage !== "after" : h.onPage !== "before";
 };
 

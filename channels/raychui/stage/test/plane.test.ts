@@ -68,6 +68,24 @@ describe("纸飞机：格式与校验", () => {
     expect(validateEpisode(data(bad)).ok).toBe(false);
   });
 
+  it("until：放下后只留到那一刻；只和 true / after 一起用，要晚于 end", () => {
+    const h = {item: "plane-front", start: 38, end: 45.9, onPage: "after" as const, until: 46.2};
+    expect([10, 42, 45.9, 46.1, 46.2, 60].map((t) => onPageNow(h, t))).toEqual([false, false, true, true, false, false]);
+    expect([10, 46.1, 46.2].map((t) => onPageNow({...h, onPage: true}, t))).toEqual([true, true, false]);
+    const ok = flight();
+    for (const x of ok.zig.holds.slice(-2)) Object.assign(x, {onPage: "after", until: 46.2});
+    const v = validateEpisode(data(ok));
+    if (!v.ok) throw new Error(formatProblems(v.problems));
+    const early = flight();
+    Object.assign(early.zig.holds[early.zig.holds.length - 1], {onPage: "after", until: 45});
+    const a = validateEpisode(data(early));
+    expect(a.ok ? "" : formatProblems(a.problems)).toMatch(/zig\.holds\[\d+\]\.until：until（45）必须晚于放下的时刻 end（45\.9）/);
+    const before = flight();
+    Object.assign(before.zig.holds[before.zig.holds.length - 1], {onPage: "before", until: 46.2});
+    const b = validateEpisode(data(before));
+    expect(b.ok ? "" : formatProblems(b.problems)).toMatch(/until 只和 onPage: true 或 "after" 一起用/);
+  });
+
   it("rotate 关键帧倒序、整段序列帧的小炸用 rotate/onPage 都报出位置", () => {
     const r = flight();
     r.zig.holds[r.zig.holds.length - 1].rotate = {keys: [{t: 40, v: 0}, {t: 39, v: 1}]};

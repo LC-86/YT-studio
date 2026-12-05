@@ -13,7 +13,7 @@ K 讲完后小炸坐纸飞机飞回第 1 行第三页（全片唯一一次快速
 镜头 scale 按画面高度乘 1.5（1080 高；画布 1 像素对画面 1 像素），同一取景覆盖的画布范围不变。
 
 v4 针对可读性自查另做的几处小改（各自在常数旁写了原因）：FREE / NUDGE / SHIFT（个别卡的位置）、
-ZIG_STEPS / ZIG_SHIFTS（小炸补一步、落点右挪）、CLOCKS（计时牌翻牌时刻）、LINGER（镜头在计时牌上多停）、
+ZIG_STEPS（小炸补一步）、CLOCKS（计时牌翻牌时刻）、REVEAL_AT（J 站装饰到站才显现）、LINGER（镜头在计时牌上多停）、
 SOFTEN_WINDOWS（三段站内小摆放缓）、ACCENT（F 章 HS_R 那一站镜头缓推）。
 """
 
@@ -138,6 +138,7 @@ def neg_track(tr):
 
 FREE = {  # 叠放在别的卡上、但自己单独定位的卡（不跟着下面那张走）
     "P07-essay",
+    "P14-prompt",  # 压在分析图上，SHIFT 要单挪它
 }
 
 
@@ -243,8 +244,13 @@ def move_station(st, dx, dy):
     return st
 
 
-SHIFT = {  # 不镜像的站里个别单位的横向微调（画布像素）：贴在上面的圈、高亮、阴影跟着走（同 anchors 的判法）
+SHIFT = {  # 不镜像的站里个别单位的微调（画布像素，横向；写成 (dx, dy) 时也挪上下）：贴在上面的圈、高亮、阴影跟着走（同 anchors 的判法）
     "K-gizmodo": -30,  # 小炸站在它右边（4446），头发挡 2%；他之后要走到起飞点，站位往右挪会超过走路速度上限
+    "P14-prompt": 20,  # 214 秒前后卡左沿离画面左边只有 12 像素（门槛正好 12），按 1080 重出的卡图字迹边界细一点就算出画
+    "L-email": -40,  # P40 邮件卡在他左边出现，v3 站位挡 4.4 秒；他的站位是回访第三页的停留点（取景要和第一次来时相同），只能挪卡
+    "L-altman": (0, 16),  # 正文卡上沿压住题页底下的网址：按 1080 重出后两张图的边界细了，重叠从 2% 以内变成 4%
+    # LIFT 七个标签：316 秒前后主标签左沿正好在画面边距门槛上（12 像素）
+    **{f"P22-lift-{k}": 8 for k in ("title", "value-proposition", "relevance", "clarity", "anxiety", "distraction", "urgency")},
 }
 
 
@@ -256,9 +262,16 @@ def shift_units(st):
     rx, ry = st["region"]["x"], st["region"]["y"]
     boxes = [(ids[i], top_box(e, rx, ry)) for i, e in enumerate(els)]
     roots = anchors(boxes, els)
+
+    def moved(e, s):
+        dx, dy = s if isinstance(s, tuple) else (s, 0)
+        e = dict(e, x=round(e.get("x", 0) + dx, 1))
+        if dy:
+            e["y"] = round(e.get("y", 0) + dy, 1)
+        return e
+
     st = dict(st)
-    st["elements"] = [dict(e, x=round(e.get("x", 0) + SHIFT[ids[roots[i]]], 1)) if ids[roots[i]] in SHIFT else e
-                      for i, e in enumerate(els)]
+    st["elements"] = [moved(e, SHIFT[ids[roots[i]]]) if ids[roots[i]] in SHIFT else e for i, e in enumerate(els)]
     return st
 
 
@@ -295,6 +308,14 @@ CLOCKS = {  # v4 改的认帧动画时刻（id → clock 起止）
     "G-timer": (373.0, 373.466),
 }
 
+# v4 改成到站才显现的物件（id → 显现时刻）。v3 里它们一开始就在纸上；换成四行后，小炸从第 3 行走斜坡下到第 4 行时
+# 镜头往下移，这些物件先从画面底部进来、穿过字幕胶带（成片检查规则 7：8:18–8:20 压住 24%）。改成他到 J 站、
+# 黑板出现那一刻（500.78，他的动作引出）一起显现。
+REVEAL_AT = {
+    **{k: 500.78 for k in ("J-deco-pennant", "J-deco-pennant-1", "J-deco-pennant-2", "J-deco-clock", "J-deco-late",
+                           "J-tray-back", "J-tray-front", "J-tray-label", "J-tray-text")},
+}
+
 
 def walk_els(els):
     for e in els:
@@ -317,6 +338,9 @@ def relayout(layout):
         for e in walk_els(st["elements"]):
             if e.get("id") in CLOCKS:
                 e["clock"] = dict(zip(("start", "end"), CLOCKS[e["id"]]))
+            if e.get("id") in REVEAL_AT:
+                assert "show" not in e, e["id"]
+                e["show"] = [{"from": REVEAL_AT[e["id"]]}]
     layout["stations"] = stations
     decor = []
     for d in layout.get("decor", []):
@@ -407,7 +431,7 @@ def d_of(pts):
 # 纸飞机航线（小炸脚底点）：K 的出口贴着地面往左滑出、起飞，沿画布左侧空纸往上，从片名和 D 标题之间往右，
 # 在第三页左沿落到地面，滑到 L 章第一个停留点。全程不压在要读的东西上（placement_report 核对）。
 PLANE = [(3476, 6600), (2150, 6620), (1300, 6420), (650, 5800), (440, 4900), (420, 2500), (560, 1800), (950, 1480),
-         (5500, 1430), (6250, 1800), (8140, 1800)]  # 落点比 v3 的 L 站位右挪 40（见 ZIG_SHIFTS）
+         (5500, 1430), (6250, 1800), (8100, 1800)]
 
 
 def polyline_len(pts):
@@ -822,14 +846,16 @@ def reroute(keys):
 # 镜头叠一层缓慢的变化（v4 加）：关键帧 (t, 推近倍数, 上抬画布像素)，相邻两帧之间 smootherstep，首尾为原镜头。
 # 推近时画面上 ACCENT_ANCHOR 那一点不动。
 # F 章 HS_R 那一站 v3 镜头 12.6 秒几乎不动（309.5–322.1，只缓摆 14 像素），LIFT 卡还贴着画面上沿：
-# LIFT 第一组出来时镜头略抬，让卡离开上沿；第二组、气泡、放大镜陆续出来时以左上为定点缓缓推近；走回首页时并回原镜头。
+# LIFT 第一组出来时镜头略抬，让卡离开上沿，小炸挪步时放回；第二组、气泡、放大镜陆续出来时以左上为定点缓缓推近；走回首页时并回原镜头。
 ACCENT_ANCHOR = (60, 60)
-ACCENT = [
+ACCENT = [  # 309.55 到站、316.3 挪回原位这两刻取景照 v3（首页回访要和第一次来时同一取景）
     (311.8, 1.0, 0),
-    (313.8, 1.0, -32),
-    (316.9, 1.0, -32),
-    (319.0, 1.035, -32),
-    (321.9, 1.06, -32),
+    (313.6, 1.0, -32),
+    (315.5, 1.0, -32),
+    (316.3, 1.0, 0),
+    (316.9, 1.0, 0),
+    (319.0, 1.035, 0),
+    (321.9, 1.06, 0),
     (323.6, 1.0, 0),
 ]
 
@@ -854,7 +880,7 @@ def accent(keys):
 # 镜头在某个取景上多停一会（v4 加）：(渐入起, 停起, 停止, 渐出止, 取景取自哪一刻)。渐入：从原镜头平滑并到那个取景；
 # 停住；渐出：从那个取景平滑并回原镜头（smootherstep 权重，起止速度连续）。
 LINGER = [
-    (372.0, 373.47, 376.2, 378.6, 375.5),  # P27 计时牌翻完（373.47）停 2.7 秒；小炸 375.5 起往左走，镜头 376.2 起追上（他一直在画内）
+    (372.6, 372.6, 376.2, 378.6, 372.6),  # 停在 372.6 到站那一刻的取景（回访首页，和第一次来时相同；镜头不另推近，免得小炸只在翻牌时镜头自己动）；P27 计时牌 373.47 翻完后留 2.7 秒；小炸 375.5 起往左走，镜头 376.2 起追上
 ]
 
 
@@ -887,7 +913,7 @@ def linger(keys):
 SOFTEN_WINDOWS = [
     (105.8, 111.0),  # P07 Complex jobs 卡
     (203.5, 209.9),  # P14 转化率卡
-    (224.0, 247.3),  # P15 止痛药卡
+    (231.0, 234.8),  # P15 止痛药卡（只放缓 232.6、234.3 两下，避开 224.2 到站那一刻：首页回访的取景要和那时相同）
 ]
 V_FAST, V_REST, V_TARGET, NUDGE_MAX = 80.0, 12.0, 55.0, 160.0
 ZOOM_PX = 1100.0  # scale 变化折成画面位移：|Δln scale| × 半对角线
@@ -1038,10 +1064,6 @@ def zig_path(route):
             out.append({"t": f1, "x": round(x1, 1), "y": round(y1, 1), "ease": "linear"})  # 落地动作开始时到落点停住
         out.append({"t": t1, "x": round(x1, 1), "y": round(y1, 1), "ease": "linear"})
     out.sort(key=lambda q: q["t"])
-    for a, z, dx, _ in ZIG_SHIFTS:
-        for q in out:
-            if a - 1e-6 <= q["t"] <= z + 1e-6:
-                q["x"] = round(q["x"] + dx, 1)
     for t0, t1, dx, until, _ in ZIG_STEPS:
         x0 = next(q["x"] for q in reversed(out) if q["t"] <= t0)
         y0 = next(q["y"] for q in reversed(out) if q["t"] <= t0)
@@ -1051,12 +1073,6 @@ def zig_path(route):
         out += [{"t": t0, "x": x0, "y": y0}, {"t": t1, "x": round(x0 + dx, 1), "y": y0, "ease": "linear"}]
         out.sort(key=lambda q: q["t"])
     return out
-
-
-# 一段时间里站位整体横移（v4 加）：(起, 止, 画布像素, 原因)；起止两头要接得上前后的路线
-ZIG_SHIFTS = [
-    (PLANE_BEATS["fly"][1], 600.5, 40, "P40 邮件卡在他左边出现，v3 站位挡 4.4 秒：纸飞机落点和落地后的站位右挪 40"),
-]
 
 
 # 站内补一步（v4 加）：(起, 止, 横移画布像素, 停到哪个路线点为止, 原因)。起止之间换成 walk，之后站在新位置，
@@ -1175,7 +1191,10 @@ def plane_pitch_keys():
 def plane_holds():
     rot = {"keys": plane_pitch_keys()}
     t0 = PLANE_BEATS["takeoff"][0]
-    return [{"item": k, "start": t0, "end": PLANE_GONE, "onPage": "before", "rotate": rot} for k in ("plane-back", "plane-front")]
+    # 落地那拍结束（591.35，他还朝右）就放下、留在原地，到 PLANE_GONE 他拍下去时才不见：
+    # 一直拿到 PLANE_GONE 的话，他 591.35 转身朝左，拿着的飞机跟着翻面（成片检查规则 1 报画面突变）
+    t1 = PLANE_BEATS["land"][1]
+    return [{"item": k, "start": t0, "end": t1, "onPage": True, "until": PLANE_GONE, "rotate": rot} for k in ("plane-back", "plane-front")]
 
 
 def transform_route(route):

@@ -229,6 +229,42 @@ class Episode:
     def action_at(self, t: float) -> dict | None:
         return next((a for a in self.route["zig"]["actions"] if a["start"] <= t < a["end"]), None)
 
+    # ---------- 前景小炸（片尾结束语，route.front；底座 src/front.ts） ----------
+
+    @cached_property
+    def front_start(self) -> float | None:
+        """前景小炸出现（画布上的他消失）的时刻：第一个动作开始；没有前景小炸为 None。"""
+        front = self.route.get("front")
+        return float(front["actions"][0]["start"]) if front else None
+
+    @cached_property
+    def front_box(self) -> Rect | None:
+        """前景小炸可能占到的画面范围（画面像素）：各关键帧（含跳起的高度）按精灵外框并起来，四周放宽 5%，裁到画面内。
+        只用来在帧差里扣掉他（他很大、动作按动作库帧率换图，一下换姿势就是整块画面变）。"""
+        front = self.route.get("front")
+        if not front:
+            return None
+        ref = front.get("frame") or {"width": self.frame_w, "height": self.frame_h}
+        s = self.frame_h / ref["height"]
+        ox = (self.frame_w - ref["width"] * s) / 2
+        boxes = []
+        for k in front["keys"]:
+            if "from" in k:  # 那一刻画布上的他（镜头 × 脚底）
+                i = self.frame(k["t"])
+                cx, cy, cs = self.camera[i]
+                fx, fy = self.zig_feet[i]
+                x, y, h = self.frame_w / 2 + (fx - cx) * cs, self.frame_h / 2 + (fy - cy) * cs, self.route["zig"]["height"] * cs
+            else:
+                x, y, h = ox + k["x"] * s, k["y"] * s, k["height"] * s
+            hop = k.get("hop", 0) * s
+            # 动作库精灵 644×874，脚底点约在 (0.5, 0.97)；宽按整张精灵算（手臂伸开也在里面）
+            w = h * 644 / 874
+            boxes.append((x - 0.5 * w, y - 0.97 * h - hop, x + 0.5 * w, y + 0.03 * h))
+        x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+        x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+        mx, my = 0.05 * (x1 - x0), 0.05 * (y1 - y0)
+        return (max(0.0, x0 - mx), max(0.0, y0 - my), min(float(self.frame_w), x1 + mx), min(float(self.frame_h), y1 + my))
+
     # ---------- 站点 ----------
 
     @cached_property

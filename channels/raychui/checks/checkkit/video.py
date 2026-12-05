@@ -71,20 +71,34 @@ CUT_RATIO = 6.0  # 帧差是前后帧差中位数的 6 倍以上（v11 最高 2.
 CUT_MIN_DIFF = 3.0  # 且帧差本身至少 3（0–255 灰度平均），排除几乎静止时的噪声
 
 
-def frame_diffs(video: Path) -> np.ndarray:
-    """相邻两帧缩成 160×90 灰度后的平均绝对差，d[i] 是第 i 帧到第 i+1 帧。"""
+def keep_mask(box: tuple[float, float, float, float], frame_w: int, frame_h: int) -> np.ndarray:
+    """160×90 的布尔图：画面范围 box（画面像素）之外为真。"""
+    keep = np.ones((CUT_H, CUT_W), bool)
+    x0, y0 = int(box[0] * CUT_W / frame_w), int(box[1] * CUT_H / frame_h)
+    x1, y1 = int(np.ceil(box[2] * CUT_W / frame_w)), int(np.ceil(box[3] * CUT_H / frame_h))
+    keep[y0:y1, x0:x1] = False
+    return keep
+
+
+def frame_diffs(video: Path, keep_from: tuple[int, np.ndarray] | None = None) -> np.ndarray:
+    """相邻两帧缩成 160×90 灰度后的平均绝对差，d[i] 是第 i 帧到第 i+1 帧。
+    keep_from = (i0, keep)：从 d[i0] 起只平均 keep 为真的像素（扣掉前景小炸，见 Episode.front_box）。"""
     d, prev = [], None
     for f in read_frames(video, f"scale={CUT_W}:{CUT_H}:flags=area", CUT_W, CUT_H, 1):
         f = f.astype(np.float32)
         if prev is not None:
-            d.append(float(np.abs(f - prev).mean()))
+            diff = np.abs(f - prev)
+            if keep_from is not None and len(d) >= keep_from[0]:
+                d.append(float(diff[keep_from[1]].mean()))
+            else:
+                d.append(float(diff.mean()))
         prev = f
     return np.array(d)
 
 
-def find_cuts(video: Path) -> list[tuple[float, float, float]]:
-    """返回 (时间, 帧差/邻近中位数, 帧差)：画面突变、与前后帧的变化不连续的地方。"""
-    d = frame_diffs(video)
+def find_cuts(video: Path, keep_from: tuple[int, np.ndarray] | None = None) -> list[tuple[float, float, float]]:
+    """返回 (时间, 帧差/邻近中位数, 帧差)：画面突变、与前后帧的变化不连续的地方。keep_from 见 frame_diffs。"""
+    d = frame_diffs(video, keep_from)
     cuts = []
     for i in range(len(d)):
         nb = np.concatenate([d[max(0, i - CUT_WINDOW):i], d[i + 1:i + 1 + CUT_WINDOW]])

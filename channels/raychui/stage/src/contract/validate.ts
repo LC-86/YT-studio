@@ -216,6 +216,11 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
     if (route.zig.source.kind !== "library" && (h.rotate !== undefined || h.onPage !== undefined)) {
       add(c, p, "rotate、onPage 只能在按动作库取用小炸时用（zig.source.kind = library）");
     }
+    if (h.until !== undefined) {
+      if (h.onPage !== true && h.onPage !== "after") add(c, `${p}.until`, "until 只和 onPage: true 或 \"after\" 一起用（放下后留在纸上到这一刻）");
+      if (h.until <= h.end) add(c, `${p}.until`, `until（${h.until}）必须晚于放下的时刻 end（${h.end}）`);
+      inDur(`${p}.until`, h.until);
+    }
     checkTrack(c, `${p}.rotate`, h.rotate);
   });
   route.sfx.forEach((s, i) => inDur(`sfx[${i}].at`, s.at));

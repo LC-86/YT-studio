@@ -18,7 +18,14 @@ def check_one_take(ep: Episode, video: Path, r: RuleResult) -> V.VideoInfo:
     if (info.width, info.height) != (ep.frame_w, ep.frame_h) or abs(info.fps - FPS) > 0.01 or abs(info.frames - ep.n_frames) > 1:
         r.fail(0, ep.duration, f"成片是 {info.width}×{info.height}、{info.fps:g} fps、{info.frames} 帧，数据要求 {ep.frame_w}×{ep.frame_h}、{FPS} fps、"
                                f"{ep.n_frames} 帧（{ep.duration:g} 秒）：不是按这份数据一次渲出来的")
-    for t, ratio, diff in V.find_cuts(video):
+    keep = None
+    if ep.front_start is not None and ep.front_box is not None:
+        # 前景小炸（片尾结束语）很大，动作按动作库帧率换图（成片 60 帧里隔一帧才变），一换姿势就是一大块画面变，
+        # 前后的帧差中位数却接近 0（身后的全景不动），倍数虚高。他在场时扣掉他占的画面再比，身后的全景照查。
+        keep = (max(0, ep.frame(ep.front_start) - 1), V.keep_mask(ep.front_box, ep.frame_w, ep.frame_h))
+        b = ep.front_box
+        r.notes.append(f"前景小炸在场（{ep.front_start:g} 秒起）的帧，帧差扣掉他占的画面（{b[0]:.0f}–{b[2]:.0f} × {b[1]:.0f}–{b[3]:.0f}）再比")
+    for t, ratio, diff in V.find_cuts(video, keep):
         r.fail(t, t, f"成片画面在这一帧突变（帧差是前后的 {ratio:.0f} 倍），像是切镜或拼接处")
     r.notes.append(f"成片：{info.frames} 帧，逐帧查了画面突变")
     return info
@@ -36,7 +43,11 @@ def check_caption_cover(ep: Episode, video: Path, assets: Path, r: RuleResult) -
     clean_docs, bare_docs = V.caption_free_variants(ep.data_dir)
     clean = V.render_variant(clean_docs, assets, "clean")
     bare = V.render_variant(bare_docs, assets, "bare")
-    active = [any(s["start"] <= i / FPS < s["end"] for s in ep.words["sentences"]) for i in range(ep.n_frames)]
+    # 前景小炸在场（片尾结束语）时画面是整张画布的全景、他在镜头前说话，全景只是背景，字幕压到它不算
+    front = ep.front_start if ep.front_start is not None else float("inf")
+    active = [i / FPS < front and any(s["start"] <= i / FPS < s["end"] for s in ep.words["sentences"]) for i in range(ep.n_frames)]
+    if ep.front_start is not None:
+        r.notes.append(f"前景小炸在场（结束语，{ep.front_start:g} 秒起）时身后是全景，不查字幕压内容")
     frames = V.caption_coverage(video, clean, bare, active, ep.frame_w, ep.frame_h)
     by_frame = {f.frame: f for f in frames}
     bad = [f.frame for f in frames if f.share > COVER_SHARE]

@@ -412,6 +412,8 @@ export const routeSchema = z.strictObject({
           /** 可省（按动作库取用时）：拿起之前道具就放在纸上拿起时的位置，放下之后留在放下时的位置。
            *  只要一头时写 "before"（只在拿起之前留在纸上，放下后随之消失）或 "after"（只在放下之后留在纸上） */
           onPage: z.union([z.boolean(), z.enum(["before", "after"])]).optional(),
+          /** 可省（和 onPage: true / "after" 一起用）：放下后留在纸上到这一刻（秒）为止，之后不再画（例如被别的东西换掉） */
+          until: time().optional(),
         }),
       )
       .default([]),
