@@ -3,7 +3,7 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSy
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { startServer, type RunningServer } from "../server/app.ts";
-import { CommentOutcomeUnknown, FakeCommentOutlet, ghCommentOutlet } from "../server/outlets.ts";
+import { CommentOutcomeUnknown, FakeCommentOutlet, ghCommentOutlet, type CommentOutlet } from "../server/outlets.ts";
 import { autoRevision, makeVideo, shasum, tempDir } from "./fixtures.ts";
 
 const work = tempDir();
@@ -22,7 +22,7 @@ interface BootOpts {
   remote?: boolean;
   /** 远端是否已有该分支（默认有） */
   remoteHasBranch?: boolean;
-  outlet?: FakeCommentOutlet;
+  outlet?: CommentOutlet;
   timeoutMs?: number;
   wordTiming?: boolean;
   /** 模拟落盘后进程在这一步退出（第一次启动有效，重启后不再退出）。 */
@@ -57,7 +57,7 @@ async function boot(o: BootOpts = {}) {
   const videoPath = join(videoDir, "成片.mp4");
   copyFileSync(source, videoPath);
   const recordDir = join(repo, "episodes", "ep01", "reviews");
-  const outlet = o.outlet ?? new FakeCommentOutlet();
+  const outlet = (o.outlet ?? new FakeCommentOutlet()) as FakeCommentOutlet; // 真实出口（gh 替身）的测试也经这个参数传入，只用 FakeCommentOutlet 的字段时才需要它的类型
   let s: RunningServer;
   let crashAt = o.crashAt;
   const start = async () => {
@@ -387,7 +387,7 @@ describe("真实评论出口的命令拼装（用 gh 的替身可执行文件，
   it("gh 失败时 post 抛错并带上原因", async () => {
     const dir = tempDir();
     const bin = join(dir, "gh");
-    writeFileSync(bin, "#!/bin/sh\necho 'HTTP 404: Not Found' >&2\nexit 1\n");
+    writeFileSync(bin, "#!/bin/sh\n[ \"$1\" = auth ] && exit 0\necho 'HTTP 404: Not Found' >&2\nexit 1\n");
     chmodSync(bin, 0o755);
     await expect(ghCommentOutlet({ bin }).post({ repoPath: dir, ticket: 1, body: "x" })).rejects.toThrow(/404/);
   });
@@ -746,7 +746,7 @@ describe("真实评论出口的终止（F3，用 gh 替身，不碰真实 GitHub
     const dir = tempDir("gh-sleep-");
     const pidFile = join(dir, "pid");
     const bin = join(dir, "gh");
-    writeFileSync(bin, `#!/bin/sh\necho $$ > "${pidFile}"\nexec sleep 30\n`);
+    writeFileSync(bin, `#!/bin/sh\n[ "$1" = auth ] && exit 0\necho $$ > "${pidFile}"\nexec sleep 30\n`);
     chmodSync(bin, 0o755);
     return { bin, pidFile, dir };
   };
@@ -773,16 +773,72 @@ describe("真实评论出口的终止（F3，用 gh 替身，不碰真实 GitHub
     expect(alive(pid)).toBe(false); // 子进程确实被终止了，不会在后台把评论发出去
   });
 
-  it("自身超时同样杀掉 gh 并抛“结果不明”；gh 报错退出则是普通失败（确定没发出）", async () => {
+  it("自身超时同样杀掉 gh 并抛“结果不明”", async () => {
     const { bin, pidFile, dir } = sleeper();
     await expect(ghCommentOutlet({ bin, timeoutMs: 1000 }).post({ repoPath: dir, ticket: 1, body: "x" })).rejects.toBeInstanceOf(CommentOutcomeUnknown);
     await new Promise((r) => setTimeout(r, 200));
     expect(alive(Number(readFileSync(pidFile, "utf8").trim()))).toBe(false);
-    const bad = join(dir, "gh-bad");
-    writeFileSync(bad, "#!/bin/sh\necho 'not logged in' >&2\nexit 4\n");
-    chmodSync(bad, 0o755);
-    const err = await ghCommentOutlet({ bin: bad }).post({ repoPath: dir, ticket: 1, body: "x" }).catch((e) => e);
-    expect(err).toBeInstanceOf(Error);
-    expect(err).not.toBeInstanceOf(CommentOutcomeUnknown);
+  });
+});
+
+describe("真实评论出口的失败分类（G3）：只有两种情况算“确定没发出”，其余一律结果不明", () => {
+  const stub = (script: string) => {
+    const dir = tempDir("gh-class-");
+    const bin = join(dir, "gh");
+    writeFileSync(bin, `#!/bin/sh\n${script}\n`);
+    chmodSync(bin, 0o755);
+    return { bin, dir };
+  };
+  const post = (bin: string, dir: string) => ghCommentOutlet({ bin }).post({ repoPath: dir, ticket: 1, body: "x" }).catch((e) => e);
+
+  it("发评论命令启动后非零退出（EOF、连接重置、HTTP 错误）：都按“结果不明”——远端可能已经收下了", async () => {
+    for (const err of ['Post "https://api.github.com/graphql": EOF', "read tcp 10.0.0.2:5000->140.82.112.5:443: connection reset by peer", "HTTP 502: Bad Gateway", "gh: unknown error"]) {
+      const { bin, dir } = stub(`[ "$1" = auth ] && exit 0\ncat >/dev/null\necho '${err}' >&2\nexit 1`);
+      const e = await post(bin, dir);
+      expect(e, err).toBeInstanceOf(CommentOutcomeUnknown);
+      expect(e.message).toContain(err.slice(0, 20)); // 原因带上
+    }
+  });
+
+  it("确定没发出：gh 可执行文件不存在；发送前的登录检查不通过", async () => {
+    const dir = tempDir();
+    const missing = await post("/nonexistent/gh", dir);
+    expect(missing).toBeInstanceOf(Error);
+    expect(missing).not.toBeInstanceOf(CommentOutcomeUnknown);
+    const { bin } = stub('echo "You are not logged into any GitHub hosts" >&2\nexit 1'); // gh auth status 退出 1
+    const e = await post(bin, dir);
+    expect(e).not.toBeInstanceOf(CommentOutcomeUnknown);
+    expect(e.message).toContain("登录");
+  });
+
+  it("登录检查不通过时根本没有启动发评论命令", async () => {
+    const dir = tempDir("gh-nolog-");
+    const bin = join(dir, "gh");
+    const log = join(dir, "calls.txt");
+    writeFileSync(bin, `#!/bin/sh\necho "$1" >> "${log}"\n[ "$1" = auth ] && exit 1\nexit 0\n`);
+    chmodSync(bin, 0o755);
+    await post(bin, dir);
+    expect(readFileSync(log, "utf8").trim().split("\n")).toEqual(["auth"]); // 只运行了 auth，没有 issue comment
+  });
+});
+
+describe("真实出口 + gh 替身的送达（G3 的 EOF 复现）：评论已被远端收下、gh 报 EOF 退出，普通重试不会重复发", () => {
+  it("第一次送达：结果不明；普通重试先查到已有评论，记为已发出，只有一条；没有主编确认不会再发", async () => {
+    const dir = tempDir("gh-eof-");
+    const store = join(dir, "posted.txt");
+    const bin = join(dir, "gh");
+    writeFileSync(
+      bin,
+      `#!/bin/sh\ncase "$1" in\n  auth) exit 0;;\n  issue) cat >> "${store}"; echo 'Post "https://api.github.com/graphql": EOF' >&2; exit 1;;\n  api) cat "${store}" 2>/dev/null; exit 0;;\nesac\n`,
+    );
+    chmodSync(bin, 0o755);
+    const t = await boot({ outlet: ghCommentOutlet({ bin }) });
+    await oneNote(t);
+    const { body } = await t.submit();
+    expect(body.delivery).toMatchObject({ delivered: false, git: { state: "done" }, comment: { state: "unknown", needsConfirm: true } });
+    expect(readFileSync(store, "utf8").match(/review-desk:review=/g)).toHaveLength(1); // 远端其实收下了
+    const again = await (await t.call("POST", `/api/deliveries/${body.id}/retry`)).json(); // 普通重试，没有确认
+    expect(again).toMatchObject({ delivered: true, comment: { state: "done" } });
+    expect(readFileSync(store, "utf8").match(/review-desk:review=/g)).toHaveLength(1); // 仍是一条
   });
 });

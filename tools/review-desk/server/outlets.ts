@@ -37,16 +37,30 @@ export function ghCommentOutlet(opts: { bin?: string; timeoutMs?: number } = {})
       child.stdin?.on("error", () => {});
       child.stdin?.end(input ?? "");
     });
+  const loginStatus = async () => {
+    try {
+      await run(["auth", "status"], process.cwd());
+      return { loggedIn: true, message: "已登录 GitHub" };
+    } catch (e) {
+      const err = e as Error & { stderr?: string; code?: string };
+      if (err.code === "ENOENT") return { loggedIn: false, message: "本机没有安装 gh（GitHub CLI），评论不会送达；标注、落盘和 Git 推送不受影响" };
+      return { loggedIn: false, message: "本机没有登录 GitHub（运行 gh auth login）。评论不会送达，标注、落盘和 Git 推送不受影响" };
+    }
+  };
   return {
     async post({ repoPath, ticket, body, signal }) {
+      // 只有两种情况算“确定没发出”：gh 可执行文件不存在；发送前的登录检查不通过。都发生在发评论命令启动之前。
+      const login = await loginStatus();
+      if (!login.loggedIn) throw new Error(`没有发评论：${login.message}`);
+      // 发评论命令一旦启动，任何非正常结束（非零退出、被终止、超时、EOF、连接重置）都不能证明远端没有收下，
+      // 一律按“结果不明”：重试前先查带标记的评论，查不到也要主编确认才再发。
       try {
         await run(["issue", "comment", String(ticket), "--body-file", "-"], repoPath, body, signal);
       } catch (e) {
         const err = e as Error & { stderr?: string; killed?: boolean; code?: string };
-        // 超时或被终止：gh 子进程已被杀掉，但评论可能已经提交给 GitHub——结果不明
-        if (err.killed || err.name === "AbortError" || err.code === "ABORT_ERR") throw new CommentOutcomeUnknown("gh 发评论被终止（超时或取消），评论有没有发出不确定");
-        if (err.code === "ENOENT") throw new Error("找不到 gh 命令（没有安装 GitHub CLI）");
-        throw new Error(`gh 发评论失败：${(err.stderr ?? "").trim() || err.message}`);
+        if (err.code === "ENOENT") throw new Error("找不到 gh 命令（没有安装 GitHub CLI）"); // 发评论命令没能启动
+        const why = err.killed || err.name === "AbortError" || err.code === "ABORT_ERR" ? "被终止（超时或取消）" : `退出了：${(err.stderr ?? "").trim() || err.message}`;
+        throw new CommentOutcomeUnknown(`gh 发评论${why}。评论有没有发出不确定`);
       }
     },
     async findComment({ repoPath, ticket, marker }) {
@@ -61,16 +75,7 @@ export function ghCommentOutlet(opts: { bin?: string; timeoutMs?: number } = {})
         throw new Error(`gh 查询评论失败：${(err.stderr ?? "").trim() || err.message}`);
       }
     },
-    async loginStatus() {
-      try {
-        await run(["auth", "status"], process.cwd());
-        return { loggedIn: true, message: "已登录 GitHub" };
-      } catch (e) {
-        const err = e as Error & { stderr?: string; code?: string };
-        if (err.code === "ENOENT") return { loggedIn: false, message: "本机没有安装 gh（GitHub CLI），评论不会送达；标注、落盘和 Git 推送不受影响" };
-        return { loggedIn: false, message: "本机没有登录 GitHub（运行 gh auth login）。评论不会送达，标注、落盘和 Git 推送不受影响" };
-      }
-    },
+    loginStatus,
   };
 }
 
