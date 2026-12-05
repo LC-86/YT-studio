@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 from . import draw, track
-from .actions import ACTIONS, OUTRO_ACTIONS
+from .actions import ACTIONS, EXTRA_PREVIEWS
 
 HERE = Path(__file__).resolve().parents[1]
 MANIFEST = HERE / "media.sha256"
@@ -257,13 +257,14 @@ def _previews(clips: dict, frames_dir: Path) -> None:
         sheet.quantize(64).save(PREVIEWS / f"{name}.png", optimize=True)
 
 
-def outro_previews() -> list[str]:
-    """Preview sheets of the outro's actions (not in the library): drawn on the spot, laid out as _previews does."""
+def extra_previews() -> list[str]:
+    """Preview sheets of the outro's and the paper plane's actions (not in the library): drawn on the spot, laid out
+    as _previews does."""
     draw.require_raqm()
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     cw, ch = draw.SIZE[0] // 3, draw.SIZE[1] // 3
     written = []
-    for name, spec in OUTRO_ACTIONS.items():
+    for name, spec in EXTRA_PREVIEWS.items():
         times = spec["preview"]
         sheet = Image.new("RGB", (cw * len(times), ch * 2), PAPER)
         for row, facing in enumerate(track.FACING):

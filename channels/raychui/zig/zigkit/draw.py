@@ -22,6 +22,7 @@ from PIL import Image, ImageFont, features  # noqa: E402
 from canvas import hero, kids  # noqa: E402
 from canvas.hero import ACTS, BLEND  # noqa: E402,F401
 from . import episode_poses  # noqa: E402,F401  this episode's new acts (flip, cover), registered in ACTS
+from . import plane_poses  # noqa: E402,F401  the paper plane (plane_takeoff, plane_fly, plane_land), in ACTS
 from . import outro_poses  # noqa: E402  the outro's acts (jump_in, thumbs_up, subscribe, comment, wave_big), in ACTS
 from doodle.engine import SS, H, Painter, W  # noqa: E402
 
