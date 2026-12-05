@@ -77,6 +77,28 @@ describe("可变帧率视频被拒绝（C11）：Remotion 导出是固定帧率�
     expect((await post("/api/videos/open", { path: fast })).status).toBe(200);
   });
 
+  // N7：容差不得随时间基无界放大。时间基粗到一帧一个刻度时，丢一帧只差一个刻度，旧容差 max(2 刻度, 1/4 帧) 会放过它。
+  it("粗时间基（1/25）的真实丢帧 VFR 必须被拒；粗时间基但确实固定帧率的 25 fps 不误拒", async () => {
+    const coarse = (name: string, vf: string) => {
+      const out = join(work, name);
+      execFileSync("ffmpeg", [
+        "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=64x64:rate=25:duration=4", "-f", "lavfi", "-i", "sine=duration=4",
+        ...(vf ? ["-vf", vf, "-fps_mode", "vfr"] : []),
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-video_track_timescale", "25", "-shortest", out,
+      ]);
+      return out;
+    };
+    const vfr = coarse("coarse-vfr.mp4", "select='not(eq(n,40))'");
+    const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=time_base,avg_frame_rate,r_frame_rate,nb_frames", "-of", "json", vfr], { encoding: "utf8" })).streams[0];
+    expect(probe.time_base).toBe("1/25"); // 确实是粗时间基
+    const res = await post("/api/videos/open", { path: vfr });
+    expect(res.status).toBe(422);
+    expect((await res.json()).error.code).toBe("variable_frame_rate");
+    const cfr = coarse("coarse-cfr.mp4", "");
+    expect(JSON.parse(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=time_base", "-of", "json", cfr], { encoding: "utf8" })).streams[0].time_base).toBe("1/25");
+    expect((await post("/api/videos/open", { path: cfr })).status).toBe(200);
+  });
+
   it("长视频里中途换帧率（前半 25、后半 24，时间戳累计偏差越来越大）仍被拒绝", { timeout: 120_000 }, async () => {
     const a = join(work, "mix-a.mp4");
     const b = join(work, "mix-b.mp4");

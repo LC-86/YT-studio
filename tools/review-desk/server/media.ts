@@ -88,10 +88,12 @@ const ratio = (r: string | undefined): [number, number] | null => {
  * 固定帧率检查：工作台按“帧号 / 帧率”定位（跳帧、截图、记录里的秒），只对固定帧率成立。
  * Remotion 导出是固定帧率；可变帧率视频的平均帧率和逐帧时间对不上，定位会错位，所以打开和登记时就拒绝。
  * 判据：用整数时间戳和时间基换算出每帧的实际时刻 t_i，与按有理帧率（num/den）算出的期望时刻 i·den/num 比较
- * （以第一帧为起点），每一帧的偏差都不能超过 max(2 个时间戳刻度, 四分之一帧)。期望值是直接乘出来的，
- * 不累计任何舍入后的帧间隔，所以视频再长也不会产生不存在的漂移；真正的可变帧率或丢帧，偏差会超过四分之一帧。
+ * （以第一帧为起点），每一帧的偏差都不能超过十分之一帧——明显小于半帧，也不随时间基放大。期望值是直接乘出来的，
+ * 不累计任何舍入后的帧间隔，所以视频再长也不会产生不存在的漂移；真正的可变帧率、丢帧、中途换帧率偏差会很快超过十分之一帧。
+ * 时间基粗到无法在这个容差内证明固定帧率时（例如 24 fps 用 1/25 的时间基，舍入误差可达一帧），拒绝而不是放行；
+ * 刻度恰好等于帧间隔的固定帧率（25 fps、时间基 1/25）偏差为 0，照常通过。另核对：包数与流声明的帧数一致。
  */
-function isConstantFrameRate(pts: number[] | null, timeBase: string | undefined, fps: [number, number], rFrame: string | undefined): boolean {
+function isConstantFrameRate(pts: number[] | null, timeBase: string | undefined, fps: [number, number], rFrame: string | undefined, nbFrames: number): boolean {
   const tb = ratio(timeBase);
   if (!pts || pts.length < 3 || !tb) {
     // 没有逐帧时间戳可查：退而比较容器声明的两个帧率
@@ -100,7 +102,8 @@ function isConstantFrameRate(pts: number[] | null, timeBase: string | undefined,
   }
   const tick = tb[0] / tb[1];
   const frameDuration = fps[1] / fps[0];
-  const tolerance = Math.max(2 * tick, 0.25 * frameDuration);
+  if (nbFrames > 0 && nbFrames !== pts.length) return false; // 帧数与时间戳个数对不上，帧时间不可信
+  const tolerance = 0.1 * frameDuration;
   return pts.every((p, i) => Math.abs((p - pts[0]) * tick - (i * fps[1]) / fps[0]) <= tolerance);
 }
 
@@ -126,7 +129,7 @@ export async function inspectVideo(path: string): Promise<VideoInfo> {
   const [num, den] = fpsRational.split("/").map(Number);
   if (!num || !den) throw new MediaError("unknown_frame_rate", "无法读出视频的帧率（可能是可变帧率）");
   const fps = num / den;
-  if (!isConstantFrameRate(await framePts(path), video.time_base, [num, den], video.r_frame_rate))
+  if (!isConstantFrameRate(await framePts(path), video.time_base, [num, den], video.r_frame_rate, Number(video.nb_frames) || 0))
     throw new MediaError(
       "variable_frame_rate",
       "这个视频是可变帧率（逐帧时间不均匀，平均帧率和实际帧时间对不上）。工作台按“帧号 / 帧率”定位，只支持固定帧率；Remotion 导出是固定帧率，请重新导出（或用 ffmpeg 转成固定帧率）后再审",
