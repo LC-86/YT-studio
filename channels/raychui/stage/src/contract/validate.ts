@@ -213,6 +213,10 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
     if (h.end <= h.start) add(c, `${p}.end`, `结束（${h.end}）必须晚于开始（${h.start}）`);
     inDur(`${p}.end`, h.end);
     if (!(h.item in route.zig.source.items)) add(c, `${p}.item`, `小炸来源里没有道具“${h.item}”`);
+    if (route.zig.source.kind !== "library" && (h.rotate !== undefined || h.onPage !== undefined)) {
+      add(c, p, "rotate、onPage 只能在按动作库取用小炸时用（zig.source.kind = library）");
+    }
+    checkTrack(c, `${p}.rotate`, h.rotate);
   });
   route.sfx.forEach((s, i) => inDur(`sfx[${i}].at`, s.at));
   route.audio.forEach((a, i) => {

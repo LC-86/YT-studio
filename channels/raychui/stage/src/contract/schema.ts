@@ -320,6 +320,10 @@ const zigSource = z.discriminatedUnion("kind", [
           src: assetPath,
           /** 挂在哪只手上；省略时挂在做动作的手上（朝右 R，朝左 L） */
           hand: z.enum(["L", "R"]).optional(),
+          /** 可省：写 "feet" 时不挂在手上，挂在他画出来的脚下那一点（站在里面的纸飞机）；dx dy 相对这一点 */
+          anchor: z.literal("feet").optional(),
+          /** 可省：画在小炸身后（默认画在身前） */
+          behind: z.boolean().optional(),
           /** 相对手的偏移（画布像素，朝右时；朝左时左右镜像） */
           dx: num(),
           dy: num(),
@@ -397,7 +401,19 @@ export const routeSchema = z.strictObject({
         }),
       )
       .min(1),
-    holds: z.array(z.strictObject({item: z.string().min(1), start: time(), end: time()})).default([]),
+    holds: z
+      .array(
+        z.strictObject({
+          item: z.string().min(1),
+          start: time(),
+          end: time(),
+          /** 可省（按动作库取用时）：在道具自己的 rotate 上再转这么多度，可为动画轨道（纸飞机随航线俯仰） */
+          rotate: track.optional(),
+          /** 可省（按动作库取用时）：拿起之前道具就放在纸上拿起时的位置，放下之后留在放下时的位置 */
+          onPage: z.boolean().optional(),
+        }),
+      )
+      .default([]),
     source: zigSource,
   }),
   /** front 可省：前景小炸（片尾结束语）。见说明「前景小炸」 */
