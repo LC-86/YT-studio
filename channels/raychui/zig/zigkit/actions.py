@@ -44,5 +44,15 @@ EPISODE_ACTIONS = {
     "surprise": dict(clip=4.0, preview=(0.0, 0.08, 0.16, 0.3, 0.6, 1.2)),
     "nod": dict(clip=4.0, preview=(0.0, 0.1, 0.22, 0.45, 0.67, 1.4)),
 }
-# 取用时认的动作 = 库里的 + 本期新做的；zig build、预览、库清单只管 ACTIONS。
-TAKEABLE = {**ACTIONS, **EPISODE_ACTIONS}
+# 片尾结束语（频道固定资产，#13）：小炸从全景跳到镜头前，面向观众说结束语，各句配一个手势，挥手收尾。姿势写在
+# zigkit/outro_poses.py，同 episode_poses.py 的做法，不改 engine/。库里没有片段，取用时当场补画；结束语里他画得大，
+# 按 resolution 重画（README「画得更大」）。预览由 `zig previews` 生成（不进库清单）。各动作的时刻见 CATALOG.md。
+OUTRO_ACTIONS = {
+    "jump_in": dict(clip=1.5, preview=(0.1, 0.2, 0.35, 0.5, 0.7, 1.0)),
+    "thumbs_up": dict(clip=2.0, preview=(0.0, 0.1, 0.2, 0.35, 0.5, 1.0)),
+    "subscribe": dict(clip=2.0, preview=(0.0, 0.15, 0.3, 0.45, 0.6, 0.9)),
+    "comment": dict(clip=2.0, preview=(0.0, 0.15, 0.25, 0.4, 0.6, 1.0)),
+    "wave_big": dict(clip=2.0, preview=(0.0, 0.1, 0.2, 0.35, 0.5, 0.65)),
+}
+# 取用时认的动作 = 库里的 + 本期新做的 + 片尾的；zig build、库清单只管 ACTIONS。
+TAKEABLE = {**ACTIONS, **EPISODE_ACTIONS, **OUTRO_ACTIONS}

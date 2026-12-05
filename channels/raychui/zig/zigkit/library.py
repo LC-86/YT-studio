@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 from . import draw, track
-from .actions import ACTIONS
+from .actions import ACTIONS, OUTRO_ACTIONS
 
 HERE = Path(__file__).resolve().parents[1]
 MANIFEST = HERE / "media.sha256"
@@ -65,12 +65,12 @@ def record_all(states):
 
 
 def _save(job):
-    state, dest = job
-    draw.save(state, Path(dest))
+    state, dest, resolution = job
+    draw.save(state, Path(dest), resolution)
 
 
-def render_all(jobs):
-    jobs = [(s, str(d)) for s, d in jobs]
+def render_all(jobs, resolution: float = 1.0):
+    jobs = [(s, str(d), resolution) for s, d in jobs]
     if len(jobs) < 8:
         for j in jobs:
             _save(j)
@@ -120,26 +120,33 @@ def take(doc: dict, out: Path) -> dict:
     frames_dir = out / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
     source, todo = {}, {}
+    large = res.resolution != 1  # drawn larger than the library: every frame is drawn, under its own name
     for state, rec in zip(res.states, res.records):
         fp = rec.fingerprint
         if fp in source:
             continue
-        src = lib.file(fp)
+        src = None if large else lib.file(fp)
         if src is not None:
             _link(src, frames_dir / f"{fp}.png")
             source[fp] = "library"
         else:
             source[fp] = "drawn"
-            if not (frames_dir / f"{fp}.png").exists():
+            if not (frames_dir / f"{_stem(fp, res.resolution)}.png").exists():
                 todo[fp] = state
-    render_all([(s, frames_dir / f"{fp}.png") for fp, s in todo.items()])
+    render_all([(s, frames_dir / f"{_stem(fp, res.resolution)}.png") for fp, s in todo.items()], res.resolution)
     doc_out = _describe(res, source)
     (out / "zig.json").write_text(json.dumps(doc_out, indent=1, ensure_ascii=False) + "\n")
     return doc_out
 
 
+def _stem(fp: str, resolution: float) -> str:
+    """Frame file name: the fingerprint (the same picture as the library's), marked with the resolution if larger."""
+    return fp if resolution == 1 else f"{fp}@{resolution:g}x"
+
+
 def _describe(res: track.Resolved, source: dict) -> dict:
     k = res.sprite_scale
+    r = res.resolution
     actions = []
     for i, e in enumerate(res.entries):
         own = [j for j, o in enumerate(res.owners) if o == i]
@@ -160,11 +167,19 @@ def _describe(res: track.Resolved, source: dict) -> dict:
     frames = []
     for n, (i, rec) in enumerate(zip(res.owners, res.records)):
         e = res.entries[i]
-        frames.append(dict(frame=res.first + n, file=f"frames/{rec.fingerprint}.png", source=source[rec.fingerprint],
-                           action=e.action, facing=e.facing, x=round(res.x[n] * k, 3), y=round(res.y[n] * k, 3),
-                           hands={s: list(v) for s, v in rec.hands.items()}))
-    return dict(fps=res.fps, firstFrame=res.first, spriteScale=k,
-                sprite=dict(width=draw.SIZE[0], height=draw.SIZE[1], anchor=list(draw.ANCHOR)),
+        hands = {s: list(v) if r == 1 else [round(c * r, 3) for c in v] for s, v in rec.hands.items()}
+        frames.append(dict(frame=res.first + n, file=f"frames/{_stem(rec.fingerprint, r)}.png",
+                           source=source[rec.fingerprint], action=e.action, facing=e.facing, x=round(res.x[n] * k, 3),
+                           y=round(res.y[n] * k, 3), hands=hands))
+    if r == 1:
+        return dict(fps=res.fps, firstFrame=res.first, spriteScale=k,
+                    sprite=dict(width=draw.SIZE[0], height=draw.SIZE[1], anchor=list(draw.ANCHOR)),
+                    actions=actions, frames=frames)
+    # Drawn larger: the sprite, its anchor and the hands are in the larger sprite's px, and spriteScale is canvas px
+    # per larger sprite px, so it is placed exactly as the library sprite would be (README: "resolution").
+    w, h = draw.sprite_size(r)
+    return dict(fps=res.fps, firstFrame=res.first, spriteScale=k / r, resolution=r,
+                sprite=dict(width=w, height=h, anchor=[round(c, 3) for c in draw.sprite_anchor(r)]),
                 actions=actions, frames=frames)
 
 
@@ -240,3 +255,24 @@ def _previews(clips: dict, frames_dir: Path) -> None:
                 cell.alpha_composite(im)
                 sheet.paste(cell.convert("RGB").resize((cw, ch), Image.LANCZOS), (col * cw, row * ch))
         sheet.quantize(64).save(PREVIEWS / f"{name}.png", optimize=True)
+
+
+def outro_previews() -> list[str]:
+    """Preview sheets of the outro's actions (not in the library): drawn on the spot, laid out as _previews does."""
+    draw.require_raqm()
+    PREVIEWS.mkdir(parents=True, exist_ok=True)
+    cw, ch = draw.SIZE[0] // 3, draw.SIZE[1] // 3
+    written = []
+    for name, spec in OUTRO_ACTIONS.items():
+        times = spec["preview"]
+        sheet = Image.new("RGB", (cw * len(times), ch * 2), PAPER)
+        for row, facing in enumerate(track.FACING):
+            res = track.resolve(dict(end=spec["clip"], actions=[dict(at=0.0, action=name, facing=facing)]), record_all)
+            for col, t in enumerate(times):
+                im = draw.render(res.states[round(t * 30)])
+                cell = Image.new("RGBA", im.size, PAPER + (255,))
+                cell.alpha_composite(im)
+                sheet.paste(cell.convert("RGB").resize((cw, ch), Image.LANCZOS), (col * cw, row * ch))
+        sheet.quantize(64).save(PREVIEWS / f"{name}.png", optimize=True)
+        written.append(name)
+    return written
