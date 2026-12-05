@@ -169,7 +169,7 @@ describe("操作标识：已写成功但回执丢失的重试得到成功，不�
     expect(d.revision).toBe(3); // 没有重复应用
     expect(d.annotations[0].text).toBe("SECOND EDIT"); // 重放没有把后来的内容盖回去
     // 新建重放不会多出一条；删除重放仍是 204
-    expect((await t.create(1, { startFrame: 6 }, op1)).status).toBe(201);
+    expect((await t.create(1, { startFrame: 5, text: "原文" }, op1)).status).toBe(201); // 同一个新建操作的重放（内容相同）
     expect((await t.draft()).annotations).toHaveLength(1);
     const opDel = randomUUID();
     expect((await t.del(a.id, 3, opDel)).status).toBe(204);
@@ -193,6 +193,30 @@ describe("操作标识：已写成功但回执丢失的重试得到成功，不�
     const replay = await t.patch(a.id, 1, { text: "改" }, op);
     expect(replay.status).toBe(200);
     expect((await t.draft()).revision).toBe(2);
+  });
+
+  it("操作标识绑定操作签名（方法、目标、载荷，不含基于的修订号）：同标识换了内容、目标或方法，是明确的错误，不当成旧操作", async () => {
+    const t = await boot();
+    const a = await (await t.create(0, { startFrame: 5, text: "原文" })).json();
+    const b = await (await t.create(1, { startFrame: 6, text: "另一条" })).json();
+    const op = randomUUID();
+    expect((await t.patch(a.id, 2, { text: "改一" }, op)).status).toBe(200); // 修订 3
+    // 同标识、同操作、不同的基于修订号：仍是同一个操作的重放
+    const replay = await t.patch(a.id, 1, { text: "改一" }, op);
+    expect(replay.status).toBe(200);
+    // 同标识不同载荷
+    const other = await t.patch(a.id, 3, { text: "改二" }, op);
+    expect(other.status).toBe(409);
+    expect((await other.json()).error.code).toBe("op_id_reused");
+    // 同标识不同目标
+    expect(((await (await t.patch(b.id, 3, { text: "改一" }, op)).json()).error ?? {}).code).toBe("op_id_reused");
+    // 同标识不同方法：删除没有发生
+    const del = await t.del(a.id, 3, op);
+    expect(del.status).toBe(409);
+    expect((await del.json()).error.code).toBe("op_id_reused");
+    const d = await t.draft();
+    expect(d.annotations.map((x: any) => x.text)).toEqual(["改一", "另一条"]);
+    expect(d.revision).toBe(3); // 误用的请求什么都没改
   });
 
   it("写草稿的请求不带操作标识：400 op_id_required，什么都不改", async () => {
