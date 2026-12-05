@@ -341,6 +341,39 @@ test("G6：打开时读草稿失败：显示未保存/读取失败和重试，�
   await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
 });
 
+test("N8：草稿读取失败后直接提交被拦下，重试载入后记录与页面一致", async ({ page }) => {
+  await openVideo(page);
+  await newAnnotation(page, 1);
+  await page.getByTestId("annotation-text").fill("上次留下的标注");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+
+  await page.route("**/api/videos/*/draft", (route) => route.abort("connectionreset"), { times: 1 });
+  await openVideo(page);
+  await expect(page.getByTestId("save-state")).toContainText("未保存");
+  await expect(page.getByTestId("annotation")).toHaveCount(0);
+
+  await page.getByTestId("verdict-needs-revision").check();
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("submit-error").or(page.getByTestId("submit-done"))).toBeVisible();
+  expect(records(), "直接提交不能定稿尚未显示的标注").toEqual([]);
+  await expect(page.getByTestId("submit-error")).toContainText("没有提交");
+  await expect(page.getByTestId("save-state")).toContainText("未保存");
+  await expect(page.getByTestId("annotation")).toHaveCount(0);
+
+  await page.getByTestId("save-retry").click();
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+  const note = page.getByTestId("annotation-text");
+  await expect(note).toHaveValue("上次留下的标注");
+  const shown = await note.inputValue();
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("submit-done")).toBeVisible();
+  const files = records();
+  expect(files).toHaveLength(1);
+  const record = JSON.parse(readFileSync(join(dirname(video), files[0]), "utf8"));
+  expect(record.annotations.map((a: { text: string }) => a.text)).toEqual([shown]);
+});
+
 // ---- 相邻路径：新建标注的回执丢了；有改动被服务端拒绝作废后的第一次提交 ----
 test("新建标注已落盘但回执断开：重试后只有一条标注（不重复、不隐形），界面和服务端一致", async ({ page }) => {
   await openVideo(page);

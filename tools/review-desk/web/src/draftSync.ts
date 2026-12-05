@@ -56,6 +56,8 @@ export class DraftSync {
   private queue: Op[] = [];
   private held = new Map<string, { fields: Partial<Annotation>; timer: ReturnType<typeof setTimeout> }>();
   private busy = false;
+  /** 最近一次完整载入草稿的操作；未载入或正在读取时为 null。 */
+  private loadedDraft: Extract<Op, { kind: "reload" }> | null = null;
   private failed: string | null = null;
   private lost: string | null = null;
   /** 自上次 flush 以来有改动被服务端拒绝作废。 */
@@ -169,12 +171,16 @@ export class DraftSync {
   }
 
   /**
-   * 提交前：发出全部还没发的改动，等队列清空。只有当前本地内容确实已被服务端确认才返回修订号；
-   * 保存失败、失去编辑权、有改动被服务端拒绝作废都抛错——此时不能提交。
+   * 提交前必须已经载入完整草稿；只等待用户看得到的改动落盘，不在提交时取编辑权或重试读草稿。
+   * 只有当前本地内容确实已被服务端确认才返回修订号。
    */
   async flush(): Promise<number> {
+    const shownDraft = this.loadedDraft;
+    if (!this.lost && (!shownDraft || this.queue.some((op) => op.kind === "acquire" || op.kind === "reload"))) {
+      if (this.failed) throw new Error(`草稿没有保存成功，没有提交：${this.failed}。请点“重试保存”，确认草稿内容后再提交`);
+      throw new Error("草稿还在载入，没有提交。请等完整草稿显示后再提交");
+    }
     this.releaseAll();
-    void this.pump(); // 失败状态下也重试一次
     await new Promise<void>((resolve) => {
       this.waiters.push(resolve);
       this.notify();
@@ -186,6 +192,7 @@ export class DraftSync {
       this.dropped = null;
       throw new Error(`有改动被服务端拒绝作废了（${why}），页面已恢复成服务端的内容，没有提交；请确认页面上的内容后再提交`);
     }
+    if (shownDraft !== this.loadedDraft) throw new Error("页面刚重新载入了草稿，没有提交；请确认页面上的内容后再提交");
     return this.revision;
   }
 
@@ -289,9 +296,11 @@ export class DraftSync {
         return;
       }
       case "reload": {
+        this.loadedDraft = null;
         const draft = await loadDraft(sha);
         this.revision = draft.revision;
         if (!this.disposed) this.h.onReload(draft.annotations.map((a) => ({ ...a, ...this.pendingFor(a.id) })));
+        this.loadedDraft = op;
         return;
       }
       case "acquire": {
