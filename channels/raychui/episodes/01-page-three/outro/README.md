@@ -24,7 +24,7 @@
 2. 重做录音和数据：
 
    ```bash
-   export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media
+   export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media
    channels/raychui/episodes/01-page-three/outro/make
    ```
 

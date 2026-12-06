@@ -13,7 +13,7 @@ from pathlib import Path
 import build12_opening as b
 
 EP = Path(__file__).resolve().parents[1]
-MEDIA = Path(os.environ.get("RAYCHUI_MEDIA_ROOT", "/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media"))
+MEDIA = Path(os.environ.get("RAYCHUI_MEDIA_ROOT", "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media"))
 FULL = "episodes/01-page-three/assets/full/"  # 本期 #13 素材（相对素材根）
 V = b.V
 r3 = b.r3

@@ -5,7 +5,7 @@
 所有命令都通过本目录的 `zig` 运行（它用 `uv` 按 `uv.lock` 装好 Python 3.13 和锁定的 Pillow / numpy）。先设好频道大文件库：
 
 ```bash
-export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media   # 本机取值
+export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media   # 本机取值
 ```
 
 ## 取用

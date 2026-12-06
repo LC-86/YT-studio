@@ -31,7 +31,7 @@ CHECKS_VIDEO=1 $C test                              # 连成片一起：v11 原�
 例：v11 全套
 
 ```bash
-export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media
+export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media
 V11=$RAYCHUI_MEDIA_ROOT/reference/v11
 $C rules --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --assets $V11/assets --report /tmp/v11-check
 $C review --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --out /tmp/v11-check/review.mp4 --report /tmp/v11-check/report.json

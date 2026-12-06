@@ -33,7 +33,7 @@ sys.path.insert(0, str(HERE))
 import build12_opening as b  # noqa: E402
 
 EP = HERE.parent
-MEDIA = Path(os.environ.get("RAYCHUI_MEDIA_ROOT", "/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media"))
+MEDIA = Path(os.environ.get("RAYCHUI_MEDIA_ROOT", "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media"))
 LIB = "@paper/"
 SCREEN_W, SCREEN_H = 1280, 720  # 当前画面尺寸；Checker 按 route.json 的 frame 改写（use_frame）
 TAPE = (130, 572, 1150, 716)

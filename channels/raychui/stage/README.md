@@ -11,7 +11,7 @@
 ```bash
 cd channels/raychui/stage
 npm ci
-export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/samples/raychui/channel-media   # 本机取值
+export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media   # 本机取值
 npm run media -- verify      # 核对大文件库与清单 media.sha256；缺了用 `npm run media -- sync` 从 v11 工程（只读）重新生成
 ../parts/parts media verify   # 纸面部件库的贴图（paper/）；缺了用 `../parts/parts media sync`
 ```
