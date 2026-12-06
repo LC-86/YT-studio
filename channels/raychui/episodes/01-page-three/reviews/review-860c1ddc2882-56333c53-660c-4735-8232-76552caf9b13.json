@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "56333c53-660c-4735-8232-76552caf9b13",
+  "sha256": "860c1ddc2882e080b331d7352a3a84deb5ba8459bbf4dccc6811ed493d00ee3f",
+  "fps": 60,
+  "duration": 636.935,
+  "frameCount": 38216,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-06T10:03:22.874Z",
+  "annotations": [
+    {
+      "id": "dd2d1cec-5198-4b29-a14b-8891ebfe24e9",
+      "startFrame": 37297,
+      "startSeconds": 621.616667,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "在最后一句台词结束之后，到小炸跳出来的这个间隙中，是一段空白。\n怎么样能够增加一个音效，让这段空白不那么冷场？",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "screenshot": "review-860c1ddc2882-56333c53-660c-4735-8232-76552caf9b13-01.png"
+    }
+  ],
+  "previousReviewId": "8f6d0fd4-02fb-46d9-8aae-ca50e4ed8a03",
+  "previousReviewIds": [
+    "8f6d0fd4-02fb-46d9-8aae-ca50e4ed8a03"
+  ],
+  "recheck": [
+    {
+      "annotationId": "d4a45720-835d-439d-af57-258fc0eac8c9",
+      "text": "这里应该增加一个 Sam 的 X 账号的头像，会让这个画面看上去更有效果一点",
+      "startFrame": 36304,
+      "response": "已加：10:02.92（602.92 秒）Sam Altman 的博客题头卡擦出完成的一刻，他 X 账号 @sama 的头像做成频道纸风格的圆形贴纸（白边、细墨线、手写“@sama on X”小纸条），弹上题头卡右上角，配一下轻 pop；之后一直留在纸上，605.07 秒这句时在画面里，片尾全景也能看到。头像取自 X 公开图床 pbs.twimg.com（经 api.fxtwitter.com/sama 公开资料查到地址，未登录）。除这张贴纸和那一下 pop，画面和声音与 v6 相同。",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 13,
+  "registrationId": "reg-13-860c1ddc2882"
+}
