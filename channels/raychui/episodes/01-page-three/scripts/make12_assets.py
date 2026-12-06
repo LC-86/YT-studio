@@ -32,6 +32,13 @@
 
 - card-decision-1/2/3.png   决定卡第 3 版：FOR 在上、AGAINST 在下，都靠左（三张叠着摊开时两个表头都露全）
 - *-shadow.png              41–72 秒各张白卡下面垫的深投影（卡面模糊放大，比撕边图自带的投影深、散得开）
+
+#13 全片第 6 版（主编对 v5 第 1 条：开场第一帧不要摆满）加 --v6，只新增文件，输出到 assets/opening-v6/：
+
+    RAYCHUI_MEDIA_ROOT=… uv run --with pillow --with numpy python -I scripts/make12_assets.py --v6
+
+- page3-sheet-base.png  第三页空模板（表头、空图表、表格行名；撕边同第 2 版）
+- page3-last.png        上季的柱形和数字（透明底）；page3-tab.png  PAGE 3 页签（透明底，只有页签）
 """
 
 import json
@@ -122,10 +129,12 @@ def bar_geom(left, right):
     return (mid - 92, mid - 12), (mid + 12, mid + 92)  # 上季柱、本季柱的左右
 
 
-def page3_sheet(path: Path):
+def page3_sheet(path: Path, last: bool = True, page_no: bool = True):
+    """last=False：不画上季的柱形和数字（#13 v6 开场的空模板，上季数字另做一层 page3_last）；page_no=False：右上角不印小页码。"""
     c = Canvas(SHEET_W, SHEET_H)
     c.text((40, 22), "Q3 BUSINESS REVIEW", font(600, 17), GREY, spacing=2.2)
-    c.text((SHEET_W - 40, 22), "Page 3", font(600, 17), GREY, anchor="ra")
+    if page_no:
+        c.text((SHEET_W - 40, 22), "Page 3", font(600, 17), GREY, anchor="ra")
     c.line(40, 56, SHEET_W - 40, 56, RULE, 2)
     c.text((40, 74), "Orders & revenue", font(700, 34), NAVY)
     # 图例
@@ -133,16 +142,15 @@ def page3_sheet(path: Path):
     c.text((64, 129), "Last quarter", font(500, 15), GREY)
     c.rect(186, 130, 202, 146, fill=THIS)
     c.text((210, 129), "This quarter", font(500, 15), GREY)
+    last_on = last
     for title, left, right, last, _this, top, fmt in CHARTS:
         c.text((left, CH_TOP - 4), title, font(600, 16), GREY)
         for k in range(1, 4):  # 浅色刻度线
             y = CH_BASE - (CH_BASE - CH_TOP - 24) * k / 3
             c.line(left, y, right, y, (236, 238, 241, 255), 1)
         c.line(left, CH_BASE, right, CH_BASE, RULE, 2)
-        (l0, l1), _ = bar_geom(left, right)
-        h = (CH_BASE - CH_TOP - 24) * last / top
-        c.rect(l0, CH_BASE - h, l1, CH_BASE, fill=LAST)
-        c.text(((l0 + l1) / 2, CH_BASE - h - 6), fmt(last), font(600, 16), GREY, anchor="md")
+        if last_on:
+            _last_bar(c, left, right, last, top, fmt)
     # 表格
     c.text((COL_LAST_R, 396), "Last quarter", font(600, 16), GREY, anchor="ra")
     c.text((COL_THIS_R, 396), "This quarter", font(600, 16), GREY, anchor="ra")
@@ -150,10 +158,28 @@ def page3_sheet(path: Path):
     for i, (name, last, _this) in enumerate(TABLE):
         y = ROW_Y0 + i * ROW_H
         c.text((40, y + 4), name, font(500, 22), INK)
-        c.text((COL_LAST_R, y), last, font(600, 26), INK, anchor="ra")
+        if last_on:
+            c.text((COL_LAST_R, y), last, font(600, 26), INK, anchor="ra")
         c.line(40, y + ROW_H - 6, 720, y + ROW_H - 6, (236, 238, 241, 255), 1)
     c.text((40, SHEET_H - 34), "Illustrative figures", font(500, 17), LIGHT)
     c.text((SHEET_W - 40, SHEET_H - 34), "3", font(600, 17), LIGHT, anchor="ra")
+    c.save(path)
+
+
+def _last_bar(c, left, right, last, top, fmt):
+    (l0, l1), _ = bar_geom(left, right)
+    h = (CH_BASE - CH_TOP - 24) * last / top
+    c.rect(l0, CH_BASE - h, l1, CH_BASE, fill=LAST)
+    c.text(((l0 + l1) / 2, CH_BASE - h - 6), fmt(last), font(600, 16), GREY, anchor="md")
+
+
+def page3_last(path: Path):
+    """#13 v6：上季的柱形和数字，和 page3_sheet 同尺寸、同坐标，透明底（同 page3_q3 的叠法）。"""
+    c = Canvas(SHEET_W, SHEET_H, bg=(0, 0, 0, 0))
+    for _title, left, right, last, _this, top, fmt in CHARTS:
+        _last_bar(c, left, right, last, top, fmt)
+    for i, (_name, last, _this) in enumerate(TABLE):
+        c.text((COL_LAST_R, ROW_Y0 + i * ROW_H), last, font(600, 26), INK, anchor="ra")
     c.save(path)
 
 
@@ -501,6 +527,57 @@ def main_v3():
         print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {out_rel}/{p.name}")
 
 
+# ---------------------------------------------------------------- #13 全片 v6：开场第三页拆层
+# 主编对全片 v5 第 1 条：第一帧不能已经摆满报表。把第 2 版第三页拆成三层，开场由小炸逐项带出：
+# - page3-sheet-base.png  纸、撕边、投影、表头和空的图表与表格（没有上季数字、没有页签）；撕边种子和存图倍数同第 2 版，纸边形状不变
+# - page3-last.png        上季的柱形和数字（透明底，叠在 window 上，同 page3-q3 的叠法）
+# - page3-tab.png         藏青色 PAGE 3 页签，只有页签那一小块（透明底），布局里单独放
+# 三层叠起来和第 2 版的 page3-sheet.png 一样（main_v6 里逐像素核对）。只新增文件，第 1–3 版的图不动。
+TAB_BOX = (SHEET_W - 176, 6, SHEET_W - 34, 50)  # 页签在第三页上的位置（同 page3_sheet_v2）
+
+
+def page3_tab(path: Path):
+    x0, y0, x1, y1 = TAB_BOX
+    c = Canvas(x1 - x0, y1 - y0, bg=(0, 0, 0, 0))
+    c.rect(0, 0, x1 - x0, y1 - y0, fill=NAVY, radius=8)
+    c.text((SHEET_W - 105 - x0, 28 - y0), "PAGE 3", font(800, 24), WHITE, anchor="mm", spacing=0)
+    c.save(path)
+
+
+def main_v6():
+    out_rel = "episodes/01-page-three/assets/opening-v6"
+    out = MEDIA / out_rel
+    out.mkdir(parents=True, exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    global SAVE_K
+    flat = WORK / "v6-page3-base-flat.png"
+    SAVE_K = HD_K
+    page3_sheet(flat, last=False, page_no=False)
+    page3_last(out / "page3-last.png")
+    page3_tab(out / "page3-tab.png")
+    SAVE_K = 1.0
+    info = {"page3-sheet-base": parts_make("edge", "--style", "torn", "--in", str(flat), "--seed", "3", *scale_args(HD_K, 1.0),
+                                           "--out", str(out / "page3-sheet-base.png"))}
+    # 核对：三层叠起来和第 2 版整张第三页的差
+    v2 = Image.open(MEDIA / "episodes/01-page-three/assets/opening-v2/page3-sheet.png").convert("RGBA")
+    base = Image.open(out / "page3-sheet-base.png").convert("RGBA")
+    win = info["page3-sheet-base"]["window"]
+    comp = base.copy()
+    comp.alpha_composite(Image.open(out / "page3-last.png").convert("RGBA"), (win["x"], win["y"]))
+    k = win["width"] / SHEET_W
+    comp.alpha_composite(Image.open(out / "page3-tab.png").convert("RGBA"), (win["x"] + round(TAB_BOX[0] * k), win["y"] + round(TAB_BOX[1] * k)))
+    import numpy as np  # noqa: PLC0415
+
+    d = np.abs(np.asarray(comp, dtype=np.int16) - np.asarray(v2, dtype=np.int16)).max(axis=2)
+    info["check"] = {"maxDiff": int(d.max()), "pixelsOver16": int((d > 16).sum()), "pixelsOver48": int((d > 48).sum())}
+    (out / "info.json").write_text(json.dumps(info, indent=1) + "\n")
+    print(json.dumps(info), file=sys.stderr)
+    import hashlib
+
+    for p in sorted(out.glob("*.png")):
+        print(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {out_rel}/{p.name}")
+
+
 # ---------------------------------------------------------------- 工序
 def scale_args(k: float, k0: float) -> list:
     """存图倍数从 k0 升到 k：撕边按 k0 时的样子放大 k/k0 倍；没升就不加参数（输出与以前逐字节相同）。"""
@@ -541,4 +618,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main_v3() if "--v3" in sys.argv else main_v2() if "--v2" in sys.argv else main()
+    main_v6() if "--v6" in sys.argv else main_v3() if "--v3" in sys.argv else main_v2() if "--v2" in sys.argv else main()

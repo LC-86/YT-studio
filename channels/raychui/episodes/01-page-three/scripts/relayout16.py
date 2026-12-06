@@ -20,6 +20,9 @@ v5（第二轮检查后）另加：PLACE / MOVE（镜像站里几件物件改位
 改从左边铺开）、J_DECO（J 站装饰缩小挪进取景）、BEATS（几段站内走位改写，见 reach16.py 自查）、DOODLES（转场空纸上的小物件）、
 站标题和大图标只在片尾拉远时淡入（TITLES_IN）、纸飞机改成放在 K 站旁边、问句说完才起飞（PLANE_*）、落地后展开成邮件卡（EMAIL_*）、
 片尾取景（FINAL_FRAME）、全景多停（OUTRO_AT）、纸飞机和片尾的音效（plane_sfx / END_SFX）。
+
+v6（主编对全片 v5 的意见第 1–4 条）：开场第三页拆层、由小炸逐项带出（opening_v6、BEATS 第一条、OPEN_SFX）；
+片尾说完即拉远、全景成形即起跳（PULL、OUTRO_AT、TITLES_IN）；全景里没有橙色路线（不再生成 route-trail，第三页路线涂线拉远时淡出 TRAIL_OUT）。
 """
 
 import bisect
@@ -446,6 +449,62 @@ def email_unfold(layout):
     raise KeyError("L-email")
 
 
+# ----------------------------------------------------------------------
+# v6（主编对全片 v5 第 1 条）：开场第一帧不再摆满整张季报。第三页拆成三层（make12_assets.py --v6），开场由小炸逐项带出，
+# 每一项对着口播，都在他做动作时出现（规则 3）。0–1.5 秒他的动作改写见 BEATS 第一条；5.3–6.9 走路、之后各项（7.45 圈数字起）都不动。
+#   0.00–0.80 slap（朝左）   0.25 空模板贴上纸（表头、空图表、表格行名）         “Say you ask…”
+#   0.80–1.50 point（朝左）  1.15 HYPOTHETICAL QUARTERLY MEETING 写出来           “…AI to fill in…”
+#   1.50–3.20 present（原样）1.85 上季的柱形和数字写进去                          “…last quarter’s template”
+#   3.20–4.75 point（原样）  3.40 本季数字写进去、4.50 绿勾（原样）               “with this quarter’s numbers.”
+#   5.30–6.90 walk（原样）   6.30 PAGE 3 页签弹出（他正走向这张纸）               “Your boss turns to page three”
+# ----------------------------------------------------------------------
+OPEN_DIR = "episodes/01-page-three/assets/opening-v6/"
+OPEN_SHEET_AT = 0.25
+OPEN_HYPO = (1.15, 1.65)
+OPEN_LAST = (1.85, 2.65)
+OPEN_TAB_AT = 6.3
+OPEN_UNDER = ("P03-records-orders", "P03-records-tickets")
+OPEN_UNDER_AT = 0.6  # 季报 0.25 贴上、0.55 落稳
+OPEN_TAB = {"x": 940, "y": 42, "width": 142}  # 第三页上 (904, 6)–(1046, 50)，加 window 偏移 36（同 page3_sheet_v2 的页签）
+OPEN_SFX = [  # 音效照开场原有同类的音量
+    {"src": "reference/v11/assets/sfx/thump.wav", "at": round(OPEN_SHEET_AT + 0.02, 3), "volume": 0.46},  # 同 8.9 秒贴便签
+    {"src": "reference/v11/assets/sfx/pop.wav", "at": OPEN_HYPO[0], "volume": 0.22},
+    {"src": "reference/v11/assets/sfx/pop.wav", "at": OPEN_LAST[0], "volume": 0.22},
+    {"src": "reference/v11/assets/sfx/pop-hi.wav", "at": OPEN_TAB_AT, "volume": 0.22},
+]
+
+
+def spring(t0, frm):
+    return {"spring": {"start": t0, "damping": 12, "stiffness": 220, "mass": 0.45}, "from": frm, "to": 1}
+
+
+def opening_v6(layout):
+    st = next(s for s in layout["stations"] if s["id"] == "page3")
+    g = next(e for e in st["elements"] if e.get("id") == "P01-page3")
+    t0, t1 = OPEN_SHEET_AT, round(OPEN_SHEET_AT + 0.3, 3)
+    g["show"] = [{"from": t0}]  # 贴上去：同 8.9 秒便签的样子（从上方落下、略大、转正）
+    g["opacity"] = {"keys": [{"t": t0, "v": 0}, {"t": round(t0 + 0.15, 3), "v": 1, "ease": "cubic"}]}
+    g["translateY"] = {"keys": [{"t": t0, "v": -40}, {"t": t1, "v": 0, "ease": "cubic"}]}
+    g["scale"] = {"keys": [{"t": t0, "v": 1.06}, {"t": t1, "v": 1, "ease": "cubic"}]}
+    for e in st["elements"]:  # 两张记录（25.75 秒滑出）原来藏在整张季报底下，季报不在时会露出来：等季报贴稳再放上纸（仍压在季报底下）
+        if e.get("id") in OPEN_UNDER:
+            e["show"] = [{"from": OPEN_UNDER_AT}]
+    kids = []
+    for c in g["children"]:
+        if c["id"] == "P01-sheet-paper":
+            c = {**c, "src": OPEN_DIR + "page3-sheet-base.png"}
+            kids.append(c)
+            kids.append({"type": "image", "id": "P01-last", "src": OPEN_DIR + "page3-last.png", "x": 36, "y": 36, "width": 1080,
+                         "wipe": {"keys": [{"t": OPEN_LAST[0], "v": 0}, {"t": OPEN_LAST[1], "v": 1}]}, "show": [{"from": OPEN_LAST[0]}]})
+            kids.append({"type": "image", "id": "P01-tab", "src": OPEN_DIR + "page3-tab.png", **OPEN_TAB,
+                         "opacity": spring(OPEN_TAB_AT, 0), "scale": spring(OPEN_TAB_AT, 0.6), "show": [{"from": OPEN_TAB_AT}]})
+            continue
+        if c["id"] == "P01-hypothetical":
+            c = {**c, "wipe": {"keys": [{"t": OPEN_HYPO[0], "v": 0}, {"t": OPEN_HYPO[1], "v": 1}]}, "show": [{"from": OPEN_HYPO[0]}]}
+        kids.append(c)
+    g["children"] = kids
+
+
 def relayout(layout):
     layout = copy.deepcopy(layout)
     layout["canvas"] = {**layout["canvas"], "width": W, "height": H}
@@ -465,13 +524,17 @@ def relayout(layout):
             if e.get("id") in REVEAL_AT and "show" not in e:
                 e["show"] = [{"from": REVEAL_AT[e["id"]]}]
     layout["stations"] = stations
+    opening_v6(layout)
     email_unfold(layout)
     decor = []
     for d in layout.get("decor", []):
         if d["id"] == "margins13":  # v3 下排空纸的页边小件，新画布另补
             continue
         b = BLOCKS["P"]
-        decor.append({**d, "elements": [move_decor_el(e, b["dx"], b["dy"]) for e in d["elements"]]})
+        els = [move_decor_el(e, b["dx"], b["dy"]) for e in d["elements"]]
+        if d["id"] == "trail":  # v6：第三页下面那道淡珊瑚色的路线涂线，正文照旧，拉远时淡出，全景里看不到（主编 v5 第 4 条）
+            els = [dict(e, opacity={"keys": [{"t": PULL[0], "v": 1}, {"t": TRAIL_OUT, "v": 0}]}) for e in els]
+        decor.append({**d, "elements": els})
     layout["decor"] = decor
     return layout
 
@@ -579,8 +642,12 @@ def resample(pts, step):
     return out
 
 
+TRAIL_OUT = 621.6  # 第三页路线涂线拉远开始后 1 秒淡没（此时画面约放宽到 2.4 倍，标题才开始淡入）
+
+
 def trail_decor(route, below=28):
-    """v11 式轨迹涂线：走路段一条连续线（两笔：深珊瑚 + 珊瑚），纸飞机那段画虚线。全景尺度下要看得见，线宽按全景算。"""
+    """v6 起不再放进数据（主编 v5 第 4 条：全景里不要橙色路线），留作 v4、v5 数据的出处。
+    v11 式轨迹涂线：走路段一条连续线（两笔：深珊瑚 + 珊瑚），纸飞机那段画虚线。全景尺度下要看得见，线宽按全景算。"""
     to_plane = trail_points(route, 0, PLANE_WALK[0], below=below) + [(PLANE[0][0], PLANE[0][1] + below)]  # 走到平放的飞机那儿
     walk = d_of(to_plane) + " " + d_of(trail_points(route, T7[2], END, below=below))  # 纸飞机那段断开
     pts = [(x, y + below) for x, y in resample(PLANE, 60)]
@@ -636,8 +703,9 @@ def icons():
     ]
 
 
-# v5：站标题、片名、大图标是全景的注解，片中不在纸上（v4 在换行斜坡和飞行时从画面里掠过），片尾拉远时和轨迹涂线一起淡入
-TITLES_IN = (624.2, 625.9)
+# v5：站标题、片名、大图标是全景的注解，片中不在纸上（v4 在换行斜坡和飞行时从画面里掠过），片尾拉远时淡入。
+# v6：随片尾提前 2.6 秒（PULL），仍是拉远开始 1.0 秒后起、全景成形时淡入完（main 里核对和 PULL 对得上）
+TITLES_IN = (621.6, 623.3)
 
 
 def titles_decor(fade=True):
@@ -831,11 +899,16 @@ def placement_report(layout_new, route, cov, cell=25):
 # 整条路线：块内按块搬（镜头 scale × KS、镜像块小炸朝向翻转），站间斜坡重排，K→第三页纸飞机，片尾拉到全景
 # ======================================================================
 FPS_KEYS = 30  # 生成的镜头关键帧密度（每秒）
-LAST_WORD = 620.58  # 本期最后一个词说完
+LAST_WORD = 620.58  # 本期最后一句字幕撤下（最后一个词 “over.” 620.23 说完）
 HOLD_FROM = 620.0  # v3 在这之后已开始收尾拉远；新片在这里先停住
-PULL = (623.2, 625.9)  # 拉到全景（小炸欢呼引出，检查规则 2 认 wave / cheer 为拉远的原因）。最后的卡 618.1 出现，审稿要独留 5 秒
-OUTRO_AT = 628.9  # 全景停 3 秒后小炸起跳（npm run outro --at）。v4 停 1.5 秒，第一眼看全图的时间偏短
-TRAIL_DRAW = (623.3, 625.9)  # 轨迹涂线在拉远时一笔画出来
+# v6（主编对全片 v5 第 2、3 条：不要“空白等待”，即同一时段既无口播、又无画面动作、又无镜头变化）：
+# - 最后一个词 620.23 说完，620.3 小炸欢呼（下蹲起跳），620.6 镜头开始拉远（v5 是说完后干等 3 秒，623.2 才拉）；
+#   拉远时长不变（2.7 秒），623.3 全景成形；
+# - 全景成形那一刻小炸就起跳（OUTRO_AT = PULL[1]），跳到镜头前 1.1 秒，1.3 秒开口（v5 全景停 3 秒才跳，开口在 630.2）。
+#   全景在结束语的 12 秒里一直在他身后。
+# 最后的卡 618.1 出现，独留到拉远开始约 2.5 秒（v5 约 5.1 秒；审稿原要独留 5 秒），见《整片制作记录》v6“需主编确认”。
+PULL = (620.6, 623.3)  # 拉到全景（小炸欢呼引出，检查规则 2 认 wave / cheer 为拉远的原因）
+OUTRO_AT = PULL[1]  # 小炸起跳（npm run outro --at），结束语录音 OUTRO_AT + 1.3 开始
 # 最后一句到拉远前的取景（617.6 秒起）：第三页整张（左沿的 Q3 BUSINESS REVIEW、上沿的 PAGE 3 页签）、末卡、小炸都在画内，
 # 末卡底边 1806 在字幕胶带上沿 1813 之上。v4 沿用 v3 的取景，切掉了标题开头和页签上半
 FINAL_FRAME = (7272, 1534, 1.14)
@@ -1276,6 +1349,8 @@ ZIG_STEPS = [
 # 起止之间的路线点和动作整段换掉；关键帧首尾必须和原路线同一位置（之后接原路线），动作要首尾相接铺满起止。
 # 显现时刻、口播都不动；每段改完 reach16.py 量手（教鞭尖、笔尖）到显现物的距离和朝向。
 BEATS = [
+    (0.0, 1.5, None, [(0.0, 0.8, "slap", "left"), (0.8, 1.5, "point", "left")],
+     "v6 开场：原来 0–1.5 秒站着讲（第一帧季报已摆满）；改成先朝左拍出空模板（0.25），再朝左指出 HYPOTHETICAL 标注（1.15），见 opening_v6"),
     (75.85, 85.5, None, [
         (75.85, 75.9, "talk", "left"), (75.9, 76.85, "point", "left"), (76.85, 76.9, "talk", "left"), (76.9, 77.45, "walk", "left"),
         (77.45, 77.74, "talk", "left"), (77.74, 78.54, "slap", "left"), (78.54, 80.38, "talk", "left"), (80.38, 81.18, "slap", "right"),
@@ -1495,18 +1570,13 @@ def transform_route(route):
     r["zig"]["source"] = {**r["zig"]["source"], "items": {**r["zig"]["source"]["items"], **PLANE_ITEMS}}
     # 原有音效：纸飞机那段的去掉；591.7 那下 thump 是 v3 拍出邮件卡的声音，邮件卡改成从飞机展开（plane_sfx 里的 pop）
     old = [x for x in route.get("sfx", []) if not (T7[1] <= x["at"] <= T7[2]) and abs(x["at"] - 591.7) > 1e-6 and x["at"] < OUTRO_AT]
-    r["sfx"] = sorted(old + plane_sfx() + END_SFX, key=lambda x: x["at"])
+    r["sfx"] = sorted(old + OPEN_SFX + plane_sfx() + END_SFX, key=lambda x: x["at"])
     return r
 
 
-def trail_with_draw(route):
-    d = trail_decor(route)
-    for p in d["elements"][0]["paths"]:
-        p["draw"] = {"keys": [{"t": TRAIL_DRAW[0], "v": 0}, {"t": TRAIL_DRAW[1], "v": 1}]}
-    return d
-
-
 def main():
+    assert abs(TITLES_IN[1] - PULL[1]) < 1e-6 and abs(TITLES_IN[0] - (PULL[0] + 1.0)) < 1e-6, "TITLES_IN 要跟着 PULL 改"
+    assert PULL[0] < TRAIL_OUT <= PULL[1]
     args = sys.argv[1:]
     layout = json.loads((EP / "layout.json").read_text())
     route = json.loads((EP / "route.json").read_text())
@@ -1518,7 +1588,7 @@ def main():
     if "--still" in args:
         out = Path(args[args.index("--still") + 1])
         out.mkdir(parents=True, exist_ok=True)
-        new_layout["decor"] = [trail_decor(route)] + new_layout["decor"] + [doodles(), titles_decor(fade=False)]
+        new_layout["decor"] = new_layout["decor"] + [doodles(), titles_decor(fade=False)]  # v6：全景里没有轨迹涂线（主编 v5 第 4 条）
         (out / "layout.json").write_text(json.dumps(new_layout, ensure_ascii=False, indent=1) + "\n")
         (out / "route.json").write_text(json.dumps(still_route(route), ensure_ascii=False, indent=1) + "\n")
         (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n")
@@ -1526,7 +1596,7 @@ def main():
     if "--full" in args:
         out = Path(args[args.index("--full") + 1])
         out.mkdir(parents=True, exist_ok=True)
-        new_layout["decor"] = [trail_with_draw(route)] + new_layout["decor"] + [doodles(), titles_decor()]
+        new_layout["decor"] = new_layout["decor"] + [doodles(), titles_decor()]  # v6：拉远时不再画轨迹涂线（主编 v5 第 4 条）
         (out / "layout.json").write_text(json.dumps(new_layout, ensure_ascii=False, indent=1) + "\n")
         (out / "route.json").write_text(json.dumps(transform_route(route), ensure_ascii=False, indent=1) + "\n")
         (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1) + "\n")
