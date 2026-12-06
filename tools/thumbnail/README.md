@@ -60,27 +60,26 @@ uv run tools/thumbnail/compose.py compare --template <模板> --out-dir <输出�
 
 ## 实测：同一张底图、三句长短不同的文案
 
-2026-12-06 运行。底图是 `channels/raychui/thumbnail/zig-ink-base.png`，输出在 `/Volumes/MySSD/80-Runtime/tmp/yt-thumb-compose-test/`：`1-ep01.png`、`2-short.png`、`3-long.png`、各自的 `-168.png`，以及 `compare.html`。
+2026-12-06 运行，模板按 RayChui 定稿 E 版调整后（文字区右界 720、字高下限 120）。底图是 `channels/raychui/thumbnail/zig-bold-base.png`，输出在 `/Volumes/MySSD/80-Runtime/tmp/yt-thumb-compose-test/`：`1-ep01.png`、`2-long.png`、各自的 `-168.png`，以及 `compare.html`。
 
 ```console
 $ uv run -q tools/thumbnail/compose.py text --template channels/raychui/thumbnail/template.json \
-    --base channels/raychui/thumbnail/zig-ink-base.png --out-dir /Volumes/MySSD/80-Runtime/tmp/yt-thumb-compose-test \
+    --base channels/raychui/thumbnail/zig-bold-base.png --out-dir /Volumes/MySSD/80-Runtime/tmp/yt-thumb-compose-test \
     --name 1-ep01 --line1 '5 SECONDS?' --line2 'TRY [0.2s]'
-已写出 …/1-ep01.png（0.78 MB）和 1-ep01-168.png
-  字号 155、字高 134 px、字距 +0 px；高亮框 [275, 391, 586, 579]；可用右边界 第 1 行 800、第 2 行 641
-  通过　字高：134 px（范围 120–140，下限 104）；字号 155，字距 +0 px
-  通过　出界：画面边：字和框占 (57, 189, 752, 598)，离画面边至少 16 px
+已写出 …/1-ep01.png（0.87 MB）和 1-ep01-168.png
+  字号 149、字高 128 px、字距 -6 px；高亮框 [255, 382, 536, 562]；可用右边界 第 1 行 679、第 2 行 620
+  通过　字高：128 px（范围 120–140，下限 120）；字号 149，字距 -6 px
+  通过　出界：画面边：字和框占 (57, 189, 672, 580)，离画面边至少 16 px
   通过　出界：时长标签区：时长标签区 [1130, 650, 1280, 720] 无字
   通过　出界：压到角色或道具：字和框压到底图里角色或道具的像素 0 个（允许 0）
   通过　框内对比度：框底平均色 #EE0000 对框内字 #FFFFFF：4.53:1（要求 ≥ 3.0）
-  通过　大字对比度：第 1 行字周围纸底对大字：17.37:1（要求 ≥ 4.5）
+  通过　大字对比度：第 1 行字周围纸底对大字：17.40:1（要求 ≥ 4.5）
 ```
 
 | 文案 | 字号 / 字高 / 字距 | 高亮框 | 结果 |
 |---|---|---|---|
-| 第一期 `5 SECONDS?` / `TRY [0.2s]` | 155 / 134 px / 0 | 275–586，宽 311 | 全部通过，原样放下 |
-| 短句 `ASK BETTER` / `GET [10x]` | 155 / 134 px / 0 | 271–518，宽 247：框随字变窄 | 全部通过 |
-| 长句 `REPORT DONE.` / `WHY [-19%]?` | 125 / 108 px / −4 px | 267–567 | 第 2 行原字号会压到秒表，于是先缩字距、再降字号到放得下。字高低于 120 报“提醒”，其余通过，退出码 0 |
-| 太长 `YOUR BOSS ASKED` / `ANSWER IN [30s]` | — | — | 不出图，退出码 1：`文案太长：字高降到下限 104 px、字距缩到 -0.04 em 仍放不下（第 1 行需 783/805 px，第 2 行需 731/641 px）。请缩短文案` |
+| 第一期 `5 SECONDS?` / `TRY [0.2s]` | 149 / 128 px / −6 px | 255–536，宽 281 | 全部通过，和定稿图 `zig-bold-final.png` 逐像素一致 |
+| 长句 `STOP FILLING` / `ASK [WHY?]` | 145 / 124 px / −5 px | 265–605，宽 340 | 第 1 行原字号超出文字区右界 720，于是先缩字距、再降字号。全部通过 |
+| 太长 `REPORT DONE.` / `WHY [-19%]?` | — | — | 不出图，退出码 1：`文案太长：字高降到下限 120 px、字距缩到 -0.04 em 仍放不下（第 1 行需 701/720 px，第 2 行需 701/620 px）。请缩短文案` |
 
-另用一个合成的圆形标志试了 `--logo`：标志高 134 px 放在第 1 行前，检查全部通过。
+按这张底图，第 1 行约 12 个 Anton 字符以内、第 2 行（含高亮框）比第 1 行再短一点，能放在 120 px 以上。
