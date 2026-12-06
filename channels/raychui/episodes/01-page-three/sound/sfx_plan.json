@@ -73,7 +73,7 @@
    "kind": "重点",
    "src": "sfx/kenney/book-place-1.wav",
    "rel_db": -16,
-   "what": "P04 三张决策卡拍出"
+   "what": "P04 便签 “THEN WHAT HAPPENS AFTER THAT?” 拍出"
   },
   {
    "at": 71.95,
@@ -83,7 +83,7 @@
    "what": "第三页 → C 站（C 章：我们习惯交给 AI 多大的事）"
   },
   {
-   "at": 94.1,
+   "at": 93.98,
    "kind": "重点",
    "src": "sfx/kenney/card-place-4.wav",
    "rel_db": -16,
@@ -97,14 +97,14 @@
    "what": "P12 崩溃报告卡"
   },
   {
-   "at": 198.14,
+   "at": 197.65,
    "kind": "章节转场",
    "src": "sfx/kenney/book-flip-1.wav",
    "rel_db": -15,
    "what": "D → 首页一组（E 章：标题更漂亮了，谁查过故障）"
   },
   {
-   "at": 219.31,
+   "at": 219.185,
    "kind": "重点",
    "src": "sfx/kenney/card-place-3.wav",
    "rel_db": -16,
@@ -125,7 +125,7 @@
    "what": "首页 → H 站（H 章：橱窗设计师会看哪里）"
   },
   {
-   "at": 398.3,
+   "at": 398.0,
    "kind": "重点",
    "src": "sfx/kenney/card-place-4.wav",
    "rel_db": -16,
@@ -146,7 +146,7 @@
    "what": "P31 时间尺拍出（10 秒 / 5 秒 / 0.2 秒）"
   },
   {
-   "at": 496.33,
+   "at": 495.85,
    "kind": "章节转场",
    "src": "sfx/kenney/book-flip-1.wav",
    "rel_db": -15,
@@ -174,7 +174,7 @@
    "what": "J → K 站（K 章：没有望远镜的人能问什么）"
   },
   {
-   "at": 551.75,
+   "at": 551.65,
    "kind": "重点",
    "src": "sfx/kenney/card-place-4.wav",
    "rel_db": -16,
@@ -195,14 +195,14 @@
    "what": "纸飞机落地，展开成邮件卡"
   },
   {
-   "at": 617.94,
+   "at": 617.79,
    "kind": "重点",
    "src": "sfx/kenney/card-place-3.wav",
    "rel_db": -16,
    "what": "P42 最后一张卡"
   },
   {
-   "at": 620.85,
+   "at": 620.45,
    "kind": "章节转场",
    "src": "sfx/kenney/book-flip-1.wav",
    "rel_db": -15,

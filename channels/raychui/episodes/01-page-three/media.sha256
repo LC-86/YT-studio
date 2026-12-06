@@ -546,7 +546,7 @@ a91ea9d820ec585365d5b6851dff3fb2b8596e36b455a0fb6541b5c09120b18f  episodes/01-pa
 425c14564df7036436fd0274c08678d8fc71243ba2ea79cef14e89ff33c75e24  episodes/01-page-three/full-v6/compare/open-6.6.png
 498bc4fdac77606c9d33877b0b10ef3d8fdf3758f35c0e878e1f0d0ed65cd088  episodes/01-page-three/full-v6/compare/outro-open-v5-630.3-v6-624.7.png
 bf2b0e76cf694141df48a8ef749d3d80a0b9c1876015a49e4596b91f391fcc1a  episodes/01-page-three/full-v6/data/layout.json
-9c0595d76f826046827cd49f2ca5dacda4b431a44e83a18d4b6a5f23956ac28c  episodes/01-page-three/full-v6/data/route.json
+cf00bde4ef9ace634c683de7d1f3b64bcbffa9c29fa03cf9e05cfdc218b12bf2  episodes/01-page-three/full-v6/data/route.json
 3023402d300dd0f73ccabb5aea9f96c1c715071f2463d40c8000b4830fa8e64f  episodes/01-page-three/full-v6/data/words.json
 bdb03e14e84d938c93271ca5bbd875180a83c6c59ef8e3b2280aa567e652be58  episodes/01-page-three/full-v6/segcheck/end-614-636.9.md
 1cdcc634544c6f15a512fa09bcc36daed4ff63f154df2de42d0cb565b5dc0e1f  episodes/01-page-three/full-v6/segcheck/open-0-12.md
@@ -576,3 +576,9 @@ aa74abf0c0bc483ee8a77720c9e557b672508225a8b774fab43245c3abb44e36  sfx/kenney/ui-
 7570c94657a28be5d5a146aa50ad5bbad33dfb5652014a6b6865ef4c292366f2  sfx/kenney/ui-click-5.wav
 dd0c94f510bfcc9e8779dfae024540f6a7100d628059ae385fc3254e53ffbaef  sfx/made/bell-ding.wav
 b9775e9a9784c5f22c6a969c70f8fe70fa9a216f672a0f5c45b351cf423b16f4  sfx/made/whoosh-rev.wav
+b2f4b0e2c23f9b2c882dfdd476255c0bc6693defc70280d37a2c87d4b0de5c4d  episodes/01-page-three/full-v6/01-page-three-full-p01-p42-v6.mp4
+d2ab4d5d84c16e09e35a3ae85b1dae3a6ff424385b74dd078f604461b92a9550  episodes/01-page-three/full-v6/check/report.json
+66715e8beb43be86ca4dc6cb3228a7f8a88942d9275abf2bed787d47e4bc5bcb  episodes/01-page-three/full-v6/check/report.md
+7f8a5df1a5020adf937e9ad3948bd325a42169baf1fdfd971b2a05e9c111521f  episodes/01-page-three/full-v6/review-words.json
+b25ffa1fc7ce65b3cd284eb606af10cfd139cc344624f70d82a1b451eaae0883  episodes/01-page-three/full-v6/v6-audio.wav
+e1a933b5b2be82e8a509ab81d32e75cef4729d4da53eed9a1e8412d365457852  episodes/01-page-three/full-v6/v6-picture.mp4

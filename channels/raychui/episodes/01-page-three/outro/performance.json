@@ -65,44 +65,7 @@
     }
   ],
   "tail": 1.5,
-  "sfx": [
-    {
-      "src": "reference/v11/assets/sfx/whoosh.wav",
-      "volume": 0.3,
-      "action": "jump_in",
-      "offset": 0.24
-    },
-    {
-      "src": "reference/v11/assets/sfx/thump.wav",
-      "volume": 0.44,
-      "action": "jump_in",
-      "offset": 0.78
-    },
-    {
-      "src": "reference/v11/assets/sfx/pop.wav",
-      "volume": 0.26,
-      "action": "point_buttons",
-      "offset": 0.25
-    },
-    {
-      "src": "reference/v11/assets/sfx/click.wav",
-      "volume": 0.3,
-      "action": "press_subscribe",
-      "offset": 0.3
-    },
-    {
-      "src": "reference/v11/assets/sfx/pop-hi.wav",
-      "volume": 0.26,
-      "action": "comment",
-      "offset": 0.3
-    },
-    {
-      "src": "reference/v11/assets/sfx/whoosh.wav",
-      "volume": 0.22,
-      "action": "wave_big",
-      "offset": 0.25
-    }
-  ],
+  "sfx": [],
   "minGap": 0.2,
   "backdrop": {
     "blur": 7,

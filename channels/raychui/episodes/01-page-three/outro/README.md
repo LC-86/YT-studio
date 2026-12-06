@@ -36,18 +36,9 @@
 
 ## 音效
 
-结束语自带音效，和表演一起写在 `performance.json` 的 `sfx` 里，每条跟着一个动作：`{"src", "volume", "action", "offset"}`，时刻 = 这个动作第一次开始 + `offset`。音都取频道已有的 v11 音效（`reference/v11/assets/sfx/`），音量照正片里同类音效：
+2026-12-06 起结束语不再自带音效（`performance.json` 的 `sfx` 为空）。全片音效（含结束语的落地、四个按钮、铃铛）按主编确认的新方案统一写在期目录 `sound/sfx_plan.json`（说明见《音效设计方案.md》），由 `sound/mix.py` 合成成片音轨，并用 `WRITE_ROUTE=1` 写回本期 `route.json` 的 `sfx`。重接结束语、重出数据后要再跑一次 `mix.py`（带 `WRITE_ROUTE=1`）。
 
-| 动作 | 音 | 音量 | 时刻（相对结束语开头） |
-|---|---|---|---|
-| 起跳（jump_in） | whoosh | 0.3 | 0.24 |
-| 落到画面前（jump_in） | thump | 0.44 | 0.78 |
-| 竖大拇指（thumbs_up） | pop | 0.26 | 3.34 |
-| 点订阅（subscribe） | click | 0.3 | 5.12 |
-| 指评论（comment） | pop-hi | 0.26 | 9.72 |
-| 挥手（wave_big） | whoosh | 0.22 | 11.19 |
-
-接到一期时合并工具把这些时刻整体加上 `at`，并进本期 `route.json` 的 `sfx`（本期原有的音效不动）。正片最后那段的欢呼、拉远这两下属于本期路线，不在这里。
+`performance.json` 仍支持 `sfx`（`{"src", "volume", "action", "offset"}`，时刻 = 这个动作第一次开始 + `offset`），接到一期时合并工具把它们整体加上 `at` 并进本期 `sfx`。
 
 ## 接到一期
 
