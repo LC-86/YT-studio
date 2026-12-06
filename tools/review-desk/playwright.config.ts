@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// 浏览器检查必须经 ai-test 在 Docker/虚拟机里运行，见 README。
+// 本机无头运行，不弹窗口：headless 写死在这里，禁止 --headed/--ui/--debug，见 README。
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,

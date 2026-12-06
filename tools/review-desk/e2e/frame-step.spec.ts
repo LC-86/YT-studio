@@ -74,7 +74,7 @@ test("不是 H.264 + AAC 的视频，界面给出原因", async ({ page }) => {
   await expect(page.getByTestId("video")).toHaveCount(0);
 });
 
-// 真实样片检查：只在设置了 REVIEW_DESK_SAMPLE（容器内的样片路径）时运行，样片不进仓库。
+// 真实样片检查：只在设置了 REVIEW_DESK_SAMPLE（样片绝对路径）时运行，样片不进仓库。
 test("真实样片能播放、逐帧前进，并显示校验值", async ({ page }) => {
   const sample = process.env.REVIEW_DESK_SAMPLE;
   test.skip(!sample, "未设置 REVIEW_DESK_SAMPLE");
