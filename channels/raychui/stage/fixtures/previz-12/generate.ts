@@ -7,7 +7,7 @@ import {readFileSync, writeFileSync} from "node:fs";
 import path from "node:path";
 
 const HERE = import.meta.dirname;
-const TIMES = path.resolve(HERE, "../../../episodes/01-page-three/旁白时间表.md");
+const TIMES = path.resolve(HERE, "旁白时间表.md");  // 第一期《旁白时间表》的副本（#14 收库时从期目录复制，期目录那份随中间件清理）
 
 const sec = (s: string) => {
   const [m, rest] = s.split(":");

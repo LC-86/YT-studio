@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 重出纸飞机道具（前后两层）到本期素材根并更新清单；见同目录 README.md。需要 RAYCHUI_MEDIA_ROOT。
+# 重出纸飞机道具（前后两层）到本期素材根并更新清单；配方说明见 channels/raychui/parts/plane.md。需要 RAYCHUI_MEDIA_ROOT。
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 : "${RAYCHUI_MEDIA_ROOT:?需要环境变量 RAYCHUI_MEDIA_ROOT}"

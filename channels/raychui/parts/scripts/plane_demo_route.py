@@ -1,14 +1,15 @@
-"""纸飞机演示数据：K 章末站进纸飞机 → 起飞 → 沿弧线飞约 7,000 画布像素 → 落在第三页 → 走出来（1920×1080，14 秒）。
-写本期路线时照这里的写法：贝塞尔弧线、smoothstep 取时间、按航线切线取俯仰角、镜头跟随。
+"""纸飞机演示数据：站进纸飞机 → 起飞 → 沿弧线飞约 7,000 画布像素 → 落在另一行 → 走出来（1920×1080，14 秒）。
+写路线时照这里的写法：贝塞尔弧线、smoothstep 取时间、按航线切线取俯仰角、镜头跟随。用法见 ../plane.md。
 
-    python3 demo_route.py <输出目录>     # 写 layout.json、route.json、words.json
+    python3 plane_demo_route.py <输出目录> [道具目录]   # 写 layout.json、route.json、words.json
     cd channels/raychui/stage && npm run previz -- --data <输出目录> --assets <素材根> --out <演示.mp4>
 
-素材根要能找到 paper/lab-notes-canvas.png 和 episodes/01-page-three/assets/plane/（例如把大文件库 reference/v11/assets
-下各项和 episodes 链接进一个目录）。
+道具目录是 `parts make plane --out` 出图的目录相对素材根的路径（默认 plane）。素材根要能找到 paper/lab-notes-canvas.png
+和道具目录（例如把大文件库 reference/v11/assets 下各项和出图目录链接进一个目录）。
 """
 import json, math, os, sys
 OUT = sys.argv[1]
+PROP = (sys.argv[2] if len(sys.argv) > 2 else "plane").rstrip("/")
 os.makedirs(OUT, exist_ok=True)
 ITEM = {"anchor": "feet", "dx": -285.13, "dy": -173.0, "width": 538.22, "transformOrigin": "52.976% 83.026%"}
 layout = {
@@ -72,8 +73,8 @@ route = {
       {"item": "plane-front", "start": 2.3, "end": 10.2, "rotate": {"keys": rot}, "onPage": True},
     ],
     "source": {"kind": "library", "items": {
-      "plane-back": {"src": "episodes/01-page-three/assets/plane/back.png", **ITEM, "behind": True},
-      "plane-front": {"src": "episodes/01-page-three/assets/plane/front.png", **ITEM},
+      "plane-back": {"src": f"{PROP}/back.png", **ITEM, "behind": True},
+      "plane-front": {"src": f"{PROP}/front.png", **ITEM},
     }},
   },
   "audio": [], "sfx": [],

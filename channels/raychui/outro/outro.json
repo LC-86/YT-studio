@@ -2,7 +2,7 @@
  "version": 1,
  "text": "If you enjoyed this video, please like, share, save, and subscribe — it's what keeps me going. If there's something you'd like me to cover, leave it in the comments. See you next time.",
  "voice": {
-  "src": "episodes/01-page-three/outro/outro.wav",
+  "src": "outro/outro.wav",
   "at": 1.3,
   "seconds": 10.836,
   "sha256": "7c7240c8f78f18d298fea447362f887962001528f12cba8a6e8c0811b51644b8"
@@ -103,14 +103,14 @@
    "items": [
     {
      "id": "like",
-     "off": "episodes/01-page-three/outro/buttons/v1-like-0.png",
-     "on": "episodes/01-page-three/outro/buttons/v1-like-1.png",
+     "off": "outro/buttons/v1-like-0.png",
+     "on": "outro/buttons/v1-like-1.png",
      "x": 370.8,
      "y": 395.2,
      "width": 254,
      "height": 106,
      "burst": {
-      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "src": "outro/buttons/burst.png",
       "x": 538.9,
       "y": 336.9,
       "width": 157,
@@ -120,14 +120,14 @@
     },
     {
      "id": "share",
-     "off": "episodes/01-page-three/outro/buttons/v1-share-0.png",
-     "on": "episodes/01-page-three/outro/buttons/v1-share-1.png",
+     "off": "outro/buttons/v1-share-0.png",
+     "on": "outro/buttons/v1-share-1.png",
      "x": 644.0,
      "y": 395.2,
      "width": 254,
      "height": 106,
      "burst": {
-      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "src": "outro/buttons/burst.png",
       "x": 812.1,
       "y": 336.9,
       "width": 157,
@@ -137,14 +137,14 @@
     },
     {
      "id": "save",
-     "off": "episodes/01-page-three/outro/buttons/v1-save-0.png",
-     "on": "episodes/01-page-three/outro/buttons/v1-save-1.png",
+     "off": "outro/buttons/v1-save-0.png",
+     "on": "outro/buttons/v1-save-1.png",
      "x": 917.2,
      "y": 395.2,
      "width": 254,
      "height": 106,
      "burst": {
-      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "src": "outro/buttons/burst.png",
       "x": 1085.3,
       "y": 336.9,
       "width": 157,
@@ -154,14 +154,14 @@
     },
     {
      "id": "sub",
-     "off": "episodes/01-page-three/outro/buttons/v1-sub-0.png",
-     "on": "episodes/01-page-three/outro/buttons/v1-sub-1.png",
+     "off": "outro/buttons/v1-sub-0.png",
+     "on": "outro/buttons/v1-sub-1.png",
      "x": 563.5,
      "y": 528.1,
      "width": 415,
      "height": 134,
      "burst": {
-      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "src": "outro/buttons/burst.png",
       "x": 870.6,
       "y": 461.1,
       "width": 166,
@@ -171,5 +171,62 @@
     }
    ]
   }
- }
+ },
+ "sfx": [
+  {
+   "src": "sfx/kenney/maximize-2.wav",
+   "at": 0.03,
+   "volume": 0.0223
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 0.78,
+   "volume": 0.0589
+  },
+  {
+   "src": "sfx/kenney/ui-click-3.wav",
+   "at": 3.34,
+   "volume": 0.2769
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop.wav",
+   "at": 3.38,
+   "volume": 0.1098
+  },
+  {
+   "src": "sfx/kenney/ui-click-5.wav",
+   "at": 3.92,
+   "volume": 0.1182
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 3.96,
+   "volume": 0.071
+  },
+  {
+   "src": "sfx/kenney/ui-click-4.wav",
+   "at": 4.48,
+   "volume": 0.1289
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "at": 4.52,
+   "volume": 0.1065
+  },
+  {
+   "src": "sfx/kenney/ui-click-2.wav",
+   "at": 5.12,
+   "volume": 0.1322
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "at": 5.16,
+   "volume": 0.1195
+  },
+  {
+   "src": "sfx/made/bell-ding.wav",
+   "at": 5.22,
+   "volume": 0.0501
+  }
+ ]
 }

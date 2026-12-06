@@ -5,7 +5,7 @@
 ## 来源
 
 - v11 的 `scripts/render_zig.py` 引用 `/workspace/tmp-xiaozha-character/engine`，那是 v11 原制作环境（Linux）里的路径，本机没有。
-- 入库的是本机试验区 `/Volumes/MySSD/30-Lab/anim-eval-cicd/P0-canvas/engine` 里小炸用到的 7 个文件，2026-12-03 复制。原文件的 sha256：
+- 入库的是本机试验区 `/Volumes/MySSD/30-Lab/anim-eval-cicd/P0-canvas/engine` 里小炸用到的 7 个文件，2026-12-03 复制。那个试验区目录现在已不在本机（2026-12-06 收库时核对），入库的 `engine/` 就是正本，来源以下表的校验值为准。原文件的 sha256：
 
   | 文件 | sha256 |
   |---|---|

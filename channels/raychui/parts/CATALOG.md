@@ -1,6 +1,6 @@
 # 纸面部件目录
 
-部件库里的部件都出自 v11。在布局数据里怎样写部件、贴图工序怎么跑，见 [README.md](README.md)。
+部件库里的部件出自 v11，纸飞机道具是第一期做、收库时收进来的（#14）。在布局数据里怎样写部件、贴图工序怎么跑，见 [README.md](README.md)。
 
 每张预览左右两组（A、B）用的是同一份部件代码，只换了文字、数据或图片。两组数据在 [samples/](samples/)，用 `parts preview` 重渲。部件元素上的共用字段（`x y rotate opacity scale z show` 和各种动画）作用于整件部件，写法同底座的其他元素，下表只列每件自己的可替换项（写在 `params` 里）。
 
@@ -12,6 +12,7 @@
 | [`sticky-note` 便签](#sticky-note-便签) | ![sticky-note](previews/sticky-note.jpg) | 几行手写的话：步骤、备忘、更新通知、一堆乱糟糟的旧消息 |
 | [撕边与投影](#撕边与投影) | ![edge](previews/edge.jpg) | 给本期的截图、照片、物件加纸边、撕口和投影，再当贴片或会动贴纸的外框 |
 | [`live-sticker` 会动的贴纸](#live-sticker-会动的贴纸) | ![live-sticker](previews/live-sticker.jpg) | 电视、手机、窗口里放一段无声循环画面，外框和纸边不动 |
+| [纸飞机道具](#纸飞机道具) | ![plane](previews/plane.png) | 画布上隔着几行走不过去时，小炸坐纸飞机过去（第一期收进来，#14） |
 
 ## `patch` 贴片
 
@@ -140,3 +141,13 @@ parts make clip --in loop.mp4 --size 520x292 --seconds 9.8 --out <本期素材�
 ```
 
 v11：类比段的电视台剪片、手机。
+
+## 纸飞机道具
+
+挂在小炸脚下的持物，不是布局里的元素：前后两层贴图用工序 `parts make plane` 每期自己出图，写进本期清单；路线里用 `zig.source.items` 挂上、`zig.holds` 写起落时刻，配动作库的 `plane_takeoff`、`plane_fly`、`plane_land`。预览是两层叠起来的样子（`parts make plane` 同时输出的 `preview.png`）。纸飞机没有文字和数据，可调的是出图宽 `--width`、小炸显示高 `--zig-height`（决定挂法的 `dx dy width`）和笔触 `--seed`。
+
+```bash
+parts make plane --out <本期素材根>/plane --zig-height 500     # 出 front.png、back.png、preview.png，打印挂法
+```
+
+挂法、起落和航线的写法见 [plane.md](plane.md)。第一期：K 章之后从最下一行飞回第三页（9:46.2–9:50.8）。

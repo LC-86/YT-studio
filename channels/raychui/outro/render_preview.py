@@ -1,5 +1,5 @@
 # 结束语表演预览渲染（2026-12-05）：小炸引擎逐帧实渲，叠在虚化全景上，输出带声音的 1280x720 预览。
-# 用法：cd channels/raychui/zig && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib PYTHONPATH=. uv run --project . --locked python -B ../episodes/01-page-three/outro/render_preview.py <表演 json> <全景 png> <结束语 wav> <输出 mp4> [按钮图目录 b3]
+# 用法：cd channels/raychui/zig && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib PYTHONPATH=. uv run --project . --locked python -B ../outro/render_preview.py <表演 json> <全景 png> <结束语 wav> <输出 mp4> [按钮图目录 b3]
 # 只用于给主编看效果；正片合成仍走成片流程。
 # 给了按钮图目录时，按钮画在小炸下面一层（主编：手指要在最上层），按钮和小炸整体上移 80 像素（1080p）。
 import sys, json, subprocess

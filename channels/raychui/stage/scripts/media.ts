@@ -14,7 +14,7 @@ import {copyFileSync, existsSync, mkdirSync} from "node:fs";
 import path from "node:path";
 import {STAGE_MANIFEST, mediaRoot, readManifest, sha256File, verifyManifest} from "./lib/media";
 
-const V11 = process.env.V11_SAMPLE_DIR ?? "/Volumes/MySSD/10-Projects/apps/YT-studio/samples/lab-notes-oneshot";
+const V11 = process.env.V11_SAMPLE_DIR ?? "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/lab-notes-oneshot";
 const PUB = path.join(V11, "ray-remotion-oneshot/public");
 
 const sourceOf = (rel: string): string => {

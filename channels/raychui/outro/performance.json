@@ -65,7 +65,74 @@
     }
   ],
   "tail": 1.5,
-  "sfx": [],
+  "sfx": [
+    {
+      "src": "sfx/kenney/maximize-2.wav",
+      "volume": 0.0223,
+      "action": "jump_in",
+      "offset": 0.03
+    },
+    {
+      "src": "sfx/kenney/soft-thud-1.wav",
+      "volume": 0.0589,
+      "action": "jump_in",
+      "offset": 0.78
+    },
+    {
+      "src": "sfx/kenney/ui-click-3.wav",
+      "volume": 0.2769,
+      "action": "point_buttons",
+      "offset": 0.25
+    },
+    {
+      "src": "reference/v11/assets/sfx/pop.wav",
+      "volume": 0.1098,
+      "action": "point_buttons",
+      "offset": 0.29
+    },
+    {
+      "src": "sfx/kenney/ui-click-5.wav",
+      "volume": 0.1182,
+      "action": "point_buttons",
+      "offset": 0.83
+    },
+    {
+      "src": "sfx/kenney/drop-3.wav",
+      "volume": 0.071,
+      "action": "point_buttons",
+      "offset": 0.87
+    },
+    {
+      "src": "sfx/kenney/ui-click-4.wav",
+      "volume": 0.1289,
+      "action": "point_buttons",
+      "offset": 1.39
+    },
+    {
+      "src": "reference/v11/assets/sfx/pop-hi.wav",
+      "volume": 0.1065,
+      "action": "point_buttons",
+      "offset": 1.43
+    },
+    {
+      "src": "sfx/kenney/ui-click-2.wav",
+      "volume": 0.1322,
+      "action": "press_subscribe",
+      "offset": 0.3
+    },
+    {
+      "src": "reference/v11/assets/sfx/pop-hi.wav",
+      "volume": 0.1195,
+      "action": "press_subscribe",
+      "offset": 0.34
+    },
+    {
+      "src": "sfx/made/bell-ding.wav",
+      "volume": 0.0501,
+      "action": "press_subscribe",
+      "offset": 0.4
+    }
+  ],
   "minGap": 0.2,
   "backdrop": {
     "blur": 7,
@@ -79,14 +146,14 @@
       {
         "id": "like",
         "word": "like",
-        "off": "episodes/01-page-three/outro/buttons/v1-like-0.png",
-        "on": "episodes/01-page-three/outro/buttons/v1-like-1.png",
+        "off": "outro/buttons/v1-like-0.png",
+        "on": "outro/buttons/v1-like-1.png",
         "x": 370.8,
         "y": 395.2,
         "width": 254,
         "height": 106,
         "burst": {
-          "src": "episodes/01-page-three/outro/buttons/burst.png",
+          "src": "outro/buttons/burst.png",
           "x": 538.9,
           "y": 336.9,
           "width": 157,
@@ -96,14 +163,14 @@
       {
         "id": "share",
         "word": "share",
-        "off": "episodes/01-page-three/outro/buttons/v1-share-0.png",
-        "on": "episodes/01-page-three/outro/buttons/v1-share-1.png",
+        "off": "outro/buttons/v1-share-0.png",
+        "on": "outro/buttons/v1-share-1.png",
         "x": 644.0,
         "y": 395.2,
         "width": 254,
         "height": 106,
         "burst": {
-          "src": "episodes/01-page-three/outro/buttons/burst.png",
+          "src": "outro/buttons/burst.png",
           "x": 812.1,
           "y": 336.9,
           "width": 157,
@@ -113,14 +180,14 @@
       {
         "id": "save",
         "word": "save",
-        "off": "episodes/01-page-three/outro/buttons/v1-save-0.png",
-        "on": "episodes/01-page-three/outro/buttons/v1-save-1.png",
+        "off": "outro/buttons/v1-save-0.png",
+        "on": "outro/buttons/v1-save-1.png",
         "x": 917.2,
         "y": 395.2,
         "width": 254,
         "height": 106,
         "burst": {
-          "src": "episodes/01-page-three/outro/buttons/burst.png",
+          "src": "outro/buttons/burst.png",
           "x": 1085.3,
           "y": 336.9,
           "width": 157,
@@ -130,14 +197,14 @@
       {
         "id": "sub",
         "word": "subscribe",
-        "off": "episodes/01-page-three/outro/buttons/v1-sub-0.png",
-        "on": "episodes/01-page-three/outro/buttons/v1-sub-1.png",
+        "off": "outro/buttons/v1-sub-0.png",
+        "on": "outro/buttons/v1-sub-1.png",
         "x": 563.5,
         "y": 528.1,
         "width": 415,
         "height": 134,
         "burst": {
-          "src": "episodes/01-page-three/outro/buttons/burst.png",
+          "src": "outro/buttons/burst.png",
           "x": 870.6,
           "y": 461.1,
           "width": 166,

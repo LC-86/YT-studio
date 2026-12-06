@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "bc1cb236-0192-4704-89d5-9e8f76eaec27",
+  "sha256": "5edaabfe596d43af358ae61e28cd02324e5a6f29b1eaaa1e13bfbc6f6d08a138",
+  "fps": 60,
+  "duration": 636.935,
+  "frameCount": 38216,
+  "verdict": "approved",
+  "submittedAt": "2026-12-06T10:45:32.339Z",
+  "annotations": [],
+  "previousReviewId": "56333c53-660c-4735-8232-76552caf9b13",
+  "previousReviewIds": [
+    "56333c53-660c-4735-8232-76552caf9b13"
+  ],
+  "recheck": [
+    {
+      "annotationId": "dd2d1cec-5198-4b29-a14b-8891ebfe24e9",
+      "text": "在最后一句台词结束之后，到小炸跳出来的这个间隙中，是一段空白。\n怎么样能够增加一个音效，让这段空白不那么冷场？",
+      "startFrame": 37297,
+      "response": "已加（候选 A）：最后一句说完、镜头开始拉远时（10:20.95 起），铺一层很轻的纸面风声，拉得最快时最响、越远越闷，10:23.1 全景停稳时收掉；10:23.33 小炸起跳再加一下短促上扬的“嗖”（主击在离开纸面那一刻），接原来的落地声。比人声低 15–16 dB，没用配乐；画面和 v7 相同，只换了音轨。另有两个候选可换：B 纸张层叠（拉远中四下纸张滑动、全景停稳时理齐），C 上扬引出小炸（前面安静，最后 0.9 秒上扬声直接引出起跳）。三个候选带画面的对比在试听页：/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/full-v8/gap-ab/index.html，选 B 或 C 告诉我即可，换完只重出音轨。",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 13,
+  "registrationId": "reg-13-5edaabfe596d"
+}

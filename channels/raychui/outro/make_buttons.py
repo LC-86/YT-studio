@@ -1,5 +1,5 @@
 # 结束语按钮（主编选定 V1 有描边版，2026-12-05 定稿）：用小炸的同一套笔触代码（engine/doodle 与 canvas/kids.sk）画出。
-# 用法：cd channels/raychui/zig && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run --project . --locked python -B ../episodes/01-page-three/outro/make_buttons.py engine <输出目录> <含 Kalam-Bold.ttf 的目录>
+# 用法：cd channels/raychui/zig && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run --project . --locked python -B ../outro/make_buttons.py engine <输出目录> <含 Kalam-Bold.ttf 的目录>
 # 定稿是 v1-*（有黑色描边）与 burst；v1n-*（无描边）主编看过后否掉，v2/v3 是更早的候选，都保留以便重现候选页。
 import sys, os, json, math
 ENG = sys.argv[1]; OUT = sys.argv[2]

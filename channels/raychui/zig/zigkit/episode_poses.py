@@ -1,4 +1,4 @@
-"""Acts new in this episode (01-page-three, #13), drawn with the engine's own rig and pen: the same Zig.
+"""Acts made for episode 01-page-three (#13) and taken into the library at its archive step (#14), drawn with the engine's own rig and pen: the same Zig.
 
 They are pose functions in the engine's form (canvas/hero.py, canvas/kids.py: u = seconds since the act started ->
 (pose, face, view, extras)), using the same joint angles, faces and views as the engine's acts. They live here and
@@ -24,7 +24,7 @@ LOW = {"R": (50.0, 64.0), "L": (14.0, 64.0)}
 HIGH = {"R": (56.0, 112.0), "L": (24.0, 102.0)}
 REST = {"R": (27.0, 47.0), "L": (-27.0, 47.0)}  # about where BASE hangs the hands
 
-# Seconds after the act starts (episodes/01-page-three/新动作说明.md).
+# Seconds after the act starts (CATALOG.md「第一期收进来的动作」).
 # flip: hands on the bottom edge; the sheet edge-on (its other side shows from then); all over; hands start down.
 FLIP = dict(grab=0.2, over=0.4, done=0.6, lower=1.0)
 # cover: hands on the top edge up high; the sheet pressed down over what it covers; hands let go.

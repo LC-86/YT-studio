@@ -258,8 +258,8 @@ def _previews(clips: dict, frames_dir: Path) -> None:
 
 
 def extra_previews() -> list[str]:
-    """Preview sheets of the outro's and the paper plane's actions (not in the library): drawn on the spot, laid out
-    as _previews does."""
+    """Preview sheets of the actions drawn on take (no clips in the library: the ones taken in from episode 01, the paper
+    plane's, the outro's): drawn on the spot, laid out as _previews does."""
     draw.require_raqm()
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     cw, ch = draw.SIZE[0] // 3, draw.SIZE[1] // 3

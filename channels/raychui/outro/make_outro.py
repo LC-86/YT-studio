@@ -1,15 +1,15 @@
 """从 outro.txt 重做片尾结束语：合成录音 → 选条 → 调速、去首尾静音、对齐整轨响度 → 逐词时间 → 字幕句 → outro.json。
 
-    channels/raychui/episodes/01-page-three/outro/make            # 用法见同目录 README.md
+    channels/raychui/outro/make            # 用法见同目录 README.md
 
 改了 outro.txt（或 performance.json）重跑这一条命令即可。合成和转写在本机 Qwen3-TTS 运行环境里只读调用
-（tts_helper.py，环境和用法见期目录《本期讲述提示》“#8 重录”）；其余处理用 ffmpeg 和 numpy。
+（tts_helper.py，环境见同目录 README.md「改文字、重录、重渲」）；其余处理用 ffmpeg 和 numpy。
 
 写出（都在本目录，录音在大文件库）：
-- $RAYCHUI_MEDIA_ROOT/episodes/01-page-three/outro/outro.wav：结束语录音，格式同本期整轨（24 kHz、24 位、单声道）
+- $RAYCHUI_MEDIA_ROOT/outro/outro.wav：结束语录音，格式同频道整轨（24 kHz、24 位、单声道）
 - words.json：逐词时间，画布底座 words.json 格式，时间相对录音开头
 - outro.json：结束语这一组数据（录音、字幕、前景小炸的表演和位置），时间相对结束语开头
-- media.sha256：录音的校验值（章程清单格式）
+- media.sha256：结束语用到的大文件清单（章程格式），重录时只换录音那一行
 - 录音记录.md：本次合成的种子、选条、调速、响度、对齐抽查结果
 中间件（几条合成、转写）放 --work 目录（默认系统临时目录），按文本和设置的指纹缓存，同样的输入不重做。
 """
@@ -31,8 +31,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-CHANNEL = HERE.parents[2]  # channels/raychui
-EPISODE = HERE.parent
+CHANNEL = HERE.parent  # channels/raychui
 # 本机依赖（主编放行，只读调用，带 -I -B；该目录其余内容不读）
 TTS_DIR = Path("/Volumes/MySSD/20-Content/youtube/RayChui/_shared/voice-tests/local-tts-20261103")
 TTS_PYTHON = TTS_DIR / ".venv/bin/python"
@@ -50,7 +49,7 @@ SPLIT = 0.10  # 两词相接处有这么长的静音，算作停顿拆开
 MIN_TALK = 0.8  # 两个手势之间空出不到这么多秒，就不放下手讲话，上一个手势一直做到下一个
 TAPE_LEAD, TAPE_TAIL, TAPE_GAP = 0.1, 0.35, 0.1  # 字幕胶带：首词前、末词后、下一条前（同期目录 words.json）
 ONE_LINE, MAX_LINE = 52, 60  # 52 字符以内排一行，每行不超过 60
-OUT_WAV_REL = "episodes/01-page-three/outro/outro.wav"
+OUT_WAV_REL = "outro/outro.wav"
 TOKENS: list[str] = []  # 定稿的词（edges 按字母数重分时用）
 
 
@@ -427,8 +426,8 @@ def main() -> None:
     ap.add_argument("--takes", type=int, default=4, help="合成几条（默认 4）")
     ap.add_argument("--take", type=int, help="指定用第几条（默认：逐词转写对上定稿、语速最接近 178 词/分的那条）")
     ap.add_argument("--work", type=Path, help="中间件目录（默认系统临时目录下按指纹建）")
-    ap.add_argument("--reference-track", type=Path, help="对齐响度用的整轨（默认本期 full-final-paced.wav）")
-    ap.add_argument("--reference-words", type=Path, default=EPISODE / "words.json", help="整轨的逐词时间表（取末尾几句的时段）")
+    ap.add_argument("--reference-track", type=Path, help="对齐响度用的整轨（重录时必给；第一期用的是 $RAYCHUI_MEDIA_ROOT/episodes/01-page-three/narration/full-final-paced.wav）")
+    ap.add_argument("--reference-words", type=Path, help="整轨的逐词时间表，只含正文（取末尾几句的时段；重录时必给）")
     ap.add_argument("--reference-sentences", type=int, default=4, help="取整轨末尾几句对齐响度（默认 4）")
     ap.add_argument("--perform-only", action="store_true", help="只按 performance.json 重算表演和音效（录音、逐词时间不动，不需要 TTS 环境）")
     a = ap.parse_args()
@@ -440,7 +439,9 @@ def main() -> None:
     if not media:
         sys.exit("需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库）")
     media = Path(media)
-    ref_track = a.reference_track or media / "episodes/01-page-three/narration/full-final-paced.wav"
+    if a.reference_track is None or a.reference_words is None:
+        sys.exit("重录结束语要给 --reference-track 和 --reference-words：对齐响度用的整轨和它只含正文的逐词时间表（见 README.md）")
+    ref_track = a.reference_track
     ref_audio = media / "voice/reference.mp3"
     ref_text = (CHANNEL / "voice/reference.txt").read_text(encoding="utf-8").strip()
     text = read_text()
@@ -537,7 +538,10 @@ def main() -> None:
     digest = hashlib.sha256(out_wav.read_bytes()).hexdigest()
     outro = outro_doc(text, dict(src=OUT_WAV_REL, at=perf["speechAt"], seconds=seconds, sha256=digest), show)
     (HERE / "outro.json").write_text(json.dumps(outro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (HERE / "media.sha256").write_text(f"{digest}  {OUT_WAV_REL}\n")
+    # 清单里录音那一行换成新的，按钮图和音效的行照旧
+    manifest = HERE / "media.sha256"
+    kept = [l for l in manifest.read_text().splitlines() if l.strip() and l.split("  ", 1)[1] != OUT_WAV_REL] if manifest.exists() else []
+    manifest.write_text("\n".join([f"{digest}  {OUT_WAV_REL}", *kept]) + "\n")
 
     # 6. 记录
     write_record(dict(text=text, rows=rows, chosen=chosen, tempo=tempo, seconds=seconds, gain=gain, ref_i=ref_i,
