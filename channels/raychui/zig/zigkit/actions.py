@@ -62,6 +62,8 @@ OUTRO_ACTIONS = {
     "subscribe": dict(clip=2.0, preview=(0.0, 0.15, 0.3, 0.45, 0.6, 0.9)),
     "comment": dict(clip=2.0, preview=(0.0, 0.15, 0.25, 0.4, 0.6, 1.0)),
     "wave_big": dict(clip=2.0, preview=(0.0, 0.1, 0.2, 0.35, 0.5, 0.65)),
+    "point_buttons": dict(clip=2.0, preview=(0.0, 0.15, 0.3, 0.45, 0.9, 1.5)),
+    "press_subscribe": dict(clip=1.5, preview=(0.0, 0.15, 0.3, 0.4, 0.7, 0.8)),
 }
 # 取用时认的动作 = 库里的 + 本期新做的 + 片尾的；zig build、库清单只管 ACTIONS。
 TAKEABLE = {**ACTIONS, **EPISODE_ACTIONS, **OUTRO_ACTIONS}

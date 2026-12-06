@@ -33,6 +33,8 @@
 | `subscribe` 订阅 | ![subscribe](previews/subscribe.png) | 说到 subscribe | facing、duration | 手伸向身体外侧下方、手指朝下指（视频下方的订阅按钮），0.35、0.75 秒各按一下，指尖冒红色点击线；挑眉，嘴开合 |
 | `comment` 评论 | ![comment](previews/comment.png) | 说到 comments | facing、duration | 手抬到肩高外侧，指向头边；0.2 秒起头边弹出一个对话框，0.4–0.6 秒里面依次出现三个点；嘴开合 |
 | `wave_big` 挥手（看得见） | ![wave_big](previews/wave_big.png) | 再见、收尾 | facing、duration | 上臂平伸到身体外侧、前臂向上，手在头和耳朵外侧、低于耳朵来回挥（库里的 `wave` 举到头后大半被挡）；0.3 秒后眯眼张嘴笑 |
+| `point_buttons` 指按钮行 | ![point_buttons](previews/point_buttons.png) | 说到 like、share、save，画面里有按钮时 | facing、duration | 手伸到耳朵下方外侧，手指横着朝外、略朝上，指向身旁那排按钮；0.25、0.83、1.39 秒各戳一下（对应结束语录音里 like、share、save，动作从 1.79 秒开始），指尖冒红色点击线；挑眉，嘴开合。取代竖拇指：主编指出竖拇指的画法像不文明手势（2026-12-05） |
+| `press_subscribe` 按订阅钮 | ![press_subscribe](previews/press_subscribe.png) | 说到 subscribe，画面里有订阅钮时 | facing、duration | 手伸到胸口高度外侧，手指横着朝外、略朝下，指向身旁的订阅钮；0.3、0.7 秒各按一下，冒红色点击线；挑眉，嘴开合。取代朝下指的 `subscribe`（2026-12-05） |
 
 share、save 不另做手势，用 `present` 或 `talk` 带过。
 

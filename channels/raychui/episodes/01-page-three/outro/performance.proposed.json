@@ -1,12 +1,54 @@
-{"note":"结束语表演预览（时间相对结束语录音开头）","actions":[
- {"at":0.0,"action":"nod","facing":"left","why":"If you enjoyed this video — 笑着点头"},
- {"at":1.55,"action":"present","facing":"left","why":"please — 张开双臂"},
- {"at":1.79,"action":"thumbs_up","facing":"left","why":"like — 竖拇指、眨眼"},
- {"at":2.45,"action":"point","facing":"left","why":"share — 指向按钮"},
- {"at":3.0,"action":"present","facing":"left","why":"save — 摊手亮出"},
- {"at":3.52,"action":"subscribe","facing":"left","why":"subscribe — 朝下按两下、挑眉"},
- {"at":4.75,"action":"cheer","facing":"left","why":"it's what keeps me going — 欢呼起跳、星星"},
- {"at":6.3,"action":"think","facing":"left","why":"something you'd like me to cover — 托腮、问号"},
- {"at":8.1,"action":"comment","facing":"left","why":"leave it in the comments — 对话框三个点"},
- {"at":9.6,"action":"wave_big","facing":"left","why":"See you next time — 眯眼笑着挥手"}],
- "end":10.86}
+{
+ "note": "结束语表演预览（时间相对结束语录音开头）",
+ "actions": [
+  {
+   "at": 0.0,
+   "action": "nod",
+   "facing": "left",
+   "why": "If you enjoyed this video — 笑着点头"
+  },
+  {
+   "at": 1.55,
+   "action": "present",
+   "facing": "left",
+   "why": "please — 张开双臂"
+  },
+  {
+   "at": 1.79,
+   "action": "point_buttons",
+   "facing": "left",
+   "why": "like / share / save — 横着指向按钮行，每个词戳一下"
+  },
+  {
+   "at": 3.52,
+   "action": "press_subscribe",
+   "facing": "left",
+   "why": "subscribe — 横着指向订阅钮，按两下、挑眉"
+  },
+  {
+   "at": 4.75,
+   "action": "cheer",
+   "facing": "left",
+   "why": "it's what keeps me going — 欢呼起跳、星星"
+  },
+  {
+   "at": 6.3,
+   "action": "think",
+   "facing": "left",
+   "why": "something you'd like me to cover — 托腮、问号"
+  },
+  {
+   "at": 8.1,
+   "action": "comment",
+   "facing": "left",
+   "why": "leave it in the comments — 对话框三个点"
+  },
+  {
+   "at": 9.6,
+   "action": "wave_big",
+   "facing": "left",
+   "why": "See you next time — 眯眼笑着挥手"
+  }
+ ],
+ "end": 10.86
+}

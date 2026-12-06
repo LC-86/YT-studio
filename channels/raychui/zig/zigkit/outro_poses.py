@@ -146,7 +146,39 @@ def wave_big(u):
     return pose, _f(eyes="happy" if u > .3 else "dot", mouth="open" if u > .3 else "smile"), "front", []
 
 
-ACTS.update(jump_in=jump_in, thumbs_up=thumbs_up, subscribe=subscribe, comment=comment, wave_big=wave_big)
+# On-screen buttons (#13, the chief editor's 2026-12-05 notes): the outro now shows Like/Share/Save/Subscribe buttons
+# beside him, so he points AT them, sideways, instead of a thumbs up (a raised fist with one digit read as a rude
+# gesture) or pointing down under the video. Both keep the finger level and outward toward the buttons.
+# point_buttons: hand out just below his ears, finger level and a little up at the Like/Share/Save row; a poke per word.
+# Taps are seconds after the act starts, set for the outro recording (act at 1.79 s; like 2.04, share 2.62, save 3.18).
+ROW_HAND, ROW_DIR, ROW_TAPS = (62.0, 104.0), (.96, -.28), (.25, .83, 1.39)
+# press_subscribe: hand out at mid-chest, finger level at the Subscribe button below the row; presses twice
+# (act at 3.52 s; subscribe 3.82).
+SUB_HAND, SUB_DIR, SUB_TAPS = (56.0, 66.0), (.99, .12), (.3, .7)
+
+
+def _poke(u, taps):
+    return sum(math.sin(math.pi * clamp((u - t) / .16)) for t in taps)
+
+
+def point_buttons(u):
+    k = spring(u, .3)
+    press = _poke(u, ROW_TAPS)
+    hand = _mixp(REST["R"], (ROW_HAND[0] + 4 * press, ROW_HAND[1]), k)
+    pose = _arms(_p(head=.08 * k, lean=-.03 * k), {"R": hand})
+    return pose, _f(mouth="talk", brows="up"), "front", []
+
+
+def press_subscribe(u):
+    k = spring(u, .3)
+    press = _poke(u, SUB_TAPS)
+    hand = _mixp(REST["R"], (SUB_HAND[0] + 4 * press, SUB_HAND[1]), k)
+    pose = _arms(_p(head=.12 * k, lean=.04 * k), {"R": hand})
+    return pose, _f(mouth="talk", brows="up"), "front", []
+
+
+ACTS.update(jump_in=jump_in, thumbs_up=thumbs_up, subscribe=subscribe, comment=comment, wave_big=wave_big,
+            point_buttons=point_buttons, press_subscribe=press_subscribe)
 
 
 # ---------- strokes on top ----------
@@ -259,4 +291,26 @@ def _draw_bubble(p, u, hx, hy, sx, info, fading):
         p.pop()
 
 
-DRAW = dict(thumbs_up=_draw_thumb, subscribe=_draw_point, comment=_draw_bubble)
+def _side_point(direction, taps):
+    """A finger level and outward from his fist along (direction) (engine y down), with a red click at each tap."""
+    def draw(p, u, hx, hy, sx, info, fading):
+        if u < .12:
+            return
+        dx, dy = sx * direction[0], direction[1]
+        _finger(p, hx + dx * 4, hy + dy * 4, dx, dy, 13, 6, 3141)
+        if fading:
+            return
+        tip = (hx + dx * 20, hy + dy * 20)
+        for i, t in enumerate(taps):
+            k = clamp((u - t - .06) / .14)
+            if 0 < k < 1:
+                r0, r1 = 5 + 6 * k, 11 + 8 * k
+                for j, ang in enumerate((-.9, 0.0, .9)):
+                    ax, ay = dx * math.cos(ang) - dy * math.sin(ang), dx * math.sin(ang) + dy * math.cos(ang)
+                    p.path([(tip[0] + ax * r0, tip[1] + ay * r0), (tip[0] + ax * r1, tip[1] + ay * r1)], RED,
+                           4 * _KW * 1.4, 1, 3150 + 3 * i + j, pen=False)
+    return draw
+
+
+DRAW = dict(thumbs_up=_draw_thumb, subscribe=_draw_point, comment=_draw_bubble,
+            point_buttons=_side_point(ROW_DIR, ROW_TAPS), press_subscribe=_side_point(SUB_DIR, SUB_TAPS))
