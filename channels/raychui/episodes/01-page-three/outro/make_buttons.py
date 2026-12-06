@@ -1,6 +1,6 @@
-# 结束语按钮（主编选定 V1，2026-12-06）：用小炸的同一套笔触代码（engine/doodle 与 canvas/kids.sk）画出。
+# 结束语按钮（主编选定 V1 有描边版，2026-12-05 定稿）：用小炸的同一套笔触代码（engine/doodle 与 canvas/kids.sk）画出。
 # 用法：cd channels/raychui/zig && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run --project . --locked python -B ../episodes/01-page-three/outro/make_buttons.py engine <输出目录> <含 Kalam-Bold.ttf 的目录>
-# 只有 v1-* 与 burst 是定稿；v2/v3 是候选，保留以便重现候选页。
+# 定稿是 v1-*（有黑色描边）与 burst；v1n-*（无描边）主编看过后否掉，v2/v3 是更早的候选，都保留以便重现候选页。
 import sys, os, json, math
 ENG = sys.argv[1]; OUT = sys.argv[2]
 sys.path.insert(0, ENG)
@@ -48,27 +48,28 @@ def save(img, name):
 LBL = {'like': ('Like', 'Liked'), 'share': ('Share', 'Shared'), 'save': ('Save', 'Saved')}
 sizes = {}
 # V1 墨线按钮：圆角框 + 小炸衬衫的橙色排线；字 Permanent Marker
-for k in ['like', 'share', 'save']:
+for border, tag in ((1, 'v1'), (0, 'v1n')):
+  for k in ['like', 'share', 'save']:
     for on in (0, 1):
         img, p = canvas(); x, y, w, h = 60, 60, 200, 74
         q = rr(x, y, w, h, 22)
         p.poly(q, CLAUDE if on else PAPER, seed=3)
         if on: hatch_rect(p, x, y, w, h, CLAUDE_D, 40)
-        sk(p, q, INK, 5, 7, closed=True)
+        if border: sk(p, q, INK, 5, 7, closed=True)
         icon(p, k, x + 18, y + 16, .7, fill=PAPER if on else None, seed=20)
         p.text(LBL[k][on], x + 128, y + h/2 + 2, 34, INK, 'marker')
-        sizes[f'v1-{k}-{on}'] = save(img, f'v1-{k}-{on}')
-for on in (0, 1):
+        sizes[f'{tag}-{k}-{on}'] = save(img, f'{tag}-{k}-{on}')
+  for on in (0, 1):
     img, p = canvas(); x, y, w, h = 60, 60, 330, 96
     q = rr(x, y, w, h, 30)
     p.poly(q, YT_RED if on else CLAUDE, seed=5)
     hatch_rect(p, x, y, w, h, YT_RED_D if on else CLAUDE_D, 60, n=22)
-    sk(p, q, INK, 6, 9, closed=True)
+    if border: sk(p, q, INK, 6, 9, closed=True)
     if on:
         p.text('Subscribed', x + 150, y + h/2 + 2, 42, PAPER, 'marker'); icon(p, 'bell', x + 262, y + 22, .85, c=PAPER, seed=70)
     else:
         p.text('Subscribe', x + w/2, y + h/2 + 2, 46, INK, 'marker')
-    sizes[f'v1-sub-{on}'] = save(img, f'v1-sub-{on}')
+    sizes[f'{tag}-sub-{on}'] = save(img, f'{tag}-sub-{on}')
 
 # V2 圆徽章：像小炸的大圆眼镜和衬衫纽扣，字写在下面（Kalam）
 for k in ['like', 'share', 'save']:
