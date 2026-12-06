@@ -21,7 +21,7 @@
 | `words.json` | **生成**。逐词时间，画布底座 `words.json` 格式，时间相对录音开头；分成 3 条字幕胶带 |
 | `media.sha256` | 结束语用到的大文件清单（章程格式）：录音、9 张按钮图、8 个音效。`make` 重录时只换录音那一行 |
 | `录音记录.md` | **生成**。合成的种子和温度、几条的比较和选条、调速、响度、逐词时间的抽查结果、字幕胶带和表演时刻 |
-| `make_buttons.py` | 按钮图的生成脚本：用画小炸的同一套笔触画（主编选定 V1 有描边版，2026-12-05）。输出的 `v1-*`、`burst` 是定稿；`v1n`、`v2`、`v3` 是主编否掉的候选 |
+| `make_buttons.py` | 按钮图的生成脚本：用画小炸的同一套笔触画（主编选定 V1 有描边版，2026-12-05），输出 `v1-*` 和 `burst`。主编否掉的候选 `v1n`、`v2`、`v3` 成片没用到，#14 收库时撤掉 |
 | `render_preview.py` | 结束语单独预览（不接正片）：给表演、全景图和录音，出一段预览片，调表演、按钮时用 |
 | `preview.jpg` | 预览图 |
 
@@ -68,6 +68,8 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 
 音量是第一期按“比处理后的人声低 13–16 dB”算出的线性倍数（人声处理链见第一期期目录 `sound/mix.py`）。第一期成片的音轨由 `sound/mix.py` 按整期的音效方案统一合成，结束语这 11 条也在方案里；以后各期若也用整期方案合成，接结束语后不要再把这 11 条重复加一遍。
 
+`sfx/` 下的文件属于频道音效库，说明和目录见 [../sfx/](../sfx/README.md)。v11 的 `pop`、`pop-hi` 在大文件库 `reference/v11/assets/sfx/`。本目录 `media.sha256` 里的 8 行音效校验值和音效库清单相同，接结束语时用 `--manifest` 一并核对。
+
 ## 改文字、重录、重渲
 
 1. 改 `outro.txt`（仍是一行）。请主编确认新措辞（频道档案「结束语」）。
@@ -78,7 +80,7 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
    channels/raychui/outro/make --reference-track <对齐响度的整轨.wav> --reference-words <它只含正文的逐词时间表>
    ```
 
-   第一期用的是 `$RAYCHUI_MEDIA_ROOT/episodes/01-page-three/narration/full-final-paced.wav` 和期目录的 `words.json`。约 1 分钟。需要 `uv`、`ffmpeg`，以及本机 Qwen3-TTS 运行环境和模型（`make_outro.py` 里的 `TTS_DIR`，只读调用）。**2026-12-06 收库时核对：这个环境的 `.venv/bin/python` 链接指向旧用户目录，已失效，重录前要先重建 TTS 环境。** 默认合成 4 条，选转写与定稿逐词一致、语速最接近每分钟 178 词的那条；想换一条用 `--take <k>`，多合成几条用 `--takes <n>`。几条合成和转写缓存在系统临时目录（按文字和设置的指纹），同样的输入重跑不重新合成。
+   第一期用的是 `$RAYCHUI_MEDIA_ROOT/episodes/01-page-three/narration/full-final-paced.wav` 和期目录的 `words.json`。约 1 分钟。需要 `uv`、`ffmpeg`，以及本机 Qwen3-TTS 运行环境和模型（`make_outro.py` 里的 `TTS_DIR`，只读调用，见下面「合成环境」）。默认合成 4 条，选转写与定稿逐词一致、语速最接近每分钟 178 词的那条；想换一条用 `--take <k>`，多合成几条用 `--takes <n>`。几条合成和转写缓存在 `/Volumes/MySSD/80-Runtime/tmp/raychui-outro/<指纹>`（按文字和设置的指纹，`RAYCHUI_OUTRO_WORK` 可改，不放内置盘），同样的输入重跑不重新合成。
 3. 看 `录音记录.md`：选了哪条、语速、响度、抽查偏差，以及每个手势落在哪一刻。手势或按钮要对准的词改没了（例如不再说 comments），`make` 会报出来，照着改 `performance.json`。请主编试听新录音。
 4. 重新接到本期、重渲（见上）。
 
@@ -89,5 +91,41 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 ```bash
 cd channels/raychui/zig && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run --project . --locked python -B ../outro/make_buttons.py engine <输出目录> $RAYCHUI_MEDIA_ROOT/stage/fonts
 ```
+
+## 合成环境
+
+重录用的 Qwen3-TTS 环境在 `TTS_DIR`（`/Volumes/MySSD/20-Content/youtube/RayChui/_shared/voice-tests/local-tts-20261103`）：
+
+- `.venv/` 是 `uv venv` 建的 Python 3.12 虚拟环境，装着 mlx-audio 0.6.1、mlx-whisper 0.4.3 和依赖（含 torch，约 1.2 GiB）。
+- `models/Qwen3-TTS-12Hz-1.7B-Base-bf16/` 是合成模型。
+
+**2026-12-06 修过一次（#14）**：`.venv/bin/python` 原来链到旧用户目录 `/Users/cuilei/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12`，那个目录已不在，环境跑不起来。现在改链到 MySSD 上 uv 管的同一款 Python：`/Volumes/MySSD/80-Runtime/dev-cache/uv-python/cpython-3.12-macos-aarch64-none/bin/python3.12`（3.12.16），`pyvenv.cfg` 的 `home` 同步改了。修完实测：
+
+- 导入 mlx-audio、mlx-whisper、numpy 正常；
+- 用 `tts_helper.py synth` 合成 “See you next time.” 一条，约 30 秒，出 24 kHz 录音。
+
+以后同样的情况（链接指向的 Python 不在了）照此修：
+
+```bash
+D=/Volumes/MySSD/20-Content/youtube/RayChui/_shared/voice-tests/local-tts-20261103
+PY=$(uv python find 3.12)          # 本机 uv 的 Python 都在 /Volumes/MySSD/80-Runtime/dev-cache/uv-python
+ln -sfn "$PY" "$D/.venv/bin/python"
+sed -i '' "s|^home = .*|home = $(dirname "$PY")|" "$D/.venv/pyvenv.cfg"
+"$D/.venv/bin/python" -I -c "import mlx_audio, mlx_whisper, numpy"
+```
+
+整个环境丢了时重建：
+
+```bash
+uv venv --python 3.12 "$D/.venv"
+uv pip install --python "$D/.venv/bin/python" "mlx-audio==0.6.1" "mlx-whisper==0.4.3"
+```
+
+模型目录要另外下载。转写模型 `mlx-community/whisper-large-v3-turbo` 也一样：
+
+- 本机现在没有它的缓存；
+- `make` 转写时按离线模式找缓存（`HF_HUB_OFFLINE=1`），找不到就报错；
+- 第一次重录前，要从 Hugging Face 下载一次（公开模型，不用登录），放进 `$HF_HOME`。
+- `make_outro.py` 没设 `HF_HOME` 时，用 `$XDG_CACHE_HOME/huggingface`，本机即 `/Volumes/MySSD/80-Runtime/dev-cache/xdg/huggingface`，不放内置盘。
 
 表演用到的动作在小炸动作库，目录见 [../zig/CATALOG.md](../zig/CATALOG.md)「片尾结束语的动作」。

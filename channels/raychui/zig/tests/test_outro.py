@@ -15,7 +15,7 @@ from tests.support import run, take
 
 LIBRARY = Path(__file__).resolve().parents[1] / "library"
 PREVIEWS = Path(__file__).resolve().parents[1] / "previews"
-OUTRO = ["jump_in", "thumbs_up", "subscribe", "comment", "wave_big"]
+OUTRO = ["jump_in", "point_buttons", "press_subscribe", "comment", "wave_big"]
 
 
 def rgba(out, frame):
@@ -36,12 +36,12 @@ class OutroActions(unittest.TestCase):
                     self.assertEqual({f["source"] for f in got["frames"]}, {"drawn"})
 
     def test_gestures_go_out_on_the_side_he_faces(self):
-        # thumbs up and the wave raise the gesturing hand to about shoulder height, subscribe points it down and out;
-        # facing left the left hand does it, mirrored.
+        # pointing at the button row, the comment and the wave raise the gesturing hand to about shoulder height,
+        # pressing Subscribe keeps it at mid-chest; facing left the left hand does it, mirrored.
         with tempfile.TemporaryDirectory() as a:
             rest = take(["--action", "idle", "--duration", "1", "--out", a])["frames"][0]["hands"]
         middle = (rest["L"][0] + rest["R"][0]) / 2
-        for action, up in (("thumbs_up", True), ("wave_big", True), ("comment", True), ("subscribe", False)):
+        for action, up in (("point_buttons", True), ("wave_big", True), ("comment", True), ("press_subscribe", False)):
             for facing, hand, sign in (("right", "R", 1), ("left", "L", -1)):
                 with self.subTest(action=action, facing=facing), tempfile.TemporaryDirectory() as tmp:
                     frames = take(["--action", action, "--facing", facing, "--duration", "1.2", "--out", tmp])["frames"]
@@ -64,9 +64,9 @@ class OutroActions(unittest.TestCase):
         self.assertGreater(max(xs) - min(xs), 15)  # and it does wave
 
     def test_the_gesture_strokes_show(self):
-        # the thumb, the finger and the speech bubble are strokes on top of the engine's drawing: frames of the act
+        # the pointing finger and the speech bubble are strokes on top of the engine's drawing: frames of the act
         # with them differ from the same pose without (the first frames, before they appear)
-        for action, at in (("thumbs_up", 0.6), ("subscribe", 0.6), ("comment", 0.9)):
+        for action, at in (("point_buttons", 0.6), ("press_subscribe", 0.6), ("comment", 0.9)):
             with self.subTest(action=action), tempfile.TemporaryDirectory() as tmp:
                 frames = take(["--action", action, "--duration", "1.2", "--out", tmp])["frames"]
                 ink = rgba(tmp, frames[round(at * 30)])[..., 3] > 128
@@ -75,7 +75,7 @@ class OutroActions(unittest.TestCase):
 
 class DrawnLarger(unittest.TestCase):
     TRACK = {"fps": 30, "end": 3.0, "actions": [
-        {"at": 0.0, "action": "idle"}, {"at": 0.5, "action": "jump_in"}, {"at": 1.5, "action": "thumbs_up", "facing": "left"},
+        {"at": 0.0, "action": "idle"}, {"at": 0.5, "action": "jump_in"}, {"at": 1.5, "action": "point_buttons", "facing": "left"},
         {"at": 2.2, "action": "talk"}]}
 
     def take_track(self, tmp, doc):

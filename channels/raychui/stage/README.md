@@ -39,6 +39,8 @@ npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> 
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
+`npm test` 的临时文件（测试数据、渲染的打包和帧）放 MySSD 的 `/Volumes/MySSD/80-Runtime/tmp/raychui-stage-test-*`，整轮跑完删掉；`RAYCHUI_TEST_TMP_ROOT` 可改位置。MySSD 没挂载时测试直接报错，不写内置盘。做法见 `test/global-tmp.ts`。
+
 例：重渲 v11（本机，约 30 秒）
 
 ```bash

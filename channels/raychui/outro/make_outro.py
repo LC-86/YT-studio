@@ -11,7 +11,7 @@
 - outro.json：结束语这一组数据（录音、字幕、前景小炸的表演和位置），时间相对结束语开头
 - media.sha256：结束语用到的大文件清单（章程格式），重录时只换录音那一行
 - 录音记录.md：本次合成的种子、选条、调速、响度、对齐抽查结果
-中间件（几条合成、转写）放 --work 目录（默认系统临时目录），按文本和设置的指纹缓存，同样的输入不重做。
+中间件（几条合成、转写）放 --work 目录（默认 /Volumes/MySSD/80-Runtime/tmp/raychui-outro/<指纹>，不放内置盘），按文本和设置的指纹缓存，同样的输入不重做。
 """
 from __future__ import annotations
 
@@ -24,7 +24,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 import wave
 from pathlib import Path
 
@@ -92,6 +91,8 @@ def run_helper(mode: str, job: dict, work: Path) -> None:
     path = work / f"{mode}-job.json"
     path.write_text(json.dumps(job, ensure_ascii=False, indent=1))
     env = {**os.environ, "HF_HUB_OFFLINE": "1"}
+    # 转写模型的缓存放 MySSD：没设 HF_HOME 时跟 XDG_CACHE_HOME（本机是 /Volumes/MySSD/80-Runtime/dev-cache/xdg）
+    env.setdefault("HF_HOME", str(Path(os.environ.get("XDG_CACHE_HOME", "/Volumes/MySSD/80-Runtime/dev-cache/xdg")) / "huggingface"))
     proc = subprocess.run([str(TTS_PYTHON), "-I", "-B", str(HERE / "tts_helper.py"), mode, str(path)],
                           capture_output=True, text=True, env=env)
     if proc.returncode:
@@ -425,7 +426,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="从 outro.txt 重做片尾结束语（录音、逐词时间、outro.json）")
     ap.add_argument("--takes", type=int, default=4, help="合成几条（默认 4）")
     ap.add_argument("--take", type=int, help="指定用第几条（默认：逐词转写对上定稿、语速最接近 178 词/分的那条）")
-    ap.add_argument("--work", type=Path, help="中间件目录（默认系统临时目录下按指纹建）")
+    ap.add_argument("--work", type=Path, help="中间件目录（默认 /Volumes/MySSD/80-Runtime/tmp/raychui-outro 下按指纹建，RAYCHUI_OUTRO_WORK 可改）")
     ap.add_argument("--reference-track", type=Path, help="对齐响度用的整轨（重录时必给；第一期用的是 $RAYCHUI_MEDIA_ROOT/episodes/01-page-three/narration/full-final-paced.wav）")
     ap.add_argument("--reference-words", type=Path, help="整轨的逐词时间表，只含正文（取末尾几句的时段；重录时必给）")
     ap.add_argument("--reference-sentences", type=int, default=4, help="取整轨末尾几句对齐响度（默认 4）")
@@ -450,7 +451,11 @@ def main() -> None:
 
     key = hashlib.sha256(json.dumps([text, str(TTS_MODEL), ref_text, hashlib.sha256(ref_audio.read_bytes()).hexdigest(),
                                      spec], ensure_ascii=False).encode()).hexdigest()[:16]
-    work = a.work or Path(tempfile.gettempdir()) / "raychui-outro" / key
+    # 中间件不放内置盘（主编规定，#14）：默认放 MySSD 的 80-Runtime/tmp，RAYCHUI_OUTRO_WORK 可改
+    root = Path(os.environ.get("RAYCHUI_OUTRO_WORK", "/Volumes/MySSD/80-Runtime/tmp/raychui-outro"))
+    if str(root).startswith("/Volumes/MySSD/") and not Path("/Volumes/MySSD").exists():
+        sys.exit("MySSD 没挂载：结束语的中间件只放 MySSD，不写内置盘")
+    work = a.work or root / key
     work.mkdir(parents=True, exist_ok=True)
     print(f"中间件：{work}")
 

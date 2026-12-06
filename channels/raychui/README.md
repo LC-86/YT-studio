@@ -19,6 +19,7 @@
 | 写本期数据（画布布局、路线、逐词时间表）；校验、渲染、全片预演 | 画布底座 [stage/README.md](stage/README.md)；数据格式 [stage/docs/data-format.md](stage/docs/data-format.md)，预演 [stage/docs/previz.md](stage/docs/previz.md) |
 | 选带路角色的动作、取用；补做库里没有的动作 | 小炸动作库 [zig/README.md](zig/README.md)、动作目录 [zig/CATALOG.md](zig/CATALOG.md)；新增动作见 [zig/ENGINE.md](zig/ENGINE.md)「修改引擎」 |
 | 选纸面部件；做截图纸边、印章、便签、会动贴纸的贴图；加新部件 | 纸面部件库 [parts/README.md](parts/README.md)、部件目录 [parts/CATALOG.md](parts/CATALOG.md) |
+| 选音效（片头、转场、重点、按钮）；加新音效 | 音效库 [sfx/README.md](sfx/README.md)、音效目录 [sfx/CATALOG.md](sfx/CATALOG.md)；用法原则见频道档案「频道声音」 |
 | 逐条判定硬规则；做审看片 | 检查工具 [checks/README.md](checks/README.md) |
 | 片尾接频道固定的结束语（录音、表演、按钮、音效） | 结束语 [outro/README.md](outro/README.md)；接到一期用底座的 `npm run outro` |
 | 坐纸飞机跨行 | 部件库 [parts/plane.md](parts/plane.md)，动作见动作目录「纸飞机的动作」 |

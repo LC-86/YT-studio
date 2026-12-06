@@ -10,6 +10,8 @@ export type ManifestLine = {sha256: string; path: string};
 export const STAGE_MANIFEST = path.resolve(import.meta.dirname, "../../media.sha256");
 /** 纸面部件库的贴图清单（paper/ 下） */
 export const PARTS_MANIFEST = path.resolve(import.meta.dirname, "../../../parts/media.sha256");
+/** 音效库的清单（sfx/ 下） */
+export const SFX_MANIFEST = path.resolve(import.meta.dirname, "../../../sfx/media.sha256");
 
 export const mediaRoot = (): string => {
   const root = process.env.RAYCHUI_MEDIA_ROOT;
@@ -58,7 +60,7 @@ export const verifyManifest = async (file: string, prefixes?: string[], root = m
   return problems.sort();
 };
 
-/** 渲染前核对：素材根若在大文件库里，就按清单核对其中引用到的那批；底座自带素材和部件库贴图总是核对。 */
+/** 渲染前核对：素材根若在大文件库里，就按清单核对其中引用到的那批；底座自带素材、部件库贴图和音效库总是核对。 */
 export const verifyForRender = async (assetsDir: string, extraManifest?: string): Promise<string[]> => {
   const root = mediaRoot();
   const prefixes = ["stage/"];
@@ -68,6 +70,7 @@ export const verifyForRender = async (assetsDir: string, extraManifest?: string)
   if (inLibrary && stageLines.some((l) => l.path.startsWith(`${rel}/`))) prefixes.push(`${rel}/`);
   const problems = await verifyManifest(STAGE_MANIFEST, prefixes, root);
   problems.push(...(await verifyManifest(PARTS_MANIFEST, ["paper/"], root)));
+  problems.push(...(await verifyManifest(SFX_MANIFEST, ["sfx/"], root)));
   if (extraManifest) problems.push(...(await verifyManifest(extraManifest, undefined, root)));
   return problems;
 };
