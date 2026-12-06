@@ -1,0 +1,768 @@
+1
+00:00:00,000 --> 00:00:04,920
+Say you ask AI to fill in last quarter’s
+template with this quarter’s numbers.
+
+2
+00:00:05,120 --> 00:00:10,100
+Your boss turns to page three, points at
+a number, and asks, “Why did this drop?”
+
+3
+00:00:10,710 --> 00:00:12,960
+Both quarters are right there on the page.
+
+4
+00:00:12,960 --> 00:00:15,170
+There isn’t even a column for why.
+
+5
+00:00:15,750 --> 00:00:16,650
+Rewind.
+
+6
+00:00:16,650 --> 00:00:20,230
+What could you have asked the AI
+to prepare for that conversation?
+
+7
+00:00:20,840 --> 00:00:24,990
+Felix Rieseberg uses a quarterly
+review to work through that question.
+
+8
+00:00:24,990 --> 00:00:27,350
+Start with the material behind the slides.
+
+9
+00:00:27,350 --> 00:00:31,130
+Ask the model to use those records to
+work out what changed this quarter,
+
+10
+00:00:31,130 --> 00:00:33,730
+what might explain it,
+and what you could do about it.
+
+11
+00:00:33,970 --> 00:00:37,580
+Now the team has an explanation
+it can check against the numbers.
+
+12
+00:00:37,840 --> 00:00:40,220
+Then ask, “What happens after that?”
+
+13
+00:00:40,220 --> 00:00:45,900
+If people have called a meeting to make decisions,
+ask for the three decisions that need attention first.
+
+14
+00:00:46,010 --> 00:00:50,640
+For each one, have the model lay out the
+case for and against a course of action.
+
+15
+00:00:50,780 --> 00:00:53,650
+You can walk in knowing where people might disagree.
+
+16
+00:00:53,720 --> 00:00:54,960
+Ask it once more.
+
+17
+00:00:54,960 --> 00:01:00,750
+If the whole point is to spot trouble early enough to
+move people or money, why wait for a quarterly meeting?
+
+18
+00:01:01,280 --> 00:01:05,930
+You could ask for a daily check that alerts
+you only when something important changes.
+
+19
+00:01:05,930 --> 00:01:07,460
+Try it against past data,
+
+20
+00:01:07,460 --> 00:01:12,110
+then run it alongside the quarterly report
+for one quarter and compare what each catches.
+
+21
+00:01:12,110 --> 00:01:16,280
+So why is “fill in the template”
+such an easy place to stop?
+
+22
+00:01:16,530 --> 00:01:19,470
+Think about the model you pay for each month.
+
+23
+00:01:19,470 --> 00:01:25,070
+Maybe you’ve written an email that sounds harsher
+than you meant, and you ask it to soften the wording.
+
+24
+00:01:25,070 --> 00:01:30,950
+Someone else with the same model and the same bill might
+be exploring a medical or mathematical breakthrough.
+
+25
+00:01:31,010 --> 00:01:34,467
+There’s an idea from the
+startup world that applies here.
+
+26
+00:01:34,467 --> 00:01:40,760
+Your ambition shapes what you’ll attempt, and what you know
+about the work shapes how much you’ll ask of the model.
+
+27
+00:01:40,760 --> 00:01:43,820
+Rieseberg, an engineering manager at Anthropic,
+
+28
+00:01:43,820 --> 00:01:47,107
+noticed some people giving
+Claude complex jobs while plenty
+
+29
+00:01:47,107 --> 00:01:50,600
+of others still treated it like
+a search box or a typing aid.
+
+30
+00:01:50,600 --> 00:01:56,520
+The X post sharing his essay had over five
+million views when this screenshot was taken.
+
+31
+00:01:56,770 --> 00:02:03,260
+He offers four ways to rethink a task before you hand
+it over, or even before you decide to do it yourself.
+
+32
+00:02:03,260 --> 00:02:06,760
+He calls them speed, altitude, depth, and range.
+
+33
+00:02:06,760 --> 00:02:08,380
+Pick whichever fits.
+
+34
+00:02:08,630 --> 00:02:10,280
+Speed is the familiar one.
+
+35
+00:02:10,280 --> 00:02:13,400
+Say a piece of code would
+take you two hours to write.
+
+36
+00:02:13,400 --> 00:02:15,820
+With Claude, you might have it in five minutes.
+
+37
+00:02:15,820 --> 00:02:18,750
+Automating a routine can save time, too.
+
+38
+00:02:18,750 --> 00:02:21,940
+The quarterly review is an example of altitude.
+
+39
+00:02:21,940 --> 00:02:27,470
+You went from asking for a filled-in template
+to asking for help preparing for a decision.
+
+40
+00:02:27,470 --> 00:02:30,700
+What would the model need
+to take on that bigger job?
+
+41
+00:02:31,250 --> 00:02:35,850
+With earlier models, it often made sense
+to walk them through one step at a time.
+
+42
+00:02:35,850 --> 00:02:37,260
+Edit this paragraph.
+
+43
+00:02:37,260 --> 00:02:38,560
+Write this letter.
+
+44
+00:02:38,560 --> 00:02:40,050
+Fix this line of code.
+
+45
+00:02:40,050 --> 00:02:45,320
+But every one of those requests carries a guess
+you’ve already made about how to solve the problem.
+
+46
+00:02:45,320 --> 00:02:49,810
+Rieseberg used to give Claude
+one app crash to fix at a time.
+
+47
+00:02:49,810 --> 00:02:53,560
+Eventually he asked it to help
+keep the apps from crashing.
+
+48
+00:02:53,560 --> 00:02:56,660
+To make that possible, Claude needed crash reports,
+
+49
+00:02:56,660 --> 00:03:00,750
+a way to match each app version to the
+Git commit for the code that shipped,
+
+50
+00:03:00,750 --> 00:03:06,090
+and access to Windows, macOS,
+and Linux to reproduce a crash and check a fix.
+
+51
+00:03:06,340 --> 00:03:08,700
+You can keep asking what comes next.
+
+52
+00:03:08,700 --> 00:03:13,660
+If the model can’t deliver, step back to
+the last level where you can check its work.
+
+53
+00:03:13,660 --> 00:03:18,050
+“Go make me a million dollars” might
+have to wait for Fable three hundred.
+
+54
+00:03:18,300 --> 00:03:22,990
+Meanwhile, there’s another way to get
+more out of a perfectly ordinary job.
+
+55
+00:03:23,540 --> 00:03:27,120
+Say your analytics show a drop in
+your website’s conversion rate.
+
+56
+00:03:27,120 --> 00:03:30,230
+You’re recording fewer
+purchases per hundred visitors.
+
+57
+00:03:30,230 --> 00:03:35,525
+You ask AI to act like a marketing expert with
+ten years of experience and rewrite the home page.
+
+58
+00:03:35,525 --> 00:03:37,660
+You get a slicker headline.
+
+59
+00:03:37,660 --> 00:03:41,820
+But if your tracking code broke,
+can a prettier headline tell you that?
+
+60
+00:03:42,370 --> 00:03:45,350
+A headache might send you looking for a painkiller.
+
+61
+00:03:45,350 --> 00:03:50,400
+A specialist would also want to see the
+test results and work out what’s causing it.
+
+62
+00:03:50,400 --> 00:03:55,720
+That extra piece of work can be hard to ask for
+when you don’t know what the specialist would do.
+
+63
+00:03:55,720 --> 00:04:00,410
+That’s what Rieseberg means by depth:
+borrowing the way an expert works.
+
+64
+00:04:00,410 --> 00:04:02,930
+He suggests four questions for the model.
+
+65
+00:04:02,930 --> 00:04:06,350
+What would an expert do here
+that I haven’t asked for?
+
+66
+00:04:06,350 --> 00:04:09,040
+What original material would they want to see?
+
+67
+00:04:09,040 --> 00:04:11,380
+Which methods and tools would they use?
+
+68
+00:04:11,380 --> 00:04:16,070
+What evidence outside this conversation
+would tell us the work was any good?
+
+69
+00:04:16,070 --> 00:04:20,520
+There’s one more instruction:
+use those answers to rewrite the assignment.
+
+70
+00:04:20,520 --> 00:04:23,870
+That’s how you get the expert’s
+way of working into the request.
+
+71
+00:04:23,870 --> 00:04:26,430
+Watch what happens to the very first step.
+
+72
+00:04:26,980 --> 00:04:32,320
+In a reported exchange, Claude was given that
+home page scenario and the four questions.
+
+73
+00:04:32,320 --> 00:04:34,860
+Its reply began by looking for the cause.
+
+74
+00:04:34,860 --> 00:04:37,660
+Did an ad campaign bring in a different audience?
+
+75
+00:04:37,660 --> 00:04:39,200
+Has the site slowed down?
+
+76
+00:04:39,200 --> 00:04:42,260
+Is the tracking code still
+counting purchases correctly?
+
+77
+00:04:42,260 --> 00:04:47,740
+A copywriter could spend a week on the headline
+while any one of those questions remained open.
+
+78
+00:04:47,740 --> 00:04:51,360
+Claude suggested going back to
+what people actually said and did.
+
+79
+00:04:51,360 --> 00:04:55,610
+Look through customer support conversations
+and reviews for the words people use.
+
+80
+00:04:55,610 --> 00:04:59,780
+Then look at session recordings and
+heat maps to see where visitors leave.
+
+81
+00:04:59,780 --> 00:05:04,400
+Say customers keep telling support they’re
+tired of reconciling their accounts by hand.
+
+82
+00:05:04,400 --> 00:05:06,430
+Try their own words in the headline.
+
+83
+00:05:06,430 --> 00:05:09,050
+Would a new visitor recognize that problem?
+
+84
+00:05:09,600 --> 00:05:13,360
+The reply also suggested a page
+review called the LIFT Model.
+
+85
+00:05:13,360 --> 00:05:16,350
+As the checks appear around the page, pick one:
+
+86
+00:05:16,360 --> 00:05:20,690
+is something pulling your eye away just when
+you’re trying to work out what the product does?
+
+87
+00:05:20,930 --> 00:05:23,420
+That gives you a specific thing to investigate.
+
+88
+00:05:23,600 --> 00:05:26,250
+You still need a way to tell
+whether changing it helped.
+
+89
+00:05:26,800 --> 00:05:29,420
+Imagine this is your first visit to the site.
+
+90
+00:05:29,420 --> 00:05:31,690
+You have five seconds to look at the page.
+
+91
+00:05:31,690 --> 00:05:34,360
+Now that it’s gone, what does the product do?
+
+92
+00:05:34,360 --> 00:05:35,190
+Who’s it for?
+
+93
+00:05:35,190 --> 00:05:36,590
+Why would you choose it?
+
+94
+00:05:37,140 --> 00:05:39,800
+Try that with someone who’s new to the site,
+
+95
+00:05:39,800 --> 00:05:44,030
+and their answers can tell you how
+clearly the page gets its point across.
+
+96
+00:05:44,060 --> 00:05:46,110
+Sales are a separate question.
+
+97
+00:05:46,110 --> 00:05:52,450
+Randomly show half the visitors the old page and half the
+new one, then compare the share who buy in each group.
+
+98
+00:05:52,450 --> 00:05:54,330
+You may not get a clear winner.
+
+99
+00:05:54,330 --> 00:05:56,370
+Claude’s reply proposed this test.
+
+100
+00:05:56,370 --> 00:05:59,610
+No sales results were reported for either version.
+
+101
+00:05:59,610 --> 00:06:06,000
+You can now put both checks into the assignment: how you’ll
+test for understanding, and how you’ll measure sales.
+
+102
+00:06:06,000 --> 00:06:10,100
+But how do you get a stranger to give you
+those five seconds in the first place?
+
+103
+00:06:10,650 --> 00:06:13,633
+Earlier, five seconds tested comprehension.
+
+104
+00:06:13,633 --> 00:06:15,460
+Now it’s about earning attention.
+
+105
+00:06:15,460 --> 00:06:21,750
+Ask for a website home page or a business presentation and
+you’re likely to get the usual page layouts or slide decks.
+
+106
+00:06:21,750 --> 00:06:27,650
+Rieseberg borrows a trick from Tom Kelley and
+Jonathan Littman’s book The Art of Innovation.
+
+107
+00:06:27,650 --> 00:06:29,300
+Turn the noun into a verb.
+
+108
+00:06:29,300 --> 00:06:31,250
+What do you want this page to do?
+
+109
+00:06:31,800 --> 00:06:34,730
+Try “get a stranger to stop and get curious.”
+
+110
+00:06:34,730 --> 00:06:36,980
+A movie trailer editor has to do that.
+
+111
+00:06:36,980 --> 00:06:39,420
+So does a short-form video creator.
+
+112
+00:06:39,420 --> 00:06:45,490
+So does someone designing a department store window to
+catch the eye of people on their way somewhere else.
+
+113
+00:06:45,740 --> 00:06:48,250
+What would the trailer editor show first?
+
+114
+00:06:48,250 --> 00:06:50,470
+What would the window designer leave out?
+
+115
+00:06:50,470 --> 00:06:53,210
+You can take those questions back to the home page.
+
+116
+00:06:53,210 --> 00:06:55,290
+Rieseberg calls that range.
+
+117
+00:06:55,540 --> 00:06:57,540
+Your turn with the quarterly report.
+
+118
+00:06:57,540 --> 00:07:00,190
+Take away the words “slides” and “report.”
+
+119
+00:07:00,190 --> 00:07:03,370
+What are the people in the
+room actually trying to do?
+
+120
+00:07:03,920 --> 00:07:08,204
+They’ve got half an hour to
+understand what caused a change and
+
+121
+00:07:08,204 --> 00:07:11,480
+make a decision while some of
+the facts are still uncertain.
+
+122
+00:07:11,480 --> 00:07:15,750
+That description gives you a much
+better idea of whose help to borrow.
+
+123
+00:07:16,300 --> 00:07:19,640
+That was range: borrowing from another field.
+
+124
+00:07:19,640 --> 00:07:23,450
+Now go back to depth,
+and to the slow page on Claude’s list.
+
+125
+00:07:23,450 --> 00:07:27,840
+Suppose the page takes ten seconds to load
+and you’d like to get it down to five.
+
+126
+00:07:27,840 --> 00:07:34,430
+To make the model explore a different fix, Rieseberg
+suggests a much harder target: two hundred milliseconds.
+
+127
+00:07:34,980 --> 00:07:39,360
+If it says that sounds impossible,
+ask what would have to change to get there.
+
+128
+00:07:39,360 --> 00:07:44,370
+A plan for shaving off a few seconds might
+never get you to a fifth of a second.
+
+129
+00:07:44,370 --> 00:07:47,230
+Now you can compare the approaches it comes up with.
+
+130
+00:07:47,230 --> 00:07:52,100
+You’d still have to try one of those
+approaches and measure how fast the page loads.
+
+131
+00:07:52,350 --> 00:07:54,230
+There’s a human parallel here.
+
+132
+00:07:54,230 --> 00:07:59,230
+Edwin Locke and Gary Latham reviewed
+thirty-five years of research on goal setting.
+
+133
+00:07:59,230 --> 00:08:04,660
+People often did better with a specific,
+difficult goal than with an instruction to do their best.
+
+134
+00:08:04,910 --> 00:08:09,070
+Rieseberg draws on that idea when
+he sets a target for a model.
+
+135
+00:08:09,070 --> 00:08:15,940
+It also raises a question for us: how often do we
+decide something’s out of reach before we’ve even asked?
+
+136
+00:08:16,490 --> 00:08:19,540
+Rieseberg tells a story about George Dantzig,
+
+137
+00:08:19,540 --> 00:08:23,940
+who turned up late to a statistics class
+at Berkeley in nineteen thirty-nine.
+
+138
+00:08:23,940 --> 00:08:28,260
+He saw two problems on the board,
+took them for homework, and solved them.
+
+139
+00:08:28,810 --> 00:08:34,200
+Only after he handed in his solutions did he learn
+that no one had solved either problem before.
+
+140
+00:08:34,450 --> 00:08:38,648
+Sometimes it helps just to see that
+somebody else has done a thing.
+
+141
+00:08:38,648 --> 00:08:44,160
+Roger Bannister ran a mile in under four
+minutes in May of nineteen fifty-four.
+
+142
+00:08:44,160 --> 00:08:47,090
+Forty-six days later, another runner did it.
+
+143
+00:08:47,340 --> 00:08:52,488
+In the London Marathon in twenty twenty-six,
+Sabastian Sawe ran under two hours,
+
+144
+00:08:52,488 --> 00:08:56,970
+and the runner who finished second
+broke two hours in that very same race.
+
+145
+00:08:57,220 --> 00:09:00,540
+So when an idea feels wildly out of your league,
+
+146
+00:09:00,540 --> 00:09:05,390
+one thing you can do is look for a person
+who’s already tried something close.
+
+147
+00:09:05,390 --> 00:09:07,340
+How far did they actually get?
+
+148
+00:09:07,340 --> 00:09:10,270
+There’s a good example in an unlikely place.
+
+149
+00:09:10,820 --> 00:09:16,280
+Webb Wright at Gizmodo interviewed a
+twenty-eight-year-old product manager living in Spain.
+
+150
+00:09:16,280 --> 00:09:20,210
+He had no formal training in
+astronomy and no telescope of his own.
+
+151
+00:09:20,210 --> 00:09:25,940
+What he did have was access to public observations
+of more than a hundred and twenty thousand stars.
+
+152
+00:09:26,190 --> 00:09:32,000
+He used several tools, including Claude Code,
+to look for stars that dimmed at regular intervals.
+
+153
+00:09:32,000 --> 00:09:35,730
+He chose which tests to run and
+checked the candidates himself.
+
+154
+00:09:35,730 --> 00:09:39,950
+One signal looked promising enough
+to follow up as a possible planet.
+
+155
+00:09:39,950 --> 00:09:42,420
+That’s a result you can describe precisely,
+
+156
+00:09:42,420 --> 00:09:46,860
+right down to the question that’s still open:
+what’s causing that star to dim?
+
+157
+00:09:47,410 --> 00:09:48,980
+Back to page three.
+
+158
+00:09:48,980 --> 00:09:53,253
+Somebody emails you: “Could you
+update these numbers for tomorrow?”
+
+159
+00:09:53,768 --> 00:09:55,450
+What do you ask them first?
+
+160
+00:09:56,000 --> 00:10:00,920
+I’d try, “Who’s going to use this page tomorrow,
+and what do they need to decide?”
+
+161
+00:10:00,920 --> 00:10:04,220
+Sam Altman writes about weighing risk and reward.
+
+162
+00:10:04,220 --> 00:10:07,950
+Try that arithmetic on one small
+job you’ve been putting off.
+
+163
+00:10:07,950 --> 00:10:11,280
+A first question costs a few
+minutes and a few tokens.
+
+164
+00:10:11,280 --> 00:10:14,337
+Acting on the answer is a separate decision.
+
+165
+00:10:14,337 --> 00:10:20,580
+Look at what comes back, check it, and then decide
+how much of the job you’re ready to hand over.
+
+166
+00:10:24,600 --> 00:10:30,890
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+167
+00:10:30,890 --> 00:10:34,370
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+168
+00:10:34,370 --> 00:10:35,436
+See you next time.
