@@ -1,9 +1,9 @@
 {
  "stats": {
-  "events": 29,
-  "sounds": 34,
-  "per_min": 2.73,
-  "body_per_min": 1.93,
+  "events": 30,
+  "sounds": 35,
+  "per_min": 2.83,
+  "body_per_min": 2.03,
   "min_gap": 0.56,
   "kinds": {
    "片头": 1,
@@ -11,6 +11,7 @@
    "重点": 13,
    "回卷": 1,
    "章节转场": 8,
+   "贴纸": 1,
    "落地": 1,
    "按钮": 3,
    "按钮pop": 3,
@@ -29,9 +30,9 @@
    "card-place-2.wav": 3,
    "book-flip-1.wav": 3,
    "card-shove-1.wav": 2,
+   "pop.wav": 2,
    "soft-thud-1.wav": 1,
    "ui-click-3.wav": 1,
-   "pop.wav": 1,
    "ui-click-5.wav": 1,
    "drop-3.wav": 1,
    "ui-click-4.wav": 1,
@@ -193,6 +194,13 @@
    "src": "sfx/kenney/card-place-2.wav",
    "rel_db": -16,
    "what": "纸飞机落地，展开成邮件卡"
+  },
+  {
+   "at": 602.92,
+   "kind": "贴纸",
+   "src": "reference/v11/assets/sfx/pop.wav",
+   "rel_db": -16,
+   "what": "v7：Sam Altman 的 X 头像贴纸弹上博客题头卡（主编对 v6 的意见）"
   },
   {
    "at": 617.79,

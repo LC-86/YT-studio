@@ -1574,6 +1574,31 @@ def transform_route(route):
     return r
 
 
+# v7（主编对全片 v6 的意见，605.07 秒）：P41 加 Sam Altman 的 X 头像贴纸，贴在 L 站博客题头卡右侧空白处、略探出卡顶。
+# 题头卡 602.47–602.92 由小炸指出擦出（point 602.17–603.17），贴纸在擦完那一刻弹上去（同一个指的动作带出），之后一直在。
+# 素材由 make_v7_avatar.py 生成，头像来源见那里（X 公开图床，不登录）。
+AVATAR_AT = 602.92
+
+
+def add_v7_avatar(layout):
+    st = next(s for s in layout["stations"] if s["id"] == "l")
+    i = next(k for k, e in enumerate(st["elements"]) if e.get("id") == "L-altman-title")
+    title = st["elements"][i]
+    assert title["show"] == [{"from": 602.47}], title["show"]
+    w = 176  # 显示宽（画布像素），图按 2 倍存（352×444）
+    el = {"type": "image", "id": "L-altman-x-avatar", "src": "episodes/01-page-three/assets/full/sources/altman-x-avatar.png",
+          "x": round(title["x"] + 560 - w - 28, 1), "y": round(title["y"] - 46, 1), "width": w, "rotate": 6,
+          "show": [{"from": AVATAR_AT}],
+          "scale": {"spring": {"start": AVATAR_AT, "damping": 12, "stiffness": 220, "mass": 0.45}, "from": 0.6, "to": 1},
+          "opacity": {"keys": [{"t": AVATAR_AT, "v": 0}, {"t": AVATAR_AT + 0.08, "v": 1}]},
+          "style": {"transformOrigin": "50% 50%"}}
+    shadow = {"type": "image", "id": "L-altman-x-avatar-shadow", "src": "episodes/01-page-three/assets/full/sources/altman-x-avatar-shadow.png",
+              "x": el["x"] - 7 + 3, "y": el["y"] - 7 + 5, "width": 190, "rotate": 6, "show": el["show"], "scale": el["scale"],
+              "opacity": {"keys": [{"t": AVATAR_AT, "v": 0}, {"t": AVATAR_AT + 0.08, "v": 1}]}, "style": {"transformOrigin": "50% 50%"}}
+    st["elements"][i + 1:i + 1] = [shadow, el]
+    return layout
+
+
 def main():
     assert abs(TITLES_IN[1] - PULL[1]) < 1e-6 and abs(TITLES_IN[0] - (PULL[0] + 1.0)) < 1e-6, "TITLES_IN 要跟着 PULL 改"
     assert PULL[0] < TRAIL_OUT <= PULL[1]
@@ -1581,7 +1606,7 @@ def main():
     layout = json.loads((EP / "layout.json").read_text())
     route = json.loads((EP / "route.json").read_text())
     words = json.loads((EP / "words.json").read_text())
-    new_layout = relayout(layout)
+    new_layout = add_v7_avatar(relayout(layout))
     ends = endpoints(route)
     for k, ((x0, y0), (x1, y1)) in ends.items():
         print(f"{k}: ({x0:.0f},{y0:.0f}) → ({x1:.0f},{y1:.0f})  dx={x1 - x0:.0f} dy={y1 - y0:.0f}")
