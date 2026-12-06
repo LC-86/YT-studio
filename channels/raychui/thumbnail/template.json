@@ -1,0 +1,41 @@
+{
+ "canvas": [1280, 720],
+ "small": [168, 94],
+ "font": "Anton-Regular.ttf",
+ "colors": {"paper": "#FEF8EF", "ink": "#141414", "red": "#FF0000", "coral": "#FE8059"},
+ "text": {
+  "left": 56,
+  "cap_height": 134,
+  "cap_range": [120, 140],
+  "min_cap_height": 104,
+  "min_tracking_em": -0.04,
+  "line_pitch_cap": 1.70,
+  "line1_cap_top": 190,
+  "max_right": 820,
+  "ink_gap": 18,
+  "ink_gap_vertical": 4
+ },
+ "badge": {
+  "fill": "#FF0000",
+  "text": "#FFFFFF",
+  "edge": "#141414",
+  "outline": 9,
+  "shadow": 13,
+  "radius": 14,
+  "rotate_deg": 2,
+  "pad_x_cap": 0.18,
+  "pad_y_cap": 0.20,
+  "gap_cap": 0.11,
+  "hatch": {"color": "#B00000", "alpha": 145, "spacing": 14, "width": 3}
+ },
+ "ink": {"max_luminance": 170, "min_red_minus_blue": 60, "grow": 0},
+ "checks": {
+  "edge_margin": 16,
+  "duration_zone": [1130, 650, 1280, 720],
+  "max_ink_overlap_px": 0,
+  "min_badge_contrast": 3.0,
+  "min_text_contrast": 4.5,
+  "max_bytes": 2000000
+ },
+ "preview": {"duration_label": "10:37"}
+}
