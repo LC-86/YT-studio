@@ -1,0 +1,309 @@
+{
+ "gap": "A",
+ "stats": {
+  "events": 31,
+  "sounds": 37,
+  "per_min": 2.92,
+  "body_per_min": 2.03,
+  "min_gap": 0.5,
+  "kinds": {
+   "片头": 1,
+   "片头点缀": 1,
+   "重点": 13,
+   "回卷": 1,
+   "章节转场": 8,
+   "贴纸": 1,
+   "拉远铺底": 1,
+   "起跳蓄力": 1,
+   "落地": 1,
+   "按钮": 3,
+   "按钮pop": 3,
+   "订阅": 1,
+   "订阅pop": 1,
+   "铃铛": 1
+  },
+  "files": {
+   "book-place-2.wav": 1,
+   "pop-hi.wav": 3,
+   "card-place-3.wav": 4,
+   "whoosh-rev.wav": 1,
+   "book-place-1.wav": 3,
+   "whoosh.wav": 3,
+   "card-place-4.wav": 3,
+   "card-place-2.wav": 3,
+   "book-flip-1.wav": 3,
+   "card-shove-1.wav": 2,
+   "pop.wav": 2,
+   "zoom-air.wav": 1,
+   "maximize-2.wav": 1,
+   "soft-thud-1.wav": 1,
+   "ui-click-3.wav": 1,
+   "ui-click-5.wav": 1,
+   "drop-3.wav": 1,
+   "ui-click-4.wav": 1,
+   "ui-click-2.wav": 1,
+   "bell-ding.wav": 1
+  }
+ },
+ "sfx": [
+  {
+   "at": 0.27,
+   "kind": "片头",
+   "src": "sfx/kenney/book-place-2.wav",
+   "rel_db": -14,
+   "what": "空白季报模板贴上纸（第一帧之后第一件东西）"
+  },
+  {
+   "at": 6.3,
+   "kind": "片头点缀",
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "rel_db": -16,
+   "what": "PAGE 3 页签弹出（“Your boss turns to page three”）"
+  },
+  {
+   "at": 8.9,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "what": "老板的便签 “Why did this drop?” 落下"
+  },
+  {
+   "at": 15.0,
+   "kind": "回卷",
+   "src": "sfx/made/whoosh-rev.wav",
+   "rel_db": -15,
+   "what": "“Rewind.” 回到问题起点"
+  },
+  {
+   "at": 39.0,
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "what": "P04 便签 “THEN WHAT HAPPENS AFTER THAT?” 拍出"
+  },
+  {
+   "at": 71.95,
+   "kind": "章节转场",
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "rel_db": -15,
+   "what": "第三页 → C 站（C 章：我们习惯交给 AI 多大的事）"
+  },
+  {
+   "at": 93.98,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "what": "P07 Felix 的文章卡"
+  },
+  {
+   "at": 167.98,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-2.wav",
+   "rel_db": -16,
+   "what": "P12 崩溃报告卡"
+  },
+  {
+   "at": 197.65,
+   "kind": "章节转场",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "rel_db": -15,
+   "what": "D → 首页一组（E 章：标题更漂亮了，谁查过故障）"
+  },
+  {
+   "at": 219.185,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "what": "P14 Tracking code 故障卡"
+  },
+  {
+   "at": 325.72,
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "what": "P23 完整首页亮出 5 秒"
+  },
+  {
+   "at": 367.7,
+   "kind": "章节转场",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "rel_db": -15,
+   "what": "首页 → H 站（H 章：橱窗设计师会看哪里）"
+  },
+  {
+   "at": 398.0,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "what": "P28 预告片 / 短视频 / 橱窗三例"
+  },
+  {
+   "at": 432.8,
+   "kind": "章节转场",
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "rel_db": -15,
+   "what": "首页 → I 站（I 章：五秒改成零点二秒）"
+  },
+  {
+   "at": 447.8,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-2.wav",
+   "rel_db": -16,
+   "what": "P31 时间尺拍出（10 秒 / 5 秒 / 0.2 秒）"
+  },
+  {
+   "at": 495.85,
+   "kind": "章节转场",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "rel_db": -15,
+   "what": "I → J 站（J 章：谁给难题贴上了标签）"
+  },
+  {
+   "at": 500.9,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "what": "P35 Dantzig 的黑板"
+  },
+  {
+   "at": 520.05,
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "what": "P36 一英里和马拉松的先例"
+  },
+  {
+   "at": 543.55,
+   "kind": "章节转场",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "rel_db": -15,
+   "what": "J → K 站（K 章：没有望远镜的人能问什么）"
+  },
+  {
+   "at": 551.65,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "what": "P38 Gizmodo 报道卡"
+  },
+  {
+   "at": 586.72,
+   "kind": "章节转场",
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "rel_db": -15,
+   "what": "纸飞机起飞，飞回第三页（L 章）"
+  },
+  {
+   "at": 590.32,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-2.wav",
+   "rel_db": -16,
+   "what": "纸飞机落地，展开成邮件卡"
+  },
+  {
+   "at": 602.92,
+   "kind": "贴纸",
+   "src": "reference/v11/assets/sfx/pop.wav",
+   "rel_db": -16,
+   "what": "v7：Sam Altman 的 X 头像贴纸弹上博客题头卡（主编对 v6 的意见）"
+  },
+  {
+   "at": 617.79,
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "what": "P42 最后一张卡"
+  },
+  {
+   "at": 620.45,
+   "kind": "章节转场",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "rel_db": -15,
+   "what": "说完即拉远到全景"
+  },
+  {
+   "at": 620.95,
+   "kind": "拉远铺底",
+   "src": "sfx/made/zoom-air.wav",
+   "rel_db": -16,
+   "what": "v8 候选 A：镜头拉远时的纸面风声，621.6 拉得最快时最响，623.1 全景停稳时收掉"
+  },
+  {
+   "at": 623.33,
+   "kind": "起跳蓄力",
+   "src": "sfx/kenney/maximize-2.wav",
+   "rel_db": -15,
+   "what": "v8 候选 A：小炸起跳蓄力，主击落在 623.54 离开纸面"
+  },
+  {
+   "at": 624.08,
+   "kind": "落地",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "rel_db": -16,
+   "what": "小炸跳到镜头前落地"
+  },
+  {
+   "at": 626.64,
+   "kind": "按钮",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "rel_db": -14,
+   "what": "Like 被点"
+  },
+  {
+   "at": 626.68,
+   "kind": "按钮pop",
+   "src": "reference/v11/assets/sfx/pop.wav",
+   "rel_db": -16,
+   "what": "Like 变 Liked"
+  },
+  {
+   "at": 627.22,
+   "kind": "按钮",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "rel_db": -14,
+   "what": "Share 被点"
+  },
+  {
+   "at": 627.26,
+   "kind": "按钮pop",
+   "src": "sfx/kenney/drop-3.wav",
+   "rel_db": -16,
+   "what": "Share 变 Shared"
+  },
+  {
+   "at": 627.78,
+   "kind": "按钮",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "rel_db": -14,
+   "what": "Save 被点"
+  },
+  {
+   "at": 627.82,
+   "kind": "按钮pop",
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "rel_db": -16,
+   "what": "Save 变 Saved"
+  },
+  {
+   "at": 628.42,
+   "kind": "订阅",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "rel_db": -13,
+   "what": "Subscribe 被点"
+  },
+  {
+   "at": 628.46,
+   "kind": "订阅pop",
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "rel_db": -15,
+   "what": "变成红色 Subscribed"
+  },
+  {
+   "at": 628.52,
+   "kind": "铃铛",
+   "src": "sfx/made/bell-ding.wav",
+   "rel_db": -13,
+   "what": "铃铛"
+  }
+ ]
+}

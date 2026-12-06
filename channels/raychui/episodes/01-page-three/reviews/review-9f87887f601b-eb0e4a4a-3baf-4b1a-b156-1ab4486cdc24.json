@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24",
+  "sha256": "9f87887f601b07fae23724796d02e9b9b9d85db4f5111d7c11f83e71f70fe9a0",
+  "fps": 60,
+  "duration": 642.539,
+  "frameCount": 38552,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-06T03:36:27.863Z",
+  "annotations": [
+    {
+      "id": "0acb49a4-c7f6-4e81-9b7a-a6a70c2b33ba",
+      "startFrame": 0,
+      "startSeconds": 0,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "画面的第一帧要改，这里的样式感觉不是从头开始，而是从中间开始，所有还显示的内容应该是随着口播和内容的节奏展现出来的，这个画面一上来就堆了很多内容，就有点奇怪",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "screenshot": "review-9f87887f601b-eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24-01.png"
+    },
+    {
+      "id": "66eb6442-4af1-401c-ba29-2cbc7818d936",
+      "startFrame": 37179,
+      "startSeconds": 619.65,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "这里到拉远镜头的等待时间太久，且没有任何的旁白就只是在等待，需要修改不要出现长是时间的空白等待，什么叫空白等待没有口播旁白也没有画面动作和镜头变化，就是干等的状态",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "screenshot": "review-9f87887f601b-eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24-02.png"
+    },
+    {
+      "id": "8881343e-00f0-402a-babf-022ab449cc10",
+      "startFrame": 37608,
+      "startSeconds": 626.8,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "这地方也是一样的镜头拉远之后就停下来了，存在明显的等待空白",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "screenshot": "review-9f87887f601b-eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24-03.png"
+    },
+    {
+      "id": "a3a06fb5-3727-4fd7-b1a7-8169bb65f3d2",
+      "startFrame": 37623,
+      "startSeconds": 627.05,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "去掉橙色的实线和虚线的线路",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "screenshot": "review-9f87887f601b-eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24-04.png"
+    },
+    {
+      "id": "0b1e7932-203a-4e8b-9880-d75e58021ead",
+      "startFrame": 37898,
+      "startSeconds": 631.633333,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "小炸跳出来之后，背景可以做虚化，焦点聚焦在小炸身上；另外，这里需要设计几个按钮，分别对应的是小炸口播一遍说的点赞、分享、收藏、订阅，按钮的设计以 YouTube 的按钮样式为基础参考，点击一个改变一个状态，主要突出的是最后的订阅动作，可以先设计几个不同版本的按钮样式给我选择",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "screenshot": "review-9f87887f601b-eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24-05.png"
+    }
+  ],
+  "previousReviewId": null,
+  "previousReviewIds": [],
+  "recheck": [],
+  "ticket": 13,
+  "registrationId": "reg-13-9f87887f601b"
+}

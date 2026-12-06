@@ -1,0 +1,8 @@
+{
+  "rule": "reveal-has-trigger",
+  "about": "类比站的“软件”字样提前到 4.6 秒淡入；这时小炸还在钩子站讲话，离类比站 860 画布像素，没有朝那边走。",
+  "patch": [
+    {"op": "replace", "file": "layout.json", "path": "/stations/1/elements/5/opacity", "value": {"keys": [{"t": 4.6, "v": 0}, {"t": 5.0, "v": 1, "ease": "cubic"}]}}
+  ],
+  "expect": [{"from": 4.6, "to": 4.7}]
+}

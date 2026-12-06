@@ -1,0 +1,10 @@
+{
+  "rule": "one-take",
+  "about": "去类比站时镜头不再平移：在钩子站停到 7.3 秒，下一帧直接跳到类比站（硬切）。",
+  "patch": [
+    {"op": "replace", "file": "route.json", "path": "/camera/keys/4", "value": {"t": 7.3, "x": 900, "y": 640, "scale": 0.75}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/5", "value": {"t": 7.3167, "x": 1960, "y": 650, "scale": 0.82}},
+    {"op": "add", "file": "route.json", "path": "/camera/keys/6", "value": {"t": 7.5, "x": 1960, "y": 650, "scale": 0.82}}
+  ],
+  "expect": [{"from": 7.29, "to": 7.33}]
+}

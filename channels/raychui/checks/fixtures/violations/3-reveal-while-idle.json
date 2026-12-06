@@ -1,0 +1,8 @@
+{
+  "rule": "reveal-has-trigger",
+  "about": "收尾站最后一张图推迟到 36.8 秒淡入；小炸就在收尾站，但这时在 idle（什么也不做），图自己冒出来。",
+  "patch": [
+    {"op": "replace", "file": "layout.json", "path": "/stations/4/elements/5/opacity", "value": {"keys": [{"t": 36.8, "v": 0}, {"t": 37.2, "v": 1, "ease": "cubic"}]}}
+  ],
+  "expect": [{"from": 36.8, "to": 36.9}]
+}

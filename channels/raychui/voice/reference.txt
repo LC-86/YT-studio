@@ -1,0 +1,1 @@
+For individual developers, the traffic allowance is effectively unlimited. The catch is that it isn't a small Linux box. Memory is capped at one hundred twenty-eight megabytes. It runs its own JavaScript runtime rather than Node, and native modules like video tools won't install.

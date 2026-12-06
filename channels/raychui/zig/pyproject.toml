@@ -1,0 +1,10 @@
+[project]
+name = "raychui-zig"
+version = "0.1.0"
+description = "Zig action library for the RayChui channel: take Zig by action name, facing and walk distance."
+requires-python = "==3.13.*"
+# Exact pins: the library frames are compared pixel for pixel, so the rasteriser must not drift.
+dependencies = ["pillow==13.0.0", "numpy==2.5.5"]
+
+[tool.uv]
+package = false

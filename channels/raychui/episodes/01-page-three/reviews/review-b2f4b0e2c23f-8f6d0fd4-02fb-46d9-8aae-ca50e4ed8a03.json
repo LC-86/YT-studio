@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "id": "8f6d0fd4-02fb-46d9-8aae-ca50e4ed8a03",
+  "sha256": "b2f4b0e2c23f9b2c882dfdd476255c0bc6693defc70280d37a2c87d4b0de5c4d",
+  "fps": 60,
+  "duration": 636.935,
+  "frameCount": 38216,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-06T09:34:07.904Z",
+  "annotations": [
+    {
+      "id": "d4a45720-835d-439d-af57-258fc0eac8c9",
+      "startFrame": 36304,
+      "startSeconds": 605.066667,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "这里应该增加一个 Sam 的 X 账号的头像，会让这个画面看上去更有效果一点",
+      "destination": "this-episode",
+      "spokenSentence": "Try that arithmetic on one small job you’ve been putting off.",
+      "carriedFrom": null,
+      "screenshot": "review-b2f4b0e2c23f-8f6d0fd4-02fb-46d9-8aae-ca50e4ed8a03-01.png"
+    }
+  ],
+  "previousReviewId": "eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24",
+  "previousReviewIds": [
+    "eb0e4a4a-3baf-4b1a-b156-1ab4486cdc24"
+  ],
+  "recheck": [
+    {
+      "annotationId": "0acb49a4-c7f6-4e81-9b7a-a6a70c2b33ba",
+      "text": "画面的第一帧要改，这里的样式感觉不是从头开始，而是从中间开始，所有还显示的内容应该是随着口播和内容的节奏展现出来的，这个画面一上来就堆了很多内容，就有点奇怪",
+      "startFrame": 0,
+      "response": "第一帧改成空纸面（只剩页边小装饰），季报拆成空模板、手写标注、上季数字、页签几层，0–7 秒随口播由小炸拍出、指出逐项出现",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "66eb6442-4af1-401c-ba29-2cbc7818d936",
+      "text": "这里到拉远镜头的等待时间太久，且没有任何的旁白就只是在等待，需要修改不要出现长是时间的空白等待，什么叫空白等待没有口播旁白也没有画面动作和镜头变化，就是干等的状态",
+      "startFrame": 37179,
+      "response": "最后一个词 over. 620.23 说完，620.3 小炸就欢呼、620.6 镜头开始拉远，不再干等（原来等了约 2.3 秒）",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "8881343e-00f0-402a-babf-022ab449cc10",
+      "text": "这地方也是一样的镜头拉远之后就停下来了，存在明显的等待空白",
+      "startFrame": 37608,
+      "response": "全景 623.3 一成形小炸就起跳，624.6 开口，全景后的 3 秒空等去掉了；逐帧查过全片没有 0.3 秒以上的空白等待",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "a3a06fb5-3727-4fd7-b1a7-8169bb65f3d2",
+      "text": "去掉橙色的实线和虚线的线路",
+      "startFrame": 37623,
+      "response": "全景里的橙色实线、斜线、虚线路线都去掉了（第三页下那道淡珊瑚色涂线也在拉远时淡出），正文不受影响",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "0b1e7932-203a-4e8b-9880-d75e58021ead",
+      "text": "小炸跳出来之后，背景可以做虚化，焦点聚焦在小炸身上；另外，这里需要设计几个按钮，分别对应的是小炸口播一遍说的点赞、分享、收藏、订阅，按钮的设计以 YouTube 的按钮样式为基础参考，点击一个改变一个状态，主要突出的是最后的订阅动作，可以先设计几个不同版本的按钮样式给我选择",
+      "startFrame": 37898,
+      "response": "按您通过的结束语第 8 版做进正片：背景虚化（1080p 半径 7）；墨线按钮 Like/Share/Save 一行、Subscribe 居中在下，随口播逐个被点，Subscribe 点下变 YouTube 红加铃铛；按钮在小炸下层、手指盖住按钮，整体上移 80 像素；按钮被点时有轻按键 + pop 音效，订阅加铃铛",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 13,
+  "registrationId": "reg-13-b2f4b0e2c23f"
+}
