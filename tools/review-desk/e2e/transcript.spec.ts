@@ -114,7 +114,7 @@ test("C15：重开同一视频换时间表，显示的句子和之后标注记�
   await expect(page.getByTestId("sentence-box")).toHaveCount(0);
 });
 
-// 真实样片检查：样片和它的时间表不进仓库，由环境变量给出（容器内路径）。
+// 真实样片检查：样片和它的时间表不进仓库，由环境变量给出（绝对路径）。
 test("v11 样片 + 样例时间表：播放时显示整句，按 N 记下句子", async ({ page }) => {
   const sample = process.env.REVIEW_DESK_SAMPLE;
   const words = process.env.REVIEW_DESK_SAMPLE_TRANSCRIPT;

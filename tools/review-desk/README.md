@@ -23,7 +23,7 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
 ## 主编的使用
 
-首页是待审版本列表（显示验收票号），点「审片」进入。也可以点「选择本机 MP4…」：由本机服务调起 macOS 原生文件选择对话框（`osascript`），拿到绝对路径后按路径打开（和粘贴绝对路径是同一条路，记录因此落在视频旁边）；取消对话框什么都不发生。手动选片的记录不进仓库、不发评论（见[提交验收意见](#提交验收意见)）。文件选择是可替换的出口（`server/pickers.ts`）：测试和默认启动用没有对话框的版本，**只有 `npm start` 才传真实的 macOS 对话框**，测试和 Docker 里绝不弹窗；对话框本身只能在真机上手动验证。只接受 **H.264 + AAC 的固定帧率 MP4**，否则界面说明原因。可变帧率视频（逐帧时间不均匀）在打开和登记时就被拒绝（422 `variable_frame_rate`）：工作台按“帧号 / 帧率”定位（跳帧、截图、记录里的秒），可变帧率上会错位；Remotion 导出是固定帧率。判据在 `server/media.ts` 的 `isConstantFrameRate`：用整数时间戳和流的时间基换算每帧的实际时刻，与按有理帧率（`num/den`）直接乘出的期望时刻比较（以第一帧为起点），每帧偏差不能超过**十分之一帧**（明显小于半帧，不随时间基放大）。时间基粗到无法在这个容差内证明固定帧率时（例如 24 fps 配 1/25 的时间基）拒绝而不是放行；刻度恰好等于帧间隔的固定帧率（25 fps 配 1/25）偏差为 0，照常通过；另核对包数与流声明的帧数一致。期望值不累计任何舍入后的帧间隔，所以十分钟、一小时的合法固定帧率视频都不会产生不存在的漂移；真正的可变帧率、丢帧、中途换帧率偏差会很快超过四分之一帧。测试覆盖 10 分钟 60 / 30000-1001 / 25 / 24000-1001 帧每秒（极小分辨率，放临时目录）、整体起始偏移、120 帧每秒、B 帧重排、粗时间基（1/25）的固定帧率正例和丢帧反例。
+首页是待审版本列表（显示验收票号），点「审片」进入。也可以点「选择本机 MP4…」：由本机服务调起 macOS 原生文件选择对话框（`osascript`），拿到绝对路径后按路径打开（和粘贴绝对路径是同一条路，记录因此落在视频旁边）；取消对话框什么都不发生。手动选片的记录不进仓库、不发评论（见[提交验收意见](#提交验收意见)）。文件选择是可替换的出口（`server/pickers.ts`）：测试和默认启动用没有对话框的版本，**只有 `npm start` 才传真实的 macOS 对话框**，测试里绝不弹窗；对话框本身只能在真机上手动验证。只接受 **H.264 + AAC 的固定帧率 MP4**，否则界面说明原因。可变帧率视频（逐帧时间不均匀）在打开和登记时就被拒绝（422 `variable_frame_rate`）：工作台按“帧号 / 帧率”定位（跳帧、截图、记录里的秒），可变帧率上会错位；Remotion 导出是固定帧率。判据在 `server/media.ts` 的 `isConstantFrameRate`：用整数时间戳和流的时间基换算每帧的实际时刻，与按有理帧率（`num/den`）直接乘出的期望时刻比较（以第一帧为起点），每帧偏差不能超过**十分之一帧**（明显小于半帧，不随时间基放大）。时间基粗到无法在这个容差内证明固定帧率时（例如 24 fps 配 1/25 的时间基）拒绝而不是放行；刻度恰好等于帧间隔的固定帧率（25 fps 配 1/25）偏差为 0，照常通过；另核对包数与流声明的帧数一致。期望值不累计任何舍入后的帧间隔，所以十分钟、一小时的合法固定帧率视频都不会产生不存在的漂移；真正的可变帧率、丢帧、中途换帧率偏差会很快超过四分之一帧。测试覆盖 10 分钟 60 / 30000-1001 / 25 / 24000-1001 帧每秒（极小分辨率，放临时目录）、整体起始偏移、120 帧每秒、B 帧重排、粗时间基（1/25）的固定帧率正例和丢帧反例。
 
 **播放**：空格播放/暂停；`→` 或 `.` 前进一帧；`←` 或 `,` 后退一帧；速度 0.5–2×。时间显示为「帧号 · 秒」，秒 = 帧号 / 帧率。
 
@@ -223,19 +223,20 @@ npm run register -- \
 - `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号与操作标识、`editor` 单一编辑者、`lock` 状态目录独占、`video-change` 视频文件变化、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
 - 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
-- 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）**不得在主 Mac 桌面运行**，经 `ai-test` 走 Docker：
+- 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）在本机**无头**运行，不弹窗口、不抢鼠标键盘：无头模式写死在 `playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。需要本机有 ffmpeg 和 git。
 
   ```bash
-  ai-test run --project tools/review-desk -- \
-    'apt-get update >/dev/null 2>&1; apt-get install -y -qq ffmpeg git >/dev/null 2>&1; npm ci && npm run test:e2e'
+  npx playwright install --only-shell chromium   # 第一次；浏览器装在 PLAYWRIGHT_BROWSERS_PATH
+  npm run test:e2e
   ```
 
-  容器里要装 ffmpeg（生成测试视频）和 git（登记检查用）。检查样片：把工具目录和样片复制到临时目录（不要放进仓库），加 `--env REVIEW_DESK_SAMPLE=/work/<样片名>.mp4`；口播句子检查再加 `--env REVIEW_DESK_SAMPLE_TRANSCRIPT=/work/<时间表>.json`。注意 `--project` 要指向含 `package.json` 的目录（工具目录的临时副本，样片放进去），否则会被路由成单元测试。
+  检查样片：样片不进仓库，加环境变量 `REVIEW_DESK_SAMPLE=<样片绝对路径>`；口播句子检查再加 `REVIEW_DESK_SAMPLE_TRANSCRIPT=<时间表绝对路径>`。
+- 整个仓库的快检和全量命令在仓库根目录的 `.local-ci.json`，什么时候跑哪个见仓库根目录 `AGENTS.md` 的「检查」。
 - 浏览器检查的注意事项：新建标注是异步的，先等标注出现、光标进文字框再按键；`page.reload()` 对视频流不稳，用重新 `goto`。`transcript.spec.ts`“指定了时间表：视频旁显示当前句子”在高并发下失败过一次，未复现。
 
 ## 选型与目录
 
-Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（版本与 ai-test 的镜像一致，1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
+Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
 `server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`editors.ts`（每个版本的当前编辑上下文）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列（单一编辑者下的失败处理：保留重试 / 失去编辑权只读 / 拒绝作废），`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`、`draft-sync`、`video-change`；`draft-sync` 在浏览器里给请求注入延迟或失败，复现保存乱序、保存失败、提交等待期编辑等只有浏览器里才有的时序问题）。
 

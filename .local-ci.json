@@ -1,0 +1,4 @@
+{
+  "quick": "cd tools/review-desk && npm ci --no-audit --no-fund && npm run typecheck && npm test",
+  "full": "cd tools/review-desk && npm ci --no-audit --no-fund && npm run typecheck && npm test && export PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}\" && npx playwright install --only-shell chromium && npm run test:e2e"
+}
