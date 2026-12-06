@@ -1,6 +1,5 @@
-# 声音第一步试做（2026-12-05）：旁白处理链 + 小房间混响 + 房间底噪 + 原音效 + 母带 -14 LUFS，只出前 T 秒对比。
-# 用法：cd channels/raychui/zig && uv run --project . --locked python -B ../episodes/01-page-three/sound/step1_preview.py $RAYCHUI_MEDIA_ROOT <输出目录> 60 [room|clean] [输出名]
-# 第 2 版（2026-12-05）：主编听出第 1 版有电音、滋滋声 → 去掉谐波激励，清晰度只提 1.5 dB，柔压缩，7.5 kHz 高架 -2.5 dB。
+# 声音试做（前 T 秒对比）。第 3 版（2026-12-06）：按参考频道 Gary Chen 实测人声频谱做匹配均衡（低频加厚、500 Hz 去闷、4–12 kHz 压暗），不加配乐、底噪和失真处理。
+# 用法：cd channels/raychui/zig && uv run --project . --locked python -B ../episodes/01-page-three/sound/step1_preview.py $RAYCHUI_MEDIA_ROOT <输出目录> 60 clean v3
 import sys, json, subprocess, numpy as np
 M, OUT, T = sys.argv[1], sys.argv[2], float(sys.argv[3])
 ROOM = sys.argv[4] == "room" if len(sys.argv) > 4 else True   # room：加小房间混响和底噪；clean：不加
@@ -20,8 +19,9 @@ n = int(T * SR)
 nar = f"{M}/{r['audio'][0]['src']}"
 # 1) 旁白：升到 48k，低切、加厚、去浑、提清晰、去齿音、轻压缩、谐波激励补一点高频
 # v2（主编：v1 有电音、滋滋声）：去掉谐波激励（它产生失真谐波，是滋滋声来源），清晰度只提 1.5 dB，去齿音更轻，压缩更柔
-chain = ("aresample=48000:filter_size=64,highpass=f=80,equalizer=f=190:t=q:w=0.9:g=2,equalizer=f=420:t=q:w=1.2:g=-1.5,"
-         "equalizer=f=3000:t=q:w=1.0:g=1.5,deesser=i=0.2,acompressor=threshold=-24dB:ratio=2:attack=15:release=200:makeup=2,highshelf=f=7500:g=-2.5")  # 压缩后齿音相对变响，高架压回去，高频比例与原声一致
+# v3（2026-12-06）：按参考频道实测的人声频谱做匹配均衡——低频加厚、500 Hz 去闷、4–12 kHz 压暗；不加任何失真处理
+import os
+chain = os.environ.get("CHAIN") or "aresample=48000:filter_size=64,highpass=f=40,equalizer=f=70:t=o:w=1.2:g=9,equalizer=f=500:t=o:w=1:g=-4,equalizer=f=2000:t=o:w=1:g=3.5,highshelf=f=4500:g=-4,equalizer=f=11000:t=o:w=1:g=-8,deesser=i=0.15,acompressor=threshold=-24dB:ratio=2:attack=15:release=200:makeup=2"
 v = load(nar, 0, T, 1, chain)[:n, 0]
 v = np.pad(v, (0, n - len(v)))
 # 2) 小房间：0.3 秒的合成冲激响应，左右各自独立（顺带给出一点立体感），湿声很轻
