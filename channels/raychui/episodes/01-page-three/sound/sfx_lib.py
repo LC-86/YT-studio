@@ -21,6 +21,12 @@ PICK = {  # 库内名：Kenney 包内文件
     "ui-click-5": "ui-audio/Audio/click5.ogg",
     "drop-3": "interface-sounds/Audio/drop_003.ogg",
     "soft-thud-1": "impact-sounds/Audio/impactSoft_medium_001.ogg",
+    # v8 片尾空白候选（主编对 v7 的意见，621.62 秒）
+    "card-slide-2": "casino-audio/Audio/card-slide-2.ogg",
+    "card-slide-5": "casino-audio/Audio/card-slide-5.ogg",
+    "card-slide-8": "casino-audio/Audio/card-slide-8.ogg",
+    "card-fan-1": "casino-audio/Audio/card-fan-1.ogg",
+    "maximize-2": "interface-sounds/Audio/maximize_002.ogg",
 }
 
 def load(path, af=None):
@@ -59,4 +65,30 @@ save(bell, OUT / "made" / "bell-ding.wav")
 # 自制：倒放 whoosh（“Rewind” 那一下，越来越近的回卷声），取 v11 whoosh 倒放
 w = load(M / "reference/v11/assets/sfx/whoosh.wav")
 save(w[::-1].copy(), OUT / "made" / "whoosh-rev.wav")
+
+def band_noise(dur, f_from, f_to, env, seed):
+    """带通粉噪声，中心频率从 f_from 滑到 f_to（对数），env(t) 给包络；按帧做 FFT 滤波再叠加（固定随机种子，结果可重现）"""
+    n = int(dur * SR); rng = np.random.default_rng(seed)
+    w = 2048; h = w // 4; win = np.hanning(w); out = np.zeros(n + w); norm = np.zeros(n + w)
+    fr = np.fft.rfftfreq(w, 1 / SR)
+    for i in range(0, n, h):
+        x = rng.standard_normal(w) * win
+        X = np.fft.rfft(x); X[1:] /= np.sqrt(fr[1:])  # 粉噪声
+        c = f_from * (f_to / f_from) ** min(1, i / n)
+        X *= np.exp(-0.5 * (np.log2(np.maximum(fr, 1) / c) / 0.9) ** 2)  # 约 2 个八度宽的带通
+        out[i:i + w] += np.fft.irfft(X) * win; norm[i:i + w] += win ** 2
+    a = out[:n] / np.maximum(norm[:n], 1e-3)
+    return a * env(np.arange(n) / SR)
+
+# 自制：拉远时的纸面风声（v8 候选 A）。2.3 秒，中心 2400 Hz 往 600 Hz 走（越拉越远、越来越闷），0.65 秒处最响，之后慢慢收
+air = band_noise(2.3, 2400, 600, lambda t: np.minimum(t / .65, 1) ** 1.5 * np.clip((2.3 - t) / 1.65, 0, 1) ** 2, seed=8)
+save(air, OUT / "made" / "zoom-air.wav")
+
+# 自制：上扬（v8 候选 C）。1.0 秒，带通噪声 500 → 4000 Hz 往上走，叠一条 220 → 660 Hz 的柔和正弦滑音，越来越响，最后 60 ms 收掉
+t = np.arange(int(1.0 * SR)) / SR
+glide = np.sin(2 * np.pi * np.cumsum(220 * 3 ** (t / 1.0)) / SR)
+env = (t / 1.0) ** 2.2 * np.clip((1.0 - t) / .06, 0, 1)
+riser = band_noise(1.0, 500, 4000, lambda x: (x / 1.0) ** 2.2 * np.clip((1.0 - x) / .06, 0, 1), seed=9)
+riser = riser / np.abs(riser).max() + 0.35 * glide * env
+save(riser, OUT / "made" / "riser.wav")
 print("ok", sorted(p.name for p in OUT.rglob("*.wav")))

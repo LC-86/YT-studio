@@ -82,7 +82,7 @@ lift = ref - speech_db(raw)  # 处理链让人声响了多少 dB
 sfx = np.zeros((N, 2), np.float32)
 report = []
 if MODE == "new":
-    plan = json.loads((HERE / "sfx_plan.json").read_text())["sfx"]
+    plan = json.loads(Path(os.environ.get("SFX_PLAN") or HERE / "sfx_plan.json").read_text())["sfx"]  # SFX_PLAN：试听候选用别的方案文件
     route_sfx = []
     for s in plan:
         x = load(M / s["src"], ch=2)

@@ -1,10 +1,11 @@
 {
+ "gap": "A",
  "stats": {
-  "events": 30,
-  "sounds": 35,
-  "per_min": 2.83,
+  "events": 31,
+  "sounds": 37,
+  "per_min": 2.92,
   "body_per_min": 2.03,
-  "min_gap": 0.56,
+  "min_gap": 0.5,
   "kinds": {
    "片头": 1,
    "片头点缀": 1,
@@ -12,6 +13,8 @@
    "回卷": 1,
    "章节转场": 8,
    "贴纸": 1,
+   "拉远铺底": 1,
+   "起跳蓄力": 1,
    "落地": 1,
    "按钮": 3,
    "按钮pop": 3,
@@ -31,6 +34,8 @@
    "book-flip-1.wav": 3,
    "card-shove-1.wav": 2,
    "pop.wav": 2,
+   "zoom-air.wav": 1,
+   "maximize-2.wav": 1,
    "soft-thud-1.wav": 1,
    "ui-click-3.wav": 1,
    "ui-click-5.wav": 1,
@@ -215,6 +220,20 @@
    "src": "sfx/kenney/book-flip-1.wav",
    "rel_db": -15,
    "what": "说完即拉远到全景"
+  },
+  {
+   "at": 620.95,
+   "kind": "拉远铺底",
+   "src": "sfx/made/zoom-air.wav",
+   "rel_db": -16,
+   "what": "v8 候选 A：镜头拉远时的纸面风声，621.6 拉得最快时最响，623.1 全景停稳时收掉"
+  },
+  {
+   "at": 623.33,
+   "kind": "起跳蓄力",
+   "src": "sfx/kenney/maximize-2.wav",
+   "rel_db": -15,
+   "what": "v8 候选 A：小炸起跳蓄力，主击落在 623.54 离开纸面"
   },
   {
    "at": 624.08,
