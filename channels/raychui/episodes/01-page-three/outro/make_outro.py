@@ -349,7 +349,7 @@ def performance(words: dict, perf: dict) -> dict:
         cur = hit + 1
         start = round(at + flat[hit]["start"] - g["lead"], 3)
         prev = actions[-1]
-        least = jump["duration"] if prev is actions[0] else prev["start"] + 0.3
+        least = jump["duration"] if prev is actions[0] else prev["start"] + perf.get("minGap", 0.3)
         if start < least:
             sys.exit(f"performance.json：手势 {g['action']}（{start} 秒）离上一个动作太近，至少要到 {least:.3f} 秒")
         if prev["end"] > start or (prev is not actions[0] and start - prev["end"] < MIN_TALK):
@@ -366,6 +366,17 @@ def performance(words: dict, perf: dict) -> dict:
     keys = [dict(t=jump["takeoff"], **{"from": "canvas"}),
             dict(t=jump["land"], x=stand["x"], y=stand["y"], height=stand["height"], hop=jump["hop"], ease="linear")]
     front = dict(frame=perf["frame"], resolution=perf["resolution"], actions=actions, keys=keys)
+    if "backdrop" in perf:  # 身后全景虚化（底座 front.backdrop），时间相对结束语开头
+        front["backdrop"] = dict(perf["backdrop"])
+    if "buttons" in perf:  # 结束语按钮（底座 front.buttons）：每个按钮在说到它的词那一刻被点
+        b = perf["buttons"]
+        items = []
+        for it in b["items"]:
+            hit = next((w for w in flat if norm(w["text"]).startswith(it["word"])), None)
+            if hit is None:
+                sys.exit(f"performance.json：按钮 {it['id']} 要对准的词“{it['word']}”在结束语里找不到")
+            items.append({k: v for k, v in it.items() if k != "word"} | dict(at=round(at + hit["start"], 3)))
+        front["buttons"] = dict(**{k: v for k, v in b.items() if k != "items"}, items=items)
     # 音效：对准某个动作开始后 offset 秒（重录后手势时刻变了，音效跟着动作走）
     sfx = []
     for x in perf.get("sfx", []):

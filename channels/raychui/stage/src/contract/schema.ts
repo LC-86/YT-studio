@@ -370,6 +370,35 @@ export const front = z.strictObject({
     .array(z.strictObject({action: z.string().min(1), facing: z.enum(["right", "left"]), start: time(), end: time()}))
     .min(1),
   keys: z.array(frontKey).min(1),
+  /** 可省：结束语里身后的画布（全景）逐渐虚化。from–to 之间模糊半径从 0 升到 blur（画面像素，按 front.frame 写，即高斯标准差），之后保持 */
+  backdrop: z
+    .strictObject({blur: num().refine((v) => v > 0, "blur 必须大于 0"), from: time(), to: time()})
+    .optional(),
+  /** 可省：结束语按钮（Like / Share / Save / Subscribe）。画在画面坐标里，压在画布之上、前景小炸之下（手指盖住按钮）。
+   *  from–to 之间淡入；每个按钮在 at 时刻“被点”：换成 on 图，缩一下再弹回（0.45 秒），burst（点击线）0.5 秒淡出。坐标按 front.frame 写 */
+  buttons: z
+    .strictObject({
+      from: time(),
+      to: time(),
+      items: z
+        .array(
+          z.strictObject({
+            id: z.string().min(1),
+            off: assetPath,
+            on: assetPath,
+            x: num(),
+            y: num(),
+            width: num().refine((v) => v > 0, "width 必须大于 0"),
+            height: num().refine((v) => v > 0, "height 必须大于 0"),
+            at: time(),
+            burst: z
+              .strictObject({src: assetPath, x: num(), y: num(), width: num().refine((v) => v > 0), height: num().refine((v) => v > 0)})
+              .optional(),
+          }),
+        )
+        .min(1),
+    })
+    .optional(),
 });
 
 export const routeSchema = z.strictObject({

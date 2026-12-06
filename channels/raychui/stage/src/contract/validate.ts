@@ -250,6 +250,19 @@ const checkFront = (c: Ctx, front: NonNullable<Route["front"]>, inDur: (path: st
   });
   checkAscending(c, "front.keys", front.keys.map((k) => k.t), "前景小炸关键帧");
   front.keys.forEach((k, i) => inDur(`front.keys[${i}].t`, k.t));
+  if (front.backdrop) {
+    if (front.backdrop.to <= front.backdrop.from) add(c, "front.backdrop.to", `虚化完成（${front.backdrop.to}）必须晚于开始（${front.backdrop.from}）`);
+    inDur("front.backdrop.to", front.backdrop.to);
+  }
+  if (front.buttons) {
+    const b = front.buttons;
+    if (b.to <= b.from) add(c, "front.buttons.to", `按钮淡入完成（${b.to}）必须晚于开始（${b.from}）`);
+    inDur("front.buttons.to", b.to);
+    b.items.forEach((it, i) => {
+      inDur(`front.buttons.items[${i}].at`, it.at);
+      if (it.at < b.to) add(c, `front.buttons.items[${i}].at`, `按钮 ${it.id} 被点（${it.at}）早于按钮淡入完成（${b.to}）`);
+    });
+  }
 };
 
 const checkWords = (words: Words, route: Route | null, out: Problem[]) => {
@@ -351,6 +364,11 @@ export const listAssets = (data: EpisodeData): AssetRef[] => {
   for (const [name, item] of Object.entries(src.items)) R(`zig.source.items.${name}.src`, item.src);
   data.route.audio.forEach((a, i) => R(`audio[${i}].src`, a.src));
   data.route.sfx.forEach((s, i) => R(`sfx[${i}].src`, s.src));
+  data.route.front?.buttons?.items.forEach((b, i) => {
+    R(`front.buttons.items[${i}].off`, b.off);
+    R(`front.buttons.items[${i}].on`, b.on);
+    if (b.burst) R(`front.buttons.items[${i}].burst.src`, b.burst.src);
+  });
   return refs;
 };
 

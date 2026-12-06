@@ -18,7 +18,7 @@ export type Outro = {
   /** 结束语总长、口播说完的时刻（相对结束语开头） */
   duration: number;
   speechEnd: number;
-  front: {frame?: {width: number; height: number}; resolution?: number; actions: any[]; keys: any[]};
+  front: {frame?: {width: number; height: number}; resolution?: number; actions: any[]; keys: any[]; backdrop?: any; buttons?: any};
   /** 可省：结束语自带的音效（起跳、落地、挥手等），at 相对结束语开头；src 相对本期素材根，同 route.sfx */
   sfx?: Array<{src: string; at: number; volume: number}>;
 };
@@ -93,6 +93,19 @@ export const attachOutro = (d: Raw, outro: Outro, outroWords: OutroWords, o: Att
     ...(outro.front.resolution === undefined ? {} : {resolution: outro.front.resolution}),
     actions,
     keys: outro.front.keys.map((k: any) => ({...k, t: r3(k.t + at)})),
+    ...(outro.front.backdrop
+      ? {backdrop: {...outro.front.backdrop, from: r3(outro.front.backdrop.from + at), to: r3(outro.front.backdrop.to + at)}}
+      : {}),
+    ...(outro.front.buttons
+      ? {
+          buttons: {
+            ...outro.front.buttons,
+            from: r3(outro.front.buttons.from + at),
+            to: r3(outro.front.buttons.to + at),
+            items: outro.front.buttons.items.map((b: any) => ({...b, at: r3(b.at + at)})),
+          },
+        }
+      : {}),
   };
   return {data: {layout, route, words}, notes};
 };

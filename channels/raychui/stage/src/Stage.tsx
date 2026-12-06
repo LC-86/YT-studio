@@ -7,6 +7,7 @@ import {Captions} from "./Captions";
 import type {EpisodeData} from "./contract/schema";
 import type {FrontPlan} from "./front";
 import {FrontZigLayer} from "./FrontZig";
+import {OutroButtons, backdropBlur} from "./OutroButtons";
 import {ElementView, episodeAsset} from "./elements";
 import {paperTiles} from "./paper";
 import {resolveColor, VIDEO} from "./theme";
@@ -28,8 +29,12 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) 
   const tx = width / 2 - cam.x * cam.scale;
   const ty = height / 2 - cam.y * cam.scale;
 
+  const blur = backdropBlur(route.front, {width, height}, c.t);
+
   return (
     <AbsoluteFill style={{backgroundColor: resolveColor(layout.canvas.color), overflow: "hidden"}}>
+      {/* 结束语里身后的画布虚化（front.backdrop）：模糊加在不随镜头变换的外层，半径按画面像素算 */}
+      <div style={{position: "absolute", inset: 0, ...(blur > 0 ? {filter: `blur(${blur}px)`} : {})}}>
       <div
         style={{
           position: "absolute",
@@ -79,6 +84,9 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) 
         ))}
         {route.front && c.t >= route.front.actions[0].start ? null : <ZigLayer zig={route.zig} c={c} plan={zig} />}
       </div>
+      </div>
+
+      {route.front?.buttons ? <OutroButtons front={route.front} c={c} frame={{width, height}} /> : null}
 
       {route.front ? <FrontZigLayer route={route} front={route.front} c={c} plan={front} zigPlan={zig} /> : null}
 

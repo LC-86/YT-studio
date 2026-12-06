@@ -27,36 +27,54 @@
     "action": "talk",
     "facing": "left",
     "start": 1.1,
+    "end": 1.3
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 1.3,
+    "end": 2.85
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 2.85,
     "end": 3.09
    },
    {
-    "action": "thumbs_up",
+    "action": "point_buttons",
     "facing": "left",
     "start": 3.09,
     "end": 4.82
    },
    {
-    "action": "subscribe",
+    "action": "press_subscribe",
     "facing": "left",
     "start": 4.82,
-    "end": 6.02
+    "end": 6.05
    },
    {
-    "action": "talk",
+    "action": "cheer",
     "facing": "left",
-    "start": 6.02,
-    "end": 9.42
+    "start": 6.05,
+    "end": 7.6
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 7.6,
+    "end": 9.4
    },
    {
     "action": "comment",
     "facing": "left",
-    "start": 9.42,
-    "end": 10.94
+    "start": 9.4,
+    "end": 10.9
    },
    {
     "action": "wave_big",
     "facing": "left",
-    "start": 10.94,
+    "start": 10.9,
     "end": 13.635
    }
   ],
@@ -67,13 +85,92 @@
    },
    {
     "t": 0.78,
-    "x": 1390,
-    "y": 930,
-    "height": 1010,
+    "x": 1409,
+    "y": 806,
+    "height": 898,
     "hop": 260,
     "ease": "linear"
    }
-  ]
+  ],
+  "backdrop": {
+   "blur": 7,
+   "from": 0.24,
+   "to": 1.1
+  },
+  "buttons": {
+   "from": 0.5,
+   "to": 1.1,
+   "items": [
+    {
+     "id": "like",
+     "off": "episodes/01-page-three/outro/buttons/v1-like-0.png",
+     "on": "episodes/01-page-three/outro/buttons/v1-like-1.png",
+     "x": 370.8,
+     "y": 395.2,
+     "width": 254,
+     "height": 106,
+     "burst": {
+      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "x": 538.9,
+      "y": 336.9,
+      "width": 157,
+      "height": 96
+     },
+     "at": 3.34
+    },
+    {
+     "id": "share",
+     "off": "episodes/01-page-three/outro/buttons/v1-share-0.png",
+     "on": "episodes/01-page-three/outro/buttons/v1-share-1.png",
+     "x": 644.0,
+     "y": 395.2,
+     "width": 254,
+     "height": 106,
+     "burst": {
+      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "x": 812.1,
+      "y": 336.9,
+      "width": 157,
+      "height": 96
+     },
+     "at": 3.92
+    },
+    {
+     "id": "save",
+     "off": "episodes/01-page-three/outro/buttons/v1-save-0.png",
+     "on": "episodes/01-page-three/outro/buttons/v1-save-1.png",
+     "x": 917.2,
+     "y": 395.2,
+     "width": 254,
+     "height": 106,
+     "burst": {
+      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "x": 1085.3,
+      "y": 336.9,
+      "width": 157,
+      "height": 96
+     },
+     "at": 4.48
+    },
+    {
+     "id": "sub",
+     "off": "episodes/01-page-three/outro/buttons/v1-sub-0.png",
+     "on": "episodes/01-page-three/outro/buttons/v1-sub-1.png",
+     "x": 563.5,
+     "y": 528.1,
+     "width": 415,
+     "height": 134,
+     "burst": {
+      "src": "episodes/01-page-three/outro/buttons/burst.png",
+      "x": 870.6,
+      "y": 461.1,
+      "width": 166,
+      "height": 102
+     },
+     "at": 5.12
+    }
+   ]
+  }
  },
  "sfx": [
   {
@@ -98,12 +195,12 @@
   },
   {
    "src": "reference/v11/assets/sfx/pop-hi.wav",
-   "at": 9.72,
+   "at": 9.7,
    "volume": 0.26
   },
   {
    "src": "reference/v11/assets/sfx/whoosh.wav",
-   "at": 11.19,
+   "at": 11.15,
    "volume": 0.22
   }
  ]
