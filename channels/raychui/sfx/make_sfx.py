@@ -1,10 +1,13 @@
-# 音效素材库（#13 v6 音效重设计，2026-12-06）：把选中的 Kenney CC0 音效转成 48 kHz 双声道 wav 放进大文件库 sfx/，
-# 另合成两条自制音效（订阅铃铛、倒放 whoosh）。来源和许可见《音效设计方案.md》“素材来源”。
-# 用法：cd channels/raychui/zig && uv run --project . --locked python -B ../episodes/01-page-three/sound/sfx_lib.py $RAYCHUI_MEDIA_ROOT <Kenney 解包目录>
-# Kenney 解包目录里是 interface-sounds/ impact-sounds/ rpg-audio/ ui-audio/ casino-audio/ 五个包（kenney.nl，CC0，免登录下载）。
+# 频道音效库的生成脚本（第一期 #13 做，#14 收库时从期目录 sound/sfx_lib.py 搬来）：把选中的 Kenney CC0 音效转成
+# 48 kHz 双声道 wav 放进大文件库 sfx/kenney/，另合成自制音效放进 sfx/made/，最后改写同目录的 media.sha256。
+# 来源和许可见同目录 CATALOG.md。
+# 用法：uv run --quiet --with numpy python -I channels/raychui/sfx/make_sfx.py $RAYCHUI_MEDIA_ROOT [<Kenney 解包目录>]
+#   不给 Kenney 解包目录时只重出 sfx/made/ 的自制音效（要用到大文件库 reference/v11/assets/sfx/whoosh.wav）。
+#   Kenney 解包目录里是 interface-sounds/ impact-sounds/ rpg-audio/ ui-audio/ casino-audio/ 五个包（kenney.nl，CC0，免登录下载）。
 import sys, subprocess, numpy as np
 from pathlib import Path
-M, K = Path(sys.argv[1]), Path(sys.argv[2])
+M = Path(sys.argv[1]); K = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+HERE = Path(__file__).resolve().parent
 OUT = M / "sfx"; (OUT / "kenney").mkdir(parents=True, exist_ok=True); (OUT / "made").mkdir(parents=True, exist_ok=True)
 SR = 48000
 PICK = {  # 库内名：Kenney 包内文件
@@ -21,11 +24,6 @@ PICK = {  # 库内名：Kenney 包内文件
     "ui-click-5": "ui-audio/Audio/click5.ogg",
     "drop-3": "interface-sounds/Audio/drop_003.ogg",
     "soft-thud-1": "impact-sounds/Audio/impactSoft_medium_001.ogg",
-    # v8 片尾空白候选（主编对 v7 的意见，621.62 秒）
-    "card-slide-2": "casino-audio/Audio/card-slide-2.ogg",
-    "card-slide-5": "casino-audio/Audio/card-slide-5.ogg",
-    "card-slide-8": "casino-audio/Audio/card-slide-8.ogg",
-    "card-fan-1": "casino-audio/Audio/card-fan-1.ogg",
     "maximize-2": "interface-sounds/Audio/maximize_002.ogg",
 }
 
@@ -50,7 +48,7 @@ def find(rel):
     pref = [h for h in hits if Path(rel).parts[0] in h.parts]
     return (pref or hits)[0]
 
-for name, rel in PICK.items():
+for name, rel in (PICK.items() if K else ()):
     # 高频收一点（9 kHz 低通），和人声第 3 版“高频偏柔”一致；去掉 60 Hz 以下
     save(load(find(rel), "highpass=f=60,lowpass=f=9000"), OUT / "kenney" / f"{name}.wav")
 
@@ -80,15 +78,14 @@ def band_noise(dur, f_from, f_to, env, seed):
     a = out[:n] / np.maximum(norm[:n], 1e-3)
     return a * env(np.arange(n) / SR)
 
-# 自制：拉远时的纸面风声（v8 候选 A）。2.3 秒，中心 2400 Hz 往 600 Hz 走（越拉越远、越来越闷），0.65 秒处最响，之后慢慢收
+# 自制：拉远时的纸面风声（第一期片尾空白，主编选的候选 A）。2.3 秒，中心 2400 Hz 往 600 Hz 走（越拉越远、越来越闷），0.65 秒处最响，之后慢慢收
 air = band_noise(2.3, 2400, 600, lambda t: np.minimum(t / .65, 1) ** 1.5 * np.clip((2.3 - t) / 1.65, 0, 1) ** 2, seed=8)
 save(air, OUT / "made" / "zoom-air.wav")
 
-# 自制：上扬（v8 候选 C）。1.0 秒，带通噪声 500 → 4000 Hz 往上走，叠一条 220 → 660 Hz 的柔和正弦滑音，越来越响，最后 60 ms 收掉
-t = np.arange(int(1.0 * SR)) / SR
-glide = np.sin(2 * np.pi * np.cumsum(220 * 3 ** (t / 1.0)) / SR)
-env = (t / 1.0) ** 2.2 * np.clip((1.0 - t) / .06, 0, 1)
-riser = band_noise(1.0, 500, 4000, lambda x: (x / 1.0) ** 2.2 * np.clip((1.0 - x) / .06, 0, 1), seed=9)
-riser = riser / np.abs(riser).max() + 0.35 * glide * env
-save(riser, OUT / "made" / "riser.wav")
-print("ok", sorted(p.name for p in OUT.rglob("*.wav")))
+# 改写清单：库内全部音效（Kenney 没重出时照现有文件算）
+names = [f"kenney/{n}.wav" for n in PICK] + [f"made/{n}.wav" for n in ("bell-ding", "whoosh-rev", "zoom-air")]
+missing = [n for n in names if not (OUT / n).exists()]
+if missing: sys.exit(f"大文件库 sfx/ 缺：{missing}（给出 Kenney 解包目录重出）")
+lines = subprocess.run(["shasum", "-a", "256"] + [f"sfx/{n}" for n in names], cwd=M, capture_output=True, text=True, check=True).stdout
+(HERE / "media.sha256").write_text(lines)
+print("ok", len(names), "个，清单已写", HERE / "media.sha256")

@@ -5,7 +5,7 @@ Like zigkit/episode_poses.py these are pose functions in the engine's form (canv
 started -> (pose, face, view, extras)), registered in the engine's act table at import, so engine/ (and with it the
 engine fingerprint and the library) is untouched. Facing left, draw.py mirrors them like every front-view act.
 
-Some gestures need a few strokes the rig has no part for: a thumb, a pointing finger with a click, a speech bubble.
+Some gestures need a few strokes the rig has no part for: a pointing finger with a click, a speech bubble.
 draw.py calls overlay() after the engine has drawn Zig; it draws them in the engine's coordinates with the engine's
 pen (its doubled sketchy line and pen weight), on the gesturing hand. Every act not listed here draws nothing there.
 
@@ -26,7 +26,6 @@ RED = (222, 64, 58)
 
 # Seconds after each act starts (CATALOG.md describes them for the people choosing them).
 JUMP = dict(crouch=0.18, takeoff=0.24, land=0.78, settle=1.1)
-TAPS = (0.35, 0.75)  # subscribe: the finger presses at these moments
 BUBBLE = 0.2  # comment: the bubble pops up from here
 
 REST = {"R": (27.0, 47.0), "L": (-27.0, 47.0)}  # about where BASE hangs the hands
@@ -103,30 +102,6 @@ def jump_in(u):
     return pose, face, "front", []
 
 
-# Thumbs up: his hand out at shoulder height on his gesturing side, thumb up; a little pump at .3 s.
-THUMB_HAND = (62.0, 86.0)
-
-
-def thumbs_up(u):
-    k = spring(u, .3)
-    pump = math.sin(math.pi * clamp((u - .3) / .25)) if u > .3 else 0.0
-    hand = _mixp(REST["R"], (THUMB_HAND[0], THUMB_HAND[1] + 5 * pump), k)
-    pose = _arms(_p(head=.1 * k, lean=-.03 * k), {"R": hand})
-    return pose, _f(eyes="wink", mouth="talk"), "front", []
-
-
-# Subscribe: he points down and out (where the button is, under the video) and presses twice.
-POINT_HAND = (58.0, 42.0)
-
-
-def subscribe(u):
-    k = spring(u, .3)
-    press = sum(math.sin(math.pi * clamp((u - t) / .16)) for t in TAPS)
-    hand = _mixp(REST["R"], (POINT_HAND[0] + 2 * press, POINT_HAND[1] - 5 * press), k)
-    pose = _arms(_p(head=.14 * k, lean=.05 * k), {"R": hand})
-    return pose, _f(mouth="talk", brows="up"), "front", []
-
-
 # Comment: a speech bubble with three dots pops up beside his head; his hand points up at it.
 COMMENT_HAND = (62.0, 108.0)
 BUBBLE_AT, BUBBLE_R = (73.0, 36.0), (24.0, 17.0)  # bubble centre from his head centre: out, up
@@ -148,7 +123,8 @@ def wave_big(u):
 
 # On-screen buttons (#13, the chief editor's 2026-12-05 notes): the outro now shows Like/Share/Save/Subscribe buttons
 # beside him, so he points AT them, sideways, instead of a thumbs up (a raised fist with one digit read as a rude
-# gesture) or pointing down under the video. Both keep the finger level and outward toward the buttons.
+# gesture) or pointing down under the video. Both keep the finger level and outward toward the buttons. The thumbs-up
+# and point-down acts they replaced (thumbs_up, subscribe) were withdrawn at #14: no approved film used them.
 # point_buttons: hand out just below his ears, finger level and a little up at the Like/Share/Save row; a poke per word.
 # Taps are seconds after the act starts, set for the outro recording (act at 1.79 s; like 2.04, share 2.62, save 3.18).
 ROW_HAND, ROW_DIR, ROW_TAPS = (62.0, 104.0), (.96, -.28), (.25, .83, 1.39)
@@ -177,8 +153,8 @@ def press_subscribe(u):
     return pose, _f(mouth="talk", brows="up"), "front", []
 
 
-ACTS.update(jump_in=jump_in, thumbs_up=thumbs_up, subscribe=subscribe, comment=comment, wave_big=wave_big,
-            point_buttons=point_buttons, press_subscribe=press_subscribe)
+ACTS.update(jump_in=jump_in, comment=comment, wave_big=wave_big, point_buttons=point_buttons,
+            press_subscribe=press_subscribe)
 
 
 # ---------- strokes on top ----------
@@ -211,7 +187,7 @@ def _finger(p, x, y, dx, dy, length, width, seed):
 
 
 def _gesture(name):
-    """(act, mirrored) for an engine act name such as 'thumbs_up' or 'thumbs_up:left'."""
+    """(act, mirrored) for an engine act name such as 'comment' or 'comment:left'."""
     base, _, side = name.partition(":")
     return base, side == "left"
 
@@ -238,33 +214,6 @@ def overlay(p, s, info, cx, gy, sc):
         DRAW[act](p, u, hx, hy, sx, info, fading)
     finally:
         p.pop()
-
-
-def _draw_thumb(p, u, hx, hy, sx, info, fading):
-    if u < .12:
-        return
-    # thumb up from the top of his fist, leaning a little outward
-    a = -.12 * sx
-    _finger(p, hx + sx * 2, hy - 4, math.sin(a), -math.cos(a), 15, 9, 3101)
-
-
-def _draw_point(p, u, hx, hy, sx, info, fading):
-    if u < .12:
-        return
-    # the finger points on along his forearm: down and out
-    dx, dy = sx * .55, .835
-    _finger(p, hx + dx * 4, hy + dy * 4, dx, dy, 12, 6, 3111)
-    if fading:
-        return
-    tip = (hx + dx * 19, hy + dy * 19)
-    for i, t in enumerate(TAPS):
-        k = clamp((u - t - .06) / .14)
-        if 0 < k < 1:  # a click: three short ticks around the fingertip
-            r0, r1 = 5 + 6 * k, 11 + 8 * k
-            for j, ang in enumerate((-.9, 0.0, .9)):
-                ax, ay = math.sin(ang) * sx, math.cos(ang)
-                p.path([(tip[0] + ax * r0, tip[1] + ay * r0), (tip[0] + ax * r1, tip[1] + ay * r1)], RED, 4 * _KW * 1.4,
-                       1, 3120 + 3 * i + j, pen=False)
 
 
 def _draw_bubble(p, u, hx, hy, sx, info, fading):
@@ -312,5 +261,5 @@ def _side_point(direction, taps):
     return draw
 
 
-DRAW = dict(thumbs_up=_draw_thumb, subscribe=_draw_point, comment=_draw_bubble,
-            point_buttons=_side_point(ROW_DIR, ROW_TAPS), press_subscribe=_side_point(SUB_DIR, SUB_TAPS))
+DRAW = dict(comment=_draw_bubble, point_buttons=_side_point(ROW_DIR, ROW_TAPS),
+            press_subscribe=_side_point(SUB_DIR, SUB_TAPS))

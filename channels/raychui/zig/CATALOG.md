@@ -63,17 +63,15 @@
 
 频道固定的片尾结束语（[../outro/](../outro/README.md)）用的动作：小炸从全景跳到镜头前，面向观众说结束语，说到点赞、订阅、评论、再见时各做一个手势，最后挥手。结束语的表演还用到上面的 `nod`、`present`、`cheer`、`think`、`talk`。姿势在 `zigkit/outro_poses.py`，同一个小炸、同一套笔触，引擎没改。库里没有它们的片段，取用时当场补画；结束语里小炸画得大，取用时加 `resolution`（见 README「画得更大」）。预览用 `zig previews` 生成。
 
-都是正面动作，朝左时镜像姿势、用左手做手势（站在画面右侧时朝左，手势伸向画面中间）。拇指、手指、对话框是画在手上的几笔，由 `outro_poses.overlay` 用引擎的笔画法画上去。
+都是正面动作，朝左时镜像姿势、用左手做手势（站在画面右侧时朝左，手势伸向画面中间）。手指、对话框是画在手上的几笔，由 `outro_poses.overlay` 用引擎的笔画法画上去。
 
 | 动作 | 预览 | 适用场合 | 可调参数 | 说明 |
 |---|---|---|---|---|
 | `jump_in` 跳到前面 | ![jump_in](previews/jump_in.png) | 从全景朝镜头跳过来 | facing、duration | 0–0.18 秒下蹲、双臂后摆；0.24 秒起跳，双臂向上张开（伸到耳朵外侧，看得见），腿收起；0.78 秒落地压低、两臂平伸保持平衡；1.1 秒站定微笑。小炸在精灵里不离开脚底点：往哪跳、变多大由画布底座的前景层按关键帧做（底座 docs/data-format.md「前景小炸」） |
-| `thumbs_up` 点赞（已被取代，待撤） | ![thumbs_up](previews/thumbs_up.png) | 说到 like；已被 `point_buttons` 取代，没出现在第一期成片里，待主编确认后从库里撤掉 | facing、duration | 0.3 秒内手伸到肩高、身体外侧，竖起拇指，0.3 秒再往上一顶；眨一只眼，嘴随全片时间开合（边说边做） |
-| `subscribe` 订阅（已被取代，待撤） | ![subscribe](previews/subscribe.png) | 说到 subscribe；已被 `press_subscribe` 取代，没出现在第一期成片里，待主编确认后从库里撤掉 | facing、duration | 手伸向身体外侧下方、手指朝下指（视频下方的订阅按钮），0.35、0.75 秒各按一下，指尖冒红色点击线；挑眉，嘴开合 |
 | `comment` 评论 | ![comment](previews/comment.png) | 说到 comments | facing、duration | 手抬到肩高外侧，指向头边；0.2 秒起头边弹出一个对话框，0.4–0.6 秒里面依次出现三个点；嘴开合 |
 | `wave_big` 挥手（看得见） | ![wave_big](previews/wave_big.png) | 再见、收尾 | facing、duration | 上臂平伸到身体外侧、前臂向上，手在头和耳朵外侧、低于耳朵来回挥（库里的 `wave` 举到头后大半被挡）；0.3 秒后眯眼张嘴笑 |
-| `point_buttons` 指按钮行 | ![point_buttons](previews/point_buttons.png) | 说到 like、share、save，画面里有按钮时 | facing、duration | 手伸到耳朵下方外侧，手指横着朝外、略朝上，指向身旁那排按钮；0.25、0.83、1.39 秒各戳一下（对应结束语录音里 like、share、save，动作从 1.79 秒开始），指尖冒红色点击线；挑眉，嘴开合。取代竖拇指：主编指出竖拇指的画法像不文明手势（2026-12-05） |
-| `press_subscribe` 按订阅钮 | ![press_subscribe](previews/press_subscribe.png) | 说到 subscribe，画面里有订阅钮时 | facing、duration | 手伸到胸口高度外侧，手指横着朝外、略朝下，指向身旁的订阅钮；0.3、0.7 秒各按一下，冒红色点击线；挑眉，嘴开合。取代朝下指的 `subscribe`（2026-12-05） |
+| `point_buttons` 指按钮行 | ![point_buttons](previews/point_buttons.png) | 说到 like、share、save，画面里有按钮时 | facing、duration | 手伸到耳朵下方外侧，手指横着朝外、略朝上，指向身旁那排按钮；0.25、0.83、1.39 秒各戳一下（对应结束语录音里 like、share、save，动作从 1.79 秒开始），指尖冒红色点击线；挑眉，嘴开合。取代竖拇指：主编指出竖拇指的画法像不文明手势（2026-12-05）；原来的 `thumbs_up` 成片没用到，#14 收库时撤掉 |
+| `press_subscribe` 按订阅钮 | ![press_subscribe](previews/press_subscribe.png) | 说到 subscribe，画面里有订阅钮时 | facing、duration | 手伸到胸口高度外侧，手指横着朝外、略朝下，指向身旁的订阅钮；0.3、0.7 秒各按一下，冒红色点击线；挑眉，嘴开合。取代朝下指的 `subscribe`（2026-12-05；成片没用到，#14 收库时撤掉） |
 
 like、share、save 用 `point_buttons` 一个动作连戳三下，不分开做。
 
