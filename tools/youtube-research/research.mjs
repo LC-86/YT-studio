@@ -3,14 +3,15 @@
 //
 //   node tools/youtube-research/research.mjs suggest "<种子词>" [--out 文件.json]
 //   node tools/youtube-research/research.mjs search  "<关键词>" --out-dir 目录 [--top 10] [--no-tags]
-//   node tools/youtube-research/research.mjs mock    "<关键词>" --thumb a.png --title "标题" --out 文件.png
-//                                                     [--slot 1] [--channel 频道名] [--desc 描述开头] [--duration 10:37] [--dark]
+//   node tools/youtube-research/research.mjs mock    "<关键词>" --thumb a.png --title "标题" [--thumb b.png --title "标题 B" …]
+//                                                     (--out 文件.png | --out-dir 目录) [--slot 1] [--channel 频道名]
+//                                                     [--desc 描述开头 …] [--duration 10:37] [--dark | --both]
 //
 // 浏览器用审片工作台已装的 Playwright（tools/review-desk 的依赖），一律无头运行。
 
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -37,7 +38,8 @@ function parseArgs(argv) {
     const k = rest[i];
     if (!k.startsWith('--')) fail(`多余的参数：${k}`);
     const name = k.slice(2);
-    if (['dark', 'no-tags'].includes(name)) opts[name] = true;
+    if (['dark', 'both', 'no-tags'].includes(name)) opts[name] = true;
+    else if (['thumb', 'title', 'desc'].includes(name)) (opts[name] ||= []).push(rest[++i]);
     else opts[name] = rest[++i];
   }
   if (!cmd || !query) fail('用法见 tools/youtube-research/README.md');
@@ -66,6 +68,22 @@ async function openSearch(q, { dark = false } = {}) {
   }
   await page.waitForTimeout(2500);
   return { browser, ctx, page };
+}
+
+// 逐张滚到前 N 条卡片，让懒加载的缩略图都载进来；返回第 N 条卡片底边在页面里的位置
+async function scrollThrough(page, n) {
+  const count = await page.$$eval('ytd-video-renderer', (els) => els.length);
+  for (let i = 0; i < Math.min(n, count); i++) {
+    await page.evaluate((i) => document.querySelectorAll('ytd-video-renderer')[i].scrollIntoView({ block: 'center' }), i);
+    await page.waitForTimeout(250);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(800);
+  return page.evaluate((n) => {
+    const els = document.querySelectorAll('ytd-video-renderer');
+    const e = els[Math.min(n, els.length) - 1];
+    return e ? e.getBoundingClientRect().bottom + window.scrollY : 1000;
+  }, n);
 }
 
 async function suggest(q, opts) {
@@ -98,8 +116,10 @@ async function search(q, opts) {
       meta, duration: dur?.textContent.trim(),
     };
   }), top);
+  // 截图从页顶截到第 N 条卡片的底边，中间夹着的 Shorts 架子等照样截进去，和观众往下翻看到的一样
   const shot = join(dir, `serp-${slug(q)}.png`);
-  await page.screenshot({ path: shot, fullPage: false });
+  const bottom = await scrollThrough(page, top);
+  await page.screenshot({ path: shot, fullPage: true, clip: { x: 0, y: 0, width: 1280, height: Math.max(1000, Math.ceil(bottom) + 16) } });
   if (!opts['no-tags']) {
     for (const it of items) {
       if (!it.url) continue;
@@ -130,44 +150,78 @@ async function search(q, opts) {
   if (blocked) console.log(`  注意：${blocked} 条视频的标签取不到。不要绕过人机验证；标签方向改用联想词和前排标题。`);
 }
 
+// 一个主题（浅色或深色）只打开一次搜索结果页，所有缩略图轮流换进同一条卡片、各截一张，前后的竞品完全相同
 async function mock(q, opts) {
-  for (const k of ['thumb', 'title', 'out']) if (!opts[k]) fail(`mock 要给 --${k}`);
+  const thumbs = opts.thumb || [];
+  const titles = opts.title || [];
+  const descs = opts.desc || [];
+  if (!thumbs.length) fail('mock 要给 --thumb');
+  if (titles.length !== thumbs.length) fail(`--thumb 和 --title 要一一对应：现在 ${thumbs.length} 张图、${titles.length} 个标题`);
+  if (descs.length > 1 && descs.length !== thumbs.length) fail('--desc 要么只给一个（几张图共用），要么每张图各给一个');
+  if (opts.dark && opts.both) fail('--dark 和 --both 只能选一个');
+  const themes = opts.both ? ['light', 'dark'] : [opts.dark ? 'dark' : 'light'];
+  if (opts.out && (thumbs.length > 1 || themes.length > 1)) fail('多张图或 --both 时用 --out-dir，文件名是“图名-light.png”“图名-dark.png”');
+  if (!opts.out && !opts['out-dir']) fail('mock 要给 --out（一张图、一个主题）或 --out-dir');
   const slot = Number(opts.slot || 1);
-  const data = 'data:image/png;base64,' + readFileSync(resolve(opts.thumb)).toString('base64');
-  const { browser, page } = await openSearch(q, { dark: !!opts.dark });
-  const ok = await page.evaluate(({ slot, data, title, channel, desc, duration }) => {
-    const e = document.querySelectorAll('ytd-video-renderer')[slot - 1];
-    if (!e) return false;
-    for (const img of e.querySelectorAll('ytd-thumbnail img, a#thumbnail img, yt-image img')) {
-      img.removeAttribute('srcset');
-      img.src = data;
-      img.style.objectFit = 'cover';
+  const items = thumbs.map((f, i) => ({
+    file: resolve(f),
+    name: basename(f).replace(/\.[^.]+$/, ''),
+    data: 'data:image/png;base64,' + readFileSync(resolve(f)).toString('base64'),
+    title: titles[i],
+    desc: descs.length > 1 ? descs[i] : descs[0],
+  }));
+  const names = new Set(items.map((it) => it.name));
+  if (names.size !== items.length) fail('几张图的文件名（去掉扩展名）重复了，输出会互相覆盖');
+  if (opts['out-dir']) mkdirSync(resolve(opts['out-dir']), { recursive: true });
+  for (const theme of themes) {
+    const { browser, page } = await openSearch(q, { dark: theme === 'dark' });
+    // 悬停预览播放器会盖在换进去的缩略图上（出现 0:00 和进度条），藏掉，鼠标也挪到页面外侧
+    await page.addStyleTag({ content: 'ytd-video-preview, #video-preview, #mouseover-overlay, ytd-thumbnail-overlay-loading-preview-renderer { display: none !important; }' });
+    await page.mouse.move(1279, 999);
+    const neighbours = await page.$$eval('ytd-video-renderer', (els, slot) => els.slice(0, slot + 2).map((e, i) => ({
+      n: i + 1, title: e.querySelector('#video-title')?.textContent.trim(),
+    })).filter((x) => x.n !== slot), slot);
+    for (const it of items) {
+      const ok = await page.evaluate(({ slot, data, title, channel, desc, duration }) => {
+        const e = document.querySelectorAll('ytd-video-renderer')[slot - 1];
+        if (!e) return false;
+        for (const img of e.querySelectorAll('ytd-thumbnail img, a#thumbnail img, yt-image img')) {
+          img.removeAttribute('srcset');
+          img.src = data;
+          img.style.objectFit = 'cover';
+        }
+        const t = e.querySelector('#video-title');
+        if (t) { t.textContent = title; t.setAttribute('title', title); }
+        if (channel) for (const n of e.querySelectorAll('ytd-channel-name #text, ytd-channel-name a')) n.textContent = channel;
+        for (const n of e.querySelectorAll('#metadata-line span')) n.textContent = '';
+        const first = e.querySelector('#metadata-line span');
+        if (first) first.textContent = 'New';
+        // 别人视频的章节、摘要、徽标和频道头像去掉，免得混进对比
+        for (const n of e.querySelectorAll('#expandable-metadata, ytd-expandable-metadata-renderer, ytd-badge-supported-renderer, #channel-thumbnail, #avatar')) n.remove();
+        // 描述摘录：标题、频道名以外的长文字串。第一次找到后做记号，后面几张图换同一处
+        const titleEl = e.querySelector('#video-title');
+        let marked = [...e.querySelectorAll('[data-mock-desc]')];
+        if (!marked.length) {
+          marked = [...e.querySelectorAll('yt-formatted-string')].filter((n) =>
+            n !== titleEl && !n.closest('#video-title, ytd-channel-name') && n.textContent.trim().length >= 30);
+          for (const n of marked) n.setAttribute('data-mock-desc', '');
+        }
+        for (const n of marked) n.textContent = desc || '';
+        if (duration) for (const n of e.querySelectorAll('ytd-thumbnail .ytBadgeShapeText, ytd-thumbnail-overlay-time-status-renderer #text')) n.textContent = duration;
+        e.scrollIntoView({ block: 'center' });
+        e.style.outline = '0';
+        return true;
+      }, { slot, data: it.data, title: it.title, channel: opts.channel, desc: it.desc, duration: opts.duration });
+      if (!ok) { await browser.close(); fail(`搜索结果里没有第 ${slot} 条`); }
+      await page.waitForTimeout(800);
+      const out = opts.out ? resolve(opts.out) : join(resolve(opts['out-dir']), `${it.name}-${theme}.png`);
+      mkdirSync(dirname(out), { recursive: true });
+      await page.screenshot({ path: out, fullPage: false });
+      console.log(`已写出 ${out}：「${q}」的真实搜索结果页（${theme === 'dark' ? '深色' : '浅色'}），第 ${slot} 条换成 ${it.name}`);
     }
-    const t = e.querySelector('#video-title');
-    if (t) { t.textContent = title; t.setAttribute('title', title); }
-    if (channel) for (const n of e.querySelectorAll('ytd-channel-name #text, ytd-channel-name a')) n.textContent = channel;
-    for (const n of e.querySelectorAll('#metadata-line span')) n.textContent = '';
-    const first = e.querySelector('#metadata-line span');
-    if (first) first.textContent = 'New';
-    // 别人视频的章节、摘要、徽标和频道头像去掉，免得混进对比
-    for (const n of e.querySelectorAll('#expandable-metadata, ytd-expandable-metadata-renderer, ytd-badge-supported-renderer, #channel-thumbnail, #avatar')) n.remove();
-    // 描述摘录：标题、频道名以外的长文字串
-    const titleEl = e.querySelector('#video-title');
-    for (const n of e.querySelectorAll('yt-formatted-string')) {
-      if (n === titleEl || n.closest('#video-title, ytd-channel-name') || n.textContent.trim().length < 30) continue;
-      n.textContent = desc || '';
-    }
-    if (duration) for (const n of e.querySelectorAll('ytd-thumbnail .ytBadgeShapeText, ytd-thumbnail-overlay-time-status-renderer #text')) n.textContent = duration;
-    e.scrollIntoView({ block: 'center' });
-    e.style.outline = '0';
-    return true;
-  }, { slot, data, title: opts.title, channel: opts.channel, desc: opts.desc, duration: opts.duration });
-  if (!ok) { await browser.close(); fail(`搜索结果里没有第 ${slot} 条`); }
-  await page.waitForTimeout(800);
-  mkdirSync(dirname(resolve(opts.out)), { recursive: true });
-  await page.screenshot({ path: resolve(opts.out), fullPage: false });
-  await browser.close();
-  console.log(`已写出 ${resolve(opts.out)}：「${q}」的真实搜索结果页（${opts.dark ? '深色' : '浅色'}），第 ${slot} 条换成本期缩略图和标题`);
+    await browser.close();
+    if (items.length > 1) console.log(`  ${theme === 'dark' ? '深色' : '浅色'}的 ${items.length} 张截自同一次打开的结果页，前后竞品相同：${neighbours.map((x) => `${x.n}. ${x.title}`).join(' ｜ ')}`);
+  }
 }
 
 const { cmd, query, opts } = parseArgs(process.argv.slice(2));
