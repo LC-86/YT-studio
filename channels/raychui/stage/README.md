@@ -49,17 +49,17 @@ npm run render -- --data fixtures/v11 --assets $RAYCHUI_MEDIA_ROOT/reference/v11
 
 ### 片尾结束语
 
-频道规定每期讲完后镜头拉到整张画布的全景，小炸跳到镜头前说结束语。结束语是一组可复用的数据（录音、逐词时间、小炸的表演和前景位置，时间都相对结束语开头），不含任何本期内容；第一期的在 `../episodes/01-page-three/outro/`（怎样改文字重录见那里的 README）。接到某一期：
+频道规定每期讲完后镜头拉到整张画布的全景，小炸跳到镜头前说结束语。结束语是一组可复用的数据（录音、逐词时间、小炸的表演和前景位置，时间都相对结束语开头），不含任何本期内容。它是频道固定资产，在 `../outro/`（第一期做出，#14 收库时搬到频道层；怎样改文字重录见那里的 README）。接到某一期：
 
 ```bash
-npm run outro -- --data <本期数据目录> --outro ../episodes/01-page-three/outro/outro.json --at <秒> --out <新目录>
-npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --out <成片.mp4>
+npm run outro -- --data <本期数据目录> --outro ../outro/outro.json --at <秒> --out <新目录>
+npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../outro/media.sha256 --out <成片.mp4>
 ```
 
 - `--at`：本期里结束语开始的时刻，即全景停稳、小炸起跳的那一刻。本期路线要在这之前把镜头拉到全景并停住、小炸站定（命令发现镜头还在动或小炸还在走会提醒），`at` 不早于本期最后一个词说完。
 - 路线：追加一条从 `at + voice.at` 开始播的结束语录音（`audio[].at`），本期原有的音轨不动；加上前景小炸 `front`（动作和关键帧移 `at`，最后一个动作延到片尾）；片长定为结束语口播说完后 `--tail` 秒（1–2，默认按 outro.json 的 1.5）；outro.json 写了 `sfx`（结束语自带的音效，时间相对结束语开头）时，整体移 `at` 后并进本期的 `sfx`。
 - 逐词时间表：结束语的字幕句移 `at + voice.at`，接在本期最后一句之后，作为独立的一段；本期原有的句子一个不动。画布布局原样复制。
-- 录音路径默认取 outro.json 的 `voice.src`（相对大文件库根；本期素材根取大文件库根时直接可用），不是时用 `--audio-src` 给出它在本期素材根下的路径。录音的校验值在结束语目录的 `media.sha256`，渲染时可用 `--manifest` 核对。
+- 录音路径默认取 outro.json 的 `voice.src`（相对大文件库根；本期素材根取大文件库根时直接可用），不是时用 `--audio-src` 给出它在本期素材根下的路径。录音、按钮图和音效的校验值在结束语目录的 `media.sha256`，渲染时可用 `--manifest` 核对。
 - 前景小炸的写法见 [docs/data-format.md](docs/data-format.md)「前景小炸」。
 
 `render` 先校验数据和素材，不合法时列出全部问题、退出码 1、不写输出文件；加 `--sequence` 时 `--out` 是目录，存 PNG 帧。小炸按动作库取用（`zig.source.kind` 为 `library`）时，`render` 先调动作库 `channels/raychui/zig/zig take` 取用（需要 `uv`；结果缓存在 `.work/zig/`），不需要序列帧素材。有前景小炸（`front`）时同样先取用，按 `front.resolution` 倍重画（默认 2）。`compare` 依赖系统 ffmpeg（带 ssim、psnr 滤镜）。`check:v11` 默认在 Docker 的 linux/amd64 里渲染，约 7 分钟，标准和理由见 docs/v11-parity.md。

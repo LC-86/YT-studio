@@ -1,4 +1,4 @@
-"""The paper plane (01-page-three #13, used once): Zig takes off in a paper plane, flies, lands. Drawn with the
+"""The paper plane (made for 01-page-three #13, in the library since #14): Zig takes off in a paper plane, flies, lands. Drawn with the
 engine's own rig and pen, the same Zig; registered in the engine's act table like zigkit/episode_poses.py, so engine/
 and the library stay untouched.
 

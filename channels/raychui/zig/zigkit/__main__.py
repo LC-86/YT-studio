@@ -12,7 +12,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="zig")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build", help="draw the library into $RAYCHUI_MEDIA_ROOT/zig and rewrite media.sha256, library/, previews/")
-    sub.add_parser("previews", help="draw the preview sheets of the outro's and the paper plane's actions into previews/ (not in the library)")
+    sub.add_parser("previews", help="draw the preview sheets of the actions drawn on take (episode 01's, the paper plane's, the outro's) into previews/ (no library clips)")
     sub.add_parser("verify", help="check $RAYCHUI_MEDIA_ROOT/zig against media.sha256")
     tk = sub.add_parser("take", help="resolve a track (or one action) into OUT/zig.json and OUT/frames/")
     tk.add_argument("--out", required=True, type=Path)

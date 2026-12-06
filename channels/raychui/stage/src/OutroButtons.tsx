@@ -1,6 +1,6 @@
 // 结束语按钮（route.json 的 front.buttons）和身后画布的虚化（front.backdrop）。
 // 按钮画在画面坐标里，压在画布之上、前景小炸之下（FRONT_Z 40），手指指到按钮时盖住按钮。
-// 按一下的动画和点击线与结束语预览（episodes/01-page-three/outro/render_preview.py）同一套：
+// 按一下的动画和点击线与结束语预览（channels/raychui/outro/render_preview.py）同一套：
 // 缩到 0.86 再弹回、略过冲（0.45 秒）；点击线 0.5 秒淡出。
 import React from "react";
 import {Img} from "remotion";

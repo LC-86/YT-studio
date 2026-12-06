@@ -97,14 +97,14 @@ channels/raychui/zig/zig take --track <本期目录>/zig-track.json --out <本�
 ```bash
 channels/raychui/zig/zig build    # 把 11 个动作 × 两个朝向画进 $RAYCHUI_MEDIA_ROOT/zig/frames，重写 media.sha256、library/、previews/
 channels/raychui/zig/zig verify   # 逐个核对大文件库里的帧与 media.sha256
-channels/raychui/zig/zig previews # 画片尾结束语动作和纸飞机动作的预览图（previews/，库里没有这些动作，不进库清单）
+channels/raychui/zig/zig previews # 画当场补画的动作（第一期收进来的、纸飞机、片尾结束语）的预览图（previews/，库里没有它们的片段，不进库清单）
 channels/raychui/zig/zig test     # 全部检查，约 30 秒
 ```
 
 - 库帧按指纹（引擎画出的全部笔画的哈希）命名，相同画面只存一份。`media.sha256` 是清单（章程格式，也可用 `shasum -a 256 -c` 核对），`library/clips.json` 记引擎指纹和每个动作每帧用哪张，`previews/` 是动作目录里的预览图；三者都进 Git，由 `build` 生成，重跑结果逐字节不变。
 - 清单与文件不符（缺失或内容不同）时，`take` 和 `verify` 报错退出；重跑 `build` 即可恢复。
 - 引擎或其依赖一改，指纹全部变化，旧库作废：`take` 会要求先 `build`。
-- `zig test` 里的 v11 对照读取 v11 原序列帧，默认在本机 v11 工程里，位置变了用 `ZIG_V11_FRAMES` 指定。
+- `zig test` 里的 v11 对照读取 v11 原序列帧：默认取大文件库里的 v11 副本 `$RAYCHUI_MEDIA_ROOT/reference/v11/assets/zig/frames`（1140 张，登记在 `../stage/media.sha256`），别处的副本用 `ZIG_V11_FRAMES` 指定。两个变量都没设时这一项跳过，并说明要设哪个。
 
 ## 环境
 

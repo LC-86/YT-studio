@@ -36,7 +36,7 @@ v11 全片的写法见 `../stage/fixtures/v11/layout.json`：十三条胶带、�
 
 ```bash
 channels/raychui/parts/parts make edge|stamp|sticky|tape|clip … --out <文件或目录>   # 贴图工序，参数见 parts make <工序> --help 和部件目录
-channels/raychui/parts/parts make plane --out <目录> [--width 1400] [--zig-height 500]   # 纸飞机道具（01-page-three），前后两层，见下
+channels/raychui/parts/parts make plane --out <目录> [--width 1400] [--zig-height 500]   # 纸飞机道具，前后两层，见 plane.md
 channels/raychui/parts/parts media verify      # 核对部件库贴图与清单 media.sha256
 channels/raychui/parts/parts media sync        # 缺了就从 v11 素材（reference/v11/assets）重新复制，再核对
 channels/raychui/parts/parts preview           # 用底座渲出部件目录的预览图 previews/*.jpg（约 1 分钟）
@@ -49,7 +49,7 @@ channels/raychui/parts/parts test              # 全部检查
 
 `test` 包括：贴图工序按 v11 参数重做与 v11 贴图逐像素相同；各工序换文字、颜色、图片能出图；v11 用部件库表达后展开结果与抽取前完全相同；每件部件两组预览数据合法且不同；部件写错时报出位置。底座用部件库重渲 v11 的画面对比是底座的 `npm run check:v11`，结果见 [v11-parity.md](../stage/docs/v11-parity.md)。
 
-`make plane`（`paperkit/plane.py`，01-page-three #13 本期新做、全片只用一次，留在本期层）：方格纸折的纸飞机，手绘笔触照小炸引擎（同一墨色、一实一虚两笔、7 单位一段的抖动），纸面是奶油色方格纸。出 `front.png`（机身侧板和近侧机翼，画在小炸身前）、`back.png`（远侧机翼，画在身后）、`preview.png`（两层叠起来看）。几何按小炸引擎的单位画，和动作库的 `plane_takeoff` / `plane_fly` / `plane_land` 对齐（他站在里面、手扶折痕）；输出 JSON 的 `items` 是按 `--zig-height` 算好的画布底座道具写法。同样的参数重跑逐字节相同。用法和路线写法见 `../episodes/01-page-three/plane/README.md`。
+`make plane`（`paperkit/plane.py`）：方格纸折的纸飞机道具，第一期（01-page-three #13）做、第 10 步收库入库（#14）。手绘笔触照小炸引擎（同一墨色、一实一虚两笔、7 单位一段的抖动），纸面是奶油色方格纸。出 `front.png`（机身侧板和近侧机翼，画在小炸身前）、`back.png`（远侧机翼，画在身后）、`preview.png`（两层叠起来看）。几何按小炸引擎的单位画，和动作库的 `plane_takeoff` / `plane_fly` / `plane_land` 对齐（他站在里面、手扶折痕）；输出 JSON 的 `items` 是按 `--zig-height` 算好的画布底座道具写法。同样的参数重跑逐字节相同。用法、挂法和路线写法见 [plane.md](plane.md)，部件目录里有它的预览。
 
 ## 部件库的贴图
 
@@ -68,9 +68,10 @@ channels/raychui/parts/parts test              # 全部检查
 |---|---|
 | `CATALOG.md`、`previews/` | 部件目录和预览图 |
 | `src/` | 部件定义（`index.ts` 登记全部部件）；`preview.ts` 拼预览用的一期 |
-| `paperkit/` | 贴图工序：`recipes.py`（v11 的做法）、`clip.py`（画面帧）、`media.py`（库贴图）、`plane.py`（纸飞机，本期） |
+| `paperkit/` | 贴图工序：`recipes.py`（v11 的做法）、`clip.py`（画面帧）、`media.py`（库贴图）、`plane.py`（纸飞机道具） |
 | `samples/` | 每件部件两组预览数据 |
 | `scripts/preview.ts` | `parts preview` |
+| `plane.md`、`scripts/plane_demo_route.py` | 纸飞机道具的用法和演示路线 |
 | `tests/` | 贴图工序的检查（部件与底座的检查在 `../stage/test/parts.test.ts`） |
 | `library.json`、`media.sha256` | 库贴图列表和清单 |
 
