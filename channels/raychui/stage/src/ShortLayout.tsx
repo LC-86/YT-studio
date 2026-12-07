@@ -263,15 +263,18 @@ const CaptionBand: React.FC<{props: ShortLayoutProps; t: number; cold: boolean; 
                   <React.Fragment key={wi}>
                     {wi ? " " : null}
                     {now ? (
-                      <span style={{position: "relative", zIndex: 0}}>
+                      // 涂黄块不能自成层叠上下文（不给外层 span 写 zIndex）：它的 zIndex -1 落在整块字幕的层叠上下文里，
+                      // 两行字都盖在它上面。Kalam 的字框高 1.594em（升 1.063、降 0.531），比行高 1.02em 高得多，
+                      // 按字框算的涂黄块下沿要收到基线下约 0.17em，否则会伸进第二行、盖住 h d f l k 的上半截。
+                      <span style={{position: "relative"}}>
                         <span
                           style={{
                             position: "absolute",
                             zIndex: -1,
                             left: "-0.12em",
                             right: "-0.12em",
-                            top: "0.16em",
-                            bottom: "0.04em",
+                            top: "0.2em",
+                            bottom: "0.36em",
                             background: C.highlight,
                             transform: "rotate(-1.5deg)",
                             borderRadius: "0.12em 0.3em 0.14em 0.26em",
