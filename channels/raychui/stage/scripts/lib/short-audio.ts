@@ -1,4 +1,5 @@
 // Shorts 的音轨：从主编验收过的成片里取 from–to 这一段（人声处理链、音效、母带都已做好），
+// 有冷开场时先放成片里冷开场那一小段，再接正文，
 // 接上片尾引导的静音和音效，整段母带到 −14 LUFS、真峰值不超过 −1 dBTP，再和渲出的竖版画面合成。
 //
 // 电平规定同频道档案「频道声音」：音效比人声低多少 dB 按 K 加权算，人声取说话时的平均电平
@@ -87,6 +88,8 @@ export type ShortAudioInput = {
   audioTo: number;
   /** 片尾引导的音效：at 相对 to */
   sfx: Array<{src: string; at: number; rel_db: number}>;
+  /** 冷开场：成片里这一小段放在最前面（全片时间轴） */
+  coldOpen?: {from: number; to: number};
   video: string;
   out: string;
   tmpRoot: string;
@@ -105,23 +108,30 @@ export type ShortAudioReport = {
 export const mixShort = (o: ShortAudioInput): ShortAudioReport => {
   const tmp = mkdtempSync(path.join(o.tmpRoot, "short-audio-"));
   try {
-    const n = Math.round((o.duration - o.from) * SR);
+    const coldN = o.coldOpen ? Math.round((o.coldOpen.to - o.coldOpen.from) * SR) : 0;
+    const n = coldN + Math.round((o.duration - o.from) * SR);
     const mix = new Float32Array(n * 2);
-    const seg = decode(o.film, o.from, o.audioTo);
-    const segN = Math.min(seg.length / 2, n);
     const fin = Math.round(0.01 * SR);
     const fout = Math.round(0.08 * SR);
-    for (let i = 0; i < segN; i++) {
-      const g = Math.min(1, i / fin, (segN - 1 - i) / fout);
-      mix[2 * i] = seg[2 * i] * g;
-      mix[2 * i + 1] = seg[2 * i + 1] * g;
-    }
+    /** 把一段音频放在 at（采样点）起，首尾各淡入淡出一点，避免咔声 */
+    const place = (seg: Float32Array, at: number, len: number) => {
+      const m = Math.min(seg.length / 2, len);
+      for (let i = 0; i < m; i++) {
+        const g = Math.min(1, i / fin, (m - 1 - i) / fout);
+        mix[2 * (at + i)] = seg[2 * i] * g;
+        mix[2 * (at + i) + 1] = seg[2 * i + 1] * g;
+      }
+    };
+    if (o.coldOpen) place(decode(o.film, o.coldOpen.from, o.coldOpen.to), 0, coldN);
+    const seg = decode(o.film, o.from, o.audioTo);
+    const segN = Math.min(seg.length / 2, n - coldN);
+    place(seg, coldN, segN);
     const ref = speechDb(seg.subarray(0, segN * 2));
     const placed: ShortAudioReport["sfx"] = [];
     for (const s of o.sfx) {
       const x = decode(path.join(o.mediaRoot, s.src));
       const g = 10 ** ((ref + s.rel_db - peakDb(x)) / 20);
-      const at = Math.round((o.to + s.at - o.from) * SR);
+      const at = coldN + Math.round((o.to + s.at - o.from) * SR);
       for (let i = 0; i < x.length / 2 && at + i < n; i++) {
         mix[2 * (at + i)] += x[2 * i] * g;
         mix[2 * (at + i) + 1] += x[2 * i + 1] * g;

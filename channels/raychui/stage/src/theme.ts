@@ -38,6 +38,7 @@ export const FONTS = {
 
 /** 字体文件，位于频道大文件库 stage/fonts/ */
 export const FONT_FACES = [
+  {file: "fonts/Anton-Regular.ttf", family: "Anton", weight: "400"},
   {file: "fonts/PermanentMarker-Regular.ttf", family: "Permanent Marker", weight: "400"},
   {file: "fonts/Kalam-Bold.ttf", family: "Kalam", weight: "700"},
   {file: "fonts/Caveat-SemiBold.ttf", family: "Caveat", weight: "600"},

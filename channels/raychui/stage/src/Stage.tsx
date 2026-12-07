@@ -17,11 +17,17 @@ import type {ZigPlan} from "./zigPlan";
 /** 底座的输入：三份本期数据，加上小炸按动作库取用时渲染脚本取好的结果（front：前景小炸的取用结果） */
 export type StageProps = EpisodeData & {zig?: ZigPlan; front?: FrontPlan};
 
+/** 嵌进别的版面时（竖版 Shorts 的 4:3 画面）：viewport 是这块画面的像素尺寸，不写时用整个合成的尺寸；
+ *  embedded 为 true 时不画字幕、不出声（字幕和音轨由外层版面负责） */
+export type StageEmbed = {viewport?: {width: number; height: number}; embedded?: boolean};
+
 export {sampleCamera};
 
-export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) => {
+export const Stage: React.FC<StageProps & StageEmbed> = ({layout, route, words, zig, front, viewport, embedded}) => {
   const frame = useCurrentFrame();
-  const {fps, width, height} = useVideoConfig();
+  const config = useVideoConfig();
+  const {fps} = config;
+  const {width, height} = viewport ?? config;
   const c: Clock = {t: frame / fps, frame, fps};
   const cam = sampleCamera(route.camera, c.t);
   const {width: W, height: H} = layout.canvas;
@@ -90,6 +96,7 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) 
 
       {route.front ? <FrontZigLayer route={route} front={route.front} c={c} plan={front} zigPlan={zig} /> : null}
 
+      {embedded ? null : (
       <Captions
         sentences={words.sentences}
         k={route.captions?.scale ?? height / VIDEO.height}
@@ -97,7 +104,8 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) 
         bottom={route.captions?.bottom}
         seamless={route.captions?.seamless}
       />
-      {route.audio.map((a, i) =>
+      )}
+      {embedded ? null : route.audio.map((a, i) =>
         a.at !== undefined ? (
           <AudioFrom key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} at={a.at} end={a.end} fps={fps} />
         ) : a.end === undefined ? (
@@ -106,7 +114,7 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) 
           <AudioUntil key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} endFrame={Math.round(a.end * fps)} />
         ),
       )}
-      {route.sfx.map((s, i) => (
+      {embedded ? null : route.sfx.map((s, i) => (
         <Sequence key={`${s.src}-${s.at}-${i}`} from={Math.round(s.at * fps)} layout="none">
           <Audio src={episodeAsset(s.src)} volume={s.volume} />
         </Sequence>

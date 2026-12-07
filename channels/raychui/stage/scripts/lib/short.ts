@@ -10,8 +10,12 @@
 //   动作截到 to、接上 tail.actions；字幕大小和位置按 captions；前景小炸（结束语）去掉；
 //   旁白和音效清空（成片的混音由 short-audio 从成片里取，见 scripts/lib/short-audio.ts）。
 // - 逐词时间表：只留 from–to 里的句子，每句按 captions.maxChars、maxLines 重新分成一条条短胶带。
+// - 分区版式（zones，频道档案「Shorts」）：竖屏分成近黑上区（钩子问题 → 随口播打勾的清单）、白边照片卡里的 4:3 画面、
+//   整条胶带上的大字幕和近黑平台底栏。这时 frame 是 4:3 画面的尺寸（1440×1080），底座只画画面，版面由 Short 合成画
+//   （src/ShortLayout.tsx）；coldOpen 是冷开场：先放全片里钩子那一小段，再从 from 讲起。
 import {z} from "zod";
 import {sampleKeys} from "../../src/anim";
+import {shortLength, type ShortZones, ZONES} from "../../src/shortZones";
 import {cutKeys} from "./cut";
 
 type Raw = {layout: any; route: any; words: any};
@@ -51,10 +55,10 @@ export const shortSpecSchema = z.strictObject({
     .strictObject({width: z.number().int(), height: z.number().int()})
     .default({width: 1080, height: 1920}),
   captions: z.strictObject({
-    /** 字幕像素量相对 720 高画面的倍数（字号 = 44 × scale） */
-    scale: num().refine((v) => v > 0, "scale 必须大于 0"),
-    /** 胶带下沿离画面底边（画面像素） */
-    bottom: num().refine((v) => v >= 0, "bottom 不能为负"),
+    /** 字幕像素量相对 720 高画面的倍数（字号 = 44 × scale）；分区版式不用（字幕在字幕区，大小固定） */
+    scale: num().refine((v) => v > 0, "scale 必须大于 0").optional(),
+    /** 胶带下沿离画面底边（画面像素）；分区版式不用 */
+    bottom: num().refine((v) => v >= 0, "bottom 不能为负").optional(),
     /** 每行最多几个字符（含空格和标点） */
     maxChars: z.number().int().min(8),
     /** 每条胶带最多几行 */
@@ -79,6 +83,30 @@ export const shortSpecSchema = z.strictObject({
     /** 片尾引导的音效：at 相对 to（秒），rel_db 是比人声低多少（负数，频道档案「频道声音」的电平规定） */
     sfx: z.array(z.strictObject({src: z.string().min(1), at: num(), rel_db: num().refine((v) => v < 0, "rel_db 要是负数")})).default([]),
   }),
+  /** 分区版式（频道档案「Shorts」）。写了就按分区版式出片：frame 要是 4:3 画面的尺寸 1440×1080 */
+  zones: z
+    .strictObject({
+      /** 冷开场：先放全片里 from–to 这一小段（钩子那一刻，1–3 秒），再从正文起点讲起 */
+      coldOpen: z.strictObject({from: num(), to: num()}).optional(),
+      /** 上区开头的钩子问题：kicker 小字，lines 大字（1–2 行），badge 接在最后一行后面的红框字，circle 手绘圈住的重点数字 */
+      hook: z.strictObject({
+        kicker: z.string().min(1),
+        lines: z.array(z.string().min(1)).min(1).max(2),
+        badge: z.string().min(1).optional(),
+        circle: z.string().min(1).optional(),
+      }),
+      /** 讲到办法时上区换成清单：at 起换；每项 at 起涂黄（正在讲），done 时打勾。时间都是全片时间轴 */
+      list: z
+        .strictObject({
+          at: num(),
+          kicker: z.string().min(1),
+          items: z.array(z.strictObject({text: z.string().min(1), at: num(), done: num()})).min(1).max(4),
+        })
+        .optional(),
+      /** 片尾引导：字幕区换成红框 badge 和一句引导（\n 换行），箭头往下指相关视频链接 */
+      cta: z.strictObject({badge: z.string().min(1), text: z.string().min(1)}),
+    })
+    .optional(),
 });
 export type ShortSpec = z.infer<typeof shortSpecSchema>;
 type Card = z.infer<typeof cardSchema>;
@@ -88,6 +116,10 @@ export type ShortPlan = {
   from: number;
   to: number;
   duration: number;
+  /** 分区版式的冷开场（全片时间轴），没有时不写 */
+  coldOpen?: {from: number; to: number};
+  /** 成片长度（秒）：冷开场 + 正文 + 片尾引导 */
+  length: number;
   /** 渲染的帧范围（含两端），给 npm run render 的 --frames */
   frames: [number, number];
   /** 成片音轨取 [audioFrom, audioTo]，audioTo 留一点句尾余音，不带下一句 */
@@ -266,7 +298,7 @@ export const chunkSentence = (s: any, maxChars: number, maxLines: number): any[]
   });
 };
 
-export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan} => {
+export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan; zones?: ShortZones} => {
   const parsed = shortSpecSchema.safeParse(specIn);
   if (!parsed.success) {
     return fail(`Shorts 设计不合法：\n${parsed.error.issues.map((i) => `  ${i.path.join(".")}：${i.message}`).join("\n")}`);
@@ -277,7 +309,30 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   if (!(to > from)) fail(`to（${to}）要晚于 from（${from}）`);
   if (to - from > 60) fail(`正文 ${r3(to - from)} 秒，超过 60 秒（加上片尾引导也不超过 60 秒）`);
   const duration = r3(to + spec.tail.duration);
-  if (duration - from > 60) fail(`正文加片尾引导共 ${r3(duration - from)} 秒，超过 60 秒`);
+  const zs = spec.zones;
+  const cold = zs?.coldOpen;
+  const coldLen = cold ? r3(cold.to - cold.from) : 0;
+  if (duration - from + coldLen > 60) fail(`${cold ? "冷开场、" : ""}正文加片尾引导共 ${r3(duration - from + coldLen)} 秒，超过 60 秒`);
+  if (!zs && (spec.captions.scale === undefined || spec.captions.bottom === undefined)) fail("captions 要写 scale 和 bottom（分区版式 zones 才不用写）");
+  if (zs) {
+    const {width, height} = ZONES.picture;
+    if (spec.frame.width !== width || spec.frame.height !== height) fail(`分区版式的 frame 要是 4:3 画面的尺寸 ${width}×${height}（现在是 ${spec.frame.width}×${spec.frame.height}）`);
+    if (cold) {
+      if (!(cold.to > cold.from)) fail(`zones.coldOpen 的 to（${cold.to}）要晚于 from（${cold.from}）`);
+      if (cold.from < from || cold.to > to) fail(`zones.coldOpen（${cold.from}–${cold.to}）要在正文 ${from}–${to} 里面`);
+      if (coldLen > 3) fail(`冷开场 ${coldLen} 秒，最多 3 秒`);
+    }
+    if (zs.list) {
+      if (zs.list.at < from || zs.list.at > to) fail(`zones.list.at（${zs.list.at}）要在正文 ${from}–${to} 里面`);
+      zs.list.items.forEach((it, i) => {
+        if (it.at < zs.list!.at) fail(`zones.list.items[${i}] 的 at（${it.at}）要不早于清单出现的 at（${zs.list!.at}）`);
+        if (!(it.done > it.at)) fail(`zones.list.items[${i}] 的 done（${it.done}）要晚于 at（${it.at}）`);
+        if (it.done > to) fail(`zones.list.items[${i}] 的 done（${it.done}）要在正文止点 ${to} 之前`);
+        const prev = zs.list!.items[i - 1];
+        if (prev && it.at < prev.at) fail(`zones.list.items[${i}] 的 at 要不早于上一项`);
+      });
+    }
+  }
   const warnings: string[] = [];
 
   // ---- 逐词时间表：from–to 里的整句；句子跨过 from 或 to 时报错 ----
@@ -401,7 +456,7 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
     version: route.version,
     duration,
     frame: spec.frame,
-    captions: {scale: spec.captions.scale, bottom: spec.captions.bottom, seamless: true},
+    ...(zs ? {} : {captions: {scale: spec.captions.scale, bottom: spec.captions.bottom, seamless: true}}),
     camera: {keys: cam.map((k) => ({...k}))},
     zig: {...route.zig, path: pathKeys, actions: acts, holds},
     audio: [],
@@ -423,18 +478,23 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
     }
   }
 
+  const zones: ShortZones | undefined = zs
+    ? {from, to, duration, ...(cold ? {coldOpen: {...cold}} : {}), hook: zs.hook, ...(zs.list ? {list: zs.list} : {}), cta: zs.cta}
+    : undefined;
   const plan: ShortPlan = {
     name: spec.name,
     from,
     to,
     duration,
+    ...(cold ? {coldOpen: {...cold}} : {}),
+    length: r3(zones ? shortLength(zones) : duration - from),
     frames: [Math.round(from * FPS), Math.round(duration * FPS) - 1],
     audioFrom: from,
     audioTo,
     captions: sentences.length,
     warnings,
   };
-  return {data: {layout, route: out, words: {...words, sentences}}, plan};
+  return {data: {layout, route: out, words: {...words, sentences}}, plan, ...(zones ? {zones} : {})};
 };
 
 export {ShortError};

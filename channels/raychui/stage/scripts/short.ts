@@ -7,7 +7,8 @@
 //
 // list：这一段里镜头看过的站点和其中的顶层元素（画布坐标、出现时刻）、小炸的位置，写 moves 和 camera 时对照。
 // data：只写出 Shorts 的三份数据并校验（改排规则见 scripts/lib/short.ts），打印渲染的帧范围和提醒。
-// stills：按 Shorts 设计渲出几个时刻（全片时间轴的秒）的单帧，另拼一张带平台界面安全区框的总览 sheet.jpg。
+// stills：按 Shorts 设计渲出几个时刻（全片时间轴的秒；分区版式是成片时间轴的秒，含冷开场）的单帧，另拼一张带平台界面安全区框的总览 sheet.jpg。
+// 分区版式（Shorts 设计里写了 zones）：渲 Short 合成（src/ShortLayout.tsx），画布镜头按 4:3 画进照片卡，冷开场在最前面。
 // make：data（写在临时目录，用完删掉；要留就另跑 data）→ 渲染 → 音轨（scripts/lib/short-audio.ts）→ <输出目录>/<name>.mp4，
 //       报告（帧范围、提醒、时长、响度、片尾音效电平、渲染用时）写进 <name>.report.json。
 //
@@ -87,7 +88,8 @@ const writeData = (dir: string, data: {layout: any; route: any; words: any}) => 
 
 const printPlan = (p: ShortPlan) => {
   console.log(
-    `${p.name}：全片 ${p.from}–${p.to} 秒，加片尾引导共 ${(p.duration - p.from).toFixed(2)} 秒；字幕 ${p.captions} 条；渲染帧 ${p.frames[0]}-${p.frames[1]}`,
+    `${p.name}：全片 ${p.from}–${p.to} 秒${p.coldOpen ? `，冷开场 ${p.coldOpen.from}–${p.coldOpen.to} 秒` : ""}，成片共 ${p.length.toFixed(2)} 秒；字幕 ${p.captions} 条` +
+      (p.coldOpen === undefined && p.length === p.duration - p.from ? `；渲染帧 ${p.frames[0]}-${p.frames[1]}` : ""),
   );
   for (const w of p.warnings) console.log(`  提醒：${w}`);
 };
@@ -158,8 +160,10 @@ const main = async () => {
   }
   if (cmd === "stills" || cmd === "make") {
     if (!a.assets || !a.out) fail(`缺少 --assets <素材根> 或 --out <目录>`);
-    const {data, plan, spec} = build();
+    const {data, plan, spec, zones} = build();
     printPlan(plan);
+    // 分区版式渲 Short 合成（整条，帧号从成片开头数）；否则渲 Stage 合成里全片时间轴上的这一段
+    const comp = zones ? {composition: "Short" as const, props: {short: zones}} : {};
     const out = path.resolve(a.out as string);
     mkdirSync(out, {recursive: true});
     const tmp = useSsdTmp();
@@ -170,8 +174,9 @@ const main = async () => {
       if (cmd === "stills") {
         const times = String(a.at ?? "").split(",").filter(Boolean).map(Number);
         if (!times.length || times.some((t) => !Number.isFinite(t))) fail("--at 要写几个秒数，逗号分隔，如 0.5,8,20");
-        const frames = times.map((t) => Math.min(plan.frames[1], Math.max(plan.frames[0], Math.round(t * 60))));
-        const r = await renderEpisode({dataDir, assetsDir: path.resolve(a.assets as string), out, stills: frames});
+        const range: [number, number] = zones ? [0, Math.round(plan.length * 60) - 1] : plan.frames;
+        const frames = times.map((t) => Math.min(range[1], Math.max(range[0], Math.round(t * 60))));
+        const r = await renderEpisode({dataDir, assetsDir: path.resolve(a.assets as string), out, stills: frames, ...comp});
         if (!r.ok) fail(r.message);
         const files = frames.map((f) => path.join(out, `${String(f).padStart(6, "0")}.png`));
         sheet(files, path.join(out, "sheet.jpg"));
@@ -184,8 +189,9 @@ const main = async () => {
         dataDir,
         assetsDir: path.resolve(a.assets as string),
         out: video,
-        frames: plan.frames,
+        frames: zones ? null : plan.frames,
         concurrency: a.concurrency ? Number(a.concurrency) : null,
+        ...comp,
       });
       if (!r.ok) return fail(r.message);
       console.log("音轨：取成片这一段，接片尾引导的音效，母带 −14 LUFS…");
@@ -200,6 +206,7 @@ const main = async () => {
         duration: plan.duration,
         audioTo: plan.audioTo,
         sfx: spec.tail.sfx,
+        ...(plan.coldOpen ? {coldOpen: plan.coldOpen} : {}),
         video,
         out: final,
         tmpRoot: tmp,

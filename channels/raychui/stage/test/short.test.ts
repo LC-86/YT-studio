@@ -1,6 +1,7 @@
 // 竖版 Shorts（npm run short）：字幕分条和改排数据。第一期试跑时修过的问题各留一条：孤零零的短胶带、切在句子中间。
 import {describe, expect, it} from "vitest";
 import {buildShort, chunkSentence, ShortError} from "../scripts/lib/short";
+import {captionAt, filmTimeAt, headerAt, shortLength, type ShortZones} from "../src/shortZones";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
 import {readFixture, v11LibraryRouteRaw} from "./support";
 
@@ -81,5 +82,72 @@ describe("改排数据 buildShort", () => {
   it("超过 60 秒报错：正文本身超，或正文加片尾引导超", () => {
     expect(() => buildShort(full(), {...spec, to: 61})).toThrow(/超过 60 秒/);
     expect(() => buildShort(full(), {...spec, to: 58.5, tail: {...spec.tail, duration: 2}})).toThrow("正文加片尾引导共 60.22 秒，超过 60 秒");
+  });
+});
+
+describe("分区版式 zones", () => {
+  const full = () => ({layout: readFixture("v11", "layout.json"), route: v11LibraryRouteRaw(), words: readFixture("v11", "words.json")});
+  const zones = {
+    coldOpen: {from: 5, to: 6.2},
+    hook: {kicker: "YOUR BOSS ASKS:", lines: ["WHY DID THIS", "NUMBER"], badge: "DROP?"},
+    list: {at: 8, kicker: "ASK AI:", items: [{text: "A", at: 8.5, done: 9.5}, {text: "B", at: 9.6, done: 10.4}]},
+    cta: {badge: "FULL VIDEO", text: "TAP THE LINK"},
+  };
+  const spec = {
+    version: 1,
+    name: "z",
+    from: 0.28,
+    to: 12.62,
+    frame: {width: 1440, height: 1080},
+    captions: {maxChars: 18, maxLines: 2},
+    keep: {stations: ["hook", "analogy"]},
+    zig: [{from: 0, dx: 0, dy: 0}],
+    camera: [{t: 0, x: 820, y: 636, scale: 0.76}],
+    tail: {duration: 2, actions: [{action: "point", facing: "right", duration: 2}]},
+    zones,
+  };
+
+  it("总长把冷开场算进去，写出 zones，不再写全片的字幕设置", () => {
+    const {data, plan, zones: z} = buildShort(full(), spec);
+    expect(plan.length).toBe(1.2 + 14.62 - 0.28);
+    expect(z?.coldOpen).toEqual({from: 5, to: 6.2});
+    expect(shortLength(z!)).toBeCloseTo(plan.length, 6);
+    expect(data.route.captions).toBeUndefined();
+  });
+
+  it("画面不是 1440×1080、清单打勾不晚于开始涂黄、冷开场超过 3 秒都报错", () => {
+    expect(() => buildShort(full(), {...spec, frame: {width: 1080, height: 1920}})).toThrow(/1440×1080/);
+    const bad = {...zones.list, items: [{text: "A", at: 9, done: 9}]};
+    expect(() => buildShort(full(), {...spec, zones: {...zones, list: bad}})).toThrow(/done（9）要晚于 at（9）/);
+    expect(() => buildShort(full(), {...spec, zones: {...zones, coldOpen: {from: 5, to: 8.5}}})).toThrow(/最多 3 秒/);
+  });
+
+  const z: ShortZones = {from: 0.28, to: 12.62, duration: 14.62, ...zones};
+
+  it("冷开场先放 5–6.2 秒那一段，之后从正文起点 0.28 秒接着放", () => {
+    expect(filmTimeAt(z, 0, 60)).toEqual({t: 5, cold: true});
+    expect(filmTimeAt(z, 71, 60).cold).toBe(true);
+    expect(filmTimeAt(z, 72, 60)).toEqual({t: 0.28, cold: false});
+  });
+
+  it("冷开场里只亮冷开场那句字幕：开头比第一个词早一点就先亮出来，前一句不出现", () => {
+    const w = (text: string, start: number) => ({text, start, end: start + 0.3});
+    const chunks = [
+      {start: 4.2, end: 5.0, lines: [[w("before", 4.3)]]},
+      {start: 5.05, end: 6.1, lines: [[w("Why", 5.1), w("drop?", 5.5)]]},
+    ];
+    expect(captionAt(chunks, 5, zones.coldOpen)).toEqual({chunk: chunks[1], current: -1});
+    expect(captionAt(chunks, 5.6, zones.coldOpen)?.current).toBe(1);
+    expect(captionAt(chunks, 4.5)?.chunk).toBe(chunks[0]);
+  });
+
+  it("清单：冷开场和 at 之前是钩子；讲到一项时涂黄，done 后 0.25 秒画完勾", () => {
+    expect(headerAt(z, 9, true).mode).toBe("hook");
+    expect(headerAt(z, 7.9, false).mode).toBe("hook");
+    const h = headerAt(z, 9.6, false);
+    if (h.mode !== "list") throw new Error("应是清单");
+    expect(h.items.map((i) => i.state)).toEqual(["done", "active"]);
+    expect(h.items[0].tick).toBeCloseTo(0.4, 6);
+    expect(h.items[1].tick).toBe(0);
   });
 });

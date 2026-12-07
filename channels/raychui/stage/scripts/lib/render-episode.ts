@@ -28,6 +28,10 @@ export type RenderOptions = {
   stills?: number[];
   /** 动作库取用结果的缓存目录，默认 .work/zig */
   zigCache?: string;
+  /** 渲哪个合成：Stage（画布底座，默认）或 Short（竖版 Shorts 的分区版式，另要 props.short） */
+  composition?: "Stage" | "Short";
+  /** 另外传给合成的输入（Short 合成的 short：分区版式） */
+  props?: Record<string, unknown>;
   log?: (line: string) => void;
 };
 
@@ -107,8 +111,8 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
       publicDir: work,
       onSymlinkDetected: () => {},
     });
-    const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {})};
-    const composition = await selectComposition({serveUrl, id: "Stage", inputProps});
+    const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {}), ...(o.props ?? {})};
+    const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
     const nFrames = o.stills ? o.stills.length : frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
