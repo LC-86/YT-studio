@@ -45,12 +45,24 @@ export type RenderResult =
 
 const since = (t: number) => (Date.now() - t) / 1000;
 
+/**
+ * Remotion 渲完不等浏览器关完就返回；浏览器退出途中还在往 TMPDIR 里写，此时删临时目录会报 ENOTEMPTY。
+ * 它在 Chrome 进程退出后才删掉用户资料目录，所以等这些目录消失。超时就照常往下走。
+ */
+const browsersExited = async (tmpDir: string, timeoutMs = 10_000) => {
+  const end = Date.now() + timeoutMs;
+  while (readdirSync(tmpDir).some((n) => n.startsWith("puppeteer_dev_chrome_profile-")) && Date.now() < end) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+};
+
 /** 打包和渲染的临时文件跟着 TMPDIR 走：指到本机工作目录下本次专用的目录，渲完删掉 */
 export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => {
   const tmp = useWorkTmp("raychui-render-");
   try {
     return await renderInWorkTmp(o);
   } finally {
+    await browsersExited(tmp.dir);
     tmp.done();
   }
 };
