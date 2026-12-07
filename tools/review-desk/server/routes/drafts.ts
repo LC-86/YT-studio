@@ -1,3 +1,4 @@
+import type { Annotation } from "../drafts.ts";
 import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
 import type { Route } from "./context.ts";
@@ -30,19 +31,24 @@ export const draftRoutes: Route = async (ctx, req, res, url) => {
   const reg = contextId ? ctx.resolveContext(contextId, sha).registration : null;
   if (isWrite && contextId) ctx.editors.check(sha, contextId);
   const isLocked = (oldId: string) => !!reg && reg.previousReviewId !== null && reg.recheckItems.some((i) => i.annotationId === oldId);
+  // 画面上下文是只读字段，不存进草稿：返回时按当前编辑上下文绑定的登记现算（起点帧或框选改了自然跟着变）
+  const withContext = () => {
+    const contextOf = ctx.frameContextOf(ctx.editingRegistrationId(sha), ctx.drafts.get(sha, info).fps);
+    return (a: Annotation) => ({ ...a, context: contextOf(a) });
+  };
   if (req.method === "GET" && path.endsWith("/draft")) {
     const draft = ctx.drafts.get(sha, info);
-    sendJson(res, 200, draft, { "x-draft-revision": draft.revision });
+    sendJson(res, 200, { ...draft, annotations: draft.annotations.map(withContext()) }, { "x-draft-revision": draft.revision });
     return true;
   }
   if (req.method === "POST" && isCollection) {
     const created = ctx.drafts.create(sha, info, await readJson(req), w);
-    sendJson(res, 201, created, revisionHeader());
+    sendJson(res, 201, withContext()(created), revisionHeader());
     return true;
   }
   if (req.method === "PATCH" && id) {
     const updated = ctx.drafts.update(sha, id, await readJson(req), w, isLocked);
-    sendJson(res, 200, updated, revisionHeader());
+    sendJson(res, 200, withContext()(updated), revisionHeader());
     return true;
   }
   if (req.method === "DELETE" && id) {

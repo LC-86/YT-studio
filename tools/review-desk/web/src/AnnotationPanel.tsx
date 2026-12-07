@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { DESTINATION_LABEL, type Annotation, type Destination } from "./drafts.ts";
+import { DESTINATION_LABEL, type Annotation, type Destination, type FrameContext } from "./drafts.ts";
 
 interface Props {
   annotations: Annotation[];
@@ -14,6 +14,16 @@ interface Props {
   onSeek: (frame: number) => void;
   onChange: (id: string, fields: Partial<Annotation>, immediate: boolean) => void;
   onDelete: (id: string) => void;
+}
+
+/** “站点 c · 停留镜头 · 刚出现：…”；框选里有元素时改列框选里的。 */
+function contextLine(c: FrameContext): string {
+  const [label, ids] = c.inRect.length > 0 ? ["框选里", c.inRect] : ["刚出现", c.recent.map((r) => r.id)];
+  return [
+    c.station === null ? "不在站点里" : `站点 ${c.station}`,
+    ...(c.camera ? [c.camera.kind === "hold" ? "停留镜头" : "运动镜头"] : []),
+    ...(ids.length > 0 ? [`${label}：${ids.slice(0, 3).join("、")}`] : []),
+  ].join(" · ");
 }
 
 const fmt = (frame: number, seconds: number) => `帧 ${frame} · ${seconds.toFixed(2)} 秒`;
@@ -170,6 +180,11 @@ function Item({
           <span className="hint">无框选（在画面上拖动可添加）</span>
         )}
       </div>
+      {a.context && (
+        <p className="context" data-testid="annotation-context">
+          {contextLine(a.context)}
+        </p>
+      )}
     </div>
   );
 }

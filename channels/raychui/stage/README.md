@@ -33,6 +33,7 @@ npm run validate -- --words <words.json>                         # 只校验逐�
 npm run validate -- --data <数据目录> --expanded <文件>          # 校验，并写出纸面部件展开后的 layout（检查工具用）
 npm run validate -- --data <数据目录> --zig <文件>               # 校验，并写出小炸每帧（60 fps）的脚底位置（检查工具用；按动作库取用时先取用）
 npm run where    -- --data <数据目录> <秒> [<秒> …] [--json]     # 某时刻画面在哪：镜头中心、缩放、画面框住的画布范围、所在站点
+npm run review-context -- --data <数据目录> --out <索引.json>     # 审片上下文索引（站点、有 id 的元素、镜头段、画面框、小炸动作），审片工作台登记时用 --context-index 带上
 npm run render   -- --data <数据目录> --assets <素材根> --out <输出.mp4> [--manifest <期目录的 media.sha256>] [--frames 0-599] [--sequence]
 npm run previz   -- --data <数据目录> --assets <素材根> --out <预演片.mp4> [--manifest …]   # 同 render，另写预演报告
 npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目录> [--speech-end <秒>]   # 截出 0 到截止时刻的一份（交“开头部分”时用）

@@ -29,6 +29,7 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "where": "tsx scripts/where.ts",
+    "review-context": "tsx scripts/review-context.ts",
     "render": "tsx scripts/render.ts",
     "previz": "tsx scripts/previz.ts",
     "cut": "tsx scripts/cut.ts",

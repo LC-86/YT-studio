@@ -3,7 +3,7 @@
 主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15。
 
 - 给 Agent 的操作说明（登记待审版本、读记录、返修回应）在 `docs/agents/review-desk.md`；术语见仓库根目录 `GLOSSARY.md`。本文件讲使用方式背后的行为、接口和实现。
-- 目录：[启动](#启动) · [主编的使用](#主编的使用) · [登记待审版本](#登记待审版本) · [提交验收意见](#提交验收意见) · [提交后自动送达](#提交后自动送达) · [返修登记与复审](#返修登记与复审) · [口播句子与逐词时间表](#口播句子与逐词时间表) · [接口汇总](#接口汇总) · [测试](#测试) · [选型与目录](#选型与目录)
+- 目录：[启动](#启动) · [主编的使用](#主编的使用) · [登记待审版本](#登记待审版本) · [提交验收意见](#提交验收意见) · [提交后自动送达](#提交后自动送达) · [返修登记与复审](#返修登记与复审) · [口播句子与逐词时间表](#口播句子与逐词时间表) · [画面上下文与任务钩子](#画面上下文与任务钩子) · [接口汇总](#接口汇总) · [测试](#测试) · [选型与目录](#选型与目录)
 
 ## 启动
 
@@ -17,7 +17,7 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
 **状态目录独占**（`server/lock.ts`）：服务启动的第一件事，在任何恢复、清理、监听之前，对状态目录取得独占锁——原子创建 `<状态目录>/server.lock`（记进程号和地址）。锁被存活进程持有时（哪怕端口不同，只要用同一个状态目录），后来的服务打印“已有审片工作台在运行（进程号、地址）”并以非零码退出，**不改动状态目录里的任何东西**（否则它会把前一个服务正在进行的提交日志当成遗留清掉）；持有者已不存在的陈旧锁（含写了一半的损坏锁文件）自动接管；进程号被无关进程占用的也算陈旧（对照该进程的启动时间和锁里记的启动时间，晚得多就不是同一个工作台），多个进程同时接管同一把陈旧锁时，靠原子创建的 `server.lock.takeover` 目录保证只有一个删锁，其余的重新判断后被拒；正常关闭（含 Ctrl-C）时释放，启动中途失败（如端口被占）也释放。因此状态目录在启动时就会被创建，里面只有 `server.lock`，用到状态时才有别的文件。
 
-本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、落盘后的后续步骤（`submissions/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
+本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、登记带来的上下文索引拷贝（`context-index/`）、落盘后的后续步骤（`submissions/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
 
 **请求防护**：服务只监听 `127.0.0.1`，但浏览器里别的网站也能向它发请求，所以每个请求都先过 `server/guard.ts`：Host 必须是 `127.0.0.1`、`localhost` 或 `[::1]` 加本服务端口（否则 403 `forbidden_host`）；带 `Origin` 的请求其 Origin 必须与本服务同源（否则 403 `forbidden_origin`）；写请求（非 GET/HEAD）只收 `Content-Type: application/json`（否则 415 `unsupported_content_type`）。登记命令不带 Origin、发 JSON，照常可用；自己写脚本调接口时记得带 `content-type: application/json`（即使没有请求体）。
 
@@ -86,7 +86,7 @@ npm run register -- \
 - 文件名：`review-<校验值前 12 位>-<意见 id>.json`，截图 `review-<校验值前 12 位>-<意见 id>-<序号>.png`。意见 id 是 UUID，每份唯一，写在记录的 `id` 字段里；复审用它指向上一份意见。记录落盘后文件设为只读，不覆盖写入；“未送达”等状态必须另存（状态目录），不能写回记录。
 - 记录字段（`formatVersion: 1`）：`formatVersion`、`id`、`sha256`、`fps`、`duration`、`frameCount`、`verdict`（`approved` / `needs-revision`）、`submittedAt`（ISO 时间）、`annotations[]`（按起点帧排序：`id`、`startFrame`、`startSeconds`、`endFrame`、`endSeconds`、`rect`、`text`、`destination`、`spokenSentence`、`carriedFrom`、`screenshot` 截图文件名）、`previousReviewId`、`previousReviewIds`、`recheck`（后三项和 `carriedFrom` 见[返修登记与复审](#返修登记与复审)）；从列表进入的另有 `ticket`、`registrationId`。新增字段不必升 `formatVersion`。截图取标注起点帧。
 - **先日志、后记录、再后续步骤**（`server/submissions.ts`）：提交先校验并预先定好意见标识、记录路径和记录内容（`prepareReview`，不写文件），然后**先**把“预备提交”日志持久写进 `<状态目录>/submissions/<意见 id>.json`（含预先定好的标识、记录路径、审片上下文、每一步是否做完），**再**落盘记录（`commitReview`）。日志写不出来则整个提交失败（500），记录目录里没有新记录、草稿不动；记录没能落盘就撤销日志。因此“记录在而日志不在”不可能出现。启动时扫描日志：**日志在、记录也在 → 续做没做完的步骤；日志在、记录不在 → 这次提交没有发生，清掉日志，草稿不动**（记录不在的日志也不会出现在待补做列表里）。记录落盘后才依次做：清草稿（只在草稿仍是提交时的那一版才清）→ 移出待审 → 记下待送达（登记版本）→ 截图。每一步幂等、失败只记下原因、不影响别的步骤；**进程在任何一步退出，服务启动时扫描没做完的并补做**（不做网络送达）。没做完的出现在首页“未送达 / 待补做”列表里，点重试补做（`GET /api/followups`、`POST /api/followups/:意见id/retry`）；提交响应里的 `followUps` 说明哪些步骤没做完及原因。截图失败只影响截图，不回滚记录、不影响送达：接口返回 `screenshotErrors`，界面说明哪些图没生成（截图目录建不出来、视频文件没了都算截图失败）。
-- 标注字段（草稿接口同）：`id`、`startFrame`/`startSeconds`、`endFrame`/`endSeconds`（时间点为 `null`）、`rect`（`{x,y,w,h}`，占画面宽高的 0–1 比例，或 `null`）、`text`、`destination`（`this-episode` / `channel-rule`）、`spokenSentence`（服务端填入，见[口播句子](#口播句子与逐词时间表)）、`createdAt`、`updatedAt`。帧号为准，秒由服务端按帧率换算。
+- 标注字段（草稿接口同）：`id`、`startFrame`/`startSeconds`、`endFrame`/`endSeconds`（时间点为 `null`）、`rect`（`{x,y,w,h}`，占画面宽高的 0–1 比例，或 `null`）、`text`、`destination`（`this-episode` / `channel-rule`）、`spokenSentence`（服务端填入，见[口播句子](#口播句子与逐词时间表)）、`context`（画面上下文，只读，见[画面上下文与任务钩子](#画面上下文与任务钩子)）、`createdAt`、`updatedAt`。帧号为准，秒由服务端按帧率换算。
 
 ## 提交后自动送达
 
@@ -98,7 +98,7 @@ npm run register -- \
 - 同一个版本同一时刻只处理一次提交：另一个同时到达的提交被拒 409 `submit_in_progress`（不会各写一份记录）。
 - 提交接口 `POST /api/videos/:sha256/reviews` 记录落盘即 201；送达在响应前同步做（每一步默认限时 45 秒），响应里多 `delivery`（手动选片为 `null`）。超时或失败只算未送达，不使提交失败，标注和记录都不丢。登记版本在“记下待送达”这一步（`Delivery.create`）之后才做送达（`Delivery.deliver`）；手动选片没有这两步。
 - `delivery`：`{reviewId, ticket, verdict, annotationCount, recordPath, relPath, delivered, git:{state, error, code, commit, branch, remote}, comment:{state, error}}`。`state` 为 `done`/`failed`/`pending`/`waiting`（评论在等推送成功）。`git.code`：`detached_head`/`no_remote`/`ambiguous_remote`/`branch_changed`/`commit_failed`/`push_rejected`/`push_failed`/`push_unverified`。
-- 重试：`POST /api/deliveries/:意见id/retry`，幂等，只补做没成功的步骤（推送成功、评论失败时只发评论，不产生第二次提交；两步都成功时什么都不做）。`GET /api/deliveries`（只列未送达的，`?status=all` 含已送达）、`GET /api/deliveries/:意见id`。
+- 重试：`POST /api/deliveries/:意见id/retry`，幂等，只补做没成功的步骤（推送成功、评论失败时只发评论，不产生第二次提交；两步都成功后另有任务钩子这第三步，见[画面上下文与任务钩子](#画面上下文与任务钩子)；全部成功时什么都不做）。`GET /api/deliveries`（只列未送达的和钩子没成功的，`?status=all` 含已送达）、`GET /api/deliveries/:意见id`。
 - 界面：提交完成面板显示“已送达/未送达”、两步各自的状态和原因、重试按钮；首页（没有打开视频时）列出所有未送达的意见，服务重启后仍在，可重试。手动选片的提交只说明没有 Git 提交和评论。登记的仓库若是空 `git init`（没有远端），会显示未送达，属正常。
 - GitHub 登录：服务启动时检查一次，`GET /api/github/status` 每次查询都重新检查（运行一次 `gh auth status --active --hostname github.com`，只看 github.com 上当前使用的账号；本机另有失效账号不会误报未登录）；未登录时首页显示提醒。未登录不影响标注、落盘和 Git 推送，只会让评论这一步未送达（登录后重试）。
 - 评论出口可替换（`server/outlets.ts`）：`startServer` 默认用假出口 `FakeCommentOutlet`（记录要发的内容，可模拟失败、卡住、未登录），**只有 `npm start`（`server/main.ts`）才传真实的 `ghCommentOutlet()`**。测试和浏览器检查绝不碰真实 GitHub；真实 `gh` 和真实远端推送从未在自动测试里运行过。
@@ -177,6 +177,14 @@ npm run register -- \
 
 服务端唯一入口是 `server/transcripts.ts` 的 `Transcripts`：`pathFor(sha)` 取路径，`set(sha, path|null)` 指定或清除，`view(sha)` 读出句子或问题说明，`sentenceTextAt(sha, 秒)` 取句子原文。对应关系存在 `<状态目录>/transcripts.json`，重启后仍在。手动选片、`PUT` 接口、登记待审版本都经 `set`；每次打开都会调用一次（没指定时传 `null`，即清除）。
 
+## 画面上下文与任务钩子
+
+**上下文索引**：登记带 `--context-index <文件>`（HTTP 字段 `contextIndexPath`）。工作台只认这个通用 JSON（字段见 `server/frame-context.ts` 的 `ContextIndex`），不认频道数据；频道层用 `npm run review-context` 生成。登记时检查 `version` 和必需字段，不合格 422 `context_index_invalid`；内容拷进 `<状态目录>/context-index/<登记标识>.json`。以最后一次登记为准：重新登记没带索引就删掉拷贝。
+
+**标注的 `context`**：服务端按起始帧画面中点的时刻和框选算（纯函数 `frameContext`），字段含义见 `docs/agents/review-desk.md`。不存进草稿，草稿接口返回时按当前编辑上下文绑定的登记现算，客户端写的同名字段被忽略；提交时按提交的审片上下文绑定的登记算好写进记录。没有索引（含手动选片）为 `null`。标注卡片下方只读显示一行“站点 · 镜头 · 刚出现 / 框选里”，评论正文每条标注后也加一行；没有上下文时评论正文不变。
+
+**任务钩子**：见 `docs/agents/review-desk.md`「任务钩子」。出口接口 `TaskHook`（`server/outlets.ts`），`startServer` 缺省没有钩子，只有 `npm start` 按 `REVIEW_DESK_TASK_HOOK` 传真实的 `execTaskHook`。送达视图多一项 `hook: {state, error}`（还没运行时 `waiting`）；`GET /api/deliveries` 默认列出未送达的，以及已送达但钩子失败或没跑完的。加这项之前的送达记录视为 `skipped`，不补跑。
+
 ## 接口汇总
 
 视频（主测试接缝：测试起真实服务、现场生成小视频）：
@@ -203,7 +211,7 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, previousRecordPaths?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` |
+| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, contextIndexPath?, previousRecordPaths?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` / `context_index_invalid` |
 | `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
 | `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并生成绑定该登记的审片上下文，返回 `{video, registration}`（`video` 含 `contextId`）。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
 
@@ -240,7 +248,7 @@ npm run register -- \
 
 Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`editors.ts`（每个版本的当前编辑上下文）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列（单一编辑者下的失败处理：保留重试 / 失去编辑权只读 / 拒绝作废），`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`、`draft-sync`、`video-change`；`draft-sync` 在浏览器里给请求注入延迟或失败，复现保存乱序、保存失败、提交等待期编辑等只有浏览器里才有的时序问题）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`editors.ts`（每个版本的当前编辑上下文）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的；任务钩子出口）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`frame-context.ts`（上下文索引的检查和画面上下文计算，纯函数）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列（单一编辑者下的失败处理：保留重试 / 失去编辑权只读 / 拒绝作废），`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`、`draft-sync`、`video-change`、`context`；`draft-sync` 在浏览器里给请求注入延迟或失败，复现保存乱序、保存失败、提交等待期编辑等只有浏览器里才有的时序问题）。
 
 实现备忘：
 

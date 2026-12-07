@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { join } from "node:path";
 import { buildCommentBody, commitSubject, reviewMarker } from "./comment.ts";
 import { MediaError } from "./media.ts";
-import { CommentOutcomeUnknown, type CommentOutlet } from "./outlets.ts";
+import { CommentOutcomeUnknown, type CommentOutlet, type TaskHook } from "./outlets.ts";
 import type { Registration } from "./registrations.ts";
 import { commitOnly, currentBranch, GitStepError, isAncestor, pushBranch, resolveTarget, verifyRemoteContains } from "./repo-outlet.ts";
 import type { ReviewRecord } from "./reviews.ts";
@@ -21,6 +21,7 @@ export interface DeliveryInput {
  * 送达状态（状态目录 delivery/<意见 id>.json，不写回记录）。分两步，各自记状态：
  * ① Git 提交并推送（commit 记下提交号，pushedAt 记下推送成功）；② 发评论（commentPostedAt）。
  * 第①步没成功时不做第②步：评论指向的记录必须已在远端。重试只补做没成功的步骤。
+ * 两步都成功后运行任务钩子（没配置就记为已跳过）；钩子的成败不改变“已送达”的含义。
  */
 interface State {
   reviewId: string;
@@ -43,9 +44,16 @@ interface State {
   commentOutcome?: "unknown" | "failed" | null;
   commentPostedAt: string | null;
   commentError: string | null;
+  /** 任务钩子的结果；null = 还没运行。没有这个字段的是加钩子之前的送达记录，不补跑。 */
+  hook?: HookState | null;
   attempts: number;
   createdAt: string;
   updatedAt: string;
+}
+
+interface HookState {
+  state: "done" | "failed" | "skipped";
+  error: string | null;
 }
 
 export interface StepView {
@@ -71,12 +79,16 @@ export interface DeliveryView {
     /** 结果不明且查不到：要主编确认才会再发一次（retry 带 confirmResend）。 */
     needsConfirm: boolean;
   };
+  /** 任务钩子：waiting 表示还没运行（等前两步成功，或正在运行、上次没跑完）。 */
+  hook: { state: HookState["state"] | "waiting"; error: string | null };
   attempts: number;
 }
 
 export interface DeliveryOptions {
   stateDir: string;
   outlet: CommentOutlet;
+  /** 任务钩子；没有配置为 null。 */
+  hook?: TaskHook | null;
   /** 每一步（Git 提交推送、发评论）的时限。超时算这一步失败，不使提交失败。 */
   timeoutMs?: number;
   /** 超时后终止发送，最多再等这么久让它结束；还没结束就不再等，但仍记着它在途（不会并发发第二次）。 */
@@ -95,6 +107,7 @@ const withTimeout = <T>(p: Promise<T>, ms: number, what: string): Promise<T> =>
 export class Delivery {
   private dir: string;
   private outlet: CommentOutlet;
+  private hook: TaskHook | null;
   private timeoutMs: number;
   private running = new Map<string, Promise<DeliveryView>>();
   /** 每份意见至多一个在途的发评论操作：没结束（成功、失败或被终止）之前不发起下一个。 */
@@ -104,6 +117,7 @@ export class Delivery {
   constructor(o: DeliveryOptions) {
     this.dir = join(o.stateDir, "delivery");
     this.outlet = o.outlet;
+    this.hook = o.hook ?? null;
     this.timeoutMs = o.timeoutMs ?? 45_000;
     this.abortGraceMs = o.abortGraceMs ?? Math.min(5000, Math.max(100, this.timeoutMs / 4));
   }
@@ -133,6 +147,7 @@ export class Delivery {
       commentPostStartedAt: null,
       commentPostedAt: null,
       commentError: null,
+      hook: null,
       attempts: 0,
       createdAt: now,
       updatedAt: now,
@@ -156,10 +171,11 @@ export class Delivery {
       .map((f) => JSON.parse(readFileSync(join(this.dir, f), "utf8")) as State)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .map((s) => this.view(s))
-      .filter((v) => all || !v.delivered);
+      // 已送达但钩子没成功（或没跑完）的也留在列表里，可以重试
+      .filter((v) => all || !v.delivered || v.hook.state === "failed" || v.hook.state === "waiting");
   }
 
-  /** 重试：只补做没成功的步骤。两步都成功时什么都不做。 */
+  /** 重试：只补做没成功的步骤。都成功（钩子或已跳过）时什么都不做。 */
   async retry(reviewId: string, opts: { confirmResend?: boolean } = {}): Promise<DeliveryView> {
     if (!this.load(reviewId)) throw new MediaError("delivery_not_found", "没有这份验收意见的送达记录", 404);
     return this.attempt(reviewId, opts);
@@ -175,7 +191,8 @@ export class Delivery {
 
   private async run(reviewId: string, opts: { confirmResend?: boolean } = {}): Promise<DeliveryView> {
     const s = this.load(reviewId)!;
-    if (s.pushedAt && s.commentPostedAt) return this.view(s);
+    const hookSettled = () => s.hook === undefined || s.hook?.state === "done" || s.hook?.state === "skipped";
+    if (s.pushedAt && s.commentPostedAt && hookSettled()) return this.view(s);
     s.attempts++;
     if (!s.pushedAt) {
       try {
@@ -194,7 +211,22 @@ export class Delivery {
       }
       this.save(s);
     }
+    if (s.pushedAt && s.commentPostedAt && !hookSettled()) {
+      s.hook = await this.hookStep(s);
+      this.save(s);
+    }
     return this.view(s);
+  }
+
+  /** 第③步：任务钩子。进程恰好在钩子跑完、结果还没记下时退出的，重试会再跑一次。 */
+  private async hookStep(s: State): Promise<HookState> {
+    if (!this.hook) return { state: "skipped", error: null };
+    try {
+      await this.hook.run({ repoPath: s.repoPath, recordPath: s.recordPath, ticket: s.ticket, verdict: s.verdict });
+      return { state: "done", error: null };
+    } catch (e) {
+      return { state: "failed", error: (e as Error).message };
+    }
   }
 
   /**
@@ -332,6 +364,7 @@ export class Delivery {
         error: commentDone ? null : s.commentError,
         needsConfirm: !commentDone && gitDone && s.commentOutcome === "unknown",
       },
+      hook: s.hook === undefined ? { state: "skipped", error: null } : (s.hook ?? { state: "waiting", error: null }),
       attempts: s.attempts,
     };
   }

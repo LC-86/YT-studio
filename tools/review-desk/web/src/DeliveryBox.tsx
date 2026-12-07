@@ -4,7 +4,9 @@ import { VERDICT_LABEL } from "./reviews.ts";
 
 const STEP_TEXT: Record<StepView["state"], string> = { done: "已完成", failed: "未成功", pending: "进行中", waiting: "等推送成功后进行", unknown: "结果不明（评论可能已经发出）" };
 
-/** 一份验收意见的送达状态：两步各自的结果、未送达时的原因和重试按钮。 */
+const HOOK_TEXT: Record<DeliveryView["hook"]["state"], string> = { done: "已完成", failed: "未成功", skipped: "已跳过（没有配置）", waiting: "等送达后进行" };
+
+/** 一份验收意见的送达状态：两步和任务钩子各自的结果、没成功时的原因和重试按钮。 */
 export function DeliveryBox({ delivery, onChange, title }: { delivery: DeliveryView; onChange: (d: DeliveryView) => void; title?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,8 +40,12 @@ export function DeliveryBox({ delivery, onChange, title }: { delivery: DeliveryV
           ② 验收票 #{delivery.ticket} 评论：{STEP_TEXT[delivery.comment.state]}
           {delivery.comment.error && <div className="reason" data-testid="delivery-comment-error">{delivery.comment.error}</div>}
         </li>
+        <li data-testid="delivery-hook" data-state={delivery.hook.state}>
+          ③ 任务钩子：{delivery.delivered && delivery.hook.state === "waiting" ? "还没完成" : HOOK_TEXT[delivery.hook.state]}
+          {delivery.hook.error && <div className="reason" data-testid="delivery-hook-error">{delivery.hook.error}</div>}
+        </li>
       </ul>
-      {!delivery.delivered && (
+      {(!delivery.delivered || delivery.hook.state === "failed" || delivery.hook.state === "waiting") && (
         <button className="primary" data-testid="delivery-retry" disabled={busy} onClick={() => void retry()}>
           {busy ? "重试中…" : "重试（只补做没成功的步骤）"}
         </button>
@@ -109,7 +115,7 @@ export function UndeliveredList({ items, followUps = [], onChange }: { items: De
   return (
     <section className="undelivered" data-testid="undelivered-list">
       <h2>未送达 / 待补做的验收意见（{items.length + followUps.length}）</h2>
-      <p className="hint">记录都已保存；这里列出还没推送、没发评论的，以及落盘后有步骤没做完的，点重试补做。</p>
+      <p className="hint">记录都已保存；这里列出还没推送、没发评论的、任务钩子没成功的，以及落盘后有步骤没做完的，点重试补做。</p>
       {followUps.map((f) => (
         <FollowUpBox key={f.reviewId} followUp={f} onChange={() => onChange()} />
       ))}

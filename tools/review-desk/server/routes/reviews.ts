@@ -57,6 +57,7 @@ async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<s
     registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
     recheck: reg?.previousReviewId ? { previousReviewIds: reg.previousReviewIds, items: reg.recheckItems } : undefined,
     verdict: body.verdict,
+    contextOf: ctx.frameContextOf(reg?.id ?? null, video.info.fps),
   });
   guardDir?.(); // 先确认记录目录的边界：不通过就什么都不写（落盘时还会再查）
   // 先持久化“预备提交”日志（意见标识、记录路径、上下文都已定好），再落盘记录，然后才清草稿、移出待审、记下待送达、截图。
