@@ -1,0 +1,65 @@
+{
+  "videoId": "-4HO6ZOc1dg",
+  "mainKeyword": "vibe coding ci cd",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "Vibe Coding CI/CD: What Your AI Is Waiting For Before It Merges",
+      "titleZh": "vibe coding 的 CI/CD：AI 合并前到底在等什么",
+      "angle": "处境：AI 说“等 CI 检查通过”却看不懂的人；直接回答开场那句话",
+      "thumbnail": {
+        "line1": "COVER TBD",
+        "line2": "[SET A]",
+        "textZh": "占位：封面待新规范",
+        "expression": "坏笑",
+        "prop": "占位：封面待新规范（-4HO6ZOc1dg A 套）",
+        "logo": null
+      }
+    },
+    {
+      "title": "Vibe Coding CI/CD: 5 Steps From a New Branch to a Live Site",
+      "titleZh": "vibe coding 的 CI/CD：从新分支到网站上线的五步",
+      "angle": "方法框架：五步流程；带长尾 ci cd pipeline explained 的意思",
+      "thumbnail": {
+        "line1": "COVER TBD",
+        "line2": "[SET B]",
+        "textZh": "占位：封面待新规范",
+        "expression": "焦虑",
+        "prop": "占位：封面待新规范（-4HO6ZOc1dg B 套）",
+        "logo": null
+      }
+    },
+    {
+      "title": "Vibe Coding CI/CD: Lint, Test and Build With GitHub Actions",
+      "titleZh": "vibe coding 的 CI/CD：用 GitHub Actions 跑 Lint、Test 和 Build",
+      "angle": "具体做法：三项检查和 GitHub Actions；带次关键词 github actions for beginners 的意思",
+      "thumbnail": {
+        "line1": "COVER TBD",
+        "line2": "[SET C]",
+        "textZh": "占位：封面待新规范",
+        "expression": "得意",
+        "prop": "占位：封面待新规范（-4HO6ZOc1dg C 套）",
+        "logo": null
+      }
+    }
+  ],
+  "description": "Vibe coding CI/CD: what your AI waits for before it merges, in plain English.\nCI/CD explained for beginners, with GitHub Actions running lint, test and build.\n\n• What is CI/CD: the 5 steps from a new branch and a PR to a merge and a live site on Render, Vercel or Netlify.\n• Check 1, lint and typecheck: catching the junk AI leaves behind, a useEffect loop, and text sent where only a number belongs.\n• Check 2, tests: an acceptance exam that proves new code didn't break old features. Check 3, build: a rehearsal of the assembly before launch.\n• GitHub Actions for beginners: why the checks run on a blank cloud computer, and how to read 3/3 green or 2/4 red on a PR.\n• Extra gates: Playwright for core paths and LLM as a judge for AI features. Then two lines of defense, because green CI is only the baseline.\n\nChapters\n00:00 Why Your AI Waits for the CI Checks\n00:33 What You See vs What CI/CD Does\n01:09 5 Steps: Branch, PR, CI, Merge, Deploy\n02:55 Without CI/CD: Manual Tests and Uploads\n03:17 CI Is Just a Checklist (ci.yml)\n03:55 Check 1: Lint and Typecheck\n05:36 Check 2: Automated Tests\n06:29 Check 3: Build, a Packaging Rehearsal\n07:13 GitHub Actions on a Blank Cloud Computer\n08:29 Merge on Green, Then Auto-Deploy\n09:08 Extra Gates: Playwright, LLM as a Judge\n10:58 Two Lines of Defense Beyond Green CI\n12:33 Recap and What's Next\n\nNotes\nAlex and his budgeting app are a made-up example. Render, Vercel and Netlify are examples of deploy platforms; Claude Code, Codex and Cursor are examples of AI agents that usually set up the CI checklist for you.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#VibeCodingCICD #GitHubActions #CICD #VibeCoding",
+  "tags": [
+    "vibe coding ci cd",
+    "github actions for beginners",
+    "ci cd explained for beginners",
+    "what is ci cd",
+    "vibe coding ci cd pipeline",
+    "ci cd pipeline explained",
+    "github actions explained",
+    "github actions ci cd",
+    "ci cd for dummies",
+    "llm as a judge",
+    "github actions ci/cd playwright",
+    "continuous integration explained",
+    "github actions tutorial",
+    "ci cd for beginners",
+    "github actions",
+    "vibe coding ci cd tools"
+  ]
+}
