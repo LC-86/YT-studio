@@ -39,14 +39,30 @@ python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run
 
 - 视频 ID 可能以连字符开头，`--only` 要写成带等号的 `--only=-4HO6ZOc1dg`。
 - `snapshot`：授权频道的全部上传里，时长不小于 `minDurationSeconds`、不在 `exclude` 里的。`snapshot.json` 已存在时旧值和旧图一律不改（上线后误跑不会把新值存成旧值）。
-- `check`：按频道档案「发布包」核对各条 `videos/<ID>/package.json`（标题、描述、标签、缩略图文案、禁用名、保护档、主关键词不重复），有不通过退出码 1；还没有 `package.json` 的只计数。`--final` 另外要求存档里每条都有材料，缩略图成品在大文件库（`RAYCHUI_MEDIA_ROOT`）、校验值相符、1280×720、不超过 2 MB。
+- `package.json`：每条 1–3 套（`sets`），每套一个标题和一张缩略图，照频道档案「交付形态」默认 3 套。第 1 套是默认：`apply` 换上的就是它；第 2、3 套 API 放不了，在 Studio 的「测试和比较」里加。字段：
+
+  | 字段 | 是什么 |
+  |---|---|
+  | `videoId`、`mainKeyword` | 视频 ID、主关键词（三套共用） |
+  | `titleUnchanged` | 第 1 套标题是否和旧标题相同 |
+  | `sets[]` | `title`、`titleZh`、`angle`（可省，钩子从哪个角度切入）、`thumbnail`：`line1`、`line2`（高亮框用方括号）、`textZh`、`expression`、`prop`、`logo`、`file`（相对大文件库，制作时填）、`sha256` |
+  | `description`、`tags` | 三套共用 |
+
+- `check`：按频道档案「发布包」核对各条 `videos/<ID>/package.json`，有不通过退出码 1；还没有 `package.json` 的只计数。核对：
+  - 每套的标题（长度、主关键词在前 40 个字符内、不含 `#<>`）和缩略图文案（字符预算、一对方括号、表情）；三套的标题、缩略图文案、表情、主题物互不相同。
+  - 主关键词按词比对：不分大小写，字母数字以外的字符当空格，所以标题写 `/grill-me Skill` 算有 `grill me skill`。
+  - 描述：长度、不含 `<>`、前 200 个字符有主关键词、章节时间和旧描述一致、有订阅引导、最末一行 3–5 个话题标签；旧描述的网址都要在，含 `forbiddenWords` 里的词的除外。
+  - 标签长度和主关键词；主关键词在批次里不重复。
+  - `config.json` 的 `forbiddenNames`（禁用名）和 `forbiddenWords`（不再出现的词，如 `patreon`；值是对比页上的说明）在标题、描述、标签、缩略图文案里都不许出现。
+  - `--final` 另外要求存档里每条都有材料，每套缩略图成品在大文件库（`RAYCHUI_MEDIA_ROOT`）、校验值相符、1280×720、不超过 2 MB，几套不是同一张图。
 - `page`：写 `compare.html`，双击打开，只在本机能用。做好的条目排在前面，同组按播放数从高到低。
-  - 「和旧版差在哪」和「标题不变」的理由取自《改版说明.md》里标题含“和旧版差在哪”的那一节。
-  - 搜索页截图读大文件库 `repackage/<批次>/work/<ID>/serp/` 的 `old-light.png`、`old-dark.png`、`thumb-light.png`、`thumb-dark.png`（`tools/youtube-research` 的 `mock` 在旧图叫 `old.jpg`、新图叫 `thumb.png` 时就是这些名字）。
+  - 每条把旧缩略图和旧标题放在最左，后面是新的各套（标出默认和测试和比较）。
+  - 「和旧版差在哪」和「标题不变」的理由取自《改版说明.md》里标题含“和旧版差在哪”的那一节。旧描述里有、新描述去掉了 `forbiddenWords` 里的词时，描述一节写上它的说明。
+  - 搜索页截图读大文件库 `repackage/<批次>/work/<ID>/serp/` 的 `<图名>-light.png`、`<图名>-dark.png`：旧图名 `old`，新图名是各套 `thumbnail.file` 的文件名去掉扩展名（没填时按 `thumb-a`、`thumb-b`、`thumb-c`）。`tools/youtube-research` 的 `mock` 用 `--thumb old.jpg`（旧图先复制成这个名字）和 `--thumb <ID>/thumb-a.png` 等一次跑完，出来的就是这些名字。
 
 ### 上线、回读、回滚
 
-- `apply`、`rollback` 逐条做、不并发，两条之间停几秒；只认 `snapshot.json` 里的 ID，`--only` 给了别的就报错。`apply` 按播放数从低到高。
+- `apply`、`rollback` 逐条做、不并发，两条之间停几秒；只认 `snapshot.json` 里的 ID，`--only` 给了别的就报错。`apply` 按播放数从低到高，换上第 1 套的标题和缩略图。
 - `apply` 先跑和 `check --final` 相同的核对（只对要处理的视频），不通过不联网。`rollback` 先核对旧缩略图存档的校验值。
 - 先读线上现值：标题、描述、标签既不等于存档旧值也不等于新值，这一条报“线上被改过”、不动，其余照做，退出码 1。`rollback` 认的新值是上线时实际发出的值和现在的 `package.json`。
 - 改的只有标题、描述、标签和缩略图。`videos.update part=snippet` 会清掉没带的可写字段，所以分类和两个语言字段照抄现值；不发 `status`。
@@ -55,7 +71,7 @@ python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run
 - 回读比对标题、描述、标签，以及 `localizations` 默认语言那一条的标题和描述（不自动改 `localizations`）。缩略图读不回原文件，到观看页人工看。
 - 网络错误、408、429、5xx 退避重试；其他接口错误当场停下。403 配额用完：第二天重跑同一命令。授权失效：重跑 `upload.py --auth`。
 - 配额（默认每天 10,000 单位）：每条上线约 102 单位 = 读 1 + `videos.update` 50 + `thumbnails.set` 50 + 回读 1；整批回滚同样。
-- 「测试和比较」API 做不了，要的话在 Studio 手动设。
+- 「测试和比较」API 做不了：第 2、3 套在 Studio 里加（标题和缩略图照 `sets` 的配对）。
 
 ## API 做不了、要在 Studio 手动补
 

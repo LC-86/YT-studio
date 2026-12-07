@@ -6,10 +6,10 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `config.json` | 目标频道、排除名单、时长下限、禁用名、保护档的播放数线 |
+| `config.json` | 目标频道、排除名单、时长下限、禁用名、不再出现的词（`forbiddenWords`，现为 Patreon：主编 2026-12-07 定，描述里一律去掉） |
 | `snapshot.json` | 17 条的旧值存档。旧值写出后不再改，是回滚的依据 |
 | `old-thumbs/` | 旧缩略图存档（YouTube 上 1280×720 的副本） |
-| `videos/<视频ID>/` | 每条的新材料：`package.json`（机器读）和 `改版说明.md` |
+| `videos/<视频ID>/` | 每条的新材料：`package.json`（机器读，3 套标题和缩略图，第 1 套是默认）和 `改版说明.md` |
 | `media.sha256` | 新缩略图清单（相对大文件库） |
 | `compare.html` | 旧／新对比页，`page` 命令生成，只在本机能打开 |
 | `applied.json` | 上线和回滚记录 |
@@ -33,4 +33,4 @@ python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run
 ## 大文件在哪
 
 频道大文件库的 `repackage/20261207/`（`RAYCHUI_MEDIA_ROOT`，不设时是主目录的 `samples/raychui/channel-media`）：
-`<视频ID>/thumb.png` 是成品；`work/<视频ID>/` 放调研结果、无字底图、叠字输出和搜索页模拟截图。
+`<视频ID>/thumb-a.png`、`thumb-b.png`、`thumb-c.png` 是三套的成品；`work/<视频ID>/` 放调研结果、无字底图、叠字输出和搜索页模拟截图。

@@ -25,6 +25,8 @@ from workroot import WorkDirError, require_disk  # noqa: E402
 
 SNIPPET_FIELDS = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
 EXPRESSIONS = ("震惊", "怀疑", "坏笑", "焦虑", "得意")
+MAX_SETS = 3  # 「测试和比较」最多 3 套；第 1 套是默认，apply 换上的就是它
+SET_LETTERS = "abc"
 # 频道档案「发布包」的订阅引导固定段落
 SUBSCRIBE = ("If you enjoyed this video, please like, share, save, and subscribe. "
              "If there's something you'd like me to cover, leave it in the comments.")
@@ -73,6 +75,27 @@ def selected(snapshot: dict, only: str | None) -> list[dict]:
 
 def package_path(batch: Path, video_id: str) -> Path:
     return batch / "videos" / video_id / "package.json"
+
+
+def plain(text: str) -> str:
+    """比对关键词用：转小写，字母数字以外的字符都换成空格，长度不变。/grill-me 算 grill me，5.5 算 5 5。"""
+    return "".join(c.lower()[:1] if c.isalnum() else " " for c in text)
+
+
+def words(text: str) -> list[str]:
+    return plain(text).split()
+
+
+def keyword_end(text: str, keyword: str) -> int | None:
+    """keyword 在 text 里结束于第几个字符（按 plain 比对），没有返回 None。"""
+    key = " ".join(words(keyword))
+    at = plain(text).find(key) if key else -1
+    return None if at < 0 else at + len(key)
+
+
+def forbidden_words(config: dict) -> dict:
+    """{不许再出现的词: 对比页上的说明}。"""
+    return config.get("forbiddenWords") or {}
 
 
 def media_root() -> Path:
@@ -180,88 +203,128 @@ def shape_errors(package) -> list[str]:
     if not isinstance(package, dict):
         return ["package.json 顶层不是对象"]
     errors = []
-    for name, kind in (("videoId", str), ("mainKeyword", str), ("title", str), ("titleZh", str),
-                       ("titleUnchanged", bool), ("alternates", list), ("description", str), ("tags", list),
-                       ("thumbnail", dict)):
+    for name, kind in (("videoId", str), ("mainKeyword", str), ("titleUnchanged", bool), ("sets", list),
+                       ("description", str), ("tags", list)):
         if not isinstance(package.get(name), kind):
             errors.append(f"缺字段或类型不对：{name}")
-    for name in ("alternates", "tags"):
-        if isinstance(package.get(name), list) and not all(isinstance(x, str) for x in package[name]):
-            errors.append(f"{name} 里要全是字符串")
-    if isinstance(package.get("thumbnail"), dict):
-        errors += [f"缺字段或类型不对：thumbnail.{name}" for name in ("line1", "line2", "textZh", "expression", "prop")
-                   if not isinstance(package["thumbnail"].get(name), str)]
-    if isinstance(package.get("mainKeyword"), str) and not package["mainKeyword"].strip():
+    if isinstance(package.get("tags"), list) and not all(isinstance(x, str) for x in package["tags"]):
+        errors.append("tags 里要全是字符串")
+    sets = package.get("sets")
+    if isinstance(sets, list):
+        if not 1 <= len(sets) <= MAX_SETS:
+            errors.append(f"sets 要有 1–{MAX_SETS} 套，现在 {len(sets)} 套")
+        for number, item in enumerate(sets, 1):
+            if not isinstance(item, dict):
+                errors.append(f"sets 第 {number} 套不是对象")
+                continue
+            errors += [f"缺字段或类型不对：sets 第 {number} 套 {name}" for name in ("title", "titleZh")
+                       if not isinstance(item.get(name), str)]
+            thumb = item.get("thumbnail")
+            if not isinstance(thumb, dict):
+                errors.append(f"缺字段或类型不对：sets 第 {number} 套 thumbnail")
+                continue
+            errors += [f"缺字段或类型不对：sets 第 {number} 套 thumbnail.{name}"
+                       for name in ("line1", "line2", "textZh", "expression", "prop")
+                       if not isinstance(thumb.get(name), str)]
+    if isinstance(package.get("mainKeyword"), str) and not words(package["mainKeyword"]):
         errors.append("mainKeyword 是空的")
     return errors
+
+
+def default_set(package: dict) -> dict:
+    """第 1 套：上线时的默认标题和缩略图。"""
+    return package["sets"][0]
+
+
+def title_errors(title: str, keyword: str) -> list[str]:
+    errors = []
+    if len(title) > 70:
+        errors.append(f"超长：{len(title)} 个字符（上限 70）")
+    end = keyword_end(title, keyword)
+    if end is None:
+        errors.append("里没有 mainKeyword")
+    elif end > 40:
+        errors.append(f"里 mainKeyword 结束在第 {end} 个字符（要在 40 以内）")
+    if set("#<>") & set(title):
+        errors.append("里有 # < >")
+    return errors
+
+
+def thumb_errors(thumb: dict) -> list[str]:
+    errors = []
+    line1, line2 = thumb["line1"], thumb["line2"]
+    if len(line1) > 11:
+        errors.append(f"第 1 行超长：{len(line1)} 个字符（上限 11）")
+    if not re.fullmatch(r"[^\[\]]*\[[^\[\]]+\][^\[\]]*", line2):
+        errors.append("第 2 行要有且只有一对方括号")
+    bare = line2.replace("[", "").replace("]", "")
+    if len(bare) > 7:
+        errors.append(f"第 2 行超长：{len(bare)} 个字符（上限 7，方括号不算）")
+    if thumb["expression"] not in EXPRESSIONS:
+        errors.append(f"表情要是 {'、'.join(EXPRESSIONS)} 之一")
+    return errors
+
+
+def thumb_text(thumb: dict) -> str:
+    return f"{thumb['line1']} {thumb['line2'].replace('[', '').replace(']', '')}"
 
 
 def rule_errors(package: dict, old: dict, config: dict) -> list[str]:
     """单条视频的频道规范。old 是 snapshot.json 里这条的存档。"""
     errors = []
-    keyword, title, description = package["mainKeyword"].lower(), package["title"], package["description"]
+    keyword, description, sets = package["mainKeyword"], package["description"], package["sets"]
     old_title, old_description = old["snippet"]["title"], old["snippet"].get("description", "")
-    thumb = package["thumbnail"]
+    dropped = [w.lower() for w in (*config["forbiddenNames"], *forbidden_words(config))]
 
-    if len(title) > 70:
-        errors.append(f"标题超长：{len(title)} 个字符（上限 70）")
-    at = title.lower().find(keyword)
-    if at < 0:
-        errors.append("标题里没有 mainKeyword")
-    elif at + len(keyword) > 40:
-        errors.append(f"标题里 mainKeyword 结束在第 {at + len(keyword)} 个字符（要在 40 以内）")
-    if set("#<>") & set(title):
-        errors.append("标题里有 # < >")
-    if old["viewCount"] >= config["protectedViews"]:
-        old_at = old_title.lower().find(keyword)
-        if old_at < 0:
-            errors.append(f"保护档（播放 {old['viewCount']}）：mainKeyword 不在旧标题里")
-        elif at != old_at:
-            errors.append(f"保护档（播放 {old['viewCount']}）：mainKeyword 在标题里的位置变了（旧标题第 {old_at + 1} 个字符起）")
+    for number, item in enumerate(sets, 1):
+        errors += [f"第 {number} 套标题{e}" for e in title_errors(item["title"], keyword)]
+        errors += [f"第 {number} 套缩略图{e}" for e in thumb_errors(item["thumbnail"])]
+    # 三套都进「测试和比较」：标题、缩略图文案、表情、主题物都要不一样
+    for label, value in (("标题", lambda i: " ".join(words(i["title"]))),
+                         ("缩略图文案", lambda i: " ".join(words(thumb_text(i["thumbnail"])))),
+                         ("表情", lambda i: i["thumbnail"]["expression"]),
+                         ("主题物", lambda i: i["thumbnail"]["prop"].strip().lower())):
+        seen: dict[str, int] = {}
+        for number, item in enumerate(sets, 1):
+            if value(item) in seen:
+                errors.append(f"第 {seen[value(item)]} 套和第 {number} 套的{label}一样")
+            seen.setdefault(value(item), number)
+    title = default_set(package)["title"]
     if package["titleUnchanged"] and title != old_title:
-        errors.append("titleUnchanged 为真，但标题和旧标题不一样")
+        errors.append("titleUnchanged 为真，但第 1 套标题和旧标题不一样")
     if not package["titleUnchanged"] and title == old_title:
-        errors.append("titleUnchanged 为假，但标题和旧标题一样")
+        errors.append("titleUnchanged 为假，但第 1 套标题和旧标题一样")
 
     if len(description) > 5000:
         errors.append(f"描述超长：{len(description)} 个字符（上限 5000）")
     if set("<>") & set(description):
         errors.append("描述里有 < >")
-    if keyword not in description[:200].lower():
+    if keyword_end(description[:200], keyword) is None:
         errors.append("描述前 200 个字符里没有 mainKeyword")
     urls = lambda text: [u.rstrip(".,;:!?)]") for u in URL_RE.findall(text)]  # noqa: E731
     kept = set(urls(description))
-    errors += [f"描述里少了旧网址：{u}" for u in urls(old_description) if u not in kept]
+    errors += [f"描述里少了旧网址：{u}" for u in urls(old_description)
+               if u not in kept and not any(w in u.lower() for w in dropped)]
     old_times, new_times = CHAPTER_RE.findall(old_description), CHAPTER_RE.findall(description)
     if new_times != old_times:
         errors.append(f"章节时间和旧描述不一致：旧 {old_times}，新 {new_times}")
     if SUBSCRIBE not in description.replace("’", "'"):
         errors.append("描述里没有订阅引导固定段落")
     lines = description.strip().splitlines()
-    words = lines[-1].split() if lines else []
-    if not (3 <= len(words) <= 5 and all(re.fullmatch(r"#[^#\s]+", w) for w in words)):
+    tags_line = lines[-1].split() if lines else []
+    if not (3 <= len(tags_line) <= 5 and all(re.fullmatch(r"#[^#\s]+", w) for w in tags_line)):
         errors.append("描述最末一行要是 3–5 个话题标签")
 
     if mf.tag_length(package["tags"]) > 500:
         errors.append(f"标签超长：按 YouTube 算法 {mf.tag_length(package['tags'])}（上限 500）")
-    if keyword not in [t.lower() for t in package["tags"]]:
+    if words(keyword) not in [words(t) for t in package["tags"]]:
         errors.append("标签里没有 mainKeyword")
 
-    line1, line2 = thumb["line1"], thumb["line2"]
-    if len(line1) > 11:
-        errors.append(f"缩略图第 1 行超长：{len(line1)} 个字符（上限 11）")
-    if not re.fullmatch(r"[^\[\]]*\[[^\[\]]+\][^\[\]]*", line2):
-        errors.append("缩略图第 2 行要有且只有一对方括号")
-    bare = line2.replace("[", "").replace("]", "")
-    if len(bare) > 7:
-        errors.append(f"缩略图第 2 行超长：{len(bare)} 个字符（上限 7，方括号不算）")
-    if thumb["expression"] not in EXPRESSIONS:
-        errors.append(f"表情要是 {'、'.join(EXPRESSIONS)} 之一")
-
-    texts = {"标题": "\n".join([title, *package["alternates"]]), "描述": description,
-             "标签": "\n".join(package["tags"]), "缩略图文案": f"{line1} {bare}\n{thumb['textZh']}"}
-    for banned in config["forbiddenNames"]:
-        errors += [f"{where}里出现禁用名 {banned}" for where, text in texts.items() if banned.lower() in text.lower()]
+    texts = {"标题": "\n".join(i["title"] for i in sets), "描述": description, "标签": "\n".join(package["tags"]),
+             "缩略图文案": "\n".join(f"{thumb_text(i['thumbnail'])}\n{i['thumbnail']['textZh']}" for i in sets)}
+    for kind, banned_list in (("禁用名", config["forbiddenNames"]), ("禁用词", forbidden_words(config))):
+        for banned in banned_list:
+            errors += [f"{where}里出现{kind} {banned}" for where, text in texts.items() if banned.lower() in text.lower()]
     return errors
 
 
@@ -281,11 +344,10 @@ def image_size(data: bytes) -> tuple[int, int] | None:
     return None
 
 
-def final_errors(package: dict, root: Path) -> list[str]:
-    thumb = package["thumbnail"]
+def thumb_file_errors(thumb: dict, root: Path) -> list[str]:
     name = thumb.get("file")
     if not name:
-        return ["thumbnail.file 还没填"]
+        return ["缩略图 thumbnail.file 还没填"]
     path = root / name
     if not path.is_file():
         return [f"缩略图文件不存在：{path}"]
@@ -298,6 +360,18 @@ def final_errors(package: dict, root: Path) -> list[str]:
         errors.append(f"缩略图要是 1280×720，实际 {'认不出' if not size else f'{size[0]}×{size[1]}'}")
     if len(data) > THUMB_MAX_BYTES:
         errors.append(f"缩略图超过 2 MB：{len(data)} 字节")
+    return errors
+
+
+def final_errors(package: dict, root: Path) -> list[str]:
+    errors, seen = [], {}
+    for number, item in enumerate(package["sets"], 1):
+        thumb = item["thumbnail"]
+        errors += [f"第 {number} 套{e}" for e in thumb_file_errors(thumb, root)]
+        sha = thumb.get("sha256")
+        if sha and sha in seen:
+            errors.append(f"第 {seen[sha]} 套和第 {number} 套是同一张缩略图")
+        seen.setdefault(sha, number)
     return errors
 
 
@@ -326,7 +400,7 @@ def check(batch: Path, only: str | None, final: bool) -> int:
     users: dict[str, list[str]] = {}
     for video_id, package in packages.items():
         if not problems[video_id]:
-            users.setdefault(package["mainKeyword"].strip().lower(), []).append(video_id)
+            users.setdefault(" ".join(words(package["mainKeyword"])), []).append(video_id)
 
     failed = passed = pending = 0
     for video in scope:
@@ -341,7 +415,7 @@ def check(batch: Path, only: str | None, final: bool) -> int:
         package, errors = packages[video_id], list(problems[video_id])
         if not errors:
             errors = rule_errors(package, video, config)
-            others = [i for i in users[package["mainKeyword"].strip().lower()] if i != video_id]
+            others = [i for i in users[" ".join(words(package["mainKeyword"]))] if i != video_id]
             if others:
                 errors.append(f"mainKeyword 和别的视频重复：{', '.join(others)}")
             if final:
@@ -391,30 +465,46 @@ def thumb_box(src: str | None, width: int, duration: str, empty: str) -> str:
     return f'<div class="th" style="width:{width}px">{inner}</div>'
 
 
-def new_thumb(package: dict | None, root: Path) -> tuple[str | None, str]:
-    """（新缩略图的 file:// 地址, 没有地址时写什么）。"""
-    if not package:
-        return None, "待做"
-    name = (package.get("thumbnail") or {}).get("file")
+def set_thumb(item: dict, root: Path) -> tuple[str | None, str]:
+    """一套缩略图的（file:// 地址, 没有地址时写什么）。"""
+    name = (item.get("thumbnail") or {}).get("file")
     if not name:
         return None, "缩略图未生成"
     path = (root / name).resolve()
     return (path.as_uri(), "") if path.is_file() else (None, "缩略图文件不存在")
 
 
-def serp_block(root: Path, batch: Path, video_id: str) -> str:
-    # 文件名是 research.mjs mock 的“图名-主题.png”，旧图名 old、新图名 thumb
+def new_thumb(package: dict | None, root: Path) -> tuple[str | None, str]:
+    """第 1 套（默认）缩略图。"""
+    return set_thumb(default_set(package), root) if package else (None, "待做")
+
+
+def set_label(number: int) -> str:
+    return f"第 {number} 套" + ("（默认）" if number == 1 else "（测试和比较）")
+
+
+def serp_stem(item: dict, index: int) -> str:
+    """搜索页截图的图名：research.mjs mock 用 --thumb 的文件名（去扩展名），没填 file 时按 thumb-a、thumb-b…"""
+    name = (item.get("thumbnail") or {}).get("file")
+    return Path(name).stem if name else f"thumb-{SET_LETTERS[index]}"
+
+
+def serp_block(root: Path, batch: Path, video_id: str, package: dict | None) -> str:
+    # 文件名是 research.mjs mock 的“图名-主题.png”：旧图名 old，新图名取各套缩略图的文件名
     folder = (root / "repackage" / batch.name / "work" / video_id / "serp").resolve()
-    shots = [(f"{label} · {tone}", folder / f"{stem}-{theme}.png")
-             for theme, tone in (("light", "浅色"), ("dark", "深色"))
-             for stem, label in (("old", "旧"), ("thumb", "新"))]
-    if not any(p.is_file() for _, p in shots):
+    stems = [("old", "旧")] + [(serp_stem(item, i), set_label(i + 1))
+                               for i, item in enumerate((package or {}).get("sets", []))]
+    rows = []
+    for theme, tone in (("light", "浅色"), ("dark", "深色")):
+        shots = [(f"{label} · {tone}", folder / f"{stem}-{theme}.png") for stem, label in stems]
+        rows.append(shots)
+    if not any(p.is_file() for shots in rows for _, p in shots):
         return '<p class="muted">搜索页模拟：未生成</p>'
     figures = "".join(
         f"<figure><figcaption>{e(label)}</figcaption>"
         + (f'<a href="{e(p.as_uri())}"><img src="{e(p.as_uri())}" alt=""></a>' if p.is_file() else '<p class="muted">未生成</p>')
         + "</figure>"
-        for label, p in shots)
+        for shots in rows for label, p in shots)
     return f'<h3>放进搜索结果页</h3><div class="two serp">{figures}</div>'
 
 
@@ -422,12 +512,34 @@ def pair(old_html: str, new_html: str) -> str:
     return f'<div class="two"><div><h4>旧</h4>{old_html}</div><div><h4>新</h4>{new_html}</div></div>'
 
 
+def set_card(number: int, item: dict, keyword: str, root: Path, duration: str) -> str:
+    src, empty = set_thumb(item, root)
+    thumb, title = item.get("thumbnail") or {}, item.get("title", "")
+    end = keyword_end(title, keyword)
+    text = " / ".join(str(thumb.get(k, "")) for k in ("line1", "line2"))
+    angle = f'<p class="muted">角度：{e(item["angle"])}</p>' if item.get("angle") else ""
+    return (f'<div class="set"><h4>{e(set_label(number))}</h4>'
+            f"{thumb_box(src, 360, duration, empty)}{thumb_box(src, 168, duration, empty)}"
+            f'<p class="title">{e(title)}</p>'
+            f'<p class="muted">{len(title)} 个字符 · 主关键词到第 {end or "？"} 个字符 · {e(item.get("titleZh", ""))}</p>'
+            f'<p>缩略图文案：<strong>{e(text)}</strong>（{e(thumb.get("textZh", ""))}）· 表情：{e(thumb.get("expression", ""))}</p>'
+            f"{angle}</div>")
+
+
+def dropped_notes(old_description: str, package: dict | None, config: dict) -> str:
+    """旧描述里有、新描述里去掉了的禁用词（如 Patreon 链接），写一句说明。"""
+    if not package:
+        return ""
+    notes = [note for word, note in forbidden_words(config).items()
+             if word.lower() in old_description.lower() and word.lower() not in package["description"].lower()]
+    return "".join(f'<p class="note">描述：{e(note)}</p>' for note in notes)
+
+
 def video_section(number: int, video: dict, package: dict | None, error: str, batch: Path, root: Path,
-                  protected: bool) -> str:
+                  config: dict) -> str:
     video_id, snippet = video["videoId"], video["snippet"]
     old_src = urllib.parse.quote(video["thumbnail"]["file"])
     duration = clock(video["durationSeconds"])
-    new_src, empty = new_thumb(package, root)
     pending = f'<p class="todo">{e(error or "待做")}</p>'
     data = package or {}
     doc = batch / "videos" / video_id / "改版说明.md"
@@ -435,40 +547,35 @@ def video_section(number: int, video: dict, package: dict | None, error: str, ba
     doc_link = (f'<a href="{e(urllib.parse.quote(f"videos/{video_id}/改版说明.md"))}">《改版说明.md》</a>'
                 if doc.is_file() else "《改版说明.md》（还没有）")
 
-    thumbs = pair(*(thumb_box(src, 360, duration, note) + thumb_box(src, 168, duration, note)
-                    for src, note in ((old_src, ""), (new_src, empty))))
-
-    old_title = f'<p class="title">{e(snippet["title"])}</p><p class="muted">{len(snippet["title"])} 个字符</p>'
-    new_title, banner = pending, ""
+    old_card = (f'<div class="set old"><h4>旧</h4>{thumb_box(old_src, 360, duration, "")}'
+                f'{thumb_box(old_src, 168, duration, "")}<p class="title">{e(snippet["title"])}</p>'
+                f'<p class="muted">{len(snippet["title"])} 个字符</p></div>')
+    new_cards, banner = f'<div class="set">{pending}</div>', ""
     if package:
-        title = data.get("title", "")
-        alternates = "".join(f"<li>备选 {i}：{e(t)}</li>" for i, t in enumerate(data.get("alternates", []), 1))
-        new_title = (f'<p class="title">{e(title)}</p><p class="muted">{len(title)} 个字符 · {e(data.get("titleZh", ""))}</p>'
-                     f"<ul>{alternates}</ul>")
+        new_cards = "".join(set_card(i, item, data["mainKeyword"], root, duration)
+                            for i, item in enumerate(data["sets"], 1))
         if data.get("titleUnchanged"):
-            banner = (f'<div class="same"><strong>标题不变</strong>'
+            banner = (f'<div class="same"><strong>第 1 套标题不变</strong>'
                       f'<p class="pre">{e(why or "理由见《改版说明.md》")}</p></div>')
 
     description = lambda text: f'<p class="pre">{e(text)}</p>'  # noqa: E731
     tags = lambda items: "".join(f"<span class=\"tag\">{e(t)}</span>" for t in items) or '<p class="muted">无</p>'  # noqa: E731
     reason = ""
     if package:
-        thumb = data.get("thumbnail") or {}
-        words = " / ".join(str(thumb.get(k, "")) for k in ("line1", "line2"))
-        reason = (f"<h3>为什么这么改</h3><p>主关键词：<strong>{e(data.get('mainKeyword', ''))}</strong></p>"
-                  f"<p>缩略图文案：{e(words)}（{e(thumb.get('textZh', ''))}）</p>"
+        reason = (f"<h3>为什么这么改</h3><p>主关键词：<strong>{e(data['mainKeyword'])}</strong></p>"
                   + (f'<p class="pre">{e(why)}</p>' if why else "") + f"<p>详细说明：{doc_link}</p>")
 
-    badge = '<span class="protected">保护档</span>' if protected else ""
     return f"""<section id="v{number}">
-<h2>{number}. {e(snippet["title"])} {badge}</h2>
+<h2>{number}. {e(snippet["title"])}</h2>
 <p class="muted">{e(video_id)} · {duration} · 播放 {video["viewCount"]} ·
 <a href="https://www.youtube.com/watch?v={e(video_id)}">观看页</a></p>
 {banner}
-<h3>缩略图</h3>{thumbs}
-<h3>标题</h3>{pair(old_title, new_title)}
-{serp_block(root, batch, video_id)}
-<details><summary>描述（旧 / 新）</summary>{pair(description(snippet.get("description", "")),
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets">{old_card}{new_cards}</div>
+{serp_block(root, batch, video_id, package)}
+<h3>描述</h3>{dropped_notes(snippet.get("description", ""), package, config)}
+<details><summary>展开旧 / 新描述</summary>{pair(description(snippet.get("description", "")),
                                           description(data.get("description", "")) if package else pending)}</details>
 <h3>标签</h3>{pair(tags(snippet.get("tags", [])), tags(data.get("tags", [])) if package else pending)}
 {reason}
@@ -498,7 +605,10 @@ section { border-top: 2px solid #ddd; margin-top: 32px; padding-top: 8px; }
 .todo { color: #a15c00; font-weight: 600; }
 .same { border: 2px solid #c47f00; background: #fff6df; border-radius: 8px; padding: 8px 12px; }
 .same strong { font-size: 20px; }
-.protected { background: #7a1fa2; color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 10px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-items: start; }
+.sets h4 { margin: 4px 0; color: #666; }
+.set.old { background: #f6f6f6; border-radius: 8px; padding: 0 8px 8px; }
+.note { border-left: 4px solid #c47f00; background: #fff6df; padding: 4px 12px; }
 .tag { display: inline-block; background: #eee; border-radius: 10px; padding: 0 8px; margin: 2px; font-size: 13px; }
 .serp img { width: 100%; border: 1px solid #ddd; }
 figure { margin: 0; }
@@ -523,7 +633,7 @@ button { font: inherit; padding: 4px 12px; margin-right: 8px; }
 __SECTIONS__
 <section>
 <h2>怎么确认</h2>
-<p>看完回一句话就行，例如「都可以」，或「第 3 条标题用备选 2」。有要改的，说第几条、改哪里。</p>
+<p>看完回一句话就行，例如「都可以」，或「第 1 条去掉第 3 套」「第 2 条第 2 套排第一」。有要改的，说第几条、第几套、改哪里。</p>
 </section>
 <script>
 const grid = document.getElementById('grid');
@@ -571,10 +681,9 @@ def page(batch: Path, only: str | None) -> int:
         old_src = urllib.parse.quote(video["thumbnail"]["file"])
         grid.append(
             f'<a href="#v{number}">'
-            f'<div class="new">{thumb_box(new_src, 220, duration, empty)}<p>{e(package["title"] if package else old_title)}</p></div>'
+            f'<div class="new">{thumb_box(new_src, 220, duration, empty)}<p>{e(default_set(package)["title"] if package else old_title)}</p></div>'
             f'<div class="old">{thumb_box(old_src, 220, duration, "")}<p>{e(old_title)}</p></div></a>')
-        sections.append(video_section(number, video, package, error, batch, root,
-                                      video["viewCount"] >= config["protectedViews"]))
+        sections.append(video_section(number, video, package, error, batch, root, config))
     parts = {"SUMMARY": e(summary), "GRID": "".join(grid), "SECTIONS": "\n".join(sections)}
     out = batch / "compare.html"
     # 一次替换完：描述里恰好出现占位符也不会被再替换
@@ -678,7 +787,8 @@ def write_part(batch: Path, applied: dict, video_id: str, key: str, target: str,
 
 
 def new_text(package: dict) -> dict:
-    return {f: package[f] for f in TEXT_FIELDS}
+    """上线的是第 1 套标题；另外几套在 Studio 的「测试和比较」里加。"""
+    return {"title": default_set(package)["title"], "description": package["description"], "tags": package["tags"]}
 
 
 def old_thumb(batch: Path, video: dict) -> Path:
@@ -707,7 +817,7 @@ def switch(batch: Path, only: str | None, dry: bool, target: str) -> int:
         for video in videos:
             video_id = video["videoId"]
             packages[video_id] = read_json(package_path(batch, video_id))
-            thumbs[video_id] = root / packages[video_id]["thumbnail"]["file"]
+            thumbs[video_id] = root / default_set(packages[video_id])["thumbnail"]["file"]
     else:
         thumbs = {v["videoId"]: old_thumb(batch, v) for v in videos}
     if dry:
@@ -755,7 +865,7 @@ def switch(batch: Path, only: str | None, dry: bool, target: str) -> int:
 
         need_text = not same_text(current, want)
         if target == "new":
-            sha = packages[video_id]["thumbnail"]["sha256"]
+            sha = default_set(packages[video_id])["thumbnail"]["sha256"]
             need_thumb = thumb.get("state") != "new" or thumb.get("sha256") != sha
         else:
             sha = video["thumbnail"]["sha256"]

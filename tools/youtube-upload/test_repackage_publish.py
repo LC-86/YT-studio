@@ -12,7 +12,9 @@ import test_repackage as base  # 同目录；把 tools/youtube-upload 放进 sys
 import repackage
 import youtube_api
 
-NEW_PNG = (b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 1280, 720)).ljust(100, b"\0")
+PNG_HEAD = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 1280, 720)
+NEW_PNG = PNG_HEAD.ljust(100, b"\0")  # 第 1 套：上线换上的那张
+TEST_PNGS = (PNG_HEAD.ljust(101, b"\0"), PNG_HEAD.ljust(102, b"\0"))  # 第 2、3 套只进「测试和比较」
 
 
 class Handler(base.Handler):
@@ -77,15 +79,19 @@ class PublishCase(base.RepackageCase):
         self.addCleanup(pause.stop)
         self.old = self.snapshot()
         self.original = copy.deepcopy(server.videos)
-        self.write(self.media / "new.png", NEW_PNG)
-        thumbnail = {**base.PACKAGE["thumbnail"], "file": "new.png", "sha256": hashlib.sha256(NEW_PNG).hexdigest()}
+        finished = copy.deepcopy(base.PACKAGE)
+        for item, (name, data) in zip(finished["sets"], (("new.png", NEW_PNG), ("b.png", TEST_PNGS[0]),
+                                                         ("c.png", TEST_PNGS[1]))):
+            self.write(self.media / name, data)
+            item["thumbnail"].update(file=name, sha256=hashlib.sha256(data).hexdigest())
+        top = base.with_title(finished, "Claude Code: Better Habits")
         self.packages = {
-            "aaa": {**base.PACKAGE, "thumbnail": thumbnail},
-            "-top": {**base.PACKAGE, "videoId": "-top", "mainKeyword": "Claude", "tags": ["claude", "ai coding"],
-                     "title": "Claude Code: Better Habits", "thumbnail": thumbnail},
+            "aaa": finished,
+            "-top": {**top, "videoId": "-top", "mainKeyword": "Claude", "tags": ["claude", "ai coding"]},
         }
         for video_id, package in self.packages.items():
             self.put_package(package, video_id)
+        self.texts = {video_id: repackage.new_text(package) for video_id, package in self.packages.items()}
 
     def ok(self, command, *args):
         code, out = self.run_cli(command, *args)
@@ -114,9 +120,9 @@ class PublishCase(base.RepackageCase):
 class ApplyTest(PublishCase):
     def test_new_values_go_live_and_untouched_fields_are_kept(self):
         self.ok("apply")
-        for video_id, package in self.packages.items():
-            self.assert_live(video_id, package)
-            self.assertEqual(self.server.thumbs[video_id], ("image/png", NEW_PNG))
+        for video_id in self.packages:
+            self.assert_live(video_id, self.texts[video_id])
+            self.assertEqual(self.server.thumbs[video_id], ("image/png", NEW_PNG))  # 第 1 套的图
             self.assertEqual(self.record(video_id)["status"], "标题已换、缩略图已换")
             self.assertTrue(self.record(video_id)["readback"]["matched"])
         # 播放少的先上，播放多的排最后
@@ -125,8 +131,7 @@ class ApplyTest(PublishCase):
         self.assertEqual(query, {"part": ["snippet"]})
         self.assertEqual(set(body), {"id", "snippet"})
         self.assertEqual(body["snippet"], {
-            **{k: self.packages["aaa"][k] for k in ("title", "description", "tags")},
-            "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en-US"})
+            **self.texts["aaa"], "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en-US"})
         self.assertNotIn("defaultAudioLanguage", self.server.updates[1][1]["snippet"])  # 现值没有就不发
 
     def test_rerun_sends_no_write(self):
@@ -142,7 +147,7 @@ class ApplyTest(PublishCase):
         self.assertIn("线上被改过", out)
         self.assertEqual(self.snippet("aaa")["title"], "Edited in Studio")
         self.assertNotIn("aaa", self.server.thumbs)
-        self.assert_live("-top", self.packages["-top"])  # 其余照做
+        self.assert_live("-top", self.texts["-top"])  # 其余照做
         self.server.writes.clear()
         self.fails("rollback", "--only=aaa")
         self.assertEqual(self.server.writes, [])
@@ -154,7 +159,7 @@ class ApplyTest(PublishCase):
         self.assertEqual(self.server.writes, [])
 
     def test_material_that_fails_the_check_never_reaches_the_network(self):
-        self.put_package({**self.packages["aaa"], "title": "no keyword"})
+        self.put_package(base.with_title(self.packages["aaa"], "no keyword"))
         with mock.patch.object(youtube_api, "_send", side_effect=AssertionError("联网了")):
             self.assertIn("什么都没做", self.fails("apply", "--only=aaa"))
 
@@ -178,7 +183,7 @@ class ApplyTest(PublishCase):
         self.server.faults = [("read", 503, {}), ("update", 429, {}), ("thumbnail", 500, {})]
         self.ok("apply", "--only=aaa")
         self.assertEqual(self.server.faults, [])
-        self.assert_live("aaa", self.packages["aaa"])
+        self.assert_live("aaa", self.texts["aaa"])
 
     def test_quota_stops_and_a_rerun_finishes_the_rest(self):
         quota = {"error": {"errors": [{"reason": "quotaExceeded"}]}}
@@ -188,7 +193,7 @@ class ApplyTest(PublishCase):
         self.assertTrue(self.record("aaa")["readback"]["matched"])
         self.server.writes.clear()
         self.ok("apply")
-        self.assert_live("-top", self.packages["-top"])
+        self.assert_live("-top", self.texts["-top"])
         self.assertEqual(len(self.server.writes), 2)  # 只做没做完的那条
 
     def test_expired_authorization_asks_for_auth(self):
@@ -212,8 +217,7 @@ class DryRunTest(PublishCase):
     def test_apply_and_rollback_print_the_request_without_network(self):
         old = self.old["-top"]["snippet"]
         self.assertEqual(self.bodies("apply"), {"id": "-top", "snippet": {
-            **{k: self.packages["-top"][k] for k in ("title", "description", "tags")},
-            "categoryId": old["categoryId"], "defaultLanguage": "en"}})
+            **self.texts["-top"], "categoryId": old["categoryId"], "defaultLanguage": "en"}})
         self.assertEqual(self.bodies("rollback"), {"id": "-top", "snippet": old})
 
 
@@ -234,8 +238,8 @@ class RollbackAndVerifyTest(PublishCase):
         self.assertEqual(self.server.writes, [])
         self.ok("verify")
         self.ok("apply")
-        for video_id, package in self.packages.items():
-            self.assert_live(video_id, package)
+        for video_id in self.packages:
+            self.assert_live(video_id, self.texts[video_id])
             self.assertEqual(self.server.thumbs[video_id][1], NEW_PNG)
         events = [h["event"] for h in self.record("aaa")["history"]]
         self.assertEqual(len(events), 6, events)
@@ -247,7 +251,7 @@ class RollbackAndVerifyTest(PublishCase):
 
     def test_rollback_still_works_after_the_package_was_edited(self):
         self.ok("apply", "--only=aaa")
-        self.put_package({**self.packages["aaa"], "title": "Claude Code: Edited Later"})
+        self.put_package(base.with_title(self.packages["aaa"], "Claude Code: Edited Later"))
         self.ok("rollback", "--only=aaa")
         self.assert_restored("aaa")
 
