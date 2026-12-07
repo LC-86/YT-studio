@@ -7,6 +7,8 @@ import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from "
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {formatProblems, validateEpisode, validateWords} from "../src/contract/validate";
+import {align} from "./lib/anchors/align";
+import {alignmentReport} from "./lib/anchors/align-report";
 import {layoutBases, routeBases} from "./lib/anchors/bases";
 import {type Compiled, LAYOUT_SRC, ROUTE_SRC, type Source, compile} from "./lib/anchors/compile";
 import {diffValues} from "./lib/anchors/diff";
@@ -15,12 +17,15 @@ import {liftLayout} from "./lib/anchors/lift-layout";
 import {TRIGGERS, liftRoute} from "./lib/anchors/lift-route";
 import {walkSegments} from "./lib/anchors/route-checks";
 import {type Visit, layoutTimes, routeTimes} from "./lib/anchors/source-schema";
-import {WordCountError, type WordsJson, pairWords} from "./lib/anchors/words";
+import {stretch, stretchAudio} from "./lib/anchors/stretch";
+import {type TimedWord, WordCountError, type WordsJson, pairWords, parseScript} from "./lib/anchors/words";
 
 const USAGE = `用法：
   npm run anchors -- check   --episode <期目录> [--shift <秒>] [--stretch <倍数> --paras <段范围>]
   npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>]
-  npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]`;
+  npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]
+  npm run anchors -- align   --script <配音稿> --transcript <转写.json> --out <words.json> --report <目录> [--prev <旧 words.json>] [--anchors <source目录>] [--accept]
+  npm run anchors -- stretch --words <words.json> --script <配音稿> --paras P06-P10 --factor 1.1 --out <words.json> [--audio <整轨.wav> --audio-out <新整轨.wav>]`;
 
 class InputError extends Error {}
 
@@ -49,6 +54,27 @@ const readWords = (file: string): WordsJson => {
 const writeJson = (dir: string, name: string, value: unknown, indent = 1) => {
   mkdirSync(dir, {recursive: true});
   writeFileSync(path.join(dir, name), JSON.stringify(value, null, indent) + "\n");
+};
+
+const readTranscript = (file: string): TimedWord[] => {
+  const raw = readJson(file);
+  if (!Array.isArray(raw?.words)) throw new InputError(`${file}：需要 words 数组`);
+  let previous = 0;
+  for (const [i, word] of raw.words.entries()) {
+    if (typeof word?.text !== "string" || !word.text.trim() || !Number.isFinite(word.start) ||
+      !Number.isFinite(word.end) || word.start < previous || word.end < word.start) {
+      throw new InputError(`${file}：words[${i}] 的文字或时间不合法`);
+    }
+    previous = word.start;
+  }
+  return raw.words;
+};
+
+const writeWords = (out: string, words: WordsJson) => writeJson(path.dirname(out), path.basename(out), words);
+
+const assertValidWords = (words: WordsJson) => {
+  const valid = validateWords(words);
+  if (!valid.ok) throw new Error(formatProblems(valid.problems));
 };
 
 const readSource = (episode: string): Source => {
@@ -114,24 +140,12 @@ const checkShift = (source: Source, words: WordsJson, data: {layout: any; route:
   console.log(`路线（不含镜头）：${route.moved} 个时间值全部 +${shift} 秒，${route.still} 个不晚于第一个词的起点不动（共 ${route.total} 个）`);
 };
 
-/** "P06" 或 "P06-P10" 里的词拉长 factor 倍，后面的词整体平移 */
-const stretched = (words: WordsJson, script: string, paras: string, factor: number): WordsJson => {
-  const m = /^(P\d{2,3})(?:-(P\d{2,3}))?$/.exec(paras);
-  const table = pairWords(script, words);
-  const first = m && table.segments.get(m[1]);
-  const last = m && table.segments.get(m[2] ?? m[1]);
-  if (!first || !last || first[0].start > last[0].start) throw new InputError(`--paras 要写配音稿里有的段范围，如 P06-P10（现在是 ${paras}）`);
-  const from = first[0].start;
-  const to = last[last.length - 1].end;
-  const at = (t: number) => round6(t <= from ? t : t <= to ? from + (t - from) * factor : t + (to - from) * (factor - 1));
-  const move = <T extends {start: number; end: number}>(x: T): T => ({...x, start: at(x.start), end: at(x.end)});
-  return {...words, sentences: words.sentences.map((s) => ({...move(s), lines: s.lines.map((l) => l.map(move))}))};
-};
-
 /** 自测：一段拉长或缩短后，走路时长和“动作对显现”的偏移是否不变，有没有撞车 */
 const checkStretch = (source: Source, words: WordsJson, data: {route: any}, paras: string, factor: number) => {
   const before = succeeded(compile(source, words));
-  const after = succeeded(compile(source, stretched(words, source.script, paras, factor), {validate: false}));
+  const result = stretch(words, source.script, paras, factor);
+  if (!result) throw new InputError(`--paras 要写配音稿里有的段范围，如 P06-P10（现在是 ${paras}）`);
+  const after = succeeded(compile(source, result.words, {validate: false}));
   const same = (a: number, b: number) => Math.abs(a - b) <= 1e-5;
 
   const walks = walkSegments(data.route);
@@ -171,7 +185,7 @@ const checkStretch = (source: Source, words: WordsJson, data: {route: any}, para
   let conflicts = after.conflicts;
   if (!conflicts.length) {
     // 没有撞车时再过一遍底座校验（镜头本阶段不动，它的问题不算）
-    const r = validateEpisode({layout: after.layout, route: after.route, words: stretched(words, source.script, paras, factor)});
+    const r = validateEpisode({layout: after.layout, route: after.route, words: result.words});
     if (!r.ok) conflicts = r.problems.filter((p) => !p.path.startsWith("camera")).map((p) => `${p.file} › ${p.path}：${p.message}`);
   }
   if (!conflicts.length) return console.log("无冲突");
@@ -221,6 +235,13 @@ const run = () => {
       report: {type: "string"},
       data: {type: "string"},
       script: {type: "string"},
+      transcript: {type: "string"},
+      prev: {type: "string"},
+      anchors: {type: "string"},
+      accept: {type: "boolean"},
+      factor: {type: "string"},
+      audio: {type: "string"},
+      "audio-out": {type: "string"},
     },
   });
   const command = positionals[0];
@@ -232,6 +253,56 @@ const run = () => {
     if (factor !== undefined && !(Number.isFinite(factor) && factor > 0)) throw new InputError("--stretch 要写大于 0 的倍数");
     if ((factor === undefined) !== (a.paras === undefined)) throw new InputError("--stretch 和 --paras 要一起写");
     check(need(a.episode, "episode"), {shift, stretch: factor === undefined ? undefined : {factor, paras: a.paras!}});
+  } else if (command === "align") {
+    const out = need(a.out, "out");
+    const dir = need(a.report, "report");
+    if (["align-report.json", "align-report.md"].some((name) => path.join(dir, name) === out)) {
+      throw new InputError("--out 不能和对齐报告使用同一个文件");
+    }
+    const script = readText(need(a.script, "script"));
+    if (!parseScript(script).some((p) => p.words.length)) throw new InputError("配音稿里没有词");
+    const transcript = readTranscript(need(a.transcript, "transcript"));
+    const prev = a.prev ? readWords(path.resolve(a.prev)) : undefined;
+    const sources = a.anchors
+      ? Object.fromEntries([LAYOUT_SRC, ROUTE_SRC].map((file) => [file, readJson(path.resolve(a.anchors!, file))]))
+      : {};
+    const start = performance.now();
+    const result = align(script, transcript, prev);
+    const elapsed = ((performance.now() - start) / 1000).toFixed(3);
+    const report = alignmentReport(result, script, transcript, sources);
+    writeJson(dir, "align-report.json", report.json);
+    writeFileSync(path.join(dir, "align-report.md"), report.markdown);
+    console.log(`对齐 ${result.tokens.length} 个词，用时 ${elapsed} 秒，报告 ${dir}`);
+    if (report.failures.length) {
+      console.error(`对齐超阈值：${report.failures.join("；")}`);
+      if (!a.accept) process.exit(1);
+    }
+    assertValidWords(result.words);
+    writeWords(out, result.words);
+  } else if (command === "stretch") {
+    const out = need(a.out, "out");
+    const script = readText(need(a.script, "script"));
+    const words = readWords(need(a.words, "words"));
+    const paras = a.paras ?? "";
+    const factor = Number(a.factor);
+    if (!(factor > 0 && Number.isFinite(factor) && Number.isFinite(1 / factor))) {
+      throw new InputError("--factor 要写大于 0 的有限倍数");
+    }
+    if (Boolean(a.audio) !== Boolean(a["audio-out"])) throw new InputError("--audio 和 --audio-out 必须一起给");
+    const result = stretch(words, script, paras, factor);
+    if (!result || !Number.isFinite(result.duration) || result.duration <= 0) {
+      throw new InputError("--paras 或 --factor 没有产生有效的伸缩范围");
+    }
+    assertValidWords(result.words);
+    if (a.audio) {
+      const audio = path.resolve(a.audio);
+      const audioOut = need(a["audio-out"], "audio-out");
+      if (audioOut === audio || audioOut === out || audio === out) throw new InputError("音频输入和两个输出必须使用不同文件");
+      mkdirSync(path.dirname(audioOut), {recursive: true});
+      stretchAudio(audio, audioOut, result.start, result.end, result.duration, factor);
+    }
+    writeWords(out, result.words);
+    console.log(`已伸缩 ${a.paras} × ${factor}：${result.start}–${result.end} 秒 → ${round6(result.duration)} 秒长，${out}`);
   } else if (command === "compile") {
     const episode = need(a.episode, "episode");
     const out = need(a.out, "out");

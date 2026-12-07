@@ -41,7 +41,7 @@ npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧�
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
 npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
-npm run anchors  -- check|compile|lift …                          # 锚点编译器：时间绑在词上的源数据，见下「锚点编译器」
+npm run anchors  -- check|compile|lift|align|stretch …            # 见下「锚点编译器」
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
@@ -207,6 +207,22 @@ npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期
 - `duration`、`front`、`audio[].at/end`、道具的 `start end until` 和转角关键帧都可以写表达式。
 
 `lift` 挑基准的办法（按顺序，命中即用）：结束语的东西挂 `@outro`（`events.outro` = 最后一段段尾加偏移）；一段移动的终点挂词，起点和中间点写成下一个点减原时长（运动段时长和形状不变）；走路动作挂出发点；`slap point present push` 挂它触发的站点元素；紧跟走路或触发动作的接上一个动作；道具挂动作；音效挂 0.5 秒内的元素或触发动作；其余挂词。不晚于第一个词的时间写死 `"=秒数"`，写死的事件不当别人的基准。自动起的 `id`：动作 `a000`、路径点 `k000`、道具 `h000`、音效 `s000`。
+
+#### 对齐配音稿和造测试时间表
+
+```bash
+HF_HOME=/Volumes/MySSD/80-Runtime/hf-cache uv run --offline --no-project --python <含-mlx-whisper-的-Python> \
+  python scripts/anchors-transcribe.py narration.wav --out /Volumes/MySSD/80-Runtime/tmp/transcript.json
+npm run anchors -- align --script <配音稿> --transcript <转写.json> --out <新-words.json> --report <报告目录> \
+  [--prev <旧-words.json>] [--anchors <期目录>/source] [--accept]
+npm run anchors -- stretch --words <words.json> --script <配音稿> --paras P06-P10 --factor 1.1 --out <新-words.json> \
+  [--audio <整轨.wav> --audio-out <新整轨.wav>]
+npm run validate -- --words <新-words.json>
+```
+
+- 转写需要本机缓存的 `mlx-community/whisper-large-v3-turbo` 和已装 `mlx-whisper` 的 Python 环境。转写文件格式为 `{"words":[{"text":"word","start":0.2,"end":0.6}]}`，时间单位为秒。
+- `align` 按配音稿输出正文词。旧句归一后的词序未变时，`--prev` 沿用显示文字和分行。结束语用 `npm run outro` 接。报告包含漏词、换词、转写多出来的词和插值。给了 `--anchors` 时也列出直接绑在插值词上的锚点。超过阈值时保留报告、退出码为 1。看过报告后可用 `--accept` 放行。
+- `stretch` 从指定首段的词头到末段的词尾等比伸缩，之后的时间整体平移。给音频时需同时指定输入和输出路径，由 FFmpeg 对该范围保音调变速。
 
 ## 目录
 
