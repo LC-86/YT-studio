@@ -1,6 +1,6 @@
 // 锚点编译器：期目录 source/ 里的时间可以写成“某个词 ± 偏移”，编译成 layout.json、route.json。
 //   npm run anchors -- check   --episode <期目录> [--shift <秒>] [--stretch <倍数> --paras <段范围>]
-//   npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>]
+//   npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>] [--audio-src <路径>]
 //   npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]
 // 退出码：0 成功；1 有错误（引用解不出、成环、和 data/ 不一致等），不写产物；2 输入有误。
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from "node:fs";
@@ -23,7 +23,7 @@ import {type TimedWord, WordCountError, type WordsJson, pairWords, parseScript} 
 
 const USAGE = `用法：
   npm run anchors -- check   --episode <期目录> [--shift <秒>] [--stretch <倍数> --paras <段范围>]
-  npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>]
+  npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>] [--audio-src <路径>]
   npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]
   npm run anchors -- align   --script <配音稿> --transcript <转写.json> --out <words.json> --report <目录> [--prev <旧 words.json>] [--anchors <source目录>] [--accept]
   npm run anchors -- stretch --words <words.json> --script <配音稿> --paras P06-P10 --factor 1.1 --out <words.json> [--audio <整轨.wav> --audio-out <新整轨.wav>]`;
@@ -325,6 +325,7 @@ const run = () => {
       factor: {type: "string"},
       audio: {type: "string"},
       "audio-out": {type: "string"},
+      "audio-src": {type: "string"},
     },
   });
   const command = positionals[0];
@@ -392,6 +393,13 @@ const run = () => {
     const wordsFile = a.words ? path.resolve(a.words) : path.join(episode, "data", "words.json");
     const words = readWords(wordsFile);
     const source = readSource(episode);
+    // 换了整轨时改写旁白（audio[0]）的路径；写相对素材根的路径，和数据里其余素材一样
+    const audioSrc = a["audio-src"];
+    if (audioSrc !== undefined) {
+      if (!audioSrc || path.isAbsolute(audioSrc) || audioSrc.split("/").includes("..")) throw new InputError("--audio-src 要写相对素材根的路径，不能以 / 开头、不能含 ..");
+      if (!source.route.audio?.[0]) throw new InputError(`${ROUTE_SRC} 没有 audio[0]，--audio-src 没有可改的旁白`);
+      source.route.audio[0].src = audioSrc;
+    }
     const r = compile(source, words);
     if (a.report) {
       writeJson(path.resolve(a.report), "compile-report.json", {
