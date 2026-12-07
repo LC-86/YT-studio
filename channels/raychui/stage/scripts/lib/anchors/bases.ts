@@ -39,8 +39,15 @@ export const layoutBases = (layout: any) => {
   return {at, times, zeros: at["=0"] + times["=0"], absolute};
 };
 
-export const routeBases = (route: any): Counts => {
+/** 路线里写了的时间值（源里省掉的动作 end 不算）；镜头单列；events 里的定义也算 */
+export const routeBases = (route: any) => {
   const counts = empty();
-  routeTimes(route, (s) => add(counts, s.holder[s.key], false, s.path, []));
-  return counts;
+  const camera = empty();
+  const absolute: string[] = [];
+  routeTimes(route, (s) => {
+    const isCamera = s.path.startsWith("camera");
+    add(isCamera ? camera : counts, s.holder[s.key], false, s.path, isCamera ? [] : absolute);
+  });
+  for (const [name, v] of Object.entries<number | string>(route.events ?? {})) add(counts, v, false, `events.${name}`, absolute);
+  return {counts, camera, absolute};
 };
