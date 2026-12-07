@@ -1,4 +1,5 @@
 import { dirname, join } from "node:path";
+import { checkBeforeSubmit, checkEpisodeData, episodePaths } from "../edits.ts";
 import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
 import { checkRecordDir } from "../registrations.ts";
@@ -50,6 +51,14 @@ async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<s
       currentRevision: draft.revision,
     });
   const guardDir = reg ? () => checkRecordDir(reg.recordDir, reg.repoPath) : undefined;
+  // 直接改动只随“带同一个本期数据目录”的登记提交；改前值任何一条对不上，整个提交被拒，什么都不写
+  const dataDir = reg?.episodeDataDir;
+  const edits = dataDir && draft.editsDataDir === dataDir && draft.edits?.length ? { dataDir, list: draft.edits } : undefined;
+  let summaries: ReturnType<typeof checkBeforeSubmit> = [];
+  if (edits) {
+    checkEpisodeData(edits.dataDir, reg!.repoPath);
+    summaries = checkBeforeSubmit(edits.dataDir, edits.list);
+  }
   const written = prepareReview({
     draft,
     video: video.info,
@@ -57,6 +66,7 @@ async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<s
     registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
     recheck: reg?.previousReviewId ? { previousReviewIds: reg.previousReviewIds, items: reg.recheckItems } : undefined,
     verdict: body.verdict,
+    edits,
     contextOf: ctx.frameContextOf(reg?.id ?? null, video.info.fps),
   });
   guardDir?.(); // 先确认记录目录的边界：不通过就什么都不写（落盘时还会再查）
@@ -81,6 +91,10 @@ async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<s
     fps: video.info.fps,
     annotations: written.record.annotations.map((a) => ({ id: a.id, startFrame: a.startFrame, screenshot: a.screenshot })),
     draftRevision: draft.revision,
+    // 预备提交日志里记下要写的文件和每条改动：落盘后进程退出，启动时照它补写
+    ...(edits
+      ? { edits: { dataDir: edits.dataDir, repoPath: reg!.repoPath, files: [episodePaths(edits.dataDir).words, episodePaths(edits.dataDir).log], list: written.record.edits!, summaries } }
+      : {}),
   });
   await ctx.submissions.beforeRecord(); // 测试用崩溃点：日志已写、记录未写（抛错相当于进程退出，日志留着）
   try {

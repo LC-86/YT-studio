@@ -8,6 +8,7 @@
     "start": "tsx server/main.ts",
     "build": "vite build",
     "register": "tsx cli/register.ts",
+    "lease": "tsx cli/lease.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "vite build && playwright test"

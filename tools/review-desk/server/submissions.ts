@@ -2,20 +2,26 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { join } from "node:path";
 import type { Delivery } from "./delivery.ts";
 import type { DraftStore } from "./drafts.ts";
+import { appendEditLog, episodePaths, writeWords, type EditSummary, type RecordEdit } from "./edits.ts";
+import { leasePath, releaseLease } from "./lease.ts";
 import type { RegistrationStore } from "./registrations.ts";
 import { captureScreenshots, type ReviewRecord } from "./reviews.ts";
 
 /**
- * 记录落盘之后的后续步骤：清草稿、移出待审、记下待送达、截图。
+ * 记录落盘之后的后续步骤：（有直接改动时先写数据文件、）清草稿、移出待审、记下待送达、截图。
  *
  * 先持久化一条“预备提交”日志（submissions/<意见 id>.json：预先定好的意见标识、记录路径、审片上下文、每一步是否做完），
  * 再落盘记录，然后才逐步做后续步骤。日志写不出来则整个提交失败、什么都没落盘；因此“记录在而日志不在”不可能出现。
  * 每一步都是幂等的，失败只记下原因、不影响别的步骤；进程在任何一步退出，服务启动时扫描日志：
  * 日志在、记录也在 → 续做没做完的步骤；日志在、记录不在 → 这次提交没有发生，清掉日志，草稿不动。没做完的在首页“待补做”列表里，可以重试。
+ * 直接改动没写成（文件在别处被改过）时不覆盖，留在“待补做”里，并且不记待送达。
  * 截图失败只影响截图（记在 screenshotErrors 里，不算没做完），不影响送达。
  */
 export const STEPS = ["draft", "registration", "delivery", "screenshots"] as const;
-export type Step = (typeof STEPS)[number];
+export type Step = (typeof STEPS)[number] | "edits";
+/** 这份意见要做的步骤；“写直接改动”只在带改动时有，排最前。 */
+const stepsOf = (e: Entry): Step[] => (e.edits ? ["edits", ...STEPS] : [...STEPS]);
+const done = (e: Entry) => stepsOf(e).every((s) => e.steps[s]);
 
 export interface Entry {
   reviewId: string;
@@ -35,6 +41,8 @@ export interface Entry {
   annotations: { id: string; startFrame: number; screenshot: string }[];
   /** 提交时草稿的修订号：只有草稿还是这一版才清（之后又有新改动就不动它）。 */
   draftRevision: number;
+  /** 直接改动：要写的文件和每条改动。没有改动时没有这一项。 */
+  edits?: { dataDir: string; repoPath: string; files: string[]; list: RecordEdit[]; summaries: EditSummary[] };
   steps: Record<Step, boolean>;
   errors: Partial<Record<Step, string>>;
   screenshotErrors: { annotationId: string; message: string }[];
@@ -55,11 +63,15 @@ export interface FollowUpView {
 }
 
 export const STEP_LABEL: Record<Step, string> = {
+  edits: "写入直接改动",
   draft: "清空草稿",
   registration: "移出待审列表",
   delivery: "记下待送达",
   screenshots: "截图",
 };
+
+/** 步骤内部的故障注入点抛出时用：穿过“步骤失败只记原因”的处理。 */
+class Crash extends Error {}
 
 export interface SubmissionDeps {
   stateDir: string;
@@ -80,7 +92,7 @@ const view = (e: Entry): FollowUpView => ({
   steps: e.steps,
   errors: e.errors,
   screenshotErrors: e.screenshotErrors,
-  complete: STEPS.every((s) => e.steps[s]),
+  complete: done(e),
 });
 
 export class Submissions {
@@ -109,7 +121,7 @@ export class Submissions {
     const now = new Date().toISOString();
     this.save({
       ...input,
-      steps: { draft: false, registration: false, delivery: false, screenshots: false },
+      steps: { ...(input.edits ? { edits: false } : {}), draft: false, registration: false, delivery: false, screenshots: false } as Entry["steps"],
       errors: {},
       screenshotErrors: [],
       createdAt: now,
@@ -147,7 +159,7 @@ export class Submissions {
   incomplete(): FollowUpView[] {
     return this.entries()
       .filter((e) => existsSync(e.recordPath)) // 记录不在的日志是还没落盘（或没发生）的提交，不算待补做
-      .filter((e) => !STEPS.every((s) => e.steps[s]))
+      .filter((e) => !done(e))
       .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
       .map(view);
   }
@@ -168,14 +180,14 @@ export class Submissions {
   async recoverAll(): Promise<void> {
     for (const e of this.entries()) {
       if (!existsSync(e.recordPath)) this.abort(e.reviewId);
-      else if (!STEPS.every((s) => e.steps[s])) await this.run(e.reviewId);
+      else if (!done(e)) await this.run(e.reviewId);
     }
   }
 
   private async exec(reviewId: string): Promise<FollowUpView> {
     const e = this.load(reviewId);
     if (!e) throw new Error(`没有这份意见的后续步骤记录：${reviewId}`);
-    for (const step of STEPS) {
+    for (const step of stepsOf(e)) {
       if (e.steps[step]) continue;
       await this.d.crashPoint?.(step); // 测试里抛错 = 进程在这一步退出；不会被下面的 catch 吞掉
       try {
@@ -183,6 +195,7 @@ export class Submissions {
         e.steps[step] = true;
         delete e.errors[step];
       } catch (err) {
+        if (err instanceof Crash) throw err.cause;
         e.errors[step] = (err as Error).message;
       }
       this.save(e);
@@ -192,9 +205,23 @@ export class Submissions {
 
   private async doStep(step: Step, e: Entry): Promise<void> {
     switch (step) {
+      case "edits": {
+        const { dataDir, repoPath, list } = e.edits!;
+        writeWords(dataDir, repoPath, list);
+        try {
+          await this.d.crashPoint?.("edits-log"); // 测试用崩溃点：words.json 已写、改动日志未写
+        } catch (cause) {
+          throw new Crash("", { cause }); // 和别的崩溃点一样中断整个流程，不当成这一步失败
+        }
+        appendEditLog(dataDir, repoPath, list, e.submittedAt);
+        return;
+      }
       case "draft": {
         // 提交的那一版草稿清掉；提交之后草稿又有新改动（修订号变了）就不动它
-        if (this.d.drafts.revisionOf(e.sha256) === e.draftRevision) this.d.drafts.clear(e.sha256);
+        if (this.d.drafts.revisionOf(e.sha256) === e.draftRevision) {
+          this.d.drafts.clear(e.sha256, { edits: !!e.edits });
+          if (e.edits) releaseLease(leasePath(e.edits.repoPath, episodePaths(e.edits.dataDir).episodeDir), e.registrationId!); // 提交成功：释放租约
+        }
         return;
       }
       case "registration": {
@@ -203,9 +230,18 @@ export class Submissions {
       }
       case "delivery": {
         if (e.kind !== "registered" || !e.registrationId) return;
+        if (e.edits && !e.steps.edits) throw new Error(`直接改动还没有写进文件，先不送达：${e.errors.edits ?? "请重试"}`);
         const registration = this.d.registrations.get(e.registrationId);
         if (!registration) throw new Error(`登记 ${e.registrationId} 已经没有了，无法记下待送达`);
-        this.d.delivery.create({ reviewId: e.reviewId, registration, recordPath: e.recordPath, verdict: e.verdict, annotationCount: e.annotationCount, submittedAt: e.submittedAt });
+        this.d.delivery.create({
+          reviewId: e.reviewId,
+          registration: e.edits ? { ...registration, repoPath: e.edits.repoPath } : registration,
+          recordPath: e.recordPath,
+          verdict: e.verdict,
+          annotationCount: e.annotationCount,
+          submittedAt: e.submittedAt,
+          ...(e.edits ? { edits: { files: e.edits.files, summaries: e.edits.summaries } } : {}),
+        });
         return;
       }
       case "screenshots": {
