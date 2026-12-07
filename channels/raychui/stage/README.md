@@ -68,16 +68,20 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 
 ### 竖版 Shorts
 
-流程第 12 步把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道的版式、安全区、字幕、卡片和声音规定见频道档案「Shorts」。
+流程第 12 步把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道规定用**分区版式**（设计里写 `zones`，见下）；版式、上区、字幕、片尾引导和声音的规定见频道档案「Shorts」，做法见 `prompts/12-Shorts竖版.md` 第 3 节。
 
 ```bash
 npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>          # 这一段里镜头看过的站点、顶层元素（画布坐标、出现时刻）、小炸位置
 npm run short -- data   --data <全片数据目录> --spec <short.json> --out <新目录>   # 只写出 Shorts 数据并校验，打印帧范围和提醒
-npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> --at <秒,秒,…> --out <目录>   # 单帧 + 带安全区红框的总览 sheet.jpg
+npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> (--at <秒,秒,…> | --every <秒>) [--ui] --out <目录>   # 单帧 + 总览 sheet.jpg（每帧 360 宽）
 npm run short -- make   --data <全片数据目录> --spec <short.json> --assets <素材根> --film <成片.mp4> --out <输出目录>   # 渲染 + 音轨 → <name>.mp4、<name>.report.json
 ```
 
-**时间轴沿用全片**：Shorts 是全片时间轴上 `from`–`to` 这一段，加上片尾引导 `tail.duration` 秒；渲染时只渲这一段的帧（`--frames`），纸面内容的显现、小炸的动作、字幕都和全片同一时刻。设计文件里的秒数（`camera[].t`、`cards[].appear`、`zig[].from`）都是全片时间。
+**时间轴沿用全片**：Shorts 是全片时间轴上 `from`–`to` 这一段，加上片尾引导 `tail.duration` 秒；纸面内容的显现、小炸的动作、字幕都和全片同一时刻。设计文件里的秒数（`camera[].t`、`cards[].appear`、`zig[].from`、`zones` 里的时刻）都是全片时间。
+
+**分区版式**（写了 `zones`）：渲 Short 合成（`src/ShortLayout.tsx`）。1080×1920 分成近黑上区（钩子问题 → 打勾清单）、左右贴边的画面条（画布镜头按 `frame` 1728×1184 渲染、缩 0.625 倍）、字幕胶带（Kalam 80 px，当前词涂黄）、近黑底栏；尺寸在 `src/shortZones.ts` 的 `ZONES`。冷开场先放全片 `coldOpen` 那一小段，再从 `from` 讲起，音轨同样前接这一段。这时成品的时间轴是「冷开场 + 正文 + 片尾引导」，`stills` 的 `--at`、`--every` 用成品的秒：成品秒 = 冷开场长度 + (全片秒 − `from`)。不写 `zones` 是第一版的整屏版式，只为旧设计保留，频道不再用。
+
+**`stills` 自查**：`--every 3` 从 0 起每 3 秒一帧，再加片尾引导最后一帧（只用于分区版式）。总览 `sheet.jpg` 每帧缩到 360 宽、每行 8 张，默认把平台界面的安全区涂红；加 `--ui` 改为叠 Shorts 播放界面示意（`src/ShortsUi.tsx`：右侧按钮列、相关视频链接、频道名、标题），只在截帧里叠，成品不叠。
 
 设计文件的字段（校验写在 `scripts/lib/short.ts` 的 `shortSpecSchema`，多写、写错都报错）：
 
@@ -85,8 +89,8 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 |---|---|
 | `version`、`name` | `1`；文件名，小写字母、数字、短横，如 `s1-boss-asks-why` |
 | `from`、`to` | 第一句的 `start`、最后一句最后一个词的 `end`（逐词时间表）。切在句子中间报错；正文加片尾引导超过 60 秒报错 |
-| `frame` | 可省，默认 `{"width": 1080, "height": 1920}` |
-| `captions` | `scale`（字幕像素量相对 720 高画面的倍数）、`bottom`（胶带下沿离底边，画面像素）、`maxChars`（每行字符数）、`maxLines`（每条行数，默认 2）。每句话按它重新分成几条短胶带，同一句里的胶带首尾相接、直接换 |
+| `frame` | 分区版式必须是 `{"width": 1728, "height": 1184}`（画面条的渲染尺寸）；旧整屏版式可省，默认 `{"width": 1080, "height": 1920}` |
+| `captions` | `maxChars`（每行字符数）、`maxLines`（每条行数，默认 2）；旧整屏版式另写 `scale`（字幕像素量相对 720 高画面的倍数）、`bottom`（胶带下沿离底边，画面像素）。每句话按它重新分成几条短字幕，同一句里的前后两条首尾相接、直接换 |
 | `keep` | `stations`：留哪些站点（其余去掉）；`decor`：留哪些页边装饰组（默认都不留） |
 | `hide` | 去掉哪些元素（任何一层，按 `id`）。`to` 之后才出现的元素自动去掉，不用写 |
 | `moves` | `[{ids, dx, dy}]`：把顶层元素整块平移（画布像素）。`x y` 是数或动画轨道都行；百分比位置不能平移，报错 |
@@ -95,6 +99,7 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 | `camera` | 镜头关键帧，写法同 `route.json` 的 `camera.keys`；第一个不晚于 `from` |
 | `cards` | Shorts 自己的卡片（频道样式，`cardElements`）：`id`、`x y`（左上角，画布坐标）、`width`、可选 `rotate`、`kicker`（小字）、`headline`（大字，`\n` 换行）、`size`（大字字号，默认 74）、`arrow`（`down`/`left`/`right`）、`appear`（拍上纸的时刻；不写就是开头已经在纸上）、`seed`（墨线框形状） |
 | `tail` | 片尾引导：`duration`（1–5 秒）；`actions`：`[{action, facing, duration}]`，从 `to` 起首尾相接；`sfx`：`[{src, at, rel_db}]`，`at` 相对 `to`，`rel_db` 比人声低多少 |
+| `zones` | 分区版式：`coldOpen`（`{from, to}`，在 `from`–`to` 里、不超过 3 秒，可省）；`hook`（`kicker` 小字、`lines` 大字 1–2 行、可选 `badge` 接在最后一行后的红框字、可选 `circle` 接在第一行后的红圈数字）；`list`（可省：`at` 清单出现的时刻、`kicker`、`items` 1–4 项 `[{text, at, done}]`，`at` 起涂黄、`done` 打勾；`at` 不早于上一项，`done` 晚于 `at`、不晚于 `to`）；`cta`（`badge`、`text`，`to` 之后 0.3 秒换进字幕胶带，黄箭头指相关视频链接）。冷开场、正文、片尾引导共不超过 60 秒 |
 
 改排出的数据：只留 `keep` 的站点和装饰组，加一个装饰组 `short-cards` 放卡片；`route.json` 的画面换成 `frame`、镜头换成 `camera`、小炸的动作截到 `to` 再接 `tail.actions`、加 `captions`；前景小炸（结束语）、旁白和音效清空。`data` 和 `make` 先按底座的规则校验改排出的数据。
 

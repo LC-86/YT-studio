@@ -31,7 +31,8 @@ export const calculateMetadata: CalculateMetadataFunction<StageProps> = ({props}
   };
 };
 
-// 竖版 Shorts 的分区版式（npm run short -- make，Shorts 设计里写了 zones 时）：画布镜头按 4:3 画进照片卡，外面是 1080×1920 的版面
+// 竖版 Shorts 的分区版式（npm run short -- make，Shorts 设计里写了 zones 时）：画布镜头画进左右贴边的画面条，外面是 1080×1920 的版面；
+// ui 为 true 时叠 Shorts 播放界面示意（只给 stills --ui 自查用）
 export const calculateShortMetadata: CalculateMetadataFunction<ShortLayoutProps> = async (args) => {
   if (!args.props.short) throw new Error("缺少分区版式（short）；请用 npm run short -- make 渲染");
   const base = await calculateMetadata({...args, props: args.props as StageProps} as never);
@@ -39,7 +40,7 @@ export const calculateShortMetadata: CalculateMetadataFunction<ShortLayoutProps>
     durationInFrames: Math.round(shortLength(args.props.short) * VIDEO.fps),
     width: ZONES.width,
     height: ZONES.height,
-    props: {...(base.props as StageProps), short: args.props.short},
+    props: {...(base.props as StageProps), short: args.props.short, ...(args.props.ui ? {ui: true} : {})},
   };
 };
 

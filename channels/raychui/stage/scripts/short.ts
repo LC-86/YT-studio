@@ -2,12 +2,14 @@
 //
 //   npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>
 //   npm run short -- data   --data <全片数据目录> --spec <short.json> --out <新目录>
-//   npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> --at <秒,秒,…> --out <目录>
+//   npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> (--at <秒,秒,…> | --every <秒>) [--ui] --out <目录>
 //   npm run short -- make   --data <全片数据目录> --spec <short.json> --assets <素材根> --film <成片.mp4> --out <输出目录>
 //
 // list：这一段里镜头看过的站点和其中的顶层元素（画布坐标、出现时刻）、小炸的位置，写 moves 和 camera 时对照。
 // data：只写出 Shorts 的三份数据并校验（改排规则见 scripts/lib/short.ts），打印渲染的帧范围和提醒。
-// stills：按 Shorts 设计渲出几个时刻（全片时间轴的秒；分区版式是成片时间轴的秒，含冷开场）的单帧，另拼一张带平台界面安全区框的总览 sheet.jpg。
+// stills：按 Shorts 设计渲出几个时刻（全片时间轴的秒；分区版式是成片时间轴的秒，含冷开场）的单帧，另拼一张总览 sheet.jpg（每帧缩到 360 宽，每行 8 张）。
+//         --every <秒>（分区版式）：从 0 起每隔这么多秒一帧，再加片尾引导的最后一帧。总览默认按安全区涂红；
+//         --ui（分区版式）：改为在画面上叠 Shorts 播放界面示意（src/ShortsUi.tsx），看字和小炸有没有被按钮压住、平台白字清不清楚。
 // 分区版式（Shorts 设计里写了 zones）：渲 Short 合成（src/ShortLayout.tsx），画布镜头画进左右贴边的画面条，冷开场在最前面。
 // make：data（写在临时目录，用完删掉；要留就另跑 data）→ 渲染 → 音轨（scripts/lib/short-audio.ts）→ <输出目录>/<name>.mp4，
 //       报告（帧范围、提醒、时长、响度、片尾音效电平、渲染用时）写进 <name>.report.json。
@@ -53,6 +55,8 @@ const {values: a} = parseArgs({
     from: {type: "string"},
     to: {type: "string"},
     concurrency: {type: "string"},
+    every: {type: "string"},
+    ui: {type: "boolean"},
   },
 });
 
@@ -135,15 +139,25 @@ const list = () => {
   console.log(`\n段内成片音效（片尾引导别再用同一个）：${sfx.map((s: any) => `${s.at}s ${path.basename(s.src)}`).join("  ") || "无"}`);
 };
 
-/** 在 PNG 上画出平台界面的安全区（频道档案「Shorts」），拼成一张总览 */
-const sheet = (files: string[], out: string) => {
+/** 总览：每帧缩到 360 宽，每行最多 8 张。不叠界面示意时按平台界面的安全区（频道档案「Shorts」）涂红 */
+const sheet = (files: string[], out: string, red: boolean) => {
   const {top, bottom, right, left} = SHORTS.safe;
   const box = `drawbox=x=0:y=0:w=iw:h=${top}:color=red@0.25:t=fill,drawbox=x=0:y=ih-${bottom}:w=iw:h=${bottom}:color=red@0.25:t=fill,` +
-    `drawbox=x=iw-${right}:y=${top}:w=${right}:h=ih-${top + bottom}:color=red@0.18:t=fill,drawbox=x=0:y=${top}:w=${left}:h=ih-${top + bottom}:color=red@0.12:t=fill`;
+    `drawbox=x=iw-${right}:y=${top}:w=${right}:h=ih-${top + bottom}:color=red@0.18:t=fill,drawbox=x=0:y=${top}:w=${left}:h=ih-${top + bottom}:color=red@0.12:t=fill,`;
   const inputs = files.flatMap((f) => ["-i", f]);
-  const chains = files.map((_, i) => `[${i}]${box},scale=360:-1[v${i}]`).join(";");
-  const stack = files.length > 1 ? `${files.map((_, i) => `[v${i}]`).join("")}hstack=${files.length}` : "[v0]null";
+  const cols = Math.min(8, files.length);
+  const chains = files.map((_, i) => `[${i}]${red ? box : ""}scale=360:-1,pad=376:656:8:8:color=0x2b2b2b[v${i}]`).join(";");
+  const layout = files.map((_, i) => `${(i % cols) * 376}_${Math.floor(i / cols) * 656}`).join("|");
+  const stack = files.length > 1 ? `${files.map((_, i) => `[v${i}]`).join("")}xstack=inputs=${files.length}:layout=${layout}:fill=0x2b2b2b` : "[v0]null";
   execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", `${chains};${stack}`, "-frames:v", "1", out]);
+};
+
+/** --every：0、n、2n…（不到片尾），再加片尾引导的最后一帧（成片时间轴的秒） */
+const everyTimes = (length: number, every: number): number[] => {
+  const ts: number[] = [];
+  for (let t = 0; t < length - 0.5; t += every) ts.push(+t.toFixed(3));
+  ts.push(+(length - 0.2).toFixed(3));
+  return ts;
 };
 
 const main = async () => {
@@ -163,7 +177,8 @@ const main = async () => {
     const {data, plan, spec, zones} = build();
     printPlan(plan);
     // 分区版式渲 Short 合成（整条，帧号从成片开头数）；否则渲 Stage 合成里全片时间轴上的这一段
-    const comp = zones ? {composition: "Short" as const, props: {short: zones}} : {};
+    if ((a.ui || a.every) && !zones) fail("--ui、--every 只用于分区版式（Shorts 设计里写了 zones）");
+    const comp = zones ? {composition: "Short" as const, props: {short: zones, ...(cmd === "stills" && a.ui ? {ui: true} : {})}} : {};
     const out = path.resolve(a.out as string);
     mkdirSync(out, {recursive: true});
     const tmp = useSsdTmp();
@@ -172,15 +187,17 @@ const main = async () => {
       const dataDir = path.join(tmp, "data");
       writeData(dataDir, data);
       if (cmd === "stills") {
-        const times = String(a.at ?? "").split(",").filter(Boolean).map(Number);
-        if (!times.length || times.some((t) => !Number.isFinite(t))) fail("--at 要写几个秒数，逗号分隔，如 0.5,8,20");
+        const every = a.every === undefined ? undefined : Number(a.every);
+        if (every !== undefined && !(every > 0)) fail("--every 要写一个正的秒数，如 3");
+        const times = every ? everyTimes(plan.length, every) : String(a.at ?? "").split(",").filter(Boolean).map(Number);
+        if (!times.length || times.some((t) => !Number.isFinite(t))) fail("--at 要写几个秒数，逗号分隔，如 0.5,8,20（分区版式也可以写 --every 3）");
         const range: [number, number] = zones ? [0, Math.round(plan.length * 60) - 1] : plan.frames;
         const frames = times.map((t) => Math.min(range[1], Math.max(range[0], Math.round(t * 60))));
         const r = await renderEpisode({dataDir, assetsDir: path.resolve(a.assets as string), out, stills: frames, ...comp});
         if (!r.ok) fail(r.message);
         const files = frames.map((f) => path.join(out, `${String(f).padStart(6, "0")}.png`));
-        sheet(files, path.join(out, "sheet.jpg"));
-        console.log(`完成：${files.length} 张单帧和总览 ${path.join(out, "sheet.jpg")}（红色是平台界面会盖住的地方）`);
+        sheet(files, path.join(out, "sheet.jpg"), !a.ui);
+        console.log(`完成：${files.length} 张单帧和总览 ${path.join(out, "sheet.jpg")}（${a.ui ? "叠了 Shorts 播放界面示意" : "红色是平台界面会盖住的地方"}；每行 8 张，依次是 ${times.join("、")} 秒）`);
         return;
       }
       if (!a.film) fail("缺少 --film <成片.mp4>");

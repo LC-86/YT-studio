@@ -6,9 +6,11 @@ import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig
 import {episodeAsset} from "./elements";
 import {Stage, type StageProps} from "./Stage";
 import {captionAt, coldFrames, filmTimeAt, headerAt, type ItemState, type ShortZones, ZONES} from "./shortZones";
+import {ShortsUi} from "./ShortsUi";
 import {PUBLIC} from "./theme";
 
-export type ShortLayoutProps = StageProps & {short: ShortZones};
+/** ui：自查时叠一层 Shorts 播放界面示意（stills --ui），成品不叠 */
+export type ShortLayoutProps = StageProps & {short: ShortZones; ui?: boolean};
 
 const C = ZONES.colors;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -349,6 +351,7 @@ export const ShortLayout: React.FC<ShortLayoutProps> = (props) => {
       <DarkBand edge={FOOT_EDGE} down={false} id="foot" />
       <Header z={z} t={t} cold={cold} />
       <CaptionBand props={props} t={t} cold={cold} frame={frame} />
+      {props.ui ? <ShortsUi /> : null}
     </AbsoluteFill>
   );
 };
