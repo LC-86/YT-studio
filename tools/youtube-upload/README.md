@@ -45,9 +45,15 @@ python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run
   |---|---|
   | `videoId`、`mainKeyword` | 视频 ID、主关键词（三套共用） |
   | `titleUnchanged` | 第 1 套标题是否和旧标题相同 |
+  | `scope` | 可省；写 `"thumbnailOnly"` 表示「只换封面」，见下 |
   | `sets[]` | `title`、`titleZh`、`angle`（可省，钩子从哪个角度切入）、`thumbnail`：`line1`、`line2`（高亮框用方括号）、`textZh`、`expression`、`prop`、`logo`、`file`（相对大文件库，制作时填）、`sha256` |
   | `description`、`tags` | 三套共用 |
 
+- **只换封面**（`"scope": "thumbnailOnly"`）：已在搜索词下排名靠前的视频不换标题，只换缩略图（主编 2026-12-07 定）。这时：
+  - 三套的 `title` 都写旧标题，`titleUnchanged` 写 `true`，`tags` 写旧标签，`description` 写旧描述去掉含 `forbiddenWords` 词的整行（其余逐字不变）。`check` 逐项比对存档旧值，不一样就不通过。
+  - 不再核对标题互不相同、标题长度和主关键词位置、描述主关键词、订阅引导、话题标签、旧网址、标签含主关键词，主关键词也不参加批次去重；缩略图规则（每套文案和表情、几套互不相同、不含禁用名和禁用词、`--final` 的成品要求）照旧。
+  - `page` 在这一条标「只换封面」，标题、标签写不变，描述只列旧描述并把删掉的行划掉；摘要里写有几条只换封面。
+  - `apply` 换上第 1 套缩略图，并把描述换成去掉禁用行的版本（旧描述没有禁用行时只传缩略图）；标题和标签照发旧值，不变。`applied.json` 的状态写“描述已换、缩略图已换”。`verify`、`rollback` 照常：回读按上线的值比对，回滚换回旧描述和旧缩略图。
 - `check`：按频道档案「发布包」核对各条 `videos/<ID>/package.json`，有不通过退出码 1；还没有 `package.json` 的只计数。核对：
   - 每套的标题（长度、主关键词在前 40 个字符内、不含 `#<>`）和缩略图文案（字符预算、一对方括号、表情）；三套的标题、缩略图文案、表情、主题物互不相同。
   - 主关键词按词比对：不分大小写，字母数字以外的字符当空格，所以标题写 `/grill-me Skill` 算有 `grill me skill`。
