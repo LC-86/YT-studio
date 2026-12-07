@@ -78,12 +78,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class RepackageCase(unittest.TestCase):
+    handler = Handler
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.batch, self.media = self.root / "20261207", self.root / "media"
-        server = self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server = self.server = ThreadingHTTPServer(("127.0.0.1", 0), self.handler)
         base = f"http://127.0.0.1:{server.server_port}"
         server.handle, server.thumb_version, server.writes = "@raychuiai", b"v1", []
         server.videos = {}
@@ -103,7 +105,14 @@ class RepackageCase(unittest.TestCase):
         threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
-        for name, value in (("API", base), ("BACKOFF", 0)):
+        send = youtube_api._send
+
+        def local_only(request):  # 漏换了某个接口地址时当场失败，绝不连到真实 YouTube
+            if not request.full_url.startswith(base):
+                raise AssertionError(f"测试里要连外网：{request.full_url}")
+            return send(request)
+
+        for name, value in (("API", base), ("UPLOAD", base), ("BACKOFF", 0), ("_send", local_only)):
             patch = mock.patch.object(youtube_api, name, value)
             patch.start()
             self.addCleanup(patch.stop)

@@ -32,6 +32,9 @@ python3 tools/youtube-upload/repackage.py snapshot $B                  # 存档�
 python3 tools/youtube-upload/repackage.py snapshot $B --refresh-stats  # 只更新播放数和取数时间
 python3 tools/youtube-upload/repackage.py check $B [--only=ID,…] [--final]   # 不联网
 python3 tools/youtube-upload/repackage.py page $B [--only=ID,…]             # 不联网
+python3 tools/youtube-upload/repackage.py apply $B [--only=ID,…] [--dry-run]     # 换上新值（写线上）
+python3 tools/youtube-upload/repackage.py verify $B [--only=ID,…]                # 回读比对，只读
+python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run]  # 换回旧值和旧图（写线上）
 ```
 
 - 视频 ID 可能以连字符开头，`--only` 要写成带等号的 `--only=-4HO6ZOc1dg`。
@@ -40,6 +43,19 @@ python3 tools/youtube-upload/repackage.py page $B [--only=ID,…]             # 
 - `page`：写 `compare.html`，双击打开，只在本机能用。做好的条目排在前面，同组按播放数从高到低。
   - 「和旧版差在哪」和「标题不变」的理由取自《改版说明.md》里标题含“和旧版差在哪”的那一节。
   - 搜索页截图读大文件库 `repackage/<批次>/work/<ID>/serp/` 的 `old-light.png`、`old-dark.png`、`thumb-light.png`、`thumb-dark.png`（`tools/youtube-research` 的 `mock` 在旧图叫 `old.jpg`、新图叫 `thumb.png` 时就是这些名字）。
+
+### 上线、回读、回滚
+
+- `apply`、`rollback` 逐条做、不并发，两条之间停几秒；只认 `snapshot.json` 里的 ID，`--only` 给了别的就报错。`apply` 按播放数从低到高。
+- `apply` 先跑和 `check --final` 相同的核对（只对要处理的视频），不通过不联网。`rollback` 先核对旧缩略图存档的校验值。
+- 先读线上现值：标题、描述、标签既不等于存档旧值也不等于新值，这一条报“线上被改过”、不动，其余照做，退出码 1。`rollback` 认的新值是上线时实际发出的值和现在的 `package.json`。
+- 改的只有标题、描述、标签和缩略图。`videos.update part=snippet` 会清掉没带的可写字段，所以分类和两个语言字段照抄现值；不发 `status`。
+- `--dry-run` 不联网，打印请求体（分类和语言取自存档）。
+- 记录在批次目录 `applied.json`：每条的状态（如“标题已换、缩略图未换”）、时间、回读结果。重跑只做没做完的；回滚之后可以再 `apply`。上线后改过某条的缩略图成品，再 `apply` 会补传新图；上线后改过文字，`apply` 会报“线上被改过”，要先 `rollback`。
+- 回读比对标题、描述、标签，以及 `localizations` 默认语言那一条的标题和描述（不自动改 `localizations`）。缩略图读不回原文件，到观看页人工看。
+- 网络错误、408、429、5xx 退避重试；其他接口错误当场停下。403 配额用完：第二天重跑同一命令。授权失效：重跑 `upload.py --auth`。
+- 配额（默认每天 10,000 单位）：每条上线约 102 单位 = 读 1 + `videos.update` 50 + `thumbnails.set` 50 + 回读 1；整批回滚同样。
+- 「测试和比较」API 做不了，要的话在 Studio 手动设。
 
 ## API 做不了、要在 Studio 手动补
 
