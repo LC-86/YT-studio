@@ -48,6 +48,47 @@ def check_publish_at(video: dict, now: datetime | None = None) -> None:
         raise ManifestError(f"{video['key']}：定时公开时间 {video['publishAt']} 已过或不到 45 分钟，先定新时间")
 
 
+# videos.update 的 status 里能写的字段（publishAt 另算）
+WRITABLE_STATUS = ("privacyStatus", "license", "embeddable", "publicStatsViewable",
+                   "selfDeclaredMadeForKids", "containsSyntheticMedia")
+
+
+def utc_time(value: str) -> str:
+    """带时区的 ISO 8601 → UTC 的 …Z 写法；没写时区就报错。"""
+    try:
+        parsed = parse_time(value)
+    except ValueError as e:
+        raise ManifestError(f"时间看不懂：{value}") from e
+    if parsed.tzinfo is None:
+        raise ManifestError(f"时间要带时区（例如 2026-12-08T03:00:00+08:00）：{value}")
+    return parsed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def status_update(manifest: dict, current: dict, uploaded: dict, publish_at: str | None) -> dict:
+    """改定时用的完整 status：照抄现有的可写字段，publish_at 为 None 时去掉定时。已公开的拒绝。
+
+    videos.list 不返回 containsSyntheticMedia，用上传（或上次修改）时返回的值，再不行用清单的。
+    """
+    if current.get("privacyStatus") != "private":
+        raise ManifestError(f"这条现在是 {current.get('privacyStatus')}，只能改还没公开的私享视频")
+    known = {**manifest["settings"], **uploaded, **current}
+    status = {name: known[name] for name in WRITABLE_STATUS if name in known}
+    if publish_at:
+        status["publishAt"] = publish_at
+    return status
+
+
+def caption_exists(video: dict, tracks: list[dict]) -> dict | None:
+    """同语言同名的正式字幕轨（自动字幕不算）。"""
+    want = video["captions"]
+    for track in tracks:
+        s = track["snippet"]
+        if (s.get("trackKind", "").lower() != "asr" and s.get("language", "").lower() == want["language"].lower()
+                and s.get("name", "") == want["name"]):
+            return track
+    return None
+
+
 def insert_request(manifest: dict, video: dict) -> dict:
     """videos.insert 要提交的内容。一律私享 + 定时公开。"""
     s = manifest["settings"]

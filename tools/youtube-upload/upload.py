@@ -61,14 +61,14 @@ def upload(manifest: dict, episode_dir: Path, media_root: Path, state_path: Path
         done = state.setdefault(video["key"], {})
         path = media_root / video["file"]
         if "video" not in done:
-            mf.check_publish_at(video)
             if "session" not in done:
+                mf.check_publish_at(video)
                 request = mf.insert_request(manifest, video)
                 done["session"] = api.start_upload(request["query"], request["body"], path.stat().st_size)
                 save()
             print(f"{video['key']}：上传 {path.name}")
-            # 会话过期时这里报错并停下：先到 Studio 看有没有传成，再删状态里的 session，免得传两遍
-            done["video"] = api.send_file(done["session"], path)
+            # 续传时只有还要发数据才查定时时间：已经传完的，过了时间也要能把结果认回来
+            done["video"] = api.send_file(done["session"], path, before_send=lambda: mf.check_publish_at(video))
             save()
         video_id = done["video"]["id"]
         print(f"{video['key']}：视频 ID {video_id}  https://studio.youtube.com/video/{video_id}/edit")
@@ -78,9 +78,42 @@ def upload(manifest: dict, episode_dir: Path, media_root: Path, state_path: Path
             print(f"{video['key']}：缩略图已设")
         captions = mf.caption_request(video, video_id)
         if captions and "captions" not in done:
-            done["captions"] = api.insert_caption(captions, episode_dir / video["captions"]["file"])
+            # 上次可能插进去了但回应没收到：先查，有就不再传
+            track = mf.caption_exists(video, api.get("captions", part="snippet", videoId=video_id).get("items", []))
+            done["captions"] = track or api.insert_caption(captions, episode_dir / video["captions"]["file"])
             save()
-            print(f"{video['key']}：字幕已传")
+            print(f"{video['key']}：字幕" + ("已存在，跳过" if track else "已传"))
+
+
+def change_schedule(manifest: dict, state_path: Path, key: str, publish_at: str | None) -> None:
+    """改 publishAt（publish_at 为 None 时去掉定时，保持私享）。"""
+    video = next((v for v in manifest["videos"] if v["key"] == key), None)
+    if not video:
+        raise mf.ManifestError(f"清单里没有 {key}")
+    if publish_at:
+        publish_at = mf.utc_time(publish_at)
+        mf.check_publish_at({**video, "publishAt": publish_at})
+    state = json.loads(state_path.read_text()) if state_path.is_file() else {}
+    done = state.get(key, {})
+    if "video" not in done:
+        raise mf.ManifestError(f"{key}：上传状态里没有视频 ID")
+    api = yt.YouTube(state_path.parent)
+    print("频道：" + check_channel(api, manifest["channelHandle"]))
+    video_id = done["video"]["id"]
+    items = api.get("videos", part="status", id=video_id).get("items", [])
+    if not items:
+        raise mf.ManifestError(f"{key}：{video_id} 读不到")
+    current = items[0]["status"]
+    status = mf.status_update(manifest, current, done["video"].get("status", {}), publish_at)
+    if not publish_at and not current.get("publishAt"):
+        print(f"{key}：本来就没有定时，保持私享，没改")
+        return
+    result = api.update_status(video_id, status)["status"]
+    done["video"]["status"] = {**done["video"].get("status", {}), **result}
+    yt.write_private(state_path, state)
+    print(f"{key}：{video_id} privacyStatus={result.get('privacyStatus')} publishAt={result.get('publishAt')}"
+          f"（原来 {current.get('publishAt')}）")
+    print("记得同步改清单里的 publishAt，否则 --verify 会报不一致")
 
 
 def verify(manifest: dict, state_path: Path) -> bool:
@@ -129,7 +162,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--auth", action="store_true", help="打印授权链接，等本人同意")
     mode.add_argument("--check", action="store_true", help="只核对文件校验值和定时时间，不联网")
     mode.add_argument("--verify", action="store_true", help="回读并比对")
-    parser.add_argument("--only", help="只传清单里这一条（long、s1……）")
+    mode.add_argument("--reschedule", metavar="时间", help="把 --only 那条改到这个时间公开（带时区的 ISO 8601）")
+    mode.add_argument("--unschedule", action="store_true", help="去掉 --only 那条的定时，保持私享")
+    parser.add_argument("--only", help="只处理清单里这一条（long、s1……）")
     parser.add_argument("--media-root", type=Path,
                         default=Path(os.environ.get("RAYCHUI_MEDIA_ROOT") or MEDIA_ROOT))
     args = parser.parse_args(argv)
@@ -147,6 +182,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.verify:
             return 0 if verify(manifest, secret_dir() / f"state-{manifest['episode']}.json") else 1
+        if args.reschedule is not None or args.unschedule:
+            if not args.only:
+                parser.error("改定时要用 --only 指明哪一条")
+            change_schedule(manifest, secret_dir() / f"state-{manifest['episode']}.json", args.only, args.reschedule)
+            return 0
         require_disk(args.media_root)
         print("\n".join(mf.check_files(manifest, episode_dir, args.media_root)))
         if args.check:

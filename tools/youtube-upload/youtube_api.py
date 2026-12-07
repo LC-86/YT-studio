@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import http.client
 import json
 import os
 import secrets
@@ -17,10 +18,20 @@ SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
 CHUNK = 8 * 1024 * 1024
+BACKOFF = 1.0  # 秒；第 n 次连续失败等 BACKOFF * 2**n
+RETRIES = 5
 
 
 class ApiError(RuntimeError):
     pass
+
+
+class TransientError(ApiError):
+    """网络断了或服务器暂时不行：请求有没有生效不知道。"""
+
+
+def _transient(status: int) -> bool:
+    return status in (408, 429) or status >= 500
 
 
 def write_private(path: Path, data: dict) -> None:
@@ -33,13 +44,19 @@ def write_private(path: Path, data: dict) -> None:
 
 def _send(request: urllib.request.Request) -> tuple[int, dict, bytes]:
     try:
-        with urllib.request.urlopen(request, timeout=300) as r:
-            return r.status, r.headers, r.read()
-    except urllib.error.HTTPError as e:
-        return e.code, e.headers, e.read()
+        try:
+            with urllib.request.urlopen(request, timeout=300) as r:
+                return r.status, r.headers, r.read()
+        except urllib.error.HTTPError as e:
+            with e:
+                return e.code, e.headers, e.read()
+    except (OSError, http.client.HTTPException) as e:
+        raise TransientError(f"网络错误：{e}") from e
 
 
 def _json(status: int, raw: bytes) -> dict:
+    if _transient(status):
+        raise TransientError(f"HTTP {status}：{raw.decode(errors='replace')}")
     if status >= 300:
         raise ApiError(f"HTTP {status}：{raw.decode(errors='replace')}")
     return json.loads(raw or b"{}")
@@ -114,7 +131,12 @@ class YouTube:
         return {"Authorization": f"Bearer {self._access}", **(extra or {})}
 
     def _call(self, method: str, url: str, data: bytes | None = None, headers: dict | None = None):
-        return _send(urllib.request.Request(url, data=data, headers=self._headers(headers), method=method))
+        send = lambda: _send(urllib.request.Request(url, data=data, headers=self._headers(headers), method=method))  # noqa: E731
+        reply = send()
+        if reply[0] == 401:  # 访问令牌失效：换一个，同一个请求（上传时是同一个会话）再发一次
+            self._expires = 0.0
+            reply = send()
+        return reply
 
     def get(self, resource: str, **query: str) -> dict:
         status, _, raw = self._call("GET", f"{API}/{resource}?{urllib.parse.urlencode(query)}")
@@ -130,38 +152,66 @@ class YouTube:
         _json(status, raw)
         return headers["Location"]
 
-    def send_file(self, session: str, path: Path, say=print) -> dict:
-        """按会话地址续传到完成，返回视频资源。先问服务器收到哪了，所以中断后重跑接着传。"""
+    def send_file(self, session: str, path: Path, say=print, before_send=lambda: None) -> dict:
+        """按会话地址续传到完成，返回视频资源。
+
+        先问服务器收到哪了，所以中断后重跑接着传；网络错误和 408/429/5xx 退避后同样先问再传。
+        末块发出后没收到结果时只查询、不另开会话，不会传出第二个视频。
+        before_send 只在真的还有数据要发时调一次。
+        """
         size = path.stat().st_size
-        status, headers, raw = self._call("PUT", session, b"", {"Content-Range": f"bytes */{size}"})
-        failures = 0
+        offset = None  # None：下一步先问服务器收到哪了
+        furthest, failures, last_sent, may_send = 0, 0, False, False
         with path.open("rb") as f:
             while True:
-                if status in (200, 201):
-                    return json.loads(raw)
-                if status == 308:
-                    received = headers.get("Range")
-                    offset = int(received.rsplit("-", 1)[1]) + 1 if received else 0
-                elif status >= 500 and failures < 5:
-                    failures += 1
-                    time.sleep(2 ** failures)
-                    status, headers, raw = self._call("PUT", session, b"", {"Content-Range": f"bytes */{size}"})
-                    continue
+                sending = offset is not None
+                if sending:
+                    if not may_send:
+                        before_send()
+                        may_send = True
+                    f.seek(offset)
+                    chunk = f.read(CHUNK)
+                    say(f"  已传 {offset * 100 // size}%")
+                    data, extra = chunk, {"Content-Type": "video/mp4",
+                                          "Content-Range": f"bytes {offset}-{offset + len(chunk) - 1}/{size}"}
+                    last_sent = last_sent or offset + len(chunk) == size
                 else:
-                    _json(status, raw)
-                    raise ApiError(f"上传返回了意外状态 {status}")
-                f.seek(offset)
-                chunk = f.read(CHUNK)
-                say(f"  已传 {offset * 100 // size}%")
-                status, headers, raw = self._call("PUT", session, chunk, {
-                    "Content-Type": "video/mp4",
-                    "Content-Range": f"bytes {offset}-{offset + len(chunk) - 1}/{size}",
-                })
+                    data, extra = b"", {"Content-Range": f"bytes */{size}"}
+                try:
+                    status, headers, raw = self._call("PUT", session, data, extra)
+                    if status in (200, 201):
+                        return json.loads(raw)
+                    if status in (404, 410):
+                        raise ApiError("续传会话已失效：先到 Studio 看这条有没有传成。没传成才删掉上传状态里的 session 重传")
+                    if status != 308:
+                        _json(status, raw)
+                        raise ApiError(f"上传返回了意外状态 {status}")
+                    received = headers.get("Range")
+                    got = int(received.rsplit("-", 1)[1]) + 1 if received else 0
+                    if got > furthest:
+                        furthest, failures = got, 0
+                    elif sending or got >= size:
+                        raise TransientError(f"服务器停在 {got} 字节没有前进")
+                    offset = got if got < size else None
+                except TransientError as e:
+                    failures += 1
+                    if failures > RETRIES:
+                        note = ("最后一块已经发出，结果不明：不要删上传状态、不要另开上传，稍后重跑同一命令查结果，或到 Studio 看"
+                                if last_sent else "上传状态已保存，稍后重跑同一命令接着传")
+                        raise ApiError(f"连续失败 {failures} 次。{note}。最后一次：{e}") from e
+                    time.sleep(BACKOFF * 2 ** failures)
+                    offset = None
 
     def set_thumbnail(self, video_id: str, path: Path) -> dict:
         url = f"{UPLOAD}/thumbnails/set?{urllib.parse.urlencode({'videoId': video_id, 'uploadType': 'media'})}"
         status, _, raw = self._call("POST", url, path.read_bytes(), {"Content-Type": "image/png"})
         return _json(status, raw)
+
+    def update_status(self, video_id: str, status: dict) -> dict:
+        """videos.update part=status：没写上的可写字段会被清掉，调用方要给全。"""
+        code, _, raw = self._call("PUT", f"{API}/videos?part=status", json.dumps({"id": video_id, "status": status}).encode(),
+                                  {"Content-Type": "application/json; charset=UTF-8"})
+        return _json(code, raw)
 
     def insert_caption(self, body: dict, path: Path) -> dict:
         boundary = secrets.token_hex(16)
