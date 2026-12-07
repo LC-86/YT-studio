@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# 重出纸飞机道具（前后两层）到本期素材根，并把两张图登记进期目录清单 media.sha256；配方见 channels/raychui/parts/plane.md。需要 RAYCHUI_MEDIA_ROOT。
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+: "${RAYCHUI_MEDIA_ROOT:?需要环境变量 RAYCHUI_MEDIA_ROOT}"
+REL="episodes/02-impeccable/assets/plane"
+"$HERE/../../../parts/parts" make plane --out "$RAYCHUI_MEDIA_ROOT/$REL" --zig-height "${ZIG_HEIGHT:-500}" "$@"
+rm -f "$RAYCHUI_MEDIA_ROOT/$REL/preview.png"  # 合成预览只在调试时看，不进本期素材
+MAN="$HERE/../media.sha256"
+grep -v " $REL/" "$MAN" > "$MAN.tmp" || true
+(cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 "$REL/back.png" "$REL/front.png") >> "$MAN.tmp"
+mv "$MAN.tmp" "$MAN"
+grep " $REL/" "$MAN"

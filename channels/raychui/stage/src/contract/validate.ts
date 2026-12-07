@@ -224,6 +224,13 @@ const checkRoute = (route: Route, layout: Layout | null, out: Problem[]) => {
     } else if (h.fade !== undefined) {
       add(c, `${p}.fade`, "fade 只和 until 一起用（留在纸上的最后几秒淡出）");
     }
+    if (h.from !== undefined) {
+      if (h.onPage !== true && h.onPage !== "before") add(c, `${p}.from`, "from 只和 onPage: true 或 \"before\" 一起用（拿起之前从这一刻起留在纸上）");
+      if (h.from >= h.start) add(c, `${p}.from`, `from（${h.from}）必须早于拿起的时刻 start（${h.start}）`);
+      if (h.fadeIn !== undefined && h.from + h.fadeIn > h.start) add(c, `${p}.fadeIn`, `fadeIn（${h.fadeIn}）不能长过 from 到拿起之间（${Math.round((h.start - h.from) * 1000) / 1000} 秒）`);
+    } else if (h.fadeIn !== undefined) {
+      add(c, `${p}.fadeIn`, "fadeIn 只和 from 一起用（拿起之前留在纸上的头几秒淡入）");
+    }
     checkTrack(c, `${p}.rotate`, h.rotate);
   });
   route.sfx.forEach((s, i) => inDur(`sfx[${i}].at`, s.at));

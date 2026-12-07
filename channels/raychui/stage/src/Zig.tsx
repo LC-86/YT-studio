@@ -113,15 +113,21 @@ const ItemView: React.FC<{item: Item; p: ReturnType<typeof holdPlacement>; style
   </div>
 );
 
-/** holds[].onPage 的道具此刻是否留在纸上：拿着的时候不算；拿起之前看 true / "before"，放下之后看 true / "after"（写了 until 时只到那一刻） */
-export const onPageNow = (h: {onPage?: boolean | "before" | "after"; start: number; end: number; until?: number}, t: number): boolean => {
+/** holds[].onPage 的道具此刻是否留在纸上：拿着的时候不算；拿起之前看 true / "before"（写了 from 时从那一刻起），放下之后看 true / "after"（写了 until 时只到那一刻） */
+export const onPageNow = (h: {onPage?: boolean | "before" | "after"; start: number; end: number; until?: number; from?: number}, t: number): boolean => {
   if (!h.onPage || (t >= h.start && t < h.end)) return false;
   if (h.until !== undefined && t >= h.until) return false;
+  if (h.from !== undefined && t < h.from) return false;
   return t < h.start ? h.onPage !== "after" : h.onPage !== "before";
 };
 
-/** holds[].fade：放下后留在纸上的最后 fade 秒，不透明度从 1 线性降到 0（到 until 正好看不见）；其余时刻为 1 */
-export const pageFade = (h: {end: number; until?: number; fade?: number}, t: number): number => {
+/** holds[].fade：放下后留在纸上的最后 fade 秒，不透明度从 1 线性降到 0（到 until 正好看不见）；
+ *  holds[].fadeIn：拿起之前从 from 起的 fadeIn 秒，不透明度从 0 线性升到 1；其余时刻为 1 */
+export const pageFade = (h: {start?: number; end: number; until?: number; fade?: number; from?: number; fadeIn?: number}, t: number): number => {
+  if (h.start !== undefined && t < h.start) {
+    if (h.from === undefined || h.fadeIn === undefined) return 1;
+    return Math.max(0, Math.min(1, (t - h.from) / h.fadeIn));
+  }
   if (h.until === undefined || h.fade === undefined || t < h.end) return 1;
   return Math.max(0, Math.min(1, (h.until - t) / h.fade));
 };

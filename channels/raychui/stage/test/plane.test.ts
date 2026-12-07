@@ -104,6 +104,31 @@ describe("纸飞机：格式与校验", () => {
     expect(b.ok ? "" : formatProblems(b.problems)).toMatch(/fade 只和 until 一起用/);
   });
 
+  it("from、fadeIn：拿起之前只从 from 起留在纸上、头 fadeIn 秒淡入；只和 true / before 一起用，要早于 start", () => {
+    const h = {item: "plane-front", start: 38, end: 45.9, onPage: "before" as const, from: 37, fadeIn: 0.4};
+    expect([10, 36.9, 37, 37.5, 38, 46].map((t) => onPageNow(h, t))).toEqual([false, false, true, true, false, false]);
+    expect([37, 37.2, 37.4, 37.9].map((t) => Math.round(pageFade(h, t) * 100) / 100)).toEqual([0, 0.5, 1, 1]);
+    expect(pageFade({...h, onPage: true, until: 46.3, fade: 0.2} as never, 46.2)).toBeCloseTo(0.5);
+    const ok = flight();
+    for (const x of ok.zig.holds.slice(-2)) Object.assign(x, {onPage: true, from: x.start - 1, fadeIn: 0.4});
+    const v = validateEpisode(data(ok));
+    if (!v.ok) throw new Error(formatProblems(v.problems));
+    const late = flight();
+    const last = late.zig.holds[late.zig.holds.length - 1];
+    Object.assign(last, {onPage: true, from: last.start + 0.5});
+    const a = validateEpisode(data(late));
+    expect(a.ok ? "" : formatProblems(a.problems)).toMatch(/zig\.holds\[\d+\]\.from：from（[\d.]+）必须早于拿起的时刻 start/);
+    const after = flight();
+    const l2 = after.zig.holds[after.zig.holds.length - 1];
+    Object.assign(l2, {onPage: "after", from: l2.start - 1});
+    const b = validateEpisode(data(after));
+    expect(b.ok ? "" : formatProblems(b.problems)).toMatch(/from 只和 onPage: true 或 "before" 一起用/);
+    const alone = flight();
+    Object.assign(alone.zig.holds[alone.zig.holds.length - 1], {onPage: true, fadeIn: 0.3});
+    const c = validateEpisode(data(alone));
+    expect(c.ok ? "" : formatProblems(c.problems)).toMatch(/fadeIn 只和 from 一起用/);
+  });
+
   it("rotate 关键帧倒序、整段序列帧的小炸用 rotate/onPage 都报出位置", () => {
     const r = flight();
     r.zig.holds[r.zig.holds.length - 1].rotate = {keys: [{t: 40, v: 0}, {t: 39, v: 1}]};

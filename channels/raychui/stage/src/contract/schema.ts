@@ -455,6 +455,10 @@ export const routeSchema = z.strictObject({
           until: time().optional(),
           /** 可省（和 until 一起用）：留在纸上的最后这么多秒淡出（不透明度 1 → 0，到 until 正好看不见），不一帧消失 */
           fade: num().refine((v) => v > 0, "fade 必须大于 0").optional(),
+          /** 可省（和 onPage: true / "before" 一起用）：拿起之前只从这一刻（秒）起留在纸上，之前不画（例如每程纸飞机起飞前才铺到脚下） */
+          from: time().optional(),
+          /** 可省（和 from 一起用）：从 from 起这么多秒淡入（不透明度 0 → 1），不一帧冒出来 */
+          fadeIn: num().refine((v) => v > 0, "fadeIn 必须大于 0").optional(),
         }),
       )
       .default([]),

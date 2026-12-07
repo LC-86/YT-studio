@@ -1,0 +1,274 @@
+{
+ "note": "第 08 步音效方案（scripts/sfx08.py 生成，已写进 source/route.src.json 的 sfx，s000–s010 是结束语自带的按钮一串）。rel_db：音效最响 50 毫秒比人声说话电平低多少（K 加权，频道档案「频道声音」）。t：编译后的秒数，供查对。",
+ "voice_speech_dbfs": -19.34,
+ "chain_lift_db": 0.09,
+ "stats": {
+  "body": 26,
+  "outro": 11,
+  "per_min": 2.53,
+  "body_per_min": 1.78
+ },
+ "dropped": [],
+ "sfx": [
+  {
+   "id": "s100",
+   "t": 2.693,
+   "at": "@A-brief+0.213",
+   "kind": "片头",
+   "src": "sfx/kenney/book-place-2.wav",
+   "rel_db": -14,
+   "volume": 0.0817,
+   "what": "简报卡贴上纸（第一件东西）"
+  },
+  {
+   "id": "s101",
+   "t": 11.327,
+   "at": "@A-generic-0.043",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "volume": 0.1247,
+   "what": "一般版页面 Nightwatch 拍出"
+  },
+  {
+   "id": "s102",
+   "t": 77.731,
+   "at": "@B1-67+0.231",
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "volume": 0.0672,
+   "what": "67 条 AI 设计痕迹（计数屏显）"
+  },
+  {
+   "id": "s103",
+   "t": 94.981,
+   "at": "@B2-ai-0.039",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "volume": 0.1073,
+   "what": "“也是 AI”揭晓"
+  },
+  {
+   "id": "s104",
+   "t": 136.576,
+   "at": "@C-def+0.106",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-2.wav",
+   "rel_db": -16,
+   "volume": 0.1398,
+   "what": "好设计的一句话定义"
+  },
+  {
+   "id": "s105",
+   "t": 176.317,
+   "at": "@D-afford-0.043",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "volume": 0.1247,
+   "what": "affordance"
+  },
+  {
+   "id": "s106",
+   "t": 234.744,
+   "at": "@a070+0.674",
+   "kind": "章节转场",
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "rel_db": -15,
+   "volume": 0.1035,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s107",
+   "t": 249.529,
+   "at": "@a075+0.379",
+   "kind": "章节转场",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "rel_db": -15,
+   "volume": 0.127,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s108",
+   "t": 276.451,
+   "at": "@E-same+0.231",
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "volume": 0.0672,
+   "what": "一样重要 = 都不重要"
+  },
+  {
+   "id": "s109",
+   "t": 295.365,
+   "at": "@a087+0.775",
+   "kind": "章节转场",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "rel_db": -15,
+   "volume": 0.1307,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s110",
+   "t": 315.814,
+   "at": "@a092+0.674",
+   "kind": "章节转场",
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "rel_db": -15,
+   "volume": 0.1035,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s111",
+   "t": 343.301,
+   "at": "@F-del-0.039",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "volume": 0.1073,
+   "what": "删掉以后的产品页"
+  },
+  {
+   "id": "s112",
+   "t": 385.736,
+   "at": "@G-both+0.106",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-2.wav",
+   "rel_db": -16,
+   "volume": 0.1398,
+   "what": "都是袋子，长得相反"
+  },
+  {
+   "id": "s113",
+   "t": 426.877,
+   "at": "@C-r34-0.043",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "volume": 0.1247,
+   "what": "三问回访：MISSING 盖章"
+  },
+  {
+   "id": "s114",
+   "t": 459.521,
+   "at": "@I-track+0.231",
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "volume": 0.0672,
+   "what": "三步进度标"
+  },
+  {
+   "id": "s115",
+   "t": 561.661,
+   "at": "@J-dice-0.039",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "volume": 0.1073,
+   "what": "掷骰 → #4"
+  },
+  {
+   "id": "s116",
+   "t": 596.579,
+   "at": "@a173+0.379",
+   "kind": "章节转场",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "rel_db": -15,
+   "volume": 0.127,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s117",
+   "t": 682.506,
+   "at": "@I-detect+0.106",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-2.wav",
+   "rel_db": -16,
+   "volume": 0.1398,
+   "what": "impeccable detect"
+  },
+  {
+   "id": "s118",
+   "t": 697.825,
+   "at": "@a196+0.775",
+   "kind": "章节转场",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "rel_db": -15,
+   "volume": 0.1307,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s119",
+   "t": 703.097,
+   "at": "@A-impec-0.043",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-3.wav",
+   "rel_db": -16,
+   "volume": 0.1247,
+   "what": "Impeccable 版页面"
+  },
+  {
+   "id": "s120",
+   "t": 751.164,
+   "at": "@a207+0.674",
+   "kind": "章节转场",
+   "src": "reference/v11/assets/sfx/whoosh.wav",
+   "rel_db": -15,
+   "volume": 0.1035,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s121",
+   "t": 774.661,
+   "at": "@M-cost+0.231",
+   "kind": "重点",
+   "src": "sfx/kenney/book-place-1.wav",
+   "rel_db": -16,
+   "volume": 0.0672,
+   "what": "2 分钟 vs 1 小时以上"
+  },
+  {
+   "id": "s122",
+   "t": 825.761,
+   "at": "@C-r63-0.039",
+   "kind": "重点",
+   "src": "sfx/kenney/card-place-4.wav",
+   "rel_db": -16,
+   "volume": 0.1073,
+   "what": "钟形曲线 · 两道防线"
+  },
+  {
+   "id": "s123",
+   "t": 832.969,
+   "at": "@a228+0.379",
+   "kind": "章节转场",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "rel_db": -15,
+   "volume": 0.127,
+   "what": "纸飞机离地"
+  },
+  {
+   "id": "s124",
+   "t": 862.035,
+   "at": "@a236+0.775",
+   "kind": "章节转场",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "rel_db": -15,
+   "volume": 0.1307,
+   "what": "说完拉远到全景"
+  },
+  {
+   "id": "s125",
+   "t": 862.15,
+   "at": "@a236+0.89",
+   "kind": "拉远铺底",
+   "src": "sfx/made/zoom-air.wav",
+   "rel_db": -16,
+   "volume": 0.0492,
+   "what": "拉远时的纸面风声（拉得最快时最响）"
+  }
+ ]
+}
