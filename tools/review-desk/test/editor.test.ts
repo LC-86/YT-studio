@@ -124,6 +124,36 @@ describe("同一版本只有一个编辑上下文（G1）", () => {
     expect(await code(stale)).toBe("not_editor");
   });
 
+  it("四种草稿写入口同一套准入：不带上下文 400 context_required（提交是 bad_request），旧页面 409 not_editor，草稿一字不动", async () => {
+    const t = await boot();
+    const old = await t.openRegistered();
+    const note = await (await t.create(old)).json();
+    await t.openRegistered(); // 接管
+    const before = await t.draft();
+    const api = `/api/videos/${t.sha}`;
+    const writes: [string, string, object?][] = [
+      ["POST", "draft/annotations", { startFrame: 1 }],
+      ["PATCH", `draft/annotations/${note.id}`, { text: "改" }],
+      ["DELETE", `draft/annotations/${note.id}`],
+      ["PUT", "draft/edits", {}],
+      ["POST", "draft/edits/discard"],
+      ["DELETE", "draft/edits/none"],
+      ["PUT", "recheck/none", { result: "resolved" }],
+    ];
+    for (const [method, path, body] of writes) {
+      const url = `${api}/${path}?baseRevision=${before.revision}&opId=${randomUUID()}`;
+      const none = await t.call(method, url, body);
+      expect([method, path, none.status, await code(none)]).toEqual([method, path, 400, "context_required"]);
+      const taken = await t.call(method, `${url}&context=${old}`, body);
+      expect([method, path, taken.status, await code(taken)]).toEqual([method, path, 409, "not_editor"]);
+    }
+    const submitBody = { verdict: "needs-revision", draftRevision: before.revision };
+    const none = await t.call("POST", `${api}/reviews`, submitBody);
+    expect([none.status, await code(none)]).toEqual([400, "bad_request"]);
+    expect(await code(await t.submit(old))).toBe("not_editor");
+    expect(await t.draft()).toEqual(before);
+  });
+
   it("接管后重新载入的草稿是完整的：含另一个页面新增的标注", async () => {
     const t = await boot();
     const a = await t.openManual();

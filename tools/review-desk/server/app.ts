@@ -88,7 +88,10 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
   const contexts = new ReviewContexts(stateDir);
   const editors = new Editors(stateDir);
   const transcripts = new Transcripts(stateDir);
-  const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds));
+  const drafts = new DraftStore(stateDir, (sha, seconds) => transcripts.sentenceTextAt(sha, seconds), {
+    resolveContext: (contextId, sha) => ctx.resolveContext(contextId, sha), // ctx 在下面；只在处理请求时调用
+    checkEditor: (sha, contextId) => editors.check(sha, contextId),
+  });
   const commentOutlet = opts.commentOutlet ?? new FakeCommentOutlet();
   const github = new GithubStatus(commentOutlet);
   void github.check(); // 启动时检查一次本机 GitHub 登录状态
