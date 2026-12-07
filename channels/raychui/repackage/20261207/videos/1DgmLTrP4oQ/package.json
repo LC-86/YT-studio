@@ -1,0 +1,70 @@
+{
+  "videoId": "1DgmLTrP4oQ",
+  "mainKeyword": "claude artifacts",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "Claude Artifacts: Stop Digging Through Old Chats for Your Tools",
+      "titleZh": "Claude Artifacts：别再翻旧对话找你做的小工具",
+      "angle": "处境：做过小工具、每次用都要翻旧对话或书签的人；带次关键词 claude artifacts to app",
+      "thumbnail": {
+        "line1": "PENDING",
+        "line2": "[SET A]",
+        "textZh": "封面待新规范（占位）",
+        "expression": "得意",
+        "prop": "placeholder, cover pending new spec; icon idea: app icon tile",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "Claude Artifacts: 3 Problems Before You Install One as an App",
+      "titleZh": "Claude Artifacts：装成 App 之前要知道的 3 个问题",
+      "angle": "方法框架：装之前逐条核对的三件事；带长尾 claude desktop app",
+      "thumbnail": {
+        "line1": "PENDING",
+        "line2": "[SET B]",
+        "textZh": "封面待新规范（占位）",
+        "expression": "焦虑",
+        "prop": "placeholder, cover pending new spec; icon idea: old-fashioned key",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "Claude Artifacts Use Cases: Which Small Paid Tools Go First",
+      "titleZh": "Claude Artifacts 用途：哪些按月付费的小工具最先被取代",
+      "angle": "具体技巧：拿它替换哪类小工具、哪类别碰；带次关键词 claude artifacts use cases",
+      "thumbnail": {
+        "line1": "PENDING",
+        "line2": "[SET C]",
+        "textZh": "封面待新规范（占位）",
+        "expression": "震惊",
+        "prop": "placeholder, cover pending new spec; icon idea: credit card",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    }
+  ],
+  "description": "Claude Artifacts can now be installed as Mac and Windows apps, with their own icon and window.\nHere are the Claude Artifacts use cases it opens up, and three problems to know first.\n\n• What Claude Artifacts are: pages, charts and little tools Claude builds, with share links, saved data and the tools you've connected to Claude.\n• Claude Artifacts to app in one click: its own icon and window, no packaging, code signing or API key, and edits update the installed app automatically.\n• The five official demo apps you can open in the Claude desktop app, and the permissions an installed app can ask for, up to full computer access.\n• Which small paid tools get hit first, and why CRM and accounting systems won't be replaced anytime soon.\n• Three problems to know first: you're tied to Claude, there's no phone install, and apps aren't reviewed before installation.\n\nChapters\n00:00 Claude Artifacts Can Now Be Installed\n00:20 What Claude Artifacts Are\n01:52 How Install as App Works\n03:01 Demo Apps and Full Computer Access\n04:30 Why This Hits Small Paid Tools First\n07:40 3 Problems Before You Install One\n09:15 The Era of Personal Software\n\nSources\n• Anthropic, its Install as app announcement of November 24, 2026, and its notes on app permissions and on apps not being reviewed before installation.\n• The demo apps built by Anthropic's team, and the apps posted by Felix, an engineer at Anthropic.\n\nNotes\nThe WhatsApp comparison, the small team and the expense tracker are illustrations. When the video was made, Install as app was in beta, rolling out to all plans including the free one, and worked only in Claude Desktop on Mac and Windows. That small paid tools go first, and the six-month prediction, are the narrator's opinions.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#ClaudeArtifacts #ClaudeAI #ClaudeDesktop #AITools",
+  "tags": [
+    "claude artifacts",
+    "claude artifacts to app",
+    "claude artifacts use cases",
+    "claude desktop app",
+    "claude artifacts tutorial",
+    "claude artifacts explained",
+    "claude artifacts app",
+    "claude install as app",
+    "claude artifacts web app",
+    "claude artifacts how to use",
+    "claude desktop artifacts",
+    "claude artifacts examples",
+    "personal software",
+    "claude artefacts",
+    "claude artifcats"
+  ]
+}
