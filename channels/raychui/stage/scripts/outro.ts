@@ -1,6 +1,10 @@
 // 把片尾结束语接到某一期的末尾，写出一份新的本期数据（原数据目录不动）。
 //
 //   npm run outro -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]
+//   npm run outro -- --data <编译产物目录> --outro <outro.json> --out <新目录>
+//
+// 第二种写法用于路线里已经带着结束语的数据（anchors compile 的产物）：只把结束语字幕补进 words.json，
+// 时间取路线里结束语录音开始的时刻；layout.json、route.json 原样复制。
 //
 // --data      本期的 layout.json、route.json、words.json 所在目录
 // --outro     结束语这一组数据的 outro.json（它的 words.json 按其中 words 字段、相对 outro.json 找）
@@ -13,7 +17,7 @@ import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from "
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
-import {attachOutro, type Outro, type OutroWords} from "./lib/outro";
+import {attachOutro, type Outro, type OutroWords, restoreOutroCaptions} from "./lib/outro";
 
 const fail = (msg: string): never => {
   console.error(msg);
@@ -30,9 +34,9 @@ const {values: a} = parseArgs({
     "audio-src": {type: "string"},
   },
 });
-if (!a.data || !a.outro || a.at === undefined || !a.out) {
-  fail("用法：npm run outro -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]");
-}
+const USAGE = `用法：npm run outro -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]
+路线里已经带结束语（anchors compile 的产物）时只补字幕：npm run outro -- --data <编译产物目录> --outro <outro.json> --out <新目录>`;
+if (!a.data || !a.outro || !a.out) fail(USAGE);
 const dataDir = path.resolve(a.data as string);
 const outDir = path.resolve(a.out as string);
 const outroFile = path.resolve(a.outro as string);
@@ -41,13 +45,38 @@ const outro = read(outroFile) as Outro;
 const outroWords = read(path.resolve(path.dirname(outroFile), outro.words)) as OutroWords;
 const data = {layout: read(path.join(dataDir, "layout.json")), route: read(path.join(dataDir, "route.json")), words: read(path.join(dataDir, "words.json"))};
 
-let result: ReturnType<typeof attachOutro>;
+// 路线里已经带着这段结束语：只补字幕
+const restore = () => {
+  const found = restoreOutroCaptions(data.route, data.words, outro, outroWords, a.at === undefined ? undefined : Number(a.at));
+  if (found && (a.tail !== undefined || a["audio-src"] !== undefined)) {
+    throw new Error("本期路线已经带着结束语，这里只补字幕，不收 --tail、--audio-src（要改它们改路线源后重新编译）");
+  }
+  return found;
+};
+
+let result: {data: typeof data; notes: string[]; done: string};
+let restored = false;
 try {
-  result = attachOutro(data, outro, outroWords, {
-    at: Number(a.at),
-    ...(a.tail === undefined ? {} : {tail: Number(a.tail)}),
-    ...(a["audio-src"] ? {audioSrc: a["audio-src"]} : {}),
-  });
+  const found = restore();
+  if (found) {
+    restored = true;
+    result = {
+      data: {...data, words: found.words},
+      notes: found.added ? [] : ["结束语字幕已经在，没有再接"],
+      done: `补上 ${found.added} 句结束语字幕，结束语从 ${found.at} 秒开始`,
+    };
+  } else {
+    if (a.at === undefined) {
+      if (!data.route.front) fail(USAGE);
+      throw new Error("本期路线的前景小炸和这段结束语对不上（动作或录音开始时刻不同），不能只补字幕");
+    }
+    const attached = attachOutro(data, outro, outroWords, {
+      at: Number(a.at),
+      ...(a.tail === undefined ? {} : {tail: Number(a.tail)}),
+      ...(a["audio-src"] ? {audioSrc: a["audio-src"]} : {}),
+    });
+    result = {data: attached.data as typeof data, notes: attached.notes, done: `片长 ${(attached.data.route as any).duration} 秒，结束语从 ${a.at} 秒开始`};
+  }
 } catch (err) {
   fail(`不能接结束语：${(err as Error).message}`);
 }
@@ -58,7 +87,8 @@ for (const n of ["layout.json", "route.json", "words.json"]) {
 }
 mkdirSync(outDir, {recursive: true});
 copyFileSync(path.join(dataDir, "layout.json"), path.join(outDir, "layout.json"));
-writeFileSync(path.join(outDir, "route.json"), `${JSON.stringify(result!.data.route, null, 1)}\n`);
+if (restored) copyFileSync(path.join(dataDir, "route.json"), path.join(outDir, "route.json"));
+else writeFileSync(path.join(outDir, "route.json"), `${JSON.stringify(result!.data.route, null, 1)}\n`);
 writeFileSync(path.join(outDir, "words.json"), `${JSON.stringify(result!.data.words, null, 1)}\n`);
 for (const n of result!.notes) console.log(`提醒：${n}`);
-console.log(`完成：${outDir}（片长 ${result!.data.route.duration} 秒，结束语从 ${a.at} 秒开始）`);
+console.log(`完成：${outDir}（${result!.done}）`);

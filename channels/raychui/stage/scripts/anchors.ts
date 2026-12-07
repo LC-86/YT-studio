@@ -421,6 +421,11 @@ const run = () => {
     const target = path.join(out, "words.json");
     if (path.resolve(wordsFile) !== target) copyFileSync(wordsFile, target);
     console.log(`已编译到 ${out}（layout.json、route.json；words.json 原样带过）`);
+    // align 出的时间表只有正文：路线里有结束语而字幕没有时说一声，免得悄悄丢掉
+    const outroAt = done.route.front?.actions?.[0]?.start;
+    if (outroAt !== undefined && !done.words.sentences.some((s) => s.end > outroAt)) {
+      console.warn(`产物 words.json 没有结束语字幕，渲染前先补：npm run outro -- --data ${out} --outro ../outro/outro.json --out <新目录>`);
+    }
   } else if (command === "lift") {
     const dataDir = need(a.data, "data");
     const scriptFile = need(a.script, "script");
