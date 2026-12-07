@@ -66,30 +66,29 @@
    "ease": "cubic"
   },
   {
-   "t": 10.7,
+   "t": 8.95,
    "x": 7424,
    "y": 1457,
    "scale": 2.1
   },
   {
-   "t": 11.2,
-   "x": 7262,
-   "y": 1590,
-   "scale": 2.4,
+   "t": 9.6,
+   "x": 7225,
+   "y": 1595,
+   "scale": 3.2,
    "ease": "cubic"
   },
   {
-   "t": 13.4,
-   "x": 7262,
-   "y": 1590,
-   "scale": 2.4
+   "t": 10.7,
+   "x": 7225,
+   "y": 1595,
+   "scale": 3.2
   },
   {
-   "t": 13.9,
+   "t": 12.9,
    "x": 7640,
    "y": 1560,
-   "scale": 2.05,
-   "ease": "cubic"
+   "scale": 2.05
   },
   {
    "t": 15.3,
@@ -112,15 +111,15 @@
   },
   {
    "t": 17.6,
-   "x": 8368,
-   "y": 1380,
+   "x": 8336,
+   "y": 1476,
    "scale": 2.01,
    "ease": "cubic"
   },
   {
    "t": 20.6,
-   "x": 8368,
-   "y": 1380,
+   "x": 8336,
+   "y": 1476,
    "scale": 2.01
   },
   {
@@ -236,6 +235,18 @@
   "width": 1728,
   "height": 1184
  },
+ "drop": [
+  {
+   "from": 10.71,
+   "to": 12.96,
+   "why": "第 3 句 “Both quarters are right there on the page.” 只是把画面上看得到的再说一遍；删掉后老板的问题直接接第 4 句 “There isn’t even a column for why.”，意思不变、更紧。"
+  },
+  {
+   "from": 20.84,
+   "to": 24.99,
+   "why": "第 7 句 “Felix Rieseberg uses a quarterly review to work through that question.” 是出处交代，Shorts 里不影响听懂办法；出处写在描述里。"
+  }
+ ],
  "zones": {
   "coldOpen": {
    "from": 8.9,

@@ -79,7 +79,7 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 
 **时间轴沿用全片**：Shorts 是全片时间轴上 `from`–`to` 这一段，加上片尾引导 `tail.duration` 秒；纸面内容的显现、小炸的动作、字幕都和全片同一时刻。设计文件里的秒数（`camera[].t`、`cards[].appear`、`zig[].from`、`zones` 里的时刻）都是全片时间。
 
-**分区版式**（写了 `zones`）：渲 Short 合成（`src/ShortLayout.tsx`）。1080×1920 分成近黑上区（钩子问题 → 打勾清单）、左右贴边的画面条（画布镜头按 `frame` 1728×1184 渲染、缩 0.625 倍）、字幕胶带（Kalam 80 px，当前词涂黄）、近黑底栏；尺寸在 `src/shortZones.ts` 的 `ZONES`。冷开场先放全片 `coldOpen` 那一小段，再从 `from` 讲起，音轨同样前接这一段。这时成品的时间轴是「冷开场 + 正文 + 片尾引导」，`stills` 的 `--at`、`--every` 用成品的秒：成品秒 = 冷开场长度 + (全片秒 − `from`)。不写 `zones` 是第一版的整屏版式，只为旧设计保留，频道不再用。
+**分区版式**（写了 `zones`）：渲 Short 合成（`src/ShortLayout.tsx`）。1080×1920 分成近黑上区（钩子问题 → 打勾清单）、左右贴边的画面条（画布镜头按 `frame` 1728×1184 渲染、缩 0.625 倍）、字幕胶带（Kalam 80 px，当前词涂黄）、近黑底栏；尺寸在 `src/shortZones.ts` 的 `ZONES`。冷开场先放全片 `coldOpen` 那一小段，再从 `from` 讲起，音轨同样前接这一段。这时成品的时间轴是「冷开场 + 正文 + 片尾引导」，`stills` 的 `--at`、`--every` 用成品的秒：成品秒 = 冷开场长度 + (全片秒 − `from`)；有删句时见下「删句」。不写 `zones` 是第一版的整屏版式，只为旧设计保留，频道不再用。
 
 **`stills` 自查**：`--every 3` 从 0 起每 3 秒一帧，再加片尾引导最后一帧（只用于分区版式）。总览 `sheet.jpg` 每帧缩到 360 宽、每行 8 张，默认把平台界面的安全区涂红；加 `--ui` 改为叠 Shorts 播放界面示意（`src/ShortsUi.tsx`：右侧按钮列、相关视频链接、频道名、标题），只在截帧里叠，成品不叠。
 
@@ -99,13 +99,16 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 | `camera` | 镜头关键帧，写法同 `route.json` 的 `camera.keys`；第一个不晚于 `from` |
 | `cards` | Shorts 自己的卡片（频道样式，`cardElements`）：`id`、`x y`（左上角，画布坐标）、`width`、可选 `rotate`、`kicker`（小字）、`headline`（大字，`\n` 换行）、`size`（大字字号，默认 74）、`arrow`（`down`/`left`/`right`）、`appear`（拍上纸的时刻；不写就是开头已经在纸上）、`seed`（墨线框形状） |
 | `tail` | 片尾引导：`duration`（1–5 秒）；`actions`：`[{action, facing, duration}]`，从 `to` 起首尾相接；`sfx`：`[{src, at, rel_db}]`，`at` 相对 `to`，`rel_db` 比人声低多少 |
+| `drop` | 删句（只用于分区版式，可省）：`[{from, to, why}]`，`from`/`to` 是要删的那几句的第一句 `start`、最后一句 `end`，`why` 写为什么删。只删整句：切在句子中间、删第一句或最后一句、两处删句之间没留句子、清单的 `at`/`done` 或冷开场落在删掉的部分，都报错。删后冷开场、正文、片尾引导共不超过 60 秒 |
 | `zones` | 分区版式：`coldOpen`（`{from, to}`，在 `from`–`to` 里、不超过 3 秒，可省）；`hook`（`kicker` 小字、`lines` 大字 1–2 行、可选 `badge` 接在最后一行后的红框字、可选 `circle` 接在第一行后的红圈数字）；`list`（可省：`at` 清单出现的时刻、`kicker`、`items` 1–4 项 `[{text, at, done}]`，`at` 起涂黄、`done` 打勾；`at` 不早于上一项，`done` 晚于 `at`、不晚于 `to`）；`cta`（`badge`、`text`，`to` 之后 0.3 秒换进字幕胶带，黄箭头指相关视频链接）。冷开场、正文、片尾引导共不超过 60 秒 |
 
 改排出的数据：只留 `keep` 的站点和装饰组，加一个装饰组 `short-cards` 放卡片；`route.json` 的画面换成 `frame`、镜头换成 `camera`、小炸的动作截到 `to` 再接 `tail.actions`、加 `captions`；前景小炸（结束语）、旁白和音效清空。`data` 和 `make` 先按底座的规则校验改排出的数据。
 
+**删句**（`drop`）：正文按删掉的句子拆成几截，在成品里首尾相接。每处接缝的剪点由 `jointCut`（`scripts/lib/short.ts`）算：停顿取删句前后两个句间空隙里较长的那个、不超过 0.6 秒，前截留到上一句末词之后、后截从下一句首词之前开始，各占约一半，剪点取整到帧；任一边空隙不够 0.06 秒报「接缝太挤」。画面（`src/ShortLayout.tsx`）和音轨（`audioPieces`）用同一份分截帧（`src/shortZones.ts` 的 `pieceFrames`），接缝在同一帧换；音轨在接缝处各多取 10 毫秒做 20 毫秒交叉淡化。删掉的句子不出字幕；冷开场之后的成品秒到全片秒的换算用 `filmTimeAt`、反过来用 `shortTimeOf`。`data`、`stills`、`make` 都打印每处接缝：成品第几秒、全片剪点、停顿、删了哪句和理由，`make` 另写进报告的 `plan.joints`。小炸出画提醒跳过删掉的那几秒。自查时在每处接缝前后各截一帧、用 `silencedetect` 量接缝处的静音，和打印的停顿对照。
+
 **提醒**（`data`、`stills`、`make` 都打印，`make` 另写进报告）：自动去掉了哪些元素；保留的元素里哪些在片尾引导里还在动；哪几秒小炸的脚底或头不在画面里。
 
-**音轨**（`make`，算法在 `scripts/lib/short-audio.ts`）：从成片取 `from` 到最后一个词之后一点（不超过 0.35 秒、不碰下一个词）的混音，两头 10/80 毫秒淡入淡出；接上片尾引导的静音和 `tail.sfx`（电平按频道档案「频道声音」的 K 加权算法，人声取这一段说话时的电平）；整段固定增益母带到 −14 LUFS、4 倍采样率限幅到真峰值 −1 dBTP 以下（同第一期 `sound/mix.py`），再和画面合成（视频流直接拷贝，AAC 320k）。报告写时长、综合响度、真峰值、响度范围、片尾音效实测比人声低多少。
+**音轨**（`make`，算法在 `scripts/lib/short-audio.ts`）：从成片取 `from` 到最后一个词之后一点（不超过 0.35 秒、不碰下一个词）的混音，两头 10/80 毫秒淡入淡出；有删句时按分截取几段首尾相接（见上「删句」）；接上片尾引导的静音和 `tail.sfx`（电平按频道档案「频道声音」的 K 加权算法，人声取这一段说话时的电平）；整段固定增益母带到 −14 LUFS、4 倍采样率限幅到真峰值 −1 dBTP 以下（同第一期 `sound/mix.py`），再和画面合成（视频流直接拷贝，AAC 320k）。报告写时长、综合响度、真峰值、响度范围、片尾音效实测比人声低多少。
 
 `stills` 和 `make` 的临时文件（改排数据、打包、帧、音轨中间件）放 MySSD 的 `/Volumes/MySSD/80-Runtime/tmp/raychui-short-*`，跑完删掉；MySSD 没挂载时报错，不写内置盘。
 

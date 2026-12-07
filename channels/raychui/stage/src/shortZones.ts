@@ -10,6 +10,8 @@ export type ShortZones = {
   duration: number;
   /** 冷开场：先放全片 from–to 这一小段（钩子那一刻），再从正文起点讲起 */
   coldOpen?: {from: number; to: number};
+  /** 删句后正文由几段全片时间拼成（首段从 from 起，末段到 duration，中间的切点对齐到帧）；没删句时不写，就是 from–duration 一段 */
+  pieces?: Array<{from: number; to: number}>;
   /** 上区开头的钩子问题：小字 kicker、大字分行，最后一行后面接红框 badge；circle 是手绘圈住的重点数字 */
   hook: {kicker: string; lines: string[]; badge?: string; circle?: string};
   /** 讲到办法时上区换成清单：at 起换；每项 at 起涂黄（正在讲），done 时打勾 */
@@ -39,19 +41,59 @@ export const ZONES = {
   colors: {dark: "#1D1C1A", paperText: "#FAF6EC", kick: "#E9875F", dim: "#77716A", tick: "#FF2A1F", highlight: "#F5D547", arrow: "#F5D547"},
 } as const;
 
-export const coldLength = (z: ShortZones): number => (z.coldOpen ? z.coldOpen.to - z.coldOpen.from : 0);
+/** 时间换算只用到的几项（音轨那边也用） */
+type Timing = Pick<ShortZones, "from" | "duration" | "coldOpen" | "pieces">;
 
-/** Shorts 的总长（秒）：冷开场 + 正文 + 片尾引导 */
-export const shortLength = (z: ShortZones): number => coldLength(z) + (z.duration - z.from);
+export const coldLength = (z: Timing): number => (z.coldOpen ? z.coldOpen.to - z.coldOpen.from : 0);
+
+/** 正文的各段（全片时间）：删句后是几段，没删句时是 from–duration 一段 */
+export const piecesOf = (z: Timing): Array<{from: number; to: number}> => z.pieces ?? [{from: z.from, to: z.duration}];
+
+/** Shorts 的总长（秒）：冷开场 + 正文（删句后各段之和）+ 片尾引导 */
+export const shortLength = (z: Timing): number => coldLength(z) + piecesOf(z).reduce((s, p) => s + p.to - p.from, 0);
 
 /** 冷开场占几帧 */
-export const coldFrames = (z: ShortZones, fps: number): number => Math.round(coldLength(z) * fps);
+export const coldFrames = (z: Timing, fps: number): number => Math.round(coldLength(z) * fps);
+
+/** 正文每段在全片里的帧范围 [from, to)，at 是这一段在 Shorts 里从第几帧起放（冷开场之后首尾相接）。
+ *  画面（ShortLayout 的 Sequence）和音轨（short-audio）都按这个拼，所以接缝处音画在同一帧切换 */
+export const pieceFrames = (z: Timing, fps: number): Array<{from: number; to: number; at: number}> => {
+  let at = coldFrames(z, fps);
+  return piecesOf(z).map((p) => {
+    const from = Math.round(p.from * fps);
+    const to = Math.round(p.to * fps);
+    const out = {from, to, at};
+    at += to - from;
+    return out;
+  });
+};
+
+/** Shorts 一共几帧 */
+export const shortFrames = (z: Timing, fps: number): number => {
+  const ps = pieceFrames(z, fps);
+  const last = ps[ps.length - 1];
+  return last.at + last.to - last.from;
+};
 
 /** Shorts 第 frame 帧对应的全片时间，以及是不是在冷开场里 */
-export const filmTimeAt = (z: ShortZones, frame: number, fps: number): {t: number; cold: boolean} => {
+export const filmTimeAt = (z: Timing, frame: number, fps: number): {t: number; cold: boolean} => {
   const cf = coldFrames(z, fps);
   if (z.coldOpen && frame < cf) return {t: z.coldOpen.from + frame / fps, cold: true};
-  return {t: z.from + (frame - cf) / fps, cold: false};
+  const ps = pieceFrames(z, fps);
+  let i = ps.length - 1;
+  while (i > 0 && frame < ps[i].at) i--;
+  return {t: piecesOf(z)[i].from + (frame - ps[i].at) / fps, cold: false};
+};
+
+/** 正文里全片时间 t 在 Shorts 里是第几秒；t 被删掉了（在两段之间）或不在正文里时为 null */
+export const shortTimeOf = (z: Timing, t: number, fps: number): number | null => {
+  const ps = pieceFrames(z, fps);
+  const secs = piecesOf(z);
+  for (let i = 0; i < ps.length; i++) {
+    const last = i === ps.length - 1;
+    if (t >= secs[i].from - 1e-9 && (last ? t <= secs[i].to + 1e-9 : t < secs[i].to)) return ps[i].at / fps + (t - secs[i].from);
+  }
+  return null;
 };
 
 type Word = {text: string; start: number; end: number};

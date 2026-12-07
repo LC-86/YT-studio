@@ -3,7 +3,7 @@ import {type CalculateMetadataFunction, Composition} from "remotion";
 import {formatProblems, validateEpisode} from "./contract/validate";
 import {loadFonts} from "./fonts";
 import {ShortLayout, type ShortLayoutProps} from "./ShortLayout";
-import {shortLength, ZONES} from "./shortZones";
+import {shortFrames, ZONES} from "./shortZones";
 import {Stage, type StageProps} from "./Stage";
 import {frameOf, VIDEO} from "./theme";
 
@@ -37,7 +37,7 @@ export const calculateShortMetadata: CalculateMetadataFunction<ShortLayoutProps>
   if (!args.props.short) throw new Error("缺少分区版式（short）；请用 npm run short -- make 渲染");
   const base = await calculateMetadata({...args, props: args.props as StageProps} as never);
   return {
-    durationInFrames: Math.round(shortLength(args.props.short) * VIDEO.fps),
+    durationInFrames: shortFrames(args.props.short, VIDEO.fps),
     width: ZONES.width,
     height: ZONES.height,
     props: {...(base.props as StageProps), short: args.props.short, ...(args.props.ui ? {ui: true} : {})},

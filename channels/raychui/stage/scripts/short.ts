@@ -11,6 +11,8 @@
 //         --every <秒>（分区版式）：从 0 起每隔这么多秒一帧，再加片尾引导的最后一帧。总览默认按安全区涂红；
 //         --ui（分区版式）：改为在画面上叠 Shorts 播放界面示意（src/ShortsUi.tsx），看字和小炸有没有被按钮压住、平台白字清不清楚。
 // 分区版式（Shorts 设计里写了 zones）：渲 Short 合成（src/ShortLayout.tsx），画布镜头画进左右贴边的画面条，冷开场在最前面。
+// 删句（Shorts 设计里写了 drop）：去掉段内整句，正文拆成几截首尾相接；data、stills、make 都打印每处接缝在成片里的秒、
+//       全片里的剪点和停顿，make 另写进报告的 plan.joints。画面和声音用同一份分截（src/shortZones.ts 的 pieceFrames）。
 // make：data（写在临时目录，用完删掉；要留就另跑 data）→ 渲染 → 音轨（scripts/lib/short-audio.ts）→ <输出目录>/<name>.mp4，
 //       报告（帧范围、提醒、时长、响度、片尾音效电平、渲染用时）写进 <name>.report.json。
 //
@@ -95,6 +97,7 @@ const printPlan = (p: ShortPlan) => {
     `${p.name}：全片 ${p.from}–${p.to} 秒${p.coldOpen ? `，冷开场 ${p.coldOpen.from}–${p.coldOpen.to} 秒` : ""}，成片共 ${p.length.toFixed(2)} 秒；字幕 ${p.captions} 条` +
       (p.coldOpen === undefined && p.length === p.duration - p.from ? `；渲染帧 ${p.frames[0]}-${p.frames[1]}` : ""),
   );
+  for (const j of p.joints) console.log(`  删句：成片 ${j.at.toFixed(2)} 秒处接缝（全片 ${j.cut[0]} → ${j.cut[1]}，停顿 ${j.pause} 秒），删了 “${j.dropped}”：${j.why}`);
   for (const w of p.warnings) console.log(`  提醒：${w}`);
 };
 
@@ -224,6 +227,7 @@ const main = async () => {
         audioTo: plan.audioTo,
         sfx: spec.tail.sfx,
         ...(plan.coldOpen ? {coldOpen: plan.coldOpen} : {}),
+        ...(plan.pieces ? {pieces: plan.pieces} : {}),
         video,
         out: final,
         tmpRoot: tmp,

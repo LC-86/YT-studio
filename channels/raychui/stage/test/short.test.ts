@@ -1,7 +1,9 @@
 // 竖版 Shorts（npm run short）：字幕分条和改排数据。第一期试跑时修过的问题各留一条：孤零零的短胶带、切在句子中间。
+// 删句：接缝的切点、拼接后每一帧对应的全片时间、音轨和画面在同一帧切换。
 import {describe, expect, it} from "vitest";
-import {buildShort, chunkSentence, ShortError} from "../scripts/lib/short";
-import {captionAt, filmTimeAt, headerAt, shortLength, type ShortZones, ZONES} from "../src/shortZones";
+import {buildShort, chunkSentence, jointCut, ShortError} from "../scripts/lib/short";
+import {audioPieces, JOINT_FADE} from "../scripts/lib/short-audio";
+import {captionAt, filmTimeAt, headerAt, pieceFrames, shortFrames, shortLength, shortTimeOf, type ShortZones, ZONES} from "../src/shortZones";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
 import {readFixture, v11LibraryRouteRaw} from "./support";
 
@@ -149,5 +151,95 @@ describe("分区版式 zones", () => {
     expect(h.items.map((i) => i.state)).toEqual(["done", "active"]);
     expect(h.items[0].tick).toBeCloseTo(0.4, 6);
     expect(h.items[1].tick).toBe(0);
+  });
+});
+
+describe("删句 drop", () => {
+  const full = () => ({layout: readFixture("v11", "layout.json"), route: v11LibraryRouteRaw(), words: readFixture("v11", "words.json")});
+  // v11 前三句：第一句 5.62 秒说完；第二句（6.5–11.05）6.56 秒开口、10.78 秒说完；第三句 11.28 秒开口、12.62 秒说完
+  const spec = {
+    version: 1,
+    name: "d",
+    from: 0.28,
+    to: 12.62,
+    frame: {...ZONES.picture},
+    captions: {maxChars: 18, maxLines: 2},
+    keep: {stations: ["hook", "analogy"]},
+    zig: [{from: 0, dx: 0, dy: 0}],
+    camera: [{t: 0, x: 820, y: 636, scale: 0.76}],
+    tail: {duration: 2, actions: [{action: "point", facing: "right", duration: 2}]},
+    drop: [{from: 6.5, to: 11.05, why: "举例重复"}],
+    zones: {coldOpen: {from: 2, to: 3}, hook: {kicker: "K", lines: ["L"]}, cta: {badge: "FULL VIDEO", text: "TAP"}},
+  };
+
+  it("切点：停顿取前后两处里长的（最长 0.6 秒）前后各半，不碰被删句子的字，对齐到帧", () => {
+    // 前面停 0.94 秒、后面停 0.5 秒 → 接缝停 0.6 秒：前一句说完后留 0.3 秒，后一句开口前留 0.3 秒，再对齐到 1/60 秒
+    expect(jointCut(5.62, 6.56, 10.78, 11.28)).toEqual({end: 5.917, start: 10.983, pause: 0.594});
+    // 后面只停 0.19 秒（第一期第 3、4 句）：后一句开口前只留 0.13 秒，不带进被删句子的余音，前一句多留一点补上
+    const c = jointCut(9.75, 10.81, 12.87, 13.06);
+    expect(c.start).toBeGreaterThanOrEqual(12.87 + 0.06 - 1 / 120);
+    expect(c.pause).toBeCloseTo(0.6, 1);
+    // 前后都几乎不停：切不开，报错
+    expect(() => jointCut(5, 5.05, 7, 7.04)).toThrow(/接缝太挤/);
+  });
+
+  it("删掉的句子不出字幕；正文变成两段；总长按删后算", () => {
+    const {data, plan, zones} = buildShort(full(), spec);
+    const words = data.words.sentences.flatMap((s: any) => s.lines.flat());
+    expect(words.some((w: any) => w.start > 6 && w.start < 11)).toBe(false);
+    expect(words.some((w: any) => w.start >= 11.28)).toBe(true);
+    expect(plan.pieces).toEqual([{from: 0.28, to: 5.917}, {from: 10.983, to: 14.62}]);
+    expect(zones?.pieces).toEqual(plan.pieces);
+    expect(plan.length).toBeCloseTo(1 + (5.917 - 0.28) + (14.62 - 10.983), 6);
+    expect(plan.joints).toHaveLength(1);
+    expect(plan.joints[0]).toMatchObject({cut: [5.917, 10.983], pause: 0.594, why: "举例重复"});
+    expect(plan.joints[0].dropped.startsWith("Twenty years ago")).toBe(true);
+  });
+
+  const z = (): ShortZones => buildShort(full(), spec).zones!;
+
+  it("拼接后的时刻：接缝前一帧还是前一段，接缝那一帧起是后一段；Shorts 的帧数是各段之和", () => {
+    const ps = pieceFrames(z(), 60);
+    // 冷开场 1 秒 = 60 帧；首段全片第 17–355 帧（0.28–5.917 秒），后一段从全片第 659 帧（10.983 秒）起
+    expect(ps).toEqual([
+      {from: 17, to: 355, at: 60},
+      {from: 659, to: 877, at: 398},
+    ]);
+    expect(filmTimeAt(z(), 397, 60).t).toBeCloseTo(0.28 + 337 / 60, 6);
+    expect(filmTimeAt(z(), 397, 60).t).toBeLessThan(5.917);
+    expect(filmTimeAt(z(), 398, 60)).toEqual({t: 10.983, cold: false});
+    expect(shortFrames(z(), 60)).toBe(398 + 877 - 659);
+    expect(shortTimeOf(z(), 8, 60)).toBeNull();
+    expect(shortTimeOf(z(), 12, 60)).toBeCloseTo(398 / 60 + (12 - 10.983), 6);
+    expect(buildShort(full(), spec).plan.joints[0].at).toBeCloseTo(398 / 60, 3);
+  });
+
+  it("音画对齐：每段声音从画面那一段的第一帧起放，取的正是那一帧的全片时间；接缝两边各多取半个淡化", () => {
+    const zz = z();
+    const audio = audioPieces({...zz, audioTo: 12.97});
+    const ps = pieceFrames(zz, 60);
+    expect(audio[0]).toEqual({src: [2, 3], at: 0, fadeIn: 0.01, fadeOut: 0.08});
+    const main = audio.slice(1);
+    expect(main).toHaveLength(ps.length);
+    main.forEach((a, i) => {
+      const pre = i === 0 ? 0 : JOINT_FADE / 2;
+      // 声音在 Shorts 里的位置 = 画面那一段开始的帧
+      expect(a.at + pre).toBeCloseTo(ps[i].at / 60, 9);
+      // 取的成片时刻 = 画面那一帧对应的全片时刻
+      expect(a.src[0] + pre).toBeCloseTo(ps[i].from / 60, 9);
+      expect(a.src[0] + pre).toBeCloseTo(filmTimeAt(zz, ps[i].at, 60).t, 2);
+    });
+    // 前一段多取半个淡化，正好和后一段早取的半个重叠
+    expect(main[0].src[1] - main[0].src[0]).toBeCloseTo((ps[0].to - ps[0].from) / 60 + JOINT_FADE / 2, 9);
+    expect(main[0].at + (main[0].src[1] - main[0].src[0])).toBeCloseTo(main[1].at + JOINT_FADE, 9);
+    expect(main[1].src[1]).toBe(12.97);
+  });
+
+  it("删半句、删第一句、清单落在删掉的句子里、冷开场用了删掉的句子，都报错", () => {
+    expect(() => buildShort(full(), {...spec, drop: [{from: 8, to: 11.05, why: "x"}]})).toThrow(/删句要删整句/);
+    expect(() => buildShort(full(), {...spec, drop: [{from: 0.28, to: 6, why: "x"}]})).toThrow(/第一句或最后一句/);
+    const list = {at: 8, kicker: "K", items: [{text: "A", at: 11.5, done: 12}]};
+    expect(() => buildShort(full(), {...spec, zones: {...spec.zones, list}})).toThrow(/zones.list.at（8）落在删掉的句子里/);
+    expect(() => buildShort(full(), {...spec, zones: {...spec.zones, coldOpen: {from: 7, to: 8}}})).toThrow(/冷开场.*删掉的句子/);
   });
 });

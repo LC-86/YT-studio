@@ -4,141 +4,142 @@
  "from": 443.45,
  "to": 472.1,
  "captions": {
-  "scale": 2.0,
-  "bottom": 520,
-  "maxChars": 18
+  "maxChars": 18,
+  "maxLines": 2
  },
  "keep": {
   "stations": [
+   "ef",
    "i"
   ]
  },
- "moves": [
-  {
-   "ids": [
-    "I-approach-1",
-    "I-approach-2",
-    "I-approach-3",
-    "I-approach-ring"
-   ],
-   "dx": -316,
-   "dy": 0
-  },
-  {
-   "ids": [
-    "I-load-meter"
-   ],
-   "dx": 369,
-   "dy": -19
-  }
- ],
  "zig": [
   {
    "from": 0,
-   "dx": 1180,
-   "dy": 0
-  },
-  {
-   "from": 447,
    "dx": 0,
-   "dy": 0
-  },
-  {
-   "from": 465,
-   "dx": -316,
    "dy": 0
   }
  ],
  "camera": [
   {
-   "t": 443.45,
-   "x": 8200,
-   "y": 4650,
-   "scale": 0.92
+   "t": 443.0,
+   "x": 6990,
+   "y": 4300,
+   "scale": 2.4
   },
   {
-   "t": 446.0,
-   "x": 8200,
-   "y": 4650,
-   "scale": 0.92
+   "t": 445.6,
+   "x": 6990,
+   "y": 4300,
+   "scale": 2.4
   },
   {
    "t": 447.6,
-   "x": 8415,
-   "y": 4650,
-   "scale": 0.92,
+   "x": 8502,
+   "y": 4686,
+   "scale": 1.15,
    "ease": "cubic"
   },
   {
-   "t": 452.4,
-   "x": 8415,
-   "y": 4650,
-   "scale": 0.92
+   "t": 449.6,
+   "x": 8502,
+   "y": 4686,
+   "scale": 1.15
   },
   {
-   "t": 453.1,
-   "x": 8115,
-   "y": 4767,
-   "scale": 1.6,
+   "t": 450.4,
+   "x": 8700,
+   "y": 4680,
+   "scale": 2.0,
    "ease": "cubic"
   },
   {
-   "t": 456.9,
-   "x": 8115,
-   "y": 4767,
-   "scale": 1.6
+   "t": 452.3,
+   "x": 8700,
+   "y": 4680,
+   "scale": 2.0
   },
   {
-   "t": 460.3,
-   "x": 8500,
-   "y": 4767,
-   "scale": 1.3,
+   "t": 453.0,
+   "x": 8080,
+   "y": 4745,
+   "scale": 2.4,
    "ease": "cubic"
   },
   {
-   "t": 460.7,
-   "x": 8425,
-   "y": 4767,
-   "scale": 1.25,
+   "t": 457.2,
+   "x": 8080,
+   "y": 4745,
+   "scale": 2.4
+  },
+  {
+   "t": 458.6,
+   "x": 8628,
+   "y": 4745,
+   "scale": 2.4,
    "ease": "cubic"
   },
   {
-   "t": 464.4,
-   "x": 8425,
-   "y": 4767,
-   "scale": 1.25
+   "t": 462.6,
+   "x": 8628,
+   "y": 4745,
+   "scale": 2.4
   },
   {
-   "t": 466.4,
-   "x": 9500,
-   "y": 4791,
-   "scale": 1.1,
+   "t": 463.2,
+   "x": 8170,
+   "y": 4745,
+   "scale": 2.4,
    "ease": "cubic"
   },
   {
-   "t": 472.3,
-   "x": 9500,
-   "y": 4791,
-   "scale": 1.1
+   "t": 464.3,
+   "x": 8170,
+   "y": 4745,
+   "scale": 2.4
+  },
+  {
+   "t": 465.4,
+   "x": 9846,
+   "y": 4585,
+   "scale": 1.45,
+   "ease": "cubic"
+  },
+  {
+   "t": 469.2,
+   "x": 9846,
+   "y": 4585,
+   "scale": 1.45
+  },
+  {
+   "t": 469.9,
+   "x": 9736,
+   "y": 4585,
+   "scale": 1.15,
+   "ease": "cubic"
+  },
+  {
+   "t": 472.1,
+   "x": 9736,
+   "y": 4585,
+   "scale": 1.15
+  },
+  {
+   "t": 472.6,
+   "x": 9736,
+   "y": 4500,
+   "scale": 1.15,
+   "ease": "cubic"
   }
  ],
  "cards": [
   {
-   "id": "hook",
-   "x": 7700,
-   "y": 3800,
-   "width": 1000,
-   "rotate": -1.2,
-   "size": 84,
-   "kicker": "PAGE LOADS IN 10 s. WANT 5 s?",
-   "headline": "ASK AI FOR\n200 ms."
-  },
-  {
    "id": "full-video",
-   "x": 9300,
-   "y": 4800,
-   "width": 560,
+   "x": 9420,
+   "y": 4090,
+   "width": 500,
    "rotate": 2,
+   "size": 64,
    "kicker": "THE WHOLE METHOD",
    "headline": "WATCH THE\nFULL VIDEO",
    "arrow": "down",
@@ -167,5 +168,48 @@
     "rel_db": -16
    }
   ]
+ },
+ "frame": {
+  "width": 1728,
+  "height": 1184
+ },
+ "zones": {
+  "coldOpen": {
+   "from": 452.85,
+   "to": 454.2
+  },
+  "hook": {
+   "kicker": "YOUR PAGE TAKES 10 SECONDS TO LOAD.",
+   "lines": [
+    "WANT 5 SECONDS?",
+    "ASK FOR"
+   ],
+   "badge": "200 MS"
+  },
+  "list": {
+   "at": 454.98,
+   "kicker": "IF IT SAYS “IMPOSSIBLE”:",
+   "items": [
+    {
+     "text": "ASK WHAT MUST CHANGE",
+     "at": 457.15,
+     "done": 459.34
+    },
+    {
+     "text": "COMPARE THE APPROACHES",
+     "at": 464.47,
+     "done": 467.1
+    },
+    {
+     "text": "TRY ONE, MEASURE IT",
+     "at": 467.33,
+     "done": 471.75
+    }
+   ]
+  },
+  "cta": {
+   "badge": "FULL VIDEO",
+   "text": "TAP THE\nLINK BELOW"
+  }
  }
 }

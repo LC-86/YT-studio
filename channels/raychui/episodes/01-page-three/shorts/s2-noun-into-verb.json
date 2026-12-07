@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "name": "s2-noun-into-verb",
+ "from": 375.46,
+ "to": 415.29,
+ "captions": {
+  "maxChars": 18,
+  "maxLines": 2
+ },
+ "keep": {
+  "stations": [
+   "h",
+   "home"
+  ]
+ },
+ "hide": [
+  "G-stopwatch",
+  "G-timer"
+ ],
+ "moves": [
+  {
+   "ids": [
+    "H-noun-verb",
+    "H-strike",
+    "H-verb-1",
+    "H-verb-2"
+   ],
+   "dx": 200,
+   "dy": 0
+  }
+ ],
+ "set": [
+  {
+   "id": "H-phone",
+   "fields": {
+    "opacity": {
+     "keys": [
+      {
+       "t": 398.179,
+       "v": 0
+      },
+      {
+       "t": 398.379,
+       "v": 1
+      },
+      {
+       "t": 405.35,
+       "v": 1
+      },
+      {
+       "t": 405.75,
+       "v": 0
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "zig": [
+  {
+   "from": 0,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "from": 381.8,
+   "dx": 200,
+   "dy": 0
+  },
+  {
+   "from": 397.2,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "camera": [
+  {
+   "t": 375.0,
+   "x": 4537,
+   "y": 4485,
+   "scale": 1.3
+  },
+  {
+   "t": 377.8,
+   "x": 4537,
+   "y": 4485,
+   "scale": 1.3
+  },
+  {
+   "t": 378.9,
+   "x": 2367,
+   "y": 4515,
+   "scale": 1.6,
+   "ease": "cubic"
+  },
+  {
+   "t": 381.8,
+   "x": 2367,
+   "y": 4515,
+   "scale": 1.6
+  },
+  {
+   "t": 387.5,
+   "x": 2260,
+   "y": 4740,
+   "scale": 2.1
+  },
+  {
+   "t": 394.6,
+   "x": 2260,
+   "y": 4740,
+   "scale": 2.1
+  },
+  {
+   "t": 395.2,
+   "x": 1426,
+   "y": 4395,
+   "scale": 2.2,
+   "ease": "cubic"
+  },
+  {
+   "t": 397.0,
+   "x": 1426,
+   "y": 4395,
+   "scale": 2.2
+  },
+  {
+   "t": 397.8,
+   "x": 1600,
+   "y": 4630,
+   "scale": 2.4,
+   "ease": "cubic"
+  },
+  {
+   "t": 399.5,
+   "x": 1600,
+   "y": 4630,
+   "scale": 2.4
+  },
+  {
+   "t": 400.5,
+   "x": 1200,
+   "y": 4745,
+   "scale": 1.75,
+   "ease": "cubic"
+  },
+  {
+   "t": 405.3,
+   "x": 1200,
+   "y": 4745,
+   "scale": 1.75
+  },
+  {
+   "t": 406.0,
+   "x": 1380,
+   "y": 4450,
+   "scale": 2.0,
+   "ease": "cubic"
+  },
+  {
+   "t": 408.2,
+   "x": 1380,
+   "y": 4450,
+   "scale": 2.0
+  },
+  {
+   "t": 408.8,
+   "x": 1250,
+   "y": 4600,
+   "scale": 2.0,
+   "ease": "cubic"
+  },
+  {
+   "t": 410.4,
+   "x": 1250,
+   "y": 4600,
+   "scale": 2.0
+  },
+  {
+   "t": 411.6,
+   "x": 2349,
+   "y": 4540,
+   "scale": 1.3,
+   "ease": "cubic"
+  },
+  {
+   "t": 415.29,
+   "x": 3799,
+   "y": 4540,
+   "scale": 1.3
+  },
+  {
+   "t": 415.9,
+   "x": 3950,
+   "y": 4540,
+   "scale": 1.3,
+   "ease": "cubic"
+  }
+ ],
+ "cards": [
+  {
+   "id": "full-video",
+   "x": 3650,
+   "y": 4100,
+   "width": 500,
+   "rotate": 2,
+   "size": 64,
+   "kicker": "THE WHOLE METHOD",
+   "headline": "WATCH THE\nFULL VIDEO",
+   "arrow": "down",
+   "appear": 415.59,
+   "seed": 31
+  }
+ ],
+ "tail": {
+  "duration": 2.6,
+  "actions": [
+   {
+    "action": "slap",
+    "facing": "right",
+    "duration": 0.8
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "duration": 1.8
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx/kenney/card-place-3.wav",
+    "at": 0.3,
+    "rel_db": -16
+   }
+  ]
+ },
+ "frame": {
+  "width": 1728,
+  "height": 1184
+ },
+ "drop": [
+  {
+   "from": 381.75,
+   "to": 387.65,
+   "why": "第 106 句 “Rieseberg borrows a trick from Tom Kelley and Jonathan Littman’s book The Art of Innovation.” 是出处交代，6 秒全是人名书名，Shorts 里不影响听懂办法；出处写在描述里，书的封面在画面上还看得到。"
+  }
+ ],
+ "zones": {
+  "coldOpen": {
+   "from": 387.6,
+   "to": 389.3
+  },
+  "hook": {
+   "kicker": "ASK AI FOR A HOME PAGE,",
+   "lines": [
+    "YOU GET THE",
+    "USUAL"
+   ],
+   "badge": "LAYOUT."
+  },
+  "list": {
+   "at": 391.8,
+   "kicker": "WHO ELSE HAS TO STOP A STRANGER?",
+   "items": [
+    {
+     "text": "TRAILER EDITOR",
+     "at": 394.83,
+     "done": 396.9
+    },
+    {
+     "text": "SHORT-FORM CREATOR",
+     "at": 397.08,
+     "done": 399.33
+    },
+    {
+     "text": "WINDOW DESIGNER",
+     "at": 399.52,
+     "done": 405.14
+    }
+   ]
+  },
+  "cta": {
+   "badge": "FULL VIDEO",
+   "text": "TAP THE\nLINK BELOW"
+  }
+ }
+}

@@ -1,11 +1,11 @@
 // 竖版 Shorts 的分区版式（频道档案「Shorts」）：近黑上区（钩子问题 → 随口播打勾的清单）、
 // 左右贴边的画面条（画布镜头）、整条米白胶带上的大字幕、近黑平台底栏。尺寸和时间换算见 shortZones.ts。
-// 画布镜头就是底座 Stage，按 ZONES.picture 的尺寸画好再缩进画面条；冷开场时先放全片里钩子那一小段。
+// 画布镜头就是底座 Stage，按 ZONES.picture 的尺寸画好再缩进画面条；冷开场时先放全片里钩子那一小段；删句后正文是几段拼起来的。
 import React from "react";
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {episodeAsset} from "./elements";
 import {Stage, type StageProps} from "./Stage";
-import {captionAt, coldFrames, filmTimeAt, headerAt, type ItemState, type ShortZones, ZONES} from "./shortZones";
+import {captionAt, coldFrames, filmTimeAt, headerAt, type ItemState, pieceFrames, type ShortZones, ZONES} from "./shortZones";
 import {ShortsUi} from "./ShortsUi";
 import {PUBLIC} from "./theme";
 
@@ -196,6 +196,7 @@ const PictureStrip: React.FC<{props: ShortLayoutProps}> = ({props}) => {
   const {view, picture} = ZONES;
   const k = view.width / picture.width;
   const cf = coldFrames(z, fps);
+  const pieces = pieceFrames(z, fps);
   const stage = <Stage {...props} viewport={picture} embedded />;
   return (
     <div style={{position: "absolute", left: view.x, top: view.y, width: view.width, height: view.height, overflow: "hidden"}}>
@@ -205,9 +206,12 @@ const PictureStrip: React.FC<{props: ShortLayoutProps}> = ({props}) => {
             <Sequence from={-Math.round(z.coldOpen.from * fps)}>{stage}</Sequence>
           </Sequence>
         ) : null}
-        <Sequence from={cf}>
-          <Sequence from={-Math.round(z.from * fps)}>{stage}</Sequence>
-        </Sequence>
+        {/* 正文：删句后是几段全片时间首尾相接（pieceFrames，音轨按同样的帧拼） */}
+        {pieces.map((p, i) => (
+          <Sequence key={i} from={p.at} {...(i < pieces.length - 1 ? {durationInFrames: p.to - p.from} : {})}>
+            <Sequence from={-p.from}>{stage}</Sequence>
+          </Sequence>
+        ))}
       </div>
     </div>
   );

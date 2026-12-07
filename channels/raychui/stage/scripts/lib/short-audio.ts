@@ -1,5 +1,5 @@
 // Shorts 的音轨：从主编验收过的成片里取 from–to 这一段（人声处理链、音效、母带都已做好），
-// 有冷开场时先放成片里冷开场那一小段，再接正文，
+// 有冷开场时先放成片里冷开场那一小段，再接正文（删句后正文是几段，接缝处做 20 毫秒的交叉淡化，按画面的帧拼，音画对齐），
 // 接上片尾引导的静音和音效，整段母带到 −14 LUFS、真峰值不超过 −1 dBTP，再和渲出的竖版画面合成。
 //
 // 电平规定同频道档案「频道声音」：音效比人声低多少 dB 按 K 加权算，人声取说话时的平均电平
@@ -8,8 +8,12 @@
 import {execFileSync, spawnSync} from "node:child_process";
 import {mkdtempSync, rmSync, writeFileSync} from "node:fs";
 import path from "node:path";
+import {pieceFrames, shortFrames, shortTimeOf} from "../../src/shortZones";
 
 const SR = 48000;
+const FPS = 60;
+/** 删句接缝处的交叉淡化（秒）：前一段多取半个、后一段早取半个，在接缝两边各淡 */
+export const JOINT_FADE = 0.02;
 const KW = "highshelf=f=1681:g=4:t=q:w=0.707,highpass=f=38:t=q:w=0.5";
 
 const ff = (args: string[], input?: Buffer): Buffer =>
@@ -90,6 +94,8 @@ export type ShortAudioInput = {
   sfx: Array<{src: string; at: number; rel_db: number}>;
   /** 冷开场：成片里这一小段放在最前面（全片时间轴） */
   coldOpen?: {from: number; to: number};
+  /** 删句后正文的各段（ShortPlan.pieces），没删句时不写 */
+  pieces?: Array<{from: number; to: number}>;
   video: string;
   out: string;
   tmpRoot: string;
@@ -105,33 +111,53 @@ export type ShortAudioReport = {
   sfx: Array<{src: string; at: number; rel_db: number}>;
 };
 
+/** 一段要放进 Shorts 的成片音频：取成片 src 这一段（秒），从 Shorts 的 at 秒起放，开头淡入 fadeIn 秒、结尾淡出 fadeOut 秒 */
+export type AudioPiece = {src: [number, number]; at: number; fadeIn: number; fadeOut: number};
+
+/** Shorts 音轨由哪几段成片音频拼成。位置按画面的帧（pieceFrames）算：每段画面从第 at 帧起放全片第 from 帧，
+ *  音频就从 at/fps 秒起放成片 from/fps 秒的声音，所以接缝处音画在同一帧切换。删句的接缝两边各多取半个 JOINT_FADE 做交叉淡化；
+ *  冷开场开头淡入 10 毫秒、结尾淡出 80 毫秒；正文首段开头淡入 10 毫秒，末段取到 audioTo，结尾淡出 80 毫秒 */
+export const audioPieces = (o: Pick<ShortAudioInput, "from" | "duration" | "coldOpen" | "pieces" | "audioTo">): AudioPiece[] => {
+  const out: AudioPiece[] = [];
+  const cf = Math.round((o.coldOpen ? o.coldOpen.to - o.coldOpen.from : 0) * FPS);
+  if (o.coldOpen) out.push({src: [o.coldOpen.from, o.coldOpen.from + cf / FPS], at: 0, fadeIn: 0.01, fadeOut: 0.08});
+  const ps = pieceFrames(o, FPS);
+  const h = JOINT_FADE / 2;
+  ps.forEach((p, i) => {
+    const first = i === 0;
+    const last = i === ps.length - 1;
+    const a = p.from / FPS - (first ? 0 : h);
+    const b = last ? Math.min(o.audioTo, p.to / FPS) : p.to / FPS + h;
+    out.push({src: [a, b], at: p.at / FPS - (first ? 0 : h), fadeIn: first ? 0.01 : JOINT_FADE, fadeOut: last ? 0.08 : JOINT_FADE});
+  });
+  return out;
+};
+
 export const mixShort = (o: ShortAudioInput): ShortAudioReport => {
   const tmp = mkdtempSync(path.join(o.tmpRoot, "short-audio-"));
   try {
-    const coldN = o.coldOpen ? Math.round((o.coldOpen.to - o.coldOpen.from) * SR) : 0;
-    const n = coldN + Math.round((o.duration - o.from) * SR);
+    const n = Math.round((shortFrames(o, FPS) / FPS) * SR);
+    const coldN = Math.round((pieceFrames(o, FPS)[0].at / FPS) * SR);
     const mix = new Float32Array(n * 2);
-    const fin = Math.round(0.01 * SR);
-    const fout = Math.round(0.08 * SR);
-    /** 把一段音频放在 at（采样点）起，首尾各淡入淡出一点，避免咔声 */
-    const place = (seg: Float32Array, at: number, len: number) => {
-      const m = Math.min(seg.length / 2, len);
+    // 每段成片音频叠进去，首尾按 audioPieces 淡入淡出（接缝处前后两段交叉淡化，避免咔声）
+    for (const p of audioPieces(o)) {
+      const seg = decode(o.film, p.src[0], p.src[1]);
+      const at = Math.round(p.at * SR);
+      const m = Math.min(seg.length / 2, Math.round((p.src[1] - p.src[0]) * SR), n - at);
+      const fin = Math.max(1, Math.round(p.fadeIn * SR));
+      const fout = Math.max(1, Math.round(p.fadeOut * SR));
       for (let i = 0; i < m; i++) {
         const g = Math.min(1, i / fin, (m - 1 - i) / fout);
-        mix[2 * (at + i)] = seg[2 * i] * g;
-        mix[2 * (at + i) + 1] = seg[2 * i + 1] * g;
+        mix[2 * (at + i)] += seg[2 * i] * g;
+        mix[2 * (at + i) + 1] += seg[2 * i + 1] * g;
       }
-    };
-    if (o.coldOpen) place(decode(o.film, o.coldOpen.from, o.coldOpen.to), 0, coldN);
-    const seg = decode(o.film, o.from, o.audioTo);
-    const segN = Math.min(seg.length / 2, n - coldN);
-    place(seg, coldN, segN);
-    const ref = speechDb(seg.subarray(0, segN * 2));
+    }
+    const ref = speechDb(mix.subarray(coldN * 2));
     const placed: ShortAudioReport["sfx"] = [];
     for (const s of o.sfx) {
       const x = decode(path.join(o.mediaRoot, s.src));
       const g = 10 ** ((ref + s.rel_db - peakDb(x)) / 20);
-      const at = coldN + Math.round((o.to + s.at - o.from) * SR);
+      const at = Math.round((shortTimeOf(o, o.to + s.at, FPS) ?? 0) * SR);
       for (let i = 0; i < x.length / 2 && at + i < n; i++) {
         mix[2 * (at + i)] += x[2 * i] * g;
         mix[2 * (at + i) + 1] += x[2 * i + 1] * g;

@@ -13,9 +13,11 @@
 // - 分区版式（zones，频道档案「Shorts」）：竖屏分成近黑上区（钩子问题 → 随口播打勾的清单）、左右贴边的画面条、
 //   整条胶带上的大字幕和近黑平台底栏。这时 frame 是画面条的渲染尺寸（ZONES.picture，1728×1184），底座只画画面，版面由 Short 合成画
 //   （src/ShortLayout.tsx）；coldOpen 是冷开场：先放全片里钩子那一小段，再从 from 讲起。
+// - 删句（drop，只用于分区版式）：正文里拖沓的整句删掉，正文变成几段全片时间首尾相接。切点按 jointCut 定（停顿接近原来的、
+//   不带进被删句子的起音和余音、对齐到帧），画面和音轨按同样的帧拼（src/shortZones.ts 的 pieceFrames），被删的句子不出字幕。
 import {z} from "zod";
 import {sampleKeys} from "../../src/anim";
-import {shortLength, type ShortZones, ZONES} from "../../src/shortZones";
+import {shortLength, shortTimeOf, type ShortZones, ZONES} from "../../src/shortZones";
 import {cutKeys} from "./cut";
 
 type Raw = {layout: any; route: any; words: any};
@@ -83,6 +85,9 @@ export const shortSpecSchema = z.strictObject({
     /** 片尾引导的音效：at 相对 to（秒），rel_db 是比人声低多少（负数，频道档案「频道声音」的电平规定） */
     sfx: z.array(z.strictObject({src: z.string().min(1), at: num(), rel_db: num().refine((v) => v < 0, "rel_db 要是负数")})).default([]),
   }),
+  /** 删句（只用于分区版式）：正文里删掉的整句。每段 from 是第一句的 start、to 是最后一句的 end（同 words.json，可以连删几句），
+   *  why 写为什么删（写进报告和 Shorts.md）。不能删第一句和最后一句（改 from、to 就行）；两段之间至少留一句 */
+  drop: z.array(z.strictObject({from: num(), to: num(), why: z.string().min(1)})).default([]),
   /** 分区版式（频道档案「Shorts」）。写了就按分区版式出片：frame 要是画面条的渲染尺寸 ZONES.picture（1728×1184） */
   zones: z
     .strictObject({
@@ -118,8 +123,12 @@ export type ShortPlan = {
   duration: number;
   /** 分区版式的冷开场（全片时间轴），没有时不写 */
   coldOpen?: {from: number; to: number};
-  /** 成片长度（秒）：冷开场 + 正文 + 片尾引导 */
+  /** 成片长度（秒）：冷开场 + 正文（删句后）+ 片尾引导 */
   length: number;
+  /** 删句后正文的各段（全片时间，切点对齐到帧）；没删句时不写 */
+  pieces?: Array<{from: number; to: number}>;
+  /** 每处删句的接缝：at 是成片里的秒，cut 是全片里前一段的止点和后一段的起点，pause 是接缝处前后两句之间的停顿 */
+  joints: Joint[];
   /** 渲染的帧范围（含两端），给 npm run render 的 --frames */
   frames: [number, number];
   /** 成片音轨取 [audioFrom, audioTo]，audioTo 留一点句尾余音，不带下一句 */
@@ -128,6 +137,8 @@ export type ShortPlan = {
   captions: number;
   warnings: string[];
 };
+
+export type Joint = {at: number; cut: [number, number]; pause: number; dropped: string; why: string};
 
 class ShortError extends Error {}
 const fail = (msg: string): never => {
@@ -298,6 +309,30 @@ export const chunkSentence = (s: any, maxChars: number, maxLines: number): any[]
   });
 };
 
+/** 接缝处的停顿最长几秒 */
+export const JOINT_MAX_PAUSE = 0.6;
+/** 切点离被删句子的字至少几秒：不带进它的起音和余音（逐词时间表的词尾常比真正的余音早几十毫秒） */
+const JOINT_EDGE = 0.06;
+/** 切点离留下的字至少几秒 */
+const JOINT_KEEP = 0.03;
+
+/** 删句的切点。prevEnd 是前一句（留下的）最后一个词说完，dropStart、dropEnd 是被删的句子开口和说完，nextStart 是后一句（留下的）开口。
+ *  接缝处的停顿取原来前后两处停顿里长的那个（最长 JOINT_MAX_PAUSE），前后各分一半，不够分时不越过被删句子的字；切点对齐到帧。
+ *  返回前一段的止点、后一段的起点（全片时间）和接缝处实际的停顿 */
+export const jointCut = (prevEnd: number, dropStart: number, dropEnd: number, nextStart: number, fps = FPS): {end: number; start: number; pause: number} => {
+  const before = dropStart - prevEnd;
+  const after = nextStart - dropEnd;
+  const pause = Math.min(JOINT_MAX_PAUSE, Math.max(before, after));
+  const b = Math.max(0, Math.min(pause / 2, after - JOINT_EDGE));
+  const a = Math.max(0, Math.min(pause - b, before - JOINT_EDGE));
+  const end = r3(Math.round((prevEnd + a) * fps) / fps);
+  const start = r3(Math.round((nextStart - b) * fps) / fps);
+  if (end < prevEnd + JOINT_KEEP || end > dropStart - JOINT_EDGE / 2 || start > nextStart - JOINT_KEEP || start < dropEnd + JOINT_EDGE / 2) {
+    return fail(`删句的接缝太挤（前一句 ${prevEnd} 秒说完、被删的 ${dropStart}–${dropEnd} 秒、后一句 ${nextStart} 秒开口）：前后停顿不够切，换一处删`);
+  }
+  return {end, start, pause: r3(end - prevEnd + (nextStart - start))};
+};
+
 export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan; zones?: ShortZones} => {
   const parsed = shortSpecSchema.safeParse(specIn);
   if (!parsed.success) {
@@ -307,12 +342,14 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   const {layout, route, words} = structuredClone(d);
   const {from, to} = spec;
   if (!(to > from)) fail(`to（${to}）要晚于 from（${from}）`);
-  if (to - from > 60) fail(`正文 ${r3(to - from)} 秒，超过 60 秒（加上片尾引导也不超过 60 秒）`);
+  const drops = [...spec.drop].sort((x, y) => x.from - y.from);
+  if (!drops.length && to - from > 60) fail(`正文 ${r3(to - from)} 秒，超过 60 秒（加上片尾引导也不超过 60 秒）`);
   const duration = r3(to + spec.tail.duration);
   const zs = spec.zones;
+  if (drops.length && !zs) fail("删句 drop 只用于分区版式（Shorts 设计里写 zones）");
   const cold = zs?.coldOpen;
   const coldLen = cold ? r3(cold.to - cold.from) : 0;
-  if (duration - from + coldLen > 60) fail(`${cold ? "冷开场、" : ""}正文加片尾引导共 ${r3(duration - from + coldLen)} 秒，超过 60 秒`);
+  if (!drops.length && duration - from + coldLen > 60) fail(`${cold ? "冷开场、" : ""}正文加片尾引导共 ${r3(duration - from + coldLen)} 秒，超过 60 秒`);
   if (!zs && (spec.captions.scale === undefined || spec.captions.bottom === undefined)) fail("captions 要写 scale 和 bottom（分区版式 zones 才不用写）");
   if (zs) {
     const {width, height} = ZONES.picture;
@@ -338,14 +375,52 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   // ---- 逐词时间表：from–to 里的整句；句子跨过 from 或 to 时报错 ----
   const all: any[] = words.sentences;
   const kept: any[] = [];
-  all.forEach((s, i) => {
+  /** 每段删句里删掉的句子 */
+  const droppedBy: any[][] = drops.map(() => []);
+  const span = (s: any) => {
     const ws = s.lines.flat();
-    const a = ws[0].start;
-    const b = ws[ws.length - 1].end;
-    if (a >= from - 1e-6 && b <= to + 1e-6) kept.push(s);
-    else if (b > from + 1e-6 && a < to - 1e-6) fail(`sentences[${i}]（${a}–${b} 秒说）跨过了起止 ${from}–${to}，起止要落在句子边界`);
+    return {a: ws[0].start as number, b: ws[ws.length - 1].end as number, text: ws.map((w: any) => w.text).join(" ")};
+  };
+  all.forEach((s, i) => {
+    const {a, b} = span(s);
+    if (a >= from - 1e-6 && b <= to + 1e-6) {
+      const k = drops.findIndex((d) => b > d.from + 1e-6 && a < d.to - 1e-6);
+      if (k < 0) kept.push(s);
+      else if (a >= drops[k].from - 1e-6 && b <= drops[k].to + 1e-6) droppedBy[k].push(s);
+      else fail(`sentences[${i}]（${a}–${b} 秒说）跨过了删句 drop[${k}] 的起止 ${drops[k].from}–${drops[k].to}：删句要删整句，起止落在句子边界`);
+    } else if (b > from + 1e-6 && a < to - 1e-6) fail(`sentences[${i}]（${a}–${b} 秒说）跨过了起止 ${from}–${to}，起止要落在句子边界`);
   });
   if (!kept.length) fail(`${from}–${to} 里没有完整的句子`);
+
+  // ---- 删句：每段删句前后留下的句子之间切开，正文变成几段 ----
+  const cuts: Array<{end: number; start: number; pause: number; dropped: string; why: string}> = [];
+  drops.forEach((d, k) => {
+    if (!droppedBy[k].length) fail(`drop[${k}]（${d.from}–${d.to}）里没有完整的句子`);
+    const first = span(droppedBy[k][0]);
+    const last = span(droppedBy[k][droppedBy[k].length - 1]);
+    const prev = kept.filter((s) => span(s).b <= first.a + 1e-6).pop();
+    const next = kept.find((s) => span(s).a >= last.b - 1e-6);
+    if (!prev || !next) fail(`drop[${k}] 删到了正文的第一句或最后一句：改 from、to 就行，不用删句`);
+    if (cuts.length && span(prev).b < cuts[cuts.length - 1].start) fail(`drop[${k - 1}] 和 drop[${k}] 之间没有留下的句子：连着删就写成一段`);
+    const c = jointCut(span(prev).b, first.a, last.b, span(next).a);
+    cuts.push({...c, dropped: droppedBy[k].map((s) => span(s).text).join(" "), why: d.why});
+  });
+  const pieces = drops.length
+    ? cuts.reduce<Array<{from: number; to: number}>>((ps, c) => [...ps.slice(0, -1), {...ps[ps.length - 1], to: c.end}, {from: c.start, to: duration}], [{from, to: duration}])
+    : undefined;
+  /** 全片时间 t 是不是在删掉的那几段里 */
+  const isDropped = (t: number) => cuts.some((c) => t > c.end + 1e-6 && t < c.start - 1e-6);
+  if (drops.length) {
+    const total = r3(coldLen + pieces!.reduce((n, p) => n + p.to - p.from, 0));
+    if (total > 60) fail(`删句后${cold ? "冷开场、" : ""}正文加片尾引导共 ${total} 秒，超过 60 秒`);
+    if (cold && cuts.some((c) => cold.to > c.end + 1e-6 && cold.from < c.start - 1e-6)) fail(`冷开场（${cold.from}–${cold.to}）不能用删掉的句子`);
+    if (zs?.list) {
+      if (isDropped(zs.list.at)) fail(`zones.list.at（${zs.list.at}）落在删掉的句子里`);
+      zs.list.items.forEach((it, i) => {
+        if (isDropped(it.at) || isDropped(it.done)) fail(`zones.list.items[${i}] 的 at 或 done 落在删掉的句子里`);
+      });
+    }
+  }
   const firstWord = kept[0].lines.flat()[0];
   const lastWords = kept[kept.length - 1].lines.flat();
   const lastWord = lastWords[lastWords.length - 1];
@@ -464,6 +539,7 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   };
   // 小炸每秒在画面里的位置：脚底落在画面外时提醒
   for (let s = Math.ceil(from); s <= duration; s += 1) {
+    if (isDropped(s)) continue;
     const c = {
       x: sampleKeys(cam.map((k) => ({t: k.t, v: k.x, ease: k.ease})), s),
       y: sampleKeys(cam.map((k) => ({t: k.t, v: k.y, ease: k.ease})), s),
@@ -479,8 +555,9 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   }
 
   const zones: ShortZones | undefined = zs
-    ? {from, to, duration, ...(cold ? {coldOpen: {...cold}} : {}), hook: zs.hook, ...(zs.list ? {list: zs.list} : {}), cta: zs.cta}
+    ? {from, to, duration, ...(cold ? {coldOpen: {...cold}} : {}), ...(pieces ? {pieces} : {}), hook: zs.hook, ...(zs.list ? {list: zs.list} : {}), cta: zs.cta}
     : undefined;
+  const joints: Joint[] = cuts.map((c) => ({at: r3(shortTimeOf(zones!, c.start, FPS)!), cut: [c.end, c.start], pause: c.pause, dropped: c.dropped, why: c.why}));
   const plan: ShortPlan = {
     name: spec.name,
     from,
@@ -488,6 +565,8 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
     duration,
     ...(cold ? {coldOpen: {...cold}} : {}),
     length: r3(zones ? shortLength(zones) : duration - from),
+    ...(pieces ? {pieces} : {}),
+    joints,
     frames: [Math.round(from * FPS), Math.round(duration * FPS) - 1],
     audioFrom: from,
     audioTo,
