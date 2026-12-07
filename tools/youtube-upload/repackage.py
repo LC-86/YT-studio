@@ -98,6 +98,23 @@ def forbidden_words(config: dict) -> dict:
     return config.get("forbiddenWords") or {}
 
 
+THUMBNAIL_ONLY = "thumbnailOnly"
+
+
+def thumbnail_only(package: dict | None) -> bool:
+    """「只换封面」：标题、标签不动，描述只删含禁用词的行，换的只有缩略图。"""
+    return bool(package) and package.get("scope") == THUMBNAIL_ONLY
+
+
+def is_forbidden_line(line: str, config: dict) -> bool:
+    return any(word.lower() in line.lower() for word in forbidden_words(config))
+
+
+def without_forbidden_lines(text: str, config: dict) -> str:
+    """旧描述去掉含 forbiddenWords 的整行，其余逐字不动。"""
+    return "".join(line for line in text.splitlines(keepends=True) if not is_forbidden_line(line, config))
+
+
 def media_root() -> Path:
     return require_disk(os.environ.get("RAYCHUI_MEDIA_ROOT") or upload.MEDIA_ROOT)
 
@@ -228,6 +245,8 @@ def shape_errors(package) -> list[str]:
                        if not isinstance(thumb.get(name), str)]
     if isinstance(package.get("mainKeyword"), str) and not words(package["mainKeyword"]):
         errors.append("mainKeyword 是空的")
+    if "scope" in package and package["scope"] != THUMBNAIL_ONLY:
+        errors.append(f"scope 只能是 {THUMBNAIL_ONLY}（只换封面）或不写")
     return errors
 
 
@@ -269,19 +288,12 @@ def thumb_text(thumb: dict) -> str:
     return f"{thumb['line1']} {thumb['line2'].replace('[', '').replace(']', '')}"
 
 
-def rule_errors(package: dict, old: dict, config: dict) -> list[str]:
-    """单条视频的频道规范。old 是 snapshot.json 里这条的存档。"""
+def thumb_rule_errors(sets: list[dict], config: dict) -> list[str]:
+    """缩略图的规则：每套的文案和表情，几套的文案、表情、主题物互不相同，文案里没有禁用名和禁用词。"""
     errors = []
-    keyword, description, sets = package["mainKeyword"], package["description"], package["sets"]
-    old_title, old_description = old["snippet"]["title"], old["snippet"].get("description", "")
-    dropped = [w.lower() for w in (*config["forbiddenNames"], *forbidden_words(config))]
-
     for number, item in enumerate(sets, 1):
-        errors += [f"第 {number} 套标题{e}" for e in title_errors(item["title"], keyword)]
         errors += [f"第 {number} 套缩略图{e}" for e in thumb_errors(item["thumbnail"])]
-    # 三套都进「测试和比较」：标题、缩略图文案、表情、主题物都要不一样
-    for label, value in (("标题", lambda i: " ".join(words(i["title"]))),
-                         ("缩略图文案", lambda i: " ".join(words(thumb_text(i["thumbnail"])))),
+    for label, value in (("缩略图文案", lambda i: " ".join(words(thumb_text(i["thumbnail"])))),
                          ("表情", lambda i: i["thumbnail"]["expression"]),
                          ("主题物", lambda i: i["thumbnail"]["prop"].strip().lower())):
         seen: dict[str, int] = {}
@@ -289,6 +301,45 @@ def rule_errors(package: dict, old: dict, config: dict) -> list[str]:
             if value(item) in seen:
                 errors.append(f"第 {seen[value(item)]} 套和第 {number} 套的{label}一样")
             seen.setdefault(value(item), number)
+    text = "\n".join(f"{thumb_text(i['thumbnail'])}\n{i['thumbnail']['textZh']}" for i in sets)
+    for kind, banned_list in (("禁用名", config["forbiddenNames"]), ("禁用词", forbidden_words(config))):
+        errors += [f"缩略图文案里出现{kind} {banned}" for banned in banned_list if banned.lower() in text.lower()]
+    return errors
+
+
+def thumbnail_only_errors(package: dict, old: dict, config: dict) -> list[str]:
+    """只换封面：标题（每套）、标签和旧值一样，描述是旧描述去掉含禁用词的行；缩略图规则照旧。"""
+    snippet = old["snippet"]
+    errors = [f"只换封面：第 {number} 套标题要和旧标题一样" for number, item in enumerate(package["sets"], 1)
+              if item["title"] != snippet["title"]]
+    if not package["titleUnchanged"]:
+        errors.append("只换封面：titleUnchanged 要为真")
+    if package["description"] != without_forbidden_lines(snippet.get("description", ""), config):
+        errors.append("只换封面：描述要是旧描述去掉含禁用词的行，其余逐字不变")
+    if package["tags"] != snippet.get("tags", []):
+        errors.append("只换封面：标签要和旧标签一样")
+    return errors + thumb_rule_errors(package["sets"], config)
+
+
+def rule_errors(package: dict, old: dict, config: dict) -> list[str]:
+    """单条视频的频道规范。old 是 snapshot.json 里这条的存档。"""
+    if thumbnail_only(package):
+        return thumbnail_only_errors(package, old, config)
+    errors = []
+    keyword, description, sets = package["mainKeyword"], package["description"], package["sets"]
+    old_title, old_description = old["snippet"]["title"], old["snippet"].get("description", "")
+    dropped = [w.lower() for w in (*config["forbiddenNames"], *forbidden_words(config))]
+
+    for number, item in enumerate(sets, 1):
+        errors += [f"第 {number} 套标题{e}" for e in title_errors(item["title"], keyword)]
+    # 三套都进「测试和比较」：标题、缩略图文案、表情、主题物都要不一样
+    seen: dict[str, int] = {}
+    for number, item in enumerate(sets, 1):
+        value = " ".join(words(item["title"]))
+        if value in seen:
+            errors.append(f"第 {seen[value]} 套和第 {number} 套的标题一样")
+        seen.setdefault(value, number)
+    errors += thumb_rule_errors(sets, config)
     title = default_set(package)["title"]
     if package["titleUnchanged"] and title != old_title:
         errors.append("titleUnchanged 为真，但第 1 套标题和旧标题不一样")
@@ -320,8 +371,7 @@ def rule_errors(package: dict, old: dict, config: dict) -> list[str]:
     if words(keyword) not in [words(t) for t in package["tags"]]:
         errors.append("标签里没有 mainKeyword")
 
-    texts = {"标题": "\n".join(i["title"] for i in sets), "描述": description, "标签": "\n".join(package["tags"]),
-             "缩略图文案": "\n".join(f"{thumb_text(i['thumbnail'])}\n{i['thumbnail']['textZh']}" for i in sets)}
+    texts = {"标题": "\n".join(i["title"] for i in sets), "描述": description, "标签": "\n".join(package["tags"])}
     for kind, banned_list in (("禁用名", config["forbiddenNames"]), ("禁用词", forbidden_words(config))):
         for banned in banned_list:
             errors += [f"{where}里出现{kind} {banned}" for where, text in texts.items() if banned.lower() in text.lower()]
@@ -399,7 +449,7 @@ def check(batch: Path, only: str | None, final: bool) -> int:
     # 批次级：主关键词互不相同（--only 时也和其余各条比）
     users: dict[str, list[str]] = {}
     for video_id, package in packages.items():
-        if not problems[video_id]:
+        if not problems[video_id] and not thumbnail_only(package):
             users.setdefault(" ".join(words(package["mainKeyword"])), []).append(video_id)
 
     failed = passed = pending = 0
@@ -415,7 +465,7 @@ def check(batch: Path, only: str | None, final: bool) -> int:
         package, errors = packages[video_id], list(problems[video_id])
         if not errors:
             errors = rule_errors(package, video, config)
-            others = [i for i in users[" ".join(words(package["mainKeyword"]))] if i != video_id]
+            others = [i for i in users.get(" ".join(words(package["mainKeyword"])), []) if i != video_id]
             if others:
                 errors.append(f"mainKeyword 和别的视频重复：{', '.join(others)}")
             if final:
@@ -554,12 +604,27 @@ def video_section(number: int, video: dict, package: dict | None, error: str, ba
     if package:
         new_cards = "".join(set_card(i, item, data["mainKeyword"], root, duration)
                             for i, item in enumerate(data["sets"], 1))
-        if data.get("titleUnchanged"):
+        if thumbnail_only(data):
+            banner = (f'<div class="same"><strong>只换封面</strong><p>标题不变（三套都用旧标题）、标签不变、'
+                      f'描述不变（只删掉含禁用词的行），只换缩略图。</p>'
+                      f'<p class="pre">{e(why or "理由见《改版说明.md》")}</p></div>')
+        elif data.get("titleUnchanged"):
             banner = (f'<div class="same"><strong>第 1 套标题不变</strong>'
                       f'<p class="pre">{e(why or "理由见《改版说明.md》")}</p></div>')
 
     description = lambda text: f'<p class="pre">{e(text)}</p>'  # noqa: E731
     tags = lambda items: "".join(f"<span class=\"tag\">{e(t)}</span>" for t in items) or '<p class="muted">无</p>'  # noqa: E731
+    old_description = snippet.get("description", "")
+    if thumbnail_only(package):
+        marked = "\n".join(f"<del>{e(line)}</del>" if is_forbidden_line(line, config) else e(line)
+                            for line in old_description.splitlines())
+        description_html = (f"<p>描述不变，只删掉含禁用词的行（划线的那行）。</p>{dropped_notes(old_description, package, config)}"
+                            f'<details><summary>展开描述</summary><p class="pre">{marked}</p></details>')
+        tags_html = f"<p>标签不变。</p>{tags(snippet.get('tags', []))}"
+    else:
+        description_html = (f"{dropped_notes(old_description, package, config)}"
+                            f"<details><summary>展开旧 / 新描述</summary>{pair(description(old_description), description(data.get('description', '')) if package else pending)}</details>")
+        tags_html = pair(tags(snippet.get("tags", [])), tags(data.get("tags", [])) if package else pending)
     reason = ""
     if package:
         reason = (f"<h3>为什么这么改</h3><p>主关键词：<strong>{e(data['mainKeyword'])}</strong></p>"
@@ -574,10 +639,8 @@ def video_section(number: int, video: dict, package: dict | None, error: str, ba
 <p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
 <div class="sets">{old_card}{new_cards}</div>
 {serp_block(root, batch, video_id, package)}
-<h3>描述</h3>{dropped_notes(snippet.get("description", ""), package, config)}
-<details><summary>展开旧 / 新描述</summary>{pair(description(snippet.get("description", "")),
-                                          description(data.get("description", "")) if package else pending)}</details>
-<h3>标签</h3>{pair(tags(snippet.get("tags", [])), tags(data.get("tags", [])) if package else pending)}
+<h3>描述</h3>{description_html}
+<h3>标签</h3>{tags_html}
 {reason}
 </section>"""
 
@@ -608,6 +671,7 @@ section { border-top: 2px solid #ddd; margin-top: 32px; padding-top: 8px; }
 .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-items: start; }
 .sets h4 { margin: 4px 0; color: #666; }
 .set.old { background: #f6f6f6; border-radius: 8px; padding: 0 8px 8px; }
+del { color: #a00; }
 .note { border-left: 4px solid #c47f00; background: #fff6df; padding: 4px 12px; }
 .tag { display: inline-block; background: #eee; border-radius: 10px; padding: 0 8px; margin: 2px; font-size: 13px; }
 .serp img { width: 100%; border: 1px solid #ddd; }
@@ -670,7 +734,9 @@ def page(batch: Path, only: str | None) -> int:
 
     done = [(v, p) for v, p, _ in entries if p]
     unchanged = sum(p["titleUnchanged"] for _, p in done)
+    covers = sum(thumbnail_only(p) for _, p in done)
     summary = f"共 {len(entries)} 条：{len(done) - unchanged} 条改了标题，{unchanged} 条标题不变"
+    summary += f"（其中 {covers} 条只换封面）" if covers else ""
     summary += f"，{len(entries) - len(done)} 条待做。" if len(done) < len(entries) else "。"
 
     grid, sections = [], []
@@ -758,7 +824,7 @@ def load_applied(batch: Path) -> dict:
 
 def status_line(record: dict) -> str:
     words = []
-    for key, name in (("text", "标题"), ("thumbnail", "缩略图")):
+    for key, name in (("text", "描述" if record.get("thumbnailOnly") else "标题"), ("thumbnail", "缩略图")):
         part = record.get(key)
         if not part:
             words.append(f"{name}未换")
@@ -870,14 +936,16 @@ def switch(batch: Path, only: str | None, dry: bool, target: str) -> int:
         else:
             sha = video["thumbnail"]["sha256"]
             need_thumb = need_text or thumb.get("state") in ("new", "unconfirmed")
-        extra_record = {"newText": new} if new else {}
+        # 只换封面的记一笔：状态里的文字部分写“描述”，因为标题和标签不动
+        extra_record = {"newText": new, "thumbnailOnly": thumbnail_only(packages[video_id])} if new else {}
         if need_text:
             if extra_record:
                 note(batch, applied, video_id, **extra_record)
             body = snippet_body(want, live["snippet"])
             wrote = True
             write_part(batch, applied, video_id, "text", target,
-                       "换上新标题、描述、标签" if target == "new" else "换回旧标题、描述、标签",
+                       ("换上去掉禁用行的描述（只换封面）" if extra_record.get("thumbnailOnly") else "换上新标题、描述、标签")
+                       if target == "new" else "换回旧标题、描述、标签",
                        lambda: api.update_snippet(video_id, body), {})
         else:
             print(f"{video_id}：标题、描述、标签已是{'新' if target == 'new' else '旧'}值")

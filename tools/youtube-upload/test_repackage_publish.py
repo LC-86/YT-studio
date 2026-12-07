@@ -286,5 +286,48 @@ class RollbackAndVerifyTest(PublishCase):
         self.assertEqual(self.server.writes, [])
 
 
+class ThumbnailOnlyTest(PublishCase):
+    def setUp(self):
+        super().setUp()
+        package = copy.deepcopy(base.THUMB_ONLY)
+        for item, finished in zip(package["sets"], self.packages["aaa"]["sets"]):
+            item["thumbnail"] = finished["thumbnail"]
+        self.put_package(package)
+        self.stripped = package["description"]
+
+    def test_only_the_thumbnail_and_forbidden_lines_change_and_rollback_restores(self):
+        out = self.ok("apply", "--only=aaa")
+        old = self.original["aaa"]["snippet"]
+        self.assert_live("aaa", {"title": old["title"], "tags": old["tags"], "description": self.stripped})
+        self.assertNotIn("patreon", self.snippet("aaa")["description"].lower())
+        self.assertEqual(self.server.thumbs["aaa"], ("image/png", NEW_PNG))
+        self.assertEqual(self.record("aaa")["status"], "描述已换、缩略图已换")
+        self.assertIn("回读一致", out)
+        out = self.ok("verify", "--only=aaa")
+        self.assertIn("aaa（期望新值）", out)
+        self.server.writes.clear()
+        self.ok("apply", "--only=aaa")
+        self.assertEqual(self.server.writes, [])
+        self.ok("rollback", "--only=aaa")
+        self.assert_live("aaa", old)
+        self.assertEqual(self.server.thumbs["aaa"], ("image/jpeg", self.old_thumb("aaa")))
+        self.assertEqual(self.record("aaa")["status"], "描述已换回、缩略图已换回")
+        self.ok("verify", "--only=aaa")
+
+    def test_without_forbidden_lines_only_the_thumbnail_is_sent(self):
+        clean = base.OLD_DESCRIPTION.replace("Full article: https://www.patreon.com/posts/123\n", "")
+        snapshot = json.loads((self.batch / "snapshot.json").read_text())
+        archived = next(v for v in snapshot["videos"] if v["videoId"] == "aaa")
+        for video in (self.server.videos["aaa"], archived):
+            video["snippet"]["description"] = video["localizations"]["en"]["description"] = clean
+        (self.batch / "snapshot.json").write_text(json.dumps(snapshot))
+        self.server.writes.clear()
+        self.ok("apply", "--only=aaa")
+        self.assertEqual(len(self.server.writes), 1)
+        self.assertIn("/thumbnails/set", self.server.writes[0])
+        self.assertEqual(self.server.updates, [])
+        self.ok("verify", "--only=aaa")
+
+
 if __name__ == "__main__":
     unittest.main()
