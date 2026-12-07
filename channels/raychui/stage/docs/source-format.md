@@ -209,33 +209,37 @@ npm run anchors -- align --script $E/source/script.txt --transcript $D/transcrip
 
 ## 重配音
 
-整轨重录后按这个顺序做：align → compile → validate → 检查工具 → previz。
+整轨重录后，出数据按四步走：
 
-1. 稿子改过就先更新 `source/script.txt`。整轨换了文件名时，改 `source/route.src.json` 的 `audio[0].src`。
-2. 照「对齐」一节转写、对齐，看对齐质量报告。
-3. 用新时间表编译到临时目录：`anchors compile --episode <期目录> --words <新 words.json> --out <临时目录>`。按上节处理错误和警告，改的是 `source/`，直到编译通过。
-4. 校验、检查工具、预演，都对临时目录里的产物做。
-5. 通过后才写回期目录的 `data/`。写之前确认主编没在审片工作台上改这一期，并读 `edits.jsonl`：主编改过的值不覆盖，确需改动要在返修回应里写明（见 `docs/agents/review-desk.md`）。
+1. **转写**新整轨（见「对齐」）。
+2. **`anchors align`**：转写配到配音稿上，`--prev` 给本期 `data/words.json`。输出只有正文，**不含片尾结束语的字幕**。
+3. **`anchors compile`**：用新时间表编译。结束语的表演、录音、音效在路线源里跟 `@outro` 走，编译后自动就位；产物缺结束语字幕时命令会提醒。
+4. **`npm run outro`**（本期路线带结束语时）：接在编译产物后面、不写 `--at`，只把结束语字幕补进 `words.json`，时间取路线里结束语录音开始的时刻；路线和布局原样复制。字幕已经在时不重复接。`--out` 里已有产物时不覆盖，重跑前换目录或删掉旧的。
 
-**结束语字幕目前接不回去。** 源数据的路线里已经有结束语（`front`、录音、音效，跟 `@outro` 走），编译后自动就位；但对齐出的 `words.json` 没有结束语那几句字幕，而 `npm run outro` 发现路线里已有 `front` 会拒绝执行。写回前要核对 `words.json` 末尾是否有结束语字幕；缺了就停下报告，不要交付缺字幕的数据。
+之后的校验、检查工具、预演、写回都用第 4 步的目录（路线不带结束语时用第 3 步的）。
 
-第一期只审定过 P06–P07、P17–P19、P27–P28 三段的锚点。拿上面实际转写对齐出的时间表编译全片，会报出其余段落的相撞。所以下面第 3、4 步的例子改用 `stretch` 造的假时间表（P06–P07 拉长 10%，含结束语字幕），照抄可跑通：
+做之前和做完要注意：
+
+- 稿子改过就先更新 `source/script.txt`。整轨换了文件名时，改 `source/route.src.json` 的 `audio[0].src`。
+- 看对齐质量报告；按「编译报告」处理错误和警告，改的是 `source/`，直到编译通过。
+- 通过后才写回期目录的 `data/`。写之前确认主编没在审片工作台上改这一期，并读 `edits.jsonl`：主编改过的值不覆盖，确需改动要在返修回应里写明（见 `docs/agents/review-desk.md`）。
+
+第一期只审定过 P06–P07、P17–P19、P27–P28 三段的锚点。拿实际转写对齐出的时间表编译全片，会报出其余段落的相撞。所以下面的例子不做真转写，改用 `stretch` 造的假时间表（P06–P07 拉长 10%），取其中的正文词当作新整轨的转写结果，照抄可跑通（变量见「命令」）：
 
 ```bash
-npm run anchors -- stretch --words $E/data/words.json --script $E/source/script.txt --paras P06-P07 --factor 1.1 --out $D/stretched/words.json
-npm run anchors -- compile --episode $E --words $D/stretched/words.json --out $D/data --report $D/compile-report
-npm run validate -- --data $D/data --assets $RAYCHUI_MEDIA_ROOT
-../checks/check rules --data $D/data --report $D/rules
-npm run previz -- --data $D/data --assets $RAYCHUI_MEDIA_ROOT --manifest $E/media.sha256 --out $D/previz/previz.mp4
+rm -rf $D/redub
+# 第 1 步的替身：造假的新配音时间，只留正文词作“转写结果”
+npm run anchors -- stretch --words $E/data/words.json --script $E/source/script.txt --paras P06-P07 --factor 1.1 --out $D/redub/stretched.json
+node -e 'const fs=require("fs");const [src,script,out]=process.argv.slice(1);const n=fs.readFileSync(script,"utf8").split(/\s+/).filter((t)=>/[\p{L}\p{N}]/u.test(t)).length;const words=JSON.parse(fs.readFileSync(src)).sentences.flatMap((s)=>s.lines.flat()).slice(0,n);fs.writeFileSync(out,JSON.stringify({words}))' $D/redub/stretched.json $E/source/script.txt $D/redub/transcript.json
+# 第 2–4 步
+npm run anchors -- align --script $E/source/script.txt --transcript $D/redub/transcript.json --prev $E/data/words.json --anchors $E/source --out $D/redub/words.json --report $D/redub/align-report
+npm run anchors -- compile --episode $E --words $D/redub/words.json --out $D/redub/compiled --report $D/redub/compile-report
+npm run outro -- --data $D/redub/compiled --outro ../outro/outro.json --out $D/redub/data
+# 校验、检查工具、预演、看主编是否在改
+npm run validate -- --data $D/redub/data --assets $RAYCHUI_MEDIA_ROOT
+../checks/check rules --data $D/redub/data --report $D/redub/rules
+npm run previz -- --data $D/redub/data --assets $RAYCHUI_MEDIA_ROOT --manifest $E/media.sha256 --out $D/redub/previz/previz.mp4
 (cd ../../../tools/review-desk && npm run lease -- status --episode "$PWD/../../channels/raychui/episodes/01-page-three")   # 退出码 0 空闲，3 主编正在改
 ```
 
 （`lease` 在审片工作台目录运行，新检出先在那里 `npm ci`。）
-
-复现结束语字幕的缺口（接在上面「对齐」和本节命令之后跑）：
-
-```bash
-npm run validate -- --words $D/aligned/words.json    # 对齐出的：165 句 1849 词，只有正文
-npm run validate -- --words $E/data/words.json       # 现有的：168 句 1882 词，末尾 3 句是结束语
-npm run outro -- --data $D/data --outro ../outro/outro.json --at 623.3 --out $D/outro-try || echo "缺口复现，退出码 $?"   # 预期报“本期路线已经有前景小炸（front）”，退出码 1
-```
