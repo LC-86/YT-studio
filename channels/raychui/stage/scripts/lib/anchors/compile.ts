@@ -1,5 +1,6 @@
 // 源数据 + 逐词时间表 → layout.json、route.json（数据进、数据出）。words.json 是正本，这里只读。
 import {validateEpisode} from "../../../src/contract/validate";
+import {type Collision, type Segment, type SegmentTime, collisionText, expandSegments, holdWarnings, idleWaits, moveDuration} from "./camera-segments";
 import {round6} from "./expr";
 import {routeConflicts, walkSpeedWarnings} from "./route-checks";
 import {type EventDef, ResolveError, type TimeValue, createResolver} from "./resolve";
@@ -20,10 +21,14 @@ export type Compiled =
       warnings: string[];
       /** 路线里互相撞上的时间；validate 开着时有冲突就不会走到这里 */
       conflicts: string[];
+      /** 源里的镜头是段表时：每段起止和相撞的运动段 */
+      camera?: {segments: SegmentTime[]; collisions: Collision[]};
+      /** 只作提醒：规则 11「空白等待」候选 */
+      reminders: string[];
       /** 事件的时刻（元素 id、动作 id 等） */
       eventTime: (name: string) => number;
     }
-  | {ok: false; problems: CompileProblem[]; warnings: string[]};
+  | {ok: false; problems: CompileProblem[]; warnings: string[]; collisions?: Collision[]};
 
 const roundNumbers = (v: any): any => {
   if (typeof v === "number") return round6(v);
@@ -80,6 +85,20 @@ export const compile = (source: Source, words: WordsJson, {validate = true} = {}
     });
   }
 
+  // 镜头段：运动段的结束 = 开始 + 采样时长；停留段从上一段结束到下一个运动段开始。内部名字供首尾互相引用
+  const segments: Segment[] = route.camera.segments ?? [];
+  const internal = (i: number) => `camera#${i}`;
+  segments.forEach((s, i) => {
+    const where = label(ROUTE_SRC, `camera.segments[${i}]`);
+    const next = segments.findIndex((x, j) => j > i && x.kind === "move");
+    const def =
+      s.kind === "move"
+        ? {at: s.start, end: `@${internal(i)}+${round6(moveDuration(s))}`}
+        : {at: i === 0 ? 0 : `@${internal(i - 1)}.end`, end: next < 0 ? route.duration : `@${internal(next)}`};
+    define(internal(i), {...def, where});
+    if (s.id !== undefined) define(s.id, {at: `@${internal(i)}`, end: `@${internal(i)}.end`, where});
+  });
+
   const resolver = createResolver(table, events);
   const attempt = (v: TimeValue, where: string): number | null => {
     try {
@@ -134,13 +153,23 @@ export const compile = (source: Source, words: WordsJson, {validate = true} = {}
   for (const [, list] of items) for (const item of list) delete item.id;
 
   if (problems.length) return {ok: false, problems, warnings: table.warnings};
+  const expanded = route.camera.segments ? expandSegments(route.camera.segments, route.duration) : undefined;
+  if (expanded) route.camera = {keys: expanded.keys};
   const out = {layout: roundNumbers(layout), route: roundNumbers(route)};
 
   const conflicts = routeConflicts(out.route, ids);
   const warnings = [...table.warnings, ...walkSpeedWarnings(out.route, ids)];
+  let reminders: string[] = [];
+  if (expanded) {
+    const frameHeight = out.route.frame?.height;
+    warnings.push(...expanded.gaps, ...holdWarnings(expanded.times, frameHeight));
+    reminders = idleWaits(expanded.times, table.words, [...(out.route.zig.actions ?? []), ...(out.route.front?.actions ?? [])]);
+  }
+  const collisions = expanded?.collisions ?? [];
 
   if (validate) {
-    if (conflicts.length) return {ok: false, problems: conflicts.map((message) => ({where: ROUTE_SRC, message})), warnings};
+    const clashes = [...conflicts, ...collisions.map(collisionText)];
+    if (clashes.length) return {ok: false, problems: clashes.map((message) => ({where: ROUTE_SRC, message})), warnings, collisions};
     const r = validateEpisode({layout: out.layout, route: out.route, words});
     if (!r.ok) {
       const names: Record<string, string> = {"layout.json": LAYOUT_SRC, "route.json": ROUTE_SRC};
@@ -151,5 +180,6 @@ export const compile = (source: Source, words: WordsJson, {validate = true} = {}
       };
     }
   }
-  return {ok: true, ...out, words, warnings, conflicts, eventTime: (name) => resolver.event(name, false)};
+  const camera = expanded && {segments: expanded.times, collisions};
+  return {ok: true, ...out, words, warnings, conflicts, camera, reminders, eventTime: (name) => resolver.event(name, false)};
 };

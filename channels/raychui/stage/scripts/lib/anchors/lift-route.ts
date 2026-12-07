@@ -1,12 +1,12 @@
-// 从现有 route.json 生成源数据（迁移）：除镜头外的时间挂到词或事件上。
-// 每类对象的基准按固定顺序挑，命中即用。镜头本阶段原样转成 "=秒数"。
+// 从现有 route.json 生成源数据（迁移）：时间挂到词或事件上，镜头切成段表（lift-camera.ts）。
+// 每类对象的基准按固定顺序挑，命中即用。
 //
 // 两条贯穿全部规则的限制：
 //   不晚于第一个词的时间（0 秒起点）写死成 "=秒数"，不跟配音走；
 //   钉死的事件不能给别人当基准（否则挂在上面的时间跟着钉死），落到下一条规则。
 import {round6} from "./expr";
+import {type UnfollowedMove, liftCamera} from "./lift-camera";
 import {type Appearance, offsetText, wordRef} from "./lift-layout";
-import {routeTimes} from "./source-schema";
 import {type AnchorWord, type WordTable} from "./words";
 
 /** 这么近的词头优先于更近的词尾；写成词而离最近词边界超过它的列进报告 */
@@ -41,7 +41,13 @@ const wordAnchor = (table: WordTable, t: number) => {
   return {expr: `${wordRef(pick.w, pick.tail)}${offsetText(round6(t - pick.at))}`, distance: round6(d(any))};
 };
 
-export const liftRoute = (route: any, table: WordTable, appearances: Appearance[]): {route: any; far: FarRouteAnchor[]} => {
+export type LiftedCamera = {counts: Record<string, number>; unfollowed: UnfollowedMove[]};
+
+export const liftRoute = (
+  route: any,
+  table: WordTable,
+  appearances: Appearance[],
+): {route: any; far: FarRouteAnchor[]; camera: LiftedCamera} => {
   const out = structuredClone(route);
   const far: FarRouteAnchor[] = [];
   const firstWord = Math.min(...table.words.map((w) => w.start));
@@ -192,9 +198,14 @@ export const liftRoute = (route: any, table: WordTable, appearances: Appearance[
   });
   out.duration = outroOrWord(route.duration, "duration");
 
-  // 镜头本阶段原样
-  routeTimes(out, (s) => {
-    if (s.path.startsWith("camera")) s.holder[s.key] = abs(s.holder[s.key]);
+  // ---------- 镜头 ----------
+  const camera = liftCamera(route.camera.keys, route.duration, route.frame?.height, {
+    walks: path.flatMap((k, i) => (departs[i] && !pinned.has(pathId[i]) ? [{id: pathId[i], start: k.t, end: path[i + 1].t}] : [])),
+    actions: actions.map((a, i) => ({id: actionId[i], action: a.action, start: a.start})).filter((a) => !pinned.has(a.id)),
+    fixed,
+    word,
   });
-  return {route: out, far};
+  out.camera = {...out.camera, segments: camera.segments};
+  delete out.camera.keys;
+  return {route: out, far, camera: {counts: camera.counts, unfollowed: camera.unfollowed}};
 };
