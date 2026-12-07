@@ -23,6 +23,9 @@ B=channels/raychui/repackage/20261207
 python3 tools/youtube-upload/repackage.py snapshot $B            # 只读接口；已有存档时不改旧值
 python3 tools/youtube-upload/repackage.py check $B [--only=ID,…] [--final]
 python3 tools/youtube-upload/repackage.py page $B [--only=ID,…]
+python3 tools/youtube-upload/repackage.py apply $B [--only=ID,…] [--dry-run]     # 写线上
+python3 tools/youtube-upload/repackage.py verify $B [--only=ID,…]
+python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run]  # 写线上
 ```
 
 说明见 [tools/youtube-upload/README.md](../../../../tools/youtube-upload/README.md)。

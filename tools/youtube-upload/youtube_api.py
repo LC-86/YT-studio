@@ -204,8 +204,15 @@ class YouTube:
 
     def set_thumbnail(self, video_id: str, path: Path) -> dict:
         url = f"{UPLOAD}/thumbnails/set?{urllib.parse.urlencode({'videoId': video_id, 'uploadType': 'media'})}"
-        status, _, raw = self._call("POST", url, path.read_bytes(), {"Content-Type": "image/png"})
+        kind = "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+        status, _, raw = self._call("POST", url, path.read_bytes(), {"Content-Type": kind})
         return _json(status, raw)
+
+    def update_snippet(self, video_id: str, snippet: dict) -> dict:
+        """videos.update part=snippet：没写上的可写字段会被清掉，调用方要给全。"""
+        code, _, raw = self._call("PUT", f"{API}/videos?part=snippet", json.dumps({"id": video_id, "snippet": snippet}).encode(),
+                                  {"Content-Type": "application/json; charset=UTF-8"})
+        return _json(code, raw)
 
     def update_status(self, video_id: str, status: dict) -> dict:
         """videos.update part=status：没写上的可写字段会被清掉，调用方要给全。"""
