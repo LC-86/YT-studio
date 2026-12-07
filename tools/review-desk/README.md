@@ -3,7 +3,7 @@
 主编边看成片边标注、提交验收意见的本机工具：Node 本机服务 + React 网页。流程层工具，不含任何频道专属内容。规格见 GitHub Issue #15。
 
 - 给 Agent 的操作说明（登记待审版本、读记录、返修回应）在 `docs/agents/review-desk.md`；术语见仓库根目录 `GLOSSARY.md`。本文件讲使用方式背后的行为、接口和实现。
-- 目录：[启动](#启动) · [主编的使用](#主编的使用) · [登记待审版本](#登记待审版本) · [提交验收意见](#提交验收意见) · [提交后自动送达](#提交后自动送达) · [返修登记与复审](#返修登记与复审) · [口播句子与逐词时间表](#口播句子与逐词时间表) · [画面上下文与任务钩子](#画面上下文与任务钩子) · [接口汇总](#接口汇总) · [测试](#测试) · [选型与目录](#选型与目录)
+- 目录：[启动](#启动) · [主编的使用](#主编的使用) · [登记待审版本](#登记待审版本) · [提交验收意见](#提交验收意见) · [提交后自动送达](#提交后自动送达) · [返修登记与复审](#返修登记与复审) · [直接改动与写回](#直接改动与写回) · [口播句子与逐词时间表](#口播句子与逐词时间表) · [画面上下文与任务钩子](#画面上下文与任务钩子) · [接口汇总](#接口汇总) · [测试](#测试) · [选型与目录](#选型与目录)
 
 ## 启动
 
@@ -51,7 +51,7 @@ npm run register -- \
   --ticket 19 \
   --record-dir /abs/path/to/checkout/episodes/ep01/reviews \
   --repo /abs/path/to/checkout \
-  [--word-timing /abs/path/words.json] [--server http://127.0.0.1:5174]
+  [--word-timing /abs/path/words.json] [--episode-data /abs/path/to/checkout/episodes/ep01/data] [--server http://127.0.0.1:5174]
 # 成功：标准输出第一行  登记标识：reg-19-3f2a9c1b7d44   退出码 0
 ```
 
@@ -59,7 +59,7 @@ npm run register -- \
 - 同一个版本（同校验值）重复登记同一张验收票：更新原登记，标识不变，不出现两条；登记到另一张票则是另一条登记。已提交的版本重新登记同一张票，仍不再算待审。
 - 记录目录必须在仓库检出之内：符号链接和 `..` 绕出去的拒，**路径任意一段是 `.git`（任意层级、大小写不论）也拒**；字面路径和真实路径（解开符号链接）各查一次。目录不存在时登记不创建，提交时才创建；**提交时在写入前、建目录后各再查一次真实路径**（登记之后目录可能被换成指向仓库外或 `.git` 的符号链接），不通过就 400 `record_dir_outside_repo`、什么都不写。
 - 登记存在 `<状态目录>/registrations/<标识>.json`，“已提交”存在 `<状态目录>/registration-status/<标识>.json`，都不在任何仓库检出里，也不写回记录。重启服务后待审列表还在。
-- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`previousReviewId`、`previousReviewIds`、`responses`、`recheckItems`（非返修登记依次为 `null`、`[]`、`[]`、`[]`，返修登记见[返修登记与复审](#返修登记与复审)）、`registeredAt`、`updatedAt`。
+- 登记字段：`id`、`sha256`、`videoPath`、`ticket`（整数）、`recordDir`、`repoPath`、`wordTimingPath`（可为 `null`；登记时交给逐词时间表读取，视频旁显示当前句子、标注带 `spokenSentence`；没带则不显示）、`episodeDataDir`（本期数据目录，可为 `null`；见[直接改动与写回](#直接改动与写回)）、`previousReviewId`、`previousReviewIds`、`responses`、`recheckItems`（非返修登记依次为 `null`、`[]`、`[]`、`[]`，返修登记见[返修登记与复审](#返修登记与复审)）、`registeredAt`、`updatedAt`。
 - 从列表进入的版本，提交时记录写进登记的记录目录，记录多 `ticket` 和 `registrationId` 两个字段；**截图存到 `<状态目录>/screenshots/<意见 id>/`，不放进仓库检出**。提交后该版本从待审列表消失。
 - 从列表进入后重启服务：不用重新打开，草稿、播放照常（按校验值找回视频文件），提交带着打开时拿到的审片上下文标识，仍写进登记的记录目录（见[审片上下文](#审片上下文)）。登记带的时间表路径在打开时交给 `Transcripts.set`（`server/app.ts` 的 `ctx.openRegistered`）。
 
@@ -159,6 +159,40 @@ npm run register -- \
 }
 ```
 
+## 直接改动与写回
+
+主编除了写意见，还可以直接改“本期数据”里的值。现在只有两种：字幕里一个词的文字（`caption-text`）和同一句字幕的分行（`caption-lines`）。**本节只是服务端和接口，网页界面还没有。**
+
+**开关**：登记时带 `--episode-data <数据目录>`（绝对路径）。数据目录里要有底座格式的 `words.json`（见[口播句子与逐词时间表](#口播句子与逐词时间表)），它的上一级是“期目录”。数据目录必须在 `--repo` 之内、不能是仓库根、路径里不能有 `.git`、`words.json` 和 `edits.jsonl` 不能经符号链接指到仓库外（400 `episode_data_outside_repo`；`words.json` 缺失或格式不对 422 `episode_data_invalid`）。没带 `--word-timing` 时时间表默认就是 `<数据目录>/words.json`。**不带这个参数时一切照旧**，改动接口一律 409 `edits_unavailable`（手动选片同样）。
+
+**待写改动**：先存进草稿（`draft.edits`，另记它们属于哪个数据目录 `draft.editsDataDir`），不碰任何文件。每条 `{id, kind, file:"words.json", pointer, before, after}`：
+
+| 种类 | `pointer` | `before` / `after` | 规则 |
+|---|---|---|---|
+| `caption-text` | `/sentences/句/lines/行/词/text` | 字符串 | `after` 非空、不含换行、首尾无空白 |
+| `caption-lines` | `/sentences/句/lines` | 每行词数，如 `[5,4]` | 总和相等且等于该句词数；`after` 1–3 行、每行至少 1 个词 |
+
+- 下标从 0 起。**词指针按文件当前的分行定位**，不是套上待写分行之后的；`captions` 接口给每个词带着它的指针。同一次提交里两种改动并存时，先换字、再重新分行，所以提交之后这一句的行内下标会变。
+- 新建时 `before` 必须等于文件当前值，否则 409 `edit_preimage_mismatch`（`error.details.edits` 里带 `current`；指针指不到东西时为 `null`）。
+- 同一指针再改合并成一条（`before` 保留最初的，`after` 取最新的；请求里的 `before` 给文件当前值或页面上正显示的待写值都可以）；改回原值则这条删除。
+- 同一个版本登记到不带数据目录（或另一个数据目录）的地方时，在那边提交不会带走这些改动，它们留在草稿里；在那边新建改动会被拒（409 `edits_unavailable`），`discard` 可清掉。
+
+**提交**（`POST /api/videos/:sha256/reviews`，请求不变）：
+
+1. 逐条重新核对改前值。任一不等 → 409 `edit_preimage_mismatch`（`details.edits` 列每条的 `pointer`、`expected`、`current`），**什么都不写**，草稿保留。
+2. 预备提交日志记下要写的文件和每条改动，记录落盘（记录多一个 `edits` 字段），随即原子写 `words.json`（只替换被改的那几段原文，缩进、数字写法等其余字节不动）、向 `<期目录>/edits.jsonl` 追加每条一行：`{id, at, by:"editor", reviewId, registrationId, file:"data/words.json"（相对期目录）, kind, pointer, before, after}`。
+3. 送达时记录、`words.json`、`edits.jsonl` 在**同一次** Git 提交里（临时索引、不碰别的暂存内容、不跑钩子），提交说明后面加“，直接改动 N 处”，评论多一节「主编直接改动」。提交的是这两个数据文件当时的全部内容。
+4. 中途退出：启动时照日志补写（文件还是改前值就写，已是改后值就跳过）。两者都不是（别处改过）则**不覆盖**，这份意见留在“待补做”里并说明原因，也不记待送达；改动内容在记录的 `edits` 里。
+
+“通过”结论可以带直接改动。没有待写改动时，记录、提交、评论和没有这个功能时一样。
+
+**审片场次租约**：文件 `<git 公共目录>/review-desk/leases/<期目录相对仓库根的路径，/ 换成 __>.json`（期目录就是仓库根时文件名是 `__root__.json`），内容 `{holder:"review-desk", pid, contextId, registrationId, since, heartbeat}`。同一仓库的所有 worktree 看到同一份，不在工作区里。
+
+- 第一条待写改动取得；提交成功、`discard`、改动清空时释放。页面每 60 秒调 `lease/heartbeat` 续期。
+- 过期 = 持有进程不在，或 `heartbeat` 超过 15 分钟；过期租约可直接接管，草稿里的改动不受影响。
+- 同一服务进程里**同一条登记**的新页面（主编刷新、重开）直接接过租约，`since` 不变；别的登记或别的进程有效持有时 409 `lease_held`。
+- 查询：`npm run lease -- status --episode <期目录> [--repo <检出>]`（空闲退出码 0；被有效持有 3；过期 0 并说明）。`npm run lease -- release --episode <期目录> --stale` 只删过期租约，没有删有效租约的命令。路径给绝对路径。
+
 ## 口播句子与逐词时间表
 
 - 视频下方的「口播」栏显示当前画面所在时刻正在说的句子，播放和逐帧都随之更新；句子之间的静音为空白，句中的词间停顿仍显示该句。**没有时间表时整栏不显示**，其余功能不受影响。
@@ -173,7 +207,7 @@ npm run register -- \
 { "words": [ { "text": "Hello", "start": 0.4, "end": 0.8 }, { "text": "there.", "start": 0.8, "end": 1.2 } ] }
 ```
 
-逐词：文字、起、止，单位秒，按起始时间排序，至少一个词。**这是临时格式，不是 #8 的正式格式。** 读取与“词归并成句”都在 `server/transcript.ts`，其余代码只依赖它输出的句子列表 `{text, start, end}`（类型和取句判断在 `shared/sentences.ts`）；格式定稿后只改这里的 `parseWords`。样例：`transcripts/lab-notes-v11.words.json` 对应 v11 样片，词与时间取自样片工程 `src/data/captions.ts`（faster-whisper 对齐的逐词时间，共 105 词，归并成 8 句）。
+逐词：文字、起、止，单位秒，按起始时间排序，至少一个词。**这是临时格式，不是 #8 的正式格式。** 读取与“词归并成句”都在 `server/transcript.ts`，其余代码只依赖它输出的句子列表 `{text, start, end}`（类型和取句判断在 `shared/sentences.ts`）；也认**底座格式** `{"version":1,"sentences":[{"start","end","lines":[[{"text","start","end"},…],…]}]}`：一句一条字幕，`lines` 是分行；句子直接用文件里的句，不再按标点归并（这个格式只有 `server/transcript.ts` 和 `server/captions.ts` 认）。样例：`transcripts/lab-notes-v11.words.json` 对应 v11 样片，词与时间取自样片工程 `src/data/captions.ts`（faster-whisper 对齐的逐词时间，共 105 词，归并成 8 句）。
 
 服务端唯一入口是 `server/transcripts.ts` 的 `Transcripts`：`pathFor(sha)` 取路径，`set(sha, path|null)` 指定或清除，`view(sha)` 读出句子或问题说明，`sentenceTextAt(sha, 秒)` 取句子原文。对应关系存在 `<状态目录>/transcripts.json`，重启后仍在。手动选片、`PUT` 接口、登记待审版本都经 `set`；每次打开都会调用一次（没指定时传 `null`，即清除）。
 
@@ -211,7 +245,7 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, contextIndexPath?, previousRecordPaths?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` / `context_index_invalid` |
+| `POST /api/registrations` `{videoPath, ticket, recordDir, repoPath, wordTimingPath?, episodeDataDir?, contextIndexPath?, previousRecordPaths?, responses?}` | 新登记 201、更新原登记 200，返回登记（另含 `status`、`submittedReviewIds`、`videoMissing`）。400 `invalid_ticket` / `path_not_absolute` / `record_dir_outside_repo` / `episode_data_outside_repo`；422 `episode_data_invalid`；返修登记的拒绝见上节；422 `file_not_found` / 编码类错误 / `not_a_git_repo` / `context_index_invalid` |
 | `GET /api/registrations[?status=all]` | `{registrations}`，默认只含待审，按更新时间从新到旧 |
 | `POST /api/registrations/:id/open` | 从列表进入：打开登记的视频并生成绑定该登记的审片上下文，返回 `{video, registration}`（`video` 含 `contextId`）。404 `registration_not_found`；409 `video_changed`（文件内容和登记时不一致） |
 
@@ -219,17 +253,27 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `POST /api/videos/:sha256/reviews` `{verdict, contextId, draftRevision}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors, delivery, followUps}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete` / `carried_annotation_missing`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）、409 `draft_revision_mismatch`、400 `bad_request`（没带 `draftRevision`）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
+| `POST /api/videos/:sha256/reviews` `{verdict, contextId, draftRevision}` | 提交，201 返回 `{id, verdict, submittedAt, recordPath, recordDir, screenshotDir, record, screenshotErrors, delivery, followUps}`。400 `invalid_verdict`（没选或取值不对）/ `annotation_text_empty`；409 `cannot_approve_with_fixes` / `recheck_incomplete` / `carried_annotation_missing`；400 `bad_request`（没带 `contextId`）、409 `review_context_not_found` / `review_context_mismatch`（见[审片上下文](#审片上下文)）、409 `draft_revision_mismatch`、400 `bad_request`（没带 `draftRevision`）；409 `edit_preimage_mismatch`（见[直接改动与写回](#直接改动与写回)）；`error.details.annotations` 列出相关标注 `{id, startFrame, startSeconds}`。成功后草稿清空 |
 | `PUT/PATCH/DELETE /api/videos/:sha256/reviews/:id` | 一律 405：提交后的意见不能改 |
 | `GET /api/deliveries`、`GET /api/deliveries/:意见id`、`POST /api/deliveries/:意见id/retry` | 见[提交后自动送达](#提交后自动送达) |
 | `GET /api/followups`、`POST /api/followups/:意见id/retry` | 落盘后没做完的后续步骤：列出、补做（见[提交验收意见](#提交验收意见)） |
 | `GET /api/github/status` | GitHub 登录状态 |
 
+直接改动（只有登记带了 `episodeDataDir` 的上下文可用，否则 409 `edits_unavailable`；写接口的 `context`、`baseRevision`、`opId` 和编辑权规则同草稿写接口；规则见[直接改动与写回](#直接改动与写回)）：
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/videos/:sha256/captions?context=` | `{revision, sentences:[{index, start, end, pointer, lines:[[{text, start, end, pointer, changed}]], textChanged, linesChanged, changed}]}`，套上了待写改动 |
+| `PUT /api/videos/:sha256/draft/edits?context=&baseRevision=&opId=` `{kind, pointer, before, after}` | 按指针新建或合并，200 `{edit}`（改回原值时 `edit` 为 `null`）。400 `invalid_edit`；409 `edit_preimage_mismatch` / `lease_held` |
+| `DELETE /api/videos/:sha256/draft/edits/:id?context=&baseRevision=&opId=` | 撤销一条，204；404 `edit_not_found` |
+| `POST /api/videos/:sha256/draft/edits/discard?context=&baseRevision=&opId=` | 放弃本场全部改动并释放租约，204 |
+| `POST /api/videos/:sha256/lease/heartbeat?context=` | 续期：`{held:true, heartbeat}`；没有待写改动为 `{held:false}`。409 `not_editor` / `lease_held` |
+
 复审接口见[返修登记与复审](#返修登记与复审)。
 
 ## 测试
 
-- `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号与操作标识、`editor` 单一编辑者、`lock` 状态目录独占、`video-change` 视频文件变化、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
+- `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号与操作标识、`editor` 单一编辑者、`lock` 状态目录独占、`video-change` 视频文件变化、`edits` 直接改动与写回、`lease` 审片场次租约、`captions` 字幕格式与改动校验、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
 - 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
 - **测试的临时文件在外置盘**：`npm test` 和 `npm run test:e2e` 开始前建 `/Volumes/MySSD/80-Runtime/tmp/review-desk-tests/run-<进程号>-xxxx/` 并把 `TMPDIR` 指向它（`test/support/tmp-root.ts`，vitest 的 `globalSetup` 和 Playwright 的 `globalSetup` 共用），测试里的所有临时目录都落在这里，结束时整个目录删除；上次被强行中断留下的（进程已不在）下次启动时顺手清掉。外置盘没挂载直接报错，不回落写内置盘。
@@ -248,9 +292,51 @@ npm run register -- \
 
 Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务端 TypeScript、Playwright 做浏览器检查（1.64.0）。服务端只用 Node 内置 `http`，没有 Web 框架。
 
-`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`editors.ts`（每个版本的当前编辑上下文）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交一个路径并推送）、`outlets.ts`（评论出口：真实 gh 与假的；任务钩子出口）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`frame-context.ts`（上下文索引的检查和画面上下文计算，纯函数）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`web/src/`：网页（`draftSync.ts` 草稿同步队列（单一编辑者下的失败处理：保留重试 / 失去编辑权只读 / 拒绝作废），`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`、`draft-sync`、`video-change`、`context`；`draft-sync` 在浏览器里给请求注入延迟或失败，复现保存乱序、保存失败、提交等待期编辑等只有浏览器里才有的时序问题）。
+`server/`：`app.ts`（HTTP 服务入口与静态网页）、`routes/`（`videos`、`registrations`、`transcripts`、`drafts`、`recheck`、`reviews`、`deliveries`、`edits` 路由）、`http.ts`（响应与 Range 流）、`contexts.ts`（审片上下文：手动/登记，持久化）、`editors.ts`（每个版本的当前编辑上下文）、`registry.ts`（已打开的视频；`videos` 是校验值到路径的内存映射）、`registrations.ts`（待审版本登记的校验与持久化）、`submissions.ts`（记录落盘后的后续步骤：持久状态、补做、启动恢复）、`delivery.ts`（送达：状态、重试、GitHub 登录状态）、`repo-outlet.ts`（仓库出口：只提交指定的几个路径并推送）、`captions.ts`（底座字幕格式的读、校验、套改动、写回）、`edits.ts`（待写改动的规则与落盘）、`lease.ts`（审片场次租约）、`repo-bounds.ts`（路径必须在仓库检出之内）、`outlets.ts`（评论出口：真实 gh 与假的；任务钩子出口）、`comment.ts`（评论正文与提交说明，纯函数）、`drafts.ts`（标注规则与草稿存储，含复审核对结果，原子写盘）、`recheck.ts`（读上一份意见的记录、核对回应、提交前的复审规则）、`frame-context.ts`（上下文索引的检查和画面上下文计算，纯函数）、`transcript.ts`（逐词时间表读取与归并成句）、`transcripts.ts`（版本到时间表路径的对应）、`reviews.ts`（提交：规则检查、记录原子落盘；截图函数；记录目录作为参数传入）、`media.ts`（媒体探查：ffprobe、SHA-256、按帧号截图）、`main.ts`（启动入口）、`guard.ts`（请求防护）、`pickers.ts`（文件选择出口：真实 osascript 与假的）；`shared/sentences.ts`：句子类型和“某一时刻在说哪一句”的判断（起 ≤ t < 止），不依赖文件系统，服务端（标注记下句子）和网页（显示当前句）共用，边界规则只在这里；`cli/register.ts`：登记命令；`cli/lease.ts`：查租约；`web/src/`：网页（`draftSync.ts` 草稿同步队列（单一编辑者下的失败处理：保留重试 / 失去编辑权只读 / 拒绝作废），`PendingList.tsx` 首页待审列表，`SubmitPanel` 提交面板，`frames.ts` 帧号/秒换算，`Timeline.tsx`、`AnnotationPanel.tsx`、`drafts.ts` 接口客户端）；`test/`：接口测试；`e2e/`：浏览器检查（`frame-step`、`annotations`、`submit`、`transcript`、`registrations`、`delivery`、`recheck`、`draft-sync`、`video-change`、`context`；`draft-sync` 在浏览器里给请求注入延迟或失败，复现保存乱序、保存失败、提交等待期编辑等只有浏览器里才有的时序问题）。
 
 实现备忘：
 
 - 帧数取视频轨帧数（音轨可能比画面长）。网页逐帧跳转落在帧中间 `(n+0.5)/fps`；ffmpeg 按帧截图用 `-ss (n-0.25)/fps`（第 0 帧用 0）。两者用途不同，不要混。
 - 工作台的全部规则写在服务端，网页只管呈现和操作。
+
+## 改后预览：实测
+
+给“改字幕后重渲那一句”用的数字和命令。命令模板在仓库根目录的 `.review-desk.json`（占位符：`{dataDir}`、`{fromFrame}`、`{toFrame}`、`{out}`、`{env:名字}`；按 argv 执行，不过 shell）。审片台目前还没有读它的代码。
+
+**结论**
+
+- 热启动只渲一句：**11–26 秒**。
+- 冷启动（小炸动作库还没取用过）：**4–5 分钟**（246–292 秒），其中动作库取用占 232–267 秒。
+- 片段**带声音**（AAC 48 kHz 立体声），不用另外合成。和整轨 `full-final-paced.wav` 同一时间范围对比，3 句的偏移都是 0 ms（相关系数 ≥ 0.999，比前 3 秒）。
+
+**测量条件**：2026-12-07，Apple M4 Max（16 核，48 GB），仓库和素材在外置盘；第一期数据拷到临时目录；1920×1080、60 fps，渲染并发用默认值。测量时机器上还有别的任务，1 分钟负载约 14–57（开跑时记录），空闲时的耗时没有测。
+
+| 句子 | 遍次 | 帧范围（帧数） | 校验（含 npm 启动） | 小炸取用 | 打包 | 渲染 | 总墙钟 |
+|---|---|---|---|---|---|---|---|
+| 片头（5.12–10.10 秒） | 第 1 遍（冷） | 277–636（360） | 3.3 | 236.0 | 11.4 | 9.5 | **260.5** |
+| 片头 | 第 2 遍（热） | 277–636（360） | 1.2 | 0.0 | 2.2 | 7.3 | **11.0** |
+| 中段（299.78–304.40 秒） | 第 1 遍（冷） | 17956–18294（339） | 0.7 | 231.6 | 2.6 | 10.9 | **246.0** |
+| 中段 | 第 2 遍（热） | 17956–18294（339） | 1.2 | 0.0 | 1.8 | 10.8 | **14.0** |
+| 三行长句（375.46–381.75 秒） | 第 1 遍（冷） | 22497–22935（439） | 0.9 | 267.0 | 5.8 | 17.9 | **291.8** |
+| 三行长句 | 第 2 遍（热） | 22497–22935（439） | 1.4 | 0.0 | 3.0 | 21.0 | **25.8** |
+
+单位是秒；分步时间按命令输出行的到达时刻算。
+
+- 每句用单独的 `--zig-cache` 目录，所以三句的第 1 遍都是冷的；上表命令带 `--manifest ../episodes/01-page-three/media.sha256`。
+- 第一期没有三行字幕（168 句最多两行），“三行长句”是在临时副本里把最长的一句改排成三行。
+- 按 `.review-desk.json` 的 argv（不带 `--manifest`、用默认缓存目录）另跑中段那句：冷 275.9 秒，热 13.3 秒，退出码都是 0。把一个词里的 `o` 改成 `0` 后渲出的画面字幕跟着变了。
+
+**推荐的 argv**（即 `.review-desk.json` 现在的内容），工作目录 `channels/raychui/stage`：
+
+```bash
+npm run -s render -- --data {dataDir} --assets {env:RAYCHUI_MEDIA_ROOT} --frames {fromFrame}-{toFrame} --out {out}
+```
+
+没带 `--manifest`：它是某一期专用的路径，占位符里没有；底座、部件库、音效库的清单照样核对。没带并发数。
+
+**调用方要处理的**
+
+- 帧范围 = `floor(句子 start × 60) − padFrames` 到 `ceil(句子 end × 60) + padFrames`，**两头要截到片子范围内**（不小于 0，不超过 `floor(片长 × 60) − 1`）。第一期第一句算出来是 −30，`--frames -30-326` 会直接报错退出（`Option '--frames' argument is ambiguous`）。超过片尾的情况没有实跑。
+- 小炸取用结果缓存在发起渲染的那个检出的 `channels/raychui/stage/.work/zig/`。只改字幕不会让缓存失效；换了检出、改了路线的小炸部分或动作库，下一次又是 4–5 分钟。调用方的超时要放得下冷启动，界面要能显示在等什么。
+- 前提：`channels/raychui/stage/` 里已 `npm ci`；设了 `RAYCHUI_MEDIA_ROOT`；能运行 `uv`（动作库取用）。`npm ci` 后第一次渲染还要联网下载约 140 MB 的无头浏览器（本次单独下载用了 84 秒，没算进上表）。
+- 进度打印在标准输出；成败看退出码。

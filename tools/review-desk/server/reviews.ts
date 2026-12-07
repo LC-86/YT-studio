@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { chmodSync, closeSync, existsSync, linkSync, mkdirSync, openSync, rmSync, writeSync, fsyncSync } from "node:fs";
 import { join } from "node:path";
 import type { Annotation, Destination, Draft, Rect } from "./drafts.ts";
+import { recordEdits, type PendingEdit, type RecordEdit } from "./edits.ts";
 import type { FrameContext } from "./frame-context.ts";
 import { captureFrame, MediaError, type VideoInfo } from "./media.ts";
 import { checkRecheckComplete, type RecheckEntry, type RecheckItem } from "./recheck.ts";
@@ -52,6 +53,8 @@ export interface ReviewRecord {
   /** 从待审列表进入时才有：验收票号和登记标识。手动选片的记录没有这两项。 */
   ticket?: number;
   registrationId?: string;
+  /** 主编直接改动（随这份意见写进本期数据）。没有改动时没有这个字段。 */
+  edits?: RecordEdit[];
 }
 
 /** 记录已落盘（第一步）。截图、清草稿、送达等后续步骤由 submissions.ts 另做。 */
@@ -74,6 +77,8 @@ export interface SubmitInput {
   /** 复审：返修登记带来的上一份意见标识和要核对的旧标注。 */
   recheck?: { previousReviewIds: string[]; items: RecheckItem[] };
   verdict: unknown;
+  /** 这次提交带走的待写改动（只有带本期数据目录的登记才有）。 */
+  edits?: { dataDir: string; list: PendingEdit[] };
   /** 算每条标注的画面上下文；不给就都是 null。 */
   contextOf?: (a: Annotation) => FrameContext | null;
   now?: Date;
@@ -183,6 +188,7 @@ export function prepareReview(input: SubmitInput): PreparedReview {
     previousReviewIds: input.recheck?.previousReviewIds ?? [],
     recheck,
     ...(input.registration ? { ticket: input.registration.ticket, registrationId: input.registration.id } : {}),
+    ...(input.edits && input.registration ? { edits: recordEdits(input.edits.list, input.edits.dataDir, id, input.registration.id) } : {}),
   };
   return { id, verdict, submittedAt, recordPath: join(recordDir, `${base}.json`), recordDir, record, json: JSON.stringify(record, null, 2) + "\n" };
 }

@@ -1,3 +1,4 @@
+import type { EditSummary } from "./edits.ts";
 import type { FrameContext } from "./frame-context.ts";
 import type { ReviewRecord } from "./reviews.ts";
 
@@ -14,16 +15,29 @@ export function timecode(seconds: number): string {
 /** 评论正文末尾的隐藏标记：含意见标识，重试前用它查这条评论是不是已经发出过（幂等）。 */
 export const reviewMarker = (reviewId: string) => `<!-- review-desk:review=${reviewId} -->`;
 
-export const commitSubject = (ticket: number, verdict: ReviewRecord["verdict"], count: number) =>
-  `验收意见：#${ticket} ${VERDICT_TEXT[verdict]}（${count} 条）`;
+export const commitSubject = (ticket: number, verdict: ReviewRecord["verdict"], count: number, edits = 0) =>
+  `验收意见：#${ticket} ${VERDICT_TEXT[verdict]}（${count} 条）${edits ? `，直接改动 ${edits} 处` : ""}`;
 
 /**
  * 评论正文：记录的可读版本。纯函数：同样的记录得到同样的文字。
  * 含结论、版本校验值前 12 位、按去向分组的条数、逐条（时间码、帧号、口播句子、文字）、
- * 记录文件在仓库里的相对路径和所在提交号。复审的记录另有「上次意见的核对」一节。
+ * 记录文件在仓库里的相对路径和所在提交号。复审的记录另有「上次意见的核对」一节，有直接改动另有「主编直接改动」一节。
  */
-export function buildCommentBody(args: { record: ReviewRecord; relPath: string; commit: string }): string {
+export function buildCommentBody(args: { record: ReviewRecord; relPath: string; commit: string; edits?: EditSummary[] }): string {
   const { record, relPath, commit } = args;
+  const edits = args.edits ?? [];
+  const editSection = edits.length
+    ? [
+        `### 主编直接改动（${edits.length} 处）`,
+        "",
+        ...edits.flatMap((e, i) => [
+          `${i + 1}. ${e.kind === "caption-text" ? "字幕文字" : "字幕分行"}：${clip(e.sentence)}`,
+          `   - 改前：${editValue(e.before)}`,
+          `   - 改后：${editValue(e.after)}`,
+        ]),
+        "",
+      ]
+    : [];
   const fixes = record.annotations.filter((a) => a.destination === "this-episode");
   const rules = record.annotations.filter((a) => a.destination === "channel-rule");
   const item = (a: ReviewRecord["annotations"][number], i: number) => {
@@ -64,6 +78,7 @@ export function buildCommentBody(args: { record: ReviewRecord; relPath: string; 
     `- 条数：共 ${record.annotations.length} 条（本期修改 ${fixes.length} 条 · 频道规则建议 ${rules.length} 条）`,
     `- 记录文件：\`${relPath}\`（提交 \`${commit.slice(0, 12)}\`）`,
     "",
+    ...editSection,
     ...recheckSection,
     ...group("本期修改", fixes),
     ...group("频道规则建议", rules),
@@ -72,6 +87,13 @@ export function buildCommentBody(args: { record: ReviewRecord; relPath: string; 
     reviewMarker(record.id),
   ].join("\n");
 }
+
+const editValue = (v: EditSummary["before"]) => (Array.isArray(v) ? `每行 ${v.join(" / ")} 个词` : v);
+/** 句子原文片段：太长截断。 */
+const clip = (s: string) => {
+  const one = s.replace(/\s+/g, " ");
+  return one.length > 80 ? `${one.slice(0, 80)}…` : one;
+};
 
 const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
 
