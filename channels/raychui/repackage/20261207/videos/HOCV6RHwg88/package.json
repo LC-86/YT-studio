@@ -1,0 +1,64 @@
+{
+  "videoId": "HOCV6RHwg88",
+  "mainKeyword": "intro to large language models",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "Intro to Large Language Models: Karpathy Says It's Just Two Files",
+      "titleZh": "大语言模型入门：Karpathy 说它就是两个文件",
+      "angle": "反常识：全世界追捧的大模型，本质只是一个参数文件加一段运行代码；带次关键词 karpathy intro to large language models 的意思",
+      "thumbnail": {
+        "line1": "140 GB OF",
+        "line2": "[NUMBERS]",
+        "textZh": "140 GB 的数字",
+        "expression": "震惊",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——软盘（参数文件）",
+        "logo": null
+      }
+    },
+    {
+      "title": "Intro to Large Language Models: Pre-Training, SFT and RLHF",
+      "titleZh": "大语言模型入门：预训练、监督微调和人类反馈强化学习",
+      "angle": "方法框架：模型怎么一步步训练出来的三个阶段；带次关键词 how llms work、长尾 rlhf explained simply 的意思",
+      "thumbnail": {
+        "line1": "IT JUST",
+        "line2": "[GUESSES]",
+        "textZh": "它只是在猜",
+        "expression": "怀疑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——填空题卡片",
+        "logo": null
+      }
+    },
+    {
+      "title": "Intro to Large Language Models: Why AI Makes Things Up",
+      "titleZh": "大语言模型入门：AI 为什么会编造",
+      "angle": "具体问题：幻觉从哪来（有损压缩、训练数据里的干扰、只奖励答对的评分方式）；带次关键词 why ai hallucinates",
+      "thumbnail": {
+        "line1": "IS 9.11",
+        "line2": "[BIGGER]?",
+        "textZh": "9.11 更大？",
+        "expression": "坏笑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——天平",
+        "logo": null
+      }
+    }
+  ],
+  "description": "Intro to Large Language Models: Andrej Karpathy says an LLM is just two files, a 140 GB parameter file and the code that runs it.\nHere is his 1-hour talk retold in five ideas: how LLMs work, why AI hallucinates, and where the models are heading.\n\n• How LLMs work for beginners: 10 TB of text, 6,000 GPUs and twelve days of guessing the next word, squeezed into something like a lossy zip file.\n• AI hallucination explained: fake ISBNs, why older models said 9.11 is bigger than 9.9, and the lawyer whose brief had 46 bad citations.\n• Pre-training, SFT and RLHF explained simply: from a word-chain machine to an assistant that matches what people prefer.\n• Why nobody can just open a model and fix it: parameters as knobs, attention, and why GPT-4 knew Tom Cruise's mother but not her son.\n• The LLM OS: Andrej Karpathy's view of the model as an operating system, plus jailbreaks, prompt injection and data poisoning.\n\nChapters\n00:00 Five Ideas From Karpathy's 1-Hour Talk\n00:40 An LLM Is Just Two Files\n01:38 Pre-Training: Guessing the Next Word\n04:06 Tokens and the Endless Word Chain\n04:35 Why AI Hallucinates: Fake ISBNs, 9.11\n07:18 SFT: From Word Chain to Assistant\n09:22 RLHF: Learning What People Prefer\n10:41 Parameters as Knobs: The Perceptron\n12:26 Transformers and Attention\n13:22 Tom Cruise's Mother: One-Way Knowledge\n14:27 System 1 vs System 2: Reasoning Models\n16:03 Multimodal and Custom Models\n17:01 Self-Play: From AlphaGo to DeepSeek R1\n18:41 The LLM as an Operating System\n20:08 Jailbreaks, Prompt Injection, Poisoning\n23:21 What's Under the Hood, in Four Steps\n\nSources\n• Andrej Karpathy, [1hr Talk] Intro to Large Language Models: https://www.youtube.com/watch?v=zjkBMFhNj_g\n• OpenAI, \"Why Language Models Hallucinate\" (2025): https://openai.com/index/why-language-models-hallucinate/\n• Google, \"Attention Is All You Need\" (2017): https://arxiv.org/abs/1706.03762\n• Daniel Kahneman, Thinking, Fast and Slow.\n\nNotes\nKarpathy's talk came out at the end of 2023; what has come true since (reasoning models, multimodal models, agents, DeepSeek R1) is the narrator's look back from today. The umbrella sentence, the bookstore page, the black-dot cards and the sci-fi movie list are illustrations. The Florida brief, the GPT-4 example and the grandma exploit are retold as described in the video. The full article and the prompts mentioned at the end are not included in this description; the public sources are linked above.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#IntroToLargeLanguageModels #AndrejKarpathy #LLM #AIExplained",
+  "tags": [
+    "intro to large language models",
+    "how llms work",
+    "karpathy intro to large language models",
+    "why ai hallucinates",
+    "how llms work for beginners",
+    "llm explained for beginners",
+    "rlhf explained simply",
+    "prompt injection explained",
+    "llm os andrej karpathy",
+    "ai hallucination explained",
+    "how large language models work",
+    "andrej karpathy",
+    "karpathy 1hr talk intro to large language models",
+    "how llm models work",
+    "intro to large langauge models"
+  ]
+}
