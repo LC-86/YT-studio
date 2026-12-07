@@ -167,7 +167,7 @@ export const routeTimes = (route: Record<string, any>, visit: Visit) => {
   list(route.camera?.segments, "camera.segments", ["start"]);
   list(route.zig?.path, "zig.path", ["t"]);
   list(route.zig?.actions, "zig.actions", ["start", "end"]);
-  list(route.zig?.holds, "zig.holds", ["start", "end", "until"]);
+  list(route.zig?.holds, "zig.holds", ["start", "end", "until", "from"]);
   each(route.zig?.holds, "zig.holds", (h, p) => trackTimes(h.rotate, `${p}.rotate`, visit));
   list(route.front?.actions, "front.actions", ["start", "end"]);
   list(route.front?.keys, "front.keys", ["t"]);

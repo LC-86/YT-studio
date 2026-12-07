@@ -8,7 +8,8 @@ RayChui 第二期的期目录。按[频道章程](../../频道章程.md)“存�
 
 - 第 02–05 步做完：主编 2026-12-07 验收英文稿；整轨旁白已录，人声沿用频道现行处理链（第 3 版）。
 - 第 06 步首次排做完：全片画布与路线（占位块）、占位预演、[《素材单.md》](素材单.md)。
-- 第 07 步全部素材做完（试跑）：112 个占位块的写法片段和 142 个素材文件，见[《素材交接.md》](素材交接.md)。下一步是第 08 步换占位块。
+- 第 07 步全部素材做完（试跑）：112 个占位块的写法片段和 142 个素材文件，见[《素材交接.md》](素材交接.md)。
+- 第 08 步整片制作做完（试跑）：占位块全部换成素材，8 处纸飞机，镜头整轨重排（推近读卡），音效，成片第 1 版，见[《整片制作记录.md》](整片制作记录.md)。下一步是第 09 步成片检查。
 
 ## 期目录
 
@@ -21,12 +22,15 @@ RayChui 第二期的期目录。按[频道章程](../../频道章程.md)“存�
 | [英文配音稿.txt](英文配音稿.txt) | 第 04 步 | 定稿，与 `source/script.txt` 相同 |
 | [本期讲述提示.md](本期讲述提示.md)、[旁白时间表.md](旁白时间表.md)、[逐词抽查.md](逐词抽查.md)、[整期旁白交付说明.md](整期旁白交付说明.md)、[对齐质量报告/](对齐质量报告/)、[录音/](录音/) | 第 05 步 | 整轨录制、对齐和核对；`录音/` 是重现用脚本（里面的路径仍指第 05 步的工作目录） |
 | [旁白音质诊断报告.md](旁白音质诊断报告.md) | 第 05 步之后 | 听感诊断；主编选定沿用频道现行处理链 |
-| [source/](source/) | 第 06 步 | 画布源数据：`layout.src.json`（站点、占位块，显现时刻绑在词上）、`route.src.json`（小炸路线、镜头段表、音频、结束语）、`script.txt`（配音稿） |
-| [data/](data/) | 第 06 步编译 | 本期数据 `layout.json`、`route.json`、`words.json`（正文 2,441 词加结束语 33 词）。`layout.json`、`route.json` 由 `source/` 编译，**不手改**；`words.json` 是逐词时间表正本（第 05 步对齐），分块用 `anchors recaption` 整理过（见《素材单》第 4 节） |
+| [source/](source/) | 第 06 步起，第 08 步重出 | 画布源数据：`layout.src.json`（站点、素材，显现时刻绑在词上）、`route.src.json`（小炸路线、纸飞机、镜头段表、音频、音效、结束语）、`script.txt`（配音稿）。第 08 步起两份 `.src.json` 由 `scripts/build08.py` 生成（输入是第 07 步交付时 Git 里的源数据和《素材写法片段.json》），改法见下 |
+| [data/](data/) | 第 06 步编译，第 08 步重编 | 本期数据 `layout.json`、`route.json`、`words.json`（正文 2,441 词加结束语 33 词）。`layout.json`、`route.json` 由 `source/` 编译，**不手改**；`words.json` 是逐词时间表正本（第 05 步对齐），分块用 `anchors recaption` 整理过（见《素材单》第 4 节） |
 | [素材单.md](素材单.md) | 第 06 步 | 短段底账、站点表、三类素材、交接 |
 | [素材交接.md](素材交接.md) | 第 07 步 | 每个占位块的屏显英文、文件或写法片段、性质与来源；交第 08 步 |
 | [素材写法片段.json](素材写法片段.json) | 第 07 步 | 112 段写法片段，第 08 步照抄进 `source/layout.src.json` 换掉同 id 的占位块 |
-| [scripts/](scripts/) | 第 07 步 | 素材生成脚本：贴片和叠加层（`make07_assets.py`）、写法片段和便签纸（`build07_snippets.py`）、自检总览（`overview07.py`）、交接表（`handoff07.py`） |
+| [scripts/](scripts/) | 第 07、08 步 | 第 07 步素材生成脚本：贴片和叠加层（`make07_assets.py`）、写法片段和便签纸（`build07_snippets.py`）、自检总览（`overview07.py`）、交接表（`handoff07.py`）。第 08 步：生成正式源数据（`build08.py`，调用镜头规划 `camera08.py`、音效方案 `sfx08.py`、字幕胶带位置 `tapes08.ts`），成片抽帧总览（`overview08.py`） |
+| [sound/](sound/) | 第 08 步 | 成片音轨：`mix.py`（人声第 3 版处理链 + 路线里的音效 + 母带 −14 LUFS，换进渲出的视频）、`soundlib.py`（共用函数，照第一期 `sound/mix.py`）、`sfx_plan.json`（音效方案说明，已写进路线） |
+| [plane/make](plane/make) | 第 08 步 | 重出纸飞机道具（前后两层）并登记进 `media.sha256` |
+| [整片制作记录.md](整片制作记录.md) | 第 08 步 | 成片位置和 SHA、数据目录、站点锚点改动、底座改动、自检结果、要检查人重点看的时段 |
 | `media.sha256` | 登记 | 本期大文件清单 |
 
 ## 大文件库 `episodes/02-impeccable/`
@@ -38,6 +42,8 @@ RayChui 第二期的期目录。按[频道章程](../../频道章程.md)“存�
 | `previz/previz.mp4` | 第 06 步占位预演（全长，含结束语），报告 `previz.report.md`、`previz.report.json` 同目录 |
 | `assets/` | 第 07 步素材：贴片、叠加层、便签纸、印章，`info.json` 记尺寸 |
 | `assets-check/` | 第 07 步自检总览 `07-总览.html`（每站拼图、底座静帧） |
+| `assets/plane/` | 第 08 步纸飞机道具（`back.png`、`front.png`，`plane/make` 重出） |
+| `full-v1/` | 第 08 步成片第 1 版 `02-impeccable-full-p01-p65-v1.mp4`、渲染用数据拷贝 `data/`、抽帧总览 `overview/` |
 
 核对大文件：
 
@@ -47,7 +53,14 @@ cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 -c /绝对路径/channels/raychui/epis
 
 ## 改画面、重编译、重出预演
 
-改画面只改 `source/`，再编译；`data/` 是编译产物。命令都在 `channels/raychui/stage/` 下运行，格式见底座 [docs/source-format.md](../../stage/docs/source-format.md)。
+第 08 步起，`source/` 的两份 `.src.json` 由脚本生成：改素材摆放、纸飞机、镜头规划或音效，改 `scripts/build08.py`（及它调用的脚本）后重跑，它会写回 `source/` 和 `data/`：
+
+```sh
+cd channels/raychui/episodes/02-impeccable
+RAYCHUI_MEDIA_ROOT=… uv run --quiet --with numpy python -I scripts/build08.py   # 约 15 秒；--no-write 只出到临时目录看报告
+```
+
+也可以直接改 `source/` 再按下面编译，但之后再跑 `build08.py` 会覆盖手改。`data/` 是编译产物。命令都在 `channels/raychui/stage/` 下运行，格式见底座 [docs/source-format.md](../../stage/docs/source-format.md)。
 
 ```sh
 cd channels/raychui/stage
