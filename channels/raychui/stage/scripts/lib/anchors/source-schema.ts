@@ -40,7 +40,36 @@ const actions = z.array(z.looseObject({id: eventName.optional(), end: timeValue.
   });
 });
 
+/** 镜头段表。samples、drift 里只有数字（和缓动名），运动段内部放不进可伸缩的点 */
+const point = z.union([
+  z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  z.tuple([z.number(), z.number(), z.number(), z.number(), z.enum(["linear", "cubic"])]),
+]);
+const segment = z.discriminatedUnion("kind", [
+  z.strictObject({
+    id: eventName.optional(),
+    kind: z.literal("move"),
+    start: timeValue,
+    samples: z
+      .array(point)
+      .min(1)
+      .refine((s) => s[0][0] === 0 && s.every((p, i) => i === 0 || p[0] - s[i - 1][0] > 1e-6), "采样的秒数要从 0 开始、严格递增"),
+  }),
+  z.strictObject({
+    id: eventName.optional(),
+    kind: z.literal("hold"),
+    drift: z
+      .array(point)
+      .min(1)
+      .refine((d) => d.every((p, i) => p[0] >= 0 && p[0] <= 1 && (i === 0 || p[0] >= d[i - 1][0])), "进度要在 0–1 之间、从小到大"),
+  }),
+]);
+const camera = z
+  .looseObject({keys: z.array(z.unknown()).optional(), segments: z.array(segment).min(1).optional()})
+  .refine((c) => (c.keys === undefined) !== (c.segments === undefined), "camera 要写 keys 或 segments，二选一");
+
 export const routeSourceSchema = z.looseObject({
+  camera,
   events: z.record(eventName, timeValue).optional(),
   zig: z.looseObject({actions: actions.optional(), path: z.array(named).optional(), holds: z.array(named).optional()}),
   sfx: z.array(named).optional(),
@@ -135,6 +164,7 @@ export const routeTimes = (route: Record<string, any>, visit: Visit) => {
   const list = (items: unknown, path: string, keys: string[]) => each(items, path, (item, p) => keys.forEach((k) => field(item, k, p, visit)));
   top("duration");
   list(route.camera?.keys, "camera.keys", ["t"]);
+  list(route.camera?.segments, "camera.segments", ["start"]);
   list(route.zig?.path, "zig.path", ["t"]);
   list(route.zig?.actions, "zig.actions", ["start", "end"]);
   list(route.zig?.holds, "zig.holds", ["start", "end", "until"]);
