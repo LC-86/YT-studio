@@ -6,6 +6,7 @@
 //   结束语自带的音效（sfx）移 at 后接在本期音效之后（片长之外的去掉）。
 // - 逐词时间表：结束语的字幕句移 at + voice.at，接在本期最后一句之后，作为独立的一段；本期原有的句子一个字不动。
 // - 画布布局原样。
+// 路线里已经带着结束语时（锚点编译器的产物）只补字幕，见 restoreOutroCaptions。
 // 镜头、画布上的小炸不动：全景和小炸停在哪里由本期路线负责（结束语开始时镜头要已停在全景，小炸站着）。
 type Raw = {layout: unknown; route: any; words: any};
 
@@ -42,6 +43,52 @@ const lastWordEnd = (words: any): number => {
   return end;
 };
 
+/** 结束语的字幕句整体移到 speechAt（录音在本期里开始的时刻） */
+const captionsAt = (outroWords: OutroWords, speechAt: number): any[] =>
+  outroWords.sentences.map((s: any) => ({
+    start: r3(s.start + speechAt),
+    end: r3(s.end + speechAt),
+    lines: s.lines.map((line: any[]) => line.map((w) => ({text: w.text, start: r3(w.start + speechAt), end: r3(w.end + speechAt)}))),
+  }));
+
+const appendCaptions = (words: any, moved: any[]) => {
+  const last = words.sentences[words.sentences.length - 1];
+  if (last && moved.length && last.end > moved[0].start) {
+    throw new Error(`本期最后一句字幕到 ${last.end} 秒才撤下，晚于结束语第一句出现（${moved[0].start} 秒）；at 要往后放`);
+  }
+  words.sentences = [...words.sentences, ...moved];
+};
+
+/** 两个时刻差在取整误差内（编译产物留 6 位小数，这里留 3 位） */
+const same = (a: number, b: number) => Math.abs(a - b) <= 0.002;
+
+/**
+ * 路线里已经带着这一段结束语时（锚点编译器的产物：画面和录音跟着配音移过了，重新对齐出的逐词时间表只有正文），
+ * 只按路线里录音开始的时刻把字幕补回去。字幕已经在就原样返回。
+ * 返回 null：路线里不是这段结束语（动作或录音时刻对不上，或和给定的 at 不同）。
+ */
+export const restoreOutroCaptions = (route: any, words: any, outro: Outro, outroWords: OutroWords, at?: number): {words: any; at: number; added: number} | null => {
+  const actions: any[] = route.front?.actions ?? [];
+  if (!actions.length) return null;
+  const from: number = actions[0].start;
+  if (at !== undefined && !same(at, from)) return null;
+  const performed = actions.every((a, i) => {
+    const o = outro.front.actions[i];
+    return o && a.action === o.action && same(a.start - from, o.start);
+  });
+  const voice = (route.audio ?? []).find((a: any) => a.at !== undefined && same(a.at, from + outro.voice.at));
+  if (!performed || !voice) return null;
+
+  const moved = captionsAt(outroWords, voice.at);
+  const starts = (sentences: any[]): number[] => sentences.flatMap((s) => s.lines.flat().map((w: any) => w.start));
+  const expected = starts(moved);
+  const present = starts(words.sentences).filter((t) => t >= voice.at - 0.002);
+  if (present.length === expected.length && present.every((t, i) => same(t, expected[i]))) return {words, at: from, added: 0};
+  const out = structuredClone(words);
+  appendCaptions(out, moved);
+  return {words: out, at: from, added: moved.length};
+};
+
 /** 返回接好的三份数据和提醒（不致命的问题）；不能接时抛错，说明原因 */
 export const attachOutro = (d: Raw, outro: Outro, outroWords: OutroWords, o: AttachOptions): {data: Raw; notes: string[]} => {
   const {layout, route, words} = structuredClone(d);
@@ -67,16 +114,7 @@ export const attachOutro = (d: Raw, outro: Outro, outroWords: OutroWords, o: Att
   if (acting?.action === "walk") notes.push(`画布上的小炸在 at（${at}）还在走（zig.actions），起跳前应已站定`);
 
   // 字幕：接在本期最后一句之后
-  const moved = outroWords.sentences.map((s: any) => ({
-    start: r3(s.start + speechAt),
-    end: r3(s.end + speechAt),
-    lines: s.lines.map((line: any[]) => line.map((w) => ({text: w.text, start: r3(w.start + speechAt), end: r3(w.end + speechAt)}))),
-  }));
-  const last = words.sentences[words.sentences.length - 1];
-  if (last && moved.length && last.end > moved[0].start) {
-    throw new Error(`本期最后一句字幕到 ${last.end} 秒才撤下，晚于结束语第一句出现（${moved[0].start} 秒）；at 要往后放`);
-  }
-  words.sentences = [...words.sentences, ...moved];
+  appendCaptions(words, captionsAt(outroWords, speechAt));
 
   // 路线：片长、录音、前景小炸
   route.duration = duration;
