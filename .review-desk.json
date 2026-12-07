@@ -1,0 +1,4 @@
+{"version": 1,
+ "preview": {"cwd": "channels/raychui/stage",
+             "argv": ["npm", "run", "-s", "render", "--", "--data", "{dataDir}", "--assets", "{env:RAYCHUI_MEDIA_ROOT}", "--frames", "{fromFrame}-{toFrame}", "--out", "{out}"],
+             "padFrames": 30}}
