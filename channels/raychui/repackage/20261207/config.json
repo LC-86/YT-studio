@@ -2,6 +2,6 @@
   "channelHandle": "@raychuiai",
   "exclude": ["hSCRiJhorjE"],
   "minDurationSeconds": 181,
-  "forbiddenNames": ["Gary Chen"],
+  "forbiddenNames": ["Gary Chen", "garytalksstuff", "garychen"],
   "protectedViews": 500
 }

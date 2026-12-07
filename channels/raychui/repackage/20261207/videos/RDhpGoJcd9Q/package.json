@@ -30,13 +30,13 @@
     "opus 5.5 prompting guid"
   ],
   "thumbnail": {
-    "line1": "MAX EFFORT?",
+    "line1": "MAX EFFORT",
     "line2": "[SLOWER]",
     "textZh": "开到最高思考档？反而更慢",
     "expression": "震惊",
     "prop": "a big cartoon snail sitting on the flat palm of one gloved hand beside his cheek, with a round coral spiral shell outlined in thick near-black lines, a white body and two short eye stalks with dot eyes; no text, letters or numbers anywhere on it",
     "logo": null,
-    "file": null,
-    "sha256": null
+    "file": "repackage/20261207/RDhpGoJcd9Q/thumb.png",
+    "sha256": "73faa3eb3d4953b70427601b5a25ad596efdd9a2ddb87ef7e749b315ee94f3d8"
   }
 }
