@@ -7,21 +7,6 @@
     {
       "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
       "titleZh": "Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化",
-      "angle": "处境：已经在用 /grill-me 的人，想知道拷问完之后接什么；顺带点出 v1.3 的新东西",
-      "thumbnail": {
-        "line1": "/GRILL-ME",
-        "line2": "[STEP 1]",
-        "textZh": "/grill-me 只是第 1 步",
-        "expression": "坏笑",
-        "prop": "a big barbecue spatula held up beside his cheek in one gloved hand, with a chunky coral handle and a flat near-black metal head with three long slots cut in it; no text, letters, numbers or logo on it",
-        "logo": null,
-        "file": "repackage/20261207/yrp9mIYF1zM/thumb-a.png",
-        "sha256": "f9cee2abc3b5053469741b5b16421b95c101d07ce60ec3c0d4189ab5ce72595a"
-      }
-    },
-    {
-      "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
-      "titleZh": "Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化",
       "angle": "方法框架：从 grill 到 retro 的整条闭环；带次关键词 matt pocock skills、长尾 matt pocock skills workflow",
       "thumbnail": {
         "line1": "/GRILL-ME",
@@ -32,6 +17,21 @@
         "logo": null,
         "file": "repackage/20261207/yrp9mIYF1zM/thumb-b.png",
         "sha256": "9abb843bb797e6491dcfbcae6e30ef05db052ba9ec95b8896af31310a6437c74"
+      }
+    },
+    {
+      "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
+      "titleZh": "Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化",
+      "angle": "处境：已经在用 /grill-me 的人，想知道拷问完之后接什么；顺带点出 v1.3 的新东西",
+      "thumbnail": {
+        "line1": "/GRILL-ME",
+        "line2": "[STEP 1]",
+        "textZh": "/grill-me 只是第 1 步",
+        "expression": "坏笑",
+        "prop": "a big barbecue spatula held up beside his cheek in one gloved hand, with a chunky coral handle and a flat near-black metal head with three long slots cut in it; no text, letters, numbers or logo on it",
+        "logo": null,
+        "file": "repackage/20261207/yrp9mIYF1zM/thumb-a.png",
+        "sha256": "f9cee2abc3b5053469741b5b16421b95c101d07ce60ec3c0d4189ab5ce72595a"
       }
     },
     {
