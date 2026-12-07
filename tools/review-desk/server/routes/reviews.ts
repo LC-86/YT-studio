@@ -35,21 +35,15 @@ export const reviewRoutes: Route = async (ctx, req, res, url) => {
 
 async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<string, unknown>): Promise<true> {
   // 提交去哪里只由审片上下文决定：手动 → 视频旁边、不送达；登记 → 登记的记录目录并送达
-  const { context, registration: reg } = ctx.resolveContext(body.contextId, sha);
-  ctx.editors.check(sha, context.id); // 只有当前编辑上下文能提交：别的页面接管后，旧页面不能把它没显示的内容定稿
+  // 只有当前编辑上下文能提交：别的页面接管后，旧页面不能把它没显示的内容定稿
+  const writer = ctx.drafts.admit(sha, { contextId: body.contextId });
+  const { context, registration: reg } = writer;
   const video = await ctx.resolveVideo(sha);
   if (!video) throw new MediaError("unknown_video", "这个版本的视频文件找不到了，请重新打开", 404);
   const videoPath = context.videoPath;
   await ctx.videos.verify(videoPath, sha); // 视频文件变了就拒绝，绝不以旧校验值记录新内容
   const recordDir = reg ? reg.recordDir : dirname(videoPath);
-  // 网页提交时看到的草稿修订号必须就是服务端当前的：不一致说明草稿在别处被改过，提交的不是主编看到的内容
-  const draft = ctx.drafts.get(sha, video.info);
-  if (typeof body.draftRevision !== "number" || !Number.isInteger(body.draftRevision))
-    throw new MediaError("bad_request", "请求里缺少 draftRevision（网页所见的草稿修订号）", 400);
-  if (body.draftRevision !== draft.revision)
-    throw new MediaError("draft_revision_mismatch", `草稿已经变了（现在是修订 ${draft.revision}，你看到的是修订 ${body.draftRevision}），没有提交；请重新载入后确认内容再提交`, 409, {
-      currentRevision: draft.revision,
-    });
+  const draft = writer.draftAsSeen(video.info, body.draftRevision);
   const guardDir = reg ? () => checkRecordDir(reg.recordDir, reg.repoPath) : undefined;
   // 直接改动只随“带同一个本期数据目录”的登记提交；改前值任何一条对不上，整个提交被拒，什么都不写
   const dataDir = reg?.episodeDataDir;

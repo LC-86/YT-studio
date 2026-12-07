@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { ReviewContext } from "./contexts.ts";
 import type { PendingEdit } from "./edits.ts";
 import { MediaError } from "./media.ts";
 import { carriedFrom as carriedContent, type CheckResult, type RecheckItem } from "./recheck.ts";
+import type { Registration } from "./registrations.ts";
 
 /** 去向：本期修改 / 频道规则建议。 */
 export const DESTINATIONS = ["this-episode", "channel-rule"] as const;
@@ -38,10 +40,6 @@ export interface Annotation {
   updatedAt: string;
 }
 
-/**
- * 带入标注（复审“仍有问题”）是否锁定：参数是它带入自哪条旧标注。锁定只在有效的复审上下文里生效
- * （从待审列表进入的返修版本，且那条旧标注仍在复审对照里），手动选片或复审已失效时带入的标注和普通标注一样。
- */
 /** 操作签名：方法、目标、载荷（键排序后的 JSON）；不含基于的修订号和操作标识本身。 */
 const canon = (v: unknown): string =>
   v !== null && typeof v === "object" && !Array.isArray(v)
@@ -49,12 +47,46 @@ const canon = (v: unknown): string =>
     : JSON.stringify(v) ?? "null";
 const signature = (kind: string, target: string, payload: unknown) => `${kind}|${target}|${canon(payload)}`;
 
-export interface WriteCtx {
+interface WriteCtx {
   baseRevision: unknown;
   opId: unknown;
 }
 
-export type CarriedLock = (oldAnnotationId: string) => boolean;
+/** 一次写请求交给草稿模块的三样东西：审片上下文、基于的草稿修订号、操作标识。 */
+export interface WriteRequest {
+  contextId: unknown;
+  baseRevision?: unknown;
+  opId?: unknown;
+}
+
+/** 从网址参数取：?context= &baseRevision= &opId=（opId：客户端生成的操作标识，重放不重复应用）。这里只解析，合不合格在写入时判。 */
+export function writeRequest(query: URLSearchParams) {
+  const rawBase = query.get("baseRevision");
+  return {
+    contextId: query.get("context"),
+    baseRevision: rawBase === null ? undefined : /^\d+$/.test(rawBase) ? Number(rawBase) : Number.NaN,
+    opId: query.get("opId") ?? undefined,
+  };
+}
+
+export interface ResolvedContext {
+  context: ReviewContext;
+  registration: Registration | null;
+}
+
+/** 准入要问外面的两件事。 */
+export interface DraftGate {
+  /** 按上下文标识取回上下文（及它绑定的登记）；找不到、或不是这个版本的，抛错。 */
+  resolveContext(contextId: unknown, sha: string): ResolvedContext;
+  /** 不是当前编辑上下文就抛 409 not_editor。 */
+  checkEditor(sha: string, contextId: string): void;
+}
+
+/**
+ * 带入标注（复审“仍有问题”）是否锁定：参数是它带入自哪条旧标注。锁定只在有效的复审上下文里生效
+ * （从待审列表进入的返修版本，且那条旧标注仍在复审对照里），手动选片或复审已失效时带入的标注和普通标注一样。
+ */
+type CarriedLock = (oldAnnotationId: string) => boolean;
 
 /** 一个版本（按校验值）唯一的一份草稿。 */
 export interface Draft {
@@ -107,14 +139,61 @@ const round = (n: number) => Math.round(n * 1e6) / 1e6;
 /** 取某版本某一时刻（秒）的口播句子原文。 */
 export type SentenceLookup = (sha256: string, seconds: number) => string | null;
 
-/** 草稿存储：状态目录下 drafts/<校验值>.json，每次改动立即落盘。 */
+/**
+ * 草稿存储：状态目录下 drafts/<校验值>.json，每次改动立即落盘。
+ * 页面发起的写入和提交只能经 admit()：谁能写草稿的规则只在这里。
+ */
 export class DraftStore {
   private dir: string;
   constructor(
     stateDir: string,
-    private sentenceAt: SentenceLookup = () => null,
+    private sentenceAt: SentenceLookup,
+    private gate: DraftGate,
   ) {
     this.dir = join(stateDir, "drafts");
+  }
+
+  /** 请求必须带有效的审片上下文。missing 是没带时的提示；不给则由取上下文那一步报错（提交走这条）。 */
+  requireContext(sha: string, contextId: unknown, missing?: string): ResolvedContext {
+    if (missing !== undefined && !contextId) throw new MediaError("context_required", missing, 400);
+    return this.gate.resolveContext(contextId, sha);
+  }
+
+  /**
+   * 写草稿（含提交）的唯一入口。按固定顺序：带审片上下文 → 上下文有效且属于这个版本 → 是当前编辑上下文
+   * （别的页面接管后，旧页面的写一律 409 not_editor，什么都不改）；通过后拿到的写操作再依次做
+   * 操作标识（重放）→ 修订号 → 带入标注的锁定。
+   */
+  admit(sha: string, request: WriteRequest, missing?: string) {
+    const { context, registration } = this.requireContext(sha, request.contextId, missing);
+    this.gate.checkEditor(sha, context.id);
+    const w: WriteCtx = { baseRevision: request.baseRevision, opId: request.opId };
+    const isLocked: CarriedLock = (oldId) =>
+      !!registration && registration.previousReviewId !== null && registration.recheckItems.some((i) => i.annotationId === oldId);
+    return {
+      context,
+      registration,
+      create: (video: DraftVideo | undefined, input: unknown) => this.create(sha, video, input, w),
+      update: (id: string, input: unknown) => this.update(sha, id, input, w, isLocked),
+      remove: (id: string) => this.remove(sha, id, w, isLocked),
+      changeEdits: <T>(video: DraftVideo | undefined, op: { kind: string; target: string; payload: unknown }, change: (draft: Draft) => T) =>
+        this.changeEdits(sha, video, w, op, change),
+      setCheck: (video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }) =>
+        this.setCheck(sha, video, oldId, result, carry, w),
+      /** 提交用：网页看到的草稿修订号必须就是当前的。不一致说明草稿在别处被改过，提交的不是主编看到的内容。 */
+      draftAsSeen: (video: DraftVideo, seenRevision: unknown) => this.draftAsSeen(sha, video, seenRevision),
+    };
+  }
+
+  private draftAsSeen(sha: string, video: DraftVideo, seenRevision: unknown): Draft {
+    const draft = this.load(sha, video);
+    if (typeof seenRevision !== "number" || !Number.isInteger(seenRevision))
+      throw new MediaError("bad_request", "请求里缺少 draftRevision（网页所见的草稿修订号）", 400);
+    if (seenRevision !== draft.revision)
+      throw new MediaError("draft_revision_mismatch", `草稿已经变了（现在是修订 ${draft.revision}，你看到的是修订 ${seenRevision}），没有提交；请重新载入后确认内容再提交`, 409, {
+        currentRevision: draft.revision,
+      });
+    return draft;
   }
 
   private file(sha: string) {
@@ -189,13 +268,13 @@ export class DraftStore {
     return this.load(sha, video);
   }
 
-  /** carriedFrom 只给服务端内部（复审带入）用，HTTP 请求里的同名字段会被忽略。 */
-  create(sha: string, video: DraftVideo | undefined, input: unknown, w: WriteCtx, carriedFrom: string | null = null): Annotation {
+  /** 手工新建的标注不带 carriedFrom（只有复审带入有），HTTP 请求里的同名字段会被忽略。 */
+  private create(sha: string, video: DraftVideo | undefined, input: unknown, w: WriteCtx): Annotation {
     const draft = this.load(sha, video);
     const sig = signature("create", "", input);
     const b = this.begin(draft, w, sig);
     if (b.replayed) return b.result as Annotation;
-    const a = this.build(draft, input, carriedFrom);
+    const a = this.build(draft, input, null);
     this.remember(draft, w, sig, a);
     this.write(draft);
     return a;
@@ -224,7 +303,7 @@ export class DraftStore {
     return a;
   }
 
-  update(sha: string, id: string, input: unknown, w: WriteCtx, isLocked: CarriedLock = () => false): Annotation {
+  private update(sha: string, id: string, input: unknown, w: WriteCtx, isLocked: CarriedLock): Annotation {
     const draft = this.load(sha, undefined);
     const sig = signature("update", id, input);
     const b = this.begin(draft, w, sig);
@@ -257,7 +336,7 @@ export class DraftStore {
    * 改待写改动：和标注一样校验修订号和操作标识。change 在内存里的草稿上改，抛错则什么都不落盘；
    * 重放同一个操作返回当时的结果，不再调用 change。
    */
-  changeEdits<T>(sha: string, video: DraftVideo | undefined, w: WriteCtx, op: { kind: string; target: string; payload: unknown }, change: (draft: Draft) => T): T {
+  private changeEdits<T>(sha: string, video: DraftVideo | undefined, w: WriteCtx, op: { kind: string; target: string; payload: unknown }, change: (draft: Draft) => T): T {
     const draft = this.load(sha, video);
     const sig = signature(op.kind, op.target, op.payload);
     const b = this.begin(draft, w, sig);
@@ -272,7 +351,7 @@ export class DraftStore {
     return result;
   }
 
-  remove(sha: string, id: string, w: WriteCtx, isLocked: CarriedLock = () => false): void {
+  private remove(sha: string, id: string, w: WriteCtx, isLocked: CarriedLock): void {
     const draft = this.load(sha, undefined);
     const sig = signature("delete", id, null);
     if (this.begin(draft, w, sig).replayed) return;
@@ -316,7 +395,7 @@ export class DraftStore {
    * 复审核对：记下对一条旧标注的结果。仍有问题 → 带入一条本期修改标注（已带入则不重复，保留主编改写的内容）；
    * 已解决或清除（null）→ 移除带入的那条。carry 给出带入标注的初始内容。
    */
-  setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }, w: WriteCtx) {
+  private setCheck(sha: string, video: DraftVideo | undefined, oldId: string, result: CheckResult | null, carry: { text: string; startFrame: number; endFrame: number | null }, w: WriteCtx) {
     const draft = this.load(sha, video);
     const sig = signature("check", oldId, result);
     if (this.begin(draft, w, sig).replayed) return;
