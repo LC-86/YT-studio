@@ -45,6 +45,21 @@ PACKAGE = {
 }
 
 
+# 只换封面：标题、标签不变，描述是旧描述去掉含禁用词（patreon）的整行
+THUMB_ONLY = {
+    **copy.deepcopy(PACKAGE), "scope": "thumbnailOnly", "titleUnchanged": True,
+    "description": OLD_DESCRIPTION.replace("Full article: https://www.patreon.com/posts/123\n", ""),
+    "tags": ["old tag"],
+}
+for _item in THUMB_ONLY["sets"]:
+    _item["title"] = "Claude Code: Old Title aaa"
+
+
+def png(width, height, size=100):
+    head = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", width, height)
+    return head.ljust(size, b"\0")
+
+
 def with_title(package, title, number=0):
     """换掉第 number+1 套的标题，其余照旧。"""
     changed = copy.deepcopy(package)
@@ -304,10 +319,6 @@ class CheckTest(RepackageCase):
         self.assertEqual(code, 1, out)
         self.assertIn("-top  不通过：没有 package.json", out)
 
-        def png(width, height, size=100):
-            head = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", width, height)
-            return head.ljust(size, b"\0")
-
         def finished(first, others=(png(1280, 720, 101), png(1280, 720, 102))):
             package = copy.deepcopy(PACKAGE)
             for number, data in enumerate((first, *others)):
@@ -332,6 +343,43 @@ class CheckTest(RepackageCase):
         code, out = self.check(package, "--final")
         self.assertIn("校验值", out)
         self.assertEqual(code, 1, out)
+
+    def finished_thumbs(self, package):
+        package = copy.deepcopy(package)
+        for number, item in enumerate(package["sets"]):
+            data = png(1280, 720, 100 + number)
+            self.write(self.media / f"t{number}.png", data)
+            item["thumbnail"].update(file=f"t{number}.png", sha256=hashlib.sha256(data).hexdigest())
+        return package
+
+    def test_thumbnail_only_keeps_old_title_tags_and_description_minus_forbidden_lines(self):
+        code, out = self.check(self.finished_thumbs(THUMB_ONLY), "--final")
+        self.assertEqual(code, 0, out)
+        self.assertIn("aaa  通过", out)
+
+    def test_thumbnail_only_rejects_anything_but_the_thumbnail_changing(self):
+        def description(text):
+            return lambda p: p.update(description=text)
+
+        cases = {
+            "只换封面：第 2 套标题要和旧标题一样": lambda p: p["sets"][1].update(title="Claude Code: New"),
+            "只换封面：标签要和旧标签一样": lambda p: p.update(tags=["old tag", "claude code"]),
+            "只换封面：描述要是旧描述去掉含禁用词的行": description(NEW_DESCRIPTION),
+            "只换封面：描述要是旧描述去掉含禁用词的行 ": description(OLD_DESCRIPTION),
+            "只换封面：titleUnchanged 要为真": lambda p: p.update(titleUnchanged=False),
+            "scope 只能是 thumbnailOnly": lambda p: p.update(scope="titlesToo"),
+            "第 1 套和第 3 套的表情一样": lambda p: p["sets"][2]["thumbnail"].update(expression="震惊"),
+            "第 1 套缩略图第 1 行超长": lambda p: p["sets"][0]["thumbnail"].update(line1="STOP DOING IT"),
+            "缩略图文案里出现禁用词": lambda p: p["sets"][2]["thumbnail"].update(line1="PATREON"),
+        }
+        for reason, change in cases.items():
+            with self.subTest(reason):
+                self.assert_rejected(reason.strip(), change, base=THUMB_ONLY)
+
+    def test_thumbnail_only_still_needs_finished_thumbnails_with_final(self):
+        code, out = self.check(THUMB_ONLY, "--final")
+        self.assertEqual(code, 1, out)
+        self.assertIn("第 1 套缩略图 thumbnail.file 还没填", out)
 
 
 class PageTest(RepackageCase):
@@ -361,6 +409,17 @@ class PageTest(RepackageCase):
             self.assertIn(text, page)
         self.assertNotIn("别的", page)
         self.assertNotIn("Old Title -top", page)
+
+    def test_thumbnail_only_is_marked_and_shows_text_as_unchanged(self):
+        self.snapshot()
+        self.put_package(THUMB_ONLY)
+        code, out = self.run_cli("page", "--only=aaa")
+        self.assertEqual(code, 0, out)
+        page = (self.batch / "compare.html").read_text()
+        for text in ("只换封面", "标题不变", "标签不变", "描述不变，只删掉含禁用词的行",
+                     "<del>Full article: https://www.patreon.com/posts/123</del>", "STOP DOING",
+                     "共 1 条：0 条改了标题，1 条标题不变（其中 1 条只换封面）"):
+            self.assertIn(text, page)
 
 
 if __name__ == "__main__":
