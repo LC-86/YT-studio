@@ -1,5 +1,7 @@
 # 本期数据格式：画布布局、路线、逐词时间表
 
+有 `source/` 的期，`layout.json`、`route.json` 是编译产物：改源数据后重新编译，不手改。源数据怎么写见 [source-format.md](source-format.md)。
+
 画布底座只认三份 JSON，放在同一个目录里：
 
 | 文件 | 写什么 |
