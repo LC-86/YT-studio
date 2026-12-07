@@ -1,11 +1,15 @@
 // 竖版 Shorts（流程第 12 步）：从全片数据按一份 Shorts 设计（short.json）改排、渲染、配上成片的音轨。全片数据不动。
 //
 //   npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>
+//   npm run short -- sheet  --film <成片.mp4> (--cands <候选表> | --from <秒> --to <秒> [--id <段号>]) --out <目录>
 //   npm run short -- data   --data <全片数据目录> --spec <short.json> --out <新目录>
 //   npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> (--at <秒,秒,…> | --every <秒>) [--ui] --out <目录>
 //   npm run short -- make   --data <全片数据目录> --spec <short.json> --assets <素材根> --film <成片.mp4> --out <输出目录>
 //
-// list：这一段里镜头看过的站点和其中的顶层元素（画布坐标、出现时刻）、小炸的位置，写 moves 和 camera 时对照。
+// list：这一段里镜头看过的站点和其中的顶层元素（画布坐标、出现和第一次看得见的时刻、移入和段内移动的起止）、小炸的位置
+//       和 to 那一刻的位置朝向，写 moves 和 camera 时对照（算法在 scripts/lib/short-list.ts）。
+// sheet：选段打分时的候选对照图。每段从成片截 4 帧（起点后 1.5 秒、35%、65%、终点前 1 秒），横拼成 <out>/<段号>.jpg。
+//        候选表每行“段号 起 止”（空格、制表符或逗号分隔，# 开头是注释）；单段用 --from --to --id。
 // data：只写出 Shorts 的三份数据并校验（改排规则见 scripts/lib/short.ts），打印渲染的帧范围和提醒。
 // stills：按 Shorts 设计渲出几个时刻（全片时间轴的秒；分区版式是成片时间轴的秒，含冷开场）的单帧，另拼一张总览 sheet.jpg（每帧缩到 360 宽，每行 8 张）。
 //         --every <秒>（分区版式）：从 0 起每隔这么多秒一帧，再加片尾引导的最后一帧。总览默认按安全区涂红；
@@ -22,10 +26,10 @@ import {execFileSync} from "node:child_process";
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
-import {sampleCamera} from "../src/camera";
 import {SHORTS} from "../src/theme";
 import {loadEpisode} from "./lib/episode";
 import {buildShort, ShortError, type ShortPlan, shortSpecSchema} from "./lib/short";
+import {listSegment, sheetTimes} from "./lib/short-list";
 import {mixShort, writeJson} from "./lib/short-audio";
 
 const fail = (msg: string): never => {
@@ -59,6 +63,8 @@ const {values: a} = parseArgs({
     concurrency: {type: "string"},
     every: {type: "string"},
     ui: {type: "boolean"},
+    id: {type: "string"},
+    cands: {type: "string"},
   },
 });
 
@@ -102,44 +108,78 @@ const printPlan = (p: ShortPlan) => {
 };
 
 const fmt = (v: unknown) => (typeof v === "number" ? Math.round(v) : v === undefined ? "-" : "轨道");
+const win = (w: [number, number]) => `${w[0]}–${w[1]}`;
 
 const list = () => {
   const full = loadFull();
   const from = Number(a.from);
   const to = Number(a.to);
   if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) fail("用法：npm run short -- list --data <全片数据目录> --from <秒> --to <秒>");
-  const f = full.route.frame ?? {width: 1280, height: 720};
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (let t = from; t <= to; t += 0.5) {
-    const c = sampleCamera(full.route.camera, t);
-    x0 = Math.min(x0, c.x - f.width / 2 / c.scale);
-    x1 = Math.max(x1, c.x + f.width / 2 / c.scale);
-    y0 = Math.min(y0, c.y - f.height / 2 / c.scale);
-    y1 = Math.max(y1, c.y + f.height / 2 / c.scale);
-  }
-  console.log(`全片镜头在 ${from}–${to} 秒看过的画布范围：(${Math.round(x0)}, ${Math.round(y0)}) 到 (${Math.round(x1)}, ${Math.round(y1)})`);
-  const hit = (r: {x: number; y: number; width: number; height: number}) => r.x < x1 && r.x + r.width > x0 && r.y < y1 && r.y + r.height > y0;
-  const firstShow = (el: any) => (Array.isArray(el.show) && el.show.length ? el.show[0].from : undefined);
-  for (const s of full.layout.stations.filter((s: any) => hit(s.region))) {
+  const r = listSegment(full, from, to);
+  console.log(`全片镜头在 ${from}–${to} 秒看过的画布范围：(${r.view.x0}, ${r.view.y0}) 到 (${r.view.x1}, ${r.view.y1})`);
+  console.log("元素的时刻（全片秒）：出现 = 加进画布；看得见 = 第一次画出来（淡入、划开、移入都算进去）；移入 = 先偏开原位、再滑回原位的起止，滑出来之前可能藏在别的元素后面；移动 = 段内其他位置动画。镜头按“看得见”到位，挡没挡住以截帧为准。");
+  for (const s of r.stations) {
     console.log(`\n站点 ${s.id}${s.title ? `（${s.title}）` : ""}：区域 (${s.region.x}, ${s.region.y}) ${s.region.width}×${s.region.height}`);
     for (const el of s.elements) {
-      const show = firstShow(el);
-      const gx = typeof el.x === "number" ? s.region.x + el.x : undefined;
-      const gy = typeof el.y === "number" ? s.region.y + el.y : undefined;
-      const inView = gx === undefined || gy === undefined || (gx < x1 && gx > x0 - 2000 && gy < y1 && gy > y0 - 1500);
-      const visible = show === undefined || show < to;
-      if (!inView || !visible) continue;
+      const seen = el.visible === undefined ? "到 to 都看不见" : `看得见 ${el.visible <= from ? `${el.visible}（段前）` : `${el.visible}（段内）`}`;
       console.log(
-        `  ${String(el.id ?? `(${el.type})`).padEnd(28)} ${String(el.part ?? el.type).padEnd(12)} 画布 (${fmt(gx)}, ${fmt(gy)}) ${fmt(el.width)}×${fmt(el.height)}  出现 ${show ?? "开头"}${show !== undefined && show > from ? "（段内）" : ""}`,
+        `  ${el.id.padEnd(28)} ${el.kind.padEnd(12)} 画布 (${fmt(el.x)}, ${fmt(el.y)}) ${fmt(el.width)}×${fmt(el.height)}  出现 ${el.added ?? "开头"}；${seen}` +
+          (el.enter ? `；移入 ${win(el.enter)}` : "") +
+          (el.moves.length ? `；段内移动 ${el.moves.map(win).join("、")}` : ""),
       );
     }
   }
-  const decor = full.layout.decor.map((g: any) => `${g.id}（${g.elements.length}）`).join("、");
-  console.log(`\n页边装饰组：${decor}`);
-  const keys = full.route.zig.path.filter((k: any) => k.t >= from - 3 && k.t <= to + 1);
-  console.log(`\n小炸脚底（画布）：${keys.map((k: any) => `${k.t}s (${Math.round(k.x)}, ${Math.round(k.y)})`).join("  ")}；显示高 ${full.route.zig.height}`);
-  const sfx = (full.route.sfx ?? []).filter((s: any) => s.at >= from && s.at <= to + 0.35);
-  console.log(`\n段内成片音效（片尾引导别再用同一个）：${sfx.map((s: any) => `${s.at}s ${path.basename(s.src)}`).join("  ") || "无"}`);
+  console.log(`\n页边装饰组：${r.decor.map((g) => `${g.id}（${g.count}）`).join("、")}`);
+  console.log(`\n小炸脚底（画布）：${r.zig.keys.map((k) => `${k.t}s (${Math.round(k.x)}, ${Math.round(k.y)})`).join("  ")}；显示高 ${r.zig.height}`);
+  const z = r.zig.atTo;
+  console.log(
+    `to（${to} 秒）时小炸：脚底 (${z.x}, ${z.y})，朝${z.facing === "left" ? "左" : z.facing === "right" ? "右" : "（无动作）"}，动作 ${z.action ?? "-"}；` +
+      (z.walking
+        ? `正在走（这段路 ${z.walking.from.t}–${z.walking.to.t} 秒，从 (${z.walking.from.x}, ${z.walking.from.y}) 到 (${z.walking.to.x}, ${z.walking.to.y})），Shorts 里他停在 (${z.x}, ${z.y})`
+        : "站着") +
+      "。片尾引导按这个位置取景（再加上设计文件 zig 的平移）。",
+  );
+  console.log(`\n段内成片音效（片尾引导别再用同一个）：${r.sfx.map((x) => `${x.at}s ${path.basename(x.src)}`).join("  ") || "无"}`);
+};
+
+/** 候选对照图：每段截 4 帧（sheetTimes）横拼成一张 <out>/<段号>.jpg，每帧缩到 480 宽 */
+const candSheet = () => {
+  if (!a.film || !a.out) fail("用法：npm run short -- sheet --film <成片.mp4> (--cands <候选表> | --from <秒> --to <秒> [--id <段号>]) --out <目录>");
+  const film = path.resolve(a.film as string);
+  if (!existsSync(film)) fail(`成片不存在：${film}`);
+  type Cand = {id: string; from: number; to: number};
+  let cands: Cand[];
+  if (a.cands) {
+    cands = readFileSync(path.resolve(a.cands as string), "utf8")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith("#"))
+      .map((l, i) => {
+        const [id, f, t] = l.split(/[\s,]+/);
+        if (!id || !Number.isFinite(Number(f)) || !Number.isFinite(Number(t))) fail(`候选表第 ${i + 1} 个有效行写成“段号 起 止”，如 C01 0 37.23：${l}`);
+        return {id, from: Number(f), to: Number(t)};
+      });
+  } else {
+    cands = [{id: String(a.id ?? `${a.from}-${a.to}`), from: Number(a.from), to: Number(a.to)}];
+  }
+  for (const c of cands) {
+    if (!/^[A-Za-z0-9._-]+$/.test(c.id)) fail(`段号只用字母、数字、点、短横、下划线：${c.id}`);
+    if (!Number.isFinite(c.from) || !Number.isFinite(c.to) || !(c.to > c.from) || c.from < 0) fail(`${c.id} 的起止不对：${c.from}–${c.to}`);
+  }
+  const out = path.resolve(a.out as string);
+  mkdirSync(out, {recursive: true});
+  for (const c of cands) {
+    const ts = sheetTimes(c.from, c.to);
+    const inputs = ts.flatMap((t) => ["-ss", String(t), "-i", film]);
+    const chains = ts.map((_, i) => `[${i}:v]scale=480:-2[v${i}]`).join(";");
+    const file = path.join(out, `${c.id}.jpg`);
+    try {
+      execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", `${chains};[v0][v1][v2][v3]hstack=inputs=4`, "-frames:v", "1", file]);
+    } catch (err) {
+      fail(`${c.id}（${c.from}–${c.to}）截帧失败：${err instanceof Error ? err.message : err}`);
+    }
+    console.log(`${c.id}：${c.from}–${c.to} 秒，截 ${ts.join("、")} 秒 → ${file}`);
+  }
 };
 
 /** 总览：每帧缩到 360 宽，每行最多 8 张。不叠界面示意时按平台界面的安全区（频道档案「Shorts」）涂红 */
@@ -165,6 +205,7 @@ const everyTimes = (length: number, every: number): number[] => {
 
 const main = async () => {
   if (cmd === "list") return list();
+  if (cmd === "sheet") return candSheet();
   if (cmd === "data") {
     if (!a.out) fail("缺少 --out <新目录>");
     const out = path.resolve(a.out as string);
@@ -243,7 +284,7 @@ const main = async () => {
       rmSync(tmp, {recursive: true, force: true});
     }
   }
-  fail("用法：npm run short -- list|data|stills|make …（见 scripts/short.ts 开头）");
+  fail("用法：npm run short -- list|sheet|data|stills|make …（见 scripts/short.ts 开头）");
 };
 
 main().catch((err) => {

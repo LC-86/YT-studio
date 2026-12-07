@@ -318,6 +318,7 @@ const JOINT_KEEP = 0.03;
 
 /** 删句的切点。prevEnd 是前一句（留下的）最后一个词说完，dropStart、dropEnd 是被删的句子开口和说完，nextStart 是后一句（留下的）开口。
  *  接缝处的停顿取原来前后两处停顿里长的那个（最长 JOINT_MAX_PAUSE），前后各分一半，不够分时不越过被删句子的字；切点对齐到帧。
+ *  取整到帧后停顿超过 JOINT_MAX_PAUSE 时，把取整往外进得多的那一头往里收一帧（收了会碰到字就收另一头），停顿仍不超过最长值。
  *  返回前一段的止点、后一段的起点（全片时间）和接缝处实际的停顿 */
 export const jointCut = (prevEnd: number, dropStart: number, dropEnd: number, nextStart: number, fps = FPS): {end: number; start: number; pause: number} => {
   const before = dropStart - prevEnd;
@@ -325,12 +326,24 @@ export const jointCut = (prevEnd: number, dropStart: number, dropEnd: number, ne
   const pause = Math.min(JOINT_MAX_PAUSE, Math.max(before, after));
   const b = Math.max(0, Math.min(pause / 2, after - JOINT_EDGE));
   const a = Math.max(0, Math.min(pause - b, before - JOINT_EDGE));
-  const end = r3(Math.round((prevEnd + a) * fps) / fps);
-  const start = r3(Math.round((nextStart - b) * fps) / fps);
-  if (end < prevEnd + JOINT_KEEP || end > dropStart - JOINT_EDGE / 2 || start > nextStart - JOINT_KEEP || start < dropEnd + JOINT_EDGE / 2) {
+  const ok = (fe: number, fs: number) =>
+    fe / fps >= prevEnd + JOINT_KEEP && fe / fps <= dropStart - JOINT_EDGE / 2 && fs / fps <= nextStart - JOINT_KEEP && fs / fps >= dropEnd + JOINT_EDGE / 2;
+  /** 报出来的停顿（切点按毫秒记） */
+  const pauseOf = (fe: number, fs: number) => r3(r3(fe / fps) - prevEnd + (nextStart - r3(fs / fps)));
+  let fe = Math.round((prevEnd + a) * fps);
+  let fs = Math.round((nextStart - b) * fps);
+  if (pauseOf(fe, fs) > JOINT_MAX_PAUSE + 1e-9) {
+    // 前一截往后进了多少、后一截往前进了多少：先收进得多的那头
+    const tries: Array<[number, number]> = fe / fps - (prevEnd + a) >= nextStart - b - fs / fps ? [[fe - 1, fs], [fe, fs + 1]] : [[fe, fs + 1], [fe - 1, fs]];
+    const pick = tries.find(([e, s]) => ok(e, s));
+    if (pick) [fe, fs] = pick;
+  }
+  if (!ok(fe, fs)) {
     return fail(`删句的接缝太挤（前一句 ${prevEnd} 秒说完、被删的 ${dropStart}–${dropEnd} 秒、后一句 ${nextStart} 秒开口）：前后停顿不够切，换一处删`);
   }
-  return {end, start, pause: r3(end - prevEnd + (nextStart - start))};
+  const end = r3(fe / fps);
+  const start = r3(fs / fps);
+  return {end, start, pause: pauseOf(fe, fs)};
 };
 
 export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan; zones?: ShortZones} => {

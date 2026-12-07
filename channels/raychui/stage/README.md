@@ -8,6 +8,8 @@
 
 ## 准备
 
+新检出先 `npm ci`。第一次渲染或截帧（`render`、`previz`、`short -- stills|make`）会自动下载 Remotion 用的无头浏览器 Chrome Headless Shell，约 140 MB（解压后约 460 MB），放在依赖目录 `node_modules/.remotion/`（在 MySSD 上）；离线环境要先在有网时跑一次。
+
 ```bash
 cd channels/raychui/stage
 npm ci
@@ -37,7 +39,7 @@ npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目�
 npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
-npm run short    -- list|data|stills|make …                       # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
+npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
@@ -71,7 +73,8 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 流程第 12 步把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道规定用**分区版式**（设计里写 `zones`，见下）；版式、上区、字幕、片尾引导和声音的规定见频道档案「Shorts」，做法见 `prompts/12-Shorts竖版.md` 第 3 节。
 
 ```bash
-npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>          # 这一段里镜头看过的站点、顶层元素（画布坐标、出现时刻）、小炸位置
+npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>          # 这一段里镜头看过的站点、顶层元素（画布坐标、出现和看得见的时刻、移入和移动的起止）、小炸位置和 to 时的位置朝向
+npm run short -- sheet  --film <成片.mp4> (--cands <候选表> | --from <秒> --to <秒> [--id <段号>]) --out <目录>   # 选段打分的候选对照图：每段 4 帧横拼成 <段号>.jpg
 npm run short -- data   --data <全片数据目录> --spec <short.json> --out <新目录>   # 只写出 Shorts 数据并校验，打印帧范围和提醒
 npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> (--at <秒,秒,…> | --every <秒>) [--ui] --out <目录>   # 单帧 + 总览 sheet.jpg（每帧 360 宽）
 npm run short -- make   --data <全片数据目录> --spec <short.json> --assets <素材根> --film <成片.mp4> --out <输出目录>   # 渲染 + 音轨 → <name>.mp4、<name>.report.json
@@ -81,14 +84,63 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 
 **分区版式**（写了 `zones`）：渲 Short 合成（`src/ShortLayout.tsx`）。1080×1920 分成近黑上区（钩子问题 → 打勾清单）、左右贴边的画面条（画布镜头按 `frame` 1728×1184 渲染、缩 0.625 倍）、字幕胶带（Kalam 80 px，当前词涂黄）、近黑底栏；尺寸在 `src/shortZones.ts` 的 `ZONES`。冷开场先放全片 `coldOpen` 那一小段，再从 `from` 讲起，音轨同样前接这一段。这时成品的时间轴是「冷开场 + 正文 + 片尾引导」，`stills` 的 `--at`、`--every` 用成品的秒：成品秒 = 冷开场长度 + (全片秒 − `from`)；有删句时见下「删句」。不写 `zones` 是第一版的整屏版式，只为旧设计保留，频道不再用。
 
+**`list`**（算法在 `scripts/lib/short-list.ts`）：每个顶层元素报“出现”（加进画布，即 `show` 第一段的起点）和“看得见”（不透明度、缩放、划开都刚大于 0 的那一帧）。加进画布后先偏开原位、过一会儿才平移回原位的元素（例如压在一页纸后面、讲到时才滑出来的卡），“看得见”按滑出开始算，另报“移入”的起止；段内其他位置动画（例如往旁边让开）报“段内移动”。元素被别的元素挡住这件事算不出来，以截帧为准。最后报 `to` 那一刻小炸的脚底（画布坐标）、朝向、动作，正在走时报这段路的起止：Shorts 的小炸停在这个位置（再加上设计文件 `zig` 的平移），片尾取景按它定。
+
+**`sheet`**：每段从成片截 4 帧（起点后 1.5 秒、35%、65%、终点前 1 秒；段很短时按比例缩），每帧缩到 480 宽横拼成一张 `<out>/<段号>.jpg`。候选表每行 `段号 起 止`（空格、制表符或逗号分隔，`#` 开头是注释），段号只用字母、数字、点、短横、下划线；单段用 `--from --to`，`--id` 不写时用 `起-止` 当文件名。需要系统 ffmpeg（不需要 `drawtext`，段号在文件名里）。
+
 **`stills` 自查**：`--every 3` 从 0 起每 3 秒一帧，再加片尾引导最后一帧（只用于分区版式）。总览 `sheet.jpg` 每帧缩到 360 宽、每行 8 张，默认把平台界面的安全区涂红；加 `--ui` 改为叠 Shorts 播放界面示意（`src/ShortsUi.tsx`：右侧按钮列、相关视频链接、频道名、标题），只在截帧里叠，成品不叠。
 
-设计文件的字段（校验写在 `scripts/lib/short.ts` 的 `shortSpecSchema`，多写、写错都报错）：
+设计文件的字段（校验写在 `scripts/lib/short.ts` 的 `shortSpecSchema`，多写、写错都报错）。秒数都是全片时间轴上的秒，坐标都是画布像素。先看一份完整示例（虚构的一期，分区版式，字段全写上）：
+
+```json
+{
+  "version": 1,
+  "name": "s1-why-the-bill-doubled",
+  "from": 120.4,
+  "to": 156.82,
+  "frame": {"width": 1728, "height": 1184},
+  "captions": {"maxChars": 18, "maxLines": 2},
+  "keep": {"stations": ["bill"], "decor": []},
+  "hide": ["bill-coffee-ring"],
+  "moves": [{"ids": ["bill-lines"], "dx": -420, "dy": 260}],
+  "set": [{"id": "bill-lines", "fields": {"translateX": null, "translateY": {"keys": [{"t": 131.2, "v": 300}, {"t": 131.8, "v": 0, "ease": "cubic"}]}}}],
+  "zig": [{"from": 0, "dx": 0, "dy": 0}, {"from": 150, "dx": -300, "dy": 0}],
+  "camera": [
+    {"t": 120.4, "x": 5200, "y": 1300, "scale": 2.4},
+    {"t": 128.6, "x": 5200, "y": 1300, "scale": 2.4},
+    {"t": 129.4, "x": 5650, "y": 1250, "scale": 1.6, "ease": "cubic"},
+    {"t": 156.82, "x": 5900, "y": 1300, "scale": 1.5, "ease": "cubic"}
+  ],
+  "cards": [
+    {"id": "full-video", "x": 5700, "y": 980, "width": 640, "rotate": -2, "kicker": "THE WHOLE METHOD", "headline": "WATCH THE\nFULL VIDEO", "arrow": "down", "appear": 157.12, "seed": 12}
+  ],
+  "tail": {
+    "duration": 2.6,
+    "actions": [{"action": "slap", "facing": "right", "duration": 0.8}, {"action": "point", "facing": "right", "duration": 1.8}],
+    "sfx": [{"src": "sfx/kenney/card-place-2.wav", "at": 0.3, "rel_db": -16}]
+  },
+  "drop": [{"from": 138.05, "to": 142.3, "why": "出处交代，Shorts 里不影响听懂办法；出处写进描述"}],
+  "zones": {
+    "coldOpen": {"from": 124.32, "to": 125.7},
+    "hook": {"kicker": "YOUR CLIENT ASKS:", "lines": ["WHY DID THE", "BILL"], "badge": "DOUBLE?", "circle": "+112%"},
+    "list": {
+      "at": 143.1,
+      "kicker": "BEFORE YOU REPLY, ASK AI:",
+      "items": [
+        {"text": "WHICH LINE GREW", "at": 144.0, "done": 145.6},
+        {"text": "WHEN IT STARTED", "at": 146.2, "done": 147.9},
+        {"text": "WHAT TO CHANGE", "at": 148.5, "done": 150.3}
+      ]
+    },
+    "cta": {"badge": "FULL VIDEO", "text": "TAP THE\nLINK BELOW"}
+  }
+}
+```
 
 | 字段 | 写什么 |
 |---|---|
-| `version`、`name` | `1`；文件名，小写字母、数字、短横，如 `s1-boss-asks-why` |
-| `from`、`to` | 第一句的 `start`、最后一句最后一个词的 `end`（逐词时间表）。切在句子中间报错；正文加片尾引导超过 60 秒报错 |
+| `version`、`name` | `1`；文件名，小写字母、数字、短横，如（虚构）`s1-why-the-bill-doubled` |
+| `from`、`to` | 秒。`from` 是第一句的 `start`（句子字段）；`to` 是最后一句**最后一个词**的 `end`（逐词时间表 `lines` 里的词，不是句子的 `end` 字段，两者常差 0.3 秒左右）。切在句子中间报错；正文加片尾引导超过 60 秒报错 |
 | `frame` | 分区版式必须是 `{"width": 1728, "height": 1184}`（画面条的渲染尺寸）；旧整屏版式可省，默认 `{"width": 1080, "height": 1920}` |
 | `captions` | `maxChars`（每行字符数）、`maxLines`（每条行数，默认 2）；旧整屏版式另写 `scale`（字幕像素量相对 720 高画面的倍数）、`bottom`（胶带下沿离底边，画面像素）。每句话按它重新分成几条短字幕，同一句里的前后两条首尾相接、直接换 |
 | `keep` | `stations`：留哪些站点（其余去掉）；`decor`：留哪些页边装饰组（默认都不留） |
@@ -96,15 +148,15 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 | `moves` | `[{ids, dx, dy}]`：把顶层元素整块平移（画布像素）。`x y` 是数或动画轨道都行；百分比位置不能平移，报错 |
 | `set` | `[{id, fields}]`：改写元素（任何一层）的字段，`null` 删掉该字段。挪位后动画方向要跟着变时用 |
 | `zig` | `[{from, dx, dy}]`：小炸脚底的平移，按路线关键帧的时刻取最后一个 `from` 不晚于它的那组；平移量变化的地方落在一段走路里，就是走过去 |
-| `camera` | 镜头关键帧，写法同 `route.json` 的 `camera.keys`；第一个不晚于 `from` |
-| `cards` | Shorts 自己的卡片（频道样式，`cardElements`）：`id`、`x y`（左上角，画布坐标）、`width`、可选 `rotate`、`kicker`（小字）、`headline`（大字，`\n` 换行）、`size`（大字字号，默认 74）、`arrow`（`down`/`left`/`right`）、`appear`（拍上纸的时刻；不写就是开头已经在纸上）、`seed`（墨线框形状） |
-| `tail` | 片尾引导：`duration`（1–5 秒）；`actions`：`[{action, facing, duration}]`，从 `to` 起首尾相接；`sfx`：`[{src, at, rel_db}]`，`at` 相对 `to`，`rel_db` 比人声低多少 |
-| `drop` | 删句（只用于分区版式，可省）：`[{from, to, why}]`，`from`/`to` 是要删的那几句的第一句 `start`、最后一句 `end`，`why` 写为什么删。只删整句：切在句子中间、删第一句或最后一句、两处删句之间没留句子、清单的 `at`/`done` 或冷开场落在删掉的部分，都报错。删后冷开场、正文、片尾引导共不超过 60 秒 |
-| `zones` | 分区版式：`coldOpen`（`{from, to}`，在 `from`–`to` 里、不超过 3 秒，可省）；`hook`（`kicker` 小字、`lines` 大字 1–2 行、可选 `badge` 接在最后一行后的红框字、可选 `circle` 接在第一行后的红圈数字）；`list`（可省：`at` 清单出现的时刻、`kicker`、`items` 1–4 项 `[{text, at, done}]`，`at` 起涂黄、`done` 打勾；`at` 不早于上一项，`done` 晚于 `at`、不晚于 `to`）；`cta`（`badge`、`text`，`to` 之后 0.3 秒换进字幕胶带，黄箭头指相关视频链接）。冷开场、正文、片尾引导共不超过 60 秒 |
+| `camera` | 镜头关键帧 `[{t, x, y, scale, ease}]`，写法同 `route.json` 的 `camera.keys`：`t` 秒；`x y` 画面中心的画布坐标；`scale` 大于 0（画面条里 1 画布像素 = `scale` 渲染像素）；`ease` 是 `linear`（默认）或 `cubic`，管的是**从上一个关键帧到这一个**的那一段（第一个关键帧的 `ease` 不起作用）。第一个不晚于 `from` |
+| `cards` | Shorts 自己的卡片（频道样式，`cardElements`）：`id`（小写字母、数字、短横）、`x y`（左上角，画布坐标）、`width`（至少 300；片尾引导卡的推荐尺寸见频道档案「Shorts」）、可选 `rotate`（度）、`kicker`（小字，可省）、`headline`（大字，`\n` 换行）、`size`（大字字号 40–160，默认 74；小字按 0.54 倍）、`arrow`（卡下的珊瑚色箭头：`down`/`left`/`right`，可省）、`appear`（拍上纸的秒；不写就是开头已经在纸上）、`seed`（整数，墨线框的手绘形状，默认 12）。卡高按字数自动算 |
+| `tail` | 片尾引导：`duration`（1–5 秒）；`actions`：`[{action, facing, duration}]`，动作名照动作库（`../zig/CATALOG.md`），`facing` 是 `right`/`left`，从 `to` 起首尾相接，最后一个延到片尾；`sfx`：`[{src, at, rel_db}]`，`src` 是相对大文件库根（`RAYCHUI_MEDIA_ROOT`）的路径，如 `sfx/kenney/card-place-2.wav`，可选的音效和类型见音效目录 `../sfx/CATALOG.md`；`at` 秒，相对 `to`；`rel_db` 是比人声低多少 dB，**写负数**（如 `-16`，按频道档案「频道声音」的类型取） |
+| `drop` | 删句（只用于分区版式，可省）：`[{from, to, why}]`，`from`/`to` 是要删的那几句的第一句 `start`、最后一句 `end`（这里用句子字段，不是词），`why` 写为什么删。只删整句：切在句子中间、删第一句或最后一句、两处删句之间没留句子、清单的 `at`/`done` 或冷开场落在删掉的部分，都报错。删后冷开场、正文、片尾引导共不超过 60 秒 |
+| `zones` | 分区版式：`coldOpen`（`{from, to}` 秒，在 `from`–`to` 里、不超过 3 秒，可省；起止怎么取见 Prompt 12 第 3.3 节）；`hook`（`kicker` 小字一行；`lines` 大字 1–2 行；可选 `badge`：接在**最后一行**后面的红框字，如 `["WHY DID THE", "BILL"]` 后接 `DOUBLE?`；可选 `circle`：接在**第一行**后面、手绘红圈圈住的字，一般是数字，如 `+112%`）；`list`（可省：`at` 清单出现的秒、`kicker`、`items` 1–4 项 `[{text, at, done}]`，`at` 起涂黄、`done` 打勾；`at` 不早于上一项，`done` 晚于 `at`、不晚于 `to`）；`cta`（`badge`、`text`（`\n` 换行），`to` 之后 0.3 秒换进字幕胶带，黄箭头指相关视频链接）。冷开场、正文、片尾引导共不超过 60 秒 |
 
 改排出的数据：只留 `keep` 的站点和装饰组，加一个装饰组 `short-cards` 放卡片；`route.json` 的画面换成 `frame`、镜头换成 `camera`、小炸的动作截到 `to` 再接 `tail.actions`、加 `captions`；前景小炸（结束语）、旁白和音效清空。`data` 和 `make` 先按底座的规则校验改排出的数据。
 
-**删句**（`drop`）：正文按删掉的句子拆成几截，在成品里首尾相接。每处接缝的剪点由 `jointCut`（`scripts/lib/short.ts`）算：停顿取删句前后两个句间空隙里较长的那个、不超过 0.6 秒，前截留到上一句末词之后、后截从下一句首词之前开始，各占约一半，剪点取整到帧；任一边空隙不够 0.06 秒报「接缝太挤」。画面（`src/ShortLayout.tsx`）和音轨（`audioPieces`）用同一份分截帧（`src/shortZones.ts` 的 `pieceFrames`），接缝在同一帧换；音轨在接缝处各多取 10 毫秒做 20 毫秒交叉淡化。删掉的句子不出字幕；冷开场之后的成品秒到全片秒的换算用 `filmTimeAt`、反过来用 `shortTimeOf`。`data`、`stills`、`make` 都打印每处接缝：成品第几秒、全片剪点、停顿、删了哪句和理由，`make` 另写进报告的 `plan.joints`。小炸出画提醒跳过删掉的那几秒。自查时在每处接缝前后各截一帧、用 `silencedetect` 量接缝处的静音，和打印的停顿对照。
+**删句**（`drop`）：正文按删掉的句子拆成几截，在成品里首尾相接。每处接缝的剪点由 `jointCut`（`scripts/lib/short.ts`）算：停顿取删句前后两个句间空隙里较长的那个、不超过 0.6 秒，前截留到上一句末词之后、后截从下一句首词之前开始，各占约一半，剪点取整到帧；取整后停顿超过 0.6 秒时，把取整往外进得多的那一头往里收一帧，报出的停顿仍不超过 0.6 秒；任一边空隙不够 0.06 秒报「接缝太挤」。画面（`src/ShortLayout.tsx`）和音轨（`audioPieces`）用同一份分截帧（`src/shortZones.ts` 的 `pieceFrames`），接缝在同一帧换；音轨在接缝处各多取 10 毫秒做 20 毫秒交叉淡化。删掉的句子不出字幕；冷开场之后的成品秒到全片秒的换算用 `filmTimeAt`、反过来用 `shortTimeOf`。`data`、`stills`、`make` 都打印每处接缝：成品第几秒、全片剪点、停顿、删了哪句和理由，`make` 另写进报告的 `plan.joints`。小炸出画提醒跳过删掉的那几秒。自查时在每处接缝前后各截一帧、用 `silencedetect` 量接缝处的静音，和打印的停顿对照。
 
 **提醒**（`data`、`stills`、`make` 都打印，`make` 另写进报告）：自动去掉了哪些元素；保留的元素里哪些在片尾引导里还在动；哪几秒小炸的脚底或头不在画面里。
 
@@ -125,7 +177,7 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 | `fixtures/v11/` | v11 全片的三份数据（纸面部件从部件库 `../parts/` 引用） |
 | `fixtures/minimal/` | 6 秒最小样例 |
 | `fixtures/previz-12/` | 十二个站点、约十分钟的占位预演（测试数据）：占位块、动作库小炸、本期最终整轨与逐词时间表（`words.json` 链接到期目录）；`generate.ts` 生成 |
-| `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`outro.ts`（接片尾结束语）；`short.ts`（竖版 Shorts，改排在 `lib/short.ts`、音轨在 `lib/short-audio.ts`）；`where.ts`（某时刻画面在哪，算法在 `lib/where.ts`）；`lib/` 里 `render-episode.ts`（渲染流程）、`outro.ts`（接结束语的算法）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |
+| `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`outro.ts`（接片尾结束语）；`short.ts`（竖版 Shorts，改排在 `lib/short.ts`、`list` 和对照图在 `lib/short-list.ts`、音轨在 `lib/short-audio.ts`）；`where.ts`（某时刻画面在哪，算法在 `lib/where.ts`）；`lib/` 里 `render-episode.ts`（渲染流程）、`outro.ts`（接结束语的算法）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |
 | `media.sha256` | 大文件清单 |
 | `test/` | 自动检查 |
 | `out/`、`.work/` | 渲染产物和临时文件（不进 Git） |

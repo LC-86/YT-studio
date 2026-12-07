@@ -183,6 +183,20 @@ describe("删句 drop", () => {
     expect(() => jointCut(5, 5.05, 7, 7.04)).toThrow(/接缝太挤/);
   });
 
+  it("切点取整到帧之后，停顿也不超过 0.6 秒（第一期 s1 第二处接缝取整后报过 0.61）", () => {
+    // 前一截取整往后进了、后一截取整往前进了：两头的取整误差叠在一起
+    expect(jointCut(1.01, 2, 3, 4.005).pause).toBeLessThanOrEqual(0.6);
+    for (let p = 0; p < 1; p += 0.0037) {
+      for (let q = 0; q < 1; q += 0.031) {
+        const c = jointCut(10 + p, 11.5, 13, 14 + q);
+        expect(c.pause).toBeLessThanOrEqual(0.6);
+        // 切点仍在帧上
+        expect(Math.abs(c.end * 60 - Math.round(c.end * 60))).toBeLessThan(0.07);
+        expect(Math.abs(c.start * 60 - Math.round(c.start * 60))).toBeLessThan(0.07);
+      }
+    }
+  });
+
   it("删掉的句子不出字幕；正文变成两段；总长按删后算", () => {
     const {data, plan, zones} = buildShort(full(), spec);
     const words = data.words.sentences.flatMap((s: any) => s.lines.flat());
