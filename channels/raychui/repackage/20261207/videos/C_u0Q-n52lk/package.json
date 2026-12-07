@@ -1,0 +1,72 @@
+{
+  "videoId": "C_u0Q-n52lk",
+  "mainKeyword": "claude code concepts",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "Claude Code Concepts: A Plain-English Map for Non-Coders",
+      "titleZh": "Claude Code 概念：给不会写代码的人的一张大白话地图",
+      "angle": "处境：没有技术背景、一打开就撞上一堆术语的人；带次关键词 claude code for non coders",
+      "thumbnail": {
+        "line1": "PENDING",
+        "line2": "[SET A]",
+        "textZh": "封面待新规范（占位）",
+        "expression": "得意",
+        "prop": "placeholder, cover pending new spec; icon idea: folded paper map",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "Claude Code Concepts: How Skills, MCP and Hooks Differ",
+      "titleZh": "Claude Code 概念：Skills、MCP 和 Hooks 到底差在哪",
+      "angle": "方法框架：把最容易混的几样放在一起分清；带长尾 claude code skills vs mcp、claude code hooks",
+      "thumbnail": {
+        "line1": "PENDING",
+        "line2": "[SET B]",
+        "textZh": "封面待新规范（占位）",
+        "expression": "怀疑",
+        "prop": "placeholder, cover pending new spec; icon idea: jigsaw puzzle piece",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "Claude Code Concepts: Undo Claude's Edits With Checkpoints and Git",
+      "titleZh": "Claude Code 概念：用检查点和 Git 撤回 Claude 的改动",
+      "angle": "具体技巧：改坏了怎么回去，短期靠检查点、长期靠 Git；带长尾 claude code checkpoints、claude code worktrees explained",
+      "thumbnail": {
+        "line1": "PENDING",
+        "line2": "[SET C]",
+        "textZh": "封面待新规范（占位）",
+        "expression": "焦虑",
+        "prop": "placeholder, cover pending new spec; icon idea: cassette tape",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    }
+  ],
+  "description": "Claude Code concepts in plain English: what each term means, and when it's fine to skip it for now.\nA Claude Code for non-coders guide in five parts, from the terminal to worktrees.\n\n• Claude Code explained for beginners: the terminal, the working folder, tools and the agentic loop, prompts, slash commands and permissions.\n• The context window and tokens, plus conversation history, Compact, Clear and Memory, and how the three kinds of memory differ.\n• Models, effort, CLAUDE.md and Claude Code skills, flags and file access settings, and why a Skill only loads when the task needs it.\n• How Skills, MCP and Hooks differ, what a Plugin bundles, and when Claude Code subagents are worth the extra cost.\n• Checkpoints and /rewind vs Git and GitHub, Claude Code worktrees for parallel work, and subscription vs API pricing.\n\nChapters\n00:00 What Claude Code Can Do on Your Computer\n01:20 Terminal, Folders, Tools and Permissions\n08:10 Context Window, Tokens, Compact, Memory\n13:41 Models, Effort, CLAUDE.md, Skills, Flags\n22:51 MCP vs Skills, Hooks, Plugins, Subagents\n30:09 Checkpoints, Git, Worktrees and Costs\n\nSources\n• Anthropic's Claude Code. The commands, settings and features named here are as described when the video was made. The official docs for each:\n• Claude Code overview: https://code.claude.com/docs/en/overview\n• Commands, including /init, /compact, /clear, /rewind and /usage: https://code.claude.com/docs/en/commands\n• CLAUDE.md and memory: https://code.claude.com/docs/en/memory\n• MCP: https://code.claude.com/docs/en/mcp\n• Skills: https://code.claude.com/docs/en/skills\n• Hooks: https://code.claude.com/docs/en/hooks-guide\n• Plugins: https://code.claude.com/docs/en/plugins/overview\n• Subagents: https://code.claude.com/docs/en/sub-agents\n• Checkpoints and /rewind: https://code.claude.com/docs/en/checkpointing\n• Worktrees: https://code.claude.com/docs/en/worktrees\n\nNotes\nThe weekend photography class page, the ten customer interviews, the client projects, the calendar service and the writing workflow are illustrations. Using the skip-permissions flag on blank test projects is the narrator's own habit, not advice for normal work. Models, plans and limits change over time.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#ClaudeCodeConcepts #ClaudeCode #AIAgents",
+  "tags": [
+    "claude code concepts",
+    "claude code for non coders",
+    "claude code explained",
+    "claude code terminology",
+    "claude code explained for beginners",
+    "all claude code concepts explained",
+    "claude code skills vs mcp",
+    "claude code hooks",
+    "claude code subagents explained",
+    "claude code worktrees explained",
+    "claude code checkpoints",
+    "claude code context window",
+    "claude code skills explained",
+    "claude code for beginners",
+    "claude code basics",
+    "claude code concepts explained",
+    "claud code concepts"
+  ]
+}
