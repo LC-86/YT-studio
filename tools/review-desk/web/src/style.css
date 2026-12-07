@@ -58,6 +58,7 @@ main { max-width: 1500px; }
 .sentence .label { color: #8aa; font-size: 12px; flex: none; }
 .sentence .text { flex: 1; font-size: 16px; line-height: 1.4; }
 .spoken { margin: 4px 0; font-size: 12px; color: #9ab; }
+.context { margin: 6px 0 0; font-size: 12px; color: #9aa0a6; word-break: break-all; }
 
 .recheck { background: #1f232b; border: 1px solid #333a46; border-radius: 6px; padding: 10px; }
 .recheck h2 { font-size: 15px; margin: 0 0 8px; }

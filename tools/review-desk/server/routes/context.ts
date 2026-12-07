@@ -1,5 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Delivery, GithubStatus } from "../delivery.ts";
+import type { FrameContext } from "../frame-context.ts";
+import type { Annotation } from "../drafts.ts";
 import type { DraftStore } from "../drafts.ts";
 import type { Editors } from "../editors.ts";
 import type { FilePicker } from "../pickers.ts";
@@ -33,6 +35,10 @@ export interface Ctx {
   /** 按上下文标识取回上下文（及它绑定的登记）；找不到、或不是这个版本的，抛 409 要求重新打开。 */
   resolveContext(contextId: unknown, sha: string): { context: ReviewContext; registration: Registration | null };
   transcripts: Transcripts;
+  /** 当前编辑上下文绑定的登记；没人打开过或是手动选片为 null。只用来读，不决定任何写入。 */
+  editingRegistrationId(sha: string): string | null;
+  /** 按这个登记的上下文索引算标注的画面上下文；没有登记（手动选片）或登记没带索引时算出 null。 */
+  frameContextOf(registrationId: string | null, fps: number): (a: Pick<Annotation, "startFrame" | "rect">) => FrameContext | null;
   delivery: Delivery;
   github: GithubStatus;
 }

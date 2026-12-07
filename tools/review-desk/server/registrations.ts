@@ -1,8 +1,9 @@
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { checkEpisodeData, episodePaths, readWords } from "./edits.ts";
+import { contextIndexProblem, type ContextIndex } from "./frame-context.ts";
 import { inspectVideo, MediaError } from "./media.ts";
 import { buildRecheck, mergePrevious, readPreviousRecord, type RecheckItem } from "./recheck.ts";
 import { checkInsideRepo } from "./repo-bounds.ts";
@@ -25,6 +26,8 @@ export interface Registration {
   wordTimingPath: string | null;
   /** 本期数据目录（里面有 words.json）；带了才开放直接改动。 */
   episodeDataDir: string | null;
+  /** 登记时带的上下文索引文件；内容已拷进状态目录 context-index/<登记标识>.json，原文件删了不影响。 */
+  contextIndexPath: string | null;
   /** 上一份验收意见的标识（多份时是其中最新一份，兼容旧字段）。 */
   previousReviewId: string | null;
   /** 全部上一份验收意见的标识，按提交先后；同一版本可以有多份。非返修登记为 []。 */
@@ -81,13 +84,33 @@ export function checkRecordDir(recordDir: string, repoPath: string): void {
   checkInsideRepo([recordDir], repoPath, () => bad("record_dir_outside_repo", `记录目录必须在仓库检出之内（且路径里不能有 .git）：${recordDir} 不在 ${repoPath} 里，或经符号链接指到了别处`));
 }
 
-/** 旧登记（#19 时存的）没有返修字段：补默认值。 */
-const withDefaults = (r: Registration): Registration => ({ ...r, episodeDataDir: r.episodeDataDir ?? null, previousReviewId: r.previousReviewId ?? null, previousReviewIds: r.previousReviewIds ?? (r.previousReviewId ? [r.previousReviewId] : []), responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
+/** 读并检查上下文索引文件；返回原文（拷进状态目录用）。 */
+function readContextIndex(path: string): string {
+  const fail = (why: string) => bad("context_index_invalid", `上下文索引不合格：${why}（${path}）`, 422);
+  let text: string;
+  let json: unknown;
+  try {
+    text = readFileSync(path, "utf8");
+    json = JSON.parse(text);
+  } catch (e) {
+    throw fail(`读不到或不是合法 JSON：${(e as Error).message}`);
+  }
+  const problem = contextIndexProblem(json);
+  if (problem) throw fail(problem);
+  return text;
+}
+
+/** 旧登记（#19 时存的）没有返修字段、更早的没有数据目录和上下文索引字段：补默认值。 */
+const withDefaults = (r: Registration): Registration => ({ ...r, episodeDataDir: r.episodeDataDir ?? null, contextIndexPath: r.contextIndexPath ?? null, previousReviewId: r.previousReviewId ?? null, previousReviewIds: r.previousReviewIds ?? (r.previousReviewId ? [r.previousReviewId] : []), responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
 
 export class RegistrationStore {
   private dir: string;
   private statusDir: string;
+  private indexDir: string;
+  /** 解析过的上下文索引（按文件的修改时间和大小失效）：每次读草稿都要用。 */
+  private indexCache = new Map<string, { key: string; index: ContextIndex }>();
   constructor(stateDir: string) {
+    this.indexDir = join(stateDir, "context-index");
     this.dir = join(stateDir, "registrations");
     this.statusDir = join(stateDir, "registration-status");
   }
@@ -115,6 +138,9 @@ export class RegistrationStore {
         ? episodeDataDir && episodePaths(episodeDataDir).words
         : parseAbsolute(input.wordTimingPath, "wordTimingPath", "逐词时间表位置");
 
+    const contextIndexPath =
+      input.contextIndexPath === undefined || input.contextIndexPath === null ? null : parseAbsolute(input.contextIndexPath, "contextIndexPath", "上下文索引文件");
+
     if (!existsSync(videoPath) || !statSync(videoPath).isFile()) throw bad("file_not_found", `找不到视频文件：${videoPath}`, 422);
     const info = await inspectVideo(videoPath); // 不是 H.264 + AAC 的 MP4 在这里被拒
     await checkRepo(repoPath);
@@ -123,6 +149,7 @@ export class RegistrationStore {
       checkEpisodeData(episodeDataDir, repoPath);
       readWords(episodeDataDir); // 里面要有能用的 words.json
     }
+    const contextIndex = contextIndexPath === null ? null : readContextIndex(contextIndexPath);
     let previousReviewId: string | null = null;
     let previousReviewIds: string[] = [];
     let responses: Registration["responses"] = [];
@@ -152,6 +179,7 @@ export class RegistrationStore {
       repoPath,
       wordTimingPath,
       episodeDataDir,
+      contextIndexPath,
       previousReviewId,
       previousReviewIds,
       responses,
@@ -159,6 +187,13 @@ export class RegistrationStore {
       registeredAt: old?.registeredAt ?? now,
       updatedAt: now,
     };
+    // 索引拷贝以最后一次登记为准：这次没带就删掉旧的
+    if (contextIndex === null) rmSync(this.indexFile(id), { force: true });
+    else {
+      mkdirSync(this.indexDir, { recursive: true });
+      writeFileSync(`${this.indexFile(id)}.${process.pid}.tmp`, contextIndex);
+      renameSync(`${this.indexFile(id)}.${process.pid}.tmp`, this.indexFile(id));
+    }
     mkdirSync(this.dir, { recursive: true });
     const file = join(this.dir, `${id}.json`);
     writeFileSync(`${file}.${process.pid}.tmp`, JSON.stringify(registration, null, 2) + "\n");
@@ -193,6 +228,23 @@ export class RegistrationStore {
   get(id: string): Registration | null {
     const f = join(this.dir, `${id}.json`);
     return /^[\w-]+$/.test(id) && existsSync(f) ? withDefaults(JSON.parse(readFileSync(f, "utf8"))) : null;
+  }
+
+  private indexFile(id: string) {
+    return join(this.indexDir, `${id}.json`);
+  }
+
+  /** 这个登记的上下文索引（状态目录里的拷贝）；没带过为 null。 */
+  contextIndex(id: string): ContextIndex | null {
+    const st = statSync(this.indexFile(id), { throwIfNoEntry: false });
+    if (!st) return null;
+    const key = `${st.mtimeMs}:${st.size}`;
+    let hit = this.indexCache.get(id);
+    if (!hit || hit.key !== key) {
+      hit = { key, index: JSON.parse(readFileSync(this.indexFile(id), "utf8")) as ContextIndex };
+      this.indexCache.set(id, hit);
+    }
+    return hit.index;
   }
 
   private status(id: string): Status | null {

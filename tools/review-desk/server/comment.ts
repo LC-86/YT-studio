@@ -1,4 +1,5 @@
 import type { EditSummary } from "./edits.ts";
+import type { FrameContext } from "./frame-context.ts";
 import type { ReviewRecord } from "./reviews.ts";
 
 export const VERDICT_TEXT = { approved: "通过", "needs-revision": "需返修" } as const;
@@ -48,6 +49,7 @@ export function buildCommentBody(args: { record: ReviewRecord; relPath: string; 
     if (a.spokenSentence) lines.push(`   - 口播：${a.spokenSentence.replace(/\s*\n\s*/g, " ")}`);
     if (a.rect) lines.push(`   - 画面区域：x ${pct(a.rect.x)}、y ${pct(a.rect.y)}、宽 ${pct(a.rect.w)}、高 ${pct(a.rect.h)}`);
     lines.push(`   - 意见：${a.text.trim().replace(/\s*\n\s*/g, "  \n     ")}`);
+    if (a.context) lines.push(`   - 画面：${contextLine(a.context)}`);
     return lines.join("\n");
   };
   const group = (title: string, list: typeof fixes) => (list.length ? [`### ${title}（${list.length} 条）`, "", ...list.map(item), ""] : []);
@@ -94,3 +96,15 @@ const clip = (s: string) => {
 };
 
 const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
+
+/** 一行画面上下文：站点、镜头段种类、框选里（没有框选命中就列刚出现的）前 3 个元素。标识放代码样式里，不会被当成 @ 提及。 */
+function contextLine(c: FrameContext): string {
+  const [label, ids] = c.inRect.length > 0 ? ["框选里", c.inRect] : ["刚出现", c.recent.map((r) => r.id)];
+  return [
+    c.station === null ? "不在站点里" : `站点 ${code(c.station)}`,
+    ...(c.camera ? [c.camera.kind === "hold" ? "停留镜头" : "运动镜头"] : []),
+    ...(ids.length > 0 ? [`${label}：${ids.slice(0, 3).map(code).join("、")}`] : []),
+  ].join(" · ");
+}
+
+const code = (s: string) => `\`${s.replace(/[`\r\n]/g, " ")}\``;

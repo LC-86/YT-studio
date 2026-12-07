@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { chmodSync, closeSync, existsSync, linkSync, mkdirSync, openSync, rmSync, writeSync, fsyncSync } from "node:fs";
 import { join } from "node:path";
-import type { Destination, Draft, Rect } from "./drafts.ts";
+import type { Annotation, Destination, Draft, Rect } from "./drafts.ts";
 import { recordEdits, type PendingEdit, type RecordEdit } from "./edits.ts";
+import type { FrameContext } from "./frame-context.ts";
 import { captureFrame, MediaError, type VideoInfo } from "./media.ts";
 import { checkRecheckComplete, type RecheckEntry, type RecheckItem } from "./recheck.ts";
 
@@ -26,6 +27,8 @@ export interface RecordAnnotation {
   spokenSentence: string | null;
   /** 复审时从“仍有问题”的旧标注带入的：旧标注的 id；其余为 null。 */
   carriedFrom: string | null;
+  /** 起点帧那一刻画面里有什么（按登记带的上下文索引算）；没有索引为 null。 */
+  context: FrameContext | null;
   /** 截图文件名（与记录在同一目录）。 */
   screenshot: string;
 }
@@ -76,6 +79,8 @@ export interface SubmitInput {
   verdict: unknown;
   /** 这次提交带走的待写改动（只有带本期数据目录的登记才有）。 */
   edits?: { dataDir: string; list: PendingEdit[] };
+  /** 算每条标注的画面上下文；不给就都是 null。 */
+  contextOf?: (a: Annotation) => FrameContext | null;
   now?: Date;
 }
 
@@ -166,6 +171,7 @@ export function prepareReview(input: SubmitInput): PreparedReview {
       destination: a.destination,
       spokenSentence: a.spokenSentence ?? null,
       carriedFrom: a.carriedFrom ?? null,
+      context: input.contextOf?.(a) ?? null,
       screenshot: `${base}-${String(i + 1).padStart(2, "0")}.png`,
     }));
   const record: ReviewRecord = {

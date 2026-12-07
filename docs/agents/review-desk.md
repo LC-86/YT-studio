@@ -19,7 +19,8 @@ npm run register -- \
   --record-dir /abs/path/to/checkout/episodes/ep01/reviews \
   --repo /abs/path/to/checkout \
   [--word-timing /abs/path/words.json] \
-  [--episode-data /abs/path/to/checkout/episodes/ep01/data]
+  [--episode-data /abs/path/to/checkout/episodes/ep01/data] \
+  [--context-index /abs/path/context.json]
 ```
 
 成功时标准输出第一行是 `登记标识：reg-12-<校验值前 12 位>`，退出码 0。
@@ -32,6 +33,16 @@ npm run register -- \
 | `--repo` | 记录要提交到的 Git 仓库检出，即你当前工作的 worktree 根目录。记录会提交到**该检出的当前分支** |
 | `--word-timing` | 逐词时间表路径，可不填。填了，主编看片时视频旁显示正在说的句子，标注也记下该句 |
 | `--episode-data` | 本期数据目录（里面有底座格式的 `words.json`），可不填，必须在 `--repo` 之内且不是仓库根。填了才开放主编直接改动（见第 6 节）；没给 `--word-timing` 时时间表就用其中的 `words.json` |
+| `--context-index` | 上下文索引文件，可不填。填了，每条标注自动附上那一刻画面里有什么（记录里的 `context`）。登记时读一次并拷走，之后原文件可以删 |
+
+**生成上下文索引**（用渲这支成片的那份数据；索引放临时目录即可，不用提交）：
+
+```bash
+cd channels/raychui/stage   # 先 npm ci
+npm run review-context -- --data <数据目录> --out <索引.json>
+```
+
+数据改过、重渲出新版本时要重新生成。索引不合格时登记被拒（`context_index_invalid`）。
 
 - 一个版本由视频文件内容的校验值标识。同一视频内容、同一张票重复登记，只更新原登记。
 - 常见拒绝（退出码 1，错误信息写明原因，什么都不登记）：视频文件不存在；视频不是 H.264 + AAC 的固定帧率 MP4（含没有音轨、可变帧率，可变帧率的原因是工作台按“帧号 / 帧率”定位，只对固定帧率成立）；`--repo` 不是 Git 仓库；`--record-dir` 不在 `--repo` 之内（`..` 和符号链接绕出去的也拒，路径里任意一段是 `.git` 也拒）；票号不是正整数。路径参数写相对路径时，按当前目录转成绝对路径。
@@ -78,6 +89,21 @@ jq -s 'sort_by(.submittedAt) | map({id, submittedAt, verdict, annotations: (.ann
 | `spokenSentence` | 起点所在的口播句子原文；没有逐词时间表或该时刻没有口播为 `null` |
 | `carriedFrom` | 复审时由上次「仍有问题」带入的标注，值是旧标注 id；其余为 `null` |
 | `screenshot` | 该标注起点帧的截图文件名，截图只在主编本机，不在仓库里 |
+| `context` | 起点帧那一刻画面里有什么（见下）；登记没带 `--context-index`、或手动选片时为 `null`，旧记录没有这个字段 |
+
+`context` 各项（取起点帧画面中点的时刻）：
+
+| 字段 | 含义 |
+|---|---|
+| `station` | 画面框里的元素归属最多的站点 id；没有可归属的元素为 `null`。站点区域重叠时可能和 `npm run where` 报的不同 |
+| `camera` | 所在镜头段 `{index, kind, from, to}`，`kind` 为 `hold`（停留）或 `move`（运动） |
+| `zigAction` | 小炸正在做的动作 `{action, facing, from, to}`；没有为 `null` |
+| `visible` | 出现时间窗盖住该时刻且在画面框里的元素 id，按出现时刻从晚到早，最多 40 个 |
+| `recent` | `visible` 里 5 秒内刚出现的 `{id, appearedAt, secondsAgo}`，最多 8 个 |
+| `inRect` | 框选里大概是哪些元素 id；没有框选为 `[]` |
+| `elementPaths` | `recent` 和 `inRect` 里每个 id 在 `layout.json` 里的位置（部件内部的元素指到部件本身） |
+
+`inRect` 是按元素左上角和已知宽高估的（不渲染、不量文字大小），定位以 `elementPaths` 为起点再核对。元素的出现时间只看它自己的 `show`：没写 `show` 的子元素（如贴片的投影）会被算作一直在，哪怕它的父级还没出现。
 
 读出一份记录里的全部标注、只取需要处理的两类：
 
@@ -139,6 +165,18 @@ npm run register -- … \
 - 评论带一个隐藏标记（含意见标识）。发评论超时、被终止或回执丢了，结果不明（评论可能已经发出）：工作台重试前先查票下有没有带标记的评论，查到就记为已发出；**查不到也不会自动再发**（超时的发送可能迟到完成），界面显示“上次发评论结果不明，验收票下暂未查到”，由主编确认后才再发一次。所以这个机制保证“没确认不会重复发”，不保证“一定恰好一条”；同一张票下偶尔多一条重复评论时，以记录文件为准。只有“确定没发出”（`gh` 不存在、发送前登录检查不通过）的失败可以直接重试；发评论命令一旦启动，任何非正常结束（非零退出、网络中断、超时）都按结果不明处理。
 - 失败（断网、推送被拒、评论失败）算**未送达**：记录文件仍在主编本机的 `--record-dir`，意见不丢。主编在工作台首页点重试即可；推送被拒（你的分支落后远端）时工作台不会自动合并，你先把分支同步好再让主编重试。工作台先持久化一条“预备提交”日志、再落盘记录；日志写不出来则整个提交失败、什么都没落盘。记录落盘之后的其他步骤（清草稿、移出待审、截图、记下待送达）失败或服务中途退出也不会丢：工作台启动时会补做（日志在记录不在的，说明这次提交没有发生，会清掉），没做完的在首页“待补做”里。没收到记录和评论时，先问主编首页有没有未送达或待补做的意见。
 
+### 任务钩子
+
+启动工作台时设环境变量 `REVIEW_DESK_TASK_HOOK` 为一个可执行文件的绝对路径（只从启动服务的环境读，不从请求、登记或仓库文件读）。登记版本的意见推送和评论都成功后，工作台运行：
+
+```
+<钩子> <记录文件绝对路径> <验收票号> <结论：approved | needs-revision>
+```
+
+- 不过 shell，工作目录是登记的检出，限时 30 秒；退出码 0 算成功，其余（含超时、启动不了）算失败。提交请求会等钩子跑完才返回，耗时的事让钩子自己放到后台。
+- 结果记在送达状态的 `hook: {state, error}`：`done` / `failed` / `skipped`（没设环境变量）。失败的意见留在首页“未送达 / 待补做”列表里，点重试只补跑没成功的步骤。钩子成败不改变“已送达”的含义。
+- 进程恰好在钩子跑完、结果还没记下时退出，重试会再跑一次：钩子要能重复执行（可按记录文件名去重）。
+
 ## 5. 主编：启动工作台
 
 ```bash
@@ -147,7 +185,7 @@ npm install   # 第一次（新检出的 worktree 也要先装，否则 tsx: com
 npm start     # 在浏览器打开 http://127.0.0.1:5174
 ```
 
-启动选项：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N`（或 `REVIEW_DESK_PORT`）换端口——换了端口后，Agent 登记要用 `REVIEW_DESK_URL` 或 `--server` 指到新地址；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（草稿、登记、送达状态都在里面，默认 `~/.review-desk`）。完整说明见 `tools/review-desk/README.md` 的「启动」。
+启动选项：`REVIEW_DESK_TASK_HOOK`（任务钩子，见第 4 节）；`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N`（或 `REVIEW_DESK_PORT`）换端口——换了端口后，Agent 登记要用 `REVIEW_DESK_URL` 或 `--server` 指到新地址；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（草稿、登记、送达状态都在里面，默认 `~/.review-desk`）。完整说明见 `tools/review-desk/README.md` 的「启动」。
 
 **只能有一个工作台在用一个状态目录**：已经启动着，再 `npm start`（哪怕换了端口）会被拒绝并打印已在运行的进程和地址，不会改动任何状态；直接用已在运行的那个即可。进程异常退出留下的锁，下次启动会自动接管。
 

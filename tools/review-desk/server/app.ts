@@ -5,10 +5,11 @@ import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ReviewContexts } from "./contexts.ts";
 import { Delivery, GithubStatus } from "./delivery.ts";
-import { FakeCommentOutlet, type CommentOutlet } from "./outlets.ts";
+import { FakeCommentOutlet, type CommentOutlet, type TaskHook } from "./outlets.ts";
 import { unavailablePicker, type FilePicker } from "./pickers.ts";
 import { DraftStore } from "./drafts.ts";
 import { Editors } from "./editors.ts";
+import { frameContext } from "./frame-context.ts";
 import { guardRequest } from "./guard.ts";
 import { acquireStateLock, type StateLock } from "./lock.ts";
 import { sendError, sendJson } from "./http.ts";
@@ -38,6 +39,8 @@ export interface ServerOptions {
   commentOutlet?: CommentOutlet;
   /** 文件选择出口。缺省没有对话框（不会弹窗）；只有 `npm start` 传真实的 macOS 原生对话框。 */
   filePicker?: FilePicker;
+  /** 任务钩子出口：送达两步都成功后运行。缺省没有钩子（记为已跳过）；只有 `npm start` 按 REVIEW_DESK_TASK_HOOK 传真实的。 */
+  taskHook?: TaskHook | null;
   /** 送达每一步的时限（毫秒）。 */
   deliveryTimeoutMs?: number;
   /** 故障注入（只给测试）：记录落盘后的每个后续步骤开始前调用，抛错就中断，相当于进程在这一步退出。 */
@@ -81,7 +84,7 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
   const commentOutlet = opts.commentOutlet ?? new FakeCommentOutlet();
   const github = new GithubStatus(commentOutlet);
   void github.check(); // 启动时检查一次本机 GitHub 登录状态
-  const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs });
+  const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs, hook: opts.taskHook });
   const submissions = new Submissions({ stateDir, drafts, registrations, delivery, verifyVideo: (p, sha) => videos.verify(p, sha), crashPoint: opts.crashPoint });
   await submissions.recoverAll(); // 上次进程在记录落盘后、后续步骤做完前退出的，启动时补做
   const ctx: Ctx = {
@@ -95,6 +98,14 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
     drafts,
     transcripts,
     registrations,
+    editingRegistrationId(sha) {
+      return contexts.get(editors.holder(sha))?.registrationId ?? null;
+    },
+    frameContextOf(registrationId, fps) {
+      const index = registrationId ? registrations.contextIndex(registrationId) : null;
+      // 取起点帧画面中点的时刻，和口播句子同一个口径
+      return (a) => (index ? frameContext(index, (a.startFrame + 0.5) / fps, a.rect) : null);
+    },
     async openManual(path, transcriptPath) {
       const info = await videos.open(path);
       transcripts.set(info.sha256, transcriptPath); // 以这次打开的选择为准：没指定就没有时间表，不沿用旧路径
