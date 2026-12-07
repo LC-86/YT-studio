@@ -12,7 +12,7 @@
 
 ## 制作用的工具
 
-流程第 06–12 步从这里找频道工具。命令、数据格式和素材位置以各工具的说明为准。
+流程第 06–13 步从这里找频道工具。命令、数据格式和素材位置以各工具的说明为准。
 
 | 要做的事 | 读哪里 |
 |---|---|
@@ -24,6 +24,7 @@
 | 逐条判定硬规则；做审看片 | 检查工具 [checks/README.md](checks/README.md) |
 | 第 11 步发布包：关键词、标题、描述、标签、缩略图、上传设置的频道约定 | 频道档案「发布包」；缩略图素材、叠字模板和生图提示词模板在 [thumbnail/](thumbnail/README.md)。流程层工具在仓库根目录：叠字 [tools/thumbnail](../../tools/thumbnail/README.md)、关键词调研和搜索结果页对比 [tools/youtube-research](../../tools/youtube-research/README.md)、字幕 SRT [tools/words-to-srt](../../tools/words-to-srt/README.md) |
 | 第 12 步 Shorts 竖版：改排、截帧、渲染、配音轨 | 频道档案「Shorts」；命令是底座的 `npm run short`，见 [stage/README.md](stage/README.md)「竖版 Shorts」 |
+| 第 13 步上传：目标频道、清单的上传设置取值、凭据、Google Cloud 项目 | 频道档案「发布包」的「上传到 YouTube」；上传工具在仓库根目录 [tools/youtube-upload](../../tools/youtube-upload/README.md) |
 | 片尾接频道固定的结束语（录音、表演、按钮、音效） | 结束语 [outro/README.md](outro/README.md)；接到一期用底座的 `npm run outro` |
 | 坐纸飞机跨行 | 部件库 [parts/plane.md](parts/plane.md)，动作见动作目录「纸飞机的动作」 |
 | 期目录、大文件库（`RAYCHUI_MEDIA_ROOT` 的本机取值）、清单格式 | 频道章程「存储与目录」 |
