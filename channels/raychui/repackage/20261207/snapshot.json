@@ -1,0 +1,599 @@
+{
+  "channelHandle": "@raychuiai",
+  "videos": [
+    {
+      "videoId": "thaRy7NHyN8",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-10-31T15:00:34Z",
+      "durationSeconds": 1267,
+      "viewCount": 43,
+      "snippet": {
+        "title": "OpenAI Codex for Beginners: How to Brief and Lead the Agent",
+        "description": "OpenAI Codex for beginners: Codex is not ChatGPT with a dark skin. It works on your own computer, and this guide shows how to brief it, lead it and accept its work.\nFull article with the four prompts: https://www.patreon.com/RayChui/posts/openai-codex-for-173823383\n\n00:00 Codex is not just ChatGPT\n01:04 What this Codex guide covers\n01:29 Four reusable Codex prompts\n01:53 What OpenAI Codex can do on your computer\n03:11 How to install Codex and daily controls\n05:23 Four fundamentals of working with an AI agent\n07:28 How to brief Codex in four steps\n14:04 Unlock more advanced Codex features\n16:12 A portable system that outlasts any tool\n19:44 Wrap-up\n\nWhat you will learn:\n- OpenAI Codex how to use it for real local work, not the upload-download loop\n- Codex app how to use it day to day, from install to everyday controls\n- A four-step loop to brief the agent, let it work, review and accept\n- Four reusable prompts and a system you can keep when tools change\nThis OpenAI Codex tutorial is for beginners and non-programmers who want the agent to finish real work.\n\n#Codex #OpenAI #AIAgents",
+        "tags": [
+          "ai agent for beginners",
+          "codex agent",
+          "codex app",
+          "codex app how to use",
+          "openai codex",
+          "openai codex for beginners",
+          "openai codex how to use",
+          "openai codex tutorial"
+        ],
+        "categoryId": "27",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "OpenAI Codex for Beginners: How to Brief and Lead the Agent",
+          "description": "OpenAI Codex for beginners: Codex is not ChatGPT with a dark skin. It works on your own computer, and this guide shows how to brief it, lead it and accept its work.\nFull article with the four prompts: https://www.patreon.com/RayChui/posts/openai-codex-for-173823383\n\n00:00 Codex is not just ChatGPT\n01:04 What this Codex guide covers\n01:29 Four reusable Codex prompts\n01:53 What OpenAI Codex can do on your computer\n03:11 How to install Codex and daily controls\n05:23 Four fundamentals of working with an AI agent\n07:28 How to brief Codex in four steps\n14:04 Unlock more advanced Codex features\n16:12 A portable system that outlasts any tool\n19:44 Wrap-up\n\nWhat you will learn:\n- OpenAI Codex how to use it for real local work, not the upload-download loop\n- Codex app how to use it day to day, from install to everyday controls\n- A four-step loop to brief the agent, let it work, review and accept\n- Four reusable prompts and a system you can keep when tools change\nThis OpenAI Codex tutorial is for beginners and non-programmers who want the agent to finish real work.\n\n#Codex #OpenAI #AIAgents"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/thaRy7NHyN8.jpg",
+        "sha256": "65a5322dbf5313d2dbb9b0f511e3c0049571150252a9a3d397eb7e5a4120fc2d"
+      }
+    },
+    {
+      "videoId": "RDhpGoJcd9Q",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-04T15:00:26Z",
+      "durationSeconds": 778,
+      "viewCount": 7,
+      "snippet": {
+        "title": "How to Use Opus 5.5: 13 Fixes From Anthropic's Guide",
+        "description": "How to use Opus 5.5 if you're coming from Opus 5: Anthropic's prompting guide, boiled down to 13 changes. Many old prompt habits now make it slower and burn more tokens.\nFull article with the tools and prompts: https://www.patreon.com/posts/174350959\n\n00:00 Why Opus 5.5 needs new prompts\n00:40 Effort now defaults to medium\n01:36 Test each effort level on your own tasks\n02:34 Switching effort no longer clears the cache\n03:34 Brief the whole task with a clear finish line\n04:37 Delete \"think carefully\" from your prompts\n05:31 Don't ask it to write out its reasoning\n06:17 Design work: list the styles you don't want\n07:09 CLAUDE.md rule: when to stop and ask\n08:08 Keep a checklist in a separate file\n09:05 Split huge tasks across subagents\n09:55 Give it a time budget\n10:57 Claude Code now reads AGENTS.md\n11:52 The usage reset you can bank\n12:15 What the guide is really saying\n\nWhat you'll learn:\n- Which Claude effort level to use on Opus 5.5, and why xhigh and max mostly just cost more\n- How to brief a long task so it actually finishes\n- CLAUDE.md best practices for stopping only when it truly needs you\n- CLAUDE.md vs AGENTS.md: which one Claude Code reads now, and why one file is enough\n- Why lines like \"think step by step\" are now prompt debt\n\nIf this helped, like, subscribe and share it with a friend.\n\n#ClaudeCode #Opus55 #ClaudeAI",
+        "tags": [
+          "AGENTS.md",
+          "Anthropic",
+          "CLAUDE.md",
+          "Claude Code",
+          "Claude Opus 5.5",
+          "Opus 5.5 prompting guide",
+          "claude effort level",
+          "claude.md best practices",
+          "claude.md vs agents.md",
+          "opus 5.5 how to use"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en-US"
+      },
+      "localizations": {
+        "en": {
+          "title": "How to Use Opus 5.5: 13 Fixes From Anthropic's Guide",
+          "description": "How to use Opus 5.5 if you're coming from Opus 5: Anthropic's prompting guide, boiled down to 13 changes. Many old prompt habits now make it slower and burn more tokens.\nFull article with the tools and prompts: https://www.patreon.com/posts/174350959\n\n00:00 Why Opus 5.5 needs new prompts\n00:40 Effort now defaults to medium\n01:36 Test each effort level on your own tasks\n02:34 Switching effort no longer clears the cache\n03:34 Brief the whole task with a clear finish line\n04:37 Delete \"think carefully\" from your prompts\n05:31 Don't ask it to write out its reasoning\n06:17 Design work: list the styles you don't want\n07:09 CLAUDE.md rule: when to stop and ask\n08:08 Keep a checklist in a separate file\n09:05 Split huge tasks across subagents\n09:55 Give it a time budget\n10:57 Claude Code now reads AGENTS.md\n11:52 The usage reset you can bank\n12:15 What the guide is really saying\n\nWhat you'll learn:\n- Which Claude effort level to use on Opus 5.5, and why xhigh and max mostly just cost more\n- How to brief a long task so it actually finishes\n- CLAUDE.md best practices for stopping only when it truly needs you\n- CLAUDE.md vs AGENTS.md: which one Claude Code reads now, and why one file is enough\n- Why lines like \"think step by step\" are now prompt debt\n\nIf this helped, like, subscribe and share it with a friend.\n\n#ClaudeCode #Opus55 #ClaudeAI"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/RDhpGoJcd9Q.jpg",
+        "sha256": "f31a10bef91ae2ef9840c178b4d60987bd78dba59d21e4aaa2f5177bd4627ac6"
+      }
+    },
+    {
+      "videoId": "2tZWRjlNQNU",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-07T15:00:13Z",
+      "durationSeconds": 2120,
+      "viewCount": 51,
+      "snippet": {
+        "title": "Grok Bot Tutorial: Build an AI Team With No Coding",
+        "description": "This Grok Bot tutorial takes you from zero to your own AI team, with no coding and no server to manage. You'll set up your first bot, then a whole team that shares one cloud computer.\nFull article with the tools and prompts: https://www.patreon.com/posts/174455788\n\n00:00 Can a non-coder run an AI team?\n00:27 Grok Bot vs Hermes, OpenClaw, Claude Code and ChatGPT\n03:12 How to install Grok Bot and pick a plan\n06:00 First bot as chief of staff, then specialized bots\n12:28 The shared cloud computer: browser, files and terminal\n19:21 Grok Bot plugins, Skills and Routines\n25:27 Group chat, permissions, the Vault and saving quota\n\nWhat you'll learn:\n- How to use Grok Bot if you have no technical background\n- Grok Bot vs Hermes and OpenClaw: why there's no server to run yourself\n- Why your first bot should be a \"chief of staff\" that hands work to the others\n- How to build an AI agent team where every bot has one clear job\n- How your bots share one cloud computer, so files and context stay in sync\n- Plugins, Skills, Routines and event triggers that let the team work on its own\n- Group chat meetings, permission rules and the Vault\n- Why quota drains so fast, and how to measure first and change second\n\nThe article includes copy-and-paste setup prompts for every chapter, plus a Quota Check-up prompt that finds your biggest quota consumers.\n\n#GrokBot #AIAgents",
+        "tags": [
+          "AI agent team",
+          "AI employees",
+          "Grok Bot",
+          "Grok Bot for beginners",
+          "grok bot how to use",
+          "grok bot tutorial",
+          "grok bot vs hermes",
+          "how to build ai agent team",
+          "no code AI",
+          "personal AI assistant"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en-US"
+      },
+      "localizations": {
+        "en": {
+          "title": "Grok Bot Tutorial: Build an AI Team With No Coding",
+          "description": "This Grok Bot tutorial takes you from zero to your own AI team, with no coding and no server to manage. You'll set up your first bot, then a whole team that shares one cloud computer.\nFull article with the tools and prompts: https://www.patreon.com/posts/174455788\n\n00:00 Can a non-coder run an AI team?\n00:27 Grok Bot vs Hermes, OpenClaw, Claude Code and ChatGPT\n03:12 How to install Grok Bot and pick a plan\n06:00 First bot as chief of staff, then specialized bots\n12:28 The shared cloud computer: browser, files and terminal\n19:21 Grok Bot plugins, Skills and Routines\n25:27 Group chat, permissions, the Vault and saving quota\n\nWhat you'll learn:\n- How to use Grok Bot if you have no technical background\n- Grok Bot vs Hermes and OpenClaw: why there's no server to run yourself\n- Why your first bot should be a \"chief of staff\" that hands work to the others\n- How to build an AI agent team where every bot has one clear job\n- How your bots share one cloud computer, so files and context stay in sync\n- Plugins, Skills, Routines and event triggers that let the team work on its own\n- Group chat meetings, permission rules and the Vault\n- Why quota drains so fast, and how to measure first and change second\n\nThe article includes copy-and-paste setup prompts for every chapter, plus a Quota Check-up prompt that finds your biggest quota consumers.\n\n#GrokBot #AIAgents"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/2tZWRjlNQNU.jpg",
+        "sha256": "d7e3592507e82ae8bcedaaffdaa70de3ba5b47241d30f8a5345a320e23545612"
+      }
+    },
+    {
+      "videoId": "kyUZAskMdPA",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-10T15:00:22Z",
+      "durationSeconds": 1265,
+      "viewCount": 10,
+      "snippet": {
+        "title": "CLAUDE.md Best Practices: What to Keep, Cut and Maintain",
+        "description": "CLAUDE.md best practices for Claude Code, from your first /init file to a lean one the AI actually follows. Codex users: AGENTS.md works the same way.\nFull article with the tools and prompts: https://www.patreon.com/posts/claude-md-guide-174479646\n\n00:00 CLAUDE.md and AGENTS.md: what this video covers\n00:51 What is CLAUDE.md (and AGENTS.md in Codex)\n01:48 User, project and nested CLAUDE.md levels\n05:06 Create your first CLAUDE.md with /init\n07:58 What to write in CLAUDE.md and what to cut\n12:56 Maintaining CLAUDE.md: adding rules with /insights and pruning\n18:37 Recap of CLAUDE.md best practices\n19:43 Final thought: keep improving your file\n\nWhat you will learn:\n- CLAUDE.md vs AGENTS.md: why the two files do the same job\n- Where CLAUDE.md lives: user level, project level, CLAUDE.local.md and nested folders\n- CLAUDE.md for beginners: generating a starter file with /init, and why you should not keep all of it\n- Three questions to cut what the Explore subagent can find on its own, and five questions to add the tacit knowledge Claude cannot guess\n- Where deleted content belongs instead: nested files, Skills and Hooks\n- How to keep the file healthy over time with /insights and regular pruning\n\n#ClaudeCode #Codex",
+        "tags": [
+          "AGENTS.md",
+          "CLAUDE.md",
+          "Claude Code",
+          "Codex",
+          "agents.md file",
+          "claude code init",
+          "claude.md best practices",
+          "claude.md for beginners",
+          "claude.md vs agents.md"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "CLAUDE.md Best Practices: What to Keep, Cut and Maintain",
+          "description": "CLAUDE.md best practices for Claude Code, from your first /init file to a lean one the AI actually follows. Codex users: AGENTS.md works the same way.\nFull article with the tools and prompts: https://www.patreon.com/posts/claude-md-guide-174479646\n\n00:00 CLAUDE.md and AGENTS.md: what this video covers\n00:51 What is CLAUDE.md (and AGENTS.md in Codex)\n01:48 User, project and nested CLAUDE.md levels\n05:06 Create your first CLAUDE.md with /init\n07:58 What to write in CLAUDE.md and what to cut\n12:56 Maintaining CLAUDE.md: adding rules with /insights and pruning\n18:37 Recap of CLAUDE.md best practices\n19:43 Final thought: keep improving your file\n\nWhat you will learn:\n- CLAUDE.md vs AGENTS.md: why the two files do the same job\n- Where CLAUDE.md lives: user level, project level, CLAUDE.local.md and nested folders\n- CLAUDE.md for beginners: generating a starter file with /init, and why you should not keep all of it\n- Three questions to cut what the Explore subagent can find on its own, and five questions to add the tacit knowledge Claude cannot guess\n- Where deleted content belongs instead: nested files, Skills and Hooks\n- How to keep the file healthy over time with /insights and regular pruning\n\n#ClaudeCode #Codex"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/kyUZAskMdPA.jpg",
+        "sha256": "1d3eb545582294326f03b5c03fdd0b25ccaeb179a7e818154d31052c5073638f"
+      }
+    },
+    {
+      "videoId": "C_u0Q-n52lk",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-11T15:00:30Z",
+      "durationSeconds": 2329,
+      "viewCount": 34,
+      "snippet": {
+        "title": "Claude Code MCP Tools, Skills & Worktrees Explained Simply",
+        "description": "Confused by Claude Code MCP tools, Skills, the terminal and Worktrees? This plain-English guide explains 28 Claude Code terms for people with no technical background.\nFull article with the tools and prompts: https://www.patreon.com/posts/175011371\n\n00:00 Why Claude Code feels confusing at first\n01:20 Claude Code basics: terminal, working folder, tools, slash commands, permissions\n08:10 Context window, tokens, Compact and Memory\n13:41 Models, effort, CLAUDE.md, Skills and flags\n22:51 MCP tools, Hooks, Plugins and Subagents\n30:09 Checkpoints, Git, GitHub, Worktrees, subscription vs API\n\nWhat you will learn:\n- What Claude Code actually does on your computer, and how it differs from the web version of Claude\n- How the context window and tokens work, and when to use Compact and Memory\n- How CLAUDE.md, Skills and models let you personalize Claude Code\n- How MCP connects Claude Code to external tools, and what Hooks, Plugins and Subagents add\n- Git worktree: how to use it to run several tasks in parallel, and what it does not isolate\n- Subscription vs API: which way of paying fits you\n\nIf you are looking for Claude Code for beginners without the jargon, start here. By the end you will know what each term does, when to use it, and when it is fine to skip it for now.\n\n#ClaudeCode #MCP #AIAgents",
+        "tags": [
+          "Anthropic",
+          "CLAUDE.md",
+          "Claude Code",
+          "Claude Code explained",
+          "Claude Code for non-coders",
+          "Claude Code skills",
+          "Claude Code subagents",
+          "MCP",
+          "claude code for beginners",
+          "claude code mcp tools",
+          "git worktree",
+          "git worktree how to use"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "zh"
+      },
+      "localizations": {
+        "en": {
+          "title": "Claude Code MCP Tools, Skills & Worktrees Explained Simply",
+          "description": "Confused by Claude Code MCP tools, Skills, the terminal and Worktrees? This plain-English guide explains 28 Claude Code terms for people with no technical background.\nFull article with the tools and prompts: https://www.patreon.com/posts/175011371\n\n00:00 Why Claude Code feels confusing at first\n01:20 Claude Code basics: terminal, working folder, tools, slash commands, permissions\n08:10 Context window, tokens, Compact and Memory\n13:41 Models, effort, CLAUDE.md, Skills and flags\n22:51 MCP tools, Hooks, Plugins and Subagents\n30:09 Checkpoints, Git, GitHub, Worktrees, subscription vs API\n\nWhat you will learn:\n- What Claude Code actually does on your computer, and how it differs from the web version of Claude\n- How the context window and tokens work, and when to use Compact and Memory\n- How CLAUDE.md, Skills and models let you personalize Claude Code\n- How MCP connects Claude Code to external tools, and what Hooks, Plugins and Subagents add\n- Git worktree: how to use it to run several tasks in parallel, and what it does not isolate\n- Subscription vs API: which way of paying fits you\n\nIf you are looking for Claude Code for beginners without the jargon, start here. By the end you will know what each term does, when to use it, and when it is fine to skip it for now.\n\n#ClaudeCode #MCP #AIAgents"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/C_u0Q-n52lk.jpg",
+        "sha256": "6726fc7a13f70ab36bf272782b8f76335eac96770c0109fdc53814fc55d0d611"
+      }
+    },
+    {
+      "videoId": "yrp9mIYF1zM",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-12T15:00:36Z",
+      "durationSeconds": 933,
+      "viewCount": 1310,
+      "snippet": {
+        "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
+        "description": "Matt Pocock skills v1.3 adds implement-spec, pr and retro. Here is how to use each one to let the AI run your tickets, review its PRs faster and fix its own waste.\nFull article with the tools and prompts: https://www.patreon.com/posts/174722954\n\n00:00 What's new in Matt Pocock skills v1.3\n01:13 Recap: grill-me, to-spec, to-tickets, implement\n02:04 implement-spec: run a whole spec with one command\n03:57 Run tickets in parallel with subagents and worktrees\n05:30 pr skill: AI pull request review in seconds\n10:20 retro skill: find token and context waste\n14:05 The full AI development loop\n\nWhat you will learn:\n- How implement-spec maps dependencies between tickets and dispatches subagents to work in parallel\n- The prompt trick to get the same parallel work without Matt's skills\n- How the pr skill forces the AI to show evidence, rollback options and blast radius, so AI pull request review takes seconds\n- How retro checks your context engineering and AGENTS.md, and which mistakes to turn into lint rules\n- How to adapt these skills for non-technical reviewers, as a hands-on Matt Pocock skills tutorial\n\n#ClaudeCode #MattPocock #AIcoding",
+        "tags": [
+          "AI coding workflow",
+          "Claude Code",
+          "Claude Code skills",
+          "Matt Pocock skills",
+          "ai pull request review",
+          "implement-spec",
+          "matt pocock skills how to use",
+          "matt pocock skills tutorial",
+          "pr skill",
+          "retro skill"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en-US"
+      },
+      "localizations": {
+        "en": {
+          "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
+          "description": "Matt Pocock skills v1.3 adds implement-spec, pr and retro. Here is how to use each one to let the AI run your tickets, review its PRs faster and fix its own waste.\nFull article with the tools and prompts: https://www.patreon.com/posts/174722954\n\n00:00 What's new in Matt Pocock skills v1.3\n01:13 Recap: grill-me, to-spec, to-tickets, implement\n02:04 implement-spec: run a whole spec with one command\n03:57 Run tickets in parallel with subagents and worktrees\n05:30 pr skill: AI pull request review in seconds\n10:20 retro skill: find token and context waste\n14:05 The full AI development loop\n\nWhat you will learn:\n- How implement-spec maps dependencies between tickets and dispatches subagents to work in parallel\n- The prompt trick to get the same parallel work without Matt's skills\n- How the pr skill forces the AI to show evidence, rollback options and blast radius, so AI pull request review takes seconds\n- How retro checks your context engineering and AGENTS.md, and which mistakes to turn into lint rules\n- How to adapt these skills for non-technical reviewers, as a hands-on Matt Pocock skills tutorial\n\n#ClaudeCode #MattPocock #AIcoding"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/yrp9mIYF1zM.jpg",
+        "sha256": "27b427645801c9f08289f089d709eef0b692f617c21a03ec9756592bc0f3e1b5"
+      }
+    },
+    {
+      "videoId": "ixc_QZZPF7U",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-13T15:00:20Z",
+      "durationSeconds": 906,
+      "viewCount": 56,
+      "snippet": {
+        "title": "GitHub How to Use: Git for Vibe Coders in Plain English",
+        "description": "Not sure how to use GitHub when AI writes your code? This video explains Git, commit, push, branch, and PR in plain English.\nFull article with the tools and prompts: https://www.patreon.com/posts/175210914\n\n00:00 Why Git and GitHub matter for AI coding\n00:30 GitHub vs Git: what is the difference\n02:22 What is a commit\n03:20 How to push code to GitHub\n04:50 Clone, pull and share a GitHub link\n06:05 What is a branch\n07:57 Running two AI agents at once\n09:38 What is a PR and how to merge\n11:02 How to fix a merge conflict\n12:52 How to rescue code AI broke\n13:53 What to remember\n\nWhat you'll learn:\n- GitHub how to use: the real difference between Git and GitHub\n- What your AI is asking when it says commit, push, branch, or PR\n- How to keep API keys out of GitHub with .gitignore\n- Git for beginners: how to undo what AI breaks and fix a merge conflict\n- Vibe coding with Claude Code: the prompts that keep your project safe\n\n#GitHub #VibeCoding #ClaudeCode",
+        "tags": [
+          "claude code",
+          "git branch",
+          "git commit",
+          "git for beginners",
+          "git vs github",
+          "github for beginners",
+          "github how to use",
+          "merge conflict",
+          "pull request",
+          "vibe coding",
+          "vibe coding with claude"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "GitHub How to Use: Git for Vibe Coders in Plain English",
+          "description": "Not sure how to use GitHub when AI writes your code? This video explains Git, commit, push, branch, and PR in plain English.\nFull article with the tools and prompts: https://www.patreon.com/posts/175210914\n\n00:00 Why Git and GitHub matter for AI coding\n00:30 GitHub vs Git: what is the difference\n02:22 What is a commit\n03:20 How to push code to GitHub\n04:50 Clone, pull and share a GitHub link\n06:05 What is a branch\n07:57 Running two AI agents at once\n09:38 What is a PR and how to merge\n11:02 How to fix a merge conflict\n12:52 How to rescue code AI broke\n13:53 What to remember\n\nWhat you'll learn:\n- GitHub how to use: the real difference between Git and GitHub\n- What your AI is asking when it says commit, push, branch, or PR\n- How to keep API keys out of GitHub with .gitignore\n- Git for beginners: how to undo what AI breaks and fix a merge conflict\n- Vibe coding with Claude Code: the prompts that keep your project safe\n\n#GitHub #VibeCoding #ClaudeCode"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/ixc_QZZPF7U.jpg",
+        "sha256": "2430e92ff1ac68a73d8e26dab412659fc7ffd721c19b986481cd869573ecbd23"
+      }
+    },
+    {
+      "videoId": "DhFrajopzL4",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-14T15:00:38Z",
+      "durationSeconds": 1118,
+      "viewCount": 7,
+      "snippet": {
+        "title": "Claude for Beginners: Stop Asking AI Small Questions",
+        "description": "Claude for beginners: same AI, same monthly fee, yet some people build amazing things while others still ask it for emails. Here's how to hand Claude much bigger problems.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/ambition-and-to-174796996\n\n00:00 Same AI, Very Different Results\n01:16 4 Questions to Ask Before You Hand Work to AI\n02:38 Altitude: Let AI Own the Final Result\n06:57 Depth: Get Expert-Level Work From AI\n12:46 Range: Borrow Methods From Other Fields\n15:13 Why We Don't Ask AI for More\n18:11 Get the Full Article\n\nInspired by an article from Felix Rieseberg, the engineering lead working on Claude at Anthropic, this video covers how to use Claude with more ambition:\n\n- Altitude: stop slicing work into small steps and let AI own the final result.\n- Depth: skip surface role-play and draw out how top experts actually work.\n- Range: peel the industry label off your problem and borrow methods from other fields.\n- The quarterly review example, where one task climbs four levels just by asking \"then what?\" again and again.\n- AI prompts for beginners you can copy to upgrade any task.\n\nIf this helped, like, subscribe and share it with a friend.\n\n#Claude #AIPrompts #Anthropic",
+        "tags": [
+          "AI productivity",
+          "AI prompts",
+          "Anthropic",
+          "Claude",
+          "Claude AI",
+          "ai prompts for beginners",
+          "claude for beginners",
+          "claude how to use",
+          "how to use Claude",
+          "prompt engineering"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en-US"
+      },
+      "localizations": {
+        "en": {
+          "title": "Claude for Beginners: Stop Asking AI Small Questions",
+          "description": "Claude for beginners: same AI, same monthly fee, yet some people build amazing things while others still ask it for emails. Here's how to hand Claude much bigger problems.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/ambition-and-to-174796996\n\n00:00 Same AI, Very Different Results\n01:16 4 Questions to Ask Before You Hand Work to AI\n02:38 Altitude: Let AI Own the Final Result\n06:57 Depth: Get Expert-Level Work From AI\n12:46 Range: Borrow Methods From Other Fields\n15:13 Why We Don't Ask AI for More\n18:11 Get the Full Article\n\nInspired by an article from Felix Rieseberg, the engineering lead working on Claude at Anthropic, this video covers how to use Claude with more ambition:\n\n- Altitude: stop slicing work into small steps and let AI own the final result.\n- Depth: skip surface role-play and draw out how top experts actually work.\n- Range: peel the industry label off your problem and borrow methods from other fields.\n- The quarterly review example, where one task climbs four levels just by asking \"then what?\" again and again.\n- AI prompts for beginners you can copy to upgrade any task.\n\nIf this helped, like, subscribe and share it with a friend.\n\n#Claude #AIPrompts #Anthropic"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/DhFrajopzL4.jpg",
+        "sha256": "76642ef346262a93604f3e4ef904f7b2428e8b6594d13557ba0b29c33bae510c"
+      }
+    },
+    {
+      "videoId": "VF3tXDc4A1s",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-17T15:00:33Z",
+      "durationSeconds": 1520,
+      "viewCount": 851,
+      "snippet": {
+        "title": "pstack Workflow: 2,500 PRs a Month, Explained",
+        "description": "The pstack workflow makes AI prove its own work before it merges, which is how one engineer merged 2,500 PRs in a month. Here is how it works, plus a six-step path you can follow.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/175309333\n\n00:00 2,500 PRs in one month\n00:35 Who is Lauren Tan\n00:47 What is pstack\n01:25 /poteto-mode, the one master command\n02:17 Planning with /how, /why and /sharpen\n04:24 Implementation with /architect and /tdd\n05:58 Why verification is the bottleneck\n06:22 Three gates to review AI PRs faster\n09:00 Merging overnight with /swarm\n09:59 /show-me-your-work decision log\n11:03 /correct and the fail-safe environment\n12:36 The whole pstack in one recap\n13:06 Parallel dispatch and Grok Bot intake\n15:17 The trust curve in four stages\n18:15 Matt Pocock's skills vs pstack\n21:05 Six steps to start with AI agents\n24:35 Why trust, not a download, makes the output\n\nWhat you'll learn:\n- How the pstack workflow splits work into planning, implementation and verification\n- How to make an AI coding agent attach evidence instead of asking you to check every change\n- Why different models should cross-check each other, and when to choose Matt Pocock's approach instead\n- A six-step path from watching one AI closely to letting verified work merge overnight\n\n#pstack #ClaudeCode #AIcoding",
+        "tags": [
+          "AI code review",
+          "AI coding agent",
+          "Claude Code skills",
+          "Lauren Tan",
+          "Matt Pocock skills",
+          "poteto-mode",
+          "pstack",
+          "pstack workflow"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "pstack Workflow: 2,500 PRs a Month, Explained",
+          "description": "The pstack workflow makes AI prove its own work before it merges, which is how one engineer merged 2,500 PRs in a month. Here is how it works, plus a six-step path you can follow.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/175309333\n\n00:00 2,500 PRs in one month\n00:35 Who is Lauren Tan\n00:47 What is pstack\n01:25 /poteto-mode, the one master command\n02:17 Planning with /how, /why and /sharpen\n04:24 Implementation with /architect and /tdd\n05:58 Why verification is the bottleneck\n06:22 Three gates to review AI PRs faster\n09:00 Merging overnight with /swarm\n09:59 /show-me-your-work decision log\n11:03 /correct and the fail-safe environment\n12:36 The whole pstack in one recap\n13:06 Parallel dispatch and Grok Bot intake\n15:17 The trust curve in four stages\n18:15 Matt Pocock's skills vs pstack\n21:05 Six steps to start with AI agents\n24:35 Why trust, not a download, makes the output\n\nWhat you'll learn:\n- How the pstack workflow splits work into planning, implementation and verification\n- How to make an AI coding agent attach evidence instead of asking you to check every change\n- Why different models should cross-check each other, and when to choose Matt Pocock's approach instead\n- A six-step path from watching one AI closely to letting verified work merge overnight\n\n#pstack #ClaudeCode #AIcoding"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/VF3tXDc4A1s.jpg",
+        "sha256": "d62722c394b7f855d8b3770c9ce83cd64e94bf3103a096b6d1a7decde4e92b1e"
+      }
+    },
+    {
+      "videoId": "HOCV6RHwg88",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-18T15:00:04Z",
+      "durationSeconds": 1479,
+      "viewCount": 40,
+      "snippet": {
+        "title": "How LLM Models Work: Karpathy's 1-Hour Talk Explained",
+        "description": "Learn how LLM models work, from training to hallucination, in plain language. This walks through Andrej Karpathy's Intro to Large Language Models talk.\nFull article with the tools and prompts: https://www.patreon.com/posts/how-large-models-175411834\n\n00:00 Why understanding LLMs beats chasing new tools\n00:40 What an LLM is: two files (Llama 2)\n01:38 How LLMs are trained: pre-training explained\n04:06 Tokens and next-word prediction\n04:35 Why AI hallucinates\n07:18 Base model to AI assistant (SFT)\n09:22 RLHF explained\n10:41 Why nobody can fix a model's weights\n12:26 Transformer and attention explained\n13:22 What we still can't interpret in LLMs\n14:27 System 1 vs System 2: reasoning models\n16:03 Multimodal and custom AI\n17:01 Self-improvement: AlphaGo to DeepSeek R1\n18:41 The LLM as an operating system\n20:08 LLM security: jailbreaks and prompt injection\n23:21 Summary\n\nWhat you'll learn:\n- How LLM models work: two files, pre-training, SFT and RLHF\n- Large language models explained: tokens, probability and why answers change\n- Why AI makes things up, and three ways to cut hallucination\n- Where AI is heading: reasoning, multimodal, self-improvement\n- Security risks: jailbreaks, prompt injection and data poisoning\n\n#LLM #Karpathy #AI",
+        "tags": [
+          "RLHF explained",
+          "andrej karpathy",
+          "how llm models work",
+          "intro to large language models",
+          "large language models explained",
+          "llm andrej karpathy",
+          "llm hallucination",
+          "transformer attention explained"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "How LLM Models Work: Karpathy's 1-Hour Talk Explained",
+          "description": "Learn how LLM models work, from training to hallucination, in plain language. This walks through Andrej Karpathy's Intro to Large Language Models talk.\nFull article with the tools and prompts: https://www.patreon.com/posts/how-large-models-175411834\n\n00:00 Why understanding LLMs beats chasing new tools\n00:40 What an LLM is: two files (Llama 2)\n01:38 How LLMs are trained: pre-training explained\n04:06 Tokens and next-word prediction\n04:35 Why AI hallucinates\n07:18 Base model to AI assistant (SFT)\n09:22 RLHF explained\n10:41 Why nobody can fix a model's weights\n12:26 Transformer and attention explained\n13:22 What we still can't interpret in LLMs\n14:27 System 1 vs System 2: reasoning models\n16:03 Multimodal and custom AI\n17:01 Self-improvement: AlphaGo to DeepSeek R1\n18:41 The LLM as an operating system\n20:08 LLM security: jailbreaks and prompt injection\n23:21 Summary\n\nWhat you'll learn:\n- How LLM models work: two files, pre-training, SFT and RLHF\n- Large language models explained: tokens, probability and why answers change\n- Why AI makes things up, and three ways to cut hallucination\n- Where AI is heading: reasoning, multimodal, self-improvement\n- Security risks: jailbreaks, prompt injection and data poisoning\n\n#LLM #Karpathy #AI"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/HOCV6RHwg88.jpg",
+        "sha256": "07c157f2825bca9b1cf7bcec29009b8bfeeeea1fb18a93ec1de0a566541f3fe6"
+      }
+    },
+    {
+      "videoId": "ijEiJGYZ0lk",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-19T15:00:00Z",
+      "durationSeconds": 769,
+      "viewCount": 23,
+      "snippet": {
+        "title": "AI Tokens for Dummies: Why Your Chats Burn Money",
+        "description": "AI tokens for dummies: why your AI chats burn through your usage limit, and how to stop paying for work that isn't thinking. See what AI really does with every file and message you send.\nFull article with the tools and prompts: https://www.patreon.com/posts/175575682\n\n00:00 Why AI usage matters\n00:20 The consultant analogy\n00:57 Processing vs thinking in AI\n01:19 What context engineering means\n02:27 Why PDFs burn tokens\n04:36 Why long AI chats get slow and dumb\n07:20 How AI finds answers in a long chat\n09:23 Index and cache to save tokens\n10:44 How much context is just right\n11:46 Managing AI like a teammate\n12:32 Wrap-up\n\nWhat you'll learn:\n- AI tokens explained in plain language: what a token is and why usage limits and bills are counted in them\n- Why AI tokens feel too expensive: the difference between processing and thinking\n- Why PDFs, long chats and piles of context swell your token count\n- How to give AI just the right amount of context, no more and no less\n\n#AITokens #ContextEngineering #Claude",
+        "tags": [
+          "ai tokens",
+          "ai tokens explained",
+          "ai tokens for dummies",
+          "ai tokens too expensive",
+          "chatgpt tokens",
+          "claude usage limit",
+          "context engineering",
+          "how ai tokens work"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "AI Tokens for Dummies: Why Your Chats Burn Money",
+          "description": "AI tokens for dummies: why your AI chats burn through your usage limit, and how to stop paying for work that isn't thinking. See what AI really does with every file and message you send.\nFull article with the tools and prompts: https://www.patreon.com/posts/175575682\n\n00:00 Why AI usage matters\n00:20 The consultant analogy\n00:57 Processing vs thinking in AI\n01:19 What context engineering means\n02:27 Why PDFs burn tokens\n04:36 Why long AI chats get slow and dumb\n07:20 How AI finds answers in a long chat\n09:23 Index and cache to save tokens\n10:44 How much context is just right\n11:46 Managing AI like a teammate\n12:32 Wrap-up\n\nWhat you'll learn:\n- AI tokens explained in plain language: what a token is and why usage limits and bills are counted in them\n- Why AI tokens feel too expensive: the difference between processing and thinking\n- Why PDFs, long chats and piles of context swell your token count\n- How to give AI just the right amount of context, no more and no less\n\n#AITokens #ContextEngineering #Claude"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/ijEiJGYZ0lk.jpg",
+        "sha256": "72938078f23f8c35eb1d380b3410f92d24c557ae586f0b5ba4d1395c11fadb5c"
+      }
+    },
+    {
+      "videoId": "DfGziDm0jUc",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-20T15:00:16Z",
+      "durationSeconds": 915,
+      "viewCount": 46,
+      "snippet": {
+        "title": "Brownfield and Greenfield: Stop AI Breaking Your Code",
+        "description": "Brownfield and greenfield projects need different AI habits. Here is a five-step workflow so AI stops fixing one thing and breaking another in your existing code.\nFull article with the tools and prompts: https://www.patreon.com/posts/175691650\n\n00:00 Why AI breaks your old project\n00:26 Brownfield and greenfield explained\n01:55 Why a plain AI request fails\n03:05 AI knows React, not your project\n03:48 Two ways to work with AI\n04:38 Step 1: Find the right file\n05:50 Step 2: Follow the data\n07:25 Where the two paths merge\n08:05 Step 3: Write a guardrail spec\n09:18 Step 4: Change in small steps\n10:40 Step 5: Change code safely\n12:33 Check the shared hook\n13:12 The five-step recap\n\nWhat you'll learn:\n- The difference between brownfield development and greenfield projects, and why vibe coding turns one into the other\n- Why \"change A, break B\" happens when you use Claude Code or Cursor on an existing codebase\n- A five-step workflow: recon, guardrail spec, small steps, review, regression check\n- How to hand the grunt work to AI while you keep the decisions\n\n#BrownfieldDevelopment #ClaudeCode #VibeCoding",
+        "tags": [
+          "ai coding existing codebase",
+          "brownfield and greenfield",
+          "brownfield development",
+          "claude code",
+          "cursor",
+          "greenfield vs brownfield",
+          "legacy code ai",
+          "vibe coding with claude"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "Brownfield and Greenfield: Stop AI Breaking Your Code",
+          "description": "Brownfield and greenfield projects need different AI habits. Here is a five-step workflow so AI stops fixing one thing and breaking another in your existing code.\nFull article with the tools and prompts: https://www.patreon.com/posts/175691650\n\n00:00 Why AI breaks your old project\n00:26 Brownfield and greenfield explained\n01:55 Why a plain AI request fails\n03:05 AI knows React, not your project\n03:48 Two ways to work with AI\n04:38 Step 1: Find the right file\n05:50 Step 2: Follow the data\n07:25 Where the two paths merge\n08:05 Step 3: Write a guardrail spec\n09:18 Step 4: Change in small steps\n10:40 Step 5: Change code safely\n12:33 Check the shared hook\n13:12 The five-step recap\n\nWhat you'll learn:\n- The difference between brownfield development and greenfield projects, and why vibe coding turns one into the other\n- Why \"change A, break B\" happens when you use Claude Code or Cursor on an existing codebase\n- A five-step workflow: recon, guardrail spec, small steps, review, regression check\n- How to hand the grunt work to AI while you keep the decisions\n\n#BrownfieldDevelopment #ClaudeCode #VibeCoding"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/DfGziDm0jUc.jpg",
+        "sha256": "1f837c2bd775eaeeb9b1588bc3652d984e0acc9c2a15784ebcfca1489b35e826"
+      }
+    },
+    {
+      "videoId": "-4HO6ZOc1dg",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-21T15:00:11Z",
+      "durationSeconds": 771,
+      "viewCount": 29,
+      "snippet": {
+        "title": "GitHub Actions for Beginners: What CI/CD Checks Your AI Code",
+        "description": "GitHub Actions for beginners: see what CI/CD checks run on AI-written code and how to read a green check or a red cross. Follow one new builder, Alex, from a branch to a live site.\nFull article with the tools and prompts: https://www.patreon.com/posts/175708026\n\n00:00 What CI/CD means when AI writes your code\n00:33 Meet Alex and his budgeting app\n01:09 Branch, PR, merge: the five steps to a live site\n02:55 Life without CI and CD\n03:17 What CI does\n03:55 Lint and typecheck in CI\n05:36 Running tests in CI\n06:29 The build check\n07:13 GitHub Actions: checks on a clean cloud machine\n08:29 The merge button and auto deploy\n09:08 Advanced gates: security scans and Playwright\n10:58 The goal: gates that keep AI code safe\n12:33 Closing\n\nWhat you'll learn:\n- How a feature goes from a branch and a PR to a live website\n- The three checks CI runs on every change: lint and typecheck, tests, and build\n- Why GitHub Actions runs them on a clean cloud machine, and how to read the result at a glance\n- How to lock the merge button so broken AI code can't reach main\n- Where a CI/CD pipeline goes next: security scans, preview environments and core-path tests\n\n#GitHubActions #CICD #VibeCoding",
+        "tags": [
+          "ai coding",
+          "ci cd for beginners",
+          "ci cd pipeline",
+          "claude code",
+          "github actions",
+          "github actions for beginners",
+          "github actions tutorial",
+          "vibe coding"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "GitHub Actions for Beginners: What CI/CD Checks Your AI Code",
+          "description": "GitHub Actions for beginners: see what CI/CD checks run on AI-written code and how to read a green check or a red cross. Follow one new builder, Alex, from a branch to a live site.\nFull article with the tools and prompts: https://www.patreon.com/posts/175708026\n\n00:00 What CI/CD means when AI writes your code\n00:33 Meet Alex and his budgeting app\n01:09 Branch, PR, merge: the five steps to a live site\n02:55 Life without CI and CD\n03:17 What CI does\n03:55 Lint and typecheck in CI\n05:36 Running tests in CI\n06:29 The build check\n07:13 GitHub Actions: checks on a clean cloud machine\n08:29 The merge button and auto deploy\n09:08 Advanced gates: security scans and Playwright\n10:58 The goal: gates that keep AI code safe\n12:33 Closing\n\nWhat you'll learn:\n- How a feature goes from a branch and a PR to a live website\n- The three checks CI runs on every change: lint and typecheck, tests, and build\n- Why GitHub Actions runs them on a clean cloud machine, and how to read the result at a glance\n- How to lock the merge button so broken AI code can't reach main\n- Where a CI/CD pipeline goes next: security scans, preview environments and core-path tests\n\n#GitHubActions #CICD #VibeCoding"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/-4HO6ZOc1dg.jpg",
+        "sha256": "285f4592055a6747ff68a8a1d33a765f61bab7e26b7091fdba20bf86d1686e2d"
+      }
+    },
+    {
+      "videoId": "X0ksthgMFbo",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-25T16:30:26Z",
+      "durationSeconds": 752,
+      "viewCount": 33,
+      "snippet": {
+        "title": "Dreaming Claude Code: Fix Its Memory Overnight",
+        "description": "Dreaming Claude Code is Anthropic's idea of letting an AI agent clean up its own memory in the background. Here is how it fixes stale, duplicate and bloated notes.\nFull article with the tools and prompts: https://www.patreon.com/posts/176361535\n\n00:00 What is AI dreaming\n00:31 Why Claude Code forgets\n01:00 How Claude Code saves memory\n02:24 The four layers of agent memory\n04:18 What Claude does while it dreams\n05:47 Claude Code auto dream explained\n07:32 What is worth keeping in AI memory\n09:25 Claude Code memory management tips\n11:06 Memory is just context management\n\nWhat you will learn:\n- How Claude Code stores memory in a memory folder, a memory index file and topic notes\n- Why stale, duplicate and oversized notes make an agent worse over time\n- The three things Claude memory dreaming does: fix old facts, merge notes, slim the index\n- When auto dream runs: after 24 hours and at least 5 conversations\n- A simple rule for Claude Code memory management: keep only what stops the same mistake twice\n\n#ClaudeCode #AIAgents #AIMemory",
+        "tags": [
+          "ai agent memory",
+          "anthropic claude",
+          "claude code",
+          "claude code auto dream",
+          "claude code memory",
+          "claude code memory management",
+          "claude memory dreaming",
+          "dreaming claude code"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "Dreaming Claude Code: Fix Its Memory Overnight",
+          "description": "Dreaming Claude Code is Anthropic's idea of letting an AI agent clean up its own memory in the background. Here is how it fixes stale, duplicate and bloated notes.\nFull article with the tools and prompts: https://www.patreon.com/posts/176361535\n\n00:00 What is AI dreaming\n00:31 Why Claude Code forgets\n01:00 How Claude Code saves memory\n02:24 The four layers of agent memory\n04:18 What Claude does while it dreams\n05:47 Claude Code auto dream explained\n07:32 What is worth keeping in AI memory\n09:25 Claude Code memory management tips\n11:06 Memory is just context management\n\nWhat you will learn:\n- How Claude Code stores memory in a memory folder, a memory index file and topic notes\n- Why stale, duplicate and oversized notes make an agent worse over time\n- The three things Claude memory dreaming does: fix old facts, merge notes, slim the index\n- When auto dream runs: after 24 hours and at least 5 conversations\n- A simple rule for Claude Code memory management: keep only what stops the same mistake twice\n\n#ClaudeCode #AIAgents #AIMemory"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/X0ksthgMFbo.jpg",
+        "sha256": "492400ac820d2d1ad9e5c74ab03e7c59d0975033df3978646b500b2a365d30f3"
+      }
+    },
+    {
+      "videoId": "pqhSxzHj05A",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-26T15:00:17Z",
+      "durationSeconds": 873,
+      "viewCount": 32,
+      "snippet": {
+        "title": "Jev AI vs LLMs: The Model That Only Makes Decisions",
+        "description": "Jev AI vs LLMs: ChatGPT and Claude write answers word by word. Jev picks from options you list. See which workflow steps it can take over.\nFull article with the tools and prompts: https://www.patreon.com/posts/176419379\n\n00:00 What is Jev AI\n01:41 Jev vs LLMs: how Jev works\n03:34 Yes-or-no, single-choice and scoring questions\n05:45 Jev pricing and System 1 vs System 2\n07:27 AI town demo and chess against Fable and Astra\n08:50 Email classification and LLM model routing\n10:41 AI customer support workflow with Jev\n12:41 Who should use Jev AI\n14:14 Full article and prompts\n\nWhat you'll learn:\n- How Jev returns a probability for each option instead of generating text, and why that keeps answers inside your list\n- The three question types: yes-or-no, single-choice and scoring\n- How to split the work: all-purpose models like Fable and Astra for thinking and writing, Jev for quick judgments\n- Jev AI use cases from the community: email sorting, a virtual town, chess and an ad-cleaning browser extension\n- How an LLM model router sends a small fix to a cheap model and a complex program to a stronger one\n- A client's support desk flow: classify each ticket first, then check the drafted reply before it goes out\n- How to tell whether Jev fits your own work\n\n#JevAI #AIAutomation #LLM",
+        "tags": [
+          "ai automation",
+          "ai customer support",
+          "decision model",
+          "jev ai",
+          "jev ai use cases",
+          "jev ai vs",
+          "jev vs chatgpt",
+          "jev vs llm",
+          "llm model router",
+          "model routing",
+          "system 1 model",
+          "typesafe ai"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "Jev AI vs LLMs: The Model That Only Makes Decisions",
+          "description": "Jev AI vs LLMs: ChatGPT and Claude write answers word by word. Jev picks from options you list. See which workflow steps it can take over.\nFull article with the tools and prompts: https://www.patreon.com/posts/176419379\n\n00:00 What is Jev AI\n01:41 Jev vs LLMs: how Jev works\n03:34 Yes-or-no, single-choice and scoring questions\n05:45 Jev pricing and System 1 vs System 2\n07:27 AI town demo and chess against Fable and Astra\n08:50 Email classification and LLM model routing\n10:41 AI customer support workflow with Jev\n12:41 Who should use Jev AI\n14:14 Full article and prompts\n\nWhat you'll learn:\n- How Jev returns a probability for each option instead of generating text, and why that keeps answers inside your list\n- The three question types: yes-or-no, single-choice and scoring\n- How to split the work: all-purpose models like Fable and Astra for thinking and writing, Jev for quick judgments\n- Jev AI use cases from the community: email sorting, a virtual town, chess and an ad-cleaning browser extension\n- How an LLM model router sends a small fix to a cheap model and a complex program to a stronger one\n- A client's support desk flow: classify each ticket first, then check the drafted reply before it goes out\n- How to tell whether Jev fits your own work\n\n#JevAI #AIAutomation #LLM"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/pqhSxzHj05A.jpg",
+        "sha256": "a6f9e68e72d7de8e8c292e1c1e630077e287f50dc37cdfa3782c2c0d0c35894b"
+      }
+    },
+    {
+      "videoId": "ER5LC29AC-Y",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-27T15:00:21Z",
+      "durationSeconds": 704,
+      "viewCount": 34,
+      "snippet": {
+        "title": "Claude Code: How to Save Tokens With 3 Context Moves",
+        "description": "Claude Code: how to save tokens when long chats burn your quota. See what gets resent each time you hit Enter, and three moves to control it.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/how-to-save-and-176430680\n\n00:00 Why long chats use up your AI plan\n00:36 What Claude Code sends every time you hit Enter\n02:48 Why shorter prompts barely save tokens\n03:46 Move 1: New chats, rewind and fewer MCP servers\n05:45 Move 2: Shrink context with search and handoff notes\n08:11 Move 3: Prompt caching and what breaks it\n09:43 Two questions to ask before you press Enter\n\nWhat you'll learn:\n- Claude Code tokens explained: system rules, tool definitions, chat history, and files or logs\n- When to start a new chat, edit a bad prompt, or rewind\n- How to turn off MCP servers your task doesn't need\n- How to search first, hand over conclusions in a Markdown file, and ask for only the changed parts\n- How prompt caching discounts repeated input, and which actions break the cache\n\nThe same habits help with Codex, Cursor and other AI tools, even if you don't write code.\n\n#ClaudeCode #AICoding #PromptCaching",
+        "tags": [
+          "ai coding agents",
+          "claude code",
+          "claude code how to save tokens",
+          "claude code tokens",
+          "claude code tokens explained",
+          "claude usage limit",
+          "codex",
+          "context management",
+          "context window",
+          "mcp servers",
+          "prompt caching"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "Claude Code: How to Save Tokens With 3 Context Moves",
+          "description": "Claude Code: how to save tokens when long chats burn your quota. See what gets resent each time you hit Enter, and three moves to control it.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/how-to-save-and-176430680\n\n00:00 Why long chats use up your AI plan\n00:36 What Claude Code sends every time you hit Enter\n02:48 Why shorter prompts barely save tokens\n03:46 Move 1: New chats, rewind and fewer MCP servers\n05:45 Move 2: Shrink context with search and handoff notes\n08:11 Move 3: Prompt caching and what breaks it\n09:43 Two questions to ask before you press Enter\n\nWhat you'll learn:\n- Claude Code tokens explained: system rules, tool definitions, chat history, and files or logs\n- When to start a new chat, edit a bad prompt, or rewind\n- How to turn off MCP servers your task doesn't need\n- How to search first, hand over conclusions in a Markdown file, and ask for only the changed parts\n- How prompt caching discounts repeated input, and which actions break the cache\n\nThe same habits help with Codex, Cursor and other AI tools, even if you don't write code.\n\n#ClaudeCode #AICoding #PromptCaching"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/ER5LC29AC-Y.jpg",
+        "sha256": "faa2c6bccb67cefc2fb52246a4d7d8e72334b874e909afa528daf619e584ed75"
+      }
+    },
+    {
+      "videoId": "1DgmLTrP4oQ",
+      "fetchedAt": "2026-12-07T14:27:19Z",
+      "publishedAt": "2026-11-28T15:00:07Z",
+      "durationSeconds": 654,
+      "viewCount": 17,
+      "snippet": {
+        "title": "Claude Artifacts Use Cases: Install Your Tools as Desktop Apps",
+        "description": "Claude Artifacts use cases just grew: the little tools Claude builds can now be installed on your Mac or Windows PC. See what to build and what to check.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/176541243\n\n00:00 Claude's new Install as app feature\n00:20 What are Claude Artifacts\n01:52 How to install a Claude Artifact as an app\n03:01 Demo apps and computer permissions\n04:30 Can Claude Artifacts replace SaaS?\n07:40 3 risks before you install a Claude app\n09:15 Personal software and 3 prompts\n\nWhat you'll learn:\n- Claude Artifacts, how to use them: web pages, charts, little tools, sharing links, saved data and connected tools\n- What changes when a tool gets its own icon and window, while still depending on the Claude desktop app\n- What the official demo apps can do, and why full computer access needs care\n- Which small paid tools may be hit first, and why big systems like CRM and accounting won't be replaced anytime soon\n- Three limits to know first: you're tied to Claude, there's no phone install, and apps aren't reviewed before installation\n\nInstall as app is in beta and rolling out to all plans, including the free one. It currently works only in Claude Desktop on Mac and Windows.\n\n#ClaudeAI #ClaudeArtifacts",
+        "tags": [
+          "ai tools",
+          "anthropic",
+          "claude ai",
+          "claude artifacts",
+          "claude artifacts how to use",
+          "claude artifacts use cases",
+          "claude desktop",
+          "claude desktop app",
+          "claude install as app",
+          "personal software",
+          "saas alternatives"
+        ],
+        "categoryId": "28",
+        "defaultLanguage": "en"
+      },
+      "localizations": {
+        "en": {
+          "title": "Claude Artifacts Use Cases: Install Your Tools as Desktop Apps",
+          "description": "Claude Artifacts use cases just grew: the little tools Claude builds can now be installed on your Mac or Windows PC. See what to build and what to check.\n\nFull article with the tools and prompts: https://www.patreon.com/posts/176541243\n\n00:00 Claude's new Install as app feature\n00:20 What are Claude Artifacts\n01:52 How to install a Claude Artifact as an app\n03:01 Demo apps and computer permissions\n04:30 Can Claude Artifacts replace SaaS?\n07:40 3 risks before you install a Claude app\n09:15 Personal software and 3 prompts\n\nWhat you'll learn:\n- Claude Artifacts, how to use them: web pages, charts, little tools, sharing links, saved data and connected tools\n- What changes when a tool gets its own icon and window, while still depending on the Claude desktop app\n- What the official demo apps can do, and why full computer access needs care\n- Which small paid tools may be hit first, and why big systems like CRM and accounting won't be replaced anytime soon\n- Three limits to know first: you're tied to Claude, there's no phone install, and apps aren't reviewed before installation\n\nInstall as app is in beta and rolling out to all plans, including the free one. It currently works only in Claude Desktop on Mac and Windows.\n\n#ClaudeAI #ClaudeArtifacts"
+        }
+      },
+      "thumbnail": {
+        "file": "old-thumbs/1DgmLTrP4oQ.jpg",
+        "sha256": "a359306771158ffe43f354c3ef183ec19a5d4b8db21e7c346ffceed882f4f4f1"
+      }
+    }
+  ]
+}

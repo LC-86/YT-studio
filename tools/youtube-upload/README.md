@@ -22,6 +22,25 @@ python3 tools/youtube-upload/upload.py $M --unschedule --only s1                
 - 状态文件记着已经做完的步骤，重跑不会传两遍。想重传某条，先在 Studio 删掉旧视频，再删状态里那一条。
 - Google 的 OAuth 同意屏幕处在“测试”状态时，令牌 7 天过期，过期后重跑 `--auth`。
 
+## 历史视频改版：`repackage.py`
+
+给已经发布的视频换标题、描述、标签和缩略图。一批一个目录（如 `channels/raychui/repackage/20261207/`），里面的 `config.json` 写目标频道和规则参数。授权、密钥目录和频道核对同上。
+
+```bash
+B=channels/raychui/repackage/20261207
+python3 tools/youtube-upload/repackage.py snapshot $B                  # 存档线上旧值和旧缩略图，只用只读接口
+python3 tools/youtube-upload/repackage.py snapshot $B --refresh-stats  # 只更新播放数和取数时间
+python3 tools/youtube-upload/repackage.py check $B [--only=ID,…] [--final]   # 不联网
+python3 tools/youtube-upload/repackage.py page $B [--only=ID,…]             # 不联网
+```
+
+- 视频 ID 可能以连字符开头，`--only` 要写成带等号的 `--only=-4HO6ZOc1dg`。
+- `snapshot`：授权频道的全部上传里，时长不小于 `minDurationSeconds`、不在 `exclude` 里的。`snapshot.json` 已存在时旧值和旧图一律不改（上线后误跑不会把新值存成旧值）。
+- `check`：按频道档案「发布包」核对各条 `videos/<ID>/package.json`（标题、描述、标签、缩略图文案、禁用名、保护档、主关键词不重复），有不通过退出码 1；还没有 `package.json` 的只计数。`--final` 另外要求存档里每条都有材料，缩略图成品在大文件库（`RAYCHUI_MEDIA_ROOT`）、校验值相符、1280×720、不超过 2 MB。
+- `page`：写 `compare.html`，双击打开，只在本机能用。做好的条目排在前面，同组按播放数从高到低。
+  - 「和旧版差在哪」和「标题不变」的理由取自《改版说明.md》里标题含“和旧版差在哪”的那一节。
+  - 搜索页截图读大文件库 `repackage/<批次>/work/<ID>/serp/` 的 `old-light.png`、`old-dark.png`、`thumb-light.png`、`thumb-dark.png`（`tools/youtube-research` 的 `mock` 在旧图叫 `old.jpg`、新图叫 `thumb.png` 时就是这些名字）。
+
 ## API 做不了、要在 Studio 手动补
 
 - 「测试和比较」：长视频加 `thumb-b.png`、`thumb-c.png` 和标题 2、3。
