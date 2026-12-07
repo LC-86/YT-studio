@@ -5,11 +5,15 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+sys.path.append(str(Path(__file__).resolve().parents[4] / "tools/workdir"))  # 本机工作目录的约定
+from workroot import WorkDirError, work_root  # noqa: E402
 
 
 def _cover(im: Image.Image, tw: int, th: int) -> Image.Image:
@@ -27,6 +31,10 @@ def make(src: Path, out: Path, size: tuple[int, int], seconds: float, fps=60, fi
         raise SystemExit("需要 ffmpeg")
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"输出目录不是空的，不覆盖：{out}")
+    try:
+        work = work_root()
+    except WorkDirError as err:
+        raise SystemExit(str(err)) from None
     out.mkdir(parents=True, exist_ok=True)
     w, h = size
     alpha = None
@@ -35,7 +43,7 @@ def make(src: Path, out: Path, size: tuple[int, int], seconds: float, fps=60, fi
         if m.max() > 0:
             m = np.clip(m * 255 // int(m.max()), 0, 255)  # v11: stretch so the screen is fully opaque
         alpha = Image.fromarray(m.astype(np.uint8), "L")
-    with tempfile.TemporaryDirectory(prefix="parts-clip-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="parts-clip-", dir=work) as tmp:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-an", "-vf", f"fps={fps}", "-q:v", "2",
                         str(Path(tmp) / "s-%04d.jpg")], check=True)
         files = sorted(Path(tmp).glob("s-*.jpg"))

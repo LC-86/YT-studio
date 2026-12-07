@@ -11,6 +11,7 @@ from pathlib import Path
 from . import fixtures, run_checks
 from .stage import StageError
 from .video import VideoError
+from workroot import WorkDirError
 
 
 def main(argv=None) -> None:
@@ -73,7 +74,7 @@ def main(argv=None) -> None:
     except StageError as err:
         print(err, file=sys.stderr)
         sys.exit(2)
-    except (VideoError, FileNotFoundError) as err:
+    except (VideoError, WorkDirError, FileNotFoundError) as err:
         print(f"出错：{err}", file=sys.stderr)
         sys.exit(2)
 

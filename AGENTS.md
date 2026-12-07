@@ -16,6 +16,10 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 
 在仓库根目录的 `samples/` 下为每个项目建一个子目录，存放该项目的样片和参考案例。Git 忽略整个 `samples/` 目录。
 
+## 临时文件和缓存
+
+放哪只在一处决定：环境变量 `RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；所在的盘没挂载就报错，不退回系统临时目录。新写的命令和测试调 `tools/workdir` 里的函数，见 `tools/workdir/README.md`。
+
 ## 开工前检查
 
 开始修改前，运行 `git status --short --untracked-files=all`。只有命令成功且输出为空，才开始动手。

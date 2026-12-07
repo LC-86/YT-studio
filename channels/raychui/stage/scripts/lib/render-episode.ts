@@ -3,6 +3,7 @@
 // 任何一步不合法都不产出输出文件。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
+import {useWorkTmp} from "../../../../../tools/workdir/work-root";
 import {formatProblems} from "../../src/contract/validate";
 import type {EpisodeData} from "../../src/contract/schema";
 import {PUBLIC} from "../../src/theme";
@@ -44,7 +45,17 @@ export type RenderResult =
 
 const since = (t: number) => (Date.now() - t) / 1000;
 
+/** 打包和渲染的临时文件跟着 TMPDIR 走：指到本机工作目录下本次专用的目录，渲完删掉 */
 export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => {
+  const tmp = useWorkTmp("raychui-render-");
+  try {
+    return await renderInWorkTmp(o);
+  } finally {
+    tmp.done();
+  }
+};
+
+const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   const log = o.log ?? ((l: string) => console.log(l));
   const t0 = Date.now();
   const timings: Timings = {check: 0, zig: 0, bundle: 0, render: 0, total: 0};
