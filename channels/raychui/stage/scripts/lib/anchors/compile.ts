@@ -1,6 +1,7 @@
 // 源数据 + 逐词时间表 → layout.json、route.json（数据进、数据出）。words.json 是正本，这里只读。
 import {validateEpisode} from "../../../src/contract/validate";
 import {round6} from "./expr";
+import {routeConflicts, walkSpeedWarnings} from "./route-checks";
 import {type EventDef, ResolveError, type TimeValue, createResolver} from "./resolve";
 import {type Slot, childElements, elementTimes, layoutSourceSchema, routeSourceSchema, routeTimes, topElements} from "./source-schema";
 import {type WordsJson, pairWords} from "./words";
@@ -11,7 +12,17 @@ export const ROUTE_SRC = "route.src.json";
 export type Source = {layout: any; route: any; script: string};
 export type CompileProblem = {where: string; message: string};
 export type Compiled =
-  | {ok: true; layout: any; route: any; words: WordsJson; warnings: string[]}
+  | {
+      ok: true;
+      layout: any;
+      route: any;
+      words: WordsJson;
+      warnings: string[];
+      /** 路线里互相撞上的时间；validate 开着时有冲突就不会走到这里 */
+      conflicts: string[];
+      /** 事件的时刻（元素 id、动作 id 等） */
+      eventTime: (name: string) => number;
+    }
   | {ok: false; problems: CompileProblem[]; warnings: string[]};
 
 const roundNumbers = (v: any): any => {
@@ -24,7 +35,8 @@ const roundNumbers = (v: any): any => {
 const label = (file: string, path: string, id?: unknown) => `${file} › ${path}${typeof id === "string" ? `（元素 ${id}）` : ""}`;
 
 /**
- * validate：用底座的校验查编译产物（默认查）。平移自测时路线不跟着动，产物本来就不成立，关掉。
+ * validate：动作、路径、道具有冲突或产物过不了底座校验就算失败（默认）。自测时镜头不跟着动，产物本来就不成立，
+ * 关掉后冲突只列在 conflicts 里。
  * 抛出 WordCountError 表示配音稿和时间表词数不等。
  */
 export const compile = (source: Source, words: WordsJson, {validate = true} = {}): Compiled => {
@@ -52,6 +64,21 @@ export const compile = (source: Source, words: WordsJson, {validate = true} = {}
   };
   topElements(layout).forEach(collect);
   for (const [name, at] of Object.entries<TimeValue>(route.events ?? {})) define(name, {at, where: label(ROUTE_SRC, `events.${name}`)});
+  const actions: any[] = route.zig.actions ?? [];
+  const items: Array<[string, any[], (item: any, i: number) => {at: TimeValue; end?: TimeValue}]> = [
+    ["zig.actions", actions, (a, i) => ({at: a.start, end: i === actions.length - 1 ? a.end : actions[i + 1].start})],
+    ["zig.path", route.zig.path ?? [], (k) => ({at: k.t})],
+    ["zig.holds", route.zig.holds ?? [], (h) => ({at: h.start, end: h.end})],
+    ["sfx", route.sfx ?? [], (s) => ({at: s.at})],
+  ];
+  /** 编译产物里用事件名指认动作、路径点和道具 */
+  const ids = new Map<string, Array<string | undefined>>();
+  for (const [path, list, times] of items) {
+    ids.set(path, list.map((item) => item.id));
+    list.forEach((item, i) => {
+      if (item.id !== undefined) define(item.id, {...times(item, i), where: label(ROUTE_SRC, `${path}[${i}]`)});
+    });
+  }
 
   const resolver = createResolver(table, events);
   const attempt = (v: TimeValue, where: string): number | null => {
@@ -100,20 +127,29 @@ export const compile = (source: Source, words: WordsJson, {validate = true} = {}
   }
   delete route.events;
   routeTimes(route, (slot) => set(slot, null, label(ROUTE_SRC, slot.path)));
+  // 动作首尾相接；id 只在源数据里有
+  actions.forEach((a, i) => {
+    if (i < actions.length - 1) a.end = actions[i + 1].start;
+  });
+  for (const [, list] of items) for (const item of list) delete item.id;
 
   if (problems.length) return {ok: false, problems, warnings: table.warnings};
   const out = {layout: roundNumbers(layout), route: roundNumbers(route)};
 
+  const conflicts = routeConflicts(out.route, ids);
+  const warnings = [...table.warnings, ...walkSpeedWarnings(out.route, ids)];
+
   if (validate) {
+    if (conflicts.length) return {ok: false, problems: conflicts.map((message) => ({where: ROUTE_SRC, message})), warnings};
     const r = validateEpisode({layout: out.layout, route: out.route, words});
     if (!r.ok) {
       const names: Record<string, string> = {"layout.json": LAYOUT_SRC, "route.json": ROUTE_SRC};
       return {
         ok: false,
         problems: r.problems.map((p) => ({where: label(names[p.file] ?? p.file, p.path), message: `编译产物不合法：${p.message}`})),
-        warnings: table.warnings,
+        warnings,
       };
     }
   }
-  return {ok: true, ...out, words, warnings: table.warnings};
+  return {ok: true, ...out, words, warnings, conflicts, eventTime: (name) => resolver.event(name, false)};
 };
