@@ -1,0 +1,1737 @@
+{
+ "metrics": {
+  "words": 2441,
+  "transcriptWords": 2460,
+  "missing": 0,
+  "replaced": 6,
+  "extra": 1,
+  "missingRate": 0,
+  "replacedRate": 0.0024580090126997134,
+  "extraRate": 0.0004065040650406504,
+  "longestInterpolationWords": 0,
+  "longestInterpolationSeconds": 0
+ },
+ "byParagraph": [
+  {
+   "id": "P01",
+   "words": 42,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P02",
+   "words": 23,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P03",
+   "words": 33,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.030303030303030304,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P04",
+   "words": 48,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P05",
+   "words": 57,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P06",
+   "words": 44,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.022727272727272728,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P07",
+   "words": 10,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P08",
+   "words": 25,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P09",
+   "words": 51,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P10",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P11",
+   "words": 45,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P12",
+   "words": 21,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P13",
+   "words": 31,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P14",
+   "words": 55,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P15",
+   "words": 41,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P16",
+   "words": 55,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P17",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P18",
+   "words": 13,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P19",
+   "words": 51,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P20",
+   "words": 36,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P21",
+   "words": 48,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P22",
+   "words": 38,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 1,
+   "missingRate": 0,
+   "replacedRate": 0.02631578947368421,
+   "extraRate": 0.02631578947368421,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P23",
+   "words": 13,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P24",
+   "words": 53,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P25",
+   "words": 35,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P26",
+   "words": 31,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P27",
+   "words": 19,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P28",
+   "words": 19,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P29",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P30",
+   "words": 61,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P31",
+   "words": 24,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P32",
+   "words": 41,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P33",
+   "words": 7,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P34",
+   "words": 53,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P35",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P36",
+   "words": 35,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P37",
+   "words": 23,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P38",
+   "words": 52,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P39",
+   "words": 22,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P40",
+   "words": 52,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P41",
+   "words": 11,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P42",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P43",
+   "words": 51,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P44",
+   "words": 29,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P45",
+   "words": 41,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P46",
+   "words": 47,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P47",
+   "words": 46,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P48",
+   "words": 50,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.02,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P49",
+   "words": 19,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P50",
+   "words": 35,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.02857142857142857,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P51",
+   "words": 33,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P52",
+   "words": 48,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P53",
+   "words": 56,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.017857142857142856,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P54",
+   "words": 8,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P55",
+   "words": 69,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P56",
+   "words": 31,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P57",
+   "words": 37,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P58",
+   "words": 5,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P59",
+   "words": 55,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P60",
+   "words": 46,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P61",
+   "words": 44,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P62",
+   "words": 35,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P63",
+   "words": 52,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P64",
+   "words": 46,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P65",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  }
+ ],
+ "failures": [],
+ "interpolations": [],
+ "changes": [
+  {
+   "kind": "split",
+   "script": 69,
+   "spoken": 69,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P03",
+   "expected": [
+    "Nightowl,"
+   ],
+   "heard": [
+    {
+     "text": "night",
+     "start": 24.84,
+     "end": 25.1
+    },
+    {
+     "text": "owl.",
+     "start": 25.1,
+     "end": 25.42
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 95,
+   "spoken": 96,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P03",
+   "expected": [
+    "closed"
+   ],
+   "heard": [
+    {
+     "text": "close",
+     "start": 34.46,
+     "end": 34.76
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 150,
+   "spoken": 151,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P05",
+   "expected": [
+    "AI-made"
+   ],
+   "heard": [
+    {
+     "text": "AI",
+     "start": 52.62,
+     "end": 52.86
+    },
+    {
+     "text": "made",
+     "start": 52.86,
+     "end": 53.18
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 207,
+   "spoken": 209,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P06",
+   "expected": [
+    "catalog"
+   ],
+   "heard": [
+    {
+     "text": "catalogue",
+     "start": 73.88,
+     "end": 74.4
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 279,
+   "spoken": 281,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P08",
+   "expected": [
+    "AI-made"
+   ],
+   "heard": [
+    {
+     "text": "AI",
+     "start": 101.58,
+     "end": 101.88
+    },
+    {
+     "text": "made",
+     "start": 101.88,
+     "end": 102.24
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 286,
+   "spoken": 289,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P09",
+   "expected": [
+    "decent-looking"
+   ],
+   "heard": [
+    {
+     "text": "decent",
+     "start": 104.52,
+     "end": 104.84
+    },
+    {
+     "text": "looking",
+     "start": 104.84,
+     "end": 105.12
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 307,
+   "spoken": 311,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P09",
+   "expected": [
+    "AI-made."
+   ],
+   "heard": [
+    {
+     "text": "AI",
+     "start": 111.06,
+     "end": 111.34
+    },
+    {
+     "text": "made,",
+     "start": 111.34,
+     "end": 111.76
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 568,
+   "spoken": 573,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P16",
+   "expected": [
+    "AI-made"
+   ],
+   "heard": [
+    {
+     "text": "AI",
+     "start": 198.22,
+     "end": 198.44
+    },
+    {
+     "text": "made",
+     "start": 198.44,
+     "end": 198.78
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 641,
+   "spoken": 647,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P17",
+   "expected": [
+    "one-person"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 224.68,
+     "end": 224.98
+    },
+    {
+     "text": "-person",
+     "start": 224.98,
+     "end": 225.34
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 691,
+   "spoken": 698,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P19",
+   "expected": [
+    "Non-Designer's"
+   ],
+   "heard": [
+    {
+     "text": "non",
+     "start": 241.98,
+     "end": 242.2
+    },
+    {
+     "text": "-designer's",
+     "start": 242.2,
+     "end": 242.82
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 814,
+   "spoken": 822,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P22",
+   "expected": [],
+   "heard": [
+    {
+     "text": "But,",
+     "start": 282.82,
+     "end": 282.88
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 834,
+   "spoken": 843,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P22",
+   "expected": [
+    "Its"
+   ],
+   "heard": [
+    {
+     "text": "it's",
+     "start": 290.76,
+     "end": 290.92
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 952,
+   "spoken": 961,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "home",
+    "page:"
+   ],
+   "heard": [
+    {
+     "text": "homepage,",
+     "start": 330.66,
+     "end": 331.18
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1153,
+   "spoken": 1161,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P32",
+   "expected": [
+    "tech",
+    "blue,"
+   ],
+   "heard": [
+    {
+     "text": "TechBlue,",
+     "start": 404.82,
+     "end": 405.34
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1255,
+   "spoken": 1262,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P35",
+   "expected": [
+    "front-end"
+   ],
+   "heard": [
+    {
+     "text": "front",
+     "start": 440.04,
+     "end": 440.32
+    },
+    {
+     "text": "-end",
+     "start": 440.32,
+     "end": 440.6
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1422,
+   "spoken": 1430,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P40",
+   "expected": [
+    "PRODUCT.md:"
+   ],
+   "heard": [
+    {
+     "text": "product",
+     "start": 503.08,
+     "end": 503.54
+    },
+    {
+     "text": ".md",
+     "start": 503.54,
+     "end": 504.58
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1454,
+   "spoken": 1463,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P40",
+   "expected": [
+    "AGENTS.md"
+   ],
+   "heard": [
+    {
+     "text": "agents",
+     "start": 514.66,
+     "end": 514.98
+    },
+    {
+     "text": ".md",
+     "start": 514.98,
+     "end": 515.62
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1460,
+   "spoken": 1470,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P40",
+   "expected": [
+    "PRODUCT.md"
+   ],
+   "heard": [
+    {
+     "text": "product",
+     "start": 517,
+     "end": 517.42
+    },
+    {
+     "text": ".md",
+     "start": 517.42,
+     "end": 518.02
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1548,
+   "spoken": 1559,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P43",
+   "expected": [
+    "night-shift"
+   ],
+   "heard": [
+    {
+     "text": "night",
+     "start": 547.86,
+     "end": 548.16
+    },
+    {
+     "text": "shift",
+     "start": 548.16,
+     "end": 548.46
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1726,
+   "spoken": 1738,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P47",
+   "expected": [
+    "re-roll."
+   ],
+   "heard": [
+    {
+     "text": "re",
+     "start": 611.78,
+     "end": 612.02
+    },
+    {
+     "text": "-roll.",
+     "start": 612.02,
+     "end": 612.26
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1744,
+   "spoken": 1757,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P48",
+   "expected": [
+    "dark-first"
+   ],
+   "heard": [
+    {
+     "text": "dark",
+     "start": 618.1,
+     "end": 618.36
+    },
+    {
+     "text": "first",
+     "start": 618.36,
+     "end": 618.68
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1764,
+   "spoken": 1778,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P48",
+   "expected": [
+    "Its"
+   ],
+   "heard": [
+    {
+     "text": "It's",
+     "start": 624.62,
+     "end": 625.12
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1770,
+   "spoken": 1784,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P48",
+   "expected": [
+    "one-pixel"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 627.24,
+     "end": 627.5
+    },
+    {
+     "text": "pixel",
+     "start": 627.5,
+     "end": 627.86
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1812,
+   "spoken": 1827,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P50",
+   "expected": [
+    "craft-floor."
+   ],
+   "heard": [
+    {
+     "text": "Craft",
+     "start": 641.96,
+     "end": 642.38
+    },
+    {
+     "text": "Floor.",
+     "start": 642.38,
+     "end": 642.8
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1825,
+   "spoken": 1841,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P50",
+   "expected": [
+    "bans."
+   ],
+   "heard": [
+    {
+     "text": "bands,",
+     "start": 646.04,
+     "end": 646.42
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1936,
+   "spoken": 1952,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P53",
+   "expected": [
+    "ban",
+    "list:"
+   ],
+   "heard": [
+    {
+     "text": "banlist,",
+     "start": 684.98,
+     "end": 685.52
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1944,
+   "spoken": 1959,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P53",
+   "expected": [
+    "tester's"
+   ],
+   "heard": [
+    {
+     "text": "testers",
+     "start": 688.84,
+     "end": 689.22
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 2117,
+   "spoken": 2132,
+   "scriptCount": 1,
+   "spokenCount": 3,
+   "paragraph": "P57",
+   "expected": [
+    "back-and-forth."
+   ],
+   "heard": [
+    {
+     "text": "back",
+     "start": 748.66,
+     "end": 748.9
+    },
+    {
+     "text": "and",
+     "start": 748.9,
+     "end": 749.06
+    },
+    {
+     "text": "forth.",
+     "start": 749.06,
+     "end": 749.32
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 2130,
+   "spoken": 2147,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P59",
+   "expected": [
+    "PRODUCT.md"
+   ],
+   "heard": [
+    {
+     "text": "product",
+     "start": 755.22,
+     "end": 755.66
+    },
+    {
+     "text": ".md",
+     "start": 755.66,
+     "end": 756.5
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 2227,
+   "spoken": 2245,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P61",
+   "expected": [
+    "home",
+    "page?"
+   ],
+   "heard": [
+    {
+     "text": "homepage?",
+     "start": 788.76,
+     "end": 789.14
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 2253,
+   "spoken": 2270,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P61",
+   "expected": [
+    "two-minute"
+   ],
+   "heard": [
+    {
+     "text": "two",
+     "start": 798.26,
+     "end": 798.42
+    },
+    {
+     "text": "-minute",
+     "start": 798.42,
+     "end": 798.66
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 2364,
+   "spoken": 2382,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P64",
+   "expected": [
+    "know-how"
+   ],
+   "heard": [
+    {
+     "text": "know",
+     "start": 837.32,
+     "end": 837.52
+    },
+    {
+     "text": "-how",
+     "start": 837.52,
+     "end": 837.78
+    }
+   ]
+  }
+ ],
+ "reflowed": [
+  "In one public test, someone gave an AI a short brief.",
+  "A website monitor for solo engineers: if your site fails two checks in a row, it calls your phone.",
+  "According to the tester, this page came back in under two minutes.",
+  "Honestly, it's good.",
+  "A big headline, a phone mockup with an incoming call, three feature cards, a pricing table.",
+  "Now swap the name.",
+  "Nightwatch becomes PingPal, then Nightowl, and the page still works every time.",
+  "There's nothing to fix, but it could belong to any company, and you'd forget it the moment you closed the tab.",
+  "So what gives it away?",
+  "We'll pull out four checks that catch it.",
+  "Then we'll follow the same brief through a skill that makes the AI work like a designer, and weigh the cost: about two",
+  "minutes for the plain page, more than an hour with the skill.",
+  "First, what does an AI-made page even look like?",
+  "The Impeccable site has a page that lines them up by year.",
+  "Twenty twenty-two: purple gradients and neon glow.",
+  "Twenty twenty-five: cream paper and italics, like a literary magazine.",
+  "Twenty twenty-six: thick black borders, hard shadows, and stickers everywhere.",
+  "Three different looks, and you can spot every one.",
+  "Impeccable also keeps a catalog of these design tells.",
+  "One recent count put it at sixty-seven.",
+  "And the list keeps moving.",
+  "Purple gradients with bright cyan were everywhere in twenty twenty-two.",
+  "You rarely see them now.",
+  "The models have moved on to new habits.",
+  "Now look at these.",
+  "Who do you think made them?",
+  "Also AI.",
+  "They're official examples from Impeccable.",
+  "They're hand-picked, so we don't know how many tries they took, but they don't look AI-made at all.",
+  "Anyone can get a decent-looking site in a few minutes now, so sites are starting to look alike, and nobody wants their site to",
+  "look AI-made.",
+  "But if the look keeps changing, you'll never memorize your way ahead of it.",
+  "Here's a better question: which design principles do these pages break?",
+  "Of course, design is partly taste.",
+  "Some people like a busy, rich page; others want it minimal.",
+  "A page for older readers shouldn't look like one for teenagers.",
+  "So these aren't the only rules.",
+  "They're the four checks we'll use.",
+  "Here's the idea in one sentence: good design lets people understand with the least effort, spot what matters at a",
+  "glance, and get what they expect every time they act.",
+  "Then add the piece that matters most: it's made for this product and these people.",
+  "That gives us four checks.",
+  "Does what it looks like.",
+  "One clear hero.",
+  "Nothing without a job.",
+  "Made for these people.",
+  "Start with the first.",
+  "Don Norman, often called the father of modern UX, has a simple idea: how a thing looks should tell you how to use it.",
+  "No manual needed.",
+  "Think of a door with a pull handle that you're supposed to push.",
+  "Everyone pulls first, then pushes, a little embarrassed.",
+  "Designers have a word for what that handle is doing: affordance.",
+  "It's what an object's shape tells you to do with it.",
+  "A mug's handle says, hold here.",
+  "A chair's flat seat says, sit.",
+  "On a web page, that turns into three rules.",
+  "If it looks clickable, it should click.",
+  "If a status light is blinking, there should be a real status behind it.",
+  "If there's a blinking cursor, you should be able to type.",
+  "Now, on AI-made pages, have you ever clicked that little pill right above the big headline?",
+  "It looks like a button.",
+  "Nothing happens.",
+  "Or the green dot in the corner that keeps pulsing, as if the system is live.",
+  "Behind it, nothing.",
+  "Impeccable even has an example card for that one: the pulsing status dot.",
+  "Look back at the page from the start.",
+  "Right above its headline sits one of those pills: Uptime monitoring for one-person teams.",
+  "It looks like a button, but it's only a label.",
+  "So that page already fails the first check.",
+  "Now the second check: can people tell, at a glance, what matters most?",
+  "Ask yourself: within three seconds, can you tell what this page most wants to say?",
+  "In The Non-Designer's Design Book, Robin Williams, the designer, not the actor, makes contrast one of her core principles.",
+  "If two things differ in importance, the visual difference should be big enough to see at once.",
+  "A newspaper front page does this.",
+  "The top story is always the biggest.",
+  "Walk past, glance once, and you know what happened today.",
+  "So a page gets one hero, and everything else makes room for it.",
+  "Now look at the features section on a typical AI page.",
+  "Three cards, all the same size, each with a little icon.",
+  "Lightning fast.",
+  "Enterprise secure.",
+  "Built to scale.",
+  "They all look equally important, so after reading all three, you still don't know what the product does best.",
+  "The page from the start?",
+  "Same layout: three equal cards.",
+  "A phone call, not a notification.",
+  "Checks every thirty seconds.",
+  "Two strikes before it calls.",
+  "Its best idea, the phone call, gets the same box as the rest.",
+  "Once there's a clear hero, does everything around it need to be there?",
+  "Dieter Rams put it in three words: less, but better.",
+  "Good design isn't about how much more you can add.",
+  "It's about how much you can take away without hurting what it's for.",
+  "Every border, every color, every gap should have a job, and every decoration without one pulls a little attention away.",
+  "So here's a rule you can use: if you can't say what it's for, delete it.",
+  "Picture a headphone product page.",
+  "Add a scrolling banner, then a countdown timer, and watch the attention spread thinner.",
+  "Now a typical AI home page: a fake button, random colors, a background gradient, extra borders, tiny gray text.",
+  "If we delete all of that, what do you think we'll lose?",
+  "Delete it.",
+  "The headline's still there.",
+  "So are the subtitle, the buttons, and the three features.",
+  "Nothing was lost.",
+  "The first three checks are about how a page is built.",
+  "The last one asks who it's built for.",
+  "This is the one that matters most.",
+  "Massimo Vignelli, who designed the New York subway map, put it roughly like this: before you design anything, answer three",
+  "questions.",
+  "What is it?",
+  "Who is it for?",
+  "Where will it be used?",
+  "Compare two bags.",
+  "A medicine bag has big type and a plain layout, because a patient has to see the dose clearly.",
+  "Three times a day, after meals.",
+  "A chip bag is loud and colorful, because it gets one second on a shelf to grab your eye.",
+  "Both are bags.",
+  "They look opposite, because the people and the moment are different.",
+  "Web pages work the same way.",
+  "The style depends on what the product is, who it's for, and how they feel when they arrive.",
+  "Imagine asking AI for a medical consultation site.",
+  "You might get tech blue, a spinning 3D body model, and a banner that says ninety-nine percent AI accuracy.",
+  "But an anxious patient wants help, fast: the emergency number, or the nearest doctor.",
+  "So why does AI keep doing this?",
+  "Because nobody told it.",
+  "All it has is your two or three lines of prompt.",
+  "\"Build me a medical website.",
+  "Make it professional.\"",
+  "None of Vignelli's three questions get answered.",
+  "Without that context, the safest move is the average of every page out there, with gradients and fake buttons to fill the",
+  "gaps.",
+  "So can you make it ask those questions first?",
+  "Impeccable is a front-end design skill.",
+  "Give its GitHub link to Claude Code or Codex and ask the agent to install the skill.",
+  "Next, the public test put Impeccable to work.",
+  "Does it start writing better code right away?",
+  "No.",
+  "A regular AI glances at the brief and starts building.",
+  "Impeccable works in a designer's order: confirm the product facts, choose a visual direction, then build.",
+  "The tester typed slash impeccable, then the same brief from the start.",
+  "Before building anything, Impeccable stopped and interviewed the tester.",
+  "Four questions.",
+  "What real material can the page use, so it doesn't make up data or customers?",
+  "What should happen when someone presses the main button?",
+  "Besides checking every thirty seconds and calling after two failures, what else does it do?",
+  "And however good it looks, what would make it feel wrong to you?",
+  "Notice what's missing.",
+  "It never asked about colors or fonts.",
+  "Until you know what problem the product solves, picking colors is pointless.",
+  "The answers went into a file called PRODUCT.md: who it's for, what it does, what's confirmed, and what is explicitly",
+  "not built.",
+  "No quiet hours, no SMS, no status pages.",
+  "One tip of our own: add a line to AGENTS.md telling the agent to read PRODUCT.md before it touches the front",
+  "end.",
+  "The facts are settled.",
+  "So where does the look come from?",
+  "First, a feeling.",
+  "This is a service for solo engineers, and in that test, the core feeling got a name: a night watch.",
+  "Quiet the rest of the time.",
+  "When something breaks at three a.m., loud as a fire alarm.",
+  "Then the skill goes looking in the real world for systems that do the same job: watch quietly for hours, then raise the",
+  "signal fast.",
+  "It listed seven.",
+  "A hospital night-shift chart.",
+  "A fire alarm panel, silent ninety-nine point nine nine percent of the time, deafening once.",
+  "A lighthouse keeper's log.",
+  "Then comes the cleverest step.",
+  "It rolls a die, and whatever comes up becomes the main proposal.",
+  "In that test, the roll landed on number four: the lighthouse log.",
+  "Why not let the AI choose?",
+  "Because left alone, it slides back to the top of the bell curve: tech blue, a few cards, a generic dashboard.",
+  "Those official examples from earlier sit out at the edges, where few pages go.",
+  "Landing on the lighthouse doesn't mean building a lighthouse website.",
+  "It means the AI isn't allowed to toss the idea for being too bold.",
+  "It has to argue it through: could a flashing rhythm, a dark night, a distant warning help an engineer understand the",
+  "product faster?",
+  "Then it opens a local decision page.",
+  "The main proposal sits next to a few rivals, and every card spells out what the first screen looks like, the case for it,",
+  "and the risk.",
+  "Keep it, take an alternate, or re-roll.",
+  "A person makes the call.",
+  "In that test, the tester passed on the lighthouse and picked a dark-first developer console: engineers feel at home",
+  "in it, it stays quiet, and it lights up only when something breaks.",
+  "Its look: a graphite background, thin one-pixel lines instead of shadows, and color used only to show status.",
+  "The direction is set.",
+  "So how do you stop it from sliding back into old habits in the details?",
+  "Before writing code, it reads a file in the skill called craft-floor.",
+  "The AI habits we've been talking about are written down here as bans.",
+  "No card soup.",
+  "No gradient text.",
+  "No decorative eyebrow labels.",
+  "That pill above the headline has a name: an eyebrow, or a kicker.",
+  "In that test, the agent's log said eyebrows and kickers are absolutely forbidden, and that this overturned its",
+  "original plan.",
+  "After the code is written, there are two separate reviews.",
+  "The first asks: did it do what it promised?",
+  "Is it quiet the rest of the time?",
+  "When something fails, can you see within seconds which service is down, how bad it is, and what to do next?",
+  "The second asks: did it avoid what it shouldn't do?",
+  "A command, impeccable detect, scans the page against the ban list: nested cards, decorative labels, gradients.",
+  "The tester's walkthrough states the rule: the job isn't done until everything flagged is fixed.",
+  "But it never showed an actual report, so we can't say what the check caught.",
+  "So, same brief.",
+  "Is the result actually different?",
+  "At first glance, the two pages look alike: both dark, with similar headlines.",
+  "The difference is in the details, which fit this product.",
+  "Take the row of marks on the Impeccable page.",
+  "Each mark is one check, thirty seconds apart, so thirty marks make fifteen minutes.",
+  "Fail once, no call.",
+  "Fail twice in a row, and the phone rings.",
+  "You can see how it works without reading a word.",
+  "Run the name test again.",
+  "The generic page works under any name.",
+  "This one is still recognizable with the name covered, because every part comes from the facts in that interview.",
+  "It isn't perfect.",
+  "The first screen is crowded, with tiny text everywhere.",
+  "The smallest, as measured in that test, was nine and a half pixels.",
+  "It's tiring to read.",
+  "As with any AI tool, expect some back-and-forth.",
+  "So is it worth it?",
+  "Even imperfect, it leaves something that lasts: PRODUCT.md and a design file.",
+  "Every future page can follow them, so you don't end up stitching together pages that clash.",
+  "It also makes the AI study the audience before it designs.",
+  "And the skill has more steps for polishing, checking, and improving that we won't cover here.",
+  "The cost is real.",
+  "The tester reported about two minutes for the plain version, and more than an hour for Impeccable, from the interview to the",
+  "reviews, with far more tokens.",
+  "The tester didn't say whether that hour includes the time spent answering questions and choosing.",
+  "So, your company's home page?",
+  "A tool only you use?",
+  "Our take: the page that makes a first impression on customers is worth the hour.",
+  "For internal tools, the two-minute version is fine.",
+  "A short, simple prompt can already get you a decent page.",
+  "None of this is new.",
+  "Norman, Rams, and Vignelli worked this way decades ago.",
+  "Impeccable just turns their habits into a process the AI has to follow every time.",
+  "The interview is Vignelli's three questions.",
+  "The lighthouse and the fire panel are borrowed from real life, the way designers watch people and places first, then turn",
+  "what they see into something new.",
+  "The bans and the two reviews are two lines of defense, one before building and one after, against the template AI serves up",
+  "by default.",
+  "So here's the part worth stealing: write down the know-how of your own field as a skill, and make the AI follow your rules.",
+  "Tools change every day.",
+  "Today it's Impeccable; tomorrow it'll be something else, just like that list of tells that changes every year.",
+  "Next time an AI hands you a web page, cover the name.",
+  "If it could belong to anyone, go back and give it the answers to those three questions: what it is, who it's for, and",
+  "where it'll be used."
+ ],
+ "anchors": []
+}

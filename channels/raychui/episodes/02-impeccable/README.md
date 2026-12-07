@@ -1,0 +1,56 @@
+# 02-impeccable · 怎样做出没有 AI 味的设计
+
+RayChui 第二期的期目录。按[频道章程](../../频道章程.md)“存储与目录”安置：文字和数据在这里，进 Git；整轨、预演片等大文件在大文件库 `$RAYCHUI_MEDIA_ROOT/episodes/02-impeccable/`，登记在本目录的 `media.sha256`。
+
+**改编自**　选题目录 `sources/GaryChen-怎麼樣做出沒有AI味的設計-impeccable深度解析-QuQ2FOznK18/`（主检出内，留本机，放原片、逐字稿和第 01 步的截帧）。成片的口播、字幕和屏显不出现源视频创作者的名字（见[频道档案](../../频道档案.md)“署名与禁用词”）。画面一律按稿件生成示意，不用原片截图、不录屏，屏显标 “Illustration · recreated from a public test”（频道档案“演示与画面来源”）。
+
+**状态**（2026-12-07）：
+
+- 第 02–05 步做完：主编 2026-12-07 验收英文稿；整轨旁白已录，人声沿用频道现行处理链（第 3 版）。
+- 第 06 步首次排做完：全片画布与路线（占位块）、占位预演、[《素材单.md》](素材单.md)。下一步是第 07 步备料、第 08 步换占位块。
+
+## 期目录
+
+| 文件 | 出自 | 内容 |
+|---|---|---|
+| [原片内容清单.md](原片内容清单.md) | 第 01 步 | 原片逐段内容与可用性 |
+| [改稿选材清单.md](改稿选材清单.md) | 第 02 步 | 选什么、改什么、要示意的画面内容 |
+| [改编提纲.md](改编提纲.md) | 第 03 步 | 章节、首见与回访的短名 |
+| [中英对照审稿.md](中英对照审稿.md) | 第 04 步 | 65 个短段的中英对照和每段的画面信息（读到、读图时间、回访） |
+| [英文配音稿.txt](英文配音稿.txt) | 第 04 步 | 定稿，与 `source/script.txt` 相同 |
+| [本期讲述提示.md](本期讲述提示.md)、[旁白时间表.md](旁白时间表.md)、[逐词抽查.md](逐词抽查.md)、[整期旁白交付说明.md](整期旁白交付说明.md)、[对齐质量报告/](对齐质量报告/)、[录音/](录音/) | 第 05 步 | 整轨录制、对齐和核对；`录音/` 是重现用脚本（里面的路径仍指第 05 步的工作目录） |
+| [旁白音质诊断报告.md](旁白音质诊断报告.md) | 第 05 步之后 | 听感诊断；主编选定沿用频道现行处理链 |
+| [source/](source/) | 第 06 步 | 画布源数据：`layout.src.json`（站点、占位块，显现时刻绑在词上）、`route.src.json`（小炸路线、镜头段表、音频、结束语）、`script.txt`（配音稿） |
+| [data/](data/) | 第 06 步编译 | 本期数据 `layout.json`、`route.json`、`words.json`（正文 2,441 词加结束语 33 词）。由 `source/` 编译，**不手改** |
+| [素材单.md](素材单.md) | 第 06 步 | 短段底账、站点表、三类素材、交接 |
+| `media.sha256` | 登记 | 本期大文件清单 |
+
+## 大文件库 `episodes/02-impeccable/`
+
+| 位置 | 内容 |
+|---|---|
+| `narration/full.wav` | 最终整轨旁白（14:21.644） |
+| `narration/picks.json`、`narration/synth-copy.txt` | 第 05 步选条记录、合成副本 |
+| `previz/previz.mp4` | 第 06 步占位预演（全长，含结束语），报告 `previz.report.md`、`previz.report.json` 同目录 |
+
+核对大文件：
+
+```sh
+cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 -c /绝对路径/channels/raychui/episodes/02-impeccable/media.sha256
+```
+
+## 改画面、重编译、重出预演
+
+改画面只改 `source/`，再编译；`data/` 是编译产物。命令都在 `channels/raychui/stage/` 下运行，格式见底座 [docs/source-format.md](../../stage/docs/source-format.md)。
+
+```sh
+cd channels/raychui/stage
+E=../episodes/02-impeccable; D=/Volumes/MySSD/80-Runtime/tmp/<本次目录>
+npm run anchors -- compile --episode $E --out $D/data --report $D/report   # data/words.json 已含结束语字幕，不用再跑 outro
+npm run validate -- --data $D/data --assets "$RAYCHUI_MEDIA_ROOT"
+cp $D/data/layout.json $D/data/route.json $E/data/
+npm run anchors -- check --episode $E && npm run anchors -- check --episode $E --shift 10
+npm run previz -- --data $E/data --assets "$RAYCHUI_MEDIA_ROOT" --manifest $E/media.sha256 --out <输出>/previz.mp4
+```
+
+硬规则检查：`channels/raychui/checks/check rules --data $E/data --report <临时目录>`。

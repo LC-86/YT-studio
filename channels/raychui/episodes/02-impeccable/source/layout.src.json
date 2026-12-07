@@ -1,0 +1,3686 @@
+{
+ "version": 1,
+ "canvas": {
+  "width": 10672,
+  "height": 6003,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
+  }
+ },
+ "decor": [
+  {
+   "id": "previz-mark",
+   "elements": [
+    {
+     "type": "text",
+     "id": "previz-label",
+     "text": "PREVIZ · placeholder data · 第 06 步占位预演",
+     "font": {
+      "family": "marker",
+      "size": 44,
+      "color": "muted"
+     },
+     "x": 260.0,
+     "y": 1507.0,
+     "opacity": 0.55
+    }
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "A",
+   "title": "A · 一般版 Nightwatch / 换名测试 / 两版对比",
+   "region": {
+    "x": 200.0,
+    "y": 1597.0,
+    "width": 2400.0,
+    "height": 1350.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "A-title",
+     "text": "A · 一般版 Nightwatch / 换名测试 / 两版对比",
+     "font": {
+      "family": "marker",
+      "size": 42,
+      "color": "muted"
+     },
+     "x": 608.0,
+     "y": 43.0,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "A-brief",
+     "at": "P01:a",
+     "label": "简报卡",
+     "note": "P01 · Uptime monitor for solo engineers · 连续 2 次检查失败 → 打电话",
+     "background": "paper",
+     "x": 1506.6,
+     "y": 116.0,
+     "width": 813.4,
+     "height": 318.8,
+     "show": [
+      {
+       "from": 0,
+       "to": "@A-checks4"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-generic",
+     "at": "P01:this",
+     "label": "一般版页面 Nightwatch",
+     "note": "P01 · 大标题 Your site goes down at 3am… · 胶囊标签 · 角标 Illustration · recreated from a public test",
+     "background": "paper",
+     "x": 608.0,
+     "y": 116.0,
+     "width": 813.4,
+     "height": 821.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-2min",
+     "at": "P01:under",
+     "label": "under 2 minutes",
+     "note": "P01 · （as reported）据测试者",
+     "background": "paper",
+     "x": 1506.6,
+     "y": 484.3,
+     "width": 813.4,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@A-checks4"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-parts",
+     "at": "P02:big",
+     "label": "页面四件",
+     "note": "P02 · 大标题 · 来电手机样机 · 三张功能卡 · 价格表",
+     "background": "paper",
+     "x": 1506.6,
+     "y": 718.6,
+     "width": 813.4,
+     "height": 218.4,
+     "show": [
+      {
+       "from": 0,
+       "to": "@A-checks4"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-names",
+     "at": "P03:pingpal",
+     "label": "Nightwatch → PingPal → Nightowl",
+     "note": "P03 · 换名测试：页面照用（读图 2 秒）",
+     "background": "paper",
+     "x": 642.6,
+     "y": 141.1,
+     "width": 744.3,
+     "height": 143.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-checks4",
+     "at": "P04:four",
+     "label": "4 项检查",
+     "note": "P04 · 预告：后面逐条讲",
+     "background": "paper",
+     "x": 1506.6,
+     "y": 116.0,
+     "width": 813.4,
+     "height": 218.4,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k001+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-teaser",
+     "at": "P04:brief",
+     "label": "同一简报 → 技能 → ?",
+     "note": "P04 · 约 2 分钟 vs 1 小时以上（据测试者）· 右半边留给 Impeccable 版（P55）",
+     "background": "paper",
+     "x": 1506.6,
+     "y": 383.8,
+     "width": 813.4,
+     "height": 553.2,
+     "show": [
+      {
+       "from": 0,
+       "to": "@A-impec"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-r17",
+     "at": "P17:pills",
+     "label": "回访：胶囊标签",
+     "note": "P17 · Uptime monitoring for one-person teams · 像按钮的标签 → 第 1 项不合格（首见于 P01）",
+     "color": "coral",
+     "background": "paper",
+     "x": 659.8,
+     "y": 333.6,
+     "width": 709.8,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k011+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-r22",
+     "at": "P22:three",
+     "label": "回访：三张卡片",
+     "note": "P22 · Phone call / 30-second checks / Two strikes · 三张一样大（一般版首见于 P01）",
+     "color": "coral",
+     "background": "paper",
+     "x": 659.8,
+     "y": 584.7,
+     "width": 709.8,
+     "height": 327.2,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k017+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-r55",
+     "at": "P55:at",
+     "label": "回访：一般版",
+     "note": "P55 · 左右对比：都深色、标题相近（首见于 P01）",
+     "color": "coral",
+     "background": "paper",
+     "x": 659.8,
+     "y": 785.6,
+     "width": 709.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k049+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-impec",
+     "at": "P55:two",
+     "label": "Impeccable 版页面",
+     "note": "P55 · 示意重绘 · 深色 · 一排 30 个检查标记 · 28 checks up / 2 failed",
+     "background": "paper",
+     "x": 1506.6,
+     "y": 116.0,
+     "width": 813.4,
+     "height": 821.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-marks",
+     "at": "P55:row",
+     "label": "30 格 = 15 分钟",
+     "note": "P55 · 检查标记：每格一次检查、隔 30 秒 · 失败一次不打电话",
+     "background": "paper",
+     "x": 1558.4,
+     "y": 551.2,
+     "width": 709.8,
+     "height": 201.6,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k049+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-r56",
+     "at": "P56:name",
+     "label": "回访：换名测试",
+     "note": "P56 · UpAlert、WakeCall · 一般版换名照用，这版盖住名字也认得出（首见于 P03）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1558.4,
+     "y": 141.1,
+     "width": 709.8,
+     "height": 159.8,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k049+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-small",
+     "at": "P57:nine",
+     "label": "最小字 9.5px",
+     "note": "P57 · as measured in that test · 首屏拥挤、到处小字",
+     "background": "paper",
+     "x": 1558.4,
+     "y": 785.6,
+     "width": 709.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k049+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "A-r65",
+     "at": "P65:name",
+     "label": "回访：换名测试",
+     "note": "P65 · Cover the name. · 再答三问：是什么、给谁、在哪用（首见于 P03）",
+     "color": "coral",
+     "background": "paper",
+     "x": 642.6,
+     "y": 141.1,
+     "width": 744.3,
+     "height": 143.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "title": "B1 · 年份三连页 / 67 条清单",
+   "region": {
+    "x": 1426.2,
+    "y": 307.6,
+    "width": 1920.0,
+    "height": 1080.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "B1-title",
+     "text": "B1 · 年份三连页 / 67 条清单",
+     "font": {
+      "family": "marker",
+      "size": 34,
+      "color": "muted"
+     },
+     "x": 488.0,
+     "y": 34.4,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-years",
+     "at": "P05:impeccable",
+     "label": "impeccable.style 年份页",
+     "note": "P05 · 按年份排开的 AI 页面",
+     "x": 488.0,
+     "y": 94.4,
+     "width": 675.2,
+     "height": 131.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-2022",
+     "at": "P05:twenty",
+     "label": "2022",
+     "note": "P05 · purple gradient + neon glow",
+     "x": 488.0,
+     "y": 268.5,
+     "width": 675.2,
+     "height": 131.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-2025",
+     "at": "P05:twenty#2",
+     "label": "2025",
+     "note": "P05 · cream paper + italics",
+     "x": 488.0,
+     "y": 442.6,
+     "width": 675.2,
+     "height": 131.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-2026",
+     "at": "P05:twenty#3",
+     "label": "2026",
+     "note": "P05 · thick borders, hard shadows, stickers",
+     "x": 488.0,
+     "y": 616.7,
+     "width": 675.2,
+     "height": 131.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-67",
+     "at": "P06:sixtyseven",
+     "label": "67 条 AI 设计痕迹",
+     "note": "P06 · 67 AI design tells（count at time of capture）· 计数待第 07 步核实",
+     "background": "paper",
+     "x": 1234.5,
+     "y": 94.4,
+     "width": 619.9,
+     "height": 372.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-cyan",
+     "at": "P06:purple",
+     "label": "2022 样例",
+     "note": "P06 · purple gradient + bright cyan · 如今少见，模型换了新习惯",
+     "background": "paper",
+     "x": 1234.5,
+     "y": 509.6,
+     "width": 619.9,
+     "height": 238.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-skill",
+     "at": "P64:knowhow",
+     "label": "SKILL.md",
+     "note": "P64 · 你领域的门道写成技能，AI 照你的规矩做",
+     "background": "paper",
+     "x": 1234.5,
+     "y": 509.6,
+     "width": 619.9,
+     "height": 238.4,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k057+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B1-r64",
+     "at": "P64:just",
+     "label": "回访：67 条清单",
+     "note": "P64 · 工具天天变，痕迹清单年年变（首见于 P06）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1234.5,
+     "y": 94.4,
+     "width": 619.9,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k057+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "B2 · 官方范例",
+   "region": {
+    "x": 3492.2,
+    "y": 307.6,
+    "width": 1920.0,
+    "height": 1080.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "B2-title",
+     "text": "B2 · 官方范例",
+     "font": {
+      "family": "marker",
+      "size": 34,
+      "color": "muted"
+     },
+     "x": 488.0,
+     "y": 34.4,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-ex1",
+     "at": "P07:these",
+     "label": "范例 1",
+     "note": "P07 · Journeys worth remembering",
+     "x": 488.0,
+     "y": 94.4,
+     "width": 246.7,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-ex2",
+     "at": "P07:these+0.15",
+     "label": "范例 2",
+     "note": "P07 · Make ideas tactile",
+     "x": 764.5,
+     "y": 94.4,
+     "width": 246.7,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-ex3",
+     "at": "P07:these+0.3",
+     "label": "范例 3",
+     "note": "P07 · Music made clear",
+     "x": 1041.0,
+     "y": 94.4,
+     "width": 246.7,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-ex4",
+     "at": "P07:these+0.45",
+     "label": "范例 4",
+     "note": "P07 · See the patterns",
+     "x": 1317.4,
+     "y": 94.4,
+     "width": 246.7,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-ex5",
+     "at": "P07:these+0.6",
+     "label": "范例 5",
+     "note": "P07 · Every brick has a place",
+     "x": 1593.9,
+     "y": 94.4,
+     "width": 246.7,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-guess",
+     "at": "P07:who",
+     "label": "谁做的？",
+     "note": "P07 · 停 3 秒猜",
+     "background": "paper",
+     "x": 488.0,
+     "y": 536.3,
+     "width": 647.6,
+     "height": 211.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@B2-ai"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-ai",
+     "at": "P08:ai",
+     "label": "也是 AI",
+     "note": "P08 · Impeccable official examples, AI-generated · 精挑细选，不知试了几次",
+     "background": "paper",
+     "x": 488.0,
+     "y": 536.3,
+     "width": 647.6,
+     "height": 211.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "B2-q",
+     "at": "P09:here's",
+     "label": "违反了哪些原则？",
+     "note": "P09 · 转场卡：这些页面违反了哪些设计原则（审稿此段无画面，本步补）",
+     "x": 1206.8,
+     "y": 536.3,
+     "width": 647.6,
+     "height": 211.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "C · 四项检查 / 专家 / 钟形曲线",
+   "region": {
+    "x": 5198.0,
+    "y": 1597.0,
+    "width": 2400.0,
+    "height": 1350.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "C-title",
+     "text": "C · 四项检查 / 专家 / 钟形曲线",
+     "font": {
+      "family": "marker",
+      "size": 42,
+      "color": "muted"
+     },
+     "x": 608.0,
+     "y": 43.0,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "C-taste",
+     "at": "P10:taste",
+     "label": "口味",
+     "note": "P10 · 繁复 vs 极简 · 给老年读者 vs 给青少年 · 这些不是唯一规则",
+     "background": "paper",
+     "x": 1783.0,
+     "y": 116.0,
+     "width": 537.0,
+     "height": 360.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@C-prompt"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-def",
+     "at": "P11:good",
+     "label": "一句话定义",
+     "note": "P11 · 省力看懂 · 一眼看到重点 · 每次操作都如预期 · 为这个产品和这些人而做",
+     "background": "paper",
+     "x": 608.0,
+     "y": 116.0,
+     "width": 1089.9,
+     "height": 143.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-l1",
+     "at": "P12:does",
+     "label": "1 Does what it looks like",
+     "note": "P12",
+     "background": "paper",
+     "x": 608.0,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-l2",
+     "at": "P12:one",
+     "label": "2 One clear hero",
+     "note": "P12",
+     "background": "paper",
+     "x": 887.9,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-l3",
+     "at": "P12:nothing",
+     "label": "3 Nothing without a job",
+     "note": "P12",
+     "background": "paper",
+     "x": 1167.9,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-l4",
+     "at": "P12:made",
+     "label": "4 Made for these people",
+     "note": "P12",
+     "background": "paper",
+     "x": 1447.8,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r13",
+     "at": "P13:first",
+     "label": "回访：标签 1",
+     "note": "P13 · 原地回访（首见于 P12）",
+     "color": "coral",
+     "background": "paper",
+     "x": 608.0,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k007+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-norman",
+     "at": "P13:don",
+     "label": "Don Norman",
+     "note": "P13 · 现代 UX 之父（转述）· 长什么样就告诉你怎么用",
+     "x": 608.0,
+     "y": 475.9,
+     "width": 251.8,
+     "height": 461.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r19",
+     "at": "P19:tell",
+     "label": "回访：标签 2",
+     "note": "P19 · 首见于 P12",
+     "color": "coral",
+     "background": "paper",
+     "x": 887.9,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k013+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-williams",
+     "at": "P19:nondesigner's",
+     "label": "Robin Williams",
+     "note": "P19 · The Non-Designer's Design Book · Contrast：重要性不同，差别要一眼看出",
+     "x": 887.9,
+     "y": 475.9,
+     "width": 251.8,
+     "height": 461.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r24",
+     "at": "P24:dieter",
+     "label": "回访：标签 3",
+     "note": "P24 · 首见于 P12",
+     "color": "coral",
+     "background": "paper",
+     "x": 1167.9,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k019+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-rams",
+     "at": "P24:less",
+     "label": "Less, but better.",
+     "note": "P24 · — Dieter Rams · 每条边框、颜色、间隙都要有用",
+     "x": 1167.9,
+     "y": 475.9,
+     "width": 251.8,
+     "height": 461.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r29",
+     "at": "P29:this",
+     "label": "回访：标签 4",
+     "note": "P29 · 首见于 P12",
+     "color": "coral",
+     "background": "paper",
+     "x": 1447.8,
+     "y": 300.1,
+     "width": 251.8,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k023+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-vignelli",
+     "at": "P29:massimo",
+     "label": "Massimo Vignelli",
+     "note": "P29 · 纽约地铁图设计者 · 转述",
+     "x": 1447.8,
+     "y": 475.9,
+     "width": 251.8,
+     "height": 210.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-3q",
+     "at": "P29:answer",
+     "label": "三问",
+     "note": "P29 · What is it? Who is it for? Where is it used?",
+     "background": "paper",
+     "x": 1447.8,
+     "y": 727.0,
+     "width": 251.8,
+     "height": 210.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-prompt",
+     "at": "P34:build",
+     "label": "提示词只有两三行",
+     "note": "P34 · Build me a medical website. Make it professional.",
+     "background": "paper",
+     "x": 1783.0,
+     "y": 116.0,
+     "width": 537.0,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k027+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r34",
+     "at": "P34:vignelli's",
+     "label": "回访：三问",
+     "note": "P34 · 全没答 = 缺上下文（首见于 P29）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1447.8,
+     "y": 727.0,
+     "width": 251.8,
+     "height": 210.0,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k027+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-curve",
+     "at": "P34:average",
+     "label": "钟形曲线：最常见",
+     "note": "P34 · 没有上下文，最稳的就是所有页面的平均：渐变 + 假按钮",
+     "background": "paper",
+     "x": 1783.0,
+     "y": 400.6,
+     "width": 537.0,
+     "height": 536.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r39",
+     "at": "P39:asked",
+     "label": "回访：三问",
+     "note": "P39 · 问了：功能、不做的、用户任务、禁区 · 没问：颜色、字体（首见于 P29）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1783.0,
+     "y": 116.0,
+     "width": 537.0,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k031+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r45",
+     "at": "P45:tech",
+     "label": "回访：钟形曲线",
+     "note": "P45 · 放手不管就滑回顶峰：科技蓝、几张卡片、通用仪表盘（首见于 P34）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1783.0,
+     "y": 116.0,
+     "width": 537.0,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k037+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-f45",
+     "at": "P45:official",
+     "label": "引用：边缘范例",
+     "note": "P45 · 首见于 P07（B2 站），本段做小卡引用",
+     "color": "coral",
+     "background": "paper",
+     "x": 1817.6,
+     "y": 735.4,
+     "width": 467.8,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k037+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r52",
+     "at": "P52:first",
+     "label": "回访：四项检查 → 第一轮复查",
+     "note": "P52 · 平时安静吗？出事找得到吗？看得出多严重？下一步清楚吗？（首见于 P12）",
+     "color": "coral",
+     "background": "paper",
+     "x": 608.0,
+     "y": 300.1,
+     "width": 1091.6,
+     "height": 134.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k045+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-p62",
+     "at": "P62:vignelli",
+     "label": "没有秘密武器",
+     "note": "P62 · Norman、Rams、Vignelli 几十年前就这么做 · Impeccable 把它变成 AI 必走的流程",
+     "background": "paper",
+     "x": 608.0,
+     "y": 116.0,
+     "width": 1089.9,
+     "height": 143.0,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k055+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r62",
+     "at": "P62:vignelli's",
+     "label": "回访：三问",
+     "note": "P62 · = 访谈 · Product interview → facts first（首见于 P29）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1447.8,
+     "y": 727.0,
+     "width": 251.8,
+     "height": 210.0,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k055+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-f63",
+     "at": "P63:lighthouse",
+     "label": "引用：灯塔火警",
+     "note": "P63 · 借自现实（J 站）；对照 AI 默认模板 Lumina（首见于 P26）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1817.6,
+     "y": 735.4,
+     "width": 467.8,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k055+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "C-r63",
+     "at": "P63:bans",
+     "label": "回访：钟形曲线 · 两道防线",
+     "note": "P63 · Rules + two reviews → fight the average（首见于 P34）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1783.0,
+     "y": 116.0,
+     "width": 537.0,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k055+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "title": "D · 示能 / 三条规矩 / 胶囊与闪点",
+   "region": {
+    "x": 2688.0,
+    "y": 1597.0,
+    "width": 2400.0,
+    "height": 1350.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "D-title",
+     "text": "D · 示能 / 三条规矩 / 胶囊与闪点",
+     "font": {
+      "family": "marker",
+      "size": 42,
+      "color": "muted"
+     },
+     "x": 608.0,
+     "y": 43.0,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "D-door",
+     "at": "P14:door",
+     "label": "门：拉手却要推",
+     "note": "P14 · 人人先拉再推，有点尴尬",
+     "x": 608.0,
+     "y": 116.0,
+     "width": 537.0,
+     "height": 352.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-afford",
+     "at": "P14:affordance",
+     "label": "affordance",
+     "note": "P14 · 物体的形状告诉你怎么用",
+     "x": 608.0,
+     "y": 517.8,
+     "width": 537.0,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-mug",
+     "at": "P14:mug's",
+     "label": "杯柄",
+     "note": "P14 · hold here",
+     "x": 608.0,
+     "y": 752.1,
+     "width": 251.8,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-chair",
+     "at": "P14:chair's",
+     "label": "椅面",
+     "note": "P14 · sit",
+     "x": 893.1,
+     "y": 752.1,
+     "width": 251.8,
+     "height": 184.9,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-rule1",
+     "at": "P15:clickable",
+     "label": "看着能点 → 能点",
+     "note": "P15 · looks clickable → clicks",
+     "x": 1195.5,
+     "y": 116.0,
+     "width": 502.4,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-rule2",
+     "at": "P15:status",
+     "label": "看着在线 → 真有状态",
+     "note": "P15 · looks live → is live · Server OK · 119 ms",
+     "x": 1195.5,
+     "y": 400.6,
+     "width": 502.4,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-rule3",
+     "at": "P15:blinking#2",
+     "label": "光标在闪 → 能打字",
+     "note": "P15 · looks typeable → types",
+     "x": 1195.5,
+     "y": 685.2,
+     "width": 502.4,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-pill",
+     "at": "P16:pill",
+     "label": "反例：胶囊标签",
+     "note": "P16 · 看着像按钮，点了没反应",
+     "background": "paper",
+     "x": 1765.8,
+     "y": 116.0,
+     "width": 554.2,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-dot",
+     "at": "P16:green",
+     "label": "反例：一直闪的绿点",
+     "note": "P16 · 像系统在线，背后什么也没有",
+     "x": 1765.8,
+     "y": 400.6,
+     "width": 554.2,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-card",
+     "at": "P16:card",
+     "label": "Pulsing status dot",
+     "note": "P16 · Impeccable 范例卡（出处 Impeccable）",
+     "x": 1765.8,
+     "y": 685.2,
+     "width": 554.2,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "D-r51",
+     "at": "P51:eyebrow",
+     "label": "回访：胶囊标签",
+     "note": "P51 · 名字叫 eyebrow / kicker · 日志：absolutely forbidden，推翻原计划（首见于 P16）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1765.8,
+     "y": 116.0,
+     "width": 554.2,
+     "height": 235.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k043+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "title": "E · 报纸头版 / 三张等大卡片",
+   "region": {
+    "x": 1692.2,
+    "y": 3307.6,
+    "width": 1920.0,
+    "height": 1080.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "E-title",
+     "text": "E · 报纸头版 / 三张等大卡片",
+     "font": {
+      "family": "marker",
+      "size": 34,
+      "color": "muted"
+     },
+     "x": 488.0,
+     "y": 34.4,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "E-news",
+     "at": "P20:newspaper",
+     "label": "报纸头版（示意）",
+     "note": "P20 · Typhoon makes landfall tomorrow · 头条最大",
+     "x": 488.0,
+     "y": 94.4,
+     "width": 647.6,
+     "height": 479.5,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "E-hero",
+     "at": "P20:one",
+     "label": "一页一个主角",
+     "note": "P20 · 其余都给它让位",
+     "x": 488.0,
+     "y": 616.7,
+     "width": 647.6,
+     "height": 131.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "E-card1",
+     "at": "P21:three",
+     "label": "Lightning Fast",
+     "note": "P21 · 等大卡片 1/3",
+     "x": 1206.8,
+     "y": 94.4,
+     "width": 191.4,
+     "height": 452.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "E-card2",
+     "at": "P21:three+0.15",
+     "label": "Enterprise Secure",
+     "note": "P21 · 等大卡片 2/3",
+     "x": 1434.9,
+     "y": 94.4,
+     "width": 191.4,
+     "height": 452.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "E-card3",
+     "at": "P21:three+0.3",
+     "label": "Built to Scale",
+     "note": "P21 · 等大卡片 3/3",
+     "x": 1663.0,
+     "y": 94.4,
+     "width": 191.4,
+     "height": 452.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "E-same",
+     "at": "P21:equally",
+     "label": "一样重要 = 都不重要",
+     "note": "P21 · 看完三张仍不知道最强在哪",
+     "x": 1206.8,
+     "y": 589.9,
+     "width": 647.6,
+     "height": 158.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "F · 删掉规则 / Lumina",
+   "region": {
+    "x": 8330.3,
+    "y": 214.0,
+    "width": 2133.3,
+    "height": 1200.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "F-title",
+     "text": "F · 删掉规则 / Lumina",
+     "font": {
+      "family": "marker",
+      "size": 38,
+      "color": "muted"
+     },
+     "x": 541.3,
+     "y": 38.2,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "F-rule",
+     "at": "P25:if",
+     "label": "说不出用处就删",
+     "note": "P25 · Can't say what it's for? Delete it.",
+     "x": 541.3,
+     "y": 104.0,
+     "width": 690.6,
+     "height": 237.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "F-head",
+     "at": "P25:headphone",
+     "label": "耳机产品页 · 注意力条",
+     "note": "P25 · 100% → 40% → 32%（示意）· 加滚动横幅、倒计时，注意力被摊薄",
+     "x": 541.3,
+     "y": 386.7,
+     "width": 690.6,
+     "height": 445.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "F-lumina",
+     "at": "P26:typical",
+     "label": "Lumina 示意页",
+     "note": "P26 · 典型 AI 首页（示意重绘）",
+     "x": 1309.3,
+     "y": 104.0,
+     "width": 752.0,
+     "height": 430.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "F-tags",
+     "at": "P26:fake",
+     "label": "五处标签",
+     "note": "P26 · 假按钮 · 随机配色 · 背景渐变 · 多余边框 · 灰色小字 · 停 3 秒想：删了会少什么？",
+     "background": "paper",
+     "x": 1309.3,
+     "y": 580.2,
+     "width": 752.0,
+     "height": 251.8,
+     "show": [
+      {
+       "from": 0,
+       "to": "@F-del"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "F-del",
+     "at": "P27:delete",
+     "label": "删掉以后",
+     "note": "P27 · headline ✓ subtitle ✓ buttons ✓ three features ✓ — nothing lost",
+     "background": "paper",
+     "x": 1309.3,
+     "y": 580.2,
+     "width": 752.0,
+     "height": 251.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "title": "G · 两个袋子 / MediAI",
+   "region": {
+    "x": 5864.3,
+    "y": 214.0,
+    "width": 2133.3,
+    "height": 1200.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "G-title",
+     "text": "G · 两个袋子 / MediAI",
+     "font": {
+      "family": "marker",
+      "size": 38,
+      "color": "muted"
+     },
+     "x": 541.3,
+     "y": 38.2,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "G-med",
+     "at": "P30:big",
+     "label": "药袋",
+     "note": "P30 · 3 times a day · after meals · 1 tablet · 病人必须读清",
+     "x": 541.3,
+     "y": 104.0,
+     "width": 345.0,
+     "height": 445.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "G-chip",
+     "at": "P30:chip",
+     "label": "薯片袋",
+     "note": "P30 · NEW FLAVOR! Extra crunchy · 买家必须注意到",
+     "x": 917.7,
+     "y": 104.0,
+     "width": 345.0,
+     "height": 445.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "G-both",
+     "at": "P30:both",
+     "label": "都是袋子，长得相反",
+     "note": "P30 · patient: must read it / shopper: must notice it（读图 2 秒）",
+     "x": 541.3,
+     "y": 595.0,
+     "width": 721.3,
+     "height": 103.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "G-factors",
+     "at": "P31:style",
+     "label": "定位 · 受众 · 心境",
+     "note": "P31 · positioning · audience · state of mind",
+     "x": 541.3,
+     "y": 736.4,
+     "width": 721.3,
+     "height": 95.6,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "G-medai",
+     "at": "P32:medical",
+     "label": "MediAI 示意页（假设）",
+     "note": "P32 · 科技蓝 · 旋转 3D 人体 · 99% AI accuracy 横幅",
+     "x": 1340.1,
+     "y": 104.0,
+     "width": 721.3,
+     "height": 489.9,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "G-need",
+     "at": "P32:anxious",
+     "label": "焦虑的病人要什么",
+     "note": "P32 · 急诊电话、最近的医生",
+     "x": 1340.1,
+     "y": 639.7,
+     "width": 721.3,
+     "height": 192.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "title": "I · Impeccable 流程（进度标 + 三栏）",
+   "region": {
+    "x": 4214.6,
+    "y": 3026.8,
+    "width": 2560.0,
+    "height": 1440.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "I-title",
+     "text": "I · Impeccable 流程（进度标 + 三栏）",
+     "font": {
+      "family": "marker",
+      "size": 45,
+      "color": "muted"
+     },
+     "x": 648.0,
+     "y": 45.9,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "I-gh",
+     "at": "P35:github",
+     "label": "GitHub 链接",
+     "note": "P35 · github.com/pbakaus/impeccable · 前端设计技能",
+     "background": "paper",
+     "x": 648.0,
+     "y": 257.1,
+     "width": 573.8,
+     "height": 242.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-dialog"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-install",
+     "at": "P35:install",
+     "label": "安装对话（示意）",
+     "note": "P35 · 把链接给 Claude Code / Codex，让它装技能",
+     "background": "paper",
+     "x": 648.0,
+     "y": 551.7,
+     "width": 573.8,
+     "height": 216.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-qs"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-regular",
+     "at": "P36:regular",
+     "label": "一般 AI：扫一眼就开建",
+     "note": "P36",
+     "background": "paper",
+     "x": 648.0,
+     "y": 819.6,
+     "width": 573.8,
+     "height": 180.4,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-dialog"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-track",
+     "at": "P36:confirm",
+     "label": "三步进度标",
+     "note": "P36 · 1 Confirm product facts → 2 Choose a visual direction → 3 Build",
+     "background": "paper",
+     "x": 648.0,
+     "y": 123.2,
+     "width": 1827.2,
+     "height": 91.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-dialog",
+     "at": "P37:slash",
+     "label": "/impeccable + 同一份简报",
+     "note": "P37 · 先停下，访谈测试者：四个问题",
+     "background": "paper",
+     "x": 648.0,
+     "y": 257.1,
+     "width": 573.8,
+     "height": 242.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-product"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-qs",
+     "at": "P38:what",
+     "label": "四问四答",
+     "note": "P38 · Sample data is fine if labeled / Collect email + URL on the page / Just this one thing / No enterprise-SaaS look, but not bare either（读图 4 秒）",
+     "background": "paper",
+     "x": 648.0,
+     "y": 551.7,
+     "width": 573.8,
+     "height": 448.3,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-product"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-product",
+     "at": "P40:productmd",
+     "label": "PRODUCT.md",
+     "note": "P40 · Users: Solo engineers… / Confirmed: 30-second checks, two failures, phone call / NOT built: quiet hours, SMS, status pages",
+     "background": "paper",
+     "x": 648.0,
+     "y": 257.1,
+     "width": 573.8,
+     "height": 492.9,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-agents",
+     "at": "P40:agentsmd",
+     "label": "AGENTS.md",
+     "note": "P40 · 加一行：动前端前先读 PRODUCT.md",
+     "background": "paper",
+     "x": 648.0,
+     "y": 801.7,
+     "width": 573.8,
+     "height": 198.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-decision",
+     "at": "P47:decision",
+     "label": "本地决策页",
+     "note": "P47 · 主方案 + 几个对手 · 每张卡：First viewport / The case / Risk",
+     "x": 1274.7,
+     "y": 257.1,
+     "width": 573.8,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-r47",
+     "at": "P47:proposal",
+     "label": "回访：进度标 · 第 2 步",
+     "note": "P47 · 首见于 P36",
+     "color": "coral",
+     "background": "paper",
+     "x": 1274.7,
+     "y": 123.2,
+     "width": 573.8,
+     "height": 91.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-r50"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-choice",
+     "at": "P47:keep",
+     "label": "Keep · alternate · re-roll",
+     "note": "P47 · 人来拍板",
+     "background": "paper",
+     "x": 1274.7,
+     "y": 694.6,
+     "width": 573.8,
+     "height": 144.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@I-console"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-console",
+     "at": "P48:darkfirst",
+     "label": "深色控制台",
+     "note": "P48 · Dark-first developer console · 石墨底 · 1px 细线代替阴影 · 颜色只表示状态",
+     "background": "paper",
+     "x": 1274.7,
+     "y": 694.6,
+     "width": 573.8,
+     "height": 305.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-r50",
+     "at": "P50:before",
+     "label": "回访：进度标 · 第 3 步",
+     "note": "P50 · 首见于 P36",
+     "color": "coral",
+     "background": "paper",
+     "x": 1901.4,
+     "y": 123.2,
+     "width": 573.8,
+     "height": 91.1,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k041+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-craft",
+     "at": "P50:craftfloor",
+     "label": "craft-floor.md 避坑手册",
+     "note": "P50 · No card soup · No gradient text · No decorative eyebrow labels",
+     "x": 1901.4,
+     "y": 257.1,
+     "width": 573.8,
+     "height": 367.9,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-f50",
+     "at": "P50:card",
+     "label": "引用：三张等大卡片",
+     "note": "P50 · card soup 即此（首见于 P21）",
+     "color": "coral",
+     "background": "paper",
+     "x": 1901.4,
+     "y": 676.7,
+     "width": 573.8,
+     "height": 144.7,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k041+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-detect",
+     "at": "P53:impeccable",
+     "label": "impeccable detect",
+     "note": "P53 · 对照禁令扫：嵌套卡片、装饰标签、渐变 · 只写检查项，不写结论（没有公开报告）",
+     "background": "paper",
+     "x": 1901.4,
+     "y": 676.7,
+     "width": 573.8,
+     "height": 323.3,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "I-r59",
+     "at": "P59:productmd",
+     "label": "回访：PRODUCT.md",
+     "note": "P59 · PRODUCT.md + DESIGN.md → 以后每页都照着来（首见于 P40）",
+     "color": "coral",
+     "background": "paper",
+     "x": 648.0,
+     "y": 257.1,
+     "width": 573.8,
+     "height": 492.9,
+     "show": [
+      {
+       "from": 0,
+       "to": "@k051+0.6"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "J",
+   "title": "J · 守夜感觉 / 七个现实系统 / 掷骰",
+   "region": {
+    "x": 7680.3,
+    "y": 1714.0,
+    "width": 2133.3,
+    "height": 1200.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "J-title",
+     "text": "J · 守夜感觉 / 七个现实系统 / 掷骰",
+     "font": {
+      "family": "marker",
+      "size": 38,
+      "color": "muted"
+     },
+     "x": 541.3,
+     "y": 38.2,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "J-feel",
+     "at": "P42:feeling#2",
+     "label": "核心感觉：守夜",
+     "note": "P42 · Night watch — 平时安静，出事像火警一样响",
+     "x": 541.3,
+     "y": 104.0,
+     "width": 721.3,
+     "height": 162.6,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "J-seven",
+     "at": "P43:seven",
+     "label": "七个现实系统",
+     "note": "P43 · 医院夜班表 · 电话交换台 · 火警面板 · 灯塔守夜日志 · 地震仪滚筒 · 直播提示灯 · 酒店叫醒单",
+     "x": 541.3,
+     "y": 312.3,
+     "width": 721.3,
+     "height": 296.5,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "J-fire",
+     "at": "P43:fire",
+     "label": "火警面板",
+     "note": "P43 · 99.99% 时间安静，响一次震耳（读图 4 秒）",
+     "x": 541.3,
+     "y": 654.6,
+     "width": 721.3,
+     "height": 177.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "J-dice",
+     "at": "P44:die",
+     "label": "掷骰：direction roll → #4",
+     "note": "P44 · Ran concept-seed direction roll · seed c6f35674",
+     "x": 1340.1,
+     "y": 104.0,
+     "width": 721.3,
+     "height": 311.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "J-light",
+     "at": "P44:number",
+     "label": "主方案：灯塔守夜日志",
+     "note": "P44 · lighthouse log / light characteristic",
+     "x": 1340.1,
+     "y": 461.1,
+     "width": 721.3,
+     "height": 177.4,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "J-not",
+     "at": "P46:lighthouse#2",
+     "label": "灯塔 ≠ 灯塔网站",
+     "note": "P46 · 不许因太大胆就丢掉：闪光节奏、暗夜、远处警示能否帮工程师更快看懂？",
+     "x": 1340.1,
+     "y": 684.3,
+     "width": 721.3,
+     "height": 147.7,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "title": "M · 代价 / 什么时候值得",
+   "region": {
+    "x": 6736.2,
+    "y": 3307.6,
+    "width": 1920.0,
+    "height": 1080.0
+   },
+   "elements": [
+    {
+     "type": "text",
+     "id": "M-title",
+     "text": "M · 代价 / 什么时候值得",
+     "font": {
+      "family": "marker",
+      "size": 34,
+      "color": "muted"
+     },
+     "x": 488.0,
+     "y": 34.4,
+     "opacity": 0.75
+    },
+    {
+     "type": "placeholder",
+     "id": "M-cost",
+     "at": "P60:two",
+     "label": "2 分钟 vs 1 小时以上",
+     "note": "P60 · Generic: 2 min / Impeccable: 60+ min（as reported）",
+     "x": 488.0,
+     "y": 94.4,
+     "width": 647.6,
+     "height": 385.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "M-tokens",
+     "at": "P60:far",
+     "label": "token 多得多",
+     "note": "P60 · 是否含答题和挑选的时间：测试者没说",
+     "x": 488.0,
+     "y": 522.9,
+     "width": 647.6,
+     "height": 225.1,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "M-worth",
+     "at": "P61:our",
+     "label": "值得花一小时的",
+     "note": "P61 · 官网首页、落地页、第一印象 · 两分钟就够：内部工具",
+     "x": 1206.8,
+     "y": 94.4,
+     "width": 647.6,
+     "height": 292.0,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "placeholder",
+     "id": "M-simple",
+     "at": "P61:a#3",
+     "label": "简单提示词出的页面（示意）",
+     "note": "P61 · 已经还不错",
+     "x": 1206.8,
+     "y": 429.2,
+     "width": 647.6,
+     "height": 318.8,
+     "show": [
+      {
+       "from": 0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": 0.35,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
