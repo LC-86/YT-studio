@@ -1,4 +1,4 @@
 {
-  "quick": "cd tools/review-desk && npm ci --no-audit --no-fund && npm run typecheck && npm test",
-  "full": "cd tools/review-desk && npm ci --no-audit --no-fund && npm run typecheck && npm test && export PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}\" && npx playwright install --only-shell chromium && npm run test:e2e"
+  "quick": "cd tools/review-desk && npm ci --no-audit --no-fund && npm run typecheck && npm test && cd ../../channels/raychui/stage && npm ci --no-audit --no-fund && npm run typecheck && npx vitest run test/anchors && npm run anchors -- check --episode ../episodes/01-page-three",
+  "full": "cd tools/review-desk && npm ci --no-audit --no-fund && npm run typecheck && npm test && export PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}\" && npx playwright install --only-shell chromium && npm run test:e2e && cd ../../channels/raychui/stage && npm ci --no-audit --no-fund && npm run typecheck && npx vitest run test/anchors && npm run anchors -- check --episode ../episodes/01-page-three"
 }

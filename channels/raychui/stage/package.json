@@ -37,7 +37,8 @@
     "media": "tsx scripts/media.ts",
     "studio": "remotion studio",
     "outro": "tsx scripts/outro.ts",
-    "short": "tsx scripts/short.ts"
+    "short": "tsx scripts/short.ts",
+    "anchors": "tsx scripts/anchors.ts"
   },
   "allowScripts": {
     "esbuild": false
