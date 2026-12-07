@@ -1,4 +1,5 @@
 import { acquireEdit, ApiError, createAnnotation, deleteAnnotation, loadDraft, patchAnnotation, type Annotation } from "./drafts.ts";
+import { deleteEdit, discardEdits, loadCaptions, putEdit, type Captions, type EditInput } from "./edits.ts";
 import { putCheck, type CheckResult } from "./recheck.ts";
 
 /**
@@ -13,6 +14,9 @@ import { putCheck, type CheckResult } from "./recheck.ts";
  * - 服务端按规则拒绝的其他改动（4xx）作废并重新读草稿，同时记一笔：下一次 flush() 会抛错一次，让主编先看到提示。
  * - 读草稿失败也是失败：保留失败状态和重试入口，不显示“已保存”。
  * flush() 只有在本地内容确实已被服务端确认时才成功。
+ *
+ * 直接改动（字幕待写改动）也走这个队列：顺序、修订号、opId、失败重试和失去编辑权的处理和标注一样。
+ * 被服务端按规则拒绝（改前值对不上、租约被占等）由调用方的 Promise 带回。
  */
 export type SaveStatus = "saved" | "saving" | "failed" | "lost";
 export interface SyncState {
@@ -29,10 +33,13 @@ export interface SyncHandlers {
   onSaved(id: string, annotation: Annotation): void;
   /** 服务端按规则拒绝了一次改动（这次改动作废，页面随后会重新读草稿）。 */
   onRejected(message: string): void;
+  /** 读到套上待写改动后的字幕；这个版本不能直接改时为 null。error 是读不出来的原因。 */
+  onCaptions(captions: Captions | null, error: string | null): void;
   /** 重新取得了编辑权并载入了完整草稿。 */
   onAcquired(): void;
 }
 
+export type EditChange = { put: EditInput } | { remove: string } | { discard: true };
 type Base = { opId: string; attempted: boolean };
 type Op = Base &
   (
@@ -41,6 +48,7 @@ type Op = Base &
     | { kind: "create"; fields: Partial<Annotation>; resolve: (a: Annotation) => void; reject: (e: unknown) => void }
     | { kind: "check"; annotationId: string; result: CheckResult | null; resolve: () => void; reject: (e: unknown) => void }
     | { kind: "reload" }
+    | { kind: "edit"; change: EditChange; resolve: () => void; reject: (e: unknown) => void }
     /** 重新取得编辑权（“在这里继续编辑”）。 */
     | { kind: "acquire" }
   );
@@ -117,6 +125,19 @@ export class DraftSync {
     });
   }
 
+  /** 写一次直接改动（新建或合并、撤销一条、全部放弃）；成功后字幕已按服务端结果刷新。 */
+  edit(change: EditChange): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.queue.push({ ...newOp(), kind: "edit", change, resolve, reject });
+      void this.pump();
+    });
+  }
+
+  /** 失去编辑权时，还没被确认的字幕改字。 */
+  unconfirmedEdits(): string[] {
+    return this.queue.flatMap((op) => (op.kind === "edit" && "put" in op.change && typeof op.change.put.after === "string" ? [op.change.put.after] : []));
+  }
+
   /** 排在已有操作之后重新读草稿（也用来采纳服务端当前的修订号）。失败会进入失败状态，可重试。 */
   reload(): void {
     this.queue.push({ ...newOp(), kind: "reload" });
@@ -155,7 +176,7 @@ export class DraftSync {
     this.lost = null;
     for (const h of this.held.values()) clearTimeout(h.timer);
     this.held.clear();
-    for (const op of this.queue) if (op.kind === "create" || op.kind === "check") op.reject(new Error("已放弃这次改动"));
+    for (const op of this.queue) if (op.kind === "create" || op.kind === "check" || op.kind === "edit") op.reject(new Error("已放弃这次改动"));
     this.dropped = null;
     this.queue = [
       { ...newOp(), kind: "acquire" },
@@ -266,7 +287,7 @@ export class DraftSync {
           if (op.kind === "patch" || op.kind === "delete") {
             this.dropped = err.message;
             if (!this.disposed) this.h.onRejected(err.message); // 服务端按规则拒绝：这次改动作废
-          } else if (op.kind === "create" || op.kind === "check") op.reject(err); // 新建、核对被拒：调用方自己提示
+          } else if (op.kind === "create" || op.kind === "check" || op.kind === "edit") op.reject(err); // 新建、核对、直接改动被拒：调用方自己提示
           // 服务端拒绝后，重新读一次草稿，页面回到服务端的样子，并采纳它的修订号
           this.queue.unshift({ ...newOp(), kind: "reload" });
         }
@@ -308,7 +329,19 @@ export class DraftSync {
         const draft = await loadDraft(sha);
         this.revision = draft.revision;
         if (!this.disposed) this.h.onReload(draft.annotations.map((a) => ({ ...a, ...this.pendingFor(a.id) })));
+        await this.readCaptions();
         this.loadedDraft = op;
+        return;
+      }
+      case "edit": {
+        const c = op.change;
+        const r =
+          "put" in c ? await putEdit(sha, contextId, this.revision, op.opId, c.put)
+          : "remove" in c ? await deleteEdit(sha, contextId, this.revision, op.opId, c.remove)
+          : await discardEdits(sha, contextId, this.revision, op.opId);
+        this.adopt(r.revision);
+        await this.readCaptions();
+        op.resolve();
         return;
       }
       case "acquire": {
@@ -316,6 +349,17 @@ export class DraftSync {
         if (!this.disposed) this.h.onAcquired();
         return;
       }
+    }
+  }
+
+  /** 字幕读不出来（words.json 坏了等）不挡标注；没连上、服务出错才算这次操作失败、留着重试。 */
+  private async readCaptions() {
+    try {
+      const captions = await loadCaptions(this.sha, this.contextId);
+      if (!this.disposed) this.h.onCaptions(captions, null);
+    } catch (e) {
+      if (!(e instanceof ApiError) || e.retryable) throw e;
+      if (!this.disposed) this.h.onCaptions(null, e.code === "edits_unavailable" ? null : e.message);
     }
   }
 

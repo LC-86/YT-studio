@@ -13,6 +13,6 @@ export interface Sentence {
 }
 
 /** 某一时刻正在说的句子：起 ≤ t < 止（句中词间停顿仍属于该句）；没有口播时为 null。 */
-export function sentenceAt(sentences: readonly Sentence[], seconds: number): Sentence | null {
+export function sentenceAt<T extends Pick<Sentence, "start" | "end">>(sentences: readonly T[], seconds: number): T | null {
   return sentences.find((s) => s.start <= seconds && seconds < s.end) ?? null;
 }
