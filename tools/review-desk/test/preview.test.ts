@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { execPreviewOutlet, FakePreviewOutlet, type PreviewOutlet } from "../server/preview.ts";
@@ -159,12 +159,18 @@ describe("真实出口（跑本机小脚本）", () => {
   });
 
   it("超时连子进程一起结束", async () => {
-    const marker = join(suite.work, "grandchild.txt");
-    const child = `setTimeout(() => require('fs').writeFileSync(${JSON.stringify(marker)}, 'x'), 3000)`;
-    const code = `require('child_process').spawn(process.execPath, ['-e', ${JSON.stringify(child)}], { stdio: 'inherit' }); setTimeout(() => {}, 60000)`;
-    const p = await setup(execPreviewOutlet(), { timeoutMs: 1000, preview: script(code) });
+    const pidFile = join(suite.work, "grandchild.pid");
+    const code = `const c = require('child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'inherit' }); require('fs').writeFileSync(${JSON.stringify(pidFile)}, String(c.pid)); setTimeout(() => {}, 60000)`;
+    const p = await setup(execPreviewOutlet(), { timeoutMs: 5000, preview: script(code) });
     expect(await p.finished((await p.start()).body.previewId)).toMatchObject({ state: "failed", message: expect.stringContaining("超时") });
-    await new Promise((r) => setTimeout(r, 3500));
-    expect(existsSync(marker)).toBe(false);
-  });
+    const pid = Number(readFileSync(pidFile, "utf8"));
+    const alive = () => {
+      try {
+        return process.kill(pid, 0);
+      } catch {
+        return false;
+      }
+    };
+    await expect.poll(alive, { timeout: 5000 }).toBe(false);
+  }, 30_000);
 });
