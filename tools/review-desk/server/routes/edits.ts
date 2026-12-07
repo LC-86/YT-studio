@@ -38,7 +38,10 @@ export const editRoutes: Route = async (ctx, req, res, url) => {
 
   if (action === "captions") {
     const draft = ctx.drafts.get(sha, info);
-    sendJson(res, 200, { revision: draft.revision, sentences: captionView(readWords(dataDir).sentences, mine(draft)) }, { "x-draft-revision": draft.revision });
+    const edits = mine(draft);
+    // edits：这个数据目录的待写改动（页面列“直接改动”用）；otherEdits：草稿里属于别的数据目录的条数
+    const body = { revision: draft.revision, sentences: captionView(readWords(dataDir).sentences, edits), edits, otherEdits: (draft.edits?.length ?? 0) - edits.length };
+    sendJson(res, 200, body, { "x-draft-revision": draft.revision });
     return true;
   }
   if (action === "heartbeat") {

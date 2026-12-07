@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execTaskHook, ghCommentOutlet } from "./outlets.ts";
 import { osascriptFilePicker } from "./pickers.ts";
+import { DEFAULT_PREVIEW_DIR, execPreviewOutlet } from "./preview.ts";
 import { defaultStateDir, startServer } from "./app.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -21,7 +22,7 @@ if (!existsSync(`${root}dist/index.html`)) {
 const hookPath = process.env.REVIEW_DESK_TASK_HOOK;
 let server;
 try {
-  server = await startServer({ port: Number(portArg ?? 5174), stateDir: defaultStateDir(), commentOutlet: ghCommentOutlet(), filePicker: osascriptFilePicker(), taskHook: hookPath ? execTaskHook(hookPath) : null });
+  server = await startServer({ port: Number(portArg ?? 5174), stateDir: defaultStateDir(), commentOutlet: ghCommentOutlet(), filePicker: osascriptFilePicker(), taskHook: hookPath ? execTaskHook(hookPath) : null, previewOutlet: execPreviewOutlet(), previewDir: process.env.REVIEW_DESK_PREVIEW_DIR ?? DEFAULT_PREVIEW_DIR });
 } catch (e) {
   // 状态目录已被另一个工作台占用、端口被占等：打印原因，非零退出（没有改动任何状态）
   console.error((e as Error).message);
