@@ -28,6 +28,7 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
+    "where": "tsx scripts/where.ts",
     "render": "tsx scripts/render.ts",
     "previz": "tsx scripts/previz.ts",
     "cut": "tsx scripts/cut.ts",
