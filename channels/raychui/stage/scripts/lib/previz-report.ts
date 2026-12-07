@@ -4,25 +4,18 @@
 // 停留时的镜头取景：停留时段内第一个镜头关键帧（镜头追上来停住的取景）；时段内没有关键帧时取离开时刻的镜头。
 // 回访：离开一个站点去过别处后又停回这个站点。回访时每个停留点都要与第一次来时的某个停留点一致：
 // 小炸位置相差不到 0.5 像素，镜头中心相差不到 0.5 像素、缩放相差不到 0.001。
-import {sampleKeys} from "../../src/anim";
+import {frameSpeeds, isStill, panLimit, sampleCamera, type Shot, STILL_ZOOM_SPEED} from "../../src/camera";
 import type {Layout, Route} from "../../src/contract/schema";
-import {frameScale} from "../../src/theme";
+import {frameOf} from "../../src/theme";
 import type {ZigPlan, ZigWalk} from "../../src/zigPlan";
 
 const MIN_STOP = 0.5;
 const POS_TOL = 0.5;
 const SCALE_TOL = 0.001;
 
-type Cam = {x: number; y: number; scale: number};
-export type Stop = {start: number; end: number; x: number; y: number; station: string | null; camera: Cam; cameraAt: number};
+export type Stop = {start: number; end: number; x: number; y: number; station: string | null; camera: Shot; cameraAt: number};
 export type Revisit = {station: string; visits: number; consistent: boolean; problems: string[]};
 export type RouteAnalysis = {stops: Stop[]; revisits: Revisit[]; walks: ZigWalk[]; slides: ZigWalk[]};
-
-const cameraAt = (route: Route, t: number): Cam => {
-  const ch = (f: (k: Route["camera"]["keys"][number]) => number) =>
-    sampleKeys(route.camera.keys.map((k) => ({t: k.t, v: f(k), ease: k.ease})), t);
-  return {x: ch((k) => k.x), y: ch((k) => k.y), scale: ch((k) => k.scale)};
-};
 
 const stationAt = (layout: Layout, x: number, y: number): string | null =>
   layout.stations.find((s) => x >= s.region.x && x <= s.region.x + s.region.width && y >= s.region.y && y <= s.region.y + s.region.height)?.id ??
@@ -46,7 +39,7 @@ export const findStops = (layout: Layout, route: Route): Stop[] => {
     .map((s) => {
       const key = route.camera.keys.find((k) => k.t >= s.start && k.t <= s.end);
       const at = key ? key.t : s.end;
-      return {...s, station: stationAt(layout, s.x, s.y), camera: cameraAt(route, at), cameraAt: at};
+      return {...s, station: stationAt(layout, s.x, s.y), camera: sampleCamera(route.camera, at), cameraAt: at};
     });
 };
 
@@ -92,17 +85,14 @@ export const analyzeRoute = (layout: Layout, route: Route, plan?: ZigPlan): Rout
 
 // ---------- 镜头与小炸的运动 ----------
 //
-// 逐帧（60 fps）取相邻两帧的镜头，算画面上的平移速度（镜头中心位移 × 两帧平均缩放 × fps，画面像素/秒）
-// 和缩放速度（|ln 缩放比| × fps，每秒变化比例）：
+// 逐帧（60 fps）的平移和缩放速度、静止阈值都来自 src/camera.ts；这里的平移按两帧平均缩放折算。分三类：
 // - 完全静止：两帧之间镜头中心和缩放都没有变化（只容浮点误差）；
-// - 缓移：有变化，但平移不到 30 画面像素/秒、缩放不到每秒 2%（检查工具按这个标准把镜头算作“静止”，不去判定它为什么动）；
+// - 缓移：有变化，但没超过静止阈值（检查工具按这个标准把镜头算作“静止”，不去判定它为什么动）；
 // - 明显运动：其余。
 // 原地站立：zig.path 上小炸脚底位置不变的时段（不设最短时长）；片尾那一段若最长，另给不算片尾的最长一段。
 
 const MOTION_FPS = 60;
 const STILL_EPS = 1e-6; // 两帧之间画面像素 / ln 缩放比，只容浮点误差
-const SLOW_PAN = 30; // 画面像素/秒（720 高的画面；画面更高时按高度折算：1080 高为 45）
-const SLOW_ZOOM = 0.02; // 每秒 2%
 export const LONG_STILL = 6; // 秒，超过的静止段逐段列出
 
 export type Span = {start: number; end: number};
@@ -124,22 +114,19 @@ const longest = <T extends Span>(xs: T[]): T | null => xs.reduce<T | null>((m, s
 
 export const analyzeMotion = (route: Route, fps = MOTION_FPS): Motion => {
   const n = Math.round(route.duration * fps);
-  const slowPan = SLOW_PAN * frameScale(route);
-  const cams = Array.from({length: n + 1}, (_, i) => cameraAt(route, i / fps));
+  const limit = panLimit(frameOf(route).height);
+  const speeds = frameSpeeds(route.camera, 0, n, fps, (a, b) => (a.scale + b.scale) / 2);
   let still = 0;
   let slow = 0;
   const stills: Span[] = [];
   for (let i = 0; i < n; i++) {
-    const a = cams[i];
-    const b = cams[i + 1];
-    const move = Math.hypot(b.x - a.x, b.y - a.y) * ((a.scale + b.scale) / 2);
-    const zoom = Math.abs(Math.log(b.scale / a.scale));
-    if (move < STILL_EPS && zoom < STILL_EPS) {
+    const {pan, zoom} = speeds[i];
+    if (pan / fps < STILL_EPS && zoom / fps < STILL_EPS) {
       still++;
       const last = stills[stills.length - 1];
       if (last && Math.abs(last.end - i / fps) < 1e-9) last.end = (i + 1) / fps;
       else stills.push({start: i / fps, end: (i + 1) / fps});
-    } else if (move * fps < slowPan && zoom * fps < SLOW_ZOOM) slow++;
+    } else if (isStill(speeds[i], limit)) slow++;
   }
   const keys = route.zig.path;
   const end = route.duration;
@@ -202,7 +189,7 @@ const stand = (m: Motion) =>
 export const formatMotion = (film: Motion, reference?: Motion): string[] => {
   const lines = ["## 镜头与小炸的运动", ""];
   lines.push(
-    "镜头逐帧分三类：完全静止（两帧之间一点没动）、缓移（平移不到 30 画面像素/秒且缩放不到每秒 2%；30 是 720 高画面的数，画面更高时按高度等比折算，1080 高为 45）、明显运动。原地站立指小炸脚底位置不变的时段。",
+    `镜头逐帧分三类：完全静止（两帧之间一点没动）、缓移（平移不到 ${panLimit()} 画面像素/秒且缩放不到每秒 ${STILL_ZOOM_SPEED * 100}%；${panLimit()} 是 720 高画面的数，画面更高时按高度等比折算，1080 高为 ${panLimit(1080)}）、明显运动。原地站立指小炸脚底位置不变的时段。`,
     "",
     "| | 镜头完全静止 | 缓移 | 明显运动 | 最长静止段 | 静止段（超过 6 秒的） | 小炸最长原地站立 |",
     "|---|---:|---:|---:|---|---:|---|",

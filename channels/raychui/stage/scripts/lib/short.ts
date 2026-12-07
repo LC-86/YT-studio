@@ -17,6 +17,7 @@
 //   不带进被删句子的起音和余音、对齐到帧），画面和音轨按同样的帧拼（src/shortZones.ts 的 pieceFrames），被删的句子不出字幕。
 import {z} from "zod";
 import {sampleKeys} from "../../src/anim";
+import {sampleCamera} from "../../src/camera";
 import {shortLength, shortTimeOf, type ShortZones, ZONES} from "../../src/shortZones";
 import {cutKeys} from "./cut";
 
@@ -553,11 +554,7 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   // 小炸每秒在画面里的位置：脚底落在画面外时提醒
   for (let s = Math.ceil(from); s <= duration; s += 1) {
     if (isDropped(s)) continue;
-    const c = {
-      x: sampleKeys(cam.map((k) => ({t: k.t, v: k.x, ease: k.ease})), s),
-      y: sampleKeys(cam.map((k) => ({t: k.t, v: k.y, ease: k.ease})), s),
-      scale: sampleKeys(cam.map((k) => ({t: k.t, v: k.scale, ease: k.ease})), s),
-    };
+    const c = sampleCamera(out.camera, s);
     const fx = sampleKeys(pathKeys.map((k: any) => ({t: k.t, v: k.x, ease: k.ease})), s);
     const fy = sampleKeys(pathKeys.map((k: any) => ({t: k.t, v: k.y, ease: k.ease})), s);
     const px = spec.frame.width / 2 + (fx - c.x) * c.scale;

@@ -1,15 +1,13 @@
 // 审片上下文索引：把一期数据算成审片工作台认的通用 JSON（站点、元素、镜头段、画面框、小炸动作）。
 // 工作台只认这个文件，不认频道数据；格式见 docs/agents/review-desk.md 和 tools/review-desk/server/frame-context.ts。
 import {evalTrack} from "../../src/anim";
+import {cameraRuns} from "../../src/camera";
 import type {Element, EpisodeData, Layout, Route, Track} from "../../src/contract/schema";
 import {frameOf, VIDEO} from "../../src/theme";
 import {whereAt} from "./where";
 
 /** 画面框每隔这么多秒取一次 */
 const VIEWPORT_STEP = 0.1;
-// 镜头静止的口径同 checks/checkkit/criteria.py 的 STILL_PAN_SPEED、STILL_ZOOM_SPEED：画面像素按 720 高定义
-const STILL_PAN_SPEED = 30;
-const STILL_ZOOM_SPEED = 0.02;
 
 export type IndexElement = {
   id: string;
@@ -35,36 +33,16 @@ export type ReviewContextIndex = {
 
 const round = (v: number, digits = 3) => Math.round(v * 10 ** digits) / 10 ** digits;
 
-/** 只带 t 前后两个关键帧的路线：取值和整份 keys 相同（缓动只看这一段的两端），几万帧逐个取也不慢 */
-const near = (route: Route, t: number): Pick<Route, "camera" | "frame"> => {
-  const keys = route.camera.keys;
-  let lo = 0;
-  let hi = keys.length - 1;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    if (keys[mid].t <= t) lo = mid;
-    else hi = mid;
-  }
-  return {camera: {keys: keys.slice(lo, hi + 1)}, frame: route.frame};
-};
-
-const shot = (route: Route, t: number) => whereAt({stations: []}, near(route, t), t);
-
 /** 镜头段：60 fps 逐帧判静止，连续非静止帧为一段 move，其余为 hold；首尾相接盖满 0 到 duration */
 export const cameraSegments = (route: Route): CameraSegment[] => {
   const fps = VIDEO.fps;
   const n = Math.max(1, Math.round(route.duration * fps));
-  const maxPan = STILL_PAN_SPEED * (frameOf(route).height / 720);
-  const segments: CameraSegment[] = [];
-  let a = shot(route, 0).camera;
-  for (let i = 0; i < n; i++) {
-    const b = shot(route, (i + 1) / fps).camera;
-    const pan = Math.hypot(b.x - a.x, b.y - a.y) * b.scale * fps;
-    const zoom = Math.abs(Math.log(b.scale / a.scale)) * fps;
-    const kind = pan < maxPan && zoom < STILL_ZOOM_SPEED ? "hold" : "move";
-    if (segments.at(-1)?.kind !== kind) segments.push({index: segments.length, kind, from: round(i / fps), to: 0});
-    a = b;
-  }
+  const segments: CameraSegment[] = cameraRuns(route.camera, n, fps, frameOf(route).height).map((r, index) => ({
+    index,
+    kind: r.still ? "hold" : "move",
+    from: round(r.from / fps),
+    to: 0,
+  }));
   segments.forEach((s, i) => (s.to = segments[i + 1]?.from ?? route.duration));
   return segments;
 };
@@ -126,7 +104,7 @@ export const buildReviewContext = (rawLayout: Layout, data: EpisodeData): Review
   const frame = frameOf(route);
   const count = Math.floor(route.duration / VIEWPORT_STEP + 1e-6) + 1;
   const rects = Array.from({length: count}, (_, i): [number, number, number, number] => {
-    const f = shot(route, i * VIEWPORT_STEP).frame;
+    const f = whereAt({stations: []}, route, i * VIEWPORT_STEP).frame;
     return [round(f.x, 1), round(f.y, 1), round(f.width, 1), round(f.height, 1)];
   });
   return {

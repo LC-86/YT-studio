@@ -1,7 +1,7 @@
 // 镜头段表：把 camera.keys 切成“运动段”和“停留段”，以及把段表展开回 camera.keys。
 //   运动段 move：start 是时间表达式，samples 是相对 start 的采样，时长写死，里面没有任何可伸缩的点。
 //   停留段 hold：从上一段结束到下一个运动段开始，时长的变化全由它吸收；drift 按进度 0–1 写。
-import {sampleKeys} from "../../../src/anim";
+import {cameraRuns, frameSpeeds, isStill, panLimit, STILL_ZOOM_SPEED} from "../../../src/camera";
 import {round6} from "./expr";
 
 export type Ease = "linear" | "cubic";
@@ -12,50 +12,16 @@ export type HoldSegment = {id?: string; kind: "hold"; drift: Point[]};
 export type Segment<T = string | number> = MoveSegment<T> | HoldSegment;
 export type CameraKey = {t: number; x: number; y: number; scale: number; ease?: Ease};
 
-/** 同 channels/raychui/checks/checkkit：60 fps 逐帧；平移阈值按 720 高定义，按画面高折算 */
+/** 逐帧判静止用的帧率，同 channels/raychui/checks/checkkit */
 const FPS = 60;
-const STILL_PAN_SPEED = 30;
-const STILL_ZOOM_SPEED = 0.02;
-const DEFAULT_HEIGHT = 720;
 /** 停留段短于它给警告 */
 const SHORT_HOLD = 0.2;
 const EPS = 1e-6;
 
-export const panLimit = (frameHeight: number | undefined) => (STILL_PAN_SPEED * (frameHeight ?? DEFAULT_HEIGHT)) / DEFAULT_HEIGHT;
-
 export const moveDuration = (s: {samples: Point[]}) => s.samples[s.samples.length - 1][0];
-
-/** 逐帧取镜头（第 first 帧到第 last 帧，两头都含） */
-const frames = (keys: CameraKey[], first: number, last: number) => {
-  let i = 0;
-  return Array.from({length: Math.max(0, last - first + 1)}, (_, n) => {
-    const t = (first + n) / FPS;
-    while (i < keys.length - 2 && t > keys[i + 1].t) i++;
-    const pair = keys.slice(i, i + 2);
-    const at = (field: "x" | "y" | "scale") => sampleKeys(pair.map((k) => ({t: k.t, v: k[field], ease: k.ease})), t);
-    return {x: at("x"), y: at("y"), scale: at("scale")};
-  });
-};
-
-/** 第 f 帧到第 f+1 帧的平移速度（画面像素/秒）和缩放速度（ln 比/秒） */
-const frameSpeeds = (keys: CameraKey[], first: number, last: number) => {
-  const c = frames(keys, first, last);
-  return c.slice(1).map((b, f) => ({
-    pan: Math.hypot(b.x - c[f].x, b.y - c[f].y) * b.scale * FPS,
-    zoom: Math.abs(Math.log(b.scale / c[f].scale)) * FPS,
-  }));
-};
 
 /** 切段：每个运动段在 keys 里的首尾下标。边界吸附到最近的原采样点；吸附后接上的两段并成一段。 */
 export const motionSpans = (keys: CameraKey[], duration: number, frameHeight: number | undefined): Array<[number, number]> => {
-  const limit = panLimit(frameHeight);
-  const runs: Array<[number, number]> = [];
-  frameSpeeds(keys, 0, Math.round(duration * FPS)).forEach(({pan, zoom}, f) => {
-    if (pan < limit && zoom < STILL_ZOOM_SPEED) return;
-    const last = runs[runs.length - 1];
-    if (last && last[1] === f) last[1] = f + 1;
-    else runs.push([f, f + 1]);
-  });
   const nearestKey = (t: number) => {
     let lo = 0;
     let hi = keys.length - 1;
@@ -67,7 +33,8 @@ export const motionSpans = (keys: CameraKey[], duration: number, frameHeight: nu
     return lo > 0 && t - keys[lo - 1].t <= keys[lo].t - t ? lo - 1 : lo;
   };
   const spans: Array<[number, number]> = [];
-  for (const [from, to] of runs) {
+  for (const {still, from, to} of cameraRuns({keys}, Math.round(duration * FPS), FPS, frameHeight)) {
+    if (still) continue;
     const a = nearestKey(from / FPS);
     const b = nearestKey(to / FPS);
     if (b <= a) continue;
@@ -183,12 +150,12 @@ export const holdWarnings = (times: SegmentTime[], frameHeight: number | undefin
     const out: string[] = [];
     if (length < SHORT_HOLD) out.push(`停留段太短：${s.name} 只有 ${length} 秒（${s.start} 秒起）`);
     // 只看整帧落在停留段里的：跨交界的帧混着运动段
-    const inside = frameSpeeds(s.drift!, Math.ceil((s.start - EPS) * FPS), Math.floor((s.end + EPS) * FPS));
+    const inside = frameSpeeds({keys: s.drift!}, Math.ceil((s.start - EPS) * FPS), Math.floor((s.end + EPS) * FPS), FPS);
     const pan = Math.max(0, ...inside.map((v) => v.pan));
     const zoom = Math.max(0, ...inside.map((v) => v.zoom));
-    if (pan >= limit || zoom >= STILL_ZOOM_SPEED) {
+    if (!isStill({pan, zoom}, limit)) {
       out.push(
-        `缓移会被判成镜头移动：${s.name}（${s.start}–${s.end} 秒）最快平移 ${pan.toFixed(1)} 画面像素/秒（阈值 ${limit}）、缩放每秒 ${(zoom * 100).toFixed(2)}%（阈值 2%）`,
+        `缓移会被判成镜头移动：${s.name}（${s.start}–${s.end} 秒）最快平移 ${pan.toFixed(1)} 画面像素/秒（阈值 ${limit}）、缩放每秒 ${(zoom * 100).toFixed(2)}%（阈值 ${STILL_ZOOM_SPEED * 100}%）`,
       );
     }
     return out;
