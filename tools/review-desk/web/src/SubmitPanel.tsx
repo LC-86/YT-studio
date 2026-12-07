@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DeliveryBox, FollowUpBox } from "./DeliveryBox.tsx";
 import type { DeliveryView, FollowUpView } from "./delivery.ts";
 import type { Annotation } from "./drafts.ts";
+import { describeEdit } from "./EditsPanel.tsx";
 import { submitReview, SubmitError, VERDICT_LABEL, type RejectedAnnotation, type ReviewResult, type Verdict } from "./reviews.ts";
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   unchecked?: number;
   /** 本页失去了编辑权：不能提交。 */
   blocked?: boolean;
+  /** 这次提交会直接改动几处（字幕）。 */
+  editCount?: number;
   /** 点提交：冻结界面，把还没发出的改动存好，全部确认落盘后返回草稿修订号；保存失败就抛错（不提交）。 */
   beginSubmit: () => Promise<number>;
   /** 提交没有成功：解除冻结。 */
@@ -29,7 +32,7 @@ interface Props {
   onFollowUpChange?: (f: FollowUpView) => void;
 }
 
-export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, blocked = false, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange, onFollowUpChange }: Props) {
+export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, blocked = false, editCount = 0, beginSubmit, endSubmit, onSubmitFailed, submitted, onSubmitted, onStartAnother, onFocusAnnotation, onDeliveryChange, onFollowUpChange }: Props) {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +50,23 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, blo
         <p>
           记录文件：<code data-testid="record-path">{submitted.recordPath}</code>
         </p>
+        {submitted.record.edits && submitted.record.edits.length > 0 && (
+          <div data-testid="submitted-edits">
+            <p>
+              直接改动 {submitted.record.edits.length} 处，和记录在同一次提交里写进期目录的 <code>{submitted.record.edits[0].file}</code> 和 <code>edits.jsonl</code>：
+            </p>
+            <ul>
+              {submitted.record.edits.map((e) => {
+                const shown = describeEdit(e, undefined);
+                return (
+                  <li key={e.id}>
+                    <del>{shown.before}</del> → <ins>{shown.after}</ins>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         {submitted.screenshotErrors.length > 0 && (
           <div role="alert" className="error" data-testid="screenshot-errors">
             记录已保存，但有 {submitted.screenshotErrors.length} 张截图没有生成：{submitted.screenshotErrors[0].message}
@@ -139,6 +159,9 @@ export function SubmitPanel({ sha256, contextId, annotations, unchecked = 0, blo
         <p className="hint" data-testid="approve-blocked">
           还有 {fixes} 条“本期修改”标注，不能选“通过”。
         </p>
+      )}
+      {editCount > 0 && (
+        <p data-testid="submit-edits">将直接改动 {editCount} 处（字幕），提交时一起写进文件。</p>
       )}
       <button className="primary" data-testid="submit" disabled={!chosen || busy || unchecked > 0 || blocked} onClick={() => void submit()}>
         {busy ? "提交中…" : "提交"}

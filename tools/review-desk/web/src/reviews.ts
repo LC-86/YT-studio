@@ -1,5 +1,6 @@
 import type { DeliveryView, FollowUpView } from "./delivery.ts";
 import type { Annotation } from "./drafts.ts";
+import type { PendingEdit } from "./edits.ts";
 
 /** 提交验收意见的接口客户端。规则都在服务端，这里只发请求并把拒绝原因带回来。 */
 export type Verdict = "approved" | "needs-revision";
@@ -16,7 +17,7 @@ export interface ReviewResult {
   recordPath: string;
   recordDir: string;
   /** 落盘的记录（成功后界面只读展示以它为准）。 */
-  record: { annotations: Annotation[] };
+  record: { annotations: Annotation[]; edits?: (PendingEdit & { file: string })[] };
   screenshotErrors: { annotationId: string; message: string }[];
   /** 从待审列表进入的提交才有：Git 推送与评论的送达状态；手动选片为 null。 */
   delivery?: DeliveryView | null;

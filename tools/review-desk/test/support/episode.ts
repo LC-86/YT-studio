@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect } from "vitest";
-import { startServer, type RunningServer } from "../../server/app.ts";
+import { startServer, type RunningServer, type ServerOptions } from "../../server/app.ts";
 import { FakeCommentOutlet } from "../../server/outlets.ts";
 import { autoRevision, makeVideo, shasum, tempDir } from "../fixtures.ts";
 
@@ -30,7 +30,7 @@ export function episodeSuite() {
   const source = makeVideo(work, "source.mp4", { fps: "25", seconds: 4 });
   let counter = 0;
 
-  async function boot(o: { words?: string; crashAt?: string } = {}) {
+  async function boot(o: { words?: string; crashAt?: string; server?: ServerOptions } = {}) {
     const n = counter++;
     const stateDir = join(work, `state-${n}`);
     const repo = join(work, `repo-${n}`);
@@ -59,6 +59,7 @@ export function episodeSuite() {
     let crashAt = o.crashAt;
     const start = async () => {
       server = await startServer({
+        ...o.server,
         stateDir,
         commentOutlet: outlet,
         crashPoint: (step) => {
@@ -102,7 +103,7 @@ export function episodeSuite() {
     };
     const remoteHead = () => execFileSync("git", ["--git-dir", bare, "rev-parse", "main"], { encoding: "utf8" }).trim();
     const words = () => readFileSync(wordsPath, "utf8");
-    return { work, repo, bare, episode, dataDir, wordsPath, logPath, recordDir, sha, outlet, call, register, open, write, edit, draft, submit, restart, remoteHead, words, opId: randomUUID };
+    return { stateDir, url: () => server.url, close: () => server.close(), work, repo, bare, episode, dataDir, wordsPath, logPath, recordDir, sha, outlet, call, register, open, write, edit, draft, submit, restart, remoteHead, words, opId: randomUUID };
   }
 
   const close = () => Promise.all(servers.map((s) => s.close()));
