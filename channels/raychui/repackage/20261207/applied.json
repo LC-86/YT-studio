@@ -1,0 +1,75 @@
+{
+  "videos": {
+    "RDhpGoJcd9Q": {
+      "history": [],
+      "newText": {
+        "title": "Opus 5.5 Effort Levels: Your Old Max Setting Is Burning Tokens",
+        "description": "Opus 5.5 effort levels: medium is the new default, and an old max setting just burns more tokens.\nHere is the Opus 5.5 prompting guide in 11 points, plus 2 updates.\n\n• Claude effort levels explained: Opus 5.5 vs Opus 5 defaults, and why medium on 5.5 already matches or beats Opus 5 on high in Anthropic's coding and document tests.\n• An Opus 5.5 effort level comparison you can run yourself: one weekly task at low, medium and high, then ask Claude which result is closest to what you want.\n• Opus 5.5 max effort and xhigh: Anthropic's advice is to leave them off unless your own tests show a real, significant gain in quality.\n• Why \"think carefully\" is now prompt debt, and CLAUDE.md best practices for telling it when to stop and ask you.\n• Checklist files, subagents and time budgets for long tasks, plus which file Claude Code reads now: CLAUDE.md or AGENTS.md.\n\nChapters\n00:00 Why Old Prompts Slow Opus 5.5 Down\n00:40 Effort Levels: Medium Is the New Default\n01:36 Compare Low, Medium and High Yourself\n02:34 Switch Effort Without Losing the Cache\n03:34 Task, Finish Line and Stop Condition\n04:37 Delete \"Think Carefully\": Prompt Debt\n05:31 Ask for Reasons, Not Its Reasoning\n06:17 Design: Ban the Styles You Don't Want\n07:09 CLAUDE.md Best Practices: When to Stop\n08:08 Track Long Tasks in a Checklist File\n09:05 Split Huge Tasks Across Subagents\n09:55 Give It a Time Budget\n10:57 Claude Code Now Reads AGENTS.md\n11:52 A Usage Reset You Could Bank (Expired)\n12:15 What the Prompting Guide Really Says\n\nSources\n• Anthropic, the official prompting guide for Claude Opus 5.5. The effort defaults, the official test results and points 1 to 11 are as described in this guide. Points 12 and 13 are recent Claude updates, not part of the guide.\n\nNotes\nThe payment migration, the \"check every service\" prompt and the twenty-minute budget are examples. That the reasoning check is there to prevent model distillation is the narrator's guess; Anthropic did not give a reason. The free usage reset in point 13 was only valid until October 23 and has expired. The remark about OpenAI pausing new subscriptions describes the situation when the video was made.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#Opus55EffortLevels #ClaudeAI #PromptEngineering #ClaudeCode",
+        "tags": [
+          "opus 5.5 effort levels",
+          "opus 5.5 prompting guide",
+          "claude effort levels",
+          "opus 5.5 max effort",
+          "opus 5.5 effort level comparison",
+          "opus 5.5 xhigh vs max",
+          "opus 5.5 medium vs high",
+          "claude opus 5.5 tips",
+          "opus 5.5 vs opus 5",
+          "opus 5.5 token usage",
+          "claude.md best practices",
+          "claude code effort level",
+          "claude opus 5.5 effort level",
+          "anthropic prompting guide",
+          "claude.md vs agents.md",
+          "opus 5.5 effort",
+          "opus 5.5 efort levels",
+          "opus 5.5 promting guide"
+        ]
+      },
+      "thumbnailOnly": false,
+      "status": "标题未换、缩略图未换",
+      "text": {
+        "state": "unconfirmed",
+        "target": "new",
+        "at": "2026-12-07T15:55:45Z"
+      }
+    },
+    "yrp9mIYF1zM": {
+      "history": [
+        {
+          "at": "2026-12-07T15:56:05Z",
+          "event": "换上去掉禁用行的描述（只换封面）"
+        }
+      ],
+      "newText": {
+        "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
+        "description": "Matt Pocock skills v1.3 adds implement-spec, pr and retro. Here is how to use each one to let the AI run your tickets, review its PRs faster and fix its own waste.\n\n00:00 What's new in Matt Pocock skills v1.3\n01:13 Recap: grill-me, to-spec, to-tickets, implement\n02:04 implement-spec: run a whole spec with one command\n03:57 Run tickets in parallel with subagents and worktrees\n05:30 pr skill: AI pull request review in seconds\n10:20 retro skill: find token and context waste\n14:05 The full AI development loop\n\nWhat you will learn:\n- How implement-spec maps dependencies between tickets and dispatches subagents to work in parallel\n- The prompt trick to get the same parallel work without Matt's skills\n- How the pr skill forces the AI to show evidence, rollback options and blast radius, so AI pull request review takes seconds\n- How retro checks your context engineering and AGENTS.md, and which mistakes to turn into lint rules\n- How to adapt these skills for non-technical reviewers, as a hands-on Matt Pocock skills tutorial\n\n#ClaudeCode #MattPocock #AIcoding",
+        "tags": [
+          "AI coding workflow",
+          "Claude Code",
+          "Claude Code skills",
+          "Matt Pocock skills",
+          "ai pull request review",
+          "implement-spec",
+          "matt pocock skills how to use",
+          "matt pocock skills tutorial",
+          "pr skill",
+          "retro skill"
+        ]
+      },
+      "thumbnailOnly": true,
+      "status": "描述已换、缩略图未换",
+      "text": {
+        "state": "new",
+        "target": "new",
+        "at": "2026-12-07T15:56:05Z"
+      },
+      "thumbnail": {
+        "state": "unconfirmed",
+        "target": "new",
+        "at": "2026-12-07T15:56:05Z",
+        "sha256": "9abb843bb797e6491dcfbcae6e30ef05db052ba9ec95b8896af31310a6437c74"
+      }
+    }
+  }
+}
