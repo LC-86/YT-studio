@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""历史视频换标题、描述、标签和缩略图：存档旧值、按频道规范核对新材料、生成对比页。用法见同目录 README.md。"""
+"""历史视频换标题、描述、标签和缩略图：存档旧值、核对新材料、生成对比页、上线、回读、回滚。用法见同目录 README.md。"""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ import os
 import re
 import struct
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -29,6 +30,7 @@ SUBSCRIBE = ("If you enjoyed this video, please like, share, save, and subscribe
              "If there's something you'd like me to cover, leave it in the comments.")
 THUMB_SIZE = (1280, 720)
 THUMB_MAX_BYTES = 2_000_000  # 和 channels/raychui/thumbnail/template.json 的 max_bytes 一致
+PAUSE = 3.0  # 秒；两条写操作之间停一下
 URL_RE = re.compile(r"https?://[^\s<>\"'（）]+")
 CHAPTER_RE = re.compile(r"^[ \t]*((?:\d{1,2}:)?\d{1,2}:\d\d)(?![\d:])", re.M)
 
@@ -582,25 +584,286 @@ def page(batch: Path, only: str | None) -> int:
     return 0
 
 
+# ---------- apply / verify / rollback ----------
+
+TEXT_FIELDS = ("title", "description", "tags")
+# videos.update part=snippet 会清掉没带的可写字段：这些照抄线上现值
+KEPT_FIELDS = ("categoryId", "defaultLanguage", "defaultAudioLanguage")
+
+
+def text_of(source: dict) -> dict:
+    return {"title": source.get("title", ""), "description": source.get("description", ""),
+            "tags": source.get("tags", [])}
+
+
+def same(field: str, a, b) -> bool:
+    """YouTube 回读的标签顺序和大小写不保证原样，首尾空白会去掉。"""
+    if a is None or b is None:
+        return a is b
+    if field == "tags":
+        return sorted(map(str.lower, a)) == sorted(map(str.lower, b))
+    return a.strip() == b.strip()
+
+
+def same_text(a: dict, b: dict) -> bool:
+    return all(same(f, a[f], b[f]) for f in TEXT_FIELDS)
+
+
+def snippet_body(text: dict, current: dict) -> dict:
+    return {**text, **{k: current[k] for k in KEPT_FIELDS if current.get(k)}}
+
+
+def retry(call):
+    """网络错误、408、429、5xx 退避重试。这里的写请求重发同样的内容，结果不变。"""
+    for attempt in range(1, yt.RETRIES + 1):
+        try:
+            return call()
+        except yt.TransientError:
+            time.sleep(yt.BACKOFF * 2 ** attempt)
+    return call()
+
+
+def read_live(api: yt.YouTube, video_id: str) -> dict | None:
+    items = retry(lambda: list_videos(api, [video_id], "snippet,localizations"))
+    return items[0] if items else None
+
+
+def compare_live(old: dict, live: dict, want: dict, is_new: bool) -> list[tuple[str, object, object, bool]]:
+    """（字段, 期望值, 线上值, 是否一致）。含 localizations 里默认语言那一条的标题和描述。"""
+    have = text_of(live["snippet"])
+    rows = [(f, want[f], have[f], same(f, want[f], have[f])) for f in TEXT_FIELDS]
+    language = live["snippet"].get("defaultLanguage")
+    archived = old.get("localizations", {}).get(language)
+    if archived is not None:
+        localized = live.get("localizations", {}).get(language, {})
+        expected = want if is_new else archived
+        rows += [(f"localizations.{language}.{f}", expected.get(f), localized.get(f),
+                  same(f, expected.get(f), localized.get(f))) for f in ("title", "description")]
+    return rows
+
+
+def load_applied(batch: Path) -> dict:
+    path = batch / "applied.json"
+    return read_json(path) if path.is_file() else {"videos": {}}
+
+
+def status_line(record: dict) -> str:
+    words = []
+    for key, name in (("text", "标题"), ("thumbnail", "缩略图")):
+        part = record.get(key)
+        if not part:
+            words.append(f"{name}未换")
+        elif part["state"] == "unconfirmed":
+            words.append(f"{name}{'未换' if part['target'] == 'new' else '未换回'}")
+        else:
+            words.append(f"{name}{'已换' if part['state'] == 'new' else '已换回'}")
+    return "、".join(words)
+
+
+def note(batch: Path, applied: dict, video_id: str, event: str = "", **changes) -> None:
+    """改这一条的记录并立刻落盘。"""
+    record = applied["videos"].setdefault(video_id, {"history": []})
+    record.update(changes)
+    if event:
+        record["history"].append({"at": now(), "event": event})
+    record["status"] = status_line(record)
+    write_json(batch / "applied.json", applied)
+
+
+def write_part(batch: Path, applied: dict, video_id: str, key: str, target: str, event: str, send, extra: dict) -> None:
+    """发请求前先记“没确认”：中途断了，重跑和回滚都知道这一步可能已经生效。"""
+    note(batch, applied, video_id, **{key: {"state": "unconfirmed", "target": target, "at": now(), **extra}})
+    retry(send)
+    note(batch, applied, video_id, event, **{key: {"state": target, "target": target, "at": now(), **extra}})
+
+
+def new_text(package: dict) -> dict:
+    return {f: package[f] for f in TEXT_FIELDS}
+
+
+def old_thumb(batch: Path, video: dict) -> Path:
+    path = batch / video["thumbnail"]["file"]
+    if not path.is_file() or mf.sha256_of(path) != video["thumbnail"]["sha256"]:
+        raise mf.ManifestError(f"旧缩略图存档不在或校验值不对：{path}")
+    return path
+
+
+def print_request(video_id: str, body: dict, thumb: Path) -> None:
+    print(f"\n===== {video_id} =====\nvideos.update part=snippet")
+    print(json.dumps({"id": video_id, "snippet": body}, ensure_ascii=False, indent=2))
+    print(f"thumbnails.set：{thumb}")
+
+
+def switch(batch: Path, only: str | None, dry: bool, target: str) -> int:
+    """target 是 "new"（apply）或 "old"（rollback）。逐条做，不并发。"""
+    config = read_json(batch / "config.json")
+    videos = selected(load_snapshot(batch), only)
+    packages, thumbs = {}, {}
+    if target == "new":
+        if check(batch, only, final=True):
+            raise mf.ManifestError("新材料没通过核对，什么都没做")
+        videos = sorted(videos, key=lambda v: v["viewCount"])  # 播放多的排最后
+        root = media_root()
+        for video in videos:
+            video_id = video["videoId"]
+            packages[video_id] = read_json(package_path(batch, video_id))
+            thumbs[video_id] = root / packages[video_id]["thumbnail"]["file"]
+    else:
+        thumbs = {v["videoId"]: old_thumb(batch, v) for v in videos}
+    if dry:
+        print("# 只打印，不联网。categoryId 和语言取自存档，实际执行时照抄线上现值")
+        for video in videos:
+            video_id = video["videoId"]
+            text = new_text(packages[video_id]) if target == "new" else text_of(video["snippet"])
+            print_request(video_id, snippet_body(text, video["snippet"]), thumbs[video_id])
+        return 0
+
+    api = retry(lambda: connect(config))
+    applied = load_applied(batch)
+    failed, wrote = 0, False
+    for video in videos:
+        video_id, old = video["videoId"], text_of(video["snippet"])
+        record = applied["videos"].get(video_id, {})
+        if wrote:
+            time.sleep(PAUSE)
+            wrote = False
+        live = read_live(api, video_id)
+        if not live:
+            print(f"{video_id}：读不到这条视频，没改")
+            failed += 1
+            continue
+        current = text_of(live["snippet"])
+        thumb = record.get("thumbnail") or {}
+        if target == "new":
+            new = new_text(packages[video_id])
+            known_new, want = [new], new
+        else:
+            # 上线时实际发出的值优先；没有记录时用现在的 package.json
+            known_new = [record["newText"]] if "newText" in record else []
+            path = package_path(batch, video_id)
+            if path.is_file():
+                package = read_json(path)
+                if not shape_errors(package):
+                    known_new.append(new_text(package))
+            new, want = None, old
+        is_old = same_text(current, old)
+        is_new = any(same_text(current, t) for t in known_new)
+        if not is_old and not is_new:
+            print(f"{video_id}：线上被改过（和存档旧值、新值都不一样），没改")
+            failed += 1
+            continue
+
+        need_text = not same_text(current, want)
+        if target == "new":
+            sha = packages[video_id]["thumbnail"]["sha256"]
+            need_thumb = thumb.get("state") != "new" or thumb.get("sha256") != sha
+        else:
+            sha = video["thumbnail"]["sha256"]
+            need_thumb = need_text or thumb.get("state") in ("new", "unconfirmed")
+        extra_record = {"newText": new} if new else {}
+        if need_text:
+            if extra_record:
+                note(batch, applied, video_id, **extra_record)
+            body = snippet_body(want, live["snippet"])
+            wrote = True
+            write_part(batch, applied, video_id, "text", target,
+                       "换上新标题、描述、标签" if target == "new" else "换回旧标题、描述、标签",
+                       lambda: api.update_snippet(video_id, body), {})
+        else:
+            print(f"{video_id}：标题、描述、标签已是{'新' if target == 'new' else '旧'}值")
+            done = record.get("text") or {}
+            # 回应丢了、下次回读发现已经生效的，在这里认回来
+            if (record or target == "new") and done.get("state") != target:
+                note(batch, applied, video_id, "回读确认已是" + ("新值" if target == "new" else "旧值"),
+                     text={"state": target, "target": target, "at": now()}, **extra_record)
+        if need_thumb:
+            wrote = True
+            write_part(batch, applied, video_id, "thumbnail", target,
+                       "换上新缩略图" if target == "new" else "换回旧缩略图",
+                       lambda: api.set_thumbnail(video_id, thumbs[video_id]), {"sha256": sha})
+        if video_id not in applied["videos"]:
+            continue  # 从没换过，回滚时不留记录
+
+        after = read_live(api, video_id) if wrote else live
+        rows = compare_live(video, after, want, target == "new") if after else []
+        bad = [name for name, _, _, matched in rows if not matched]
+        matched = bool(rows) and not bad
+        note(batch, applied, video_id, readback={"at": now(), "matched": matched, "mismatch": bad})
+        failed += not matched
+        print(f"{video_id}：{applied['videos'][video_id]['status']}；回读" +
+              ("一致" if matched else f"不一致（{'、'.join(bad) or '读不到'}）"))
+    print(f"处理 {len(videos)} 条，{failed} 条有问题")
+    return 1 if failed else 0
+
+
+def verify(batch: Path, only: str | None) -> int:
+    config = read_json(batch / "config.json")
+    videos = selected(load_snapshot(batch), only)
+    applied = load_applied(batch)["videos"]
+    api = retry(lambda: connect(config))
+    ok = True
+    for video in videos:
+        video_id = video["videoId"]
+        record = applied.get(video_id, {})
+        is_new = (record.get("text") or {}).get("state") == "new"
+        print(f"\n===== {video_id}（期望{'新' if is_new else '旧'}值） =====")
+        live = read_live(api, video_id)
+        if not live:
+            print("读不到这条视频")
+            ok = False
+            continue
+        want = record["newText"] if is_new else text_of(video["snippet"])
+        for name, expected, have, matched in compare_live(video, live, want, is_new):
+            ok &= matched
+            print(f"{'一致' if matched else '不一致'}  {name}" + ("" if matched else f"（线上值 {have!r}，期望值 {expected!r}）"))
+        thumb = record.get("thumbnail")
+        if not thumb:
+            print("缩略图：没换过")
+        elif thumb["state"] == "unconfirmed":
+            print(f"缩略图：{thumb['at']} 那次上传没有确认成功，重跑上一条命令补上")
+        else:
+            which = "新图" if thumb["state"] == "new" else "旧图"
+            print(f"缩略图：{which}已于 {thumb['at']} 上传，请到观看页人工看 https://www.youtube.com/watch?v={video_id}")
+    return 0 if ok else 1
+
+
+def publish_hint(error: str) -> str:
+    if "quotaExceeded" in error:
+        return "\n今天的 API 配额用完了：明天重跑同一命令接着做"
+    if "invalid_grant" in error or "HTTP 401" in error:
+        return "\n授权失效：先运行 python3 tools/youtube-upload/upload.py --auth 重新授权，再重跑同一命令"
+    return "\n已完成的记在 applied.json，稍后重跑同一命令接着做"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     sub = {}
     for name, text in (("snapshot", "存档线上旧值（只用只读接口）"), ("check", "按频道规范核对新材料，不联网"),
-                       ("page", "生成对比页 compare.html，不联网")):
+                       ("page", "生成对比页 compare.html，不联网"), ("apply", "把新材料换上线并回读核对"),
+                       ("verify", "回读线上值，和应有的值逐项比对"), ("rollback", "按存档换回旧值和旧缩略图")):
         sub[name] = commands.add_parser(name, help=text, description=text)
         sub[name].add_argument("batch", type=Path, help="批次目录（里面有 config.json）")
     sub["snapshot"].add_argument("--refresh-stats", action="store_true", help="已有存档时只更新播放数和取数时间")
-    for name in ("check", "page"):
+    for name in ("check", "page", "apply", "verify", "rollback"):
         sub[name].add_argument("--only", metavar="ID,…", help="只处理这些视频；ID 以连字符开头时写成 --only=-abc")
     sub["check"].add_argument("--final", action="store_true", help="另外要求每条都有材料和合格的缩略图成品")
+    for name in ("apply", "rollback"):
+        sub[name].add_argument("--dry-run", action="store_true", help="只打印请求体，不联网")
     args = parser.parse_args(argv)
     try:
         if args.command == "snapshot":
             return snapshot(args.batch, args.refresh_stats)
         if args.command == "check":
             return check(args.batch, args.only, args.final)
-        return page(args.batch, args.only)
+        if args.command == "page":
+            return page(args.batch, args.only)
+        try:
+            if args.command == "verify":
+                return verify(args.batch, args.only)
+            return switch(args.batch, args.only, args.dry_run, "new" if args.command == "apply" else "old")
+        except yt.ApiError as ex:
+            raise yt.ApiError(f"{ex}{publish_hint(str(ex))}") from ex
     except (mf.ManifestError, yt.ApiError, WorkDirError) as ex:
         print(f"错误：{ex}", file=sys.stderr)
         return 1
