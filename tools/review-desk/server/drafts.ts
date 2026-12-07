@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { PendingEdit } from "./edits.ts";
 import { MediaError } from "./media.ts";
 import { carriedFrom as carriedContent, type CheckResult, type RecheckItem } from "./recheck.ts";
 
@@ -70,6 +71,10 @@ export interface Draft {
   annotations: Annotation[];
   /** 复审：主编对每条旧标注（按旧标注 id）的核对结果。也是草稿，自动保存。 */
   checks?: Record<string, CheckResult>;
+  /** 待写改动（主编直接改的值，提交时才写进文件）。没有就没有这两项。 */
+  edits?: PendingEdit[];
+  /** 这些改动是对哪个本期数据目录做的：只有带同一个目录的登记提交时才写入。 */
+  editsDataDir?: string;
 }
 
 export interface DraftVideo {
@@ -238,11 +243,33 @@ export class DraftStore {
     return next;
   }
 
-  /** 提交后清空：标注和核对结果清掉，但保留文件和修订号（修订号继续增加，旧页面的陈旧写入不会碰巧对上）。 */
-  clear(sha: string): void {
+  /**
+   * 提交后清空：标注和核对结果清掉，但保留文件和修订号（修订号继续增加，旧页面的陈旧写入不会碰巧对上）。
+   * 待写改动只有这次提交带走了（edits 为 true）才清；没带走的留着。
+   */
+  clear(sha: string, opts: { edits?: boolean } = {}): void {
     const old = this.read(sha);
     if (!old) return;
-    this.write({ ...old, annotations: [], checks: undefined, ops: [] });
+    this.write({ ...old, annotations: [], checks: undefined, ops: [], ...(opts.edits ? { edits: undefined, editsDataDir: undefined } : {}) });
+  }
+
+  /**
+   * 改待写改动：和标注一样校验修订号和操作标识。change 在内存里的草稿上改，抛错则什么都不落盘；
+   * 重放同一个操作返回当时的结果，不再调用 change。
+   */
+  changeEdits<T>(sha: string, video: DraftVideo | undefined, w: WriteCtx, op: { kind: string; target: string; payload: unknown }, change: (draft: Draft) => T): T {
+    const draft = this.load(sha, video);
+    const sig = signature(op.kind, op.target, op.payload);
+    const b = this.begin(draft, w, sig);
+    if (b.replayed) return b.result as T;
+    const result = change(draft);
+    if (!draft.edits?.length) {
+      delete draft.edits;
+      delete draft.editsDataDir;
+    }
+    this.remember(draft, w, sig, result);
+    this.write(draft);
+    return result;
   }
 
   remove(sha: string, id: string, w: WriteCtx, isLocked: CarriedLock = () => false): void {

@@ -3,7 +3,7 @@ import { mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 
-/** 仓库出口：把一份记录文件单独做成一次 Git 提交并推送。绝不强推，不合并，不变基。 */
+/** 仓库出口：把一份记录文件（连同它带的直接改动文件）单独做成一次 Git 提交并推送。绝不强推，不合并，不变基。 */
 export class GitStepError extends Error {
   constructor(
     public code: "detached_head" | "no_remote" | "ambiguous_remote" | "branch_changed" | "commit_failed" | "push_rejected" | "push_failed" | "push_unverified",
@@ -45,25 +45,29 @@ export async function resolveTarget(repo: string): Promise<{ branch: string; rem
 }
 
 /**
- * 只把 file 这一个路径做成一次提交，接在当前分支顶端。
- * 做法：用临时索引（只含 HEAD 加这个文件）生成提交，再把这一个路径写进真实索引并移动分支；
+ * 只把 files 这几个路径做成一次提交，接在当前分支顶端。
+ * 做法：用临时索引（只含 HEAD 加这些文件）生成提交，再把这几个路径写进真实索引并移动分支；
  * 真实索引里其他已暂存的内容、工作区里未暂存和未跟踪的内容都不会被碰。不运行提交钩子。
- * 这个文件已经在 HEAD 里（上次提交过）就不再产生新提交。返回提交号与文件在仓库里的相对路径。
+ * 这些文件都已经和 HEAD 里一样（上次提交过）就不再产生新提交。返回提交号与第一个文件在仓库里的相对路径。
  */
-export async function commitOnly(repo: string, file: string, message: string, branch: string): Promise<{ sha: string; relPath: string }> {
+export async function commitPaths(repo: string, files: string[], message: string, branch: string): Promise<{ sha: string; relPath: string }> {
   const top = realpathSync(await git(repo, ["rev-parse", "--show-toplevel"]));
-  const relPath = relative(top, realpathSync(file)).split("\\").join("/");
-  const blob = await git(repo, ["hash-object", "-w", "--", file]);
+  const entries: { relPath: string; blob: string }[] = [];
+  for (const file of files) {
+    entries.push({ relPath: relative(top, realpathSync(file)).split("\\").join("/"), blob: await git(repo, ["hash-object", "-w", "--", file]) });
+  }
+  const relPath = entries[0].relPath;
   const parent = await maybe(repo, ["rev-parse", "-q", "--verify", `refs/heads/${branch}^{commit}`]);
   if (parent) {
-    const inHead = await maybe(repo, ["rev-parse", "-q", "--verify", `${parent}:${relPath}`]);
-    if (inHead === blob) return { sha: (await lastCommitFor(repo, relPath)) ?? parent, relPath };
+    const inHead = await Promise.all(entries.map((e) => maybe(repo, ["rev-parse", "-q", "--verify", `${parent}:${e.relPath}`])));
+    if (entries.every((e, i) => inHead[i] === e.blob)) return { sha: (await lastCommitFor(repo, relPath)) ?? parent, relPath };
   }
   const tmp = mkdtempSync(join(tmpdir(), "review-desk-index-"));
   try {
     const env = { GIT_INDEX_FILE: join(tmp, "index") };
     if (parent) await git(repo, ["read-tree", parent], { env });
-    await git(repo, ["update-index", "--add", "--cacheinfo", `100644,${blob},${relPath}`], { env });
+    const add = ["update-index", "--add", ...entries.flatMap((e) => ["--cacheinfo", `100644,${e.blob},${e.relPath}`])];
+    await git(repo, add, { env });
     const tree = await git(repo, ["write-tree"], { env });
     let sha: string;
     try {
@@ -71,16 +75,26 @@ export async function commitOnly(repo: string, file: string, message: string, br
     } catch (e) {
       throw new GitStepError("commit_failed", `生成 Git 提交失败：${detail(e)}`);
     }
-    const cacheinfo = ["update-index", "--add", "--cacheinfo", `100644,${blob},${relPath}`];
+    // 记下真实索引里这几个路径原来的样子：移动分支失败时还原（原来没有的就去掉）
+    const staged = await git(repo, ["--literal-pathspecs", "ls-files", "--stage", "--full-name", "--", ...entries.map((e) => join(top, e.relPath))]);
     try {
-      await git(repo, cacheinfo);
+      await git(repo, add);
     } catch (e) {
       throw new GitStepError("commit_failed", `更新索引失败（可能有别的 Git 操作正在进行）：${detail(e)}`);
     }
     try {
       await git(repo, ["update-ref", "-m", message, `refs/heads/${branch}`, sha, parent ?? ZERO]);
     } catch (e) {
-      await maybe(repo, ["update-index", "--force-remove", "--", relPath]);
+      const old = new Map(
+        staged.split("\n").filter(Boolean).map((line) => {
+          const [mode, blob] = line.split(" ");
+          return [line.slice(line.indexOf("\t") + 1), `${mode},${blob}`] as const;
+        }),
+      );
+      for (const x of entries) {
+        const was = old.get(x.relPath);
+        await maybe(repo, was ? ["update-index", "--add", "--cacheinfo", `${was},${x.relPath}`] : ["update-index", "--force-remove", "--", x.relPath]);
+      }
       throw new GitStepError("commit_failed", `移动分支失败（分支在提交过程中被改动？）：${detail(e)}`);
     }
     return { sha, relPath };

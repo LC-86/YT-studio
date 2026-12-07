@@ -1,14 +1,16 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import type { Sentence } from "../shared/sentences.ts";
+import { CaptionError, isCaptionFile, parseCaptions, sentenceText } from "./captions.ts";
 
 // 句子类型和“某一时刻在说哪一句”的判断在 shared/sentences.ts（服务端和网页共用），这里只负责读文件、归并成句。
 export { sentenceAt, type Sentence } from "../shared/sentences.ts";
 
 /**
- * 逐词时间表的读取：全工具里唯一认识时间表文件格式的地方。
- * 正式格式由 #8 决定；定稿后只改这里的 parseWords，其余代码只依赖 Sentence 列表。
+ * 逐词时间表的读取：时间表文件格式只有这里（和底座格式的读写 captions.ts）认识，其余代码只依赖 Sentence 列表。
  *
- * 临时格式（见 README）：{"words":[{"text":"Hello","start":0.4,"end":0.8}, …]}，单位秒，按时间排序。
+ * 认两种格式（见 README），单位都是秒：
+ * - 临时格式：{"words":[{"text":"Hello","start":0.4,"end":0.8}, …]}，按时间排序，按标点归并成句。
+ * - 底座格式：{"version":1,"sentences":[{"start","end","lines":[[词,…],…]}]}，直接用文件里的句子。
  */
 export class TranscriptError extends Error {}
 
@@ -22,7 +24,7 @@ const fail = (message: string): never => {
   throw new TranscriptError(message);
 };
 
-/** 临时格式 → 词列表；格式定稿后改这一个函数。 */
+/** 临时格式 → 词列表。 */
 function parseWords(json: unknown): Word[] {
   const list = (json as { words?: unknown } | null)?.words;
   if (!Array.isArray(list) || list.length === 0) return fail("时间表格式不对：需要 {\"words\":[{text,start,end},…]}，且至少有一个词");
@@ -66,5 +68,11 @@ export function readSentences(path: string): Sentence[] {
   } catch {
     return fail(`时间表无法解析：${path} 不是有效的 JSON`);
   }
-  return groupSentences(parseWords(json));
+  if (!isCaptionFile(json)) return groupSentences(parseWords(json));
+  try {
+    return parseCaptions(json).map((s) => ({ text: sentenceText(s), start: s.start, end: s.end }));
+  } catch (e) {
+    if (e instanceof CaptionError) return fail(e.message);
+    throw e;
+  }
 }

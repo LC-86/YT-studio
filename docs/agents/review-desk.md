@@ -18,7 +18,8 @@ npm run register -- \
   --ticket 12 \
   --record-dir /abs/path/to/checkout/episodes/ep01/reviews \
   --repo /abs/path/to/checkout \
-  [--word-timing /abs/path/words.json]
+  [--word-timing /abs/path/words.json] \
+  [--episode-data /abs/path/to/checkout/episodes/ep01/data]
 ```
 
 成功时标准输出第一行是 `登记标识：reg-12-<校验值前 12 位>`，退出码 0。
@@ -30,6 +31,7 @@ npm run register -- \
 | `--record-dir` | 验收意见记录写到哪个目录，必须在 `--repo` 之内，按本期目录放（如 `episodes/ep01/reviews`）。目录不存在时登记不创建，提交时才创建 |
 | `--repo` | 记录要提交到的 Git 仓库检出，即你当前工作的 worktree 根目录。记录会提交到**该检出的当前分支** |
 | `--word-timing` | 逐词时间表路径，可不填。填了，主编看片时视频旁显示正在说的句子，标注也记下该句 |
+| `--episode-data` | 本期数据目录（里面有底座格式的 `words.json`），可不填，必须在 `--repo` 之内且不是仓库根。填了才开放主编直接改动（见第 6 节）；没给 `--word-timing` 时时间表就用其中的 `words.json` |
 
 - 一个版本由视频文件内容的校验值标识。同一视频内容、同一张票重复登记，只更新原登记。
 - 常见拒绝（退出码 1，错误信息写明原因，什么都不登记）：视频文件不存在；视频不是 H.264 + AAC 的固定帧率 MP4（含没有音轨、可变帧率，可变帧率的原因是工作台按“帧号 / 帧率”定位，只对固定帧率成立）；`--repo` 不是 Git 仓库；`--record-dir` 不在 `--repo` 之内（`..` 和符号链接绕出去的也拒，路径里任意一段是 `.git` 也拒）；票号不是正整数。路径参数写相对路径时，按当前目录转成绝对路径。
@@ -61,6 +63,7 @@ jq -s 'sort_by(.submittedAt) | map({id, submittedAt, verdict, annotations: (.ann
 | `ticket`、`registrationId` | 验收票号、登记标识 |
 | `annotations[]` | 全部标注，按起点帧排序（见下） |
 | `previousReviewId`、`previousReviewIds[]`、`recheck[]` | 复审才有，见第 3 节；首审为 `null`、`[]` 和 `[]` |
+| `edits[]` | 主编直接改动，见第 6 节；没有改动时没有这个字段 |
 
 `annotations[]` 每条：
 
@@ -128,7 +131,7 @@ npm run register -- … \
 
 ## 4. 送达：提交之后发生什么
 
-主编提交后，工作台自动做两步：① 只把这一个记录文件做成一次 Git 提交，推送到登记检出的**当前分支**的同名远端分支；② 到验收票下发评论。
+主编提交后，工作台自动做两步：① 只把这一个记录文件（有直接改动时连同 `words.json` 和 `edits.jsonl`，见第 6 节）做成一次 Git 提交，推送到登记检出的**当前分支**的同名远端分支；② 到验收票下发评论。
 
 - 推送的是**整个当前分支**：该分支上本地已有、还没推送的提交会一起上去。登记前把不想公开的本地提交留在别的分支上。
 - 工作台**不关闭验收票**，也不判断其余验收标准。
@@ -151,3 +154,25 @@ npm start     # 在浏览器打开 http://127.0.0.1:5174
 同一个版本同时只有一个页面能编辑：主编在第二个页面（或手动选片）打开同一个版本，会接管编辑权，第一个页面变成只读，点“在这里继续编辑”才能拿回来（会重新载入完整草稿）。
 
 首页是待审版本列表，点「审片」进入；也可以点「选择本机 MP4…」（macOS 文件选择对话框）或粘贴绝对路径手动选片，手动选片的记录存在视频旁边，不做 Git 提交、不发评论。空格播放暂停，`N` 在当前帧新建标注。本机需要 `ffmpeg`，并已登录 GitHub（`gh auth login`），否则评论发不出去。操作细节见 `tools/review-desk/README.md`。
+
+## 6. 主编直接改动
+
+登记带了 `--episode-data` 的版本，主编可以直接改字幕里一个词的文字，或把一句字幕重新分行（网页界面由后续工作提供，服务端接口见 `tools/review-desk/README.md`「直接改动与写回」）。改动在主编提交时才写进文件，和记录在**同一次 Git 提交**里：
+
+- `<数据目录>/words.json`：直接改好的正本。
+- `<期目录>/edits.jsonl`（期目录是数据目录的上一级）：只追加，一行一条 `{id, at, by, reviewId, registrationId, file, kind, pointer, before, after}`，`file` 相对期目录。
+- 记录里的 `edits[]`：同样的列表，不含 `at`。
+
+`kind` 为 `caption-text`（`before`/`after` 是文字）或 `caption-lines`（是每行词数）。`caption-text` 的 `pointer` 按**那次提交之前**的分行定位；同一次提交又重新分行时，按那条 `caption-lines` 的 `before` 换算成句内第几个词。
+
+返修时：
+
+1. 动手前读 `edits.jsonl`。`by` 为 `editor` 的指针指向的值**不得覆盖**（重新生成 `words.json` 时要把它们带过去）；确实要改，在回应里写明改了什么、为什么。
+2. 往期目录写任何东西（`data/`、`source/`、`edits.jsonl`）之前先查租约：
+
+```bash
+cd tools/review-desk
+npm run lease -- status --episode /abs/path/to/checkout/episodes/ep01   # 退出码 0 空闲；3 主编正在改，打印持有者，先别动
+```
+
+租约过期（工作台进程不在，或超过 15 分钟没续期）视为空闲。没有强制释放有效租约的命令。

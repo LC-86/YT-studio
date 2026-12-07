@@ -50,7 +50,7 @@ export function shasum(file: string): string {
 export type Caller = (method: string, path: string, body?: unknown) => Promise<Response>;
 
 /**
- * 模拟“始终看到最新草稿的页面”：写草稿的请求（新建/修改/删除标注、核对结果）自动带上当前草稿修订号 baseRevision，
+ * 模拟“始终看到最新草稿的页面”：写草稿的请求（新建/修改/删除标注、直接改动、核对结果）自动带上当前草稿修订号 baseRevision，
  * 提交自动带上 draftRevision。要测修订号规则（陈旧、缺少）的测试不用它，自己拼请求。
  */
 export function autoRevision(call: Caller): Caller {
@@ -71,13 +71,13 @@ export function autoRevision(call: Caller): Caller {
       return res;
     }
     const sha = /^\/api\/videos\/([0-9a-f]{64})\//.exec(path)?.[1];
-    if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("context=") && editors.has(sha))
+    if (sha && method !== "GET" && /\/(draft\/annotations|draft\/edits|recheck\/)/.test(path) && !path.includes("context=") && editors.has(sha))
       path += `${path.includes("?") ? "&" : "?"}context=${editors.get(sha)}`;
-    if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("baseRevision=")) {
+    if (sha && method !== "GET" && /\/(draft\/annotations|draft\/edits|recheck\/)/.test(path) && !path.includes("baseRevision=")) {
       const rev = await current(sha);
       if (rev !== null) path += `${path.includes("?") ? "&" : "?"}baseRevision=${rev}`;
     }
-    if (sha && method !== "GET" && /\/(draft\/annotations|recheck\/)/.test(path) && !path.includes("opId=")) path += `${path.includes("?") ? "&" : "?"}opId=${randomUUID()}`;
+    if (sha && method !== "GET" && /\/(draft\/annotations|draft\/edits|recheck\/)/.test(path) && !path.includes("opId=")) path += `${path.includes("?") ? "&" : "?"}opId=${randomUUID()}`;
     if (sha && method === "POST" && /\/reviews$/.test(path) && typeof body === "object" && body !== null && !("draftRevision" in body)) {
       const rev = await current(sha);
       if (rev !== null) body = { ...body, draftRevision: rev };

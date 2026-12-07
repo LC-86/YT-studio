@@ -1,9 +1,11 @@
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { isAbsolute, join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { checkEpisodeData, episodePaths, readWords } from "./edits.ts";
 import { inspectVideo, MediaError } from "./media.ts";
 import { buildRecheck, mergePrevious, readPreviousRecord, type RecheckItem } from "./recheck.ts";
+import { checkInsideRepo } from "./repo-bounds.ts";
 
 const run = promisify(execFile);
 
@@ -21,6 +23,8 @@ export interface Registration {
   recordDir: string;
   repoPath: string;
   wordTimingPath: string | null;
+  /** 本期数据目录（里面有 words.json）；带了才开放直接改动。 */
+  episodeDataDir: string | null;
   /** 上一份验收意见的标识（多份时是其中最新一份，兼容旧字段）。 */
   previousReviewId: string | null;
   /** 全部上一份验收意见的标识，按提交先后；同一版本可以有多份。非返修登记为 []。 */
@@ -60,17 +64,6 @@ function parseAbsolute(v: unknown, field: string, label: string): string {
   return resolve(v);
 }
 
-/** 路径里已存在的最深一层先取真实路径（防符号链接绕出去），再接上还不存在的部分。 */
-function realpathLoose(p: string): string {
-  const rest: string[] = [];
-  let cur = p;
-  while (!existsSync(cur)) {
-    rest.unshift(cur.slice(dirname(cur).length + 1));
-    cur = dirname(cur);
-  }
-  return join(realpathSync(cur), ...rest);
-}
-
 async function checkRepo(repoPath: string): Promise<void> {
   try {
     if (!statSync(repoPath).isDirectory()) throw new Error();
@@ -82,21 +75,14 @@ async function checkRepo(repoPath: string): Promise<void> {
 }
 
 /**
- * 记录目录必须在仓库检出之内，且路径任意一段都不能是 .git（任意层级的 .git、大小写不论）。
- * 字面路径和真实路径（解开符号链接）各查一次；登记时查，提交写入前、建目录后还会再查（登记之后目录可能被换成符号链接）。
+ * 记录目录必须在仓库检出之内（见 repo-bounds.ts）。登记时查，提交写入前、建目录后还会再查（登记之后目录可能被换成符号链接）。
  */
 export function checkRecordDir(recordDir: string, repoPath: string): void {
-  const fail = () => bad("record_dir_outside_repo", `记录目录必须在仓库检出之内（且路径里不能有 .git）：${recordDir} 不在 ${repoPath} 里，或经符号链接指到了别处`);
-  const ok = (root: string, target: string) => {
-    const rel = relative(root, target);
-    return (rel === "" || (!rel.startsWith("..") && !isAbsolute(rel))) && !rel.split(sep).some((seg) => seg.toLowerCase() === ".git");
-  };
-  if (!ok(resolve(repoPath), resolve(recordDir))) throw fail();
-  if (!ok(realpathSync(repoPath), realpathLoose(recordDir))) throw fail();
+  checkInsideRepo([recordDir], repoPath, () => bad("record_dir_outside_repo", `记录目录必须在仓库检出之内（且路径里不能有 .git）：${recordDir} 不在 ${repoPath} 里，或经符号链接指到了别处`));
 }
 
 /** 旧登记（#19 时存的）没有返修字段：补默认值。 */
-const withDefaults = (r: Registration): Registration => ({ ...r, previousReviewId: r.previousReviewId ?? null, previousReviewIds: r.previousReviewIds ?? (r.previousReviewId ? [r.previousReviewId] : []), responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
+const withDefaults = (r: Registration): Registration => ({ ...r, episodeDataDir: r.episodeDataDir ?? null, previousReviewId: r.previousReviewId ?? null, previousReviewIds: r.previousReviewIds ?? (r.previousReviewId ? [r.previousReviewId] : []), responses: r.responses ?? [], recheckItems: r.recheckItems ?? [] });
 
 export class RegistrationStore {
   private dir: string;
@@ -121,13 +107,22 @@ export class RegistrationStore {
     const videoPath = parseAbsolute(input.videoPath, "videoPath", "视频的绝对路径");
     const recordDir = parseAbsolute(input.recordDir, "recordDir", "记录目录");
     const repoPath = parseAbsolute(input.repoPath, "repoPath", "要提交到的仓库检出路径");
+    const episodeDataDir =
+      input.episodeDataDir === undefined || input.episodeDataDir === null ? null : parseAbsolute(input.episodeDataDir, "episodeDataDir", "本期数据目录");
+    // 带了数据目录、没单独给时间表：时间表就用它里面的 words.json
     const wordTimingPath =
-      input.wordTimingPath === undefined || input.wordTimingPath === null ? null : parseAbsolute(input.wordTimingPath, "wordTimingPath", "逐词时间表位置");
+      input.wordTimingPath === undefined || input.wordTimingPath === null
+        ? episodeDataDir && episodePaths(episodeDataDir).words
+        : parseAbsolute(input.wordTimingPath, "wordTimingPath", "逐词时间表位置");
 
     if (!existsSync(videoPath) || !statSync(videoPath).isFile()) throw bad("file_not_found", `找不到视频文件：${videoPath}`, 422);
     const info = await inspectVideo(videoPath); // 不是 H.264 + AAC 的 MP4 在这里被拒
     await checkRepo(repoPath);
     checkRecordDir(recordDir, repoPath);
+    if (episodeDataDir) {
+      checkEpisodeData(episodeDataDir, repoPath);
+      readWords(episodeDataDir); // 里面要有能用的 words.json
+    }
     let previousReviewId: string | null = null;
     let previousReviewIds: string[] = [];
     let responses: Registration["responses"] = [];
@@ -156,6 +151,7 @@ export class RegistrationStore {
       recordDir,
       repoPath,
       wordTimingPath,
+      episodeDataDir,
       previousReviewId,
       previousReviewIds,
       responses,

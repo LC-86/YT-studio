@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildCommentBody, commitSubject, reviewMarker } from "./comment.ts";
+import type { EditSummary } from "./edits.ts";
 import { MediaError } from "./media.ts";
 import { CommentOutcomeUnknown, type CommentOutlet } from "./outlets.ts";
 import type { Registration } from "./registrations.ts";
-import { commitOnly, currentBranch, GitStepError, isAncestor, pushBranch, resolveTarget, verifyRemoteContains } from "./repo-outlet.ts";
+import { commitPaths, currentBranch, GitStepError, isAncestor, pushBranch, resolveTarget, verifyRemoteContains } from "./repo-outlet.ts";
 import type { ReviewRecord } from "./reviews.ts";
 
 /** 一份已落盘的记录要送达：登记版本才有；手动选片没有。 */
@@ -15,6 +16,8 @@ export interface DeliveryInput {
   verdict: ReviewRecord["verdict"];
   annotationCount: number;
   submittedAt: string;
+  /** 直接改动：和记录同一次提交的数据文件，以及评论里列的摘要。 */
+  edits?: { files: string[]; summaries: EditSummary[] };
 }
 
 /**
@@ -32,6 +35,7 @@ interface State {
   verdict: ReviewRecord["verdict"];
   annotationCount: number;
   submittedAt: string;
+  edits?: DeliveryInput["edits"];
   commit: string | null;
   branch: string | null;
   remote: string | null;
@@ -125,6 +129,7 @@ export class Delivery {
       verdict: i.verdict,
       annotationCount: i.annotationCount,
       submittedAt: i.submittedAt,
+      ...(i.edits ? { edits: i.edits } : {}),
       commit: null,
       branch: null,
       remote: null,
@@ -219,8 +224,8 @@ export class Delivery {
       );
     if (!s.commit || !(await isAncestor(s.repoPath, s.commit, `refs/heads/${target.branch}`))) {
       // 还没提交，或分支被变基/改写过、原提交已不在分支上：（重新）确认记录在分支里；记录已在 HEAD 里就不产生新提交
-      const message = `${commitSubject(s.ticket, s.verdict, s.annotationCount)}\n\n记录文件：${s.recordPath}`;
-      const c = await commitOnly(s.repoPath, s.recordPath, message, target.branch);
+      const message = `${commitSubject(s.ticket, s.verdict, s.annotationCount, s.edits?.summaries.length)}\n\n记录文件：${s.recordPath}`;
+      const c = await commitPaths(s.repoPath, [s.recordPath, ...(s.edits?.files ?? [])], message, target.branch);
       s.commit = c.sha;
       s.relPath = c.relPath;
       this.save(s); // 提交一产生就记下，重试时不会再做第二次提交
@@ -263,7 +268,7 @@ export class Delivery {
     s.commentPostStartedAt = new Date().toISOString();
     s.commentOutcome = null;
     this.save(s);
-    const body = buildCommentBody({ record, relPath: s.relPath!, commit: s.commit! });
+    const body = buildCommentBody({ record, relPath: s.relPath!, commit: s.commit!, edits: s.edits?.summaries });
     await this.sendComment(s, body);
     return null;
   }

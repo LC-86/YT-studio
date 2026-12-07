@@ -20,6 +20,7 @@ import { Submissions } from "./submissions.ts";
 import type { Ctx, Route } from "./routes/context.ts";
 import { deliveryRoutes } from "./routes/deliveries.ts";
 import { draftRoutes } from "./routes/drafts.ts";
+import { editRoutes } from "./routes/edits.ts";
 import { recheckRoutes } from "./routes/recheck.ts";
 import { registrationRoutes } from "./routes/registrations.ts";
 import { reviewRoutes } from "./routes/reviews.ts";
@@ -146,7 +147,7 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
       return { context, registration };
     },
   };
-  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];
+  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, editRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];
 
   let listenPort = 0; // 监听成功后才知道（端口可以是 0，由系统分配）
   const server = createServer(async (req, res) => {
