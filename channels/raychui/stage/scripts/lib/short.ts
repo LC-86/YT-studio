@@ -10,8 +10,8 @@
 //   动作截到 to、接上 tail.actions；字幕大小和位置按 captions；前景小炸（结束语）去掉；
 //   旁白和音效清空（成片的混音由 short-audio 从成片里取，见 scripts/lib/short-audio.ts）。
 // - 逐词时间表：只留 from–to 里的句子，每句按 captions.maxChars、maxLines 重新分成一条条短胶带。
-// - 分区版式（zones，频道档案「Shorts」）：竖屏分成近黑上区（钩子问题 → 随口播打勾的清单）、白边照片卡里的 4:3 画面、
-//   整条胶带上的大字幕和近黑平台底栏。这时 frame 是 4:3 画面的尺寸（1440×1080），底座只画画面，版面由 Short 合成画
+// - 分区版式（zones，频道档案「Shorts」）：竖屏分成近黑上区（钩子问题 → 随口播打勾的清单）、左右贴边的画面条、
+//   整条胶带上的大字幕和近黑平台底栏。这时 frame 是画面条的渲染尺寸（ZONES.picture，1728×1184），底座只画画面，版面由 Short 合成画
 //   （src/ShortLayout.tsx）；coldOpen 是冷开场：先放全片里钩子那一小段，再从 from 讲起。
 import {z} from "zod";
 import {sampleKeys} from "../../src/anim";
@@ -83,7 +83,7 @@ export const shortSpecSchema = z.strictObject({
     /** 片尾引导的音效：at 相对 to（秒），rel_db 是比人声低多少（负数，频道档案「频道声音」的电平规定） */
     sfx: z.array(z.strictObject({src: z.string().min(1), at: num(), rel_db: num().refine((v) => v < 0, "rel_db 要是负数")})).default([]),
   }),
-  /** 分区版式（频道档案「Shorts」）。写了就按分区版式出片：frame 要是 4:3 画面的尺寸 1440×1080 */
+  /** 分区版式（频道档案「Shorts」）。写了就按分区版式出片：frame 要是画面条的渲染尺寸 ZONES.picture（1728×1184） */
   zones: z
     .strictObject({
       /** 冷开场：先放全片里 from–to 这一小段（钩子那一刻，1–3 秒），再从正文起点讲起 */
@@ -316,7 +316,7 @@ export const buildShort = (d: Raw, specIn: unknown): {data: Raw; plan: ShortPlan
   if (!zs && (spec.captions.scale === undefined || spec.captions.bottom === undefined)) fail("captions 要写 scale 和 bottom（分区版式 zones 才不用写）");
   if (zs) {
     const {width, height} = ZONES.picture;
-    if (spec.frame.width !== width || spec.frame.height !== height) fail(`分区版式的 frame 要是 4:3 画面的尺寸 ${width}×${height}（现在是 ${spec.frame.width}×${spec.frame.height}）`);
+    if (spec.frame.width !== width || spec.frame.height !== height) fail(`分区版式的 frame 要是画面条的渲染尺寸 ${width}×${height}（现在是 ${spec.frame.width}×${spec.frame.height}）`);
     if (cold) {
       if (!(cold.to > cold.from)) fail(`zones.coldOpen 的 to（${cold.to}）要晚于 from（${cold.from}）`);
       if (cold.from < from || cold.to > to) fail(`zones.coldOpen（${cold.from}–${cold.to}）要在正文 ${from}–${to} 里面`);

@@ -1,7 +1,7 @@
 // 竖版 Shorts（npm run short）：字幕分条和改排数据。第一期试跑时修过的问题各留一条：孤零零的短胶带、切在句子中间。
 import {describe, expect, it} from "vitest";
 import {buildShort, chunkSentence, ShortError} from "../scripts/lib/short";
-import {captionAt, filmTimeAt, headerAt, shortLength, type ShortZones} from "../src/shortZones";
+import {captionAt, filmTimeAt, headerAt, shortLength, type ShortZones, ZONES} from "../src/shortZones";
 import {formatProblems, validateEpisode} from "../src/contract/validate";
 import {readFixture, v11LibraryRouteRaw} from "./support";
 
@@ -98,7 +98,7 @@ describe("分区版式 zones", () => {
     name: "z",
     from: 0.28,
     to: 12.62,
-    frame: {width: 1440, height: 1080},
+    frame: {...ZONES.picture},
     captions: {maxChars: 18, maxLines: 2},
     keep: {stations: ["hook", "analogy"]},
     zig: [{from: 0, dx: 0, dy: 0}],
@@ -115,8 +115,8 @@ describe("分区版式 zones", () => {
     expect(data.route.captions).toBeUndefined();
   });
 
-  it("画面不是 1440×1080、清单打勾不晚于开始涂黄、冷开场超过 3 秒都报错", () => {
-    expect(() => buildShort(full(), {...spec, frame: {width: 1080, height: 1920}})).toThrow(/1440×1080/);
+  it("frame 不是画面条的渲染尺寸、清单打勾不晚于开始涂黄、冷开场超过 3 秒都报错", () => {
+    expect(() => buildShort(full(), {...spec, frame: {width: 1440, height: 1080}})).toThrow(`${ZONES.picture.width}×${ZONES.picture.height}`);
     const bad = {...zones.list, items: [{text: "A", at: 9, done: 9}]};
     expect(() => buildShort(full(), {...spec, zones: {...zones, list: bad}})).toThrow(/done（9）要晚于 at（9）/);
     expect(() => buildShort(full(), {...spec, zones: {...zones, coldOpen: {from: 5, to: 8.5}}})).toThrow(/最多 3 秒/);

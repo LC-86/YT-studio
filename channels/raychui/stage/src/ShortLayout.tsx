@@ -1,6 +1,6 @@
 // 竖版 Shorts 的分区版式（频道档案「Shorts」）：近黑上区（钩子问题 → 随口播打勾的清单）、
-// 白边照片卡里的 4:3 画布镜头、整条米白胶带上的大字幕、近黑平台底栏。尺寸和时间换算见 shortZones.ts。
-// 画布镜头就是底座 Stage，按 1440×1080 画好再缩进照片卡；冷开场时先放全片里钩子那一小段。
+// 左右贴边的画面条（画布镜头）、整条米白胶带上的大字幕、近黑平台底栏。尺寸和时间换算见 shortZones.ts。
+// 画布镜头就是底座 Stage，按 ZONES.picture 的尺寸画好再缩进画面条；冷开场时先放全片里钩子那一小段。
 import React from "react";
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {episodeAsset} from "./elements";
@@ -187,50 +187,27 @@ const Header: React.FC<{z: ShortZones; t: number; cold: boolean}> = ({z, t, cold
   );
 };
 
-/** 画面卡：白边、细墨线框、投影、顶上一条胶带；里面是 1440×1080 的画布镜头缩进来 */
-const PictureCard: React.FC<{props: ShortLayoutProps}> = ({props}) => {
+/** 画面条：左右贴边，没有白边框；上沿由上区的撕边压住，下沿由字幕胶带压住 */
+const PictureStrip: React.FC<{props: ShortLayoutProps}> = ({props}) => {
   const {fps} = useVideoConfig();
   const z = props.short;
-  const {card, picture} = ZONES;
-  const iw = card.width - 2 * card.border;
-  const ih = card.height - 2 * card.border;
-  const k = iw / picture.width;
+  const {view, picture} = ZONES;
+  const k = view.width / picture.width;
   const cf = coldFrames(z, fps);
   const stage = <Stage {...props} viewport={picture} embedded />;
   return (
-    <>
-      <div
-        style={{
-          position: "absolute",
-          left: card.x,
-          top: card.y,
-          width: card.width,
-          height: card.height,
-          padding: card.border,
-          background: "#FFFDF8",
-          boxShadow: "0 2px 0 rgba(0,0,0,.08), 6px 12px 20px rgba(40,30,16,.25)",
-          transform: `rotate(${card.rotate}deg)`,
-        }}
-      >
-        <div style={{position: "relative", width: iw, height: ih, overflow: "hidden"}}>
-          <div style={{position: "absolute", left: 0, top: 0, width: picture.width, height: picture.height, transform: `scale(${k})`, transformOrigin: "0 0"}}>
-            {z.coldOpen ? (
-              <Sequence durationInFrames={cf}>
-                <Sequence from={-Math.round(z.coldOpen.from * fps)}>{stage}</Sequence>
-              </Sequence>
-            ) : null}
-            <Sequence from={cf}>
-              <Sequence from={-Math.round(z.from * fps)}>{stage}</Sequence>
-            </Sequence>
-          </div>
-          <div style={{position: "absolute", inset: 0, border: "3px solid #1A1A1A"}} />
-        </div>
+    <div style={{position: "absolute", left: view.x, top: view.y, width: view.width, height: view.height, overflow: "hidden"}}>
+      <div style={{position: "absolute", left: 0, top: 0, width: picture.width, height: picture.height, transform: `scale(${k})`, transformOrigin: "0 0"}}>
+        {z.coldOpen ? (
+          <Sequence durationInFrames={cf}>
+            <Sequence from={-Math.round(z.coldOpen.from * fps)}>{stage}</Sequence>
+          </Sequence>
+        ) : null}
+        <Sequence from={cf}>
+          <Sequence from={-Math.round(z.from * fps)}>{stage}</Sequence>
+        </Sequence>
       </div>
-      <Img
-        src={episodeAsset("@paper/tape/cream-long.png")}
-        style={{position: "absolute", left: 410, top: card.y - 26, width: 260, transform: "rotate(-2.5deg)"}}
-      />
-    </>
+    </div>
   );
 };
 
@@ -367,10 +344,10 @@ export const ShortLayout: React.FC<ShortLayoutProps> = (props) => {
       {[0, 1].map((r) => (
         <Img key={r} src={paper} style={{position: "absolute", left: 0, top: r * 1260, width: 2240, height: 1260, maxWidth: "none"}} />
       ))}
+      <PictureStrip props={props} />
       <DarkBand edge={TOP_EDGE} down id="top" />
       <DarkBand edge={FOOT_EDGE} down={false} id="foot" />
       <Header z={z} t={t} cold={cold} />
-      <PictureCard props={props} />
       <CaptionBand props={props} t={t} cold={cold} frame={frame} />
     </AbsoluteFill>
   );

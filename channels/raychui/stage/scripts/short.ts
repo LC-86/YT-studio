@@ -8,7 +8,7 @@
 // list：这一段里镜头看过的站点和其中的顶层元素（画布坐标、出现时刻）、小炸的位置，写 moves 和 camera 时对照。
 // data：只写出 Shorts 的三份数据并校验（改排规则见 scripts/lib/short.ts），打印渲染的帧范围和提醒。
 // stills：按 Shorts 设计渲出几个时刻（全片时间轴的秒；分区版式是成片时间轴的秒，含冷开场）的单帧，另拼一张带平台界面安全区框的总览 sheet.jpg。
-// 分区版式（Shorts 设计里写了 zones）：渲 Short 合成（src/ShortLayout.tsx），画布镜头按 4:3 画进照片卡，冷开场在最前面。
+// 分区版式（Shorts 设计里写了 zones）：渲 Short 合成（src/ShortLayout.tsx），画布镜头画进左右贴边的画面条，冷开场在最前面。
 // make：data（写在临时目录，用完删掉；要留就另跑 data）→ 渲染 → 音轨（scripts/lib/short-audio.ts）→ <输出目录>/<name>.mp4，
 //       报告（帧范围、提醒、时长、响度、片尾音效电平、渲染用时）写进 <name>.report.json。
 //
