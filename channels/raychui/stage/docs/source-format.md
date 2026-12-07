@@ -124,7 +124,8 @@ D=/Volumes/MySSD/80-Runtime/tmp/a6-check          # 临时输出目录
 |---|---|
 | `anchors check` | 编译 `source/`，和 `data/` 逐值比对，不写文件。数字差 ≤ 1e-6 算一致 |
 | `anchors compile` | 编译到 `--out`；`--words` 换逐词时间表，`--report` 写 `compile-report.json`，`--audio-src` 改写旁白（`audio[0]`）在素材根下的路径 |
-| `anchors align` | 配音稿 + 整轨转写 → `words.json`，附对齐质量报告 |
+| `anchors align` | 配音稿 + 整轨转写 → `words.json`，附对齐质量报告。超过 3 行的句子分成行数相近的几块，尽量断在逗号等处（`scripts/lib/anchors/caption-blocks.ts`） |
+| `anchors recaption` | 已有的 `words.json` 按同样的分块法重排：一句拆成几块或超过 3 行的才动，词和时间不变；`--max-chars` 改每行字数上限（默认 42） |
 | `anchors stretch` | 造一份“某几段变长或变短”的假时间表，自测用；加 `--audio`、`--audio-out` 同时伸缩整轨 |
 | `anchors lift` | 把现成的 `layout.json`、`route.json` 反推成源数据（迁移用） |
 
@@ -132,6 +133,8 @@ D=/Volumes/MySSD/80-Runtime/tmp/a6-check          # 临时输出目录
 npm run anchors -- check --episode $E
 npm run anchors -- compile --episode $E --out $D/data --report $D/compile-report
 ```
+
+字幕排版检查 `npm run captions -- --data <数据目录>`：按 `Captions.tsx` 的排法逐块算胶带位置，报出超过 3 行、胶带出画面（比最大宽还宽，或倾斜后越过画面左右下边）、一句拆成几块时行数相差超过 1 的（例如 3 行 + 1 行）。行宽按 `src/caption-glyphs.json` 的 Caveat SemiBold 字宽估算；换字幕字体后用 `npm run caption-glyphs -- <字体.ttf>` 重新生成。快检对每一期的 `data/` 都跑。
 
 两项自测。第一项把所有词后移 10 秒，没有绑到词上的时间会在这里露出来；第二项把一段拉长，看运动段时长是否不变、有没有撞车：
 

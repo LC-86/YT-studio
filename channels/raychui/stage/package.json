@@ -39,7 +39,9 @@
     "studio": "remotion studio",
     "outro": "tsx scripts/outro.ts",
     "short": "tsx scripts/short.ts",
-    "anchors": "tsx scripts/anchors.ts"
+    "anchors": "tsx scripts/anchors.ts",
+    "caption-glyphs": "tsx scripts/caption-glyphs.ts",
+    "captions": "tsx scripts/captions.ts"
   },
   "allowScripts": {
     "esbuild": false

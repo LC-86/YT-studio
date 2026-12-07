@@ -1,5 +1,6 @@
 import {normalizeWord} from "./expr";
 import {parseScript, type TimedWord, type WordsJson} from "./words";
+import {DEFAULT_LINE_CHARS, lineLength, splitSentence} from "./caption-blocks";
 
 type Kind = "match" | "merge" | "split" | "replace" | "missing" | "extra";
 export type Pair = {kind: Kind; script: number; spoken: number; scriptCount: number; spokenCount: number};
@@ -73,7 +74,6 @@ const distribute = (texts: string[], start: number, end: number): TimedWord[] =>
 };
 
 type Sentence = WordsJson["sentences"][number];
-const lineLength = (line: TimedWord[]) => line.map((w) => w.text).join(" ").length;
 const sentence = (lines: TimedWord[][]): Sentence => ({
   lines, start: lines[0][0].start, end: lines.at(-1)!.at(-1)!.end,
 });
@@ -104,19 +104,11 @@ function captions(timed: TimedWord[], saved: Map<number, TimedWord[][]>, limit: 
       sentences.push(sentence(old.map((line) => line.map(({text}) => ({...timed[i++], text})))));
       continue;
     }
-    const lines: TimedWord[][] = [[]];
     const start = i;
-    do {
-      const word = timed[i];
-      const line = lines.at(-1)!;
-      if (line.length && lineLength([...line, word]) > limit) {
-        if (lines.length === 3) break;
-        lines.push([]);
-      }
-      lines.at(-1)!.push(word);
-      i++;
-    } while (i < timed.length && !saved.has(i) && !breaks.has(i) && !/[.!?]["'”’]*$/.test(timed[i - 1].text));
-    sentences.push(sentence(lines));
+    do i++;
+    while (i < timed.length && !saved.has(i) && !breaks.has(i) && !/[.!?]["'”’]*$/.test(timed[i - 1].text));
+    // 超过 3 行的句子分成行数相近的几块，不再排满 3 行后把剩下的另起一块（见 caption-blocks.ts）
+    for (const lines of splitSentence(timed.slice(start, i), limit)) sentences.push(sentence(lines));
     reflowed.push(timed.slice(start, i).map((word) => word.text).join(" "));
   }
   return {sentences, reflowed};
@@ -158,7 +150,7 @@ export function align(script: string, transcript: TimedWord[], prev?: WordsJson)
     timed[i].end = Math.min(timed[i].end, timed[i + 1].start);
   }
   const oldLines = prev?.sentences.flatMap((s) => s.lines) ?? [];
-  const limit = oldLines.length ? Math.max(...oldLines.map(lineLength)) : 42;
+  const limit = oldLines.length ? Math.max(...oldLines.map(lineLength)) : DEFAULT_LINE_CHARS;
   const breaks = new Set<number>();
   let offset = 0;
   for (const {words} of paragraphs) {

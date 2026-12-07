@@ -2,12 +2,14 @@
 //   npm run anchors -- check   --episode <期目录> [--shift <秒>] [--stretch <倍数> --paras <段范围>]
 //   npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>] [--audio-src <路径>]
 //   npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]
+//   npm run anchors -- recaption --words <words.json> --out <words.json> [--max-chars 42]（超过 3 行的句子重新分块，词和时间不变）
 // 退出码：0 成功；1 有错误（引用解不出、成环、和 data/ 不一致等），不写产物；2 输入有误。
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {formatProblems, validateEpisode, validateWords} from "../src/contract/validate";
 import {align} from "./lib/anchors/align";
+import {recaption} from "./lib/anchors/caption-blocks";
 import {alignmentReport} from "./lib/anchors/align-report";
 import {layoutBases, routeBases} from "./lib/anchors/bases";
 import {type Collision, type CameraKey, type MoveSegment, type Segment, collisionText} from "./lib/anchors/camera-segments";
@@ -26,7 +28,8 @@ const USAGE = `用法：
   npm run anchors -- compile --episode <期目录> [--words <words.json>] --out <新数据目录> [--report <目录>] [--audio-src <路径>]
   npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]
   npm run anchors -- align   --script <配音稿> --transcript <转写.json> --out <words.json> --report <目录> [--prev <旧 words.json>] [--anchors <source目录>] [--accept]
-  npm run anchors -- stretch --words <words.json> --script <配音稿> --paras P06-P10 --factor 1.1 --out <words.json> [--audio <整轨.wav> --audio-out <新整轨.wav>]`;
+  npm run anchors -- stretch --words <words.json> --script <配音稿> --paras P06-P10 --factor 1.1 --out <words.json> [--audio <整轨.wav> --audio-out <新整轨.wav>]
+  npm run anchors -- recaption --words <words.json> --out <words.json> [--max-chars 42]`;
 
 class InputError extends Error {}
 
@@ -326,6 +329,7 @@ const run = () => {
       audio: {type: "string"},
       "audio-out": {type: "string"},
       "audio-src": {type: "string"},
+      "max-chars": {type: "string"},
     },
   });
   const command = positionals[0];
@@ -363,6 +367,18 @@ const run = () => {
     }
     assertValidWords(result.words);
     writeWords(out, result.words);
+  } else if (command === "recaption") {
+    const out = need(a.out, "out");
+    const before = readWords(need(a.words, "words"));
+    const maxChars = a["max-chars"] === undefined ? undefined : Number(a["max-chars"]);
+    if (maxChars !== undefined && !(Number.isInteger(maxChars) && maxChars >= 8)) throw new InputError("--max-chars 要写不小于 8 的整数");
+    const result = recaption(before, maxChars);
+    const flat = (w: WordsJson) => JSON.stringify(w.sentences.flatMap((s) => s.lines.flat()));
+    if (flat(result.words) !== flat(before)) throw new Error("重新分块改动了词或时间（不应发生）");
+    assertValidWords(result.words);
+    writeWords(out, result.words);
+    for (const c of result.changed) console.log(`- ${c.before.join(" ‖ ")}\n  → ${c.after.join(" ‖ ")}`);
+    console.log(`重新分块 ${result.changed.length} 句：${before.sentences.length} 块 → ${result.words.sentences.length} 块，${out}`);
   } else if (command === "stretch") {
     const out = need(a.out, "out");
     const script = readText(need(a.script, "script"));

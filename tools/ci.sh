@@ -62,6 +62,13 @@ stage() {
   fi
   npm run anchors -- check --episode "$EPISODE"
   npm run anchors -- check --episode "$EPISODE" --shift 10
+  # 字幕排版：每一期的字幕块不超过 3 行、胶带在画面内、一句拆块不留尾巴（scripts/lib/caption-fit.ts）
+  for data in "$RAY"/episodes/*/data; do
+    if [[ -f "$data/words.json" && -f "$data/route.json" ]]; then
+      echo "字幕排版 ${data#"$RAY"/episodes/}"
+      npm run --silent captions -- --data "$data"
+    fi
+  done
 }
 
 checks() { "$RAY/checks/check" test; }
