@@ -43,7 +43,8 @@ export const useWorkTmp = (prefix: string, parent = workRoot()): {dir: string; d
   process.env.TMPDIR = dir;
   const done = () => {
     process.off("exit", done);
-    rmSync(dir, {recursive: true, force: true});
+    // 刚结束的子进程可能还在收尾写文件：遇到 ENOTEMPTY 稍等重试
+    rmSync(dir, {recursive: true, force: true, maxRetries: 5, retryDelay: 100});
     if (before === undefined) delete process.env.TMPDIR;
     else process.env.TMPDIR = before;
   };
