@@ -1,3 +1,7 @@
 /samples/
 __pycache__/
 channels/*/episodes/*/publish/work/
+# YouTube API 密钥和令牌（正本在 80-Runtime/secrets/youtube/，不该出现在仓库里）
+client_secret*.json
+token.json
+state-*.json

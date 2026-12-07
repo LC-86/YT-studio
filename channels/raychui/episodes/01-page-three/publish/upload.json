@@ -1,0 +1,75 @@
+{
+  "episode": "01-page-three",
+  "channelHandle": "@raychuiai",
+  "checksums": [
+    "publish/media.sha256",
+    "shorts/media.sha256"
+  ],
+  "settings": {
+    "categoryId": "28",
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "en",
+    "license": "youtube",
+    "embeddable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": false,
+    "hasPaidProductPlacement": false,
+    "notifySubscribers": true
+  },
+  "videos": [
+    {
+      "key": "long",
+      "file": "episodes/01-page-three/full-v8/01-page-three-full-p01-p42-v8.mp4",
+      "sha256": "5edaabfe596d43af358ae61e28cd02324e5a6f29b1eaaa1e13bfbc6f6d08a138",
+      "title": "How to Be More Ambitious With AI: Stop Asking It to Fill In Templates",
+      "description": "How to be more ambitious with AI starts with a better question than “fill in the template.” This walkthrough of Felix Rieseberg’s essay shows four ways to hand AI a bigger job.\n\n• Why “fill in the template” is such an easy place to stop, and how to use AI at work to prepare for a decision instead.\n• Speed, altitude, depth and range: the four ways to rethink a task in Felix Rieseberg’s “How to be more ambitious” essay.\n• Four questions that borrow an expert’s way of working, a practical answer to how to use Claude effectively on a real problem.\n• Why a much harder target can push the model to look for a different fix, one of the more useful AI prompting tips in the essay.\n• How to use AI effectively at work without handing over too much: check what comes back, then decide how much of the job to give it.\n\nChapters\n0:00 Why Did This Number Drop?\n0:20 Ask AI to Prepare Three Decisions\n1:12 Why We Stop at Fill in the Template\n2:31 From Fixing Crashes to Preventing Them\n3:23 Depth: Work Like an Expert\n4:26 Start With Customers, Not the Headline\n5:26 The Five-Second Test and the A/B Test\n6:10 Range: Borrow From Another Field\n7:16 Aim for 200 Milliseconds, Not 5 Seconds\n8:16 Who Decided It Was Impossible?\n9:10 No Telescope, One Good Question\n9:47 Your Page Three: What to Ask First\n\nSources\n• Felix Rieseberg, “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/\n  The quarterly review, the four ways, the George Dantzig and Roger Bannister stories, and the Edwin Locke and Gary Latham goal-setting research are as cited in this essay.\n• Tom Kelley and Jonathan Littman, The Art of Innovation (book): the “turn the noun into a verb” trick.\n• Patrick Collison, Fast: https://patrickcollison.com/fast\n• London Marathon Events, Sabastian Sawe’s two-hour run at the 2026 London Marathon: https://www.londonmarathonevents.co.uk/london-marathon/article/sawe-smashes-two-hour-barrier-make-sporting-history-2026-tcs-london\n• Webb Wright, Gizmodo, “Did Claude help an amateur astronomer discover a new planet?”: https://gizmodo.com/did-claude-help-an-amateur-astronomer-discover-a-new-planet-2000824393\n• Sam Altman, “How To Be Successful”: http://blog.samaltman.com/how-to-be-successful\n\nNotes\nThe quarterly report, the website, its home page and its analytics are hypothetical illustrations, not real company data. The home page reply from Claude is retold from a reported exchange; it proposed the tests shown, and no sales results were reported for either version. The two-hours-to-five-minutes code example and the ten-second page load are examples, not measurements.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#HowToBeMoreAmbitiousWithAI #FelixRieseberg #AI #AIPromptingTips",
+      "tags": [
+        "how to be more ambitious with ai",
+        "felix rieseberg",
+        "how to use claude effectively",
+        "how to use ai effectively at work",
+        "how to use ai at work",
+        "ai prompting tips",
+        "felix rieseberg how to be more ambitious",
+        "how to use claude ai at work",
+        "claude tips for work",
+        "how to use ai effectively",
+        "ai prompting techniques",
+        "felix rieseberg claude",
+        "speed altitude depth range",
+        "claude tips",
+        "felix riesberg",
+        "felix reiseberg",
+        "how to be more ambitous with ai"
+      ],
+      "publishAt": "2026-12-07T19:00:00Z",
+      "thumbnail": "episodes/01-page-three/publish/thumb-a.png",
+      "captions": {
+        "file": "publish/01-page-three.en.srt",
+        "language": "en",
+        "name": ""
+      }
+    },
+    {
+      "key": "s1",
+      "file": "episodes/01-page-three/shorts/s1-boss-asks-why.mp4",
+      "title": "Your Boss Asks Why the Number Dropped: How to Use AI at Work",
+      "description": "When your boss asks why a number dropped, here’s how to use AI at work: have it prepare an explanation, not just fill in the template.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The quarterly report shown is a hypothetical example.\n#HowToUseAIAtWork #FelixRieseberg #AI",
+      "publishAt": "2026-12-08T19:00:00Z"
+    },
+    {
+      "key": "s2",
+      "file": "episodes/01-page-three/shorts/s2-noun-into-verb.mp4",
+      "title": "Turn the Noun Into a Verb: AI Prompting Techniques",
+      "description": "One of the AI prompting techniques worth borrowing: instead of asking for “a home page,” say what the page should do, then ask what a trailer editor or a window designer would do.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The “turn the noun into a verb” trick comes from Tom Kelley and Jonathan Littman’s book The Art of Innovation. The home page shown is a hypothetical example.\n#AIPromptingTechniques #FelixRieseberg #AI",
+      "publishAt": "2026-12-09T19:00:00Z"
+    },
+    {
+      "key": "s3",
+      "file": "episodes/01-page-three/shorts/s3-ask-for-200ms.mp4",
+      "title": "Want 5 Seconds? Ask for 200 ms: AI Prompting Tips",
+      "description": "One of the more useful AI prompting tips: if your page takes 10 seconds to load and you want 5, ask the model for 200 milliseconds, then measure what works.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The 10-second page load is an example, not a measurement.\n#AIPromptingTips #FelixRieseberg #AI",
+      "publishAt": "2026-12-10T19:00:00Z"
+    }
+  ]
+}

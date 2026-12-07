@@ -28,12 +28,13 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 
 ## 检查
 
-检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。两档的实际步骤都在 `tools/ci.sh`。临时文件按 `tools/workdir` 的约定放（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；盘没挂载就报错停下），跑完删掉。需要 Node、`uv` 和系统 `ffmpeg`。各组（审片工作台、画布底座、检查工具、动作库、部件库）独立跑，一组失败后面照跑，结尾列出失败的组。
+检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。两档的实际步骤都在 `tools/ci.sh`。临时文件按 `tools/workdir` 的约定放（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；盘没挂载就报错停下），跑完删掉。需要 Node、`uv` 和系统 `ffmpeg`。各组（审片工作台、画布底座、检查工具、YouTube 上传、动作库、部件库）独立跑，一组失败后面照跑，结尾列出失败的组。
 
 - `quick`（快检）：不用频道大文件库（脚本会清掉 `RAYCHUI_MEDIA_ROOT`）、不渲染成片，目标 2 分钟内（实测 1 分钟上下，机器忙时约 1.5 分钟）。每次改动后运行。
   - 审片工作台：依赖安装、类型检查、接口测试（vitest）。
   - 画布底座（`channels/raychui/stage`）：依赖安装、类型检查、测试（下面 6 个文件除外）、第一期源数据一致性核对（`npm run anchors -- check`）和平移自测（`check --shift 10`）。不进快检的是 `front-render`、`previz`、`previz-report`、`render-library`、`validate-zig-cli`、`zig-library`；`paper-tile`、`plane` 里读大文件库的用例在快检里跳过。
   - 检查工具（`channels/raychui/checks`）：`check test`，读大文件库和看成片的用例跳过。
+  - YouTube 上传（`tools/youtube-upload`）：清单到请求体的测试，不联网。快检和全量都跑。
   - 纸面部件库（`channels/raychui/parts`）：只跑 `tests/test_plane.py`。
   - 小炸动作库（`channels/raychui/zig`）：测试都读大文件库，只在全量跑。
 - `full`（全量）：脚本显式设 `RAYCHUI_MEDIA_ROOT`（环境里已设则沿用，否则用主目录的 `samples/raychui/channel-media`；目录不存在就失败）和 `CHECKS_VIDEO=1`，上面这些工程里读大文件库和看成片的用例都跑；只有浏览器检查里要真实样片的 5 条仍按 `REVIEW_DESK_SAMPLE` 跳过。约 8–20 分钟（小炸取用有缓存时短）。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。

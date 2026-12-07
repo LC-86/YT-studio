@@ -65,6 +65,7 @@ stage() {
 }
 
 checks() { "$RAY/checks/check" test; }
+youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }
 parts_quick() {
@@ -75,6 +76,7 @@ parts_quick() {
 group 审片工作台 review_desk
 group 画布底座 stage
 group 检查工具 checks
+group YouTube上传 youtube_upload
 if [[ "$MODE" == full ]]; then
   group 小炸动作库 zig_lib
   group 纸面部件库 parts_lib
