@@ -26,8 +26,8 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 
 检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。
 
-- `quick`（快检）：审片工作台的依赖安装、类型检查和接口测试（vitest），约 30 秒。每次改动后运行。
-- `full`（全量）：快检的全部内容，再加审片工作台的浏览器检查（Playwright，本机无头运行，浏览器装在 `PLAYWRIGHT_BROWSERS_PATH`，未设置时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`），约 1 分钟。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。
+- `quick`（快检）：审片工作台的依赖安装、类型检查和接口测试（vitest）；画布底座的依赖安装、类型检查、锚点编译器测试（`test/anchors`）和第一期源数据一致性核对（`npm run anchors -- check`）。合计约 1 分钟。每次改动后运行。
+- `full`（全量）：快检的全部内容，再加审片工作台的浏览器检查（Playwright，本机无头运行，浏览器装在 `PLAYWRIGHT_BROWSERS_PATH`，未设置时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`），约 2 分钟。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。
 - 测试一律不弹窗口、不抢鼠标键盘：浏览器检查的无头模式写死在 `tools/review-desk/playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。
 
 ## 提交与推送
