@@ -384,6 +384,15 @@ describe("真实评论出口的命令拼装（用 gh 的替身可执行文件，
     expect((await ghCommentOutlet({ bin: "/nonexistent/gh" }).loginStatus()).loggedIn).toBe(false);
   });
 
+  it("登录检查只看 github.com 的当前账号：本机另有失效账号时（不限定范围的 gh auth status 会退出 1）不误报未登录", async () => {
+    const dir = tempDir();
+    const bin = join(dir, "gh");
+    // 模拟多账号：另一个账号失效，所以不限定范围的检查退出 1；限定到 github.com 当前账号则正常
+    writeFileSync(bin, '#!/bin/sh\n[ "$1" = auth ] && { case "$*" in *--active*--hostname*github.com*) exit 0;; *) exit 1;; esac; }\nexit 0\n');
+    chmodSync(bin, 0o755);
+    expect((await ghCommentOutlet({ bin }).loginStatus()).loggedIn).toBe(true);
+  });
+
   it("gh 失败时 post 抛错并带上原因", async () => {
     const dir = tempDir();
     const bin = join(dir, "gh");

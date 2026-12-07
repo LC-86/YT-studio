@@ -5,6 +5,6 @@ export default defineConfig({
   root: "web",
   plugins: [react()],
   build: { outDir: "../dist", emptyOutDir: true },
-  test: { root: ".", include: ["test/**/*.test.ts"] },
+  test: { root: ".", include: ["test/**/*.test.ts"], globalSetup: ["test/support/vitest-global.ts"] },
   server: { proxy: { "/api": "http://127.0.0.1:5174" } },
 });
