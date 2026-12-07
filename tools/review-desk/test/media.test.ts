@@ -7,7 +7,11 @@ import { makeVfrVideo, makeVideo, tempDir } from "./fixtures.ts";
 
 const work = tempDir("review-desk-media-");
 let server: RunningServer;
-const post = (path: string, body: unknown) => fetch(server.url + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+// 每个请求用新连接：本文件在起服务的同一进程里同步跑 ffmpeg，机器忙时会把服务卡住几秒，
+// 期间空闲连接过了期限却没来得及关，下一个请求复用它就是 ECONNRESET。
+const fresh = { connection: "close" };
+const get = (path: string) => fetch(server.url + path, { headers: fresh });
+const post = (path: string, body: unknown) => fetch(server.url + path, { method: "POST", headers: { ...fresh, "content-type": "application/json" }, body: JSON.stringify(body) });
 
 beforeAll(async () => {
   server = await startServer({ stateDir: join(work, "state"), port: 0 });
@@ -35,7 +39,7 @@ describe("可变帧率视频被拒绝（C11）：Remotion 导出是固定帧率�
     const res = await post("/api/registrations", { videoPath: vfr, ticket: 7, recordDir: join(repo, "r"), repoPath: repo });
     expect(res.status).toBe(422);
     expect((await res.json()).error.code).toBe("variable_frame_rate");
-    expect((await (await fetch(server.url + "/api/registrations")).json()).registrations).toEqual([]);
+    expect((await (await get("/api/registrations")).json()).registrations).toEqual([]);
   });
 
   it("丢了一帧（时间戳出现一个双倍间隔）也算可变帧率", async () => {

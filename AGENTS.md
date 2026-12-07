@@ -41,9 +41,6 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
   - 画布底座：依赖安装、类型检查、全部测试文件（含渲染和十分钟预演）、一致性核对和平移自测。
   - 检查工具、小炸动作库、纸面部件库：`check test`、`zig test`、`parts test` 全部。
 - 新增的画布底座和检查工具测试默认进快检；要渲染、要大文件库或慢的，在测试里按 `RAYCHUI_MEDIA_ROOT` 跳过，或在 `tools/ci.sh` 里排除。新增的部件库测试默认只进全量。
-- 已知红灯（2026-12-07 接入时发现，尚未修，修好后删掉本条）：
-  - 全量 `channels/raychui/stage/test/render-library.test.ts`：渲染命令清理临时目录时偶发 `ENOTEMPTY`，命令以失败退出（`scripts/lib/render-episode.ts` 的 `tmp.done()`）。
-  - 快检和全量 `tools/review-desk/test/media.test.ts`：机器忙时偶发 `ECONNRESET`（测试在请求之间同步生成长视频）。单独重跑该文件可区分。
 - 测试一律不弹窗口、不抢鼠标键盘：浏览器检查的无头模式写死在 `tools/review-desk/playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。
 
 ## 提交与推送
