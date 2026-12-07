@@ -18,15 +18,18 @@ button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid #bbb;bac
 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .controls label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.controls .sep{width:1px;align-self:stretch;background:#ccc}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.grid.two{max-width:820px}
 .col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 .col.rec{border:2px solid var(--acc)}
 .tag{display:inline-block;background:var(--acc);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px;vertical-align:2px}
+.tag.old{background:#888}
 .phones{display:flex;flex-direction:column;gap:12px}
 .all .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .phone{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:6px solid #1b1b1b;background:#000}
 .all .phone{border-width:3px;border-radius:10px}
-.phone img.still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.phone img.still{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .phone .when{position:absolute;left:6px;top:6px;z-index:5;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
 /* 模拟 Shorts 界面（按 1080×1920 的比例） */
 .ui{position:absolute;inset:0;pointer-events:none;display:none;container-type:inline-size}
@@ -51,27 +54,38 @@ dt{color:var(--mute);white-space:nowrap}dd{margin:0}
 .pc li{margin:2px 0}
 .good::marker{content:"＋ ";color:var(--ok)}.bad::marker{content:"－ ";color:var(--acc)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:13.5px}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#efe9df}
-.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.yes{color:var(--ok);font-weight:600}
+.vs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.vs figure{margin:0}
+.vs img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;background:#ddd}
+.vs figcaption{font-size:12.5px;margin-top:4px;line-height:1.4}
+@media (max-width:640px){.vs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:10px}
 .ref{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
 .ref .fr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .ref .fr img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#ddd;display:block}
 .ref p{margin:6px 0 0;font-size:13.5px}
 .ref a{font-size:13px;word-break:break-all}
+details summary{cursor:pointer;font-weight:600}
 .path{font:12px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--mute)}
 code{background:#efe9df;padding:1px 5px;border-radius:4px}
 </style>
 </head>
 <body>
 <main>
-<h1>第一期 Shorts 版式方案（第一步：静帧）</h1>
-<p class="mute">2026-12-06。按主编定的骨架（上区 / 中间 4:3 画面 / 下区字幕）出的 3 个方案，都用第 1 条 Shorts（老板问数字为什么掉了）的 3 个时刻做静帧。没有渲染整条，等主编挑定版式再做第二步。</p>
-<p class="note">怎么看：先看“开头钩子”，再切“中段”“片尾引导”，或点“三个时刻一起看”。“模拟 Shorts 界面”默认打开：右边一列按钮、底部频道名和标题、相关视频链接都是手机上会盖住的东西。看完回一句话，例如 <code>选 C</code>，或 <code>选 A，但标题再大一点</code>。</p>
+<h1>第一期 Shorts 版式：C 方案打磨（C1 / C2）</h1>
+<p class="mute">2026-12-06 第二轮。上一轮的 A/B/C 三个方案主编没有挑，方向定为 C（问题 → 打勾清单）。这一轮按 5 条意见改出 C1、C2 两个变体，都用第 1 条 Shorts（老板问数字为什么掉了）做开头、中段、片尾三张静帧。仍然没有渲染整条。</p>
+<p class="note">怎么看：先看“开头钩子”，再切“中段”“片尾引导”，或点“三个时刻一起看”。“模拟 Shorts 界面”默认打开，叠上手机上会盖住画面的东西（右侧按钮、底部频道名和标题、相关视频链接）。C1 和 C2 只有上区的底不同：C1 是近黑底，C2 是红色手绘色块。点“上一轮 A、B、C”可以对照改之前的样子。</p>
 
 <div class="controls" id="ctl">
-  <button data-m="hook" class="on">开头钩子（1.5 秒）</button>
+  <button data-r="now" class="on">本轮：C1、C2</button>
+  <button data-r="old">上一轮：A、B、C</button>
+  <span class="sep"></span>
+  <button data-m="hook" class="on">开头钩子</button>
   <button data-m="mid">中段（31.5 秒）</button>
   <button data-m="end">片尾引导（39.5 秒）</button>
   <button data-m="all">三个时刻一起看</button>
@@ -79,72 +93,105 @@ code{background:#efe9df;padding:1px 5px;border-radius:4px}
   <label><input type="checkbox" id="safeT"> 显示频道档案的安全区线</label>
 </div>
 
-<div class="grid show-ui" id="grid"></div>
+<div class="grid two show-ui" id="grid"></div>
 
-<h2>我推荐 C：问题 → 打勾清单</h2>
+<h2>我推荐 C1（上区近黑底）</h2>
 <div class="box">
   <ol>
-    <li><b>开头 1–2 秒最抓人。</b>上区就是这条的钩子问题，用缩略图同款的 Anton 近黑大字加 YouTube 红框（“WHY DID THIS NUMBER <b>DROP?</b>”），和长视频的缩略图一个样子，划到的人第一眼就知道在讲什么。</li>
-    <li><b>中段给人看下去的理由。</b>讲到办法时，上区换成三项清单，跟着口播一项项打勾（参考 Fireship 的大字清单）。静音看也跟得上；还剩几项一目了然，愿意看完。</li>
-    <li><b>看完就是一张要点卡。</b>片尾时三项都打了勾，上区就是这条的完整总结，下区箭头指到相关视频链接。</li>
-    <li><b>三条都套得上。</b>第 2 条是“专家会先查的几样”，第 3 条是“10 秒 → 5 秒 → 跟它要 200 毫秒”，都是现成的三项。</li>
-    <li><b>频道味道最足。</b>画面像一张贴在方格纸上的照片卡（白边、米白胶带），清单是马克笔字和珊瑚色手绘勾，小炸原样在画面里，没改画法。</li>
+    <li><b>三层分得最开。</b>黑色的上区、白边照片卡、米白胶带字幕，深浅差最大，缩到手机大小也一眼分得出“标题 / 画面 / 字幕”。</li>
+    <li><b>上区的字最好读。</b>米白字在近黑底上，对比度 15.8 比 1。C2 的白字在红底上只有 4.0 比 1，大字够用，但三行清单连着读会累。</li>
+    <li><b>红色留给重点。</b>C1 里只有“DROP?”红框、打勾和圈住 −19% 的红圈是红的，眼睛直接落在重点上。C2 整块都是红，“DROP?”只能改成米白框，红框白字这个频道记号反而弱了。</li>
+    <li><b>还是这个频道的样子。</b>黑底上留了浅浅的方格，下沿是撕纸边，像一张黑色方格纸贴在米白方格纸上。Anton、红框、胶带和小炸的画风都没动。</li>
   </ol>
-  <p class="mute">代价：每条要多写一份三项清单（照口播的词、对上时刻）；清单的字（44 像素）比 A 的大标题小；上区中途要换一次内容，换的动画在第二步做（打算用小炸“拍上纸”的同款弹出）。</p>
+  <p class="mute">C2 的长处：更像长视频缩略图那种大红框，第一眼更冲、更热闹。代价：通片 40 秒上区都是大红块，和画面抢眼；没讲到的那一行在红底上不好读（改成深酒红色后对比度 3.7 比 1）。</p>
 </div>
 
-<h2>三个方案共用的骨架（1080×1920 画面像素）</h2>
-<table>
+<h2>这一轮改了什么（对应 5 条意见）</h2>
+<div class="wrap"><table>
+  <tr><th>意见</th><th>怎么改的</th></tr>
+  <tr><td>1. 字幕太小、下区太空</td><td>字幕改成 Kalam 粗手写体 80 像素，最多两行，每行最多 18 个字符，正在读的词涂黄。字幕区是一整条横贯全宽的米白胶带（1254–1440），字把它填满。画面和字幕往下排，上区做高，画面、字幕、底栏之间没有空带。1440 以下的平台底栏仍然只放纸面。</td></tr>
+  <tr><td>2. 三层没拉开</td><td>上区给了明确的底：C1 近黑底，C2 红色手绘色块（黑描边、黑色硬投影、斜线底纹，同缩略图红框）。画面是白边照片卡，有细黑框和投影，顶上贴胶带。字幕是一整条胶带。</td></tr>
+  <tr><td>3. 清单字偏小</td><td>清单字 44 → 60 像素，行距 64 → 90 像素；勾选框 58 像素。</td></tr>
+  <tr><td>4. 开头画面是空表格</td><td>开头改成冷开场：先放长视频 9.5 秒那一刻，小炸拿教鞭指着红圈里的 3,910 和 −19%，旁边是老板的便签，原声是“Why did this drop?”，然后再从第一句讲起。镜头推近到 1.88 倍。上区标题旁边也手绘圈出 −19%。</td></tr>
+  <tr><td>5. 右下角被点赞按钮压住</td><td>画面里要看的东西（小炸、数字、引导卡）都在画面左起 92% 以内，落在 x 940 以左；字幕每行最多 18 个字符，居中后也在 x 940 以左。只有画面卡最右边约 58 像素的白边和空纸会被按钮盖住。中段、片尾的镜头也推近了，画面里的空纸更少。</td></tr>
+</table></div>
+
+<h2>自审：缩到手机 360 像素宽看</h2>
+<p class="mute">每张静帧缩到 360×640，叠上模拟的 Shorts 界面，一张张看过，回答三个问题。</p>
+<div class="wrap"><table>
+  <tr><th>问题</th><th>C1</th><th>C2</th></tr>
+  <tr><td>字幕一眼能读吗？</td><td class="yes">能。80 像素的字缩下来约 27 像素高，两行，涂黄的词最先看到。</td><td class="yes">能，字幕和 C1 一样。</td></tr>
+  <tr><td>有没有一大块空着的地方？</td><td class="yes">没有。上区、画面、字幕从 y 192 排到 1440 是连着的。1440 以下是平台底栏，手机上被频道名、标题和相关视频链接盖住，本来就只放纸面。<br>画面里的空纸：片尾那张箭头下面还有一小块，算不上“大块”。</td><td class="yes">没有，同 C1。C2 红块上下各露出一条米白纸（0–192 是平台顶栏）。</td></tr>
+  <tr><td>三层一眼分得清吗？</td><td class="yes">分得清。黑、白、米白三种底，深浅差最大。</td><td class="yes">分得清。红块、白边照片卡、胶带。红块和画面里的红圈、红勾颜色撞，所以比 C1 弱一点。</td></tr>
+</table></div>
+
+<h2>和调研里最好的 Shorts 比</h2>
+<div class="vs" id="vs"></div>
+<div class="box" style="margin-top:10px">
+  <p><b>差在哪：</b>参考的那几条每一帧只有一个看点（一张大图、一行大字），而且大多是深色底。我们一屏有三层，画面里又是一整页季报，信息更多、更细。字幕已经比 Vox、CNBC 大，和 ByteByteGo 差不多。</p>
+  <p><b>还要不要改：</b>版式本身不用再改。剩下两点要在第二步处理：一是画面要靠镜头推近、一次只看一处（这一轮三张都推近了，整条重渲时每个镜头都照这个做）；二是我们的平台底栏是浅色纸，平台的白字标题和频道名压在浅色上，不如参考的深色底清楚。YouTube 会在底部自己加一层暗渐变，实际效果要等第二步出整条后在手机上看。如果不够清楚，可以考虑把底栏也做成深色（这条要主编定，因为和“底栏只放纸面”的规定冲突）。</p>
+</div>
+
+<h2>第二步要注意的</h2>
+<ul>
+  <li><b>冷开场是新做法。</b>开头先放长视频 8.9–10.1 秒（小炸指着红圈，原声“Why did this drop?”，约 1.2 秒），再从第 0 秒讲起。底座 <code>short</code> 命令要支持“开头先放一小段”。另一个办法是用设计文件的 <code>set</code> 把红圈、−19% 和便签提前到第 0 秒出现，不用冷开场，但小炸那时不在指数字。</li>
+  <li>上区在讲到办法时（约 27.5 秒）从钩子问题换成清单，打勾跟着口播：第 1 项约 30.0 秒（“what changed”），第 2 项约 31.2 秒（“what might explain it”），第 3 项约 32.4 秒（“what you could do”）。换的时候用小炸“拍上纸”同款的弹出。</li>
+  <li>字幕（大字、两行、涂黄当前词、整条胶带）要搬进底座，替换现在的小胶带字幕。</li>
+  <li>静帧是原型：上区、字幕和片尾引导是在网页里合成的，画面是底座单帧渲染（1440×1080 再缩）。最终效果以重渲的成片为准。</li>
+</ul>
+
+<h2>版面尺寸（1080×1920 画面像素）</h2>
+<div class="wrap"><table>
   <tr><th>区</th><th>纵向位置</th><th>放什么</th></tr>
-  <tr><td>平台顶栏</td><td>0–192</td><td>只放纸面（搜索和菜单会盖住）</td></tr>
-  <tr><td>上区</td><td>200–470</td><td>方案不同：A 固定标题 + 重点卡，B 关键数字 + 进度条，C 问题 → 清单。重要的字在 x 48–940 以内</td></tr>
-  <tr><td>画面</td><td>约 480–1240</td><td>4:3 的画布镜头（底座按 1440×1080 渲染再缩）。A 通栏 1080×810；B 960×720 黑框加两角胶带；C 1000×750 白边卡片加顶上胶带</td></tr>
-  <tr><td>字幕区</td><td>约 1250–1440</td><td>频道字幕胶带（Caveat，读到的字变酒红），胶带下沿 1440；每行最多 24 个字符，比原来整屏版大且不压画面</td></tr>
-  <tr><td>平台底栏</td><td>1440–1920</td><td>只放纸面；片尾的箭头从画面里引导卡的箭头接下来，指到相关视频链接</td></tr>
-</table>
-<p class="mute">画面的镜头为 4:3 重新设计了 3 个时刻（静帧用），第二步按选定版式给三条重排全程镜头。已知要注意的：画面右下角会被点赞那一列盖住，镜头要让小炸和要读的字避开那一块（开头那张小炸站在右边，第二步会往左挪）。</p>
+  <tr><td>平台顶栏</td><td>0–192</td><td>不放字。C1 的黑底从顶上铺下来；C2 是米白纸</td></tr>
+  <tr><td>上区</td><td>192–534</td><td>开头：小字“YOUR BOSS ASKS:”（Permanent Marker 46）+ 大标题“WHY DID THIS / NUMBER <b>DROP?</b>”（Anton 124）+ 圈住的 −19%。讲到办法后：“BEFORE THE MEETING, ASK AI:”+ 三行清单（Permanent Marker 60，行距 90）。下沿撕边</td></tr>
+  <tr><td>画面</td><td>548–1240</td><td>白边照片卡，外框 916×692，里面是 896×672 的 4:3 画布镜头，x 82–998，顶上贴米白胶带</td></tr>
+  <tr><td>字幕区</td><td>1254–1440</td><td>横贯全宽的米白胶带。Kalam 粗手写体 80 像素，两行以内，每行最多 18 个字符，当前词涂黄。片尾换成红框“FULL VIDEO”加“TAP THE LINK BELOW”，红箭头往下指相关视频链接</td></tr>
+  <tr><td>平台底栏</td><td>1440–1920</td><td>只放纸面</td></tr>
+</table></div>
 
-<h2>调研：8 个做得好的知识类 / 科技解说竖版 Shorts</h2>
-<p class="mute">2026-12-06 用浏览器打开 YouTube 公开页面（没登录，没遇到人机验证），从视频里取开头、中段、结尾三帧。截图存在样片目录 <span class="path">/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/references/shorts-layout/</span>（不进 Git）。</p>
-<div class="refs" id="refs"></div>
-<div class="box" style="margin-top:14px">
-  <b>共同的做法</b>
-  <ul>
-    <li><b>上区</b>：固定的主题标题（ByteByteGo）、问题式标题框（Vox、CNBC 开头）、要点清单打勾打叉（Fireship）、说明文字加合作方 logo（3Blue1Brown）、一条标题带只高亮一个词（Jeff Su）。</li>
-    <li><b>中区</b>：横版内容保持原比例不裁切，放进框里或深色底上（CNBC 金框、ByteByteGo、Kevin Stratvert）。</li>
-    <li><b>下区字幕</b>：两行左右、粗体、居中；Vox 把正在读的词涂黄（频道字幕本来就把读到的字变酒红）。</li>
-    <li><b>品牌</b>：小 logo（ByteByteGo 左上）、贯穿的吉祥物（3Blue1Brown 的 π 小人，对应我们的小炸）、统一底色。</li>
-    <li><b>片尾</b>：多数没有专门的引导页；Vox 用品牌卡，Jeff Su 边说 “down below” 边用手往下指。我们用小炸把引导卡拍上纸，再加一个箭头指到相关视频链接。</li>
-    <li><b>反例</b>：WSJ、Business Insider、Y Combinator 多是原生竖拍或整屏铺满，不适合我们这种横版画布内容。</li>
-  </ul>
-</div>
+<h2>调研（上一轮）</h2>
+<details>
+  <summary>8 个做得好的知识类 / 科技解说竖版 Shorts，截图和说明</summary>
+  <p class="mute">2026-12-06 用浏览器打开 YouTube 公开页面（没登录，没遇到人机验证），每条从视频里取开头、中段、结尾三帧。截图存在样片目录 <span class="path">/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/references/shorts-layout/</span>（不进 Git）。详细说明见本目录 <code>版式方案.md</code>。</p>
+  <div class="refs" id="refs"></div>
+</details>
 
 <h2>文件</h2>
 <p class="mute">静帧和对比图在大文件库，清单登记在期目录 <code>shorts/media.sha256</code>：</p>
-<p class="path">/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/layout/{A,B,C}-{hook,mid,end}.png<br>/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/layout/compare.png</p>
+<p class="path">本轮：/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/layout/{C1,C2}-{hook,mid,end}.png，对比图 compare-c.png<br>上一轮：同一目录 {A,B,C}-{hook,mid,end}.png，对比图 compare.png</p>
 </main>
 
 <script>
 const L = "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/layout/";
 const R = "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/references/shorts-layout/";
-const MOM = {hook: "开头钩子 1.5 秒", mid: "中段 31.5 秒", end: "片尾引导 39.5 秒"};
-const SCHEMES = [
-  {id: "A", name: "固定大标题 + 重点卡", rec: false,
-   top: "小字“YOUR BOSS ASKS:”加 Anton 大标题“WHY DID IT <b>DROP?</b>”，全片不变；下面一条米白胶带写当前要点，随口播换",
-   pic: "通栏 1080×810，上下两条黑线隔开", end: "要点卡换成“完整方法在长视频里”，箭头指到相关视频链接",
-   good: ["最简单，标题一直在，划到中途的人也知道在讲什么", "画面最大（通栏）"],
-   bad: ["上区从头到尾几乎不变，没有让人看下去的理由", "要点卡的字只有 34 像素，手机上偏小", "通栏画面右下角被点赞一列盖住的面积最大"]},
-  {id: "B", name: "关键数字 + 进度条", rec: false,
-   top: "四段进度条（THE QUESTION / REWIND / ASK AI / THE ANSWER）随时间填满；红框大数字（−19% → 3 → 100%）加一句标题",
-   pic: "960×720，黑框，两角胶带", end: "进度条填满、红框“100%”，箭头指到相关视频链接",
-   good: ["红框大数字最醒目，适合有关键数字的条", "进度条让人知道还剩多少"],
-   bad: ["第 2 条没有现成的关键数字，得硬凑", "元素最多，上区最挤；进度条标签只有 26 像素", "进度条的四段名字要每条重写"]},
-  {id: "C", name: "问题 → 打勾清单", rec: true,
-   top: "开头：缩略图同款大问题“WHY DID THIS NUMBER <b>DROP?</b>”。讲到办法时换成“BEFORE THE MEETING, ASK AI:”三项清单，跟着口播打勾，正在讲的那项涂黄",
-   pic: "1000×750，白边照片卡，顶上一条米白胶带", end: "三项都打勾（就是要点总结），红框“FULL VIDEO”加箭头指到相关视频链接",
-   good: ["开头问题最大最抓人，和缩略图一个样子", "清单打勾给人看下去的理由，看完就是要点卡", "三条都有现成的三项"],
-   bad: ["每条要写一份三项清单、对上时刻", "清单字 44 像素，比 A 的标题小", "上区中途换一次，需要过渡动画（第二步做）"]},
-];
+const MOM = {
+  now: {hook: "开头钩子（冷开场）", mid: "中段 31.5 秒", end: "片尾引导 39.5 秒"},
+  old: {hook: "开头钩子 1.5 秒", mid: "中段 31.5 秒", end: "片尾引导 39.5 秒"},
+};
+const ROUNDS = {
+  now: [
+    {id: "C1", name: "上区近黑底", rec: true,
+     top: "近黑底带浅方格，下沿撕边。开头是米白 Anton 大问题加红框“DROP?”，旁边红圈圈住 −19%；讲到办法后换成三行清单，红勾，正在讲的那行涂黄",
+     good: ["三层深浅差最大，一眼分开", "上区字对比度 15.8 比 1，最好读", "只有重点是红的：红框、红勾、红圈"],
+     bad: ["黑底是这个频道新加的元素（留了浅方格和撕边，尽量像纸）"]},
+    {id: "C2", name: "上区红色手绘色块", rec: false,
+     top: "米白方格纸上一块手绘红色块（黑描边、黑色硬投影、斜线底纹）。白字大问题，“DROP?”改成米白框红字；清单白字，黑勾，没讲到的行用深酒红",
+     good: ["最像缩略图的大红框，第一眼最冲", "米白纸露得多，纸感更足"],
+     bad: ["白字在红底上对比度 4.0 比 1，清单连着读会累", "整块红和画面里的红圈、红勾撞色，红色不再只标重点", "通片 40 秒都是大红块，和画面抢眼"]},
+  ],
+  old: [
+    {id: "A", name: "固定大标题 + 重点卡", old: true,
+     top: "小字“YOUR BOSS ASKS:”加 Anton 大标题，全片不变；下面一条胶带写当前要点",
+     good: ["最简单，画面最大（通栏）"], bad: ["上区几乎不变；要点卡字小；字幕小、下面空"]},
+    {id: "B", name: "关键数字 + 进度条", old: true,
+     top: "四段进度条加红框大数字（−19% → 3 → 100%）",
+     good: ["红框大数字最醒目"], bad: ["第 2 条没有现成的数字；上区最挤；字幕小、下面空"]},
+    {id: "C", name: "问题 → 打勾清单", old: true,
+     top: "开头大问题，讲到办法时换成三项清单。本轮在它的基础上改出 C1、C2",
+     good: ["方向被选中"], bad: ["三层同一张纸分不开；清单字 44 像素；开头画面是空表格；字幕小、下面空"]},
+  ],
+};
 const UI = `<div class="ui"><div class="gt"></div><div class="gb"></div>
   <div class="ic" style="right:15%;top:3.2%">⌕</div><div class="ic" style="right:4.5%;top:3.2%">⋮</div>
   <div class="btn" style="top:50%"><i>👍</i>1.2K</div><div class="btn" style="top:58.2%"><i>👎</i>Dislike</div>
@@ -157,25 +204,39 @@ const UI = `<div class="ui"><div class="gt"></div><div class="gb"></div>
 const SAFE = `<div class="safe"><div style="left:0;right:0;top:10%;border-top-width:2px"></div><div style="left:0;right:0;top:75%;border-top-width:2px"></div>
   <div style="top:0;bottom:0;left:87.04%;border-left-width:2px"></div><div style="top:0;bottom:0;left:4.44%;border-left-width:2px"></div></div>`;
 const grid = document.getElementById("grid");
-let mode = "hook";
+let round = "now", mode = "hook";
 function render() {
   grid.classList.toggle("all", mode === "all");
-  grid.innerHTML = SCHEMES.map(s => {
+  grid.classList.toggle("two", round === "now");
+  grid.innerHTML = ROUNDS[round].map(s => {
     const ms = mode === "all" ? ["hook", "mid", "end"] : [mode];
-    const phones = ms.map(m => `<div class="phone"><img class="still" src="${L}${s.id}-${m}.png" alt="${s.id} ${MOM[m]}">${mode === "all" ? `<span class="when">${MOM[m]}</span>` : ""}${UI}${SAFE}</div>`).join("");
-    return `<section class="col${s.rec ? " rec" : ""}"><h3>${s.id}　${s.name}${s.rec ? '<span class="tag">推荐</span>' : ""}</h3>
+    const phones = ms.map(m => `<div class="phone"><img class="still" src="${L}${s.id}-${m}.png" alt="${s.id} ${MOM[round][m]}">${mode === "all" ? `<span class="when">${MOM[round][m]}</span>` : ""}${UI}${SAFE}</div>`).join("");
+    const tag = s.rec ? '<span class="tag">推荐</span>' : s.old ? '<span class="tag old">上一轮</span>' : "";
+    return `<section class="col${s.rec ? " rec" : ""}"><h3>${s.id}　${s.name}${tag}</h3>
+      ${mode === "all" ? "" : `<p class="mute" style="margin:0 0 6px">${MOM[round][mode]}</p>`}
       <div class="phones">${phones}</div>
-      <dl><dt>上区</dt><dd>${s.top}</dd><dt>画面</dt><dd>${s.pic}</dd><dt>字幕</dt><dd>频道胶带，下沿 1440</dd><dt>片尾</dt><dd>${s.end}</dd></dl>
+      <dl><dt>上区</dt><dd>${s.top}</dd></dl>
       <ul class="pc">${s.good.map(g => `<li class="good">${g}</li>`).join("")}${s.bad.map(b => `<li class="bad">${b}</li>`).join("")}</ul></section>`;
   }).join("");
 }
 render();
 document.getElementById("ctl").addEventListener("click", e => {
-  const b = e.target.closest("button[data-m]"); if (!b) return;
-  mode = b.dataset.m; document.querySelectorAll("#ctl button").forEach(x => x.classList.toggle("on", x === b)); render();
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.r) { round = b.dataset.r; document.querySelectorAll("#ctl button[data-r]").forEach(x => x.classList.toggle("on", x === b)); }
+  if (b.dataset.m) { mode = b.dataset.m; document.querySelectorAll("#ctl button[data-m]").forEach(x => x.classList.toggle("on", x === b)); }
+  render();
 });
 document.getElementById("uiT").addEventListener("change", e => grid.classList.toggle("show-ui", e.target.checked));
 document.getElementById("safeT").addEventListener("change", e => grid.classList.toggle("show-safe", e.target.checked));
+
+const VS = [
+  {src: R + "bbg-mcp-b.jpg", cap: "ByteByteGo：一张大图，大号品牌色字幕，深色底"},
+  {src: R + "vox-bail-b.jpg", cap: "Vox：问题标题框，当前词涂黄（字幕比我们小）"},
+  {src: R + "cnbc-college-b.jpg", cap: "CNBC：横版图表放进金框，深色渐变底"},
+  {src: L + "C1-mid.png", cap: "我们 C1 中段"},
+  {src: L + "C2-mid.png", cap: "我们 C2 中段"},
+];
+document.getElementById("vs").innerHTML = VS.map(v => `<figure><img src="${v.src}" alt="${v.cap}" loading="lazy"><figcaption>${v.cap}</figcaption></figure>`).join("");
 
 const REFS = [
   {f: "bbg-mcp", ch: "ByteByteGo", t: "MCP in Claude Code", id: "VMF4InsZm9I",
@@ -189,9 +250,9 @@ const REFS = [
   {f: "kevin-sheets", ch: "Kevin Stratvert", t: "Put Google Sheets on Autopilot with Claude", id: "maJ8cdgSCWM",
    d: "横版屏幕录制按原比例放上半，真人放下半，黑底白字字幕放在接缝。横版素材不裁切。"},
   {f: "fireship-duck", ch: "Fireship", t: "This rubber duck can debug your code", id: "oRBvLbdMKM0",
-   d: "上区是大字要点清单（✓ LISTEN ✗ JUDGE ✗ CRITICIZE，绿勾红叉），下面是画面主体。方案 C 的清单参考这里。"},
+   d: "上区是大字要点清单（✓ LISTEN ✗ JUDGE ✗ CRITICIZE，绿勾红叉），下面是画面主体。C 的清单参考这里。"},
   {f: "3b1b-fruits", ch: "3Blue1Brown", t: "The three fruits puzzle", id: "jDa0PE8k-5o",
-   d: "黑底。上区放说明文字和合作方 logo（Monthly puzzles in collaboration with MoMath），中间是方形动画，π 小人贯穿全片。品牌角色和上区文字可以共存。"},
+   d: "黑底。上区放说明文字和合作方 logo，中间是方形动画，π 小人贯穿全片。品牌角色和上区文字可以共存。"},
   {f: "vox-bail", ch: "Vox", t: "When is it OK to bail on plans?", id: "1g_RgCaUnBE",
    d: "黄底黑字的问题式标题框放在画面中下，下面两行字幕，正在读的词涂黄。片尾是黄底品牌卡 “Explain It to Me”。"},
 ];

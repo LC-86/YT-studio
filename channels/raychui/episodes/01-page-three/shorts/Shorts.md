@@ -5,7 +5,7 @@
 - **预览页**：`/Volumes/MySSD/10-Projects/apps/YT-studio/worktrees/scoter/channels/raychui/episodes/01-page-three/shorts/preview.html`
 - **成品**：大文件库 `/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/` 下的 `s1-boss-asks-why.mp4`、`s2-expert-would-check.mp4`、`s3-ask-for-200ms.mp4`，各带一份 `.report.json`；清单在本目录 `media.sha256`
 - **设计文件**：本目录 `s1-boss-asks-why.json`、`s2-expert-would-check.json`、`s3-ask-for-200ms.json`
-- **状态**：2026-12-06 主编验收没通过：整屏 9:16 取景太简陋，要改成竖屏分区（上区标题和重点 / 中间 4:3 画面 / 下区字幕）。分区版式的三个方案见本目录 `版式方案.md` 和对比页 `layout-compare.html`，等主编挑定后重渲三条，并改 Prompt 12 和频道档案「Shorts」一节。下面记的是第一版的做法。
+- **状态**：2026-12-06 主编验收没通过：整屏 9:16 取景太简陋，要改成竖屏分区（上区标题和重点 / 中间 4:3 画面 / 下区字幕）。分区版式第一轮 A/B/C 主编没挑，方向定为 C；第二轮出了 C1（上区近黑底，推荐）和 C2（上区红色块），见本目录 `版式方案.md` 和对比页 `layout-compare.html`。版式定下后重渲三条，并改 Prompt 12 和频道档案「Shorts」一节。下面记的是第一版的做法。
 
 ## 0. 开工核对
 
