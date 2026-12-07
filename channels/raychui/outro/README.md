@@ -80,7 +80,7 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
    channels/raychui/outro/make --reference-track <对齐响度的整轨.wav> --reference-words <它只含正文的逐词时间表>
    ```
 
-   第一期用的是 `$RAYCHUI_MEDIA_ROOT/episodes/01-page-three/narration/full-final-paced.wav` 和期目录的 `words.json`。约 1 分钟。需要 `uv`、`ffmpeg`，以及本机 Qwen3-TTS 运行环境和模型（`make_outro.py` 里的 `TTS_DIR`，只读调用，见下面「合成环境」）。默认合成 4 条，选转写与定稿逐词一致、语速最接近每分钟 178 词的那条；想换一条用 `--take <k>`，多合成几条用 `--takes <n>`。几条合成和转写缓存在 `/Volumes/MySSD/80-Runtime/tmp/raychui-outro/<指纹>`（按文字和设置的指纹，`RAYCHUI_OUTRO_WORK` 可改，不放内置盘），同样的输入重跑不重新合成。
+   第一期用的是 `$RAYCHUI_MEDIA_ROOT/episodes/01-page-three/narration/full-final-paced.wav` 和期目录的 `words.json`。约 1 分钟。需要 `uv`、`ffmpeg`，以及本机 Qwen3-TTS 运行环境和模型（`make_outro.py` 里的 `TTS_DIR`，只读调用，见下面「合成环境」）。默认合成 4 条，选转写与定稿逐词一致、语速最接近每分钟 178 词的那条；想换一条用 `--take <k>`，多合成几条用 `--takes <n>`。几条合成和转写缓存在本机工作目录的 `raychui-outro/<指纹>`（默认 `/Volumes/MySSD/80-Runtime/tmp/raychui-outro/<指纹>`；按文字和设置的指纹；`RAYCHUI_TMP` 改整个工作目录，`RAYCHUI_OUTRO_WORK` 只改这份缓存；所在的盘没挂载就报错），同样的输入重跑不重新合成。
 3. 看 `录音记录.md`：选了哪条、语速、响度、抽查偏差，以及每个手势落在哪一刻。手势或按钮要对准的词改没了（例如不再说 comments），`make` 会报出来，照着改 `performance.json`。请主编试听新录音。
 4. 重新接到本期、重渲（见上）。
 

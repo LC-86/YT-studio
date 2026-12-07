@@ -20,8 +20,8 @@
 // make：data（写在临时目录，用完删掉；要留就另跑 data）→ 渲染 → 音轨（scripts/lib/short-audio.ts）→ <输出目录>/<name>.mp4，
 //       报告（帧范围、提醒、时长、响度、片尾音效电平、渲染用时）写进 <name>.report.json。
 //
-// 需要环境变量 RAYCHUI_MEDIA_ROOT。临时文件（打包、帧、音轨中间件）放 MySSD 的 /Volumes/MySSD/80-Runtime/tmp，用完删掉。
-import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+// 需要环境变量 RAYCHUI_MEDIA_ROOT。临时文件（打包、帧、音轨中间件）放本机工作目录（RAYCHUI_TMP，见 tools/workdir），用完删掉。
+import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import path from "node:path";
 import {parseArgs} from "node:util";
@@ -31,21 +31,11 @@ import {loadEpisode} from "./lib/episode";
 import {buildShort, ShortError, type ShortPlan, shortSpecSchema} from "./lib/short";
 import {listSegment, sheetTimes} from "./lib/short-list";
 import {mixShort, writeJson} from "./lib/short-audio";
+import {useWorkTmp} from "../../../../tools/workdir/work-root";
 
 const fail = (msg: string): never => {
   console.error(msg);
   process.exit(1);
-};
-
-const TMP_ROOT = process.env.RAYCHUI_TEST_TMP_ROOT ?? "/Volumes/MySSD/80-Runtime/tmp";
-
-/** 打包和渲染的临时文件跟着 TMPDIR 走：指到 MySSD，MySSD 没挂载时报错，不写内置盘 */
-const useSsdTmp = (): string => {
-  if (TMP_ROOT.startsWith("/Volumes/MySSD/") && !existsSync("/Volumes/MySSD")) fail("MySSD 没挂载：临时文件只放 MySSD，不写内置盘");
-  mkdirSync(TMP_ROOT, {recursive: true});
-  const dir = mkdtempSync(path.join(TMP_ROOT, "raychui-short-"));
-  process.env.TMPDIR = dir;
-  return dir;
 };
 
 const [cmd, ...rest] = process.argv.slice(2);
@@ -225,7 +215,8 @@ const main = async () => {
     const comp = zones ? {composition: "Short" as const, props: {short: zones, ...(cmd === "stills" && a.ui ? {ui: true} : {})}} : {};
     const out = path.resolve(a.out as string);
     mkdirSync(out, {recursive: true});
-    const tmp = useSsdTmp();
+    const work = useWorkTmp("raychui-short-");
+    const tmp = work.dir;
     const {renderEpisode} = await import("./lib/render-episode");
     try {
       const dataDir = path.join(tmp, "data");
@@ -281,7 +272,7 @@ const main = async () => {
       );
       return;
     } finally {
-      rmSync(tmp, {recursive: true, force: true});
+      work.done();
     }
   }
   fail("用法：npm run short -- list|sheet|data|stills|make …（见 scripts/short.ts 开头）");

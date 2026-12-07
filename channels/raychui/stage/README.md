@@ -45,7 +45,7 @@ npm run anchors  -- check|compile|lift|align|stretch …            # 见下「�
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
-`npm test` 的临时文件（测试数据、渲染的打包和帧）放 MySSD 的 `/Volumes/MySSD/80-Runtime/tmp/raychui-stage-test-*`，整轮跑完删掉；`RAYCHUI_TEST_TMP_ROOT` 可改位置。MySSD 没挂载时测试直接报错，不写内置盘。做法见 `test/global-tmp.ts`。
+临时文件放本机工作目录（环境变量 `RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；所在的盘没挂载就报错，不写内置盘，见 `tools/workdir/README.md`）：`render`、`previz` 和 `short` 的打包和帧在 `raychui-render-*` 等目录，`npm test` 的测试数据在 `raychui-stage-test-*`，跑完删掉。
 
 例：重渲 v11（本机，约 30 秒）
 
@@ -164,7 +164,7 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 
 **音轨**（`make`，算法在 `scripts/lib/short-audio.ts`）：从成片取 `from` 到最后一个词之后一点（不超过 0.35 秒、不碰下一个词）的混音，两头 10/80 毫秒淡入淡出；有删句时按分截取几段首尾相接（见上「删句」）；接上片尾引导的静音和 `tail.sfx`（电平按频道档案「频道声音」的 K 加权算法，人声取这一段说话时的电平）；整段固定增益母带到 −14 LUFS、4 倍采样率限幅到真峰值 −1 dBTP 以下（同第一期 `sound/mix.py`），再和画面合成（视频流直接拷贝，AAC 320k）。报告写时长、综合响度、真峰值、响度范围、片尾音效实测比人声低多少。
 
-`stills` 和 `make` 的临时文件（改排数据、打包、帧、音轨中间件）放 MySSD 的 `/Volumes/MySSD/80-Runtime/tmp/raychui-short-*`，跑完删掉；MySSD 没挂载时报错，不写内置盘。
+`stills` 和 `make` 的临时文件（改排数据、打包、帧、音轨中间件）放本机工作目录（默认 `/Volumes/MySSD/80-Runtime/tmp`，`RAYCHUI_TMP` 可改）的 `raychui-short-*` 和 `raychui-render-*`，跑完删掉；所在的盘没挂载时报错，不写内置盘。
 
 `where` 按路线关键帧的真实缓动（`ease`）取镜头，画面框按 `frame`（不写时 1280×720）除以缩放算。站点按镜头中心落在哪个 `region` 判断；区域重叠时（例如大站点包住小站点）取面积最小的那个，并列出全部命中的站点。镜头中心不在任何站点里时如实报出（片尾全景常见）。
 

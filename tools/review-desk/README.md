@@ -38,6 +38,24 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 - **操作标识（`opId`）与回执丢失**：每个草稿写请求还带一个客户端生成的 `?opId=`（8–64 位字母数字或连字符，缺少 400 `op_id_required`）。服务端把最近 100 个已应用的操作标识连同当时的结果和草稿一起落盘；操作标识绑定**操作签名**（方法、目标、载荷，不含基于的修订号）：同标识、同签名才是重放；同标识但内容、目标或方法不同，409 `op_id_reused`，什么都不改。同一个操作重放时**不重复应用、不检查修订号**，直接返回当时的结果和**当前**修订号。所以“已写成功但回执丢了”的重试得到成功而不是 409。网页保存失败（没连上、5xx）时，那个请求原样（同一个 opId、同样内容）留在队列最前面重试，已发出过的请求不再和后来的编辑合并；新建、删除、核对结果同理。
 - **同一个版本同时只有一个页面能编辑**（`server/editors.ts`）：草稿按校验值唯一，所以编辑权也按校验值——服务端为每个版本记一个“当前编辑上下文”（审片上下文标识），持久化在 `<状态目录>/editors.json`，重启后仍有效。**打开视频（手动或从列表）即取得编辑权，后开的接管**（同一版本、同一登记再开一次也接管）。所有草稿写、复审核对写、提交都必须来自当前编辑上下文：写草稿的请求必须带 `?context=`（缺少 400 `context_required`），不是当前编辑上下文一律 409 `not_editor`，什么都不改（先于修订号和操作标识判断）。页面收到 `not_editor`（或草稿修订对不上）后**整体变只读**，提示“这个版本已在另一个页面打开”，没确认的输入原样显示在提示里给主编看、**不自动写回**，并有“在这里继续编辑”按钮：点了才 `POST /api/videos/:sha256/edit {contextId}` 重新取得编辑权（复审上下文取得时服务端同时补回被手动模式删掉的带入标注），**重新载入完整草稿**后才能编辑和提交。取得或载入失败则保留失败状态，可再点。没有合并、覆盖、二选一：单一编辑者下，页面显示的就是它载入或自己确认写入的完整草稿，提交时不会出现它没显示的内容。读草稿失败同样不显示“草稿已自动保存”，保留“未保存”和重试入口。
 
+**改字幕**（只有登记带了本期数据目录 `--episode-data`、从待审列表进入的版本有）：
+
+- 视频下方「口播」栏点“改字幕”或按 `C`（视频暂停），显示当前这句：每个词一个小块，点词改字，回车确认、`Esc` 取消。两行之间有“上移一个词 / 下移一个词”，行尾“拆成新行”（这一行最后一个词另起一行，最多 3 行），行首“并入上一行”。
+- 改过的词和句有标记，句旁“还原这一句”。右侧「直接改动（N）」逐条列改前 → 改后，可单条“撤销”或“放弃全部改动”；刷新页面后还在。
+- 改动先存草稿，**提交意见时**才写进 `words.json`（和记录同一次 Git 提交）；提交面板写着“将直接改动 N 处”。见[直接改动与写回](#直接改动与写回)。
+- 文件在别处被改过时，该处提示“这里已被改成 X，你要改成 Y 吗”：确认则以 X 为改前值重记，取消则丢弃这条。提示“这一期正在另一处被修改”时，先到那边提交或放弃。有待写改动时页面每 60 秒续一次租约。
+- 手动选片、没带数据目录的版本没有“改字幕”；页面失去编辑权、提交期间只读。
+
+**预览这一句**：改字幕面板里点“预览这一句”，右侧小播放器「改后预览（未提交）」显示已等待秒数，渲好后循环播放改后的这一句（带声音）。热启动十几到几十秒，第一次要取用动作库，可能 4–5 分钟。预览不替换待审视频；失败不影响改动和提交。仓库没有 `.review-desk.json` 或其中没有 `preview` 时按钮置灰。
+
+预览怎么跑（`server/preview.ts`）：
+
+- 命令来自**登记检出根**的 `.review-desk.json`（`preview.cwd` 相对仓库根、`preview.argv`、`preview.padFrames`），按 argv 执行、不过 shell；占位符 `{dataDir}`、`{fromFrame}`、`{toFrame}`、`{out}`、`{env:名字}` 只做字面替换，`{env:名字}` 取工作台进程的环境变量，缺了这次预览失败并说明缺哪个。所以 `npm start` 之前要设好 `RAYCHUI_MEDIA_ROOT`。网页请求里只有句子下标。
+- 数据目录拷到 `<预览目录>/pv-…/data/`，套上当前全部待写改动，原件不动。帧范围 = `floor(句 start × fps) − padFrames` 到 `ceil(句 end × fps) + padFrames`，fps 和总帧数取待审视频的，两头夹在片子范围内。
+- 预览目录默认 `/Volumes/MySSD/80-Runtime/tmp/review-desk-preview/`（`REVIEW_DESK_PREVIEW_DIR` 可改）；所在的盘没挂载时报错，不写内置盘。只留最近 5 个，服务启动时清空。
+- 同一时刻只渲一个，再点只替换还没开始的那个；限时 15 分钟，超时或关服务时连渲染子进程一起结束。
+- 出口可替换：`startServer` 默认是假出口（预览目录在状态目录里），只有 `npm start` 传真实出口。
+
 **键盘与载入顺序**：打开视频后输入框要失焦，否则空格和方向键被吞。打开视频时网页读草稿，新建标注要等读取处理完才发出（否则慢到的草稿读取会盖掉刚新建的标注，这是 `e2e/submit.spec.ts` 里当时随机失败的那一项的根因）。
 
 ## 登记待审版本
@@ -263,20 +281,29 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
-| `GET /api/videos/:sha256/captions?context=` | `{revision, sentences:[{index, start, end, pointer, lines:[[{text, start, end, pointer, changed}]], textChanged, linesChanged, changed}]}`，套上了待写改动 |
+| `GET /api/videos/:sha256/captions?context=` | `{revision, sentences:[{index, start, end, pointer, lines:[[{text, start, end, pointer, changed}]], textChanged, linesChanged, changed}], edits, otherEdits}`，句子套上了待写改动；`edits` 是这个数据目录的待写改动，`otherEdits` 是草稿里属于别的数据目录的条数 |
 | `PUT /api/videos/:sha256/draft/edits?context=&baseRevision=&opId=` `{kind, pointer, before, after}` | 按指针新建或合并，200 `{edit}`（改回原值时 `edit` 为 `null`）。400 `invalid_edit`；409 `edit_preimage_mismatch` / `lease_held` |
 | `DELETE /api/videos/:sha256/draft/edits/:id?context=&baseRevision=&opId=` | 撤销一条，204；404 `edit_not_found` |
 | `POST /api/videos/:sha256/draft/edits/discard?context=&baseRevision=&opId=` | 放弃本场全部改动并释放租约，204 |
 | `POST /api/videos/:sha256/lease/heartbeat?context=` | 续期：`{held:true, heartbeat}`；没有待写改动为 `{held:false}`。409 `not_editor` / `lease_held` |
 
+改后预览（同样只有带 `episodeDataDir` 的上下文能发起）：
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/videos/:sha256/previews?context=` | `{available, reason}`：登记检出根有没有可用的预览命令 |
+| `POST /api/videos/:sha256/previews?context=` `{sentenceIndex}` | 202 `{previewId}`。409 `not_editor` / `edits_unavailable` / `preview_unavailable` / `edit_preimage_mismatch`；400 `bad_request`；503 `preview_dir_unavailable` |
+| `GET /api/videos/:sha256/previews/:id` | `{state:"running"|"done"|"failed", message?, elapsedSeconds}`（排队中也是 `running`）；404 `preview_not_found` |
+| `GET /api/videos/:sha256/previews/:id/stream` | 渲好的 MP4，支持 Range；没渲好 409 `preview_not_ready` |
+
 复审接口见[返修登记与复审](#返修登记与复审)。
 
 ## 测试
 
-- `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号与操作标识、`editor` 单一编辑者、`lock` 状态目录独占、`video-change` 视频文件变化、`edits` 直接改动与写回、`lease` 审片场次租约、`captions` 字幕格式与改动校验、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
+- `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号与操作标识、`editor` 单一编辑者、`lock` 状态目录独占、`video-change` 视频文件变化、`edits` 直接改动与写回、`lease` 审片场次租约、`captions` 字幕格式与改动校验、`preview` 改后预览的排队与命令代入、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
 - 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
-- **测试的临时文件在外置盘**：`npm test` 和 `npm run test:e2e` 开始前建 `/Volumes/MySSD/80-Runtime/tmp/review-desk-tests/run-<进程号>-xxxx/` 并把 `TMPDIR` 指向它（`test/support/tmp-root.ts`，vitest 的 `globalSetup` 和 Playwright 的 `globalSetup` 共用），测试里的所有临时目录都落在这里，结束时整个目录删除；上次被强行中断留下的（进程已不在）下次启动时顺手清掉。外置盘没挂载直接报错，不回落写内置盘。
+- **测试的临时文件在外置盘**：`npm test` 和 `npm run test:e2e` 开始前在本机工作目录（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`，见 `tools/workdir/README.md`）下建 `review-desk-tests/run-<进程号>-xxxx/` 并把 `TMPDIR` 指向它（`test/support/tmp-root.ts`，vitest 的 `globalSetup` 和 Playwright 的 `globalSetup` 共用），测试里的所有临时目录都落在这里，结束时整个目录删除；上次被强行中断留下的（进程已不在）下次启动时顺手清掉。外置盘没挂载直接报错，不回落写内置盘。
 - 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）在本机**无头**运行，不弹窗口、不抢鼠标键盘：无头模式写死在 `playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。需要本机有 ffmpeg 和 git。
 
   ```bash
@@ -301,7 +328,7 @@ Vitest（与 Vite 共用配置）、Vite 打包网页、tsx 直接运行服务�
 
 ## 改后预览：实测
 
-给“改字幕后重渲那一句”用的数字和命令。命令模板在仓库根目录的 `.review-desk.json`（占位符：`{dataDir}`、`{fromFrame}`、`{toFrame}`、`{out}`、`{env:名字}`；按 argv 执行，不过 shell）。审片台目前还没有读它的代码。
+给“改字幕后重渲那一句”用的数字和命令。命令模板在仓库根目录的 `.review-desk.json`（占位符：`{dataDir}`、`{fromFrame}`、`{toFrame}`、`{out}`、`{env:名字}`；按 argv 执行，不过 shell）。审片台的“预览这一句”按它运行（见[主编的使用](#主编的使用)）。
 
 **结论**
 

@@ -44,6 +44,8 @@ export class ApiError extends Error {
     message: string,
     public status: number,
     public code: string,
+    /** 服务端 error.details（如改前值冲突时的当前值）。 */
+    public details?: unknown,
   ) {
     super(message);
   }
@@ -53,7 +55,7 @@ export class ApiError extends Error {
   }
 }
 
-async function call<T>(method: string, url: string, body?: unknown): Promise<{ data: T; revision: number | null }> {
+export async function call<T>(method: string, url: string, body?: unknown): Promise<{ data: T; revision: number | null }> {
   let res: Response;
   try {
     res = await fetch(url, {
@@ -68,7 +70,7 @@ async function call<T>(method: string, url: string, body?: unknown): Promise<{ d
   const revision = rev === null ? null : Number(rev);
   if (res.status === 204) return { data: undefined as T, revision };
   const json = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiError(json?.error?.message ?? `请求失败（${res.status}）`, res.status, json?.error?.code ?? "error");
+  if (!res.ok) throw new ApiError(json?.error?.message ?? `请求失败（${res.status}）`, res.status, json?.error?.code ?? "error", json?.error?.details);
   return { data: json as T, revision };
 }
 

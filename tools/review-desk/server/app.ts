@@ -7,6 +7,7 @@ import { ReviewContexts } from "./contexts.ts";
 import { Delivery, GithubStatus } from "./delivery.ts";
 import { FakeCommentOutlet, type CommentOutlet, type TaskHook } from "./outlets.ts";
 import { unavailablePicker, type FilePicker } from "./pickers.ts";
+import { FakePreviewOutlet, Previews, type PreviewOutlet } from "./preview.ts";
 import { DraftStore } from "./drafts.ts";
 import { Editors } from "./editors.ts";
 import { frameContext } from "./frame-context.ts";
@@ -22,6 +23,7 @@ import type { Ctx, Route } from "./routes/context.ts";
 import { deliveryRoutes } from "./routes/deliveries.ts";
 import { draftRoutes } from "./routes/drafts.ts";
 import { editRoutes } from "./routes/edits.ts";
+import { previewRoutes } from "./routes/previews.ts";
 import { recheckRoutes } from "./routes/recheck.ts";
 import { registrationRoutes } from "./routes/registrations.ts";
 import { reviewRoutes } from "./routes/reviews.ts";
@@ -41,6 +43,12 @@ export interface ServerOptions {
   filePicker?: FilePicker;
   /** 任务钩子出口：送达两步都成功后运行。缺省没有钩子（记为已跳过）；只有 `npm start` 按 REVIEW_DESK_TASK_HOOK 传真实的。 */
   taskHook?: TaskHook | null;
+  /** 预览出口：运行改后预览的渲染命令。缺省是假的（不起渲染）；只有 `npm start` 传真实的。 */
+  previewOutlet?: PreviewOutlet;
+  /** 预览文件放哪。缺省在状态目录里；`npm start` 传外置盘上的目录。 */
+  previewDir?: string;
+  /** 一次预览的时限（毫秒）。 */
+  previewTimeoutMs?: number;
   /** 送达每一步的时限（毫秒）。 */
   deliveryTimeoutMs?: number;
   /** 故障注入（只给测试）：记录落盘后的每个后续步骤开始前调用，抛错就中断，相当于进程在这一步退出。 */
@@ -87,10 +95,12 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
   const delivery = new Delivery({ stateDir, outlet: commentOutlet, timeoutMs: opts.deliveryTimeoutMs, hook: opts.taskHook });
   const submissions = new Submissions({ stateDir, drafts, registrations, delivery, verifyVideo: (p, sha) => videos.verify(p, sha), crashPoint: opts.crashPoint });
   await submissions.recoverAll(); // 上次进程在记录落盘后、后续步骤做完前退出的，启动时补做
+  const previews = new Previews(opts.previewOutlet ?? new FakePreviewOutlet(), opts.previewDir ?? join(stateDir, "previews"), opts.previewTimeoutMs);
   const ctx: Ctx = {
     stateDir,
     submissions,
     editors,
+    previews,
     filePicker: opts.filePicker ?? unavailablePicker,
     delivery,
     github,
@@ -158,7 +168,7 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
       return { context, registration };
     },
   };
-  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, editRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];
+  const routes: Route[] = [videoRoutes, registrationRoutes, transcriptRoutes, draftRoutes, editRoutes, previewRoutes, recheckRoutes, reviewRoutes, deliveryRoutes];
 
   let listenPort = 0; // 监听成功后才知道（端口可以是 0，由系统分配）
   const server = createServer(async (req, res) => {
@@ -195,19 +205,22 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
     server.once("error", fail); // 端口被占等：抛给调用方（启动失败会释放状态目录锁）
     server.listen(opts.port ?? 0, opts.host ?? "127.0.0.1", ok);
   });
+  previews.clear(); // 监听成功（本进程确定在服务了）才清空上次的预览
   const addr = server.address() as { port: number };
   listenPort = addr.port;
   const url = `http://${opts.host ?? "127.0.0.1"}:${addr.port}`;
   lock.setUrl(url);
   return {
     url,
-    close: () =>
-      new Promise<void>((ok) => {
+    close: async () => {
+      await previews.close(); // 正在渲的预览连子进程一起结束
+      await new Promise<void>((ok) => {
         server.closeAllConnections();
         server.close(() => {
           lock.release();
           ok();
         });
-      }),
+      });
+    },
   };
 }

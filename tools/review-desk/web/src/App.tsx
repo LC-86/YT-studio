@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnnotationPanel } from "./AnnotationPanel.tsx";
+import { CaptionEditor, useCaptionEdits } from "./CaptionEditor.tsx";
 import { UndeliveredList } from "./DeliveryBox.tsx";
 import { loadFollowups, loadGithubStatus, loadUndelivered, type DeliveryView, type FollowUpView } from "./delivery.ts";
 import { PendingList } from "./PendingList.tsx";
@@ -9,6 +10,9 @@ import { loadRecheck, putCheck, type CheckResult, type RecheckView } from "./rec
 import { SubmitPanel } from "./SubmitPanel.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { DraftSync, type SyncState } from "./draftSync.ts";
+import { previewAvailability, startPreview, type Captions, type CaptionSentence } from "./edits.ts";
+import { EditsPanel } from "./EditsPanel.tsx";
+import { PreviewPane, type PreviewRef } from "./PreviewPane.tsx";
 import type { Annotation, Rect } from "./drafts.ts";
 import type { ReviewResult } from "./reviews.ts";
 import { currentSentence, loadTranscript, type TranscriptView } from "./transcript.ts";
@@ -223,6 +227,12 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const [notice, setNotice] = useState<string | null>(null); // 服务端按规则拒绝了一次改动、读草稿失败等的说明
   const [submitting, setSubmitting] = useState(false); // 点了提交、响应还没回来：界面冻结，不能再改
   const [submitted, setSubmitted] = useState<ReviewResult | null>(null); // 提交后这份意见只读
+  // ---- 直接改字幕（只有登记带了本期数据目录的版本；否则 captions 为 null）----
+  const [captions, setCaptions] = useState<Captions | null>(null);
+  const [captionsError, setCaptionsError] = useState<string | null>(null);
+  const [editingCaption, setEditingCaption] = useState(false);
+  const editableRef = useRef(false);
+  editableRef.current = captions !== null;
   const readOnlyRef = useRef(false);
   readOnlyRef.current = submitting || submitted !== null || syncState.status === "lost"; // 失去编辑权也是只读
   const annotationsRef = useRef(annotations);
@@ -236,6 +246,10 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
         onReload: setAnnotations,
         onSaved: (id, saved) => setAnnotations((list) => list.map((a) => (a.id === id ? saved : a))),
         onRejected: (message) => setNotice(`这次改动被服务端拒绝，已恢复成服务端的内容：${message}`),
+        onCaptions: (next, why) => {
+          setCaptions(next);
+          setCaptionsError(why);
+        },
         onAcquired: () => void refreshRecheck().catch(() => {}), // 取得编辑权时复审的带入标注可能被补回
       }),
     [sha256, contextId, refreshRecheck],
@@ -379,6 +393,12 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
     else v.pause();
   }, []);
 
+  const pause = useCallback(() => video.current?.pause(), []);
+  const toggleCaptionEditor = useCallback(() => {
+    video.current?.pause();
+    setEditingCaption((open) => !open);
+  }, []);
+
   const syncFromVideo = useCallback(() => {
     const v = video.current;
     if (!v) return;
@@ -420,6 +440,9 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
       } else if (e.key === "ArrowLeft" || e.key === ",") {
         e.preventDefault();
         step(-1);
+      } else if ((e.key === "c" || e.key === "C") && editableRef.current && !readOnlyRef.current) {
+        e.preventDefault();
+        toggleCaptionEditor();
       } else if (e.key === "n" || e.key === "N") {
         e.preventDefault();
         void addAnnotation(null);
@@ -439,7 +462,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [toggle, step, addAnnotation, changeAnnotation]);
+  }, [toggle, step, addAnnotation, changeAnnotation, toggleCaptionEditor]);
 
   // ---- 在画面上拉框 ----
   const [drag, setDrag] = useState<Rect | null>(null);
@@ -483,8 +506,34 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
       ? sync.unconfirmed().flatMap((u) => {
           const a = annotations.find((x) => x.id === u.annotationId);
           return typeof u.fields.text === "string" ? [{ annotationId: u.annotationId, text: `${a ? `帧 ${a.startFrame}：` : ""}${u.fields.text}` }] : [];
-        })
+        }).concat(sync.unconfirmedEdits().map((text, i) => ({ annotationId: `caption-${i}`, text: `字幕改字：${text}` })))
       : []; // 提交开始起冻结：不能新增、修改、删除标注
+
+  const captionEdits = useCaptionEdits(sync, sha256, contextId, captions, frozen);
+  const captionNow = captions ? currentSentence(captions.sentences, (frame + 0.5) / fps) : null;
+  const seekSentence = (s: CaptionSentence) => seek(Math.ceil(s.start * fps - 0.5)); // 落在画面中点已进入这一句的第一帧
+
+  // ---- 改后预览 ----
+  const [preview, setPreview] = useState<PreviewRef | null>(null);
+  const [previewBlocked, setPreviewBlocked] = useState<string | null>("正在检查预览命令…");
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const editable = captions !== null;
+  useEffect(() => {
+    if (!editable) return;
+    previewAvailability(sha256, contextId)
+      .then((a) => setPreviewBlocked(a.available ? null : a.reason))
+      .catch((e) => setPreviewBlocked((e as Error).message));
+  }, [editable, sha256, contextId]);
+  const requestPreview = async (sentenceIndex: number) => {
+    setPreviewError(null);
+    pause();
+    try {
+      await sync.flush(); // 预览要套上刚改的内容：先等它们落进草稿
+      setPreview({ id: await startPreview(sha256, contextId, sentenceIndex), sentenceIndex });
+    } catch (e) {
+      setPreviewError(`没有开始预览：${(e as Error).message}`);
+    }
+  };
 
   const shownRects = annotations.filter((a) => a.rect && a.startFrame <= frame && frame <= (a.endFrame ?? a.startFrame));
 
@@ -573,12 +622,26 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
               {videoError}
             </div>
           )}
-          {transcript.status === "ok" && (
+          {(transcript.status === "ok" || captions) && (
             <div className="sentence" data-testid="sentence-box">
               <span className="label">口播</span>
               <span className="text" data-testid="sentence">
-                {spoken?.text ?? ""}
+                {captionNow?.changed ? captionNow.lines.flat().map((w) => w.text).join(" ") : (spoken?.text ?? "")}
               </span>
+              {captionNow?.changed && <span className="badge">已改</span>}
+              {captions && (
+                <button data-testid="edit-captions" disabled={frozen} aria-pressed={editingCaption} onClick={toggleCaptionEditor}>
+                  {editingCaption ? "收起改字幕（C）" : "改字幕（C）"}
+                </button>
+              )}
+            </div>
+          )}
+          {captions && editingCaption && !frozen && (
+            <CaptionEditor sentence={captionNow} edits={captionEdits} onPause={pause} previewBlocked={previewBlocked} onPreview={(i) => void requestPreview(i)} />
+          )}
+          {captionsError && (
+            <div role="alert" className="error" data-testid="captions-error">
+              这个版本现在不能改字幕：{captionsError}
             </div>
           )}
           {transcript.status === "error" && (
@@ -674,19 +737,24 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           annotations={annotations}
           unchecked={recheck?.active ? recheck.items.filter((i) => i.result === null).length : 0}
           blocked={syncState.status === "lost"}
+          editCount={captions?.edits.length ?? 0}
           beginSubmit={beginSubmit}
           endSubmit={endSubmit}
           submitted={submitted}
           onSubmitFailed={(code) => {
             // 失去编辑权：本页整体只读；草稿修订对不上：重新读一次，让页面回到服务端的样子
             if (code === "not_editor") sync.markLost("提交时服务端告知这个版本已在另一个页面打开");
-            else if (code === "draft_revision_mismatch" || code === "stale_draft_revision") reload();
+            else if (code === "draft_revision_mismatch" || code === "stale_draft_revision" || code === "edit_preimage_mismatch") reload();
           }}
           onSubmitted={(r) => {
             // 成功后只读展示以返回的记录为准（不是页面上的本地状态）
             setAnnotations(r.record.annotations);
             setSubmitted(r);
             setSubmitting(false);
+            setEditingCaption(false);
+            setPreview(null);
+            // 直接改动已经写进 words.json：口播句子重新读一次
+            void loadTranscript(sha256).then(setTranscriptView).catch(() => {});
             onSubmitted();
           }}
           onStartAnother={startAnother}
@@ -700,6 +768,13 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           }}
           onFocusAnnotation={focusAnnotation}
         />
+        {captions && !submitted && <EditsPanel captions={captions} edits={captionEdits} readOnly={frozen} onSeekSentence={seekSentence} />}
+        {previewError && (
+          <div role="alert" className="error" data-testid="preview-error">
+            {previewError}
+          </div>
+        )}
+        {preview && !submitted && <PreviewPane sha256={sha256} preview={preview} onClose={() => setPreview(null)} />}
         {recheck?.active && <RecheckPanel view={recheck} readOnly={frozen} onSeek={seek} onMark={(id, r) => void markCheck(id, r)} />}
         <AnnotationPanel
           readOnly={frozen}

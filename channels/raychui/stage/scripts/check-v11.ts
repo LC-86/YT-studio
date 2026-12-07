@@ -20,6 +20,7 @@ import {STAGE_MANIFEST, mediaRoot, verifyManifest} from "./lib/media";
 const ROOT = path.resolve(import.meta.dirname, "..");
 /** 纸面部件库（底座的数据格式引用它的部件定义） */
 const PARTS = path.resolve(ROOT, "../parts");
+const WORKDIR = path.resolve(ROOT, "../../../tools/workdir");
 const IMAGE = "mcr.microsoft.com/playwright:v1.64.0-noble";
 const SSIM_MIN = 0.989;
 const PSNR_MIN = 60;
@@ -52,6 +53,8 @@ const main = async () => {
         "run", "--rm", "--platform", "linux/amd64", "--cpuset-cpus", "0-7",
         "-v", `${ROOT}:${ROOT}`, "-v", `${PARTS}:${PARTS}:ro`, "-v", `${nm}:${path.join(ROOT, "node_modules")}`,
         "-v", `${media}:${media}:ro`, "-e", `RAYCHUI_MEDIA_ROOT=${media}`, "-w", cwd,
+        // 渲染脚本要用的工作目录约定；临时文件放容器自己的 /tmp，随 --rm 丢掉
+        "-v", `${WORKDIR}:${WORKDIR}:ro`, "-e", "RAYCHUI_TMP=/tmp",
         IMAGE, ...cmd,
       ],
       {stdio: "inherit"},

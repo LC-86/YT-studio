@@ -5,6 +5,7 @@ import type { Annotation } from "../drafts.ts";
 import type { DraftStore } from "../drafts.ts";
 import type { Editors } from "../editors.ts";
 import type { FilePicker } from "../pickers.ts";
+import type { Previews } from "../preview.ts";
 import type { ReviewContext } from "../contexts.ts";
 import type { OpenVideo, VideoRegistry } from "../registry.ts";
 import type { Registration, RegistrationStore } from "../registrations.ts";
@@ -19,6 +20,8 @@ export interface Ctx {
   stateDir: string;
   submissions: Submissions;
   filePicker: FilePicker;
+  /** 改后预览的队列。 */
+  previews: Previews;
   videos: VideoRegistry;
   drafts: DraftStore;
   registrations: RegistrationStore;

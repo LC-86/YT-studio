@@ -79,3 +79,24 @@ main { max-width: 1500px; }
 .delivery.ok p { color: #66bb6a; }
 .delivery .error-text { color: #ff8a80; }
 .delivery .reason { color: #ffab91; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+
+.badge { font-size: 12px; color: #000; background: #7ee787; border-radius: 4px; padding: 0 6px; flex: none; }
+.caption-editor { background: #1d2430; border: 1px solid #333a46; border-radius: 6px; padding: 8px 12px; margin: 0 0 8px; }
+.caption-editor.changed { border-color: #7ee787; }
+.caption-editor .row { margin: 4px 0; }
+.word-slot { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.word { font: inherit; font-size: 16px; background: #14171c; color: inherit; border: 1px solid #333a46; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+.word.changed { border-color: #7ee787; color: #7ee787; }
+.word-slot input { font: inherit; font-size: 16px; }
+.small { font-size: 12px; }
+.conflict { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; background: #4a3b12; border: 1px solid #d4a72c; border-radius: 4px; padding: 2px 8px; }
+.edits, .preview { background: #1f232b; border: 1px solid #333a46; border-radius: 6px; padding: 10px; }
+.edits h2, .preview h2 { font-size: 15px; margin: 0; }
+.edits h2 { margin-bottom: 8px; }
+.change { margin: 6px 0 0; word-break: break-word; }
+del { color: #f28b82; }
+ins { color: #7ee787; text-decoration: none; }
+.preview video { width: 100%; margin-top: 8px; }
+.preview .hint { display: block; }
+.preview .row .hint { display: inline; }
+.preview .log { font-family: ui-monospace, monospace; word-break: break-all; }

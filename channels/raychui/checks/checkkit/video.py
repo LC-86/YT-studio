@@ -8,14 +8,14 @@ import hashlib
 import json
 import os
 import subprocess
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 from .episode import BASE_H, DATA_FILES, FPS, FRAME_H, FRAME_W
-from .stage import STAGE
+from .stage import STAGE  # 同时把 tools/workdir 放进 sys.path
+from workroot import require_disk, work_env, work_root
 
 
 class VideoError(RuntimeError):
@@ -119,7 +119,9 @@ def media_root() -> Path:
 
 
 def work_dir() -> Path:
-    d = Path(os.environ.get("RAYCHUI_CHECKS_WORK") or Path(tempfile.gettempdir()) / "raychui-checks")
+    """对照片缓存：默认在本机工作目录下，RAYCHUI_CHECKS_WORK 可另指。"""
+    own = os.environ.get("RAYCHUI_CHECKS_WORK")
+    d = require_disk(own) if own else work_root() / "raychui-checks"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -137,7 +139,7 @@ def render_variant(docs: dict[str, dict], assets: Path, name: str) -> Path:
     data.mkdir(exist_ok=True)
     for f, doc in docs.items():
         (data / f).write_text(json.dumps(doc, ensure_ascii=False))
-    env = os.environ | {"RAYCHUI_MEDIA_ROOT": str(media_root())}
+    env = work_env() | {"RAYCHUI_MEDIA_ROOT": str(media_root())}
     r = subprocess.run(["npm", "run", "--silent", "render", "--", "--data", str(data), "--assets", str(assets.resolve()), "--out", str(out)],
                        cwd=STAGE, env=env, capture_output=True, text=True)
     if r.returncode != 0 or not out.exists():
