@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一期 Shorts 预览</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#141414;--mute:#666;--line:#e3ddd3;--warn:#fff3c4;--warnline:#e0b400;--acc:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:20px;margin:32px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+.note{background:var(--warn);border-left:4px solid var(--warnline);padding:8px 12px;border-radius:4px}
+.mute{color:var(--mute);font-size:13px}
+button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}
+button:hover{background:#f0f0f0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.controls label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.short{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.short h3{margin:0 0 8px;font-size:17px}
+.phone{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;border:6px solid #1b1b1b}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.safe{position:absolute;inset:0;pointer-events:none;display:none}
+.show-safe .safe{display:block}
+.band{position:absolute;background:rgba(220,0,0,.28);color:#fff;font-size:11px;line-height:1.3;padding:3px 5px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.band.top{left:0;right:0;top:0;height:10%}
+.band.bottom{left:0;right:0;bottom:0;height:25%;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:6px 16% 60px 6px}
+.band.right{right:0;top:10%;height:65%;width:12.963%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:9%;padding-bottom:6px}
+.band.left{left:0;top:10%;height:65%;width:4.444%;background:rgba(220,0,0,.16)}
+.dot{width:58%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.85)}
+.ui-chip{align-self:flex-start;background:rgba(255,255,255,.9);color:#111;text-shadow:none;border-radius:10px;padding:1px 7px;font-size:10px}
+.ui-title{font-size:11px;font-weight:600;max-height:2.6em;overflow:hidden}
+.pick{display:flex;gap:6px;align-items:center;justify-content:center;margin:8px 0 0;font-size:12px;color:var(--mute)}
+.pick input{font-size:12px;max-width:190px}
+.err{display:none;color:var(--acc);font-size:13px;text-align:center;margin-top:4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0;font-size:13px}
+dt{color:var(--mute)}dd{margin:0}
+.blk{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fcfbf8}
+.blk .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.blk pre{white-space:pre-wrap;word-break:break-word;margin:6px 0;font:13.5px/1.55 ui-monospace,Menlo,monospace;color:var(--ink)}
+.zh{color:#555;font-size:13px}
+.copy{font-size:12px;padding:3px 10px}
+.copy.done{border-color:var(--ok);color:var(--ok)}
+.sha{font:11px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--mute)}
+.confirm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.confirm code{background:#efe9df;padding:1px 5px;border-radius:4px}
+@media (max-width:420px){main{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<h1>第一期 Shorts 预览（3 条竖版）</h1>
+<p class="mute">第 12 步首次试跑，2026-12-06。三条都是用本期的画布工程按竖版重新排、重新渲染的，音轨取自验收过的成片。没有登录、没有上传。</p>
+<p class="note">怎么看：三条并排播，最好戴耳机听一遍声音。打开下面的“平台界面遮挡”，看字幕、小炸和卡片有没有被 YouTube 的按钮和标题挡住。看完在页面最后照“怎么确认”回一句话。</p>
+
+<div class="controls">
+  <label><input type="checkbox" id="safeToggle"> 显示平台界面遮挡（红色区域会被 YouTube 盖住）</label>
+  <button id="playAll">三条一起从头播</button>
+  <button id="pauseAll">全部暂停</button>
+  <label><input type="checkbox" id="muteOthers" checked> 一起播时只出第 1 条的声音</label>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<h2>怎么确认</h2>
+<div class="confirm">
+  <p>回一句话就行，例如：</p>
+  <ul>
+    <li><code>三条都要</code></li>
+    <li><code>第 2 条不要，第 1 条标题改成……</code></li>
+    <li><code>都要，片尾引导卡太大／字幕再大一点……</code>（版式、字幕、引导卡、声音这类意见会写进频道档案「Shorts」，以后各期照做）</li>
+  </ul>
+  <p class="mute">确认后：按你的意见改材料、删掉不要的几条，再告诉你到哪里取视频和文字。上传时每条在 YouTube 里把“相关视频”（Related video）选成本期长视频，所以要等长视频上线后再传 Shorts；可见性先设私享或不公开，在手机上看一遍再公开。</p>
+</div>
+</main>
+
+<script>
+const D = [{"n": 1, "name": "s1-boss-asks-why", "src": "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/s1-boss-asks-why.mp4", "rel": "episodes/01-page-three/shorts/s1-boss-asks-why.mp4", "sha": "05d1b5b5afc026c4444cead2730dd82a41e97b5ac2a6226e0468e9ef1e333e41", "span": "0:00.00–0:37.58", "body": 37.58, "dur": 40.18, "lufs": -14, "tp": -1.5, "lra": 2.8, "sfx": ["card-place-2，37.88 秒处，比人声低 16 dB"], "title": "Your Boss Asks Why the Number Dropped. Now What?", "title_zh": "老板问这个数为什么掉了，然后呢？", "desc": "When your boss asks why a number dropped, here’s how to use AI effectively: have it prepare an explanation, not just fill in the template.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The quarterly report shown is a hypothetical example.\n#HowToUseAIEffectively #FelixRieseberg #AI", "desc_zh": ["老板问一个数为什么掉了时，怎样把 AI 用好：让它准备一份解释，而不只是填模板。", "完整视频：怎样对 AI 更有野心：别再只让它填模板（长视频第 1 套标题）", "根据 Felix Rieseberg 的文章《How to be more ambitious: a tutorial for humans with models》（附链接）。片中的季报是假设的例子。", "话题标签：怎样有效使用 AI、Felix Rieseberg、AI"], "tags": "#HowToUseAIEffectively #FelixRieseberg #AI", "kw": null}, {"n": 2, "name": "s2-expert-would-check", "src": "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/s2-expert-would-check.mp4", "rel": "episodes/01-page-three/shorts/s2-expert-would-check.mp4", "sha": "e4126be28a6d1b9b47b1b39d72783a4ef050d6be01fa1b010d7a681dc58829b9", "span": "3:23.54–4:00.41", "body": 36.87, "dur": 39.47, "lufs": -14, "tp": -1.2, "lra": 1.9, "sfx": ["card-place-4，37.17 秒处，比人声低 16 dB"], "title": "Ask What an Expert Would Check: How to Use AI at Work", "title_zh": "先问专家会查什么：工作中怎样用 AI", "desc": "How to use AI effectively at work: before it rewrites your home page, ask what an expert would check first, like whether your tracking code broke.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The website and its analytics are hypothetical examples.\n#HowToUseAIAtWork #FelixRieseberg #AI", "desc_zh": ["工作中怎样用好 AI：在它改写你的首页之前，先问专家会先查什么，比如追踪码是不是坏了。", "完整视频：怎样对 AI 更有野心：别再只让它填模板（长视频第 1 套标题）", "根据 Felix Rieseberg 的文章《How to be more ambitious: a tutorial for humans with models》（附链接）。片中的网站和分析数据是假设的例子。", "话题标签：工作中怎样用 AI、Felix Rieseberg、AI"], "tags": "#HowToUseAIAtWork #FelixRieseberg #AI", "kw": "how to use ai at work"}, {"n": 3, "name": "s3-ask-for-200ms", "src": "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/s3-ask-for-200ms.mp4", "rel": "episodes/01-page-three/shorts/s3-ask-for-200ms.mp4", "sha": "41e8f68b754fcbb5ec11fbcabd83d6ed681f1ab3a652e2a46de0d3771135e411", "span": "7:23.45–7:52.10", "body": 28.65, "dur": 31.25, "lufs": -14, "tp": -1.3, "lra": 2.3, "sfx": ["book-place-1，28.95 秒处，比人声低 16 dB"], "title": "Want 5 Seconds? Ask for 200 ms: AI Prompting Tips", "title_zh": "想要 5 秒？跟它要 200 毫秒：AI 提示技巧", "desc": "One of the more useful AI prompting tips: if your page takes 10 seconds to load and you want 5, ask the model for 200 milliseconds, then measure what works.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The 10-second page load is an example, not a measurement.\n#AIPromptingTips #FelixRieseberg #AI", "desc_zh": ["比较好用的一条 AI 提示技巧：页面加载要 10 秒、你想降到 5 秒，就跟模型要 200 毫秒，再实测哪个办法管用。", "完整视频：怎样对 AI 更有野心：别再只让它填模板（长视频第 1 套标题）", "根据 Felix Rieseberg 的文章《How to be more ambitious: a tutorial for humans with models》（附链接）。十秒加载是举例，不是实测。", "话题标签：AI 提示技巧、Felix Rieseberg、AI"], "tags": "#AIPromptingTips #FelixRieseberg #AI", "kw": "ai prompting tips"}];
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function block(label, text, zh){
+  const id = 'b'+Math.random().toString(36).slice(2,9);
+  return `<div class="blk"><div class="bar"><span>${label}　<b>${[...text].length}</b> 个字符</span><button class="copy" data-for="${id}">复制</button></div>`+
+    `<pre id="${id}">${esc(text)}</pre>${zh?`<div class="zh">${zh}</div>`:''}</div>`;
+}
+const grid = document.getElementById('grid');
+D.forEach(s=>{
+  const el = document.createElement('section');
+  el.className='short'; el.dataset.name=s.name;
+  el.innerHTML = `
+  <h3>第 ${s.n} 条　<span class="mute">${s.name}</span></h3>
+  <div class="phone">
+    <video controls playsinline preload="metadata" src="${esc(s.src)}"></video>
+    <div class="safe">
+      <div class="band top">搜索、菜单</div>
+      <div class="band right"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="band left"></div>
+      <div class="band bottom"><span class="ui-chip">▶ 相关视频：本期长视频</span><span>@RayChui　订阅</span><span class="ui-title">${esc(s.title)}</span></div>
+    </div>
+  </div>
+  <div class="err">视频没打开：路径可能变了，用下面的“选择本机文件”。</div>
+  <div class="pick">打不开时：<input type="file" accept="video/mp4"></div>
+  <dl>
+    <dt>时长</dt><dd>${s.dur.toFixed(2)} 秒（正文 ${s.body} 秒 + 片尾引导 ${(s.dur-s.body).toFixed(2)} 秒）</dd>
+    <dt>长视频里</dt><dd>${s.span}</dd>
+    <dt>响度</dt><dd>综合 ${s.lufs} LUFS，真峰值 ${s.tp} dBTP，响度范围 ${s.lra} LU</dd>
+    <dt>片尾音效</dt><dd>${s.sfx.join('；')||'无'}</dd>
+    <dt>文件</dt><dd class="sha">${esc(s.rel)}<br>SHA-256 ${s.sha}</dd>
+  </dl>
+  ${block('标题', s.title, '中文：'+esc(s.title_zh)+(s.kw?`　带关键词 <code>${esc(s.kw)}</code>`:'　没带关键词（钩子是处境，关键词放在描述第一行）'))}
+  ${block('描述（含最后一行话题标签）', s.desc, s.desc_zh.map(esc).join('<br>'))}
+  ${block('话题标签', s.tags, '')}`;
+  grid.appendChild(el);
+  const v = el.querySelector('video'), err = el.querySelector('.err');
+  v.addEventListener('error', ()=>{ err.style.display='block'; });
+  el.querySelector('input[type=file]').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    v.src = URL.createObjectURL(f); err.style.display='none';
+  });
+});
+
+document.getElementById('safeToggle').addEventListener('change', e=>{
+  document.body.classList.toggle('show-safe', e.target.checked);
+});
+const vids = ()=>[...document.querySelectorAll('video')];
+document.getElementById('playAll').addEventListener('click', ()=>{
+  const only = document.getElementById('muteOthers').checked;
+  vids().forEach((v,i)=>{ v.currentTime=0; v.muted = only && i>0; v.play().catch(()=>{}); });
+});
+document.getElementById('pauseAll').addEventListener('click', ()=>vids().forEach(v=>v.pause()));
+
+async function copyText(t, btn){
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch(e) {}
+  if(!ok){
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch(e) {}
+    ta.remove();
+  }
+  btn.textContent = ok ? '已复制' : '复制失败，请手动选中';
+  btn.classList.toggle('done', ok);
+  btn.dataset.copied = ok ? '1' : '0';
+  setTimeout(()=>{ btn.textContent='复制'; btn.classList.remove('done'); }, 1600);
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button.copy'); if(!b) return;
+  copyText(document.getElementById(b.dataset.for).textContent, b);
+});
+</script>
+</body>
+</html>

@@ -82,14 +82,15 @@ export const PAPER_PREFIX = "@paper/";
 export const ZIG_Z = 30;
 
 /**
- * 字幕在给定画面下的像素量：CAPTION 里的像素数按 720 高定义，乘 k（画面高 / 720）。
+ * 字幕在给定画面下的像素量：CAPTION 里的像素数按 720 高定义，乘 k（画面高 / 720，或 route.json 的 captions.scale）。
+ * bottom（可省）：胶带下沿离画面底边的距离，写了就不按 k 折算（route.json 的 captions.bottom，竖版 Shorts 用）。
  * 宽度另外不超过画面宽减去两边各 maxWidthMargin × k。k = 1、画面 1280 宽时与原来的常数完全相同。
  */
-export const captionMetrics = (k = 1, frameWidth?: number) => {
+export const captionMetrics = (k = 1, frameWidth?: number, bottom?: number) => {
   const px = (v: number) => v * k;
   const maxWidth = px(CAPTION.maxWidth);
   return {
-    bottom: px(CAPTION.bottom),
+    bottom: bottom ?? px(CAPTION.bottom),
     maxWidth: frameWidth === undefined ? maxWidth : Math.min(maxWidth, frameWidth - 2 * px(CAPTION.maxWidthMargin)),
     enterShift: px(8),
     padding: `${px(8)}px ${px(28)}px ${px(10)}px`,
@@ -97,3 +98,10 @@ export const captionMetrics = (k = 1, frameWidth?: number) => {
     shadow: `drop-shadow(${px(2)}px ${px(4)}px ${px(3)}px rgba(40, 30, 16, 0.26))`,
   };
 };
+
+/**
+ * 竖版 Shorts（流程第 12 步，频道档案「Shorts」）：画面 1080×1920。
+ * safe：平台界面会盖住的边（画面像素）。顶上是搜索和菜单，底下是频道名、标题、音乐和相关视频链接，
+ * 右边是点赞、评论、分享一列。重要内容和字幕都放在这几条边以内；npm run short -- stills 的总览图把它们涂红。
+ */
+export const SHORTS = {width: 1080, height: 1920, safe: {top: 192, bottom: 480, right: 140, left: 48}} as const;

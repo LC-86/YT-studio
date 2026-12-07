@@ -36,7 +36,8 @@
     "check:v11": "tsx scripts/check-v11.ts",
     "media": "tsx scripts/media.ts",
     "studio": "remotion studio",
-    "outro": "tsx scripts/outro.ts"
+    "outro": "tsx scripts/outro.ts",
+    "short": "tsx scripts/short.ts"
   },
   "allowScripts": {
     "esbuild": false

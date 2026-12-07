@@ -5,14 +5,14 @@
 ## 从这里开工
 
 1. [频道章程](频道章程.md)：一件东西归哪一层、能否进入频道层、谁可以改频道规则、硬规则、存储与目录。
-2. [频道档案](频道档案.md)：观众与定位、语言、片长、成片规格、频道声音、署名与禁用词、结束语、发布包，以及认可样稿、读音表、实测语速。
+2. [频道档案](频道档案.md)：观众与定位、语言、片长、成片规格、频道声音、署名与禁用词、结束语、发布包、Shorts，以及认可样稿、读音表、实测语速。
 3. [认可样例](认可样例.md)：主编认可的成片，频道观感的基准。主编认可的成片所用的英文稿在 [认可样稿/](认可样稿/)，登记在频道档案「认可样稿」。
 
 用词见仓库根目录的[术语表](../../GLOSSARY.md)。
 
 ## 制作用的工具
 
-流程第 06–11 步从这里找频道工具。命令、数据格式和素材位置以各工具的说明为准。
+流程第 06–12 步从这里找频道工具。命令、数据格式和素材位置以各工具的说明为准。
 
 | 要做的事 | 读哪里 |
 |---|---|
@@ -22,6 +22,7 @@
 | 选音效（片头、转场、重点、按钮）；加新音效 | 音效库 [sfx/README.md](sfx/README.md)、音效目录 [sfx/CATALOG.md](sfx/CATALOG.md)；用法原则见频道档案「频道声音」 |
 | 逐条判定硬规则；做审看片 | 检查工具 [checks/README.md](checks/README.md) |
 | 第 11 步发布包：关键词、标题、描述、标签、缩略图、上传设置的频道约定 | 频道档案「发布包」；缩略图素材、叠字模板和生图提示词模板在 [thumbnail/](thumbnail/README.md)。流程层工具在仓库根目录：叠字 [tools/thumbnail](../../tools/thumbnail/README.md)、关键词调研和搜索结果页对比 [tools/youtube-research](../../tools/youtube-research/README.md)、字幕 SRT [tools/words-to-srt](../../tools/words-to-srt/README.md) |
+| 第 12 步 Shorts 竖版：改排、截帧、渲染、配音轨 | 频道档案「Shorts」；命令是底座的 `npm run short`，见 [stage/README.md](stage/README.md)「竖版 Shorts」 |
 | 片尾接频道固定的结束语（录音、表演、按钮、音效） | 结束语 [outro/README.md](outro/README.md)；接到一期用底座的 `npm run outro` |
 | 坐纸飞机跨行 | 部件库 [parts/plane.md](parts/plane.md)，动作见动作目录「纸飞机的动作」 |
 | 期目录、大文件库（`RAYCHUI_MEDIA_ROOT` 的本机取值）、清单格式 | 频道章程「存储与目录」 |

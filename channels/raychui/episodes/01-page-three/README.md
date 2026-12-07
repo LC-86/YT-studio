@@ -24,6 +24,7 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | [reviews/](reviews/) | 登记 | 审片工作台记录；`review-5edaabfe596d-…` 是主编对 v8 的通过记录 |
 | [收库记录.md](收库记录.md)、[清理清单.md](清理清单.md) | 登记 | 第 10 步收库 |
 | `media.sha256` | 登记 | 本期大文件清单，369 个文件 |
+| [shorts/](shorts/) | 第 12 步 | 3 条竖版 Shorts 的设计文件、《Shorts.md》（选段、改排、标题描述、上传设置、自查）、预览页 `preview.html`；成品清单 `shorts/media.sha256`（6 个文件，不算进上面的 369 个） |
 
 ## 大文件库 `episodes/01-page-three/`
 
@@ -37,6 +38,7 @@ RayChui 第一期的期目录。按[频道章程](../../频道章程.md)“存�
 | `narration/approved-opening-p01-p02.wav`、`approved-middle-p22-p26.wav` | 声音参照 | 试配阶段主编认可的开场、中段样音，没进成片。不能逐字节重建，主编 2026-12-06 定保留 |
 | `assets/` | 重现所需的输入、来源素材 | v8 用到的本期素材（图、序列帧、纸飞机）；`assets/full/sources/src/` 是截图和头像原件；各区 `info.json` 记每张图的性质和数据出处 |
 | `outro/` | 重现所需的输入 | v8 数据引用的结束语录音和按钮图（频道结束语资产另有一份在大文件库 `outro/`） |
+| `shorts/` | 第 12 步成品 | 3 条竖版 Shorts（1080×1920，60 帧，−14 LUFS）和各自的报告 `.report.json` |
 
 v8 用到的 17 个音效在频道音效库（大文件库 `sfx/`，清单 `channels/raychui/sfx/media.sha256`），不在本期。
 

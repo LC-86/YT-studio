@@ -90,7 +90,13 @@ export const Stage: React.FC<StageProps> = ({layout, route, words, zig, front}) 
 
       {route.front ? <FrontZigLayer route={route} front={route.front} c={c} plan={front} zigPlan={zig} /> : null}
 
-      <Captions sentences={words.sentences} k={height / VIDEO.height} frameWidth={width} />
+      <Captions
+        sentences={words.sentences}
+        k={route.captions?.scale ?? height / VIDEO.height}
+        frameWidth={width}
+        bottom={route.captions?.bottom}
+        seamless={route.captions?.seamless}
+      />
       {route.audio.map((a, i) =>
         a.at !== undefined ? (
           <AudioFrom key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} at={a.at} end={a.end} fps={fps} />

@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "name": "s1-boss-asks-why",
+ "from": 0.0,
+ "to": 37.58,
+ "captions": {
+  "scale": 2.0,
+  "bottom": 520,
+  "maxChars": 18
+ },
+ "keep": {
+  "stations": [
+   "page3"
+  ]
+ },
+ "zig": [
+  {
+   "from": 0,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 7280,
+   "y": 1668,
+   "scale": 0.72
+  },
+  {
+   "t": 6.9,
+   "x": 7280,
+   "y": 1668,
+   "scale": 0.72
+  },
+  {
+   "t": 7.6,
+   "x": 7500,
+   "y": 1780,
+   "scale": 1.25,
+   "ease": "cubic"
+  },
+  {
+   "t": 11.0,
+   "x": 7500,
+   "y": 1780,
+   "scale": 1.25
+  },
+  {
+   "t": 11.8,
+   "x": 7475,
+   "y": 1730,
+   "scale": 1.1,
+   "ease": "cubic"
+  },
+  {
+   "t": 15.0,
+   "x": 7475,
+   "y": 1730,
+   "scale": 1.1
+  },
+  {
+   "t": 15.9,
+   "x": 8330,
+   "y": 1689,
+   "scale": 1.35,
+   "ease": "cubic"
+  },
+  {
+   "t": 20.5,
+   "x": 8330,
+   "y": 1689,
+   "scale": 1.35
+  },
+  {
+   "t": 21.6,
+   "x": 7760,
+   "y": 1700,
+   "scale": 1.15,
+   "ease": "cubic"
+  },
+  {
+   "t": 29.3,
+   "x": 7760,
+   "y": 1700,
+   "scale": 1.15
+  },
+  {
+   "t": 29.9,
+   "x": 7600,
+   "y": 1781,
+   "scale": 1.6,
+   "ease": "cubic"
+  },
+  {
+   "t": 34.0,
+   "x": 7600,
+   "y": 1781,
+   "scale": 1.6
+  },
+  {
+   "t": 34.8,
+   "x": 7560,
+   "y": 1735,
+   "scale": 1.0,
+   "ease": "cubic"
+  },
+  {
+   "t": 36.6,
+   "x": 7560,
+   "y": 1735,
+   "scale": 1.0
+  },
+  {
+   "t": 37.7,
+   "x": 8675,
+   "y": 1824,
+   "scale": 1.15,
+   "ease": "cubic"
+  }
+ ],
+ "cards": [
+  {
+   "id": "hook",
+   "x": 6630,
+   "y": 640,
+   "width": 1100,
+   "rotate": -1.2,
+   "size": 100,
+   "kicker": "YOUR BOSS ASKS:",
+   "headline": "WHY DID THIS\nNUMBER DROP?"
+  },
+  {
+   "id": "full-video",
+   "x": 8450,
+   "y": 1500,
+   "width": 640,
+   "rotate": 2,
+   "kicker": "THE WHOLE METHOD",
+   "headline": "WATCH THE\nFULL VIDEO",
+   "arrow": "down",
+   "appear": 37.88,
+   "seed": 31
+  }
+ ],
+ "tail": {
+  "duration": 2.6,
+  "actions": [
+   {
+    "action": "slap",
+    "facing": "right",
+    "duration": 0.8
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "duration": 1.8
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx/kenney/card-place-2.wav",
+    "at": 0.3,
+    "rel_db": -16
+   }
+  ]
+ }
+}

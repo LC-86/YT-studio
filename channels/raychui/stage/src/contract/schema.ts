@@ -412,6 +412,16 @@ export const routeSchema = z.strictObject({
       height: z.number().int("画面高必须是整数").refine((v) => v > 0 && v % 2 === 0, "画面高必须是正偶数"),
     })
     .optional(),
+  /** 字幕的大小和位置，可省（竖版 Shorts 用）：scale 是字幕像素量相对 720 高画面的倍数，不写时为 画面高 / 720；
+   *  bottom 是胶带下沿离画面底边的距离（画面像素），不写时为 16 × scale；seamless 见下 */
+  captions: z
+    .strictObject({
+      scale: num().refine((v) => v > 0, "scale 必须大于 0").optional(),
+      bottom: num().refine((v) => v >= 0, "bottom 不能为负").optional(),
+      /** 前一条的结束正好是后一条的开始时直接换，不淡出淡入（Shorts 把一句话分成几条短胶带时用） */
+      seamless: z.boolean().optional(),
+    })
+    .optional(),
   camera: z.strictObject({
     keys: z.array(z.strictObject({t: time(), x: num(), y: num(), scale: num().refine((v) => v > 0, "scale 必须大于 0"), ease: ease.optional()})).min(1),
   }),

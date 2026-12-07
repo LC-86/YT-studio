@@ -37,6 +37,7 @@ npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目�
 npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
+npm run short    -- list|data|stills|make …                       # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
@@ -65,6 +66,44 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 - 录音路径默认取 outro.json 的 `voice.src`（相对大文件库根；本期素材根取大文件库根时直接可用），不是时用 `--audio-src` 给出它在本期素材根下的路径。录音、按钮图和音效的校验值在结束语目录的 `media.sha256`，渲染时可用 `--manifest` 核对。
 - 前景小炸的写法见 [docs/data-format.md](docs/data-format.md)「前景小炸」。
 
+### 竖版 Shorts
+
+流程第 12 步把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道的版式、安全区、字幕、卡片和声音规定见频道档案「Shorts」。
+
+```bash
+npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>          # 这一段里镜头看过的站点、顶层元素（画布坐标、出现时刻）、小炸位置
+npm run short -- data   --data <全片数据目录> --spec <short.json> --out <新目录>   # 只写出 Shorts 数据并校验，打印帧范围和提醒
+npm run short -- stills --data <全片数据目录> --spec <short.json> --assets <素材根> --at <秒,秒,…> --out <目录>   # 单帧 + 带安全区红框的总览 sheet.jpg
+npm run short -- make   --data <全片数据目录> --spec <short.json> --assets <素材根> --film <成片.mp4> --out <输出目录>   # 渲染 + 音轨 → <name>.mp4、<name>.report.json
+```
+
+**时间轴沿用全片**：Shorts 是全片时间轴上 `from`–`to` 这一段，加上片尾引导 `tail.duration` 秒；渲染时只渲这一段的帧（`--frames`），纸面内容的显现、小炸的动作、字幕都和全片同一时刻。设计文件里的秒数（`camera[].t`、`cards[].appear`、`zig[].from`）都是全片时间。
+
+设计文件的字段（校验写在 `scripts/lib/short.ts` 的 `shortSpecSchema`，多写、写错都报错）：
+
+| 字段 | 写什么 |
+|---|---|
+| `version`、`name` | `1`；文件名，小写字母、数字、短横，如 `s1-boss-asks-why` |
+| `from`、`to` | 第一句的 `start`、最后一句最后一个词的 `end`（逐词时间表）。切在句子中间报错；正文加片尾引导超过 60 秒报错 |
+| `frame` | 可省，默认 `{"width": 1080, "height": 1920}` |
+| `captions` | `scale`（字幕像素量相对 720 高画面的倍数）、`bottom`（胶带下沿离底边，画面像素）、`maxChars`（每行字符数）、`maxLines`（每条行数，默认 2）。每句话按它重新分成几条短胶带，同一句里的胶带首尾相接、直接换 |
+| `keep` | `stations`：留哪些站点（其余去掉）；`decor`：留哪些页边装饰组（默认都不留） |
+| `hide` | 去掉哪些元素（任何一层，按 `id`）。`to` 之后才出现的元素自动去掉，不用写 |
+| `moves` | `[{ids, dx, dy}]`：把顶层元素整块平移（画布像素）。`x y` 是数或动画轨道都行；百分比位置不能平移，报错 |
+| `set` | `[{id, fields}]`：改写元素（任何一层）的字段，`null` 删掉该字段。挪位后动画方向要跟着变时用 |
+| `zig` | `[{from, dx, dy}]`：小炸脚底的平移，按路线关键帧的时刻取最后一个 `from` 不晚于它的那组；平移量变化的地方落在一段走路里，就是走过去 |
+| `camera` | 镜头关键帧，写法同 `route.json` 的 `camera.keys`；第一个不晚于 `from` |
+| `cards` | Shorts 自己的卡片（频道样式，`cardElements`）：`id`、`x y`（左上角，画布坐标）、`width`、可选 `rotate`、`kicker`（小字）、`headline`（大字，`\n` 换行）、`size`（大字字号，默认 74）、`arrow`（`down`/`left`/`right`）、`appear`（拍上纸的时刻；不写就是开头已经在纸上）、`seed`（墨线框形状） |
+| `tail` | 片尾引导：`duration`（1–5 秒）；`actions`：`[{action, facing, duration}]`，从 `to` 起首尾相接；`sfx`：`[{src, at, rel_db}]`，`at` 相对 `to`，`rel_db` 比人声低多少 |
+
+改排出的数据：只留 `keep` 的站点和装饰组，加一个装饰组 `short-cards` 放卡片；`route.json` 的画面换成 `frame`、镜头换成 `camera`、小炸的动作截到 `to` 再接 `tail.actions`、加 `captions`；前景小炸（结束语）、旁白和音效清空。`data` 和 `make` 先按底座的规则校验改排出的数据。
+
+**提醒**（`data`、`stills`、`make` 都打印，`make` 另写进报告）：自动去掉了哪些元素；保留的元素里哪些在片尾引导里还在动；哪几秒小炸的脚底或头不在画面里。
+
+**音轨**（`make`，算法在 `scripts/lib/short-audio.ts`）：从成片取 `from` 到最后一个词之后一点（不超过 0.35 秒、不碰下一个词）的混音，两头 10/80 毫秒淡入淡出；接上片尾引导的静音和 `tail.sfx`（电平按频道档案「频道声音」的 K 加权算法，人声取这一段说话时的电平）；整段固定增益母带到 −14 LUFS、4 倍采样率限幅到真峰值 −1 dBTP 以下（同第一期 `sound/mix.py`），再和画面合成（视频流直接拷贝，AAC 320k）。报告写时长、综合响度、真峰值、响度范围、片尾音效实测比人声低多少。
+
+`stills` 和 `make` 的临时文件（改排数据、打包、帧、音轨中间件）放 MySSD 的 `/Volumes/MySSD/80-Runtime/tmp/raychui-short-*`，跑完删掉；MySSD 没挂载时报错，不写内置盘。
+
 `where` 按路线关键帧的真实缓动（`ease`）取镜头，画面框按 `frame`（不写时 1280×720）除以缩放算。站点按镜头中心落在哪个 `region` 判断；区域重叠时（例如大站点包住小站点）取面积最小的那个，并列出全部命中的站点。镜头中心不在任何站点里时如实报出（片尾全景常见）。
 
 `render` 先校验数据和素材，不合法时列出全部问题、退出码 1、不写输出文件；加 `--sequence` 时 `--out` 是目录，存 PNG 帧。小炸按动作库取用（`zig.source.kind` 为 `library`）时，`render` 先调动作库 `channels/raychui/zig/zig take` 取用（需要 `uv`；结果缓存在 `.work/zig/`），不需要序列帧素材。有前景小炸（`front`）时同样先取用，按 `front.resolution` 倍重画（默认 2）。`compare` 依赖系统 ffmpeg（带 ssim、psnr 滤镜）。`check:v11` 默认在 Docker 的 linux/amd64 里渲染，约 7 分钟，标准和理由见 docs/v11-parity.md。
@@ -78,7 +117,7 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 | `fixtures/v11/` | v11 全片的三份数据（纸面部件从部件库 `../parts/` 引用） |
 | `fixtures/minimal/` | 6 秒最小样例 |
 | `fixtures/previz-12/` | 十二个站点、约十分钟的占位预演（测试数据）：占位块、动作库小炸、本期最终整轨与逐词时间表（`words.json` 链接到期目录）；`generate.ts` 生成 |
-| `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`outro.ts`（接片尾结束语）；`where.ts`（某时刻画面在哪，算法在 `lib/where.ts`）；`lib/` 里 `render-episode.ts`（渲染流程）、`outro.ts`（接结束语的算法）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |
+| `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`outro.ts`（接片尾结束语）；`short.ts`（竖版 Shorts，改排在 `lib/short.ts`、音轨在 `lib/short-audio.ts`）；`where.ts`（某时刻画面在哪，算法在 `lib/where.ts`）；`lib/` 里 `render-episode.ts`（渲染流程）、`outro.ts`（接结束语的算法）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |
 | `media.sha256` | 大文件清单 |
 | `test/` | 自动检查 |
 | `out/`、`.work/` | 渲染产物和临时文件（不进 Git） |

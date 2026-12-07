@@ -24,6 +24,8 @@ export type RenderOptions = {
   concurrency?: number | null;
   /** 不压视频，把每帧存成 PNG（out 是目录） */
   sequence?: boolean;
+  /** 只渲这几帧，各存一张 PNG（out 是目录，文件名 <帧号>.png）；截帧检查用，打包只做一次 */
+  stills?: number[];
   /** 动作库取用结果的缓存目录，默认 .work/zig */
   zigCache?: string;
   log?: (line: string) => void;
@@ -97,7 +99,7 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
   const tmpOut = `${o.out}.part-${process.pid}.mp4`;
   try {
     const {bundle} = await import("@remotion/bundler");
-    const {renderFrames, renderMedia, selectComposition} = await import("@remotion/renderer");
+    const {renderFrames, renderMedia, renderStill, selectComposition} = await import("@remotion/renderer");
     const tb = Date.now();
     log("打包底座…");
     const serveUrl = await bundle({
@@ -109,7 +111,7 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
     const composition = await selectComposition({serveUrl, id: "Stage", inputProps});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
-    const nFrames = frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
+    const nFrames = o.stills ? o.stills.length : frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
     log(`渲染 ${nFrames} 帧（${composition.width}×${composition.height}，${composition.fps}fps）…`);
     let lastPct = -10;
     const tr = Date.now();
@@ -121,7 +123,13 @@ export const renderEpisode = async (o: RenderOptions): Promise<RenderResult> => 
         log(`  ${pct}%（${since(tr).toFixed(0)} 秒）`);
       }
     };
-    if (o.sequence) {
+    if (o.stills) {
+      mkdirSync(o.out, {recursive: true});
+      for (const [i, f] of o.stills.entries()) {
+        await renderStill({composition, serveUrl, inputProps, frame: f, output: path.join(o.out, `${String(f).padStart(6, "0")}.png`), imageFormat: "png"});
+        onProgress((i + 1) / o.stills.length);
+      }
+    } else if (o.sequence) {
       if (existsSync(o.out) && readdirSync(o.out).length) return {ok: false, message: `输出目录不是空的，不覆盖：${o.out}`};
       mkdirSync(o.out, {recursive: true});
       await renderFrames({

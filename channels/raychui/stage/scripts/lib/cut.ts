@@ -21,7 +21,7 @@ const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 const r3 = (v: number) => Math.round(v * 1e3) / 1e3;
 
 /** 截短一串关键帧（fields 是要插值的字段名） */
-const cutKeys = (keys: Key[], end: number, fields: string[]): Key[] => {
+export const cutKeys = (keys: Key[], end: number, fields: string[]): Key[] => {
   const kept = keys.filter((k) => k.t <= end);
   const next = keys.find((k) => k.t > end);
   if (!next || kept.length === 0 || kept[kept.length - 1].t === end) return kept;
