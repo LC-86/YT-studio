@@ -7468,7 +7468,7 @@
      "type": "part",
      "part": "patch",
      "id": "P06-template",
-     "at": "P06:think-0.43",
+     "at": "P06:stop~+0.27",
      "x": 6000,
      "y": 239,
      "params": {
@@ -7499,7 +7499,7 @@
     {
      "type": "text",
      "id": "P06-stop",
-     "at": "P06:think-0.18",
+     "at": "P06:stop~+0.52",
      "text": "easy place\nto stop?",
      "font": {
       "family": "marker",
@@ -8326,7 +8326,7 @@
      "type": "part",
      "part": "patch",
      "id": "P07-xpost",
-     "at": "P07:had-0.227",
+     "at": "P07:essay+0.133",
      "x": 2428.8,
      "y": 134.6,
      "params": {
@@ -12819,7 +12819,7 @@
      "show": [
       {
        "from": 0,
-       "to": 40.97
+       "to": "@H-flap-open"
       }
      ]
     },
@@ -12854,17 +12854,17 @@
      "show": [
       {
        "from": 0,
-       "to": 39.521
+       "to": "@H-flap-open+0.25"
       }
      ],
      "opacity": {
       "keys": [
        {
-        "t": 39.321,
+        "t": "@H-flap-open+0.05",
         "v": 1
        },
        {
-        "t": 39.471,
+        "t": "@H-flap-open+0.2",
         "v": 0
        }
       ]
@@ -12872,11 +12872,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 39.271,
+        "t": "@H-flap-open",
         "v": 0
        },
        {
-        "t": 39.471,
+        "t": "@H-flap-open+0.2",
         "v": -60
        }
       ]
@@ -12913,17 +12913,17 @@
      "show": [
       {
        "from": 0,
-       "to": 38.56
+       "to": "@H-flap-open+0.25"
       }
      ],
      "opacity": {
       "keys": [
        {
-        "t": 38.36,
+        "t": "@H-flap-open+0.05",
         "v": 1
        },
        {
-        "t": 38.51,
+        "t": "@H-flap-open+0.2",
         "v": 0
        }
       ]
@@ -12931,11 +12931,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 38.31,
+        "t": "@H-flap-open",
         "v": 0
        },
        {
-        "t": 38.51,
+        "t": "@H-flap-open+0.2",
         "v": -60
        }
       ]
@@ -12972,17 +12972,17 @@
      "show": [
       {
        "from": 0,
-       "to": 37.73
+       "to": "@H-flap-open+0.25"
       }
      ],
      "opacity": {
       "keys": [
        {
-        "t": 37.53,
+        "t": "@H-flap-open+0.05",
         "v": 1
        },
        {
-        "t": 37.68,
+        "t": "@H-flap-open+0.2",
         "v": 0
        }
       ]
@@ -12990,11 +12990,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 37.48,
+        "t": "@H-flap-open",
         "v": 0
        },
        {
-        "t": 37.68,
+        "t": "@H-flap-open+0.2",
         "v": -60
        }
       ]
@@ -13008,8 +13008,8 @@
      "fps": 30,
      "count": 14,
      "clock": {
-      "start": 31.861,
-      "end": 32.327
+      "start": "@H-flap-open+0.18",
+      "end": "@H-flap-open+0.646"
      },
      "x": 254.017,
      "y": 298,
@@ -13035,11 +13035,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 75.261,
+        "t": "P30:quarterly-0.114",
         "v": 1
        },
        {
-        "t": 75.611,
+        "t": "P30:quarterly+0.236",
         "v": 0
        }
       ]
@@ -13047,11 +13047,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 75.261,
+        "t": "P30:quarterly-0.114",
         "v": 0
        },
        {
-        "t": 75.611,
+        "t": "P30:quarterly+0.236",
         "v": -24
        }
       ]
@@ -13251,7 +13251,7 @@
     {
      "type": "frames",
      "id": "H-flap-open",
-     "at": "P27:tested~+0.267",
+     "at": "@a333+0.2",
      "src": "episodes/01-page-three/assets/full/homepage/flap-open/f-%03d.png",
      "fps": 30,
      "count": 15,
@@ -14185,11 +14185,11 @@
         "v": 1
        },
        {
-        "t": 62.148,
+        "t": "P25:randomly-0.26",
         "v": 1
        },
        {
-        "t": 62.498,
+        "t": "P25:randomly+0.09",
         "v": 0
        }
       ]
@@ -14206,11 +14206,11 @@
         "ease": "cubic"
        },
        {
-        "t": 62.148,
+        "t": "P25:randomly-0.26",
         "v": 0
        },
        {
-        "t": 62.498,
+        "t": "P25:randomly+0.09",
         "v": -24
        }
       ]
@@ -14285,11 +14285,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 61.198,
+        "t": "P25:randomly-0.26",
         "v": 1
        },
        {
-        "t": 61.548,
+        "t": "P25:randomly+0.09",
         "v": 0
        }
       ]
@@ -14297,11 +14297,11 @@
      "translateY": {
       "keys": [
        {
-        "t": 61.198,
+        "t": "P25:randomly-0.26",
         "v": 0
        },
        {
-        "t": 61.548,
+        "t": "P25:randomly+0.09",
         "v": -24
        }
       ]

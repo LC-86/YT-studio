@@ -162,6 +162,22 @@ describe("命令", {timeout: 60_000}, () => {
     expect(shift.stderr).toContain("layout.json › ");
   });
 
+  it("--audio-src 只改写旁白路径；绝对路径退出码 2、不写产物", () => {
+    const dir = episode();
+    const file = path.join(dir, "source/route.src.json");
+    const route = JSON.parse(readFileSync(file, "utf8"));
+    route.audio = [{src: "narration.wav"}];
+    writeFileSync(file, JSON.stringify(route));
+    const out = path.join(dir, "out");
+    const r = run("compile", "--episode", dir, "--out", out, "--audio-src", "demo/new.wav");
+    expect(r.status, r.stderr).toBe(0);
+    expect(JSON.parse(readFileSync(path.join(out, "route.json"), "utf8")).audio).toEqual([{src: "demo/new.wav"}]);
+
+    const bad = path.join(dir, "bad");
+    expect(run("compile", "--episode", dir, "--out", bad, "--audio-src", "/tmp/new.wav").status).toBe(2);
+    expect(() => readFileSync(path.join(bad, "route.json"))).toThrow();
+  });
+
   it("引用解不出时退出码 1、不写产物；缺文件时退出码 2", () => {
     const dir = episode();
     const file = path.join(dir, "source/layout.src.json");

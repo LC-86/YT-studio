@@ -108,3 +108,21 @@ describe("anchors align", () => {
     expect(f.report().reflowed).toEqual([]);
   });
 });
+
+describe("anchors stretch", () => {
+  it("配音稿之外的结尾词（结束语）整体平移，时长和间隔不变", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "anchors-stretch-test-"));
+    const file = (name: string) => path.join(dir, name);
+    const sentence = (words: TimedWord[]) => ({start: words[0].start, end: words.at(-1)!.end, lines: [words]});
+    const body = timed(["Pay", "me.", "Then", "stop."]);
+    const tail = [{text: "Bye", start: 10, end: 10.5}, {text: "now.", start: 11, end: 11.25}];
+    writeFileSync(file("script.txt"), "Pay me.\n\nThen stop.\n");
+    writeFileSync(file("words.json"), JSON.stringify({version: 1, sentences: [sentence(body.slice(0, 2)), sentence(body.slice(2)), sentence(tail)]}));
+    const r = spawnSync(process.execPath, ["--import", "tsx", "scripts/anchors.ts", "stretch", "--words", file("words.json"),
+      "--script", file("script.txt"), "--paras", "P01", "--factor", "2", "--out", file("out.json")], {encoding: "utf8"});
+    expect(r.status, r.stderr).toBe(0);
+    const out: WordsJson = JSON.parse(readFileSync(file("out.json"), "utf8"));
+    // P01 是 0.25–1.75 秒，拉长一倍多出 1.5 秒
+    expect(out.sentences.at(-1)!.lines.flat()).toEqual([{text: "Bye", start: 11.5, end: 12}, {text: "now.", start: 12.5, end: 12.75}]);
+  });
+});
