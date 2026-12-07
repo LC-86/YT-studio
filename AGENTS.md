@@ -2,12 +2,12 @@
 
 ## 项目目标
 
-YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。它把 AI 概念、工具和实际用法整理成观众能听懂的解说，并用动画、图示和操作演示辅助讲解。
+YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。它把 AI 概念、工具和实际用法整理成观众能听懂的解说，并用动画、图示和按稿件生成的示意画面辅助讲解。
 
 ## 制作流程
 
 1. **选题与资料**：明确本期观众、要回答的问题和讲解范围，记录支撑关键说法的来源。
-2. **脚本与分镜**：写出口播稿，标明讲解顺序，以及每段需要配合的动画、图示或操作演示。
+2. **脚本与分镜**：写出口播稿，标明讲解顺序，以及每段需要配合的动画、图示或示意演示。默认不真实复测：原片里的操作、实验和结果按稿件内容生成示意画面，不用真实录屏和截图，口播用转述口吻（频道档案「演示与画面来源」）。
 3. **画面与配音**：按分镜制作动画和素材，生成或录制配音，并同步字幕与画面。
 4. **成片检查**：检查事实准确性、讲解是否清楚，以及画面、口播和字幕是否对应，交付可预览的视频。交给主编验收的成片要先登记为待审版本，给主编的播放说明是“打开工作台”。登记和返修的做法见 `docs/agents/review-desk.md`。
 5. **收库与发布**：主编验收后收库（`prompts/10-收库.md`），再准备发布包（`prompts/11-发布包.md`）：缩略图、标题、描述、章节、字幕和上传设置汇总成本机预览页交主编确认；默认 3 套缩略图和标题全上 YouTube「测试和比较」。Shorts 由第 12 步从整期扫描打分选段、必要时删掉拖沓句子，做成竖版短视频（`prompts/12-Shorts竖版.md`），同样汇总成本机预览页交主编确认。两步都确认后，第 13 步上传（`prompts/13-上传.md`）：按主编定的公开时间，用 YouTube Data API 把长视频和 Shorts 传成私享 + 定时公开，API 做不了的「测试和比较」和 Shorts「相关视频」用 Cua Driver 在 Studio 补。
@@ -28,13 +28,14 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 
 ## 检查
 
-检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。两档的实际步骤都在 `tools/ci.sh`。临时文件按 `tools/workdir` 的约定放（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；盘没挂载就报错停下），跑完删掉。需要 Node、`uv` 和系统 `ffmpeg`。各组（审片工作台、画布底座、检查工具、YouTube 上传、动作库、部件库）独立跑，一组失败后面照跑，结尾列出失败的组。
+检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。两档的实际步骤都在 `tools/ci.sh`。临时文件按 `tools/workdir` 的约定放（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；盘没挂载就报错停下），跑完删掉。需要 Node、`uv` 和系统 `ffmpeg`。各组（审片工作台、画布底座、检查工具、YouTube 上传、提示词检查、动作库、部件库）独立跑，一组失败后面照跑，结尾列出失败的组。
 
 - `quick`（快检）：不用频道大文件库（脚本会清掉 `RAYCHUI_MEDIA_ROOT`）、不渲染成片，目标 2 分钟内（实测 1 分钟上下，机器忙时约 1.5 分钟）。每次改动后运行。
   - 审片工作台：依赖安装、类型检查、接口测试（vitest）。
   - 画布底座（`channels/raychui/stage`）：依赖安装、类型检查、测试（下面 6 个文件除外）、第一期源数据一致性核对（`npm run anchors -- check`）和平移自测（`check --shift 10`）。不进快检的是 `front-render`、`previz`、`previz-report`、`render-library`、`validate-zig-cli`、`zig-library`；`paper-tile`、`plane` 里读大文件库的用例在快检里跳过。
   - 检查工具（`channels/raychui/checks`）：`check test`，读大文件库和看成片的用例跳过。
   - YouTube 上传（`tools/youtube-upload`）：清单到请求体的测试，加对着本机假服务的命令行测试，不联网。快检和全量都跑。
+  - 提示词检查（`tools/check-prompts`）：扫 `prompts/*.md`，出现要求真实复做、复测、录屏、截图的指令就报错并给出文件和行号；否定句和 `allow.json` 白名单放行，规则见 `tools/check-prompts/README.md`。快检和全量都跑。
   - 纸面部件库（`channels/raychui/parts`）：只跑 `tests/test_plane.py`。
   - 小炸动作库（`channels/raychui/zig`）：测试都读大文件库，只在全量跑。
 - `full`（全量）：脚本显式设 `RAYCHUI_MEDIA_ROOT`（环境里已设则沿用，否则用主目录的 `samples/raychui/channel-media`；目录不存在就失败）和 `CHECKS_VIDEO=1`，上面这些工程里读大文件库和看成片的用例都跑；只有浏览器检查里要真实样片的 5 条仍按 `REVIEW_DESK_SAMPLE` 跳过。约 8–20 分钟（小炸取用有缓存时短）。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。
