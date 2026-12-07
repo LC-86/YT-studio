@@ -1,0 +1,300 @@
+"""命令行的对外表现：对着本机假 YouTube 跑，看发出了哪些请求、退出码和落下的状态。不联网。"""
+import contextlib
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from unittest import mock
+from urllib.parse import parse_qs, urlparse
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import upload  # noqa: E402
+import youtube_api  # noqa: E402
+
+VIDEO_BYTES = bytes(range(256)) * 10  # 2560 字节，按 1000 一块分三块
+SECRETS = ("fake-client-secret", "fake-refresh-token", "fake-access")
+
+
+class FakeYouTube:
+    """只实现用到的接口。faults 里按顺序放故障：(匹配到哪类请求, 怎么坏)。"""
+
+    def __init__(self):
+        self.faults = []
+        self.sessions = 0
+        self.tokens = 0
+        self.received = bytearray()
+        self.sent_ranges = []
+        self.captions = []
+        self.caption_inserts = 0
+        self.updates = []
+        self.status = {}
+
+    def fault(self, kind):
+        if self.faults and self.faults[0][0] == kind:
+            return self.faults.pop(0)[1]
+        return None
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def reply(self, code, body=None, headers=None):
+        data = json.dumps(body or {}).encode()
+        self.send_response(code)
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def body(self):
+        return self.rfile.read(int(self.headers.get("Content-Length", 0)))
+
+    def broken(self, how):
+        """how 是状态码，或 "drop"：不回任何东西就断开。"""
+        if how == "drop":
+            self.close_connection = True
+        else:
+            self.reply(how)
+
+    def do_GET(self):
+        fake, url = self.server.fake, urlparse(self.path)
+        if url.path == "/channels":
+            self.reply(200, {"items": [{"snippet": {"title": "Ray Chui", "customUrl": "@raychuiai"}}]})
+        elif url.path == "/captions":
+            self.reply(200, {"items": fake.captions})
+        elif url.path == "/videos":
+            video_id = parse_qs(url.query)["id"][0]
+            self.reply(200, {"items": [{"id": video_id, "status": fake.status}]})
+
+    def do_POST(self):
+        fake, url, data = self.server.fake, urlparse(self.path), self.body()
+        if url.path == "/token":
+            fake.tokens += 1
+            self.reply(200, {"access_token": f"fake-access-{fake.tokens}", "expires_in": 3600})
+        elif url.path == "/videos":
+            fake.sessions += 1
+            self.reply(200, headers={"Location": self.server.base + "/session"})
+        elif url.path == "/thumbnails/set":
+            self.reply(200, {"items": []})
+        elif url.path == "/captions":
+            fake.caption_inserts += 1
+            snippet = json.loads(re.search(rb"\r\n\r\n(\{.*?\})\r\n", data, re.S)[1])["snippet"]
+            track = {"id": "cap1", "snippet": {**snippet, "trackKind": "standard"}}
+            fake.captions.append(track)
+            how = fake.fault("caption")
+            self.broken(how) if how else self.reply(200, track)
+
+    def do_PUT(self):
+        fake, url, data = self.server.fake, urlparse(self.path), self.body()
+        if url.path == "/videos":
+            body = json.loads(data)
+            fake.updates.append((parse_qs(url.query), body))
+            fake.status = {**body["status"], "uploadStatus": "processed"}
+            self.reply(200, {"id": body["id"], "status": body["status"]})
+            return
+        span = self.headers["Content-Range"]
+        total = int(span.rsplit("/", 1)[1])
+        chunk = re.match(r"bytes (\d+)-", span)
+        if chunk:
+            last = int(chunk[1]) + len(data) == total
+            how = fake.fault("last" if last else "chunk")
+            fake.sent_ranges.append(span)
+            if how and not last:
+                return self.broken(how)
+            fake.received[int(chunk[1]):] = data
+            if how:  # 末块：服务器收下了，回应没送到
+                return self.broken(how)
+        else:
+            how = fake.fault("query")
+            if how:
+                return self.broken(how)
+        if len(fake.received) == total:
+            self.reply(200, {"id": "vid1", "status": {"containsSyntheticMedia": False}})
+        else:
+            got = len(fake.received)
+            self.reply(308, headers={"Range": f"bytes=0-{got - 1}"} if got else {})
+
+
+class CliCase(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.fake = FakeYouTube()
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.fake, server.base = self.fake, f"http://127.0.0.1:{server.server_port}"
+        threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        for target, name, value in (
+            (youtube_api, "API", server.base), (youtube_api, "UPLOAD", server.base),
+            (youtube_api, "CHUNK", 1000), (youtube_api, "BACKOFF", 0),
+        ):
+            patch = mock.patch.object(target, name, value, create=True)
+            patch.start()
+            self.addCleanup(patch.stop)
+        env = mock.patch.dict(os.environ, {"YOUTUBE_SECRET_DIR": str(self.root / "secrets"), "NO_PROXY": "127.0.0.1"})
+        env.start()
+        self.addCleanup(env.stop)
+        self.write("secrets/client_secret_x.json", json.dumps({"installed": {
+            "client_id": "id", "client_secret": SECRETS[0], "token_uri": server.base + "/token", "auth_uri": server.base}}))
+        self.write("secrets/token.json", json.dumps({"refresh_token": SECRETS[1]}))
+        self.write("media/v.mp4", VIDEO_BYTES)
+        self.write("media/t.png", b"png")
+        self.write("episode/publish/c.srt", "1\n")
+        sums = "".join(f"{hashlib.sha256((self.root / 'media' / n).read_bytes()).hexdigest()}  {n}\n"
+                       for n in ("v.mp4", "t.png"))
+        self.write("episode/publish/media.sha256", sums)
+        self.manifest_data = {
+            "episode": "e", "channelHandle": "@raychuiai", "checksums": ["publish/media.sha256"],
+            "settings": {"categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en",
+                         "license": "youtube", "embeddable": True, "selfDeclaredMadeForKids": False,
+                         "containsSyntheticMedia": False, "hasPaidProductPlacement": False, "notifySubscribers": True},
+            "videos": [{"key": "long", "file": "v.mp4", "title": "t", "description": "d",
+                        "publishAt": "2099-01-01T00:00:00Z", "thumbnail": "t.png",
+                        "captions": {"file": "publish/c.srt", "language": "en", "name": ""}}],
+        }
+        self.manifest = self.write("episode/publish/upload.json", json.dumps(self.manifest_data))
+
+    def write(self, name, content):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content if isinstance(content, bytes) else content.encode())
+        return path
+
+    def run_cli(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            try:
+                code = upload.main([str(self.manifest), "--media-root", str(self.root / "media"), *args])
+            except SystemExit as e:
+                code = e.code
+        for secret in SECRETS:
+            self.assertNotIn(secret, out.getvalue())
+        return code, out.getvalue()
+
+    def state(self):
+        return json.loads((self.root / "secrets/state-e.json").read_text())["long"]
+
+    def assert_uploaded_once(self):
+        self.assertEqual(bytes(self.fake.received), VIDEO_BYTES)
+        self.assertEqual(self.fake.sessions, 1)
+        self.assertEqual(self.state()["video"]["id"], "vid1")
+
+
+class ResumeTest(CliCase):
+    def ok_after(self, *faults):
+        self.fake.faults = list(faults)
+        code, out = self.run_cli()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.fake.faults, [])
+        self.assert_uploaded_once()
+
+    def test_expired_token_is_refreshed_and_the_same_session_continues(self):
+        self.ok_after(("chunk", 401))
+        self.assertEqual(self.fake.tokens, 2)
+
+    def test_dropped_connection(self):
+        self.ok_after(("chunk", "drop"), ("query", "drop"))
+
+    def test_408_429_and_5xx(self):
+        self.ok_after(("chunk", 408), ("query", 429), ("chunk", 503))
+
+    def test_lost_reply_to_the_last_chunk_is_not_uploaded_again(self):
+        self.ok_after(("last", "drop"))
+        self.assertEqual(len(self.fake.sent_ranges), 3)
+
+    def test_unknown_result_keeps_the_session_and_a_rerun_finds_the_video(self):
+        self.fake.faults = [("last", "drop")] + [("query", "drop")] * 20
+        code, out = self.run_cli()
+        self.assertEqual(code, 1, out)
+        self.assertIn("结果不明", out)
+        self.assertIn("session", self.state())
+        # 过了定时公开时间再重跑：文件已经传完，只是查回结果，照样要认回来
+        self.fake.faults = []
+        self.manifest_data["videos"][0]["publishAt"] = "2020-01-01T00:00:00Z"
+        self.manifest.write_text(json.dumps(self.manifest_data))
+        code, out = self.run_cli()
+        self.assertEqual(code, 0, out)
+        self.assert_uploaded_once()
+        self.assertEqual(len(self.fake.sent_ranges), 3)
+
+    def test_expired_session_stops_without_opening_a_new_one(self):
+        self.fake.faults = [("chunk", 404)]
+        code, out = self.run_cli()
+        self.assertEqual(code, 1, out)
+        self.assertIn("Studio", out)
+        self.assertEqual(self.fake.sessions, 1)
+
+
+class CaptionTest(CliCase):
+    def test_existing_track_with_same_language_and_name_is_not_inserted_again(self):
+        self.fake.captions = [{"id": "old", "snippet": {"language": "en", "name": "", "trackKind": "standard"}}]
+        self.assertEqual(self.run_cli()[0], 0)
+        self.assertEqual(self.fake.caption_inserts, 0)
+
+    def test_automatic_or_differently_named_tracks_do_not_count(self):
+        self.fake.captions = [{"id": "a", "snippet": {"language": "en", "name": "", "trackKind": "asr"}},
+                              {"id": "b", "snippet": {"language": "en", "name": "x", "trackKind": "standard"}}]
+        self.assertEqual(self.run_cli()[0], 0)
+        self.assertEqual(self.fake.caption_inserts, 1)
+
+    def test_lost_reply_then_rerun_inserts_only_once(self):
+        self.fake.faults = [("caption", "drop")]
+        self.assertEqual(self.run_cli()[0], 1)
+        self.assertEqual(self.run_cli()[0], 0)
+        self.assertEqual(self.fake.caption_inserts, 1)
+
+
+class ScheduleTest(CliCase):
+    def setUp(self):
+        super().setUp()
+        self.write("secrets/state-e.json", json.dumps(
+            {"long": {"video": {"id": "vid1", "status": {"containsSyntheticMedia": True}}}}))
+        # videos.list 不返回 containsSyntheticMedia；uploadStatus、madeForKids 只读
+        self.fake.status = {"privacyStatus": "private", "publishAt": "2099-01-01T00:00:00Z", "license": "creativeCommon",
+                            "embeddable": False, "publicStatsViewable": False, "selfDeclaredMadeForKids": False,
+                            "uploadStatus": "processed", "madeForKids": False}
+        self.kept = {"privacyStatus": "private", "license": "creativeCommon", "embeddable": False,
+                     "publicStatsViewable": False, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+
+    def test_reschedule_changes_only_the_time(self):
+        code, out = self.run_cli("--reschedule", "2099-02-01T03:00:00+08:00", "--only", "long")
+        self.assertEqual(code, 0, out)
+        [(query, body)] = self.fake.updates
+        self.assertEqual(query["part"], ["status"])
+        self.assertEqual(body, {"id": "vid1", "status": {**self.kept, "publishAt": "2099-01-31T19:00:00Z"}})
+
+    def test_unschedule_drops_the_time_and_stays_private(self):
+        code, out = self.run_cli("--unschedule", "--only", "long")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.fake.updates[0][1], {"id": "vid1", "status": self.kept})
+
+    def test_published_video_is_refused(self):
+        self.fake.status["privacyStatus"] = "public"
+        for args in (("--unschedule",), ("--reschedule", "2099-02-01T00:00:00Z")):
+            code, out = self.run_cli(*args, "--only", "long")
+            self.assertEqual(code, 1, out)
+        self.assertEqual(self.fake.updates, [])
+
+    def test_bad_input_changes_nothing(self):
+        for args in (("--reschedule", "2020-01-01T00:00:00Z", "--only", "long"),
+                     ("--reschedule", "2099-02-01T00:00:00", "--only", "long"),
+                     ("--unschedule",), ("--unschedule", "--only", "nope")):
+            self.assertNotEqual(self.run_cli(*args)[0], 0, args)
+        self.assertEqual(self.fake.updates, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

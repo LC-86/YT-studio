@@ -34,7 +34,7 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
   - 审片工作台：依赖安装、类型检查、接口测试（vitest）。
   - 画布底座（`channels/raychui/stage`）：依赖安装、类型检查、测试（下面 6 个文件除外）、第一期源数据一致性核对（`npm run anchors -- check`）和平移自测（`check --shift 10`）。不进快检的是 `front-render`、`previz`、`previz-report`、`render-library`、`validate-zig-cli`、`zig-library`；`paper-tile`、`plane` 里读大文件库的用例在快检里跳过。
   - 检查工具（`channels/raychui/checks`）：`check test`，读大文件库和看成片的用例跳过。
-  - YouTube 上传（`tools/youtube-upload`）：清单到请求体的测试，不联网。快检和全量都跑。
+  - YouTube 上传（`tools/youtube-upload`）：清单到请求体的测试，加对着本机假服务的命令行测试，不联网。快检和全量都跑。
   - 纸面部件库（`channels/raychui/parts`）：只跑 `tests/test_plane.py`。
   - 小炸动作库（`channels/raychui/zig`）：测试都读大文件库，只在全量跑。
 - `full`（全量）：脚本显式设 `RAYCHUI_MEDIA_ROOT`（环境里已设则沿用，否则用主目录的 `samples/raychui/channel-media`；目录不存在就失败）和 `CHECKS_VIDEO=1`，上面这些工程里读大文件库和看成片的用例都跑；只有浏览器检查里要真实样片的 5 条仍按 `REVIEW_DESK_SAMPLE` 跳过。约 8–20 分钟（小炸取用有缓存时短）。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。
