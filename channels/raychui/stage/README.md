@@ -41,6 +41,7 @@ npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧�
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
 npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
+npm run anchors  -- check|compile|lift …                          # 锚点编译器：时间绑在词上的源数据，见下「锚点编译器」
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
@@ -169,6 +170,34 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 
 `render` 先校验数据和素材，不合法时列出全部问题、退出码 1、不写输出文件；加 `--sequence` 时 `--out` 是目录，存 PNG 帧。小炸按动作库取用（`zig.source.kind` 为 `library`）时，`render` 先调动作库 `channels/raychui/zig/zig take` 取用（需要 `uv`；结果缓存在 `.work/zig/`），不需要序列帧素材。有前景小炸（`front`）时同样先取用，按 `front.resolution` 倍重画（默认 2）。`compare` 依赖系统 ffmpeg（带 ssim、psnr 滤镜）。`check:v11` 默认在 Docker 的 linux/amd64 里渲染，约 7 分钟，标准和理由见 docs/v11-parity.md。
 
+### 锚点编译器
+
+期目录的 `source/` 里放源数据：`layout.src.json`、`route.src.json`（和 `data/` 里的同形状，时间位置可以写表达式）和 `script.txt`（配音稿副本，空行分段，段号 P01、P02… 就按它）。编译出 `layout.json`、`route.json`；`words.json` 是正本，只读、原样带过。渲染端不读 `source/`。
+
+```bash
+npm run anchors -- check   --episode <期目录> [--shift <秒>]                      # 编译 source/ 和 data/ 逐值比对，不写文件
+npm run anchors -- compile --episode <期目录> [--words <新 words.json>] --out <新数据目录> [--report <目录>]
+npm run anchors -- lift    --data <数据目录> --script <配音稿> --out <期目录>/source [--report <目录>]   # 从现有 JSON 生成源数据
+```
+
+- `check`：结构和字符串全等、数字差 ≤ 1e-6 算一致（键的顺序不计），汇总行另报布局时间值个数、布局源里 `"=0"` 和不为 0 的绝对秒个数。`--shift` 是自测：全部词后移这么多秒再编译，布局的每个时间值都要跟着后移（`"=0"` 起点除外），写死成绝对秒的会在这里报出来；路线暂不查。
+- `compile`：写出前用底座的校验查一遍产物。
+- `lift`：布局的每个带时间的元素绑到一个词上；路线暂时整份写成 `"=秒数"`。`--report` 写 `lift-report.json`。会覆盖 `--out` 里已有的源数据。
+- 退出码：0 成功；1 有错误（引用解不出、事件成环、配音稿和时间表词数不等、和 `data/` 不一致、产物不合法），不写产物；2 输入有误（参数、缺文件、JSON 语法、`words.json` 不合法）。
+
+**时间表达式**（字符串；基准后可加 `+秒` 或 `-秒`）：
+
+| 写法 | 意思 |
+|---|---|
+| `P06:pay`、`P06:pay#2`、`P06:pay~` | P06 段里第 1 个 pay 的词头；第 2 个；`~` 取词尾 |
+| `P06:[14]`、`P06:^`、`P06:$` | 段内第 14 个词；段首词头；段尾词尾 |
+| `@P06-receipt`、`@outro`、`@名字.end` | 事件：写了 `at` 的元素 id，或 `route.src.json` 顶层 `events` 里的名字 |
+| `=0`、`=623.3` | 绝对秒，不跟配音走 |
+
+词按配音稿比较（小写、弯撇号换直撇号、只留字母数字和撇号）。`words.json` 里超出配音稿的尾部词是段 `OUTRO`。事件名自带 `-数字` 时整串优先当事件名；要写“X 减 1 秒”而另有事件叫 `X-1` 时写 `@X-1.0`。
+
+布局元素可写 `"at": <表达式>`：它自己（和没写 `at` 的子元素）时间字段里的**数字**是相对 `at` 的秒数，字符串各自求值；没有 `at` 的元素里数字是绝对秒。
+
 ## 目录
 
 | 位置 | 内容 |
@@ -178,7 +207,7 @@ npm run short -- make   --data <全片数据目录> --spec <short.json> --assets
 | `fixtures/v11/` | v11 全片的三份数据（纸面部件从部件库 `../parts/` 引用） |
 | `fixtures/minimal/` | 6 秒最小样例 |
 | `fixtures/previz-12/` | 十二个站点、约十分钟的占位预演（测试数据）：占位块、动作库小炸、本期最终整轨与逐词时间表（`words.json` 链接到期目录）；`generate.ts` 生成 |
-| `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`outro.ts`（接片尾结束语）；`short.ts`（竖版 Shorts，改排在 `lib/short.ts`、`list` 和对照图在 `lib/short-list.ts`、音轨在 `lib/short-audio.ts`）；`where.ts`（某时刻画面在哪，算法在 `lib/where.ts`）；`lib/` 里 `render-episode.ts`（渲染流程）、`outro.ts`（接结束语的算法）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |
+| `scripts/` | 命令行：校验、渲染、预演、对比、v11 验收、大文件库同步；`outro.ts`（接片尾结束语）；`short.ts`（竖版 Shorts，改排在 `lib/short.ts`、`list` 和对照图在 `lib/short-list.ts`、音轨在 `lib/short-audio.ts`）；`where.ts`（某时刻画面在哪，算法在 `lib/where.ts`）；`anchors.ts`（锚点编译器，算法在 `lib/anchors/`）；`lib/` 里 `render-episode.ts`（渲染流程）、`outro.ts`（接结束语的算法）、`zig-take.ts`（从动作库取用小炸）、`previz-report.ts`（预演报告） |
 | `media.sha256` | 大文件清单 |
 | `test/` | 自动检查 |
 | `out/`、`.work/` | 渲染产物和临时文件（不进 Git） |
