@@ -111,7 +111,7 @@ describe("lift", () => {
   });
 });
 
-describe("命令", () => {
+describe("命令", {timeout: 60_000}, () => {
   const run = (...args: string[]) => spawnSync("npx", ["tsx", "scripts/anchors.ts", ...args], {cwd: stage, encoding: "utf8"});
 
   /** 用样例 fixtures/minimal 搭一个期目录：数据照抄，配音稿由时间表的词拼出 */
@@ -151,10 +151,15 @@ describe("命令", () => {
     const data = JSON.parse(readFileSync(path.join(dir, "data/layout.json"), "utf8"));
     // 原样当源数据用 = 全部时间写死
     writeFileSync(path.join(dir, "source/layout.src.json"), JSON.stringify(data));
+    // 路线也换成写死的原数据（原样的布局里没有 at，路线不能再引用元素事件）；源里的动作只有最后一个写 end
+    const route = JSON.parse(readFileSync(path.join(dir, "data/route.json"), "utf8"));
+    for (const action of route.zig.actions.slice(0, -1)) delete action.end;
+    writeFileSync(path.join(dir, "source/route.src.json"), JSON.stringify(route));
     expect(run("check", "--episode", dir).status).toBe(0);
     const shift = run("check", "--episode", dir, "--shift", "10");
     expect(shift.status).toBe(1);
     expect(shift.stderr).toContain("平移自测不通过");
+    expect(shift.stderr).toContain("layout.json › ");
   });
 
   it("引用解不出时退出码 1、不写产物；缺文件时退出码 2", () => {

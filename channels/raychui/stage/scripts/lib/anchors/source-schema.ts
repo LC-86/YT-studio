@@ -27,9 +27,23 @@ const group = z.looseObject({elements: z.array(sourceElement)});
 
 export const layoutSourceSchema = z.looseObject({decor: z.array(group).optional(), stations: z.array(group)});
 
+const eventName = z.string().regex(/^\S+$/, "事件名不能含空格");
+/** zig.actions、zig.path、zig.holds、sfx 的项可写 id 成为事件 */
+const named = z.looseObject({id: eventName.optional()});
+
+/** 源里的动作不写 end（= 下一个的开始），只有最后一个写 */
+const actions = z.array(z.looseObject({id: eventName.optional(), end: timeValue.optional()})).superRefine((list, ctx) => {
+  list.forEach((a, i) => {
+    const last = i === list.length - 1;
+    if (last && a.end === undefined) ctx.addIssue({code: "custom", path: [i, "end"], message: "最后一个动作要写 end"});
+    if (!last && a.end !== undefined) ctx.addIssue({code: "custom", path: [i, "end"], message: "动作不写 end（结束 = 下一个动作的开始），只有最后一个写"});
+  });
+});
+
 export const routeSourceSchema = z.looseObject({
-  events: z.record(z.string().regex(/^\S+$/, "事件名不能含空格"), timeValue).optional(),
-  zig: z.looseObject({}),
+  events: z.record(eventName, timeValue).optional(),
+  zig: z.looseObject({actions: actions.optional(), path: z.array(named).optional(), holds: z.array(named).optional()}),
+  sfx: z.array(named).optional(),
 });
 
 // ---------- 时间位置 ----------

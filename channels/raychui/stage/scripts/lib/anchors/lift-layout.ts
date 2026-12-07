@@ -1,17 +1,19 @@
-// 从现有 layout.json / route.json 生成源数据（迁移）。
-// 布局：每个带时间的元素绑到一个词上（at），自己的时间改成相对 at 的秒数。路线：本阶段原样转成 "=秒数"。
+// 从现有 layout.json 生成源数据（迁移）。
+// 布局：每个带时间的元素绑到一个词上（at），自己的时间改成相对 at 的秒数。路线见 lift-route.ts。
 import {round6} from "./expr";
-import {type Slot, childElements, elementTimes, routeTimes, topElements} from "./source-schema";
+import {type Slot, childElements, elementTimes, topElements} from "./source-schema";
 import {type AnchorWord, type WordTable} from "./words";
 
 /** at 之后多远以内的词头优先；离最近词边界超过它的列进报告 */
 const NEAR = 0.6;
 
 export type FarAnchor = {id: string | null; path: string; time: number; distance: number};
+/** 有自己 at 的元素：什么时候出现、在不在站点里（路线的动作和音效挂在它上面） */
+export type Appearance = {id: string; time: number; station: boolean};
 
-const offsetText = (d: number) => (d === 0 ? "" : d > 0 ? `+${d}` : `${d}`);
+export const offsetText = (d: number) => (d === 0 ? "" : d > 0 ? `+${d}` : `${d}`);
 
-const wordRef = (w: AnchorWord, tail: boolean) => {
+export const wordRef = (w: AnchorWord, tail: boolean) => {
   const word = w.norm ? `${w.norm}${w.count > 1 ? `#${w.nth}` : ""}` : `[${w.index}]`;
   return `${w.segment}:${word}${tail ? "~" : ""}`;
 };
@@ -43,9 +45,10 @@ const withAt = (el: Record<string, any>, at: string) => {
   Object.assign(el, Object.fromEntries([...head, ["at", at], ...rest]));
 };
 
-export const liftLayout = (layout: any, table: WordTable): {layout: any; far: FarAnchor[]} => {
+export const liftLayout = (layout: any, table: WordTable): {layout: any; far: FarAnchor[]; appearances: Appearance[]} => {
   const out = structuredClone(layout);
   const far: FarAnchor[] = [];
+  const appearances: Appearance[] = [];
 
   const walk = ({el, path}: {el: any; path: string}, inherited: number | null) => {
     const slots: Slot[] = [];
@@ -61,6 +64,7 @@ export const liftLayout = (layout: any, table: WordTable): {layout: any; far: Fa
       const a = anchorFor(table, own);
       expr = a.expr;
       base = own;
+      if (typeof el.id === "string") appearances.push({id: el.id, time: own, station: path.startsWith("stations")});
       if (a.distance > NEAR) far.push({id: el.id ?? null, path, time: own, distance: a.distance});
     }
     for (const s of slots) {
@@ -72,13 +76,5 @@ export const liftLayout = (layout: any, table: WordTable): {layout: any; far: Fa
     if (expr !== undefined) withAt(el, expr);
   };
   topElements(out).forEach((e) => walk(e, null));
-  return {layout: out, far};
-};
-
-export const liftRoute = (route: any): any => {
-  const out = structuredClone(route);
-  routeTimes(out, (s) => {
-    s.holder[s.key] = `=${round6(s.holder[s.key])}`;
-  });
-  return out;
+  return {layout: out, far, appearances};
 };
