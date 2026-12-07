@@ -7,8 +7,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 RAY="$PWD/channels/raychui"
 EPISODE=../episodes/01-page-three
 
-# 临时文件只放 MySSD，跑完删掉（画布底座的 vitest 另按 test/global-tmp.ts 处理）
-TMPDIR="$(mktemp -d /Volumes/MySSD/80-Runtime/tmp/yt-studio-ci.XXXXXX)"
+# 临时文件放哪由 tools/workdir 决定（RAYCHUI_TMP，默认在 MySSD；盘没挂载就报错），跑完删掉
+WORK="$(PYTHONPATH="$PWD/tools/workdir" python3 -B -c 'from workroot import work_root; print(work_root())')"
+TMPDIR="$(mktemp -d "$WORK/yt-studio-ci.XXXXXX")"
 export TMPDIR
 trap 'rm -rf "$TMPDIR"' EXIT
 
