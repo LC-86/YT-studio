@@ -36,11 +36,14 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
   - 检查工具（`channels/raychui/checks`）：`check test`，读大文件库和看成片的用例跳过。
   - 纸面部件库（`channels/raychui/parts`）：只跑 `tests/test_plane.py`。
   - 小炸动作库（`channels/raychui/zig`）：测试都读大文件库，只在全量跑。
-- `full`（全量）：脚本显式设 `RAYCHUI_MEDIA_ROOT`（环境里已设则沿用，否则用主目录的 `samples/raychui/channel-media`；目录不存在就失败）和 `CHECKS_VIDEO=1`，不跳过任何测试。约 20 分钟。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。
+- `full`（全量）：脚本显式设 `RAYCHUI_MEDIA_ROOT`（环境里已设则沿用，否则用主目录的 `samples/raychui/channel-media`；目录不存在就失败）和 `CHECKS_VIDEO=1`，上面这些工程里读大文件库和看成片的用例都跑；只有浏览器检查里要真实样片的 5 条仍按 `REVIEW_DESK_SAMPLE` 跳过。约 8–20 分钟（小炸取用有缓存时短）。每晚后台运行一次，发布或对外之前再运行一次。合并不追加检查。
   - 审片工作台：快检内容，加浏览器检查（Playwright，本机无头运行，浏览器装在 `PLAYWRIGHT_BROWSERS_PATH`，未设置时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`）。
   - 画布底座：依赖安装、类型检查、全部测试文件（含渲染和十分钟预演）、一致性核对和平移自测。
   - 检查工具、小炸动作库、纸面部件库：`check test`、`zig test`、`parts test` 全部。
 - 新增的画布底座和检查工具测试默认进快检；要渲染、要大文件库或慢的，在测试里按 `RAYCHUI_MEDIA_ROOT` 跳过，或在 `tools/ci.sh` 里排除。新增的部件库测试默认只进全量。
+- 已知红灯（2026-12-07 接入时发现，尚未修，修好后删掉本条）：
+  - 全量 `channels/raychui/stage/test/render-library.test.ts`：渲染命令清理临时目录时偶发 `ENOTEMPTY`，命令以失败退出（`scripts/lib/render-episode.ts` 的 `tmp.done()`）。
+  - 快检和全量 `tools/review-desk/test/media.test.ts`：机器忙时偶发 `ECONNRESET`（测试在请求之间同步生成长视频）。单独重跑该文件可区分。
 - 测试一律不弹窗口、不抢鼠标键盘：浏览器检查的无头模式写死在 `tools/review-desk/playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。
 
 ## 提交与推送
