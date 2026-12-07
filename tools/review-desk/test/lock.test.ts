@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -121,4 +121,44 @@ describe("状态目录独占（G2）", () => {
     servers.push(b);
     expect(JSON.parse(readFileSync(join(stateDir, "server.lock"), "utf8")).pid).toBe(process.pid);
   });
+  it("进程号被无关进程占用的陈旧锁：按启动时间认出它不是写锁的工作台，直接接管，不拒绝启动", async () => {
+    const unrelated = spawn("sleep", ["30"]); // 活着的无关进程，占着“旧工作台”的进程号
+    try {
+      const stateDir = join(work, `state-${n++}`);
+      mkdirSync(stateDir, { recursive: true });
+      // 锁记的是很久以前启动的工作台；这个进程是刚刚才启动的
+      writeFileSync(join(stateDir, "server.lock"), JSON.stringify({ pid: unrelated.pid, startedAt: "2020-01-01T00:00:00Z", url: null }));
+      const a = await startServer({ stateDir, port: 0 });
+      servers.push(a);
+      expect(JSON.parse(readFileSync(join(stateDir, "server.lock"), "utf8")).pid).toBe(process.pid);
+    } finally {
+      unrelated.kill();
+    }
+  });
+
+  it("两个进程同时接管同一把陈旧锁：每一轮只有一个拿到，另一个被拒", async () => {
+    const dead = spawnSync(process.execPath, ["-e", "process.stdout.write(String(process.pid))"], { encoding: "utf8" });
+    const rounds = Array.from({ length: 3 }, () => {
+      const stateDir = join(work, `state-${n++}`);
+      mkdirSync(stateDir, { recursive: true });
+      writeFileSync(join(stateDir, "server.lock"), JSON.stringify({ pid: Number(dead.stdout), startedAt: "2020-01-01T00:00:00Z", url: null }));
+      return stateDir;
+    });
+    const startAt = Date.now() + 3000; // 给 tsx 启动留够时间，之后所有进程同时起跑
+    const children: ReturnType<typeof spawn>[] = [];
+    const run = (stateDir: string) =>
+      new Promise<string>((resolve) => {
+        const child = spawn(tsx, [join(here, "support", "take-lock.ts"), stateDir, String(startAt)]);
+        children.push(child);
+        let out = "";
+        child.stdout.on("data", (d) => {
+          out += d;
+          if (out.includes("\n")) resolve(out.trim()); // 有结果了（赢家此后继续占着锁）
+        });
+        child.on("close", () => resolve(out.trim()));
+      });
+    const results = await Promise.all(rounds.flatMap((dir) => [run(dir), run(dir)]));
+    for (const c of children) c.stdin?.end(); // 全部有结果后才让赢家退出
+    for (let i = 0; i < rounds.length; i++) expect([results[2 * i], results[2 * i + 1]].sort(), `第 ${i} 轮`).toEqual(["lost", "won"]);
+  }, 30_000);
 });

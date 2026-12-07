@@ -175,8 +175,16 @@ export class DraftSync {
    * 只有当前本地内容确实已被服务端确认才返回修订号。
    */
   async flush(): Promise<number> {
+    const loading = () => !this.lost && (!this.loadedDraft || this.queue.some((op) => op.kind === "acquire" || op.kind === "reload"));
+    // 草稿读取正在进行（排着队或在路上）：等它读完再判断，不让主编再点一次。读取失败、失去编辑权时队列会停下，不会一直等。
+    if (loading() && !this.failed && (this.busy || this.queue.length > 0)) {
+      await new Promise<void>((resolve) => {
+        this.waiters.push(resolve);
+        this.notify();
+      });
+    }
     const shownDraft = this.loadedDraft;
-    if (!this.lost && (!shownDraft || this.queue.some((op) => op.kind === "acquire" || op.kind === "reload"))) {
+    if (loading()) {
       if (this.failed) throw new Error(`草稿没有保存成功，没有提交：${this.failed}。请点“重试保存”，确认草稿内容后再提交`);
       throw new Error("草稿还在载入，没有提交。请等完整草稿显示后再提交");
     }

@@ -15,7 +15,7 @@ npm start          # 构建网页（首次）、启动服务并在浏览器打�
 
 可选：`--no-open`（或 `REVIEW_DESK_NO_OPEN=1`）不自动打开浏览器；`--port=N` / `REVIEW_DESK_PORT`；`REVIEW_DESK_STATE_DIR` 指定本机状态目录（默认 `~/.review-desk`；测试指向临时目录）。需要本机有 `ffmpeg`/`ffprobe`。网页源码改动后运行 `npm run build`。
 
-**状态目录独占**（`server/lock.ts`）：服务启动的第一件事，在任何恢复、清理、监听之前，对状态目录取得独占锁——原子创建 `<状态目录>/server.lock`（记进程号和地址）。锁被存活进程持有时（哪怕端口不同，只要用同一个状态目录），后来的服务打印“已有审片工作台在运行（进程号、地址）”并以非零码退出，**不改动状态目录里的任何东西**（否则它会把前一个服务正在进行的提交日志当成遗留清掉）；持有者已不存在的陈旧锁（含写了一半的损坏锁文件）自动接管；正常关闭（含 Ctrl-C）时释放，启动中途失败（如端口被占）也释放。因此状态目录在启动时就会被创建，里面只有 `server.lock`，用到状态时才有别的文件。
+**状态目录独占**（`server/lock.ts`）：服务启动的第一件事，在任何恢复、清理、监听之前，对状态目录取得独占锁——原子创建 `<状态目录>/server.lock`（记进程号和地址）。锁被存活进程持有时（哪怕端口不同，只要用同一个状态目录），后来的服务打印“已有审片工作台在运行（进程号、地址）”并以非零码退出，**不改动状态目录里的任何东西**（否则它会把前一个服务正在进行的提交日志当成遗留清掉）；持有者已不存在的陈旧锁（含写了一半的损坏锁文件）自动接管；进程号被无关进程占用的也算陈旧（对照该进程的启动时间和锁里记的启动时间，晚得多就不是同一个工作台），多个进程同时接管同一把陈旧锁时，靠原子创建的 `server.lock.takeover` 目录保证只有一个删锁，其余的重新判断后被拒；正常关闭（含 Ctrl-C）时释放，启动中途失败（如端口被占）也释放。因此状态目录在启动时就会被创建，里面只有 `server.lock`，用到状态时才有别的文件。
 
 本机状态目录里存：登记（`registrations/`）、已提交状态（`registration-status/`）、草稿（`drafts/`）、送达状态（`delivery/`）、审片上下文（`contexts/`）、落盘后的后续步骤（`submissions/`）、时间表对应关系（`transcripts.json`）、截图（`screenshots/`）。都不在任何仓库检出里。
 
@@ -100,7 +100,7 @@ npm run register -- \
 - `delivery`：`{reviewId, ticket, verdict, annotationCount, recordPath, relPath, delivered, git:{state, error, code, commit, branch, remote}, comment:{state, error}}`。`state` 为 `done`/`failed`/`pending`/`waiting`（评论在等推送成功）。`git.code`：`detached_head`/`no_remote`/`ambiguous_remote`/`branch_changed`/`commit_failed`/`push_rejected`/`push_failed`/`push_unverified`。
 - 重试：`POST /api/deliveries/:意见id/retry`，幂等，只补做没成功的步骤（推送成功、评论失败时只发评论，不产生第二次提交；两步都成功时什么都不做）。`GET /api/deliveries`（只列未送达的，`?status=all` 含已送达）、`GET /api/deliveries/:意见id`。
 - 界面：提交完成面板显示“已送达/未送达”、两步各自的状态和原因、重试按钮；首页（没有打开视频时）列出所有未送达的意见，服务重启后仍在，可重试。手动选片的提交只说明没有 Git 提交和评论。登记的仓库若是空 `git init`（没有远端），会显示未送达，属正常。
-- GitHub 登录：服务启动时检查一次，`GET /api/github/status` 每次查询都重新检查（运行一次 `gh auth status`）；未登录时首页显示提醒。未登录不影响标注、落盘和 Git 推送，只会让评论这一步未送达（登录后重试）。
+- GitHub 登录：服务启动时检查一次，`GET /api/github/status` 每次查询都重新检查（运行一次 `gh auth status --active --hostname github.com`，只看 github.com 上当前使用的账号；本机另有失效账号不会误报未登录）；未登录时首页显示提醒。未登录不影响标注、落盘和 Git 推送，只会让评论这一步未送达（登录后重试）。
 - 评论出口可替换（`server/outlets.ts`）：`startServer` 默认用假出口 `FakeCommentOutlet`（记录要发的内容，可模拟失败、卡住、未登录），**只有 `npm start`（`server/main.ts`）才传真实的 `ghCommentOutlet()`**。测试和浏览器检查绝不碰真实 GitHub；真实 `gh` 和真实远端推送从未在自动测试里运行过。
 
 ## 返修登记与复审
@@ -193,10 +193,11 @@ npm run register -- \
 
 | 接口 | 说明 |
 |---|---|
+| `POST /api/videos/:sha256/edit` `{contextId}` | 重新取得这个版本的编辑权（页面被别的页面接管后点“在这里继续编辑”）；复审上下文取得时服务端同时补回被手动模式删掉的带入标注。之后页面要重新读完整草稿 |
 | `GET /api/videos/:sha256/draft` | 草稿 `{sha256, revision, fps, frameCount, annotations}`（响应头 `x-draft-revision` 同）；没写过则为空列表；既没打开过也没有草稿则 404 |
-| `POST /api/videos/:sha256/draft/annotations?baseRevision=N&opId=<标识>` | 新建，`{startFrame, endFrame?, rect?, text?, destination?}`，201 |
-| `PATCH …/annotations/:id?baseRevision=N&opId=<标识>[&context=<contextId>]` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除；带入标注的锁定见[返修登记与复审](#返修登记与复审) |
-| `DELETE …/annotations/:id?baseRevision=N&opId=<标识>[&context=<contextId>]` | 删除，204。写草稿的请求都要带 `baseRevision` 和 `opId`（见上），写响应头 `x-draft-revision` 是写入后的修订号 |
+| `POST /api/videos/:sha256/draft/annotations?baseRevision=N&context=<contextId>&opId=<标识>` | 新建，`{startFrame, endFrame?, rect?, text?, destination?}`，201 |
+| `PATCH …/annotations/:id?baseRevision=N&context=<contextId>&opId=<标识>` | 修改出现的字段，`endFrame`/`rect` 传 `null` 清除；带入标注的锁定见[返修登记与复审](#返修登记与复审) |
+| `DELETE …/annotations/:id?baseRevision=N&context=<contextId>&opId=<标识>` | 删除，204。写草稿的请求都要带 `baseRevision`、`context` 和 `opId`（见上；缺 `context` 为 400 `context_required`，不是当前编辑上下文为 409 `not_editor`），写响应头 `x-draft-revision` 是写入后的修订号 |
 
 登记：
 
@@ -223,6 +224,7 @@ npm run register -- \
 - `npm test`：vitest（含 `guard` 请求防护、`picker` 文件选择出口、`contexts` 审片上下文、`draft-revision` 草稿修订号与操作标识、`editor` 单一编辑者、`lock` 状态目录独占、`video-change` 视频文件变化、`record-dir` 记录目录边界、`media` 固定帧率、`sentences` 取句判断），起真实服务，现场用 ffmpeg 生成小视频，真实运行 ffprobe 与 `shasum -a 256` 对照；Git 用临时仓库加本机裸仓库做远端；评论走假出口。直接在本机运行。
 - 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
+- **测试的临时文件在外置盘**：`npm test` 和 `npm run test:e2e` 开始前建 `/Volumes/MySSD/80-Runtime/tmp/review-desk-tests/run-<进程号>-xxxx/` 并把 `TMPDIR` 指向它（`test/support/tmp-root.ts`，vitest 的 `globalSetup` 和 Playwright 的 `globalSetup` 共用），测试里的所有临时目录都落在这里，结束时整个目录删除；上次被强行中断留下的（进程已不在）下次启动时顺手清掉。外置盘没挂载直接报错，不回落写内置盘。
 - 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）在本机**无头**运行，不弹窗口、不抢鼠标键盘：无头模式写死在 `playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。需要本机有 ffmpeg 和 git。
 
   ```bash

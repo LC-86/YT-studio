@@ -39,7 +39,9 @@ export function ghCommentOutlet(opts: { bin?: string; timeoutMs?: number } = {})
     });
   const loginStatus = async () => {
     try {
-      await run(["auth", "status"], process.cwd());
+      // 只看 github.com 上当前使用的账号：不加这两个参数，gh 会检查本机登记的所有账号和主机，
+      // 任何一个失效（如旧账号的令牌过期）就退出 1，发评论用的账号明明正常也被误判为未登录。
+      await run(["auth", "status", "--active", "--hostname", "github.com"], process.cwd());
       return { loggedIn: true, message: "已登录 GitHub" };
     } catch (e) {
       const err = e as Error & { stderr?: string; code?: string };

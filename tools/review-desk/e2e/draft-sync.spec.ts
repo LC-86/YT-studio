@@ -414,3 +414,25 @@ test("有改动被服务端拒绝作废后：第一次提交被拦下提示，�
   await page.getByTestId("submit").click(); // 确认过页面内容，再提交
   await expect(page.getByTestId("submit-done")).toBeVisible();
 });
+
+test("点提交时草稿读取还在路上：等读完再提交，不要求主编再点一次", async ({ page }) => {
+  await openVideo(page);
+  await newAnnotation(page, 1);
+  await page.getByTestId("annotation-text").fill("等待期间提交");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("save-state")).toHaveText("草稿已自动保存");
+
+  // 重新打开：这次读草稿被拖慢 1.5 秒，在这期间点提交
+  await page.route("**/api/videos/*/draft", async (route) => {
+    if (route.request().method() === "GET") await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+  });
+  await openVideo(page);
+  await page.getByTestId("verdict-needs-revision").check();
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("submit-done")).toBeVisible({ timeout: 10_000 });
+  const files = records();
+  expect(files).toHaveLength(1);
+  const record = JSON.parse(readFileSync(join(dirname(video), files[0]), "utf8"));
+  expect(record.annotations.map((a: { text: string }) => a.text)).toEqual(["等待期间提交"]);
+});
