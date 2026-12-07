@@ -23,18 +23,33 @@ import youtube_api  # noqa: E402
 
 SUBSCRIBE = ("If you enjoyed this video, please like, share, save, and subscribe. "
              "If there's something you'd like me to cover, leave it in the comments.")
-OLD_DESCRIPTION = ("Old opening about Claude Code.\nFull article: https://www.patreon.com/posts/123\n\n"
+OLD_DESCRIPTION = ("Old opening about Claude Code.\nFull article: https://www.patreon.com/posts/123\n"
+                   "Repo: https://github.com/example/skills\n\n"
                    "00:00 Start\n01:30 Middle\n12:05 End\n\n#ClaudeCode #AI #Coding")
-NEW_DESCRIPTION = ("Claude Code tips for beginners.\nFull article: https://www.patreon.com/posts/123\n\n"
+NEW_DESCRIPTION = ("Claude Code tips for beginners.\nRepo: https://github.com/example/skills\n\n"
                    f"00:00 Why\n01:30 How\n12:05 Wrap-up\n\n{SUBSCRIBE}\n\n#ClaudeCode #AI #Coding")
+
+
+def make_set(title, line1, line2, expression, prop):
+    return {"title": title, "titleZh": "中文", "angle": "角度",
+            "thumbnail": {"line1": line1, "line2": line2, "textZh": "中文", "expression": expression,
+                          "prop": prop, "logo": None}}
+
+
 PACKAGE = {
-    "videoId": "aaa", "mainKeyword": "Claude Code", "title": "Claude Code: Three New Habits",
-    "titleZh": "三个新习惯", "titleUnchanged": False,
-    "alternates": ["Claude Code: Stop Guessing", "Claude Code: Start Here"],
+    "videoId": "aaa", "mainKeyword": "Claude Code", "titleUnchanged": False,
+    "sets": [make_set("Claude Code: Three New Habits", "STOP DOING", "THIS [3x]", "震惊", "a notebook"),
+             make_set("Claude Code: Stop Guessing", "NO MORE", "[GUESS]", "怀疑", "a magnifying glass"),
+             make_set("Claude Code: Start Here", "START", "[HERE]", "得意", "a map")],
     "description": NEW_DESCRIPTION, "tags": ["claude code", "ai coding"],
-    "thumbnail": {"line1": "STOP DOING", "line2": "THIS [3x]", "textZh": "别再这样", "expression": "震惊",
-                  "prop": "a notebook", "logo": None},
 }
+
+
+def with_title(package, title, number=0):
+    """换掉第 number+1 套的标题，其余照旧。"""
+    changed = copy.deepcopy(package)
+    changed["sets"][number]["title"] = title
+    return changed
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -125,7 +140,7 @@ class RepackageCase(unittest.TestCase):
         self.write(self.root / "secrets/token.json", json.dumps({"refresh_token": "r"}))
         self.write(self.batch / "config.json", json.dumps({
             "channelHandle": "@raychuiai", "exclude": ["ep1"], "minDurationSeconds": 181,
-            "forbiddenNames": ["Gary Chen"], "protectedViews": 500}))
+            "forbiddenNames": ["Gary Chen"], "forbiddenWords": {"patreon": "已去掉 Patreon 链接"}}))
 
     def write(self, path, content):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -212,42 +227,65 @@ class CheckTest(RepackageCase):
         def description(old, new):
             return lambda p: p.update(description=p["description"].replace(old, new))
 
-        def thumb(**values):
-            return lambda p: p["thumbnail"].update(values)
+        def title(text, number=0):
+            return lambda p: p["sets"][number].update(title=text)
+
+        def thumb(number=0, **values):
+            return lambda p: p["sets"][number]["thumbnail"].update(values)
 
         cases = {
-            "标题超长": lambda p: p.update(title="Claude Code: " + "x" * 58),
-            "标题里没有 mainKeyword": lambda p: p.update(title="Codex: Three Habits"),
-            "要在 40 以内": lambda p: p.update(title="The Three Habits I Wish I Had From Claude Code"),
-            "标题里有 # < >": lambda p: p.update(title="Claude Code: Habits #ai"),
+            "第 1 套标题超长": title("Claude Code: " + "x" * 58),
+            "第 3 套标题里没有 mainKeyword": title("Codex: Three Habits", 2),
+            "要在 40 以内": title("The Three Habits I Wish I Had From Claude Code"),
+            "第 2 套标题里有 # < >": title("Claude Code: Habits #ai", 1),
+            "第 1 套和第 2 套的标题一样": title("Claude Code - Stop Guessing!"),
             "titleUnchanged 为真": lambda p: p.update(titleUnchanged=True),
-            "titleUnchanged 为假": lambda p: p.update(title="Claude Code: Old Title aaa"),
+            "titleUnchanged 为假": title("Claude Code: Old Title aaa"),
+            "sets 要有 1–3 套": lambda p: p["sets"].append(copy.deepcopy(p["sets"][0])),
             "描述超长": description("Why", "x" * 5000),
             "描述里有 < >": description("Why", "<Why>"),
             "前 200 个字符": description("Claude Code tips", "x" * 200 + " Claude Code tips"),
-            "少了旧网址": description("posts/123", "posts/1234"),
+            "少了旧网址": description("example/skills", "example/other"),
+            "描述里出现禁用词 patreon": description("Repo:", "Patreon: https://www.patreon.com/posts/123\nRepo:"),
             "章节时间": description("01:30 How\n", ""),
             "订阅引导": description("please like", "like"),
             "话题标签": description("#AI #Coding", "#AI"),
             "标签超长": lambda p: p.update(tags=["claude code", "x" * 500]),
             "标签里没有 mainKeyword": lambda p: p.update(tags=["ai coding"]),
-            "第 1 行超长": thumb(line1="STOP DOING IT"),
-            "第 2 行超长": thumb(line2="THESE [30x]"),
+            "第 1 套缩略图第 1 行超长": thumb(line1="STOP DOING IT"),
+            "第 2 套缩略图第 2 行超长": thumb(1, line2="THESE [30x]"),
             "一对方括号": thumb(line2="THIS 3x"),
             "表情": thumb(expression="开心"),
-            "标题里出现禁用名": lambda p: p.update(title="Claude Code: gary chen Way"),
+            "第 1 套和第 3 套的表情一样": thumb(2, expression="震惊"),
+            "第 2 套和第 3 套的主题物一样": thumb(2, prop="A Magnifying Glass"),
+            "第 1 套和第 2 套的缩略图文案一样": thumb(1, line1="STOP DOING", line2="[THIS] 3x"),
+            "标题里出现禁用名": title("Claude Code: gary chen Way", 1),
+            "缩略图文案里出现禁用词": thumb(2, line1="PATREON"),
             "缺字段": lambda p: p.pop("tags"),
+            "sets 第 2 套 thumbnail": lambda p: p["sets"][1].pop("thumbnail"),
         }
         for reason, change in cases.items():
             with self.subTest(reason):
                 self.assert_rejected(reason, change)
 
-    def test_protected_video_keeps_the_keyword_where_it_was(self):
-        package = {**PACKAGE, "videoId": "-top"}
+    def test_keyword_ignores_case_and_punctuation(self):
+        package = {**copy.deepcopy(PACKAGE), "mainKeyword": "grill me skill", "tags": ["grill-me skill", "ai"]}
+        package["description"] = "The /grill-me skill, explained." + package["description"][len("Claude Code tips for beginners."):]
+        for number, item in enumerate(package["sets"]):
+            item["title"] = item["title"].replace("Claude Code", "/grill-me Skill")
+        code, out = self.check(package)
+        self.assertEqual(code, 0, out)
+
+    def test_one_set_is_enough_and_old_patreon_link_may_go(self):
+        package = {**copy.deepcopy(PACKAGE), "sets": PACKAGE["sets"][:1]}
+        self.assertNotIn("patreon", package["description"])
+        code, out = self.check(package)
+        self.assertEqual(code, 0, out)
+
+    def test_high_view_video_may_change_its_keyword_and_title(self):
+        package = {**with_title(PACKAGE, "Use Claude Code: Habits"), "videoId": "-top"}
         code, out = self.check(package, video_id="-top")
         self.assertEqual(code, 0, out)
-        self.assert_rejected("位置变了", lambda p: p.update(title="Use Claude Code: Habits"), package, "-top")
-        self.assert_rejected("不在旧标题里", lambda p: p.update(mainKeyword="Three New Habits"), package, "-top")
 
     def test_keywords_must_differ_across_the_batch(self):
         self.put_package({**PACKAGE, "videoId": "-top", "mainKeyword": "claude code"}, "-top")
@@ -261,53 +299,65 @@ class CheckTest(RepackageCase):
         self.assertIn("还没有 package.json 1 条", out)
         self.assertEqual(self.run_cli("check", "--only=nope")[0], 1)
 
-    def test_final_needs_every_video_and_a_matching_thumbnail(self):
+    def test_final_needs_every_video_and_a_distinct_matching_thumbnail_for_each_set(self):
         code, out = self.run_cli("check", "--final")
         self.assertEqual(code, 1, out)
         self.assertIn("-top  不通过：没有 package.json", out)
-
-        def finished(data):
-            self.write(self.media / "t.png", data)
-            return {**PACKAGE, "thumbnail": {**PACKAGE["thumbnail"], "file": "t.png",
-                                             "sha256": hashlib.sha256(data).hexdigest()}}
 
         def png(width, height, size=100):
             head = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", width, height)
             return head.ljust(size, b"\0")
 
+        def finished(first, others=(png(1280, 720, 101), png(1280, 720, 102))):
+            package = copy.deepcopy(PACKAGE)
+            for number, data in enumerate((first, *others)):
+                name = f"t{number}.png"
+                self.write(self.media / name, data)
+                package["sets"][number]["thumbnail"].update(file=name, sha256=hashlib.sha256(data).hexdigest())
+            return package
+
         code, out = self.check(finished(png(1280, 720)), "--final")
         self.assertEqual(code, 0, out)
-        for data, reason in ((png(1920, 1080), "1280×720"), (png(1280, 720, 2_000_001), "超过 2 MB")):
+        for data, reason in ((png(1920, 1080), "第 1 套缩略图要是 1280×720"), (png(1280, 720, 2_000_001), "超过 2 MB"),
+                             (png(1280, 720, 101), "第 1 套和第 2 套是同一张缩略图")):
             code, out = self.check(finished(data), "--final")
             self.assertEqual(code, 1, out)
             self.assertIn(reason, out)
         package = finished(png(1280, 720))
-        self.write(self.media / "t.png", png(1280, 720, 101))
+        package["sets"][2]["thumbnail"]["file"] = None
+        code, out = self.check(package, "--final")
+        self.assertIn("第 3 套缩略图 thumbnail.file 还没填", out)
+        package = finished(png(1280, 720))
+        self.write(self.media / "t0.png", png(1280, 720, 103))
         code, out = self.check(package, "--final")
         self.assertIn("校验值", out)
         self.assertEqual(code, 1, out)
 
 
 class PageTest(RepackageCase):
-    def test_page_shows_old_and_new_and_marks_the_rest_as_todo(self):
+    def test_page_shows_old_and_all_new_sets_and_marks_the_rest_as_todo(self):
         self.snapshot()
         self.put_package(PACKAGE)
         code, out = self.run_cli("page")
         self.assertEqual(code, 0, out)
         page = (self.batch / "compare.html").read_text()
-        for text in ("Claude Code: Old Title aaa", "Claude Code: Three New Habits", "Claude Code: Old Title -top",
-                     "old-thumbs/-top.jpg", "待做", "搜索页模拟：未生成", "保护档", "共 2 条：1 条改了标题，0 条标题不变，1 条待做"):
+        for text in ("Claude Code: Old Title aaa", "Claude Code: Three New Habits", "Claude Code: Stop Guessing",
+                     "Claude Code: Start Here", "第 1 套（默认）", "第 3 套（测试和比较）", "THIS [3x]", "[GUESS]",
+                     "主关键词到第 11 个字符", "Claude Code: Old Title -top", "old-thumbs/-top.jpg", "待做",
+                     "搜索页模拟：未生成", "已去掉 Patreon 链接", "共 2 条：1 条改了标题，0 条标题不变，1 条待做"):
             self.assertIn(text, page)
+        self.assertNotIn("保护档", page)
 
     def test_unchanged_title_reason_and_search_screenshots(self):
         self.snapshot()
-        self.put_package({**PACKAGE, "title": "Claude Code: Old Title aaa", "titleUnchanged": True})
+        self.put_package({**with_title(PACKAGE, "Claude Code: Old Title aaa"), "titleUnchanged": True})
         self.write(self.batch / "videos/aaa/改版说明.md", "# 说明\n\n## 和旧版差在哪\n\n旧标题已经合规。\n\n## 其他\n\n别的\n")
-        shot = self.write(self.media / "repackage/20261207/work/aaa/serp/thumb-dark.png", b"png")
+        serp = self.media / "repackage/20261207/work/aaa/serp"
+        shots = [self.write(serp / name, b"png") for name in ("old-light.png", "thumb-a-dark.png", "thumb-c-light.png")]
         code, out = self.run_cli("page", "--only=aaa")
         self.assertEqual(code, 0, out)
         page = (self.batch / "compare.html").read_text()
-        for text in ("标题不变", "旧标题已经合规。", shot.as_uri()):
+        for text in ("标题不变", "旧标题已经合规。", *(shot.as_uri() for shot in shots)):
             self.assertIn(text, page)
         self.assertNotIn("别的", page)
         self.assertNotIn("Old Title -top", page)

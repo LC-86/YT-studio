@@ -1,43 +1,73 @@
 {
   "videoId": "yrp9mIYF1zM",
-  "mainKeyword": "how to use matt pocock skills",
-  "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
-  "titleZh": "Matt Pocock 技能怎么用（v1.3）：用完 /grill-me 之后有什么新东西",
-  "titleUnchanged": true,
-  "alternates": [
-    "How to Use Matt Pocock Skills: implement-spec, pr and retro",
-    "How to Use Matt Pocock Skills v1.3: Let AI Run Your Tickets"
+  "mainKeyword": "grill me skill",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "/grill-me Skill: What Matt Pocock Added After the Grilling",
+      "titleZh": "/grill-me 技能：被 AI 拷问完之后，Matt Pocock 新加了什么",
+      "angle": "处境：已经在用 /grill-me 的人，想知道拷问完之后接什么；顺带点出 v1.3 的新东西",
+      "thumbnail": {
+        "line1": "/GRILL-ME",
+        "line2": "[STEP 1]",
+        "textZh": "/grill-me 只是第 1 步",
+        "expression": "坏笑",
+        "prop": "a big barbecue spatula held up beside his cheek in one gloved hand, with a chunky coral handle and a flat near-black metal head with three long slots cut in it; no text, letters, numbers or logo on it",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "/grill-me Skill: Matt Pocock's Full Workflow, From Grill to Retro",
+      "titleZh": "/grill-me 技能：Matt Pocock 的完整工作流，从拷问到复盘",
+      "angle": "方法框架：从 grill 到 retro 的整条闭环；带次关键词 matt pocock skills、长尾 matt pocock skills workflow",
+      "thumbnail": {
+        "line1": "/GRILL-ME",
+        "line2": "[+3] NEW",
+        "textZh": "/grill-me 之后，又多了 3 个新技能",
+        "expression": "震惊",
+        "prop": "a big thick coral circular arrow bent into an almost closed loop, with one bold arrowhead chasing its own tail, held up beside his cheek in one gloved hand like a ring; no text, letters or numbers on it",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "/grill-me Skill: Then /implement-spec Runs All 10 Tickets",
+      "titleZh": "/grill-me 技能：接着一条 /implement-spec 跑完全部 10 张任务卡",
+      "angle": "具体技巧：一条 /implement-spec 命令让代理跑完一整批任务卡；带长尾 implement spec matt pocock",
+      "thumbnail": {
+        "line1": "/GRILL-ME",
+        "line2": "GO [AFK]",
+        "textZh": "/grill-me 之后，放手离开键盘",
+        "expression": "得意",
+        "prop": "a small coral travel suitcase with a white handle and two white straps, held up beside his cheek by its handle in one gloved hand; no text, letters, numbers, stickers or logo on it",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    }
   ],
-  "description": "Matt Pocock skills v1.3 adds implement-spec, pr and retro. Here is how to use Matt Pocock skills after the grill-me skill to run tickets and review AI work.\nFull article with the tools and prompts: https://www.patreon.com/posts/174722954\n\nWhat you'll learn:\n- How the implement-spec skill maps which tickets depend on which, then sends subagents to work in parallel, each in its own git worktree\n- The prompt trick to get Claude Code subagents working in parallel without Matt's skills\n- Why the AI code review bottleneck is now how fast humans can review, and how the pr skill makes the AI show evidence, whether the change can be rolled back and how much it could affect\n- How the retro skill finds token and context waste, which mistakes to turn into lint rules, and why Matt Pocock says never to fully automate it\n- The full Matt Pocock skills workflow, from grill-me to retro, and how to adapt pr and retro for non-technical reviewers\n\nChapters\n00:00 What's New in Matt Pocock Skills v1.3\n01:13 Recap: The grill-me Skill Workflow\n02:04 implement-spec: One Command, Ten Tickets\n03:57 Parallel Subagents in Git Worktrees\n05:30 pr Skill: The AI Code Review Bottleneck\n10:20 retro Skill: Token and Context Waste\n14:05 The Full Matt Pocock Skills Workflow\n\nSources\n- Matt Pocock, mattpocock/skills, the open-source skill set covered in this video (grill-me, to-spec, to-tickets, implement, implement-spec, pr, retro): https://github.com/mattpocock/skills\n- Claude Code and Sandcastle are the tools Matt Pocock named for running tickets in parallel.\n\nNotes\nSpec 87 and tickets 88 to 97 are an example. The exchange with Matt Pocock about worktrees is retold. The plain-language pr and retro skills are adaptations for non-technical reviewers, not part of Matt Pocock's set. \"Three times as long, compressed to a third\" is an illustration, not a benchmark.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#HowToUseMattPocockSkills #MattPocock #AICoding #ClaudeCode",
+  "description": "The /grill-me skill is only step one of the Matt Pocock skills workflow.\nVersion 1.3 adds three skills for what comes after it: implement-spec, pr and retro.\n\n• How to use Matt Pocock skills end to end: the Matt Pocock grill-me skill draws out your edge cases, to-spec writes them down, to-tickets splits the work and implement builds it.\n• implement-spec: one command maps which tickets depend on which, then sends subagents to work in parallel, each in its own git worktree.\n• The prompt that gets the same parallel work out of your agent, even without Matt's skills.\n• The pr skill: why human review is now the AI code review bottleneck, and how it makes the AI show evidence, whether a change can be rolled back and how much could break.\n• The retro skill: how it finds wasted tokens and context gaps, which mistakes become lint rules, and why you should never fully automate it.\n\nChapters\n00:00 What's New After /grill-me in v1.3\n01:13 Recap: The Workflow /grill-me Starts\n02:04 implement-spec: One Command, Ten Tickets\n03:57 Run Tickets in Parallel With Subagents\n05:30 pr Skill: Review AI Code in Seconds\n10:20 retro Skill: Find Wasted Tokens\n14:05 The Full Loop, From Grill to Retro\n\nSources\n• Matt Pocock, mattpocock/skills, the open-source skill set covered in this video (grill-me, grill-with-docs, to-spec, to-tickets, implement, implement-spec, pr, retro): https://github.com/mattpocock/skills\n• Claude Code and Sandcastle are the tools Matt Pocock named for running tickets in parallel.\n\nNotes\nSpec 87 and tickets 88 to 97 are an example. The exchange with Matt Pocock about worktrees is retold, and implement-tickets is the narrator's own skill. The plain-language pr and retro skills are the narrator's adaptations for non-technical reviewers, not part of Matt Pocock's set. \"Three times as long, compressed to a third\" is an illustration, not a benchmark.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#GrillMeSkill #MattPocock #AICoding #ClaudeCode",
   "tags": [
-    "how to use matt pocock skills",
-    "matt pocock skills",
     "grill me skill",
-    "implement spec matt pocock",
+    "matt pocock skills",
+    "matt pocock grill me",
+    "grill me claude code",
+    "how to use matt pocock skills",
+    "grill me skill matt pocock",
+    "matt pocock grill me skill",
+    "grill me skill claude code",
     "matt pocock skills workflow",
+    "grill with docs",
+    "implement spec matt pocock",
+    "how to use grill me claude code",
     "matt pocock skills explained",
-    "matt pocock skills tutorial",
-    "implement-spec skill",
-    "claude code subagents parallel",
-    "claude code git worktrees",
-    "ai code review bottleneck",
-    "claude code pull request review",
-    "matt pocock retro",
-    "matt pocock sandcastle",
-    "matt pocock skills 1.3",
+    "grill-me skill",
     "matt pocock",
-    "matt pocok skills",
-    "mat pocock skills",
-    "matt pocock skils"
-  ],
-  "thumbnail": {
-    "line1": "GRILL, THEN",
-    "line2": "GO [AFK]",
-    "textZh": "先让 AI 拷问你，然后放手离开键盘",
-    "expression": "得意",
-    "prop": "a big chunky coral coffee mug held up beside his cheek in one gloved hand, with three short wavy near-black steam lines rising from it; the mug is plain coral with a white rim, no text, letters, numbers or logo on it",
-    "logo": null,
-    "file": null,
-    "sha256": null
-  }
+    "gril me skill",
+    "grill me skil",
+    "matt pocok skills"
+  ]
 }

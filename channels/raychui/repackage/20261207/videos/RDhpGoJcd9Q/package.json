@@ -1,42 +1,73 @@
 {
   "videoId": "RDhpGoJcd9Q",
-  "mainKeyword": "opus 5.5 prompting guide",
-  "title": "Opus 5.5 Prompting Guide: Old Prompt Habits That Burn Tokens",
-  "titleZh": "Opus 5.5 提示词指南：那些正在白烧 token 的旧提示习惯",
+  "mainKeyword": "opus 5.5 effort levels",
   "titleUnchanged": false,
-  "alternates": [
-    "Opus 5.5 Prompting Guide: 13 Points to Watch When You Upgrade",
-    "Opus 5.5 Prompting Guide: Leave Effort on Medium, Not Max"
+  "sets": [
+    {
+      "title": "Opus 5.5 Effort Levels: Your Old Max Setting Is Burning Tokens",
+      "titleZh": "Opus 5.5 思考档位：你留着的旧 max 设置正在白烧 token",
+      "angle": "处境：从 Opus 5 升上来、还留着 xhigh 或 max 的人，时间和 token 在白白烧掉；带长尾 opus 5.5 max effort",
+      "thumbnail": {
+        "line1": "STILL ON",
+        "line2": "[MAX]?",
+        "textZh": "还开着 max？",
+        "expression": "焦虑",
+        "prop": "a big round coral coin held up beside his cheek in one gloved hand, burning: flat YouTube-red and coral flames lick up from its top edge; the coin face is plain with a thin near-black rim, no text, letters, numbers or symbols on it",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "Opus 5.5 Effort Levels: What Anthropic's Prompting Guide Says",
+      "titleZh": "Opus 5.5 思考档位：Anthropic 官方提示词指南怎么说",
+      "angle": "方法框架：官方提示词指南给的规则；带次关键词 opus 5.5 prompting guide",
+      "thumbnail": {
+        "line1": "DEFAULT IS",
+        "line2": "[MEDIUM]",
+        "textZh": "默认就是 medium",
+        "expression": "坏笑",
+        "prop": "a thick closed coral handbook held upright beside his cheek in one gloved hand, with a near-black spine and a white bookmark ribbon hanging out of the bottom; the cover is plain, no text, letters, numbers or logo on it",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    },
+    {
+      "title": "Opus 5.5 Effort Levels: Test Low, Medium and High Yourself",
+      "titleZh": "Opus 5.5 思考档位：low、medium、high 自己测一遍",
+      "angle": "具体技巧：拿每周一件真实任务分别跑 low、medium、high 比一比；带长尾 opus 5.5 effort level comparison、medium vs high",
+      "thumbnail": {
+        "line1": "LOW MAY BE",
+        "line2": "[ENOUGH]",
+        "textZh": "low 可能就够了",
+        "expression": "怀疑",
+        "prop": "a big cone-shaped glass lab flask held up beside his cheek in one gloved hand, outlined in thick near-black lines and half filled with flat coral liquid with two or three small white bubbles; no text, letters, numbers or measuring marks on it",
+        "logo": null,
+        "file": null,
+        "sha256": null
+      }
+    }
   ],
-  "description": "This Opus 5.5 prompting guide boils Anthropic's advice down to 13 points. Many Opus 5 habits now make it slower, starting with your Opus 5.5 effort levels.\nFull article with the tools and prompts: https://www.patreon.com/posts/174350959\n\nWhat you'll learn:\n- Claude effort levels explained: Opus 5.5 vs Opus 5 defaults, and why keeping an old xhigh or max setting just makes it slower and burns more tokens\n- Why lines like \"think carefully\" are now prompt debt, one of the simplest Claude Opus 5.5 tips in the guide\n- How to brief a long task in one message with a clear finish line, the very first tip in the Anthropic prompting guide\n- CLAUDE.md best practices: when it should stop and ask you, plus CLAUDE.md vs AGENTS.md and which one Claude Code reads now\n- How a checklist file, subagents and a time budget help long tasks finish\n\nChapters\n00:00 Why Opus 5.5 Needs New Prompts\n00:40 Effort Now Defaults to Medium\n01:36 Test Each Effort Level on Your Own Tasks\n02:34 Switching Effort No Longer Clears Cache\n03:34 Brief the Whole Task With a Finish Line\n04:37 Delete \"Think Carefully\" From Prompts\n05:31 Don't Ask It to Write Out Its Reasoning\n06:17 Design: List the Styles You Don't Want\n07:09 CLAUDE.md Best Practices: When to Stop\n08:08 Keep a Checklist in a Separate File\n09:05 Split Huge Tasks Across Subagents\n09:55 Give It a Time Budget\n10:57 Claude Code Now Reads AGENTS.md\n11:52 The Usage Reset You Can Bank\n12:15 What the Prompting Guide Really Says\n\nSources\n- Anthropic, the official prompting guide for Claude Opus 5.5. The effort defaults, the official test results and points 1 to 11 are as described in this guide. Points 12 and 13 are recent Claude updates, not part of the guide.\n\nNotes\nThe payment migration, the \"check every service\" prompt and the twenty-minute budget are examples. The idea that the reasoning check is there to prevent model distillation is the narrator's guess; Anthropic did not give a reason. The free usage reset in point 13 was only valid until October 23 and has expired. The remark about OpenAI pausing new subscriptions describes the situation when the video was made.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#Opus55PromptingGuide #ClaudeCode #PromptEngineering #ClaudeAI",
+  "description": "Opus 5.5 effort levels: medium is the new default, and an old max setting just burns more tokens.\nHere is the Opus 5.5 prompting guide in 11 points, plus 2 updates.\n\n• Claude effort levels explained: Opus 5.5 vs Opus 5 defaults, and why medium on 5.5 already matches or beats Opus 5 on high in Anthropic's coding and document tests.\n• An Opus 5.5 effort level comparison you can run yourself: one weekly task at low, medium and high, then ask Claude which result is closest to what you want.\n• Opus 5.5 max effort and xhigh: Anthropic's advice is to leave them off unless your own tests show a real, significant gain in quality.\n• Why \"think carefully\" is now prompt debt, and CLAUDE.md best practices for telling it when to stop and ask you.\n• Checklist files, subagents and time budgets for long tasks, plus which file Claude Code reads now: CLAUDE.md or AGENTS.md.\n\nChapters\n00:00 Why Old Prompts Slow Opus 5.5 Down\n00:40 Effort Levels: Medium Is the New Default\n01:36 Compare Low, Medium and High Yourself\n02:34 Switch Effort Without Losing the Cache\n03:34 Task, Finish Line and Stop Condition\n04:37 Delete \"Think Carefully\": Prompt Debt\n05:31 Ask for Reasons, Not Its Reasoning\n06:17 Design: Ban the Styles You Don't Want\n07:09 CLAUDE.md Best Practices: When to Stop\n08:08 Track Long Tasks in a Checklist File\n09:05 Split Huge Tasks Across Subagents\n09:55 Give It a Time Budget\n10:57 Claude Code Now Reads AGENTS.md\n11:52 A Usage Reset You Could Bank (Expired)\n12:15 What the Prompting Guide Really Says\n\nSources\n• Anthropic, the official prompting guide for Claude Opus 5.5. The effort defaults, the official test results and points 1 to 11 are as described in this guide. Points 12 and 13 are recent Claude updates, not part of the guide.\n\nNotes\nThe payment migration, the \"check every service\" prompt and the twenty-minute budget are examples. That the reasoning check is there to prevent model distillation is the narrator's guess; Anthropic did not give a reason. The free usage reset in point 13 was only valid until October 23 and has expired. The remark about OpenAI pausing new subscriptions describes the situation when the video was made.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#Opus55EffortLevels #ClaudeAI #PromptEngineering #ClaudeCode",
   "tags": [
-    "opus 5.5 prompting guide",
     "opus 5.5 effort levels",
+    "opus 5.5 prompting guide",
+    "claude effort levels",
+    "opus 5.5 max effort",
+    "opus 5.5 effort level comparison",
+    "opus 5.5 xhigh vs max",
+    "opus 5.5 medium vs high",
     "claude opus 5.5 tips",
-    "claude.md best practices",
-    "claude opus 5.5 prompt guide",
-    "anthropic prompting guide",
-    "claude effort levels explained",
-    "claude code effort level",
     "opus 5.5 vs opus 5",
     "opus 5.5 token usage",
+    "claude.md best practices",
+    "claude code effort level",
+    "claude opus 5.5 effort level",
+    "anthropic prompting guide",
     "claude.md vs agents.md",
-    "opus 5.5 prompt engineering",
-    "claude opus 5.5 tips and tricks",
-    "how to use opus 5.5",
-    "claude opus 5.5",
     "opus 5.5 effort",
-    "opus 5.5 promting guide",
-    "opus 5.5 prompting guid"
-  ],
-  "thumbnail": {
-    "line1": "MAX EFFORT?",
-    "line2": "[SLOWER]",
-    "textZh": "开到最高思考档？反而更慢",
-    "expression": "震惊",
-    "prop": "a big cartoon snail sitting on the flat palm of one gloved hand beside his cheek, with a round coral spiral shell outlined in thick near-black lines, a white body and two short eye stalks with dot eyes; no text, letters or numbers anywhere on it",
-    "logo": null,
-    "file": null,
-    "sha256": null
-  }
+    "opus 5.5 efort levels",
+    "opus 5.5 promting guide"
+  ]
 }
