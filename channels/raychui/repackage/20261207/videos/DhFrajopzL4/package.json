@@ -1,0 +1,65 @@
+{
+  "videoId": "DhFrajopzL4",
+  "mainKeyword": "how to ask ai better questions",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "How to Ask AI Better Questions: Stop Treating It Like a Search Engine",
+      "titleZh": "怎样向 AI 问出更好的问题：别再把它当搜索引擎",
+      "angle": "处境：每天让 Claude 写邮件、改一段话的人，把 AI 当搜索引擎和打字机用；对着次关键词 claude for beginners 的人群",
+      "thumbnail": {
+        "line1": "ASKING FOR",
+        "line2": "[EMAILS]?",
+        "textZh": "还在让它写邮件？",
+        "expression": "震惊",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——打字机",
+        "logo": null
+      }
+    },
+    {
+      "title": "How to Ask AI Better Questions: Altitude, Depth and Range",
+      "titleZh": "怎样向 AI 问出更好的问题：高度、深度和广度",
+      "angle": "方法框架：Felix 文章里的四问（速度、高度、深度、广度），重点讲后三个；带次关键词 claude prompting tips 的意思",
+      "thumbnail": {
+        "line1": "LOOK FROM",
+        "line2": "[ABOVE]",
+        "textZh": "站高一点往下看",
+        "expression": "怀疑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——望远镜",
+        "logo": null
+      }
+    },
+    {
+      "title": "How to Ask AI Better Questions: Keep Asking 'Then What?'",
+      "titleZh": "怎样向 AI 问出更好的问题：一直追问“然后呢？”",
+      "angle": "具体技巧：做完一层就问“然后呢”，一层层往上加，直到 AI 开始做不好再退一层；带长尾 asking ai the right questions 的意思",
+      "thumbnail": {
+        "line1": "DITCH THE",
+        "line2": "[REPORT]?",
+        "textZh": "季报还要吗？",
+        "expression": "坏笑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——一级级往上的小梯子",
+        "logo": null
+      }
+    }
+  ],
+  "description": "How to ask AI better questions: most people still treat Claude like a search engine or a typewriter.\nThese Claude prompting tips come from Anthropic's Felix Rieseberg and his article on using AI with more ambition: four questions to ask before you hand AI a task.\n\n• Asking AI the right questions: could it do this faster, own the final result, work at top-expert level, or borrow from other fields? Speed, altitude, depth and range.\n• Claude for beginners and power users: raise the altitude, from \"fix this bug\" to \"keep the app from crashing\", and keep asking \"then what?\" until a quarterly deck becomes a better review process.\n• The best questions to ask AI before it starts: what would top experts do, what raw data would they check, what methods would they use, and how would you prove it works?\n• Why \"you are a marketing expert\" changes the tone but not the method, plus the LIFT model, the five-second test and the 0.2-second goal trick.\n• Range: swap nouns for verbs so AI can borrow from other industries, and why most people overestimate risk and underestimate reward.\n\nChapters\n00:00 Same AI, Same Fee, Different Ambition\n01:16 Speed, Altitude, Depth and Range\n02:38 Altitude: Keep Asking \"Then What?\"\n06:57 Depth: Ask How Top Experts Would Do It\n12:46 Range: Swap Nouns for Verbs\n15:13 Why We Never Ask, and How to Start\n18:11 Wrap-Up\n\nSources\n• Felix Rieseberg (Anthropic), his article on how to be more ambitious when using AI. Speed, altitude, depth and range, and the ask-first questions, are as described in that article.\n• Locke and Latham, a review of thirty-five years of goal-setting research.\n• The Art of Innovation (book), the source of the nouns-to-verbs method.\n• Sam Altman, the essay \"How to Be Successful\".\n\nNotes\nThe quarterly deck, the homepage rewrite and the ten-second website are examples. The narrator ran the four ask-first questions through Claude once; its answer is retold here, not re-tested. The 1939 Berkeley student, the four-minute mile and the 126,000-star planet search are retold as described in the video. The prompts mentioned at the end are not included in this description.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#HowToAskAIBetterQuestions #ClaudeAI #PromptEngineering",
+  "tags": [
+    "how to ask ai better questions",
+    "claude for beginners",
+    "claude prompting tips",
+    "best questions to ask ai",
+    "asking ai the right questions",
+    "ai prompts for beginners",
+    "claude ai tips and tricks",
+    "ai prompting tips",
+    "claude prompting for beginners",
+    "how to get best results from ai",
+    "claude tips for beginners",
+    "ai prompt engineering for beginners",
+    "claude ai for beginners",
+    "claude ai prompt tips",
+    "how to use claude",
+    "how to ask ai beter questions"
+  ]
+}

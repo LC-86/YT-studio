@@ -1,0 +1,66 @@
+{
+  "videoId": "ijEiJGYZ0lk",
+  "mainKeyword": "claude usage limits explained",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "Claude Usage Limits Explained: Why It Runs Out Before ChatGPT",
+      "titleZh": "Claude 用量上限讲清楚：为什么它比 ChatGPT 先用完",
+      "angle": "处境：从 ChatGPT 换到 Claude、同样每月 20 美元却总被上限卡住的人；带次关键词 claude tokens explained 的意思",
+      "thumbnail": {
+        "line1": "PAID FOR IT",
+        "line2": "[10X]",
+        "textZh": "同一份文件付了 10 次钱",
+        "expression": "震惊",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——夹着长尾夹的一摞 PDF 文件",
+        "logo": null
+      }
+    },
+    {
+      "title": "Claude Usage Limits Explained: Processing vs Thinking",
+      "titleZh": "Claude 用量上限讲清楚：搬砖和思考",
+      "angle": "方法框架：token 花在“处理”还是“思考”上，日常用法里约 80% 在搬砖；带次关键词 ai tokens explained、context engineering 的意思",
+      "thumbnail": {
+        "line1": "PAYING FOR",
+        "line2": "[BRICKS]",
+        "textZh": "花钱请它搬砖",
+        "expression": "怀疑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——一块砖",
+        "logo": null
+      }
+    },
+    {
+      "title": "Claude Usage Limits Explained: Summarize, Then Start a New Chat",
+      "titleZh": "Claude 用量上限讲清楚：先总结，再开新对话",
+      "angle": "具体技巧：一个阶段做完，先让 AI 总结进度和关键决定，再带着总结开新对话；带长尾 claude usage limits tips",
+      "thumbnail": {
+        "line1": "CHAT TOO",
+        "line2": "[LONG]?",
+        "textZh": "对话太长了？",
+        "expression": "坏笑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——卷尺",
+        "logo": null
+      }
+    }
+  ],
+  "description": "Claude usage limits explained: Claude re-reads your whole conversation every turn, so the same $20 a month runs out faster than ChatGPT.\nAI tokens explained with one idea, processing vs thinking, and how to stop paying for the wrong one.\n\n• Claude tokens explained: in how most people use AI, roughly 80% of the compute goes to processing your input and only 20% to actual thinking.\n• Claude PDF tokens: a PDF swells by 20 to 30 percent when it's parsed, and by turn 10 you've paid for the same document ten times. Two fixes, depending on how much detail you need.\n• Claude usage limits tips: why long chats make AI seem dumber, and how to summarize your progress, start a new chat and keep going.\n• Context engineering explained for agent builders: progressive disclosure, Lost in the Middle, an indexing system and prompt caching.\n• Too much context means paying AI to haul bricks; too little means buying lottery tickets. Why AI is a management skill.\n\nChapters\n00:00 Same Model, 10x Better or Worse Output\n00:20 The Consultant Buried in Old Files\n00:57 What Your Tokens Are Really Paying For\n01:19 Processing vs Thinking: The 80/20 Split\n02:27 Level 1: You Paid for That PDF 10 Times\n04:36 Level 2: Why Claude Usage Limits Run Out\n07:20 Level 3: Lost in the Middle\n09:23 Build an Index, Turn On Prompt Caching\n10:44 Too Little Context Is a Lottery Ticket\n11:46 AI Is a Management Skill\n12:32 Wrap-Up\n\nSources\n• \"Lost in the Middle\": the research term for key information getting missed when it's buried in the middle of a long context, as named in the video.\n\nNotes\nThe consultant, the three-PDF chat, the breakfast-shop order and the daily spend of 50 to 100 versus 10 to 15 US dollars are illustrations. The 80/20 split, the PDF overhead, the token counts by turn and the one-tenth caching cost are the video's rough estimates, not measurements. How ChatGPT and Claude handle long chats describes the two products when the video was made. The prompts mentioned at the end are not included in this description.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#ClaudeUsageLimits #ClaudeAI #AITokens #ContextEngineering",
+  "tags": [
+    "claude usage limits explained",
+    "ai tokens explained",
+    "claude tokens explained",
+    "context engineering",
+    "claude usage limits tips",
+    "ai tokens too expensive",
+    "claude token usage explained",
+    "how to save tokens in claude",
+    "claude pdf tokens",
+    "context engineering explained",
+    "ai tokens cost explained",
+    "ai token usage explained",
+    "claude usage limits",
+    "ai tokens for dummies",
+    "ai tokens",
+    "claude usage limit explained",
+    "claude usage limts explained"
+  ]
+}

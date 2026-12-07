@@ -1,0 +1,67 @@
+{
+  "videoId": "pqhSxzHj05A",
+  "mainKeyword": "jev vs llm",
+  "titleUnchanged": false,
+  "sets": [
+    {
+      "title": "Jev vs LLM: Stop Paying Big Models for Yes-or-No Calls",
+      "titleZh": "Jev 对比大模型：别再花大模型的钱做是非判断",
+      "angle": "处境：自动化流程里一堆“该不该回、该派给谁”的判断，还在交给又贵又慢的大模型；带长尾 jev pricing 的意思（Jev 输出免费）",
+      "thumbnail": {
+        "line1": "OUTPUT IS",
+        "line2": "[FREE]",
+        "textZh": "输出免费",
+        "expression": "震惊",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——礼物盒",
+        "logo": null
+      }
+    },
+    {
+      "title": "Jev vs LLM: The System 1 Model That Picks From Your List",
+      "titleZh": "Jev 对比大模型：只从你列的选项里挑答案的“系统 1”模型",
+      "angle": "方法框架：大模型像写作文、Jev 像做选择题；系统 1 和系统 2 怎么分工；带长尾 system 1 vs system 2 models",
+      "thumbnail": {
+        "line1": "MULTIPLE",
+        "line2": "[CHOICE]",
+        "textZh": "选择题",
+        "expression": "怀疑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——涂了一个答案的选择题答题卡",
+        "logo": null
+      }
+    },
+    {
+      "title": "Jev vs LLM: Let Jev Triage, Let the LLM Write",
+      "titleZh": "Jev 对比大模型：分拣交给 Jev，回信交给大模型",
+      "angle": "具体做法：客服流程的第一站换成 Jev 分类，回复交给大模型写，发出前再让 Jev 把关；带长尾 jev email triage 的意思",
+      "thumbnail": {
+        "line1": "WHOLE INBOX",
+        "line2": "[$0.18]",
+        "textZh": "整个收件箱 0.18 美元",
+        "expression": "坏笑",
+        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——装满信封的收件箱",
+        "logo": null
+      }
+    }
+  ],
+  "description": "Jev vs LLM: Jev won't chat, write or code. It only makes decisions, and its output is free.\nWhat is Jev AI, how does it split the work with large models, and which Jev AI use cases are the most practical?\n\n• Jev AI explained: you give it data, a question and your own list of options, and it returns a probability for each option, usually in under 0.3 seconds.\n• Yes-or-no, single-choice and scoring questions, and why System 1 vs System 2 models is the clearest way to split work between Jev and an LLM.\n• Jev pricing: output is free and input costs $0.042 per million tokens, according to the official numbers.\n• Jev email classification: 1,000 emails in 70 seconds, a 1,700-email inbox sorted and spam-scored for 18 cents, plus a Jev model router.\n• A support flow you can copy: Jev classifies every new ticket, an LLM writes the reply, and Jev checks the reply before it goes out.\n\nChapters\n00:00 A Model That Only Makes Decisions\n01:41 Who Built Jev and How It Answers\n03:34 Yes-or-No, Single-Choice and Scoring\n05:45 Jev vs LLM: System 1 and System 2\n07:27 Community Demos: AI Town and Blitz Chess\n08:50 1,700 Emails for 18 Cents, Plus a Router\n10:41 Jev in a Customer Support Flow\n12:41 Where Jev Fits in Your Workflow\n14:14 Wrap-Up\n\nSources\n• TypeSafe AI, the Jev documentation: https://docs.typesafe.ai/llms.txt\n• Daniel Kahneman, Thinking, Fast and Slow (the System 1 and System 2 idea).\n\nNotes\nThe speed, price and free-output figures are TypeSafe's official numbers as described in the video. The AI town, the chess games, the email tests, the model router and the skill-selection figures are community demos and claims, retold here, not re-tested. The support-ticket flow is the narrator's client example. The prompts mentioned near the end are not included in this description.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#JevVsLLM #JevAI #TypeSafeAI #AIAutomation",
+  "tags": [
+    "jev vs llm",
+    "jev ai use cases",
+    "jev model router",
+    "jev email classification",
+    "jev ai explained",
+    "what is jev ai",
+    "system 1 vs system 2 models",
+    "jev email triage",
+    "jev use case example",
+    "jev vs chatgpt",
+    "jev pricing",
+    "llm model routing",
+    "jev ai",
+    "jev model",
+    "typesafe ai",
+    "decision model ai",
+    "jav ai vs llm",
+    "jev vs llms"
+  ]
+}
