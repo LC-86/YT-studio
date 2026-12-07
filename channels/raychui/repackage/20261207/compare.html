@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>历史视频改版对比</title>
+<style>
+body { margin: 0 auto; max-width: 1100px; padding: 16px; font: 15px/1.6 -apple-system, "PingFang SC", sans-serif; color: #111; background: #fff; }
+.muted { color: #666; font-size: 13px; }
+.lead { font-size: 20px; font-weight: 600; }
+section { border-top: 2px solid #ddd; margin-top: 32px; padding-top: 8px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.two h4 { margin: 4px 0; color: #666; }
+.th { position: relative; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 0 8px; background: #eee; border-radius: 8px; overflow: hidden; }
+.th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dur { position: absolute; right: 4px; bottom: 4px; background: rgba(0,0,0,.8); color: #fff; font-size: 12px; padding: 0 4px; border-radius: 4px; }
+.none { display: flex; height: 100%; align-items: center; justify-content: center; color: #666; }
+.title { font-size: 17px; font-weight: 600; margin: 4px 0; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.todo { color: #a15c00; font-weight: 600; }
+.same { border: 2px solid #c47f00; background: #fff6df; border-radius: 8px; padding: 8px 12px; }
+.same strong { font-size: 20px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-items: start; }
+.sets h4 { margin: 4px 0; color: #666; }
+.set.old { background: #f6f6f6; border-radius: 8px; padding: 0 8px 8px; }
+del { color: #a00; }
+.note { border-left: 4px solid #c47f00; background: #fff6df; padding: 4px 12px; }
+.tag { display: inline-block; background: #eee; border-radius: 10px; padding: 0 8px; margin: 2px; font-size: 13px; }
+.serp img { width: 100%; border: 1px solid #ddd; }
+figure { margin: 0; }
+button { font: inherit; padding: 4px 12px; margin-right: 8px; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 16px; border-radius: 8px; background: #fff; color: #0f0f0f; }
+#grid.dark { background: #0f0f0f; color: #f1f1f1; }
+#grid a { color: inherit; text-decoration: none; }
+#grid .th { width: 100% !important; }
+#grid p { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+#grid .old, #grid.show-old .new { display: none; }
+#grid.show-old .old { display: block; }
+@media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>历史视频改版对比</h1>
+<p class="muted">这个页面只在本机能用：图片直接读本机文件，发给别人或传到网上看不到。</p>
+<p class="lead">共 17 条：1 条改了标题，1 条标题不变（其中 1 条只换封面），15 条待做。</p>
+<h2>频道页网格</h2>
+<p><button type="button" id="which">看旧缩略图</button><button type="button" id="tone">切到深色</button></p>
+<div id="grid"><a href="#v1"><div class="new"><div class="th" style="width:220px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-b.png" alt=""><span class="dur">15:33</span></div><p>How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/yrp9mIYF1zM.jpg" alt=""><span class="dur">15:33</span></div><p>How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</p></div></a><a href="#v2"><div class="new"><div class="th" style="width:220px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-a.png" alt=""><span class="dur">12:58</span></div><p>Opus 5.5 Effort Levels: Your Old Max Setting Is Burning Tokens</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/RDhpGoJcd9Q.jpg" alt=""><span class="dur">12:58</span></div><p>How to Use Opus 5.5: 13 Fixes From Anthropic&#x27;s Guide</p></div></a><a href="#v3"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>pstack Workflow: 2,500 PRs a Month, Explained</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/VF3tXDc4A1s.jpg" alt=""><span class="dur">25:20</span></div><p>pstack Workflow: 2,500 PRs a Month, Explained</p></div></a><a href="#v4"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>GitHub How to Use: Git for Vibe Coders in Plain English</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/ixc_QZZPF7U.jpg" alt=""><span class="dur">15:06</span></div><p>GitHub How to Use: Git for Vibe Coders in Plain English</p></div></a><a href="#v5"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Grok Bot Tutorial: Build an AI Team With No Coding</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/2tZWRjlNQNU.jpg" alt=""><span class="dur">35:20</span></div><p>Grok Bot Tutorial: Build an AI Team With No Coding</p></div></a><a href="#v6"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Brownfield and Greenfield: Stop AI Breaking Your Code</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/DfGziDm0jUc.jpg" alt=""><span class="dur">15:15</span></div><p>Brownfield and Greenfield: Stop AI Breaking Your Code</p></div></a><a href="#v7"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>OpenAI Codex for Beginners: How to Brief and Lead the Agent</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/thaRy7NHyN8.jpg" alt=""><span class="dur">21:07</span></div><p>OpenAI Codex for Beginners: How to Brief and Lead the Agent</p></div></a><a href="#v8"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>How LLM Models Work: Karpathy&#x27;s 1-Hour Talk Explained</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/HOCV6RHwg88.jpg" alt=""><span class="dur">24:39</span></div><p>How LLM Models Work: Karpathy&#x27;s 1-Hour Talk Explained</p></div></a><a href="#v9"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Claude Code MCP Tools, Skills &amp; Worktrees Explained Simply</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/C_u0Q-n52lk.jpg" alt=""><span class="dur">38:49</span></div><p>Claude Code MCP Tools, Skills &amp; Worktrees Explained Simply</p></div></a><a href="#v10"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Claude Code: How to Save Tokens With 3 Context Moves</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/ER5LC29AC-Y.jpg" alt=""><span class="dur">11:44</span></div><p>Claude Code: How to Save Tokens With 3 Context Moves</p></div></a><a href="#v11"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Dreaming Claude Code: Fix Its Memory Overnight</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/X0ksthgMFbo.jpg" alt=""><span class="dur">12:32</span></div><p>Dreaming Claude Code: Fix Its Memory Overnight</p></div></a><a href="#v12"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Jev AI vs LLMs: The Model That Only Makes Decisions</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/pqhSxzHj05A.jpg" alt=""><span class="dur">14:33</span></div><p>Jev AI vs LLMs: The Model That Only Makes Decisions</p></div></a><a href="#v13"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>GitHub Actions for Beginners: What CI/CD Checks Your AI Code</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/-4HO6ZOc1dg.jpg" alt=""><span class="dur">12:51</span></div><p>GitHub Actions for Beginners: What CI/CD Checks Your AI Code</p></div></a><a href="#v14"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>AI Tokens for Dummies: Why Your Chats Burn Money</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/ijEiJGYZ0lk.jpg" alt=""><span class="dur">12:49</span></div><p>AI Tokens for Dummies: Why Your Chats Burn Money</p></div></a><a href="#v15"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Claude Artifacts Use Cases: Install Your Tools as Desktop Apps</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/1DgmLTrP4oQ.jpg" alt=""><span class="dur">10:54</span></div><p>Claude Artifacts Use Cases: Install Your Tools as Desktop Apps</p></div></a><a href="#v16"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>CLAUDE.md Best Practices: What to Keep, Cut and Maintain</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/kyUZAskMdPA.jpg" alt=""><span class="dur">21:05</span></div><p>CLAUDE.md Best Practices: What to Keep, Cut and Maintain</p></div></a><a href="#v17"><div class="new"><div class="th" style="width:220px"><span class="none">待做</span></div><p>Claude for Beginners: Stop Asking AI Small Questions</p></div><div class="old"><div class="th" style="width:220px"><img src="old-thumbs/DhFrajopzL4.jpg" alt=""><span class="dur">18:38</span></div><p>Claude for Beginners: Stop Asking AI Small Questions</p></div></a></div>
+<section id="v1">
+<h2>1. How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</h2>
+<p class="muted">yrp9mIYF1zM · 15:33 · 播放 1310 ·
+<a href="https://www.youtube.com/watch?v=yrp9mIYF1zM">观看页</a></p>
+<div class="same"><strong>只换封面</strong><p>标题不变（三套都用旧标题）、标签不变、描述不变（只删掉含禁用词的行），只换缩略图。</p><p class="pre">三套沿用旧标题和旧标签，描述只删 Patreon 一行。主编决定保留现有标题，以保护 “how to use matt pocock skills” 的搜索排名。旧封面是深底 3D 卡通，新封面统一用小炸手绘图，三套分别是烤肉铲、闭环箭头和旅行箱。</p></div>
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/yrp9mIYF1zM.jpg" alt=""><span class="dur">15:33</span></div><div class="th" style="width:168px"><img src="old-thumbs/yrp9mIYF1zM.jpg" alt=""><span class="dur">15:33</span></div><p class="title">How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</p><p class="muted">62 个字符</p></div><div class="set"><h4>第 1 套（默认）</h4><div class="th" style="width:360px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-b.png" alt=""><span class="dur">15:33</span></div><div class="th" style="width:168px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-b.png" alt=""><span class="dur">15:33</span></div><p class="title">How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</p><p class="muted">62 个字符 · 主关键词到第 29 个字符 · Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化</p><p>缩略图文案：<strong>/GRILL-ME / [+3] NEW</strong>（/grill-me 之后，又多了 3 个新技能）· 表情：震惊</p><p class="muted">角度：方法框架：从 grill 到 retro 的整条闭环；带次关键词 matt pocock skills、长尾 matt pocock skills workflow</p></div><div class="set"><h4>第 2 套（测试和比较）</h4><div class="th" style="width:360px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-a.png" alt=""><span class="dur">15:33</span></div><div class="th" style="width:168px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-a.png" alt=""><span class="dur">15:33</span></div><p class="title">How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</p><p class="muted">62 个字符 · 主关键词到第 29 个字符 · Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化</p><p>缩略图文案：<strong>/GRILL-ME / [STEP 1]</strong>（/grill-me 只是第 1 步）· 表情：坏笑</p><p class="muted">角度：处境：已经在用 /grill-me 的人，想知道拷问完之后接什么；顺带点出 v1.3 的新东西</p></div><div class="set"><h4>第 3 套（测试和比较）</h4><div class="th" style="width:360px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-c.png" alt=""><span class="dur">15:33</span></div><div class="th" style="width:168px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/yrp9mIYF1zM/thumb-c.png" alt=""><span class="dur">15:33</span></div><p class="title">How to Use Matt Pocock Skills v1.3: What&#x27;s New After /grill-me</p><p class="muted">62 个字符 · 主关键词到第 29 个字符 · Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化</p><p>缩略图文案：<strong>/GRILL-ME / GO [AFK]</strong>（/grill-me 之后，放手离开键盘）· 表情：得意</p><p class="muted">角度：具体技巧：一条 /implement-spec 命令让代理跑完一整批任务卡；带长尾 implement spec matt pocock</p></div></div>
+<h3>放进搜索结果页</h3><div class="two serp"><figure><figcaption>旧 · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/old-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/old-light.png" alt=""></a></figure><figure><figcaption>第 1 套（默认） · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-b-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-b-light.png" alt=""></a></figure><figure><figcaption>第 2 套（测试和比较） · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-a-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-a-light.png" alt=""></a></figure><figure><figcaption>第 3 套（测试和比较） · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-c-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-c-light.png" alt=""></a></figure><figure><figcaption>旧 · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/old-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/old-dark.png" alt=""></a></figure><figure><figcaption>第 1 套（默认） · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-b-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-b-dark.png" alt=""></a></figure><figure><figcaption>第 2 套（测试和比较） · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-a-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-a-dark.png" alt=""></a></figure><figure><figcaption>第 3 套（测试和比较） · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-c-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/yrp9mIYF1zM/serp/thumb-c-dark.png" alt=""></a></figure></div>
+<h3>描述</h3><p>描述不变，只删掉含禁用词的行（划线的那行）。</p><p class="note">描述：已去掉 Patreon 链接（主编 2026-12-07 定）</p><details><summary>展开描述</summary><p class="pre">Matt Pocock skills v1.3 adds implement-spec, pr and retro. Here is how to use each one to let the AI run your tickets, review its PRs faster and fix its own waste.
+<del>Full article with the tools and prompts: https://www.patreon.com/posts/174722954</del>
+
+00:00 What&#x27;s new in Matt Pocock skills v1.3
+01:13 Recap: grill-me, to-spec, to-tickets, implement
+02:04 implement-spec: run a whole spec with one command
+03:57 Run tickets in parallel with subagents and worktrees
+05:30 pr skill: AI pull request review in seconds
+10:20 retro skill: find token and context waste
+14:05 The full AI development loop
+
+What you will learn:
+- How implement-spec maps dependencies between tickets and dispatches subagents to work in parallel
+- The prompt trick to get the same parallel work without Matt&#x27;s skills
+- How the pr skill forces the AI to show evidence, rollback options and blast radius, so AI pull request review takes seconds
+- How retro checks your context engineering and AGENTS.md, and which mistakes to turn into lint rules
+- How to adapt these skills for non-technical reviewers, as a hands-on Matt Pocock skills tutorial
+
+#ClaudeCode #MattPocock #AIcoding</p></details>
+<h3>标签</h3><p>标签不变。</p><span class="tag">AI coding workflow</span><span class="tag">Claude Code</span><span class="tag">Claude Code skills</span><span class="tag">Matt Pocock skills</span><span class="tag">ai pull request review</span><span class="tag">implement-spec</span><span class="tag">matt pocock skills how to use</span><span class="tag">matt pocock skills tutorial</span><span class="tag">pr skill</span><span class="tag">retro skill</span>
+<h3>为什么这么改</h3><p>主关键词：<strong>how to use matt pocock skills</strong></p><p class="pre">三套沿用旧标题和旧标签，描述只删 Patreon 一行。主编决定保留现有标题，以保护 “how to use matt pocock skills” 的搜索排名。旧封面是深底 3D 卡通，新封面统一用小炸手绘图，三套分别是烤肉铲、闭环箭头和旅行箱。</p><p>详细说明：<a href="videos/yrp9mIYF1zM/%E6%94%B9%E7%89%88%E8%AF%B4%E6%98%8E.md">《改版说明.md》</a></p>
+</section>
+<section id="v2">
+<h2>2. How to Use Opus 5.5: 13 Fixes From Anthropic&#x27;s Guide</h2>
+<p class="muted">RDhpGoJcd9Q · 12:58 · 播放 7 ·
+<a href="https://www.youtube.com/watch?v=RDhpGoJcd9Q">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/RDhpGoJcd9Q.jpg" alt=""><span class="dur">12:58</span></div><div class="th" style="width:168px"><img src="old-thumbs/RDhpGoJcd9Q.jpg" alt=""><span class="dur">12:58</span></div><p class="title">How to Use Opus 5.5: 13 Fixes From Anthropic&#x27;s Guide</p><p class="muted">52 个字符</p></div><div class="set"><h4>第 1 套（默认）</h4><div class="th" style="width:360px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-a.png" alt=""><span class="dur">12:58</span></div><div class="th" style="width:168px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-a.png" alt=""><span class="dur">12:58</span></div><p class="title">Opus 5.5 Effort Levels: Your Old Max Setting Is Burning Tokens</p><p class="muted">62 个字符 · 主关键词到第 22 个字符 · Opus 5.5 思考档位：你留着的旧 max 设置正在白烧 token</p><p>缩略图文案：<strong>STILL ON / [MAX]?</strong>（还开着 max？）· 表情：焦虑</p><p class="muted">角度：处境：从 Opus 5 升上来、还留着 xhigh 或 max 的人，时间和 token 在白白烧掉；带长尾 opus 5.5 max effort</p></div><div class="set"><h4>第 2 套（测试和比较）</h4><div class="th" style="width:360px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-b.png" alt=""><span class="dur">12:58</span></div><div class="th" style="width:168px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-b.png" alt=""><span class="dur">12:58</span></div><p class="title">Opus 5.5 Effort Levels: What Anthropic&#x27;s Prompting Guide Says</p><p class="muted">61 个字符 · 主关键词到第 22 个字符 · Opus 5.5 思考档位：Anthropic 官方提示词指南怎么说</p><p>缩略图文案：<strong>DEFAULT IS / [MEDIUM]</strong>（默认就是 medium）· 表情：坏笑</p><p class="muted">角度：方法框架：官方提示词指南给的规则；带次关键词 opus 5.5 prompting guide</p></div><div class="set"><h4>第 3 套（测试和比较）</h4><div class="th" style="width:360px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-c.png" alt=""><span class="dur">12:58</span></div><div class="th" style="width:168px"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/RDhpGoJcd9Q/thumb-c.png" alt=""><span class="dur">12:58</span></div><p class="title">Opus 5.5 Effort Levels: Test Low, Medium and High Yourself</p><p class="muted">58 个字符 · 主关键词到第 22 个字符 · Opus 5.5 思考档位：low、medium、high 自己测一遍</p><p>缩略图文案：<strong>LOW MAY BE / [ENOUGH]</strong>（low 可能就够了）· 表情：怀疑</p><p class="muted">角度：具体技巧：拿每周一件真实任务分别跑 low、medium、high 比一比；带长尾 opus 5.5 effort level comparison、medium vs high</p></div></div>
+<h3>放进搜索结果页</h3><div class="two serp"><figure><figcaption>旧 · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/old-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/old-light.png" alt=""></a></figure><figure><figcaption>第 1 套（默认） · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-a-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-a-light.png" alt=""></a></figure><figure><figcaption>第 2 套（测试和比较） · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-b-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-b-light.png" alt=""></a></figure><figure><figcaption>第 3 套（测试和比较） · 浅色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-c-light.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-c-light.png" alt=""></a></figure><figure><figcaption>旧 · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/old-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/old-dark.png" alt=""></a></figure><figure><figcaption>第 1 套（默认） · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-a-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-a-dark.png" alt=""></a></figure><figure><figcaption>第 2 套（测试和比较） · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-b-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-b-dark.png" alt=""></a></figure><figure><figcaption>第 3 套（测试和比较） · 深色</figcaption><a href="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-c-dark.png"><img src="file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/repackage/20261207/work/RDhpGoJcd9Q/serp/thumb-c-dark.png" alt=""></a></figure></div>
+<h3>描述</h3><p class="note">描述：已去掉 Patreon 链接（主编 2026-12-07 定）</p><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">How to use Opus 5.5 if you&#x27;re coming from Opus 5: Anthropic&#x27;s prompting guide, boiled down to 13 changes. Many old prompt habits now make it slower and burn more tokens.
+Full article with the tools and prompts: https://www.patreon.com/posts/174350959
+
+00:00 Why Opus 5.5 needs new prompts
+00:40 Effort now defaults to medium
+01:36 Test each effort level on your own tasks
+02:34 Switching effort no longer clears the cache
+03:34 Brief the whole task with a clear finish line
+04:37 Delete &quot;think carefully&quot; from your prompts
+05:31 Don&#x27;t ask it to write out its reasoning
+06:17 Design work: list the styles you don&#x27;t want
+07:09 CLAUDE.md rule: when to stop and ask
+08:08 Keep a checklist in a separate file
+09:05 Split huge tasks across subagents
+09:55 Give it a time budget
+10:57 Claude Code now reads AGENTS.md
+11:52 The usage reset you can bank
+12:15 What the guide is really saying
+
+What you&#x27;ll learn:
+- Which Claude effort level to use on Opus 5.5, and why xhigh and max mostly just cost more
+- How to brief a long task so it actually finishes
+- CLAUDE.md best practices for stopping only when it truly needs you
+- CLAUDE.md vs AGENTS.md: which one Claude Code reads now, and why one file is enough
+- Why lines like &quot;think step by step&quot; are now prompt debt
+
+If this helped, like, subscribe and share it with a friend.
+
+#ClaudeCode #Opus55 #ClaudeAI</p></div><div><h4>新</h4><p class="pre">Opus 5.5 effort levels: medium is the new default, and an old max setting just burns more tokens.
+Here is the Opus 5.5 prompting guide in 11 points, plus 2 updates.
+
+• Claude effort levels explained: Opus 5.5 vs Opus 5 defaults, and why medium on 5.5 already matches or beats Opus 5 on high in Anthropic&#x27;s coding and document tests.
+• An Opus 5.5 effort level comparison you can run yourself: one weekly task at low, medium and high, then ask Claude which result is closest to what you want.
+• Opus 5.5 max effort and xhigh: Anthropic&#x27;s advice is to leave them off unless your own tests show a real, significant gain in quality.
+• Why &quot;think carefully&quot; is now prompt debt, and CLAUDE.md best practices for telling it when to stop and ask you.
+• Checklist files, subagents and time budgets for long tasks, plus which file Claude Code reads now: CLAUDE.md or AGENTS.md.
+
+Chapters
+00:00 Why Old Prompts Slow Opus 5.5 Down
+00:40 Effort Levels: Medium Is the New Default
+01:36 Compare Low, Medium and High Yourself
+02:34 Switch Effort Without Losing the Cache
+03:34 Task, Finish Line and Stop Condition
+04:37 Delete &quot;Think Carefully&quot;: Prompt Debt
+05:31 Ask for Reasons, Not Its Reasoning
+06:17 Design: Ban the Styles You Don&#x27;t Want
+07:09 CLAUDE.md Best Practices: When to Stop
+08:08 Track Long Tasks in a Checklist File
+09:05 Split Huge Tasks Across Subagents
+09:55 Give It a Time Budget
+10:57 Claude Code Now Reads AGENTS.md
+11:52 A Usage Reset You Could Bank (Expired)
+12:15 What the Prompting Guide Really Says
+
+Sources
+• Anthropic, the official prompting guide for Claude Opus 5.5. The effort defaults, the official test results and points 1 to 11 are as described in this guide. Points 12 and 13 are recent Claude updates, not part of the guide.
+
+Notes
+The payment migration, the &quot;check every service&quot; prompt and the twenty-minute budget are examples. That the reasoning check is there to prevent model distillation is the narrator&#x27;s guess; Anthropic did not give a reason. The free usage reset in point 13 was only valid until October 23 and has expired. The remark about OpenAI pausing new subscriptions describes the situation when the video was made.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there&#x27;s something you&#x27;d like me to cover, leave it in the comments.
+
+#Opus55EffortLevels #ClaudeAI #PromptEngineering #ClaudeCode</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">AGENTS.md</span><span class="tag">Anthropic</span><span class="tag">CLAUDE.md</span><span class="tag">Claude Code</span><span class="tag">Claude Opus 5.5</span><span class="tag">Opus 5.5 prompting guide</span><span class="tag">claude effort level</span><span class="tag">claude.md best practices</span><span class="tag">claude.md vs agents.md</span><span class="tag">opus 5.5 how to use</span></div><div><h4>新</h4><span class="tag">opus 5.5 effort levels</span><span class="tag">opus 5.5 prompting guide</span><span class="tag">claude effort levels</span><span class="tag">opus 5.5 max effort</span><span class="tag">opus 5.5 effort level comparison</span><span class="tag">opus 5.5 xhigh vs max</span><span class="tag">opus 5.5 medium vs high</span><span class="tag">claude opus 5.5 tips</span><span class="tag">opus 5.5 vs opus 5</span><span class="tag">opus 5.5 token usage</span><span class="tag">claude.md best practices</span><span class="tag">claude code effort level</span><span class="tag">claude opus 5.5 effort level</span><span class="tag">anthropic prompting guide</span><span class="tag">claude.md vs agents.md</span><span class="tag">opus 5.5 effort</span><span class="tag">opus 5.5 efort levels</span><span class="tag">opus 5.5 promting guide</span></div></div>
+<h3>为什么这么改</h3><p>主关键词：<strong>opus 5.5 effort levels</strong></p><p class="pre">标题：全换了。旧标题 “How to Use Opus 5.5: 13 Fixes From Anthropic&#x27;s Guide” 用的词 how to use opus 5.5，2026-12-07 实测搜这个词的人要的是剪视频、做游戏，本条不在前 10。主编要求先找出这条最核心、观众会搜的点：是思考档位（effort）。片子开场的核心说法“旧设置让 5.5 更慢、更烧 token”讲的就是它，“opus 5.5 effort” 的 14 条联想全是档位。所以主关键词改成 opus 5.5 effort levels，三个标题分别讲“旧 max 设置在烧 token”“官方指南怎么说”“low、medium、high 自己测”，第 1 个作默认，另外两个进「测试和比较」。第一版定的 opus 5.5 prompting guide 降为次关键词，写进标题 2 和描述第 2 句。
+
+缩略图：从 1 张变 3 套。旧图是深底上的 3D 卡通人加 Claude 标志，写着 “OPUS 5.5 13 NEW RULES”，配一张被橡皮擦掉的提示词卡；新图都是频道统一的小炸手绘图，不放 Claude 标志，文案分别是 STILL ON [MAX]?、DEFAULT IS [MEDIUM]、LOW MAY BE [ENOUGH]，表情和手里的东西各不相同（焦虑拿烧着的硬币、坏笑拿官方手册、怀疑拿烧瓶）。
+
+描述：从头写。开头两行改成围绕思考档位；5 条要点、章节名、出处和说明都是新写的，订阅引导换成频道固定段落。章节时间照抄。已去掉 Patreon 链接（主编 2026-12-07 定）。
+
+标签：重新选，从 10 个换成 18 个，围绕 opus 5.5 effort levels 和这次调研里有人搜的档位说法，另加 2 个常见拼错。旧标签只留下 opus 5.5 prompting guide、claude.md best practices、claude.md vs agents.md 三个（都还在这次的关键词包里）；旧主关键词 how to use opus 5.5 不再留。</p><p>详细说明：<a href="videos/RDhpGoJcd9Q/%E6%94%B9%E7%89%88%E8%AF%B4%E6%98%8E.md">《改版说明.md》</a></p>
+</section>
+<section id="v3">
+<h2>3. pstack Workflow: 2,500 PRs a Month, Explained</h2>
+<p class="muted">VF3tXDc4A1s · 25:20 · 播放 851 ·
+<a href="https://www.youtube.com/watch?v=VF3tXDc4A1s">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/VF3tXDc4A1s.jpg" alt=""><span class="dur">25:20</span></div><div class="th" style="width:168px"><img src="old-thumbs/VF3tXDc4A1s.jpg" alt=""><span class="dur">25:20</span></div><p class="title">pstack Workflow: 2,500 PRs a Month, Explained</p><p class="muted">45 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">The pstack workflow makes AI prove its own work before it merges, which is how one engineer merged 2,500 PRs in a month. Here is how it works, plus a six-step path you can follow.
+
+Full article with the tools and prompts: https://www.patreon.com/posts/175309333
+
+00:00 2,500 PRs in one month
+00:35 Who is Lauren Tan
+00:47 What is pstack
+01:25 /poteto-mode, the one master command
+02:17 Planning with /how, /why and /sharpen
+04:24 Implementation with /architect and /tdd
+05:58 Why verification is the bottleneck
+06:22 Three gates to review AI PRs faster
+09:00 Merging overnight with /swarm
+09:59 /show-me-your-work decision log
+11:03 /correct and the fail-safe environment
+12:36 The whole pstack in one recap
+13:06 Parallel dispatch and Grok Bot intake
+15:17 The trust curve in four stages
+18:15 Matt Pocock&#x27;s skills vs pstack
+21:05 Six steps to start with AI agents
+24:35 Why trust, not a download, makes the output
+
+What you&#x27;ll learn:
+- How the pstack workflow splits work into planning, implementation and verification
+- How to make an AI coding agent attach evidence instead of asking you to check every change
+- Why different models should cross-check each other, and when to choose Matt Pocock&#x27;s approach instead
+- A six-step path from watching one AI closely to letting verified work merge overnight
+
+#pstack #ClaudeCode #AIcoding</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">AI code review</span><span class="tag">AI coding agent</span><span class="tag">Claude Code skills</span><span class="tag">Lauren Tan</span><span class="tag">Matt Pocock skills</span><span class="tag">poteto-mode</span><span class="tag">pstack</span><span class="tag">pstack workflow</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v4">
+<h2>4. GitHub How to Use: Git for Vibe Coders in Plain English</h2>
+<p class="muted">ixc_QZZPF7U · 15:06 · 播放 56 ·
+<a href="https://www.youtube.com/watch?v=ixc_QZZPF7U">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/ixc_QZZPF7U.jpg" alt=""><span class="dur">15:06</span></div><div class="th" style="width:168px"><img src="old-thumbs/ixc_QZZPF7U.jpg" alt=""><span class="dur">15:06</span></div><p class="title">GitHub How to Use: Git for Vibe Coders in Plain English</p><p class="muted">55 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Not sure how to use GitHub when AI writes your code? This video explains Git, commit, push, branch, and PR in plain English.
+Full article with the tools and prompts: https://www.patreon.com/posts/175210914
+
+00:00 Why Git and GitHub matter for AI coding
+00:30 GitHub vs Git: what is the difference
+02:22 What is a commit
+03:20 How to push code to GitHub
+04:50 Clone, pull and share a GitHub link
+06:05 What is a branch
+07:57 Running two AI agents at once
+09:38 What is a PR and how to merge
+11:02 How to fix a merge conflict
+12:52 How to rescue code AI broke
+13:53 What to remember
+
+What you&#x27;ll learn:
+- GitHub how to use: the real difference between Git and GitHub
+- What your AI is asking when it says commit, push, branch, or PR
+- How to keep API keys out of GitHub with .gitignore
+- Git for beginners: how to undo what AI breaks and fix a merge conflict
+- Vibe coding with Claude Code: the prompts that keep your project safe
+
+#GitHub #VibeCoding #ClaudeCode</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">claude code</span><span class="tag">git branch</span><span class="tag">git commit</span><span class="tag">git for beginners</span><span class="tag">git vs github</span><span class="tag">github for beginners</span><span class="tag">github how to use</span><span class="tag">merge conflict</span><span class="tag">pull request</span><span class="tag">vibe coding</span><span class="tag">vibe coding with claude</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v5">
+<h2>5. Grok Bot Tutorial: Build an AI Team With No Coding</h2>
+<p class="muted">2tZWRjlNQNU · 35:20 · 播放 51 ·
+<a href="https://www.youtube.com/watch?v=2tZWRjlNQNU">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/2tZWRjlNQNU.jpg" alt=""><span class="dur">35:20</span></div><div class="th" style="width:168px"><img src="old-thumbs/2tZWRjlNQNU.jpg" alt=""><span class="dur">35:20</span></div><p class="title">Grok Bot Tutorial: Build an AI Team With No Coding</p><p class="muted">50 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">This Grok Bot tutorial takes you from zero to your own AI team, with no coding and no server to manage. You&#x27;ll set up your first bot, then a whole team that shares one cloud computer.
+Full article with the tools and prompts: https://www.patreon.com/posts/174455788
+
+00:00 Can a non-coder run an AI team?
+00:27 Grok Bot vs Hermes, OpenClaw, Claude Code and ChatGPT
+03:12 How to install Grok Bot and pick a plan
+06:00 First bot as chief of staff, then specialized bots
+12:28 The shared cloud computer: browser, files and terminal
+19:21 Grok Bot plugins, Skills and Routines
+25:27 Group chat, permissions, the Vault and saving quota
+
+What you&#x27;ll learn:
+- How to use Grok Bot if you have no technical background
+- Grok Bot vs Hermes and OpenClaw: why there&#x27;s no server to run yourself
+- Why your first bot should be a &quot;chief of staff&quot; that hands work to the others
+- How to build an AI agent team where every bot has one clear job
+- How your bots share one cloud computer, so files and context stay in sync
+- Plugins, Skills, Routines and event triggers that let the team work on its own
+- Group chat meetings, permission rules and the Vault
+- Why quota drains so fast, and how to measure first and change second
+
+The article includes copy-and-paste setup prompts for every chapter, plus a Quota Check-up prompt that finds your biggest quota consumers.
+
+#GrokBot #AIAgents</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">AI agent team</span><span class="tag">AI employees</span><span class="tag">Grok Bot</span><span class="tag">Grok Bot for beginners</span><span class="tag">grok bot how to use</span><span class="tag">grok bot tutorial</span><span class="tag">grok bot vs hermes</span><span class="tag">how to build ai agent team</span><span class="tag">no code AI</span><span class="tag">personal AI assistant</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v6">
+<h2>6. Brownfield and Greenfield: Stop AI Breaking Your Code</h2>
+<p class="muted">DfGziDm0jUc · 15:15 · 播放 46 ·
+<a href="https://www.youtube.com/watch?v=DfGziDm0jUc">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/DfGziDm0jUc.jpg" alt=""><span class="dur">15:15</span></div><div class="th" style="width:168px"><img src="old-thumbs/DfGziDm0jUc.jpg" alt=""><span class="dur">15:15</span></div><p class="title">Brownfield and Greenfield: Stop AI Breaking Your Code</p><p class="muted">53 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Brownfield and greenfield projects need different AI habits. Here is a five-step workflow so AI stops fixing one thing and breaking another in your existing code.
+Full article with the tools and prompts: https://www.patreon.com/posts/175691650
+
+00:00 Why AI breaks your old project
+00:26 Brownfield and greenfield explained
+01:55 Why a plain AI request fails
+03:05 AI knows React, not your project
+03:48 Two ways to work with AI
+04:38 Step 1: Find the right file
+05:50 Step 2: Follow the data
+07:25 Where the two paths merge
+08:05 Step 3: Write a guardrail spec
+09:18 Step 4: Change in small steps
+10:40 Step 5: Change code safely
+12:33 Check the shared hook
+13:12 The five-step recap
+
+What you&#x27;ll learn:
+- The difference between brownfield development and greenfield projects, and why vibe coding turns one into the other
+- Why &quot;change A, break B&quot; happens when you use Claude Code or Cursor on an existing codebase
+- A five-step workflow: recon, guardrail spec, small steps, review, regression check
+- How to hand the grunt work to AI while you keep the decisions
+
+#BrownfieldDevelopment #ClaudeCode #VibeCoding</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai coding existing codebase</span><span class="tag">brownfield and greenfield</span><span class="tag">brownfield development</span><span class="tag">claude code</span><span class="tag">cursor</span><span class="tag">greenfield vs brownfield</span><span class="tag">legacy code ai</span><span class="tag">vibe coding with claude</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v7">
+<h2>7. OpenAI Codex for Beginners: How to Brief and Lead the Agent</h2>
+<p class="muted">thaRy7NHyN8 · 21:07 · 播放 43 ·
+<a href="https://www.youtube.com/watch?v=thaRy7NHyN8">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/thaRy7NHyN8.jpg" alt=""><span class="dur">21:07</span></div><div class="th" style="width:168px"><img src="old-thumbs/thaRy7NHyN8.jpg" alt=""><span class="dur">21:07</span></div><p class="title">OpenAI Codex for Beginners: How to Brief and Lead the Agent</p><p class="muted">59 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">OpenAI Codex for beginners: Codex is not ChatGPT with a dark skin. It works on your own computer, and this guide shows how to brief it, lead it and accept its work.
+Full article with the four prompts: https://www.patreon.com/RayChui/posts/openai-codex-for-173823383
+
+00:00 Codex is not just ChatGPT
+01:04 What this Codex guide covers
+01:29 Four reusable Codex prompts
+01:53 What OpenAI Codex can do on your computer
+03:11 How to install Codex and daily controls
+05:23 Four fundamentals of working with an AI agent
+07:28 How to brief Codex in four steps
+14:04 Unlock more advanced Codex features
+16:12 A portable system that outlasts any tool
+19:44 Wrap-up
+
+What you will learn:
+- OpenAI Codex how to use it for real local work, not the upload-download loop
+- Codex app how to use it day to day, from install to everyday controls
+- A four-step loop to brief the agent, let it work, review and accept
+- Four reusable prompts and a system you can keep when tools change
+This OpenAI Codex tutorial is for beginners and non-programmers who want the agent to finish real work.
+
+#Codex #OpenAI #AIAgents</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai agent for beginners</span><span class="tag">codex agent</span><span class="tag">codex app</span><span class="tag">codex app how to use</span><span class="tag">openai codex</span><span class="tag">openai codex for beginners</span><span class="tag">openai codex how to use</span><span class="tag">openai codex tutorial</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v8">
+<h2>8. How LLM Models Work: Karpathy&#x27;s 1-Hour Talk Explained</h2>
+<p class="muted">HOCV6RHwg88 · 24:39 · 播放 40 ·
+<a href="https://www.youtube.com/watch?v=HOCV6RHwg88">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/HOCV6RHwg88.jpg" alt=""><span class="dur">24:39</span></div><div class="th" style="width:168px"><img src="old-thumbs/HOCV6RHwg88.jpg" alt=""><span class="dur">24:39</span></div><p class="title">How LLM Models Work: Karpathy&#x27;s 1-Hour Talk Explained</p><p class="muted">53 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Learn how LLM models work, from training to hallucination, in plain language. This walks through Andrej Karpathy&#x27;s Intro to Large Language Models talk.
+Full article with the tools and prompts: https://www.patreon.com/posts/how-large-models-175411834
+
+00:00 Why understanding LLMs beats chasing new tools
+00:40 What an LLM is: two files (Llama 2)
+01:38 How LLMs are trained: pre-training explained
+04:06 Tokens and next-word prediction
+04:35 Why AI hallucinates
+07:18 Base model to AI assistant (SFT)
+09:22 RLHF explained
+10:41 Why nobody can fix a model&#x27;s weights
+12:26 Transformer and attention explained
+13:22 What we still can&#x27;t interpret in LLMs
+14:27 System 1 vs System 2: reasoning models
+16:03 Multimodal and custom AI
+17:01 Self-improvement: AlphaGo to DeepSeek R1
+18:41 The LLM as an operating system
+20:08 LLM security: jailbreaks and prompt injection
+23:21 Summary
+
+What you&#x27;ll learn:
+- How LLM models work: two files, pre-training, SFT and RLHF
+- Large language models explained: tokens, probability and why answers change
+- Why AI makes things up, and three ways to cut hallucination
+- Where AI is heading: reasoning, multimodal, self-improvement
+- Security risks: jailbreaks, prompt injection and data poisoning
+
+#LLM #Karpathy #AI</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">RLHF explained</span><span class="tag">andrej karpathy</span><span class="tag">how llm models work</span><span class="tag">intro to large language models</span><span class="tag">large language models explained</span><span class="tag">llm andrej karpathy</span><span class="tag">llm hallucination</span><span class="tag">transformer attention explained</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v9">
+<h2>9. Claude Code MCP Tools, Skills &amp; Worktrees Explained Simply</h2>
+<p class="muted">C_u0Q-n52lk · 38:49 · 播放 34 ·
+<a href="https://www.youtube.com/watch?v=C_u0Q-n52lk">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/C_u0Q-n52lk.jpg" alt=""><span class="dur">38:49</span></div><div class="th" style="width:168px"><img src="old-thumbs/C_u0Q-n52lk.jpg" alt=""><span class="dur">38:49</span></div><p class="title">Claude Code MCP Tools, Skills &amp; Worktrees Explained Simply</p><p class="muted">58 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Confused by Claude Code MCP tools, Skills, the terminal and Worktrees? This plain-English guide explains 28 Claude Code terms for people with no technical background.
+Full article with the tools and prompts: https://www.patreon.com/posts/175011371
+
+00:00 Why Claude Code feels confusing at first
+01:20 Claude Code basics: terminal, working folder, tools, slash commands, permissions
+08:10 Context window, tokens, Compact and Memory
+13:41 Models, effort, CLAUDE.md, Skills and flags
+22:51 MCP tools, Hooks, Plugins and Subagents
+30:09 Checkpoints, Git, GitHub, Worktrees, subscription vs API
+
+What you will learn:
+- What Claude Code actually does on your computer, and how it differs from the web version of Claude
+- How the context window and tokens work, and when to use Compact and Memory
+- How CLAUDE.md, Skills and models let you personalize Claude Code
+- How MCP connects Claude Code to external tools, and what Hooks, Plugins and Subagents add
+- Git worktree: how to use it to run several tasks in parallel, and what it does not isolate
+- Subscription vs API: which way of paying fits you
+
+If you are looking for Claude Code for beginners without the jargon, start here. By the end you will know what each term does, when to use it, and when it is fine to skip it for now.
+
+#ClaudeCode #MCP #AIAgents</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">Anthropic</span><span class="tag">CLAUDE.md</span><span class="tag">Claude Code</span><span class="tag">Claude Code explained</span><span class="tag">Claude Code for non-coders</span><span class="tag">Claude Code skills</span><span class="tag">Claude Code subagents</span><span class="tag">MCP</span><span class="tag">claude code for beginners</span><span class="tag">claude code mcp tools</span><span class="tag">git worktree</span><span class="tag">git worktree how to use</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v10">
+<h2>10. Claude Code: How to Save Tokens With 3 Context Moves</h2>
+<p class="muted">ER5LC29AC-Y · 11:44 · 播放 34 ·
+<a href="https://www.youtube.com/watch?v=ER5LC29AC-Y">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/ER5LC29AC-Y.jpg" alt=""><span class="dur">11:44</span></div><div class="th" style="width:168px"><img src="old-thumbs/ER5LC29AC-Y.jpg" alt=""><span class="dur">11:44</span></div><p class="title">Claude Code: How to Save Tokens With 3 Context Moves</p><p class="muted">52 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Claude Code: how to save tokens when long chats burn your quota. See what gets resent each time you hit Enter, and three moves to control it.
+
+Full article with the tools and prompts: https://www.patreon.com/posts/how-to-save-and-176430680
+
+00:00 Why long chats use up your AI plan
+00:36 What Claude Code sends every time you hit Enter
+02:48 Why shorter prompts barely save tokens
+03:46 Move 1: New chats, rewind and fewer MCP servers
+05:45 Move 2: Shrink context with search and handoff notes
+08:11 Move 3: Prompt caching and what breaks it
+09:43 Two questions to ask before you press Enter
+
+What you&#x27;ll learn:
+- Claude Code tokens explained: system rules, tool definitions, chat history, and files or logs
+- When to start a new chat, edit a bad prompt, or rewind
+- How to turn off MCP servers your task doesn&#x27;t need
+- How to search first, hand over conclusions in a Markdown file, and ask for only the changed parts
+- How prompt caching discounts repeated input, and which actions break the cache
+
+The same habits help with Codex, Cursor and other AI tools, even if you don&#x27;t write code.
+
+#ClaudeCode #AICoding #PromptCaching</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai coding agents</span><span class="tag">claude code</span><span class="tag">claude code how to save tokens</span><span class="tag">claude code tokens</span><span class="tag">claude code tokens explained</span><span class="tag">claude usage limit</span><span class="tag">codex</span><span class="tag">context management</span><span class="tag">context window</span><span class="tag">mcp servers</span><span class="tag">prompt caching</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v11">
+<h2>11. Dreaming Claude Code: Fix Its Memory Overnight</h2>
+<p class="muted">X0ksthgMFbo · 12:32 · 播放 33 ·
+<a href="https://www.youtube.com/watch?v=X0ksthgMFbo">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/X0ksthgMFbo.jpg" alt=""><span class="dur">12:32</span></div><div class="th" style="width:168px"><img src="old-thumbs/X0ksthgMFbo.jpg" alt=""><span class="dur">12:32</span></div><p class="title">Dreaming Claude Code: Fix Its Memory Overnight</p><p class="muted">46 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Dreaming Claude Code is Anthropic&#x27;s idea of letting an AI agent clean up its own memory in the background. Here is how it fixes stale, duplicate and bloated notes.
+Full article with the tools and prompts: https://www.patreon.com/posts/176361535
+
+00:00 What is AI dreaming
+00:31 Why Claude Code forgets
+01:00 How Claude Code saves memory
+02:24 The four layers of agent memory
+04:18 What Claude does while it dreams
+05:47 Claude Code auto dream explained
+07:32 What is worth keeping in AI memory
+09:25 Claude Code memory management tips
+11:06 Memory is just context management
+
+What you will learn:
+- How Claude Code stores memory in a memory folder, a memory index file and topic notes
+- Why stale, duplicate and oversized notes make an agent worse over time
+- The three things Claude memory dreaming does: fix old facts, merge notes, slim the index
+- When auto dream runs: after 24 hours and at least 5 conversations
+- A simple rule for Claude Code memory management: keep only what stops the same mistake twice
+
+#ClaudeCode #AIAgents #AIMemory</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai agent memory</span><span class="tag">anthropic claude</span><span class="tag">claude code</span><span class="tag">claude code auto dream</span><span class="tag">claude code memory</span><span class="tag">claude code memory management</span><span class="tag">claude memory dreaming</span><span class="tag">dreaming claude code</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v12">
+<h2>12. Jev AI vs LLMs: The Model That Only Makes Decisions</h2>
+<p class="muted">pqhSxzHj05A · 14:33 · 播放 32 ·
+<a href="https://www.youtube.com/watch?v=pqhSxzHj05A">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/pqhSxzHj05A.jpg" alt=""><span class="dur">14:33</span></div><div class="th" style="width:168px"><img src="old-thumbs/pqhSxzHj05A.jpg" alt=""><span class="dur">14:33</span></div><p class="title">Jev AI vs LLMs: The Model That Only Makes Decisions</p><p class="muted">51 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Jev AI vs LLMs: ChatGPT and Claude write answers word by word. Jev picks from options you list. See which workflow steps it can take over.
+Full article with the tools and prompts: https://www.patreon.com/posts/176419379
+
+00:00 What is Jev AI
+01:41 Jev vs LLMs: how Jev works
+03:34 Yes-or-no, single-choice and scoring questions
+05:45 Jev pricing and System 1 vs System 2
+07:27 AI town demo and chess against Fable and Astra
+08:50 Email classification and LLM model routing
+10:41 AI customer support workflow with Jev
+12:41 Who should use Jev AI
+14:14 Full article and prompts
+
+What you&#x27;ll learn:
+- How Jev returns a probability for each option instead of generating text, and why that keeps answers inside your list
+- The three question types: yes-or-no, single-choice and scoring
+- How to split the work: all-purpose models like Fable and Astra for thinking and writing, Jev for quick judgments
+- Jev AI use cases from the community: email sorting, a virtual town, chess and an ad-cleaning browser extension
+- How an LLM model router sends a small fix to a cheap model and a complex program to a stronger one
+- A client&#x27;s support desk flow: classify each ticket first, then check the drafted reply before it goes out
+- How to tell whether Jev fits your own work
+
+#JevAI #AIAutomation #LLM</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai automation</span><span class="tag">ai customer support</span><span class="tag">decision model</span><span class="tag">jev ai</span><span class="tag">jev ai use cases</span><span class="tag">jev ai vs</span><span class="tag">jev vs chatgpt</span><span class="tag">jev vs llm</span><span class="tag">llm model router</span><span class="tag">model routing</span><span class="tag">system 1 model</span><span class="tag">typesafe ai</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v13">
+<h2>13. GitHub Actions for Beginners: What CI/CD Checks Your AI Code</h2>
+<p class="muted">-4HO6ZOc1dg · 12:51 · 播放 29 ·
+<a href="https://www.youtube.com/watch?v=-4HO6ZOc1dg">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/-4HO6ZOc1dg.jpg" alt=""><span class="dur">12:51</span></div><div class="th" style="width:168px"><img src="old-thumbs/-4HO6ZOc1dg.jpg" alt=""><span class="dur">12:51</span></div><p class="title">GitHub Actions for Beginners: What CI/CD Checks Your AI Code</p><p class="muted">60 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">GitHub Actions for beginners: see what CI/CD checks run on AI-written code and how to read a green check or a red cross. Follow one new builder, Alex, from a branch to a live site.
+Full article with the tools and prompts: https://www.patreon.com/posts/175708026
+
+00:00 What CI/CD means when AI writes your code
+00:33 Meet Alex and his budgeting app
+01:09 Branch, PR, merge: the five steps to a live site
+02:55 Life without CI and CD
+03:17 What CI does
+03:55 Lint and typecheck in CI
+05:36 Running tests in CI
+06:29 The build check
+07:13 GitHub Actions: checks on a clean cloud machine
+08:29 The merge button and auto deploy
+09:08 Advanced gates: security scans and Playwright
+10:58 The goal: gates that keep AI code safe
+12:33 Closing
+
+What you&#x27;ll learn:
+- How a feature goes from a branch and a PR to a live website
+- The three checks CI runs on every change: lint and typecheck, tests, and build
+- Why GitHub Actions runs them on a clean cloud machine, and how to read the result at a glance
+- How to lock the merge button so broken AI code can&#x27;t reach main
+- Where a CI/CD pipeline goes next: security scans, preview environments and core-path tests
+
+#GitHubActions #CICD #VibeCoding</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai coding</span><span class="tag">ci cd for beginners</span><span class="tag">ci cd pipeline</span><span class="tag">claude code</span><span class="tag">github actions</span><span class="tag">github actions for beginners</span><span class="tag">github actions tutorial</span><span class="tag">vibe coding</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v14">
+<h2>14. AI Tokens for Dummies: Why Your Chats Burn Money</h2>
+<p class="muted">ijEiJGYZ0lk · 12:49 · 播放 23 ·
+<a href="https://www.youtube.com/watch?v=ijEiJGYZ0lk">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/ijEiJGYZ0lk.jpg" alt=""><span class="dur">12:49</span></div><div class="th" style="width:168px"><img src="old-thumbs/ijEiJGYZ0lk.jpg" alt=""><span class="dur">12:49</span></div><p class="title">AI Tokens for Dummies: Why Your Chats Burn Money</p><p class="muted">48 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">AI tokens for dummies: why your AI chats burn through your usage limit, and how to stop paying for work that isn&#x27;t thinking. See what AI really does with every file and message you send.
+Full article with the tools and prompts: https://www.patreon.com/posts/175575682
+
+00:00 Why AI usage matters
+00:20 The consultant analogy
+00:57 Processing vs thinking in AI
+01:19 What context engineering means
+02:27 Why PDFs burn tokens
+04:36 Why long AI chats get slow and dumb
+07:20 How AI finds answers in a long chat
+09:23 Index and cache to save tokens
+10:44 How much context is just right
+11:46 Managing AI like a teammate
+12:32 Wrap-up
+
+What you&#x27;ll learn:
+- AI tokens explained in plain language: what a token is and why usage limits and bills are counted in them
+- Why AI tokens feel too expensive: the difference between processing and thinking
+- Why PDFs, long chats and piles of context swell your token count
+- How to give AI just the right amount of context, no more and no less
+
+#AITokens #ContextEngineering #Claude</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai tokens</span><span class="tag">ai tokens explained</span><span class="tag">ai tokens for dummies</span><span class="tag">ai tokens too expensive</span><span class="tag">chatgpt tokens</span><span class="tag">claude usage limit</span><span class="tag">context engineering</span><span class="tag">how ai tokens work</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v15">
+<h2>15. Claude Artifacts Use Cases: Install Your Tools as Desktop Apps</h2>
+<p class="muted">1DgmLTrP4oQ · 10:54 · 播放 17 ·
+<a href="https://www.youtube.com/watch?v=1DgmLTrP4oQ">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/1DgmLTrP4oQ.jpg" alt=""><span class="dur">10:54</span></div><div class="th" style="width:168px"><img src="old-thumbs/1DgmLTrP4oQ.jpg" alt=""><span class="dur">10:54</span></div><p class="title">Claude Artifacts Use Cases: Install Your Tools as Desktop Apps</p><p class="muted">62 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Claude Artifacts use cases just grew: the little tools Claude builds can now be installed on your Mac or Windows PC. See what to build and what to check.
+
+Full article with the tools and prompts: https://www.patreon.com/posts/176541243
+
+00:00 Claude&#x27;s new Install as app feature
+00:20 What are Claude Artifacts
+01:52 How to install a Claude Artifact as an app
+03:01 Demo apps and computer permissions
+04:30 Can Claude Artifacts replace SaaS?
+07:40 3 risks before you install a Claude app
+09:15 Personal software and 3 prompts
+
+What you&#x27;ll learn:
+- Claude Artifacts, how to use them: web pages, charts, little tools, sharing links, saved data and connected tools
+- What changes when a tool gets its own icon and window, while still depending on the Claude desktop app
+- What the official demo apps can do, and why full computer access needs care
+- Which small paid tools may be hit first, and why big systems like CRM and accounting won&#x27;t be replaced anytime soon
+- Three limits to know first: you&#x27;re tied to Claude, there&#x27;s no phone install, and apps aren&#x27;t reviewed before installation
+
+Install as app is in beta and rolling out to all plans, including the free one. It currently works only in Claude Desktop on Mac and Windows.
+
+#ClaudeAI #ClaudeArtifacts</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">ai tools</span><span class="tag">anthropic</span><span class="tag">claude ai</span><span class="tag">claude artifacts</span><span class="tag">claude artifacts how to use</span><span class="tag">claude artifacts use cases</span><span class="tag">claude desktop</span><span class="tag">claude desktop app</span><span class="tag">claude install as app</span><span class="tag">personal software</span><span class="tag">saas alternatives</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v16">
+<h2>16. CLAUDE.md Best Practices: What to Keep, Cut and Maintain</h2>
+<p class="muted">kyUZAskMdPA · 21:05 · 播放 10 ·
+<a href="https://www.youtube.com/watch?v=kyUZAskMdPA">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/kyUZAskMdPA.jpg" alt=""><span class="dur">21:05</span></div><div class="th" style="width:168px"><img src="old-thumbs/kyUZAskMdPA.jpg" alt=""><span class="dur">21:05</span></div><p class="title">CLAUDE.md Best Practices: What to Keep, Cut and Maintain</p><p class="muted">56 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">CLAUDE.md best practices for Claude Code, from your first /init file to a lean one the AI actually follows. Codex users: AGENTS.md works the same way.
+Full article with the tools and prompts: https://www.patreon.com/posts/claude-md-guide-174479646
+
+00:00 CLAUDE.md and AGENTS.md: what this video covers
+00:51 What is CLAUDE.md (and AGENTS.md in Codex)
+01:48 User, project and nested CLAUDE.md levels
+05:06 Create your first CLAUDE.md with /init
+07:58 What to write in CLAUDE.md and what to cut
+12:56 Maintaining CLAUDE.md: adding rules with /insights and pruning
+18:37 Recap of CLAUDE.md best practices
+19:43 Final thought: keep improving your file
+
+What you will learn:
+- CLAUDE.md vs AGENTS.md: why the two files do the same job
+- Where CLAUDE.md lives: user level, project level, CLAUDE.local.md and nested folders
+- CLAUDE.md for beginners: generating a starter file with /init, and why you should not keep all of it
+- Three questions to cut what the Explore subagent can find on its own, and five questions to add the tacit knowledge Claude cannot guess
+- Where deleted content belongs instead: nested files, Skills and Hooks
+- How to keep the file healthy over time with /insights and regular pruning
+
+#ClaudeCode #Codex</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">AGENTS.md</span><span class="tag">CLAUDE.md</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">agents.md file</span><span class="tag">claude code init</span><span class="tag">claude.md best practices</span><span class="tag">claude.md for beginners</span><span class="tag">claude.md vs agents.md</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section id="v17">
+<h2>17. Claude for Beginners: Stop Asking AI Small Questions</h2>
+<p class="muted">DhFrajopzL4 · 18:38 · 播放 7 ·
+<a href="https://www.youtube.com/watch?v=DhFrajopzL4">观看页</a></p>
+
+<h3>缩略图和标题</h3>
+<p class="muted">第 1 套上线时作默认标题和缩略图，第 2、3 套在 Studio 的「测试和比较」里加。</p>
+<div class="sets"><div class="set old"><h4>旧</h4><div class="th" style="width:360px"><img src="old-thumbs/DhFrajopzL4.jpg" alt=""><span class="dur">18:38</span></div><div class="th" style="width:168px"><img src="old-thumbs/DhFrajopzL4.jpg" alt=""><span class="dur">18:38</span></div><p class="title">Claude for Beginners: Stop Asking AI Small Questions</p><p class="muted">52 个字符</p></div><div class="set"><p class="todo">待做</p></div></div>
+<p class="muted">搜索页模拟：未生成</p>
+<h3>描述</h3><details><summary>展开旧 / 新描述</summary><div class="two"><div><h4>旧</h4><p class="pre">Claude for beginners: same AI, same monthly fee, yet some people build amazing things while others still ask it for emails. Here&#x27;s how to hand Claude much bigger problems.
+
+Full article with the tools and prompts: https://www.patreon.com/posts/ambition-and-to-174796996
+
+00:00 Same AI, Very Different Results
+01:16 4 Questions to Ask Before You Hand Work to AI
+02:38 Altitude: Let AI Own the Final Result
+06:57 Depth: Get Expert-Level Work From AI
+12:46 Range: Borrow Methods From Other Fields
+15:13 Why We Don&#x27;t Ask AI for More
+18:11 Get the Full Article
+
+Inspired by an article from Felix Rieseberg, the engineering lead working on Claude at Anthropic, this video covers how to use Claude with more ambition:
+
+- Altitude: stop slicing work into small steps and let AI own the final result.
+- Depth: skip surface role-play and draw out how top experts actually work.
+- Range: peel the industry label off your problem and borrow methods from other fields.
+- The quarterly review example, where one task climbs four levels just by asking &quot;then what?&quot; again and again.
+- AI prompts for beginners you can copy to upgrade any task.
+
+If this helped, like, subscribe and share it with a friend.
+
+#Claude #AIPrompts #Anthropic</p></div><div><h4>新</h4><p class="todo">待做</p></div></div></details>
+<h3>标签</h3><div class="two"><div><h4>旧</h4><span class="tag">AI productivity</span><span class="tag">AI prompts</span><span class="tag">Anthropic</span><span class="tag">Claude</span><span class="tag">Claude AI</span><span class="tag">ai prompts for beginners</span><span class="tag">claude for beginners</span><span class="tag">claude how to use</span><span class="tag">how to use Claude</span><span class="tag">prompt engineering</span></div><div><h4>新</h4><p class="todo">待做</p></div></div>
+
+</section>
+<section>
+<h2>怎么确认</h2>
+<p>看完回一句话就行，例如「都可以」，或「第 1 条去掉第 3 套」「第 2 条第 2 套排第一」。有要改的，说第几条、第几套、改哪里。</p>
+</section>
+<script>
+const grid = document.getElementById('grid');
+document.getElementById('which').onclick = (event) => {
+  event.target.textContent = grid.classList.toggle('show-old') ? '看新缩略图' : '看旧缩略图';
+};
+document.getElementById('tone').onclick = (event) => {
+  event.target.textContent = grid.classList.toggle('dark') ? '切到浅色' : '切到深色';
+};
+</script>
+</body>
+</html>
