@@ -21,7 +21,7 @@ RayChui 第二期的期目录。按[频道章程](../../频道章程.md)“存�
 | [本期讲述提示.md](本期讲述提示.md)、[旁白时间表.md](旁白时间表.md)、[逐词抽查.md](逐词抽查.md)、[整期旁白交付说明.md](整期旁白交付说明.md)、[对齐质量报告/](对齐质量报告/)、[录音/](录音/) | 第 05 步 | 整轨录制、对齐和核对；`录音/` 是重现用脚本（里面的路径仍指第 05 步的工作目录） |
 | [旁白音质诊断报告.md](旁白音质诊断报告.md) | 第 05 步之后 | 听感诊断；主编选定沿用频道现行处理链 |
 | [source/](source/) | 第 06 步 | 画布源数据：`layout.src.json`（站点、占位块，显现时刻绑在词上）、`route.src.json`（小炸路线、镜头段表、音频、结束语）、`script.txt`（配音稿） |
-| [data/](data/) | 第 06 步编译 | 本期数据 `layout.json`、`route.json`、`words.json`（正文 2,441 词加结束语 33 词）。由 `source/` 编译，**不手改** |
+| [data/](data/) | 第 06 步编译 | 本期数据 `layout.json`、`route.json`、`words.json`（正文 2,441 词加结束语 33 词）。`layout.json`、`route.json` 由 `source/` 编译，**不手改**；`words.json` 是逐词时间表正本（第 05 步对齐），分块用 `anchors recaption` 整理过（见《素材单》第 4 节） |
 | [素材单.md](素材单.md) | 第 06 步 | 短段底账、站点表、三类素材、交接 |
 | `media.sha256` | 登记 | 本期大文件清单 |
 
@@ -54,3 +54,5 @@ npm run previz -- --data $E/data --assets "$RAYCHUI_MEDIA_ROOT" --manifest $E/me
 ```
 
 硬规则检查：`channels/raychui/checks/check rules --data $E/data --report <临时目录>`。
+
+字幕排版检查：`npm run captions -- --data $E/data`（超过 3 行、胶带出画、一句拆块留尾巴都会报；快检里每一期都跑）。
