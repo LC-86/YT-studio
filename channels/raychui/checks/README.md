@@ -25,7 +25,7 @@ CHECKS_VIDEO=1 $C test                              # 连成片一起：v11 原�
 
 - `rules` 把报告打印出来；给了 `--report` 就在该目录写 `report.md`（给人看）和 `report.json`（给程序读，字段同 `checkkit/report.py`）。退出码：0 可判定的规则全部通过；1 有规则不通过或没查完；2 输入有误（数据不合法、缺文件、渲染失败）。
 - `--assets` 默认 `<数据目录>/assets`，规则同底座的 `render`。v11 的是 `$RAYCHUI_MEDIA_ROOT/reference/v11/assets`。
-- 查成片要渲两支对照片（无字幕、无字幕且无站点内容），耗时约等于渲两遍成片（v11 共约 1 分钟）。同样的数据只渲一次，缓存在 `$TMPDIR/raychui-checks/`（`RAYCHUI_CHECKS_WORK` 可改）。
+- 查成片要渲两支对照片（无字幕、无字幕且无站点内容），耗时约等于渲两遍成片（v11 共约 1 分钟）。同样的数据只渲一次，缓存在本机工作目录的 `raychui-checks/`（默认 `/Volumes/MySSD/80-Runtime/tmp/raychui-checks/`；`RAYCHUI_TMP` 改整个工作目录，`RAYCHUI_CHECKS_WORK` 只改这份缓存；所在的盘没挂载就报错，见 `tools/workdir/README.md`）。
 - `review` 用 `--report` 时，审看片按报告（含成片部分）标问题时段；不给就按数据重新判定。v11 38 秒的审看片约 10 秒做完。
 
 例：v11 全套
@@ -33,8 +33,9 @@ CHECKS_VIDEO=1 $C test                              # 连成片一起：v11 原�
 ```bash
 export RAYCHUI_MEDIA_ROOT=/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media
 V11=$RAYCHUI_MEDIA_ROOT/reference/v11
-$C rules --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --assets $V11/assets --report /tmp/v11-check
-$C review --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --out /tmp/v11-check/review.mp4 --report /tmp/v11-check/report.json
+OUT=${RAYCHUI_TMP:-/Volumes/MySSD/80-Runtime/tmp}/v11-check
+$C rules --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --assets $V11/assets --report $OUT
+$C review --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --out $OUT/review.mp4 --report $OUT/report.json
 ```
 
 ## 报告怎么读
