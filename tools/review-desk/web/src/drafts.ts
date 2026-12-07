@@ -21,6 +21,16 @@ export interface Annotation {
   spokenSentence: string | null;
   /** 复审：从“仍有问题”的旧标注带入时，旧标注的 id；否则 null。带入的标注在有效的复审上下文里不能改去向、不能单独删除。 */
   carriedFrom: string | null;
+  /** 没有上下文索引时为 null。 */
+  context?: FrameContext | null;
+}
+
+/** 起点帧那一刻画面里有什么（服务端按上下文索引算，只读）；这里只列网页要显示的字段。 */
+export interface FrameContext {
+  station: string | null;
+  camera: { kind: "hold" | "move" } | null;
+  recent: { id: string }[];
+  inRect: string[];
 }
 
 export const DESTINATION_LABEL: Record<Destination, string> = {

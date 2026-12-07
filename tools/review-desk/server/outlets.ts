@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { isAbsolute } from "node:path";
 
 /**
  * 评论出口：到验收票下发评论，并查询本机 GitHub 登录状态。可替换：
@@ -152,5 +153,49 @@ export class FakeCommentOutlet implements CommentOutlet {
   }
   async loginStatus() {
     return this.loggedIn ? { loggedIn: true, message: "已登录 GitHub（假出口）" } : { loggedIn: false, message: "本机没有登录 GitHub（假出口）。评论不会送达，标注、落盘和 Git 推送不受影响" };
+  }
+}
+
+/**
+ * 任务钩子出口：意见送达（推送、评论都成功）后通知返修方。可替换：测试用假的，只有 `npm start` 才按环境变量
+ * REVIEW_DESK_TASK_HOOK 运行本机可执行文件。钩子是谁只由启动服务的人决定，不从请求、登记或仓库文件里读。
+ */
+export interface TaskHook {
+  /** 成功返回；启动不了、非零退出、超时都抛错。 */
+  run(args: { repoPath: string; recordPath: string; ticket: number; verdict: string }): Promise<void>;
+}
+
+/** 真实出口：`<钩子> <记录文件绝对路径> <验收票号> <结论>`，不过 shell，限时 30 秒。 */
+export function execTaskHook(bin: string, opts: { timeoutMs?: number } = {}): TaskHook {
+  const timeout = opts.timeoutMs ?? 30_000;
+  return {
+    run({ repoPath, recordPath, ticket, verdict }) {
+      if (!isAbsolute(bin)) return Promise.reject(new Error(`REVIEW_DESK_TASK_HOOK 必须是可执行文件的绝对路径：${bin}`));
+      return new Promise<void>((ok, fail) => {
+        const child = execFile(bin, [recordPath, String(ticket), verdict], { cwd: repoPath, timeout, killSignal: "SIGKILL" }, (err, _stdout, stderr) => {
+          if (!err) return ok();
+          const why = err.killed ? `超时（超过 ${timeout / 1000} 秒）` : stderr.trim().slice(-500) || err.message;
+          fail(new Error(`任务钩子失败：${why}`));
+        });
+        child.stdin?.on("error", () => {});
+        child.stdin?.end();
+        // 钩子退出后它起的后台进程可能还占着输出管道：不为它们一直等下去
+        child.on("exit", () => setTimeout(() => (child.stdout?.destroy(), child.stderr?.destroy()), 500).unref());
+      });
+    },
+  };
+}
+
+/** 假钩子：记下被调用的参数，可模拟失败。 */
+export class FakeTaskHook implements TaskHook {
+  runs: { repoPath: string; recordPath: string; ticket: number; verdict: string }[] = [];
+  /** 接下来的 N 次失败。 */
+  failNext = 0;
+  async run(args: { repoPath: string; recordPath: string; ticket: number; verdict: string }): Promise<void> {
+    this.runs.push(args);
+    if (this.failNext > 0) {
+      this.failNext--;
+      throw new Error("模拟的钩子失败");
+    }
   }
 }

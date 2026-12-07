@@ -16,6 +16,7 @@ export interface DeliveryView {
   delivered: boolean;
   git: StepView & { commit: string | null; branch: string | null; remote: string | null };
   comment: StepView & { needsConfirm: boolean };
+  hook: { state: "done" | "failed" | "skipped" | "waiting"; error: string | null };
 }
 
 /** 记录落盘之后没做完的后续步骤（清草稿、移出待审、记下待送达、截图）。 */
