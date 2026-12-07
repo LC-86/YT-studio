@@ -1,0 +1,494 @@
+{
+ "version": 1,
+ "name": "s3-ask-for-200ms",
+ "from": 443.45,
+ "to": 472.1,
+ "captions": {
+  "maxChars": 18,
+  "maxLines": 2
+ },
+ "keep": {
+  "stations": [
+   "i"
+  ]
+ },
+ "zig": [
+  {
+   "from": 0,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "camera": [
+  {
+   "t": 443.0,
+   "x": 8690,
+   "y": 4672,
+   "scale": 1.9
+  },
+  {
+   "t": 447.55,
+   "x": 8700,
+   "y": 4676,
+   "scale": 2.15
+  },
+  {
+   "t": 448.3,
+   "x": 8200,
+   "y": 4745,
+   "scale": 2.0,
+   "ease": "cubic"
+  },
+  {
+   "t": 449.6,
+   "x": 8200,
+   "y": 4745,
+   "scale": 2.0
+  },
+  {
+   "t": 450.4,
+   "x": 8700,
+   "y": 4680,
+   "scale": 2.0,
+   "ease": "cubic"
+  },
+  {
+   "t": 452.3,
+   "x": 8700,
+   "y": 4680,
+   "scale": 2.0
+  },
+  {
+   "t": 453.0,
+   "x": 8080,
+   "y": 4745,
+   "scale": 2.4,
+   "ease": "cubic"
+  },
+  {
+   "t": 457.2,
+   "x": 8080,
+   "y": 4745,
+   "scale": 2.4
+  },
+  {
+   "t": 458.6,
+   "x": 8665,
+   "y": 4745,
+   "scale": 2.4,
+   "ease": "cubic"
+  },
+  {
+   "t": 462.6,
+   "x": 8665,
+   "y": 4745,
+   "scale": 2.4
+  },
+  {
+   "t": 463.2,
+   "x": 8505,
+   "y": 4745,
+   "scale": 1.75,
+   "ease": "cubic"
+  },
+  {
+   "t": 464.2,
+   "x": 8505,
+   "y": 4745,
+   "scale": 1.75
+  },
+  {
+   "t": 465.0,
+   "x": 9878,
+   "y": 4660,
+   "scale": 1.5,
+   "ease": "cubic"
+  },
+  {
+   "t": 469.2,
+   "x": 9878,
+   "y": 4660,
+   "scale": 1.5
+  },
+  {
+   "t": 469.9,
+   "x": 9736,
+   "y": 4585,
+   "scale": 1.15,
+   "ease": "cubic"
+  },
+  {
+   "t": 472.1,
+   "x": 9736,
+   "y": 4585,
+   "scale": 1.15
+  },
+  {
+   "t": 472.6,
+   "x": 9736,
+   "y": 4500,
+   "scale": 1.15,
+   "ease": "cubic"
+  }
+ ],
+ "cards": [
+  {
+   "id": "full-video",
+   "x": 9420,
+   "y": 4090,
+   "width": 500,
+   "rotate": 2,
+   "size": 64,
+   "kicker": "THE WHOLE METHOD",
+   "headline": "WATCH THE\nFULL VIDEO",
+   "arrow": "down",
+   "appear": 472.4,
+   "seed": 31
+  }
+ ],
+ "tail": {
+  "duration": 2.6,
+  "actions": [
+   {
+    "action": "slap",
+    "facing": "right",
+    "duration": 0.8
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "duration": 1.8
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx/kenney/book-place-1.wav",
+    "at": 0.3,
+    "rel_db": -16
+   }
+  ]
+ },
+ "frame": {
+  "width": 1728,
+  "height": 1184
+ },
+ "zones": {
+  "coldOpen": {
+   "from": 452.85,
+   "to": 454.2
+  },
+  "hook": {
+   "kicker": "YOUR PAGE TAKES 10 SECONDS TO LOAD.",
+   "lines": [
+    "WANT 5 SECONDS?",
+    "ASK FOR"
+   ],
+   "badge": "200 MS"
+  },
+  "list": {
+   "at": 454.98,
+   "kicker": "IF IT SAYS “IMPOSSIBLE”:",
+   "items": [
+    {
+     "text": "ASK WHAT MUST CHANGE",
+     "at": 457.15,
+     "done": 459.34
+    },
+    {
+     "text": "COMPARE THE APPROACHES",
+     "at": 464.47,
+     "done": 467.1
+    },
+    {
+     "text": "TRY ONE, MEASURE IT",
+     "at": 467.33,
+     "done": 471.75
+    }
+   ]
+  },
+  "cta": {
+   "badge": "FULL VIDEO",
+   "text": "TAP THE\nLINK BELOW"
+  }
+ },
+ "set": [
+  {
+   "id": "I-ruler",
+   "fields": {
+    "show": [
+     {
+      "from": 443.2
+     }
+    ],
+    "opacity": {
+     "keys": [
+      {
+       "t": 443.2,
+       "v": 0
+      },
+      {
+       "t": 443.4,
+       "v": 1
+      }
+     ]
+    },
+    "translateY": {
+     "keys": [
+      {
+       "t": 443.2,
+       "v": -30
+      },
+      {
+       "t": 443.44,
+       "v": 0,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "scale": {
+     "keys": [
+      {
+       "t": 443.2,
+       "v": 1.14
+      },
+      {
+       "t": 443.47999999999996,
+       "v": 1,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "rotate": {
+     "keys": [
+      {
+       "t": 443.2,
+       "v": 5.5
+      },
+      {
+       "t": 443.47999999999996,
+       "v": -0.5,
+       "ease": "cubic"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-approach-1",
+   "fields": {
+    "show": [
+     {
+      "from": 464.6
+     }
+    ],
+    "opacity": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 0
+      },
+      {
+       "t": 464.8,
+       "v": 1
+      }
+     ]
+    },
+    "translateY": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": -30
+      },
+      {
+       "t": 464.84000000000003,
+       "v": 0,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "scale": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 1.14
+      },
+      {
+       "t": 464.88,
+       "v": 1,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "rotate": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 3
+      },
+      {
+       "t": 464.88,
+       "v": -3,
+       "ease": "cubic"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-approach-2",
+   "fields": {
+    "show": [
+     {
+      "from": 464.6
+     }
+    ],
+    "opacity": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 0
+      },
+      {
+       "t": 464.8,
+       "v": 1
+      }
+     ]
+    },
+    "translateY": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": -30
+      },
+      {
+       "t": 464.84000000000003,
+       "v": 0,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "scale": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 1.14
+      },
+      {
+       "t": 464.88,
+       "v": 1,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "rotate": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 8
+      },
+      {
+       "t": 464.88,
+       "v": 2,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "translateX": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": -250
+      },
+      {
+       "t": 465.15,
+       "v": -250
+      },
+      {
+       "t": 465.55,
+       "v": 0,
+       "ease": "cubic"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-approach-3",
+   "fields": {
+    "show": [
+     {
+      "from": 464.6
+     }
+    ],
+    "opacity": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 0
+      },
+      {
+       "t": 464.8,
+       "v": 1
+      }
+     ]
+    },
+    "translateY": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": -30
+      },
+      {
+       "t": 464.84000000000003,
+       "v": 0,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "scale": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 1.14
+      },
+      {
+       "t": 464.88,
+       "v": 1,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "rotate": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": 5
+      },
+      {
+       "t": 464.88,
+       "v": -1,
+       "ease": "cubic"
+      }
+     ]
+    },
+    "translateX": {
+     "keys": [
+      {
+       "t": 464.6,
+       "v": -500
+      },
+      {
+       "t": 465.15,
+       "v": -500
+      },
+      {
+       "t": 465.55,
+       "v": 0,
+       "ease": "cubic"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

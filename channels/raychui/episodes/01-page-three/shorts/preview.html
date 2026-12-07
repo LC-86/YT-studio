@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一期 Shorts 预览</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#141414;--mute:#666;--line:#e3ddd3;--warn:#fff3c4;--warnline:#e0b400;--acc:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:20px;margin:32px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+.note{background:var(--warn);border-left:4px solid var(--warnline);padding:8px 12px;border-radius:4px}
+.mute{color:var(--mute);font-size:13px}
+button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}
+button:hover{background:#f0f0f0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.controls label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.short{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.short h3{margin:0 0 8px;font-size:17px}
+.phone{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;border:6px solid #1b1b1b}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.safe{position:absolute;inset:0;pointer-events:none;display:none}
+.show-safe .safe{display:block}
+.band{position:absolute;background:rgba(220,0,0,.28);color:#fff;font-size:11px;line-height:1.3;padding:3px 5px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.band.top{left:0;right:0;top:0;height:10%}
+.band.bottom{left:0;right:0;bottom:0;height:25%;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:6px 16% 60px 6px}
+.band.right{right:0;top:10%;height:65%;width:12.963%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:9%;padding-bottom:6px}
+.band.left{left:0;top:10%;height:65%;width:4.444%;background:rgba(220,0,0,.16)}
+.dot{width:58%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.85)}
+.ui-chip{align-self:flex-start;background:rgba(255,255,255,.9);color:#111;text-shadow:none;border-radius:10px;padding:1px 7px;font-size:10px}
+.ui-title{font-size:11px;font-weight:600;max-height:2.6em;overflow:hidden}
+.pick{display:flex;gap:6px;align-items:center;justify-content:center;margin:8px 0 0;font-size:12px;color:var(--mute)}
+.pick input{font-size:12px;max-width:190px}
+.err{display:none;color:var(--acc);font-size:13px;text-align:center;margin-top:4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0;font-size:13px}
+dt{color:var(--mute)}dd{margin:0}
+.blk{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fcfbf8}
+.blk .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.blk pre{white-space:pre-wrap;word-break:break-word;margin:6px 0;font:13.5px/1.55 ui-monospace,Menlo,monospace;color:var(--ink)}
+.zh{color:#555;font-size:13px}
+.copy{font-size:12px;padding:3px 10px}
+.copy.done{border-color:var(--ok);color:var(--ok)}
+.sha{font:11px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--mute)}
+.confirm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.confirm code{background:#efe9df;padding:1px 5px;border-radius:4px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#efe9df;position:sticky;top:0;white-space:nowrap}
+td.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tot{font-weight:700}
+td.s5{background:#dcefdc}td.s4{background:#eef6e6}td.s2{background:#fbeee0}td.s1{background:#f7dcdc}
+tr.sel td{background:#fff7d6}tr.sel td.num{font-weight:700}
+.scores{min-width:980px}.drops{min-width:900px}
+details summary{cursor:pointer;color:var(--mute);font-size:12px}
+details{margin-top:2px}
+.en{font-style:italic;color:#333}
+.legend{font-size:13px;color:var(--mute);margin:6px 0}
+@media (max-width:420px){main{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<h1>第一期 Shorts 预览（3 条竖版）</h1>
+<p class="mute">2026-12-06 按新方法重选：把整期切成 31 段候选，逐段 5 项打分取前 3，段里拖沓的句子删掉。三条都是用本期的画布工程按竖版分区版式重新渲染的，音轨取自验收过的成片。没有登录、没有上传。</p>
+<p class="note">怎么看：三条并排播，最好戴耳机，特别留意删句的接缝（第 1 条 11.4 秒、18.7 秒，第 2 条 7.9 秒）听起来、看起来自不自然。打开“平台界面遮挡”看字幕、小炸和卡片有没有被 YouTube 的按钮和标题挡住。下面是打分表和删句清单。看完在页面最后照“怎么确认”回一句话。</p>
+
+<div class="controls">
+  <label><input type="checkbox" id="safeToggle"> 显示平台界面遮挡（红色区域会被 YouTube 盖住）</label>
+  <button id="playAll">三条一起从头播</button>
+  <button id="pauseAll">全部暂停</button>
+  <label><input type="checkbox" id="muteOthers" checked> 一起播时只出第 1 条的声音</label>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<h2>打分表（31 段候选，按总分排）</h2>
+<p class="legend">每项 1–5 分：钩子（开头 1–2 秒）、独立可懂、答案或反转、画面看头（截帧看过再打）、关键词（标题能不能自然带上发布包关键词包里的词）。同一组只取一段；同分先比钩子，再取短的。黄底是入选的三段。点“5 项理由”看每项为什么这样打。</p>
+<div class="tw"><table class="scores">
+<thead><tr><th>名次</th><th>编号／组</th><th>句子／起止</th><th>秒</th><th>内容</th><th>钩子</th><th>独立</th><th>答案</th><th>画面</th><th>关键词</th><th>总分</th><th>结果</th></tr></thead>
+<tbody>
+<tr class="sel"><td>1</td><td><b>C01</b><div class="mute">季报开场</div></td><td>1–11<div class="mute">0:00.00–0:37.58</div></td><td>37.6</td><td>季报填好了，老板问这个数为什么掉了 → 让 AI 从底层记录推出变了什么、为什么、能做什么<details><summary>5 项理由</summary><b>钩子 5</b>：第 2 句老板问“为什么掉了”，冷开场放最前<br><b>独立可懂 5</b>：片头，不需要前文<br><b>答案或反转 5</b>：三个问题能照做<br><b>画面看头 5</b>：圈出的 3,910、−19%、WHY? 卡、底层记录<br><b>关键词 4</b>：标题能带长尾 how to use ai at work</details></td><td class="num s5">5</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">24</td><td>入选：第 1 条（和原第 1 条同一段，删 2 句变紧）</td></tr>
+<tr class=""><td>2</td><td><b>C02</b><div class="mute">季报开场</div></td><td>1–15<div class="mute">0:00.00–0:53.65</div></td><td>53.6</td><td>同 C01，再追问开会要先定哪三个决定<details><summary>5 项理由</summary><b>钩子 5</b>：同 C01<br><b>独立可懂 5</b>：同 C01<br><b>答案或反转 5</b>：两层办法<br><b>画面看头 5</b>：同 C01，加决策卡<br><b>关键词 4</b>：同 C01</details></td><td class="num s5">5</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">24</td><td>落选：和 C01 同组同分、钩子一样，取短的；加片尾引导 56 秒，逼近上限</td></tr>
+<tr class="sel"><td>3</td><td><b>C20</b><div class="mute">难目标</div></td><td>125–130<div class="mute">7:23.45–7:52.10</div></td><td>28.7</td><td>页面加载 10 秒想要 5 秒 → 跟它要 200 毫秒，再问要变什么、比较方案、实测<details><summary>5 项理由</summary><b>钩子 5</b>：10 秒 → 5 秒 → 200 毫秒，反常的数字<br><b>独立可懂 4</b>：一处人名，“the page” 不碍事<br><b>答案或反转 5</b>：三步能照做<br><b>画面看头 5</b>：时间尺、STRETCH 200 ms、三张方案卡<br><b>关键词 4</b>：能自然带长尾 ai prompting tips</details></td><td class="num s5">5</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">23</td><td>入选：第 3 条（和原第 3 条同一段，没删句）</td></tr>
+<tr class=""><td>4</td><td><b>C21</b><div class="mute">难目标</div></td><td>125–133<div class="mute">7:23.45–8:04.66</div></td><td>41.2</td><td>同 C20，加目标设定的研究<details><summary>5 项理由</summary><b>钩子 5</b>：同 C20<br><b>独立可懂 4</b>：同 C20<br><b>答案或反转 5</b>：同 C20，加研究结论<br><b>画面看头 5</b>：同 C20，加期刊卡<br><b>关键词 4</b>：同 C20</details></td><td class="num s5">5</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">23</td><td>落选：和 C20 同组同分、钩子一样，取短的</td></tr>
+<tr class=""><td>5</td><td><b>C30</b><div class="mute">难目标</div></td><td>125–135<div class="mute">7:23.45–8:15.94</div></td><td>52.5</td><td>同 C21，再加“我们是不是没问就放弃了”<details><summary>5 项理由</summary><b>钩子 5</b>：同 C20<br><b>独立可懂 4</b>：同 C20<br><b>答案或反转 5</b>：同 C21<br><b>画面看头 5</b>：同 C21<br><b>关键词 4</b>：同 C20</details></td><td class="num s5">5</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">23</td><td>落选：和 C20 同组同分，最长</td></tr>
+<tr class="sel"><td>6</td><td><b>C18</b><div class="mute">名词变动词</div></td><td>105–116<div class="mute">6:15.46–6:55.29</div></td><td>39.8</td><td>让 AI 做首页只得到老一套 → 把名词变动词，借预告片剪辑、短视频作者、橱窗设计师的问题<details><summary>5 项理由</summary><b>钩子 4</b>：“老一套”人人遇到；第 107 句 1.7 秒能做冷开场<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 5</b>：名词变动词，三个行当的问题能照做<br><b>画面看头 5</b>：模板抽屉、划掉的名词、胶片、手机、橱窗<br><b>关键词 4</b>：能自然带长尾 ai prompting techniques</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">23</td><td>入选：第 2 条（新段，替换原第 2 条；删 1 句）</td></tr>
+<tr class=""><td>7</td><td><b>C28</b><div class="mute">深度（借专家）</div></td><td>55–68<div class="mute">3:23.54–4:16.07</div></td><td>52.5</td><td>C11 加四个问题<details><summary>5 项理由</summary><b>钩子 4</b>：同 C11<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 5</b>：四个问题能照做<br><b>画面看头 5</b>：转化率图、检查单、问题看板<br><b>关键词 4</b>：能带 how to use ai at work</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">23</td><td>落选：和 C18 同分、钩子都是 4，取短的（C18 39.8 秒）；去掉同组重复后排第 4，想换段时用它</td></tr>
+<tr class=""><td>8</td><td><b>C26</b><div class="mute">业余天文</div></td><td>149–156<div class="mute">9:10.82–9:46.86</div></td><td>36.0</td><td>没学过天文的产品经理用 Claude Code 找到疑似行星<details><summary>5 项理由</summary><b>钩子 4</b>：28 岁、没望远镜，找到疑似行星<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 4</b>：自己选检验、自己核对，留着没解的问题<br><b>画面看头 5</b>：新闻标题卡、恒星变暗曲线<br><b>关键词 4</b>：勉强能带次关键词 how to use claude effectively</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">22</td><td>落选：总分低于前 3</td></tr>
+<tr class=""><td>9</td><td><b>C05</b><div class="mute">野心</div></td><td>22–26<div class="mute">1:16.53–1:40.76</div></td><td>24.2</td><td>同一个模型、同样的钱，有人改邮件，有人做突破 → 野心决定你让它做什么<details><summary>5 项理由</summary><b>钩子 4</b>：每月的模型账单，人人都有<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 3</b>：只有观点，没给办法<br><b>画面看头 4</b>：改邮件和做突破两张对比<br><b>关键词 5</b>：标题能自然带主关键词</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s5">5</td><td class="num tot">21</td><td>落选：答案只有观点（3 分），总分低于前 3</td></tr>
+<tr class=""><td>10</td><td><b>C11</b><div class="mute">深度（借专家）</div></td><td>55–63<div class="mute">3:23.54–4:00.41</div></td><td>36.9</td><td>转化率掉了，让 AI 扮营销专家 → 专科医生会先查原因；深度＝借专家的做法<details><summary>5 项理由</summary><b>钩子 4</b>：转化率掉了，做生意的人都懂<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 3</b>：停在“深度”的定义，没给问题<br><b>画面看头 4</b>：转化率图、提示词卡、药片和检查单<br><b>关键词 4</b>：能带 how to use ai at work</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">20</td><td>落选：答案 3 分；同组 C28 分更高（这是原第 2 条，这次换掉）</td></tr>
+<tr class=""><td>11</td><td><b>C17</b><div class="mute">五秒测试</div></td><td>89–101<div class="mute">5:26.80–6:06.00</div></td><td>39.2</td><td>同 C16，加 A/B 测试，把两种检查写进任务<details><summary>5 项理由</summary><b>钩子 4</b>：同 C16<br><b>独立可懂 4</b>：“Claude’s reply” 指前文<br><b>答案或反转 4</b>：两种检查写进任务<br><b>画面看头 5</b>：秒表、三问卡、两组页面<br><b>关键词 3</b>：只能勉强带长尾</details></td><td class="num s4">4</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s3">3</td><td class="num tot">20</td><td>落选：总分低于前 3</td></tr>
+<tr class=""><td>12</td><td><b>C09</b><div class="mute">防崩溃</div></td><td>41–53<div class="mute">2:31.25–3:18.05</div></td><td>46.8</td><td>同 C08，加“一直问下一步，做不到就退一级”和“百万美元”笑点<details><summary>5 项理由</summary><b>钩子 3</b>：平铺直叙<br><b>独立可懂 4</b>：一处人名<br><b>答案或反转 4</b>：退一级的办法<br><b>画面看头 5</b>：台阶图、Fable 300 钱袋<br><b>关键词 4</b>：同 C08</details></td><td class="num s3">3</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">20</td><td>落选：总分低于前 3</td></tr>
+<tr class=""><td>13</td><td><b>C31</b><div class="mute">名词变动词</div></td><td>102–116<div class="mute">6:06.00–6:55.29</div></td><td>49.3</td><td>同 C18，从“怎样让陌生人给你五秒”问起<details><summary>5 项理由</summary><b>钩子 3</b>：是问句，但 “But… those five seconds” 承接前文<br><b>独立可懂 3</b>：“Earlier” 指前面的五秒测试<br><b>答案或反转 5</b>：同 C18<br><b>画面看头 5</b>：同 C18<br><b>关键词 4</b>：同 C18</details></td><td class="num s3">3</td><td class="num s3">3</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">20</td><td>落选：和 C18 同组，分低</td></tr>
+<tr class=""><td>14</td><td><b>C16</b><div class="mute">五秒测试</div></td><td>89–98<div class="mute">5:26.80–5:54.33</div></td><td>27.5</td><td>五秒测试：页面拿走后，产品做什么、给谁、为什么选<details><summary>5 项理由</summary><b>钩子 4</b>：只给五秒看页面，具体<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 3</b>：停在“可能没有赢家”，没收住<br><b>画面看头 5</b>：秒表、三问卡<br><b>关键词 2</b>：段里没讲 AI</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s3">3</td><td class="num s5">5</td><td class="num s2">2</td><td class="num tot">19</td><td>落选：关键词 2 分；同组 C17 分更高</td></tr>
+<tr class=""><td>15</td><td><b>C25</b><div class="mute">有人做到过</div></td><td>141–147<div class="mute">8:38.65–9:07.34</div></td><td>28.7</td><td>Bannister 破 4 分钟，46 天后又有人做到<details><summary>5 项理由</summary><b>钩子 4</b>：第 142 句“46 天后又有人做到”能做冷开场<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 4</b>：找做过的人<br><b>画面看头 4</b>：跑表、赛道<br><b>关键词 2</b>：段里没讲 AI</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s2">2</td><td class="num tot">19</td><td>落选：关键词 2 分</td></tr>
+<tr class=""><td>16</td><td><b>C27</b><div class="mute">收尾</div></td><td>158–165<div class="mute">9:48.98–10:20.58</div></td><td>31.6</td><td>有人发邮件让你更新数字，先问谁要用、要定什么<details><summary>5 项理由</summary><b>钩子 4</b>：“明天之前更新这些数字”的邮件<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 4</b>：先问一个问题再决定<br><b>画面看头 4</b>：邮件卡、账本<br><b>关键词 2</b>：是全片收尾，带不上关键词</details></td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s2">2</td><td class="num tot">19</td><td>落选：关键词 2 分；是长视频的收尾</td></tr>
+<tr class=""><td>17</td><td><b>C08</b><div class="mute">防崩溃</div></td><td>41–50<div class="mute">2:31.25–3:06.09</div></td><td>34.8</td><td>以前一步一步教模型 → 让它防崩溃，把要的东西都给它<details><summary>5 项理由</summary><b>钩子 3</b>：平铺直叙<br><b>独立可懂 4</b>：一处人名<br><b>答案或反转 4</b>：列出要给模型的东西<br><b>画面看头 4</b>：三条指令卡、崩溃报告<br><b>关键词 4</b>：勉强能带次关键词 how to use claude effectively</details></td><td class="num s3">3</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">19</td><td>落选：同组 C09 分更高</td></tr>
+<tr class=""><td>18</td><td><b>C12</b><div class="mute">深度（借专家）</div></td><td>60–70<div class="mute">3:42.37–4:23.87</div></td><td>41.5</td><td>头痛和专科医生 → 四个问题 → 用答案重写任务<details><summary>5 项理由</summary><b>钩子 3</b>：头痛的比方，平铺<br><b>独立可懂 3</b>：“depth” 是长视频的术语<br><b>答案或反转 5</b>：四个问题加重写任务<br><b>画面看头 4</b>：检查单、问题看板<br><b>关键词 4</b>：能带 how to use ai at work</details></td><td class="num s3">3</td><td class="num s3">3</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">19</td><td>落选：钩子 3 分；同组 C28 分更高</td></tr>
+<tr class=""><td>19</td><td><b>C24</b><div class="mute">有人做到过</div></td><td>136–147<div class="mute">8:16.49–9:07.34</div></td><td>50.9</td><td>Dantzig、Bannister、马拉松 → 找一个做过相近事的人<details><summary>5 项理由</summary><b>钩子 3</b>：同 C23<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 5</b>：找做过的人、看他走了多远<br><b>画面看头 4</b>：黑板、跑表、赛道<br><b>关键词 2</b>：段里没讲 AI</details></td><td class="num s3">3</td><td class="num s5">5</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s2">2</td><td class="num tot">19</td><td>落选：关键词 2 分</td></tr>
+<tr class=""><td>20</td><td><b>C06</b><div class="mute">四种做法</div></td><td>27–33<div class="mute">1:40.76–2:08.38</div></td><td>27.6</td><td>Rieseberg 是谁，四种做法的名字<details><summary>5 项理由</summary><b>钩子 2</b>：以人名开头<br><b>独立可懂 4</b>：人名当场介绍了<br><b>答案或反转 3</b>：只报了四个名字，没讲<br><b>画面看头 5</b>：500 万播放的帖子、四张卡<br><b>关键词 5</b>：能带次关键词 felix rieseberg</details></td><td class="num s2">2</td><td class="num s4">4</td><td class="num s3">3</td><td class="num s5">5</td><td class="num s5">5</td><td class="num tot">19</td><td>落选：钩子 2 分，答案只是预告</td></tr>
+<tr class=""><td>21</td><td><b>C10</b><div class="mute">防崩溃</div></td><td>46–53<div class="mute">2:45.32–3:18.05</div></td><td>32.7</td><td>从 Rieseberg 一次修一个崩溃讲起<details><summary>5 项理由</summary><b>钩子 2</b>：以人名开头<br><b>独立可懂 3</b>：不知道他是谁<br><b>答案或反转 4</b>：退一级的办法<br><b>画面看头 5</b>：同 C09<br><b>关键词 4</b>：同 C08</details></td><td class="num s2">2</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">18</td><td>落选：钩子 2 分；同组 C09 分更高</td></tr>
+<tr class=""><td>22</td><td><b>C23</b><div class="mute">有人做到过</div></td><td>136–140<div class="mute">8:16.49–8:38.65</div></td><td>22.2</td><td>Dantzig 迟到，把两道没人解出的题当作业解了<details><summary>5 项理由</summary><b>钩子 3</b>：故事开头平铺，反转在后面<br><b>独立可懂 5</b>：不需要前文<br><b>答案或反转 4</b>：反转加落点<br><b>画面看头 3</b>：主要是角色和黑板<br><b>关键词 2</b>：段里没讲 AI</details></td><td class="num s3">3</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s3">3</td><td class="num s2">2</td><td class="num tot">17</td><td>落选：关键词 2 分</td></tr>
+<tr class=""><td>23</td><td><b>C14</b><div class="mute">Claude 的回复</div></td><td>72–77<div class="mute">4:26.98–4:47.74</div></td><td>20.8</td><td>Claude 的回复先找原因：广告、网速、追踪码<details><summary>5 项理由</summary><b>钩子 2</b>：“that home page scenario” 指前文<br><b>独立可懂 2</b>：要先知道首页的事<br><b>答案或反转 4</b>：三个原因能照查<br><b>画面看头 5</b>：Claude 回复卡、圈出的词<br><b>关键词 4</b>：能带 how to use ai at work</details></td><td class="num s2">2</td><td class="num s2">2</td><td class="num s4">4</td><td class="num s5">5</td><td class="num s4">4</td><td class="num tot">17</td><td>落选：钩子、独立可懂低</td></tr>
+<tr class=""><td>24</td><td><b>C03</b><div class="mute">季报开场</div></td><td>5–11<div class="mute">0:15.75–0:37.58</div></td><td>21.8</td><td>从 “Rewind.” 起：开会前该让 AI 准备什么<details><summary>5 项理由</summary><b>钩子 2</b>：“Rewind.” 承接老板那一幕<br><b>独立可懂 2</b>：不知道老板问了什么<br><b>答案或反转 5</b>：三个问题能照做<br><b>画面看头 4</b>：WHY? 卡和记录，少了圈出的数字<br><b>关键词 4</b>：同 C01</details></td><td class="num s2">2</td><td class="num s2">2</td><td class="num s5">5</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">17</td><td>落选：钩子、独立可懂低；和 C01 同组</td></tr>
+<tr class=""><td>25</td><td><b>C29</b><div class="mute">野心</div></td><td>21–26<div class="mute">1:12.11–1:40.76</div></td><td>28.7</td><td>为什么填模板是最容易停下的地方 → 野心决定你让它做什么<details><summary>5 项理由</summary><b>钩子 2</b>：“So why…” 承接“填模板”<br><b>独立可懂 3</b>：模板要看过开头<br><b>答案或反转 3</b>：只有观点<br><b>画面看头 4</b>：同 C05<br><b>关键词 5</b>：标题能自然带主关键词</details></td><td class="num s2">2</td><td class="num s3">3</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s5">5</td><td class="num tot">17</td><td>落选：钩子 2 分；和 C05 同组</td></tr>
+<tr class=""><td>26</td><td><b>C22</b><div class="mute">难目标</div></td><td>132–135<div class="mute">7:54.23–8:15.94</div></td><td>21.7</td><td>35 年研究：具体的难目标比“尽力”好<details><summary>5 项理由</summary><b>钩子 3</b>：两个人名加“35 年研究”，平铺<br><b>独立可懂 3</b>：“that idea” 指前面的 200 毫秒<br><b>答案或反转 4</b>：具体的难目标<br><b>画面看头 3</b>：主要是期刊和研究卡<br><b>关键词 3</b>：只能勉强带长尾</details></td><td class="num s3">3</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s3">3</td><td class="num s3">3</td><td class="num tot">16</td><td>落选：和 C20 同组，分低</td></tr>
+<tr class=""><td>27</td><td><b>C15</b><div class="mute">Claude 的回复</div></td><td>78–87<div class="mute">4:47.74–5:23.42</div></td><td>35.7</td><td>回到用户说的话和做的事，LIFT 模型挑一项查<details><summary>5 项理由</summary><b>钩子 2</b>：“Claude suggested” 承接<br><b>独立可懂 3</b>：一两处指代<br><b>答案或反转 4</b>：用客户的原话、挑一项查<br><b>画面看头 4</b>：热图、LIFT 页面<br><b>关键词 3</b>：只能勉强带长尾</details></td><td class="num s2">2</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s3">3</td><td class="num tot">16</td><td>落选：钩子 2 分</td></tr>
+<tr class=""><td>28</td><td><b>C13</b><div class="mute">深度（借专家）</div></td><td>64–71<div class="mute">4:00.41–4:26.43</div></td><td>26.0</td><td>四个问题，结尾预告“看第一步会怎样”<details><summary>5 项理由</summary><b>钩子 1</b>：“He suggests” 代词开头<br><b>独立可懂 2</b>：不知道 “He” 是谁<br><b>答案或反转 4</b>：四个问题<br><b>画面看头 4</b>：问题看板<br><b>关键词 4</b>：同 C12</details></td><td class="num s1">1</td><td class="num s2">2</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">15</td><td>落选：钩子 1 分，结尾是预告</td></tr>
+<tr class=""><td>29</td><td><b>C04</b><div class="mute">再追问</div></td><td>12–20<div class="mute">0:37.84–1:12.11</div></td><td>34.3</td><td>再问“然后呢”：要三个决定、每天自动检查<details><summary>5 项理由</summary><b>钩子 1</b>：“Then ask” 承接上一步<br><b>独立可懂 2</b>：“after that” 指前面的季报<br><b>答案或反转 4</b>：每日检查、对照季报试一季<br><b>画面看头 4</b>：决策卡、日历和提醒<br><b>关键词 4</b>：能带 how to use ai at work</details></td><td class="num s1">1</td><td class="num s2">2</td><td class="num s4">4</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">15</td><td>落选：钩子 1 分，离了季报听不懂</td></tr>
+<tr class=""><td>30</td><td><b>C07</b><div class="mute">速度和高度</div></td><td>34–40<div class="mute">2:08.63–2:30.70</div></td><td>22.1</td><td>速度：两小时变五分钟；季报是“高度”的例子<details><summary>5 项理由</summary><b>钩子 2</b>：“Speed is the familiar one” 要前文<br><b>独立可懂 2</b>：季报的例子要看过前面<br><b>答案或反转 3</b>：只有定义<br><b>画面看头 4</b>：尺子上 2 小时对 5 分钟<br><b>关键词 3</b>：只能勉强带长尾</details></td><td class="num s2">2</td><td class="num s2">2</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s3">3</td><td class="num tot">14</td><td>落选：钩子、独立可懂低</td></tr>
+<tr class=""><td>31</td><td><b>C19</b><div class="mute">轮到你</div></td><td>117–123<div class="mute">6:55.54–7:19.64</div></td><td>24.1</td><td>轮到你：季报拿掉“报告”二字<details><summary>5 项理由</summary><b>钩子 1</b>：“Your turn with the quarterly report” 承接<br><b>独立可懂 2</b>：要看过季报那段<br><b>答案或反转 3</b>：有思路没落点<br><b>画面看头 4</b>：季报站<br><b>关键词 4</b>：能带 how to use ai at work</details></td><td class="num s1">1</td><td class="num s2">2</td><td class="num s3">3</td><td class="num s4">4</td><td class="num s4">4</td><td class="num tot">14</td><td>落选：钩子 1 分</td></tr>
+</tbody></table></div>
+<p class="mute">和原来三段比：第 1 条同一段（C01），删 2 句变紧；第 2 条换段，原来的“先问专家会查什么”（C11，20 分）换成“把名词变成动词”（C18，23 分）；第 3 条同一段（C20），每句都是办法本身，没删。</p>
+
+<h2>删句清单</h2>
+<p class="legend">只删整句、不改字。接缝处停顿取原来前后两处停顿里长的那个（最长 0.6 秒），声音做 20 毫秒交叉淡化，画面和声音在同一帧切换。</p>
+<div class="tw"><table class="drops">
+<thead><tr><th>哪条</th><th>删了哪句</th><th>为什么删</th><th>接缝在哪</th><th>声音</th><th>画面怎么过渡</th></tr></thead>
+<tbody>
+<tr><td>第 1 条</td><td>第 3 句<div class="en">“Both quarters are right there on the page.”</div><div class="mute">全片 10.71–12.96 秒</div></td><td>只是把画面上看得到的两季数字再说一遍；删后老板的问题直接接 “There isn’t even a column for why.”，意思不变、更紧。</td><td>成片 11.42 秒<div class="mute">剪点 10.217 → 12.933</div></td><td>停顿 0.594 秒<div class="mute">实测：0.57 秒静音（10.96–11.54），接缝在数字静音里，没有咔声</div></td><td>接缝前推近到圈出的 3,910 和 −19%（缩放 3.2，小炸出画），接缝后切到季报和便签的中景（缩放 2.05），换屏</td></tr>
+<tr><td>第 1 条</td><td>第 7 句<div class="en">“Felix Rieseberg uses a quarterly review to work through that question.”</div><div class="mute">全片 20.84–24.99 秒</div></td><td>出处交代，Shorts 里不影响听懂办法；出处写在描述里，季报上的 “Felix Rieseberg” 字样也还在画面里。</td><td>成片 18.72 秒<div class="mute">剪点 20.233 → 24.833</div></td><td>停顿 0.61 秒<div class="mute">实测：0.58 秒静音（18.38–18.96），中间只有 −88 dB 的一点余音，听不到</div></td><td>接缝前是 Ask AI 卡和小炸，接缝后切到季报加 WHY? 栏（另一处画布，缩放 2.01 → 2.45），换屏</td></tr>
+<tr><td>第 2 条</td><td>第 106 句<div class="en">“Rieseberg borrows a trick from Tom Kelley and Jonathan Littman’s book The Art of Innovation.”</div><div class="mute">全片 381.75–387.65 秒</div></td><td>出处交代，6 秒全是人名书名，Shorts 里不影响听懂办法；出处写进描述（第二轮把书的封面也藏了：它只在别的屏边上露半截）。</td><td>成片 7.93 秒<div class="mute">剪点 381.7 → 387.6</div></td><td>停顿 0.29 秒<div class="mute">实测：0.12 秒静音加 0.15 秒成片原有的轻气声（约 −50 dB，“Turn” 之前本来就有），共约 0.29 秒；成片这里原来的停顿是 0.24 秒和不到 0.1 秒，接缝没有咔声（采样最大跳变 29/32768）</div></td><td>接缝前是模板抽屉和小炸，接缝后切到名词卡的位置（缩放 1.6 → 2.05，另一处画布），名词卡在接缝前已经落好，接缝那帧就在画面里，正对着 “Turn the noun into a verb.”</td></tr>
+</tbody></table></div>
+
+<h2>怎么确认</h2>
+<div class="confirm">
+  <p>回一句话就行，例如：</p>
+  <ul>
+    <li><code>三条都要</code></li>
+    <li><code>第 2 条不要，换 C28</code>　或　<code>第 1 条标题改成……</code></li>
+    <li><code>都要，片尾引导卡太大／字幕再大一点……</code>（版式、字幕、引导卡、声音这类意见会写进频道档案「Shorts」，以后各期照做）</li>
+  </ul>
+  <p class="mute">确认后：按你的意见改材料、删掉不要的几条，再告诉你到哪里取视频和文字。上传时每条在 YouTube 里把“相关视频”（Related video）选成本期长视频，所以要等长视频上线后再传 Shorts；可见性先设私享或不公开，在手机上看一遍再公开。</p>
+</div>
+</main>
+
+<script>
+const D = [{"n": 1, "name": "s1-boss-asks-why", "cand": "C01", "src": "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/s1-boss-asks-why.mp4", "rel": "episodes/01-page-three/shorts/s1-boss-asks-why.mp4", "sha": "6894a4ffb9ade829e7b51ad382473b1462f05ea7a1f5e1ecfd69ca5980a80180", "span": "0:00.00–0:37.58（第 1–11 句）", "dur": 34.067, "cold": 1.2, "before": 37.58, "after": 30.26, "lufs": -14.0, "tp": -1.4, "lra": 2.7, "sfx": "card-place-2，片尾引导卡落下那一刻，比人声低 16 dB", "title": "Your Boss Asks Why the Number Dropped: How to Use AI at Work", "title_zh": "老板问这个数为什么掉了：工作中怎样用 AI", "kw": "how to use ai at work", "desc": "When your boss asks why a number dropped, here’s how to use AI at work: have it prepare an explanation, not just fill in the template.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The quarterly report shown is a hypothetical example.\n#HowToUseAIAtWork #FelixRieseberg #AI", "desc_zh": ["老板问一个数为什么掉了时，工作中怎样用 AI：让它准备一份解释，而不只是填模板。", "完整视频：怎样对 AI 更有野心：别再只让它填模板（长视频第 1 套标题）", "根据 Felix Rieseberg 的文章《How to be more ambitious: a tutorial for humans with models》（附链接）。片中的季报是假设的例子。", "话题标签：工作中怎样用 AI、Felix Rieseberg、AI"], "tags": "#HowToUseAIAtWork #FelixRieseberg #AI", "hook": "冷开场先放老板那句 “Why did this drop?”（全片 8.9–10.1 秒）；上区 “YOUR BOSS ASKS: WHY DID THIS NUMBER DROP?” 加红圈 −19%", "answer": "开会前让模型从底层记录推出：变了什么、可能的原因、能做什么（上区清单逐项打勾）", "drops": 2}, {"n": 2, "name": "s2-noun-into-verb", "cand": "C18", "src": "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/s2-noun-into-verb.mp4", "rel": "episodes/01-page-three/shorts/s2-noun-into-verb.mp4", "sha": "d9979d24f7153838b5828876da7ffadbc63933cec0cd58a5efef0ef293ed4d0f", "span": "6:15.46–6:55.29（第 105–116 句）", "dur": 38.217, "cold": 1.7, "before": 39.83, "after": 33.93, "lufs": -14.0, "tp": -1.4, "lra": 2.3, "sfx": "card-place-3，片尾引导卡落下那一刻，比人声低 16 dB", "title": "Turn the Noun Into a Verb: AI Prompting Techniques", "title_zh": "把名词变成动词：AI 提示方法", "kw": "ai prompting techniques", "desc": "One of the AI prompting techniques worth borrowing: instead of asking for “a home page,” say what the page should do, then ask what a trailer editor or a window designer would do.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The “turn the noun into a verb” trick comes from Tom Kelley and Jonathan Littman’s book The Art of Innovation. The home page shown is a hypothetical example.\n#AIPromptingTechniques #FelixRieseberg #AI", "desc_zh": ["一条值得借用的 AI 提示方法：别只要“一个首页”，先说这个页面要做什么，再问预告片剪辑师或橱窗设计师会怎么做。", "完整视频：怎样对 AI 更有野心：别再只让它填模板（长视频第 1 套标题）", "根据 Felix Rieseberg 的文章（附链接）。“把名词变成动词”这一招出自 Tom Kelley 和 Jonathan Littman 的书《The Art of Innovation》。片中的首页是假设的例子。", "话题标签：AI 提示方法、Felix Rieseberg、AI"], "tags": "#AIPromptingTechniques #FelixRieseberg #AI", "hook": "冷开场先放 “Turn the noun into a verb.”（全片 387.6–389.3 秒）；上区 “ASK AI FOR A HOME PAGE, YOU GET THE USUAL LAYOUT.”", "answer": "把“首页”换成“要让陌生人停下来、好奇”，再借预告片剪辑、短视频作者、橱窗设计师的问题（上区清单逐项打勾）", "drops": 1}, {"n": 3, "name": "s3-ask-for-200ms", "cand": "C20", "src": "file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/01-page-three/shorts/s3-ask-for-200ms.mp4", "rel": "episodes/01-page-three/shorts/s3-ask-for-200ms.mp4", "sha": "f29c11cb4ae1720fcdc1e0da573d942cff2997ce3ae451949e7cb858d7531ed0", "span": "7:23.45–7:52.10（第 125–130 句）", "dur": 32.6, "cold": 1.35, "before": 28.65, "after": 28.65, "lufs": -14.0, "tp": -1.3, "lra": 2.1, "sfx": "book-place-1，片尾引导卡落下那一刻，比人声低 16 dB", "title": "Want 5 Seconds? Ask for 200 ms: AI Prompting Tips", "title_zh": "想要 5 秒？跟它要 200 毫秒：AI 提示技巧", "kw": "ai prompting tips", "desc": "One of the more useful AI prompting tips: if your page takes 10 seconds to load and you want 5, ask the model for 200 milliseconds, then measure what works.\nFull video: How to Be More Ambitious With AI: Stop Asking It to Fill In Templates\nBased on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for humans with models”: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ The 10-second page load is an example, not a measurement.\n#AIPromptingTips #FelixRieseberg #AI", "desc_zh": ["比较好用的一条 AI 提示技巧：页面加载要 10 秒、你想降到 5 秒，就跟模型要 200 毫秒，再实测哪个办法管用。", "完整视频：怎样对 AI 更有野心：别再只让它填模板（长视频第 1 套标题）", "根据 Felix Rieseberg 的文章（附链接）。十秒加载是举例，不是实测。", "话题标签：AI 提示技巧、Felix Rieseberg、AI"], "tags": "#AIPromptingTips #FelixRieseberg #AI", "hook": "冷开场先放 “two hundred milliseconds.”（全片 452.85–454.2 秒）；上区 “YOUR PAGE TAKES 10 SECONDS TO LOAD. WANT 5 SECONDS? ASK FOR 200 MS”", "answer": "它说做不到就问要变什么、比较几种方案、挑一个实测（上区清单逐项打勾）", "drops": 0}];
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function block(label, text, zh){
+  const id = 'b'+Math.random().toString(36).slice(2,9);
+  return `<div class="blk"><div class="bar"><span>${label}　<b>${[...text].length}</b> 个字符</span><button class="copy" data-for="${id}">复制</button></div>`+
+    `<pre id="${id}">${esc(text)}</pre>${zh?`<div class="zh">${zh}</div>`:''}</div>`;
+}
+const grid = document.getElementById('grid');
+D.forEach(s=>{
+  const el = document.createElement('section');
+  el.className='short'; el.dataset.name=s.name;
+  el.innerHTML = `
+  <h3>第 ${s.n} 条　<span class="mute">${s.name}</span></h3>
+  <div class="phone">
+    <video controls playsinline preload="metadata" src="${esc(s.src)}"></video>
+    <div class="safe">
+      <div class="band top">搜索、菜单</div>
+      <div class="band right"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="band left"></div>
+      <div class="band bottom"><span class="ui-chip">▶ 相关视频：本期长视频</span><span>@RayChui　订阅</span><span class="ui-title">${esc(s.title)}</span></div>
+    </div>
+  </div>
+  <div class="err">视频没打开：路径可能变了，用下面的“选择本机文件”。</div>
+  <div class="pick">打不开时：<input type="file" accept="video/mp4"></div>
+  <dl>
+    <dt>时长</dt><dd>${s.dur.toFixed(2)} 秒（冷开场 ${s.cold} 秒 + 正文 ${s.after} 秒 + 片尾引导 2.6 秒）</dd>
+    <dt>长视频里</dt><dd>${esc(s.span)}，打分表 ${s.cand}</dd>
+    <dt>删句</dt><dd>${s.drops?`${s.drops} 处，正文 ${s.before} 秒 → ${s.after} 秒（见删句清单）`:'没删'}</dd>
+    <dt>钩子</dt><dd>${esc(s.hook)}</dd>
+    <dt>答案</dt><dd>${esc(s.answer)}</dd>
+    <dt>响度</dt><dd>综合 ${s.lufs} LUFS，真峰值 ${s.tp} dBTP，响度范围 ${s.lra} LU</dd>
+    <dt>片尾音效</dt><dd>${esc(s.sfx)}</dd>
+    <dt>文件</dt><dd class="sha">${esc(s.rel)}<br>SHA-256 ${s.sha}</dd>
+  </dl>
+  ${block('标题', s.title, '中文：'+esc(s.title_zh)+`　带关键词 <code>${esc(s.kw)}</code>`)}
+  ${block('描述（含最后一行话题标签）', s.desc, s.desc_zh.map(esc).join('<br>'))}
+  ${block('话题标签', s.tags, '')}`;
+  grid.appendChild(el);
+  const v = el.querySelector('video'), err = el.querySelector('.err');
+  v.addEventListener('error', ()=>{ err.style.display='block'; });
+  el.querySelector('input[type=file]').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    v.src = URL.createObjectURL(f); err.style.display='none';
+  });
+});
+
+document.getElementById('safeToggle').addEventListener('change', e=>{
+  document.body.classList.toggle('show-safe', e.target.checked);
+});
+const vids = ()=>[...document.querySelectorAll('video')];
+document.getElementById('playAll').addEventListener('click', ()=>{
+  const only = document.getElementById('muteOthers').checked;
+  vids().forEach((v,i)=>{ v.currentTime=0; v.muted = only && i>0; v.play().catch(()=>{}); });
+});
+document.getElementById('pauseAll').addEventListener('click', ()=>vids().forEach(v=>v.pause()));
+
+async function copyText(t, btn){
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch(e) {}
+  if(!ok){
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch(e) {}
+    ta.remove();
+  }
+  btn.textContent = ok ? '已复制' : '复制失败，请手动选中';
+  btn.classList.toggle('done', ok);
+  btn.dataset.copied = ok ? '1' : '0';
+  setTimeout(()=>{ btn.textContent='复制'; btn.classList.remove('done'); }, 1600);
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button.copy'); if(!b) return;
+  copyText(document.getElementById(b.dataset.for).textContent, b);
+});
+</script>
+</body>
+</html>

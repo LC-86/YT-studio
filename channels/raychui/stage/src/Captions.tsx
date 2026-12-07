@@ -42,12 +42,15 @@ const WordView: React.FC<{word: Word; t: number}> = ({word, t}) => {
 /**
  * k：画面高度相对 720 的倍数（1280×720 为 1，1920×1080 为 1.5）。字幕的全部像素量按 k 等比放大，
  * 宽度另外不超过画面宽减去两边各 CAPTION.maxWidthMargin × k（见 theme.ts 的 captionMetrics）。k = 1 时与原来逐像素相同。
+ * bottom（可省）：胶带下沿离画面底边的距离（画面像素），竖版 Shorts 把字幕抬到平台界面之上时用。
  */
-export const Captions: React.FC<{sentences: Words["sentences"]; k?: number; frameWidth?: number}> = ({
-  sentences,
-  k = 1,
-  frameWidth,
-}) => {
+export const Captions: React.FC<{
+  sentences: Words["sentences"];
+  k?: number;
+  frameWidth?: number;
+  bottom?: number;
+  seamless?: boolean;
+}> = ({sentences, k = 1, frameWidth, bottom, seamless}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -59,16 +62,24 @@ export const Captions: React.FC<{sentences: Words["sentences"]; k?: number; fram
 
   const startF = cue.start * fps;
   const endF = cue.end * fps;
-  const enter = interpolate(frame, [startF, startF + CAPTION.enterFrames], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const leave = interpolate(frame, [endF - CAPTION.leaveFrames, endF], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  // seamless：和前一条首尾相接时不淡入，和后一条首尾相接时不淡出
+  const i = sentences.indexOf(cue);
+  const joinedBefore = seamless && i > 0 && Math.abs(sentences[i - 1].end - cue.start) < 1e-6;
+  const joinedAfter = seamless && i < sentences.length - 1 && Math.abs(sentences[i + 1].start - cue.end) < 1e-6;
+  const enter = joinedBefore
+    ? 1
+    : interpolate(frame, [startF, startF + CAPTION.enterFrames], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+  const leave = joinedAfter
+    ? 1
+    : interpolate(frame, [endF - CAPTION.leaveFrames, endF], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
   const opacity = Math.min(enter, leave);
-  const m = captionMetrics(k, frameWidth);
+  const m = captionMetrics(k, frameWidth, bottom);
   const y = interpolate(enter, [0, 1], [m.enterShift, 0]);
 
   return (

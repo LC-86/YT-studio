@@ -1,0 +1,290 @@
+{
+ "version": 1,
+ "name": "s1-boss-asks-why",
+ "from": 0.0,
+ "to": 37.58,
+ "captions": {
+  "maxChars": 18,
+  "maxLines": 2
+ },
+ "keep": {
+  "stations": [
+   "page3"
+  ]
+ },
+ "zig": [
+  {
+   "from": 0,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 7190,
+   "y": 1421,
+   "scale": 1.45
+  },
+  {
+   "t": 1.7,
+   "x": 7190,
+   "y": 1421,
+   "scale": 1.45
+  },
+  {
+   "t": 2.9,
+   "x": 7249,
+   "y": 1590,
+   "scale": 2.6,
+   "ease": "cubic"
+  },
+  {
+   "t": 4.9,
+   "x": 7249,
+   "y": 1590,
+   "scale": 2.6
+  },
+  {
+   "t": 5.6,
+   "x": 7417,
+   "y": 1330,
+   "scale": 1.75,
+   "ease": "cubic"
+  },
+  {
+   "t": 6.9,
+   "x": 7417,
+   "y": 1330,
+   "scale": 1.75
+  },
+  {
+   "t": 7.45,
+   "x": 7424,
+   "y": 1457,
+   "scale": 2.1,
+   "ease": "cubic"
+  },
+  {
+   "t": 8.95,
+   "x": 7424,
+   "y": 1457,
+   "scale": 2.1
+  },
+  {
+   "t": 9.6,
+   "x": 7225,
+   "y": 1595,
+   "scale": 3.2,
+   "ease": "cubic"
+  },
+  {
+   "t": 10.7,
+   "x": 7225,
+   "y": 1595,
+   "scale": 3.2
+  },
+  {
+   "t": 12.9,
+   "x": 7640,
+   "y": 1560,
+   "scale": 2.05
+  },
+  {
+   "t": 15.3,
+   "x": 7640,
+   "y": 1560,
+   "scale": 2.05
+  },
+  {
+   "t": 15.9,
+   "x": 8389,
+   "y": 1440,
+   "scale": 1.75,
+   "ease": "cubic"
+  },
+  {
+   "t": 17.0,
+   "x": 8389,
+   "y": 1440,
+   "scale": 1.75
+  },
+  {
+   "t": 17.6,
+   "x": 8336,
+   "y": 1476,
+   "scale": 2.01,
+   "ease": "cubic"
+  },
+  {
+   "t": 20.6,
+   "x": 8336,
+   "y": 1476,
+   "scale": 2.01
+  },
+  {
+   "t": 21.4,
+   "x": 7345,
+   "y": 1600,
+   "scale": 2.45,
+   "ease": "cubic"
+  },
+  {
+   "t": 25.2,
+   "x": 7345,
+   "y": 1600,
+   "scale": 2.45
+  },
+  {
+   "t": 26.2,
+   "x": 7891,
+   "y": 1235,
+   "scale": 2.8,
+   "ease": "cubic"
+  },
+  {
+   "t": 27.6,
+   "x": 7891,
+   "y": 1235,
+   "scale": 2.8
+  },
+  {
+   "t": 28.3,
+   "x": 7730,
+   "y": 1450,
+   "scale": 1.75,
+   "ease": "cubic"
+  },
+  {
+   "t": 29.2,
+   "x": 7730,
+   "y": 1450,
+   "scale": 1.75
+  },
+  {
+   "t": 29.8,
+   "x": 7600,
+   "y": 1540,
+   "scale": 2.8,
+   "ease": "cubic"
+  },
+  {
+   "t": 33.9,
+   "x": 7600,
+   "y": 1540,
+   "scale": 2.8
+  },
+  {
+   "t": 34.6,
+   "x": 7345,
+   "y": 1590,
+   "scale": 2.08,
+   "ease": "cubic"
+  },
+  {
+   "t": 37.5,
+   "x": 7345,
+   "y": 1590,
+   "scale": 2.08
+  },
+  {
+   "t": 38.1,
+   "x": 8725,
+   "y": 1600,
+   "scale": 1.6,
+   "ease": "cubic"
+  }
+ ],
+ "cards": [
+  {
+   "id": "full-video",
+   "x": 8450,
+   "y": 1500,
+   "width": 640,
+   "rotate": 2,
+   "kicker": "THE WHOLE METHOD",
+   "headline": "WATCH THE\nFULL VIDEO",
+   "arrow": "down",
+   "appear": 37.88,
+   "seed": 31
+  }
+ ],
+ "tail": {
+  "duration": 2.6,
+  "actions": [
+   {
+    "action": "slap",
+    "facing": "right",
+    "duration": 0.8
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "duration": 1.8
+   }
+  ],
+  "sfx": [
+   {
+    "src": "sfx/kenney/card-place-2.wav",
+    "at": 0.3,
+    "rel_db": -16
+   }
+  ]
+ },
+ "frame": {
+  "width": 1728,
+  "height": 1184
+ },
+ "drop": [
+  {
+   "from": 10.71,
+   "to": 12.96,
+   "why": "第 3 句 “Both quarters are right there on the page.” 只是把画面上看得到的再说一遍；删掉后老板的问题直接接第 4 句 “There isn’t even a column for why.”，意思不变、更紧。"
+  },
+  {
+   "from": 20.84,
+   "to": 24.99,
+   "why": "第 7 句 “Felix Rieseberg uses a quarterly review to work through that question.” 是出处交代，Shorts 里不影响听懂办法；出处写在描述里。"
+  }
+ ],
+ "zones": {
+  "coldOpen": {
+   "from": 8.9,
+   "to": 10.1
+  },
+  "hook": {
+   "kicker": "YOUR BOSS ASKS:",
+   "lines": [
+    "WHY DID THIS",
+    "NUMBER"
+   ],
+   "badge": "DROP?",
+   "circle": "−19%"
+  },
+  "list": {
+   "at": 27.45,
+   "kicker": "BEFORE THE MEETING, ASK AI:",
+   "items": [
+    {
+     "text": "WHAT CHANGED",
+     "at": 29.8,
+     "done": 31.05
+    },
+    {
+     "text": "WHAT MIGHT EXPLAIN IT",
+     "at": 31.23,
+     "done": 32.15
+    },
+    {
+     "text": "WHAT YOU COULD DO",
+     "at": 32.4,
+     "done": 33.38
+    }
+   ]
+  },
+  "cta": {
+   "badge": "FULL VIDEO",
+   "text": "TAP THE\nLINK BELOW"
+  }
+ }
+}
