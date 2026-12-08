@@ -98,6 +98,21 @@ def star_svg():
     return ma.star_sticker_svg().replace("#1A1918", INK_HEX)
 
 
+HERO_TEXT, HERO_SIZE, HERO_H = "One clear hero", 25, 26     # ② 主角便签上的字和荧光笔（同 build.py 的 note()）
+HERO_STEPS = 6                                               # 荧光笔扫过分 6 格换图，第 0 张是空的
+
+
+def hero_highlight_svg(frac: float) -> tuple[float, float, str]:
+    """② 主角便签的荧光笔，画到 frac（0–1）。路径、粗细、透明度同 build.py 的 highlight()；用 stroke-dasharray 截出前一段"""
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(MEDIA / "stage/fonts/PermanentMarker-Regular.ttf"), HERO_SIZE * 4)
+    w = font.getlength(HERO_TEXT) / 4 + 8
+    h = HERO_H
+    d = f"M2 {h / 2 + 2:.1f} C {w * .35:.1f} {h / 2 - 1:.1f}, {w * .7:.1f} {h / 2 + 3:.1f}, {w - 2:.1f} {h / 2 - 1:.1f}"
+    dash = f"stroke-dasharray='{frac:.4f} 2'" if frac < 1 else ""
+    return w, h + 4, ma.svg(w, h + 4, f"<path d='{d}' fill='none' stroke='#FFD23F' stroke-opacity='.82' stroke-width='{h}' stroke-linecap='butt' pathLength='1' {dash}/>")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     work = work_root() / "yt-ep02-sample-art-b2"
@@ -173,6 +188,11 @@ def main():
         save(name, Image.open(work / t["file"]).convert("RGBA"), "paper")
     raw = jm.shot("b2-star", 76, 76, star_svg(), "", work, clear=True)
     save("b2-star", Image.open(raw).convert("RGBA"))
+    # ② 主角便签的荧光笔：做成便签自己的换图（7 张，空 → 画满），这样它算在便签「长大」这一次变化里，不另起一个画面事件
+    for k in range(HERO_STEPS + 1):
+        w, h, body = hero_highlight_svg(k / HERO_STEPS)
+        raw = jm.shot(f"b2-hero-hl-{k}", w, h, body, "", work, clear=True)
+        save(f"b2-hero-hl-{k}", Image.open(raw).convert("RGBA"), frac=round(k / HERO_STEPS, 4))
 
     # 前景物件：中黑铅笔、中黑长尾夹（回形针、钢尺、秒表是金属，用 assets/ 里原来的）
     for name, w, h, body, blur in (("b2-fg-pencil", 560, 44, pencil_svg(), 1.4), ("b2-fg-clip", 132, 120, clip_svg(), 1.0)):

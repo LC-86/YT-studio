@@ -1,7 +1,9 @@
 """第二期样片 P18–P22 美术升级（spec-07）：两个方向各出 5 张静帧，全部用画布底座单帧渲染。
 
     cd channels/raychui/episodes/02-impeccable/sample-p18-p22/art
-    RAYCHUI_MEDIA_ROOT=… uv run --quiet --with pillow --with numpy python -I scripts/build.py [a|b ...] [--no-render] [--peek 257.9,262]
+    RAYCHUI_MEDIA_ROOT=… uv run --quiet --with pillow --with numpy python -I scripts/build.py [a|b|b2 ...] [--no-render] [--sample] [--peek 257.9,262]
+
+- --sample（只对 b2）：把 B2 的画面布局写进样片 ../source/layout.src.json 并编译样片 ../data/（样片 v4 起的默认美术）。
 
 - 路线、镜头、小炸、分镜节拍和动画时间全部照抄样片 v3（路线文件原样复制；元素 id 和 at、show、动画关键帧沿用手帐版）。
   只改纸面：摆放、大小、改色、新增的大字、强调笔画和前景物件。
@@ -277,7 +279,8 @@ def station_A(d):
     if d == "a":
         els += prop("A-fg-pencil", "fg-pencil", *R("A", *cv("01", 205, 860)), 560, -21, show=first)
     else:
-        els += prop("A-fg-pencil", KIT[d]["pencil"], *R("A", *cv("01", 190, 905)), 560, -14, show=first)
+        # B2 的铅笔常驻（P22 回到开场页时还在桌上），不另起退场事件；B 照旧在镜头离开后收起
+        els += prop("A-fg-pencil", KIT[d]["pencil"], *R("A", *cv("01", 190, 905)), 560, -14, **({} if d == "b2" else {"show": first}))
         els += prop("A-fg-clip", KIT[d]["clip"], *R("A", AX + PW * 0.80, AY - 6), 96, 2)
         els.append(img("A-star", asset(KIT[d]["star"]), *R("A", AX - 52, AY + PH - 30), 64, rotate=-12, z=5))
 
@@ -327,7 +330,11 @@ def note(d, n, **extra):
         st = INFO[KIT[d]["strip"]]["display"]
         kids += paper(None, KIT[d]["strip"], -8, -2, st[0])
         ts = 25 if hero else 19
-        if hero:
+        if hero and d == "b2":
+            # 荧光笔做成换图（空 → 画满，6 格，matters 后 0.15–0.45 秒），算在便签「长大」这一次变化里（分镜对照不多出事件）
+            steps = [{"t": 0, "v": asset("b2-hero-hl-0")}] + [{"t": f"P18:matters+{0.15 + 0.06 * (k - 1):.2f}", "v": asset(f"b2-hero-hl-{k}")} for k in range(1, 7)]
+            kids.append({"type": "image", "id": "C-l2-mark", "src": {"steps": steps}, "x": 42, "y": 44, "width": round(INFO["b2-hero-hl-0"]["display"][0], 2)})
+        elif hero:
             kids.append(highlight("C-l2-mark", 42, 44, tw(TEXTS[2], "marker", ts) + 8, 26, s["accent"], draw=keys_at("P18:matters", (0.15, 0), (0.45, 1))))
         kids += [text(None, str(n), 14, 8, "marker", 34, s["ink"], lh=1.0),
                  text(None, TEXTS[n], 46, 14 if not hero else 42, "marker", ts, s["ink"], width=200, lh=1.12)]
@@ -373,6 +380,14 @@ def station_C(d):
     for e in walk_all(rest_new):
         if e.get("id") == "williams-contrast-ring":
             e["show"] = [{"from": "P19:core"}]
+        if d == "b2":  # B2 不用藏青墨（规范 T3）：两个方块和秒表表盘换成中黑；书封、作者名卡是实物示意，保留原色
+            if e.get("background") == "navy":
+                e["background"] = s["ink"]
+            for p in e.get("paths", []):
+                if p.get("stroke") == "navy":
+                    p["stroke"] = s["ink"]
+            if e.get("font", {}).get("color") == "navy":
+                e["font"]["color"] = s["ink"]
     els += rest_new
     return els
 
@@ -537,7 +552,13 @@ def station_EAI(d):
                                  highlight(None, 22, 118, tw("same size", "marker", ks) + 14, 50, s["accent"]),
                                  text(None, "all the\nsame size", 30, 24, "marker", ks, s["ink"], lh=1.12, style={"whiteSpace": "pre-line"}),
                                  jb.tape("cream", st[0] - 70, -8, 96, 24, z=2)]})
-        els += prop("E-fg-ruler", "fg-ruler", *R("E-ai", *cv("04", 560, 814)), cz("04", 1080), -2.0)
+        if d == "b2":
+            # 样片 v4：横在左下的长尺在三行字幕和镜头移动时会压进字幕胶带（check_tape 报 3 段），改成一把短尺平放在网页左下：
+            # 04 静帧坐标 x 84–420、y 640–670。躲开三处：字幕区（规范 D5，含 283 秒往开场页平移时字幕的路径）、
+            # 原则板和报纸停住时的取景（画布 y ≤ 1306）、P22 结尾开场页停住时的取景（画布 y ≤ 1565）（规范 K1）
+            els += prop("E-fg-ruler", "fg-ruler", *R("E-ai", *cv("04", 252, 655)), cz("04", 336), -2.0)
+        else:
+            els += prop("E-fg-ruler", "fg-ruler", *R("E-ai", *cv("04", 560, 814)), cz("04", 1080), -2.0)
     return els
 
 
@@ -545,6 +566,7 @@ def station_EAI(d):
 BRIEF = "A website monitor for solo engineers: if your site fails two checks in a row, it calls your phone."
 O_OFF = 200                      # 开头站点离画布左上角 200（前景秒表伸出取景左缘，仍要在画布内）
 ZIG_OPEN = (O_OFF + 1724, O_OFF + 884)
+ZIG_WALK = 320                   # B2 开头小炸从右缘外走进来的距离
 
 
 def station_open(d):
@@ -605,46 +627,105 @@ def station_open(d):
     return els
 
 
+# 开头出场（全片秒数，开头这段 = 样片 0–3.45 秒）。顺序：问题大字落下 → 网页（牛皮纸、两张淡复印件、主角页） → 荧光笔（珊瑚色划名字、
+# NIGHTOWL、AWAY? 压轴） → 小炸走进来。2.15 秒全部到位，和 00 静帧（2.2 秒）对得上；之后只有星星贴纸轻转、小炸托腮问号浮动
+OPEN_T = {"q": 0.00, "backing": 0.30, "nightwatch": 0.45, "pingpal": 0.60, "nightowl": 0.75, "pencil": 0.95, "name1": 1.00, "brief": 1.05,
+          "fg-clip": 1.05, "name2": 1.08, "watch": 1.15, "name3": 1.16, "star1": 1.20, "brief-clip": 1.25, "note": 1.30, "star2": 1.30,
+          "zig": 1.36, "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.60, "q-mark": 1.85, "zig-in": 2.15, "end": 3.45}
+
+
+def ks(*pairs, ease="cubic"):
+    """绝对时间关键帧：[(秒, 值), …] → {"keys": [{"t": "=秒", …}]}"""
+    return {"keys": [{"t": f"={t:.2f}", "v": v, **({"ease": ease} if i else {})} for i, (t, v) in enumerate(pairs)]}
+
+
+def fade_in(t, dur=0.08):
+    return ks((t, 0), (t + dur, 1))
+
+
+def drop(t, dy=-70, dur=0.38):
+    """落下：从上方掉下、略过头 5 像素再回位"""
+    return {"translateY": ks((t, dy), (t + dur * 0.75, 5), (t + dur, 0)), "opacity": fade_in(t, 0.1)}
+
+
+def slap(t, s0=1.06, dur=0.22):
+    """拍下：略大一点直接压到 1"""
+    return {"scale": ks((t, s0), (t + dur, 1)), "opacity": fade_in(t, 0.06)}
+
+
+def lay(t, dy=-36, dur=0.25):
+    """叠上：从上方一点滑下、微微缩回 1"""
+    return {"translateY": ks((t, dy), (t + dur, 0)), "scale": ks((t, 1.03), (t + dur, 1)), "opacity": fade_in(t)}
+
+
+def land(t):
+    """主角页落下：1.10 倍压下来，先超出 3%（0.97）再回到 1"""
+    return {"scale": ks((t, 1.10), (t + 0.25, 0.97), (t + 0.40, 1)), "opacity": fade_in(t)}
+
+
+def pop(t, s0=1.18, dur=0.2):
+    return {"scale": ks((t, s0), (t + dur, 1)), "opacity": fade_in(t, 0.06)}
+
+
+def slide(t, dx=0, dy=0, dur=0.3):
+    out = {"opacity": fade_in(t)}
+    if dx:
+        out["translateX"] = ks((t, dx), (t + dur, 0))
+    if dy:
+        out["translateY"] = ks((t, dy), (t + dur, 0))
+    return out
+
+
+def draw(t, dur):
+    return ks((t, 0), (t + dur, 1))
+
+
 def station_open_b2(s):
     """B2 开头 3 秒：构图同 B（同一张页换三个名字），但只有主角 Nightowl 是深色印；换掉的两张印成淡复印件退到后面，
-    黑卡纸换成牛皮纸，名字条用新闻纸、珊瑚色笔划掉；画面里的黑只剩主角网页、问题大字和中黑小物件"""
+    黑卡纸换成牛皮纸，名字条用新闻纸、珊瑚色笔划掉；画面里的黑只剩主角网页、问题大字和中黑小物件。
+    样片 v4 起开头接进样片，按 OPEN_T 依次出场（只用底座已有的位移、缩放、透明度、描线、擦出）"""
     k = KIT["b2"]
+    T = OPEN_T
     els = []
     bk = INFO[k["back-open"]]["display"]
     els.append({"type": "group", "id": "O-backing", "x": 716, "y": 50, "width": bk[0], "height": bk[1], "rotate": 2.2,
-                "children": paper(None, k["back-open"], 0, 0, bk[0] * 0.88)})
+                "children": paper(None, k["back-open"], 0, 0, bk[0] * 0.88), **slap(T["backing"])})
     pages = [("nightwatch", "b2-page-nightwatch-faded", 728, 70, 548, -7.5), ("pingpal", "b2-page-pingpal-faded", 930, 104, 548, 5.5),
              ("nightowl", "b2-page-nightowl", 806, 188, 590, -1.0)]
     for name, src, x, y, w, rot in pages:
         pg = INFO[src]
         h = pg["display"][1] * w / pg["display"][0]
         els.append({"type": "group", "id": f"O-page-{name}", "x": x, "y": y, "width": w, "height": round(h, 2), "rotate": rot, "style": {"transformOrigin": "50% 50%"},
-                    "children": paper(None, src, 0, 0, w)})
-    # 名字条：前两个用珊瑚色笔划掉，最后一个上荧光笔
+                    "children": paper(None, src, 0, 0, w), **(land(T[name]) if name == "nightowl" else lay(T[name]))})
+    # 名字条：前两个用珊瑚色笔划掉，最后一个上荧光笔（条先贴上，笔后画）
     for i, (name, x, y, rot, strike) in enumerate((("Nightwatch", 712, 44, -8, True), ("PingPal", 1236, 70, 6, True), ("Nightowl", 1040, 790, -3, False))):
         w = tw(name, "marker", 40) + 40
         kids = [*paper(None, k["strip-name"], 0, 0, w)]
         if not strike:
-            kids.append(highlight(None, 14, 22, w - 28, 38, s["accent"]))
+            kids.append(highlight(None, 14, 22, w - 28, 38, s["accent"], draw=draw(T["nightowl-hl"], 0.3)))
         kids.append(text(None, name, 20, 18, "marker", 40, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"}))
         if strike:
-            kids.append(path(None, f"M4 16 C {w * .3:.1f} 10, {w * .6:.1f} 20, {w - 34:.1f} 8", 14, 24, w - 28, 26, s["mark"], 4))
+            kids.append(path(None, f"M4 16 C {w * .3:.1f} 10, {w * .6:.1f} 20, {w - 34:.1f} 8", 14, 24, w - 28, 26, s["mark"], 4,
+                             draw=draw(T[f"strike{i + 1}"], 0.2)))
         els.append({"type": "group", "id": f"O-name{i + 1}", "x": x, "y": y, "width": round(w, 2), "height": 84, "rotate": rot, "z": 6, "style": {"transformOrigin": "50% 50%"},
-                    "children": kids})
-    ks = 100
-    els += [highlight("O-q-mark", 66, 60 + ks * 1.12 * 2 + 18, tw("away?", "marker", ks) + 20, 70, s["accent"], opacity=0.9),
-            text("O-q", "So what\ngives it\naway?", 74, 52, "marker", ks, s["ink"], lh=1.12, style={"whiteSpace": "pre-line"})]
+                    "children": kids, **pop(T[f"name{i + 1}"], 1.15)})
+    qs = 100
+    els += [highlight("O-q-mark", 66, 60 + qs * 1.12 * 2 + 18, tw("away?", "marker", qs) + 20, 70, s["accent"], opacity=0.9, draw=draw(T["q-mark"], 0.25)),
+            text("O-q", "So what\ngives it\naway?", 74, 52, "marker", qs, s["ink"], lh=1.12, style={"whiteSpace": "pre-line"}, **drop(T["q"]))]
     bw, bh = INFO[k["strip-brief"]]["display"]
     els.append({"type": "group", "id": "O-brief", "x": 70, "y": 418, "width": bw, "height": bh, "rotate": 3.5, "style": {"transformOrigin": "50% 50%"},
                 "children": [*paper(None, k["strip-brief"], 0, 0, bw), text(None, BRIEF, 26, 26, "marker", 21, s["ink"], width=bw - 50, lh=1.2),
-                             jb.tape("kraft", bw - 74, -10, 96, 30, z=2)]})
-    els += prop("O-brief-clip", "fg-paperclip", 420, 408, 34, 8)
+                             jb.tape("kraft", bw - 74, -10, 96, 30, z=2)], **slide(T["brief"], dx=-80)})
+    els += prop("O-brief-clip", "fg-paperclip", 420, 408, 34, 8, **pop(T["brief-clip"], 1.3))
     sw = "M60 14 L60 4 M48 2 L72 2 M60 22 a42 42 0 1 1 -0.1 0 M60 64 L60 36 M60 64 L82 76"
-    els += [path("O-watch", sw, 470, 650, 130, 120, s["mark"], 4.5),
-            text("O-watch-note", "under two minutes", 340, 778, "marker", 24, s["ink"], lh=1.0, rotate=-3, style={"whiteSpace": "nowrap"}),
-            img("O-star1", asset(k["star"]), 1500, 120, 70, rotate=12, z=7), img("O-star2", asset(k["star"]), 640, 720, 58, rotate=-14, z=7)]
-    els += prop("O-fg-pencil", k["pencil"], 1690, 70, 560, 158)
-    els += prop("O-fg-clip", k["clip"], 1150, 196, 96, 3)
+    spin = lambda base: {"value": base, "wave": {"fn": "sin", "freq": 0.5, "amp": 4, "from": f"={T['zig-in']:.2f}", "to": f"={T['end']:.2f}"}}
+    els += [path("O-watch", sw, 470, 650, 130, 120, s["mark"], 4.5, draw=draw(T["watch"], 0.3)),
+            text("O-watch-note", "under two minutes", 340, 778, "marker", 24, s["ink"], lh=1.0, rotate=-3, style={"whiteSpace": "nowrap"},
+                 wipe=ks((T["note"], 0), (T["note"] + 0.25, 1), ease="linear")),
+            img("O-star1", asset(k["star"]), 1500, 120, 70, rotate=spin(12), z=7, **pop(T["star1"], 1.3)),
+            img("O-star2", asset(k["star"]), 640, 720, 58, rotate=spin(-14), z=7, **pop(T["star2"], 1.3))]
+    els += prop("O-fg-pencil", k["pencil"], 1690, 70, 560, 158, **slide(T["pencil"], dx=90, dy=-60, dur=0.35))
+    els += prop("O-fg-clip", k["clip"], 1150, 196, 96, 3, **pop(T["fg-clip"], 1.2))
     return els
 
 
@@ -673,6 +754,15 @@ def write_sources(d):
     route["camera"] = {"segments": [{"kind": "hold", "id": "c00", "drift": [[0, O_OFF + 960, O_OFF + 540, 1.0], [1, O_OFF + 960, O_OFF + 540, 1.0]]}]}
     route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0], "y": ZIG_OPEN[1]}]
     route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0", "end": "=8"}]
+    if d == "b2":
+        # 小炸最后出场：从取景右缘外 ZIG_WALK（320）像素走进来（走路上限 420 像素/秒，这里约 405），2.15 秒站到静帧的位置开始托腮
+        z0, z1 = f"={OPEN_T['zig']:.2f}", f"={OPEN_T['zig-in']:.2f}"
+        route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0] + ZIG_WALK, "y": ZIG_OPEN[1]},
+                                {"id": "k01", "t": z0, "x": ZIG_OPEN[0] + ZIG_WALK, "y": ZIG_OPEN[1]},
+                                {"id": "k02", "t": z1, "x": ZIG_OPEN[0], "y": ZIG_OPEN[1], "ease": "linear"}]
+        route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0"},
+                                   {"id": "a01", "action": "walk", "facing": "left", "start": "@k01"},
+                                   {"id": "a02", "action": "think", "facing": "left", "start": "@k02", "end": "=8"}]
     route["sfx"] = []
     (o / "route.src.json").write_text(json.dumps(route, ensure_ascii=False, indent=1) + "\n")
     link(o / "script.txt", "../../../../source/script.txt")
@@ -764,8 +854,19 @@ def main():
         compile_data(ART / f"{d}-open", "../../../..")
         for ep in (ART / d, ART / f"{d}-open"):
             npm("validate", "--", "--data", str(ep / "data"), "--assets", str(MEDIA))
+        if "--sample" in sys.argv and d == "b2":
+            to_sample()
         if "--no-render" not in sys.argv:
             render(d)
+
+
+def to_sample():
+    """样片 v4 起用 B2：把 b2 的画面布局写进样片自己的 source/layout.src.json，编译出样片 data/。
+    路线（镜头、小炸、音效、节拍）是样片 scripts/build.py 写的 source/route.src.json，这里不碰，所以时间一处不变"""
+    src = SAMPLE / "source"
+    shutil.copyfile(ART / "b2" / "source" / "layout.src.json", src / "layout.src.json")
+    compile_data(SAMPLE, "../..")
+    npm("validate", "--", "--data", str(SAMPLE / "data"), "--assets", str(MEDIA))
 
 
 if __name__ == "__main__":

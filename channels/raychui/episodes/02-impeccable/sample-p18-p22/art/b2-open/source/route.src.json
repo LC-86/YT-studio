@@ -36,8 +36,21 @@
    {
     "id": "k00",
     "t": "=0",
-    "x": 1924,
+    "x": 2244,
     "y": 1084
+   },
+   {
+    "id": "k01",
+    "t": "=1.36",
+    "x": 2244,
+    "y": 1084
+   },
+   {
+    "id": "k02",
+    "t": "=2.15",
+    "x": 1924,
+    "y": 1084,
+    "ease": "linear"
    }
   ],
   "actions": [
@@ -45,7 +58,19 @@
     "id": "a00",
     "action": "think",
     "facing": "left",
-    "start": "=0",
+    "start": "=0"
+   },
+   {
+    "id": "a01",
+    "action": "walk",
+    "facing": "left",
+    "start": "@k01"
+   },
+   {
+    "id": "a02",
+    "action": "think",
+    "facing": "left",
+    "start": "@k02",
     "end": "=8"
    }
   ],

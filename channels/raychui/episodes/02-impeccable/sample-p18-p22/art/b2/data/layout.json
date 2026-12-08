@@ -201,11 +201,6 @@
      "style": {
       "transformOrigin": "50% 50%"
      },
-     "show": [
-      {
-       "to": 258.22
-      }
-     ],
      "id": "A-fg-pencil-shadow"
     },
     {
@@ -218,11 +213,6 @@
      "style": {
       "transformOrigin": "50% 50%"
      },
-     "show": [
-      {
-       "to": 258.22
-      }
-     ],
      "id": "A-fg-pencil"
     },
     {
@@ -795,36 +785,43 @@
        "width": 270
       },
       {
-       "type": "path",
+       "type": "image",
+       "id": "C-l2-mark",
+       "src": {
+        "steps": [
+         {
+          "t": 234.74,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-0.png"
+         },
+         {
+          "t": 234.89,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-1.png"
+         },
+         {
+          "t": 234.95,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-2.png"
+         },
+         {
+          "t": 235.01,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-3.png"
+         },
+         {
+          "t": 235.07,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-4.png"
+         },
+         {
+          "t": 235.13,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-5.png"
+         },
+         {
+          "t": 235.19,
+          "v": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-6.png"
+         }
+        ]
+       },
        "x": 42,
        "y": 44,
-       "width": 195.75,
-       "height": 30,
-       "viewBox": "0 0 195.75 30.00",
-       "paths": [
-        {
-         "d": "M2 15.0 C 68.5 12.0, 137.0 16.0, 193.7 12.0",
-         "stroke": "#FFD23F",
-         "strokeWidth": 26,
-         "linecap": "butt",
-         "linejoin": "round",
-         "draw": {
-          "keys": [
-           {
-            "t": 234.89,
-            "v": 0
-           },
-           {
-            "t": 235.19,
-            "v": 1,
-            "ease": "cubic"
-           }
-          ]
-         },
-         "opacity": 0.82
-        }
-       ],
-       "id": "C-l2-mark"
+       "width": 196
       },
       {
        "type": "text",
@@ -1086,7 +1083,7 @@
        "paths": [
         {
          "d": "M80 36 C116.5 36 146 65.5 146 102 C146 138.5 116.5 168 80 168 C43.5 168 14 138.5 14 102 C14 65.5 43.5 36 80 36 M72 36 L72 24 L88 24 L88 36 M66 16 L94 16 M123 52 L134 41 M130 37 L139 46 M80.0 45.0 L80.0 53.0 M108.5 52.6 L106.0 57.0 M129.4 73.5 L125.0 76.0 M137.0 102.0 L129.0 102.0 M129.4 130.5 L125.0 128.0 M108.5 151.4 L106.0 147.0 M80.0 159.0 L80.0 151.0 M51.5 151.4 L54.0 147.0 M30.6 130.5 L35.0 128.0 M23.0 102.0 L31.0 102.0 M30.6 73.5 L35.0 76.0 M51.5 52.6 L54.0 57.0",
-         "stroke": "navy",
+         "stroke": "#26231F",
          "strokeWidth": 5,
          "linecap": "round",
          "linejoin": "round",
@@ -1299,7 +1296,7 @@
        "y": 0,
        "width": 100,
        "height": 100,
-       "background": "navy",
+       "background": "#26231F",
        "scale": {
         "keys": [
          {
@@ -1324,7 +1321,7 @@
        "y": 0,
        "width": 100,
        "height": 100,
-       "background": "navy",
+       "background": "#26231F",
        "scale": {
         "keys": [
          {
@@ -4093,9 +4090,9 @@
     {
      "type": "image",
      "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-ruler-shadow.png",
-     "x": -275.37,
-     "y": 626.09,
-     "width": 973.47,
+     "x": -206.86,
+     "y": 522.69,
+     "width": 302.86,
      "rotate": -2,
      "style": {
       "transformOrigin": "50% 50%"
@@ -4105,9 +4102,9 @@
     {
      "type": "image",
      "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-ruler.png",
-     "x": -253.33,
-     "y": 638.94,
-     "width": 900,
+     "x": -200,
+     "y": 526.69,
+     "width": 280,
      "rotate": -2,
      "style": {
       "transformOrigin": "50% 50%"

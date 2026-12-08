@@ -3,7 +3,8 @@
 
     cd channels/raychui/episodes/02-impeccable/sample-p18-p22
     RAYCHUI_MEDIA_ROOT=… uv run --quiet --with numpy python -I scripts/mix.py data/route.json <输出.wav> --from 231.0 --to 294.8 \
-        [--video 渲出的.mp4 --film 样片.mp4]
+        [--head 0-3.45] [--video 渲出的.mp4 --film 样片.mp4]
+--head（v4 起）：先接全片另一段（开头），两段各自两头 10 毫秒淡入淡出后首尾相接，再整体做母带。--video 要是同样先接好的画面
 """
 import argparse
 import json
@@ -22,6 +23,7 @@ ap.add_argument("route")
 ap.add_argument("out")
 ap.add_argument("--from", dest="start", type=float, required=True)
 ap.add_argument("--to", dest="stop", type=float, required=True)
+ap.add_argument("--head", action="append", default=[], help="接在前面的全片时间段，如 0-3.45，可写多次")
 ap.add_argument("--video")
 ap.add_argument("--film")
 args = ap.parse_args()
@@ -32,25 +34,34 @@ raw = S.cached_voice(M, route["audio"], DUR, False)
 v3 = S.cached_voice(M, route["audio"], DUR, True)
 ref = S.speech_db(v3)  # 说话电平按整期算，和本期音效方案一致
 lift = ref - S.speech_db(raw)
-i0, i1 = int(round(args.start * S.SR)), int(round(args.stop * S.SR))
-N = i1 - i0
-sfx = np.zeros((N, 2), np.float32)
-rel = []
-for s in route["sfx"]:
-    if not args.start <= s["at"] < args.stop:
-        continue
-    x = S.load(M / s["src"], ch=2) * s["volume"] * 10 ** (lift / 20)
-    rel.append({"src": s["src"], "at": s["at"], "rel_db": round(float(S.peak_db(x) - ref), 1)})
-    i = int(round(s["at"] * S.SR)) - i0
-    j = min(N, i + len(x))
-    sfx[i:j] += x[: j - i]
-voice = v3[i0:i1]
-mix = np.stack([voice, voice], 1) + sfx
 # 两头各 10 毫秒淡入淡出，截在句间不出咔声
 f = int(0.01 * S.SR)
 ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
-mix[:f] *= ramp
-mix[-f:] *= ramp[::-1]
+rel = []
+
+
+def segment(start, stop):
+    i0, i1 = int(round(start * S.SR)), int(round(stop * S.SR))
+    n = i1 - i0
+    sfx = np.zeros((n, 2), np.float32)
+    for s in route["sfx"]:
+        if not start <= s["at"] < stop:
+            continue
+        x = S.load(M / s["src"], ch=2) * s["volume"] * 10 ** (lift / 20)
+        rel.append({"src": s["src"], "at": s["at"], "rel_db": round(float(S.peak_db(x) - ref), 1)})
+        i = int(round(s["at"] * S.SR)) - i0
+        j = min(n, i + len(x))
+        sfx[i:j] += x[: j - i]
+    voice = v3[i0:i1]
+    m = np.stack([voice, voice], 1) + sfx
+    m[:f] *= ramp
+    m[-f:] *= ramp[::-1]
+    return m
+
+
+spans = [tuple(float(v) for v in h.split("-")) for h in args.head] + [(args.start, args.stop)]
+mix = np.concatenate([segment(a, b) for a, b in spans])
+N = len(mix)
 out = Path(args.out)
 pre = out.with_suffix(".pre.wav")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(S.SR), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", str(pre)],
