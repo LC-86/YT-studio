@@ -90,11 +90,33 @@ XFADE_IDS = ("F-head", "I-track")  # 整页换态（横幅、进度条），R1-0
 REVEAL_MOVES = {"D-dot": "P16:happens"}  # 退回项 5：P16 绿点在读图留白前揭出，与胶囊同框（原 P16:green）
 # 退回项 5：P26 读图留白里删前删后同框。删后的页（原 F-lumina 第二张图）单独贴在左下（盖住上一段 P25 已讲完的耳机页），
 # 在“what do you think we'll lose?”之后小炸想的时候贴上；F-lumina 留在删前，不再换图（R1-004 的一部分）。
-F_AFTER = {"type": "part", "part": "patch", "id": "F-after", "at": "P26:lose~+0.1", "x": 541.1, "y": 400.0, "show": [{"from": 0}],
+# v3 退回 3：删后图改在 “lose?” 起音时拍上纸（0.3 秒落稳，早于 5:40.20 留白开始），由一个展示动作引出（ACTION_INSERTS）。
+F_AFTER = {"type": "part", "part": "patch", "id": "F-after", "at": "P26:lose", "x": 541.1, "y": 400.0, "show": [{"from": 0}],
            "params": {"src": "episodes/02-impeccable/assets/F-lumina-after.png", "width": 691.0,
                       "tapes": [{"color": "kraft", "x": -2.0, "y": 7.5, "width": 92, "rotate": -22.4, "z": 4},
                                 {"color": "cream", "x": 601.0, "y": 9.5, "width": 92, "rotate": 24.2, "z": 4}]},
            "opacity": {"keys": [{"t": 0, "v": 0}, {"t": 0.35, "v": 1}]}}
+
+
+# ---------------------------------------------------------------- v3 返修（第 09 步 v2 退回清单）
+# 退回 3：P26 删后图（F-after）拍上纸时小炸做展示（插在讲话 a099 之后、想 a100 之前）。
+ACTION_INSERTS = [("a100", {"id": "a100p", "action": "present", "facing": "right", "start": "@F-after-0.35"})]
+# 退回 4：P38 读图留白（8:08.56–8:12.60）结束前小炸不离开 I 站。离站推迟到 8:12.40（动作库起步先转身约 0.2 秒，实际挪脚约 8:12.6）；
+# I→C 横向 961 画布像素，原来 3.81 秒走完，到站不变的话只剩 1.67 秒（575 像素/秒，超过动作库能踩实的 420）。
+# 所以 C 站便签 C-r39 的显现从 “asked” 挪到 “colors” 词尾（“It never asked about colors| or fonts.”），到站跟着晚 1.08 秒，
+# 走 2.75 秒（349 像素/秒）。回 I 站的离站、到站时刻不变。C-r39 的路线引用（到站点 k030）跟着它走。
+REVEAL_SHIFTS = {"C-r39": "P39:colors~"}
+# 退回 1：A→B1（0:50–0:54）原来从 (536, 2650) 斜穿 A 站卡片区直奔 B1。这时 A-generic、A-teaser 都在纸上，字幕胶带
+# （画面里 1098 像素宽、两行高）必须从卡片下方换到上方，而胶带比卡片间任何空隙都宽、左边又贴着画布边，
+# 只有 50.45–51.52 两句之间没有字幕时才换得过去；原路线这时小炸脚底还在 2250 以下，镜头一换上去他就出画（v2 0:53.70 丢人）。
+# 所以小炸提前约 1 秒起步（“more than an hour”时，实际挪脚约 0:49.3），先沿 A-generic 左侧往上走到 (700, 1800)，
+# 再拐向 B1；匀速约 386 像素/秒，横向分速第一段约 73、第二段约 320 像素/秒（动作库踩得实的 60–420 之间）。到站点、到站时刻不变。
+# 回程 B1→A（14:08–14:12，v2 退回 1 点名的 14:09）同理：原路线要在 848.91–849.69 的字幕空隙里把胶带从卡片上方换到下方，
+# 小炸那时还在 1600 以上，只能先拉远到 0.55 再推回 A 站（整段缩放来回 0.39）。改为提前约 0.65 秒起步（实际挪脚约 14:08.2），
+# 先往下走到 (1500, 2000)（A-generic 右上角前面）再拐向 A；匀速约 460 像素/秒，横向分速约 100、380。到站点、到站时刻不变。
+PATH_TIMES = {"k029": "@k030-2.75", "k001": "@k002-5.35", "k057": "@k058-4.42"}
+PATH_INSERTS = [("k002", {"id": "k001w", "t": "@k002-3.09", "x": 700, "y": 1800, "ease": "linear"}),
+                ("k058", {"id": "k057w", "t": "@k058-2.53", "x": 1500, "y": 2000, "ease": "linear"})]
 
 
 def shift(expr, delta):
@@ -178,6 +200,8 @@ def build_layout(base, snippets):
                     stamp_style(el)
             if eid in REVEAL_MOVES:
                 el["at"] = REVEAL_MOVES[eid]
+            if eid in REVEAL_SHIFTS:
+                el["at"] = REVEAL_SHIFTS[eid]
             if eid in XFADE_IDS:
                 crossfade(el)
             if eid == "F-lumina":
@@ -358,6 +382,15 @@ def main():
         m = re.match(r"^@([A-Za-z0-9-]+?)([+-]\d+(?:\.\d+)?)?$", str(a.get("start", "")))
         if m and m.group(1) in old_at:
             a["start"] = shift(old_at[m.group(1)], float(m.group(2) or 0))
+    for p in route["zig"]["path"]:  # v3 退回 4、退回 1
+        if p["id"] in PATH_TIMES:
+            p["t"] = PATH_TIMES[p["id"]]
+    for before, key in PATH_INSERTS:  # v3 退回 1
+        path = route["zig"]["path"]
+        path.insert(next(i for i, p in enumerate(path) if p["id"] == before), key)
+    for before, act in ACTION_INSERTS:  # v3 退回 3
+        acts = route["zig"]["actions"]
+        acts.insert(next(i for i, a in enumerate(acts) if a.get("id") == before), act)
     plane_report = []
     add_planes(route, plane_report)
     # 前两遍编译只为拿绝对时刻：镜头先放一个停在 A 站的停留段（第 06 步的运动段时长跟着旧的走路时间，换成纸飞机后会相撞）
@@ -376,7 +409,11 @@ def main():
 
     if not args.no_camera:
         import camera08
-        cam_report = camera08.plan(route, layout, data2, work)
+        # v3 退回 1：跟走、跟飞按动作库的实际脚底规划。第二遍编译的数据镜头是占位停留段，走路、飞行和最终一致
+        # （镜头规划只在站内插“退一步”，不碰离站到站之间），所以先对它跑底座 validate --zig 拿逐帧脚底。
+        zig2 = work / "pass2-zig.json"
+        run(["npm", "run", "-s", "validate", "--", "--data", str(data2), "--zig", str(zig2)], STAGE)
+        cam_report = camera08.plan(route, layout, data2, work, zig_json=zig2)
     else:
         cam_report = None
 

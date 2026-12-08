@@ -4873,7 +4873,7 @@
      "type": "part",
      "part": "sticky-note",
      "id": "C-r39",
-     "at": "P39:asked",
+     "at": "P39:colors~",
      "x": 1783.0,
      "y": 116.0,
      "show": [
@@ -8007,7 +8007,7 @@
      "type": "part",
      "part": "patch",
      "id": "F-after",
-     "at": "P26:lose~+0.1",
+     "at": "P26:lose",
      "x": 541.1,
      "y": 400.0,
      "show": [
