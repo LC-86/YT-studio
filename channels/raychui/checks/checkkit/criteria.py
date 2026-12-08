@@ -66,3 +66,36 @@ REVEAL_REACH_HEIGHTS = 1.0
 # ---------- 字幕安全区 ----------
 # v11 的字幕安全区按三行胶带定（约 210 画面像素），一句超过三行就压出了安全区。
 CAPTION_MAX_LINES = 3
+
+# ---------- 观感（check look，以下像素按 1080 高定义） ----------
+LOOK_MIN_SECONDS = 20.0  # 短于 20 秒的样本不足以计算节奏和分位数。
+LOOK_HEIGHT_MEDIAN = (570, 660)  # 第一期 600 px，允许 -5% 到 +10%。
+LOOK_SMALL_HEIGHT = (500, 0.10)  # 第一期 6.2% 的静止帧低于 500 px。
+LOOK_TINY_HEIGHT = (450, 0.01)  # 第一期 0.1% 的静止帧低于 450 px。
+LOOK_TURN_SPAN = 0.25  # 原型用四分之一秒量方向变化。
+LOOK_TURN_SPEED = 135  # 第一期按 135 px/s 和 60° 识别急拐弯，共 0 次。
+LOOK_TURN_ANGLE = 60
+LOOK_MAX_TURNS = 0
+LOOK_FIT_SPAN = 0.5  # 原型拟合窗口 31 帧（含两端）。
+LOOK_MAX_P95 = 3  # 第一期全片 1.3 px，最差 60 秒 2.8 px。
+LOOK_MAX_P99 = 8  # 第一期全片 3.7 px，最差 60 秒 7.6 px。
+LOOK_MAX_DEVIATION = 20  # 第一期最大 18.6 px。
+
+LOOK_EVENTS_PER_MINUTE = (20, 36)  # 第一期 30，预留上下浮动。
+LOOK_EVENT_BUSY = 0.6  # 第一期原型中每个事件计 0.6 秒活动。
+LOOK_ACTION_BUSY = 1.2  # 第一期原型中每个非 talk/idle 动作最多计 1.2 秒活动。
+LOOK_MAX_STILL_SECONDS = 5  # 第一期最长 4.4 秒。
+LOOK_MAX_STILL_SHARE = 0.45  # 第一期约 30%。
+# 实测在所查范围计种类，过程型按类别计。每分钟种类和 0.4 秒门槛由分镜自查执行。
+LOOK_MIN_MODES = 4  # 第一期全片 7 种。
+LOOK_MAX_MODE_SHARE = 0.50  # 第一期最多的一种约占 31%。
+LOOK_MIN_PROCESS_SHARE = 0.50  # 第一期过程型约占 60%。
+LOOK_MIN_TRIGGER_KINDS = 4  # 第一期 11 种。
+LOOK_MAX_POINT_PRESENT_SHARE = 0.65  # 第一期约 55%。
+# 第一期按正片 route.sfx 计为每分钟 2.5 个。以下标准按主编要求增加层次、控制密度。
+LOOK_SFX_PER_MINUTE = (3, 5)
+LOOK_MIN_SFX_GAP = 1.0
+LOOK_MAX_SFX_GAP = 25.0
+LOOK_MAX_SAME_SFX_PER_MINUTE = 2
+LOOK_SFX_EVENT_RADIUS = 0.3
+LOOK_MAX_SFX_EVENT_SHARE = 0.35

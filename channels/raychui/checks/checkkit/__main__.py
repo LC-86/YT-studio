@@ -1,4 +1,4 @@
-"""check rules | review | fixture   （通过 channels/raychui/checks/check 运行，见 README.md）
+"""check rules | look | review | fixture   （通过 channels/raychui/checks/check 运行，见 README.md）
 
 退出码：0 可判定的规则全部通过；1 有规则不通过或没查完；2 输入有误（数据不合法、文件缺失、渲染失败等）。
 """
@@ -24,6 +24,13 @@ def main(argv=None) -> None:
     ru.add_argument("--assets", type=Path, help="本期素材根，默认 <数据目录>/assets；查成片时要用它渲染对照片")
     ru.add_argument("--report", type=Path, help="把 report.md 和 report.json 写到这个目录")
 
+    look = sub.add_parser("look", help="实测小炸屏上大小、镜头稳定度和画面节奏")
+    look.add_argument("--data", required=True, type=Path, help="本期数据目录")
+    look.add_argument("--from", dest="start", type=float, default=0.0, help="起点秒数")
+    look.add_argument("--to", dest="stop", type=float, help="终点秒数（最多查到正片末尾）")
+    look.add_argument("--pacing", action="store_true", help="加查画面、动作和音效节奏")
+    look.add_argument("--report", type=Path, help="把 look.md 和 look.json 写到这个目录")
+
     rv = sub.add_parser("review", help="输出审看片：成片原速带声，右侧面板画镜头轨迹和小炸位置")
     rv.add_argument("--data", required=True, type=Path)
     rv.add_argument("--video", required=True, type=Path)
@@ -46,6 +53,20 @@ def main(argv=None) -> None:
                 a.report.mkdir(parents=True, exist_ok=True)
                 (a.report / "report.md").write_text(md)
                 (a.report / "report.json").write_text(report.to_json())
+            sys.exit(0 if report.passed else 1)
+        elif a.cmd == "look":
+            from .look import run_look
+
+            try:
+                report = run_look(a.data, a.start, a.stop, a.pacing)
+                md = report.to_markdown()
+                if a.report:
+                    a.report.mkdir(parents=True, exist_ok=True)
+                    (a.report / "look.md").write_text(md, encoding="utf-8")
+                    (a.report / "look.json").write_text(report.to_json(), encoding="utf-8")
+                print(md, end="")
+            except (OSError, ValueError) as err:
+                raise StageError(f"观感检查输入有误：{err}") from err
             sys.exit(0 if report.passed else 1)
         elif a.cmd == "review":
             from .review import make_review
