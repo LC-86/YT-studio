@@ -13,6 +13,13 @@ TMPDIR="$(mktemp -d "$WORK/yt-studio-ci.XXXXXX")"
 export TMPDIR
 trap 'rm -rf "$TMPDIR"' EXIT
 
+PLAYWRIGHT_CHROMIUM_INSTALL=--only-shell
+if [[ "$(uname -s)" == Darwin ]]; then
+  # Headless Shell 偶尔停止派发动画帧，审片台与 Shorts 封面测试用完整版 Chromium 的无头模式。
+  PLAYWRIGHT_CHROMIUM_INSTALL=--no-shell
+  export YT_STUDIO_PLAYWRIGHT_CHANNEL=chromium
+fi
+
 if [[ "$MODE" == full ]]; then
   export RAYCHUI_MEDIA_ROOT="${RAYCHUI_MEDIA_ROOT:-/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media}"
   [[ -d "$RAYCHUI_MEDIA_ROOT" ]] || { echo "频道大文件库不存在：$RAYCHUI_MEDIA_ROOT" >&2; exit 1; }
@@ -38,7 +45,7 @@ review_desk() {
   npm test
   if [[ "$MODE" == full ]]; then
     export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
-    npx playwright install --only-shell chromium
+    npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium
     npm run test:e2e
   fi
 }
@@ -78,7 +85,7 @@ shorts_cover() {
   # 用审片工作台装好的 Playwright 和无头 Chromium；单独跑这一组时自己装
   export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
   [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
-  (cd tools/review-desk && npx playwright install --only-shell chromium)
+  (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
   node --test tools/shorts-cover/test/*.test.mjs
 }
 prompts_check() {
