@@ -113,6 +113,28 @@ def page_body(name: str, crop: bool) -> str:
     return jm.browser(A_PAGE_W, h + 34, inner, page_bg="#0B1022")
 
 
+# 方向 A 的网页单独加一层：单色墨印把深色网页的暗部压得很近，三张卖点卡、手机的边框和底色只差 10～25 级灰，
+# 这里只提亮卡片面板、加深边框，手机边框和屏幕各提一档；网页底色不动（不回到发灰），B 用原网页
+A_PAGE_BOOST = """
+.gen .card{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.36)}
+.gen .phone{background:#1E2446;border:2px solid #7A84B8}
+.gen .scr{background:linear-gradient(180deg,#262D5A,#161B3E)}
+"""
+
+
+def art_card_body(ic):
+    """AI 三卡（美术版）：卡框、标题线、正文线、按钮都加深，单色墨印和复印之后仍看得清（原卡的线是 #DFE2E7，印出来几乎是白的）；
+    卡的尺寸、图标、各元素位置和样片同一套，三张一模一样"""
+    P = jm.CARD_PAD
+    return f"""<div class='abs' style='left:{P + 1}px;top:{P + 1}px;width:198px;height:473px;border:2px solid #A3A9B3;border-radius:16px;background:#fff;
+ box-shadow:0 1px 2px rgba(16,24,40,.08),0 10px 20px -8px rgba(16,24,40,.22)'></div>
+<div class='abs' style='left:{P + 76}px;top:{P + 91}px;width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#6366F1,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff'>
+ {jm.svg(26, 26, jm.CARD_ICONS[ic], '0 0 24 24')}</div>
+<div class='abs' style='left:{P + 22}px;top:{P + 166}px'>{jm.bars([150], '#5C626D', 11, 0)}{jm.bars([132, 156, 140, 112, 150, 128], '#8E949E', 8, 14)}</div>
+<div class='abs' style='left:{P + 20}px;width:160px;top:{P + 401}px;height:44px;border-radius:11px;border:2px solid #8E949E;box-sizing:border-box;display:flex;align-items:center;justify-content:center'>
+ <div style='width:64px;height:8px;border-radius:4px;background:#8E949E'></div></div>"""
+
+
 # AI 功能区：只留三张卡外面一圈（规范 K5 的「切近」：印纸贴着三张卡裁），卡和标题仍是单独的层
 EP_W, EP_TOP, EP_CARDS_Y, EP_H = 720, 34, 50, 34 + 50 + 475 + 32     # 卡在页面里 y 50 起，左右各留 20
 EP_CARDS_X = (20, 260, 500)
@@ -290,6 +312,15 @@ def main():
         save(f"a-{name}", duotone(im), shadow, **rec)
         save(f"b-{name}", xerox(im, seed), shadow, **rec)
 
+    def pages(name, w, h, body, css, seed, xseed, **extra):
+        """网页印样：A 用加了 A_PAGE_BOOST 的网页做单色墨印，B 用原网页做复印；撕边同一个种子，形状一样"""
+        im_a, rec = torn(f"{name}-a", w, h, body, css + A_PAGE_BOOST, seed)
+        im_b, _ = torn(name, w, h, body, css, seed)
+        rec.update(extra)
+        save(f"a-{name}", duotone(im_a), "paper", **rec)
+        save(f"b-{name}", xerox(im_b, xseed), "paper", **rec)
+        return rec
+
     def torn(name, w, h, body, css, seed, clear=False):
         raw = jm.shot(name, w, h, body, css, work, clear=clear)
         (work / "torn").mkdir(parents=True, exist_ok=True)
@@ -297,9 +328,7 @@ def main():
         return Image.open(work / "torn" / f"{name}.png").convert("RGBA"), {"window": rec["window"], "content": [w, h]}
 
     # 网页：开场页裁切版（01、P22 用）、整页三个名字（开头 3 秒用）
-    im, rec = torn("page-crop", A_PAGE_W, CROP_H + 34, page_body("Nightwatch", True), CROP_CSS, 201)
-    rec["cards"] = jm.A_CARDS
-    both("page-crop", im, 11, **rec)
+    rec = pages("page-crop", A_PAGE_W, CROP_H + 34, page_body("Nightwatch", True), CROP_CSS, 201, 11, cards=jm.A_CARDS)
     # 第 1 张功能卡：从裁切版里按圆角裁出，和底图逐像素对齐（P22 放大用，同手帐版 A-card1）
     wx, wy = rec["window"]["x"], rec["window"]["y"]
     x, y, w, h = jm.A_CARDS[0]
@@ -312,8 +341,7 @@ def main():
         card.putalpha(m)
         save(f"{d}-page-card1", card, crop_of=f"{d}-page-crop.png", crop=list(box))
     for k, name in enumerate(("Nightwatch", "PingPal", "Nightowl")):
-        im, rec = torn(f"page-{name.lower()}", A_PAGE_W, A_PAGE_H + 34, page_body(name, False), jm.A_CSS, 201 + k)
-        both(f"page-{name.lower()}", im, 12 + k, **rec)
+        pages(f"page-{name.lower()}", A_PAGE_W, A_PAGE_H + 34, page_body(name, False), jm.A_CSS, 201 + k, 12 + k)
 
     # AI 功能区印纸（贴着三张卡裁）和三张卡
     raw = jm.shot("eprint", EP_W, EP_H, EP_BODY, jm.BROWSER_CSS, work)
@@ -322,7 +350,7 @@ def main():
     rec.update({"cards_x": list(EP_CARDS_X), "cards_y": EP_TOP + EP_CARDS_Y})
     both("eprint", im, 21, **rec)
     for k, ic in enumerate(("bolt", "shield", "layers"), 1):
-        raw = jm.shot(f"ecard{k}", 200 + 2 * jm.CARD_PAD, 475 + 2 * jm.CARD_PAD, jm.card_body(ic), "", work)
+        raw = jm.shot(f"ecard{k}", 200 + 2 * jm.CARD_PAD, 475 + 2 * jm.CARD_PAD, art_card_body(ic), "", work)
         both(f"ecard{k}", Image.open(raw).convert("RGBA"), 30 + k, shadow=None, pad=jm.CARD_PAD)
 
     # 竖版小报：底版、第二叠、头条、小新闻
