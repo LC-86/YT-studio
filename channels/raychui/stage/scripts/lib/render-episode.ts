@@ -3,7 +3,7 @@
 // 任何一步不合法都不产出输出文件。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
-import type {ChromeMode} from "@remotion/renderer";
+import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
 import {useWorkTmp} from "../../../../../tools/workdir/work-root";
 import {formatProblems} from "../../src/contract/validate";
 import type {EpisodeData} from "../../src/contract/schema";
@@ -136,10 +136,12 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
       onSymlinkDetected: () => {},
     });
     const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {}), ...(o.props ?? {})};
-    const chromeMode: ChromeMode = process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing"
-      ? "chrome-for-testing"
-      : "headless-shell";
-    const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, chromeMode});
+    const browserOptions: {chromeMode: ChromeMode; chromiumOptions?: ChromiumOptions} =
+      process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing"
+        // 测试用完整版 Chrome 时用软件绘制，稳定逐像素检查。
+        ? {chromeMode: "chrome-for-testing", chromiumOptions: {flags: {"disable-gpu": true}}}
+        : {chromeMode: "headless-shell"};
+    const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
     const nFrames = o.stills ? o.stills.length : frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
@@ -157,7 +159,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     if (o.stills) {
       mkdirSync(o.out, {recursive: true});
       for (const [i, f] of o.stills.entries()) {
-        await renderStill({composition, serveUrl, inputProps, chromeMode, frame: f, output: path.join(o.out, `${String(f).padStart(6, "0")}.png`), imageFormat: "png"});
+        await renderStill({composition, serveUrl, inputProps, ...browserOptions, frame: f, output: path.join(o.out, `${String(f).padStart(6, "0")}.png`), imageFormat: "png"});
         onProgress((i + 1) / o.stills.length);
       }
     } else if (o.sequence) {
@@ -167,7 +169,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         composition,
         serveUrl,
         inputProps,
-        chromeMode,
+        ...browserOptions,
         outputDir: o.out,
         imageFormat: "png",
         frameRange,
@@ -184,7 +186,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         imageFormat: "jpeg",
         outputLocation: tmpOut,
         inputProps,
-        chromeMode,
+        ...browserOptions,
         frameRange,
         concurrency,
         onProgress: ({progress}) => onProgress(progress),
