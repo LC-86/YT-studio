@@ -18,8 +18,8 @@
           "插着存档小旗的游戏手柄"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/ixc_QZZPF7U/thumb-a.png",
+        "sha256": "561618f378a76c726f37e6adb00030a0efe212fd36484b4d0a89e423a93118a1"
       }
     },
     {
@@ -38,8 +38,8 @@
           "GitHub 标志"
         ],
         "logo": "GitHub",
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/ixc_QZZPF7U/thumb-b.png",
+        "sha256": "453451ced369271cb4f08040c700e5f7a32ab4a782972efbf50fcd3d119bef2b"
       }
     },
     {
@@ -58,8 +58,8 @@
           "裂开冒烟的代码窗口"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/ixc_QZZPF7U/thumb-c.png",
+        "sha256": "8ab313d8ace8b1ff176ee330b5b02c16b52877f51f4142fb4bce387f8662d7e2"
       }
     }
   ],
