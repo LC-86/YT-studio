@@ -17,6 +17,10 @@ if [[ "$MODE" == full ]]; then
   export RAYCHUI_MEDIA_ROOT="${RAYCHUI_MEDIA_ROOT:-/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media}"
   [[ -d "$RAYCHUI_MEDIA_ROOT" ]] || { echo "频道大文件库不存在：$RAYCHUI_MEDIA_ROOT" >&2; exit 1; }
   export CHECKS_VIDEO=1
+  # 画布底座和检查工具的对照片都要渲染。macOS 的 Headless Shell 偶尔停止派发动画帧。
+  if [[ "$(uname -s)" == Darwin ]]; then
+    export RAYCHUI_RENDER_CHROME_MODE="${RAYCHUI_RENDER_CHROME_MODE-chrome-for-testing}"
+  fi
 else
   # 快检不用大文件库、不渲染：环境里设了也清掉，结果不随机器环境变
   unset RAYCHUI_MEDIA_ROOT CHECKS_VIDEO ZIG_V11_FRAMES

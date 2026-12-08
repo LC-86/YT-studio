@@ -4,5 +4,12 @@
 import {useWorkTmp} from "../../../../tools/workdir/work-root";
 
 export default function setup(): () => void {
-  return useWorkTmp("raychui-stage-test-").done;
+  const tmp = useWorkTmp("raychui-stage-test-");
+  // macOS 的 Headless Shell 偶尔停止派发动画帧，Remotion 会一直等根组件。
+  const useChromeForTesting = process.platform === "darwin" && process.env.RAYCHUI_RENDER_CHROME_MODE === undefined;
+  if (useChromeForTesting) process.env.RAYCHUI_RENDER_CHROME_MODE = "chrome-for-testing";
+  return () => {
+    if (useChromeForTesting) delete process.env.RAYCHUI_RENDER_CHROME_MODE;
+    tmp.done();
+  };
 }
