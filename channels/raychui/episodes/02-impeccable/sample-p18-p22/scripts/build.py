@@ -246,7 +246,9 @@ DIAL = ("M80 36 C116.5 36 146 65.5 146 102 C146 138.5 116.5 168 80 168 C43.5 168
 cx, cy = at("C", 2320, 440)
 C = [
     {"type": "group", "id": "C-l-rest", "x": 0, "y": 0, "at": "P18:most", "children": [
-        sticky(f"C-l-rest-{n}", n, 1480, y0, text, scale=keys((0, 1), (0.5, 0.75)), opacity=keys((0, 1), (0.5, 0.55)), style={"transformOrigin": "0% 50%"})
+        sticky(f"C-l-rest-{n}", n, 1480, y0, text, scale=keys((0, 1), (0.5, 0.75)), opacity=keys((0, 1), (0.5, 0.55)), style={"transformOrigin": "0% 50%"},
+               # v3（协调者定）：B16 小炸动身后，3、4 号便签整组往右滑出结尾取景，小炸停下时身后是空白纸面
+               **({"translateX": keys(("P22:page", 0), ("P22:page+0.6", 360))} if n in (3, 4) else {}))
         for n, y0, text in [(1, 410, "Does what it looks like"), (3, 725, "Nothing without a job"), (4, 897, "Made for these people")]]},
     sticky("C-l2", 2, 1480, 582, "One clear hero", at="P18:matters", scale=keys((0, 1), (0.5, 1.3)), style={"transformOrigin": "0% 50%"}),
     {"type": "group", "id": "stopwatch", "x": cx, "y": cy, "width": 160, "height": 180, "at": "P19:within",

@@ -391,6 +391,19 @@
        },
        "style": {
         "transformOrigin": "0% 50%"
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": 281.9,
+          "v": 0
+         },
+         {
+          "t": 282.5,
+          "v": 360,
+          "ease": "cubic"
+         }
+        ]
        }
       },
       {
@@ -464,6 +477,19 @@
        },
        "style": {
         "transformOrigin": "0% 50%"
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": 281.9,
+          "v": 0
+         },
+         {
+          "t": 282.5,
+          "v": 360,
+          "ease": "cubic"
+         }
+        ]
        }
       }
      ]

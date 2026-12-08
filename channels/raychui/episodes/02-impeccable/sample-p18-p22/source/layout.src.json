@@ -397,6 +397,19 @@
        },
        "style": {
         "transformOrigin": "0% 50%"
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P22:page",
+          "v": 0
+         },
+         {
+          "t": "P22:page+0.6",
+          "v": 360,
+          "ease": "cubic"
+         }
+        ]
        }
       },
       {
@@ -470,6 +483,19 @@
        },
        "style": {
         "transformOrigin": "0% 50%"
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P22:page",
+          "v": 0
+         },
+         {
+          "t": "P22:page+0.6",
+          "v": 360,
+          "ease": "cubic"
+         }
+        ]
        }
       }
      ]
