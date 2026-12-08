@@ -33,6 +33,10 @@ STAGE = REPO_CH / "stage"
 INFO_PATH = OUT / "info.json"
 INFO = json.loads(INFO_PATH.read_text())["files"]
 SRC = json.loads((EP / "source/layout.src.json").read_text())
+if not any(e.get("type") == "placeholder" for st in SRC["stations"] for e in st["elements"]):
+    # 第 08 步起 source/ 里的占位块已换成片段；占位块改从第 07 步交付时的源数据读（同 build08.py 的 BASE）
+    _rel = EP.relative_to(REPO_CH.parents[1]).as_posix()
+    SRC = json.loads(subprocess.run(["git", "-C", str(EP), "show", f"4f1fd0a:{_rel}/source/layout.src.json"], capture_output=True, text=True, check=True).stdout)
 PH = {e["id"]: {**e, "station": st["id"]} for st in SRC["stations"] for e in st["elements"] if e.get("type") == "placeholder"}
 
 FONT_DIR = MEDIA / "stage/fonts"
@@ -307,7 +311,7 @@ S["A-brief"] = sticky(
 )
 S["A-generic"] = patch(
     "A-generic",
-    states=[(0, ""), ("P03:pingpal", "pingpal"), ("P03:nightowl", "nightowl"), ("P04:so", ""), ("P56:generic", "upalert"), ("P56:any", "wakecall"), ("P57:it", "")],
+    states=[(0, ""), ("P03:pingpal", "pingpal"), ("P03:nightowl", "nightowl"), ("P04:so", ""), ("P56:generic", "upalert"), ("P56:any", "wakecall"), ("P57:it", ""), ("P65:name", "covered")],
 )
 S["A-2min"] = sticky("A-2min", 520, "mint", [("head", "under 2 minutes", 40), ("body", "(as reported)", 24)])
 S["A-parts"] = patch("A-parts")
@@ -324,7 +328,9 @@ S["A-r17"] = group("A-r17", [loop(px, py, 322, 26, seed=17)])
 cx_, cy_ = in_patch("A-generic", 26, 448)
 S["A-r22"] = group("A-r22", [loop(cx_, cy_, 688, 128, seed=22, m=10)])
 S["A-r55"] = sticky("A-r55", 560, "coral", [("body", "both dark, with similar headlines", 28)], ink="coralDark")
-S["A-impec"] = patch("A-impec")
+# 遮名两处（v4 返修）：P56 胶带贴稳那一刻起胶带下的名字换成实心色块，胶带开始淡出时换回；
+# P65 便签贴上时和一般版（手机来电上的名字一起）同时去名，直到片尾。只换贴图，位置、显现不变。
+S["A-impec"] = patch("A-impec", states=[(0, ""), ("P56:covered-0.05", "covered"), ("@k049+0.15", ""), ("P65:name", "covered")])
 S["A-marks"] = patch(
     "A-marks",
     overlays=[

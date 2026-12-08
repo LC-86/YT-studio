@@ -167,6 +167,10 @@
       {
        "t": "P57:it",
        "v": "episodes/02-impeccable/assets/A-generic.png"
+      },
+      {
+       "t": "P65:name",
+       "v": "episodes/02-impeccable/assets/A-generic-covered.png"
       }
      ]
     },
@@ -721,7 +725,26 @@
     ]
    },
    "params": {
-    "src": "episodes/02-impeccable/assets/A-impec.png",
+    "src": {
+     "steps": [
+      {
+       "t": 0,
+       "v": "episodes/02-impeccable/assets/A-impec.png"
+      },
+      {
+       "t": "P56:covered-0.05",
+       "v": "episodes/02-impeccable/assets/A-impec-covered.png"
+      },
+      {
+       "t": "@k049+0.15",
+       "v": "episodes/02-impeccable/assets/A-impec.png"
+      },
+      {
+       "t": "P65:name",
+       "v": "episodes/02-impeccable/assets/A-impec-covered.png"
+      }
+     ]
+    },
     "width": 813.0,
     "tapes": [
      {
