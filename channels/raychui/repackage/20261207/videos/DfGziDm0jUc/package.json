@@ -19,8 +19,8 @@
           "管子连着的两页（上面那页裂开）"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/DfGziDm0jUc/thumb-a.png",
+        "sha256": "98b3961036c2f955f8aecce6ab387d6ff8023ea13aa69a0bca2e1d9c0ec14f9c"
       }
     },
     {
@@ -39,8 +39,8 @@
           "交通锥"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/DfGziDm0jUc/thumb-b.png",
+        "sha256": "a4eef986bcee7ad16a5f343b58900fbf3f0738beb80df43a03c608f4e71a7fab"
       }
     },
     {
@@ -59,8 +59,8 @@
           "Claude 标志"
         ],
         "logo": "Claude",
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/DfGziDm0jUc/thumb-c.png",
+        "sha256": "ebf317955e86b912fab225a5cdb7ce98ab98827d6b9f13919c352e6c1c617cff"
       }
     }
   ],

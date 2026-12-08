@@ -18,8 +18,8 @@
           "三行检查的状态卡（两勾一沙漏）"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/-4HO6ZOc1dg/thumb-a.png",
+        "sha256": "86bd45b53ec7c0ea3ac4f3ee1f87d85b06b8f5901296efec1c837192af991fe5"
       }
     },
     {
@@ -38,8 +38,8 @@
           "被弹开的小虫"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/-4HO6ZOc1dg/thumb-b.png",
+        "sha256": "600938d7ab238bc8152f23e2913add392e36b3a6292a0d2ceef4f2f97bddcc48"
       }
     },
     {
@@ -58,8 +58,8 @@
           "白色展台上钻出虫子的新电脑"
         ],
         "logo": "GitHub",
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/-4HO6ZOc1dg/thumb-c.png",
+        "sha256": "20d7bdb4ffe57f1bd04e04c94b27e2b9193a3cbbedea5ebd84f7f2e7e2f7731a"
       }
     }
   ],
