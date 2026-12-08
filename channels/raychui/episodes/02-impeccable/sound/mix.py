@@ -35,7 +35,21 @@ gain, I, tp = S.master(pre, out)
 pre.unlink()
 print(json.dumps(dict(master_gain_db=round(gain, 2), I=I, true_peak=tp, voice_speech_dbfs=round(float(ref), 1), chain_lift_db=round(float(lift), 1),
                       sfx=len(rel), sfx_rel_db=dict(min=min(rel), max=max(rel), median=float(np.median(rel))) if rel else None), ensure_ascii=False))
+
+
+def frames(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets",
+                        "-of", "csv=p=0", path], capture_output=True, text=True, check=True)
+    return int(r.stdout.strip())
+
+
 if args.video:
+    # 不用 -shortest：音轨按 route.duration 算（877.795 秒），比按 60 fps 取整的画面（52,668 帧、877.800 秒）短几毫秒，
+    # 加了它 ffmpeg 会把画面截到音轨长度，v1 成片因此少了尾部 4 帧（成片检查记录 v1 退回项 1）
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", args.video, "-i", str(out), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-shortest", args.film], check=True)
+                    "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", args.film], check=True)
+    nv, nf = frames(args.video), frames(args.film)
+    print(f"画面帧数：渲出 {nv}，成片 {nf}，路线 {int(round(DUR * 60))}")
+    if nf != nv:
+        raise SystemExit(f"封装后成片少了画面帧：渲出 {nv} 帧，成片 {nf} 帧")
     print("成片：", args.film)

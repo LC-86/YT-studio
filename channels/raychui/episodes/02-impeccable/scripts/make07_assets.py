@@ -273,12 +273,13 @@ def mini_parts():
     cols = "".join(
         f"<div style='width:170px'><div style='{th}'>{inner}</div><div style='font:600 13.5px/1.25 Inter;color:var(--ink);margin-top:7px'>{label}</div></div>" for label, inner in items
     )
-    return f"<div class='abs row' style='left:12px;top:10px;gap:14px;align-items:flex-start'>{cols}</div>"
+    # 第 08 步返修：四格重建图自己带 Illustration（成片 0:18 特写里左侧原页面的角标被裁掉）
+    return f"<div class='abs row' style='left:12px;top:10px;gap:14px;align-items:flex-start'>{cols}</div>{tag(TAG, 'br')}"
 
 
 asset("A-parts", PW, PH, mini_parts(), seed=204)
 
-# A-small：最小字 9.5px
+# A-small：最小字 9.5px（第 08 步返修：便签压在右页底边、盖住了右页的重建角标，便签自己带上同一句性质标注，放在观众正读的地方）
 SW, SH = box(710, 134.6)
 asset(
     "A-small",
@@ -288,7 +289,8 @@ asset(
 <div style='width:48px;height:48px;border-radius:50%;border:3px solid var(--navy);background:#15171C;position:relative;overflow:hidden'>
  {''.join(f"<div class='abs' style='left:6px;top:{8 + k * 7}px;width:{w}px;height:2.5px;border-radius:1px;background:#6B7280'></div>" for k, w in enumerate((30, 24, 32, 20, 28)))}</div>
 <div><div style='font:800 23px/1.05 Inter;color:var(--navy)'>smallest text 9.5px</div>
-<div style='font:500 14px Inter;color:var(--grey);margin-top:5px'>(as measured in that test)</div></div></div>""",
+<div style='font:500 14px Inter;color:var(--grey);margin-top:5px'>(as measured in that test)</div></div></div>
+{tag(TAG_TEST, 'br')}""",
     seed=205,
 )
 
@@ -992,7 +994,8 @@ asset(
     "I-decision",
     DCW,
     DCH,
-    f"""<div style='position:absolute;inset:0;background:#F6F7F9'></div>{chrome_bar('127.0.0.1')}
+    # 第 08 步返修：底色铺满的绝对定位层画在普通流的地址栏之上，把 127.0.0.1 盖住了；地址栏抬到底色之上
+    f"""<div style='position:absolute;inset:0;background:#F6F7F9'></div><div style='position:relative;z-index:1'>{chrome_bar('127.0.0.1')}</div>
 <div class='abs' style='left:16px;top:40px;font:800 16px Inter;color:var(--ink)'>Keep it, take an alternate, or re-roll.</div>
 <div class='abs row' style='left:16px;top:70px;gap:13px;align-items:flex-start'>{decision_card('lighthouse log', True)}{decision_card('', False)}{decision_card('', False)}</div>
 {tag(TAG, 'br')}""",

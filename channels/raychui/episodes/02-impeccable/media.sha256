@@ -137,8 +137,8 @@ dff866e4e892368644e44b4dc542e01c43ed9ee9c2937f7aa03663347fe9e191  episodes/02-im
 9a998e47eb7ec8f036013cc9812f64411efb18b6e39949ad6a08207ad5d0484c  episodes/02-impeccable/assets/A-marks-ov-count.png
 cac4924a81a2e3364fdf522843227691567dbce5fd0e4e97e4bb33d24c9f1bcf  episodes/02-impeccable/assets/A-marks-ov.png
 4db170c2e2f09fa1bdbdd029df700f4d2d4837af61bca533f5cf5ca0a53f6933  episodes/02-impeccable/assets/A-marks.png
-89af383fc0b71ae2b6dc9c31f666e284aeb474b0e942993b94c45b8e5a0f640b  episodes/02-impeccable/assets/A-parts.png
-1b81094d8ba907df305f9d040fdfeedc5eb2ceaa7b1e31f032bbd79a98279d8b  episodes/02-impeccable/assets/A-small.png
+2d7b7aca680bce2c632c4d7ace01902dfa00bc469260917b46dcd3098ba3c458  episodes/02-impeccable/assets/A-parts.png
+eadf31264de344993e6ea421223af7bb342cb9d695f657422d4df8b1fc1bd4a6  episodes/02-impeccable/assets/A-small.png
 985b62d85c329e38f32410c9010baae0215bda5cca7ec2ef6aa9cb3cac3c863e  episodes/02-impeccable/assets/B1-2022.png
 d38f01d259b1e657ba2466fa1fce49b44288bc842108dc8e0075637f225a9f90  episodes/02-impeccable/assets/B1-2025.png
 ae247a24b8ea0a515152696e0419f3a3b847502199a316454630786ce7d87b30  episodes/02-impeccable/assets/B1-2026.png
@@ -201,7 +201,7 @@ db728c11425520f11692e4f6aef606ed405f59d5f56a13ccba14505c21566996  episodes/02-im
 cb4fce16f409d6eb2c6c94236b6a2d7f7d03ab73500572edca58cf16c4524c60  episodes/02-impeccable/assets/I-craft-s1.png
 948e2be5188d42ff0ef6e2811d47ad40427a44e4fda7d2af4b75ead02b80a4e4  episodes/02-impeccable/assets/I-craft-s2.png
 235dc36d998501143f8f4d24927975acab5c6a9e8ef54180cdf9c2d4eb50ece0  episodes/02-impeccable/assets/I-craft-s3.png
-c0a3df0821a507bb238bcacdf2faa5467b67e3ec880bafdf3ead6195e2c56885  episodes/02-impeccable/assets/I-decision.png
+8110c9f2ec06be38b0a512128a7ff043c873a10b7fa786190beb780407a36151  episodes/02-impeccable/assets/I-decision.png
 35cb32863f17a3d5a797c4f77464506d390d54efb334bc641af0f8363977f4a6  episodes/02-impeccable/assets/I-detect-ov.png
 303df81a7e9be200273bcf6b6b338611993a46d9e376acdfa8cd3f41317d2911  episodes/02-impeccable/assets/I-detect-scan.png
 ccc1e6c72efda9ad94e3e44a711c067702a7fb154d06d337942ba1aac159fe83  episodes/02-impeccable/assets/I-detect.png
@@ -298,3 +298,7 @@ c3c645e5a12c3195819c94d8595f126a2b883754a2cb51e57102cc96dba13077  episodes/02-im
 0bdb8594cb9b6ab11e8ba3f2b17dde18f1d518190f17ab2a502097c33e0565f8  episodes/02-impeccable/full-v1/overview/overview-20.jpg
 270f7cee3716f954bd6b21c56bc039269e2f1c7d6fb64273d960baece26f0239  episodes/02-impeccable/full-v1/overview/overview-21.jpg
 e74b707f873f8fabd6ee23702f875482131e42e872d750096d4356e726e67983  episodes/02-impeccable/full-v1/overview/times.json
+29b2a7552e81f9730ff6273f03a2885b9665675c6625c5e9d95dbf43b1edef46  episodes/02-impeccable/full-v2/02-impeccable-full-p01-p65-v2.mp4
+47f2a9e31e1a68a38d64fce2ef3311968eb80cf6a053cfef1476d070ed95ec25  episodes/02-impeccable/full-v2/data/layout.json
+82615faf57d31919406c475a20e511df0dc02db0f5761a0cd5b9f2db9616bd01  episodes/02-impeccable/full-v2/data/route.json
+a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v2/data/words.json

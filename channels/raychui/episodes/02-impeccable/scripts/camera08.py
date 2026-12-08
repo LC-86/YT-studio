@@ -11,6 +11,8 @@
 段表的每个运动段都挂在动作、路径点或词上（表达式），整轨重录后跟着走。
 """
 import json, math, re, subprocess
+
+import numpy as np
 from pathlib import Path
 
 FPS = 60
@@ -26,11 +28,26 @@ PAUSE = 0.45  # 口播停顿（秒）：检查工具第 5 条按 0.5 秒算，�
 ZIG_OUT_COST = 0.15  # 小炸不在画里（外框不到一半）每秒扣的分：推得够近才值得让他出画
 TAPE_PAD = 16  # 胶带外框外扩（画面像素）：撕边、投影
 MISS = 4.0  # 一拍的内容每有 100% 不在画里，每秒扣的分（和推近 e 倍每秒得 1 分相当）
+MISS_FAR = 40.0  # 看得见的不到 90% 时改按这个扣（v2 返修：前一拍推得太近、后一拍的新卡回不来）
 DEBUG = False  # 打印每次到访的候选取景和动态规划（调试用）
 STEP = 100  # 退一步：画布像素
 STEP_TIME = 1.0  # 退一步、回来各用的秒数：起步转身约 0.2 秒、停步收脚约 0.22 秒不算走，实际约 170 像素/秒，在动作库 60–420 的中间（太短会滑步）
 STEP_COST = 1.5  # 每退一步扣的分：少用，不让小炸来回晃
 MIN_HOLD = 0.3  # 两次运动之间至少停这么久（底座警告停留段短于 0.2 秒：刚停就又动，像顿了一下）
+# ---- v2 返修（第 09 步 v1 退回清单）----
+# 读图留白（退回项 5）：这几处口播停顿里，这些元素要整张在画里（段、停顿前最后一个词、元素）。停顿时刻从逐词时间表取。
+READ_PAUSES = [("P16", "happens.", ["D-pill", "D-dot"]), ("P26", "lose?", ["F-lumina", "F-after", "F-tags"]),
+               ("P30", "bags.", ["G-med", "G-chip"]), ("P38", "you?", ["I-qs"])]
+# 读完卡再离开（退回项 4）：离站跟走时，这张卡一直留在画里，直到这一段念完（段末词的 end）。
+READ_UNTIL = [("P13", "C-norman", "it."), ("P29", "C-3q", None), ("P40", "I-agents", None), ("P50", "I-craft", None)]  # 词：念到哪个词（None 为段末）
+STEP_ZIG = 0.95  # 退一步（退回项 6）：起步前、退步、回来全程，小炸精灵外框至少这么多在画里
+STEP_CAM_DELAY, STEP_CAM_DUR = 0.25, 1.5  # 退一步时镜头晚 0.25 秒起拉（先看见他转身退步），1.5 秒拉完（他回原地前停稳）
+TAKEOFF_ZIG = 0.9  # 纸飞机上机（退回项 7）：起飞动作前 0.4 秒起，小炸外框至少这么多在画里
+DEPART_COST = 1.2  # 离站那一拍的取景没带上小炸（外框不到 80%）扣的分：跟走起步时镜头不用猛甩去找他
+FOLLOW_DT = 0.1  # 跟走 / 跟飞的采样间隔（秒）
+WALK_LAG = 0.12  # 动作库走路比路径线性插值晚起步约 0.1 秒（脚底落后约 50 画布像素）
+FOLLOW_START = 0.2  # 跟走：镜头在小炸实际迈步后再起动（退回项 3）
+COVER_PAD = 14  # 元素外框外扩（画布像素）：贴片胶带探出的边、投影（同 scripts/recheck08.py）
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 STAGE = EP.parent.parent / "stage"
@@ -146,11 +163,53 @@ class Scene:
         self.tapes = json.loads(out)
         self.acts = self.route["zig"]["actions"]
         ws = [w for s in self.words["sentences"] for line in s["lines"] for w in line]
+        self.flat_words = ws
         self.pauses = [(a["end"], b["start"]) for a, b in zip(ws, ws[1:]) if b["start"] - a["end"] >= PAUSE]
+        self.canvas = (0.0, 0.0, float(self.layout["canvas"]["width"]), float(self.layout["canvas"]["height"]))
+        self.rect_by_id = {it["id"]: it for it in self.items if it["id"]}
+        self.zig_windows = []  # [(t0, t1, 比例)]：这些时段小炸外框至少这么多在画里（纸飞机上机前后，plan 按次设置）
+        self.paras = None
+        self.musts = []  # [(rect, t0, t1, ids, station)]：读图留白，set_reads 填
+
+    def set_reads(self, script):
+        """按配音稿分段，把 READ_PAUSES / READ_UNTIL 换成绝对时刻。"""
+        paras = [p for p in re.split(r"\n\s*\n", script.strip()) if p.strip()]
+        out, i = {}, 0
+        for pi, p in enumerate(paras):
+            n = sum(1 for tok in p.split() if re.search(r"[A-Za-z0-9]", tok))
+            out[f"P{pi + 1:02d}"] = self.flat_words[i:i + n]
+            i += n
+        self.paras = out
+        for seg, word, ids in READ_PAUSES:
+            ws = out[seg]
+            j = max(k for k, w in enumerate(ws) if w["text"] == word)
+            nxt = self.flat_words[self.flat_words.index(ws[j]) + 1]
+            rects = [self.rect_by_id[e]["rect"] for e in ids if e in self.rect_by_id]
+            st = self.rect_by_id[ids[0]]["station"]
+            self.musts.append((union(rects), ws[j]["end"], nxt["start"], ids, st))
+        self.read_until = []
+        for seg, eid, word in READ_UNTIL:
+            if eid in self.rect_by_id:
+                w = out[seg][-1] if word is None else [w for w in out[seg] if w["text"] == word][-1]
+                self.read_until.append((self.rect_by_id[eid]["rect"], w["end"], eid, seg))
+
+    def must_in(self, station, t0, t1):
+        """[t0, t1] 里要整张在画里的读图对象（并成一个外框），没有返回 None。"""
+        rs = [m[0] for m in self.musts if m[4] == station and m[1] < t1 and m[2] > t0]
+        return union(rs) if rs else None
 
     def zig_need(self, t0, t1):
-        """这段时间里有口播停顿（检查工具第 5 条：停顿时镜头静止，小炸要在画里）就要小炸在画里，否则不硬要"""
-        return ZIG_VISIBLE if any(a < t1 and b > t0 for a, b in self.pauses) else 0.0
+        """这段时间里有口播停顿（检查工具第 5 条：停顿时镜头静止，小炸要在画里）就要小炸在画里，否则不硬要；
+        纸飞机上机前后（zig_windows）要求更高。"""
+        need = ZIG_VISIBLE if any(a < t1 and b > t0 for a, b in self.pauses) else 0.0
+        for a, b, v in self.zig_windows:
+            if a < t1 and b > t0:
+                need = max(need, v)
+        return need
+
+    def visible_all(self, t):
+        """t 时在纸上的全部站点元素外框（含别的站点：飞越、跟走路过的旧站点也算字幕压内容）。"""
+        return [it["rect"] for it in self.items if any(a <= t < b for a, b in it["wins"])]
 
     def visible(self, station, t0, t1):
         reg = self.stations[station]
@@ -180,7 +239,7 @@ def tape_clear(f, rects, tapes):
     for tp in tapes:
         box = (v[0] + (tp["x0"] - TAPE_PAD) / s, v[1] + (tp["y0"] - TAPE_PAD) / s, v[0] + (tp["x1"] + TAPE_PAD) / s, v[1] + (tp["y1"] + TAPE_PAD) / s)
         for r in rects:
-            if inter(box, r) > 1.0:
+            if inter(box, (r[0] - COVER_PAD, r[1] - COVER_PAD, r[2] + COVER_PAD, r[3] + COVER_PAD)) > 1.0:
                 return False
     return True
 
@@ -277,8 +336,9 @@ def contain(inner, outer):
     return inter(vi, vo) / area(vi)
 
 
-def move_ok(scene, station, feet, a, b, t0, d, keep=None, keep_until=-1.0):
-    """运动途中每 0.2 秒查一次：字幕不压内容、小炸在画里、keep（上一拍的卡）在 keep_until 之前一直在画里。"""
+def move_ok(scene, station, feet, a, b, t0, d, keep=None, keep_until=-1.0, zig_all=0.0, step_dx=0.0):
+    """运动途中每 0.2 秒查一次：字幕不压内容、小炸在画里、keep（上一拍的卡）在 keep_until 之前一直在画里、
+    读图留白的对象在留白里一直整张在画里。zig_all：全程小炸外框至少这么多在画里（退一步：step_dx 是退步的位移，两头都要在）。"""
     region = scene.stations[station]
     n = max(1, int(d / 0.2))
     for i in range(n + 1):
@@ -289,7 +349,13 @@ def move_ok(scene, station, feet, a, b, t0, d, keep=None, keep_until=-1.0):
         tapes = scene.tapes_in(t - 0.1, t + 0.1)
         tgt = keep if (keep is not None and t < keep_until) else None
         zmin = 0.6 if any(pa < t + 0.2 and pb > t - 0.2 for pa, pb in scene.pauses) else 0.0
+        zmin = max(zmin, scene.zig_need(t - 0.05, t + 0.05) if scene.zig_windows else 0.0)
         if not ok_frame(f, region, feet, tgt, rects, tapes, margin=10, zig_min=zmin):
+            return False
+        must = scene.must_in(station, t - 0.05, t + 0.05)
+        if must is not None and not ok_frame(f, region, feet, must, [], [], margin=10, zig_min=0.0):
+            return False
+        if zig_all and min(zig_frac(f, feet), zig_frac(f, (feet[0] + step_dx, feet[1]))) < zig_all:
             return False
     return True
 
@@ -342,13 +408,19 @@ def phases_of(scene, v, t_end):
     return out
 
 
-def plan_visit(scene, v, t_end, start_frame, allow_step=True):
-    """返回 [(kind, t_start, dur, from, to, action)] 和每拍取景。t_end：这次到访最后可用的时刻（离站运动开始）。"""
+def plan_visit(scene, v, t_end, start_frame, allow_step=True, depart_zig=False):
+    """返回 [(kind, t_start, dur, from, to, action)] 和每拍取景。t_end：这次到访最后可用的时刻（离站运动开始）。
+    depart_zig：离站走路，最后一拍的取景最好带上小炸（DEPART_COST）。"""
     region = scene.stations[v.station]
     s0 = start_frame[2]
     phases = phases_of(scene, v, t_end)
     if not phases:
         return [], []
+    for k, p in enumerate(phases):  # 读图留白：这一拍里要整张看见的对象并进目标（取景一定装得下，见 READ_PAUSES）
+        tn = phases[k + 1]["t"] if k + 1 < len(phases) else t_end
+        p["must"] = scene.must_in(v.station, p["t"], tn)
+        if p["must"] is not None:
+            p["target"] = union([p["target"], p["must"]])
     # 每拍的候选取景（从后往前排：每拍除了自己的最大推近，还要有“装得下下一拍取景”的母取景，下一拍才能在指的时候快推进去）
     K = len(phases)
     cands = [None] * K
@@ -399,7 +471,8 @@ def plan_visit(scene, v, t_end, start_frame, allow_step=True):
         out = ZIG_OUT_COST * dur if zig_frac(f, v.feet) < 0.5 else 0.0
         if vis > 0.995:
             return dur * math.log(f[2] / s0) - out
-        return dur * (vis * math.log(f[2] / s0) - MISS * (1 - vis)) - out
+        miss = MISS if vis >= 0.9 else MISS_FAR  # 新显现的内容大半在画外：重罚（v2：B2 的问题卡原只露 39%）
+        return dur * (vis * math.log(f[2] / s0) - miss * (1 - vis)) - out
 
     def transitions(k, fa, ta_free, fb, prev_t):
         """从 fa（ta_free 起可动）到 fb，赶在第 k 拍。返回可选的 [(运动, 到达时刻)]。"""
@@ -438,10 +511,13 @@ def plan_visit(scene, v, t_end, start_frame, allow_step=True):
                 if T < max(a["start"] + 0.3, ta_free + MIN_HOLD):
                     continue
                 d = 2 * STEP_TIME
-                if (move_ok(scene, v.station, v.feet, fa, fb, T, d)
+                sdx = -STEP if a["facing"] == "right" else STEP
+                # 退回项 6：退步前后小炸都整个在画里（起拉前的取景、退到的位置、拉完的取景），观众先看见他退步、镜头再跟着拉远
+                if (min(zig_frac(fa, v.feet), zig_frac(fa, (v.feet[0] + sdx, v.feet[1]))) >= STEP_ZIG
+                        and move_ok(scene, v.station, v.feet, fa, fb, T + STEP_CAM_DELAY, STEP_CAM_DUR, zig_all=STEP_ZIG, step_dx=sdx)
                         and ok_frame(fb, region, v.feet, None, scene.visible(v.station, T + d, tp + 0.6), scene.tapes_in(T + d, tp + 0.6),
                                      zig_min=scene.zig_need(T + d, tp + 0.6))):
-                    opts.append((("pullout", T, d, fa, fb, a), T + d))
+                    opts.append((("pullout", T, d, fa, fb, a), T + STEP_CAM_DELAY + STEP_CAM_DUR))
                 break
         return opts
 
@@ -451,8 +527,8 @@ def plan_visit(scene, v, t_end, start_frame, allow_step=True):
         tapes = scene.tapes_in(p["t"], tn + 0.6)
         prevs = [(start_frame, dict(t_free=v.t0, score=0.0))] if k == 0 else list(dp[k - 1].items())
         targets = list(cands[k])
-        for fa, _ in prevs:  # 不跟这一拍：停在原取景（字幕不能压到内容、小炸要在画里）
-            if fa not in targets and ok_frame(fa, region, v.feet, None, rects, tapes, zig_min=scene.zig_need(p["t"], tn + 0.6)):
+        for fa, _ in prevs:  # 不跟这一拍：停在原取景（字幕不能压到内容、小炸要在画里、读图留白的对象整张在画里）
+            if fa not in targets and ok_frame(fa, region, v.feet, p["must"], rects, tapes, zig_min=scene.zig_need(p["t"], tn + 0.6)):
                 targets.append(fa)
         for fb in targets:
             best = None
@@ -471,9 +547,13 @@ def plan_visit(scene, v, t_end, start_frame, allow_step=True):
             # 都不行（原取景也会让字幕压到新内容）：停在原取景，记进报告
             last = start_frame if k == 0 else max(dp[k - 1].items(), key=lambda kv: kv[1]["score"])[0]
             dp[k][last] = dict(score=(dp[k - 1][last]["score"] if k else 0), t_free=p["t"], move=None, prev=last, stuck=True)
-    # 回溯
+    # 回溯（离站走路：最后一拍不带小炸的取景扣分，跟走起步不用猛甩去找他）
     k = len(phases) - 1
-    f = max(dp[k].items(), key=lambda kv: kv[1]["score"])[0]
+
+    def final_score(kv):
+        pen = DEPART_COST if depart_zig and zig_frac(kv[0], v.feet) < 0.8 else 0.0
+        return kv[1]["score"] - pen
+    f = max(dp[k].items(), key=final_score)[0]
     chain = []
     while k >= 0:
         st = dp[k][f]
@@ -536,61 +616,318 @@ def feet_at(scene, t):
     return (path[-1]["x"], path[-1]["y"])
 
 
-def follow_walk(scene, fa, fb, t0, d):
-    """镜头跟走：起止取景之间按 smoothstep 过渡，途中小炸要出画时把画面中心往他那边挪（外框留在画里），从他迈第一步就跟。"""
-    n = max(4, int(math.ceil(d / 0.1)))
-    out = []
-    for i in range(n + 1):
-        x = d * i / n
-        u = x / d
-        cx, cy, s = lerp_f(fa, fb, u * u * (3 - 2 * u))
-        b = zig_box(*feet_at(scene, t0 + x))
-        w, h = W / s, H / s
-        m = 40 / s
-        if b[0] < cx - w / 2 + m: cx = b[0] + w / 2 - m
-        if b[2] > cx + w / 2 - m: cx = b[2] - w / 2 + m
-        if b[1] < cy - h / 2 + m: cy = b[1] + h / 2 - m
-        if b[3] > cy + h / 2 - m: cy = b[3] - h / 2 + m
-        out.append([round(x, 3), round(cx, 1), round(cy, 1), round(s, 5)])
-    out[0] = [0.0, fa[0], fa[1], fa[2]]
-    out[-1] = [round(d, 3), fb[0], fb[1], fb[2]]
-    return out
+def walk_base(fa, fb, d):
+    """跟走的底子：小炸实际迈步后（FOLLOW_START）起，起止取景之间按 smoothstep 过渡。"""
+    def f(x):
+        u = min(1.0, max(0.0, (x - FOLLOW_START) / max(1e-6, d - FOLLOW_START)))
+        return lerp_f(fa, fb, u * u * (3 - 2 * u))
+    return f
 
 
-def follow_flight(scene, fa, fb, t0, d, region_dst):
-    """镜头跟飞：画面中心在起止取景和飞机之间按进度过渡，中途拉远到 ~0.5 倍。"""
-    path = scene.route["zig"]["path"]
-
-    def feet_at(t):
-        for a, b in zip(path, path[1:]):
-            if a["t"] <= t <= b["t"]:
-                u = 0 if b["t"] == a["t"] else (t - a["t"]) / (b["t"] - a["t"])
-                return (a["x"] + (b["x"] - a["x"]) * u, a["y"] + (b["y"] - a["y"]) * u)
-        return (path[-1]["x"], path[-1]["y"])
-
-    n = max(10, int(math.ceil(d / 0.1)))
-    out = []
+def flight_base(scene, fa, fb, t0, d):
+    """跟飞的底子：画面中心在起止取景和飞机之间按进度过渡，中途拉远到 ~0.62 倍（同 v1）。"""
     s_far = min(fa[2], fb[2]) * 0.62
-    for i in range(n + 1):
-        x = d * i / n
+
+    def f(x):
         u = x / d
         e = u * u * (3 - 2 * u)
         base = lerp_f(fa, fb, e)
-        px, py = feet_at(t0 + x)
+        px, py = feet_at(scene, t0 + x)
         w = math.sin(math.pi * u) ** 0.8  # 中段跟飞机
         cx = base[0] * (1 - w) + px * w
         cy = base[1] * (1 - w) + (py - 220) * w
         s = math.exp(math.log(base[2]) * (1 - w) + math.log(s_far) * w) if 0 < u < 1 else base[2]
-        out.append([round(x, 3), round(cx, 1), round(cy, 1), round(s, 5)])
-    out[-1] = [round(d, 3), fb[0], fb[1], fb[2]]
+        return (cx, cy, s)
+    return f
+
+
+# 跟走 / 跟飞的取景（退回项 2、3、4）：先定一条平滑的“标称”路线（跟走：离站取景 → 以小炸为中心的取景 → 到站取景；跟飞：v1 的跟飞底子），
+# 再在它周围每 0.1 秒摆一张候选格子（横 ±1、竖 ±0.8 个画面，缩放 −0.9～+0.6（ln）），动态规划挑一条：每步只能走到相邻的格子（不甩），
+# 起点必须是离站取景、终点必须是到站取景。代价：字幕胶带压纸面内容（只在有字幕时算；镜头可以把穿过卡片区的那段放进口播停顿）、
+# 小炸不在画里、要留的卡不在画里、偏离标称、动得多；选完再平滑一遍。
+GX = [i * 0.1 for i in range(-10, 11)]  # 横向偏移（画面宽的几分之几）
+GY = [i * 0.1 for i in range(-8, 9)]  # 竖向偏移（画面高的几分之几）
+GZ = [i * 0.15 for i in range(-6, 5)]  # ln 缩放偏移（拉远多给一点：到站取景推得近时，穿过卡片区要能退远）
+RAMP_IN, RAMP_OUT = 1.2, 1.0  # 跟走：起步后多久换到以小炸为中心的取景、到站前多久开始收回到站取景
+CELL = 16  # 字幕压内容用的纸面栅格（画布像素）
+W_ZIG, W_KEEP, W_MUST, W_TAPE, W_DEV, W_ZOOM, W_STEP = 60.0, 50.0, 80.0, 1e4, 1.0, 1.5, 0.03  # 字幕压内容近乎硬约束（有干净的路就一定走）
+TAPE_FREE = 0.001  # 跟走里胶带下内容比例低于这个不算压（检查工具 0.5%，留余量）
+FOLLOW_SHARE_MIN, W_FAR = 0.35, 1e4  # 检查工具第 2 条要 1/4，留余量；比终点还远的取景要满足它（近乎硬约束）
+ZIG_HARD = 0.6  # 跟走跟飞起步后小炸在画里的硬下限
+ZIG_FALLBACK = (ZIG_HARD, 0.3, 0.0)  # 找不到字幕不压卡的路时逐次放宽（见 follow_dp）
+KEEP_PAD = 0.3  # 留卡的代价多算 0.3 秒：选完要平滑，平滑会让离开提前一点
+
+
+class ContentGrid:
+    """纸面内容的栅格和积分图（外框外扩 COVER_PAD），按“此刻在纸上的元素”缓存；字幕胶带外框里内容的比例一次查表。"""
+
+    def __init__(self, scene):
+        self.scene = scene
+        self.cache = {}
+        self.nx = int(math.ceil(scene.canvas[2] / CELL)) + 1
+        self.ny = int(math.ceil(scene.canvas[3] / CELL)) + 1
+
+    def sat(self, t):
+        ids = tuple(i for i, it in enumerate(self.scene.items) if any(a <= t < b for a, b in it["wins"]))
+        if ids not in self.cache:
+            g = np.zeros((self.ny, self.nx), np.float32)
+            for i in ids:
+                r = self.scene.items[i]["rect"]
+                x0, y0 = max(0, int((r[0] - COVER_PAD) // CELL)), max(0, int((r[1] - COVER_PAD) // CELL))
+                x1, y1 = min(self.nx, int(math.ceil((r[2] + COVER_PAD) / CELL))), min(self.ny, int(math.ceil((r[3] + COVER_PAD) / CELL)))
+                g[y0:y1, x0:x1] = 1
+            st = np.zeros((self.ny + 1, self.nx + 1), np.float64)
+            st[1:, 1:] = g.cumsum(0).cumsum(1)
+            if len(self.cache) > 64:
+                self.cache.clear()
+            self.cache[ids] = st
+        return self.cache[ids]
+
+    def shares(self, fr, t, win=1e-6):
+        """fr：(..., 3) 取景；返回胶带外框（几块取最大）里纸面内容的比例。win：算上 t±win 内出现过的胶带（取样点之间镜头是插值的）。"""
+        tapes = self.scene.tapes_in(t - win, t + win)
+        out = np.zeros(fr.shape[:-1])
+        if not tapes:
+            return out
+        st = self.sat(t)
+        cx, cy, s = fr[..., 0], fr[..., 1], fr[..., 2]
+        v0x, v0y = cx - W / 2 / s, cy - H / 2 / s
+        for tp in tapes:
+            x0 = np.clip(((v0x + tp["x0"] / s) / CELL).astype(int), 0, self.nx)
+            x1 = np.clip(((v0x + tp["x1"] / s) / CELL).astype(int) + 1, 0, self.nx)
+            y0 = np.clip(((v0y + tp["y0"] / s) / CELL).astype(int), 0, self.ny)
+            y1 = np.clip(((v0y + tp["y1"] / s) / CELL).astype(int) + 1, 0, self.ny)
+            tot = st[y1, x1] - st[y0, x1] - st[y1, x0] + st[y0, x0]
+            ar = np.maximum(1, (x1 - x0) * (y1 - y0))
+            out = np.maximum(out, tot / ar)
+        return out
+
+
+def tape_shares(fr, tapes, rects):
+    """fr：(S, 3) 候选取景；返回每个候选此刻字幕胶带底下压着纸面内容的比例（胶带外框里格点的占比，取几块胶带里最大的）。"""
+    S = len(fr)
+    out = np.zeros(S)
+    if not tapes or not rects:
+        return out
+    cx, cy, s = fr[:, 0], fr[:, 1], fr[:, 2]
+    v0x, v0y = cx - W / 2 / s, cy - H / 2 / s
+    R = np.array([(r[0] - COVER_PAD, r[1] - COVER_PAD, r[2] + COVER_PAD, r[3] + COVER_PAD) for r in rects])
+    for tp in tapes:
+        bw, bh = tp["x1"] - tp["x0"], tp["y1"] - tp["y0"]
+        nx, ny = max(4, int(bw / 12)), max(3, int(bh / 12))
+        gx = tp["x0"] + (np.arange(nx) + 0.5) * bw / nx
+        gy = tp["y0"] + (np.arange(ny) + 0.5) * bh / ny
+        X = v0x[:, None] + gx[None, :] / s[:, None]  # (S, nx)
+        Y = v0y[:, None] + gy[None, :] / s[:, None]  # (S, ny)
+        bx0, bx1, by0, by1 = X.min(), X.max(), Y.min(), Y.max()
+        RR = R[(R[:, 2] >= bx0) & (R[:, 0] <= bx1) & (R[:, 3] >= by0) & (R[:, 1] <= by1)]
+        if not len(RR):
+            continue
+        mask = np.zeros((S, ny, nx), bool)
+        for r in RR:
+            mx = (X >= r[0]) & (X <= r[2])
+            my = (Y >= r[1]) & (Y <= r[3])
+            if mx.any() and my.any():
+                mask |= my[:, :, None] & mx[:, None, :]
+        out = np.maximum(out, mask.mean(axis=(1, 2)))
     return out
+
+
+def vis_frac(fr, r):
+    """(S, 3) 候选取景里矩形 r 落在画面内的比例。"""
+    cx, cy, s = fr[..., 0], fr[..., 1], fr[..., 2]
+    x0, y0, x1, y1 = cx - W / 2 / s, cy - H / 2 / s, cx + W / 2 / s, cy + H / 2 / s
+    iw = np.clip(np.minimum(x1, r[2]) - np.maximum(x0, r[0]), 0, None)
+    ih = np.clip(np.minimum(y1, r[3]) - np.maximum(y0, r[1]), 0, None)
+    return iw * ih / area(r)
+
+
+def walk_nominal(scene, fa, fb, t0, d, feet_fn):
+    """跟走的标称路线：离站取景到到站取景的 smoothstep（小炸迈步后才起动），小炸要出画时把画面往他那边挪的修正量
+    （同 v1 的跟走，但修正量先平滑、再从 0 渐入，起步不甩）。"""
+    base = walk_base(fa, fb, d)
+    n = max(4, int(math.ceil(d / FOLLOW_DT)))
+    xs = [d * i / n for i in range(n + 1)]
+    corr = []
+    for x in xs:
+        cx, cy, s = base(x)
+        b = zig_box(*feet_fn(t0 + x))
+        w, h, m = W / s, H / s, 60 / s
+        dx = dy = 0.0
+        if b[0] < cx - w / 2 + m: dx = b[0] - (cx - w / 2 + m)
+        if b[2] > cx + w / 2 - m: dx = b[2] - (cx + w / 2 - m)
+        if b[1] < cy - h / 2 + m: dy = b[1] - (cy - h / 2 + m)
+        if b[3] > cy + h / 2 - m: dy = b[3] - (cy + h / 2 - m)
+        corr.append((dx, dy))
+    corr = np.array(corr)
+    sig = max(1, int(round(0.4 / (d / n))))
+    ker = np.exp(-0.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2)
+    ker /= ker.sum()
+    pad = np.vstack([corr[:1].repeat(3 * sig, 0), corr, corr[-1:].repeat(3 * sig, 0)])
+    sm = np.stack([np.convolve(pad[:, j], ker, mode="valid") for j in range(2)], axis=1)
+    # 平滑会把修正量摊薄，按原峰值放大回去（不超过原值的 1.3 倍），再乘渐入渐出
+    for j in range(2):
+        pk, ps = np.abs(corr[:, j]).max(), np.abs(sm[:, j]).max()
+        if ps > 1e-6:
+            sm[:, j] *= min(1.3, pk / ps)
+    for i, x in enumerate(xs):
+        a_ = min(1.0, max(0.0, (x - FOLLOW_START) / RAMP_IN))
+        c_ = min(1.0, max(0.0, (d - x) / RAMP_OUT))
+        sm[i] *= (a_ * a_ * (3 - 2 * a_)) * (c_ * c_ * (3 - 2 * c_))
+
+    def f(x):
+        i = min(n, max(0, int(round(x / (d / n)))))
+        cx, cy, s = base(x)
+        return (cx + sm[i, 0], cy + sm[i, 1], s)
+    return f
+
+
+def follow_dp(scene, nominal, t0, d, feet_fn, keeps=(), musts=(), zig_ramp=0.0, label="", grid=None):
+    """见 _follow_dp。小炸在画里的硬下限先用 ZIG_HARD；找不到字幕不压卡的路（这次跟走穿过卡片区、画布边又挡着拉远）时，
+    这一次放宽到 0.3、再到 0（镜头先到、小炸走进画），报告里记 zig_hard。"""
+    for zh in ZIG_FALLBACK:
+        samples, rep = _follow_dp(scene, nominal, t0, d, feet_fn, keeps, musts, zig_ramp, label, grid, zh)
+        if rep["tape_max"] <= TAPE_FREE:
+            break
+    rep["zig_hard"] = zh
+    return samples, rep
+
+
+def _follow_dp(scene, nominal, t0, d, feet_fn, keeps=(), musts=(), zig_ramp=0.0, label="", grid=None, zig_hard=None):
+    """在标称路线 nominal(x) 周围挑跟走 / 跟飞的取景（见上）。nominal(0)、nominal(d) 是离站、到站取景。
+    keeps / musts：[(rect, 留到的绝对时刻)]（musts 是读图留白，权重高）。zig_ramp：头几秒对小炸在画里的要求从 0 渐增。返回 (samples, 报告)。"""
+    grid = grid or ContentGrid(scene)
+    n = max(4, int(math.ceil(d / FOLLOW_DT)))
+    xs = [d * i / n for i in range(n + 1)]
+    dt = d / n
+    OX, OY, OZ = np.meshgrid(np.array(GX), np.array(GY), np.array(GZ), indexing="ij")  # (13, 13, 7)
+    shape = OX.shape
+    cv = scene.canvas
+    costs, frames = [], []
+    # 检查工具第 2 条：一次移动按离起点最远的那一帧算，镜头平移时小炸要沿镜头方向走够 1/4。终点（到站取景）一般最远、也走够了；
+    # 途中为躲字幕绕得比终点还远时，那一帧就成了“最远”，此时小炸还没走多少。这种取景只在小炸沿该方向已走够时才允许。
+    F0, F1 = nominal(0.0), nominal(d)
+    pan_end = math.hypot(F1[0] - F0[0], F1[1] - F0[1]) * (F1[2] + F0[2]) / 2
+    z0 = np.array(feet_fn(t0))
+    for i, x in enumerate(xs):
+        t = t0 + x
+        bx, by, bs = nominal(x)
+        fr = np.stack([bx + OX * W / bs, by + OY * H / bs, bs * np.exp(OZ)], axis=-1)
+        frames.append(fr)
+        c = np.zeros(shape)
+        hw, hh = W / 2 / fr[..., 2], H / 2 / fr[..., 2]
+        c[(fr[..., 0] - hw < cv[0] - 0.5) | (fr[..., 1] - hh < cv[1] - 0.5) | (fr[..., 0] + hw > cv[2] + 0.5) | (fr[..., 1] + hh > cv[3] + 0.5)] = 1e9
+        wz = 1.0 if zig_ramp <= 0 else min(1.0, x / zig_ramp)
+        zv = vis_frac(fr, zig_box(*feet_fn(t)))
+        c += dt * W_ZIG * wz * np.clip(0.95 - zv, 0, None) / 0.95
+        if wz >= 1.0:
+            c[zv < zig_hard] += 1e4  # 起步之后小炸必须整个在画里
+        for r, until in keeps:
+            if t <= until + KEEP_PAD:
+                c += dt * W_KEEP * (1 - vis_frac(fr, r))
+        for r, until in musts:
+            if t <= until + KEEP_PAD:
+                c += dt * W_MUST * (1 - vis_frac(fr, r))
+        dx_, dy_ = fr[..., 0] - F0[0], fr[..., 1] - F0[1]
+        pan = np.hypot(dx_, dy_) * (fr[..., 2] + F0[2]) / 2
+        zd = np.array(feet_fn(t)) - z0
+        along = (zd[0] * dx_ + zd[1] * dy_) / np.maximum(1.0, dx_ ** 2 + dy_ ** 2)
+        c[(pan > pan_end) & (along < FOLLOW_SHARE_MIN)] += dt * W_FAR
+        sh = grid.shares(fr, t, dt)
+        c += dt * W_TAPE * np.where(sh > TAPE_FREE, 0.5 + 5 * sh, 0.0)
+        c += dt * (W_DEV * (OX ** 2 + OY ** 2) * 10 + W_ZOOM * OZ ** 2 * 10)
+        costs.append(c)
+    ci = (GX.index(0.0), GY.index(0.0), GZ.index(0.0))
+    acc = np.full(shape, np.inf)
+    acc[ci] = 0.0
+    shifts = [(a, b, c_) for a in (-1, 0, 1) for b in (-1, 0, 1) for c_ in (-1, 0, 1)]
+    back = []
+    for i in range(1, n + 1):
+        best = np.full(shape, np.inf)
+        arg = np.zeros(shape, np.int8)
+        pad = np.pad(acc, 1, constant_values=np.inf)
+        for k, (a, b, c_) in enumerate(shifts):
+            # 从 (ix - a, iy - b, iz - c) 走到 (ix, iy, iz)
+            src = pad[1 - a:1 - a + shape[0], 1 - b:1 - b + shape[1], 1 - c_:1 - c_ + shape[2]] + W_STEP * (abs(a) + abs(b) + abs(c_))
+            m = src < best
+            best[m] = src[m]
+            arg[m] = k
+        acc = best + costs[i]
+        back.append(arg)
+    if not np.isfinite(acc[ci]):
+        raise SystemExit(f"跟走规划无解：{label} {t0:.2f}+{d:.2f}")
+    cur = ci
+    path = [cur]
+    for arg in reversed(back):
+        a, b, c_ = shifts[int(arg[cur])]
+        cur = (cur[0] - a, cur[1] - b, cur[2] - c_)
+        path.append(cur)
+    path.reverse()
+    raw = np.array([[GX[p[0]], GY[p[1]], GZ[p[2]]] for p in path])
+    off = smooth_off(raw)
+
+    def frame_at(i, o):
+        bx, by, bs = nominal(xs[i])
+        return np.array([bx + o[0] * W / bs, by + o[1] * H / bs, bs * math.exp(o[2])])
+
+    # 平滑会把贴着卡片边走的取景推回卡片上：那几步改回规划原值（原值每 0.1 秒只挪一格，不甩），再平滑一遍
+    for _ in range(4):
+        bad = [i for i in range(1, n) if grid.shares(frame_at(i, off[i])[None], t0 + xs[i], dt)[0] > TAPE_FREE
+               and grid.shares(frame_at(i, raw[i])[None], t0 + xs[i], dt)[0] <= TAPE_FREE]
+        if not bad:
+            break
+        for i in bad:
+            off[max(1, i - 1):min(n, i + 2)] = raw[max(1, i - 1):min(n, i + 2)]
+    samples = []
+    worst = dict(zig=1.0, tape=0.0, tape_at=None, v=0.0)
+    for i, x in enumerate(xs):
+        bx, by, bs = nominal(x)
+        f = (bx + off[i, 0] * W / bs, by + off[i, 1] * H / bs, bs * math.exp(off[i, 2]))
+        samples.append([round(x, 3), round(f[0], 1), round(f[1], 1), round(f[2], 5)])
+        t = t0 + x
+        fa_ = np.array([f])
+        if x >= zig_ramp:
+            worst["zig"] = min(worst["zig"], float(vis_frac(fa_, zig_box(*feet_fn(t)))[0]))
+        sh = float(grid.shares(fa_, t)[0])
+        if sh > worst["tape"]:
+            worst["tape"], worst["tape_at"] = sh, round(t, 2)
+    f0, f1 = nominal(0.0), nominal(d)
+    samples[0] = [0.0, round(f0[0], 1), round(f0[1], 1), round(f0[2], 5)]
+    samples[-1] = [round(d, 3), round(f1[0], 1), round(f1[1], 1), round(f1[2], 5)]
+    for a_, b_ in zip(samples, samples[1:]):
+        worst["v"] = max(worst["v"], math.hypot(b_[1] - a_[1], b_[2] - a_[2]) * max(a_[3], b_[3]) / (b_[0] - a_[0]))
+    keep_min = [round(min(float(vis_frac(np.array([s_[1:4]]), r)[0]) for s_ in samples if t0 + s_[0] <= until), 3) for r, until in list(keeps) + list(musts)]
+    rep = dict(label=label, t0=round(t0, 2), d=round(d, 2), zig_min=round(worst["zig"], 3), tape_max=round(worst["tape"], 3), tape_at=worst["tape_at"],
+               v_max=round(worst["v"]), keep_min=keep_min)
+    return samples, rep
+
+
+def smooth_off(raw):
+    """偏移序列两遍 [1,4,6,4,1]/16 平滑，两头钉在 0（离站、到站取景）。"""
+    off = raw.copy()
+    ker = np.array([1, 4, 6, 4, 1], float) / 16
+    for _ in range(2):
+        pad = np.vstack([off[:1].repeat(2, 0), off, off[-1:].repeat(2, 0)])
+        sm = np.stack([np.convolve(pad[:, j], ker, mode="valid") for j in range(3)], axis=1)
+        sm[0], sm[-1] = 0, 0
+        off = sm
+    return off
+
+
+def walk_feet(scene, t0, d):
+    """跟走时小炸脚底：路径线性插值，晚 WALK_LAG 秒（动作库起步慢一点）。"""
+    def f(t):
+        return feet_at(scene, min(t0 + d, max(t0, t - WALK_LAG)))
+    return f
 
 
 def plan(route, layout, data_dir, work):
     import os
     media = os.environ["RAYCHUI_MEDIA_ROOT"]
     scene = Scene(Path(data_dir), media, work)
-    anchor = Anchor((EP / "source" / "script.txt").read_text(), scene.words)
+    script = (EP / "source" / "script.txt").read_text()
+    scene.set_reads(script)
+    anchor = Anchor(script, scene.words)
     src_path = route["zig"]["path"]
     ids_by_t = {}
     for sp, cp in zip(src_path, scene.route["zig"]["path"]):
@@ -631,6 +968,9 @@ def plan(route, layout, data_dir, work):
         return pid
 
     wave = next(a for a in scene.acts if a["action"] == "wave")
+    takeoffs = [a for a in scene.acts if a["action"] == "plane_takeoff"]
+    follows = []
+    grid = ContentGrid(scene)
     seen = set()
     for vi, v in enumerate(visits):
         last = vi == len(visits) - 1
@@ -643,8 +983,12 @@ def plan(route, layout, data_dir, work):
             nv = visits[vi + 1]
             flying = any(v.t1 - 1.0 <= a <= nv.t0 for a, _ in plane_t)
             t_end = v.t1 - 0.3 if flying else v.t1
+        # 纸飞机上机（退回项 7）：起飞动作前 0.4 秒起到镜头跟飞，小炸要在画里
+        tk = next((a for a in takeoffs if v.t1 - 1.5 <= a["start"] <= v.t1), None) if not last else None
+        scene.zig_windows = [(tk["start"] - 0.4, t_end, TAKEOFF_ZIG)] if tk else []
         # 退一步只在头一次到站时用：预演报告要求回访的每个停留点（含退一步回来后的那段）都和头一次的某个停留点同位置同取景
-        moves, frames = plan_visit(scene, v, t_end, cur, allow_step=v.station not in seen)
+        moves, frames = plan_visit(scene, v, t_end, cur, allow_step=v.station not in seen, depart_zig=not last and not tk)
+        scene.zig_windows = []
         seen.add(v.station)
         for kind, t0, d, fa, fb, a in moves:
             if kind == "push":
@@ -653,7 +997,7 @@ def plan(route, layout, data_dir, work):
                 add_move(expr, samples_for(fa, fb, d, fast_profile, step=0.05))
             elif kind == "pullout":
                 pid = add_step(v, t0, a)
-                add_move(f"@{pid}", samples_for(fa, fb, d, fast_profile, step=0.05))
+                add_move(f"@{pid}+{STEP_CAM_DELAY:g}", samples_for(fa, fb, STEP_CAM_DUR, fast_profile, step=0.05))
             else:
                 add_move(anchor.expr(t0), samples_for(fa, fb, d, trapezoid, step=0.25))
             cur = fb
@@ -673,10 +1017,25 @@ def plan(route, layout, data_dir, work):
         if fly:
             t0 = v.t1 - 0.3
             d = nv.t0 - t0
-            add_move(f"@{dep_key}-0.3", follow_flight(scene, cur, F1, t0, d, scene.stations[nv.station]))
+            samples, frep = follow_dp(scene, flight_base(scene, cur, F1, t0, d), t0, d, lambda t: feet_at(scene, t),
+                                      label=f"fly {v.station}->{nv.station}", grid=grid)
+            add_move(f"@{dep_key}-0.3", samples)
         else:
             d = nv.t0 - v.t1
-            add_move(f"@{dep_key}", follow_walk(scene, cur, F1, v.t1, d))
+            keeps, musts = [], []
+            # 读完卡再离开（退回项 4）：离站时还在念的卡留在画里，念完再让它出画
+            for r, until, eid, seg in scene.read_until:
+                if scene.rect_by_id[eid]["station"] == v.station and v.t1 < until <= nv.t0 - 0.8:
+                    keeps.append((r, until))
+            # 读图留白（退回项 5）跨过离站时刻的，留到留白结束（P38 访谈四问）
+            for r, a, b, ids, st in scene.musts:
+                if st == v.station and a < v.t1 < b:
+                    musts.append((r, min(b, nv.t0 - 0.8)))
+            wf = walk_feet(scene, v.t1, d)
+            samples, frep = follow_dp(scene, walk_nominal(scene, cur, F1, v.t1, d, wf), v.t1, d, wf, keeps, musts, zig_ramp=0.8,
+                                      label=f"walk {v.station}->{nv.station}", grid=grid)
+            add_move(f"@{dep_key}", samples)
+        follows.append(frep)
         cur = F1
     # 合并相邻停留段（运动段之间只留一个停留段）
     merged = []
@@ -704,8 +1063,10 @@ def plan(route, layout, data_dir, work):
             {"id": f"{pid}v", "action": "walk", "facing": st["face"], "start": f"@{pid}b"},
             {"id": f"{pid}t", "action": "talk", "facing": st["face"], "start": f"@{pid}c"},
         ]
-    (Path(work) / "camera08-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    (Path(work) / "camera08-report.json").write_text(json.dumps(dict(visits=report, follows=follows), ensure_ascii=False, indent=1) + "\n")
     gains = [fr["gain"] for r in report for fr in r["frames"]]
     stuck = sum(fr["stuck"] for r in report for fr in r["frames"])
-    return dict(visits=len(report), phases=len(gains), segments=len(merged), steps=len(steps), gain_median=sorted(gains)[len(gains) // 2] if gains else None,
+    bad_f = [f for f in follows if f["tape_max"] > 0.004 or f["zig_min"] < 0.5 or any(k < 0.99 for k in f["keep_min"])]
+    return dict(visits=len(report), phases=len(gains), segments=len(merged), steps=len(steps), follows=len(follows), follows_flagged=bad_f,
+                gain_median=sorted(gains)[len(gains) // 2] if gains else None,
                 gain_min=min(gains) if gains else None, stuck=stuck)

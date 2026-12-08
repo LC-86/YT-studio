@@ -81,6 +81,80 @@ def stamp_style(group):
             ch["opacity"] = keys([(0, 0), (0.08, 1)], ease="linear")
 
 
+# ---------------------------------------------------------------- v2 返修：换态和撤卡不在一帧之内完成（第 09 步 v1 退回项 2，R1）
+
+EXIT = 0.35  # 撤下：最后 0.35 秒淡出并略微抬起（像揭下来），不一帧消失
+EXIT_STAGGER = 0.1  # 同一刻撤下的几张错开 0.1 秒
+XFADE = 0.3  # 大面积换图：新图在旧图上 0.3 秒淡入，再换底图（同一帧像素相同）
+XFADE_IDS = ("F-head", "I-track")  # 整页换态（横幅、进度条），R1-003、R1-005、R1-006
+REVEAL_MOVES = {"D-dot": "P16:happens"}  # 退回项 5：P16 绿点在读图留白前揭出，与胶囊同框（原 P16:green）
+# 退回项 5：P26 读图留白里删前删后同框。删后的页（原 F-lumina 第二张图）单独贴在左下（盖住上一段 P25 已讲完的耳机页），
+# 在“what do you think we'll lose?”之后小炸想的时候贴上；F-lumina 留在删前，不再换图（R1-004 的一部分）。
+F_AFTER = {"type": "part", "part": "patch", "id": "F-after", "at": "P26:lose~+0.1", "x": 541.1, "y": 400.0, "show": [{"from": 0}],
+           "params": {"src": "episodes/02-impeccable/assets/F-lumina-after.png", "width": 691.0,
+                      "tapes": [{"color": "kraft", "x": -2.0, "y": 7.5, "width": 92, "rotate": -22.4, "z": 4},
+                                {"color": "cream", "x": 601.0, "y": 9.5, "width": 92, "rotate": 24.2, "z": 4}]},
+           "opacity": {"keys": [{"t": 0, "v": 0}, {"t": 0.35, "v": 1}]}}
+
+
+def shift(expr, delta):
+    """时间加减秒数：数字直接加；表达式合并末尾的偏移（'@k049+0.6' − 0.35 → '@k049+0.25'）。"""
+    if isinstance(expr, (int, float)):
+        return round(expr + delta, 3)
+    m = re.match(r"^(.*?)([+-]\d+(?:\.\d+)?)?$", expr)
+    base, off = m.group(1), float(m.group(2) or 0)
+    off = round(off + delta, 3)
+    return base if off == 0 else f"{base}{'+' if off > 0 else '-'}{abs(off):g}"
+
+
+def crossfade(el):
+    """贴片按时间换图（params.src.steps）时，每一步先让新图在旧图上淡入 XFADE 秒，淡完再换底图。"""
+    p = el["params"]
+    steps = p["src"]["steps"]
+    kids = p.setdefault("children", [])
+    for st in steps[1:]:
+        t = st["t"]
+        kids.append({"type": "image", "src": st["v"], "width": p["width"], "x": 0, "y": 0,
+                     "show": [{"from": t, "to": shift(t, XFADE)}],
+                     "opacity": {"keys": [{"t": t, "v": 0}, {"t": shift(t, XFADE), "v": 1}]}})
+        st["t"] = shift(t, XFADE)
+
+
+def soft_exits(layout, compiled):
+    """有撤下时刻（show[].to）的站点元素：撤下前 EXIT 秒淡出、抬起 16 像素；同一刻撤下的几张按版面顺序错开 EXIT_STAGGER 秒。
+    要编译后的时刻判断错开顺序和够不够长，所以在第一遍编译之后做。"""
+    shown = {}
+    for st in compiled["stations"]:
+        for el in st["elements"]:
+            if el.get("id") and el.get("show"):
+                shown[el["id"]] = el["show"]
+    groups = {}
+    for st in layout["stations"]:
+        for el in st["elements"]:
+            sh = el.get("show") or []
+            if len(sh) == 1 and "to" in sh[0] and el.get("id") in shown:
+                c = shown[el["id"]][0]
+                groups.setdefault(round(c["to"], 3), []).append((el, c))
+    n = 0
+    for to, items in groups.items():
+        for rank, (el, c) in enumerate(items):
+            lead = EXIT_STAGGER * (len(items) - 1 - rank)
+            if c["to"] - lead - EXIT < c["from"] + 0.6:
+                continue  # 出现得太短，不加
+            t_to = el["show"][0]["to"]
+            a, b = shift(t_to, -(lead + EXIT)), shift(t_to, -lead) if lead else t_to
+            op = el.get("opacity")
+            if isinstance(op, dict) and "keys" in op:
+                op["keys"] += [{"t": a, "v": 1}, {"t": b, "v": 0}]
+            else:
+                el["opacity"] = {"keys": [{"t": a, "v": 1}, {"t": b, "v": 0}]}
+            ty = el.get("translateY")
+            if isinstance(ty, dict) and "keys" in ty:
+                ty["keys"] += [{"t": a, "v": 0}, {"t": b, "v": -16}]
+            n += 1
+    return n
+
+
 def build_layout(base, snippets):
     lay = copy.deepcopy(base)
     lay["decor"] = [d for d in lay.get("decor", []) if d["id"] != "previz-mark"]
@@ -102,7 +176,15 @@ def build_layout(base, snippets):
                 el = restyle_reveal(el)
                 if eid == "C-r34":
                     stamp_style(el)
+            if eid in REVEAL_MOVES:
+                el["at"] = REVEAL_MOVES[eid]
+            if eid in XFADE_IDS:
+                crossfade(el)
+            if eid == "F-lumina":
+                el["params"]["src"] = el["params"]["src"]["steps"][0]["v"]  # 留在删前（删后另贴 F-after）
             out.append(el)
+            if eid == "F-tags":
+                out.append(restyle_reveal(copy.deepcopy(F_AFTER)))
         st["elements"] = out
     missing = set(snippets) - used
     if missing:
@@ -270,6 +352,12 @@ def main():
     snippets = json.loads((EP / "素材写法片段.json").read_text())["elements"]
     layout = build_layout(base_layout, snippets)
     route = copy.deepcopy(base_route)
+    # 提前揭出的元素：路线里挂在它上面的动作（原来的触发动作）留在原时刻，改挂到它原来的 at 上
+    old_at = {el["id"]: el["at"] for st in base_layout["stations"] for el in st["elements"] if el.get("id") in REVEAL_MOVES}
+    for a in route["zig"]["actions"]:
+        m = re.match(r"^@([A-Za-z0-9-]+?)([+-]\d+(?:\.\d+)?)?$", str(a.get("start", "")))
+        if m and m.group(1) in old_at:
+            a["start"] = shift(old_at[m.group(1)], float(m.group(2) or 0))
     plane_report = []
     add_planes(route, plane_report)
     # 前两遍编译只为拿绝对时刻：镜头先放一个停在 A 站的停留段（第 06 步的运动段时长跟着旧的走路时间，换成纸飞机后会相撞）
@@ -278,6 +366,7 @@ def main():
     # 第一遍编译：拿到绝对时刻（飞机、动作），再补讲话、排镜头、放音效
     data1, _ = compile_to(work, layout, route, "pass1")
     c1 = json.loads((data1 / "route.json").read_text())
+    exits = soft_exits(layout, json.loads((data1 / "layout.json").read_text()))
     restored = restore_arrivals(route)
     added = fill_long_triggers(route, c1)
     data2, _ = compile_to(work, layout, route, "pass2")
@@ -292,7 +381,7 @@ def main():
         cam_report = None
 
     data3, log = compile_to(work, layout, route, "final")
-    summary = dict(planes=plane_report, arrivals_restored=restored, talk_added=added, camera=cam_report, sfx=sfx_report)
+    summary = dict(planes=plane_report, arrivals_restored=restored, talk_added=added, soft_exits=exits, camera=cam_report, sfx=sfx_report)
     (work / "build08-report.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
     print(log.strip()[-1500:])
     if not args.no_write:
@@ -303,7 +392,7 @@ def main():
         (EP / "sound").mkdir(exist_ok=True)
         shutil.copy(work / "sfx_plan.json", EP / "sound" / "sfx_plan.json")
         print("已写回 source/ 和 data/")
-    print(json.dumps(dict(planes=len(plane_report), arrivals_restored=restored, talk_added=added), ensure_ascii=False))
+    print(json.dumps(dict(planes=len(plane_report), arrivals_restored=restored, talk_added=added, soft_exits=exits, camera=cam_report), ensure_ascii=False))
 
 
 if __name__ == "__main__":
