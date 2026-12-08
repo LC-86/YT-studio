@@ -125,6 +125,11 @@ class LabelTest(ComposeCase):
     def label(self, value, *ink, base=None):
         return self.compose("--layout", "K4", "--line1", "[NEW]", "--label", value, base=base or self.base(*ink))
 
+    def test_k3_right_label_clears_the_duration_zone(self):
+        code, out = self.compose("--layout", "K3", "--line1", "[NEW]",
+                                 "--label", "CACHE BROKEN@right")
+        self.assertEqual(code, 0, out)
+
     def test_label_in_a_slot_passes_and_shrinks_to_fit(self):
         code, out = self.label("/IMPLEMENT-SPEC@card1")
         self.assertEqual(code, 0, out)

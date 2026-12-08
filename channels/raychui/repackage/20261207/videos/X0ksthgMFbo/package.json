@@ -18,8 +18,8 @@
           "拖到地上的长纸卷（红虚线以下变淡）"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/X0ksthgMFbo/thumb-a.png",
+        "sha256": "099ec04fd98e4d2ac5b34eca131a1ffe4fa985cd77cf54667cfbbf113b2261e7"
       }
     },
     {
@@ -38,8 +38,8 @@
           "小扫帚"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/X0ksthgMFbo/thumb-b.png",
+        "sha256": "f19174a326a271ac56da2fe3a7546e98cf1409c3901ec5218ae43f5b2df5b8c6"
       }
     },
     {
@@ -58,8 +58,8 @@
           "画着警告三角的便签"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/X0ksthgMFbo/thumb-c.png",
+        "sha256": "77bc184ecdcfcf0f8e922f483d92c483b53ee8b8897caf4476d0a404e15c1bbb"
       }
     }
   ],
