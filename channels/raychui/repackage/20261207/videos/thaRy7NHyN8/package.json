@@ -19,8 +19,8 @@
           "OpenAI 标志"
         ],
         "logo": "OpenAI",
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/thaRy7NHyN8/thumb-a.png",
+        "sha256": "e69efa1c160cb882e08db5702d4be5226e5e72860f427f27578079991f94d3e4"
       }
     },
     {
@@ -39,8 +39,8 @@
           "纸飞机"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/thaRy7NHyN8/thumb-b.png",
+        "sha256": "f2c5249419184103a2dee2806d9cb7d3d98d47485650af6923bcf9600039f92a"
       }
     },
     {
@@ -59,8 +59,8 @@
           "皱巴巴做了一半的任务卡"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/thaRy7NHyN8/thumb-c.png",
+        "sha256": "0f9cd18255ac31ea98fedfe198b378cc2b054527c32f2faccb4dedb72cdc5c11"
       }
     }
   ],

@@ -19,8 +19,8 @@
           "蹦出来的大 App 图标"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/1DgmLTrP4oQ/thumb-a.png",
+        "sha256": "51c8e917c1b2921bab906003e6afd8d8fd4e0bbb78d9a1b3a4de20837a314a83"
       }
     },
     {
@@ -38,8 +38,8 @@
           "三张问题卡：锁链缠住的云、打叉的手机、戴眼罩的 App"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/1DgmLTrP4oQ/thumb-b.png",
+        "sha256": "6c95238b6b3b1de8df6908b45f38b58987b5c925a09ab249ecb86b011b7f2838"
       }
     },
     {
@@ -58,8 +58,8 @@
           "自己做的小工具窗口"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/1DgmLTrP4oQ/thumb-c.png",
+        "sha256": "3ce9fdc17d66b6fcd053811b6b228ba2e46910cfdf9a00e5f7367994d81aaa4f"
       }
     }
   ],

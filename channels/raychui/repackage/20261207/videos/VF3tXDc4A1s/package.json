@@ -19,8 +19,8 @@
           "一大摞打勾的 PR 卡"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/VF3tXDc4A1s/thumb-a.png",
+        "sha256": "9a5d23797ade40696332c93335eaa743e0c27a15a1e27d17adbbbdbcf276d74e"
       }
     },
     {
@@ -39,8 +39,8 @@
           "给自己的 PR 盖章的小机器人"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/VF3tXDc4A1s/thumb-b.png",
+        "sha256": "16083d4ae790f5cf8a0cb82d660d1b254a7b5fa4188f48a97bcb9aa47438e32a"
       }
     },
     {
@@ -59,8 +59,8 @@
           "带笑脸的小终端"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/VF3tXDc4A1s/thumb-c.png",
+        "sha256": "9de974b9bdcab88ccad2fa5b79afcb50a7070658dc2d38d58055b93b8c763c83"
       }
     }
   ],
