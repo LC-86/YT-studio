@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "events": {
+  "outro": "P65:$+3"
+ },
+ "duration": "@outro+13.635",
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "segments": [
+   {
+    "kind": "hold",
+    "id": "c00",
+    "drift": [
+     [
+      0,
+      1160,
+      740,
+      1.0
+     ],
+     [
+      1,
+      1160,
+      740,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "id": "k00",
+    "t": "=0",
+    "x": 1924,
+    "y": 1084
+   }
+  ],
+  "actions": [
+   {
+    "id": "a00",
+    "action": "think",
+    "facing": "left",
+    "start": "=0",
+    "end": "=8"
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/02-impeccable/narration/full.wav"
+  }
+ ],
+ "sfx": []
+}

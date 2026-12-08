@@ -1,0 +1,898 @@
+{
+ "version": 1,
+ "events": {
+  "outro": "P65:$+3"
+ },
+ "duration": "@outro+13.635",
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "segments": [
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      1102,
+      930,
+      1.0
+     ],
+     [
+      1,
+      1102,
+      930,
+      1.0
+     ]
+    ],
+    "id": "c00"
+   },
+   {
+    "id": "c01",
+    "kind": "move",
+    "start": "@k01+0.02",
+    "samples": [
+     [
+      0,
+      1102,
+      930,
+      1.0
+     ],
+     [
+      1.8,
+      1760,
+      840,
+      1.2,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      1760,
+      840,
+      1.2
+     ],
+     [
+      1,
+      1760,
+      840,
+      1.2
+     ]
+    ]
+   },
+   {
+    "id": "c03",
+    "kind": "move",
+    "start": "@k03",
+    "samples": [
+     [
+      0,
+      1760,
+      840,
+      1.2
+     ],
+     [
+      2.3,
+      2560,
+      840,
+      1.16,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      2560,
+      840,
+      1.16
+     ],
+     [
+      1,
+      2560,
+      840,
+      1.16
+     ]
+    ]
+   },
+   {
+    "id": "c05",
+    "kind": "move",
+    "start": "@k05-0.02",
+    "samples": [
+     [
+      0,
+      2560,
+      840,
+      1.16
+     ],
+     [
+      2.2,
+      3170,
+      840,
+      1.2,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      3170,
+      840,
+      1.2
+     ],
+     [
+      1,
+      3170,
+      840,
+      1.2
+     ]
+    ]
+   },
+   {
+    "id": "c07",
+    "kind": "move",
+    "start": "@k07",
+    "samples": [
+     [
+      0,
+      3170,
+      840,
+      1.2
+     ],
+     [
+      2.75,
+      2250,
+      1500,
+      1.2,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      2250,
+      1500,
+      1.2
+     ],
+     [
+      1,
+      2250,
+      1500,
+      1.2
+     ]
+    ]
+   },
+   {
+    "id": "c09",
+    "kind": "move",
+    "start": "@k09-0.02",
+    "samples": [
+     [
+      0.0,
+      2250.0,
+      1500.0,
+      1.2
+     ],
+     [
+      0.1,
+      2241.17,
+      1499.9,
+      1.1981,
+      "linear"
+     ],
+     [
+      0.2,
+      2216.73,
+      1499.22,
+      1.1926,
+      "linear"
+     ],
+     [
+      0.3,
+      2179.5,
+      1497.52,
+      1.1839,
+      "linear"
+     ],
+     [
+      0.4,
+      2132.05,
+      1494.45,
+      1.1723,
+      "linear"
+     ],
+     [
+      0.5,
+      2076.67,
+      1489.8,
+      1.1585,
+      "linear"
+     ],
+     [
+      0.6,
+      2015.4,
+      1483.43,
+      1.143,
+      "linear"
+     ],
+     [
+      0.7,
+      1950.06,
+      1475.29,
+      1.1266,
+      "linear"
+     ],
+     [
+      0.8,
+      1882.25,
+      1465.39,
+      1.1099,
+      "linear"
+     ],
+     [
+      0.9,
+      1813.35,
+      1453.82,
+      1.0937,
+      "linear"
+     ],
+     [
+      1.0,
+      1744.56,
+      1440.7,
+      1.0787,
+      "linear"
+     ],
+     [
+      1.1,
+      1676.89,
+      1426.2,
+      1.0655,
+      "linear"
+     ],
+     [
+      1.2,
+      1611.2,
+      1410.51,
+      1.0549,
+      "linear"
+     ],
+     [
+      1.3,
+      1548.19,
+      1393.86,
+      1.0472,
+      "linear"
+     ],
+     [
+      1.4,
+      1488.4,
+      1376.48,
+      1.0429,
+      "linear"
+     ],
+     [
+      1.5,
+      1432.27,
+      1358.62,
+      1.0423,
+      "linear"
+     ],
+     [
+      1.6,
+      1380.11,
+      1340.51,
+      1.0456,
+      "linear"
+     ],
+     [
+      1.7,
+      1332.11,
+      1322.41,
+      1.0527,
+      "linear"
+     ],
+     [
+      1.8,
+      1288.39,
+      1304.53,
+      1.0635,
+      "linear"
+     ],
+     [
+      1.9,
+      1248.97,
+      1287.1,
+      1.0777,
+      "linear"
+     ],
+     [
+      2.0,
+      1213.79,
+      1270.31,
+      1.0949,
+      "linear"
+     ],
+     [
+      2.1,
+      1182.75,
+      1254.34,
+      1.1146,
+      "linear"
+     ],
+     [
+      2.2,
+      1155.66,
+      1239.34,
+      1.1362,
+      "linear"
+     ],
+     [
+      2.3,
+      1132.32,
+      1225.44,
+      1.1589,
+      "linear"
+     ],
+     [
+      2.4,
+      1112.48,
+      1212.72,
+      1.1821,
+      "linear"
+     ],
+     [
+      2.5,
+      1095.86,
+      1201.26,
+      1.2049,
+      "linear"
+     ],
+     [
+      2.6,
+      1082.16,
+      1191.1,
+      1.2265,
+      "linear"
+     ],
+     [
+      2.7,
+      1071.07,
+      1182.24,
+      1.2463,
+      "linear"
+     ],
+     [
+      2.8,
+      1062.28,
+      1174.66,
+      1.2637,
+      "linear"
+     ],
+     [
+      2.9,
+      1055.47,
+      1168.33,
+      1.2779,
+      "linear"
+     ],
+     [
+      3.0,
+      1050.34,
+      1163.16,
+      1.2886,
+      "linear"
+     ],
+     [
+      3.1,
+      1046.6,
+      1159.07,
+      1.2955,
+      "linear"
+     ],
+     [
+      3.2,
+      1043.98,
+      1155.94,
+      1.2983,
+      "linear"
+     ],
+     [
+      3.3,
+      1042.24,
+      1153.65,
+      1.299,
+      "linear"
+     ],
+     [
+      3.4,
+      1041.14,
+      1152.06,
+      1.2994,
+      "linear"
+     ],
+     [
+      3.5,
+      1040.52,
+      1151.04,
+      1.2997,
+      "linear"
+     ],
+     [
+      3.6,
+      1040.19,
+      1150.44,
+      1.2999,
+      "linear"
+     ],
+     [
+      3.7,
+      1040.05,
+      1150.15,
+      1.3,
+      "linear"
+     ],
+     [
+      3.8,
+      1040.01,
+      1150.03,
+      1.3,
+      "linear"
+     ],
+     [
+      3.9,
+      1040.0,
+      1150.0,
+      1.3,
+      "linear"
+     ],
+     [
+      4.0,
+      1040.0,
+      1150.0,
+      1.3,
+      "linear"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      1040,
+      1150,
+      1.3
+     ],
+     [
+      1,
+      1040,
+      1150,
+      1.3
+     ]
+    ]
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "id": "k00",
+    "t": "=0",
+    "x": 1365,
+    "y": 1170
+   },
+   {
+    "id": "k01",
+    "t": "P18:now",
+    "x": 1365,
+    "y": 1170
+   },
+   {
+    "id": "k02",
+    "t": "@k01+1.62",
+    "x": 1910,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "id": "k03",
+    "t": "P19:once~+0.07",
+    "x": 1910,
+    "y": 1170
+   },
+   {
+    "id": "k04",
+    "t": "@k03+2.1",
+    "x": 2680,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "id": "k05",
+    "t": "P20:walk",
+    "x": 2680,
+    "y": 1170
+   },
+   {
+    "id": "k06",
+    "t": "@k05+1.93",
+    "x": 3440,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "id": "k07",
+    "t": "P20:it~+0.06",
+    "x": 3440,
+    "y": 1170
+   },
+   {
+    "id": "k08",
+    "t": "@k07+2.6",
+    "x": 2650,
+    "y": 1830,
+    "ease": "linear"
+   },
+   {
+    "id": "k09",
+    "t": "P21:best~+0.02",
+    "x": 2650,
+    "y": 1830
+   },
+   {
+    "id": "k10",
+    "t": "@k09+2.98",
+    "x": 1550,
+    "y": 1315,
+    "ease": "linear"
+   }
+  ],
+  "actions": [
+   {
+    "id": "a00",
+    "action": "talk",
+    "facing": "left",
+    "start": "P18:now-2.5"
+   },
+   {
+    "id": "a01",
+    "action": "walk",
+    "facing": "right",
+    "start": "@k01"
+   },
+   {
+    "id": "a02",
+    "action": "talk",
+    "facing": "left",
+    "start": "@k02"
+   },
+   {
+    "id": "a03",
+    "action": "slap",
+    "facing": "left",
+    "start": "P18:matters-0.3"
+   },
+   {
+    "id": "a04",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a03+1"
+   },
+   {
+    "id": "a05",
+    "action": "think",
+    "facing": "right",
+    "start": "P19:ask"
+   },
+   {
+    "id": "a06",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a05+1.8"
+   },
+   {
+    "id": "a07",
+    "action": "slap",
+    "facing": "right",
+    "start": "P19:nondesigner's-0.3"
+   },
+   {
+    "id": "a08",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a07+1"
+   },
+   {
+    "id": "a09",
+    "action": "point",
+    "facing": "right",
+    "start": "P19:robin-0.2"
+   },
+   {
+    "id": "a10",
+    "action": "shrug",
+    "facing": "right",
+    "start": "P19:designer"
+   },
+   {
+    "id": "a11",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a10+1"
+   },
+   {
+    "id": "a12",
+    "action": "present",
+    "facing": "right",
+    "start": "P19:makes"
+   },
+   {
+    "id": "a13",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a12+1.4"
+   },
+   {
+    "id": "a14",
+    "action": "slap",
+    "facing": "right",
+    "start": "P19:principles~+0.02"
+   },
+   {
+    "id": "a15",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a14+1"
+   },
+   {
+    "id": "a16",
+    "action": "push",
+    "facing": "right",
+    "start": "P19:big-0.25"
+   },
+   {
+    "id": "a17",
+    "action": "walk",
+    "facing": "right",
+    "start": "@k03"
+   },
+   {
+    "id": "a18",
+    "action": "talk",
+    "facing": "right",
+    "start": "@k04"
+   },
+   {
+    "id": "a19",
+    "action": "slap",
+    "facing": "right",
+    "start": "P20:top-0.3"
+   },
+   {
+    "id": "a20",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a19+1"
+   },
+   {
+    "id": "a21",
+    "action": "walk",
+    "facing": "right",
+    "start": "@k05"
+   },
+   {
+    "id": "a22",
+    "action": "nod",
+    "facing": "left",
+    "start": "@k06"
+   },
+   {
+    "id": "a23",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a22+1.2"
+   },
+   {
+    "id": "a24",
+    "action": "push",
+    "facing": "left",
+    "start": "P20:hero-0.2"
+   },
+   {
+    "id": "a25",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a24+1.2"
+   },
+   {
+    "id": "a26",
+    "action": "walk",
+    "facing": "left",
+    "start": "@k07"
+   },
+   {
+    "id": "a27",
+    "action": "talk",
+    "facing": "left",
+    "start": "@k08"
+   },
+   {
+    "id": "a28",
+    "action": "slap",
+    "facing": "left",
+    "start": "P21:three-0.15"
+   },
+   {
+    "id": "a29",
+    "action": "point",
+    "facing": "left",
+    "start": "P21:all"
+   },
+   {
+    "id": "a30",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a29+1.4"
+   },
+   {
+    "id": "a31",
+    "action": "cheer",
+    "facing": "left",
+    "start": "P21:lightning-0.2"
+   },
+   {
+    "id": "a32",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a31+1.2"
+   },
+   {
+    "id": "a33",
+    "action": "cheer",
+    "facing": "left",
+    "start": "P21:built-0.3"
+   },
+   {
+    "id": "a34",
+    "action": "shrug",
+    "facing": "left",
+    "start": "P21:they"
+   },
+   {
+    "id": "a35",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a34+1"
+   },
+   {
+    "id": "a36",
+    "action": "think",
+    "facing": "left",
+    "start": "P21:so"
+   },
+   {
+    "id": "a37",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a36+1.8"
+   },
+   {
+    "id": "a38",
+    "action": "walk",
+    "facing": "left",
+    "start": "@k09"
+   },
+   {
+    "id": "a39",
+    "action": "surprise",
+    "facing": "left",
+    "start": "@k10"
+   },
+   {
+    "id": "a40",
+    "action": "nod",
+    "facing": "left",
+    "start": "P22:a"
+   },
+   {
+    "id": "a41",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a40+1.2"
+   },
+   {
+    "id": "a42",
+    "action": "nod",
+    "facing": "left",
+    "start": "P22:checks-0.1"
+   },
+   {
+    "id": "a43",
+    "action": "nod",
+    "facing": "left",
+    "start": "P22:two-0.1"
+   },
+   {
+    "id": "a44",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a43+1.2"
+   },
+   {
+    "id": "a45",
+    "action": "present",
+    "facing": "left",
+    "start": "P22:its"
+   },
+   {
+    "id": "a46",
+    "action": "cover",
+    "facing": "left",
+    "start": "P22:gets"
+   },
+   {
+    "id": "a47",
+    "action": "shrug",
+    "facing": "left",
+    "start": "P22:as",
+    "end": "P22:$+1.5"
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/02-impeccable/narration/full.wav"
+  }
+ ],
+ "sfx": [
+  {
+   "id": "s01",
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": "P18:matters-0.07",
+   "volume": 0.0755
+  },
+  {
+   "id": "s02",
+   "src": "episodes/02-impeccable/sample-p18-p22/sfx/made/stopwatch-tick3.wav",
+   "at": "P19:seconds",
+   "volume": 0.0411
+  },
+  {
+   "id": "s03",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": "P20:newspaper-0.1",
+   "volume": 0.0655
+  },
+  {
+   "id": "s04",
+   "src": "episodes/02-impeccable/sample-p18-p22/sfx/made/cards-drop3.wav",
+   "at": "P21:cards",
+   "volume": 0.0525
+  },
+  {
+   "id": "s05",
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": "P22:gets+0.17",
+   "volume": 0.1247
+  }
+ ]
+}

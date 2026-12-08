@@ -1,10 +1,24 @@
-# 第二期样片 P18–P22 · 美术升级两个方向（静帧）
+# 第二期样片 P18–P22 · 美术升级三个方向（静帧）
 
-任务说明：`/Volumes/MySSD/80-Runtime/plans/YT-studio/20261208-ep02-storyboard/spec-07-art-upgrade.md`。
+任务说明：`/Volumes/MySSD/80-Runtime/plans/YT-studio/20261208-ep02-storyboard/spec-07-art-upgrade.md`（A、B），`spec-08-art-b2.md`（B2）。
 
 在手帐版（`../journal/`）基础上出两个美术方向，每个方向 5 张 1920×1080 静帧。5 张是上一版同样的 4 个画面，加 1 张「开头 3 秒」。全部用画布底座渲单帧，不渲视频。等主编选定方向后，才按这个方向重渲样片。
 
-对照页：大文件库 `episodes/02-impeccable/sample-p18-p22/art/对照页.html`，单个文件，图片已内嵌。页面里按顺序是：参考研究、方向 A 五张、方向 B 五张、上一版，最后是缺的能力、和分镜的出入、自检和跑过的检查。
+对照页：大文件库 `episodes/02-impeccable/sample-p18-p22/art/对照页.html`，单个文件，图片已内嵌。页面里按顺序是：中黑色值、B2 这一轮做了什么、四个版本的感觉、深色面积表（灰度 <70 的像素比例）、选方向，然后 5 个画面逐行对照（每行从左到右：上一版、A、B、B2），最后是参考研究、缺的能力、和分镜的出入、自检和跑过的检查。
+
+## B2「剪报拼贴」（在 B 上重做）
+
+主编倾向 B，但嫌它颜色沉。B2 按两条要求重新设计：
+- 不用死黑：所有黑都用 A 的中黑 `#26231F`（`make_art.py` 的 `INK_A`、`build.py` 里 A 的 ink）。深色网页暗部实测 (49, 46, 42)，和 A 一样；B 是 (20, 19, 18)。
+- 报纸回到上一版（手帐版）的配色：新闻纸 `#EFE9D8` + 颗粒 + 泛黄（实测 (227, 220, 201)，上一版 (227, 219, 201)），红栏标 `#B23A2B`，珊瑚色 `#D97757` 的波浪线、箭头和星星，杯底咖啡渍；只把字的黑换成中黑。
+
+其余跟着报纸统一成一套：
+- 只有主角是深色。开头 3 秒三张页里只留 Nightowl 深色，换掉名字的两张印成淡复印件。
+- B 的黑卡纸换成牛皮纸，纸条换成报纸那张新闻纸，铅笔、长尾夹、星星贴纸换成中黑。
+- 两支笔分工：荧光黄只划关键词，珊瑚色笔做批注（划掉旧名字、箭头、波浪线、秒表）。
+- 构图、主角大小、大字、动画时间、小炸、字幕都和 B 一样。报纸去掉了 B 头条三行的荧光笔动画，少 1 个画面事件。
+
+深色面积（B → B2）：开头 3 秒 29.4% → 13.8%，① 23.4% → 14.1%，② 3.0% → 3.0%，③ 5.5% → 4.2%，④ 4.4% → 2.4%。
 
 ## 两个方向
 
@@ -26,9 +40,10 @@
 ```
 cd channels/raychui/episodes/02-impeccable/sample-p18-p22/art
 export RAYCHUI_MEDIA_ROOT=…/channel-media
-uv run --quiet --with pillow --with numpy python -I scripts/make_art.py      # 素材 → 大文件库 art/assets/
-uv run --quiet --with pillow --with numpy python -I scripts/build.py a b     # 数据 → a/ b/ a-open/ b-open/，静帧 → art/stills/{a,b}/
-uv run --quiet python -I scripts/compare_page.py                             # 对照页 → art/对照页.html
+uv run --quiet --with pillow --with numpy python -I scripts/make_art.py      # A、B 素材 → 大文件库 art/assets/
+uv run --quiet --with pillow --with numpy python -I scripts/make_b2.py       # B2 素材 → 大文件库 art/assets-b2/
+uv run --quiet --with pillow --with numpy python -I scripts/build.py a b b2  # 数据 → {a,b,b2}/ {a,b,b2}-open/，静帧 → art/stills/{a,b,b2}/
+uv run --quiet --with pillow --with numpy python -I scripts/compare_page.py  # 对照页 → art/对照页.html
 ```
 
 - 用 `build.py a --no-render` 只编译数据，不渲图。
@@ -38,10 +53,11 @@ uv run --quiet python -I scripts/compare_page.py                             # �
 ## 文件
 
 - `scripts/make_art.py`：生成两个方向的素材，包括网页印样、报纸、便签和纸条、黑卡纸、前景物件。物件的虚化、复印质感都预先做进图片。A 的网页多叠一层 `A_PAGE_BOOST`（卖点卡面板提亮、卡和手机描边加深），免得单色墨印后糊进底色；AI 三卡两个方向都用 `art_card_body`（卡框、标题线、正文线、按钮比画布底座的原卡深），保证印出来看得清。
-- `scripts/build.py`：在手帐版各站元素上改纸面，写出 `{a,b}/source` 和 `{a,b}-open/source`，编译出 `data`，再渲静帧。
+- `scripts/make_b2.py`：B2 的素材。复用 `make_art.py` 的底图 HTML，网页和 AI 功能区印成中黑到暖白两色（淡复印件把黑换成中灰），报纸用手帐版的新闻纸原色，另做新闻纸纸条、牛皮纸衬底、中黑铅笔、长尾夹和星星贴纸。
+- `scripts/build.py`：在手帐版各站元素上改纸面，写出 `{a,b,b2}/source` 和 `{a,b,b2}-open/source`，编译出 `data`，再渲静帧。B 和 B2 同一套构图，换的素材在 `KIT` 表里；B2 的开头 3 秒和报纸有自己的分支。
   - 路线、镜头、小炸、节拍、动画时间都照抄样片 v3。
   - 开头 3 秒是单独一套数据：一个站点，镜头停住，小炸原地「思考」。
-- `scripts/compare_page.py`：生成对照页，参考帧取自大文件库 `art/ref/`。
+- `scripts/compare_page.py`：生成对照页，参考帧取自大文件库 `art/ref/`；深色面积在原图上现算。
 - `media.sha256`：登记大文件库里的素材、静帧、参考帧和对照页。
 - 其余都在大文件库，不进仓库。
 
@@ -55,9 +71,10 @@ uv run --quiet python -I scripts/compare_page.py                             # �
 - 新加的元素：大字、箭头、强调笔画、前景物件。B 还有黑卡纸、贴纸和胶带。
 - 前景物件不单独出场。它们放在只有那一镜看得到的位置，常驻，或在镜头外收起。
 
-检查结果：
-- `check look --pacing` 和 `check rules` 都通过。
+检查结果（A、B、B2 都一样）：
+- `check look --pacing` 和 `check rules` 都通过；画面事件密度 A 34.8、B 35.7、B2 34.8 个/分钟。
 - `storyboard verify` 报 3 条「多出」：一条是 ② 的强调下划线，两条是 ① 的铅笔在镜头外收起（铅笔本体和投影各算一条）。没有缺失。
+- `npm run captions` 两套数据各 249 块通过；`build.py b2 --peek 257,266.5,282.5,294.5` 和 B 同一刻比过，没有新的露边。
 
 ## 缺的能力（正式重渲前要定）
 
