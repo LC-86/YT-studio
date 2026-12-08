@@ -128,12 +128,14 @@ dc0638ef5619fc1da111e6543a287ab0463ec9913ee319428080a6294a44c840  episodes/02-im
 a2371aae761d416e467e0e359a35b0b937aa6432089254d8f28f8c49e65b360c  episodes/02-impeccable/assets-check/stills/050317.jpg
 af419a55495efec26ba05fee0ba879f2c7a23daaeec180f0431b121b89bab433  episodes/02-impeccable/assets-check/stills/050879.jpg
 ca59c7db258457ee186e811450dd8852b6b248299c37c957ee518a9f8d2ea3a8  episodes/02-impeccable/assets-check/stills/051247.jpg
+0970aa8c8c32b379f04bbac7eb6f01bfaad60e2aa7a6472e7af39d94e6c5e442  episodes/02-impeccable/assets/A-generic-covered.png
 0ea056b45a910d2537d93de569dc4c4dfe8ba78a0573d07546076a2722488ba2  episodes/02-impeccable/assets/A-generic-nightowl.png
 dff866e4e892368644e44b4dc542e01c43ed9ee9c2937f7aa03663347fe9e191  episodes/02-impeccable/assets/A-generic-pingpal.png
 034a7b1e912c5dcabd48c7db36049fb89ab7fd6bc52f247e8a93ca33af15c43c  episodes/02-impeccable/assets/A-generic-upalert.png
 75e4b4150f2f6669634d384e8c78d418b6bc32a8c94b1f95bfb4790690385889  episodes/02-impeccable/assets/A-generic-wakecall.png
 1db4ade8b8b754d4575ca2ba7a49a846f9a397574de72fc6212d91ede27f4095  episodes/02-impeccable/assets/A-generic.png
 89658916c78ce36620604abb463e43dbace8720728a0bf24194d0b66a0c7bc6e  episodes/02-impeccable/assets/A-impec.png
+dfc074c0055e3e29dc83575e8575969d403eaedec3d1f52c134579dcbcc81291  episodes/02-impeccable/assets/A-impec-covered.png
 9a998e47eb7ec8f036013cc9812f64411efb18b6e39949ad6a08207ad5d0484c  episodes/02-impeccable/assets/A-marks-ov-count.png
 cac4924a81a2e3364fdf522843227691567dbce5fd0e4e97e4bb33d24c9f1bcf  episodes/02-impeccable/assets/A-marks-ov.png
 4db170c2e2f09fa1bdbdd029df700f4d2d4837af61bca533f5cf5ca0a53f6933  episodes/02-impeccable/assets/A-marks.png
@@ -231,7 +233,7 @@ cfd6b094042c98a7ad410e592cd32fe2c1c5abb7e2b8781ce735f2a960151fcc  episodes/02-im
 98ef11bf080bb679acba0f90067fa2b95fb5933aae874bc9009175ba293ac7b2  episodes/02-impeccable/assets/M-cost-ov.png
 751d22945d1f184baf77e6d8b357b51b194699d4fb5ef0b47468d2e9fd80b6f3  episodes/02-impeccable/assets/M-cost.png
 aba344260ab77bb09c6b7d2c5eefca439a51d2d7c49edd6e2d129b66119a7e09  episodes/02-impeccable/assets/M-simple.png
-c91193568f9d726a5a7e793ae51769ddc047c7da9ba76a8c0dbc0486b73bb5ca  episodes/02-impeccable/assets/info.json
+a69c86840311c22bb849115ae501e89683a54e253af3a5dd17f1c54645ef5bd8  episodes/02-impeccable/assets/info.json
 36c559c9ef574d4408c4011b74abffa2f1bc1ffc6897bab506e6b7c818425389  episodes/02-impeccable/assets/paper-A-2min.png
 0b23a5eaea0d63d53ef3b23758de699fda14f4c25cdd1fe5c5b7595b6b9cbf40  episodes/02-impeccable/assets/paper-A-brief.png
 afb94503b5b3c89c05030b5132dea7d1d1587697632dffc2d3d0a658efbf9f36  episodes/02-impeccable/assets/paper-A-checks4.png
@@ -306,3 +308,7 @@ ebb2ab26446b76739740e8f1d3b2172482f85943bc0fcd11ee001efb8664f0d7  episodes/02-im
 350c2a29ce19e925db523856d4058c887657f5dc6b4e98c071c24d7540548c46  episodes/02-impeccable/full-v3/data/layout.json
 b18f4db4c670ff679eef7dc452ebb18f9a21f7df322f409eb92f4076da35add3  episodes/02-impeccable/full-v3/data/route.json
 a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v3/data/words.json
+86b7e98a1e93388a210e2c68c44491d23467fed16432edd7b324ca49c175f15e  episodes/02-impeccable/full-v4/02-impeccable-full-p01-p65-v4.mp4
+cc99a122eca77d3f75861ccdc6c339ed65abc945d4bd3b60deb2eb45ac3f9731  episodes/02-impeccable/full-v4/data/layout.json
+b18f4db4c670ff679eef7dc452ebb18f9a21f7df322f409eb92f4076da35add3  episodes/02-impeccable/full-v4/data/route.json
+a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v4/data/words.json

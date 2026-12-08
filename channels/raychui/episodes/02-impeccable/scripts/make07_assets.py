@@ -134,8 +134,15 @@ GEN_CSS = """
 """
 
 
-def generic_page(name):
+def generic_page(name, covered=False):
+    """covered：P65「Cover the name.」那一态，页眉和手机来电上的名字都换成实心色块（去名），来电图标和监控信息不动。"""
     dark_bar = "rgba(255,255,255,.18)"
+    nav_name = "<div style='width:132px;height:20px;border-radius:5px;background:#5B6390'></div>" if covered else f"<div class='name'>{name}</div>"
+    phone_name = (
+        "<div style='width:124px;height:16px;border-radius:4px;background:#5B6390;margin:26px auto 0'></div>"
+        if covered
+        else f"<div style='font:700 13px Inter;letter-spacing:.14em;margin-top:26px'>{name.upper()}</div>"
+    )
     cards = [("phone", "A phone call, not a notification"), ("clock", "Checks every 30 seconds"), ("strike", "Two strikes before it calls")]
     card_html = "".join(
         f"<div class='card'><div class='ic'>{icon(i, 18, '#fff')}</div><div class='ct'>{t}</div>{bars([150, 110], dark_bar, 6, 9)}</div>" for i, t in cards
@@ -145,7 +152,7 @@ def generic_page(name):
         for k, w in enumerate((34, 46, 58))
     )
     return f"""<div class='root gen' style='position:absolute;inset:0'>
-<div class='nav'><div class='logo'></div><div class='name'>{name}</div><div style='flex:1'></div>
+<div class='nav'><div class='logo'></div>{nav_name}<div style='flex:1'></div>
  {''.join(f"<div class='bar' style='width:{w}px;height:7px;background:rgba(255,255,255,.22);margin-left:22px'></div>" for w in (46, 52, 40))}
  <div style='width:86px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.3);margin-left:24px'></div></div>
 <div class='pill'>UPTIME MONITORING FOR ONE-PERSON TEAMS</div>
@@ -154,7 +161,7 @@ def generic_page(name):
 <div class='cta'><div class='btn'><div class='bar' style='width:80px;height:8px;background:rgba(255,255,255,.9);margin:0'></div></div><div class='ghost'></div></div>
 <div class='phone'><div class='scr'>
  <div style='font:300 44px Inter;margin-top:34px;letter-spacing:-.02em'>3:12</div>
- <div style='font:700 13px Inter;letter-spacing:.14em;margin-top:26px'>{name.upper()}</div>
+ {phone_name}
  <div style='font:600 11px Inter;letter-spacing:.12em;color:#9AA3C7;margin-top:6px'>INCOMING CALL</div>
  <div style='font:600 11.5px Inter;color:#FCA5A5;margin-top:16px'>app.yourproject.com is down</div>
  <div style='position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:space-around'>
@@ -178,6 +185,7 @@ asset(
         "nightowl": generic_page("Nightowl"),
         "upalert": generic_page("UpAlert"),
         "wakecall": generic_page("WakeCall"),
+        "covered": generic_page("Nightwatch", covered=True),
     },
     seed=201,
     css=GEN_CSS,
@@ -198,7 +206,13 @@ def tinyrows(widths, x, y):
     return f"<div class='abs' style='left:{x}px;top:{y}px'>" + "".join(f"<div class='tiny' style='width:{w}px'></div>" for w in widths) + "</div>"
 
 
-def impeccable_page():
+def impeccable_page(covered=False):
+    """covered：遮名那一态（P56 胶带下、P65 与一般版同屏），页眉的名字换成实心色块，其余不动。"""
+    head_name = (
+        "<div style='width:96px;height:14px;border-radius:3px;background:#4A505C'></div>"
+        if covered
+        else "<div style='font:600 15px Inter;letter-spacing:.01em'>Nightwatch</div>"
+    )
     marks = "".join(f"<div class='mk' style='background:{'#3FB950' if k < 28 else '#F85149'}'></div>" for k in range(30))
     services = "".join(
         f"<div style='display:flex;align-items:center;gap:8px;border-top:1px solid #23262E;padding:7px 0'><span style='width:7px;height:7px;border-radius:50%;background:{c}'></span><div class='tiny' style='width:{w}px;margin:0'></div><div style='flex:1'></div><div class='tiny' style='width:40px;margin:0'></div></div>"
@@ -206,7 +220,7 @@ def impeccable_page():
     )
     return f"""<div class='root imp' style='position:absolute;inset:0'>
 <div class='top'><div style='width:14px;height:14px;border:2px solid #D7DAE0;border-radius:3px;margin-right:9px'></div>
- <div style='font:600 15px Inter;letter-spacing:.01em'>Nightwatch</div><div style='flex:1'></div>
+ {head_name}<div style='flex:1'></div>
  <span class='sd'>SAMPLE DATA</span>{''.join(f"<div class='tiny' style='width:{w}px;margin:0 0 0 16px'></div>" for w in (36, 42, 30))}
  <div style='margin-left:16px;width:62px;height:22px;border:1px solid #3A3F4A;border-radius:3px'></div></div>
 <h1 class='hl'>Your site goes down.<br>Your phone rings.</h1>
@@ -229,7 +243,7 @@ def impeccable_page():
 </div>"""
 
 
-asset("A-impec", GW, GH, impeccable_page(), seed=202, css=IMP_CSS)
+asset("A-impec", GW, GH, {"": impeccable_page(), "covered": impeccable_page(covered=True)}, seed=202, css=IMP_CSS)
 
 # A-marks：30 格放大，叠加层按格点亮
 MW, MH = box(710, 202)

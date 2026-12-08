@@ -29,7 +29,7 @@ TAG = "「Illustration · recreated from a public test」"
 SCREEN = {
     "A-brief": ("「the brief」（审稿无英文原文：需求卡）；「Uptime monitor for solo engineers: 2 failed checks in a row → it calls your phone」", STICKY),
     "A-generic": (
-        f"「UPTIME MONITORING FOR ONE-PERSON TEAMS」「Your site goes down at 3am. Your phone rings.」{TAG}；名字按口播换：Nightwatch → PingPal → Nightowl（P03），UpAlert → WakeCall（P56）；三卡「A phone call, not a notification / Checks every 30 seconds / Two strikes before it calls」（P22 画面）；手机样机「3:12」「INCOMING CALL」「app.yourproject.com is down」（审稿无英文原文：来电画面，取自《改稿选材清单》对原片的描述）；价格栏只画「$」",
+        f"「UPTIME MONITORING FOR ONE-PERSON TEAMS」「Your site goes down at 3am. Your phone rings.」{TAG}；名字按口播换：Nightwatch → PingPal → Nightowl（P03），UpAlert → WakeCall（P56）；三卡「A phone call, not a notification / Checks every 30 seconds / Two strikes before it calls」（P22 画面）；手机样机「3:12」「INCOMING CALL」「app.yourproject.com is down」（审稿无英文原文：来电画面，取自《改稿选材清单》对原片的描述）；价格栏只画「$」；P65「Cover the name.」起换遮名态（页眉和手机来电上的名字换成实心色块，来电图标、时间、来电提示和报警网址不变）",
         f"{ILL}；按公开测试重建（深色，P55 口播「both dark」）",
     ),
     "A-2min": ("「under 2 minutes (as reported)」", STICKY),
@@ -41,7 +41,7 @@ SCREEN = {
     "A-r22": ("无字：圈出一般版三张等大卡片", LOOP),
     "A-r55": ("「both dark, with similar headlines」（口播 P55）", STICKY + "（浅珊瑚纸）"),
     "A-impec": (
-        f"「Nightwatch」「Your site goes down. Your phone rings.」（审稿无英文原文：标题相近）；「Every mark is one check, thirty seconds apart. All thirty marks are fifteen minutes.」「28 checks up / 2 failed」「One failure is not enough to call.」；「SAMPLE DATA」（审稿无英文原文：示意资料标明，P38 回答）；{TAG}",
+        f"「Nightwatch」「Your site goes down. Your phone rings.」（审稿无英文原文：标题相近）；「Every mark is one check, thirty seconds apart. All thirty marks are fifteen minutes.」「28 checks up / 2 failed」「One failure is not enough to call.」；「SAMPLE DATA」（审稿无英文原文：示意资料标明，P38 回答）；{TAG}；P56 胶带贴稳起到胶带淡出、P65 起到片尾换遮名态（页眉名字换成实心色块）",
         f"{ILL}；按公开测试重建",
     ),
     "A-marks": ("同上三句（放大插图），30 格按口播逐格点亮（叠加层 + wipe）", ILL),
