@@ -25,7 +25,7 @@
 | 小炸画法 | 故意潦草的涂鸦，**只能在这个风格上精修**，不换画风。粗线贴纸：黑线粗细以 `zig-bold-base.png` 为准，头发填实成一团重黑，衬衫饱和珊瑚色平涂，无蜡笔颗粒、无渐变 |
 | 贴纸感 | 小炸和每个手绘物件都是贴纸：14–18 px 白边加黑色硬投影 |
 | 纸面 | 米白纸 `#FEF8EF`。极淡方格的撕边纸加两条淡黄胶带可用，放在哪随骨架 |
-| 大字 | Anton，近黑，全大写，3–5 个英文词。字高下限：K1、K5 两行 120 px；K2（文字区窄）和顶上一行的 K3、K4、K6 先按 110 px，叠字工具升级后在真实搜索结果里实测再定 |
+| 大字 | Anton，近黑，全大写，3–5 个英文词。字高下限：K1、K5 两行 120 px；K2（文字区窄）和顶上一行的 K3、K4、K6 先按 110 px（试点的 K4 实出 118 px，168 px 小图和搜索结果页里读得出；其他几种还没实测） |
 | 高亮框 | 每张只有一个，样式不变：YouTube 红底白字，黑描边 9 px，黑色硬投影偏移 13 px，圆角 14，整框旋转 2°，框内 45° 斜线底纹（线距 14、线宽 3、色 `#B00000`）。框里只放数字或反差词 |
 | 颜色 | 米白、近黑 `#141414`、YouTube 红 `#FF0000`、珊瑚色 `#FE8059`。官方标志保留原色，只出现在标志本身 |
 | 红色衬底 | 每张一块手绘红色色块，垫在主角或“赢家”身后。位置随骨架 |
@@ -178,14 +178,14 @@ TTTTTTTTT[BOX]TTTTTTT
 
 1. 发布编辑给每套写设计卡（第二节），附中文。
 2. 按[生图提示词模板](生图提示词模板.md)填 7 个空，交生图员画无字底图。
-3. 叠字：K1 用 [tools/thumbnail/compose.py](../../../tools/thumbnail/README.md) 按本目录的 `template.json` 叠。K2–K6 要等叠字工具升级（第七节）。升级前，K2–K6 只出概念稿给主编看：字、标签、标志用网页手工叠，不进正式发布包。
+3. 叠字：K1–K6 都用 [tools/thumbnail/compose.py](../../../tools/thumbnail/README.md) 按本目录的 `template.json` 叠大字、红框、小标签和官方标志（命令见第七节）。检查项全过（退出码 0）的图才进发布包。
 4. 检查：168×94 小图放在浅色和深色背景上，看设计卡第 7 项的三样认不认得出；时长区只盖到衣服或纸；用 `tools/youtube-research` 的 `mock` 放进真实搜索结果页。
 
 ## 六、文件
 
 | 文件 | 是什么 | 来源 |
 |---|---|---|
-| `template.json` | 叠字模板：画布、字体、字高、版式、高亮框、颜色、检查阈值。`compose.py` 只认这份。现在只描述 K1，边界见「文字区和角色区」 | 按主编定稿的规范写，数值从 E 定稿图量出 |
+| `template.json` | 叠字模板：画布、字体、K1–K6 版式（`layouts`）、高亮框、标志小牌、小标签、颜色、检查阈值。`compose.py` 只认这份。边界见「文字区和角色区」 | 按主编定稿的规范写，数值从 E 定稿图量出 |
 | `Anton-Regular.ttf` | 大字字体 Anton Regular，2.116 版 | Google Fonts，SIL Open Font License 1.1，许可证全文在 `OFL.txt` |
 | `OFL.txt` | Anton 的许可证 | 随字体分发必须附带 |
 | `zig-bold-base.png` | 小炸 E 版（粗线贴纸加红色衬底）的**无字底图**（1671×941）。生图时唯一的参照图，只用来定小炸的样子和画法，不定构图 | 第一期缩略图试稿。主编先选了 C 款马克笔细线，放进真实搜索结果页模拟后嫌线条太细、画面单薄，2026-12-06 在加粗试稿 A–E 里定稿 E |
@@ -202,44 +202,58 @@ a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab  Anton-Regular.
 
 两张图是 AI 生成的，没有脚本能逐字节重出，所以直接进 Git，和动作库预览图一样。按主编 2026-12-06 的派单处理（章程「存储与目录」里，贴图默认留本机大文件库）。
 
-## 七、待改清单：template.json、compose.py 和第 11 步（这次不改）
+## 七、叠字工具：已支持 K1–K6
 
-这次只改规范和提示词，代码不动。K2–K6 要正式出图，下面几项要先做完。
+2026-12-07 的待改清单已全部完成：`template.json` 加了 `layouts`（K1–K6）、`logo`、`label` 和对应检查项；`compose.py`、`tools/youtube-upload/repackage.py` 和第 11 步提示词已照改。参数和检查项的完整说明见 [tools/thumbnail](../../../tools/thumbnail/README.md)。
 
-**`template.json`**
+**命令**（在仓库根目录运行）：
 
-1. 新增 `layouts`，K1–K6 各一段：文字区矩形、行数（两行或一行）、对齐方式、字高范围、标签位、标志位。现在的 `text.left`、`text.max_right`、`text.line1_cap_top` 挪进 `layouts.K1`，数值不变。
-2. K2 和顶上一行版式（K3、K4、K6）的字高下限，先按 110 px 写，概念稿和真实搜索结果实测后再定。
-3. 新增 `logo`：白色小牌的圆角、内边距、描边、硬投影，标志最小高度 90 px，每张最多个数（K6 为 5，其余为 2）。
-4. 新增 `label`：卡片小标签的字体（Anton 或等宽）、建议字高 36 px、最小字高 24 px、颜色。
-5. `checks` 加三项：标志不小于最小高度；标签和标志不压到墨；每个文字区单独算大字对比度。
+```bash
+T=channels/raychui/thumbnail/template.json
 
-**`tools/thumbnail/compose.py`**
+# 两行版式 K1、K2、K5：框在第 2 行
+uv run tools/thumbnail/compose.py text --template $T --base <无字底图> \
+  --layout K5 --line1 'STILL ON' --line2 '[MAX]?' --label 'LOW@405,463,100,46:cap=40' \
+  --out-dir <输出目录> --name a
 
-1. 加 `--layout K1…K6`，按模板的 `layouts` 取文字区。不传时按 K1，现有命令照常可用。
-2. 压墨检测从“每行的右边界”改成“文字矩形里不压墨”，这样顶上横排和右侧文字也能查。
-3. `--logo` 可以给多个，每个指定槽位名或坐标，自动加白色小牌。
-4. 加 `--label 文字@槽位`，叠卡片小标签。
-5. 一行版式支持红框在行中间，例如 `DEFAULT IS [MEDIUM]`。
-6. 对比页和 168 px 小图不变，检查项按所选骨架的文字区算。
-7. 回归：K1 用 `zig-bold-base.png` 重跑，和 `zig-bold-final.png` 逐像素一致。
+# 一行版式 K3、K4、K6：只给 --line1，框可以在行首、行中、行尾
+uv run tools/thumbnail/compose.py text --template $T --base <无字底图> \
+  --layout K3 --line1 'GO [3x] FASTER' \
+  --label 'OPUS 5@left' --label 'OPUS 5.5@right' \
+  --logo <官方标志.png>@420,540 --logo <另一个标志.png>@730,540 \
+  --out-dir <输出目录> --name b
+```
 
-**`prompts/11-发布包.md` 第 7 节**
+| 参数 | 写法 |
+|---|---|
+| `--layout` | `K1`–`K6`，不传按 K1（旧的 K1 命令照常可用） |
+| 高亮框 | 全图有且只有一个，用方括号写在字里。一行版式可写在行中间 |
+| `--logo`（可重复） | `PNG@槽位名` 或 `PNG@x,y[,高]`，自动加白色小牌；标志高不低于 90 px；K6 最多 5 个，其余最多 2 个。不带 `@` 是旧用法：放在第 1 行字前 |
+| `--label`（可重复） | `文字@槽位名` 或 `文字@x,y,宽,高`，可接 `:cap=24,color=#FFFFFF,rotate=-8,font=mono,on=fill`。`on=fill` 用在色块上（例如红色爆炸贴里的 `NEW`）。字高最小 24 px |
 
-- 已随本规范改：7.1 的“表情、主题物”换成设计卡 7 项；7.2 生图交接改成填 7 个空，参照图只附 `zig-bold-base.png`。
-- 叠字工具升级后再改：7.4 的叠字参数按骨架写（`--layout`、多个 `--logo`、`--label`）；第 11 节清单加“同一期 3 套至少两种骨架”。
+**槽位名**（坐标在 `template.json` 的 `layouts.<骨架>`；底图的空位和槽位对不上时直接写坐标）：
 
-**`tools/youtube-upload/repackage.py`**（历史视频改版工具）
+| 骨架 | 标签槽位 | 标志槽位 |
+|---|---|---|
+| K1、K5 | 无 | `bottom-left` |
+| K2 | 无 | `object` |
+| K3 | `left`、`right` | `left`、`right` |
+| K4 | `card1`–`card4` | `bottom-left` |
+| K6 | 无 | `top-left`、`top-right`、`bottom-left`、`bottom-right`、`bottom` |
 
-1. 现在按 `thumbnail.expression` 和 `thumbnail.prop` 检查三套互不相同。改成按设计卡检查：加 `skeleton`、`action`、`symbols`，三套的骨架加动作、标志物互不相同，同一期至少两种骨架。
+同一侧的标签槽位和标志槽位会重叠，一起用时给标志写坐标。
 
-## 文字区和角色区（K1，现有叠字工具）
+**改版工具**：`package.json` 每套的 `thumbnail` 写设计卡的 `skeleton`、`action`、`symbols`；`repackage.py check` 查三套的文案、小炸动作、标志物互不相同，3 套至少两种骨架。整条都没写 `skeleton` 的旧材料仍按表情和主题物查。
 
-`compose.py` 按 `template.json` 的这几个数判断字能放多宽、有没有压到小炸：
+两条试点的实际叠字参数见各自的《改版说明.md》（`channels/raychui/repackage/20261207/videos/<视频 ID>/`）。
 
-- **文字区**：从左边距 `text.left`（56）到 `text.max_right`（720）。E 版小炸放大了，文字区比原 C 版（820）窄。
-- **角色区**：不写死框，按底图像素认。亮度低于 `ink.max_luminance`（170）或红减蓝大于 `ink.min_red_minus_blue`（60）的像素都算角色区，所以黑线、珊瑚色衬衫和身后的红块都算。白色贴纸边不算，由 `text.ink_gap`（18）留出来：每行字的右缘要离同高度最左边的角色像素至少 18 px，正好盖住 14–18 px 的白边，也让文字和红块之间留出米白间隔。
-- **字高**：`text.min_cap_height`（120）是硬下限，文案放不下就报「文案太长」，不再往小缩。写文案按频道档案「缩略图」的字符预算：第 1 行不超过 11 个字符，第 2 行连框不超过 7 个字符（按 E 的底图实测核对过）。
+## 文字区和角色区
+
+`compose.py` 按 `template.json` 的这几个数判断字能放多宽、有没有压到小炸和物件：
+
+- **文字区**：每个骨架在 `layouts.<骨架>` 里定左边距 `left`、右界 `max_right`、第 1 行顶 `line1_cap_top`、行数和对齐。例如 K1 是 56 到 720（E 版小炸放大了，比原 C 版的 820 窄）。
+- **墨（角色和物件）**：不写死框，按底图像素认。亮度低于 `ink.max_luminance`（170）或红减蓝大于 `ink.min_red_minus_blue`（60）的像素都算，所以黑线、珊瑚色衬衫、红块和淡黄胶带都算。白色贴纸边不算，由 `text.ink_gap`（18）留出来：每段字和红框右侧要离墨至少 18 px，正好盖住 14–18 px 的白边。
+- **字高**：各骨架的 `min_cap_height` 是硬下限（K1、K5 为 120，其余 110），放不下就报「文案太长」。K1 写文案按频道档案「缩略图」的字符预算：第 1 行不超过 11 个字符，第 2 行连框不超过 7 个字符（按 E 的底图实测核对过）；其他骨架以工具为准。
 
 ## 小炸造型的出处
 
