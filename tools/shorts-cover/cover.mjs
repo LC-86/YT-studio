@@ -78,7 +78,13 @@ async function cmdRender(pos, opt) {
   if (opt.register && !sticker.checked) throw new InputError('--register 只用于正式出图：去掉 --zig，贴纸先登记进清单');
 
   const { chromium } = await loadChromium();
-  const browser = await chromium.launch({ headless: true, channel: process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL });
+  const channel = process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL;
+  const browser = await chromium.launch({
+    headless: true,
+    channel,
+    // 本机检查切到完整版 Chromium 后，保持封面 Canvas 走软件绘制，避免 GPU 舍入造成逐字节测试偶发失败。
+    args: channel === 'chromium' ? ['--disable-accelerated-2d-canvas'] : undefined,
+  });
   let result;
   try {
     const page = await browser.newPage({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 1 });
