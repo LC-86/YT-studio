@@ -1,7 +1,16 @@
 {
   "videos": {
     "RDhpGoJcd9Q": {
-      "history": [],
+      "history": [
+        {
+          "at": "2026-12-08T01:38:52Z",
+          "event": "回读确认已是新值"
+        },
+        {
+          "at": "2026-12-08T01:38:58Z",
+          "event": "换上新缩略图"
+        }
+      ],
       "newText": {
         "title": "Opus 5.5 Effort Levels: Your Old Max Setting Is Burning Tokens",
         "description": "Opus 5.5 effort levels: medium is the new default, and an old max setting just burns more tokens.\nHere is the Opus 5.5 prompting guide in 11 points, plus 2 updates.\n\n• Claude effort levels explained: Opus 5.5 vs Opus 5 defaults, and why medium on 5.5 already matches or beats Opus 5 on high in Anthropic's coding and document tests.\n• An Opus 5.5 effort level comparison you can run yourself: one weekly task at low, medium and high, then ask Claude which result is closest to what you want.\n• Opus 5.5 max effort and xhigh: Anthropic's advice is to leave them off unless your own tests show a real, significant gain in quality.\n• Why \"think carefully\" is now prompt debt, and CLAUDE.md best practices for telling it when to stop and ask you.\n• Checklist files, subagents and time budgets for long tasks, plus which file Claude Code reads now: CLAUDE.md or AGENTS.md.\n\nChapters\n00:00 Why Old Prompts Slow Opus 5.5 Down\n00:40 Effort Levels: Medium Is the New Default\n01:36 Compare Low, Medium and High Yourself\n02:34 Switch Effort Without Losing the Cache\n03:34 Task, Finish Line and Stop Condition\n04:37 Delete \"Think Carefully\": Prompt Debt\n05:31 Ask for Reasons, Not Its Reasoning\n06:17 Design: Ban the Styles You Don't Want\n07:09 CLAUDE.md Best Practices: When to Stop\n08:08 Track Long Tasks in a Checklist File\n09:05 Split Huge Tasks Across Subagents\n09:55 Give It a Time Budget\n10:57 Claude Code Now Reads AGENTS.md\n11:52 A Usage Reset You Could Bank (Expired)\n12:15 What the Prompting Guide Really Says\n\nSources\n• Anthropic, the official prompting guide for Claude Opus 5.5. The effort defaults, the official test results and points 1 to 11 are as described in this guide. Points 12 and 13 are recent Claude updates, not part of the guide.\n\nNotes\nThe payment migration, the \"check every service\" prompt and the twenty-minute budget are examples. That the reasoning check is there to prevent model distillation is the narrator's guess; Anthropic did not give a reason. The free usage reset in point 13 was only valid until October 23 and has expired. The remark about OpenAI pausing new subscriptions describes the situation when the video was made.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#Opus55EffortLevels #ClaudeAI #PromptEngineering #ClaudeCode",
@@ -27,11 +36,22 @@
         ]
       },
       "thumbnailOnly": false,
-      "status": "标题未换、缩略图未换",
+      "status": "标题已换、缩略图已换",
       "text": {
-        "state": "unconfirmed",
+        "state": "new",
         "target": "new",
-        "at": "2026-12-07T15:55:45Z"
+        "at": "2026-12-08T01:38:52Z"
+      },
+      "thumbnail": {
+        "state": "new",
+        "target": "new",
+        "at": "2026-12-08T01:38:58Z",
+        "sha256": "7dcc3ef6d34f5a6159fa658c58962e0e835bcd72a4449373d88e1c34fcd2e314"
+      },
+      "readback": {
+        "at": "2026-12-08T01:39:00Z",
+        "matched": true,
+        "mismatch": []
       }
     },
     "yrp9mIYF1zM": {
@@ -39,6 +59,10 @@
         {
           "at": "2026-12-07T15:56:05Z",
           "event": "换上去掉禁用行的描述（只换封面）"
+        },
+        {
+          "at": "2026-12-08T01:39:09Z",
+          "event": "换上新缩略图"
         }
       ],
       "newText": {
@@ -58,17 +82,22 @@
         ]
       },
       "thumbnailOnly": true,
-      "status": "描述已换、缩略图未换",
+      "status": "描述已换、缩略图已换",
       "text": {
         "state": "new",
         "target": "new",
         "at": "2026-12-07T15:56:05Z"
       },
       "thumbnail": {
-        "state": "unconfirmed",
+        "state": "new",
         "target": "new",
-        "at": "2026-12-07T15:56:05Z",
-        "sha256": "9abb843bb797e6491dcfbcae6e30ef05db052ba9ec95b8896af31310a6437c74"
+        "at": "2026-12-08T01:39:09Z",
+        "sha256": "25726b873bc4d5000dd13e849def21e35dda6d31d83c15629b231ecd82f4f283"
+      },
+      "readback": {
+        "at": "2026-12-08T01:39:11Z",
+        "matched": true,
+        "mismatch": []
       }
     }
   }
