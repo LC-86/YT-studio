@@ -1,0 +1,1053 @@
+{
+ "version": 1,
+ "episode": "02-impeccable",
+ "window": {
+  "from": 231.0,
+  "to": 294.8,
+  "paras": [
+   "P18",
+   "P19",
+   "P20",
+   "P21",
+   "P22"
+  ]
+ },
+ "canvas": {
+  "note": "样片画布 4160×2340，两行。第一行（小炸脚下 y=1170，取景中心 y=840）从左到右：A 开场页（x 160–1250，页高跨到第二行，三张功能卡在 y 1119–1289）、C 检查清单（x 1480–1732 的四张便签）和原则板（x 2040–2480）、E 报纸（x 2800–3340）。第二行：E′ AI 功能区（x 1760–2530，小炸脚下 y=1830，取景中心 y=1500）在原则板下方偏右；A′ 是开场页的下半（小炸脚下 y=1600，取景中心 y=1270，三张功能卡落在画面中间）。小炸只走路、不坐纸飞机，顺时针绕一圈：A 右侧 → C → 走过报纸 → 斜着往左下到 AI 功能区右侧 → 沿一条微微上坡的直线走回 A′。整片里这块就是 A、C 两站的「中心」：开场页和检查清单并排，每条检查往外伸一片自己的例子和反例（第二条伸向右边和右下），讲完沿下一行回到开场页对照，再回 C 讲下一条；其他检查的例子摆在中心的上下左右，互不压。"
+ },
+ "units": [
+  {
+   "id": "U-check2",
+   "title": "第二条检查：主次分明（One clear hero）",
+   "paras": [
+    "P18",
+    "P19",
+    "P20",
+    "P21",
+    "P22"
+   ],
+   "takeaway": "一页只能有一个主角：最重要的那样东西要明显更大，其余给它让位；三张一样大的卡等于没有重点。",
+   "logic": "提问（B01–B03：清单第 2 条被拍大，秒表三秒）→ 原则（B04–B06：书和 Contrast，两个方块一推一大一小）→ 生活例子（B07–B10：报纸头条最大，再变大、小新闻让位）→ AI 反例（B11–B15：三张等大卡、等号、视线打转）→ 回扣（B16–B19：回到开场页，同样的等大虚线，来电卡放大又被按回原样）。全程用已有的东西变大、变小、被圈出来讲。",
+   "beats": [
+    {
+     "id": "B01",
+     "para": "P18",
+     "at": "P18:now-0.5",
+     "role": "提问",
+     "says": "第二条检查：人能不能一眼看出什么最重要？",
+     "viewer": "〔提问〕开场页还在纸上；小炸转身走向它右边那列检查清单，第二条要开讲了。",
+     "sketch": "sketches/B01.svg",
+     "frame": {
+      "station": "A→C（开场页 → 检查清单）",
+      "camera": "跟走",
+      "zigHeightPx": 600,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P18:now"
+      }
+     ],
+     "visuals": [],
+     "sfx": [],
+     "leaves": "开场页退到画面左缘只露右边一条；镜头停在检查清单和还空着的原则板前。"
+    },
+    {
+     "id": "B02",
+     "para": "P18",
+     "at": "P18:tell",
+     "role": "提问",
+     "says": "什么最重要？清单第 2 条「One clear hero」被拍大，其余三条缩小。",
+     "viewer": "〔提问〕第二条检查叫 One clear hero：一样东西变大、其余变小，就是这一段要讲的事。",
+     "sketch": "sketches/B02.svg",
+     "frame": {
+      "station": "C 检查清单",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P18:matters-0.3"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "C-l2",
+       "what": "清单第 2 条便签「2 · One clear hero」",
+       "change": "变化",
+       "how": "长大",
+       "at": "P18:matters",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：paper-C-l2.png（v4 便签原图）",
+       "note": "以左缘中点为轴放大到 1.3 倍，压在 1、3 号便签边上"
+      },
+      {
+       "id": "C-l-rest",
+       "what": "清单第 1、3、4 条便签",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P18:most",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：paper-C-l1.png、paper-C-l3.png、paper-C-l4.png",
+       "note": "各自以左缘中点为轴缩到 0.75 倍，透明度降到 0.55，给第 2 条让位"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P18:matters-0.07",
+       "tier": "重音",
+       "kind": "纸张拍落（短）",
+       "src": "sfx/kenney/book-place-1.wav",
+       "relDb": -15
+      }
+     ],
+     "leaves": "第 2 条保持放大，当这一章的标题；1、3、4 条缩小变淡，留在原处当痕迹。"
+    },
+    {
+     "id": "B03",
+     "para": "P19",
+     "at": "P19:ask-0.2",
+     "role": "提问",
+     "says": "问问自己：三秒内，看得出这一页最想说什么吗？",
+     "viewer": "〔提问〕三秒是尺子：秒表走完三格，就该看懂一页的重点。",
+     "sketch": "sketches/B03.svg",
+     "frame": {
+      "station": "C 原则板",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "think",
+       "facing": "right",
+       "at": "P19:ask"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "stopwatch",
+       "what": "秒表",
+       "change": "出场",
+       "how": "画出",
+       "at": "P19:within",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：秒表线稿（表盘 160×180，单独一层）",
+       "note": "线条顺着表圈画出来，在原则板右上角"
+      },
+      {
+       "id": "stopwatch",
+       "what": "秒表指针",
+       "change": "变化",
+       "how": "序列帧",
+       "at": "P19:seconds",
+       "dur": 2.6,
+       "trigger": "z1",
+       "asset": "新做：秒表指针 4 帧（0、1、2、3 秒）",
+       "note": "指针一秒跳一格，跳满三格"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P19:seconds",
+       "tier": "轻声",
+       "kind": "秒表滴答三下",
+       "src": "新做：机械秒表三下清脆滴答，每秒一下，约 2.2 秒",
+       "relDb": -22
+      }
+     ],
+     "leaves": "秒表停在 3 秒的位置，下一拍开头淡出；清单不动。"
+    },
+    {
+     "id": "B04",
+     "para": "P19",
+     "at": "P19:say~+0.1",
+     "role": "铺垫",
+     "says": "《The Non-Designer's Design Book》，作者 Robin Williams——设计师，不是那位演员。",
+     "viewer": "〔原则〕这条原则有出处：一本写给非设计师的设计书。",
+     "sketch": "sketches/B04.svg",
+     "frame": {
+      "station": "C 原则板",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P19:nondesigner's-0.3"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "right",
+       "at": "P19:robin-0.2"
+      },
+      {
+       "id": "z3",
+       "action": "shrug",
+       "facing": "right",
+       "at": "P19:designer"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "stopwatch",
+       "what": "秒表",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P19:in",
+       "dur": 0.3,
+       "trigger": "z1",
+       "asset": "新做：秒表线稿（同 B03）",
+       "note": "秒表连指针一起淡掉，腾出右上角"
+      },
+      {
+       "id": "williams-cover",
+       "what": "书封示意（标 Illustration）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P19:nondesigner's",
+       "dur": 0.25,
+       "trigger": "z1",
+       "asset": "新做：由 C-williams.png 拆出书封层（180×240，左下角 Illustration）",
+       "note": "拍在原则板左上，落下时轻微回弹"
+      },
+      {
+       "id": "williams-name",
+       "what": "「Robin Williams」字条",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P19:robin",
+       "dur": 0.8,
+       "trigger": "z2",
+       "asset": "新做：由 C-williams.png 拆出「Robin Williams」字条层（240×60）",
+       "note": "从左往右擦出，在书封右边"
+      },
+      {
+       "id": "williams-note",
+       "what": "「the designer, not the actor」小字",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P19:not",
+       "dur": 0.6,
+       "trigger": "z3",
+       "asset": "新做：「the designer, not the actor」小字条（240×30）",
+       "note": "名字下面一行小字，从左往右擦出"
+      }
+     ],
+     "sfx": [],
+     "leaves": "书封、名字和小字留在原则板上半；秒表已淡出。"
+    },
+    {
+     "id": "B05",
+     "para": "P19",
+     "at": "P19:makes",
+     "role": "拆开",
+     "says": "她把「对比」列为核心原则之一。",
+     "viewer": "〔原则〕这条原则叫 Contrast（对比）。",
+     "sketch": "sketches/B05.svg",
+     "frame": {
+      "station": "C 原则板",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P19:makes"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "williams-contrast",
+       "what": "「Contrast」字条",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P19:contrast",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：由 C-williams.png 拆出「Contrast」字条层（240×70）",
+       "note": "名字下方，字比名字大一号"
+      },
+      {
+       "id": "williams-contrast",
+       "what": "「Contrast」被圈出",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P19:core",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色手画圈（底座 path 的 draw 轨道，同素材交接 loop() 写法）",
+       "note": "珊瑚色手画圈绕「Contrast」一圈"
+      }
+     ],
+     "sfx": [],
+     "leaves": "「Contrast」带着珊瑚圈留下；书封和名字不动，成为这一块的背景。"
+    },
+    {
+     "id": "B06",
+     "para": "P19",
+     "at": "P19:principles~+0.02",
+     "role": "拆开",
+     "says": "两样东西重要性不同，视觉上的差别就要大到一眼能看出。",
+     "viewer": "〔原则〕两个一样大的方块分不出主次；一推，一个变大一个变小，主次立刻分明。",
+     "sketch": "sketches/B06.svg",
+     "frame": {
+      "station": "C 原则板",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P19:principles~+0.02"
+      },
+      {
+       "id": "z2",
+       "action": "push",
+       "facing": "right",
+       "at": "P19:big-0.25"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "C-squares",
+       "what": "两个一样大的藏青方块",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P19:two",
+       "dur": 0.2,
+       "trigger": "z1",
+       "asset": "新做：两个藏青实心方块（各 100×100，分两层）",
+       "note": "并排拍在原则板下半"
+      },
+      {
+       "id": "C-square-L",
+       "what": "左边方块变大",
+       "change": "变化",
+       "how": "长大",
+       "at": "P19:big",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：同 C-squares 左块",
+       "note": "以左下角为轴放大到 2.1 倍"
+      },
+      {
+       "id": "C-square-R",
+       "what": "右边方块被挤小",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P19:big",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：同 C-squares 右块",
+       "note": "以右下角为轴缩到 0.5 倍，像被大方块挤小"
+      }
+     ],
+     "sfx": [],
+     "leaves": "一大一小两个方块留在原则板下半；整块原则板（书封、Contrast、大小方块）原样留到镜头离开。"
+    },
+    {
+     "id": "B07",
+     "para": "P20",
+     "at": "P19:once~+0.07",
+     "role": "举例",
+     "says": "报纸头版就是这么做的。",
+     "viewer": "〔生活例子〕生活里的例子：一张报纸头版，就摆在大小方块旁边。",
+     "sketch": "sketches/B07.svg",
+     "frame": {
+      "station": "C→E 原则板 → 报纸",
+      "camera": "跟走",
+      "zigHeightPx": 580,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P19:once~+0.07"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "news-sheet",
+       "what": "报纸底版（报头 DAILY NEWS、空着的头条位、三栏小新闻）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P20:newspaper",
+       "dur": 0.8,
+       "trigger": "z1",
+       "asset": "新做：按 E-news.png 版式重画的报纸底版层（540×420，右下角 Illustration）",
+       "note": "从画面右外侧滑到原则板右边停下；镜头跟走同时略拉远到 1.16 倍，让方块和报纸同框"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P20:newspaper-0.1",
+       "tier": "轻声",
+       "kind": "纸面滑过",
+       "src": "sfx/kenney/card-shove-1.wav",
+       "relDb": -21
+      }
+     ],
+     "leaves": "报纸停在原则板右边，头条位还空着；大小方块仍在画面左侧。"
+    },
+    {
+     "id": "B08",
+     "para": "P20",
+     "at": "P20:this~+0.06",
+     "role": "举例",
+     "says": "头条永远最大。",
+     "viewer": "〔生活例子〕最大的那条，就是最重要的那条。",
+     "sketch": "sketches/B08.svg",
+     "frame": {
+      "station": "E 报纸",
+      "camera": "停住",
+      "zigHeightPx": 580,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P20:top-0.3"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "news-headline",
+       "what": "头条「Typhoon makes landfall tomorrow」和配图",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P20:top",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：头条层（大标题 + 配图，500×190）",
+       "note": "从左往右擦出，占报纸上半"
+      }
+     ],
+     "sfx": [],
+     "leaves": "头条占住报纸上半，小新闻挤在下面。"
+    },
+    {
+     "id": "B09",
+     "para": "P20",
+     "at": "P20:walk",
+     "role": "举例",
+     "says": "走过去瞄一眼，就知道今天发生了什么。",
+     "viewer": "〔生活例子〕一眼就够：视线只落在头条上。",
+     "sketch": "sketches/B09.svg",
+     "frame": {
+      "station": "E 报纸（走过）",
+      "camera": "跟走",
+      "zigHeightPx": 600,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P20:walk"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P20:what"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "eye-line",
+       "what": "视线虚线（小炸眼睛 → 头条）",
+       "change": "出场",
+       "how": "画出",
+       "at": "P20:glance",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色虚线视线（路径）",
+       "note": "走到报纸正前方时从眼睛画到头条"
+      },
+      {
+       "id": "eye-line",
+       "what": "视线虚线",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P20:once~",
+       "dur": 0.3,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色虚线视线（同上）",
+       "note": "走过去就淡掉"
+      }
+     ],
+     "sfx": [],
+     "leaves": "视线淡掉；小炸停在报纸右边，回头点头。"
+    },
+    {
+     "id": "B10",
+     "para": "P20",
+     "at": "P20:so",
+     "role": "举例",
+     "says": "所以一页只给一个主角，其余都给它让位。",
+     "viewer": "〔生活例子〕主角变大、其余缩小让位——和原则板上的大小方块是同一件事。",
+     "sketch": "sketches/B10.svg",
+     "frame": {
+      "station": "E 报纸",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "push",
+       "facing": "left",
+       "at": "P20:hero-0.2"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "news-headline",
+       "what": "头条变大",
+       "change": "变化",
+       "how": "长大",
+       "at": "P20:hero",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：头条层（同 B08）",
+       "note": "以上沿中点为轴放大到 1.15 倍，略撑出报纸左右边，往下压"
+      },
+      {
+       "id": "news-small",
+       "what": "三栏小新闻缩小让位",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P20:makes",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：三栏小新闻层（500×120，从报纸底版拆出）",
+       "note": "以底边中点为轴缩到 0.7 倍"
+      }
+     ],
+     "sfx": [],
+     "leaves": "报纸定格在「头条更大、小新闻缩小」，留在第一行右边。"
+    },
+    {
+     "id": "B11",
+     "para": "P21",
+     "at": "P20:it~+0.06",
+     "role": "对比",
+     "says": "再看一个典型 AI 页面的功能区。",
+     "viewer": "〔AI 反例〕换到 AI 做的页面：一块写着 Features 的功能区，还空着。",
+     "sketch": "sketches/B11.svg",
+     "frame": {
+      "station": "E→E′ 报纸 → AI 功能区",
+      "camera": "跟走",
+      "zigHeightPx": 600,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "left",
+       "at": "P20:it~+0.06"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "E-frame",
+       "what": "AI 页功能区框和标题「Features」（标 Illustration）",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P21:features",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：功能区框 + 标题「Features」+ 右下角 Illustration（770×565）",
+       "note": "小炸斜着往左下走时，框从左往右擦出"
+      }
+     ],
+     "sfx": [],
+     "leaves": "报纸留在右上方画外；功能区的框和标题在第二行等着。"
+    },
+    {
+     "id": "B12",
+     "para": "P21",
+     "at": "P21:three-0.2",
+     "role": "对比",
+     "says": "三张卡，一样大，每张一个小图标。",
+     "viewer": "〔AI 反例〕三张卡完全等大——虚线量给你看；小图标也都一样。",
+     "sketch": "sketches/B12.svg",
+     "frame": {
+      "station": "E′ AI 功能区",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P21:three-0.15"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "left",
+       "at": "P21:all"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "E-card1",
+       "what": "第 1 张卡（无标题）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P21:cards",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：E-card1.png 去掉标题字的卡面（200×475）",
+       "note": "从上方滑落到位"
+      },
+      {
+       "id": "E-card2",
+       "what": "第 2 张卡（无标题）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P21:cards+0.15",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：E-card2.png 去掉标题字的卡面（200×475）",
+       "note": "比第 1 张晚 0.15 秒"
+      },
+      {
+       "id": "E-card3",
+       "what": "第 3 张卡（无标题）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P21:cards+0.3",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：E-card3.png 去掉标题字的卡面（200×475）",
+       "note": "比第 1 张晚 0.3 秒"
+      },
+      {
+       "id": "E-guides",
+       "what": "等大虚线（三卡上沿、下沿）",
+       "change": "出场",
+       "how": "画出",
+       "at": "P21:same",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：珊瑚色等大虚线（路径：上下两条横线 + 两端短竖线）",
+       "note": "从左往右画过三张卡"
+      },
+      {
+       "id": "E-icons",
+       "what": "三个小图标被圈出",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P21:little",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：珊瑚色手画圈（底座 path 的 draw 轨道，同素材交接 loop() 写法）",
+       "note": "三个小圈依次圈住卡上的图标"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P21:cards",
+       "tier": "轻声",
+       "kind": "三张纸卡依次轻落",
+       "src": "新做：三下很轻的纸卡落桌声，间隔 0.15 秒，约 0.9 秒",
+       "relDb": -22
+      }
+     ],
+     "leaves": "三张等大卡、等大虚线和图标圈留在功能区。"
+    },
+    {
+     "id": "B13",
+     "para": "P21",
+     "at": "P21:icon~",
+     "role": "对比",
+     "says": "Lightning fast. Enterprise secure. Built to scale.",
+     "viewer": "〔AI 反例〕三句口号一句比一句响，可字一样大、位置一样。",
+     "sketch": "sketches/B13.svg",
+     "frame": {
+      "station": "E′ AI 功能区",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cheer",
+       "facing": "left",
+       "at": "P21:lightning-0.2"
+      },
+      {
+       "id": "z2",
+       "action": "cheer",
+       "facing": "left",
+       "at": "P21:built-0.3"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "E-title1",
+       "what": "标题「Lightning Fast」",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P21:lightning",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：标题字层「Lightning Fast」（200×50）",
+       "note": "第 1 张卡标题位擦出"
+      },
+      {
+       "id": "E-title2",
+       "what": "标题「Enterprise Secure」",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P21:enterprise",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：标题字层「Enterprise Secure」（200×50）",
+       "note": "第 2 张卡标题位擦出"
+      },
+      {
+       "id": "E-title3",
+       "what": "标题「Built to Scale」",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P21:built",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：标题字层「Built to Scale」（200×50）",
+       "note": "第 3 张卡标题位擦出"
+      }
+     ],
+     "sfx": [],
+     "leaves": "三张卡标题齐了，样子完全对称；小炸的欢呼是反讽。"
+    },
+    {
+     "id": "B14",
+     "para": "P21",
+     "at": "P21:they",
+     "role": "对比",
+     "says": "它们看起来一样重要。",
+     "viewer": "〔AI 反例〕卡与卡之间画上等号：三者一样重。",
+     "sketch": "sketches/B14.svg",
+     "frame": {
+      "station": "E′ AI 功能区",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P21:they"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "E-equals",
+       "what": "卡缝里两个等号",
+       "change": "出场",
+       "how": "画出",
+       "at": "P21:equally",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：两个珊瑚色手写等号（路径，各约 30×24）",
+       "note": "两个等号依次画在卡缝中间"
+      }
+     ],
+     "sfx": [],
+     "leaves": "等号留在卡缝里。"
+    },
+    {
+     "id": "B15",
+     "para": "P21",
+     "at": "P21:so",
+     "role": "对比",
+     "says": "三张读完，还是不知道这个产品最强在哪。",
+     "viewer": "〔AI 反例〕视线来回绕，落不下来——没有主角，就看不出重点。",
+     "sketch": "sketches/B15.svg",
+     "frame": {
+      "station": "E′ AI 功能区",
+      "camera": "停住",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "think",
+       "facing": "left",
+       "at": "P21:so"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "E-eyepath",
+       "what": "视线在三张卡之间打转",
+       "change": "出场",
+       "how": "画出",
+       "at": "P21:after",
+       "dur": 1.8,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色虚线视线绕圈路径（约 1400 长）",
+       "note": "从第 1 张绕到第 3 张再绕回来，不停在任何一张"
+      },
+      {
+       "id": "E-question",
+       "what": "中间那张卡上的大问号",
+       "change": "出场",
+       "how": "画出",
+       "at": "P21:best",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色手写大问号（路径，约 90×140）",
+       "note": "画在中间那张卡上（压在卡面上半）"
+      }
+     ],
+     "sfx": [],
+     "leaves": "视线圈和问号留在 AI 功能区，小炸离开时它们不退。"
+    },
+    {
+     "id": "B16",
+     "para": "P22",
+     "at": "P21:best~+0.02",
+     "role": "回扣",
+     "says": "开头那一页呢？同样的布局。",
+     "viewer": "〔回扣〕回到开场页的下半：那三张功能卡。",
+     "sketch": "sketches/B16.svg",
+     "frame": {
+      "station": "E′→A′ AI 功能区 → 开场页三卡",
+      "camera": "跟走",
+      "zigHeightPx": 600,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "left",
+       "at": "P21:best~+0.02"
+      }
+     ],
+     "visuals": [],
+     "sfx": [],
+     "leaves": "AI 功能区留在右边画外；镜头停在开场页三卡前。"
+    },
+    {
+     "id": "B17",
+     "para": "P22",
+     "at": "P22:three-0.05",
+     "role": "回扣",
+     "says": "三张等大的卡。",
+     "viewer": "〔回扣〕同一套等大虚线搬到开场页三卡上——和 AI 页一模一样。",
+     "sketch": "sketches/B17.svg",
+     "frame": {
+      "station": "A′ 开场页三卡",
+      "camera": "推近",
+      "zigHeightPx": 650,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "surprise",
+       "facing": "left",
+       "at": "P22:three"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "A-guide",
+       "what": "开场页三卡的等大虚线",
+       "change": "出场",
+       "how": "画出",
+       "at": "P22:equal",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色等大虚线（路径，横跨开场页三卡，画法同 E-guides）",
+       "note": "小炸一惊，镜头推近到 1.3 倍，虚线从左往右画过三张卡"
+      }
+     ],
+     "sfx": [],
+     "leaves": "虚线留在三卡上，镜头推近后停住。"
+    },
+    {
+     "id": "B18",
+     "para": "P22",
+     "at": "P22:cards~+0.1",
+     "role": "回扣",
+     "says": "来电而不是推送；每 30 秒检查一次；两次失败才打电话。",
+     "viewer": "〔回扣〕三个卖点各占一张一样大的卡。",
+     "sketch": "sketches/B18.svg",
+     "frame": {
+      "station": "A′ 开场页三卡",
+      "camera": "停住",
+      "zigHeightPx": 650,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "left",
+       "at": "P22:a"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P22:checks-0.1"
+      },
+      {
+       "id": "z3",
+       "action": "nod",
+       "facing": "left",
+       "at": "P22:two-0.1"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "A-card1",
+       "what": "第 1 张卡「A phone call, not a notification」被框出",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P22:phone",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚色手画框（路径，A-r22 拆成三段之一）",
+       "note": "口播念到哪张就框哪张"
+      },
+      {
+       "id": "A-card2",
+       "what": "第 2 张卡「Checks every 30 seconds」被框出",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P22:checks",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚色手画框（路径，A-r22 之二）",
+       "note": "同上"
+      },
+      {
+       "id": "A-card3",
+       "what": "第 3 张卡「Two strikes before it calls」被框出",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P22:two",
+       "dur": 0.5,
+       "trigger": "z3",
+       "asset": "新做：珊瑚色手画框（路径，A-r22 之三）",
+       "note": "同上"
+      }
+     ],
+     "sfx": [],
+     "leaves": "三个珊瑚框留在三张卡上。"
+    },
+    {
+     "id": "B19",
+     "para": "P22",
+     "at": "P22:its",
+     "role": "回扣",
+     "says": "它最好的点子——来电——和其余两条拿的是一样的框。",
+     "viewer": "〔回扣〕来电这张一放大就有了主角；被按回原样，又成了三张一样的卡——第二条检查不合格。",
+     "sketch": "sketches/B19.svg",
+     "frame": {
+      "station": "A′ 开场页三卡",
+      "camera": "停住",
+      "zigHeightPx": 650,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "left",
+       "at": "P22:its"
+      },
+      {
+       "id": "z2",
+       "action": "cover",
+       "facing": "left",
+       "at": "P22:gets"
+      },
+      {
+       "id": "z3",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P22:as"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "A-card1",
+       "what": "来电卡变大（示范它本该是主角）",
+       "change": "变化",
+       "how": "长大",
+       "at": "P22:best",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：从 A-generic.png 裁出的第 1 张功能卡层（294×170，与底图对齐）",
+       "note": "以卡片中心为轴放大到 1.25 倍"
+      },
+      {
+       "id": "A-card1",
+       "what": "来电卡被按回原大",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P22:same#2+0.06",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：同上卡层",
+       "note": "小炸一盖，卡片缩回 1.0 倍，正好落回自己的珊瑚框"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P22:gets+0.17",
+       "tier": "重音",
+       "kind": "纸张拍落（重）",
+       "src": "sfx/kenney/card-place-3.wav",
+       "relDb": -16
+      }
+     ],
+     "leaves": "三卡等大、各带珊瑚框；小炸摊手站定，镜头停住，交给 P23。"
+    }
+   ]
+  }
+ ]
+}
