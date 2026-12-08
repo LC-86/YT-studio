@@ -18,10 +18,6 @@ if [[ "$(uname -s)" == Darwin ]]; then
   # Headless Shell 偶尔停止派发动画帧，审片台与 Shorts 封面测试用完整版 Chromium 的无头模式。
   PLAYWRIGHT_CHROMIUM_INSTALL=--no-shell
   export YT_STUDIO_PLAYWRIGHT_CHANNEL=chromium
-  if [[ "$MODE" == full ]]; then
-    # 检查工具也会调画布底座渲染对照片。
-    export RAYCHUI_RENDER_CHROME_MODE="${RAYCHUI_RENDER_CHROME_MODE-chrome-for-testing}"
-  fi
 fi
 
 if [[ "$MODE" == full ]]; then
