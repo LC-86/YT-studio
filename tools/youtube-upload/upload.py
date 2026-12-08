@@ -139,6 +139,10 @@ def verify(manifest: dict, state_path: Path) -> bool:
         for name, want, have, matched in mf.compare(manifest, video, got, done["video"]):
             ok &= matched
             print(f"{'一致' if matched else '不一致'}  {name}" + ("" if matched else f"：清单 {want!r}，回读 {have!r}"))
+        thumb = mf.thumbnail_check(video, got, done)
+        if thumb:
+            ok &= thumb[0]
+            print(f"{'已换上' if thumb[0] else '没换上'}  缩略图 {video['thumbnail']}：{thumb[1]}")
         status = got["status"]
         print(f"uploadStatus={status.get('uploadStatus')} privacyStatus={status.get('privacyStatus')}"
               f" publishAt={status.get('publishAt')}")
