@@ -1,0 +1,32 @@
+Create ONE die-cut STICKER illustration on a FLAT CHROMA-KEY GREEN background. Portrait image (2:3, taller than wide).
+BACKGROUND: pure flat green #00FF00 everywhere around the sticker. Perfectly flat: no paper texture, no grid, no gradient, no vignette, no floor, no extra shapes, no red blob. The sticker will be cut out of the green in software and placed on a YouTube Shorts cover, so the green must touch the sticker's white outline cleanly.
+ABSOLUTELY NO TEXT: no letters, no numbers, no words anywhere, including on objects, cards, pages, screens and dials. The only allowed marks are arrows, motion lines, sweat drops, sparkle strokes, question marks and exclamation marks when this prompt asks for them.
+
+REFERENCE: Image 1 shows the channel character ZIG. Copy the character design and the drawing style exactly: same face, hair, glasses, teeth, ears, shirt, line weight, white sticker border with black hard shadow, flat fills. Do NOT copy its layout, pose, background, paper, red blob or stopwatch unless this prompt asks for them.
+
+CHARACTER - ZIG (must not change):
+- a deliberately scrappy, slightly satirical doodle of a person, in the spirit of a "draw yourself badly" portrait: big round head, no nose;
+- a huge tangle of scribbled curly hair made of loose loops, with sharp zigzag spikes on top and one long straight stray line sticking out to the upper right;
+- big perfectly round black-framed glasses with small solid black dot eyes;
+- a wide mouth that ALWAYS shows two big square white buck teeth, whatever the expression;
+- big C-shaped ears on both sides;
+- a collared shirt with a pointed collar and THREE round white buttons down the front;
+- white glove-like cartoon hands.
+Keep the rough, slightly uneven, not-quite-closed hand-drawn lines of Image 1: it must look like a scrappy doodle refined into a bold sticker, NOT a clean vector cartoon.
+
+LINE STYLE - BOLD STICKER LOOK (Zig AND every drawn object):
+- Bold, even black outlines, exactly as thick as in Image 1 relative to the head size. Everything must still read clearly when the whole image is shrunk to 120 px wide.
+- HAIR: fill the gaps between the hair loops with solid black, so the hair reads as one big heavy black mass.
+- SHIRT: saturated coral (#FE8059), flat fill.
+- Flat color fills only. No crayon or pencil grain, no halftone, no gradients, no soft shadows, no 3D rendering, no photos.
+- STICKER: Zig and everything he holds or touches form ONE sticker: a thick white outline (about 2.5% of the image width) around the whole outer silhouette plus a solid black hard drop shadow (no blur) offset down and to the right. Nothing else on the green.
+
+COLORS inside the sticker: only near-black #141414, white, warm off-white, saturated coral #FE8059 and YouTube red #FF0000 (red only where SYMBOL asks). NEVER use any green inside the sticker.
+
+FRAMING: Zig is a BIG chest-up bust facing the viewer, his head INCLUDING hair about 40% of the image height, the top of the hair about 6% below the top edge; his head is slightly RIGHT of centre. The bust is cut off flat by the BOTTOM edge of the image (the shirt runs off the bottom edge; no white outline along the bottom edge). The symbol is HELD UP BESIDE HIS FACE on the viewer's LEFT, at cheek height: its top about level with the top of his glasses, its bottom no lower than his chin; it is about 32% of the image height and may overlap the edge of his ear or hair, but NEVER covers his eyes, glasses or mouth. Nothing important in the lower 35% of the image except his shirt and the other hand. Keep everything at least 4% away from the left, right and top edges.
+
+ACTION: His right hand (on the viewer's left) is raised beside his face, open palm up at cheek height, and a website page card is leaping up off that palm; his other hand comes up in front of his chest and points at the leaping card.
+
+EXPRESSION: SMIRK: one eyebrow raised, a white glare streak across one lens, a lopsided cheeky grin showing the two big square buck teeth
+
+SYMBOL: a plain, boring website page drawn as a simple browser-window card (a near-black top bar with three small white dots, grey placeholder boxes and lines, absolutely no words) that has just sprouted two skinny black cartoon legs with chunky black shoes and is jumping up off his palm mid-leap, with short black motion lines below it.

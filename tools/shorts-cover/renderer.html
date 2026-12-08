@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Shorts 封面渲染</title>
+</head>
+<body>
+<script>
+/*
+ * Shorts 封面渲染页。cover.mjs 用无头浏览器打开它，调用 window.renderCover(input)：
+ *   input = { tpl: 频道模板 template.json, spec: <名字>.cover.json, name, font: 字体 data URL, sticker: 绿幕贴纸 data URL }
+ * 返回 { png: 1080×1920 封面 data URL, check: 小图自检图 data URL, report }。
+ * 只用传进来的数据，不读本机文件、不联网。同样的输入每次画得一样（伪随机都有固定种子）。
+ */
+const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const rad = (d) => d * Math.PI / 180;
+
+function loadImage(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('贴纸图片读不出来')); i.src = src; });
+}
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+// ---------- 绿幕抠图：绿度 g−max(r,b)，lo 以下不透明、hi 以上透明；去绿溢色；裁到贴纸边界 ----------
+function cutout(img, cfg) {
+  const W = img.naturalWidth, H = img.naturalHeight, c = canvas(W, H), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, W, H), p = d.data;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let i = 0, n = W * H; i < n; i++) {
+    const o = i * 4, r = p[o], g = p[o + 1], b = p[o + 2], m = Math.max(r, b), green = g - m;
+    const a = Math.min(1, Math.max(0, 1 - (green - cfg.lo) / (cfg.hi - cfg.lo)));
+    p[o + 1] = Math.min(g, m + cfg.despill);
+    p[o + 3] = Math.round(a * 255);
+    if (p[o + 3] > 8) { const px = i % W, py = (i / W) | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+  }
+  if (x1 < 0) throw new Error('贴纸图里抠不出东西：整张都是绿幕？');
+  x.putImageData(d, 0, 0);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, t = canvas(w, h);
+  t.getContext('2d').drawImage(c, x0, y0, w, h, 0, 0, w, h);
+  return { canvas: t, w, h, srcW: W, srcH: H, touchesBottom: y1 >= H - 2 };
+}
+
+// ---------- 纸面 ----------
+function paper(ctx, C, W, H) {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  const r = rng(11); ctx.fillStyle = 'rgba(120,100,70,0.035)';
+  for (let i = 0; i < 2600; i++) ctx.fillRect(r() * W, r() * H, 2, 2);
+}
+function tornLine(x0, y0, x1, y1, seed, amp, step) {
+  const r = rng(seed), pts = [], n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / step));
+  const nx = -(y1 - y0), ny = x1 - x0, nl = Math.hypot(nx, ny);
+  for (let i = 0; i <= n; i++) { const t = i / n, j = (i === 0 || i === n) ? 0 : (r() - 0.5) * 2 * amp; pts.push([x0 + (x1 - x0) * t + nx / nl * j, y0 + (y1 - y0) * t + ny / nl * j]); }
+  return pts;
+}
+function polygon(ctx, pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
+
+function redBlob(ctx, b, C) {
+  const r = rng(b.seed || 5), n = 140, k1 = r() * 6, k2 = r() * 6, k3 = r() * 6;
+  ctx.save(); ctx.translate(b.cx, b.cy); ctx.rotate(rad(b.rot || 0)); ctx.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2;
+    const f = 1 + 0.10 * Math.sin(a * 2 + k1) + 0.07 * Math.sin(a * 3 + k2) + 0.05 * Math.sin(a * 5 + k3) + (r() - 0.5) * 0.035;
+    const x = Math.cos(a) * b.rx * f, y = Math.sin(a) * b.ry * f;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.closePath(); ctx.fillStyle = C.red; ctx.fill();
+  for (let i = 0; i < 7; i++) { // 刷子拖出来的毛边
+    const a = r() * Math.PI * 2, len = 40 + r() * 70, x = Math.cos(a) * b.rx * 0.98, y = Math.sin(a) * b.ry * 0.98;
+    ctx.beginPath(); ctx.ellipse(x, y, len, 10 + r() * 12, a + Math.PI / 2 + (r() - 0.5) * 0.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// 近黑方格纸：四边撕边，贴在米白纸上（四周露米白边），两条淡黄胶带压住上沿
+function darkSheet(ctx, s, C) {
+  ctx.save();
+  ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(rad(s.rot || 0)); ctx.translate(-s.w / 2, -s.h / 2);
+  const [ta, ts] = s.tear.top, [sa, ss] = s.tear.side, [ba, bs] = s.tear.bottom;
+  const edge = [...tornLine(0, 0, s.w, 0, 3, ta, ts), ...tornLine(s.w, 0, s.w, s.h, 5, sa, ss).slice(1),
+    ...tornLine(s.w, s.h, 0, s.h, 7, ba, bs).slice(1), ...tornLine(0, s.h, 0, 0, 9, sa, ss).slice(1)];
+  ctx.save(); ctx.shadowColor = s.shadow.color; ctx.shadowBlur = s.shadow.blur; ctx.shadowOffsetY = s.shadow.dy;
+  polygon(ctx, edge); ctx.fillStyle = C.dark; ctx.fill(); ctx.restore();
+  ctx.save(); polygon(ctx, edge); ctx.clip(); ctx.strokeStyle = C.darkGrid; ctx.lineWidth = 2;
+  for (let x = s.grid / 2; x < s.w; x += s.grid) { ctx.beginPath(); ctx.moveTo(x, -20); ctx.lineTo(x, s.h + 20); ctx.stroke(); }
+  for (let y = s.grid / 2; y < s.h; y += s.grid) { ctx.beginPath(); ctx.moveTo(-20, y); ctx.lineTo(s.w + 20, y); ctx.stroke(); }
+  ctx.restore();
+  for (const [tx, ty, trot, tw, th] of (s.tapes || [])) {
+    ctx.save(); ctx.translate(tx, ty); ctx.rotate(rad(trot));
+    const hw = tw / 2, hh = th / 2;
+    polygon(ctx, [...tornLine(-hw, -hh, hw, -hh, 13, 1.5, 16), ...tornLine(hw, -hh, hw, hh, 17, 4, 7).slice(1),
+      ...tornLine(hw, hh, -hw, hh, 19, 1.5, 16).slice(1), ...tornLine(-hw, hh, -hw, -hh, 23, 4, 7).slice(1)]);
+    ctx.fillStyle = C.tape; ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+// 方格纸下沿在横坐标 x 处的大致高度（算上旋转，减去撕边起伏），给“大字不出上区”的检查用
+function sheetBottomAt(s, x) {
+  const cx = s.x + s.w / 2, cy = s.y + s.h / 2, a = rad(s.rot || 0);
+  // 底边中点旋转后的位置，沿底边方向线性推到 x
+  const bx = cx - Math.sin(a) * (s.h / 2), by = cy + Math.cos(a) * (s.h / 2);
+  return by + (x - bx) * Math.tan(a) - s.tear.bottom[0];
+}
+
+// ---------- 大字 ----------
+function parseLine(s) {
+  const out = [], re = /\[([^\]]+)\]|(→)|([^\[→]+)/g; let m;
+  while ((m = re.exec(s))) { if (m[1]) out.push({ t: 'badge', s: m[1] }); else if (m[2]) out.push({ t: 'arrow' }); else out.push({ t: 'text', s: m[3] }); }
+  return out;
+}
+function makeText(ctx, tpl) {
+  const CAP = tpl.fonts.antonCap, B = tpl.badge, C = tpl.colors;
+  const setFont = (cap, track) => { ctx.font = `${cap / CAP}px CoverAnton`; ctx.letterSpacing = `${(track || 0) * cap / CAP}px`; };
+  function measure(segs, cap, track) {
+    setFont(cap, track); let x = 0; const parts = [];
+    segs.forEach((g, i) => {
+      if (g.t === 'text') { const w = ctx.measureText(g.s).width; parts.push({ ...g, x, w }); x += w; }
+      else if (g.t === 'arrow') { const w = cap * 0.95, gl = cap * 0.12, gr = cap * 0.18; parts.push({ ...g, x: x + gl, w }); x += gl + w + gr; }
+      else {
+        const prev = segs[i - 1], next = segs[i + 1];
+        if (prev && !(prev.t === 'text' && /\s$/.test(prev.s))) x += cap * B.gap;
+        if (prev && prev.t === 'text' && /\s$/.test(prev.s)) x += cap * B.gap - ctx.measureText(' ').width * 0.4;
+        const tw = ctx.measureText(g.s).width, w = tw + cap * B.padX * 2;
+        parts.push({ ...g, x, w, tw }); x += w + B.shadow * 0.6;
+        if (next && next.t === 'text' && !/^\s/.test(next.s)) x += /^[?!.,:]/.test(next.s) ? cap * 0.02 - B.shadow * 0.3 : cap * B.gap;
+      }
+    });
+    return { width: x, parts };
+  }
+  function badge(p, x0, capTop, cap, track) {
+    const h = cap * (1 + B.padY * 2), y = capTop - cap * B.padY, x = x0 + p.x, w = p.w;
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rad(B.rot)); ctx.translate(-w / 2, -h / 2);
+    const rr = (ox, oy) => { ctx.beginPath(); ctx.roundRect(ox, oy, w, h, B.radius); };
+    rr(B.shadow, B.shadow); ctx.fillStyle = C.ink; ctx.fill();
+    rr(0, 0); ctx.fillStyle = C.red; ctx.fill();
+    ctx.save(); rr(0, 0); ctx.clip(); ctx.strokeStyle = C.hatch; ctx.lineWidth = B.hatchWidth;
+    for (let d = -h; d < w + h; d += B.hatchStep * Math.SQRT2) { ctx.beginPath(); ctx.moveTo(d, h); ctx.lineTo(d + h, 0); ctx.stroke(); }
+    ctx.restore();
+    rr(0, 0); ctx.lineWidth = B.outline; ctx.strokeStyle = C.ink; ctx.stroke();
+    setFont(cap, track); ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.s, (w - p.tw) / 2, h / 2 + cap / 2);
+    ctx.restore();
+  }
+  function arrow(p, x0, capTop, cap, color) {
+    const x = x0 + p.x, w = p.w, cy = capTop + cap * 0.5, sh = cap * 0.17, hh = cap * 0.36, hw = cap * 0.42;
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+    ctx.moveTo(x, cy - sh / 2); ctx.lineTo(x + w - hw, cy - sh / 2); ctx.lineTo(x + w - hw, cy - hh); ctx.lineTo(x + w, cy);
+    ctx.lineTo(x + w - hw, cy + hh); ctx.lineTo(x + w - hw, cy + sh / 2); ctx.lineTo(x, cy + sh / 2); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  // 一组大字同一字号：放不下先收字距（到 −0.03），再每次缩 2 px
+  return function block(tb, lines) {
+    const segsList = lines.map(parseLine), color = C[tb.color] || tb.color;
+    let cap = tb.cap, track = 0;
+    const maxW = (i) => tb.maxW[i] ?? tb.maxW[tb.maxW.length - 1];
+    const fits = () => segsList.every((segs, i) => measure(segs, cap, track).width <= maxW(i));
+    while (!fits() && cap > 40) { if (track > -0.03) track = Math.round((track - 0.01) * 100) / 100; else cap -= 2; }
+    const out = [];
+    segsList.forEach((segs, i) => {
+      const m = measure(segs, cap, track), capTop = tb.y + i * cap * tb.pitch;
+      for (const p of m.parts) {
+        if (p.t === 'text') { setFont(cap, track); ctx.fillStyle = color; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.s, tb.x + p.x, capTop + cap); }
+        else if (p.t === 'arrow') arrow(p, tb.x, capTop, cap, color);
+      }
+      for (const p of m.parts) if (p.t === 'badge') badge(p, tb.x, capTop, cap, track);
+      const hasBadge = m.parts.some(p => p.t === 'badge');
+      out.push({ text: lines[i], cap: Math.round(cap), track, x: Math.round(tb.x), right: Math.round(tb.x + m.width), capTop: Math.round(capTop),
+        top: Math.round(capTop - (hasBadge ? cap * B.padY : 0)), bottom: Math.round(capTop + cap + (hasBadge ? cap * B.padY + B.shadow : 0)) });
+    });
+    return out;
+  };
+}
+
+// ---------- 小图自检：全图加安全区、手机搜索货架 175 px、频道网格 120 px，浅色和深色背景各一份 ----------
+function checkSheet(cover, tpl, spec) {
+  const S = tpl.safe, W = tpl.canvas.w, cropH = S.cropBottom - S.cropTop, k = 0.3;
+  const c = canvas(1120, 700), x = c.getContext('2d');
+  x.fillStyle = '#E9E6DF'; x.fillRect(0, 0, c.width, c.height);
+  x.font = '600 16px "PingFang SC", sans-serif'; x.fillStyle = '#222'; x.textBaseline = 'top';
+  x.fillText('全图 + 安全区（0.3 倍）', 20, 14);
+  const fx = 20, fy = 44; x.drawImage(cover, fx, fy, W * k, tpl.canvas.h * k);
+  x.save(); x.translate(fx, fy); x.scale(k, k);
+  x.fillStyle = 'rgba(0,0,0,0.45)'; x.fillRect(0, 0, W, S.cropTop); x.fillRect(0, S.cropBottom, W, tpl.canvas.h - S.cropBottom);
+  x.fillStyle = 'rgba(255,0,0,0.18)'; x.fillRect(0, S.faceBottom, W, S.cropBottom - S.faceBottom);
+  x.strokeStyle = '#FF2A1F'; x.lineWidth = 6; x.setLineDash([24, 14]); x.strokeRect(S.menu.x, S.cropTop, W - S.menu.x, S.menu.y - S.cropTop);
+  x.beginPath(); x.moveTo(0, S.faceBottom); x.lineTo(W, S.faceBottom); x.stroke(); x.setLineDash([]);
+  x.restore();
+  x.font = '13px "PingFang SC", sans-serif'; x.fillStyle = '#444';
+  x.fillText('暗：裁掉的上下；红：手机标题遮罩；虚框：⋮ 菜单', fx, fy + tpl.canvas.h * k + 8);
+
+  const card = (cx, cy, w, bg, kind) => {
+    const h = Math.round(w * 1.5), r = Math.max(6, w * 0.045);
+    x.save(); x.beginPath(); x.roundRect(cx, cy, w, h, r); x.clip();
+    x.imageSmoothingQuality = 'high'; x.drawImage(cover, 0, S.cropTop, W, cropH, cx, cy, w, h);
+    const dark = bg !== '#FFFFFF';
+    if (kind === 'search') {
+      const gy = cy + h * (1 - tpl.check.titleOverlay), g = x.createLinearGradient(0, gy, 0, cy + h);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0.8)');
+      x.fillStyle = g; x.fillRect(cx, gy, w, cy + h - gy);
+      x.fillStyle = '#fff'; x.font = `${Math.round(w * 0.072)}px Roboto, Arial, sans-serif`;
+      const t = (spec.title || 'Shorts title goes here and wraps to two lines').split(' ');
+      let l1 = '', i = 0; while (i < t.length && x.measureText(l1 + t[i]).width < w * 0.84) l1 += t[i++] + ' ';
+      x.fillText(l1.trim(), cx + w * 0.07, cy + h * 0.80);
+      x.fillText(t.slice(i).join(' ').slice(0, 26) + '…', cx + w * 0.07, cy + h * 0.80 + w * 0.09);
+      x.font = `${Math.round(w * 0.064)}px Roboto, Arial, sans-serif`; x.fillText('12K views', cx + w * 0.07, cy + h * 0.80 + w * 0.2);
+    } else {
+      x.fillStyle = '#fff'; x.font = `600 ${Math.round(w * 0.085)}px Roboto, Arial, sans-serif`; x.shadowColor = 'rgba(0,0,0,0.8)'; x.shadowBlur = 4;
+      x.fillText('▷ 1.2K', cx + w * 0.06, cy + h * 0.88);
+    }
+    x.restore();
+    x.fillStyle = dark ? '#fff' : '#111'; x.font = '600 18px sans-serif'; x.fillText('⋮', cx + w - 16, cy + 6);
+  };
+  const panel = (px, py, w, h, bg, label) => { x.fillStyle = bg; x.fillRect(px, py, w, h); x.fillStyle = '#222'; x.font = '600 16px "PingFang SC", sans-serif'; x.fillText(label, px, py - 26); };
+  // 搜索货架：卡片 175 px
+  const sw = tpl.check.widths[0], sh = Math.round(sw * 1.5);
+  panel(380, 44, sw + 40, sh + 40, '#FFFFFF', `搜索货架 ${sw} px · 浅色`);
+  card(400, 64, sw, '#FFFFFF', 'search');
+  panel(380 + sw + 60, 44, sw + 40, sh + 40, '#0F0F0F', '深色');
+  card(400 + sw + 60, 64, sw, '#0F0F0F', 'search');
+  // 频道网格：卡片 120 px
+  const gw = tpl.check.widths[1], gh = Math.round(gw * 1.5), gy = 44 + sh + 40 + 60;
+  panel(380, gy, gw * 2 + 50, gh + 40, '#FFFFFF', `频道网格 ${gw} px · 浅色`);
+  card(400, gy + 20, gw, '#FFFFFF', 'grid');
+  panel(380 + gw * 2 + 70, gy, gw * 2 + 50, gh + 40, '#0F0F0F', '深色');
+  card(400 + gw * 2 + 70, gy + 20, gw, '#0F0F0F', 'grid');
+  return c;
+}
+
+// ---------- 主流程 ----------
+window.renderCover = async function ({ tpl, spec, name, font, sticker }) {
+  const W = tpl.canvas.w, H = tpl.canvas.h, C = tpl.colors, S = tpl.safe;
+  const report = { name, size: { w: W, h: H }, warnings: [], lines: [] };
+  const ff = new FontFace('CoverAnton', `url(${font})`); await ff.load(); document.fonts.add(ff);
+  const cut = cutout(await loadImage(sticker), tpl.cutout);
+  report.sticker = { w: cut.w, h: cut.h, srcW: cut.srcW, srcH: cut.srcH, touchesBottom: cut.touchesBottom };
+
+  const main = canvas(W, H), ctx = main.getContext('2d');
+  paper(ctx, C, W, H);
+  redBlob(ctx, { ...tpl.blob, ...(spec.blob || {}) }, C);
+
+  // 小炸贴纸：按 w（或 h）缩放，cx 定水平中心，bottom（或 top）定上下；贴纸被底边平切时，把底部一行往下拉满画布
+  const z = spec.zig, s = z.w ? z.w / cut.w : z.h ? z.h / cut.h : 1, zw = cut.w * s, zh = cut.h * s;
+  const zx = z.cx - zw / 2, zy = z.bottom != null ? z.bottom - zh : (z.top ?? H - zh);
+  const extend = z.extend ?? cut.touchesBottom, from = extend ? (z.extendFrom ?? 8) : 0;
+  const drawZig = () => {
+    ctx.save(); if (z.flip) { ctx.translate(z.cx * 2, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(cut.canvas, 0, 0, cut.w, cut.h - from, zx, zy, zw, zh - from * s);
+    if (extend && zy + zh - from * s < H) ctx.drawImage(cut.canvas, 0, cut.h - from - 1, cut.w, 1, zx, zy + zh - from * s - 1, zw, H - (zy + zh - from * s) + 1);
+    ctx.restore();
+  };
+  if (!z.over) drawZig();
+  darkSheet(ctx, tpl.sheet, C);
+  if (z.over) drawZig();
+  report.zig = { x: Math.round(zx), y: Math.round(zy), w: Math.round(zw), h: Math.round(zh), extend };
+
+  report.lines = makeText(ctx, tpl)({ ...tpl.headline, ...(spec.headline || {}) }, spec.lines);
+
+  // 检查：字高、⋮ 菜单、上区范围
+  const T = tpl.headline, sh = tpl.sheet;
+  for (const l of report.lines) {
+    if (l.cap < T.minCap) report.warnings.push(`「${l.text}」字高 ${l.cap} px，低于下限 ${T.minCap}：换短一点的说法`);
+    if (l.top < S.menu.y && l.right > S.menu.x - 14) report.warnings.push(`「${l.text}」右端 x ${l.right} 伸进了右上角 ⋮ 菜单（x ${S.menu.x} 以右、y ${S.menu.y} 以上）`);
+    if (l.top < S.cropTop + 40) report.warnings.push(`「${l.text}」字顶 y ${l.top} 离裁切线 y ${S.cropTop} 太近`);
+    const floor = Math.min(sheetBottomAt(sh, l.x), sheetBottomAt(sh, l.right)) - 16;
+    if (l.bottom > floor) report.warnings.push(`「${l.text}」下沿 y ${l.bottom} 出了近黑上区（下沿约 y ${Math.round(floor + 16)}）`);
+    if (l.right > sh.x + sh.w - 24) report.warnings.push(`「${l.text}」右端 x ${l.right} 出了近黑上区`);
+  }
+  if (zy + zh * 0.15 < sh.y + sh.h * 0.5 && z.over) report.warnings.push('小炸画在上区上面（over），头顶伸得太高，会压到大字');
+
+  return { png: main.toDataURL('image/png'), check: checkSheet(main, tpl, spec).toDataURL('image/png'), report };
+};
+</script>
+</body>
+</html>
