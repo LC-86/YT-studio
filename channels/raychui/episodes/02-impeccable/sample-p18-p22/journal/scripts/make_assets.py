@@ -8,7 +8,8 @@
 - 浏览器框里的开场页、AI 功能区（规范 M1：网页一律装进浏览器框），撕边印纸（parts make edge --style torn）
 - 软木板（规范 P4，第一期的软木板烤进了别的字，不能复用）、四色图钉（规范 F2）
 - 新闻纸报纸底版和第二叠报纸（规范 P5：新闻纸自己撕边，不加相纸白边）、带 TOP STORY 的头条
-- 带卷角投影的黄便签纸（规范 S1）、两张手写标签（规范 D4）
+- 带卷角投影的黄便签纸（规范 S1）、三张手写标签（规范 D4）
+- 一眼认得出的咖啡渍（规范 D3、K4：v11 那张是一团糊边圆圈，半压在纸下就看不出是什么）
 - 每张大纸一张独立投影图 *-shadow.png（规范 S2，参数同第一期：暖棕 (40,30,20)，最浓 42%，模糊 12，向右下偏 6、10）
 
 画法同本期第 07 步（../../scripts/make07_lib.py）：HTML + 内联 SVG，无头 Chrome 按 2 倍像素截图。
@@ -160,7 +161,8 @@ HEADLINE_BODY = f"""<div class='abs' style='left:0;top:0;display:flex;align-item
 <div class='abs' style='left:336px;top:180px;width:120px;height:5px;border-radius:2.5px;background:#A9A394'></div>"""
 
 # ---------------------------------------------------------------- 软木板（规范 P4）和图钉（规范 F2）
-BOARD_W, BOARD_H, FRAME = 290, 676, 12
+# 返修 1（协调者）：板子改矮到 588，下沿 1018 加投影也不进 AI 功能区那一镜（取景上沿 1050）；便签相应改矮，字号不变
+BOARD_W, BOARD_H, FRAME = 290, 588, 12
 WOOD = ("background:#9A6A3C;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.06) 2px 5px,rgba(255,255,255,0) 5px 9px),"
         "linear-gradient(180deg,#B07C48,#8C5D33)")
 
@@ -209,6 +211,31 @@ def note_body(w, h, seed):
     return f"""<div class='curl' style='left:{NOTE_PAD + 8}px;bottom:{NOTE_PAD - 2}px;transform:rotate(-3deg)'></div>
 <div class='curl' style='right:{NOTE_PAD + 8}px;bottom:{NOTE_PAD - 2}px;transform:rotate(3deg)'></div>
 <div class='note' style='left:{NOTE_PAD}px;top:{NOTE_PAD}px;width:{w}px;height:{h}px'>{GRAIN.format(seed=seed)}<div class='band'></div></div>"""
+
+
+# ---------------------------------------------------------------- 咖啡渍（规范 D3、K4）
+def coffee_body():
+    """杯底印：浅色内里 + 深色干边（咖啡环效应），一侧积得更浓，旁边一道没重合的第二圈，右上两滴溅点。
+    整体用低频噪声扭一点，边不是正圆。180×180 显示像素，圈的直径约 128"""
+    c, r = (86, 92), 64
+    circ = 2 * 3.14159 * r
+    return svg(180, 180, f"""<defs>
+<filter id='w' x='-10%' y='-10%' width='120%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='2' seed='7' result='n'/>
+ <feDisplacementMap in='SourceGraphic' in2='n' scale='6'/><feGaussianBlur stdDeviation='.45'/></filter>
+<radialGradient id='f' cx='50%' cy='50%' r='50%'><stop offset='0' stop-color='#A86C34' stop-opacity='.07'/><stop offset='.86' stop-color='#9A5F2A' stop-opacity='.13'/>
+ <stop offset='1' stop-color='#8A5424' stop-opacity='.22'/></radialGradient></defs>
+<g filter='url(#w)'>
+ <circle cx='{c[0]}' cy='{c[1]}' r='{r}' fill='url(#f)'/>
+ <circle cx='{c[0]}' cy='{c[1]}' r='{r - 4}' fill='none' stroke='#8A5424' stroke-opacity='.16' stroke-width='5'/>
+ <circle cx='{c[0]}' cy='{c[1]}' r='{r}' fill='none' stroke='#7A461A' stroke-opacity='.62' stroke-width='4.2'/>
+ <circle cx='{c[0]}' cy='{c[1]}' r='{r + 2.2}' fill='none' stroke='#55300F' stroke-opacity='.55' stroke-width='1.4'/>
+ <circle cx='{c[0]}' cy='{c[1]}' r='{r}' fill='none' stroke='#5E3612' stroke-opacity='.35' stroke-width='6.5'
+  stroke-dasharray='{circ * .3:.1f} {circ * .7:.1f}' stroke-dashoffset='{-circ * .52:.1f}' stroke-linecap='round'/>
+ <circle cx='{c[0] + 15}' cy='{c[1] + 11}' r='{r}' fill='none' stroke='#7A461A' stroke-opacity='.3' stroke-width='3'
+  stroke-dasharray='{circ * .34:.1f} {circ * .66:.1f}' stroke-dashoffset='{-circ * .02:.1f}' stroke-linecap='round'/>
+ <circle cx='156' cy='34' r='5.2' fill='#8A5424' fill-opacity='.32' stroke='#5E3612' stroke-opacity='.55' stroke-width='1.2'/>
+ <circle cx='166' cy='22' r='2.6' fill='#8A5424' fill-opacity='.4'/>
+</g>""")
 
 
 # ---------------------------------------------------------------- 手写标签（规范 D4）
@@ -337,10 +364,14 @@ def main():
         shutil.copyfile(raw, OUT / f"pin-{c}.png")
         F[f"pin-{c}"] = {"file": f"pin-{c}.png", "display": [40, 44], "head": [18, 18]}
 
-    for n, h in ((1, 160), (2, 131), (3, 160), (4, 160)):
+    for n, h in ((1, 136), (2, 116), (3, 136), (4, 136)):  # 两行字的 136、一行字的 116：字从纸上沿 30 起，下面留 14～23
         raw = shot(f"note-{n}", 252 + 2 * NOTE_PAD, h + 2 * NOTE_PAD, note_body(252, h, 20 + n), NOTE_CSS, work)
         shutil.copyfile(raw, OUT / f"note-{n}.png")
         F[f"note-{n}"] = {"file": f"note-{n}.png", "display": [252 + 2 * NOTE_PAD, h + 2 * NOTE_PAD], "pad": NOTE_PAD, "paper": [252, h]}
+
+    raw = shot("coffee-stain", 180, 180, coffee_body(), "", work)
+    shutil.copyfile(raw, OUT / "coffee-stain.png")
+    F["coffee-stain"] = {"file": "coffee-stain.png", "display": [180, 180], "ring": {"center": [86, 92], "radius": 66}}
 
     for name, w, h, body in (("label-plain", 206, 72, label_plain_body()), ("label-typical", 196, 56, label_typical_body()),
                              ("label-checks", 112, 40, label_checks_body())):
