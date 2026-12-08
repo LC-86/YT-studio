@@ -15,19 +15,209 @@
   "coral": "#FE8059"
  },
  "text": {
-  "left": 56,
-  "cap_height": 134,
-  "cap_range": [
-   120,
-   140
-  ],
-  "min_cap_height": 120,
   "min_tracking_em": -0.04,
-  "line_pitch_cap": 1.7,
-  "line1_cap_top": 190,
-  "max_right": 720,
   "ink_gap": 18,
   "ink_gap_vertical": 4
+ },
+ "layouts": {
+  "K1": {
+   "lines": 2,
+   "align": "left",
+   "left": 56,
+   "line1_cap_top": 190,
+   "max_right": 720,
+   "line_pitch_cap": 1.7,
+   "cap_height": 134,
+   "cap_range": [
+    120,
+    140
+   ],
+   "min_cap_height": 120,
+   "label_slots": {},
+   "logo_slots": {
+    "bottom-left": [
+     56,
+     560,
+     90
+    ]
+   }
+  },
+  "K2": {
+   "lines": 2,
+   "align": "left",
+   "left": 40,
+   "line1_cap_top": 52,
+   "max_right": 640,
+   "line_pitch_cap": 1.55,
+   "cap_height": 110,
+   "cap_range": [
+    110,
+    130
+   ],
+   "min_cap_height": 110,
+   "label_slots": {},
+   "logo_slots": {
+    "object": [
+     600,
+     560,
+     90
+    ]
+   }
+  },
+  "K3": {
+   "lines": 1,
+   "align": "left",
+   "left": 56,
+   "line1_cap_top": 52,
+   "max_right": 1250,
+   "line_pitch_cap": 1.7,
+   "badge_gap_cap": 0.36,
+   "cap_height": 110,
+   "cap_range": [
+    110,
+    130
+   ],
+   "min_cap_height": 110,
+   "label_slots": {
+    "left": [
+     50,
+     610,
+     370,
+     80
+    ],
+    "right": [
+     860,
+     610,
+     370,
+     80
+    ]
+   },
+   "logo_slots": {
+    "left": [
+     56,
+     560,
+     90
+    ],
+    "right": [
+     920,
+     560,
+     90
+    ]
+   }
+  },
+  "K4": {
+   "lines": 1,
+   "align": "left",
+   "left": 40,
+   "line1_cap_top": 48,
+   "max_right": 1250,
+   "line_pitch_cap": 1.7,
+   "badge_gap_cap": 0.36,
+   "cap_height": 120,
+   "cap_range": [
+    110,
+    130
+   ],
+   "min_cap_height": 110,
+   "label_slots": {
+    "card1": [
+     40,
+     585,
+     210,
+     75
+    ],
+    "card2": [
+     270,
+     585,
+     210,
+     75
+    ],
+    "card3": [
+     500,
+     585,
+     210,
+     75
+    ],
+    "card4": [
+     730,
+     585,
+     210,
+     75
+    ]
+   },
+   "logo_slots": {
+    "bottom-left": [
+     40,
+     560,
+     90
+    ]
+   }
+  },
+  "K5": {
+   "lines": 2,
+   "align": "left",
+   "left": 40,
+   "line1_cap_top": 60,
+   "max_right": 560,
+   "line_pitch_cap": 1.64,
+   "cap_height": 134,
+   "cap_range": [
+    120,
+    140
+   ],
+   "min_cap_height": 120,
+   "label_slots": {},
+   "logo_slots": {
+    "bottom-left": [
+     40,
+     560,
+     90
+    ]
+   }
+  },
+  "K6": {
+   "lines": 1,
+   "align": "center",
+   "left": 30,
+   "line1_cap_top": 52,
+   "max_right": 1250,
+   "line_pitch_cap": 1.7,
+   "badge_gap_cap": 0.36,
+   "cap_height": 120,
+   "cap_range": [
+    110,
+    130
+   ],
+   "min_cap_height": 110,
+   "label_slots": {},
+   "logo_slots": {
+    "top-left": [
+     40,
+     250,
+     90
+    ],
+    "top-right": [
+     1080,
+     250,
+     90
+    ],
+    "bottom-left": [
+     40,
+     480,
+     90
+    ],
+    "bottom-right": [
+     1080,
+     480,
+     90
+    ],
+    "bottom": [
+     300,
+     560,
+     90
+    ]
+   }
+  }
  },
  "badge": {
   "fill": "#FF0000",
@@ -47,6 +237,28 @@
    "width": 3
   }
  },
+ "logo": {
+  "fill": "#FFFFFF",
+  "edge": "#141414",
+  "outline": 6,
+  "radius": 22,
+  "shadow": 8,
+  "pad": 14,
+  "min_height": 90,
+  "max_count": {
+   "default": 2,
+   "K6": 5
+  }
+ },
+ "label": {
+  "fonts": {
+   "anton": "Anton-Regular.ttf",
+   "mono": "/System/Library/Fonts/Menlo.ttc"
+  },
+  "cap_height": 36,
+  "min_cap_height": 24,
+  "color": "#141414"
+ },
  "ink": {
   "max_luminance": 170,
   "min_red_minus_blue": 60,
@@ -63,7 +275,8 @@
   "max_ink_overlap_px": 0,
   "min_badge_contrast": 3.0,
   "min_text_contrast": 4.5,
-  "max_bytes": 2000000
+  "max_bytes": 2000000,
+  "min_label_contrast": 3.0
  },
  "preview": {
   "duration_label": "10:37"

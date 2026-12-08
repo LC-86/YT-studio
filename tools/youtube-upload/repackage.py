@@ -27,6 +27,8 @@ SNIPPET_FIELDS = ("title", "description", "tags", "categoryId", "defaultLanguage
 EXPRESSIONS = ("震惊", "怀疑", "坏笑", "焦虑", "得意")
 MAX_SETS = 3  # 「测试和比较」最多 3 套；第 1 套是默认，apply 换上的就是它
 SET_LETTERS = "abc"
+# 构图骨架（channels/raychui/thumbnail/README.md 第三节）；值是大字行数，和叠字模板的 layouts 一致
+SKELETONS = {"K1": 2, "K2": 2, "K3": 1, "K4": 1, "K5": 2, "K6": 1}
 # 频道档案「发布包」的订阅引导固定段落
 SUBSCRIBE = ("If you enjoyed this video, please like, share, save, and subscribe. "
              "If there's something you'd like me to cover, leave it in the comments.")
@@ -240,14 +242,24 @@ def shape_errors(package) -> list[str]:
             if not isinstance(thumb, dict):
                 errors.append(f"缺字段或类型不对：sets 第 {number} 套 thumbnail")
                 continue
-            errors += [f"缺字段或类型不对：sets 第 {number} 套 thumbnail.{name}"
-                       for name in ("line1", "line2", "textZh", "expression", "prop")
+            card = uses_design_cards(sets)
+            names = ("line1", "line2", "textZh", "expression", *(("skeleton", "action") if card else ("prop",)))
+            errors += [f"缺字段或类型不对：sets 第 {number} 套 thumbnail.{name}" for name in names
                        if not isinstance(thumb.get(name), str)]
+            symbols = thumb.get("symbols")
+            if card and not (isinstance(symbols, list) and symbols and all(isinstance(x, str) and x.strip() for x in symbols)):
+                errors.append(f"缺字段或类型不对：sets 第 {number} 套 thumbnail.symbols（标志物，非空的字符串列表）")
     if isinstance(package.get("mainKeyword"), str) and not words(package["mainKeyword"]):
         errors.append("mainKeyword 是空的")
     if "scope" in package and package["scope"] != THUMBNAIL_ONLY:
         errors.append(f"scope 只能是 {THUMBNAIL_ONLY}（只换封面）或不写")
     return errors
+
+
+def uses_design_cards(sets: list) -> bool:
+    """任一套写了 skeleton，整条就按设计卡查；全都没写的是新规范之前的材料，仍按表情和主题物查。"""
+    return any(isinstance(i, dict) and isinstance(i.get("thumbnail"), dict) and "skeleton" in i["thumbnail"]
+               for i in sets)
 
 
 def default_set(package: dict) -> dict:
@@ -272,35 +284,55 @@ def title_errors(title: str, keyword: str) -> list[str]:
 def thumb_errors(thumb: dict) -> list[str]:
     errors = []
     line1, line2 = thumb["line1"], thumb["line2"]
-    if len(line1) > 11:
-        errors.append(f"第 1 行超长：{len(line1)} 个字符（上限 11）")
-    if not re.fullmatch(r"[^\[\]]*\[[^\[\]]+\][^\[\]]*", line2):
-        errors.append("第 2 行要有且只有一对方括号")
-    bare = line2.replace("[", "").replace("]", "")
-    if len(bare) > 7:
-        errors.append(f"第 2 行超长：{len(bare)} 个字符（上限 7，方括号不算）")
+    skeleton = thumb.get("skeleton", "K1")
+    one_badge = r"[^\[\]]*\[[^\[\]]+\][^\[\]]*"
+    if skeleton not in SKELETONS:
+        errors.append(f"骨架要是 {'、'.join(SKELETONS)} 之一")
+    elif SKELETONS[skeleton] == 1:
+        # 一行版式：放不放得下由叠字工具判断，这里只查框
+        if line2:
+            errors.append(f"{skeleton} 是一行版式，line2 要留空")
+        if not re.fullmatch(one_badge, line1):
+            errors.append("第 1 行要有且只有一对方括号")
+    else:
+        if not re.fullmatch(one_badge, line2):
+            errors.append("第 2 行要有且只有一对方括号")
+        if skeleton == "K1":  # 字符预算只为 K1 定过
+            if len(line1) > 11:
+                errors.append(f"第 1 行超长：{len(line1)} 个字符（上限 11）")
+            bare = line2.replace("[", "").replace("]", "")
+            if len(bare) > 7:
+                errors.append(f"第 2 行超长：{len(bare)} 个字符（上限 7，方括号不算）")
     if thumb["expression"] not in EXPRESSIONS:
         errors.append(f"表情要是 {'、'.join(EXPRESSIONS)} 之一")
     return errors
 
 
 def thumb_text(thumb: dict) -> str:
-    return f"{thumb['line1']} {thumb['line2'].replace('[', '').replace(']', '')}"
+    return f"{thumb['line1']} {thumb['line2']}".replace("[", "").replace("]", "").strip()
 
 
 def thumb_rule_errors(sets: list[dict], config: dict) -> list[str]:
-    """缩略图的规则：每套的文案和表情，几套的文案、表情、主题物互不相同，文案里没有禁用名和禁用词。"""
+    """缩略图的规则：每套的文案和表情；几套的文案和设计卡（动作、标志物）互不相同，3 套至少两种骨架；
+    文案里没有禁用名和禁用词。没写设计卡的旧材料改按表情、主题物查互不相同。"""
     errors = []
     for number, item in enumerate(sets, 1):
         errors += [f"第 {number} 套缩略图{e}" for e in thumb_errors(item["thumbnail"])]
-    for label, value in (("缩略图文案", lambda i: " ".join(words(thumb_text(i["thumbnail"])))),
-                         ("表情", lambda i: i["thumbnail"]["expression"]),
-                         ("主题物", lambda i: i["thumbnail"]["prop"].strip().lower())):
-        seen: dict[str, int] = {}
+    same_as = [("缩略图文案", lambda t: " ".join(words(thumb_text(t))))]
+    if uses_design_cards(sets):
+        same_as += [("小炸动作", lambda t: " ".join(words(t["action"]))),
+                    ("标志物", lambda t: tuple(sorted(x.strip().lower() for x in t["symbols"])))]
+        if len(sets) == MAX_SETS and len({i["thumbnail"]["skeleton"] for i in sets}) < 2:
+            errors.append("3 套用了同一种骨架（同一期至少两种）")
+    else:
+        same_as += [("表情", lambda t: t["expression"]), ("主题物", lambda t: t["prop"].strip().lower())]
+    for label, value in same_as:
+        seen: dict = {}
         for number, item in enumerate(sets, 1):
-            if value(item) in seen:
-                errors.append(f"第 {seen[value(item)]} 套和第 {number} 套的{label}一样")
-            seen.setdefault(value(item), number)
+            key = value(item["thumbnail"])
+            if key in seen:
+                errors.append(f"第 {seen[key]} 套和第 {number} 套的{label}一样")
+            seen.setdefault(key, number)
     text = "\n".join(f"{thumb_text(i['thumbnail'])}\n{i['thumbnail']['textZh']}" for i in sets)
     for kind, banned_list in (("禁用名", config["forbiddenNames"]), ("禁用词", forbidden_words(config))):
         errors += [f"缩略图文案里出现{kind} {banned}" for banned in banned_list if banned.lower() in text.lower()]
@@ -566,13 +598,15 @@ def set_card(number: int, item: dict, keyword: str, root: Path, duration: str) -
     src, empty = set_thumb(item, root)
     thumb, title = item.get("thumbnail") or {}, item.get("title", "")
     end = keyword_end(title, keyword)
-    text = " / ".join(str(thumb.get(k, "")) for k in ("line1", "line2"))
+    text = " / ".join(str(thumb[k]) for k in ("line1", "line2") if thumb.get(k))
+    design = (f' · 骨架：{e(thumb["skeleton"])} · 标志物：{e("、".join(thumb.get("symbols", [])))}'
+              if thumb.get("skeleton") else "")
     angle = f'<p class="muted">角度：{e(item["angle"])}</p>' if item.get("angle") else ""
     return (f'<div class="set"><h4>{e(set_label(number))}</h4>'
             f"{thumb_box(src, 360, duration, empty)}{thumb_box(src, 168, duration, empty)}"
             f'<p class="title">{e(title)}</p>'
             f'<p class="muted">{len(title)} 个字符 · 主关键词到第 {end or "？"} 个字符 · {e(item.get("titleZh", ""))}</p>'
-            f'<p>缩略图文案：<strong>{e(text)}</strong>（{e(thumb.get("textZh", ""))}）· 表情：{e(thumb.get("expression", ""))}</p>'
+            f'<p>缩略图文案：<strong>{e(text)}</strong>（{e(thumb.get("textZh", ""))}）· 表情：{e(thumb.get("expression", ""))}{design}</p>'
             f"{angle}</div>")
 
 
