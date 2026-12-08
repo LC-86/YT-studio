@@ -384,3 +384,56 @@ Based on Felix Rieseberg’s essay “How to be more ambitious: a tutorial for h
 - [x] 预览页无头自查通过。
 
 **给主编的播放说明**：用浏览器打开 `/Volumes/MySSD/10-Projects/apps/YT-studio/worktrees/scoter/channels/raychui/episodes/01-page-three/shorts/preview.html`，三条并排看完（留意删句的接缝），再看下面的打分表，回一句话确认。
+
+## 10. 封面（2026-12-07 补做）
+
+三条上线时还没有封面这一步。主编 2026-12-07 选定封面版式 C 后，按新写的第 12 步第 7 节给这三条补做封面，同时验证这套流程。封面还没上传（上传另外由主编授权，见频道档案「Shorts」的「封面」）；本期预览页没有改。
+
+### 设计卡
+
+| | 第 1 条 s1-boss-asks-why | 第 2 条 s2-noun-into-verb | 第 3 条 s3-ask-for-200ms |
+|---|---|---|---|
+| 钩子 | 老板问这个数为什么掉了 19%。标题已写“老板问”和关键词，封面把 −19% 亮出来；和视频上区 `WHY DID THIS NUMBER DROP? −19%` 同一说法 | 让 AI 做首页，拿回来的都是同一个版式。标题讲办法（把名词变成动词），封面讲问题；和视频上区 `ASK AI FOR A HOME PAGE, YOU GET THE USUAL LAYOUT.` 同一意思 | 想从 10 秒降到 5 秒，就跟它要 200 毫秒。标题已写“想要 5 秒、要 200 毫秒”，封面补上起点 10 秒，用箭头画出落差；和视频上区同一组数 |
+| 大字 | `WHY DID IT` / `DROP [−19%]?`（它为什么掉了 −19%？） | `ASK AI?` / `SAME [LAYOUT]`（问 AI？版式都一样） | `10 SEC → 5?` / `ASK [200 MS]`（10 秒变 5 秒？跟它要 200 毫秒） |
+| 小炸 | 震惊，双手捂脸，头偏左 | 怀疑（一眉低一眉高、眯眼），一手扇形举着卡，一手挠头，头偏右 | 得意（闭眼大笑），一手把秒表举在脸旁，一手在下巴下捏指“一点点”，头偏左 |
+| 标志物 | 红色锯齿下坠箭头，右脸旁 | 三张一模一样的网页卡，左脸旁 | 珊瑚色秒表，表盘无数字、指针刚过顶，右脸旁 |
+| 120 px 自检 | −19% 红框、张大的嘴、红箭头 | LAYOUT 红框、眯眼歪嘴、三张卡 | 200 MS 红框、闭眼大笑、秒表 |
+
+生图的 4 个空、摆放和标题关键词都在同目录的参数文件 `s1-boss-asks-why.cover.json`、`s2-noun-into-verb.cover.json`、`s3-ask-for-200ms.cover.json`。提示词由 `cover.mjs prompt` 从频道模板拼出，逐字交给生图员。
+
+### 生图
+
+生图员（Codex，gpt-6.2-sol，推理 low，内置生图工具）每张都自己重画了 2 次，择优交回；Shorts 编辑没有退回。工具给的是 1254×1254 方图。接受的偏差：
+
+- 绿底取样是 (20, 242, 22)，不是正好 #00FF00：绿度约 220，远高于抠图的透明阈值 90，抠得干净。
+- 头发、箭头、卡片离边不到 3%：抠图后按贴纸边界裁，再按画布宽 1080 画，不影响。
+- 第 2 条挠头的手旁多了三根动作线：读作“挠头”，保留。卡片下沿略低于下巴：出图时整体上提，卡片在标题遮罩线以上。
+- 第 3 条秒表下沿低于下巴：出图后秒表下沿正好在 y 1330 遮罩线上，表盘在线上。
+
+### 出图
+
+| 条 | 字高 | 小炸摆放（`zig`） | 退出码 |
+|---|---|---|---|
+| s1 | 155 px | `w` 1080、`top` 440、`extendFrom` 6（第 8 行切在扣子上，拉长会出白条，改第 6 行） | 0 |
+| s2 | 151 px | `w` 1080、`top` 480 | 0 |
+| s3 | 143 px（第 1 行有箭头，最宽） | `w` 1080、`top` 490 | 0 |
+
+### 自检
+
+- **小图**（`cover-work/check/*.check.png`，主编确认后随工作目录删掉；副本在大文件库 `shorts-cover/20261207/mock-c2/`）：175 px 和 120 px 宽时两行大字和红框都读得出；深色底上卡片四周有米白边；三张的脸（眼镜到嘴）和标志物都在 y 1330 以上，s1 的嘴下沿贴着遮罩线。
+- **真实货架**（`cover.mjs mock … --both`，2026-12-07，不登录的手机网页）：
+  - s1「how to use ai at work」：同排是 “5 things at work I’d use AI for” 和两条真人口播。我们的一张是货架里唯一的米白底和红色，深色模式下也有清楚的卡片边。
+  - s2「ai prompting techniques」：同排是 “Prompting AI then vs now”、“How to prompt AI in 2027” 和一张提示词清单图。
+  - s3「ai prompting tips」：同排是几张密密麻麻的提示词清单图，我们的两行大字最大。
+  - 频道页：三张并排一眼分得开（红箭头、三张卡、秒表）。
+- 模拟图副本和改前改后对比在 `channels/raychui/shorts-cover/20261207/compare.html` 第 0 节。
+
+### 文件
+
+在大文件库 `episodes/01-page-three/shorts/`，登记在本目录 `media.sha256`：
+
+| 条 | 封面 | 贴纸 |
+|---|---|---|
+| s1 | `s1-boss-asks-why.cover.png`（`e727bbcf…`） | `s1-boss-asks-why.cover-zig.png`（`0f4ac019…`） |
+| s2 | `s2-noun-into-verb.cover.png`（`5b7686a5…`） | `s2-noun-into-verb.cover-zig.png`（`215dae51…`） |
+| s3 | `s3-ask-for-200ms.cover.png`（`30507e45…`） | `s3-ask-for-200ms.cover-zig.png`（`4dd290dd…`） |

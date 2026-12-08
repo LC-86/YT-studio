@@ -1,6 +1,8 @@
 /samples/
 __pycache__/
 channels/*/episodes/*/publish/work/
+# 第 12 步封面的工作目录（生图交接、绿幕原图、小图自检、货架模拟截图；模拟截图含别人的封面，不进公开仓库）
+channels/*/episodes/*/*/cover-work/
 # YouTube API 密钥和令牌（正本在 80-Runtime/secrets/youtube/，不该出现在仓库里）
 client_secret*.json
 token.json

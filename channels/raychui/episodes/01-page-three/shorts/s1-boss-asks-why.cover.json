@@ -1,0 +1,27 @@
+{
+  "template": "../../../shorts-cover/template.json",
+  "lines": [
+    "WHY DID IT",
+    "DROP [−19%]?"
+  ],
+  "zig": {
+    "src": "episodes/01-page-three/shorts/s1-boss-asks-why.cover-zig.png",
+    "manifest": "media.sha256",
+    "w": 1080,
+    "cx": 540,
+    "top": 440,
+    "extendFrom": 6
+  },
+  "blob": {
+    "seed": 31,
+    "rot": -6
+  },
+  "prompt": {
+    "headSide": "left",
+    "action": "Both white gloved hands come up from the bottom edge and press flat against his cheeks in horror; two white sweat drops with black outlines fly off the top of his head.",
+    "expression": "SHOCKED",
+    "symbol": "a big YouTube-red (#FF0000) zigzag arrow plunging steeply down, with a thick black outline, about 32% of the image height, beside his face on the viewer's right with its tip just above his right hand, part of the same sticker."
+  },
+  "title": "Your Boss Asks Why the Number Dropped: How to Use AI at Work",
+  "keyword": "how to use ai at work"
+}

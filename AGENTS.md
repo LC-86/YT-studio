@@ -10,7 +10,7 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 2. **脚本与分镜**：写出口播稿，标明讲解顺序，以及每段需要配合的动画、图示或示意演示。默认不真实复测：原片里的操作、实验和结果按稿件内容生成示意画面，不用真实录屏和截图，口播用转述口吻（频道档案「演示与画面来源」）。
 3. **画面与配音**：按分镜制作动画和素材，生成或录制配音，并同步字幕与画面。
 4. **成片检查**：检查事实准确性、讲解是否清楚，以及画面、口播和字幕是否对应，交付可预览的视频。交给主编验收的成片要先登记为待审版本，给主编的播放说明是“打开工作台”。登记和返修的做法见 `docs/agents/review-desk.md`。
-5. **收库与发布**：主编验收后收库（`prompts/10-收库.md`），再准备发布包（`prompts/11-发布包.md`）：缩略图、标题、描述、章节、字幕和上传设置汇总成本机预览页交主编确认；默认 3 套缩略图和标题全上 YouTube「测试和比较」。Shorts 由第 12 步从整期扫描打分选段、必要时删掉拖沓句子，做成竖版短视频（`prompts/12-Shorts竖版.md`），同样汇总成本机预览页交主编确认。两步都确认后，第 13 步上传（`prompts/13-上传.md`）：按主编定的公开时间，用 YouTube Data API 把长视频和 Shorts 传成私享 + 定时公开，API 做不了的「测试和比较」和 Shorts「相关视频」用 Cua Driver 在 Studio 补。
+5. **收库与发布**：主编验收后收库（`prompts/10-收库.md`），再准备发布包（`prompts/11-发布包.md`）：缩略图、标题、描述、章节、字幕和上传设置汇总成本机预览页交主编确认；默认 3 套缩略图和标题全上 YouTube「测试和比较」。Shorts 由第 12 步从整期扫描打分选段、必要时删掉拖沓句子，做成竖版短视频，每条配一张自定义封面（`prompts/12-Shorts竖版.md`，封面工具 `tools/shorts-cover`），同样汇总成本机预览页交主编确认。两步都确认后，第 13 步上传（`prompts/13-上传.md`）：按主编定的公开时间，用 YouTube Data API 把长视频和 Shorts 传成私享 + 定时公开，API 做不了的「测试和比较」和 Shorts「相关视频」用 Cua Driver 在 Studio 补。
 
 ## 样片与参考案例
 
@@ -28,7 +28,7 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 
 ## 检查
 
-检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。两档的实际步骤都在 `tools/ci.sh`。临时文件按 `tools/workdir` 的约定放（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；盘没挂载就报错停下），跑完删掉。需要 Node、`uv` 和系统 `ffmpeg`。各组（审片工作台、画布底座、检查工具、YouTube 上传、叠字工具、提示词检查、动作库、部件库）独立跑，一组失败后面照跑，结尾列出失败的组。
+检查命令写在仓库根目录的 `.local-ci.json`，用 `local-ci <仓库目录> quick|full` 运行；没有 `local-ci` 时在仓库根目录直接运行对应命令。两档的实际步骤都在 `tools/ci.sh`。临时文件按 `tools/workdir` 的约定放（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；盘没挂载就报错停下），跑完删掉。需要 Node、`uv` 和系统 `ffmpeg`。各组（审片工作台、画布底座、检查工具、YouTube 上传、叠字工具、Shorts 封面、提示词检查、动作库、部件库）独立跑，一组失败后面照跑，结尾列出失败的组。
 
 - `quick`（快检）：不用频道大文件库（脚本会清掉 `RAYCHUI_MEDIA_ROOT`）、不渲染成片，目标 2 分钟内（实测 1 分钟上下，机器忙时约 1.5 分钟）。每次改动后运行。
   - 审片工作台：依赖安装、类型检查、接口测试（vitest）。
@@ -36,6 +36,7 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
   - 检查工具（`channels/raychui/checks`）：`check test`，读大文件库和看成片的用例跳过。
   - YouTube 上传（`tools/youtube-upload`）：清单到请求体的测试，加对着本机假服务的命令行测试，不联网。快检和全量都跑。
   - 叠字工具（`tools/thumbnail`）：命令行测试（现画底图），含 K1 定稿图逐像素回归；用 `uv` 装 Pillow。快检和全量都跑。
+  - Shorts 封面（`tools/shorts-cover`）：命令行测试（贴纸现画，不用大文件库），用审片工作台的 Playwright 无头渲染。快检和全量都跑。
   - 提示词检查（`tools/check-prompts`）：扫 `prompts/*.md`，出现要求真实复做、复测、录屏、截图的指令就报错并给出文件和行号；否定句和 `allow.json` 白名单放行，规则见 `tools/check-prompts/README.md`。快检和全量都跑。
   - 纸面部件库（`channels/raychui/parts`）：只跑 `tests/test_plane.py`。
   - 小炸动作库（`channels/raychui/zig`）：测试都读大文件库，只在全量跑。

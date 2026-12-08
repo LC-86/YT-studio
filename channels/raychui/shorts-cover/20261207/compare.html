@@ -60,10 +60,30 @@
 </head>
 <body>
 <main>
-  <h1>Shorts 封面：3 个版式方案</h1>
-  <p class="sub">2026-12-07 · 用第一期已上传的 3 条 Shorts 当样例（s1 老板问数字为什么掉了；s2 把名词变成动词；s3 想要 5 秒就要 200 毫秒）· 每张 1080×1920 · 只是方案，没上传</p>
+  <h1>Shorts 封面：版式方案和 C 定稿</h1>
+  <p class="sub">2026-12-07 · 用第一期已上传的 3 条 Shorts 当样例（s1 老板问数字为什么掉了；s2 把名词变成动词；s3 想要 5 秒就要 200 毫秒）· 每张 1080×1920 · 都没上传</p>
 
   <div class="rec">
+    <b class="big">主编选了 C「视频呼应」。按意见改了两处，第一期 3 张正式封面已按新流程做好（下面第 0 节是改前改后）。</b>
+    <p><b>深色模式看不出卡片边</b> → 黑色上区改成“贴在米白纸上的一张近黑方格纸”，四周留约 40 px 米白边，上沿两条胶带。深色货架里卡片四周有一圈浅色轮廓；浅色货架里黑色上区照样最重。</p>
+    <p><b>橙色小字引子读不出</b> → 删掉。空出来的高度给大字和小炸：大字从 150 px 起放大到 165 px 起（实际 143–155 px，都在下限 140 以上），小炸改成方图大头，三张脸一样大。</p>
+    <p><b>C-s2 构图</b> → 原来脸偏下、嘴落进手机标题遮罩，头顶那张跑掉的网页看不出“一样”。改成怀疑脸 + 手里扇形举着三张一模一样的网页卡，放在脸旁；大字改成 <code>ASK AI? / SAME [LAYOUT]</code>。</p>
+    <p class="note">正式封面在大文件库 <code>episodes/01-page-three/shorts/*.cover.png</code>，规则见上一级 <a href="../README.md">shorts-cover/README.md</a>。</p>
+  </div>
+
+  <h2>0. C 定稿：改前改后<span class="switch" id="ba-switch"><button data-t="light" class="on">浅色</button> <button data-t="dark">深色</button></span></h2>
+  <p>左边是方案阶段的 C，右边是定稿后用新流程重做的。切到「深色」看卡片边。图里我们的那张都是左上角第 1 张。</p>
+  <div class="rowlabel"><b>原图</b>（点开看 1080×1920）</div>
+  <div class="flex" id="ba-full"></div>
+  <div class="rowlabel"><b>手机实际大小</b>：175 px（搜索货架）和 120 px（App 频道页），已按 2:3 裁切</div>
+  <div id="ba-phone"></div>
+  <div class="rowlabel"><b>真实手机搜索货架</b></div>
+  <div id="ba-shelf"></div>
+  <div class="rowlabel"><b>频道页</b>（前 3 张换成封面）</div>
+  <div id="ba-channel" class="shots real"></div>
+
+  <div class="rec" style="border-color:var(--line)">
+    <p class="note">以下是方案阶段（主编选定之前）的内容，留作记录。</p>
     <b class="big">推荐：A「竖版举牌」做默认版式；B「大物件」留给内容里有一个强物件的条目破格用。</b>
     <p>A 在浅色和深色页面里都抢眼，120 px 宽时字最清楚；字、小炸的脸、标志物都在手机货架的标题遮挡区以上；它就是长视频 E 版竖过来，长短视频一个模板。B 在货架里最跳，但只有一个词、小炸偏小，每期都要想出一个能画大的物件。C 在浅色页面里最跳，但深色模式下黑色上区会和页面融成一片。</p>
     <p class="note">要定的只有一件事：选哪个版式（或 A + B 搭配）。选定后再做批量出图的管线，这次没做。</p>
@@ -173,9 +193,44 @@
     for (const L of 'ABC') ch.appendChild(el(`<figure><img src="${MEDIA}channel-${L}-${theme}.png" alt="${L} 频道页" loading="lazy"><figcaption>${NAMES[L]}</figcaption></figure>`));
   }
   renderShelf('light');
-  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.switch button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.switch:not(#ba-switch) button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.switch:not(#ba-switch) button').forEach(x => x.classList.toggle('on', x === b));
     renderShelf(b.dataset.t);
+  }));
+
+  // 第 0 节：C 定稿改前改后
+  const ROOT = 'file:///Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/';
+  const NEW_MOCK = ROOT + 'shorts-cover/20261207/mock-c2/';
+  const FINAL = { s1: 's1-boss-asks-why', s2: 's2-noun-into-verb', s3: 's3-ask-for-200ms' };
+  const finalPng = (s) => `${ROOT}episodes/01-page-three/shorts/${FINAL[s]}.cover.png`;
+  const full = document.getElementById('ba-full');
+  for (const s of S) full.appendChild(el(`<div class="covers" style="flex:1;min-width:250px">
+    <a href="covers/C-${s}.png" target="_blank"><img src="covers/C-${s}.png" alt="改前 C-${s}"><div class="cap">${s} 改前</div></a>
+    <a href="${finalPng(s)}" target="_blank"><img src="${finalPng(s)}" alt="改后 ${s}"><div class="cap">${s} 改后</div></a></div>`));
+  const baPhone = document.getElementById('ba-phone');
+  for (const [label, src] of [['改前', s => `covers/C-${s}.png`], ['改后', finalPng]]) {
+    const row = el(`<div class="phone-row"><span style="width:44px;font-size:13px;color:var(--muted)">${label}</span></div>`);
+    for (const s of S) row.appendChild(el(`<img class="crop w175" src="${src(s)}" alt="${label} ${s} 175px">`));
+    row.appendChild(el('<span style="width:14px"></span>'));
+    for (const s of S) row.appendChild(el(`<img class="crop w120" src="${src(s)}" alt="${label} ${s} 120px">`));
+    baPhone.appendChild(row);
+  }
+  function renderBA(theme) {
+    const shelf = document.getElementById('ba-shelf'); shelf.innerHTML = '';
+    for (const s of S) {
+      const row = el('<div class="shots real"></div>');
+      row.appendChild(el(`<figure><img src="${MEDIA}search-C-${s}-${theme}.png" alt="改前 ${s}" loading="lazy"><figcaption>${s} 改前</figcaption></figure>`));
+      row.appendChild(el(`<figure><img src="${NEW_MOCK}search-${FINAL[s]}-${theme}.png" alt="改后 ${s}" loading="lazy"><figcaption>${s} 改后</figcaption></figure>`));
+      shelf.appendChild(row);
+    }
+    const ch = document.getElementById('ba-channel'); ch.innerHTML = '';
+    ch.appendChild(el(`<figure><img src="${MEDIA}channel-C-${theme}.png" alt="改前 频道页" loading="lazy"><figcaption>改前</figcaption></figure>`));
+    ch.appendChild(el(`<figure><img src="${NEW_MOCK}channel-${theme}.png" alt="改后 频道页" loading="lazy"><figcaption>改后</figcaption></figure>`));
+  }
+  renderBA('light');
+  document.querySelectorAll('#ba-switch button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#ba-switch button').forEach(x => x.classList.toggle('on', x === b));
+    renderBA(b.dataset.t);
   }));
 </script>
 </body>

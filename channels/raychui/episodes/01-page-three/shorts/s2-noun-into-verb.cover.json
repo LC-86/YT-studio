@@ -1,0 +1,27 @@
+{
+  "template": "../../../shorts-cover/template.json",
+  "lines": [
+    "ASK AI?",
+    "SAME [LAYOUT]"
+  ],
+  "zig": {
+    "src": "episodes/01-page-three/shorts/s2-noun-into-verb.cover-zig.png",
+    "manifest": "media.sha256",
+    "w": 1080,
+    "cx": 540,
+    "top": 480,
+    "extendFrom": 8
+  },
+  "blob": {
+    "seed": 32,
+    "rot": 6
+  },
+  "prompt": {
+    "headSide": "right",
+    "action": "His right hand (on the viewer's left) comes up from the bottom edge holding three website page cards fanned out like a hand of playing cards beside his cheek, showing them to the viewer; his other hand scratches the side of his head in doubt.",
+    "expression": "SUSPICIOUS",
+    "symbol": "three IDENTICAL small website page cards fanned out like playing cards, each a white browser-window card with a thick black outline, a near-black top bar with three small white dots, and the same layout of coral (#FE8059) placeholder boxes (one wide box on top, two small boxes below), absolutely no words; the three cards are exact copies of each other; together about 34% of the image height, beside his face on the viewer's left at cheek height, held in his hand, part of the same sticker."
+  },
+  "title": "Turn the Noun Into a Verb: AI Prompting Techniques",
+  "keyword": "ai prompting techniques"
+}

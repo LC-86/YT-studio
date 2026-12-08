@@ -74,6 +74,13 @@ stage() {
 checks() { "$RAY/checks/check" test; }
 youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
 thumbnail_tool() { uv run --quiet --with pillow==13.0.0 python -B -m unittest discover -s tools/thumbnail; }
+shorts_cover() {
+  # 用审片工作台装好的 Playwright 和无头 Chromium；单独跑这一组时自己装
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
+  [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
+  (cd tools/review-desk && npx playwright install --only-shell chromium)
+  node --test tools/shorts-cover/test/*.test.mjs
+}
 prompts_check() {
   python3 -B -m unittest discover -s tools/check-prompts
   python3 -B tools/check-prompts/check_prompts.py
@@ -90,6 +97,7 @@ group 画布底座 stage
 group 检查工具 checks
 group YouTube上传 youtube_upload
 group 叠字工具 thumbnail_tool
+group Shorts封面 shorts_cover
 group 提示词检查 prompts_check
 if [[ "$MODE" == full ]]; then
   group 小炸动作库 zig_lib

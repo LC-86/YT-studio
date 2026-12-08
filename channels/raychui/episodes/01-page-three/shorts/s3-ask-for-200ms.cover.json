@@ -1,0 +1,27 @@
+{
+  "template": "../../../shorts-cover/template.json",
+  "lines": [
+    "10 SEC → 5?",
+    "ASK [200 MS]"
+  ],
+  "zig": {
+    "src": "episodes/01-page-three/shorts/s3-ask-for-200ms.cover-zig.png",
+    "manifest": "media.sha256",
+    "w": 1080,
+    "cx": 540,
+    "top": 490,
+    "extendFrom": 8
+  },
+  "blob": {
+    "seed": 33,
+    "rot": -3
+  },
+  "prompt": {
+    "headSide": "left",
+    "action": "His left hand (on the viewer's right) holds a stopwatch up beside his cheek, showing it to the viewer; his other hand comes up just below his chin, in front of his collar, making a tiny pinch gesture with the thumb and index finger almost touching, as if to say 'just a tiny bit'.",
+    "expression": "SMUG",
+    "symbol": "a chunky coral (#FE8059) stopwatch with a thick black outline, a white face with short tick marks and NO numbers, one near-black hand pointing just past the top (a tiny slice of time), two short black speed lines; about 32% of the image height, beside his face on the viewer's right at cheek height, held in his hand, part of the same sticker."
+  },
+  "title": "Want 5 Seconds? Ask for 200 ms: AI Prompting Tips",
+  "keyword": "ai prompting tips"
+}
