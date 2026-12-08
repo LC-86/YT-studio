@@ -85,6 +85,7 @@ prompts_check() {
   python3 -B -m unittest discover -s tools/check-prompts
   python3 -B tools/check-prompts/check_prompts.py
 }
+storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }
 parts_quick() {
@@ -99,6 +100,7 @@ group YouTube上传 youtube_upload
 group 叠字工具 thumbnail_tool
 group Shorts封面 shorts_cover
 group 提示词检查 prompts_check
+group 分镜工具 storyboard_tool
 if [[ "$MODE" == full ]]; then
   group 小炸动作库 zig_lib
   group 纸面部件库 parts_lib

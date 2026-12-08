@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect x="5" y="5" width="630" height="350" rx="8" fill="#f6f0df" stroke="#384743" stroke-width="4"/>
+  <circle cx="120" cy="143" r="43" fill="#efc761" stroke="#384743" stroke-width="4"/>
+  <path d="M90 253V198Q120 178 150 198V253M150 205L207 171" fill="none" stroke="#384743" stroke-width="6"/>
+  <text x="97" y="150" font-size="18" fill="#384743">小炸</text>
+  <rect x="240" y="76" width="300" height="100" rx="8" fill="#c4dbc7" stroke="#384743" stroke-width="3"/>
+  <text x="347" y="134" font-size="26" fill="#384743">主卡片</text>
+  <rect x="240" y="197" width="140" height="60" rx="6" fill="#dce6d9" stroke="#384743" stroke-width="2"/>
+  <rect x="400" y="197" width="140" height="60" rx="6" fill="#dce6d9" stroke="#384743" stroke-width="2"/>
+  <rect x="60" y="286" width="520" height="40" rx="6" fill="#ede2c8"/>
+  <text x="289" y="313" font-size="18" fill="#384743">字幕带</text>
+</svg>

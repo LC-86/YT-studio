@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "duration": 60,
+  "camera": {
+    "keys": [
+      {
+        "t": 0,
+        "x": 640,
+        "y": 360,
+        "scale": 1
+      },
+      {
+        "t": 60,
+        "x": 640,
+        "y": 360,
+        "scale": 1
+      }
+    ]
+  },
+  "zig": {
+    "actions": [
+      {
+        "action": "think",
+        "facing": "right",
+        "start": 0,
+        "end": 9
+      },
+      {
+        "action": "point",
+        "facing": "right",
+        "start": 9,
+        "end": 20
+      },
+      {
+        "action": "push",
+        "facing": "right",
+        "start": 20,
+        "end": 40
+      },
+      {
+        "action": "slap",
+        "facing": "right",
+        "start": 40,
+        "end": 60
+      }
+    ],
+    "height": 500,
+    "path": [
+      {
+        "t": 0,
+        "x": 160,
+        "y": 580
+      }
+    ],
+    "source": {
+      "kind": "library"
+    }
+  },
+  "sfx": [
+    {
+      "at": 9,
+      "src": "sfx/example-1.wav",
+      "volume": 0.1
+    },
+    {
+      "at": 26,
+      "src": "sfx/example-2.wav",
+      "volume": 0.1
+    },
+    {
+      "at": 45,
+      "src": "sfx/example-3.wav",
+      "volume": 0.1
+    }
+  ]
+}

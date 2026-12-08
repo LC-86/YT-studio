@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "stations": [
+    {
+      "id": "示例站",
+      "elements": [
+        {
+          "id": "card-1-2",
+          "type": "inkCard",
+          "x": 140,
+          "y": 120,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 4.3
+            }
+          ],
+          "wipe": {
+            "keys": [
+              {
+                "t": 3.5,
+                "v": 0
+              },
+              {
+                "t": 4.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-1-3",
+          "type": "inkCard",
+          "x": 270,
+          "y": 120,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 6
+            }
+          ],
+          "translateX": {
+            "keys": [
+              {
+                "t": 6,
+                "v": -30
+              },
+              {
+                "t": 6.6,
+                "v": 0
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-1-4",
+          "type": "inkCard",
+          "x": 400,
+          "y": 120,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 8.5
+            }
+          ],
+          "opacity": {
+            "keys": [
+              {
+                "t": 8.5,
+                "v": 0
+              },
+              {
+                "t": 9.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-1-5",
+          "type": "path",
+          "x": 530,
+          "y": 120,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 11
+            }
+          ],
+          "paths": [
+            {
+              "d": "M 0 0 L 90 0 L 90 50 L 0 50 Z",
+              "stroke": "#24312a",
+              "strokeWidth": 3,
+              "draw": {
+                "keys": [
+                  {
+                    "t": 11,
+                    "v": 0
+                  },
+                  {
+                    "t": 11.6,
+                    "v": 1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "card-1-6",
+          "type": "inkCard",
+          "x": 660,
+          "y": 120,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 13.5
+            }
+          ],
+          "wipe": {
+            "keys": [
+              {
+                "t": 13.5,
+                "v": 0
+              },
+              {
+                "t": 14.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-2-1",
+          "type": "path",
+          "x": 10,
+          "y": 260,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 21
+            }
+          ],
+          "paths": [
+            {
+              "d": "M 0 0 L 90 0 L 90 50 L 0 50 Z",
+              "stroke": "#24312a",
+              "strokeWidth": 3,
+              "draw": {
+                "keys": [
+                  {
+                    "t": 21,
+                    "v": 0
+                  },
+                  {
+                    "t": 21.6,
+                    "v": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "scale": {
+            "keys": [
+              {
+                "t": 0,
+                "v": 1
+              },
+              {
+                "t": 37,
+                "v": 1
+              },
+              {
+                "t": 37.6,
+                "v": 1.2
+              }
+            ]
+          }
+        },
+        {
+          "id": "card-2-2",
+          "type": "inkCard",
+          "x": 140,
+          "y": 260,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 23.5
+            }
+          ],
+          "wipe": {
+            "keys": [
+              {
+                "t": 23.5,
+                "v": 0
+              },
+              {
+                "t": 24.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-2-3",
+          "type": "inkCard",
+          "x": 270,
+          "y": 260,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 26
+            }
+          ],
+          "translateX": {
+            "keys": [
+              {
+                "t": 26,
+                "v": -30
+              },
+              {
+                "t": 26.6,
+                "v": 0
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-2-4",
+          "type": "inkCard",
+          "x": 400,
+          "y": 260,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 28.5
+            }
+          ],
+          "opacity": {
+            "keys": [
+              {
+                "t": 28.5,
+                "v": 0
+              },
+              {
+                "t": 29.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-2-5",
+          "type": "path",
+          "x": 530,
+          "y": 260,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 31
+            }
+          ],
+          "paths": [
+            {
+              "d": "M 0 0 L 90 0 L 90 50 L 0 50 Z",
+              "stroke": "#24312a",
+              "strokeWidth": 3,
+              "draw": {
+                "keys": [
+                  {
+                    "t": 31,
+                    "v": 0
+                  },
+                  {
+                    "t": 31.6,
+                    "v": 1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "card-2-6",
+          "type": "inkCard",
+          "x": 660,
+          "y": 260,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 33.5
+            }
+          ],
+          "wipe": {
+            "keys": [
+              {
+                "t": 33.5,
+                "v": 0
+              },
+              {
+                "t": 34.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-3-1",
+          "type": "path",
+          "x": 10,
+          "y": 400,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 41
+            }
+          ],
+          "paths": [
+            {
+              "d": "M 0 0 L 90 0 L 90 50 L 0 50 Z",
+              "stroke": "#24312a",
+              "strokeWidth": 3,
+              "draw": {
+                "keys": [
+                  {
+                    "t": 41,
+                    "v": 0
+                  },
+                  {
+                    "t": 41.6,
+                    "v": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "scale": {
+            "keys": [
+              {
+                "t": 0,
+                "v": 1
+              },
+              {
+                "t": 57,
+                "v": 1
+              },
+              {
+                "t": 57.6,
+                "v": 1.2
+              }
+            ]
+          }
+        },
+        {
+          "id": "card-3-2",
+          "type": "inkCard",
+          "x": 140,
+          "y": 400,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 43.5
+            }
+          ],
+          "wipe": {
+            "keys": [
+              {
+                "t": 43.5,
+                "v": 0
+              },
+              {
+                "t": 44.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-3-3",
+          "type": "inkCard",
+          "x": 270,
+          "y": 400,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 46
+            }
+          ],
+          "translateX": {
+            "keys": [
+              {
+                "t": 46,
+                "v": -30
+              },
+              {
+                "t": 46.6,
+                "v": 0
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-3-4",
+          "type": "inkCard",
+          "x": 400,
+          "y": 400,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 48.5
+            }
+          ],
+          "opacity": {
+            "keys": [
+              {
+                "t": 48.5,
+                "v": 0
+              },
+              {
+                "t": 49.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "card-3-5",
+          "type": "path",
+          "x": 530,
+          "y": 400,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 51
+            }
+          ],
+          "paths": [
+            {
+              "d": "M 0 0 L 90 0 L 90 50 L 0 50 Z",
+              "stroke": "#24312a",
+              "strokeWidth": 3,
+              "draw": {
+                "keys": [
+                  {
+                    "t": 51,
+                    "v": 0
+                  },
+                  {
+                    "t": 51.6,
+                    "v": 1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "card-3-6",
+          "type": "inkCard",
+          "x": 660,
+          "y": 400,
+          "width": 100,
+          "height": 65,
+          "show": [
+            {
+              "from": 53.5
+            }
+          ],
+          "wipe": {
+            "keys": [
+              {
+                "t": 53.5,
+                "v": 0
+              },
+              {
+                "t": 54.1,
+                "v": 1
+              }
+            ]
+          },
+          "fill": "#c9dfcf",
+          "seed": 1
+        },
+        {
+          "id": "unplanned",
+          "type": "inkCard",
+          "x": 30,
+          "y": 50,
+          "width": 90,
+          "height": 90,
+          "fill": "#ffffff",
+          "show": [
+            {
+              "from": 8
+            }
+          ],
+          "seed": 1
+        }
+      ],
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "color": "paper",
+    "paper": {
+      "src": "paper/example.png"
+    }
+  }
+}
