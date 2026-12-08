@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 检查工具入口。用法见 README.md：check rules | review | fixture | test
+# 检查工具入口。用法见 README.md：check rules | look | review | fixture | test
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [[ "${1:-}" == "test" ]]; then

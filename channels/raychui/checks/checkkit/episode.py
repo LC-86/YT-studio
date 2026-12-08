@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import math
+from bisect import bisect_left
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -143,7 +144,13 @@ class Episode:
     def camera(self) -> np.ndarray:
         """逐帧镜头 (x, y, scale)，形状 (n+1, 3)。"""
         keys = self.route["camera"]["keys"]
-        return np.array([[sample_keys(keys, t, f) for f in ("x", "y", "scale")] for t in self.times])
+        key_times = [key["t"] for key in keys]
+        values = []
+        for t in self.times:
+            i = bisect_left(key_times, t)
+            neighbors = keys[max(0, i - 1):i + 1]
+            values.append([sample_keys(neighbors, t, f) for f in ("x", "y", "scale")])
+        return np.array(values)
 
     def camera_at(self, t: float) -> tuple[float, float, float]:
         keys = self.route["camera"]["keys"]
