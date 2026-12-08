@@ -52,7 +52,7 @@ def draw(t0, dur):
 # ================================================================ 站点（坐标都是画布像素，写进站点时换成相对区域左上角）
 # 区域包住站内内容和小炸在这一站的脚点（检查工具按区域判断小炸、镜头到了哪一站）
 REGIONS = {
-    "A": (140, 440, 1420, 1220),     # 开场页（160, 470）–（1250, 1571），脚点 z1（1365, 1170）、z5（1500, 1600）
+    "A": (440, 380, 1160, 980),      # 开场页（470, 400）–（1250, 1188），脚点 z1（1365, 1170）、z5（1550, 1315）
     "C": (1440, 380, 1100, 860),     # 检查清单（1480, 410）–（1732, 1057）和原则板（2040, 440）–（2480, 980），脚点 z2（1910, 1170）
     "E": (2740, 420, 760, 820),      # 报纸（2800, 470）–（3340, 890），脚点 z3（3440, 1170）
     "E-ai": (1720, 1060, 980, 820),  # AI 功能区（1760, 1095）–（2530, 1660），脚点 z4（2650, 1830）
@@ -201,18 +201,36 @@ def sticky(eid, n, x, y, text, **extra):
 
 
 # ---------------------------------------------------------------- A 开场页
-A_W = 1090
+# v2 返修：开场页从（160, 470）宽 1090 缩到（470, 400）宽 780，右缘仍在 1250。这样开场整页（含底部价格区和右下角标）
+# 能在字幕胶带上方完整入画（独立检查 B01 两条）。下面三卡、圈框、尺寸线仍按原宽 1090 时量的坐标写，经 amap 换算。
+A_X, A_Y, A_W = 470, 400, 780
 s = A_W / 1626
+K_A = A_W / 1090
+
+
+def amap(x, y):
+    return round(A_X + (x - 160) * K_A, 1), round(A_Y + (y - 470) * K_A, 1)
+
+
+def a_guide(x1, x2, y):
+    (ax1, ay), (ax2, _) = amap(x1, y), amap(x2, y)
+    return f"M{ax1} {ay - 12} L{ax1} {ay + 12} {dashed(ax1, ay, ax2, ay)} M{ax2} {ay - 12} L{ax2} {ay + 12}"
+
+
+def a_rect(x1, y1, x2, y2, seed):
+    return hand_rect(*amap(x1, y1), *amap(x2, y2), seed)
+
+
 CROP = INFO["A-card1"]["crop"]
 A = [
-    image("A", "A-generic", f"{V4}/A-generic.png", 160, 470, A_W),
-    canvas_path("A", "A-guide", [(f"M236 1098 L236 1122 {dashed(236, 1110, 1172, 1110)} M1172 1098 L1172 1122", {"draw": draw(0, 0.6)}),
-                                 (f"M236 1286 L236 1310 {dashed(236, 1298, 1172, 1298)} M1172 1286 L1172 1310", {"draw": draw(0, 0.6)})],
+    image("A", "A-generic", f"{V4}/A-generic.png", A_X, A_Y, A_W),
+    canvas_path("A", "A-guide", [(a_guide(236, 1172, 1110), {"draw": draw(0, 0.6)}),
+                                 (a_guide(236, 1172, 1298), {"draw": draw(0, 0.6)})],
                 at="P22:equal", show=[{"from": 0}]),
-    canvas_path("A", "A-card1-ring", [(hand_rect(235, 1111, 545, 1297, 221), {"draw": draw(0, 0.5)})], at="P22:phone", show=[{"from": 0}]),
-    canvas_path("A", "A-card2-ring", [(hand_rect(550, 1111, 859, 1297, 222), {"draw": draw(0, 0.5)})], at="P22:checks", show=[{"from": 0}]),
-    canvas_path("A", "A-card3-ring", [(hand_rect(863, 1111, 1173, 1297, 223), {"draw": draw(0, 0.5)})], at="P22:two", show=[{"from": 0}]),
-    image("A", "A-card1", f"{NEW}/A-card1.png", round(160 + CROP[0] * s, 2), round(470 + CROP[1] * s, 2), round((CROP[2] - CROP[0]) * s, 2),
+    canvas_path("A", "A-card1-ring", [(a_rect(235, 1111, 545, 1297, 221), {"draw": draw(0, 0.5)})], at="P22:phone", show=[{"from": 0}]),
+    canvas_path("A", "A-card2-ring", [(a_rect(550, 1111, 859, 1297, 222), {"draw": draw(0, 0.5)})], at="P22:checks", show=[{"from": 0}]),
+    canvas_path("A", "A-card3-ring", [(a_rect(863, 1111, 1173, 1297, 223), {"draw": draw(0, 0.5)})], at="P22:two", show=[{"from": 0}]),
+    image("A", "A-card1", f"{NEW}/A-card1.png", round(A_X + CROP[0] * s, 2), round(A_Y + CROP[1] * s, 2), round((CROP[2] - CROP[0]) * s, 2),
           at="P22:best", scale={"keys": [{"t": 0, "v": 1}, {"t": 0.5, "v": 1.25, "ease": "cubic"},
                                          {"t": "P22:same#2+0.06", "v": 1.25}, {"t": "P22:same#2+0.46", "v": 1, "ease": "cubic"}]},
           style={"transformOrigin": "50% 50%"}),
@@ -262,9 +280,43 @@ C = [
 # ---------------------------------------------------------------- E 报纸
 sheet = INFO["news-sheet"]
 pad = sheet["edge_pad"]
-EYE0 = (2949, 840)  # 258.84 秒时小炸眼睛的位置（走路中，朝右）
-EYE1 = (EYE0[0] + 60, EYE0[1] - 250)
-EYE_SPEED = 760 / 1.93  # zN → z3 走路的平均横向速度
+# v2 返修（独立检查 B09）：视线虚线逐帧从小炸眼睛连到头条。眼睛位置从 v1 成片量（258.90、259.40、259.90 秒三帧，
+# 按 npm run where 的镜头换算到画布）：眼镜中心 ≈ 脚点 x − 42、y 915，脚点按 k05→k06 匀速走。每帧一条 path，用 draw 开关显示。
+GLANCE, EYE_END = 258.84, 259.98     # P20:glance，P20:once~+0.3（v1 数据里的绝对时间，编译后核对）
+WALK0, WALK1 = 258.22, 260.15        # k05、k06
+HEADLINE = (2960, 612)               # 头条第二行 landfall 字底（两行字 2820–3116, 556–614）
+
+
+def eye_at(t):
+    u = min(1.0, max(0.0, (t - WALK0) / (WALK1 - WALK0)))
+    return 2680 + 760 * u - 42, 915
+
+
+def eye_paths():
+    """每个渲染帧一条 path：在本帧 draw=1，前后一帧线性回到 0，所以渲染的每一帧只亮一条；
+    相邻两条的过渡首尾相接，分镜对照把它算成一段连续变化，不是几十次跳变。"""
+    out = []
+    f0, f1 = math.ceil(GLANCE * 60), math.floor(EYE_END * 60)
+    rel = lambda f: round(f / 60 - GLANCE, 5)  # noqa: E731
+    for f in range(f0, f1 + 1):
+        t = f / 60
+        ex, ey = eye_at(t)
+        tx, ty = HEADLINE
+        L = math.hypot(tx - ex, ty - ey)
+        ux, uy = (tx - ex) / L, (ty - ey) / L
+        sx, sy = ex + ux * 95, ey + uy * 95          # 从头部轮廓外起笔，不画在脸上
+        grow = min(1.0, (t - GLANCE) / 0.4)
+        grow = 1 - (1 - grow) ** 3
+        ex2, ey2 = sx + (tx - sx) * grow, sy + (ty - sy) * grow
+        if math.hypot(ex2 - sx, ey2 - sy) < 12:
+            ex2, ey2 = sx + ux * 12, sy + uy * 12
+        # 第一条从出场时刻（相对 0）起就亮着，过渡段和出场连在一起，不另算变化
+        k = [{"t": 0, "v": 1}] if f == f0 else [{"t": rel(f - 1), "v": 0}, {"t": rel(f), "v": 1}]
+        k.append({"t": round(EYE_END - GLANCE + 0.1, 5), "v": 1} if f == f1 else {"t": rel(f + 1), "v": 0})
+        out.append((dashed(sx, sy, ex2, ey2, on=10, off=8), {"draw": {"keys": k}}))
+    return out
+
+
 nx, ny = at("E", 2800, 470)
 E = [
     {"type": "group", "id": "news-sheet", "x": nx, "y": ny, "width": 540, "height": 420, "at": "P20:newspaper", "show": [{"from": 0}],
@@ -276,9 +328,8 @@ E = [
      ]},
     image("E", "news-headline", f"{NEW}/news-headline.png", 2820, 545, 500, at="P20:top", show=[{"from": 0}], wipe=keys((0, 0), (0.6, 1), ease="linear"),
           scale=keys(("P20:hero", 1), ("P20:hero+0.6", 1.15)), style={"transformOrigin": "50% 0%"}),
-    canvas_path("E", "eye-line", [(dashed(*EYE0, *EYE1, on=10, off=8), {"draw": draw(0, 0.4)})], at="P20:glance",
-                show=[{"from": 0, "to": "P20:once~+0.3"}], opacity={"keys": [{"t": "P20:once~", "v": 1}, {"t": "P20:once~+0.3", "v": 0}]},
-                translateX={"keys": [{"t": 0, "v": 0}, {"t": "P20:once~+0.3", "v": round(EYE_SPEED * (259.98 - 258.84), 1)}]}),
+    canvas_path("E", "eye-line", eye_paths(), at="P20:glance",
+                show=[{"from": 0, "to": "P20:once~+0.3"}], opacity={"keys": [{"t": "P20:once~", "v": 1}, {"t": "P20:once~+0.3", "v": 0}]}),
 ]
 
 # ---------------------------------------------------------------- E′ AI 功能区
@@ -290,7 +341,7 @@ for k, (x, word) in enumerate(((1810, "lightning"), (2050, "enterprise"), (2290,
     EAI.append(image("E-ai", f"E-title{k}", f"{NEW}/E-title{k}.png", x, 1165, 180, at=f"P21:{word}", show=[{"from": 0}], wipe=keys((0, 0), (0.5, 1), ease="linear")))
 EAI += [
     canvas_path("E-ai", "E-guides", [(f"M1790 1128 L1790 1152 {dashed(1790, 1140, 2490, 1140)} M2490 1128 L2490 1152", {"draw": draw(0, 0.6)}),
-                                     (f"M1790 1623 L1790 1647 {dashed(1790, 1635, 2490, 1635)} M2490 1623 L2490 1647", {"draw": draw(0, 0.6)})],
+                                     (f"M1790 1663 L1790 1687 {dashed(1790, 1675, 2490, 1675)} M2490 1663 L2490 1687", {"draw": draw(0, 0.6)})],  # v2：挪到框外，不穿右下角标
                 at="P21:same", show=[{"from": 0}]),
     canvas_path("E-ai", "E-icons", [(loop_d(cxk - 24, 1265 - 24, 48, 48, 260 + k, m=10), {"draw": draw(0.2 * k, 0.2)}) for k, cxk in enumerate((1900, 2140, 2380))],
                 at="P21:little", show=[{"from": 0}]),
@@ -333,7 +384,7 @@ PATH = [
     {"id": "k07", "t": "P20:it~+0.06", "x": 3440, "y": 1170},
     {"id": "k08", "t": "@k07+2.6", "x": 2650, "y": 1830, "ease": "linear"},
     {"id": "k09", "t": "P21:best~+0.02", "x": 2650, "y": 1830},
-    {"id": "k10", "t": "@k09+2.98", "x": 1500, "y": 1600, "ease": "linear"},
+    {"id": "k10", "t": "@k09+2.98", "x": 1550, "y": 1315, "ease": "linear"},  # v2：开场页缩小后跟着上移，约 408 px/s
 ]
 # 元素 id 用分镜 id；一个分镜对象拆成几层时写「分镜 id-部件」（如 stopwatch-hand、A-card1-ring、C-l-rest-1），分镜对照按它归类。
 # 动作（分镜的 zig 全部照抄；空当用 talk 补满，朝向跟下一拍）
@@ -404,14 +455,40 @@ def move(sid, start, dur, a, b):
     return {"id": sid, "kind": "move", "start": start, "samples": [[0, *a], [dur, *b, "cubic"]]}
 
 
-F0, FC, FCE, FE, FEAI, FAP = (946, 840, 1.17), (1760, 840, 1.2), (2560, 840, 1.16), (3170, 840, 1.2), (2250, 1500, 1.2), (900, 1240, 1.3)
+def beta_cdf(u, a, b, n=400):
+    """Beta(a, b) 的累积分布（数值积分），用作起步平滑、前快后慢的进度曲线"""
+    f = lambda x: x ** (a - 1) * (1 - x) ** (b - 1)  # noqa: E731
+    tot = sum(f((i + 0.5) / n) for i in range(n))
+    m = round(u * n)
+    return sum(f((i + 0.5) / n) for i in range(m)) / tot
+
+
+def move_front(sid, start, dur, a, b, ax=(2, 4.5), ay=(3, 4), dip=0.2, step=0.1):
+    """前快后慢的一段：x 按 Beta(ax) 先走，y 和缩放按 Beta(ay) 稍后跟上，中途（前 80%）缩放先回落 dip 再推近；
+    每 step 秒一个采样点、段内线性。先横移、后下移，是为了让 AI 功能区从右边出画，不从字幕胶带下面扫过；
+    中途略拉远，是为了念到 page 后 0.5 秒时开场页三卡和小炸同在画内。"""
+    samples, n = [], round(dur / step)
+    for i in range(n + 1):
+        u = i / n
+        px, py = beta_cdf(u, *ax), beta_cdf(u, *ay)
+        z = a[2] + (b[2] - a[2]) * py - (dip * math.sin(math.pi * u / 0.8) ** 2 if u < 0.8 else 0)
+        smp = [round(u * dur, 3), round(a[0] + (b[0] - a[0]) * px, 2), round(a[1] + (b[1] - a[1]) * py, 2), round(z, 4)]
+        if i:
+            smp.append("linear")
+        samples.append(smp)
+    return {"id": sid, "kind": "move", "start": start, "samples": samples}
+
+
+# v2 返修：F0 缩到 1.0、整页入画（独立检查 B01）；FAP 按缩小后的开场页重算，角标留在字幕上方（独立检查 B19）
+F0, FC, FCE, FE, FEAI, FAP = (1102, 930, 1.0), (1760, 840, 1.2), (2560, 840, 1.16), (3170, 840, 1.2), (2250, 1500, 1.2), (1040, 1150, 1.3)
 CAMERA = [
     hold(*F0, "c00"), move("c01", "@k01+0.02", 1.8, F0, FC),          # 1：B01 walk 引出，231.6–233.4
     hold(*FC), move("c03", "@k03", 2.3, FC, FCE),                     # 2：B07 walk，252.9–255.2
     hold(*FCE), move("c05", "@k05-0.02", 2.2, FCE, FE),               # 3：B09 walk，258.2–260.4
     hold(*FE), move("c07", "@k07", 2.75, FE, FEAI),                   # 4：B11 walk，264.85–267.6
     # 5：B16 walk 引出，一路跟走到开场页三卡并推近到 FA′+，281.0–285.0（制作卡原第 5、6 次合并：硬规则 2 不认吃惊引出推近）
-    hold(*FEAI), move("c09", "@k09-0.02", 4.0, FEAI, FAP),
+    # v2 返修（独立检查 B16）：前快后慢，念到 page（281.90）后 0.5 秒内开场页三卡已入画；仍是同一段跟走推近，281.0–285.0
+    hold(*FEAI), move_front("c09", "@k09-0.02", 4.0, FEAI, FAP),
     hold(*FAP),
 ]
 
