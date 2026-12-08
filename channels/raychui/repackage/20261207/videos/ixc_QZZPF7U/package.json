@@ -8,12 +8,18 @@
       "titleZh": "vibe coding 用 GitHub：AI 说的 commit、branch、PR 是什么意思",
       "angle": "处境：被 AI 一句“要不要 commit”问懵的 vibe coder；带长尾 git commit vs push、git branch explained",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET A]",
-        "textZh": "占位：封面待新规范",
-        "expression": "焦虑",
-        "prop": "占位：封面待新规范（ixc_QZZPF7U A 套）",
-        "logo": null
+        "line1": "IT'S JUST",
+        "line2": "A [SAVE]",
+        "textZh": "它就是一次存档",
+        "expression": "得意",
+        "skeleton": "K1",
+        "action": "单手把游戏手柄举到脸旁，另一手竖大拇指",
+        "symbols": [
+          "插着存档小旗的游戏手柄"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +27,19 @@
       "titleZh": "vibe coding 用 GitHub：Git 和 GitHub 的区别，从第一次存档到合并",
       "angle": "方法框架：Git 和 GitHub 各管什么，一个项目从第一次存档走到合并；带次关键词 git vs github",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET B]",
-        "textZh": "占位：封面待新规范",
-        "expression": "得意",
-        "prop": "占位：封面待新规范（ixc_QZZPF7U B 套）",
-        "logo": null
+        "line1": "HIDE YOUR",
+        "line2": "[KEYS]",
+        "textZh": "把你的钥匙藏好",
+        "expression": "焦虑",
+        "skeleton": "K5",
+        "action": "双手死死拽住一把被箭头往云上拖的大钥匙",
+        "symbols": [
+          "被拖向云端的大钥匙",
+          "GitHub 标志"
+        ],
+        "logo": "GitHub",
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +47,19 @@
       "titleZh": "vibe coding 用 GitHub：AI 把代码改坏了怎么救",
       "angle": "具体技巧：AI 改坏代码后怎么回到上一个能跑的版本（restore、revert）",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET C]",
-        "textZh": "占位：封面待新规范",
-        "expression": "震惊",
-        "prop": "占位：封面待新规范（ixc_QZZPF7U C 套）",
-        "logo": null
+        "line1": "RESTORE OR",
+        "line2": "[REVERT]?",
+        "textZh": "还原还是撤销？",
+        "expression": "怀疑",
+        "skeleton": "K2",
+        "action": "从右边探身，两手各拿一瓶药比较",
+        "symbols": [
+          "打开的急救箱",
+          "裂开冒烟的代码窗口"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],

@@ -8,12 +8,18 @@
       "titleZh": "vibe coding 的 CI/CD：AI 合并前到底在等什么",
       "angle": "处境：AI 说“等 CI 检查通过”却看不懂的人；直接回答开场那句话",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET A]",
-        "textZh": "占位：封面待新规范",
-        "expression": "坏笑",
-        "prop": "占位：封面待新规范（-4HO6ZOc1dg A 套）",
-        "logo": null
+        "line1": "WAITING",
+        "line2": "FOR [3/3]",
+        "textZh": "在等 3/3",
+        "expression": "怀疑",
+        "skeleton": "K2",
+        "action": "在右边抱着胳膊等，眼睛斜看着状态卡",
+        "symbols": [
+          "三行检查的状态卡（两勾一沙漏）"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +27,19 @@
       "titleZh": "vibe coding 的 CI/CD：从新分支到网站上线的五步",
       "angle": "方法框架：五步流程；带长尾 ci cd pipeline explained 的意思",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET B]",
-        "textZh": "占位：封面待新规范",
-        "expression": "焦虑",
-        "prop": "占位：封面待新规范（-4HO6ZOc1dg B 套）",
-        "logo": null
+        "line1": "CI SAYS [NO]",
+        "line2": "",
+        "textZh": "CI 说不行",
+        "expression": "得意",
+        "skeleton": "K4",
+        "action": "从右下角探头，得意地指着挡住虫子的盾牌卡",
+        "symbols": [
+          "五张流水线卡：分支、PR、盾牌、合并、火箭",
+          "被弹开的小虫"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +47,19 @@
       "titleZh": "vibe coding 的 CI/CD：用 GitHub Actions 跑 Lint、Test 和 Build",
       "angle": "具体做法：三项检查和 GitHub Actions；带次关键词 github actions for beginners 的意思",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET C]",
-        "textZh": "占位：封面待新规范",
-        "expression": "得意",
-        "prop": "占位：封面待新规范（-4HO6ZOc1dg C 套）",
-        "logo": null
+        "line1": "IT WORKED ON [MINE]",
+        "line2": "",
+        "textZh": "在我电脑上明明能跑",
+        "expression": "震惊",
+        "skeleton": "K3",
+        "action": "站中间看着右边钻出虫子的新电脑，双手抱头",
+        "symbols": [
+          "打勾的旧笔记本（打红叉）",
+          "白色展台上钻出虫子的新电脑"
+        ],
+        "logo": "GitHub",
+        "file": null,
+        "sha256": null
       }
     }
   ],

@@ -8,11 +8,16 @@
       "titleZh": "Claude Artifacts：别再翻旧对话找你做的小工具",
       "angle": "处境：做过小工具、每次用都要翻旧对话或书签的人；带次关键词 claude artifacts to app",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET A]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "IT'S AN",
+        "line2": "[APP] NOW",
+        "textZh": "它现在是个 App 了",
         "expression": "得意",
-        "prop": "placeholder, cover pending new spec; icon idea: app icon tile",
+        "skeleton": "K2",
+        "action": "从右边伸出双手接住蹦出来的 App 图标",
+        "symbols": [
+          "一堆旧对话窗口",
+          "蹦出来的大 App 图标"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -23,11 +28,15 @@
       "titleZh": "Claude Artifacts：装成 App 之前要知道的 3 个问题",
       "angle": "方法框架：装之前逐条核对的三件事；带长尾 claude desktop app",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET B]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "IS IT [SAFE]?",
+        "line2": "",
+        "textZh": "安全吗？",
         "expression": "焦虑",
-        "prop": "placeholder, cover pending new spec; icon idea: old-fashioned key",
+        "skeleton": "K4",
+        "action": "从右下角紧张地探头，指着第三张卡、揪着衣领",
+        "symbols": [
+          "三张问题卡：锁链缠住的云、打叉的手机、戴眼罩的 App"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -38,11 +47,16 @@
       "titleZh": "Claude Artifacts 用途：哪些按月付费的小工具最先被取代",
       "angle": "具体技巧：拿它替换哪类小工具、哪类别碰；带次关键词 claude artifacts use cases",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET C]",
-        "textZh": "封面待新规范（占位）",
-        "expression": "震惊",
-        "prop": "placeholder, cover pending new spec; icon idea: credit card",
+        "line1": "BYE BYE, [SAAS]?",
+        "line2": "",
+        "textZh": "再见了，订阅小工具？",
+        "expression": "坏笑",
+        "skeleton": "K3",
+        "action": "站中间拿大剪刀剪左边的信用卡，指着右边自己做的小工具",
+        "symbols": [
+          "带每月扣款箭头的信用卡",
+          "自己做的小工具窗口"
+        ],
         "logo": null,
         "file": null,
         "sha256": null

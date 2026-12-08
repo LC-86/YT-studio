@@ -8,11 +8,15 @@
       "titleZh": "Claude Code 做梦：为什么它的记忆越用越糟",
       "angle": "处境：用久了发现 AI 记错、重复、越来越乱的人；带次关键词 claude code memory",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET A]",
-        "textZh": "封面待新规范（占位）",
-        "expression": "焦虑",
-        "prop": "placeholder, cover pending new spec; icon idea: long paper scroll",
+        "line1": "LINE 201?",
+        "line2": "[IGNORED]",
+        "textZh": "第 201 行？它不读",
+        "expression": "震惊",
+        "skeleton": "K1",
+        "action": "双手拿着长纸卷的顶端，纸一路拖到地上",
+        "symbols": [
+          "拖到地上的长纸卷（红虚线以下变淡）"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -23,11 +27,16 @@
       "titleZh": "Claude Code 做梦：auto dream 在后台替你修好什么",
       "angle": "方法框架：做梦做的三件事和什么时候自动跑；带长尾 claude code auto dream",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET B]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "OLD NOTES [FIXED]",
+        "line2": "",
+        "textZh": "过期的笔记，改好了",
         "expression": "得意",
-        "prop": "placeholder, cover pending new spec; icon idea: hand broom",
+        "skeleton": "K4",
+        "action": "从右下角探头，用小扫帚的柄指着第一张卡",
+        "symbols": [
+          "三张整理卡：改便签、合并笔记、压短清单",
+          "小扫帚"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -38,11 +47,16 @@
       "titleZh": "Claude Code 做梦：只留下能防止重犯同一个错的记忆",
       "angle": "具体技巧：自己定期清点记忆的标准；带长尾 claude code memory management、claude.md vs memory.md",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET C]",
-        "textZh": "封面待新规范（占位）",
-        "expression": "坏笑",
-        "prop": "placeholder, cover pending new spec; icon idea: file folder",
+        "line1": "SAME PIT",
+        "line2": "[TWICE]?",
+        "textZh": "同一个坑踩两次？",
+        "expression": "焦虑",
+        "skeleton": "K5",
+        "action": "一只脚悬在坑口上方，慌忙往回收脚",
+        "symbols": [
+          "地上黑洞洞的坑",
+          "画着警告三角的便签"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
