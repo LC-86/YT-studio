@@ -339,6 +339,18 @@
          }
         }
        ]
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 215.960938,
+       "y": -14,
+       "width": 76,
+       "rotate": 36,
+       "params": {
+        "color": "cream"
+       },
+       "z": 2
       }
      ],
      "scale": {
@@ -439,6 +451,18 @@
          }
         }
        ]
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 144.738281,
+       "y": -14,
+       "width": 76,
+       "rotate": 30,
+       "params": {
+        "color": "cream"
+       },
+       "z": 2
       }
      ],
      "scale": {
@@ -512,11 +536,11 @@
          "draw": {
           "keys": [
            {
-            "t": 1.6,
+            "t": 1.55,
             "v": 0
            },
            {
-            "t": 1.9,
+            "t": 1.85,
             "v": 1,
             "ease": "cubic"
            }
@@ -540,6 +564,18 @@
        "style": {
         "whiteSpace": "nowrap"
        }
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": -24,
+       "y": -14,
+       "width": 76,
+       "rotate": -36,
+       "params": {
+        "color": "kraft"
+       },
+       "z": 2
       }
      ],
      "scale": {
@@ -586,11 +622,11 @@
        "draw": {
         "keys": [
          {
-          "t": 1.85,
+          "t": 1.7,
           "v": 0
          },
          {
-          "t": 2.1,
+          "t": 1.95,
           "v": 1,
           "ease": "cubic"
          }
@@ -876,7 +912,7 @@
        "fn": "sin",
        "freq": 0.5,
        "amp": 4,
-       "from": 2.15,
+       "from": 2.7,
        "to": 3.45
       }
      },
@@ -921,7 +957,7 @@
        "fn": "sin",
        "freq": 0.5,
        "amp": 4,
-       "from": 2.15,
+       "from": 2.7,
        "to": 3.45
       }
      },

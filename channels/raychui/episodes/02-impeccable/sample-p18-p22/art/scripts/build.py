@@ -234,7 +234,9 @@ def station_A(d):
     s = STY[d]
     pc = INFO[f"{d}-page-crop"]
     # 开场页右缘不过画布 960：下一镜（C 站，取景左缘 960）里一点都不露（规范 K1），顺带解决上一版留给主编的「3.65 秒左边缘露半页」
-    PW, AY, ROT = (770, 518, -0.8) if d == "a" else (744, 506, -2.0)
+    # B2（样片 v5）：页宽 744 → 660，右缘仍在 954，左缘往右收 84。P22 结尾镜头停在（1040, 1150）× 1.3，取景左缘 302；
+    # 744 宽时第一张卡左缘在 267，停稳就裁掉左框和字，放大 1.25 倍裁得更多（v4 独立检查返修第 1 条）。660 宽时卡框左缘约 341，放大后约 319
+    PW, AY, ROT = {"a": (770, 518, -0.8), "b": (744, 506, -2.0), "b2": (660, 506, -2.0)}[d]
     AX = 954 - PW
     K = PW / pc["size"][0]
     PH = pc["size"][1] * K
@@ -251,8 +253,10 @@ def station_A(d):
     if d != "a":
         # 衬底（B 黑卡纸、B2 牛皮纸）：比网页大一圈、往左下错开、歪得更多，白边把深色网页和衬底隔开
         kb = KIT[d]["back-page"]
-        bk = INFO[kb]["display"]
-        els += [{"type": "group", "id": "A-backing", "x": AX - 66 - rx, "y": AY + 22 - ry, "width": bk[0], "height": bk[1], "rotate": -4.2,
+        f = PW / 744                     # 衬底跟网页一起缩（B 仍是 1，数据逐字不变）
+        bk = [v * f for v in INFO[kb]["display"]]
+        ox, oy = (66, 22) if f == 1 else (round(66 * f, 2), round(22 * f, 2))
+        els += [{"type": "group", "id": "A-backing", "x": AX - ox - rx, "y": AY + oy - ry, "width": bk[0], "height": bk[1], "rotate": -4.2,
                  "style": {"transformOrigin": "50% 50%"}, "children": paper(None, kb, 0, 0, bk[0] * 0.98)}]
     els.append(page)
     # 关键词（这一刻的口播「So that page already fails the first check.」），落在 fails 一词上写出，镜头离开后收起（P22 回到这页时不再出现）
@@ -288,13 +292,24 @@ def station_A(d):
     old = {e["id"]: e for e in sb.A}
     cards = [a_canvas(x, y) + a_canvas(x + w, y + h) for x, y, w, h in pc["cards"]]
     L, T, R_, B = cards[0][0] - 4, cards[0][1] - 5, cards[2][2] + 4, cards[0][3] + 5
-    mark_c = s["accent"] if d == "a" else s["ink"]
-    els.append(recolor(jb.rotated(sb.canvas_path("A", "A-guide", [(jb.guide(L, R_, T - 4), {"draw": sb.draw(0, 0.6)}), (jb.guide(L, R_, B + 4), {"draw": sb.draw(0, 0.6)})],
+    # 分镜：等大虚线、三个框都是珊瑚色（B2 v4 误用中黑，深色网页上看不出，v4 独立检查返修第 6 条）
+    mark_c = {"a": s["accent"], "b": s["ink"], "b2": s.get("mark")}[d]
+    guide = jb.guide
+    if d == "b2":
+        # 页脚示意角标「Illustration · recreated from a public test」在内容 y 615–633（连底框到约 637）、右对齐。下尺寸线挪到角标下面的页边上
+        # （内容 y 654），两端竖线从 ± 12 缩到 ± 6，连线宽的一半算进去，右端竖线上沿离角标底框还有约 6 像素（v4 独立检查返修第 1 条）
+        B = a_canvas(0, 654)[1] - 4
+
+        def guide(x1, x2, y, t=6):
+            return f"M{x1:.1f} {y - t:.1f} L{x1:.1f} {y + t:.1f} {sb.dashed(x1, y, x2, y)} M{x2:.1f} {y - t:.1f} L{x2:.1f} {y + t:.1f}"
+    els.append(recolor(jb.rotated(sb.canvas_path("A", "A-guide", [(guide(L, R_, T - 4), {"draw": sb.draw(0, 0.6)}), (guide(L, R_, B + 4), {"draw": sb.draw(0, 0.6)})],
                                                 at=old["A-guide"]["at"], show=old["A-guide"]["show"]), ROT, pivot_reg), mark_c))
     for k, seed in enumerate((221, 222, 223)):
         x1, y1, x2, y2 = cards[k]
         rid = f"A-card{k + 1}-ring"
-        els.append(recolor(jb.rotated(sb.canvas_path("A", rid, [(sb.hand_rect(x1 - 3, y1 - 3, x2 + 3, y2 + 3, seed), {"draw": sb.draw(0, 0.5)})],
+        # B2：卡片下缘和示意角标之间只有约 4 像素，放不下 5 宽的线，框底边收到卡片下缘以内 3，不碰角标
+        yb = y2 - 3 if d == "b2" else y2 + 3
+        els.append(recolor(jb.rotated(sb.canvas_path("A", rid, [(sb.hand_rect(x1 - 3, y1 - 3, x2 + 3, yb, seed), {"draw": sb.draw(0, 0.5)})],
                                                     at=old[rid]["at"], show=old[rid]["show"]), ROT, pivot_reg), mark_c))
     crop = INFO[f"{d}-page-card1"]["crop"]
     oc = jb.old_card1
@@ -467,6 +482,23 @@ def station_E(d):
         a_el = arrow(None, [R("E", 3410, 552), R("E", 3392, 600), R("E", 3360, 624), R("E", 3302, 638)], s["accent"], sw=5)
         els.append(bundle("news-headline-key", [t_el, a_el], [(t_el["x"], t_el["y"], kw, ks * 1.35), box(a_el)],
                           at="P20:top", show=[{"from": 0}], wipe=sb.keys((0.2, 0), (1.0, 1), ease="linear")))
+    elif d == "b2":
+        # 样片 v5：纸条原先在报纸右边（画布 x 3365 起），念 biggest（257.56）时镜头还停在（2560, 840）× 1.16，取景右缘 3388，
+        # 纸条要等 258.2 镜头往右移才进画，31.95 秒（全片 259.5）才读全（v4 独立检查返修第 3 条）。改贴到报纸左上的空处：
+        # 画布 x 2395–2755、y 404–568，两段停镜（右缘 3388；左缘 2370）和中间的平移都整条在画内，头条擦出（256.22）后 0.2–1.0 秒写出，
+        # 念 biggest 前就能读。两行（THE / BIGGEST），写法同 E-guides-note；箭头从纸条右下指到头条左缘，
+        # 终点停在头条放大 1.15 倍后的左缘（约 2773）外面；线宽 6 → 4.5（规范 T6：珊瑚线 3–5，返修第 5 条）
+        sw_, ks = 360, 62
+        sh_ = INFO[KIT[d]["strip-brief"]]["display"][1] * sw_ / INFO[KIT[d]["strip-brief"]]["display"][0]
+        sx, sy = R("E", 2395, 404)
+        strip = {"type": "group", "x": sx, "y": sy, "width": sw_, "height": round(sh_, 2), "rotate": -3.0, "style": {"transformOrigin": "50% 50%"},
+                 "children": [*paper(None, KIT[d]["strip-brief"], 0, 0, sw_),
+                              highlight(None, 22, 104, tw("biggest", "marker", ks) + 14, 44, s["accent"]),
+                              text(None, "the\nbiggest", 30, 16, "marker", ks, s["ink"], lh=1.06, style={"whiteSpace": "pre-line"}),
+                              jb.tape("kraft", -26, 30, 84, -66, z=2)]}
+        a_el = arrow(None, [R("E", 2700, 576), R("E", 2712, 600), R("E", 2734, 612), R("E", 2764, 612)], s["mark"], sw=4.5)
+        els.append(bundle("news-headline-key", [strip, a_el], [box(strip), box(a_el)], pad=40,
+                          at="P20:top", show=[{"from": 0}], wipe=sb.keys((0.2, 0), (1.0, 1), ease="linear")))
     else:
         st = INFO[KIT[d]["strip-key"]]["display"]
         ks = 76
@@ -520,12 +552,14 @@ def station_EAI(d):
     # 卡上的记号（等大虚线、图标圈、等号、视线、问号）：样片按卡在（1800, 1150）、宽 200 画的，整体等比缩到新卡上
     ox, oy = EX + ep["cards_x"][0] * SE, EY + cy0 * SE
     rx, ry = sb.REGIONS["E-ai"][:2]
-    mark_c = s["accent"] if d == "a" else s["ink"]
+    # 分镜：等大虚线、图标圈、等号、视线、问号都是珊瑚色（B2 v4 误用中黑，v4 独立检查返修第 6 条）。
+    # B2 的等大虚线不再加粗到 6：珊瑚线规范 T6 为 3–5，用原来的 5
+    mark_c = {"a": s["accent"], "b": s["ink"], "b2": s.get("mark")}[d]
     for e in sb.EAI:
         if e.get("type") != "path":
             continue
         e = recolor(copy.deepcopy(e), mark_c)
-        if e["id"] == "E-guides" and d != "a":
+        if e["id"] == "E-guides" and d == "b":
             for p in e["paths"]:
                 p["strokeWidth"] = 6
         e["scale"] = SE
@@ -628,10 +662,12 @@ def station_open(d):
 
 
 # 开头出场（全片秒数，开头这段 = 样片 0–3.45 秒）。顺序：问题大字落下 → 网页（牛皮纸、两张淡复印件、主角页） → 荧光笔（珊瑚色划名字、
-# NIGHTOWL、AWAY? 压轴） → 小炸走进来。2.15 秒全部到位，和 00 静帧（2.2 秒）对得上；之后只有星星贴纸轻转、小炸托腮问号浮动
+# NIGHTOWL、AWAY? 压轴） → 小炸走进来。样片 v5：v4 里小炸 1.36 秒起步、第 92 帧（1.53 秒）就在右缘露出，早于两道荧光笔（1.60、1.85 秒起）
+# （v4 独立检查返修第 2 条）。改成两道荧光笔提前、1.95 秒前都画完，小炸 1.90 秒才从右缘外起步（起步后约 0.17 秒才露出第一像素，
+# 首次可见约 2.07 秒，以成片逐帧为准），2.70 秒站到静帧的位置开始托腮；之后只有星星贴纸轻转、小炸托腮问号浮动
 OPEN_T = {"q": 0.00, "backing": 0.30, "nightwatch": 0.45, "pingpal": 0.60, "nightowl": 0.75, "pencil": 0.95, "name1": 1.00, "brief": 1.05,
           "fg-clip": 1.05, "name2": 1.08, "watch": 1.15, "name3": 1.16, "star1": 1.20, "brief-clip": 1.25, "note": 1.30, "star2": 1.30,
-          "zig": 1.36, "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.60, "q-mark": 1.85, "zig-in": 2.15, "end": 3.45}
+          "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.55, "q-mark": 1.70, "zig": 1.90, "zig-in": 2.70, "end": 3.45}
 
 
 def ks(*pairs, ease="cubic"):
@@ -707,6 +743,9 @@ def station_open_b2(s):
         if strike:
             kids.append(path(None, f"M4 16 C {w * .3:.1f} 10, {w * .6:.1f} 20, {w - 34:.1f} 8", 14, 24, w - 28, 26, s["mark"], 4,
                              draw=draw(T[f"strike{i + 1}"], 0.2)))
+        # 样片 v5：名字条要看得见固定物（规范 T8，v4 独立检查返修第 4 条）。一段胶带斜压住纸条一角，跟纸条一起弹出；
+        # 两张划掉的压右上角（避开左起的字和划线起笔；底下是牛皮纸衬底，用奶油色胶带才分得出），Nightowl 压左上角（底下是浅底纸，用牛皮色）
+        kids.append(jb.tape("kraft", -24, -14, 76, -36, z=2) if i == 2 else jb.tape("cream", w - 52, -14, 76, 36 if i == 0 else 30, z=2))
         els.append({"type": "group", "id": f"O-name{i + 1}", "x": x, "y": y, "width": round(w, 2), "height": 84, "rotate": rot, "z": 6, "style": {"transformOrigin": "50% 50%"},
                     "children": kids, **pop(T[f"name{i + 1}"], 1.15)})
     qs = 100
@@ -755,7 +794,7 @@ def write_sources(d):
     route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0], "y": ZIG_OPEN[1]}]
     route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0", "end": "=8"}]
     if d == "b2":
-        # 小炸最后出场：从取景右缘外 ZIG_WALK（320）像素走进来（走路上限 420 像素/秒，这里约 405），2.15 秒站到静帧的位置开始托腮
+        # 小炸最后出场：两道荧光笔画完后，从取景右缘外 ZIG_WALK（320）像素走进来（走路上限 420 像素/秒，这里 400），2.70 秒站到静帧的位置开始托腮
         z0, z1 = f"={OPEN_T['zig']:.2f}", f"={OPEN_T['zig-in']:.2f}"
         route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0] + ZIG_WALK, "y": ZIG_OPEN[1]},
                                 {"id": "k01", "t": z0, "x": ZIG_OPEN[0] + ZIG_WALK, "y": ZIG_OPEN[1]},
