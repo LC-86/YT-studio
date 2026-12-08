@@ -1,0 +1,3629 @@
+{
+ "version": 1,
+ "canvas": {
+  "width": 4160,
+  "height": 2340,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
+  }
+ },
+ "decor": [],
+ "stations": [
+  {
+   "id": "A",
+   "title": "A 开场页",
+   "region": {
+    "x": 440,
+    "y": 380,
+    "width": 1160,
+    "height": 980
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "A-coffee",
+     "src": "reference/v11/assets/props/coffee-ring.png",
+     "x": 6,
+     "y": 660,
+     "width": 180,
+     "opacity": 0.38,
+     "rotate": 20
+    },
+    {
+     "type": "group",
+     "id": "A-generic",
+     "x": 60,
+     "y": 20,
+     "width": 750,
+     "height": 788.75,
+     "rotate": -1.2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "A-generic-shadow",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/A-browser-shadow.png",
+       "x": -21.68,
+       "y": -17.68,
+       "width": 805.35
+      },
+      {
+       "type": "image",
+       "id": "A-generic-print",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/A-browser.png",
+       "x": 0,
+       "y": 0,
+       "width": 750
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": -40,
+       "y": 6,
+       "width": 124,
+       "rotate": -38,
+       "params": {
+        "color": "kraft"
+       },
+       "id": "A-generic-tape1",
+       "z": 4
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": -34,
+       "y": 715,
+       "width": 116,
+       "rotate": 34,
+       "params": {
+        "color": "sage-flat"
+       },
+       "id": "A-generic-tape2",
+       "z": 4
+      },
+      {
+       "type": "group",
+       "id": "A-generic-label",
+       "x": 596,
+       "y": 46,
+       "rotate": 4,
+       "z": 5,
+       "children": [
+        {
+         "type": "image",
+         "id": "A-generic-label-paper",
+         "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/label-plain.png",
+         "x": 0,
+         "y": 0,
+         "width": 234
+        },
+        {
+         "type": "part",
+         "part": "tape",
+         "x": 88,
+         "y": -6,
+         "width": 74,
+         "rotate": -4,
+         "params": {
+          "color": "cream"
+         },
+         "z": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "A-guide",
+     "x": 0,
+     "y": 0,
+     "width": 1160,
+     "height": 980,
+     "viewBox": "0 0 1160 980",
+     "paths": [
+      {
+       "d": "M 113.2 476.9 L 113.2 500.9 M 113.2 488.9 L 129.2 488.9 M 140.2 488.9 L 156.2 488.9 M 167.2 488.9 L 183.2 488.9 M 194.2 488.9 L 210.2 488.9 M 221.2 488.9 L 237.2 488.9 M 248.2 488.9 L 264.2 488.9 M 275.2 488.9 L 291.2 488.9 M 302.2 488.9 L 318.2 488.9 M 329.2 488.9 L 345.2 488.9 M 356.2 488.9 L 372.2 488.9 M 383.2 488.9 L 399.2 488.9 M 410.2 488.9 L 426.2 488.9 M 437.2 488.9 L 453.2 488.9 M 464.2 488.9 L 480.2 488.9 M 491.2 488.9 L 507.2 488.9 M 518.2 488.9 L 534.2 488.9 M 545.2 488.9 L 561.2 488.9 M 572.2 488.9 L 588.2 488.9 M 599.2 488.9 L 615.2 488.9 M 626.2 488.9 L 642.2 488.9 M 653.2 488.9 L 669.2 488.9 M 680.2 488.9 L 696.2 488.9 M 707.2 488.9 L 723.2 488.9 M 734.2 488.9 L 750.2 488.9 M 755.9 476.9 L 755.9 500.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 284.28,
+          "v": 0
+         },
+         {
+          "t": 284.88,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 113.2 612.9 L 113.2 636.9 M 113.2 624.9 L 129.2 624.9 M 140.2 624.9 L 156.2 624.9 M 167.2 624.9 L 183.2 624.9 M 194.2 624.9 L 210.2 624.9 M 221.2 624.9 L 237.2 624.9 M 248.2 624.9 L 264.2 624.9 M 275.2 624.9 L 291.2 624.9 M 302.2 624.9 L 318.2 624.9 M 329.2 624.9 L 345.2 624.9 M 356.2 624.9 L 372.2 624.9 M 383.2 624.9 L 399.2 624.9 M 410.2 624.9 L 426.2 624.9 M 437.2 624.9 L 453.2 624.9 M 464.2 624.9 L 480.2 624.9 M 491.2 624.9 L 507.2 624.9 M 518.2 624.9 L 534.2 624.9 M 545.2 624.9 L 561.2 624.9 M 572.2 624.9 L 588.2 624.9 M 599.2 624.9 L 615.2 624.9 M 626.2 624.9 L 642.2 624.9 M 653.2 624.9 L 669.2 624.9 M 680.2 624.9 L 696.2 624.9 M 707.2 624.9 L 723.2 624.9 M 734.2 624.9 L 750.2 624.9 M 755.9 612.9 L 755.9 636.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 284.28,
+          "v": 0
+         },
+         {
+          "t": 284.88,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 284.28
+      }
+     ],
+     "rotate": -1.2,
+     "style": {
+      "transformOrigin": "435.0px 414.4px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "A-card1-ring",
+     "x": 0,
+     "y": 0,
+     "width": 1160,
+     "height": 980,
+     "viewBox": "0 0 1160 980",
+     "paths": [
+      {
+       "d": "M 120.2 493.6 Q 218.5 495.5 321.1 493.8 Q 323.6 554.5 324.8 617.6 Q 218.5 617.9 115.5 618.2 Q 116.3 560.7 114.0 498.9 Q 127.0 496.6 144.2 495.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 285.5,
+          "v": 0
+         },
+         {
+          "t": 286,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 285.5
+      }
+     ],
+     "rotate": -1.2,
+     "style": {
+      "transformOrigin": "435.0px 414.4px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "A-card2-ring",
+     "x": 0,
+     "y": 0,
+     "width": 1160,
+     "height": 980,
+     "viewBox": "0 0 1160 980",
+     "paths": [
+      {
+       "d": "M 336.1 496.3 Q 439.1 492.9 537.7 493.9 Q 537.1 555.8 536.7 617.6 Q 433.3 616.9 331.3 618.6 Q 328.8 558.4 327.9 498.9 Q 343.7 497.6 360.1 492.4",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 287.56,
+          "v": 0
+         },
+         {
+          "t": 288.06,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 287.56
+      }
+     ],
+     "rotate": -1.2,
+     "style": {
+      "transformOrigin": "435.0px 414.4px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "A-card3-ring",
+     "x": 0,
+     "y": 0,
+     "width": 1160,
+     "height": 980,
+     "viewBox": "0 0 1160 980",
+     "paths": [
+      {
+       "d": "M 551.9 494.0 Q 654.6 494.8 754.6 494.3 Q 757.1 557.4 755.0 619.0 Q 653.0 617.7 546.8 620.3 Q 545.7 558.9 546.1 498.9 Q 560.5 495.1 575.9 495.7",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 289.11,
+          "v": 0
+         },
+         {
+          "t": 289.61,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 289.11
+      }
+     ],
+     "rotate": -1.2,
+     "style": {
+      "transformOrigin": "435.0px 414.4px"
+     }
+    },
+    {
+     "type": "group",
+     "id": "A-card1-wrap",
+     "x": 60,
+     "y": 20,
+     "width": 750,
+     "height": 788.75,
+     "rotate": -1.2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "A-card1",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/A-card1.png",
+       "x": 54.43,
+       "y": 475.09,
+       "width": 208.49,
+       "scale": {
+        "keys": [
+         {
+          "t": 290.92,
+          "v": 1
+         },
+         {
+          "t": 291.42,
+          "v": 1.25,
+          "ease": "cubic"
+         },
+         {
+          "t": 293,
+          "v": 1.25
+         },
+         {
+          "t": 293.4,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "50% 50%"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "C 检查清单和原则板",
+   "region": {
+    "x": 1440,
+    "y": 380,
+    "width": 1100,
+    "height": 860
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "C-board",
+     "x": 21,
+     "y": 16,
+     "width": 290,
+     "height": 676,
+     "rotate": 0.5,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "C-board-shadow",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/cork-board-shadow.png",
+       "x": -24,
+       "y": -20,
+       "width": 350
+      },
+      {
+       "type": "image",
+       "id": "C-board-cork",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/cork-board.png",
+       "x": 0,
+       "y": 0,
+       "width": 290
+      },
+      {
+       "type": "image",
+       "id": "C-board-star",
+       "src": "reference/v11/assets/props/sticker-star-coral.png",
+       "x": -14,
+       "y": 632,
+       "width": 46,
+       "rotate": 12,
+       "z": 6
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "C-l-rest",
+     "x": 0,
+     "y": 0,
+     "children": [
+      {
+       "type": "part",
+       "part": "sticky-note",
+       "id": "C-l-rest-1",
+       "x": 20,
+       "y": 10,
+       "params": {
+        "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/note-1.png",
+        "width": 292,
+        "children": [
+         {
+          "type": "group",
+          "x": 56,
+          "y": 56,
+          "width": 187,
+          "children": [
+           {
+            "type": "text",
+            "text": "1",
+            "font": {
+             "family": "marker",
+             "size": 24,
+             "color": "coral",
+             "lineHeight": 1.15
+            }
+           },
+           {
+            "type": "text",
+            "text": "Does what it looks like",
+            "font": {
+             "family": "hand",
+             "size": 24,
+             "color": "navy",
+             "lineHeight": 1.2
+            },
+            "style": {
+             "marginTop": 8
+            }
+           }
+          ]
+         },
+         {
+          "type": "image",
+          "id": "C-l-rest-1-pin",
+          "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/pin-coral.png",
+          "x": 128,
+          "y": 12,
+          "width": 40
+         },
+         {
+          "type": "image",
+          "id": "C-l-rest-1-check",
+          "src": "reference/v11/assets/props/check.png",
+          "x": 234,
+          "y": 70,
+          "width": 50,
+          "rotate": 8
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 235.12,
+          "v": 1
+         },
+         {
+          "t": 235.62,
+          "v": 0.75,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 235.12,
+          "v": 1
+         },
+         {
+          "t": 235.62,
+          "v": 0.55,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "0% 50%"
+       },
+       "rotate": -2.2
+      },
+      {
+       "type": "part",
+       "part": "sticky-note",
+       "id": "C-l-rest-3",
+       "x": 20,
+       "y": 325,
+       "params": {
+        "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/note-3.png",
+        "width": 292,
+        "children": [
+         {
+          "type": "group",
+          "x": 56,
+          "y": 56,
+          "width": 187,
+          "children": [
+           {
+            "type": "text",
+            "text": "3",
+            "font": {
+             "family": "marker",
+             "size": 24,
+             "color": "coral",
+             "lineHeight": 1.15
+            }
+           },
+           {
+            "type": "text",
+            "text": "Nothing without a job",
+            "font": {
+             "family": "hand",
+             "size": 24,
+             "color": "navy",
+             "lineHeight": 1.2
+            },
+            "style": {
+             "marginTop": 8
+            }
+           }
+          ]
+         },
+         {
+          "type": "image",
+          "id": "C-l-rest-3-pin",
+          "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/pin-yellow.png",
+          "x": 128,
+          "y": 12,
+          "width": 40
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 235.12,
+          "v": 1
+         },
+         {
+          "t": 235.62,
+          "v": 0.75,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 235.12,
+          "v": 1
+         },
+         {
+          "t": 235.62,
+          "v": 0.55,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "0% 50%"
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": 281.9,
+          "v": 0
+         },
+         {
+          "t": 282.5,
+          "v": 360,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "rotate": -1.4
+      },
+      {
+       "type": "part",
+       "part": "sticky-note",
+       "id": "C-l-rest-4",
+       "x": 20,
+       "y": 497,
+       "params": {
+        "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/note-4.png",
+        "width": 292,
+        "children": [
+         {
+          "type": "group",
+          "x": 56,
+          "y": 56,
+          "width": 187,
+          "children": [
+           {
+            "type": "text",
+            "text": "4",
+            "font": {
+             "family": "marker",
+             "size": 24,
+             "color": "coral",
+             "lineHeight": 1.15
+            }
+           },
+           {
+            "type": "text",
+            "text": "Made for these people",
+            "font": {
+             "family": "hand",
+             "size": 24,
+             "color": "navy",
+             "lineHeight": 1.2
+            },
+            "style": {
+             "marginTop": 8
+            }
+           }
+          ]
+         },
+         {
+          "type": "image",
+          "id": "C-l-rest-4-pin",
+          "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/pin-sage.png",
+          "x": 128,
+          "y": 12,
+          "width": 40
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 235.12,
+          "v": 1
+         },
+         {
+          "t": 235.62,
+          "v": 0.75,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 235.12,
+          "v": 1
+         },
+         {
+          "t": 235.62,
+          "v": 0.55,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "0% 50%"
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": 281.9,
+          "v": 0
+         },
+         {
+          "t": 282.5,
+          "v": 360,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "rotate": 2
+      }
+     ]
+    },
+    {
+     "type": "part",
+     "part": "sticky-note",
+     "id": "C-l2",
+     "x": 20,
+     "y": 182,
+     "params": {
+      "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/note-2.png",
+      "width": 292,
+      "children": [
+       {
+        "type": "group",
+        "x": 56,
+        "y": 56,
+        "width": 187,
+        "children": [
+         {
+          "type": "text",
+          "text": "2",
+          "font": {
+           "family": "marker",
+           "size": 24,
+           "color": "coral",
+           "lineHeight": 1.15
+          }
+         },
+         {
+          "type": "text",
+          "text": "One clear hero",
+          "font": {
+           "family": "hand",
+           "size": 24,
+           "color": "navy",
+           "lineHeight": 1.2
+          },
+          "style": {
+           "marginTop": 8
+          }
+         }
+        ]
+       },
+       {
+        "type": "image",
+        "id": "C-l2-pin",
+        "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/pin-navy.png",
+        "x": 128,
+        "y": 12,
+        "width": 40
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 234.74,
+        "v": 1
+       },
+       {
+        "t": 235.24,
+        "v": 1.3,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 50%"
+     },
+     "rotate": 1.6
+    },
+    {
+     "type": "image",
+     "id": "C-board-label",
+     "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/label-checks.png",
+     "x": 188,
+     "y": 8,
+     "width": 140,
+     "rotate": 5,
+     "z": 6
+    },
+    {
+     "type": "group",
+     "id": "williams-name-card",
+     "x": 774,
+     "y": 50,
+     "rotate": -1.2,
+     "show": [
+      {
+       "from": 243.66
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 243.66,
+        "v": 0
+       },
+       {
+        "t": 243.81,
+        "v": 1
+       }
+      ]
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "williams-name-card-shadow",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/card-lined-shadow.png",
+       "x": -24,
+       "y": -20,
+       "width": 344
+      },
+      {
+       "type": "image",
+       "id": "williams-name-card-paper",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/card-lined.png",
+       "x": 0,
+       "y": 0,
+       "width": 284
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 96,
+       "y": -18,
+       "width": 104,
+       "rotate": -6,
+       "params": {
+        "color": "sage"
+       },
+       "z": 4
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "williams-cover",
+     "x": 600,
+     "y": 60,
+     "width": 180,
+     "height": 240,
+     "show": [
+      {
+       "from": 241.98
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 241.98,
+        "v": 0
+       },
+       {
+        "t": 242.1,
+        "v": 1
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 241.98,
+        "v": 0.85
+       },
+       {
+        "t": 242.13,
+        "v": 1.05,
+        "ease": "cubic"
+       },
+       {
+        "t": 242.23,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": 1.5,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "williams-cover-shadow",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/williams-cover-shadow.png",
+       "x": -24,
+       "y": -20,
+       "width": 240
+      },
+      {
+       "type": "image",
+       "id": "williams-cover-art",
+       "src": "episodes/02-impeccable/sample-p18-p22/assets/williams-cover.png",
+       "x": 0,
+       "y": 0,
+       "width": 180
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": -26,
+       "y": -14,
+       "width": 96,
+       "rotate": -30,
+       "params": {
+        "color": "kraft"
+       },
+       "z": 4
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "stopwatch",
+     "x": 880,
+     "y": 60,
+     "width": 160,
+     "height": 180,
+     "show": [
+      {
+       "from": 237.73,
+       "to": 242.06
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 241.76,
+        "v": 1
+       },
+       {
+        "t": 242.06,
+        "v": 0
+       }
+      ]
+     },
+     "children": [
+      {
+       "type": "path",
+       "id": "stopwatch-dial",
+       "x": 0,
+       "y": 0,
+       "width": 160,
+       "height": 180,
+       "viewBox": "0 0 160 180",
+       "paths": [
+        {
+         "d": "M80 36 C116.5 36 146 65.5 146 102 C146 138.5 116.5 168 80 168 C43.5 168 14 138.5 14 102 C14 65.5 43.5 36 80 36 M72 36 L72 24 L88 24 L88 36 M66 16 L94 16 M123 52 L134 41 M130 37 L139 46 M80.0 45.0 L80.0 53.0 M108.5 52.6 L106.0 57.0 M129.4 73.5 L125.0 76.0 M137.0 102.0 L129.0 102.0 M129.4 130.5 L125.0 128.0 M108.5 151.4 L106.0 147.0 M80.0 159.0 L80.0 151.0 M51.5 151.4 L54.0 147.0 M30.6 130.5 L35.0 128.0 M23.0 102.0 L31.0 102.0 M30.6 73.5 L35.0 76.0 M51.5 52.6 L54.0 57.0",
+         "stroke": "navy",
+         "strokeWidth": 5,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 237.73,
+            "v": 0
+           },
+           {
+            "t": 238.23,
+            "v": 1,
+            "ease": "cubic"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "stopwatch-hand",
+       "x": 0,
+       "y": 0,
+       "width": 160,
+       "src": {
+        "steps": [
+         {
+          "t": 237.73,
+          "v": "episodes/02-impeccable/sample-p18-p22/assets/stopwatch-hand-0.png"
+         },
+         {
+          "t": 238.24,
+          "v": "episodes/02-impeccable/sample-p18-p22/assets/stopwatch-hand-1.png"
+         },
+         {
+          "t": 239.24,
+          "v": "episodes/02-impeccable/sample-p18-p22/assets/stopwatch-hand-2.png"
+         },
+         {
+          "t": 240.24,
+          "v": "episodes/02-impeccable/sample-p18-p22/assets/stopwatch-hand-3.png"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "williams-name",
+     "src": "episodes/02-impeccable/sample-p18-p22/assets/williams-name.png",
+     "width": 240,
+     "x": 800,
+     "y": 70,
+     "show": [
+      {
+       "from": 243.66
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 243.66,
+        "v": 0
+       },
+       {
+        "t": 244.46,
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "williams-note",
+     "src": "episodes/02-impeccable/sample-p18-p22/assets/williams-note.png",
+     "width": 240,
+     "x": 800,
+     "y": 140,
+     "show": [
+      {
+       "from": 245.3
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 245.3,
+        "v": 0
+       },
+       {
+        "t": 245.9,
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "id": "williams-contrast",
+     "x": 0,
+     "y": 0,
+     "show": [
+      {
+       "from": 246.5
+      }
+     ],
+     "children": [
+      {
+       "type": "image",
+       "id": "williams-contrast-word",
+       "src": "episodes/02-impeccable/sample-p18-p22/assets/williams-contrast.png",
+       "width": 240,
+       "x": 800,
+       "y": 200,
+       "wipe": {
+        "keys": [
+         {
+          "t": 246.5,
+          "v": 0
+         },
+         {
+          "t": 247,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "path",
+       "id": "williams-contrast-ring",
+       "x": 0,
+       "y": 0,
+       "width": 1100,
+       "height": 860,
+       "viewBox": "0 0 1100 860",
+       "paths": [
+        {
+         "d": "M 793.0 221.0 C 818.5 209.4 821.9 205.6 829.8 203.0 C 837.7 200.5 849.1 198.7 859.7 197.1 C 870.3 195.5 881.9 193.9 893.4 193.3 C 905.0 192.8 917.7 193.1 929.2 193.7 C 940.7 194.4 951.7 195.8 962.2 197.1 C 972.7 198.5 982.6 200.1 992.1 201.9 C 1001.5 203.8 1010.2 205.9 1018.9 208.2 C 1027.6 210.6 1038.2 212.9 1044.0 215.8 C 1049.9 218.8 1051.8 222.7 1053.9 226.2 C 1056.0 229.7 1056.7 233.2 1056.5 236.8 C 1056.3 240.3 1055.8 244.0 1052.8 247.5 C 1049.8 250.9 1045.5 254.6 1038.7 257.5 C 1032.0 260.3 1021.3 262.4 1012.3 264.7 C 1003.3 267.0 994.9 269.6 984.8 271.2 C 974.7 272.8 962.8 273.3 951.5 274.3 C 940.3 275.2 928.7 277.1 917.3 277.1 C 905.8 277.2 894.1 275.6 882.8 274.5 C 871.5 273.5 859.2 272.8 849.6 270.9 C 840.0 269.0 832.8 265.9 825.0 263.3 C 817.2 260.7 808.3 258.3 802.8 255.3 C 797.4 252.3 795.2 248.7 792.3 245.4 C 789.5 242.0 787.7 238.7 785.8 235.2 C 783.8 231.6 779.6 227.7 780.7 224.1 C 781.8 220.4 786.2 216.6 792.1 213.3 C 798.0 210.0 811.9 206.0 815.9 204.5",
+         "stroke": "coral",
+         "strokeWidth": 5,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 247.58,
+            "v": 0
+           },
+           {
+            "t": 248.18,
+            "v": 1,
+            "ease": "cubic"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "C-squares",
+     "x": 650,
+     "y": 500,
+     "width": 350,
+     "height": 100,
+     "show": [
+      {
+       "from": 248.86
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 248.86,
+        "v": 0
+       },
+       {
+        "t": 248.96,
+        "v": 1
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 248.86,
+        "v": 0.8
+       },
+       {
+        "t": 248.99,
+        "v": 1.06,
+        "ease": "cubic"
+       },
+       {
+        "t": 249.06,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "children": [
+      {
+       "type": "group",
+       "id": "C-square-L",
+       "x": 0,
+       "y": 0,
+       "width": 100,
+       "height": 100,
+       "background": "navy",
+       "scale": {
+        "keys": [
+         {
+          "t": 251.58,
+          "v": 1
+         },
+         {
+          "t": 252.18,
+          "v": 2.1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "0% 100%"
+       }
+      },
+      {
+       "type": "group",
+       "id": "C-square-R",
+       "x": 250,
+       "y": 0,
+       "width": 100,
+       "height": 100,
+       "background": "navy",
+       "scale": {
+        "keys": [
+         {
+          "t": 251.58,
+          "v": 1
+         },
+         {
+          "t": 252.18,
+          "v": 0.5,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "100% 100%"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "title": "E 报纸",
+   "region": {
+    "x": 2740,
+    "y": 420,
+    "width": 760,
+    "height": 820
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "news-sheet",
+     "x": 60,
+     "y": 50,
+     "width": 540,
+     "height": 420,
+     "show": [
+      {
+       "from": 253.72
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 253.72,
+        "v": 600
+       },
+       {
+        "t": 254.52,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "children": [
+      {
+       "type": "group",
+       "id": "news-back",
+       "x": -48,
+       "y": 166,
+       "rotate": -5,
+       "children": [
+        {
+         "type": "image",
+         "id": "news-back-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/news-back-shadow.png",
+         "x": -24,
+         "y": -20,
+         "width": 480
+        },
+        {
+         "type": "image",
+         "id": "news-back-paper",
+         "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/news-back.png",
+         "x": 0,
+         "y": 0,
+         "width": 420
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "id": "news-sheet-shadow",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/news-sheet-shadow.png",
+       "x": -24,
+       "y": -20,
+       "width": 600
+      },
+      {
+       "type": "image",
+       "id": "news-sheet-base",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/news-sheet.png",
+       "x": 0,
+       "y": 0,
+       "width": 540
+      },
+      {
+       "type": "image",
+       "id": "news-small",
+       "src": "episodes/02-impeccable/sample-p18-p22/assets/news-small.png",
+       "x": 20,
+       "y": 285,
+       "width": 500,
+       "scale": {
+        "keys": [
+         {
+          "t": 263.78,
+          "v": 1
+         },
+         {
+          "t": 264.38,
+          "v": 0.7,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "50% 100%"
+       }
+      },
+      {
+       "type": "image",
+       "id": "news-headline",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/news-headline.png",
+       "width": 500,
+       "x": 20,
+       "y": 75,
+       "show": [
+        {
+         "from": 256.22
+        }
+       ],
+       "wipe": {
+        "keys": [
+         {
+          "t": 256.22,
+          "v": 0
+         },
+         {
+          "t": 256.82,
+          "v": 1
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 262.4,
+          "v": 1
+         },
+         {
+          "t": 263,
+          "v": 1.15,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "50% 0%"
+       }
+      },
+      {
+       "type": "image",
+       "id": "news-coffee",
+       "src": "reference/v11/assets/props/coffee-ring.png",
+       "x": 236,
+       "y": 300,
+       "width": 140,
+       "opacity": 0.3,
+       "rotate": 34
+      },
+      {
+       "type": "path",
+       "id": "news-star",
+       "x": 452,
+       "y": 12,
+       "width": 34,
+       "height": 34,
+       "viewBox": "0 0 34 34",
+       "paths": [
+        {
+         "d": "M17 2 L21 13 L32 13 L23 20 L27 31 L17 24 L7 31 L11 20 L2 13 L13 13 Z",
+         "stroke": "coral",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 26,
+       "y": -16,
+       "width": 112,
+       "rotate": -10,
+       "params": {
+        "color": "cream"
+       },
+       "id": "news-tape1",
+       "z": 4
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 404,
+       "y": -20,
+       "width": 114,
+       "rotate": 8,
+       "params": {
+        "color": "kraft"
+       },
+       "id": "news-tape2",
+       "z": 4
+      },
+      {
+       "type": "image",
+       "id": "news-clip",
+       "src": "reference/v11/assets/props/paperclip.png",
+       "x": -22,
+       "y": 286,
+       "width": 34,
+       "rotate": -6,
+       "z": 5
+      }
+     ],
+     "rotate": 1.2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "eye-line",
+     "x": 0,
+     "y": 0,
+     "width": 760,
+     "height": 820,
+     "viewBox": "0 0 760 820",
+     "paths": [
+      {
+       "d": "M 168.6 402.7 L 171.0 393.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.84,
+          "v": 1
+         },
+         {
+          "t": 258.86667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 173.3 402.3 L 175.4 392.5 M 177.2 384.7 L 179.3 374.9 M 181.1 367.1 L 182.0 363.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.85,
+          "v": 0
+         },
+         {
+          "t": 258.86667,
+          "v": 1
+         },
+         {
+          "t": 258.88333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 177.9 401.9 L 179.9 392.1 M 181.4 384.2 L 183.4 374.4 M 185.0 366.6 L 186.9 356.8 M 188.5 348.9 L 190.2 340.8",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.86667,
+          "v": 0
+         },
+         {
+          "t": 258.88333,
+          "v": 1
+         },
+         {
+          "t": 258.9,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 182.5 401.5 L 184.3 391.6 M 185.7 383.8 L 187.4 373.9 M 188.9 366.0 L 190.6 356.2 M 192.0 348.3 L 193.8 338.5 M 195.2 330.6 L 197.0 320.8",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.88333,
+          "v": 0
+         },
+         {
+          "t": 258.9,
+          "v": 1
+         },
+         {
+          "t": 258.91667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 187.1 401.2 L 188.7 391.3 M 189.9 383.4 L 191.4 373.5 M 192.7 365.6 L 194.2 355.7 M 195.5 347.8 L 197.0 337.9 M 198.3 330.0 L 199.8 320.2 M 201.1 312.2 L 202.6 302.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.9,
+          "v": 0
+         },
+         {
+          "t": 258.91667,
+          "v": 1
+         },
+         {
+          "t": 258.93333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 191.7 400.9 L 193.0 391.0 M 194.1 383.0 L 195.4 373.1 M 196.5 365.2 L 197.9 355.3 M 198.9 347.4 L 200.3 337.4 M 201.3 329.5 L 202.7 319.6 M 203.8 311.7 L 205.1 301.8 M 206.2 293.8 L 207.2 286.1",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.91667,
+          "v": 0
+         },
+         {
+          "t": 258.93333,
+          "v": 1
+         },
+         {
+          "t": 258.95,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 196.2 400.6 L 197.4 390.7 M 198.3 382.7 L 199.4 372.8 M 200.3 364.8 L 201.4 354.9 M 202.3 347.0 L 203.5 337.0 M 204.4 329.1 L 205.5 319.1 M 206.4 311.2 L 207.5 301.3 M 208.5 293.3 L 209.6 283.4 M 210.5 275.4 L 210.9 271.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.93333,
+          "v": 0
+         },
+         {
+          "t": 258.95,
+          "v": 1
+         },
+         {
+          "t": 258.96667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 200.8 400.4 L 201.7 390.4 M 202.4 382.5 L 203.3 372.5 M 204.1 364.6 L 205.0 354.6 M 205.7 346.6 L 206.6 336.7 M 207.4 328.7 L 208.3 318.7 M 209.0 310.8 L 210.0 300.8 M 210.7 292.9 L 211.6 282.9 M 212.3 274.9 L 213.3 265.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.95,
+          "v": 0
+         },
+         {
+          "t": 258.96667,
+          "v": 1
+         },
+         {
+          "t": 258.98333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 205.3 400.2 L 206.0 390.3 M 206.6 382.3 L 207.3 372.3 M 207.8 364.3 L 208.5 354.4 M 209.1 346.4 L 209.8 336.4 M 210.4 328.4 L 211.1 318.4 M 211.6 310.5 L 212.3 300.5 M 212.9 292.5 L 213.6 282.5 M 214.2 274.5 L 214.9 264.6 M 215.4 256.6 L 216.1 247.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.96667,
+          "v": 0
+         },
+         {
+          "t": 258.98333,
+          "v": 1
+         },
+         {
+          "t": 259,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 209.8 400.1 L 210.3 390.1 M 210.7 382.1 L 211.2 372.1 M 211.6 364.2 L 212.1 354.2 M 212.4 346.2 L 212.9 336.2 M 213.3 328.2 L 213.8 318.2 M 214.2 310.2 L 214.7 300.2 M 215.1 292.2 L 215.6 282.3 M 216.0 274.3 L 216.5 264.3 M 216.8 256.3 L 217.3 246.3 M 217.7 238.3 L 217.8 237.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 258.98333,
+          "v": 0
+         },
+         {
+          "t": 259,
+          "v": 1
+         },
+         {
+          "t": 259.01667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 214.3 400.0 L 214.6 390.0 M 214.8 382.0 L 215.1 372.0 M 215.3 364.0 L 215.6 354.1 M 215.8 346.1 L 216.1 336.1 M 216.3 328.1 L 216.6 318.1 M 216.8 310.1 L 217.0 300.1 M 217.3 292.1 L 217.5 282.1 M 217.8 274.1 L 218.0 264.1 M 218.2 256.1 L 218.5 246.1 M 218.7 238.1 L 219.0 228.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259,
+          "v": 0
+         },
+         {
+          "t": 259.01667,
+          "v": 1
+         },
+         {
+          "t": 259.03333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 218.8 400.0 L 218.9 390.0 M 218.9 382.0 L 219.0 372.0 M 219.0 364.0 L 219.1 354.0 M 219.1 346.0 L 219.2 336.0 M 219.2 328.0 L 219.3 318.0 M 219.3 310.0 L 219.4 300.0 M 219.4 292.0 L 219.5 282.0 M 219.5 274.0 L 219.6 264.0 M 219.6 256.0 L 219.7 246.0 M 219.7 238.0 L 219.8 228.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.01667,
+          "v": 0
+         },
+         {
+          "t": 259.03333,
+          "v": 1
+         },
+         {
+          "t": 259.05,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 223.3 400.0 L 223.2 390.0 M 223.0 382.0 L 222.9 372.0 M 222.7 364.0 L 222.6 354.0 M 222.5 346.0 L 222.3 336.0 M 222.2 328.0 L 222.0 318.0 M 221.9 310.0 L 221.7 300.0 M 221.6 292.0 L 221.4 282.0 M 221.3 274.0 L 221.2 264.0 M 221.0 256.0 L 220.9 246.0 M 220.7 238.0 L 220.6 228.0 M 220.4 220.0 L 220.4 214.3",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.03333,
+          "v": 0
+         },
+         {
+          "t": 259.05,
+          "v": 1
+         },
+         {
+          "t": 259.06667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 227.8 400.1 L 227.5 390.1 M 227.2 382.1 L 226.8 372.1 M 226.5 364.1 L 226.1 354.1 M 225.8 346.1 L 225.4 336.1 M 225.1 328.1 L 224.7 318.1 M 224.4 310.1 L 224.1 300.1 M 223.8 292.1 L 223.4 282.2 M 223.1 274.2 L 222.7 264.2 M 222.4 256.2 L 222.0 246.2 M 221.7 238.2 L 221.4 228.2 M 221.1 220.2 L 220.7 210.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.05,
+          "v": 0
+         },
+         {
+          "t": 259.06667,
+          "v": 1
+         },
+         {
+          "t": 259.08333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 232.3 400.2 L 231.8 390.2 M 231.3 382.2 L 230.7 372.2 M 230.2 364.2 L 229.6 354.2 M 229.1 346.3 L 228.6 336.3 M 228.1 328.3 L 227.5 318.3 M 227.0 310.3 L 226.4 300.3 M 226.0 292.4 L 225.4 282.4 M 224.9 274.4 L 224.3 264.4 M 223.8 256.4 L 223.2 246.4 M 222.8 238.5 L 222.2 228.5 M 221.7 220.5 L 221.1 210.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.06667,
+          "v": 0
+         },
+         {
+          "t": 259.08333,
+          "v": 1
+         },
+         {
+          "t": 259.1,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 236.9 400.3 L 236.1 390.3 M 235.4 382.4 L 234.6 372.4 M 234.0 364.4 L 233.2 354.5 M 232.5 346.5 L 231.7 336.5 M 231.1 328.5 L 230.2 318.6 M 229.6 310.6 L 228.8 300.6 M 228.1 292.7 L 227.3 282.7 M 226.7 274.7 L 225.9 264.8 M 225.2 256.8 L 224.4 246.8 M 223.8 238.8 L 223.0 228.9 M 222.3 220.9 L 221.5 210.9 M 220.9 203.0 L 220.7 200.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.08333,
+          "v": 0
+         },
+         {
+          "t": 259.1,
+          "v": 1
+         },
+         {
+          "t": 259.11667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 241.4 400.5 L 240.4 390.5 M 239.6 382.6 L 238.5 372.6 M 237.7 364.7 L 236.7 354.7 M 235.9 346.8 L 234.9 336.8 M 234.0 328.9 L 233.0 318.9 M 232.2 311.0 L 231.2 301.0 M 230.4 293.1 L 229.3 283.1 M 228.5 275.2 L 227.5 265.2 M 226.7 257.2 L 225.7 247.3 M 224.9 239.3 L 223.8 229.4 M 223.0 221.4 L 222.0 211.5 M 221.2 203.5 L 220.6 198.1",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.1,
+          "v": 0
+         },
+         {
+          "t": 259.11667,
+          "v": 1
+         },
+         {
+          "t": 259.13333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 245.9 400.7 L 244.7 390.8 M 243.7 382.9 L 242.5 372.9 M 241.5 365.0 L 240.3 355.1 M 239.3 347.1 L 238.0 337.2 M 237.1 329.3 L 235.8 319.4 M 234.8 311.4 L 233.6 301.5 M 232.6 293.5 L 231.4 283.6 M 230.4 275.7 L 229.2 265.8 M 228.2 257.8 L 226.9 247.9 M 226.0 240.0 L 224.7 230.0 M 223.7 222.1 L 222.5 212.2 M 221.5 204.2 L 220.5 196.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.11667,
+          "v": 0
+         },
+         {
+          "t": 259.13333,
+          "v": 1
+         },
+         {
+          "t": 259.15,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 250.5 401.0 L 249.1 391.1 M 247.9 383.2 L 246.5 373.3 M 245.3 365.4 L 243.9 355.5 M 242.7 347.6 L 241.3 337.7 M 240.1 329.8 L 238.7 319.9 M 237.5 311.9 L 236.1 302.0 M 234.9 294.1 L 233.5 284.2 M 232.3 276.3 L 230.9 266.4 M 229.7 258.5 L 228.3 248.6 M 227.1 240.7 L 225.7 230.8 M 224.5 222.9 L 223.1 213.0 M 221.9 205.1 L 220.5 195.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.13333,
+          "v": 0
+         },
+         {
+          "t": 259.15,
+          "v": 1
+         },
+         {
+          "t": 259.16667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 255.1 401.3 L 253.4 391.4 M 252.1 383.6 L 250.5 373.7 M 249.1 365.8 L 247.5 355.9 M 246.2 348.0 L 244.5 338.2 M 243.2 330.3 L 241.5 320.4 M 240.2 312.5 L 238.5 302.7 M 237.2 294.8 L 235.6 284.9 M 234.3 277.0 L 232.6 267.2 M 231.3 259.3 L 229.6 249.4 M 228.3 241.5 L 226.6 231.7 M 225.3 223.8 L 223.7 213.9 M 222.4 206.0 L 220.7 196.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.15,
+          "v": 0
+         },
+         {
+          "t": 259.16667,
+          "v": 1
+         },
+         {
+          "t": 259.18333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 259.7 401.7 L 257.8 391.8 M 256.3 384.0 L 254.5 374.1 M 253.0 366.3 L 251.1 356.5 M 249.6 348.6 L 247.8 338.8 M 246.3 330.9 L 244.4 321.1 M 242.9 313.2 L 241.1 303.4 M 239.6 295.5 L 237.7 285.7 M 236.2 277.9 L 234.4 268.0 M 232.9 260.2 L 231.0 250.3 M 229.6 242.5 L 227.7 232.7 M 226.2 224.8 L 224.3 215.0 M 222.9 207.1 L 221.0 197.3",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.16667,
+          "v": 0
+         },
+         {
+          "t": 259.18333,
+          "v": 1
+         },
+         {
+          "t": 259.2,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 264.3 402.0 L 262.2 392.3 M 260.6 384.4 L 258.5 374.6 M 256.9 366.8 L 254.8 357.0 M 253.2 349.2 L 251.1 339.4 M 249.4 331.6 L 247.4 321.8 M 245.7 314.0 L 243.7 304.2 M 242.0 296.4 L 239.9 286.6 M 238.3 278.8 L 236.2 269.0 M 234.6 261.1 L 232.5 251.4 M 230.9 243.5 L 228.8 233.7 M 227.2 225.9 L 225.1 216.1 M 223.4 208.3 L 221.4 198.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.18333,
+          "v": 0
+         },
+         {
+          "t": 259.2,
+          "v": 1
+         },
+         {
+          "t": 259.21667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 268.9 402.5 L 266.7 392.7 M 264.9 384.9 L 262.6 375.2 M 260.8 367.4 L 258.5 357.7 M 256.7 349.9 L 254.5 340.1 M 252.6 332.3 L 250.4 322.6 M 248.6 314.8 L 246.3 305.1 M 244.5 297.3 L 242.2 287.5 M 240.4 279.7 L 238.1 270.0 M 236.3 262.2 L 234.1 252.5 M 232.3 244.7 L 230.0 234.9 M 228.2 227.1 L 225.9 217.4 M 224.1 209.6 L 221.8 199.9 M 220.0 192.1 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.2,
+          "v": 0
+         },
+         {
+          "t": 259.21667,
+          "v": 1
+         },
+         {
+          "t": 259.23333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 273.6 402.9 L 271.2 393.2 M 269.2 385.5 L 266.7 375.8 M 264.8 368.0 L 262.3 358.3 M 260.3 350.6 L 257.9 340.9 M 255.9 333.1 L 253.4 323.5 M 251.4 315.7 L 249.0 306.0 M 247.0 298.3 L 244.6 288.6 M 242.6 280.8 L 240.1 271.1 M 238.1 263.4 L 235.7 253.7 M 233.7 245.9 L 231.2 236.2 M 229.3 228.5 L 226.8 218.8 M 224.8 211.0 L 222.4 201.3 M 220.4 193.6 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.21667,
+          "v": 0
+         },
+         {
+          "t": 259.23333,
+          "v": 1
+         },
+         {
+          "t": 259.25,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 278.3 403.4 L 275.7 393.8 M 273.5 386.1 L 270.9 376.4 M 268.8 368.7 L 266.1 359.1 M 264.0 351.4 L 261.3 341.7 M 259.2 334.0 L 256.5 324.4 M 254.4 316.7 L 251.7 307.0 M 249.6 299.3 L 246.9 289.7 M 244.8 282.0 L 242.2 272.3 M 240.0 264.6 L 237.4 255.0 M 235.2 247.3 L 232.6 237.6 M 230.5 229.9 L 227.8 220.3 M 225.7 212.6 L 223.0 202.9 M 220.9 195.2 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.23333,
+          "v": 0
+         },
+         {
+          "t": 259.25,
+          "v": 1
+         },
+         {
+          "t": 259.26667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 283.1 403.9 L 280.2 394.4 M 277.9 386.7 L 275.1 377.1 M 272.8 369.4 L 269.9 359.9 M 267.7 352.2 L 264.8 342.6 M 262.5 334.9 L 259.7 325.4 M 257.4 317.7 L 254.5 308.1 M 252.3 300.4 L 249.4 290.8 M 247.1 283.2 L 244.3 273.6 M 242.0 265.9 L 239.1 256.3 M 236.9 248.7 L 234.0 239.1 M 231.7 231.4 L 228.9 221.8 M 226.6 214.2 L 223.7 204.6 M 221.5 196.9 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.25,
+          "v": 0
+         },
+         {
+          "t": 259.26667,
+          "v": 1
+         },
+         {
+          "t": 259.28333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 287.8 404.5 L 284.8 395.0 M 282.4 387.4 L 279.3 377.8 M 276.9 370.2 L 273.8 360.7 M 271.4 353.1 L 268.4 343.5 M 265.9 335.9 L 262.9 326.4 M 260.5 318.8 L 257.4 309.2 M 255.0 301.6 L 251.9 292.1 M 249.5 284.5 L 246.5 274.9 M 244.0 267.3 L 241.0 257.8 M 238.6 250.2 L 235.5 240.6 M 233.1 233.0 L 230.1 223.5 M 227.6 215.9 L 224.6 206.3 M 222.1 198.7 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.26667,
+          "v": 0
+         },
+         {
+          "t": 259.28333,
+          "v": 1
+         },
+         {
+          "t": 259.3,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 292.6 405.1 L 289.4 395.6 M 286.8 388.0 L 283.6 378.6 M 281.0 371.0 L 277.8 361.5 M 275.2 354.0 L 272.0 344.5 M 269.4 336.9 L 266.2 327.5 M 263.6 319.9 L 260.4 310.4 M 257.8 302.9 L 254.6 293.4 M 252.0 285.8 L 248.8 276.4 M 246.2 268.8 L 242.9 259.3 M 240.4 251.7 L 237.1 242.3 M 234.6 234.7 L 231.3 225.2 M 228.8 217.7 L 225.5 208.2 M 222.9 200.6 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.28333,
+          "v": 0
+         },
+         {
+          "t": 259.3,
+          "v": 1
+         },
+         {
+          "t": 259.31667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 297.5 405.7 L 294.1 396.3 M 291.3 388.8 L 287.9 379.4 M 285.2 371.8 L 281.8 362.4 M 279.1 354.9 L 275.7 345.5 M 272.9 338.0 L 269.5 328.6 M 266.8 321.1 L 263.4 311.7 M 260.7 304.2 L 257.3 294.8 M 254.5 287.2 L 251.1 277.8 M 248.4 270.3 L 245.0 260.9 M 242.3 253.4 L 238.8 244.0 M 236.1 236.5 L 232.7 227.1 M 230.0 219.5 L 226.6 210.1 M 223.9 202.6 L 220.4 193.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.3,
+          "v": 0
+         },
+         {
+          "t": 259.31667,
+          "v": 1
+         },
+         {
+          "t": 259.33333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 302.3 406.3 L 298.8 397.0 M 295.9 389.5 L 292.3 380.2 M 289.4 372.7 L 285.8 363.4 M 283.0 355.9 L 279.4 346.6 M 276.5 339.1 L 272.9 329.8 M 270.1 322.3 L 266.5 313.0 M 263.6 305.5 L 260.0 296.2 M 257.2 288.7 L 253.6 279.4 M 250.7 271.9 L 247.1 262.6 M 244.2 255.1 L 240.7 245.8 M 237.8 238.3 L 234.2 229.0 M 231.3 221.5 L 227.7 212.2 M 224.9 204.7 L 221.3 195.4",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.31667,
+          "v": 0
+         },
+         {
+          "t": 259.33333,
+          "v": 1
+         },
+         {
+          "t": 259.35,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 307.2 407.0 L 303.5 397.7 M 300.5 390.3 L 296.7 381.0 M 293.7 373.6 L 289.9 364.4 M 286.9 356.9 L 283.2 347.7 M 280.2 340.3 L 276.4 331.0 M 273.4 323.6 L 269.6 314.3 M 266.6 306.9 L 262.9 297.6 M 259.9 290.2 L 256.1 281.0 M 253.1 273.5 L 249.3 264.3 M 246.3 256.9 L 242.6 247.6 M 239.6 240.2 L 235.8 230.9 M 232.8 223.5 L 229.0 214.2 M 226.0 206.8 L 222.3 197.6",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.33333,
+          "v": 0
+         },
+         {
+          "t": 259.35,
+          "v": 1
+         },
+         {
+          "t": 259.36667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 312.2 407.6 L 308.3 398.5 M 305.1 391.1 L 301.2 381.9 M 298.0 374.5 L 294.1 365.4 M 291.0 358.0 L 287.0 348.8 M 283.9 341.4 L 280.0 332.2 M 276.8 324.9 L 272.9 315.7 M 269.7 308.3 L 265.8 299.1 M 262.7 291.8 L 258.7 282.6 M 255.6 275.2 L 251.7 266.0 M 248.5 258.7 L 244.6 249.5 M 241.4 242.1 L 237.5 232.9 M 234.4 225.6 L 230.4 216.4 M 227.3 209.0 L 223.4 199.8 M 220.2 192.5 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.35,
+          "v": 0
+         },
+         {
+          "t": 259.36667,
+          "v": 1
+         },
+         {
+          "t": 259.38333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 317.2 408.3 L 313.1 399.2 M 309.8 391.9 L 305.7 382.8 M 302.4 375.5 L 298.3 366.4 M 295.0 359.1 L 291.0 350.0 M 287.7 342.7 L 283.6 333.5 M 280.3 326.2 L 276.2 317.1 M 272.9 309.8 L 268.8 300.7 M 265.5 293.4 L 261.5 284.3 M 258.2 277.0 L 254.1 267.9 M 250.8 260.6 L 246.7 251.4 M 243.4 244.1 L 239.3 235.0 M 236.0 227.7 L 231.9 218.6 M 228.7 211.3 L 224.6 202.2 M 221.3 194.9 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.36667,
+          "v": 0
+         },
+         {
+          "t": 259.38333,
+          "v": 1
+         },
+         {
+          "t": 259.4,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 322.2 409.1 L 317.9 400.0 M 314.5 392.8 L 310.3 383.7 M 306.9 376.5 L 302.6 367.4 M 299.2 360.2 L 294.9 351.1 M 291.5 343.9 L 287.3 334.9 M 283.9 327.6 L 279.6 318.6 M 276.2 311.3 L 271.9 302.3 M 268.5 295.1 L 264.3 286.0 M 260.9 278.8 L 256.6 269.7 M 253.2 262.5 L 248.9 253.4 M 245.5 246.2 L 241.3 237.2 M 237.9 229.9 L 233.6 220.9 M 230.2 213.6 L 225.9 204.6 M 222.5 197.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.38333,
+          "v": 0
+         },
+         {
+          "t": 259.4,
+          "v": 1
+         },
+         {
+          "t": 259.41667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 327.3 409.8 L 322.8 400.8 M 319.3 393.6 L 314.9 384.7 M 311.3 377.5 L 306.9 368.5 M 303.4 361.3 L 299.0 352.4 M 295.4 345.2 L 291.0 336.2 M 287.5 329.0 L 283.1 320.1 M 279.5 312.9 L 275.1 303.9 M 271.6 296.7 L 267.2 287.8 M 263.6 280.6 L 259.2 271.6 M 255.7 264.4 L 251.3 255.5 M 247.7 248.3 L 243.3 239.3 M 239.8 232.1 L 235.4 223.2 M 231.8 216.0 L 227.4 207.0 M 223.9 199.9 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.4,
+          "v": 0
+         },
+         {
+          "t": 259.41667,
+          "v": 1
+         },
+         {
+          "t": 259.43333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 332.3 410.5 L 327.8 401.6 M 324.1 394.5 L 319.5 385.6 M 315.9 378.5 L 311.3 369.6 M 307.7 362.5 L 303.1 353.6 M 299.4 346.5 L 294.9 337.6 M 291.2 330.5 L 286.6 321.6 M 283.0 314.5 L 278.4 305.6 M 274.7 298.5 L 270.2 289.6 M 266.5 282.4 L 261.9 273.6 M 258.3 266.4 L 253.7 257.5 M 250.0 250.4 L 245.5 241.5 M 241.8 234.4 L 237.2 225.5 M 233.6 218.4 L 229.0 209.5 M 225.4 202.4 L 220.8 193.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.41667,
+          "v": 0
+         },
+         {
+          "t": 259.43333,
+          "v": 1
+         },
+         {
+          "t": 259.45,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 337.5 411.3 L 332.8 402.4 M 329.0 395.4 L 324.3 386.6 M 320.5 379.5 L 315.8 370.7 M 312.0 363.7 L 307.3 354.9 M 303.5 347.8 L 298.8 339.0 M 295.0 331.9 L 290.3 323.1 M 286.5 316.1 L 281.8 307.3 M 278.0 300.2 L 273.3 291.4 M 269.5 284.3 L 264.8 275.5 M 261.0 268.5 L 256.3 259.7 M 252.5 252.6 L 247.7 243.8 M 244.0 236.7 L 239.2 227.9 M 235.5 220.9 L 230.7 212.1 M 227.0 205.0 L 222.2 196.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.43333,
+          "v": 0
+         },
+         {
+          "t": 259.45,
+          "v": 1
+         },
+         {
+          "t": 259.46667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 342.7 412.0 L 337.8 403.3 M 333.9 396.3 L 329.0 387.6 M 325.1 380.6 L 320.3 371.8 M 316.4 364.9 L 311.5 356.1 M 307.6 349.1 L 302.7 340.4 M 298.8 333.4 L 294.0 324.7 M 290.1 317.7 L 285.2 309.0 M 281.3 302.0 L 276.4 293.2 M 272.5 286.2 L 267.7 277.5 M 263.8 270.5 L 258.9 261.8 M 255.0 254.8 L 250.1 246.1 M 246.2 239.1 L 241.4 230.3 M 237.5 223.4 L 232.6 214.6 M 228.7 207.6 L 223.8 198.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.45,
+          "v": 0
+         },
+         {
+          "t": 259.46667,
+          "v": 1
+         },
+         {
+          "t": 259.48333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 347.9 412.8 L 342.9 404.1 M 338.8 397.2 L 333.8 388.6 M 329.8 381.6 L 324.8 373.0 M 320.8 366.1 L 315.8 357.4 M 311.8 350.5 L 306.8 341.8 M 302.8 334.9 L 297.8 326.3 M 293.7 319.3 L 288.7 310.7 M 284.7 303.8 L 279.7 295.1 M 275.7 288.2 L 270.7 279.5 M 266.7 272.6 L 261.7 264.0 M 257.7 257.0 L 252.6 248.4 M 248.6 241.5 L 243.6 232.8 M 239.6 225.9 L 234.6 217.2 M 230.6 210.3 L 225.6 201.6 M 221.6 194.7 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.46667,
+          "v": 0
+         },
+         {
+          "t": 259.48333,
+          "v": 1
+         },
+         {
+          "t": 259.5,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 353.1 413.6 L 348.0 405.0 M 343.8 398.1 L 338.7 389.6 M 334.6 382.7 L 329.4 374.1 M 325.3 367.3 L 320.2 358.7 M 316.0 351.8 L 310.9 343.3 M 306.8 336.4 L 301.6 327.8 M 297.5 321.0 L 292.3 312.4 M 288.2 305.6 L 283.1 297.0 M 279.0 290.1 L 273.8 281.6 M 269.7 274.7 L 264.5 266.1 M 260.4 259.3 L 255.3 250.7 M 251.1 243.8 L 246.0 235.3 M 241.9 228.4 L 236.7 219.8 M 232.6 213.0 L 227.5 204.4 M 223.3 197.6 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.48333,
+          "v": 0
+         },
+         {
+          "t": 259.5,
+          "v": 1
+         },
+         {
+          "t": 259.51667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 358.4 414.3 L 353.1 405.9 M 348.9 399.1 L 343.6 390.6 M 339.4 383.8 L 334.1 375.3 M 329.9 368.5 L 324.6 360.0 M 320.4 353.2 L 315.1 344.7 M 310.8 337.9 L 305.6 329.5 M 301.3 322.7 L 296.0 314.2 M 291.8 307.4 L 286.5 298.9 M 282.3 292.1 L 277.0 283.6 M 272.8 276.8 L 267.5 268.3 M 263.3 261.5 L 258.0 253.0 M 253.8 246.3 L 248.5 237.8 M 244.3 231.0 L 239.0 222.5 M 234.7 215.7 L 229.5 207.2 M 225.2 200.4 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.5,
+          "v": 0
+         },
+         {
+          "t": 259.51667,
+          "v": 1
+         },
+         {
+          "t": 259.53333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 363.7 415.1 L 358.3 406.7 M 354.0 400.0 L 348.6 391.6 M 344.2 384.9 L 338.8 376.5 M 334.5 369.7 L 329.1 361.3 M 324.7 354.6 L 319.3 346.2 M 315.0 339.5 L 309.6 331.1 M 305.2 324.3 L 299.8 315.9 M 295.5 309.2 L 290.1 300.8 M 285.7 294.1 L 280.3 285.7 M 276.0 278.9 L 270.6 270.5 M 266.3 263.8 L 260.8 255.4 M 256.5 248.7 L 251.1 240.3 M 246.8 233.5 L 241.3 225.1 M 237.0 218.4 L 231.6 210.0 M 227.3 203.3 L 221.8 194.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.51667,
+          "v": 0
+         },
+         {
+          "t": 259.53333,
+          "v": 1
+         },
+         {
+          "t": 259.55,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 369.1 415.9 L 363.5 407.6 M 359.1 400.9 L 353.6 392.6 M 349.1 386.0 L 343.6 377.6 M 339.2 371.0 L 333.6 362.6 M 329.2 356.0 L 323.6 347.7 M 319.2 341.0 L 313.7 332.7 M 309.2 326.0 L 303.7 317.7 M 299.3 311.0 L 293.7 302.7 M 289.3 296.1 L 283.7 287.7 M 279.3 281.1 L 273.8 272.8 M 269.3 266.1 L 263.8 257.8 M 259.4 251.1 L 253.8 242.8 M 249.4 236.1 L 243.8 227.8 M 239.4 221.1 L 233.9 212.8 M 229.4 206.2 L 223.9 197.8",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.53333,
+          "v": 0
+         },
+         {
+          "t": 259.55,
+          "v": 1
+         },
+         {
+          "t": 259.56667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 374.5 416.7 L 368.8 408.5 M 364.3 401.9 L 358.6 393.6 M 354.1 387.0 L 348.4 378.8 M 343.9 372.2 L 338.2 364.0 M 333.7 357.4 L 328.0 349.1 M 323.5 342.5 L 317.8 334.3 M 313.3 327.7 L 307.6 319.5 M 303.1 312.9 L 297.4 304.6 M 292.9 298.0 L 287.2 289.8 M 282.7 283.2 L 277.0 275.0 M 272.5 268.4 L 266.8 260.1 M 262.3 253.5 L 256.6 245.3 M 252.1 238.7 L 246.4 230.5 M 241.9 223.9 L 236.3 215.6 M 231.7 209.0 L 226.1 200.8 M 221.5 194.2 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.55,
+          "v": 0
+         },
+         {
+          "t": 259.56667,
+          "v": 1
+         },
+         {
+          "t": 259.58333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 379.9 417.5 L 374.1 409.3 M 369.5 402.8 L 363.7 394.7 M 359.1 388.1 L 353.3 380.0 M 348.7 373.5 L 342.9 365.3 M 338.3 358.8 L 332.5 350.6 M 327.8 344.1 L 322.1 335.9 M 317.4 329.4 L 311.7 321.2 M 307.0 314.7 L 301.2 306.6 M 296.6 300.0 L 290.8 291.9 M 286.2 285.4 L 280.4 277.2 M 275.8 270.7 L 270.0 262.5 M 265.4 256.0 L 259.6 247.8 M 255.0 241.3 L 249.2 233.2 M 244.6 226.6 L 238.8 218.5 M 234.1 211.9 L 228.4 203.8 M 223.7 197.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.56667,
+          "v": 0
+         },
+         {
+          "t": 259.58333,
+          "v": 1
+         },
+         {
+          "t": 259.6,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 385.4 418.3 L 379.5 410.2 M 374.7 403.8 L 368.8 395.7 M 364.1 389.2 L 358.2 381.2 M 353.5 374.7 L 347.6 366.6 M 342.9 360.2 L 337.0 352.1 M 332.3 345.6 L 326.4 337.6 M 321.6 331.1 L 315.7 323.0 M 311.0 316.6 L 305.1 308.5 M 300.4 302.0 L 294.5 294.0 M 289.8 287.5 L 283.9 279.4 M 279.2 273.0 L 273.3 264.9 M 268.5 258.4 L 262.6 250.4 M 257.9 243.9 L 252.0 235.8 M 247.3 229.4 L 241.4 221.3 M 236.7 214.8 L 230.8 206.8 M 226.1 200.3 L 220.2 192.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.58333,
+          "v": 0
+         },
+         {
+          "t": 259.6,
+          "v": 1
+         },
+         {
+          "t": 259.61667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 390.9 419.1 L 384.9 411.1 M 380.0 404.7 L 374.0 396.7 M 369.2 390.3 L 363.2 382.3 M 358.4 375.9 L 352.4 367.9 M 347.6 361.6 L 341.6 353.6 M 336.8 347.2 L 330.7 339.2 M 325.9 332.8 L 319.9 324.8 M 315.1 318.4 L 309.1 310.4 M 304.3 304.0 L 298.3 296.0 M 293.5 289.6 L 287.5 281.6 M 282.6 275.3 L 276.6 267.3 M 271.8 260.9 L 265.8 252.9 M 261.0 246.5 L 255.0 238.5 M 250.2 232.1 L 244.2 224.1 M 239.4 217.7 L 233.3 209.7 M 228.5 203.3 L 222.5 195.3",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.6,
+          "v": 0
+         },
+         {
+          "t": 259.61667,
+          "v": 1
+         },
+         {
+          "t": 259.63333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 396.4 419.9 L 390.3 412.0 M 385.4 405.6 L 379.3 397.7 M 374.4 391.4 L 368.2 383.5 M 363.3 377.2 L 357.2 369.3 M 352.3 362.9 L 346.2 355.0 M 341.3 348.7 L 335.2 340.8 M 330.3 334.5 L 324.2 326.6 M 319.3 320.2 L 313.1 312.3 M 308.2 306.0 L 302.1 298.1 M 297.2 291.8 L 291.1 283.9 M 286.2 277.5 L 280.1 269.6 M 275.2 263.3 L 269.1 255.4 M 264.2 249.1 L 258.1 241.2 M 253.2 234.8 L 247.0 226.9 M 242.1 220.6 L 236.0 212.7 M 231.1 206.4 L 225.0 198.5 M 220.1 192.1 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.61667,
+          "v": 0
+         },
+         {
+          "t": 259.63333,
+          "v": 1
+         },
+         {
+          "t": 259.65,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 402.0 420.7 L 395.7 412.8 M 390.7 406.6 L 384.5 398.8 M 379.5 392.5 L 373.3 384.7 M 368.3 378.4 L 362.1 370.6 M 357.1 364.3 L 350.9 356.5 M 345.9 350.2 L 339.7 342.4 M 334.7 336.2 L 328.5 328.3 M 323.5 322.1 L 317.3 314.2 M 312.3 308.0 L 306.1 300.2 M 301.1 293.9 L 294.9 286.1 M 289.9 279.8 L 283.7 272.0 M 278.7 265.7 L 272.4 257.9 M 267.5 251.6 L 261.2 243.8 M 256.3 237.6 L 250.0 229.7 M 245.0 223.5 L 238.8 215.7 M 233.8 209.4 L 227.6 201.6 M 222.6 195.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.63333,
+          "v": 0
+         },
+         {
+          "t": 259.65,
+          "v": 1
+         },
+         {
+          "t": 259.66667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 407.5 421.4 L 401.2 413.7 M 396.2 407.5 L 389.8 399.8 M 384.8 393.6 L 378.4 385.8 M 373.4 379.6 L 367.0 371.9 M 362.0 365.7 L 355.7 358.0 M 350.6 351.8 L 344.3 344.0 M 339.2 337.8 L 332.9 330.1 M 327.8 323.9 L 321.5 316.1 M 316.4 310.0 L 310.1 302.2 M 305.0 296.0 L 298.7 288.3 M 293.6 282.1 L 287.3 274.3 M 282.2 268.1 L 275.9 260.4 M 270.8 254.2 L 264.5 246.5 M 259.5 240.3 L 253.1 232.5 M 248.1 226.3 L 241.7 218.6 M 236.7 212.4 L 230.3 204.7 M 225.3 198.5 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.65,
+          "v": 0
+         },
+         {
+          "t": 259.66667,
+          "v": 1
+         },
+         {
+          "t": 259.68333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 413.2 422.2 L 406.7 414.6 M 401.6 408.4 L 395.2 400.8 M 390.0 394.6 L 383.6 387.0 M 378.5 380.9 L 372.0 373.2 M 366.9 367.1 L 360.5 359.4 M 355.3 353.3 L 348.9 345.6 M 343.8 339.5 L 337.3 331.8 M 332.2 325.7 L 325.8 318.0 M 320.6 311.9 L 314.2 304.3 M 309.0 298.1 L 302.6 290.5 M 297.5 284.3 L 291.0 276.7 M 285.9 270.5 L 279.5 262.9 M 274.3 256.8 L 267.9 249.1 M 262.8 243.0 L 256.3 235.3 M 251.2 229.2 L 244.8 221.5 M 239.6 215.4 L 233.2 207.7 M 228.1 201.6 L 221.6 193.9",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.66667,
+          "v": 0
+         },
+         {
+          "t": 259.68333,
+          "v": 1
+         },
+         {
+          "t": 259.7,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 418.8 423.0 L 412.3 415.4 M 407.1 409.4 L 400.6 401.8 M 395.3 395.7 L 388.8 388.1 M 383.6 382.1 L 377.1 374.5 M 371.9 368.4 L 365.3 360.8 M 360.1 354.8 L 353.6 347.2 M 348.4 341.1 L 341.8 333.6 M 336.6 327.5 L 330.1 319.9 M 324.9 313.9 L 318.4 306.3 M 313.1 300.2 L 306.6 292.6 M 301.4 286.6 L 294.9 279.0 M 289.7 272.9 L 283.1 265.4 M 277.9 259.3 L 271.4 251.7 M 266.2 245.6 L 259.7 238.1 M 254.4 232.0 L 247.9 224.4 M 242.7 218.4 L 236.2 210.8 M 230.9 204.7 L 224.4 197.1",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.68333,
+          "v": 0
+         },
+         {
+          "t": 259.7,
+          "v": 1
+         },
+         {
+          "t": 259.71667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 424.5 423.8 L 417.9 416.3 M 412.6 410.3 L 406.0 402.8 M 400.7 396.8 L 394.1 389.3 M 388.8 383.3 L 382.2 375.8 M 376.9 369.8 L 370.3 362.3 M 365.0 356.3 L 358.3 348.8 M 353.0 342.8 L 346.4 335.3 M 341.1 329.3 L 334.5 321.8 M 329.2 315.8 L 322.6 308.3 M 317.3 302.3 L 310.7 294.8 M 305.4 288.8 L 298.8 281.3 M 293.5 275.3 L 286.9 267.8 M 281.6 261.8 L 275.0 254.3 M 269.7 248.3 L 263.1 240.8 M 257.8 234.8 L 251.2 227.3 M 245.9 221.3 L 239.2 213.8 M 234.0 207.8 L 227.3 200.3 M 222.0 194.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.7,
+          "v": 0
+         },
+         {
+          "t": 259.71667,
+          "v": 1
+         },
+         {
+          "t": 259.73333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 430.2 424.5 L 423.5 417.1 M 418.1 411.2 L 411.4 403.8 M 406.1 397.8 L 399.4 390.4 M 394.0 384.5 L 387.3 377.1 M 381.9 371.1 L 375.2 363.7 M 369.9 357.8 L 363.2 350.3 M 357.8 344.4 L 351.1 337.0 M 345.7 331.1 L 339.0 323.6 M 333.6 317.7 L 326.9 310.3 M 321.6 304.4 L 314.9 296.9 M 309.5 291.0 L 302.8 283.6 M 297.4 277.7 L 290.7 270.2 M 285.4 264.3 L 278.7 256.9 M 273.3 250.9 L 266.6 243.5 M 261.2 237.6 L 254.5 230.2 M 249.1 224.2 L 242.4 216.8 M 237.1 210.9 L 230.4 203.5 M 225.0 197.5 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.71667,
+          "v": 0
+         },
+         {
+          "t": 259.73333,
+          "v": 1
+         },
+         {
+          "t": 259.75,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 436.0 425.3 L 429.2 417.9 M 423.7 412.1 L 416.9 404.7 M 411.5 398.9 L 404.7 391.5 M 399.3 385.7 L 392.5 378.3 M 387.0 372.4 L 380.2 365.1 M 374.8 359.2 L 368.0 351.9 M 362.6 346.0 L 355.8 338.7 M 350.4 332.8 L 343.6 325.5 M 338.1 319.6 L 331.3 312.3 M 325.9 306.4 L 319.1 299.1 M 313.7 293.2 L 306.9 285.9 M 301.4 280.0 L 294.7 272.6 M 289.2 266.8 L 282.4 259.4 M 277.0 253.6 L 270.2 246.2 M 264.8 240.4 L 258.0 233.0 M 252.5 227.1 L 245.7 219.8 M 240.3 213.9 L 233.5 206.6 M 228.1 200.7 L 221.3 193.4",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.73333,
+          "v": 0
+         },
+         {
+          "t": 259.75,
+          "v": 1
+         },
+         {
+          "t": 259.76667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 441.7 426.0 L 434.8 418.8 M 429.3 413.0 L 422.5 405.7 M 417.0 399.9 L 410.1 392.6 M 404.6 386.8 L 397.7 379.6 M 392.2 373.8 L 385.3 366.5 M 379.8 360.7 L 372.9 353.4 M 367.4 347.6 L 360.6 340.4 M 355.1 334.6 L 348.2 327.3 M 342.7 321.5 L 335.8 314.2 M 330.3 308.4 L 323.4 301.2 M 317.9 295.4 L 311.0 288.1 M 305.5 282.3 L 298.7 275.0 M 293.2 269.2 L 286.3 262.0 M 280.8 256.2 L 273.9 248.9 M 268.4 243.1 L 261.5 235.8 M 256.0 230.0 L 249.1 222.8 M 243.6 217.0 L 236.8 209.7 M 231.3 203.9 L 224.4 196.6",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.75,
+          "v": 0
+         },
+         {
+          "t": 259.76667,
+          "v": 1
+         },
+         {
+          "t": 259.78333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 447.5 426.8 L 440.5 419.6 M 435.0 413.8 L 428.0 406.7 M 422.5 400.9 L 415.5 393.7 M 409.9 388.0 L 403.0 380.8 M 397.4 375.1 L 390.4 367.9 M 384.9 362.1 L 377.9 355.0 M 372.3 349.2 L 365.4 342.0 M 359.8 336.3 L 352.9 329.1 M 347.3 323.4 L 340.3 316.2 M 334.8 310.4 L 327.8 303.3 M 322.2 297.5 L 315.3 290.3 M 309.7 284.6 L 302.8 277.4 M 297.2 271.7 L 290.2 264.5 M 284.7 258.7 L 277.7 251.5 M 272.1 245.8 L 265.2 238.6 M 259.6 232.9 L 252.7 225.7 M 247.1 220.0 L 240.1 212.8 M 234.6 207.0 L 227.6 199.8 M 222.0 194.1 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.76667,
+          "v": 0
+         },
+         {
+          "t": 259.78333,
+          "v": 1
+         },
+         {
+          "t": 259.8,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 453.3 427.5 L 446.3 420.4 M 440.6 414.7 L 433.6 407.6 M 428.0 401.9 L 420.9 394.8 M 415.3 389.1 L 408.3 382.0 M 402.6 376.4 L 395.6 369.3 M 390.0 363.6 L 382.9 356.5 M 377.3 350.8 L 370.3 343.7 M 364.6 338.0 L 357.6 330.9 M 352.0 325.2 L 344.9 318.1 M 339.3 312.4 L 332.3 305.3 M 326.6 299.6 L 319.6 292.5 M 314.0 286.9 L 306.9 279.7 M 301.3 274.1 L 294.3 267.0 M 288.6 261.3 L 281.6 254.2 M 276.0 248.5 L 268.9 241.4 M 263.3 235.7 L 256.3 228.6 M 250.6 222.9 L 243.6 215.8 M 238.0 210.1 L 230.9 203.0 M 225.3 197.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.78333,
+          "v": 0
+         },
+         {
+          "t": 259.8,
+          "v": 1
+         },
+         {
+          "t": 259.81667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 459.2 428.2 L 452.0 421.2 M 446.3 415.6 L 439.2 408.6 M 433.5 402.9 L 426.4 395.9 M 420.7 390.3 L 413.6 383.3 M 407.9 377.6 L 400.8 370.6 M 395.1 365.0 L 388.0 358.0 M 382.3 352.3 L 375.2 345.3 M 369.5 339.7 L 362.4 332.7 M 356.7 327.0 L 349.6 320.0 M 343.9 314.4 L 336.8 307.4 M 331.1 301.7 L 324.0 294.7 M 318.3 289.1 L 311.2 282.1 M 305.5 276.4 L 298.4 269.4 M 292.7 263.8 L 285.6 256.8 M 279.9 251.1 L 272.8 244.1 M 267.1 238.5 L 260.0 231.5 M 254.3 225.8 L 247.1 218.8 M 241.5 213.2 L 234.3 206.2 M 228.7 200.5 L 221.5 193.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.8,
+          "v": 0
+         },
+         {
+          "t": 259.81667,
+          "v": 1
+         },
+         {
+          "t": 259.83333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 465.0 429.0 L 457.8 422.0 M 452.1 416.4 L 444.9 409.5 M 439.1 403.9 L 431.9 397.0 M 426.2 391.4 L 419.0 384.5 M 413.3 378.9 L 406.1 372.0 M 400.3 366.4 L 393.1 359.4 M 387.4 353.9 L 380.2 346.9 M 374.4 341.4 L 367.3 334.4 M 361.5 328.8 L 354.3 321.9 M 348.6 316.3 L 341.4 309.4 M 335.6 303.8 L 328.4 296.9 M 322.7 291.3 L 315.5 284.4 M 309.7 278.8 L 302.6 271.8 M 296.8 266.3 L 289.6 259.3 M 283.9 253.8 L 276.7 246.8 M 270.9 241.3 L 263.7 234.3 M 258.0 228.7 L 250.8 221.8 M 245.1 216.2 L 237.9 209.3 M 232.1 203.7 L 224.9 196.8",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.81667,
+          "v": 0
+         },
+         {
+          "t": 259.83333,
+          "v": 1
+         },
+         {
+          "t": 259.85,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 470.9 429.7 L 463.6 422.8 M 457.8 417.3 L 450.6 410.4 M 444.8 404.9 L 437.5 398.0 M 431.7 392.5 L 424.4 385.7 M 418.6 380.2 L 411.4 373.3 M 405.6 367.8 L 398.3 360.9 M 392.5 355.4 L 385.2 348.5 M 379.4 343.0 L 372.2 336.1 M 366.4 330.6 L 359.1 323.8 M 353.3 318.3 L 346.0 311.4 M 340.2 305.9 L 333.0 299.0 M 327.2 293.5 L 319.9 286.6 M 314.1 281.1 L 306.8 274.2 M 301.0 268.7 L 293.8 261.9 M 287.9 256.4 L 280.7 249.5 M 274.9 244.0 L 267.6 237.1 M 261.8 231.6 L 254.6 224.7 M 248.7 219.2 L 241.5 212.4 M 235.7 206.9 L 228.4 200.0 M 222.6 194.5 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.83333,
+          "v": 0
+         },
+         {
+          "t": 259.85,
+          "v": 1
+         },
+         {
+          "t": 259.86667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 476.8 430.4 L 469.5 423.6 M 463.6 418.1 L 456.3 411.3 M 450.4 405.9 L 443.1 399.1 M 437.2 393.6 L 429.9 386.8 M 424.0 381.4 L 416.7 374.6 M 410.8 369.1 L 403.5 362.3 M 397.6 356.9 L 390.3 350.1 M 384.5 344.7 L 377.1 337.8 M 371.3 332.4 L 363.9 325.6 M 358.1 320.2 L 350.7 313.4 M 344.9 307.9 L 337.5 301.1 M 331.7 295.7 L 324.4 288.9 M 318.5 283.4 L 311.2 276.6 M 305.3 271.2 L 298.0 264.4 M 292.1 258.9 L 284.8 252.1 M 278.9 246.7 L 271.6 239.9 M 265.7 234.4 L 258.4 227.6 M 252.5 222.2 L 245.2 215.4 M 239.3 209.9 L 232.0 203.1 M 226.1 197.7 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.85,
+          "v": 0
+         },
+         {
+          "t": 259.86667,
+          "v": 1
+         },
+         {
+          "t": 259.88333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 482.7 431.1 L 475.3 424.3 M 469.4 418.9 L 462.0 412.2 M 456.1 406.8 L 448.7 400.1 M 442.8 394.7 L 435.4 388.0 M 429.5 382.6 L 422.1 375.9 M 416.2 370.5 L 408.8 363.8 M 402.8 358.4 L 395.5 351.6 M 389.5 346.3 L 382.1 339.5 M 376.2 334.1 L 368.8 327.4 M 362.9 322.0 L 355.5 315.3 M 349.6 309.9 L 342.2 303.2 M 336.3 297.8 L 328.9 291.1 M 323.0 285.7 L 315.6 279.0 M 309.7 273.6 L 302.3 266.8 M 296.3 261.5 L 288.9 254.7 M 283.0 249.3 L 275.6 242.6 M 269.7 237.2 L 262.3 230.5 M 256.4 225.1 L 249.0 218.4 M 243.1 213.0 L 235.7 206.3 M 229.8 200.9 L 222.4 194.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.86667,
+          "v": 0
+         },
+         {
+          "t": 259.88333,
+          "v": 1
+         },
+         {
+          "t": 259.9,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 488.7 431.7 L 481.2 425.1 M 475.2 419.8 L 467.8 413.1 M 461.8 407.8 L 454.4 401.1 M 448.4 395.8 L 440.9 389.1 M 435.0 383.8 L 427.5 377.2 M 421.5 371.8 L 414.1 365.2 M 408.1 359.8 L 400.6 353.2 M 394.7 347.9 L 387.2 341.2 M 381.2 335.9 L 373.8 329.2 M 367.8 323.9 L 360.3 317.2 M 354.4 311.9 L 346.9 305.2 M 340.9 299.9 L 333.5 293.3 M 327.5 287.9 L 320.0 281.3 M 314.1 276.0 L 306.6 269.3 M 300.6 264.0 L 293.2 257.3 M 287.2 252.0 L 279.8 245.3 M 273.8 240.0 L 266.3 233.3 M 260.4 228.0 L 252.9 221.4 M 246.9 216.0 L 239.5 209.4 M 233.5 204.0 L 226.0 197.4 M 220.1 192.1 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.88333,
+          "v": 0
+         },
+         {
+          "t": 259.9,
+          "v": 1
+         },
+         {
+          "t": 259.91667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 494.6 432.4 L 487.1 425.8 M 481.1 420.6 L 473.6 414.0 M 467.6 408.7 L 460.0 402.1 M 454.0 396.9 L 446.5 390.3 M 440.5 385.0 L 432.9 378.4 M 426.9 373.1 L 419.4 366.6 M 413.4 361.3 L 405.9 354.7 M 399.8 349.4 L 392.3 342.8 M 386.3 337.6 L 378.8 331.0 M 372.7 325.7 L 365.2 319.1 M 359.2 313.9 L 351.7 307.3 M 345.7 302.0 L 338.1 295.4 M 332.1 290.1 L 324.6 283.6 M 318.6 278.3 L 311.0 271.7 M 305.0 266.4 L 297.5 259.8 M 291.5 254.6 L 284.0 248.0 M 277.9 242.7 L 270.4 236.1 M 264.4 230.9 L 256.9 224.3 M 250.9 219.0 L 243.3 212.4 M 237.3 207.2 L 229.8 200.6 M 223.8 195.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.9,
+          "v": 0
+         },
+         {
+          "t": 259.91667,
+          "v": 1
+         },
+         {
+          "t": 259.93333,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 500.6 433.1 L 493.0 426.6 M 487.0 421.4 L 479.4 414.8 M 473.3 409.6 L 465.7 403.1 M 459.7 397.9 L 452.1 391.4 M 446.0 386.2 L 438.4 379.7 M 432.4 374.4 L 424.8 367.9 M 418.7 362.7 L 411.1 356.2 M 405.0 351.0 L 397.5 344.5 M 391.4 339.3 L 383.8 332.7 M 377.7 327.5 L 370.2 321.0 M 364.1 315.8 L 356.5 309.3 M 350.4 304.1 L 342.9 297.5 M 336.8 292.3 L 329.2 285.8 M 323.1 280.6 L 315.5 274.1 M 309.5 268.9 L 301.9 262.4 M 295.8 257.1 L 288.2 250.6 M 282.2 245.4 L 274.6 238.9 M 268.5 233.7 L 260.9 227.2 M 254.9 222.0 L 247.3 215.4 M 241.2 210.2 L 233.6 203.7 M 227.6 198.5 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.91667,
+          "v": 0
+         },
+         {
+          "t": 259.93333,
+          "v": 1
+         },
+         {
+          "t": 259.95,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 506.6 433.8 L 499.0 427.3 M 492.9 422.1 L 485.2 415.7 M 479.1 410.5 L 471.5 404.1 M 465.3 398.9 L 457.7 392.5 M 451.6 387.3 L 443.9 380.9 M 437.8 375.7 L 430.2 369.3 M 424.1 364.1 L 416.4 357.7 M 410.3 352.5 L 402.7 346.1 M 396.5 340.9 L 388.9 334.5 M 382.8 329.3 L 375.1 322.9 M 369.0 317.7 L 361.4 311.3 M 355.3 306.1 L 347.6 299.6 M 341.5 294.5 L 333.9 288.0 M 327.8 282.9 L 320.1 276.4 M 314.0 271.3 L 306.3 264.8 M 300.2 259.7 L 292.6 253.2 M 286.5 248.1 L 278.8 241.6 M 272.7 236.5 L 265.1 230.0 M 259.0 224.9 L 251.3 218.4 M 245.2 213.3 L 237.6 206.8 M 231.4 201.6 L 223.8 195.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.93333,
+          "v": 0
+         },
+         {
+          "t": 259.95,
+          "v": 1
+         },
+         {
+          "t": 259.96667,
+          "v": 0
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 512.6 434.4 L 504.9 428.0 M 498.8 422.9 L 491.1 416.5 M 484.9 411.4 L 477.2 405.1 M 471.1 400.0 L 463.4 393.6 M 457.2 388.5 L 449.5 382.1 M 443.3 377.0 L 435.6 370.6 M 429.5 365.5 L 421.8 359.1 M 415.6 354.0 L 407.9 347.6 M 401.7 342.5 L 394.0 336.2 M 387.9 331.1 L 380.2 324.7 M 374.0 319.6 L 366.3 313.2 M 360.2 308.1 L 352.5 301.7 M 346.3 296.6 L 338.6 290.2 M 332.4 285.1 L 324.7 278.8 M 318.6 273.6 L 310.9 267.3 M 304.7 262.2 L 297.0 255.8 M 290.8 250.7 L 283.1 244.3 M 277.0 239.2 L 269.3 232.8 M 263.1 227.7 L 255.4 221.3 M 249.3 216.2 L 241.6 209.9 M 235.4 204.8 L 227.7 198.4 M 221.5 193.3 L 220.0 192.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 259.95,
+          "v": 0
+         },
+         {
+          "t": 259.96667,
+          "v": 1
+         },
+         {
+          "t": 260.08,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 258.84,
+       "to": 259.98
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 259.68,
+        "v": 1
+       },
+       {
+        "t": 259.98,
+        "v": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E-ai",
+   "title": "E′ AI 功能区",
+   "region": {
+    "x": 1720,
+    "y": 1060,
+    "width": 980,
+    "height": 820
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "E-frame",
+     "x": -40,
+     "y": -70,
+     "width": 1040,
+     "height": 760,
+     "show": [
+      {
+       "from": 266.28
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 266.28,
+        "v": 0
+       },
+       {
+        "t": 266.88,
+        "v": 1
+       }
+      ]
+     },
+     "rotate": -0.8,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "E-frame-shadow",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/E-browser-shadow.png",
+       "x": 20,
+       "y": 19,
+       "width": 902
+      },
+      {
+       "type": "image",
+       "id": "E-frame-print",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/E-browser.png",
+       "x": 44,
+       "y": 39,
+       "width": 842
+      },
+      {
+       "type": "image",
+       "id": "E-card1",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/E-card1.png",
+       "width": 228,
+       "x": 106,
+       "y": 146,
+       "show": [
+        {
+         "from": 269.08
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 269.08,
+          "v": 0
+         },
+         {
+          "t": 269.53,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 269.08,
+          "v": -120
+         },
+         {
+          "t": 269.53,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "E-card2",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/E-card2.png",
+       "width": 228,
+       "x": 346,
+       "y": 146,
+       "show": [
+        {
+         "from": 269.23
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 269.23,
+          "v": 0
+         },
+         {
+          "t": 269.68,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 269.23,
+          "v": -120
+         },
+         {
+          "t": 269.68,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "E-card3",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/E-card3.png",
+       "width": 228,
+       "x": 586,
+       "y": 146,
+       "show": [
+        {
+         "from": 269.38
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 269.38,
+          "v": 0
+         },
+         {
+          "t": 269.83,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 269.38,
+          "v": -120
+         },
+         {
+          "t": 269.83,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "E-title1",
+       "src": "episodes/02-impeccable/sample-p18-p22/assets/E-title1.png",
+       "width": 180,
+       "x": 130,
+       "y": 175,
+       "show": [
+        {
+         "from": 272.42
+        }
+       ],
+       "wipe": {
+        "keys": [
+         {
+          "t": 272.42,
+          "v": 0
+         },
+         {
+          "t": 272.92,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "E-title2",
+       "src": "episodes/02-impeccable/sample-p18-p22/assets/E-title2.png",
+       "width": 180,
+       "x": 370,
+       "y": 175,
+       "show": [
+        {
+         "from": 273.52
+        }
+       ],
+       "wipe": {
+        "keys": [
+         {
+          "t": 273.52,
+          "v": 0
+         },
+         {
+          "t": 274.02,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "E-title3",
+       "src": "episodes/02-impeccable/sample-p18-p22/assets/E-title3.png",
+       "width": 180,
+       "x": 610,
+       "y": 175,
+       "show": [
+        {
+         "from": 274.68
+        }
+       ],
+       "wipe": {
+        "keys": [
+         {
+          "t": 274.68,
+          "v": 0
+         },
+         {
+          "t": 275.18,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 14,
+       "y": 68,
+       "width": 116,
+       "rotate": -36,
+       "params": {
+        "color": "cream"
+       },
+       "id": "E-frame-tape1",
+       "z": 4
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 760,
+       "y": 64,
+       "width": 116,
+       "rotate": 32,
+       "params": {
+        "color": "kraft"
+       },
+       "id": "E-frame-tape2",
+       "z": 4
+      },
+      {
+       "type": "image",
+       "id": "E-frame-label",
+       "src": "episodes/02-impeccable/sample-p18-p22/journal/assets/label-typical.png",
+       "x": 788,
+       "y": 190,
+       "width": 224,
+       "rotate": -5,
+       "z": 5
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "E-guides",
+     "x": 0,
+     "y": 0,
+     "width": 980,
+     "height": 820,
+     "viewBox": "0 0 980 820",
+     "paths": [
+      {
+       "d": "M 70.0 68.0 L 70.0 92.0 M 70.0 80.0 L 86.0 80.0 M 97.0 80.0 L 113.0 80.0 M 124.0 80.0 L 140.0 80.0 M 151.0 80.0 L 167.0 80.0 M 178.0 80.0 L 194.0 80.0 M 205.0 80.0 L 221.0 80.0 M 232.0 80.0 L 248.0 80.0 M 259.0 80.0 L 275.0 80.0 M 286.0 80.0 L 302.0 80.0 M 313.0 80.0 L 329.0 80.0 M 340.0 80.0 L 356.0 80.0 M 367.0 80.0 L 383.0 80.0 M 394.0 80.0 L 410.0 80.0 M 421.0 80.0 L 437.0 80.0 M 448.0 80.0 L 464.0 80.0 M 475.0 80.0 L 491.0 80.0 M 502.0 80.0 L 518.0 80.0 M 529.0 80.0 L 545.0 80.0 M 556.0 80.0 L 572.0 80.0 M 583.0 80.0 L 599.0 80.0 M 610.0 80.0 L 626.0 80.0 M 637.0 80.0 L 653.0 80.0 M 664.0 80.0 L 680.0 80.0 M 691.0 80.0 L 707.0 80.0 M 718.0 80.0 L 734.0 80.0 M 745.0 80.0 L 761.0 80.0 M 770.0 68.0 L 770.0 92.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 270.16,
+          "v": 0
+         },
+         {
+          "t": 270.76,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 70.0 603.0 L 70.0 627.0 M 70.0 615.0 L 86.0 615.0 M 97.0 615.0 L 113.0 615.0 M 124.0 615.0 L 140.0 615.0 M 151.0 615.0 L 167.0 615.0 M 178.0 615.0 L 194.0 615.0 M 205.0 615.0 L 221.0 615.0 M 232.0 615.0 L 248.0 615.0 M 259.0 615.0 L 275.0 615.0 M 286.0 615.0 L 302.0 615.0 M 313.0 615.0 L 329.0 615.0 M 340.0 615.0 L 356.0 615.0 M 367.0 615.0 L 383.0 615.0 M 394.0 615.0 L 410.0 615.0 M 421.0 615.0 L 437.0 615.0 M 448.0 615.0 L 464.0 615.0 M 475.0 615.0 L 491.0 615.0 M 502.0 615.0 L 518.0 615.0 M 529.0 615.0 L 545.0 615.0 M 556.0 615.0 L 572.0 615.0 M 583.0 615.0 L 599.0 615.0 M 610.0 615.0 L 626.0 615.0 M 637.0 615.0 L 653.0 615.0 M 664.0 615.0 L 680.0 615.0 M 691.0 615.0 L 707.0 615.0 M 718.0 615.0 L 734.0 615.0 M 745.0 615.0 L 761.0 615.0 M 770.0 603.0 L 770.0 627.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 270.16,
+          "v": 0
+         },
+         {
+          "t": 270.76,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 270.16
+      }
+     ],
+     "rotate": -0.8,
+     "style": {
+      "transformOrigin": "480.0px 310.0px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "E-icons",
+     "x": 0,
+     "y": 0,
+     "width": 980,
+     "height": 820,
+     "viewBox": "0 0 980 820",
+     "paths": [
+      {
+       "d": "M 146.9 193.6 C 151.2 182.6 154.1 180.8 156.6 179.0 C 159.1 177.2 161.7 175.7 164.5 174.4 C 167.2 173.1 170.1 171.8 173.1 171.2 C 176.1 170.6 179.4 170.5 182.4 170.8 C 185.5 171.2 188.4 172.3 191.3 173.3 C 194.2 174.3 197.2 175.2 199.7 176.8 C 202.2 178.4 204.1 180.7 206.3 182.7 C 208.6 184.7 211.7 186.5 213.0 189.0 C 214.3 191.6 213.4 195.1 214.0 198.0 C 214.7 200.9 217.2 203.7 217.1 206.5 C 217.1 209.3 214.7 212.1 213.7 214.9 C 212.6 217.7 212.5 220.8 211.0 223.4 C 209.6 225.9 207.4 228.4 205.0 230.2 C 202.7 232.1 199.6 233.1 196.8 234.4 C 194.1 235.8 191.4 237.3 188.5 238.1 C 185.6 238.9 182.4 239.2 179.3 239.2 C 176.2 239.2 173.0 238.9 170.1 238.0 C 167.2 237.2 164.6 235.4 161.8 234.0 C 159.1 232.5 156.1 231.4 153.8 229.4 C 151.5 227.5 149.5 224.9 148.1 222.3 C 146.8 219.7 146.4 216.6 145.6 213.7 C 144.9 210.9 144.1 208.1 143.6 205.2 C 143.2 202.2 142.5 198.9 142.9 195.9 C 143.4 192.9 144.9 189.8 146.6 187.3 C 148.3 184.7 152.0 181.5 153.1 180.4",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 271.54,
+          "v": 0
+         },
+         {
+          "t": 271.74,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 386.4 193.4 C 391.3 182.7 394.6 181.3 397.2 179.7 C 399.8 178.1 402.3 176.8 404.9 175.4 C 407.6 173.9 410.1 171.6 413.0 170.9 C 416.0 170.1 419.3 170.6 422.4 170.9 C 425.5 171.1 428.8 171.2 431.7 172.1 C 434.7 173.0 437.7 174.3 440.1 176.1 C 442.6 177.9 444.4 180.5 446.3 182.7 C 448.3 185.0 450.6 187.0 451.9 189.6 C 453.3 192.1 453.9 195.1 454.5 197.9 C 455.0 200.7 455.2 203.6 455.1 206.4 C 455.0 209.3 454.6 212.2 453.7 214.9 C 452.8 217.6 451.3 220.2 449.6 222.6 C 448.0 224.9 446.0 227.1 443.9 229.1 C 441.7 231.0 439.3 232.8 436.8 234.3 C 434.2 235.9 431.5 237.7 428.6 238.5 C 425.7 239.2 422.4 238.8 419.3 238.8 C 416.2 238.9 412.8 239.5 409.8 238.8 C 406.9 238.1 404.0 236.3 401.4 234.7 C 398.8 233.0 396.5 231.0 394.3 228.9 C 392.2 226.8 389.7 224.7 388.4 222.1 C 387.0 219.6 387.0 216.4 386.2 213.6 C 385.5 210.7 384.5 208.1 383.9 205.1 C 383.3 202.2 382.3 198.8 382.8 195.9 C 383.4 193.0 385.5 190.2 387.2 187.6 C 388.9 185.0 392.0 181.4 393.0 180.2",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 271.74,
+          "v": 0
+         },
+         {
+          "t": 271.94,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 626.7 193.5 C 632.1 183.2 634.4 181.0 636.7 179.2 C 639.1 177.4 641.8 175.9 644.6 174.7 C 647.3 173.5 650.3 172.5 653.3 172.0 C 656.2 171.5 659.4 171.4 662.4 171.7 C 665.3 172.0 668.2 173.1 671.1 173.9 C 674.0 174.7 677.1 175.2 679.9 176.5 C 682.6 177.8 685.5 179.5 687.6 181.6 C 689.7 183.8 691.5 186.5 692.7 189.2 C 693.8 191.9 693.8 195.1 694.3 197.9 C 694.7 200.8 695.4 203.6 695.4 206.5 C 695.4 209.3 695.4 212.4 694.4 215.1 C 693.5 217.8 691.3 220.1 689.8 222.7 C 688.3 225.2 687.4 228.4 685.4 230.6 C 683.3 232.7 680.2 234.2 677.4 235.5 C 674.6 236.7 671.5 237.4 668.5 238.1 C 665.5 238.8 662.4 239.4 659.3 239.5 C 656.2 239.7 652.7 239.7 649.8 238.8 C 646.9 237.9 644.2 235.9 641.8 234.1 C 639.3 232.3 637.5 230.1 635.2 228.1 C 632.9 226.2 629.8 224.7 628.0 222.4 C 626.1 220.0 624.7 217.0 624.1 214.1 C 623.5 211.2 624.7 208.1 624.6 205.1 C 624.6 202.1 623.3 199.0 623.8 196.1 C 624.2 193.2 625.8 190.3 627.2 187.6 C 628.7 184.9 631.6 181.1 632.5 179.8",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 271.94,
+          "v": 0
+         },
+         {
+          "t": 272.14,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 271.54
+      }
+     ],
+     "rotate": -0.8,
+     "style": {
+      "transformOrigin": "480.0px 310.0px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "E-equals",
+     "x": 0,
+     "y": 0,
+     "width": 980,
+     "height": 820,
+     "viewBox": "0 0 980 820",
+     "paths": [
+      {
+       "d": "M 285.0 334.0 Q 300.0 336.5 315.0 334.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 276.22,
+          "v": 0
+         },
+         {
+          "t": 276.345,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 285.0 344.0 Q 300.0 346.5 315.0 344.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 276.345,
+          "v": 0
+         },
+         {
+          "t": 276.47,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 525.0 334.0 Q 540.0 336.5 555.0 334.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 276.47,
+          "v": 0
+         },
+         {
+          "t": 276.595,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 525.0 344.0 Q 540.0 346.5 555.0 344.5",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 276.595,
+          "v": 0
+         },
+         {
+          "t": 276.72,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 276.22
+      }
+     ],
+     "rotate": -0.8,
+     "style": {
+      "transformOrigin": "480.0px 310.0px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "E-eyepath",
+     "x": 0,
+     "y": 0,
+     "width": 980,
+     "height": 820,
+     "viewBox": "0 0 980 820",
+     "paths": [
+      {
+       "d": "M 180.0 370.0 L 182.5 367.6 L 185.3 364.5 L 188.3 360.8 L 191.7 356.7 L 191.9 356.5 M 199.3 347.1 L 203.4 341.8 L 207.8 336.3 L 210.5 332.9 M 218.0 323.6 L 221.9 318.9 L 226.9 313.1 L 229.7 309.9 M 237.9 301.1 L 242.5 296.5 L 247.8 291.5 L 250.9 288.8 M 260.3 281.3 L 263.9 278.8 L 269.2 275.7 L 274.5 273.1 L 276.0 272.6 M 287.7 270.1 L 290.0 270.0 L 295.0 270.7 L 300.1 272.5 L 304.7 274.9 M 314.4 282.0 L 315.6 283.0 L 320.9 287.9 L 326.2 293.3 L 327.3 294.6 M 335.2 303.6 L 336.8 305.5 L 342.2 312.1 L 346.6 317.5 M 354.1 326.9 L 358.6 332.4 L 364.1 339.1 L 365.5 340.8 M 373.4 349.8 L 375.2 351.9 L 380.7 357.7 L 386.0 362.7 M 395.3 370.3 L 397.5 372.0 L 403.1 375.3 L 408.8 377.9 L 411.1 378.5 M 423.0 379.7 L 425.7 379.5 L 431.4 377.9 L 437.2 375.4 L 439.8 373.9 M 449.8 367.2 L 454.8 363.3 L 460.7 358.0 L 463.4 355.4 M 471.8 346.9 L 472.6 346.1 L 478.6 339.6 L 484.0 333.7 M 492.0 324.7 L 496.6 319.5 L 502.6 312.8 L 504.0 311.3 M 512.1 302.5 L 514.4 300.0 L 520.3 294.1 L 524.9 289.8 M 534.1 282.1 L 537.7 279.3 L 543.4 275.7 L 549.0 272.9 L 549.4 272.7 M 561.0 270.0 L 565.5 269.9 L 571.2 270.4 L 577.0 271.5 L 578.8 272.0 M 590.2 275.7 L 594.9 277.7 L 601.0 280.7 L 606.3 283.7 M 616.5 290.1 L 619.0 291.8 L 624.9 296.1 L 630.6 300.6 L 630.9 300.9 M 640.0 308.7 L 641.6 310.2 L 646.9 315.3 L 651.9 320.4 L 652.8 321.4 M 660.7 330.4 L 661.0 330.7 L 665.1 335.9 L 668.9 340.9 L 671.5 344.8 M 677.6 355.1 L 677.9 355.5 L 680.0 360.0 L 681.7 364.6 L 683.2 369.5 L 683.8 371.9 M 685.9 383.7 L 686.1 385.8 L 686.6 391.6 L 686.7 397.6 L 686.7 401.7 M 686.0 413.7 L 685.7 416.0 L 684.9 422.1 L 683.8 428.1 L 683.0 431.4 M 679.7 442.9 L 678.8 445.4 L 676.7 450.7 L 674.2 455.8 L 672.3 459.3 M 665.3 469.0 L 662.0 472.5 L 658.2 475.5 L 654.2 478.0 L 650.9 479.6 M 639.2 482.0 L 634.2 482.0 L 627.9 481.4 L 621.3 480.4 M 609.6 477.8 L 606.4 477.0 L 598.5 474.8 L 592.3 472.9 M 580.9 469.2 L 573.6 466.7 L 565.0 463.8 L 563.8 463.3 M 552.5 459.4 L 547.6 457.7 L 539.0 454.7 L 535.5 453.6 M 524.1 449.9 L 521.9 449.2 L 513.6 446.7 L 506.8 444.9 M 495.1 442.2 L 490.2 441.3 L 483.0 440.3 L 477.2 440.0 M 465.3 440.5 L 464.1 440.7 L 458.6 441.8 L 453.4 443.4 L 448.4 445.4 L 448.1 445.6 M 437.6 451.4 L 434.9 453.2 L 430.7 456.3 L 426.7 459.6 L 423.4 462.4 M 414.5 470.5 L 411.1 473.5 L 407.3 477.0 L 403.3 480.4 L 401.0 482.3 M 391.2 489.4 L 390.8 489.7 L 386.3 492.3 L 381.6 494.6 L 376.6 496.6 L 375.0 497.1 M 363.3 499.6 L 360.0 500.0 L 353.7 500.3 L 347.0 500.4 L 345.4 500.4 M 333.4 500.1 L 332.5 500.0 L 324.8 499.6 L 316.9 498.9 L 315.4 498.8 M 303.5 497.4 L 300.4 497.0 L 291.9 495.8 L 285.7 494.8 M 273.9 492.8 L 266.2 491.2 L 257.7 489.4 L 256.3 489.0 M 244.6 486.2 L 241.1 485.3 L 233.0 483.0 L 227.3 481.2 M 215.9 477.4 L 210.2 475.3 L 203.3 472.5 L 199.3 470.6 M 188.5 465.2 L 185.1 463.3 L 180.0 460.0 L 175.3 456.5 L 173.7 455.2 M 164.8 447.0 L 162.3 444.4 L 158.3 439.9 L 154.6 435.2 L 153.3 433.3 M 146.6 423.3 L 144.7 420.0 L 141.8 414.7 L 139.2 409.2 L 138.4 407.3 M 134.1 396.1 L 132.9 392.6 L 131.3 387.1 L 130.0 381.5 L 129.5 378.7 M 127.9 366.8 L 127.7 365.1 L 127.6 359.8 L 127.7 354.6 L 128.2 349.6 L 128.3 348.9 M 130.9 337.2 L 131.5 335.3 L 133.3 330.5 L 135.6 325.4 L 138.1 320.7 M 144.2 310.4 L 144.6 309.8 L 148.3 304.5 L 152.2 299.3 L 154.9 295.9 M 162.8 286.9 L 165.7 283.7 L 170.6 278.8 L 175.5 274.2 M 184.7 266.4 L 186.6 264.9 L 192.2 260.7 L 198.0 256.9 L 199.3 256.0 M 209.8 250.1 L 209.8 250.0 L 215.8 247.2 L 221.8 244.7 L 226.4 243.2 M 238.0 240.4 L 240.0 240.0 L 246.2 239.4 L 252.6 239.2 L 255.9 239.3 M 267.9 240.3 L 273.3 241.0 L 280.5 242.3 L 285.6 243.5 M 297.2 246.4 L 303.3 248.1 L 311.1 250.6 L 314.4 251.8 M 325.7 255.8 L 326.9 256.2 L 334.9 259.4 L 342.4 262.5 M 353.5 267.2 L 358.9 269.6 L 366.9 273.3 L 369.8 274.7 M 380.7 279.9 L 382.6 280.8 L 390.3 284.7 L 396.8 287.9 M 407.4 293.4 L 412.8 296.2 L 420.0 300.0 L 423.3 301.9 M 433.5 308.2 L 434.1 308.6 L 441.1 313.6 L 447.9 319.0 M 457.1 326.7 L 461.9 330.9 L 468.7 337.2 L 470.4 338.8 M 479.1 347.1 L 482.3 350.3 L 489.1 356.9 L 492.0 359.7 M 500.5 368.1 L 502.5 370.0 L 509.1 376.4 L 513.6 380.5 M 522.5 388.6 L 528.9 394.1 L 535.4 399.3 L 536.4 400.0 M 546.2 406.9 L 548.3 408.3 L 554.7 412.0 L 561.1 415.1 L 562.0 415.4 M 573.4 419.1 L 573.7 419.2 L 580.0 420.0 L 586.3 420.0 L 591.3 419.3 M 602.8 416.1 L 606.1 414.9 L 612.9 411.8 L 619.1 408.4 M 629.2 402.1 L 633.3 399.3 L 640.1 394.2 L 643.7 391.4 M 653.0 383.7 L 653.5 383.3 L 660.0 377.5 L 666.3 371.7 M 675.0 363.4 L 678.6 359.8 L 684.4 354.1 L 687.8 350.7 M 696.2 342.2 L 700.3 338.1 L 705.0 333.4 L 709.0 329.5 M 718.0 321.6 L 720.0 320.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 277.48,
+          "v": 0
+         },
+         {
+          "t": 279.28,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 277.48
+      }
+     ],
+     "rotate": -0.8,
+     "style": {
+      "transformOrigin": "480.0px 310.0px"
+     }
+    },
+    {
+     "type": "path",
+     "id": "E-question",
+     "x": 0,
+     "y": 0,
+     "width": 980,
+     "height": 820,
+     "viewBox": "0 0 980 820",
+     "paths": [
+      {
+       "d": "M 385.0 245.0 C 383.0 210.0 458.0 202.0 458.0 242.0 C 458.0 272.0 420.0 273.0 420.0 308.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 280.58,
+          "v": 0
+         },
+         {
+          "t": 280.88,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M 420.0 336.0 L 420.0 342.0",
+       "stroke": "coral",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 280.88,
+          "v": 0
+         },
+         {
+          "t": 280.98,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 280.58
+      }
+     ],
+     "rotate": -0.8,
+     "style": {
+      "transformOrigin": "480.0px 310.0px"
+     }
+    }
+   ]
+  }
+ ]
+}
