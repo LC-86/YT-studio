@@ -12,10 +12,15 @@
         "line2": "[MAX]?",
         "textZh": "还开着 max？",
         "expression": "焦虑",
-        "prop": "a big round coral coin held up beside his cheek in one gloved hand, burning: flat YouTube-red and coral flames lick up from its top edge; the coin face is plain with a thin near-black rim, no text, letters, numbers or symbols on it",
+        "skeleton": "K5",
+        "action": "半身从右边探进来，双手抓住大旋钮往回拧",
+        "symbols": [
+          "着火的大旋钮",
+          "掉进火里的硬币"
+        ],
         "logo": null,
-        "file": "repackage/20261207/RDhpGoJcd9Q/thumb-a.png",
-        "sha256": "d4641f8f29c6f06eae3dfc09c60f6532cdc837b499d19f0c3b13015644fb6e53"
+        "file": "repackage/20261207/RDhpGoJcd9Q/thumb-k5.png",
+        "sha256": "7dcc3ef6d34f5a6159fa658c58962e0e835bcd72a4449373d88e1c34fcd2e314"
       }
     },
     {
@@ -30,7 +35,12 @@
         "prop": "a thick closed coral handbook held upright beside his cheek in one gloved hand, with a near-black spine and a white bookmark ribbon hanging out of the bottom; the cover is plain, no text, letters, numbers or logo on it",
         "logo": null,
         "file": "repackage/20261207/RDhpGoJcd9Q/thumb-b.png",
-        "sha256": "08c3611c77a6cb14862fc3a653ebaf670f00a5ae37fc0ca9b1953c9bcd9cb858"
+        "sha256": "08c3611c77a6cb14862fc3a653ebaf670f00a5ae37fc0ca9b1953c9bcd9cb858",
+        "skeleton": "K1",
+        "action": "单手把合着的手册举到脸旁",
+        "symbols": [
+          "珊瑚色手册"
+        ]
       }
     },
     {
@@ -45,7 +55,12 @@
         "prop": "a big cone-shaped glass lab flask held up beside his cheek in one gloved hand, outlined in thick near-black lines and half filled with flat coral liquid with two or three small white bubbles; no text, letters, numbers or measuring marks on it",
         "logo": null,
         "file": "repackage/20261207/RDhpGoJcd9Q/thumb-c.png",
-        "sha256": "b0fb9d3c5776223f0fd105b0b141e9daca10364c7549f7244f524996b9276df7"
+        "sha256": "b0fb9d3c5776223f0fd105b0b141e9daca10364c7549f7244f524996b9276df7",
+        "skeleton": "K1",
+        "action": "单手把锥形瓶举到脸旁",
+        "symbols": [
+          "锥形瓶"
+        ]
       }
     }
   ],

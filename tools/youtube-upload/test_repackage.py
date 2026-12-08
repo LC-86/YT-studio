@@ -382,6 +382,62 @@ class CheckTest(RepackageCase):
         self.assertIn("第 1 套缩略图 thumbnail.file 还没填", out)
 
 
+def design(package, *cards):
+    """给每套补上设计卡三项；一行版式把文案放到 line1。"""
+    changed = copy.deepcopy(package)
+    for item, (skeleton, action, symbol) in zip(changed["sets"], cards):
+        thumb = item["thumbnail"]
+        thumb.pop("prop")
+        thumb.update(skeleton=skeleton, action=action, symbols=[symbol])
+        if skeleton in ("K3", "K4", "K6"):
+            thumb.update(line1=f"{thumb['line1']} {thumb['line2']}", line2="")
+    return changed
+
+
+CARDS = design(PACKAGE, ("K4", "pointing", "cards"), ("K5", "twisting", "knob"), ("K1", "holding", "map"))
+
+
+class DesignCardTest(RepackageCase):
+    def setUp(self):
+        super().setUp()
+        self.snapshot()
+
+    def result(self, change):
+        package = copy.deepcopy(CARDS)
+        change(package["sets"])
+        self.put_package(package)
+        return self.run_cli("check", "--only=aaa")
+
+    def test_three_different_designs_pass_even_with_a_shared_expression(self):
+        code, out = self.result(lambda sets: sets[1]["thumbnail"].update(expression="震惊"))
+        self.assertEqual(code, 0, out)
+
+    def test_design_card_violations_are_rejected(self):
+        def thumb(number, **values):
+            return lambda sets: sets[number]["thumbnail"].update(values)
+
+        def one_skeleton(sets):
+            for item in sets:
+                item["thumbnail"].update(skeleton="K5", line1="STOP", line2=f"[{item['thumbnail']['action'][:3]}]")
+
+        cases = {
+            "同一期至少两种": one_skeleton,
+            "第 1 套和第 2 套的小炸动作一样": thumb(1, action="Pointing"),
+            "第 2 套和第 3 套的标志物一样": thumb(2, symbols=["Knob"]),
+            "骨架要是": thumb(0, skeleton="K9"),
+            "K4 是一行版式": thumb(0, line2="[NEW]"),
+            "第 1 行要有且只有一对方括号": thumb(0, line1="NO BOX"),
+            "thumbnail.symbols": thumb(1, symbols=[]),
+            "sets 第 3 套 thumbnail.action": lambda sets: sets[2]["thumbnail"].pop("action"),
+            "sets 第 2 套 thumbnail.skeleton": lambda sets: sets[1]["thumbnail"].pop("skeleton"),
+        }
+        for reason, change in cases.items():
+            with self.subTest(reason):
+                code, out = self.result(change)
+                self.assertEqual(code, 1, out)
+                self.assertIn(reason, out)
+
+
 class PageTest(RepackageCase):
     def test_page_shows_old_and_all_new_sets_and_marks_the_rest_as_todo(self):
         self.snapshot()

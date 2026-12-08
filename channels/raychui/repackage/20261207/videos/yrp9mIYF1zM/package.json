@@ -9,14 +9,18 @@
       "titleZh": "Matt Pocock Skills v1.3 怎么用：/grill-me 之后还有哪些新变化",
       "angle": "方法框架：从 grill 到 retro 的整条闭环；带次关键词 matt pocock skills、长尾 matt pocock skills workflow",
       "thumbnail": {
-        "line1": "/GRILL-ME",
-        "line2": "[+3] NEW",
+        "line1": "/GRILL-ME [+3 NEW]",
+        "line2": "",
         "textZh": "/grill-me 之后，又多了 3 个新技能",
         "expression": "震惊",
-        "prop": "a big thick coral circular arrow bent into an almost closed loop, with one bold arrowhead chasing its own tail, held up beside his cheek in one gloved hand like a ring; no text, letters or numbers on it",
+        "skeleton": "K4",
+        "action": "从右下角探头，指着新加的技能卡",
+        "symbols": [
+          "四张流程卡：grill-me 打勾，后三张贴 NEW"
+        ],
         "logo": null,
-        "file": "repackage/20261207/yrp9mIYF1zM/thumb-b.png",
-        "sha256": "9abb843bb797e6491dcfbcae6e30ef05db052ba9ec95b8896af31310a6437c74"
+        "file": "repackage/20261207/yrp9mIYF1zM/thumb-k4.png",
+        "sha256": "25726b873bc4d5000dd13e849def21e35dda6d31d83c15629b231ecd82f4f283"
       }
     },
     {
@@ -31,7 +35,12 @@
         "prop": "a big barbecue spatula held up beside his cheek in one gloved hand, with a chunky coral handle and a flat near-black metal head with three long slots cut in it; no text, letters, numbers or logo on it",
         "logo": null,
         "file": "repackage/20261207/yrp9mIYF1zM/thumb-a.png",
-        "sha256": "f9cee2abc3b5053469741b5b16421b95c101d07ce60ec3c0d4189ab5ce72595a"
+        "sha256": "f9cee2abc3b5053469741b5b16421b95c101d07ce60ec3c0d4189ab5ce72595a",
+        "skeleton": "K1",
+        "action": "单手握柄把烤肉铲举到脸旁",
+        "symbols": [
+          "烤肉铲"
+        ]
       }
     },
     {
@@ -46,7 +55,12 @@
         "prop": "a small coral travel suitcase with a white handle and two white straps, held up beside his cheek by its handle in one gloved hand; no text, letters, numbers, stickers or logo on it",
         "logo": null,
         "file": "repackage/20261207/yrp9mIYF1zM/thumb-c.png",
-        "sha256": "ee4fa3195ddb077a746d216ddff42920ddf9bb221935b32fb662e1fb0ab60579"
+        "sha256": "ee4fa3195ddb077a746d216ddff42920ddf9bb221935b32fb662e1fb0ab60579",
+        "skeleton": "K1",
+        "action": "单手提着提手把行李箱举到脸旁",
+        "symbols": [
+          "珊瑚色行李箱"
+        ]
       }
     }
   ],
