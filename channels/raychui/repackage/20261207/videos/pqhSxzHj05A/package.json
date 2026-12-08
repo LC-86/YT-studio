@@ -19,8 +19,8 @@
           "对错拨动开关"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/pqhSxzHj05A/thumb-a.png",
+        "sha256": "03c557405590ff08bd0bdb3e96eddb4eb7e8a698f04cd26ba63a20a9f5bd72b2"
       }
     },
     {
@@ -39,8 +39,8 @@
           "闪电"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/pqhSxzHj05A/thumb-b.png",
+        "sha256": "1bc0df4f67ce32c66c3a4fbf215da13cfcf4ae8e359f3ee69ac97a235d1a1ade"
       }
     },
     {
@@ -59,8 +59,8 @@
           "一枚小硬币"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/pqhSxzHj05A/thumb-c.png",
+        "sha256": "19bc26eeb7b8844745b90bafd4c1f777915211179fde736dbea3cd466562b3c5"
       }
     }
   ],

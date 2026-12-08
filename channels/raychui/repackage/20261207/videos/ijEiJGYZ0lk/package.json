@@ -19,8 +19,8 @@
           "贴着 Claude 标志的厚书"
         ],
         "logo": "OpenAI、Claude",
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/ijEiJGYZ0lk/thumb-a.png",
+        "sha256": "c014b5dcd1dbd3ef40155a677cb13e3a5cf3da326f8aa8d4f1e13a369ff92cd0"
       }
     },
     {
@@ -39,8 +39,8 @@
           "暗淡的小灯泡"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/ijEiJGYZ0lk/thumb-b.png",
+        "sha256": "7317d9d7b4378a1cc610a83bde6d238585aed3c97fdbbf8ed3eed4510d9f4b04"
       }
     },
     {
@@ -58,8 +58,8 @@
           "三张卡：超长对话、总结便签、空白新对话"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/ijEiJGYZ0lk/thumb-c.png",
+        "sha256": "89193a307798445ebfbc790a90b685790c912885a264291ef71b6284ecbf284e"
       }
     }
   ],

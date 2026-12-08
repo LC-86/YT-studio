@@ -19,8 +19,8 @@
           "飞进包里的网页卡"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/HOCV6RHwg88/thumb-a.png",
+        "sha256": "5e23380a041c5c70569702e5ac74854a3462dcaa5e8bbf87c82de4d94f9e88d9"
       }
     },
     {
@@ -39,8 +39,8 @@
           "大铅笔"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/HOCV6RHwg88/thumb-b.png",
+        "sha256": "42810cc8ccaca79f46a90a09fb4e7668236b1dba480a7a098423317fc21d6047"
       }
     },
     {
@@ -58,8 +58,8 @@
           "两张空白比大小卡"
         ],
         "logo": null,
-        "file": null,
-        "sha256": null
+        "file": "repackage/20261207/HOCV6RHwg88/thumb-c.png",
+        "sha256": "7948f195ef9fe47bbfb9408145f2307ba44c3d8fa3b86586ad2180367062a257"
       }
     }
   ],
