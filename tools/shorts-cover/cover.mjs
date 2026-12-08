@@ -78,7 +78,7 @@ async function cmdRender(pos, opt) {
   if (opt.register && !sticker.checked) throw new InputError('--register 只用于正式出图：去掉 --zig，贴纸先登记进清单');
 
   const { chromium } = await loadChromium();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL });
   let result;
   try {
     const page = await browser.newPage({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 1 });

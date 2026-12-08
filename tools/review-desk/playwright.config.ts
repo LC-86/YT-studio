@@ -7,5 +7,9 @@ export default defineConfig({
   globalSetup: "./e2e/global-setup.ts",
   timeout: 60_000,
   reporter: [["list"]],
-  use: { headless: true, launchOptions: { args: ["--autoplay-policy=no-user-gesture-required"] } },
+  use: {
+    headless: true,
+    channel: process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL,
+    launchOptions: { args: ["--autoplay-policy=no-user-gesture-required"] },
+  },
 });
