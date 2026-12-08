@@ -1,0 +1,48 @@
+#!/usr/bin/env -S python3 -B
+"""分镜自查、生成离线分镜页、对照底座产物。"""
+import argparse
+import sys
+from pathlib import Path
+
+from criteria import evaluate
+from model import WordTable, load_board, read_json
+from page import render
+from verify import verify
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, description in (("lint", "自查分镜"), ("page", "生成离线分镜页"), ("verify", "对照成品数据")):
+        command = commands.add_parser(name, help=description)
+        command.add_argument("storyboard", type=Path)
+        command.add_argument("--script", type=Path, required=True)
+        if name == "verify":
+            command.add_argument("--data", type=Path, required=True)
+        else:
+            command.add_argument("--words", type=Path, required=True)
+        if name == "page":
+            command.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        word_path = args.data / "words.json" if args.command == "verify" else args.words
+        words = WordTable(args.script.read_text(encoding="utf-8"), read_json(word_path))
+        board = load_board(args.storyboard, words)
+        if args.command == "verify":
+            problems = verify(board, args.data)
+            print("\n".join(problems) if problems else "通过：画面、小炸动作和音效均与分镜对得上")
+            return int(bool(problems))
+        results = evaluate(board)
+        if args.command == "page":
+            args.out.write_text(render(board, words, results), encoding="utf-8")
+            print(f"已生成分镜页：{args.out}")
+            return 0
+        print("\n".join(result.line() for result in results))
+        return int(not all(result.passed for result in results))
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError, IndexError, AttributeError) as error:
+        print(f"输入有误：{error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
