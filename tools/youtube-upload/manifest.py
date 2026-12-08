@@ -176,3 +176,28 @@ def compare(manifest: dict, video: dict, got: dict, inserted: dict) -> list[tupl
                 matched = have == want
             rows.append((f"{part}.{name}", want, have, matched))
     return rows
+
+
+def thumbnail_check(video: dict, got: dict, done: dict) -> tuple[bool, str] | None:
+    """清单填了 thumbnail 的，封面换上了没有：（是否换上, 说明）。没填的返回 None。
+
+    换封面时 thumbnails.set 回了一套各档地址（Shorts 多一档 1080×1920 的 shortsAspectRatio，自动截帧没有这一档）。
+    回读要有同样的各档；还私享时地址也要和那次回的一样（地址带签名，自动截帧的地址也会随时间变，不能拿“变没变”当证据）。
+    """
+    if not video.get("thumbnail"):
+        return None
+    if "thumbnail" not in done:
+        return False, "上传状态里没有 thumbnails.set 的记录"
+    sizes = (done["thumbnail"].get("items") or [{}])[0]
+    now = got.get("snippet", {}).get("thumbnails", {})
+    sar = now.get("shortsAspectRatio")
+    shape = f"shortsAspectRatio {sar.get('width')}×{sar.get('height')}" if sar else "没有 shortsAspectRatio"
+    missing = sorted(set(sizes) - set(now))
+    if missing:
+        return False, f"回读少了 {'、'.join(missing)}（{shape}）"
+    if got.get("status", {}).get("privacyStatus") == "private":
+        stale = sorted(n for n, t in sizes.items() if now[n].get("url") != t.get("url"))
+        if stale:
+            return False, f"{'、'.join(stale)} 的地址和换封面时回的不一样（{shape}）"
+        return True, f"{len(sizes)} 档地址都和换封面时回的一样（{shape}）"
+    return True, f"{len(sizes)} 档都在，已不是私享，地址不再比（{shape}）"

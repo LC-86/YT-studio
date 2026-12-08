@@ -37,6 +37,7 @@ class FakeYouTube:
         self.caption_inserts = 0
         self.updates = []
         self.status = {}
+        self.video = {}  # videos.list 除 id、status 外再回的部分（snippet 等）
 
     def fault(self, kind):
         if self.faults and self.faults[0][0] == kind:
@@ -75,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, {"items": fake.captions})
         elif url.path == "/videos":
             video_id = parse_qs(url.query)["id"][0]
-            self.reply(200, {"items": [{"id": video_id, "status": fake.status}]})
+            self.reply(200, {"items": [{"id": video_id, "status": fake.status, **fake.video}]})
 
     def do_POST(self):
         fake, url, data = self.server.fake, urlparse(self.path), self.body()
@@ -294,6 +295,64 @@ class ScheduleTest(CliCase):
                      ("--unschedule",), ("--unschedule", "--only", "nope")):
             self.assertNotEqual(self.run_cli(*args)[0], 0, args)
         self.assertEqual(self.fake.updates, [])
+
+
+def sizes(prefix, shorts):
+    out = {n: {"url": f"https://i9.ytimg.com/vi/vid1/{n}.jpg?sqp={prefix}"} for n in ("default", "medium", "high")}
+    if shorts:
+        out["shortsAspectRatio"] = {"url": f"https://i9.ytimg.com/vi/vid1/sar.jpg?sqp={prefix}", "width": 1080, "height": 1920}
+    return out
+
+
+class VerifyThumbnailTest(CliCase):
+    """--verify 看封面换上了没有：Shorts 换完多一档 shortsAspectRatio，各档地址是换封面时回的那套。"""
+
+    def setUp(self):
+        super().setUp()
+        self.manifest_data["videos"][0].pop("captions")
+        self.manifest.write_text(json.dumps(self.manifest_data))
+        self.write("secrets/state-e.json", json.dumps({"long": {
+            "video": {"id": "vid1", "status": {"containsSyntheticMedia": False},
+                      "snippet": {"thumbnails": sizes("auto-at-insert", shorts=False)}},
+            "thumbnail": {"items": [sizes("new", shorts=True)]}}}))
+        self.fake.status = {"privacyStatus": "private", "publishAt": "2099-01-01T00:00:00Z", "license": "youtube",
+                            "embeddable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}
+        self.fake.video = {"paidProductPlacementDetails": {"hasPaidProductPlacement": False}, "snippet": {
+            "title": "t", "description": "d", "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}}
+
+    def verify_with(self, thumbnails):
+        self.fake.video["snippet"]["thumbnails"] = thumbnails
+        return self.run_cli("--verify")
+
+    def test_new_cover_with_shorts_size_passes(self):
+        code, out = self.verify_with(sizes("new", shorts=True))
+        self.assertEqual(code, 0, out)
+        self.assertIn("已换上  缩略图 t.png：4 档地址都和换封面时回的一样（shortsAspectRatio 1080×1920）", out)
+
+    def test_auto_frame_still_showing_fails(self):
+        # 自动截帧的地址也会变（签名随时间换），照样不算换上
+        code, out = self.verify_with(sizes("auto-later", shorts=False))
+        self.assertEqual(code, 1, out)
+        self.assertIn("没换上  缩略图 t.png：回读少了 shortsAspectRatio（没有 shortsAspectRatio）", out)
+
+    def test_other_address_while_private_fails(self):
+        code, out = self.verify_with(sizes("other", shorts=True))
+        self.assertEqual(code, 1, out)
+        self.assertIn("没换上  缩略图 t.png：default、high、medium、shortsAspectRatio 的地址和换封面时回的不一样", out)
+
+    def test_after_publishing_only_the_sizes_are_checked(self):
+        self.fake.status["privacyStatus"] = "public"
+        self.fake.status.pop("publishAt")
+        code, out = self.verify_with(sizes("public", shorts=True))
+        self.assertIn("已换上  缩略图 t.png：4 档都在，已不是私享，地址不再比（shortsAspectRatio 1080×1920）", out)
+
+    def test_no_thumbnails_set_record_fails(self):
+        state = json.loads((self.root / "secrets/state-e.json").read_text())
+        del state["long"]["thumbnail"]
+        self.write("secrets/state-e.json", json.dumps(state))
+        code, out = self.verify_with(sizes("new", shorts=True))
+        self.assertEqual(code, 1, out)
+        self.assertIn("没换上  缩略图 t.png：上传状态里没有 thumbnails.set 的记录", out)
 
 
 if __name__ == "__main__":
