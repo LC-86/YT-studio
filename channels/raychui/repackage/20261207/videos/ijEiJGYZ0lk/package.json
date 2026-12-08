@@ -8,12 +8,19 @@
       "titleZh": "Claude 用量上限讲清楚：为什么它比 ChatGPT 先用完",
       "angle": "处境：从 ChatGPT 换到 Claude、同样每月 20 美元却总被上限卡住的人；带次关键词 claude tokens explained 的意思",
       "thumbnail": {
-        "line1": "PAID FOR IT",
-        "line2": "[10X]",
-        "textZh": "同一份文件付了 10 次钱",
+        "line1": "BOTH COST [$20]",
+        "line2": "",
+        "textZh": "两个都是 20 美元",
         "expression": "震惊",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——夹着长尾夹的一摞 PDF 文件",
-        "logo": null
+        "skeleton": "K3",
+        "action": "站中间一手掂着左边的便签，一手被右边的厚书压得往下沉",
+        "symbols": [
+          "贴着 OpenAI 标志的便签",
+          "贴着 Claude 标志的厚书"
+        ],
+        "logo": "OpenAI、Claude",
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +28,19 @@
       "titleZh": "Claude 用量上限讲清楚：搬砖和思考",
       "angle": "方法框架：token 花在“处理”还是“思考”上，日常用法里约 80% 在搬砖；带次关键词 ai tokens explained、context engineering 的意思",
       "thumbnail": {
-        "line1": "PAYING FOR",
+        "line1": "AI HAULS",
         "line2": "[BRICKS]",
-        "textZh": "花钱请它搬砖",
-        "expression": "怀疑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——一块砖",
-        "logo": null
+        "textZh": "AI 在搬砖",
+        "expression": "焦虑",
+        "skeleton": "K5",
+        "action": "扛着一大摞砖踉踉跄跄，头顶一个暗淡的小灯泡",
+        "symbols": [
+          "一大摞砖",
+          "暗淡的小灯泡"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +48,18 @@
       "titleZh": "Claude 用量上限讲清楚：先总结，再开新对话",
       "angle": "具体技巧：一个阶段做完，先让 AI 总结进度和关键决定，再带着总结开新对话；带长尾 claude usage limits tips",
       "thumbnail": {
-        "line1": "CHAT TOO",
-        "line2": "[LONG]?",
+        "line1": "CHAT TOO [LONG]?",
+        "line2": "",
         "textZh": "对话太长了？",
-        "expression": "坏笑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——卷尺",
-        "logo": null
+        "expression": "怀疑",
+        "skeleton": "K4",
+        "action": "从右下角探头，指着第三张空白的新对话卡",
+        "symbols": [
+          "三张卡：超长对话、总结便签、空白新对话"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],

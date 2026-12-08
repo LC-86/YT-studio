@@ -8,12 +8,18 @@
       "titleZh": "Grok Bot AI 团队：第一个机器人应该是你的幕僚长",
       "angle": "具体做法：第一个机器人设成幕僚长并置顶，由它拆任务、派给专职机器人；带长尾 grok bot team setup 的意思",
       "thumbnail": {
-        "line1": "FIRST HIRE:",
-        "line2": "[CHIEF]",
-        "textZh": "第一个招幕僚长",
-        "expression": "震惊",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——带星的队长帽",
-        "logo": null
+        "line1": "WHO'S THE",
+        "line2": "[BOSS]?",
+        "textZh": "谁是老大？",
+        "expression": "坏笑",
+        "skeleton": "K1",
+        "action": "手掌托着一个戴船长帽的小机器人，另一手指着它",
+        "symbols": [
+          "戴船长帽的小机器人"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +27,19 @@
       "titleZh": "Grok Bot AI 团队：不用写代码，也不用管服务器",
       "angle": "处境：没有技术背景、被 OpenClaw 和 Hermes 的安装劝退的人；对着次关键词 grok bot tutorial for beginners 的人群，也接 grok bot vs hermes 的比较",
       "thumbnail": {
-        "line1": "PC ON FIRE?",
-        "line2": "[FINE]",
-        "textZh": "电脑着火？没事",
-        "expression": "怀疑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——着火的笔记本电脑",
-        "logo": null
+        "line1": "ON FIRE?",
+        "line2": "[FINE].",
+        "textZh": "着火了？没事",
+        "expression": "得意",
+        "skeleton": "K5",
+        "action": "坐在着火的笔记本旁淡定地喝咖啡",
+        "symbols": [
+          "着火的笔记本",
+          "云上还在转的齿轮"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +47,19 @@
       "titleZh": "Grok Bot AI 团队：写代码的重活交给 Claude Code",
       "angle": "具体技巧：在云电脑里装 Claude Code 和 Codex，写代码用自己的订阅额度，Grok Bot 只当经理；带次关键词 grok bot claude code",
       "thumbnail": {
-        "line1": "QUOTA",
-        "line2": "[GONE]!",
-        "textZh": "额度没了！",
-        "expression": "坏笑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——快没电的电池",
-        "logo": null
+        "line1": "YOUR QUOTA [GONE]!",
+        "line2": "",
+        "textZh": "你的额度没了！",
+        "expression": "震惊",
+        "skeleton": "K3",
+        "action": "站中间指着左边被压垮的机器人，一脸吃惊",
+        "symbols": [
+          "被杠铃压扁、电量见底的小机器人",
+          "举起杠铃的终端窗口"
+        ],
+        "logo": "Claude",
+        "file": null,
+        "sha256": null
       }
     }
   ],

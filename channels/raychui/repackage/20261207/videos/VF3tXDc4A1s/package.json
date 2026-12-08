@@ -8,12 +8,19 @@
       "titleZh": "pstack：Lauren Tan 怎样一个月合并 2,500 个 AI 写的 PR",
       "angle": "数字和人：一个人一个月 2,500 个 PR 是怎么做到的；带次关键词 lauren tan",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET A]",
-        "textZh": "占位：封面待新规范",
-        "expression": "怀疑",
-        "prop": "占位：封面待新规范（VF3tXDc4A1s A 套）",
-        "logo": null
+        "line1": "WOKE UP TO",
+        "line2": "[20] DONE",
+        "textZh": "一觉醒来做完 20 个",
+        "expression": "震惊",
+        "skeleton": "K1",
+        "action": "一手举着响铃闹钟，一手扶着一大摞打勾的 PR 卡",
+        "symbols": [
+          "响铃的闹钟",
+          "一大摞打勾的 PR 卡"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +28,19 @@
       "titleZh": "pstack 工作流：规划、实现、验证，再修环境",
       "angle": "方法框架：pstack 的三段加修环境；带旧主关键词 pstack workflow",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET B]",
-        "textZh": "占位：封面待新规范",
+        "line1": "OWN PR?",
+        "line2": "[DENIED]",
+        "textZh": "自己批自己的 PR？驳回",
         "expression": "坏笑",
-        "prop": "占位：封面待新规范（VF3tXDc4A1s B 套）",
-        "logo": null
+        "skeleton": "K5",
+        "action": "吹着哨子、高举红牌，冲着给自己盖章的机器人",
+        "symbols": [
+          "红牌和哨子",
+          "给自己的 PR 盖章的小机器人"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +48,19 @@
       "titleZh": "pstack 和 Matt Pocock 比：新手该先用哪个？",
       "angle": "具体选择：两套技能各适合什么、新手先走哪条；带次关键词 pstack vs matt pocock",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET C]",
-        "textZh": "占位：封面待新规范",
-        "expression": "焦虑",
-        "prop": "占位：封面待新规范（VF3tXDc4A1s C 套）",
-        "logo": null
+        "line1": "START WITH [ONE] AI",
+        "line2": "",
+        "textZh": "从一个 AI 开始",
+        "expression": "得意",
+        "skeleton": "K3",
+        "action": "站中间把左边塞爆的工具箱推开，指着右边的小终端",
+        "symbols": [
+          "塞爆的工具箱",
+          "带笑脸的小终端"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],

@@ -8,11 +8,15 @@
       "titleZh": "Claude Code 概念：给不会写代码的人的一张大白话地图",
       "angle": "处境：没有技术背景、一打开就撞上一堆术语的人；带次关键词 claude code for non coders",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET A]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "JUST GET",
+        "line2": "THE [MAP]",
+        "textZh": "先拿到这张地图就行",
         "expression": "得意",
-        "prop": "placeholder, cover pending new spec; icon idea: folded paper map",
+        "skeleton": "K2",
+        "action": "从右边探身，手指按在地图起点的红色大头针上",
+        "symbols": [
+          "摊开的术语地图"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -23,11 +27,15 @@
       "titleZh": "Claude Code 概念：Skills、MCP 和 Hooks 到底差在哪",
       "angle": "方法框架：把最容易混的几样放在一起分清；带长尾 claude code skills vs mcp、claude code hooks",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET B]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "ALL THE",
+        "line2": "[SAME]?",
+        "textZh": "不都一样吗？",
         "expression": "怀疑",
-        "prop": "placeholder, cover pending new spec; icon idea: jigsaw puzzle piece",
+        "skeleton": "K1",
+        "action": "举着三块拼在一起的拼图，托着下巴比较",
+        "symbols": [
+          "三块拼在一起的拼图（扳手、菜谱卡、门铃）"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -38,11 +46,16 @@
       "titleZh": "Claude Code 概念：用检查点和 Git 撤回 Claude 的改动",
       "angle": "具体技巧：改坏了怎么回去，短期靠检查点、长期靠 Git；带长尾 claude code checkpoints、claude code worktrees explained",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET C]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "BROKE IT?",
+        "line2": "[REWIND]",
+        "textZh": "改坏了？倒回去",
         "expression": "焦虑",
-        "prop": "placeholder, cover pending new spec; icon idea: cassette tape",
+        "skeleton": "K5",
+        "action": "扑过来一拳砸在大倒带按钮上",
+        "symbols": [
+          "大倒带按钮",
+          "往回复原的涂花代码页"
+        ],
         "logo": null,
         "file": null,
         "sha256": null

@@ -8,12 +8,19 @@
       "titleZh": "已有项目里用 AI 写代码：为什么修好一个页面，另一个就坏了",
       "angle": "处境：AI 改了三周、第四周改一处坏一处的人；带长尾 brownfield ai development",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET A]",
-        "textZh": "占位：封面待新规范",
-        "expression": "得意",
-        "prop": "占位：封面待新规范（DfGziDm0jUc A 套）",
-        "logo": null
+        "line1": "WEEK 4:",
+        "line2": "[CRASH]",
+        "textZh": "第四周：塌了",
+        "expression": "焦虑",
+        "skeleton": "K5",
+        "action": "抡起大锤砸在下面的页面上，回头看见上面那页裂开倒下",
+        "symbols": [
+          "大锤",
+          "管子连着的两页（上面那页裂开）"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +28,19 @@
       "titleZh": "已有项目里用 AI 写代码：项目不再是 Greenfield 时的五步",
       "angle": "方法框架：五步流程；带次关键词 brownfield vs greenfield",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET B]",
-        "textZh": "占位：封面待新规范",
+        "line1": "DO NOT",
+        "line2": "[TOUCH]",
+        "textZh": "绝对不要碰",
         "expression": "震惊",
-        "prop": "占位：封面待新规范（DfGziDm0jUc B 套）",
-        "logo": null
+        "skeleton": "K1",
+        "action": "单手把大挂锁举到脸旁，另一手掌心朝前喊停",
+        "symbols": [
+          "大挂锁",
+          "交通锥"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +48,19 @@
       "titleZh": "已有项目里用 AI：先让 Claude Code 把代码库摸清、画出来",
       "angle": "具体技巧：动手前先让代理读整个项目、画一页架构图；带次关键词 claude code existing codebase",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET C]",
-        "textZh": "占位：封面待新规范",
-        "expression": "怀疑",
-        "prop": "占位：封面待新规范（DfGziDm0jUc C 套）",
-        "logo": null
+        "line1": "MAP THE",
+        "line2": "[PIPES]",
+        "textZh": "先把管子画出来",
+        "expression": "坏笑",
+        "skeleton": "K2",
+        "action": "从右边探身，手指顺着蓝图上那根藏着的珊瑚色管子划",
+        "symbols": [
+          "画着藏管子的近黑蓝图",
+          "Claude 标志"
+        ],
+        "logo": "Claude",
+        "file": null,
+        "sha256": null
       }
     }
   ],

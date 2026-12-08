@@ -8,12 +8,19 @@
       "titleZh": "怎样把 Codex 用好：别再像对 ChatGPT 那样给它交代任务",
       "angle": "处境：拿到 Codex 还像用聊天窗口一样扔一句话的新手；和 ChatGPT 对比，带长尾 chatgpt codex for beginners",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET A]",
-        "textZh": "占位：封面待新规范",
-        "expression": "震惊",
-        "prop": "占位：封面待新规范（thaRy7NHyN8 A 套）",
-        "logo": null
+        "line1": "NOT JUST",
+        "line2": "[CHAT]",
+        "textZh": "它不只是聊天",
+        "expression": "得意",
+        "skeleton": "K2",
+        "action": "从右边探身，双手把大对话气泡像蛋壳一样掰开",
+        "symbols": [
+          "掰开后露出终端的大对话气泡",
+          "OpenAI 标志"
+        ],
+        "logo": "OpenAI",
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +28,19 @@
       "titleZh": "怎样把 Codex 用好：四步交代任务循环",
       "angle": "方法框架：每次交代任务都走的四步；带长尾 codex workflow tips",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET B]",
-        "textZh": "占位：封面待新规范",
+        "line1": "STEER OR [SEND]?",
+        "line2": "",
+        "textZh": "自己掌舵，还是写好交出去？",
         "expression": "怀疑",
-        "prop": "占位：封面待新规范（thaRy7NHyN8 B 套）",
-        "logo": null
+        "skeleton": "K3",
+        "action": "站中间左右张望，一手摸下巴，一手悬在两边之间",
+        "symbols": [
+          "船舵",
+          "纸飞机"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +48,19 @@
       "titleZh": "怎样把 Codex 用好：像经理一样验收它的活",
       "angle": "具体技巧：第四步验收，要处理日志和抽查，不信“看起来做完了”",
       "thumbnail": {
-        "line1": "COVER TBD",
-        "line2": "[SET C]",
-        "textZh": "占位：封面待新规范",
-        "expression": "坏笑",
-        "prop": "占位：封面待新规范（thaRy7NHyN8 C 套）",
-        "logo": null
+        "line1": "LOOKS 100%",
+        "line2": "[DONE]?",
+        "textZh": "看起来百分百做完了？",
+        "expression": "震惊",
+        "skeleton": "K1",
+        "action": "一手举着刚揭下来的笑脸面具，一手拿着下面那张做了一半的卡",
+        "symbols": [
+          "笑脸面具",
+          "皱巴巴做了一半的任务卡"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],

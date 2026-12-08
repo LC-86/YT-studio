@@ -8,12 +8,19 @@
       "titleZh": "大语言模型入门：Karpathy 说它就是两个文件",
       "angle": "反常识：全世界追捧的大模型，本质只是一个参数文件加一段运行代码；带次关键词 karpathy intro to large language models 的意思",
       "thumbnail": {
-        "line1": "140 GB OF",
-        "line2": "[NUMBERS]",
-        "textZh": "140 GB 的数字",
-        "expression": "震惊",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——软盘（参数文件）",
-        "logo": null
+        "line1": "THE WEB,",
+        "line2": "[ZIPPED]",
+        "textZh": "整个互联网，压成一个包",
+        "expression": "焦虑",
+        "skeleton": "K2",
+        "action": "从右边探身，使劲拉上鼓鼓的拉链包",
+        "symbols": [
+          "鼓得快撑破的拉链包",
+          "飞进包里的网页卡"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -24,9 +31,16 @@
         "line1": "IT JUST",
         "line2": "[GUESSES]",
         "textZh": "它只是在猜",
-        "expression": "怀疑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——填空题卡片",
-        "logo": null
+        "expression": "坏笑",
+        "skeleton": "K1",
+        "action": "一手举着填空卡，一手把大铅笔夹在耳朵后",
+        "symbols": [
+          "填空卡",
+          "大铅笔"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -34,12 +48,18 @@
       "titleZh": "大语言模型入门：AI 为什么会编造",
       "angle": "具体问题：幻觉从哪来（有损压缩、训练数据里的干扰、只奖励答对的评分方式）；带次关键词 why ai hallucinates",
       "thumbnail": {
-        "line1": "IS 9.11",
-        "line2": "[BIGGER]?",
-        "textZh": "9.11 更大？",
-        "expression": "坏笑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——天平",
-        "logo": null
+        "line1": "WHICH IS [BIGGER]?",
+        "line2": "",
+        "textZh": "哪个更大？",
+        "expression": "得意",
+        "skeleton": "K3",
+        "action": "站中间自信满满地指着右边那张（错的）卡",
+        "symbols": [
+          "两张空白比大小卡"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],

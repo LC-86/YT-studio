@@ -8,12 +8,19 @@
       "titleZh": "Jev 对比大模型：别再花大模型的钱做是非判断",
       "angle": "处境：自动化流程里一堆“该不该回、该派给谁”的判断，还在交给又贵又慢的大模型；带长尾 jev pricing 的意思（Jev 输出免费）",
       "thumbnail": {
-        "line1": "OUTPUT IS",
-        "line2": "[FREE]",
-        "textZh": "输出免费",
-        "expression": "震惊",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——礼物盒",
-        "logo": null
+        "line1": "OUTPUT IS [FREE]",
+        "line2": "",
+        "textZh": "输出不要钱",
+        "expression": "得意",
+        "skeleton": "K3",
+        "action": "站中间拍着右边的开关，背对左边冒烟的机器",
+        "symbols": [
+          "冒烟打印长文的大机器",
+          "对错拨动开关"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +28,19 @@
       "titleZh": "Jev 对比大模型：只从你列的选项里挑答案的“系统 1”模型",
       "angle": "方法框架：大模型像写作文、Jev 像做选择题；系统 1 和系统 2 怎么分工；带长尾 system 1 vs system 2 models",
       "thumbnail": {
-        "line1": "MULTIPLE",
-        "line2": "[CHOICE]",
-        "textZh": "选择题",
-        "expression": "怀疑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——涂了一个答案的选择题答题卡",
-        "logo": null
+        "line1": "ANSWERS IN",
+        "line2": "[0.3s]",
+        "textZh": "0.3 秒出答案",
+        "expression": "震惊",
+        "skeleton": "K1",
+        "action": "一手举着答题卡，一手抓着一道闪电",
+        "symbols": [
+          "只涂了一个圈的答题卡",
+          "闪电"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -36,10 +50,17 @@
       "thumbnail": {
         "line1": "WHOLE INBOX",
         "line2": "[$0.18]",
-        "textZh": "整个收件箱 0.18 美元",
+        "textZh": "整个收件箱才 0.18 美元",
         "expression": "坏笑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——装满信封的收件箱",
-        "logo": null
+        "skeleton": "K2",
+        "action": "从右边探身，两根手指捏着一枚小硬币亮给观众",
+        "symbols": [
+          "塞爆的铁丝收件盘和三个分拣筐",
+          "一枚小硬币"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],

@@ -8,11 +8,15 @@
       "titleZh": "Claude Code 用量上限：每按一次回车，整段对话都重发一遍",
       "angle": "处境：聊到一半额度就见底、不知道钱烧在哪的人；带次关键词 claude code token usage",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET A]",
-        "textZh": "封面待新规范（占位）",
-        "expression": "震惊",
-        "prop": "placeholder, cover pending new spec; icon idea: snowball",
+        "line1": "OLD CHAT:",
+        "line2": "[99%]",
+        "textZh": "旧对话占 99%",
+        "expression": "焦虑",
+        "skeleton": "K5",
+        "action": "顶着一个巨大的雪球往坡上推",
+        "symbols": [
+          "由聊天气泡滚成的巨大雪球"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -23,11 +27,15 @@
       "titleZh": "Claude Code 用量上限：能丢就丢、能缩就缩、剩下的靠缓存",
       "angle": "方法框架：三招按顺序用；带长尾 claude code context management、how to save tokens in claude code",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET B]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "TYPE LESS?",
+        "line2": "[BARELY]",
+        "textZh": "少打几个字？几乎没用",
         "expression": "怀疑",
-        "prop": "placeholder, cover pending new spec; icon idea: Enter keycap",
+        "skeleton": "K1",
+        "action": "抱着一个大回车键，手指悬在上面不按",
+        "symbols": [
+          "大号回车键帽"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -38,11 +46,16 @@
       "titleZh": "Claude Code 用量上限：别再把提示词缓存弄失效",
       "angle": "具体技巧：缓存的有效期和哪些动作会让它失效；带次关键词 prompt caching claude code",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET C]",
-        "textZh": "封面待新规范（占位）",
-        "expression": "坏笑",
-        "prop": "placeholder, cover pending new spec; icon idea: price tag",
+        "line1": "CACHE HIT: [90%] OFF",
+        "line2": "",
+        "textZh": "命中缓存：打一折",
+        "expression": "得意",
+        "skeleton": "K3",
+        "action": "站中间护着左边完好的价签，指着右边撕破的那张摇头",
+        "symbols": [
+          "完好的打折价签",
+          "撕成两半的价签"
+        ],
         "logo": null,
         "file": null,
         "sha256": null

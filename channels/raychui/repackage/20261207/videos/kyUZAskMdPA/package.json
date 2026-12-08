@@ -8,11 +8,16 @@
       "titleZh": "CLAUDE.md 写法：为什么 /init 生成的初稿“太完整”反而不好",
       "angle": "处境：几乎人人都用 /init 生成第一版、照单全收；带长尾 claude code init",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET A]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "IT ALREADY",
+        "line2": "[KNOWS]",
+        "textZh": "它早就知道了",
         "expression": "坏笑",
-        "prop": "placeholder, cover pending new spec; icon idea: magnifying glass",
+        "skeleton": "K2",
+        "action": "从右边探身，举着放大镜对准撑爆的初稿",
+        "symbols": [
+          "撑爆的 /init 初稿",
+          "放大镜"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -23,11 +28,15 @@
       "titleZh": "CLAUDE.md 写法：删的 3 个问题，加的 5 个问题",
       "angle": "方法框架：先用 3 个问题删、再用 5 个问题加；带次关键词 how to write claude.md",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET B]",
-        "textZh": "封面待新规范（占位）",
+        "line1": "LESS IS",
+        "line2": "[MORE]",
+        "textZh": "越少越好",
         "expression": "得意",
-        "prop": "placeholder, cover pending new spec; icon idea: pencil with eraser",
+        "skeleton": "K5",
+        "action": "双手端着大筛子使劲摇",
+        "symbols": [
+          "漏下规则纸条的大筛子"
+        ],
         "logo": null,
         "file": null,
         "sha256": null
@@ -38,11 +47,15 @@
       "titleZh": "CLAUDE.md 写法：删掉模型已经用不着的旧规则",
       "angle": "具体技巧：新模型出来后修剪旧规则；带长尾 claude code insights、claude.md vs agents.md",
       "thumbnail": {
-        "line1": "PENDING",
-        "line2": "[SET C]",
-        "textZh": "封面待新规范（占位）",
-        "expression": "怀疑",
-        "prop": "placeholder, cover pending new spec; icon idea: pruning shears",
+        "line1": "ANTHROPIC",
+        "line2": "CUT [80%]",
+        "textZh": "Anthropic 自己删掉了八成",
+        "expression": "震惊",
+        "skeleton": "K1",
+        "action": "举着修枝剪，剪刀口挂着剪下的一长截规则条",
+        "symbols": [
+          "挂着一长截规则纸条的修枝剪"
+        ],
         "logo": null,
         "file": null,
         "sha256": null

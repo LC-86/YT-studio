@@ -8,12 +8,19 @@
       "titleZh": "怎样向 AI 问出更好的问题：别再把它当搜索引擎",
       "angle": "处境：每天让 Claude 写邮件、改一段话的人，把 AI 当搜索引擎和打字机用；对着次关键词 claude for beginners 的人群",
       "thumbnail": {
-        "line1": "ASKING FOR",
-        "line2": "[EMAILS]?",
+        "line1": "ASKING FOR [EMAILS]?",
+        "line2": "",
         "textZh": "还在让它写邮件？",
-        "expression": "震惊",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——打字机",
-        "logo": null
+        "expression": "怀疑",
+        "skeleton": "K3",
+        "action": "站中间嫌弃地捏着左边的小信封，眼睛瞟向右边的星球",
+        "symbols": [
+          "小信封",
+          "带环的珊瑚色星球"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -21,12 +28,18 @@
       "titleZh": "怎样向 AI 问出更好的问题：高度、深度和广度",
       "angle": "方法框架：Felix 文章里的四问（速度、高度、深度、广度），重点讲后三个；带次关键词 claude prompting tips 的意思",
       "thumbnail": {
-        "line1": "LOOK FROM",
-        "line2": "[ABOVE]",
-        "textZh": "站高一点往下看",
-        "expression": "怀疑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——望远镜",
-        "logo": null
+        "line1": "ASK THESE [4] FIRST",
+        "line2": "",
+        "textZh": "先问这 4 个方向",
+        "expression": "坏笑",
+        "skeleton": "K4",
+        "action": "从右下角探头，指着第二张卡",
+        "symbols": [
+          "四张方向卡：秒表、山顶旗、潜水头盔、路标"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     },
     {
@@ -36,10 +49,17 @@
       "thumbnail": {
         "line1": "DITCH THE",
         "line2": "[REPORT]?",
-        "textZh": "季报还要吗？",
-        "expression": "坏笑",
-        "prop": "封面待新规范（占位，不是定稿道具）：标志物想法——一级级往上的小梯子",
-        "logo": null
+        "textZh": "把报告扔了？",
+        "expression": "震惊",
+        "skeleton": "K5",
+        "action": "爬到梯子顶上，把一份报告甩出去",
+        "symbols": [
+          "四格梯子",
+          "被甩出去的报告"
+        ],
+        "logo": null,
+        "file": null,
+        "sha256": null
       }
     }
   ],
