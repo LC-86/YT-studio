@@ -1,0 +1,692 @@
+"""第二期样片 P18–P22 美术升级（spec-07）：两个方向各出 5 张静帧，全部用画布底座单帧渲染。
+
+    cd channels/raychui/episodes/02-impeccable/sample-p18-p22/art
+    RAYCHUI_MEDIA_ROOT=… uv run --quiet --with pillow --with numpy python -I scripts/build.py [a|b ...] [--no-render] [--peek 257.9,262]
+
+- 路线、镜头、小炸、分镜节拍和动画时间全部照抄样片 v3（路线文件原样复制；元素 id 和 at、show、动画关键帧沿用手帐版）。
+  只改纸面：摆放、大小、改色、新增的大字、强调笔画和前景物件。
+- 方向 A「编辑台」（a/）：单色墨印 + 一个强调色朱红；每画面一个前景物件；大字用 Kalam 手写。
+- 方向 B「复印拼贴」（b/）：复印机黑白 + 一个强调色荧光黄；黑卡纸衬底、撕边纸条、贴纸、胶带更密；每画面两三件前景物件；大字用 Permanent Marker。
+- 开头 3 秒（a-open/、b-open/）：全片第一句（0.04–3.44 秒）时的画面，单独一套数据：一个站点、一段停住的镜头、小炸原地「思考」。
+- 静帧写到大文件库 art/stills/{a,b}/，登记进 art/media.sha256。
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import ImageFont
+
+HERE = Path(__file__).resolve().parent
+ART = HERE.parent
+SAMPLE = ART.parent
+JOURNAL = SAMPLE / "journal"
+EPISODE = SAMPLE.parent
+STAGE = EPISODE.parent.parent / "stage"
+MEDIA = Path(os.environ["RAYCHUI_MEDIA_ROOT"])
+REL = "episodes/02-impeccable/sample-p18-p22/art"
+AS = f"{REL}/assets"
+INFO = json.loads((MEDIA / AS / "info.json").read_text())["files"]
+
+spec = importlib.util.spec_from_file_location("journal_build", JOURNAL / "scripts" / "build.py")
+jb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(jb)  # 只执行模块顶层（手帐版的各站元素），不跑它的 main()
+sb = jb.sb                   # 样片 v3 的构建模块（站点区域、关键帧写法、画布路径）
+
+STILLS = [("01-open", 231.0), ("02-checklist", 235.4), ("03-newspaper", 260.0), ("04-ai-cards", 271.0)]
+OPEN = ("00-hook", 2.2)       # 全片第一句「In one public test, someone gave an AI a short brief.」0.04–3.44 秒
+
+# 4 张静帧时的镜头（npm run where 实测）：画面坐标 → 画布坐标
+CAM = {"01": (1102, 930, 1.0), "02": (1760, 840, 1.2), "03": (3155.334, 840, 1.199038), "04": (2250, 1500, 1.2), "00": (960, 540, 1.0)}
+
+
+def cv(k, sx, sy):
+    cx, cy, z = CAM[k]
+    return cx + (sx - 960) / z, cy + (sy - 540) / z
+
+
+def cz(k, n):
+    return n / CAM[k][2]
+
+
+# ---------------------------------------------------------------- 两个方向
+STY = {
+    "a": {"name": "编辑台", "accent": "#E03A2F", "ink": "#26231F", "soft": "#8A847A", "key": "hand", "note": "hand"},
+    "b": {"name": "复印拼贴", "accent": "#FFD23F", "ink": "#1A1918", "soft": "#4A4640", "key": "marker", "note": "marker"},
+}
+FONTFILES = {"hand": MEDIA / "stage/fonts/Kalam-Bold.ttf", "marker": MEDIA / "stage/fonts/PermanentMarker-Regular.ttf"}
+
+
+def tw(text, fam, size):
+    """字宽（画布像素），定下划线、荧光笔和纸条长度用"""
+    return ImageFont.truetype(str(FONTFILES[fam]), round(size * 4)).getlength(text) / 4
+
+
+# ---------------------------------------------------------------- 元素小工具（坐标是站点区域内的）
+def img(eid, src, x, y, width, **extra):
+    el = {"type": "image", "src": src, "x": round(x, 2), "y": round(y, 2), "width": round(width, 2), **extra}
+    if eid:
+        el["id"] = eid
+    return el
+
+
+def asset(name):
+    return f"{AS}/{INFO[name]['file']}"
+
+
+def paper(eid, name, x, y, w, **extra):
+    """纸 + 规范 S2 投影（投影图按显示宽度等比缩放，向右下偏 6、10）"""
+    obj, sh = INFO[name], INFO[f"{name}-shadow"]
+    f = w / obj["display"][0]
+    return [img(f"{eid}-shadow" if eid else None, asset(f"{name}-shadow"), x - 30 * f + 6, y - 30 * f + 10, sh["display"][0] * f),
+            img(eid, asset(name), x, y, w, **extra)]
+
+
+def prop(eid, name, cx, cy, w, rot, **extra):
+    """前景物件：物件和投影各自绕自己的中心转同样角度，投影中心固定往画面右下偏（16、26）× 缩放，所以不管物件怎么转，光都从左上来"""
+    obj, sh = INFO[name], INFO[f"{name}-shadow"]
+    f = w / obj["display"][0]
+    ow, oh = obj["display"][0] * f, obj["display"][1] * f
+    sw, shh = sh["display"][0] * f, sh["display"][1] * f
+    common = {"rotate": rot, "style": {"transformOrigin": "50% 50%"}}
+    out = [img(f"{eid}-shadow", asset(f"{name}-shadow"), cx - sw / 2 + 16 * f, cy - shh / 2 + 26 * f, sw, **common, **extra),
+           img(eid, asset(name), cx - ow / 2, cy - oh / 2, ow, **copy.deepcopy(common), **copy.deepcopy(extra))]
+    return out
+
+
+def text(eid, t, x, y, fam, size, color, width=None, lh=1.05, **extra):
+    el = {"type": "text", "text": t, "x": round(x, 2), "y": round(y, 2), "font": {"family": fam, "size": round(size, 2), "color": color, "lineHeight": lh}, **extra}
+    if eid:
+        el["id"] = eid
+    if width:
+        el["width"] = round(width, 2)
+    return el
+
+
+def path(eid, d, x, y, w, h, color, sw, draw=None, opacity=None, **extra):
+    p = {"d": d, "stroke": color, "strokeWidth": sw, "linecap": "round", "linejoin": "round"}
+    if draw:
+        p["draw"] = draw
+    if opacity is not None:
+        p["opacity"] = opacity
+    el = {"type": "path", "x": round(x, 2), "y": round(y, 2), "width": round(w, 2), "height": round(h, 2), "viewBox": f"0 0 {w:.2f} {h:.2f}", "paths": [p], **extra}
+    if eid:
+        el["id"] = eid
+    return el
+
+
+def underline(eid, x, y, w, color, sw=5, draw=None, **extra):
+    """手绘下划线：一笔略带起伏、末端微微上挑"""
+    d = f"M4 9 C {w * .3:.1f} 5, {w * .62:.1f} 11, {w - 4:.1f} 4"
+    return path(eid, d, x, y - 7, w, 16, color, sw, draw=draw, **extra)
+
+
+def highlight(eid, x, y, w, h, color, draw=None, opacity=0.82, **extra):
+    """荧光笔：一道粗笔，两端平头、略歪"""
+    d = f"M2 {h / 2 + 2:.1f} C {w * .35:.1f} {h / 2 - 1:.1f}, {w * .7:.1f} {h / 2 + 3:.1f}, {w - 2:.1f} {h / 2 - 1:.1f}"
+    el = path(eid, d, x, y, w, h + 4, color, h, draw=draw, opacity=opacity, **extra)
+    el["paths"][0]["linecap"] = "butt"
+    return el
+
+
+def arrow(eid, pts, color, sw=4.5, draw=None, head=22, **extra):
+    """手绘箭头：一条三次曲线 + 箭头两撇。pts：起点、两个控制点、终点（站点区域内坐标）；元素框按笔画范围自动算"""
+    import math
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pts
+    a = math.atan2(y3 - y2, x3 - x2)
+    h1 = (x3 - head * math.cos(a - 0.45), y3 - head * math.sin(a - 0.45))
+    h2 = (x3 - head * math.cos(a + 0.45), y3 - head * math.sin(a + 0.45))
+    allp = [*pts, h1, h2]
+    bx, by = min(q[0] for q in allp) - 12, min(q[1] for q in allp) - 12
+    bw, bh = max(q[0] for q in allp) + 12 - bx, max(q[1] for q in allp) + 12 - by
+    f = lambda q: f"{q[0] - bx:.1f} {q[1] - by:.1f}"  # noqa: E731
+    d = f"M{f(pts[0])} C {f(pts[1])}, {f(pts[2])}, {f(pts[3])} M{f(h1)} L{f(pts[3])} L{f(h2)}"
+    return path(eid, d, bx, by, bw, bh, color, sw, draw=draw, **extra)
+
+
+def tag_box(eid, label, x, y, bg, fg, size=15, **extra):
+    """实心小栏标（TOP STORY）：底色是方向的强调色"""
+    w = tw(label, "marker", size) * 1.1 + 16
+    return {"type": "group", "id": eid, "x": round(x, 2), "y": round(y, 2), "width": round(w, 2), "height": round(size * 1.5, 2), "background": bg, **extra,
+            "children": [text(None, label, 8, size * 0.18, "marker", size, fg, lh=1.0, style={"whiteSpace": "nowrap"})]}
+
+
+def keys_at(event, *pairs, ease="cubic"):
+    """以事件为零点的绝对关键帧：[(秒, 值), …] → {"keys": [{"t": "事件+秒", …}]}"""
+    out = []
+    for i, (t, v) in enumerate(pairs):
+        k = {"t": f"{event}+{t}" if t else event, "v": v}
+        if i:
+            k["ease"] = ease
+        out.append(k)
+    return {"keys": out}
+
+
+def R(sid, x, y):
+    return sb.at(sid, x, y)
+
+
+def bundle(eid, parts, boxes, pad=16, **extra):
+    """几个元素合成一组：出场、擦出挂在组上，组里的元素不再各自动（画面事件只算一次）。boxes 是各元素的（x, y, w, h），用来定组框"""
+    x0 = min(b[0] for b in boxes) - pad
+    y0 = min(b[1] for b in boxes) - pad
+    x1 = max(b[0] + b[2] for b in boxes) + pad
+    y1 = max(b[1] + b[3] for b in boxes) + pad
+    kids = []
+    for el in parts:
+        el = copy.deepcopy(el)
+        el["x"] = round(el["x"] - x0, 2)
+        el["y"] = round(el["y"] - y0, 2)
+        kids.append(el)
+    return {"type": "group", "id": eid, "x": round(x0, 2), "y": round(y0, 2), "width": round(x1 - x0, 2), "height": round(y1 - y0, 2), **extra, "children": kids}
+
+
+def box(el, h=None):
+    return (el["x"], el["y"], el["width"], h if h is not None else el["height"])
+
+
+def walk_all(els):
+    for e in els:
+        yield e
+        if e.get("type") == "group":
+            yield from walk_all(e.get("children", []))
+
+
+def recolor(el, color):
+    for p in el.get("paths", []):
+        p["stroke"] = color
+    return el
+
+
+# ================================================================ A 开场页（01：0 秒）
+def station_A(d):
+    s = STY[d]
+    pc = INFO[f"{d}-page-crop"]
+    # 开场页右缘不过画布 960：下一镜（C 站，取景左缘 960）里一点都不露（规范 K1），顺带解决上一版留给主编的「3.65 秒左边缘露半页」
+    PW, AY, ROT = (770, 518, -0.8) if d == "a" else (744, 506, -2.0)
+    AX = 954 - PW
+    K = PW / pc["size"][0]
+    PH = pc["size"][1] * K
+    AWX, AWY = pc["window"]["x"], pc["window"]["y"]
+
+    def a_canvas(cx, cy):
+        return AX + (AWX + 2 * cx) * K, AY + (AWY + 2 * cy) * K
+
+    rx, ry = sb.REGIONS["A"][:2]
+    pivot_reg = (AX + PW / 2 - rx, AY + PH / 2 - ry)
+    page = {"type": "group", "id": "A-generic", "x": AX - rx, "y": AY - ry, "width": PW, "height": round(PH, 2), "rotate": ROT,
+            "style": {"transformOrigin": "50% 50%"}, "children": paper("A-generic-print", f"{d}-page-crop", 0, 0, PW)}
+    els = []
+    if d == "b":
+        # 黑卡纸衬底：比网页大一圈、往左下错开、歪得更多，白边把深色网页和黑卡纸隔开
+        bk = INFO["b-black-page"]["display"]
+        els += [{"type": "group", "id": "A-backing", "x": AX - 66 - rx, "y": AY + 22 - ry, "width": bk[0], "height": bk[1], "rotate": -4.2,
+                 "style": {"transformOrigin": "50% 50%"}, "children": paper(None, "b-black-page", 0, 0, bk[0] * 0.98)}]
+    els.append(page)
+    # 关键词（这一刻的口播「So that page already fails the first check.」），落在 fails 一词上写出，镜头离开后收起（P22 回到这页时不再出现）
+    key_show = [{"from": "P17:fails"}]   # 取景在 P22 结尾（上沿 735）以上，不用收
+    if d == "a":
+        kx, ky, ks = AX + 6, 416, 84
+        els += [text("A-key", "fails the first check", *R("A", kx, ky), "hand", ks, s["ink"], lh=1.0, at="P17:fails", show=key_show,
+                     wipe=sb.keys((0, 0), (0.55, 1), ease="linear"), style={"whiteSpace": "nowrap"}),
+                underline("A-key-mark", *R("A", kx, ky + ks * 1.0), tw("fails", "hand", ks), s["accent"], sw=6,
+                          at="P17:fails", show=key_show, draw=sb.keys((0.45, 0), (0.8, 1)))]
+    else:
+        st = INFO["b-strip-wide"]["display"]
+        ks = 58
+        sx0 = 26
+        els.append({"type": "group", "id": "A-key", "x": AX - 40 - rx, "y": 410 - ry, "width": st[0], "height": st[1], "rotate": -3.5, "z": 6,
+                    "at": "P17:fails", "show": key_show, "scale": sb.keys((0, 1.12), (0.22, 0.97), (0.36, 1.0)),
+                    "style": {"transformOrigin": "50% 50%"}, "children": [
+                        *paper(None, "b-strip-wide", 0, 0, st[0]),
+                        highlight(None, sx0 - 6, 26, tw("fails", "marker", ks) + 12, 46, s["accent"]),
+                        text(None, "fails the first check", sx0, 16, "marker", ks, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"}),
+                        jb.tape("kraft", -30, 36, 92, -62, z=2), jb.tape("cream", st[0] - 60, 30, 92, 58, z=2)]})
+    # 前景物件：只在开场这一镜停住时出现（镜头 P18:now 起离开）
+    first = [{"to": "P20:walk"}]
+    if d == "a":
+        els += prop("A-fg-pencil", "fg-pencil", *R("A", *cv("01", 205, 860)), 560, -21, show=first)
+    else:
+        els += prop("A-fg-pencil", "fg-pencil", *R("A", *cv("01", 190, 905)), 560, -14, show=first)
+        els += prop("A-fg-clip", "fg-clip", *R("A", AX + PW * 0.80, AY - 6), 96, 2)
+        els.append(img("A-star", asset("b-star"), *R("A", AX - 52, AY + PH - 30), 64, rotate=-12, z=5))
+
+    # P22（A′）用的尺寸线、三张卡的圈框、来电卡放大层：同手帐版的算法，换成新开场页的位置
+    old = {e["id"]: e for e in sb.A}
+    cards = [a_canvas(x, y) + a_canvas(x + w, y + h) for x, y, w, h in pc["cards"]]
+    L, T, R_, B = cards[0][0] - 4, cards[0][1] - 5, cards[2][2] + 4, cards[0][3] + 5
+    mark_c = s["accent"] if d == "a" else s["ink"]
+    els.append(recolor(jb.rotated(sb.canvas_path("A", "A-guide", [(jb.guide(L, R_, T - 4), {"draw": sb.draw(0, 0.6)}), (jb.guide(L, R_, B + 4), {"draw": sb.draw(0, 0.6)})],
+                                                at=old["A-guide"]["at"], show=old["A-guide"]["show"]), ROT, pivot_reg), mark_c))
+    for k, seed in enumerate((221, 222, 223)):
+        x1, y1, x2, y2 = cards[k]
+        rid = f"A-card{k + 1}-ring"
+        els.append(recolor(jb.rotated(sb.canvas_path("A", rid, [(sb.hand_rect(x1 - 3, y1 - 3, x2 + 3, y2 + 3, seed), {"draw": sb.draw(0, 0.5)})],
+                                                    at=old[rid]["at"], show=old[rid]["show"]), ROT, pivot_reg), mark_c))
+    crop = INFO[f"{d}-page-card1"]["crop"]
+    oc = jb.old_card1
+    els.append({"type": "group", "id": "A-card1-wrap", "x": page["x"], "y": page["y"], "width": PW, "height": round(PH, 2), "rotate": ROT,
+                "style": {"transformOrigin": "50% 50%"}, "children": [
+                    img("A-card1", asset(f"{d}-page-card1"), crop[0] * K, crop[1] * K, (crop[2] - crop[0]) * K,
+                        at=oc["at"], scale=oc["scale"], style={"transformOrigin": "50% 50%"})]})
+    return els
+
+
+# ================================================================ C 检查清单（02：235.6 秒，第 2 条拍大之后）
+NX, NW, NH = 1500, 252, 116
+NY = {1: 470, 2: 604, 3: 738, 4: 872}
+TEXTS = {1: "Does what it looks like", 2: "One clear hero", 3: "Nothing without a job", 4: "Made for these people"}
+ROTS = {"a": {1: -1.2, 2: 0.8, 3: -0.6, 4: 1.0}, "b": {1: -2.6, 2: 1.8, 3: -1.6, 4: 2.4}}
+HERO = {"a": 2.3, "b": 2.5}   # 分镜 1.3 倍；这里放大到 2.3 / 2.5 倍、改成以右缘为轴往左长（不改时间）
+
+
+def note(d, n, **extra):
+    s = STY[d]
+    hero = n == 2
+    kids = []
+    if d == "a":
+        kids += paper(None, "a-card", 0, 0, NW)
+        ts = 26 if hero else 22
+        kids += [text(None, str(n), 18, 14, "hand", ts, s["accent"] if hero else s["ink"], lh=1.0),
+                 text(None, TEXTS[n], 44, 14 if not hero else 40, "hand", ts, s["ink"], width=196, lh=1.15)]
+        if hero:  # 拍大的同时一笔朱红下划线（P18:matters，和放大同一刻，不另起节拍）
+            kids.append(underline("C-l2-mark", 44, 40 + ts * 1.2, tw(TEXTS[2], "hand", ts), s["accent"], sw=3.5,
+                                  draw=keys_at("P18:matters", (0.15, 0), (0.5, 1))))
+            kids += prop("C-l2-clip", "fg-clip", 104, 2, 58, -4)
+    else:
+        st = INFO["b-strip"]["display"]
+        kids += paper(None, "b-strip", -8, -2, st[0])
+        ts = 25 if hero else 19
+        if hero:
+            kids.append(highlight("C-l2-mark", 42, 44, tw(TEXTS[2], "marker", ts) + 8, 26, s["accent"], draw=keys_at("P18:matters", (0.15, 0), (0.45, 1))))
+        kids += [text(None, str(n), 14, 8, "marker", 34, s["ink"], lh=1.0),
+                 text(None, TEXTS[n], 46, 14 if not hero else 42, "marker", ts, s["ink"], width=200, lh=1.12)]
+        kids.append(jb.tape("cream" if n % 2 else "kraft", 90 + 20 * (n % 3), -12, 76, -8 + 5 * n, z=2))
+        if hero:
+            kids += prop("C-l2-clip", "fg-paperclip", 238, -4, 30, 8)
+    return {"type": "group", "x": R("C", NX, NY[n])[0], "y": R("C", NX, NY[n])[1], "width": NW, "height": NH, "rotate": ROTS[d][n], "children": kids, **extra}
+
+
+def station_C(d):
+    s = STY[d]
+    rest_old = jb.by_id(sb.C, "C-l-rest")
+    rest = {k: v for k, v in rest_old.items() if k != "children"}
+    olds = {ch["id"]: ch for ch in rest_old["children"]}
+    notes = []
+    for n in (1, 3, 4):
+        o = olds[f"C-l-rest-{n}"]
+        notes.append(note(d, n, id=f"C-l-rest-{n}"))
+    kids = []
+    if d == "b":  # 黑卡纸衬底，跟清单一起在 P22 滑出
+        bk = INFO["b-black-list"]["display"]
+        kids.append({"type": "group", "id": "C-l-rest-board", "x": R("C", 1476, 446)[0], "y": R("C", 1476, 446)[1], "width": bk[0], "height": bk[1],
+                     "rotate": -1.2, "style": {"transformOrigin": "50% 50%"}, "children": [
+                         *paper(None, "b-black-list", 0, 0, bk[0] * 0.88),
+                         img("C-l-rest-board-star", asset("b-star"), -20, 500, 58, rotate=14, z=6)]})
+    rest["children"] = kids + notes
+    rest["translateX"] = jb.SLIDE
+    # 分镜：其余三条在 P18:most 缩到 0.75、淡到 0.55。手帐版挂在每张便签上（三个事件），这里挂在整列上，同一时刻同样的值，算一个动作
+    rest["scale"] = copy.deepcopy(olds["C-l-rest-1"]["scale"])
+    rest["opacity"] = copy.deepcopy(olds["C-l-rest-1"]["opacity"])
+    rest["style"] = {**rest.get("style", {}), "transformOrigin": "0% 50%"}
+    l2_old = jb.by_id(sb.C, "C-l2")
+    l2 = note(d, 2, id="C-l2", at=l2_old["at"], scale=sb.keys((0, 1), (0.5, HERO[d])), style={"transformOrigin": "100% 50%"})
+    els = [rest, l2]
+    # 前景物件：只在 C 站这一镜停住时出现
+    if d == "a":  # 画布（2427, 448）：② 压右上角、③ 压左上角；① 取景（右缘 2062）、④ 和 P22（上缘 1050 / 735 且右缘 1778）都看不到
+        els += prop("C-fg-pencil", "fg-pencil", *R("C", 2427, 448), 560, 168)
+    else:
+        els += prop("C-fg-pencil", "fg-pencil", *R("C", 2368, 975), 560, 176)
+    # 原则板（书封、作者名、Contrast、两个方块、秒表）照手帐版，这一刻还没出场
+    rest_new = [copy.deepcopy(e) for e in jb.C_NEW if e.get("id") not in ("C-l-rest", "C-l2")]
+    # 画布底座的路径在 draw=0 时，圆头笔帽仍露一个点（手帐版 02 画面右上那个红点）；这里给还没画的圈加出场窗口绕开，底座本身没改
+    for e in walk_all(rest_new):
+        if e.get("id") == "williams-contrast-ring":
+            e["show"] = [{"from": "P19:core"}]
+    els += rest_new
+    return els
+
+
+# ================================================================ E 报纸（03：260.0 秒，小炸走过报纸）
+NEWS_X, NEWS_Y = 2790, 424       # 竖版小报 540×620：左缘离小炸在原则板一镜的站位（2680）100，下缘不进 AI 功能区一镜（取景上沿 1050）
+HEAD_LOCAL = (20, 100)
+
+
+def station_E(d):
+    s = STY[d]
+    old_sheet = jb.by_id(sb.E, "news-sheet")
+    old_head = jb.by_id(sb.E, "news-headline")
+    old_small = jb.by_id(old_sheet["children"], "news-small")
+    nx, ny = R("E", NEWS_X, NEWS_Y)
+    kids = []
+    if d == "b":
+        bk = INFO["b-black-news"]["display"]
+        kids.append({"type": "group", "x": -22, "y": -34, "width": bk[0], "height": bk[1], "rotate": -2.5, "children": paper(None, "b-black-news", 0, 0, bk[0] * 0.92)})
+    kids.append({"type": "group", "id": "news-back", "x": -12, "y": -16, "rotate": -2.2, "children": paper(None, f"{d}-news-tab-back", 0, 0, 480)})
+    kids += paper("news-sheet-base", f"{d}-news-tab", 0, 0, 540)
+    small = {**old_small, "src": asset(f"{d}-news-small"), "x": 20, "y": 512, "width": 500}
+    kids.append(small)
+    hx, hy = HEAD_LOCAL
+    if d == "b":  # 头条三行底下的荧光笔，跟头条同一刻擦出
+        rows = [(hx - 6, hy + 30 + 64 * i + 12, lw + 12) for i, lw in enumerate((262, 476, 318))]
+        x0, y0 = rows[0][0], rows[0][1]
+        W, H = max(r[2] for r in rows), rows[-1][1] - y0 + 48
+        paths = []
+        for i, (rx_, ry_, rw) in enumerate(rows):
+            yy = ry_ - y0 + 24
+            paths.append({"d": f"M2 {yy + 2:.1f} C {rw * .35:.1f} {yy - 1:.1f}, {rw * .7:.1f} {yy + 3:.1f}, {rw - 2:.1f} {yy - 1:.1f}", "stroke": s["accent"], "strokeWidth": 44,
+                          "linecap": "butt", "linejoin": "round", "opacity": 0.85, "draw": keys_at("P20:top", (0.1 + 0.15 * i, 0), (0.3 + 0.15 * i, 1))})
+        kids.append({"type": "path", "id": "news-headline-hl", "x": x0, "y": y0, "width": W, "height": H, "viewBox": f"0 0 {W} {H}", "paths": paths})
+    head = {**old_head, "src": asset(f"{d}-news-head"), "x": hx, "y": hy, "width": 500}
+    head.pop("id")
+    kids.append({"type": "group", "id": "news-headline", "x": 0, "y": 0, "width": 540, "height": 620,
+                 "at": old_head["at"], "show": old_head["show"], "wipe": old_head["wipe"], "children": [
+                     tag_box("news-headline-tag", "TOP STORY", hx, hy - 8, s["accent"], "#FFFFFF" if d == "a" else s["ink"]),
+                     {k: v for k, v in head.items() if k not in ("at", "show", "wipe", "scale", "style")}]})
+    # 头条变大（P20:hero）挂在组上：组框就是整张报纸，以上沿中点为轴
+    kids[-1]["scale"] = old_head["scale"]
+    kids[-1]["style"] = {"transformOrigin": f"{hx + 250}px {hy}px"}
+    if d == "b":
+        kids += [jb.tape("kraft", 30, -18, 110, -9, z=4), jb.tape("cream", 410, -16, 104, 7, z=4),
+                 img("news-star", asset("b-star"), 486, 560, 66, rotate=10, z=5)]
+        kids += prop("news-clip", "fg-clip", 120, -24, 92, -3)
+    news = {**{k: v for k, v in old_sheet.items() if k != "children"}, "x": nx, "y": ny, "width": 540, "height": 620,
+            "rotate": 0.8 if d == "a" else -1.2, "style": {"transformOrigin": "50% 50%"}, "children": kids}
+    els = [news]
+    # 视线虚线：从小炸眼睛连到新头条第二行字底
+    sb.HEADLINE = (NEWS_X + hx + 240, NEWS_Y + hy + 30 + 128)
+    old_eye = jb.by_id(sb.E, "eye-line")
+    els.append(recolor(sb.canvas_path("E", "eye-line", sb.eye_paths(), at=old_eye["at"], show=old_eye["show"], opacity=old_eye["opacity"]),
+                       s["accent"] if d == "a" else s["ink"]))
+    # 关键词 the biggest（稿件「The top story is always the biggest」），和头条同一刻写出来
+    kx, ky = cv("03", 1236, 54)
+    wipe = keys_at("P20:top", (0.2, 0), (0.9, 1))
+    if d == "a":
+        ks = cz("03", 108)
+        kw = tw("the biggest", "hand", ks)
+        t_el = text(None, "the biggest", *R("E", kx, ky), "hand", ks, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"})
+        a_el = arrow(None, [R("E", 3410, 552), R("E", 3392, 600), R("E", 3360, 624), R("E", 3302, 638)], s["accent"], sw=5)
+        els.append(bundle("news-headline-key", [t_el, a_el], [(t_el["x"], t_el["y"], kw, ks * 1.35), box(a_el)],
+                          at="P20:top", show=[{"from": 0}], wipe=sb.keys((0.2, 0), (1.0, 1), ease="linear")))
+    else:
+        st = INFO["b-strip-key"]["display"]
+        ks = 76
+        strip = ({"type": "group", "x": R("E", kx - 20, ky - 10)[0], "y": R("E", kx - 20, ky - 10)[1], "width": st[0], "height": st[1],
+                    "rotate": 3.0, "style": {"transformOrigin": "50% 50%"},
+                    "children": [*paper(None, "b-strip-key", 0, 0, st[0]),
+                                 highlight(None, 22, 50, tw("the biggest", "marker", ks) + 16, 58, s["accent"]),
+                                 text(None, "the biggest", 30, 28, "marker", ks, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"}),
+                                 jb.tape("kraft", -26, 40, 84, -70, z=2)]})
+        a_el = arrow(None, [R("E", 3420, 580), R("E", 3400, 620), R("E", 3364, 640), R("E", 3304, 648)], s["ink"], sw=6)
+        els.append(bundle("news-headline-key", [strip, a_el], [box(strip), box(a_el)], pad=40,
+                          at="P20:top", show=[{"from": 0}], wipe=sb.keys((0.2, 0), (1.0, 1), ease="linear")))
+    # 前景物件：只在小炸走过报纸这一段出现（P20:walk 起，下一拍 P20:it 前收）
+    # 前景物件：C 站那支常驻铅笔（A 在左上角、B 在左下角露出一段），这里不再另放
+    return els
+
+
+# ================================================================ E′ AI 功能区（04：271.0 秒，三张一样大的卡）
+EX, EY = 1795, 1080              # 印纸左上；右缘 2470（小炸指过来的手在 2492），左缘在 P22 结尾取景（右缘 1778）外
+SE = 675 / 720                   # 印纸贴着三张卡裁，卡宽 200 × 0.9375 = 187.5（手帐版 172）
+
+
+def station_EAI(d):
+    s = STY[d]
+    ep = INFO[f"{d}-eprint"]
+    PWD, PHD = ep["display"][0] * SE, ep["display"][1] * SE
+    M = 70                                                   # 组框比印纸四周大 70：胶带、夹子在框里，擦出时不被裁掉
+    gx, gy = R("E-ai", EX - M, EY - M)
+    kids = []
+    if d == "b":
+        bk = INFO["b-black-eprint"]["display"]
+        # 往右上错开：下方那条尺寸线（墨色）落在白纸上，不落在黑卡纸上；左缘不过 1780（P22 结尾取景右缘 1778）
+        kids.append({"type": "group", "x": M + 20, "y": M - 24, "width": bk[0], "height": bk[1], "rotate": 1.2, "children": paper(None, "b-black-eprint", 0, 0, PWD + 8)})
+    kids += paper("E-frame-print", f"{d}-eprint", M, M, PWD)
+    cy0 = ep["cards_y"]
+    for k, cx in enumerate(ep["cards_x"], 1):
+        o = jb.by_id(sb.EAI, f"E-card{k}")
+        kids.append({**o, "src": asset(f"{d}-ecard{k}"), "x": round(M + (cx - 14) * SE, 2), "y": round(M + (cy0 - 14) * SE, 2), "width": round(228 * SE, 2)})
+    for k, cx in enumerate(ep["cards_x"], 1):
+        o = jb.by_id(sb.EAI, f"E-title{k}")
+        kids.append({**o, "x": round(M + (cx + 10) * SE, 2), "y": round(M + (cy0 + 15) * SE, 2), "width": round(180 * SE, 2)})
+    if d == "b":
+        kids += [jb.tape("kraft", M - 30, M - 10, 104, -38, z=4), jb.tape("cream", M + PWD - 80, M - 14, 104, 34, z=4),
+                 img("E-frame-star", asset("b-star"), M + PWD - 34, M + PHD * 0.40, 62, rotate=-10, z=5)]
+        kids += prop("E-frame-clip", "fg-clip", M + 70, M - 10, 92, -6, z=6)
+    old = jb.by_id(sb.EAI, "E-frame")
+    frame = {"type": "group", "id": "E-frame", "x": gx, "y": gy, "width": round(PWD + 2 * M, 2), "height": round(PHD + 2 * M, 2),
+             "at": old["at"], "show": old["show"], "wipe": old["wipe"], "rotate": -0.6 if d == "a" else 0.8, "style": {"transformOrigin": "50% 50%"},
+             "children": kids}
+    els = [frame]
+    # 卡上的记号（等大虚线、图标圈、等号、视线、问号）：样片按卡在（1800, 1150）、宽 200 画的，整体等比缩到新卡上
+    ox, oy = EX + ep["cards_x"][0] * SE, EY + cy0 * SE
+    rx, ry = sb.REGIONS["E-ai"][:2]
+    mark_c = s["accent"] if d == "a" else s["ink"]
+    for e in sb.EAI:
+        if e.get("type") != "path":
+            continue
+        e = recolor(copy.deepcopy(e), mark_c)
+        if e["id"] == "E-guides" and d == "b":
+            for p in e["paths"]:
+                p["strokeWidth"] = 6
+        e["scale"] = SE
+        e["style"] = {"transformOrigin": f"{1800 - rx}px {1150 - ry}px"}
+        e["x"] = round(e["x"] + ox - 1800, 2)
+        e["y"] = round(e["y"] + oy - 1150, 2)
+        els.append(e)
+    # 关键词 all the same size（稿件「Three cards, all the same size」），和尺寸线同一刻写出（P21:same）
+    kx, ky = cv("04", 1296, 40)
+    if d == "a":
+        ks = cz("04", 96)
+        t_el = text(None, "all the\nsame size", *R("E-ai", kx, ky), "hand", ks, s["ink"], lh=1.02, style={"whiteSpace": "pre-line"})
+        a_el = arrow(None, [R("E-ai", 2524, 1120), R("E-ai", 2500, 1124), R("E-ai", 2474, 1132), R("E-ai", 2446, 1158)], s["accent"], sw=4.5)
+        kw = max(tw("all the", "hand", ks), tw("same size", "hand", ks))
+        els.append(bundle("E-guides-note", [t_el, a_el], [(t_el["x"], t_el["y"], kw, ks * 2.4), box(a_el)],
+                          at="P21:same", show=[{"from": 0}], wipe=sb.keys((0, 0), (0.6, 1), ease="linear")))
+        els += prop("E-fg-ruler", "fg-ruler", *R("E-ai", *cv("04", 560, 812)), cz("04", 1080), -1.5)
+    else:
+        st = INFO["b-strip-brief"]["display"]
+        ks = 62
+        els.append({"type": "group", "id": "E-guides-note", "x": R("E-ai", kx - 10, ky - 4)[0], "y": R("E-ai", kx - 10, ky - 4)[1], "width": st[0], "height": st[1],
+                    "rotate": -3.0, "at": "P21:same", "show": [{"from": 0}], "wipe": sb.keys((0, 0), (0.6, 1), ease="linear"), "style": {"transformOrigin": "50% 50%"},
+                    "children": [*paper(None, "b-strip-brief", 0, 0, st[0]),
+                                 highlight(None, 22, 118, tw("same size", "marker", ks) + 14, 50, s["accent"]),
+                                 text(None, "all the\nsame size", 30, 24, "marker", ks, s["ink"], lh=1.12, style={"whiteSpace": "pre-line"}),
+                                 jb.tape("cream", st[0] - 70, -8, 96, 24, z=2)]})
+        els += prop("E-fg-ruler", "fg-ruler", *R("E-ai", *cv("04", 560, 814)), cz("04", 1080), -2.0)
+    return els
+
+
+# ================================================================ 开头 3 秒（单独一个站点 O，镜头停在（960, 540），1.0 倍）
+BRIEF = "A website monitor for solo engineers: if your site fails two checks in a row, it calls your phone."
+O_OFF = 200                      # 开头站点离画布左上角 200（前景秒表伸出取景左缘，仍要在画布内）
+ZIG_OPEN = (O_OFF + 1724, O_OFF + 884)
+
+
+def station_open(d):
+    s = STY[d]
+    els = []
+    if d == "a":
+        # 一个主角：AI 两分钟交出的整页（单色墨印）；冲突：左边小小一张需求卡 → 右边一整页成品；问题：哪里露了馅
+        pg = INFO["a-page-nightwatch"]
+        PW = 742
+        PH = pg["display"][1] * PW / pg["display"][0]
+        els.append({"type": "group", "id": "O-page", "x": 758, "y": 64, "width": PW, "height": round(PH, 2), "rotate": 1.2, "style": {"transformOrigin": "50% 50%"},
+                    "children": paper(None, "a-page-nightwatch", 0, 0, PW)})
+        ks = 108
+        els += [text("O-q1", "So what", 78, 52, "hand", ks, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"}),
+                text("O-q2", "gives it away?", 78, 52 + ks * 1.05, "hand", ks, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"}),
+                underline("O-q-mark", 84, 52 + ks * 2.1, tw("gives it away", "hand", ks), s["accent"], sw=7)]
+        bw, bh = INFO["a-card-brief"]["display"]
+        els.append({"type": "group", "id": "O-brief", "x": 96, "y": 384, "width": bw, "height": bh, "rotate": -3, "style": {"transformOrigin": "50% 50%"},
+                    "children": [*paper(None, "a-card-brief", 0, 0, bw), text(None, BRIEF, 26, 22, "hand", 25, s["ink"], width=bw - 48, lh=1.18)]})
+        els += [arrow("O-arrow", [(530, 500), (590, 470), (650, 480), (726, 510)], s["ink"], sw=3.5),
+                text("O-arrow-note", "under two minutes", 520, 436, "hand", 26, s["soft"], lh=1.0, rotate=-4, style={"whiteSpace": "nowrap"})]
+        els += prop("O-fg-stopwatch", "fg-stopwatch", 118, 868, 300, -16)
+    else:
+        # 一个主角：同一张页换了三个名字还照样成立（稿件「Nightwatch becomes PingPal, then Nightowl」）；问题压在左上
+        bk = INFO["b-black-open"]["display"]
+        els.append({"type": "group", "id": "O-backing", "x": 700, "y": 36, "width": bk[0], "height": bk[1], "rotate": 2.2, "children": paper(None, "b-black-open", 0, 0, bk[0] * 0.92)})
+        pages = [("nightwatch", 728, 70, 548, -7.5), ("pingpal", 930, 104, 548, 5.5), ("nightowl", 806, 188, 590, -1.0)]
+        for name, x, y, w, rot in pages:
+            pg = INFO[f"b-page-{name}"]
+            h = pg["display"][1] * w / pg["display"][0]
+            els.append({"type": "group", "id": f"O-page-{name}", "x": x, "y": y, "width": w, "height": round(h, 2), "rotate": rot, "style": {"transformOrigin": "50% 50%"},
+                        "children": paper(None, f"b-page-{name}", 0, 0, w)})
+        # 名字条：前两个划掉，最后一个上荧光笔
+        for i, (name, x, y, rot, strike) in enumerate((("Nightwatch", 712, 44, -8, True), ("PingPal", 1236, 70, 6, True), ("Nightowl", 1040, 790, -3, False))):
+            w = tw(name, "marker", 40) + 40
+            kids = [*paper(None, "b-strip", 0, 0, w)]
+            if not strike:
+                kids.append(highlight(None, 14, 22, w - 28, 38, s["accent"]))
+            kids.append(text(None, {"text": name, "strike": 1} if strike else name, 20, 18, "marker", 40, s["ink"], lh=1.0, style={"whiteSpace": "nowrap"}))
+            els.append({"type": "group", "id": f"O-name{i + 1}", "x": x, "y": y, "width": round(w, 2), "height": 84, "rotate": rot, "z": 6, "style": {"transformOrigin": "50% 50%"},
+                        "children": kids})
+        ks = 100
+        els += [highlight("O-q-mark", 66, 60 + ks * 1.12 * 2 + 18, tw("away?", "marker", ks) + 20, 70, s["accent"], opacity=0.9),
+                text("O-q", "So what\ngives it\naway?", 74, 52, "marker", ks, s["ink"], lh=1.12, style={"whiteSpace": "pre-line"})]
+        bw, bh = INFO["b-strip-brief"]["display"]
+        els.append({"type": "group", "id": "O-brief", "x": 70, "y": 418, "width": bw, "height": bh, "rotate": 3.5, "style": {"transformOrigin": "50% 50%"},
+                    "children": [*paper(None, "b-strip-brief", 0, 0, bw), text(None, BRIEF, 26, 26, "marker", 21, s["ink"], width=bw - 50, lh=1.2),
+                                 jb.tape("kraft", bw - 74, -10, 96, 30, z=2)]})
+        els += prop("O-brief-clip", "fg-paperclip", 420, 408, 34, 8)
+        sw = "M60 14 L60 4 M48 2 L72 2 M60 22 a42 42 0 1 1 -0.1 0 M60 64 L60 36 M60 64 L82 76"
+        els += [path("O-watch", sw, 470, 650, 130, 120, s["ink"], 4),
+                text("O-watch-note", "under two minutes", 340, 778, "marker", 24, s["ink"], lh=1.0, rotate=-3, style={"whiteSpace": "nowrap"}),
+                img("O-star1", asset("b-star"), 1500, 120, 70, rotate=12, z=7), img("O-star2", asset("b-star"), 640, 720, 58, rotate=-14, z=7)]
+        els += prop("O-fg-pencil", "fg-pencil", 1690, 70, 560, 158)
+        els += prop("O-fg-clip", "fg-clip", 1150, 196, 96, 3)
+    return els
+
+
+# ================================================================ 组装、编译、渲染
+def station(sid, elements, region=None, title=None):
+    x, y, w, h = region or sb.REGIONS[sid]
+    return {"id": sid, "title": title or sb.TITLES[sid], "region": {"x": x, "y": y, "width": w, "height": h}, "elements": elements}
+
+
+def write_sources(d):
+    out = ART / d
+    src = out / "source"
+    src.mkdir(parents=True, exist_ok=True)
+    layout = copy.deepcopy(sb.LAYOUT)
+    layout["stations"] = [station("A", station_A(d)), station("C", station_C(d)), station("E", station_E(d)), station("E-ai", station_EAI(d))]
+    (src / "layout.src.json").write_text(json.dumps(layout, ensure_ascii=False, indent=1) + "\n")
+    shutil.copyfile(SAMPLE / "source" / "route.src.json", src / "route.src.json")
+    link(src / "script.txt", "../../../../source/script.txt")
+    # 开头 3 秒：同一张纸、同样的字幕，只换路线（一段停住的镜头，小炸原地思考）
+    o = ART / f"{d}-open" / "source"
+    o.mkdir(parents=True, exist_ok=True)
+    lo = copy.deepcopy(sb.LAYOUT)
+    lo["stations"] = [station("O", station_open(d), region=(O_OFF, O_OFF, 1920, 1080), title="开头 3 秒")]
+    (o / "layout.src.json").write_text(json.dumps(lo, ensure_ascii=False, indent=1) + "\n")
+    route = json.loads((SAMPLE / "source" / "route.src.json").read_text())
+    route["camera"] = {"segments": [{"kind": "hold", "id": "c00", "drift": [[0, O_OFF + 960, O_OFF + 540, 1.0], [1, O_OFF + 960, O_OFF + 540, 1.0]]}]}
+    route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0], "y": ZIG_OPEN[1]}]
+    route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0", "end": "=8"}]
+    route["sfx"] = []
+    (o / "route.src.json").write_text(json.dumps(route, ensure_ascii=False, indent=1) + "\n")
+    link(o / "script.txt", "../../../../source/script.txt")
+
+
+def link(p: Path, target: str):
+    if p.is_symlink() or p.exists():
+        p.unlink()
+    p.symlink_to(target)
+
+
+def npm(*args):
+    r = subprocess.run(["npm", "run", "--silent", *args], cwd=STAGE, text=True)
+    if r.returncode:
+        raise SystemExit(r.returncode)
+
+
+def compile_data(ep: Path, depth: str):
+    data = ep / "data"
+    words = data / "words.json"
+    if words.is_symlink():
+        words.unlink()
+    npm("anchors", "--", "compile", "--episode", str(ep), "--words", str(EPISODE / "data/words.json"), "--out", str(data))
+    words.unlink()
+    words.symlink_to(f"{depth}/data/words.json")
+
+
+def manifest(work: Path) -> Path:
+    lines = [ln for p in (SAMPLE / "media.sha256", JOURNAL / "media.sha256", ART / "media.sha256") for ln in p.read_text().splitlines()
+             if ln and not ln.endswith(".mp4") and "/stills/" not in ln and not ln.endswith(".html")]
+    out = work / "assets.sha256"
+    out.write_text("\n".join(lines) + "\n")
+    return out
+
+
+def tmp(prefix):
+    root = Path(os.environ.get("RAYCHUI_TMP", "/Volumes/MySSD/80-Runtime/tmp"))
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=root))
+
+
+def render_one(data: Path, t: float, out_png: Path, man: Path, work: Path):
+    f = round(t * 60)
+    out = work / f"f{f}-{data.parent.name}"
+    npm("render", "--", "--data", str(data), "--assets", str(MEDIA), "--manifest", str(man), "--frames", f"{f}-{f}", "--sequence", "--out", str(out))
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(next(out.glob("*.png")), out_png)
+
+
+def render(d):
+    work = tmp(f"ep02-art-{d}-")
+    stills = MEDIA / REL / "stills" / d
+    try:
+        man = manifest(work)
+        for name, t in STILLS:
+            render_one(ART / d / "data", t, stills / f"{name}.png", man, work)
+            print(f"{d}/{name}: 全片 {t:.2f} 秒 → {stills / (name + '.png')}")
+        render_one(ART / f"{d}-open" / "data", OPEN[1], stills / f"{OPEN[0]}.png", man, work)
+        print(f"{d}/{OPEN[0]}: 全片 {OPEN[1]:.2f} 秒 → {stills / (OPEN[0] + '.png')}")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    rows = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(MEDIA)}" for p in sorted(stills.glob("*.png"))]
+    man_path = ART / "media.sha256"
+    keep = [ln for ln in man_path.read_text().splitlines() if ln and f"{REL}/stills/{d}/" not in ln]
+    man_path.write_text("\n".join(keep + rows) + "\n")
+
+
+def peek(d, times):
+    """检查用：按全片秒数渲几帧到临时目录（不进大文件库），打印路径"""
+    work = tmp(f"ep02-art-peek-{d}-")
+    man = manifest(work)
+    for t in times:
+        data = ART / (f"{d}-open" if float(t) < 10 else d) / "data"
+        p = work / f"{d}-{t}.png"
+        render_one(data, float(t), p, man, work)
+        print(f"{d} {t} 秒 → {p}")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dirs = [a for a in args if a in STY] or list(STY)
+    if "--peek" in sys.argv:
+        times = sys.argv[sys.argv.index("--peek") + 1].split(",")
+        for d in dirs:
+            peek(d, times)
+        return
+    for d in dirs:
+        write_sources(d)
+        compile_data(ART / d, "../../../..")
+        compile_data(ART / f"{d}-open", "../../../..")
+        for ep in (ART / d, ART / f"{d}-open"):
+            npm("validate", "--", "--data", str(ep / "data"), "--assets", str(MEDIA))
+        if "--no-render" not in sys.argv:
+            render(d)
+
+
+if __name__ == "__main__":
+    main()
