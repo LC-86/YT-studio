@@ -866,7 +866,7 @@
      ],
      "visuals": [],
      "sfx": [],
-     "leaves": "AI 功能区留在右边画外；镜头停在开场页三卡前。"
+     "leaves": "AI 功能区留在右边画外；镜头不停，接着推近到开场页三卡（同一段跟走，B17 里停稳）。"
     },
     {
      "id": "B17",
@@ -878,9 +878,9 @@
      "sketch": "sketches/B17.svg",
      "frame": {
       "station": "A′ 开场页三卡",
-      "camera": "推近",
+      "camera": "跟走",
       "zigHeightPx": 650,
-      "movedBy": "z1"
+      "movedBy": "B16.z1"
      },
      "zig": [
       {

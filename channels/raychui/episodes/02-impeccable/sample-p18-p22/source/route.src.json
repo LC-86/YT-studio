@@ -1,0 +1,625 @@
+{
+ "version": 1,
+ "events": {
+  "outro": "P65:$+3"
+ },
+ "duration": "@outro+13.635",
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "segments": [
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      946,
+      840,
+      1.17
+     ],
+     [
+      1,
+      946,
+      840,
+      1.17
+     ]
+    ],
+    "id": "c00"
+   },
+   {
+    "id": "c01",
+    "kind": "move",
+    "start": "@k01+0.02",
+    "samples": [
+     [
+      0,
+      946,
+      840,
+      1.17
+     ],
+     [
+      1.8,
+      1760,
+      840,
+      1.2,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      1760,
+      840,
+      1.2
+     ],
+     [
+      1,
+      1760,
+      840,
+      1.2
+     ]
+    ]
+   },
+   {
+    "id": "c03",
+    "kind": "move",
+    "start": "@k03",
+    "samples": [
+     [
+      0,
+      1760,
+      840,
+      1.2
+     ],
+     [
+      2.3,
+      2560,
+      840,
+      1.16,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      2560,
+      840,
+      1.16
+     ],
+     [
+      1,
+      2560,
+      840,
+      1.16
+     ]
+    ]
+   },
+   {
+    "id": "c05",
+    "kind": "move",
+    "start": "@k05-0.02",
+    "samples": [
+     [
+      0,
+      2560,
+      840,
+      1.16
+     ],
+     [
+      2.2,
+      3170,
+      840,
+      1.2,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      3170,
+      840,
+      1.2
+     ],
+     [
+      1,
+      3170,
+      840,
+      1.2
+     ]
+    ]
+   },
+   {
+    "id": "c07",
+    "kind": "move",
+    "start": "@k07",
+    "samples": [
+     [
+      0,
+      3170,
+      840,
+      1.2
+     ],
+     [
+      2.75,
+      2250,
+      1500,
+      1.2,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      2250,
+      1500,
+      1.2
+     ],
+     [
+      1,
+      2250,
+      1500,
+      1.2
+     ]
+    ]
+   },
+   {
+    "id": "c09",
+    "kind": "move",
+    "start": "@k09-0.02",
+    "samples": [
+     [
+      0,
+      2250,
+      1500,
+      1.2
+     ],
+     [
+      4.0,
+      900,
+      1240,
+      1.3,
+      "cubic"
+     ]
+    ]
+   },
+   {
+    "kind": "hold",
+    "drift": [
+     [
+      0,
+      900,
+      1240,
+      1.3
+     ],
+     [
+      1,
+      900,
+      1240,
+      1.3
+     ]
+    ]
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "id": "k00",
+    "t": "=0",
+    "x": 1365,
+    "y": 1170
+   },
+   {
+    "id": "k01",
+    "t": "P18:now",
+    "x": 1365,
+    "y": 1170
+   },
+   {
+    "id": "k02",
+    "t": "@k01+1.62",
+    "x": 1910,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "id": "k03",
+    "t": "P19:once~+0.07",
+    "x": 1910,
+    "y": 1170
+   },
+   {
+    "id": "k04",
+    "t": "@k03+2.1",
+    "x": 2680,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "id": "k05",
+    "t": "P20:walk",
+    "x": 2680,
+    "y": 1170
+   },
+   {
+    "id": "k06",
+    "t": "@k05+1.93",
+    "x": 3440,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "id": "k07",
+    "t": "P20:it~+0.06",
+    "x": 3440,
+    "y": 1170
+   },
+   {
+    "id": "k08",
+    "t": "@k07+2.6",
+    "x": 2650,
+    "y": 1830,
+    "ease": "linear"
+   },
+   {
+    "id": "k09",
+    "t": "P21:best~+0.02",
+    "x": 2650,
+    "y": 1830
+   },
+   {
+    "id": "k10",
+    "t": "@k09+2.98",
+    "x": 1500,
+    "y": 1600,
+    "ease": "linear"
+   }
+  ],
+  "actions": [
+   {
+    "id": "a00",
+    "action": "talk",
+    "facing": "left",
+    "start": "P18:now-2.5"
+   },
+   {
+    "id": "a01",
+    "action": "walk",
+    "facing": "right",
+    "start": "@k01"
+   },
+   {
+    "id": "a02",
+    "action": "talk",
+    "facing": "left",
+    "start": "@k02"
+   },
+   {
+    "id": "a03",
+    "action": "slap",
+    "facing": "left",
+    "start": "P18:matters-0.3"
+   },
+   {
+    "id": "a04",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a03+1"
+   },
+   {
+    "id": "a05",
+    "action": "think",
+    "facing": "right",
+    "start": "P19:ask"
+   },
+   {
+    "id": "a06",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a05+1.8"
+   },
+   {
+    "id": "a07",
+    "action": "slap",
+    "facing": "right",
+    "start": "P19:nondesigner's-0.3"
+   },
+   {
+    "id": "a08",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a07+1"
+   },
+   {
+    "id": "a09",
+    "action": "point",
+    "facing": "right",
+    "start": "P19:robin-0.2"
+   },
+   {
+    "id": "a10",
+    "action": "shrug",
+    "facing": "right",
+    "start": "P19:designer"
+   },
+   {
+    "id": "a11",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a10+1"
+   },
+   {
+    "id": "a12",
+    "action": "present",
+    "facing": "right",
+    "start": "P19:makes"
+   },
+   {
+    "id": "a13",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a12+1.4"
+   },
+   {
+    "id": "a14",
+    "action": "slap",
+    "facing": "right",
+    "start": "P19:principles~+0.02"
+   },
+   {
+    "id": "a15",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a14+1"
+   },
+   {
+    "id": "a16",
+    "action": "push",
+    "facing": "right",
+    "start": "P19:big-0.25"
+   },
+   {
+    "id": "a17",
+    "action": "walk",
+    "facing": "right",
+    "start": "@k03"
+   },
+   {
+    "id": "a18",
+    "action": "talk",
+    "facing": "right",
+    "start": "@k04"
+   },
+   {
+    "id": "a19",
+    "action": "slap",
+    "facing": "right",
+    "start": "P20:top-0.3"
+   },
+   {
+    "id": "a20",
+    "action": "talk",
+    "facing": "right",
+    "start": "@a19+1"
+   },
+   {
+    "id": "a21",
+    "action": "walk",
+    "facing": "right",
+    "start": "@k05"
+   },
+   {
+    "id": "a22",
+    "action": "nod",
+    "facing": "left",
+    "start": "@k06"
+   },
+   {
+    "id": "a23",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a22+1.2"
+   },
+   {
+    "id": "a24",
+    "action": "push",
+    "facing": "left",
+    "start": "P20:hero-0.2"
+   },
+   {
+    "id": "a25",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a24+1.2"
+   },
+   {
+    "id": "a26",
+    "action": "walk",
+    "facing": "left",
+    "start": "@k07"
+   },
+   {
+    "id": "a27",
+    "action": "talk",
+    "facing": "left",
+    "start": "@k08"
+   },
+   {
+    "id": "a28",
+    "action": "slap",
+    "facing": "left",
+    "start": "P21:three-0.15"
+   },
+   {
+    "id": "a29",
+    "action": "point",
+    "facing": "left",
+    "start": "P21:all"
+   },
+   {
+    "id": "a30",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a29+1.4"
+   },
+   {
+    "id": "a31",
+    "action": "cheer",
+    "facing": "left",
+    "start": "P21:lightning-0.2"
+   },
+   {
+    "id": "a32",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a31+1.2"
+   },
+   {
+    "id": "a33",
+    "action": "cheer",
+    "facing": "left",
+    "start": "P21:built-0.3"
+   },
+   {
+    "id": "a34",
+    "action": "shrug",
+    "facing": "left",
+    "start": "P21:they"
+   },
+   {
+    "id": "a35",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a34+1"
+   },
+   {
+    "id": "a36",
+    "action": "think",
+    "facing": "left",
+    "start": "P21:so"
+   },
+   {
+    "id": "a37",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a36+1.8"
+   },
+   {
+    "id": "a38",
+    "action": "walk",
+    "facing": "left",
+    "start": "@k09"
+   },
+   {
+    "id": "a39",
+    "action": "surprise",
+    "facing": "left",
+    "start": "@k10"
+   },
+   {
+    "id": "a40",
+    "action": "nod",
+    "facing": "left",
+    "start": "P22:a"
+   },
+   {
+    "id": "a41",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a40+1.2"
+   },
+   {
+    "id": "a42",
+    "action": "nod",
+    "facing": "left",
+    "start": "P22:checks-0.1"
+   },
+   {
+    "id": "a43",
+    "action": "nod",
+    "facing": "left",
+    "start": "P22:two-0.1"
+   },
+   {
+    "id": "a44",
+    "action": "talk",
+    "facing": "left",
+    "start": "@a43+1.2"
+   },
+   {
+    "id": "a45",
+    "action": "present",
+    "facing": "left",
+    "start": "P22:its"
+   },
+   {
+    "id": "a46",
+    "action": "cover",
+    "facing": "left",
+    "start": "P22:gets"
+   },
+   {
+    "id": "a47",
+    "action": "shrug",
+    "facing": "left",
+    "start": "P22:as",
+    "end": "P22:$+1.5"
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/02-impeccable/narration/full.wav"
+  }
+ ],
+ "sfx": [
+  {
+   "id": "s01",
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": "P18:matters-0.07",
+   "volume": 0.0755
+  },
+  {
+   "id": "s02",
+   "src": "episodes/02-impeccable/sample-p18-p22/sfx/made/stopwatch-tick3.wav",
+   "at": "P19:seconds",
+   "volume": 0.0411
+  },
+  {
+   "id": "s03",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": "P20:newspaper-0.1",
+   "volume": 0.0655
+  },
+  {
+   "id": "s04",
+   "src": "episodes/02-impeccable/sample-p18-p22/sfx/made/cards-drop3.wav",
+   "at": "P21:cards",
+   "volume": 0.0525
+  },
+  {
+   "id": "s05",
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": "P22:gets+0.17",
+   "volume": 0.1247
+  }
+ ]
+}

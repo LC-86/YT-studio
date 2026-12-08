@@ -1,0 +1,485 @@
+{
+ "version": 1,
+ "duration": 877.795,
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "x": 946,
+    "y": 840,
+    "scale": 1.17
+   },
+   {
+    "t": 231.6,
+    "x": 946,
+    "y": 840,
+    "scale": 1.17,
+    "ease": "linear"
+   },
+   {
+    "t": 233.4,
+    "x": 1760,
+    "y": 840,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 252.9,
+    "x": 1760,
+    "y": 840,
+    "scale": 1.2,
+    "ease": "linear"
+   },
+   {
+    "t": 255.2,
+    "x": 2560,
+    "y": 840,
+    "scale": 1.16,
+    "ease": "cubic"
+   },
+   {
+    "t": 258.2,
+    "x": 2560,
+    "y": 840,
+    "scale": 1.16,
+    "ease": "linear"
+   },
+   {
+    "t": 260.4,
+    "x": 3170,
+    "y": 840,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 264.85,
+    "x": 3170,
+    "y": 840,
+    "scale": 1.2,
+    "ease": "linear"
+   },
+   {
+    "t": 267.6,
+    "x": 2250,
+    "y": 1500,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 281,
+    "x": 2250,
+    "y": 1500,
+    "scale": 1.2,
+    "ease": "linear"
+   },
+   {
+    "t": 285,
+    "x": 900,
+    "y": 1240,
+    "scale": 1.3,
+    "ease": "cubic"
+   },
+   {
+    "t": 877.795,
+    "x": 900,
+    "y": 1240,
+    "scale": 1.3,
+    "ease": "linear"
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "t": 0,
+    "x": 1365,
+    "y": 1170
+   },
+   {
+    "t": 231.58,
+    "x": 1365,
+    "y": 1170
+   },
+   {
+    "t": 233.2,
+    "x": 1910,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "t": 252.9,
+    "x": 1910,
+    "y": 1170
+   },
+   {
+    "t": 255,
+    "x": 2680,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "t": 258.22,
+    "x": 2680,
+    "y": 1170
+   },
+   {
+    "t": 260.15,
+    "x": 3440,
+    "y": 1170,
+    "ease": "linear"
+   },
+   {
+    "t": 264.85,
+    "x": 3440,
+    "y": 1170
+   },
+   {
+    "t": 267.45,
+    "x": 2650,
+    "y": 1830,
+    "ease": "linear"
+   },
+   {
+    "t": 281.02,
+    "x": 2650,
+    "y": 1830
+   },
+   {
+    "t": 284,
+    "x": 1500,
+    "y": 1600,
+    "ease": "linear"
+   }
+  ],
+  "actions": [
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 229.08,
+    "end": 231.58
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 231.58,
+    "end": 233.2
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 233.2,
+    "end": 234.44
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 234.44,
+    "end": 235.44
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 235.44,
+    "end": 236.7
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 236.7,
+    "end": 238.5
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 238.5,
+    "end": 241.68
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 241.68,
+    "end": 242.68
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 242.68,
+    "end": 243.46
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 243.46,
+    "end": 244.64
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 244.64,
+    "end": 245.64
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 245.64,
+    "end": 246.28
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 246.28,
+    "end": 247.68
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 247.68,
+    "end": 248.56
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 248.56,
+    "end": 249.56
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 249.56,
+    "end": 251.33
+   },
+   {
+    "action": "push",
+    "facing": "right",
+    "start": 251.33,
+    "end": 252.9
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 252.9,
+    "end": 255
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 255,
+    "end": 255.92
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 255.92,
+    "end": 256.92
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 256.92,
+    "end": 258.22
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 258.22,
+    "end": 260.15
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 260.15,
+    "end": 261.35
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 261.35,
+    "end": 262.2
+   },
+   {
+    "action": "push",
+    "facing": "left",
+    "start": 262.2,
+    "end": 263.4
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 263.4,
+    "end": 264.85
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 264.85,
+    "end": 267.45
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 267.45,
+    "end": 268.74
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 268.74,
+    "end": 269.85
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 269.85,
+    "end": 271.25
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 271.25,
+    "end": 272.22
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 272.22,
+    "end": 273.42
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 273.42,
+    "end": 274.38
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 274.38,
+    "end": 275.66
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 275.66,
+    "end": 276.66
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 276.66,
+    "end": 277.36
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 277.36,
+    "end": 279.16
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 279.16,
+    "end": 281.02
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 281.02,
+    "end": 284
+   },
+   {
+    "action": "surprise",
+    "facing": "left",
+    "start": 284,
+    "end": 285.4
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 285.4,
+    "end": 286.6
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 286.6,
+    "end": 287.46
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 287.46,
+    "end": 289.01
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 289.01,
+    "end": 290.21
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 290.21,
+    "end": 290.74
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 290.74,
+    "end": 292.48
+   },
+   {
+    "action": "cover",
+    "facing": "left",
+    "start": 292.48,
+    "end": 293.48
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 293.48,
+    "end": 295.72
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/02-impeccable/narration/full.wav"
+  }
+ ],
+ "sfx": [
+  {
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": 234.67,
+   "volume": 0.0755
+  },
+  {
+   "src": "episodes/02-impeccable/sample-p18-p22/sfx/made/stopwatch-tick3.wav",
+   "at": 238.24,
+   "volume": 0.0411
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 253.62,
+   "volume": 0.0655
+  },
+  {
+   "src": "episodes/02-impeccable/sample-p18-p22/sfx/made/cards-drop3.wav",
+   "at": 269.08,
+   "volume": 0.0525
+  },
+  {
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": 292.65,
+   "volume": 0.1247
+  }
+ ]
+}
