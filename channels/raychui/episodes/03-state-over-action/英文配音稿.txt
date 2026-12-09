@@ -62,7 +62,7 @@ If that new state follows your rules, passes validation, and renders correctly, 
 
 The team calls this "state over action." Developers define the state, the rules, and the safety boundary. The agent decides how to get from one state to the next. And no, that doesn't mean the agent gets to scribble all over your database. Permissions, isolated transactions, state checks, and undo all stay in normal, predictable code.
 
-So are actions useless now? Not at all. Watch how people use your app. If the agent keeps writing the same function again and again, lock it in as an action. The model has less text to churn through, so it's cheaper and faster.
+So are actions useless now? Not at all. Watch how people use your app. If the agent keeps writing the same function again and again, lock it in as an action. The model has less text to churn through, and the action runs faster.
 
 That's the core idea. An action shouldn't be the limit of what the agent can do. It should be the result of optimizing what it already does.
 
