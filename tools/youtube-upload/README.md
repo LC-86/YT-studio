@@ -103,4 +103,4 @@ python3 tools/youtube-upload/repackage.py rollback $B [--only=ID,…] [--dry-run
 - 每条 Shorts 的「相关视频」选本期长视频。
 - 版权和限制检查结果（API 读不到 Content ID 声明）。
 - 年龄限制（无）、评论（开启）：API 不能设，上传后在 Studio 核对是否是这两个值。
-- 播放列表和片尾画面元素：第一期都不加。
+- 片尾画面元素和置顶评论：照频道档案「上传设置」，在 Studio 里加（评论本身可用 API 发，置顶要在 Studio 做）。播放列表条目可用 API 加。
