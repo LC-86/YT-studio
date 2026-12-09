@@ -88,6 +88,6 @@ For the YouTube example, your note could be this short. "Every morning at nine, 
 
 Notice what changed about your job. You used to spend hours on which field goes where and how the nodes connect. Now you're the owner of the system. You decide what gets automated. You set the safety limits on what the agent can touch. You define what counts as done. The agent turns that into code.
 
-So, are Make and n8n still worth learning in 2026? If you're just starting, skip them. If your old flows run smoothly, leave them alone. And for any new automation, go agent-first. Let an AI agent build it.
+So, should you still learn Make and n8n? If you're just starting, skip them. If your old flows run smoothly, leave them alone. And for any new automation, go agent-first. Let an AI agent build it.
 
 One question for you. Think of the first automation you'd hand to an agent. Is it the one that keeps breaking, or the one that keeps changing? Tell me in the comments.
