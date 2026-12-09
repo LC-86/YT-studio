@@ -41,7 +41,8 @@
     "short": "tsx scripts/short.ts",
     "anchors": "tsx scripts/anchors.ts",
     "caption-glyphs": "tsx scripts/caption-glyphs.ts",
-    "captions": "tsx scripts/captions.ts"
+    "captions": "tsx scripts/captions.ts",
+    "fasttrack": "tsx scripts/fasttrack.ts"
   },
   "allowScripts": {
     "esbuild": false

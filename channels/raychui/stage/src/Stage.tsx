@@ -107,7 +107,7 @@ export const Stage: React.FC<StageProps & StageEmbed> = ({layout, route, words, 
       )}
       {embedded ? null : route.audio.map((a, i) =>
         a.at !== undefined ? (
-          <AudioFrom key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} at={a.at} end={a.end} fps={fps} />
+          <AudioFrom key={`${a.src}-${i}`} src={episodeAsset(a.src)} volume={a.volume ?? 1} at={a.at} end={a.end} from={a.from} fps={fps} />
         ) : a.end === undefined ? (
           <Audio key={`${a.src}-${i}`} src={episodeAsset(a.src)} {...(a.volume === undefined ? {} : {volume: a.volume})} />
         ) : (
@@ -151,19 +151,20 @@ const AudioUntil: React.FC<{src: string; volume: number; endFrame: number}> = ({
 );
 
 /** 从 at 秒开始播（追加在整轨之后的录音，例如片尾结束语）；写了 end 时同样在 end 收住、末尾 3 帧淡出 */
-const AudioFrom: React.FC<{src: string; volume: number; at: number; end?: number; fps: number}> = ({src, volume, at, end, fps}) => {
+const AudioFrom: React.FC<{src: string; volume: number; at: number; end?: number; from?: number; fps: number}> = ({src, volume, at, end, from: skip, fps}) => {
   const from = Math.round(at * fps);
+  const trim = skip === undefined ? {} : {trimBefore: Math.round(skip * fps)};
   if (end === undefined) {
     return (
       <Sequence from={from} layout="none">
-        <Audio src={src} volume={volume} />
+        <Audio src={src} volume={volume} {...trim} />
       </Sequence>
     );
   }
   const len = Math.max(1, Math.round(end * fps) - from);
   return (
     <Sequence from={from} durationInFrames={len} layout="none">
-      <Audio src={src} volume={(f) => volume * Math.max(0, Math.min(1, (len - f) / FADE_FRAMES))} />
+      <Audio src={src} volume={(f) => volume * Math.max(0, Math.min(1, (len - f) / FADE_FRAMES))} {...trim} />
     </Sequence>
   );
 };

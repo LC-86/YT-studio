@@ -45,6 +45,8 @@ channels/raychui/checks/check look --data channels/raychui/episodes/01-page-thre
 channels/raychui/checks/check look --data channels/raychui/episodes/02-impeccable/data --from 231 --to 294.8 --pacing
 ```
 
+加 `--video <成片或音轨>` 时再查**正片中段静音**：口播第一个词之前、最后一个词之后不算，成片音轨低于 -40 dBFS 连续超过 0.8 秒不通过，列出最长的几段（主编 v6 意见「声音有一段空白」）。
+
 用底座校验数据，可直接读取本期 `data/`。检查只取正片，遇到 `route.front` 的第一个动作就截止。
 `--from` 和 `--to` 用秒数指定范围（含起点、不含终点），实际范围至少 20 秒。退出码 0 表示所查项通过，
 1 表示有未通过的项，2 表示数据或范围有误。用 `--report <目录>` 同时保存 `look.md` 和 `look.json`，

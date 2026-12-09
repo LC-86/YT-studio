@@ -99,3 +99,5 @@ LOOK_MAX_SFX_GAP = 25.0
 LOOK_MAX_SAME_SFX_PER_MINUTE = 2
 LOOK_SFX_EVENT_RADIUS = 0.3
 LOOK_MAX_SFX_EVENT_SHARE = 0.35
+LOOK_SILENCE_DB = -40  # 给成片时量静音：低于 -40 dBFS 算没声（主编 v6 意见「声音有一段空白」那段 1.5 秒在这个电平下量得出）
+LOOK_MAX_MID_SILENCE = 0.8  # 正片中段（口播第一个词到最后一个词之间）最长静音

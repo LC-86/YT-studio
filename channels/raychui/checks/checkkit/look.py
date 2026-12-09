@@ -142,7 +142,42 @@ def hard_metrics(ep: Episode, window: np.ndarray, still: np.ndarray, scale: floa
     ]
 
 
-def run_look(data_dir: Path, start: float, stop: float | None, pacing: bool) -> LookReport:
+def silence_spans(film: Path, start: float, end: float) -> list[tuple[float, float]]:
+    """成片音轨里低于 LOOK_SILENCE_DB 的段（ffmpeg silencedetect），截到 start–end 里。"""
+    import re
+    import subprocess
+
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(film), "-vn", "-af",
+                        f"silencedetect=noise={c.LOOK_SILENCE_DB}dB:d=0.05", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise StageError(f"读不了成片音轨 {film}：{r.stderr.strip()[-300:]}")
+    marks = [(k, float(v)) for k, v in re.findall(r"silence_(start|end): (-?[\d.]+)", r.stderr)]
+    out, s0 = [], None
+    for kind, t in marks:
+        if kind == "start":
+            s0 = t
+        elif s0 is not None:
+            out.append((s0, t))
+            s0 = None
+    if s0 is not None:
+        out.append((s0, float("inf")))
+    return [(max(a, start), min(b, end)) for a, b in out if min(b, end) > max(a, start)]
+
+
+def mid_silence_metric(ep: Episode, film: Path, start: float, end: float) -> Metric:
+    """正片中段最长静音：口播第一个词之前（开场）和最后一个词之后（结尾）不算。"""
+    words = [w for w in ep.word_list if w["end"] > start and w["start"] < end]
+    lo = max(start, words[0]["start"]) if words else start
+    hi = min(end, words[-1]["end"]) if words else start
+    spans_ = sorted(silence_spans(film, lo, hi), key=lambda s: s[1] - s[0], reverse=True)
+    longest = spans_[0][1] - spans_[0][0] if spans_ else 0.0
+    moments = [Moment(a, b, f"静音 {b - a:.2f} 秒") for a, b in spans_ if b - a > c.LOOK_MAX_MID_SILENCE]
+    return Metric("mid-silence", f"正片中段最长静音（低于 {c.LOOK_SILENCE_DB} dBFS，{lo:.2f}–{hi:.2f} 秒）",
+                  longest, " 秒", maximum=c.LOOK_MAX_MID_SILENCE, moments=moments)
+
+
+def run_look(data_dir: Path, start: float, stop: float | None, pacing: bool, film: Path | None = None) -> LookReport:
     if not math.isfinite(start) or start < 0 or (stop is not None and not math.isfinite(stop)):
         raise StageError("检查范围必须是有限的非负秒数")
     ep = Episode.load(data_dir, validated_layout(data_dir))
@@ -164,4 +199,6 @@ def run_look(data_dir: Path, start: float, stop: float | None, pacing: bool) -> 
         from .pacing import pacing_metrics
 
         metrics.extend(pacing_metrics(ep, start, end, window, still))
+    if film is not None:
+        metrics.append(mid_silence_metric(ep, film, start, end))
     return LookReport(start, end, metrics)

@@ -81,6 +81,26 @@ class Look(unittest.TestCase):
             self.assertFalse(metrics[key]["passed"], key)
             self.assertTrue(metrics[key]["moments"], key)
 
+    def test_mid_silence_from_film_audio(self):
+        """给成片（--video）时量正片中段的静音：口播第一个词之前、最后一个词之后不算；-40 dBFS 以下连续超过 0.8 秒不通过。第一期前 40 秒小炸大小本就不过，整体退出码都是 1，只看这一项。"""
+        import subprocess
+        with tempfile.TemporaryDirectory(dir=work_root(), prefix="check-silence-") as tmp:
+            def film(name, gap):
+                out = Path(tmp) / f"{name}.wav"
+                tone = "sine=frequency=440:sample_rate=48000"
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y",
+                                "-f", "lavfi", "-i", f"{tone}:duration=20",
+                                "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=mono:d={gap}",
+                                "-f", "lavfi", "-i", f"{tone}:duration={20 - gap}",
+                                "-filter_complex", "[0][1][2]concat=n=3:v=0:a=1,volume=-12dB", str(out)], check=True)
+                return out
+            _, bad = self.look(EP01_DATA, 1, "--from", "0", "--to", "40", "--video", str(film("bad", 1.0)))
+            self.assertFalse(bad["mid-silence"]["passed"])
+            self.assertAlmostEqual(bad["mid-silence"]["value"], 1.0, delta=0.05)
+            self.assertAlmostEqual(bad["mid-silence"]["moments"][0]["start"], 20.0, delta=0.05)
+            _, good = self.look(EP01_DATA, 1, "--from", "0", "--to", "40", "--video", str(film("good", 0.6)))
+            self.assertTrue(good["mid-silence"]["passed"])
+
     def test_range_errors(self):
         for args, message in (
             (("--from", "100", "--to", "110"), "范围太短"),

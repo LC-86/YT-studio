@@ -466,8 +466,15 @@ export const routeSchema = z.strictObject({
   }),
   /** front 可省：前景小炸（片尾结束语）。见说明「前景小炸」 */
   front: front.optional(),
-  /** end 可省：播到这一时刻收住（末尾 3 帧淡出），交“开头部分”时让旁白停在句末。at 可省：从这一时刻开始播（默认 0） */
-  audio: z.array(z.strictObject({src: assetPath, volume: num().optional(), end: time().optional(), at: time().optional()})).default([]),
+  /** end 可省：播到这一时刻收住（末尾 3 帧淡出），交“开头部分”时让旁白停在句末。at 可省：从这一时刻开始播（默认 0）。
+   *  from 可省：从录音的第几秒开始取（要和 at 一起写；快轨剪短口播长停顿时把一条录音分几段接上） */
+  audio: z
+    .array(
+      z
+        .strictObject({src: assetPath, volume: num().optional(), end: time().optional(), at: time().optional(), from: time().optional()})
+        .refine((a) => a.from === undefined || a.at !== undefined, {message: "写了 from（从录音第几秒取）也要写 at（成片里从几秒开始播）", path: ["from"]}),
+    )
+    .default([]),
   sfx: z.array(z.strictObject({src: assetPath, at: time(), volume: num()})).default([]),
 });
 
