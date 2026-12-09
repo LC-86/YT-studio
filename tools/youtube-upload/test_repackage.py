@@ -283,6 +283,14 @@ class CheckTest(RepackageCase):
             with self.subTest(reason):
                 self.assert_rejected(reason, change)
 
+    def test_long_video_title_limit_is_55(self):
+        """频道档案「标题」：全长不超过 55 个字符（主编 2026-12-09 定）。"""
+        package = copy.deepcopy(PACKAGE)
+        package["sets"][0]["title"] = "Claude Code: " + "x" * 42
+        code, out = self.check(package)
+        self.assertEqual(code, 0, out)
+        self.assert_rejected("上限 55", lambda p: p["sets"][0].update(title="Claude Code: " + "x" * 43))
+
     def test_keyword_ignores_case_and_punctuation(self):
         package = {**copy.deepcopy(PACKAGE), "mainKeyword": "grill me skill", "tags": ["grill-me skill", "ai"]}
         package["description"] = "The /grill-me skill, explained." + package["description"][len("Claude Code tips for beginners."):]

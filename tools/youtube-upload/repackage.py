@@ -269,8 +269,8 @@ def default_set(package: dict) -> dict:
 
 def title_errors(title: str, keyword: str) -> list[str]:
     errors = []
-    if len(title) > 70:
-        errors.append(f"超长：{len(title)} 个字符（上限 70）")
+    if len(title) > 55:  # 频道档案「标题」，主编 2026-12-09 定
+        errors.append(f"超长：{len(title)} 个字符（上限 55）")
     end = keyword_end(title, keyword)
     if end is None:
         errors.append("里没有 mainKeyword")
