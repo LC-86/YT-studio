@@ -260,6 +260,34 @@ describe("从列表进入、提交", () => {
     expect(Object.keys(JSON.parse(readFileSync(body.recordPath, "utf8")))).not.toContain("status");
   });
 
+  it("记录里的 openedAt 是这一轮第一次打开的时间：再次打开不往后挪；补充提交从上次提交之后的第一次打开算", async () => {
+    const t = await boot();
+    const reg = await (await t.register()).json();
+    const pause = () => new Promise((r) => setTimeout(r, 15));
+    const before = Date.now();
+    await t.open(reg.id);
+    const afterFirstOpen = Date.now();
+    await pause();
+    await t.open(reg.id); // 同一轮里又打开一次（如刷新页面）
+    const first = (await (await t.submit("approved")).json()).record;
+    const opened = new Date(first.openedAt).getTime();
+    expect(opened).toBeGreaterThanOrEqual(before);
+    expect(opened).toBeLessThanOrEqual(afterFirstOpen);
+    expect(JSON.parse(readFileSync(join(t.recordDir, readdirSync(t.recordDir)[0]), "utf8")).openedAt).toBe(first.openedAt);
+
+    await pause();
+    await t.open(reg.id); // 补充提交：另一轮
+    const second = (await (await t.submit("approved")).json()).record;
+    expect(new Date(second.openedAt).getTime()).toBeGreaterThanOrEqual(new Date(first.submittedAt).getTime());
+    expect(new Date(second.openedAt).getTime()).toBeLessThanOrEqual(new Date(second.submittedAt).getTime());
+  });
+
+  it("手动选片的记录没有 openedAt", async () => {
+    const t = await boot();
+    await t.open();
+    expect((await (await t.submit("approved")).json()).record).not.toHaveProperty("openedAt");
+  });
+
   it("提交被拒（如没选结论）时仍是待审", async () => {
     const t = await boot();
     const reg = await (await t.register()).json();

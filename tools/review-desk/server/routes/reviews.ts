@@ -58,6 +58,7 @@ async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<s
     video: video.info,
     recordDir,
     registration: reg ? { id: reg.id, ticket: reg.ticket } : undefined,
+    openedAt: reg ? ctx.firstOpenedAt(reg.id, sha) : null,
     recheck: reg?.previousReviewId ? { previousReviewIds: reg.previousReviewIds, items: reg.recheckItems } : undefined,
     verdict: body.verdict,
     edits,

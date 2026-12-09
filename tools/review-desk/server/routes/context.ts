@@ -41,6 +41,8 @@ export interface Ctx {
   editingRegistrationId(sha: string): string | null;
   /** 按这个登记的上下文索引算标注的画面上下文；没有登记（手动选片）或登记没带索引时算出 null。 */
   frameContextOf(registrationId: string | null, fps: number): (a: Pick<Annotation, "startFrame" | "rect">) => FrameContext | null;
+  /** 主编这一轮第一次打开这个登记版本的时间（晚于这个登记上次提交的最早一次打开）；写进验收意见记录。 */
+  firstOpenedAt(registrationId: string, sha: string): string | null;
   delivery: Delivery;
   github: GithubStatus;
 }

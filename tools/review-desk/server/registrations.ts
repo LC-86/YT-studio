@@ -272,6 +272,11 @@ export class RegistrationStore {
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
 
+  /** 这个登记最近一次提交意见的时间；没提交过为 null。 */
+  lastSubmittedAt(id: string): string | null {
+    return this.status(id)?.lastSubmittedAt ?? null;
+  }
+
   markSubmitted(id: string, reviewId: string, at: string): void {
     const old = this.status(id);
     if (old?.submittedReviewIds.includes(reviewId)) return; // 幂等：补做时已经记过就不重复
