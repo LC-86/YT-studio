@@ -92,7 +92,13 @@ prompts_check() {
   python3 -B -m unittest discover -s tools/check-prompts
   python3 -B tools/check-prompts/check_prompts.py
 }
-youtube_research() { node --test tools/youtube-research/test/*.test.mjs; }
+youtube_research() {
+  # 同 shorts_cover：单独跑这一组时自己装依赖和对应渠道的 Chromium
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
+  [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
+  (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
+  node --test tools/youtube-research/test/*.test.mjs
+}
 fasttrack_timing() { python3 -B -m unittest discover -s tools/fasttrack-timing; }
 storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
 zig_lib() { "$RAY/zig/zig" test; }
