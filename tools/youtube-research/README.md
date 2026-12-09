@@ -79,3 +79,7 @@ $ node tools/youtube-research/research.mjs mock "how to use ai at work" \
 - 视频页取标签的实测：无头浏览器打开会被要求“登录确认不是机器人”（`LOGIN_REQUIRED`），标签取不到，工具照实记下。
 
 `mock` 里的标题只是试工具用的，不是第一期的发布材料。
+
+## 文件名规则
+
+`search` 写出的 `serp-<主干>.json/.png`：英文数字词照旧；含中文等非 ASCII 字符时，主干末尾附原词的 6 位短哈希（纯中文词就是哈希本身），不同词不再互相覆盖。`node research.mjs slug "<词>"` 离线打印主干，供测试用。
