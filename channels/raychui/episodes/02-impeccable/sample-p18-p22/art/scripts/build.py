@@ -311,17 +311,69 @@ def station_A(d):
     for k, seed in enumerate((221, 222, 223)):
         x1, y1, x2, y2 = cards[k]
         rid = f"A-card{k + 1}-ring"
+        if d == "b2" and k == 0:
+            continue                     # v7：来电卡的框放进下面的卡层（a_card1_mark），念到 the phone call 时落下
         # B2：卡片下缘和示意角标之间只有约 4 像素，放不下 5 宽的线，框底边收到卡片下缘以内 3，不碰角标
         yb = y2 - 3 if d == "b2" else y2 + 3
-        els.append(recolor(jb.rotated(sb.canvas_path("A", rid, [(sb.hand_rect(x1 - 3, y1 - 3, x2 + 3, yb, seed), {"draw": sb.draw(0, 0.5)})],
+        # v7：B2 另两张卡的框 5 → 3.5，让来电卡的框（5，卡层放大 1.25 后画面上约 6.3）明显更重，又都在规范 T6 的 3～5 里
+        extra_p = {"draw": sb.draw(0, 0.5), **({"strokeWidth": A_RING_W} if d == "b2" else {})}
+        els.append(recolor(jb.rotated(sb.canvas_path("A", rid, [(sb.hand_rect(x1 - 3, y1 - 3, x2 + 3, yb, seed), extra_p)],
                                                     at=old[rid]["at"], show=old[rid]["show"]), ROT, pivot_reg), mark_c))
     crop = INFO[f"{d}-page-card1"]["crop"]
     oc = jb.old_card1
+    card1 = img("A-card1", asset(f"{d}-page-card1"), crop[0] * K, crop[1] * K, (crop[2] - crop[0]) * K,
+                at=oc["at"], scale=oc["scale"], style={"transformOrigin": f"{A1_ORIGIN * 100:.0f}% 50%" if d == "b2" else "50% 50%"})
+    extra = a_card1_mark(cards, crop, K, AX, AY, mark_c, s) if d == "b2" else ([], [])
     els.append({"type": "group", "id": "A-card1-wrap", "x": page["x"], "y": page["y"], "width": PW, "height": round(PH, 2), "rotate": ROT,
-                "style": {"transformOrigin": "50% 50%"}, "children": [
-                    img("A-card1", asset(f"{d}-page-card1"), crop[0] * K, crop[1] * K, (crop[2] - crop[0]) * K,
-                        at=oc["at"], scale=oc["scale"], style={"transformOrigin": "50% 50%"})]})
+                "style": {"transformOrigin": "50% 50%"}, "children": [*extra[0], card1, *extra[1]]})
     return els
+
+
+# 样片 v7（v6 独立复检第 1 条，协调者定的指法）：小炸照分镜站在卡排右端、顺着这一排往左指；念到「the phone call」（P22:phone#2）时，
+# 来电卡的珊瑚框在这一刻落下，比另两个框重：线宽 5（另两个 3.5，都守规范 T6 的 3～5；框跟着卡层放大 1.25，画面上约 6.3 对 4.4），
+# 同一刻起再手画一圈强调（4.5）；另两张卡（连同它们的框）略压暗。
+# 分镜原来把来电卡的框放在 B18「A phone call」（P22:phone），协调者准许挪到 the phone call（分镜同步改了，见制作记录）。
+# 框和强调圈放在来电卡这一层、和卡同一个缩放（P22:best 放大 1.25，P22:same#2+0.06 缩回）：卡放大时框在卡外圈，不被卡盖住；
+# 小炸一盖，卡带着框缩回原位。
+# 压暗：两块中黑填色画在框这个元素里（路径各自的不透明度），不另起元素——观感检查按元素数画面事件，另起两层会让密度超过 36 个/分钟。
+# 它们跟着框一起放大 1.25，所以位置、大小先按 1.25 倒算回去，落到第 2、3 张卡上正好盖住（四周各多 4）。小炸一盖（P22:same#2+0.06）
+# 时 0.1 秒淡回，卡缩回才走了约 6%，压暗块跟着挪不到 2 像素；分镜对照把这次变化并进来电卡「缩小」那一下
+A1_AT = "P22:phone#2"
+A1_SCALE = {"keys": [{"t": "P22:best", "v": 1}, {"t": "P22:best+0.5", "v": 1.25, "ease": "cubic"},
+                     {"t": "P22:same#2+0.06", "v": 1.25}, {"t": "P22:same#2+0.46", "v": 1, "ease": "cubic"}]}
+A1_S = 1.25     # 框落下时（P22:phone#2）来电卡层的缩放
+A1_W, A_RING_W = 5, 3.5   # 来电卡框线宽、另两张卡框线宽（v7 第一版是 8 对 5，8 超出规范 T6）
+A1_DIM = 0.3    # 压暗不透明度（中黑）：卡面灰度在 80 上下，一压暗就掉到 70 以下、算进深色面积（0.25 和 0.36 差不到 0.2 个百分点），取 0.3，卡字仍清楚
+# v7：放大以卡宽 85% 处为轴（v6 是正中）：往左长、右边只多出约 8 像素（画布），加上框也不压第二张卡的 “Checks every 30 seconds”
+#     （v7 第一版按正中放大、框在卡外 26 像素，292.4 秒压掉了 “Ch” 和 “se”）；框和强调圈也收紧到卡边，右边不往外扩
+A1_ORIGIN = 0.85
+
+
+def a_card1_mark(cards, crop, K, AX, AY, color, s):
+    """来电卡的重框（框 + 强调圈 + 另两张卡的压暗），一个路径元素，放在来电卡上面"""
+    cx0, cy0 = (crop[0] + A1_ORIGIN * (crop[2] - crop[0])) * K, (crop[1] + crop[3]) / 2 * K   # 来电卡层的缩放中心（页内坐标）
+    x1, y1, x2, y2 = (v - o for v, o in zip(cards[0], (AX, AY, AX, AY)))
+    pad = 30
+    lx, ly, w, h = x1 - pad, y1 - pad, x2 - x1 + 2 * pad, y2 - y1 + 2 * pad
+    ox, oy = cx0 - lx, cy0 - ly                       # 缩放中心（元素内坐标）
+    box = sb.hand_rect(pad - 7, pad - 7, w - pad + 2, h - pad + 7, 221)
+    loop = sb.hand_rect(pad - 16, pad - 15, w - pad + 1, h - pad + 14, 231)
+    dim_op = {"keys": [{"t": 0, "v": 0}, {"t": 0.3, "v": A1_DIM, "ease": "cubic"},
+                       {"t": "P22:same#2+0.06", "v": A1_DIM}, {"t": "P22:same#2+0.16", "v": 0, "ease": "cubic"}]}
+    dims = []
+    for k in (1, 2):
+        a1, b1, a2, b2_ = (v - o for v, o in zip(cards[k], (AX + lx + 4, AY + ly + 4, AX + lx - 4, AY + ly - 4)))
+        qx1, qy1, qx2, qy2 = ox + (a1 - ox) / A1_S, oy + (b1 - oy) / A1_S, ox + (a2 - ox) / A1_S, oy + (b2_ - oy) / A1_S
+        dims.append({"d": f"M{qx1:.1f} {qy1:.1f}H{qx2:.1f}V{qy2:.1f}H{qx1:.1f}Z", "stroke": s["ink"], "strokeWidth": 0.5, "fill": s["ink"],
+                     "opacity": copy.deepcopy(dim_op)})
+    ring = {"type": "path", "id": "A-card1-ring", "x": round(lx, 2), "y": round(ly, 2), "width": round(w, 2), "height": round(h, 2),
+            "viewBox": f"0 0 {w:.2f} {h:.2f}", "at": A1_AT, "show": [{"from": 0}], "scale": A1_SCALE,
+            "style": {"transformOrigin": f"{ox:.1f}px {oy:.1f}px"},
+            "paths": [*dims,
+                      {"d": box, "stroke": color, "strokeWidth": A1_W, "linecap": "round", "linejoin": "round", "draw": sb.draw(0, 0.45)},
+                      {"d": loop, "stroke": color, "strokeWidth": 4.5, "linecap": "round", "linejoin": "round",
+                       "draw": {"keys": [{"t": 0, "v": 0}, {"t": 0.7, "v": 1, "ease": "cubic"}]}}]}
+    return [], [ring]
 
 
 # ================================================================ C 检查清单（02：235.6 秒，第 2 条拍大之后）
@@ -391,6 +443,10 @@ def station_C(d):
     rest["style"] = {**rest.get("style", {}), "transformOrigin": "0% 50%"}
     l2_old = jb.by_id(sb.C, "C-l2")
     l2 = note(d, 2, id="C-l2", at=l2_old["at"], scale=sb.keys((0, 1), (0.5, HERO[d])), style={"transformOrigin": "100% 50%"})
+    if d == "b2":
+        # 样片 v7（v6 独立复检第 3 项“右上角还露着半张纸条”）：放大的第 2 条留在原处，片尾整页取景时露在右上角。
+        # 套一层和其余便签同时、同距离往右滑的外层（id 归到 C-l-rest，分镜对照算同一次移位），移出片尾取景
+        l2 = {"type": "group", "id": "C-l-rest-l2", "x": 0, "y": 0, "translateX": copy.deepcopy(rest["translateX"]), "children": [l2]}
     els = [rest, l2]
     # 前景物件：只在 C 站这一镜停住时出现
     if d == "a":  # 画布（2427, 448）：② 压右上角、③ 压左上角；① 取景（右缘 2062）、④ 和 P22（上缘 1050 / 735 且右缘 1778）都看不到
@@ -622,11 +678,19 @@ ZIG_WALK = 320                   # 方向 B：开头小炸从右缘外走进来�
 # 镜头先停在开头这页，最后约 0.48 秒（2.95 秒起，到第 206 帧止）沿纸面往左平移一屏，落到 F0；主体第 0 帧（231.0 秒）接着从 F0 开始，
 # 不切、不淡。平移经过的主体内容按 231.0 秒那一刻的样子冻结摆进开头数据（freeze），和主体同一张画布、同一块纸纹。
 B2_F0 = (sb.F0[0] + sb.DX, sb.F0[1])          # 主体第一镜的镜头中心（右移后的画布坐标）
-B2_OCAM = (B2_F0[0] + 1920, B2_F0[1])         # 开头这页的镜头中心：F0 右边一屏
+# 样片 v7（v6 独立复检第 3 条）：v6 开头这页紧挨 F0 右边一屏，两张深色网页（F0 的开场页右缘约 1360、开头 Nightowl 左缘约 3066）
+# 只隔 1700，比一屏 1920 窄，平移到第 192 帧时左右各露一条深页（规范 T2）。开头这页再往右挪 280（隔约 1980）：
+# 右边的 Nightowl 先出右缘，左边的开场页才从左缘进来，中间几帧两张深页都不在画里
+B2_GAP = 280
+B2_OCAM = (B2_F0[0] + 1920 + B2_GAP, B2_F0[1])  # 开头这页的镜头中心：F0 右边一屏再加 B2_GAP
 B2_OREG = (B2_OCAM[0] - 960, B2_OCAM[1] - 540, 1920, 1080)
-B2_ZIG_OPEN = (B2_OREG[0] + 1724, B2_OREG[1] + 884)
-B2_ZIG_WALK = 200                # v6：小炸从右缘走进来 200（v5 是 320），早 0.25 秒站定托腮，平移开始前问号已经冒出来
-B2_PAN = (177, 206)              # 平移的起止帧（2.95 秒 → 3.433 秒，开头最后一帧）
+# 样片 v7（v6 独立复检第 2 条）：v6 起点的脚点只在开头取景右缘外 4 像素（镜头中心 3220、右缘 4180，起点 4184），身体左半边
+# 第 0 帧起就露在右缘（v5 修过的又回来了）。v7 脚点起在右缘外 124（镜头中心 3500、右缘 4460，起点 4584），整个人在画外；
+# 1.95 秒起步，走 280、0.7 秒（400 像素/秒），站定在右缘内 156（4304）。成片第 0–129 帧右侧进场区 0 像素，第 130 帧（2.17 秒）才进画
+B2_ZIG_OPEN = (B2_OREG[0] + 1764, B2_OREG[1] + 884)
+B2_ZIG_WALK = 280
+# 平移的起止帧（2.883 秒 → 3.433 秒，开头最后一帧）。v7 平移距离 1920 → 2200，多 4 帧，峰值速度和 v6 一样约 100 像素/帧
+B2_PAN = (173, 206)
 
 
 def station_open(d):
@@ -692,9 +756,10 @@ def station_open(d):
 # （v4 独立检查返修第 2 条）。改成两道荧光笔提前、1.95 秒前都画完，小炸 1.90 秒才从右缘外起步（起步后约 0.17 秒才露出第一像素，
 # 首次可见约 2.07 秒，以成片逐帧为准），2.70 秒站到静帧的位置开始托腮；之后只有星星贴纸轻转、小炸托腮问号浮动
 # 样片 v6：小炸 1.95 秒（两道荧光笔都画完）从右缘起步、走 200 像素，2.45 秒站定托腮（约 0.3 秒后冒问号），2.95 秒镜头开始往左平移
+# 样片 v7：起点挪到右缘外 124（v6 只在右缘外 4，第 0 帧起右缘就露半个人），1.95 秒起步、2.65 秒站定托腮，2.883 秒镜头开始平移
 OPEN_T = {"q": 0.00, "backing": 0.30, "nightwatch": 0.45, "pingpal": 0.60, "nightowl": 0.75, "pencil": 0.95, "name1": 1.00, "brief": 1.05,
           "fg-clip": 1.05, "name2": 1.08, "watch": 1.15, "name3": 1.16, "star1": 1.20, "brief-clip": 1.25, "note": 1.30, "star2": 1.30,
-          "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.55, "q-mark": 1.70, "zig": 1.95, "zig-in": 2.45, "end": 3.45}
+          "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.55, "q-mark": 1.70, "zig": 1.95, "zig-in": 2.65, "end": 3.45}
 
 
 def ks(*pairs, ease="cubic"):
@@ -828,6 +893,9 @@ def write_open(d):
     else:
         main = json.loads((ART / d / "data" / "layout.json").read_text())
         lo["canvas"] = copy.deepcopy(main["canvas"])
+        # v7：开头这页右挪 B2_GAP 后，小炸起点（x 4584）超出主体画布右边（4560）。只给开头这份数据把画布往右加宽，
+        # 纸纹从左上角平铺，和主体重合的部分逐像素一样
+        lo["canvas"]["width"] = max(lo["canvas"]["width"], B2_OREG[0] + B2_OREG[2] + 200)
         t0 = 231.0                                   # 主体第 0 帧
         # 只冻结落点那一镜（F0）里的主体元素：起点在 F0 右缘以右的不要。F0 右边那一屏纸在开头是开头这页（和 C 站同一块纸，
         # 两边从不同时入画），主体在那里的东西（如 C 站铅笔）不进开头

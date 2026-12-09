@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 第二期样片 P18–P22 从头重出：新素材 → 源数据和 data/ → 渲染开头 + 231.0–294.8 秒 → 音轨 → 样片。
 #   cd channels/raychui/episodes/02-impeccable/sample-p18-p22 && RAYCHUI_MEDIA_ROOT=… scripts/make.sh [--skip-assets]
-# 样片写到 $RAYCHUI_MEDIA_ROOT/episodes/02-impeccable/sample-p18-p22/02-impeccable-sample-p18-p22-<版本>.mp4（默认 v6，可设 SAMPLE_VERSION）；临时文件在 RAYCHUI_TMP，跑完删掉。
+# 样片写到 $RAYCHUI_MEDIA_ROOT/episodes/02-impeccable/sample-p18-p22/02-impeccable-sample-p18-p22-<版本>.mp4（默认 v7，可设 SAMPLE_VERSION）；临时文件在 RAYCHUI_TMP，跑完删掉。
 # v4 起：画面是美术方向 B2「剪报拼贴」（art/scripts/build.py b2 --sample 写进 source/layout.src.json），
 #        开头 00-hook（全片 0–3.45 秒，207 帧，画面在 art/b2-open/data）接在 231.0–294.8 秒前面，样片 67.25 秒。
 #        路线（镜头、小炸、音效、节拍）仍由 scripts/build.py 写，时间一处不变。
@@ -15,7 +15,7 @@ TMP_ROOT="${RAYCHUI_TMP:-/Volumes/MySSD/80-Runtime/tmp}"
 [[ "$TMP_ROOT" != /Volumes/* ]] || [ -d "/Volumes/$(echo "$TMP_ROOT" | cut -d/ -f3)" ] || { echo "临时目录所在的盘没挂载：$TMP_ROOT" >&2; exit 1; }
 WORK="$(mktemp -d "$TMP_ROOT/ep02-sample-p18-XXXX")"
 trap 'rm -rf "$WORK"' EXIT
-VERSION="${SAMPLE_VERSION:-v6}"
+VERSION="${SAMPLE_VERSION:-v7}"
 FILM="$RAYCHUI_MEDIA_ROOT/episodes/02-impeccable/sample-p18-p22/02-impeccable-sample-p18-p22-$VERSION.mp4"
 FROM=231.0 TO=294.8 FRAMES=13860-17687   # 帧 = 秒 × 60，共 3828 帧
 HEAD=0-3.45 HEAD_FRAMES=0-206            # 开头 207 帧（口播 0.04–3.44 秒那一句）

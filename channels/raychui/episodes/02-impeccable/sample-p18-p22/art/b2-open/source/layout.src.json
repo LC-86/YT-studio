@@ -1,7 +1,7 @@
 {
  "version": 1,
  "canvas": {
-  "width": 4560,
+  "width": 4660,
   "height": 2340,
   "color": "paper",
   "paper": {
@@ -18,7 +18,7 @@
    "id": "O",
    "title": "开头 3 秒",
    "region": {
-    "x": 2260,
+    "x": 2540,
     "y": 300,
     "width": 1920,
     "height": 1080
@@ -912,7 +912,7 @@
        "fn": "sin",
        "freq": 0.5,
        "amp": 4,
-       "from": "=2.45",
+       "from": "=2.65",
        "to": "=3.45"
       }
      },
@@ -957,7 +957,7 @@
        "fn": "sin",
        "freq": 0.5,
        "amp": 4,
-       "from": "=2.45",
+       "from": "=2.65",
        "to": "=3.45"
       }
      },
@@ -1403,7 +1403,7 @@
        "width": 211.27,
        "scale": 1,
        "style": {
-        "transformOrigin": "50% 50%"
+        "transformOrigin": "85% 50%"
        },
        "id": "A-card1"
       }
@@ -1661,101 +1661,110 @@
     },
     {
      "type": "group",
-     "x": 60,
-     "y": 224,
-     "width": 252,
-     "height": 116,
-     "rotate": 1.8,
+     "id": "C-l-rest-l2",
+     "x": 0,
+     "y": 0,
+     "translateX": 0,
      "children": [
       {
-       "type": "image",
-       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
-       "x": -32,
-       "y": -22,
-       "width": 330
-      },
-      {
-       "type": "image",
-       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
-       "x": -8,
-       "y": -2,
-       "width": 270
-      },
-      {
-       "type": "image",
-       "id": "C-l2-mark",
-       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-0.png",
-       "x": 42,
-       "y": 44,
-       "width": 196
-      },
-      {
-       "type": "text",
-       "text": "2",
-       "x": 14,
-       "y": 8,
-       "font": {
-        "family": "marker",
-        "size": 34,
-        "color": "#26231F",
-        "lineHeight": 1
+       "type": "group",
+       "x": 60,
+       "y": 224,
+       "width": 252,
+       "height": 116,
+       "rotate": 1.8,
+       "children": [
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -32,
+         "y": -22,
+         "width": 330
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": -8,
+         "y": -2,
+         "width": 270
+        },
+        {
+         "type": "image",
+         "id": "C-l2-mark",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-0.png",
+         "x": 42,
+         "y": 44,
+         "width": 196
+        },
+        {
+         "type": "text",
+         "text": "2",
+         "x": 14,
+         "y": 8,
+         "font": {
+          "family": "marker",
+          "size": 34,
+          "color": "#26231F",
+          "lineHeight": 1
+         }
+        },
+        {
+         "type": "text",
+         "text": "One clear hero",
+         "x": 46,
+         "y": 42,
+         "font": {
+          "family": "marker",
+          "size": 25,
+          "color": "#26231F",
+          "lineHeight": 1.12
+         },
+         "width": 200
+        },
+        {
+         "type": "part",
+         "part": "tape",
+         "x": 130,
+         "y": -12,
+         "width": 76,
+         "rotate": 2,
+         "params": {
+          "color": "kraft"
+         },
+         "z": 2
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip-shadow.png",
+         "x": 207.35,
+         "y": -56.17,
+         "width": 82.17,
+         "rotate": 8,
+         "style": {
+          "transformOrigin": "50% 50%"
+         },
+         "id": "C-l2-clip-shadow"
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip.png",
+         "x": 223,
+         "y": -47.04,
+         "width": 30,
+         "rotate": 8,
+         "style": {
+          "transformOrigin": "50% 50%"
+         },
+         "id": "C-l2-clip"
+        }
+       ],
+       "id": "C-l2",
+       "scale": 1,
+       "style": {
+        "transformOrigin": "100% 50%"
        }
-      },
-      {
-       "type": "text",
-       "text": "One clear hero",
-       "x": 46,
-       "y": 42,
-       "font": {
-        "family": "marker",
-        "size": 25,
-        "color": "#26231F",
-        "lineHeight": 1.12
-       },
-       "width": 200
-      },
-      {
-       "type": "part",
-       "part": "tape",
-       "x": 130,
-       "y": -12,
-       "width": 76,
-       "rotate": 2,
-       "params": {
-        "color": "kraft"
-       },
-       "z": 2
-      },
-      {
-       "type": "image",
-       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip-shadow.png",
-       "x": 207.35,
-       "y": -56.17,
-       "width": 82.17,
-       "rotate": 8,
-       "style": {
-        "transformOrigin": "50% 50%"
-       },
-       "id": "C-l2-clip-shadow"
-      },
-      {
-       "type": "image",
-       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip.png",
-       "x": 223,
-       "y": -47.04,
-       "width": 30,
-       "rotate": 8,
-       "style": {
-        "transformOrigin": "50% 50%"
-       },
-       "id": "C-l2-clip"
       }
-     ],
-     "id": "C-l2",
-     "scale": 1,
-     "style": {
-      "transformOrigin": "100% 50%"
-     }
+     ]
     },
     {
      "type": "group",
