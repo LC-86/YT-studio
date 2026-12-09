@@ -1,0 +1,36 @@
+Here's a Claude Code + Codex review setup where Claude writes the plan, Codex tears it apart, and Claude isn't allowed to stop until Codex signs off.
+It's a cross-model code review loop that runs before any code gets written, explained step by step.
+
+• Why a second model: a model checking its own plan uses the same assumptions that wrote it, so cross-model review catches what self-review misses.
+• The Claude Code Stop Hook as a gatekeeper: it blocks Claude from ending its turn until the approved marker sits at the end of the plan file.
+• The Codex code review skill: Claude sends the plan to Codex from the command line, read-only, and the two go back and forth until they agree.
+• Why one Codex conversation matters: round one finds the main problems, round two checks the fixes, and a 3-round cap made things worse.
+• From review trick to harness: an AI code review workflow that replaces copy-pasting feedback between two chat windows.
+
+Watch next
+• How one builder merged 2,500 AI PRs in a month: https://youtu.be/VF3tXDc4A1s
+• Why your Codex briefs shouldn't look like ChatGPT prompts: https://youtu.be/thaRy7NHyN8
+• More breakdowns like this in the "Claude Code & Codex Tips" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Claude Writes, Codex Reviews
+0:32 Why a Second Model Catches More
+2:22 The Human Copy-Paste Bridge
+3:49 Author, Reviewer, Gatekeeper
+4:48 How the Claude Code Stop Hook Decides
+6:07 The Codex Code Review Loop in 5 Steps
+7:32 Round Two Is the Check, Not a Round Cap
+9:19 What a Second Model Actually Catches
+10:28 Build a Harness, Not Just a Review
+
+Sources
+• The setup is retold from one developer's own account of their Claude Code + Codex workflow.
+
+Notes
+The review setup, the five-step loop, the two-round pattern, the removed 3-round cap, the roughly 80% estimate, and the Plan B review with ten errors are retold from that developer's account; no side-by-side test was run. The checkout overselling plan is a hypothetical. The chat windows, plan files, marker line, and review lists on screen are illustrations made for this video, not recordings of real sessions. Models and tools change over time.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#ClaudeCodeCodexReview #ClaudeCode #AICodeReview #Codex

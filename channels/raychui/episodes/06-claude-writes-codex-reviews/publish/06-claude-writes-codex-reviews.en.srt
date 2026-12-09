@@ -1,0 +1,1264 @@
+1
+00:00:00,040 --> 00:00:01,330
+Claude writes the plan.
+
+2
+00:00:01,490 --> 00:00:02,900
+Codex tears it apart.
+
+3
+00:00:03,060 --> 00:00:06,630
+And Claude isn't allowed to stop until
+Codex signs off on that plan.
+
+4
+00:00:06,970 --> 00:00:10,780
+That's a code review setup one developer
+built with Claude Code.
+
+5
+00:00:10,920 --> 00:00:13,470
+And the review happens before Claude
+touches the code.
+
+6
+00:00:13,760 --> 00:00:15,240
+It ended two bad habits.
+
+7
+00:00:15,400 --> 00:00:18,100
+Copying feedback between two chat windows
+by hand.
+
+8
+00:00:18,220 --> 00:00:20,750
+And skipping review because "this one's
+probably fine."
+
+9
+00:00:21,250 --> 00:00:24,600
+By the end, you'll know exactly when
+Claude is allowed to stop.
+
+10
+00:00:24,820 --> 00:00:27,440
+And you'll see what finally made these
+reviews end.
+
+11
+00:00:27,440 --> 00:00:29,530
+Hint: it isn't a round limit.
+
+12
+00:00:29,720 --> 00:00:32,030
+In fact, a round limit made things worse.
+
+13
+00:00:32,530 --> 00:00:35,120
+Why not just ask Claude to check its own
+work?
+
+14
+00:00:35,450 --> 00:00:36,640
+Start with the problem.
+
+15
+00:00:36,770 --> 00:00:38,960
+AI has made software cheaper to build.
+
+16
+00:00:39,150 --> 00:00:43,550
+With vibe coding, you describe an app in
+one sentence, and AI builds it.
+
+17
+00:00:43,930 --> 00:00:47,010
+But whichever model you use, something
+always gets missed.
+
+18
+00:00:47,250 --> 00:00:48,800
+A rare case nobody thought of.
+
+19
+00:00:49,150 --> 00:00:50,450
+A boundary nobody handled.
+
+20
+00:00:50,950 --> 00:00:54,430
+So you point out the bug, it fixes it, and
+a new one appears.
+
+21
+00:00:54,710 --> 00:00:56,950
+That back-and-forth is where all the time
+goes.
+
+22
+00:00:57,450 --> 00:01:00,070
+Here's why a self-check doesn't fix it.
+
+23
+00:01:00,290 --> 00:01:03,810
+Read your own writing three times, and
+you'll still miss a typo.
+
+24
+00:01:03,930 --> 00:01:06,790
+Hand it to someone else, and they spot it
+in a second.
+
+25
+00:01:07,080 --> 00:01:10,010
+A model reading its own plan has the same
+problem.
+
+26
+00:01:10,180 --> 00:01:14,100
+It checks the plan with the same brain and
+the same assumptions that wrote it.
+
+27
+00:01:14,320 --> 00:01:15,620
+Of course it looks fine.
+
+28
+00:01:16,120 --> 00:01:19,710
+So the developer asks a second model to
+review the plan.
+
+29
+00:01:19,940 --> 00:01:21,400
+That's cross-model review.
+
+30
+00:01:21,620 --> 00:01:23,640
+The developer used to stick with Claude.
+
+31
+00:01:23,800 --> 00:01:27,240
+When Claude seemed to get worse for a
+while, they switched to Codex.
+
+32
+00:01:27,450 --> 00:01:29,660
+Then Codex showed weak spots of its own.
+
+33
+00:01:29,810 --> 00:01:30,790
+So why pick one?
+
+34
+00:01:30,990 --> 00:01:31,530
+Use both.
+
+35
+00:01:32,030 --> 00:01:34,400
+In this setup, Claude is the main partner.
+
+36
+00:01:34,630 --> 00:01:38,740
+The developer talks ideas through with
+Claude, and Claude writes the plan.
+
+37
+00:01:38,980 --> 00:01:41,230
+Codex has one job: find what's wrong.
+
+38
+00:01:41,440 --> 00:01:43,000
+Their analogy is a classroom.
+
+39
+00:01:43,180 --> 00:01:45,090
+Claude is the student who comes second.
+
+40
+00:01:45,330 --> 00:01:48,660
+Fun to work with, gets your ideas,
+sometimes surprises you.
+
+41
+00:01:48,920 --> 00:01:50,100
+But it misses details.
+
+42
+00:01:50,360 --> 00:01:51,380
+Codex comes first.
+
+43
+00:01:51,680 --> 00:01:52,960
+Talking to it is boring.
+
+44
+00:01:53,170 --> 00:01:54,020
+No spark at all.
+
+45
+00:01:54,300 --> 00:01:57,390
+But it's steady, especially on complex
+behind-the-scenes logic.
+
+46
+00:01:57,890 --> 00:02:03,140
+For the reviewer seat, the developer wants
+the boring one who, in their words, never
+gets it wrong.
+
+47
+00:02:03,480 --> 00:02:06,710
+Let the fun, slightly careless one handle
+ideas up front.
+
+48
+00:02:06,960 --> 00:02:08,260
+You can flip the roles, too.
+
+49
+00:02:08,560 --> 00:02:10,840
+Codex is cheaper, the developer points
+out.
+
+50
+00:02:11,140 --> 00:02:12,810
+Strengths also differ with training.
+
+51
+00:02:13,030 --> 00:02:16,280
+In their experience, Codex's page designs
+can be painful to look at.
+
+52
+00:02:16,650 --> 00:02:18,620
+Gemini and Claude do better there.
+
+53
+00:02:18,870 --> 00:02:20,890
+So a second model doesn't just check
+again.
+
+54
+00:02:21,030 --> 00:02:21,810
+It checks differently.
+
+55
+00:02:22,310 --> 00:02:23,770
+Did the manual version work?
+
+56
+00:02:24,060 --> 00:02:24,470
+Yes.
+
+57
+00:02:24,710 --> 00:02:25,420
+Did it scale?
+
+58
+00:02:25,680 --> 00:02:26,020
+No.
+
+59
+00:02:26,170 --> 00:02:27,370
+Claude writes a plan.
+
+60
+00:02:27,520 --> 00:02:31,290
+The developer copies the whole thing into
+Codex and asks for a review.
+
+61
+00:02:31,460 --> 00:02:33,360
+Codex sends back a list of feedback.
+
+62
+00:02:33,510 --> 00:02:35,450
+That goes back to Claude for fixes.
+
+63
+00:02:35,630 --> 00:02:38,270
+The fixed plan goes back to Codex for
+another look.
+
+64
+00:02:38,480 --> 00:02:40,870
+Round after round, until both sides agree.
+
+65
+00:02:41,370 --> 00:02:42,030
+Did it help?
+
+66
+00:02:42,220 --> 00:02:45,200
+The developer never ran a proper
+side-by-side test.
+
+67
+00:02:45,390 --> 00:02:47,430
+But in their experience, it clearly
+helped.
+
+68
+00:02:47,750 --> 00:02:49,670
+The code came out better organized.
+
+69
+00:02:49,830 --> 00:02:51,760
+There was less mess to clean up later.
+
+70
+00:02:52,120 --> 00:02:55,250
+And they felt they were fixing bugs far
+less often afterward.
+
+71
+00:02:55,750 --> 00:02:57,800
+The problem was the person in the middle.
+
+72
+00:02:57,930 --> 00:03:00,160
+They had become a human copy-paste bridge.
+
+73
+00:03:00,350 --> 00:03:02,490
+With one task at a time, that's fine.
+
+74
+00:03:02,690 --> 00:03:03,760
+Slow, but fine.
+
+75
+00:03:04,170 --> 00:03:07,110
+Then they started running tasks in
+parallel with worktrees.
+
+76
+00:03:07,320 --> 00:03:12,720
+A worktree is a separate working folder
+for the same project, so several features
+can be built at once.
+
+77
+00:03:13,050 --> 00:03:16,020
+Now three or four plans each need several
+rounds of review.
+
+78
+00:03:16,260 --> 00:03:18,360
+Everything waits on one person's copy and
+paste.
+
+79
+00:03:18,640 --> 00:03:22,420
+Just switching between all those plans was
+enough to drive the developer up the wall.
+
+80
+00:03:22,920 --> 00:03:24,400
+And sometimes they got lazy.
+
+81
+00:03:24,560 --> 00:03:26,220
+A plan looked small and simple.
+
+82
+00:03:26,380 --> 00:03:30,060
+One glance, "this one's probably fine,"
+and the review got skipped.
+
+83
+00:03:30,200 --> 00:03:32,330
+Guess which plans caused the trouble
+later?
+
+84
+00:03:32,530 --> 00:03:33,300
+Exactly those.
+
+85
+00:03:33,800 --> 00:03:35,910
+Skipping review saved five minutes.
+
+86
+00:03:36,120 --> 00:03:38,760
+Cleaning up afterward often cost an hour
+or two.
+
+87
+00:03:39,260 --> 00:03:40,970
+That's where the whole system started.
+
+88
+00:03:41,080 --> 00:03:42,690
+Human discipline doesn't hold up.
+
+89
+00:03:42,830 --> 00:03:44,420
+So don't rely on remembering.
+
+90
+00:03:44,560 --> 00:03:48,910
+Make the review happen automatically,
+every time, whether you feel like it or
+not.
+
+91
+00:03:49,410 --> 00:03:50,960
+What does that system look like?
+
+92
+00:03:51,170 --> 00:03:54,370
+Forget the code for a minute and picture a
+publishing house.
+
+93
+00:03:54,760 --> 00:03:57,610
+First, there's the author, who writes the
+manuscript.
+
+94
+00:03:57,880 --> 00:03:59,920
+Second, there's a gatekeeper at the door.
+
+95
+00:04:00,220 --> 00:04:02,260
+The gatekeeper checks one thing only.
+
+96
+00:04:02,430 --> 00:04:03,930
+Is there an "approved" stamp on it?
+
+97
+00:04:04,100 --> 00:04:06,770
+No stamp, and the manuscript doesn't leave
+the building.
+
+98
+00:04:07,270 --> 00:04:08,750
+So how do you get the stamp?
+
+99
+00:04:09,050 --> 00:04:11,170
+From the third person, the reviewer.
+
+100
+00:04:11,360 --> 00:04:13,030
+The reviewer raises problems.
+
+101
+00:04:13,190 --> 00:04:16,630
+The author either fixes each one or argues
+back with a reason.
+
+102
+00:04:16,780 --> 00:04:18,500
+Then the reviewer reads it again.
+
+103
+00:04:18,650 --> 00:04:21,410
+Only when both agree does the reviewer
+stamp it.
+
+104
+00:04:21,610 --> 00:04:24,330
+The gatekeeper sees the stamp and opens
+the door.
+
+105
+00:04:24,510 --> 00:04:27,500
+And the boss, that's you, only sees the
+final draft.
+
+106
+00:04:27,690 --> 00:04:29,410
+All the arguing happens without you.
+
+107
+00:04:29,910 --> 00:04:31,600
+Now swap in the real names.
+
+108
+00:04:31,820 --> 00:04:33,110
+The author is Claude.
+
+109
+00:04:33,210 --> 00:04:34,800
+The reviewer is Codex.
+
+110
+00:04:34,960 --> 00:04:37,200
+The gatekeeper is something called a Stop
+Hook.
+
+111
+00:04:37,400 --> 00:04:38,100
+And the stamp?
+
+112
+00:04:38,230 --> 00:04:41,070
+It's just a line of text at the end of the
+plan file.
+
+113
+00:04:41,200 --> 00:04:42,720
+The developer calls it the marker.
+
+114
+00:04:43,220 --> 00:04:45,650
+That's the setup, and the good part is
+next.
+
+115
+00:04:45,890 --> 00:04:48,370
+If you like breakdowns like this,
+subscribe.
+
+116
+00:04:48,870 --> 00:04:51,100
+So how does the gatekeeper decide?
+
+117
+00:04:51,380 --> 00:04:52,720
+Start with the Stop Hook.
+
+118
+00:04:52,930 --> 00:04:54,690
+It's a feature in Claude Code.
+
+119
+00:04:54,790 --> 00:04:59,490
+It runs every time Claude tries to finish
+its turn and hand control back to you.
+
+120
+00:04:59,680 --> 00:05:02,100
+At that moment, the hook has two choices.
+
+121
+00:05:02,230 --> 00:05:03,710
+Let the turn end normally.
+
+122
+00:05:03,850 --> 00:05:06,820
+Or keep Claude going, and send it a
+message instead.
+
+123
+00:05:06,940 --> 00:05:10,470
+Claude reads that message as a new
+instruction and keeps working.
+
+124
+00:05:10,970 --> 00:05:16,460
+Blocking the stop, then telling Claude
+what to do next: that combination makes
+the whole system work.
+
+125
+00:05:16,690 --> 00:05:18,980
+In this setup, the hook does three things.
+
+126
+00:05:19,270 --> 00:05:22,720
+One: did Claude write an implementation
+plan during this turn?
+
+127
+00:05:22,910 --> 00:05:26,740
+That's the step-by-step plan for a change,
+written before any coding.
+
+128
+00:05:26,970 --> 00:05:30,810
+Two: if so, the hook looks for the marker
+at the end of that file.
+
+129
+00:05:30,960 --> 00:05:36,940
+Three: if the marker's missing, the hook
+keeps Claude working and tells it to run
+the Codex review skill.
+
+130
+00:05:37,250 --> 00:05:39,310
+That's a set of written review
+instructions.
+
+131
+00:05:39,810 --> 00:05:41,500
+Notice what the hook doesn't do.
+
+132
+00:05:41,690 --> 00:05:43,130
+It doesn't review anything.
+
+133
+00:05:43,390 --> 00:05:44,310
+It only blocks.
+
+134
+00:05:44,510 --> 00:05:47,510
+The hook and the skill never deal with
+each other directly.
+
+135
+00:05:47,700 --> 00:05:49,380
+The marker is the only link.
+
+136
+00:05:49,650 --> 00:05:51,430
+The hook only trusts the marker.
+
+137
+00:05:51,620 --> 00:05:54,380
+And the marker only gets written after a
+review passes.
+
+138
+00:05:54,880 --> 00:05:56,150
+Why split it in two?
+
+139
+00:05:56,280 --> 00:05:58,420
+So each part can be fixed on its own.
+
+140
+00:05:58,590 --> 00:06:03,370
+If blocking fails, or Claude acts
+strangely after being blocked, you fix the
+hook.
+
+141
+00:06:03,760 --> 00:06:07,330
+If the reviews are weak, you fix the
+review method in the skill.
+
+142
+00:06:07,830 --> 00:06:12,000
+Once Claude is blocked, how do Claude and
+Codex actually trade feedback?
+
+143
+00:06:12,250 --> 00:06:13,540
+That's the skill's job.
+
+144
+00:06:13,740 --> 00:06:16,490
+A skill is a set of instructions Claude
+can read.
+
+145
+00:06:16,630 --> 00:06:18,180
+This one is a review method.
+
+146
+00:06:18,380 --> 00:06:21,630
+It tells Claude to send the plan to Codex
+from the command line.
+
+147
+00:06:21,810 --> 00:06:23,990
+Codex can read it, but not change it.
+
+148
+00:06:24,220 --> 00:06:28,260
+The prompt opens with, "You are
+peer-reviewing a spec or plan document."
+
+149
+00:06:28,460 --> 00:06:30,270
+Codex reviews it and replies.
+
+150
+00:06:30,770 --> 00:06:32,610
+Here's the full loop in five steps.
+
+151
+00:06:32,880 --> 00:06:35,530
+One: Claude finishes a plan and tries to
+stop.
+
+152
+00:06:35,990 --> 00:06:40,640
+Two: the Stop Hook checks the end of the
+file, finds no marker, and blocks.
+
+153
+00:06:40,990 --> 00:06:45,650
+Three: following the hook's message,
+Claude starts the review skill and calls
+Codex.
+
+154
+00:06:46,100 --> 00:06:48,210
+Four: the two models go back and forth.
+
+155
+00:06:48,650 --> 00:06:52,070
+Claude fixes what needs fixing and
+explains why the rest should stay.
+
+156
+00:06:52,590 --> 00:06:55,510
+This continues until they agree and Codex
+approves the plan.
+
+157
+00:06:56,000 --> 00:06:58,840
+Five: Claude adds the marker to the end of
+the file.
+
+158
+00:06:59,270 --> 00:07:00,640
+Now the hook lets Claude stop.
+
+159
+00:07:01,140 --> 00:07:02,260
+And the developer?
+
+160
+00:07:02,490 --> 00:07:04,950
+They just wait for Claude and Codex to
+finish.
+
+161
+00:07:05,250 --> 00:07:07,490
+Then they start building from the approved
+plan.
+
+162
+00:07:07,990 --> 00:07:10,880
+There's one rule this developer found
+matters most.
+
+163
+00:07:11,070 --> 00:07:13,420
+Passing doesn't mean "we talked for three
+rounds."
+
+164
+00:07:13,560 --> 00:07:15,750
+It means the two models actually agree.
+
+165
+00:07:15,940 --> 00:07:18,450
+Codex can't nod along just to finish
+faster.
+
+166
+00:07:18,610 --> 00:07:21,400
+Claude can't pretend a problem isn't there
+just to get through.
+
+167
+00:07:21,600 --> 00:07:25,070
+On every disputed point, Codex has to take
+a clear position.
+
+168
+00:07:25,230 --> 00:07:26,980
+Either it's convinced, and says so.
+
+169
+00:07:27,140 --> 00:07:30,400
+Or it holds its ground and explains
+exactly what it's holding out for.
+
+170
+00:07:30,550 --> 00:07:32,090
+No agreement, no stopping.
+
+171
+00:07:32,590 --> 00:07:34,220
+Can a loop like this ever stop?
+
+172
+00:07:34,490 --> 00:07:35,250
+Here's the catch.
+
+173
+00:07:35,500 --> 00:07:39,990
+Hand an AI a plan that's already good, and
+it will still find a problem or two.
+
+174
+00:07:40,360 --> 00:07:44,660
+Maybe it lacks context, so it flags a
+deliberate design choice as a bug.
+
+175
+00:07:45,090 --> 00:07:48,510
+Or it chases perfection and pushes you
+into over-engineering.
+
+176
+00:07:49,010 --> 00:07:52,290
+The developer puts it down to a tendency
+called sycophancy.
+
+177
+00:07:52,710 --> 00:07:54,050
+Models want to please you.
+
+178
+00:07:54,350 --> 00:07:57,370
+Whatever task you give them, they try hard
+to deliver.
+
+179
+00:07:57,610 --> 00:08:01,400
+So when you ask for a review, they'll make
+sure to find you some problems.
+
+180
+00:08:01,770 --> 00:08:03,610
+Ask for flaws, get flaws.
+
+181
+00:08:03,770 --> 00:08:05,450
+So how does this loop ever end?
+
+182
+00:08:05,950 --> 00:08:11,100
+The key is that this developer keeps one
+single Codex conversation for the whole
+review.
+
+183
+00:08:11,320 --> 00:08:12,930
+No fresh session each round.
+
+184
+00:08:13,120 --> 00:08:17,310
+Start a new chat every round, and Codex
+can't see what it flagged before.
+
+185
+00:08:17,480 --> 00:08:20,720
+Each round, it can dig up a pile of new,
+minor nitpicks.
+
+186
+00:08:20,950 --> 00:08:22,620
+You'll never run out of things to fix.
+
+187
+00:08:22,880 --> 00:08:24,540
+That's over-engineering with no end.
+
+188
+00:08:24,730 --> 00:08:27,580
+In the same chat, Codex can follow up on
+its own feedback.
+
+189
+00:08:27,910 --> 00:08:30,790
+Round one is for finding the main
+problems, all at once.
+
+190
+00:08:31,130 --> 00:08:32,060
+Claude fixes them.
+
+191
+00:08:32,490 --> 00:08:36,620
+In round two, Codex checks whether Claude
+fixed those issues, and fixed them right.
+
+192
+00:08:36,870 --> 00:08:38,250
+Then it moves toward agreement.
+
+193
+00:08:38,750 --> 00:08:41,420
+It doesn't invent fresh problems just to
+have something to say.
+
+194
+00:08:41,920 --> 00:08:43,210
+The trade-off is real.
+
+195
+00:08:43,350 --> 00:08:47,310
+If Codex misses something in round one, a
+key bug might slip through.
+
+196
+00:08:47,490 --> 00:08:52,430
+But this developer estimates the setup
+already handles about eighty percent of
+the problems.
+
+197
+00:08:52,580 --> 00:08:54,260
+And it saves them a lot of time.
+
+198
+00:08:54,420 --> 00:08:57,710
+They want Codex to catch the problems that
+matter, once.
+
+199
+00:08:57,900 --> 00:08:59,610
+Not to keep them company forever.
+
+200
+00:09:00,110 --> 00:09:02,050
+Remember the round limit from the start?
+
+201
+00:09:02,160 --> 00:09:06,020
+The first version of this setup had one:
+three rounds, maximum.
+
+202
+00:09:06,260 --> 00:09:07,150
+It backfired.
+
+203
+00:09:07,280 --> 00:09:13,850
+By round three, solved or not, the review
+would wave the plan through, pretending
+everything was fine, just to finish.
+
+204
+00:09:14,180 --> 00:09:15,520
+That defeated the whole point.
+
+205
+00:09:15,720 --> 00:09:16,780
+So the limit came out.
+
+206
+00:09:16,910 --> 00:09:19,010
+There's only one standard now: agreement.
+
+207
+00:09:19,510 --> 00:09:21,570
+What does a second model actually catch?
+
+208
+00:09:21,730 --> 00:09:22,780
+Here's a hypothetical.
+
+209
+00:09:22,940 --> 00:09:26,590
+Say you ask Claude to plan the checkout
+feature for an online store.
+
+210
+00:09:26,750 --> 00:09:27,890
+The plan looks polished.
+
+211
+00:09:28,090 --> 00:09:30,830
+One line says the feature must never
+oversell.
+
+212
+00:09:30,990 --> 00:09:33,130
+The same item can't go to two buyers.
+
+213
+00:09:33,310 --> 00:09:34,380
+Sounds complete, right?
+
+214
+00:09:34,880 --> 00:09:35,880
+Now look closer.
+
+215
+00:09:36,070 --> 00:09:37,860
+Nowhere does the plan say how.
+
+216
+00:09:38,050 --> 00:09:39,020
+One item left.
+
+217
+00:09:39,230 --> 00:09:41,700
+Two people press "Buy" at the same
+instant.
+
+218
+00:09:41,950 --> 00:09:42,520
+Who gets it?
+
+219
+00:09:42,730 --> 00:09:44,440
+And how is the other buyer stopped?
+
+220
+00:09:44,690 --> 00:09:45,840
+The plan never says.
+
+221
+00:09:46,020 --> 00:09:49,390
+Maybe Claude's session had grown so long
+that details got dropped.
+
+222
+00:09:49,670 --> 00:09:52,970
+Or maybe models are just careless with
+edge cases like this.
+
+223
+00:09:53,430 --> 00:09:56,410
+Either way, a second model takes a fresh
+look at the plan.
+
+224
+00:09:56,410 --> 00:09:58,450
+That makes it more likely to catch the
+gap.
+
+225
+00:09:58,820 --> 00:10:00,810
+That's the real value of the whole system.
+
+226
+00:10:01,310 --> 00:10:03,770
+Gaps like this show up in real reviews,
+too.
+
+227
+00:10:03,930 --> 00:10:08,630
+The developer showed one where Claude
+admitted it had rushed a plan called Plan
+B.
+
+228
+00:10:08,790 --> 00:10:12,760
+Claude had relied on memory instead of
+checking the real codebase first.
+
+229
+00:10:13,020 --> 00:10:15,220
+Codex's first round caught ten errors.
+
+230
+00:10:15,390 --> 00:10:17,570
+Most were basic mistakes, not polish.
+
+231
+00:10:17,730 --> 00:10:20,530
+The first one was how the plan described a
+Segment object.
+
+232
+00:10:20,800 --> 00:10:24,480
+It named the fields start seconds and end
+seconds, both optional.
+
+233
+00:10:24,660 --> 00:10:28,170
+The real code used start sec and end sec,
+with a default of zero.
+
+234
+00:10:28,670 --> 00:10:30,170
+Is this just a review trick?
+
+235
+00:10:30,400 --> 00:10:32,360
+This developer sees something bigger.
+
+236
+00:10:32,530 --> 00:10:33,730
+They're building a harness.
+
+237
+00:10:33,920 --> 00:10:37,430
+A harness is the whole working environment
+you wrap around an AI.
+
+238
+00:10:37,630 --> 00:10:40,120
+Its limits, its process, its tools.
+
+239
+00:10:40,270 --> 00:10:45,750
+Picture a boss setting up a comfy office,
+with a snack corner and a break room, so
+people work better.
+
+240
+00:10:45,870 --> 00:10:48,660
+A harness is that office, built for your
+AI agent.
+
+241
+00:10:49,160 --> 00:10:50,730
+Look at the three parts again.
+
+242
+00:10:50,900 --> 00:10:52,660
+The Stop Hook is the enforcement.
+
+243
+00:10:52,940 --> 00:10:55,690
+It keeps Claude working until the review
+passes.
+
+244
+00:10:55,950 --> 00:10:57,160
+No room to slack off.
+
+245
+00:10:57,330 --> 00:10:58,450
+The skill is the method.
+
+246
+00:10:58,880 --> 00:11:00,750
+It tells Claude how to run the review.
+
+247
+00:11:00,990 --> 00:11:02,290
+The marker is the handshake.
+
+248
+00:11:02,640 --> 00:11:04,430
+It tells the hook the plan passed.
+
+249
+00:11:04,900 --> 00:11:06,930
+Cross-model review is just one piece.
+
+250
+00:11:07,500 --> 00:11:11,760
+You can wrap the same idea around anything
+you know you should do, but often skip.
+
+251
+00:11:12,260 --> 00:11:13,760
+And it doesn't have to be fancy.
+
+252
+00:11:13,760 --> 00:11:19,750
+Like a good product, it can be quiet and
+simple, as long as it removes one small,
+annoying step.
+
+253
+00:11:20,030 --> 00:11:25,880
+For this developer, the Stop Hook just
+meant no more copying and pasting feedback
+between chats.
+
+254
+00:11:26,100 --> 00:11:28,300
+That alone made them a lot more
+productive.
+
+255
+00:11:28,800 --> 00:11:33,900
+So when AI keeps producing weak work,
+don't just jump in and rescue it every
+time.
+
+256
+00:11:34,500 --> 00:11:35,760
+Ask a different question.
+
+257
+00:11:36,240 --> 00:11:37,980
+Why did my system let this through?
+
+258
+00:11:38,370 --> 00:11:41,550
+Then close that gap in the system, so it
+doesn't happen again.
+
+259
+00:11:42,050 --> 00:11:44,240
+This matters most if you build alone.
+
+260
+00:11:44,400 --> 00:11:46,200
+No coworker reviews your code.
+
+261
+00:11:46,330 --> 00:11:47,680
+Nobody guards the gate.
+
+262
+00:11:47,910 --> 00:11:50,610
+But you can build a system that plays that
+coworker.
+
+263
+00:11:50,840 --> 00:11:54,910
+It never gets tired, never slacks off, and
+stands guard around the clock.
+
+264
+00:11:55,110 --> 00:11:57,410
+One person, with a whole team's worth of
+checks.
+
+265
+00:11:57,910 --> 00:12:02,810
+So next time a review loop drags on, or
+lets junk through, check three things.
+
+266
+00:12:03,050 --> 00:12:05,840
+Does the hook check for the marker before
+Claude can stop?
+
+267
+00:12:06,010 --> 00:12:08,190
+Does the reviewer keep one conversation?
+
+268
+00:12:08,300 --> 00:12:10,080
+And is agreement the only way out?
+
+269
+00:12:10,270 --> 00:12:12,000
+That's the whole setup in three checks.
+
+270
+00:12:12,190 --> 00:12:14,790
+So don't just pray your AI won't make
+mistakes.
+
+271
+00:12:14,990 --> 00:12:18,850
+Build an environment where it's allowed to
+make them, and where the harness catches
+them.
+
+272
+00:12:19,130 --> 00:12:20,200
+Here's my question for you.
+
+273
+00:12:20,480 --> 00:12:21,750
+Who gets your reviewer seat?
+
+274
+00:12:21,970 --> 00:12:24,160
+Claude, the likable student who comes
+second?
+
+275
+00:12:24,420 --> 00:12:26,910
+Or Codex, the boring one who comes first?
+
+276
+00:12:27,130 --> 00:12:28,390
+Tell me why in the comments.
+
+277
+00:12:32,990 --> 00:12:39,280
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+278
+00:12:39,280 --> 00:12:42,760
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+279
+00:12:42,760 --> 00:12:43,826
+See you next time.
