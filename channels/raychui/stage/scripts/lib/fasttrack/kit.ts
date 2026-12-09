@@ -32,9 +32,10 @@ export class Kit {
   }
 
   /** 纸张贴图：P 型纸张 + 单独的 S2 投影图（颜色 40,30,20，42%，模糊 12，四周大 30，偏移 6,10） */
-  sheet(paper: Paper, w: number, h: number, seed: number) {
-    const name = `sheet-${paper}-${Math.round(w)}x${Math.round(h)}-${seed}`;
-    this.props.set(name, {kind: "sheet", paper, width: Math.round(w), height: Math.round(h), seed});
+  /** label：写进贴图右下角的角标（画面像素），和纸算一件东西 */
+  sheet(paper: Paper, w: number, h: number, seed: number, label?: {text: string; size: number; right: number; bottom: number; color: string}) {
+    const name = `sheet-${paper}-${Math.round(w)}x${Math.round(h)}-${seed}${label ? `-${label.text.toLowerCase().replace(/[^a-z0-9]+/g, "")}` : ""}`;
+    this.props.set(name, {kind: "sheet", paper, width: Math.round(w), height: Math.round(h), seed, ...(label ? {label} : {})});
     return {src: `${this.propsDir}/${name}.png`, shadow: `${this.propsDir}/${name}-shadow.png`};
   }
 
@@ -55,9 +56,10 @@ export type Paper = "kraft" | "news" | "lined" | "cream" | "kraft-board";
 /** 一张贴在底纸上的纸：投影 → 纸 → 内容 → 胶带（层叠次序 L3） */
 export const paper = (
   kit: Kit,
-  o: {id: string; paper: Paper; x: number; y: number; w: number; h: number; seed: number; rotate?: number; tapes?: number; children?: El[]; tapeAt?: "corners" | "top"},
+  o: {id: string; paper: Paper; x: number; y: number; w: number; h: number; seed: number; rotate?: number; tapes?: number; children?: El[]; tapeAt?: "corners" | "top"; label?: string},
 ): El => {
-  const img = kit.sheet(o.paper, o.w, o.h, o.seed);
+  // 角标字号按画面像素写，贴图按纸的宽高（画布换算前的数）出，所以直接用画面字号
+  const img = kit.sheet(o.paper, o.w, o.h, o.seed, o.label ? {text: o.label, size: SIZE.illustration.font, right: 18, bottom: 4, color: "#4A4238"} : undefined);
   const tapes: El[] = [];
   const n = o.tapes ?? (o.w >= 300 ? 2 : 1);
   const tw = Math.max(64, Math.min(150, o.w * 0.28));

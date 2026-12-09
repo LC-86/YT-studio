@@ -93,6 +93,17 @@ def edge_poly(w: int, h: int, amp: float, seed: int) -> list[tuple[float, float]
     return pts
 
 
+def stamp_label(img: Image.Image, label: dict) -> None:
+    """把角标（如 Illustration）直接写进纸张贴图的右下角：手写体 Kalam Bold，和纸是一件东西。"""
+    from PIL import ImageDraw, ImageFont
+    font = ImageFont.truetype(str(MEDIA / "stage/fonts/Kalam-Bold.ttf"), label["size"] * SCALE)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = d.textbbox((0, 0), label["text"], font=font)
+    x = img.width - label["right"] * SCALE - (x1 - x0) - x0
+    y = img.height - label["bottom"] * SCALE - (y1 - y0) - y0
+    d.text((x, y), label["text"], font=font, fill=label["color"])
+
+
 def sheet(paper: str, width: int, height: int, seed: int) -> tuple[Image.Image, Image.Image]:
     p = PAPERS[paper]
     w, h = width * SCALE, height * SCALE
@@ -361,6 +372,8 @@ def main() -> None:
         kind = spec["kind"]
         if kind == "sheet":
             img, sh = sheet(spec["paper"], spec["width"], spec["height"], spec["seed"])
+            if spec.get("label"):
+                stamp_label(img, spec["label"])
             img.save(out_root / f"{name}.png")
             sh.save(out_root / f"{name}-shadow.png")
         elif kind == "mockup":

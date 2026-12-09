@@ -5,7 +5,7 @@
 // 统计口径（和 check look --pacing 一致）：每个元素的第一次动画算一个画面事件。
 // 所以“已有元素的变化”（长大、缩小变淡）都套一层只管这件事的外框，子元素不另起动画。
 import type {HookData, Mockup, ScoreboardData, StepsData} from "./spec";
-import {SIZE, CONTENT, FRAME, textWidth} from "./sizes";
+import {SIZE, CONTENT, textWidth} from "./sizes";
 import {
   type El,
   type Kit,
@@ -58,7 +58,12 @@ const heroBox = () => {
 
 // ---------------------------------------------------------------- 模板 1 冷开场钩子卡
 /** 开头 3 秒固定顺序（T1，照第二期样片认可的做法）：大标题 → 牛皮垫纸和主角 → 需求纸 → 荧光笔 → 小炸走进来 */
-export const HOOK_OPEN = {title: 0.3, kraft: 0.3, hero: 0.75, slip: 1.1, highlight: 1.55, zigWalk: 1.68, zigStand: 2.64, zigFromX: 2150} as const;
+// 第 0 帧：空白示意网页（连牛皮垫纸）居中当主焦点，大标题（字高 108）压在它上沿、和它左边对齐（A03 V01「主图居中、标题压在主图左上角」）；
+// 0.30 秒标题移到左上缩到 84，1.10 需求纸滑入，1.55 荧光笔，1.68 小炸从右边走进来。
+export const HOOK_OPEN = {title: 0.3, slip: 1.1, highlight: 1.55, zigWalk: 1.68, zigStand: 2.64, zigFromX: 2150} as const;
+
+/** 主角位（牛皮垫纸左上角，画面像素）：停住时主角中心约在 (1000, 434)，落在画面中间一圈 */
+const HERO_SLOT = {x: 548, y: 136} as const;
 
 export const hook = (d: HookData, c: Ctx): Built => {
   const {kit} = c;
@@ -71,14 +76,13 @@ export const hook = (d: HookData, c: Ctx): Built => {
   kit.size("H-title", "title", textWidth(d.title, "marker", SIZE.title.font), SIZE.title.font * 1.1, SIZE.title.font);
 
   // 大标题：第 0 帧只摆它（居中、字高 108、完整可读，A03 V01 不堆也不空）；0.30 秒起移到左上、缩到 84，给主角让位
-  const tw = textWidth(d.title, "marker", SIZE.title.font);
   const k0 = SIZE.title.openFont / SIZE.title.font;
   kit.fit("title", d.title, "marker", SIZE.title.openFont, CONTENT.right - CONTENT.left - 40);
   const tx = 50;
   const ty = 40;
-  // 第 0 帧小炸还在画外，标题按整个画面居中（水平中线 960），竖直略偏上（字的中线约在 y 470）
-  const cx = FRAME.width / 2 - (tw * k0) / 2 - tx;
-  const cy = 470 - (SIZE.title.openFont * 1.1) / 2 - ty;
+  // 第 0 帧标题压在主角网页上沿：左边和牛皮垫纸左边对齐往外 40，字的下半截压住网页顶栏
+  const cx = HERO_SLOT.x - 40 - tx;
+  const cy = HERO_SLOT.y - 86 - ty;
   const o = HOOK_OPEN;
   const titleKids: El[] = [];
   if (d.highlight) {
@@ -90,7 +94,8 @@ export const hook = (d: HookData, c: Ctx): Built => {
   }
   titleKids.push(text(kit, "title", d.title, {x: 0, y: 0, family: "marker", size: SIZE.title.font}));
   const mv = o.title;
-  els.push({
+  // 标题排在主角后面画：第 0 帧压在网页上沿（后面的问题纸条再盖住它）
+  const titleEl: El = {
     type: "group",
     id: "H-title",
     x: tx,
@@ -102,12 +107,12 @@ export const hook = (d: HookData, c: Ctx): Built => {
     translateY: keys([mv, cy], [mv + 0.36, -5, "cubic"], [mv + 0.45, 0, "cubic"]),
     scale: keys([mv, k0], [mv + 0.45, 1, "cubic"]),
     children: titleKids,
-  });
+  };
 
   // 主角：牛皮垫纸 + 撕边印纸上的示意网页（浏览器框、地址 example.com、Illustration 角标）
   const hb = heroBox();
-  const kx = 548;
-  const ky = 136;
+  const kx = HERO_SLOT.x;
+  const ky = HERO_SLOT.y;
   const px = (hb.kraftW - hb.printW) / 2;
   const py = (hb.kraftH - hb.printH) / 2;
   const page = {x: px + MOCKUP.edge, y: py + MOCKUP.edge + MOCKUP.bar}; // 网页内容左上角（相对牛皮纸）
@@ -115,19 +120,14 @@ export const hook = (d: HookData, c: Ctx): Built => {
   const reveal = c.t("hero.revealAt", d.hero.revealAt);
   const blank = kit.prop(`mockup-${d.hero.mockup}-blank`, {kind: "mockup", mockup: mock, brand: mock.brand, blank: true, print: "ink"});
   const full = kit.prop(`mockup-${d.hero.mockup}`, {kind: "mockup", mockup: mock, brand: mock.brand, print: "ink"});
-  const kraft: El = {...paper(kit, {id: "H-kraft", paper: "kraft", x: 0, y: 0, w: hb.kraftW, h: hb.kraftH, seed: 11, tapes: 0}), ...show(o.kraft), ...pop(o.kraft, 1.06)};
+  const kraft: El = {...paper(kit, {id: "H-kraft", paper: "kraft", x: 0, y: 0, w: hb.kraftW, h: hb.kraftH, seed: 11, tapes: 0, label: "Illustration"})};
   const heroKids: El[] = [
     {type: "image", id: "H-page", x: px, y: py, width: hb.printW, height: hb.printH, src: {steps: [{t: 0, v: blank}, {t: reveal, v: full}]}},
-    {type: "part", part: "tape", x: px + 40, y: py - 12, width: 130, rotate: -18, z: 4, params: {color: kit.tapeColor()}},
-    {type: "part", part: "tape", x: px + hb.printW - 170, y: py - 10, width: 130, rotate: 15, z: 4, params: {color: kit.tapeColor()}},
-    {
-      type: "group",
-      x: hb.kraftW - 190,
-      y: hb.kraftH - 34,
-      width: 172,
-      height: 34,
-      children: [text(kit, "hero", "Illustration", {x: 10, y: -2, family: "hand", size: SIZE.illustration.font, color: "#4A4238"})],
-    },
+    // 两条胶带随标题移位一起拍上（0.30 秒）；第 0 帧只有垫纸、印纸和标题（A03 V01 不堆：≤ 4 件）
+    {type: "group", id: "H-hero-tapes", x: 0, y: 0, width: hb.kraftW, height: hb.kraftH, z: 4, ...show(o.title), ...pop(o.title, 1.15), children: [
+      {type: "part", part: "tape", x: px + 40, y: py - 12, width: 130, rotate: -18, params: {color: kit.tapeColor()}},
+      {type: "part", part: "tape", x: px + hb.printW - 170, y: py - 10, width: 130, rotate: 15, params: {color: kit.tapeColor()}},
+    ]},
   ];
   const flipAt = d.swap ? c.t("swap.flip.at", d.swap.flip.at) : undefined;
   if (d.swap) {
@@ -165,8 +165,6 @@ export const hook = (d: HookData, c: Ctx): Built => {
     y: 0,
     width: hb.kraftW,
     height: hb.kraftH,
-    ...show(o.hero),
-    ...pop(o.hero, 1.1),
     children: heroKids,
   };
   let hero: El = {type: "group", id: "H-hero-stack", x: 0, y: 0, width: hb.kraftW, height: hb.kraftH, children: [kraft, heroCore]};
@@ -179,6 +177,7 @@ export const hook = (d: HookData, c: Ctx): Built => {
     hero = {type: "group", id: "H-hero-grow", x: 0, y: 0, width: hb.kraftW, height: hb.kraftH, ...grow(g, 1.04), children: [hero]};
   }
   els.push({type: "group", id: "H-hero-slot", x: kx, y: ky, width: hb.kraftW, height: hb.kraftH, children: [hero]});
+  els.push(titleEl);
 
   // 需求纸（辅助纸条）：新闻纸，抬头 + 1–3 行手写，可在最后一行尾巴上画个小电话
   const sw = SIZE.slip.width;
@@ -436,26 +435,29 @@ export const steps = (d: StepsData, c: Ctx): Built => {
   kit.size(id("label"), "label", lw, 58, SIZE.label.font);
 
   // 铅笔尺子 + 刻度：画出来
-  const cardX = [50, 370, 690];
-  const cardY = 250;
+  // 时间线靠右、贴近小炸（A03 V13：讲到的卡在小炸手边，中间不空着）；左栏留给「下一步」那摞卡
+  const cardX = [420, 770, 1120];
+  const cardY = 284;
+  const RX = 390; // 尺子左端
+  const RW = 1060;
   const {width: cw, height: ch} = SIZE.stepCard;
-  const rulerY = 520;
+  const rulerY = cardY + SIZE.stepCard.height + 40;
   const rat = c.t("rulerAt", d.rulerAt);
   const centers = cardX.map((x) => x + cw / 2);
   els.push({
     type: "group",
     id: id("ruler"),
-    x: 40,
+    x: RX,
     y: rulerY - 10,
-    width: 980,
+    width: RW,
     height: 60,
     children: [
-      ink({x: 0, y: 0, w: 980, h: 60, d: ["M4 10 L976 10", ...centers.map((x) => `M${x - 40} 0 L${x - 40} 22`)], color: SIZE.ink, stroke: 4, draw: draw(rat, 1.0)}),
+      ink({x: 0, y: 0, w: RW, h: 60, d: [`M4 10 L${RW - 4} 10`, ...centers.map((x) => `M${x - RX} 0 L${x - RX} 22`)], color: SIZE.ink, stroke: 4, draw: draw(rat, 1.0)}),
       // 三个年份跟着铅笔线一笔擦出来（一个画面事件）
-      {type: "group", x: 0, y: 22, width: 980, height: 40, ...wipe(rat + 0.3, 0.8), children: d.steps.map((s, i) => text(kit, `steps[${i}].tick`, s.tick, {x: centers[i] - 40 - 80, y: 0, family: "marker", size: SIZE.yearFont, width: 160, align: "center"}))},
+      {type: "group", x: 0, y: 22, width: RW, height: 40, ...wipe(rat + 0.3, 0.8), children: d.steps.map((s, i) => text(kit, `steps[${i}].tick`, s.tick, {x: centers[i] - RX - 80, y: 0, family: "marker", size: SIZE.yearFont, width: 160, align: "center"}))},
     ],
   });
-  kit.size(id("ruler"), "ruler", 980, 60);
+  kit.size(id("ruler"), "ruler", RW, 60);
 
   d.steps.forEach((s, i) => {
     const at = c.t(`steps[${i}].at`, s.at);
@@ -489,7 +491,7 @@ export const steps = (d: StepsData, c: Ctx): Built => {
 
   if (d.ring) {
     const at = c.t("ring.at", d.ring.at);
-    els.push({...ink({id: id("ring"), x: 26, y: 226, w: 1000, h: 262, d: [roughEllipse(1000, 262, 8)], stroke: 6, draw: draw(at, 0.6)}), ...show(at)});
+    els.push({...ink({id: id("ring"), x: cardX[0] - 30, y: cardY - 24, w: cardX[2] + SIZE.stepCard.width - cardX[0] + 60, h: 262, d: [roughEllipse(cardX[2] + SIZE.stepCard.width - cardX[0] + 60, 262, 8)], stroke: 6, draw: draw(at, 0.6)}), ...show(at)});
   }
 
   if (d.quote) {
@@ -520,7 +522,7 @@ export const steps = (d: StepsData, c: Ctx): Built => {
   if (d.next) {
     const n = d.next;
     const at = c.t("next.arrowAt", n.arrowAt);
-    els.push({...ink({id: id("arrow"), x: 1010, y: 400, w: 130, h: 140, d: ["M6 128 C40 120 80 90 104 30", "M86 40 L106 24 L114 52"], stroke: 6, draw: draw(at, 0.6)}), ...show(at)});
+    els.push({...ink({id: id("arrow"), x: 362, y: 330, w: 56, h: 130, d: ["M50 120 C30 108 14 76 12 22", "M2 38 L12 16 L26 34"], stroke: 6, draw: draw(at, 0.6)}), ...show(at)});
     const sat = c.t("next.stack.at", n.stack.at);
     const fat = c.t("next.fan.at", n.fan.at);
     const sw = SIZE.stepCard.width;
@@ -528,8 +530,8 @@ export const steps = (d: StepsData, c: Ctx): Built => {
     els.push({
       type: "group",
       id: id("stack"),
-      x: 1140,
-      y: 300,
+      x: 40,
+      y: cardY,
       width: sw + 20,
       height: sh + 20,
       show: [{from: sat, to: fat}],
@@ -542,20 +544,20 @@ export const steps = (d: StepsData, c: Ctx): Built => {
     });
     const pw = 118;
     const ph = 184;
-    const fanW = 440;
+    const fanW = 360;
     els.push({
       type: "group",
       id: id("fan"),
-      x: 1050,
-      y: 300,
+      x: 26,
+      y: cardY,
       width: fanW,
       height: 250,
       ...show(fat),
-      translateX: keys([fat, 160], [fat + 0.6, 0, "cubic"]),
+      translateX: keys([fat, 40], [fat + 0.6, 0, "cubic"]),
       rotate: keys([fat, 8], [fat + 0.6, 0, "cubic"]),
       children: n.fan.images.map((im, i) => ({
         type: "group",
-        x: 10 + i * 78,
+        x: 10 + i * 56,
         y: 20 + Math.abs(i - 2) * 14,
         width: pw,
         height: ph,
@@ -581,7 +583,7 @@ export const steps = (d: StepsData, c: Ctx): Built => {
       kids.push({...highlight({x: 28 + textWidth(a.question.slice(0, i), "marker", font) - 6, y: 30, w: textWidth(a.highlight, "marker", font) + 12, h: 48, at: hat}), ...show(hat)});
     }
     kids.push(text(kit, "ask.question", a.question, {x: 28, y: 20, family: "marker", size: font, width: w - 56}));
-    els.push({...paper(kit, {id: id("ask"), paper: "news", x: 930, y: 628, w, h, seed: 141, rotate: -1.5, tapes: 1, children: kids}), ...show(at), ...wipe(at, 0.7)});
+    els.push({...paper(kit, {id: id("ask"), paper: "news", x: 930, y: 634, w, h, seed: 141, rotate: -1.5, tapes: 1, children: kids}), ...show(at), ...wipe(at, 0.7)});
     kit.size(id("ask"), "slip", w, h, font);
   }
   return {elements: els};

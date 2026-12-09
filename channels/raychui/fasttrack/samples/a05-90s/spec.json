@@ -146,6 +146,7 @@
     {"action": "push", "facing": "left", "at": "P04:more-0.2"},
     {"action": "point", "facing": "left", "at": "P05:has+0.1"},
     {"action": "slap", "facing": "left", "at": "P05:twenty-two-0.3"},
+    {"action": "point", "facing": "left", "at": "P05:purple-0.2"},
     {"action": "present", "facing": "left", "at": "P05:twenty-five-0.35"},
     {"action": "flip", "facing": "left", "at": "P05:twenty-six-0.4"},
     {"action": "nod", "facing": "left", "at": "P05:Three"},
@@ -160,7 +161,7 @@
     {"action": "think", "facing": "left", "at": "P07:think"}
   ],
   "sfx": [
-    {"at": "P01:test+0.03", "src": "sfx/kenney/book-place-2.wav", "db": -15},
+    {"at": "=1.1", "src": "sfx/kenney/book-place-2.wav", "db": -15},
     {"at": "P01:under", "src": "sfx/kenney/ui-click-3.wav", "db": -22},
     {"at": "P03:Nightowl+1.0", "src": "sfx/kenney/card-place-2.wav", "db": -20},
     {"at": "P03:any", "src": "sfx/kenney/card-place-3.wav", "db": -16},
