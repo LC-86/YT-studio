@@ -5,6 +5,8 @@ import {CANVAS_MARGIN, CELL} from "./sizes";
 export const OUTRO_SECONDS = 13.6;
 export const END_SCREEN = {subscribe: 8.5, video: 8.0} as const;
 export const COLD_OPEN = 30;
+/** 片长区间（频道档案「片长区间」，主编 2026-12-10 定）：9–15 分钟，按内容定，10 分钟左右即可；低于 9 或超过 15 不通过 */
+export const LENGTH_MINUTES = {min: 9, target: 10, max: 15} as const;
 /** 片尾画面 B1 对角的位置（画面像素，左上角）：推荐视频 (40, 24)，订阅圆 (1586, 610) */
 export const END_SCREEN_SPOTS = {video: {x: 40, y: 24, width: 615, height: 345}, subscribe: {x: 1586, y: 610, diameter: 294}} as const;
 /** 片中订阅贴纸（结构 5）：取景右上，屏上约 260×80 */
