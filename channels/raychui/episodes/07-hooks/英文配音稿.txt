@@ -1,6 +1,6 @@
-You wrote "always run the tests" in CLAUDE.md, and Claude Code skipped them anyway. That's not a writing problem. CLAUDE.md is a sticky note, and notes get ignored. A hook is how you make a Claude Code rule actually happen, every single time. And you can build one with a single sentence.
+You wrote "always run the tests" in CLAUDE.md, and Claude Code skipped them anyway. That's not a writing problem. CLAUDE.md is a sticky note, and notes get ignored. A hook is how you make a Claude Code rule actually happen, every single time. And you can build one just by telling Claude two things.
 
-By the end, you'll see one hook stop an API key before it gets committed, and another one that judges writing style. And the script running that second hook doesn't judge anything at all.
+By the end, you'll see one hook stop a secrets file before it gets committed, and another one that judges writing style. And the script running that second hook doesn't judge anything at all.
 
 Why does a written rule get skipped? It comes down to who's in charge of it. Claude Code reads CLAUDE.md at the start of every session. It's a great place for project facts and your preferences. So you add the rules too. Run the tests after every edit. Stop before any risky git command. And still, Claude often forgets. To the model, CLAUDE.md is a note. It gives instructions, and Claude tries its best. Nothing guarantees it follows them every time.
 
@@ -34,7 +34,7 @@ Our syntax checker sits right here, after the tool. Keep this timeline in mind. 
 
 One more trick for the matcher. You can add a second filter inside the script. For example, only check files ending in dot T S. Both gates pass, then the handler runs.
 
-And the handler comes in five types: command, HTTP, MCP tool, prompt, and agent. The workhorse is command: run a script on your own machine. Both hooks coming up use it.
+And at the time, the handler came in five types: command, HTTP, MCP tool, prompt, and agent. The last four hand the job to an outside service or another AI. The workhorse is command: run a script on your own machine. Both hooks coming up use it.
 
 So how do you actually build one? You don't write JSON. You tell Claude Code two things: when it should fire, and what it should do. Same two halves as the door.
 
@@ -58,11 +58,11 @@ Claude Code put this one in the project's settings. The event is Stop: right bef
 
 Remember the hook that judges writing style? The script running it doesn't judge anything. It doesn't read for tone. It just takes attendance. Which posts changed this session and haven't passed yet? Then it tells Claude to start an agent, a separate AI helper, to do the real review. The guard isn't the judge. It just calls one in. And that split is the whole idea. Taste has no rule you can write down. But which posts still need checking does. So the script handles the rule, and the agent handles the taste.
 
-In the run, Claude finished the post and tried to stop. The hook said no. Round one of three. The agent read the post and flagged one pattern, seven times: it's not A, it's B. Verdict: fail.
+In the run, Claude finished the post and tried to stop. The hook said no. Round one of three. The agent read the post and flagged a pattern that showed up seven times: it's not A, it's B. Verdict: fail.
 
 Claude revised. It tried to stop again, and the hook checked again. Round two passed. The hook stamped that version and let Claude stop. If the post changes later, the stamp stops matching, and it gets checked again.
 
-Using a Stop hook to send the work to a second model for review is a topic of its own. We cover it in a separate video, so watch that one next if you want to go further.
+Using a Stop hook to send the work to a second model for review is a topic of its own. We cover that in a separate video, if you want to go further.
 
 Your first version only needs the when and the what, but will it hold up for months? Check two things. First, is the scope tight enough? A hook with a wide scope wakes up for things that have nothing to do with it. It wastes time and keeps interrupting. Like a doorbell that rings every time a leaf falls.
 
@@ -76,7 +76,7 @@ Using Codex instead? The same thinking carries over: say when it fires and what 
 
 Difference one: events. As of August 2026, Claude Code had thirty-one, and Codex had eleven. But both have PreToolUse and Stop. So both hooks from this video work there too. And you don't need the event names. Describe the moment, and Codex works out whether it can do it.
 
-Difference two: handlers. Claude Code has five types. Codex only actually runs one: command. That sounds like a dealbreaker. It isn't. The writing hook was already a command. It ran a script, then asked the main agent to use a skill. Same result, different wiring.
+Difference two: handlers. Back then, Claude Code had five types. Codex only actually ran one: command. That sounds like a dealbreaker. It isn't. The writing hook was already a command. It ran a script, then asked the main agent to use a skill. Same result, different wiring.
 
 So the easy move is to tell Codex the problem, and ask it to rebuild the hook in the format it supports. Don't paste in the Claude Code config.
 
