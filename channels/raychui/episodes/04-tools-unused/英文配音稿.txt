@@ -1,30 +1,30 @@
-Thirty-three skills, seventy-six tools, and in twenty-eight runs, Claude Code used exactly zero of them. That's from one public test of a fully loaded setup. If your setup is packed with add-ons, this test shows which ones earn their keep.
+Thirty-three add-on skills, seventy-six tools, and in twenty-eight runs, Claude Code used exactly zero of them. That's from one public test of a fully loaded setup. If your setup is packed with add-ons, this test shows which ones earn their keep.
 
 So, do skills and MCP servers, the add-ons people pile onto Claude Code, make it dumber? In this test, no. They just made it more expensive. And what actually helped fits on five short lines, plus one number. That number goes against a habit most programmers have. We'll get there.
 
-Does a fully loaded setup really get dumber? Here's how one tester checked. The tester loaded Claude Code with Superpowers, a skill pack on GitHub with over three hundred thousand stars. On top went Anthropic's official skill pack and eight popular MCP servers. Quick reminder: a skill is a how-to file Claude can open. An MCP server is a plug into outside data. That's thirty-three skills and seventy-six tools in total. The other copy got nothing. Then both did the same everyday jobs.
+Does a fully loaded setup really get dumber? Here's how one tester checked. The tester loaded Claude Code with Superpowers, a skill pack on GitHub with over three hundred thousand stars. On top went Anthropic's official skill pack and eight popular MCP servers. That's thirty-three skills and seventy-six tools in total. The other copy got nothing. Then both did the same everyday jobs.
 
 The common warning goes like this. Install too much, and you've adopted a monster that eats Claude's brain. So the tester measured it with the slash context command. It shows how many tokens, small chunks of text, are loaded before any work starts. Empty setup: twenty-five thousand three hundred tokens. Fully loaded: twenty-six thousand eight hundred. Out of a one-million-token window, that's an extra fifteen hundred. Some monster. More like a hamster.
 
 Why so small? Claude Code only puts a table of contents on the desk. Each skill gets a one-line summary. Each tool gets just its name. The full text only loads when it's actually needed. Think of a restaurant menu. The menu can be thick. The kitchen only cooks what you order.
 
-Next, the actual work. The test app was a small bill-splitting tool. There were three everyday jobs: fix a bug, add a feature, write docs. Each job ran four times on each side. Both setups got everything right. So, dumber? No. It looks like you can install whatever you like.
+Next, the actual work. The test app was a small bill-splitting tool. There were three everyday jobs: fix a bug, add a feature, write docs. Each job ran four times on each side. Both setups got everything right. So, dumber? No. So can you just install whatever you like?
 
 But did it use any of it? Here's where a recent talk comes in. Lydia Hallie from Anthropic warned against all-caps IMPORTANT and NEVER lines in instruction files. In her words: "With today's models, you really don't need that, and it can actually make the model go off track." "So you end up with more tool calls and overall a worse result." If a few shouted lines can do that, what about a whole shelf of add-ons?
 
-Now look at what Superpowers says the moment a session starts. "If you think there is even a one percent chance a skill might apply, you absolutely must invoke the skill." And then: "This is not negotiable." That's exactly the kind of shouting the talk warned about.
+Now look at what Superpowers says the moment a session starts. It tells Claude that if there's even a one percent chance a skill applies, it absolutely must use it. And then, in its own words: "This is not negotiable." That's exactly the kind of shouting the talk warned about.
 
 So did the shouting work? Across twenty-eight runs on the loaded side, skill calls: zero. The seventy-six tools? Also zero. Over three hundred thousand stars of shouting, and Claude left it on read.
 
-It's not that Claude can't be reached. When the tester asked for a Word document, it opened the official Word skill on its own. Two tries, two times. When the job needs a skill, Claude goes and gets it. When it doesn't, no amount of shouting helps.
+It's not that Claude can't be reached. When the tester asked for a Word document, it opened the official Word skill on its own. Two tries, two times. In this test, when the job needed a skill, Claude went and got it. When it didn't, all that shouting changed nothing.
 
-So if they just sit there, it's harmless, right? Not quite. Same jobs, but the loaded side cost forty to eighty-three percent more per job. The bug fix alone jumped eighty-three percent. It's like paying thirty-three consultants to sit in the meeting and drink tea.
+So if they just sit there, it's harmless, right? Not quite. Same jobs, but going by the median, the loaded side cost forty to eighty-three percent more per job. The bug fix alone jumped eighty-three percent. It's like paying thirty-three consultants to sit in the meeting and drink tea.
 
 If this is saving you time, subscribe. I break down one AI tool like this every week.
 
 Where does the money go? The tester's explanation: the project had only twelve files. The skill packs added four hundred forty more. Claude looks around the project before it starts. So that's a whole library dumped outside its office door.
 
-The talk also recommended a command called slash doctor prompt audit. It flags lines in your instructions that newer models don't need anymore. Run on Anthropic's own skill pack, it raised forty-nine suggestions. One of them reads: "the shouting makes rules over-apply."
+The talk also recommended a command called slash doctor prompt audit. It flags lines in your instructions that newer models don't need anymore. Run on Anthropic's own skill pack, it raised fifty suggestions. One of them reads: "the shouting makes rules over-apply."
 
 One design skill even puts words in the user's mouth. The file claims the user already said, "It isn't perfect enough. It must be pristine." Something fit for a museum. Nobody said that. So Anthropic tells people to stop shouting, while its own skill pack keeps shouting.
 
@@ -42,7 +42,7 @@ First, the handbook took a hit. Of the six worst phone pitfalls, Claude handled 
 
 Except one. A landscape game, opened on a phone held upright, shrinks to a thin strip. Without the handbook, even with a clear note that it must work on phones, none of the eight fixed it. They just added a hint: rotate your phone for a better experience. All four handbook versions added a button. One tap, and the game turns and fills the screen.
 
-Twelve rules, and only one really mattered. What tutorials never write down is what Claude can't learn. That's line two.
+Twelve rules, and only one really mattered. The tester's takeaway: the one rule worth keeping covered a pitfall tutorials don't write down. That's line two.
 
 What does a plug add that a handbook can't? That's the MCP test. The tester built a fake online store backend and asked a question owners ask all the time. "Who were our top three refund customers in October? I want to call them."
 
@@ -50,7 +50,7 @@ With nothing installed, Claude only found an old August report and honestly said
 
 Then the store's own MCP server went in. Thirty seconds later, a list appeared, with a note that the ranking was solid. It was wrong in all three runs. So much for honest. A customer named Kevin had signed up again with a new email. The backend counted accounts, so it split him in two. Fifth and sixth place, but together he was actually third.
 
-The backend won't warn you, and Claude can't guess it. So the tester wrote a skill with just three lines. The key line: the same customer often has two or three accounts, so merge by phone number before ranking. With the MCP plus those three lines, all three runs were right. The list even added a reminder: two accounts merged, so don't treat him as a new customer when you call.
+The backend won't warn you, and Claude can't guess it. So the tester wrote a skill with just three lines. Line one: only count refunds that are done. Line two, the key one: the same customer often has two or three accounts, so merge by phone number before ranking. Line three: mark merged accounts. With the MCP plus those three lines, all three runs were right. The list even added a reminder: two accounts merged, so don't treat him as a new customer when you call.
 
 The MCP lets Claude reach the data. The skill makes it get the answer right. They work as a pair. And that's lines three to five.
 
@@ -70,4 +70,4 @@ So, does a fully loaded Claude Code get dumber? In this test, no. It just got mo
 
 What helped was tiny: five lines and one number. The Claude Code docs have a table for when to add what. Claude gets the same thing wrong twice? Put it in CLAUDE.md. You paste the same playbook into chat a third time? Make it a skill. You keep copying data from somewhere Claude can't see? Connect an MCP server. It must happen every time? Give it to a hook.
 
-As for your own wall of plugins, don't rush to delete them. Take roll call first. See how many are actually working, and how many are just drinking tea. So here's the question. After your roll call, what goes first: the skill packs, or the MCP servers that do what Claude Code already can? Tell me in the comments.
+As for your own wall of plugins, don't rush to delete them. Take roll call first. See how many are actually working, and how many are just drinking tea. So here's the question. After your roll call, how many of your skills and MCP servers are working, and how many are drinking tea? Drop your numbers in the comments.
