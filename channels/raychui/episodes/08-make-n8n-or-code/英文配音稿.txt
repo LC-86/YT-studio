@@ -24,7 +24,7 @@ So what's actually different between a canvas and code? Less than you'd think. U
 
 When does it start? That's the trigger. What data does it read? What decisions does it make along the way? What action does it take? And what happens when something fails?
 
-Trigger, data, decisions, action, error handling. Draw it as boxes or write it as code. It's the same blueprint. Make and n8n are low-code tools. That means there's code underneath, wrapped in a friendlier interface.
+Trigger, data, decisions, action, error handling. Draw it as boxes or write it as code. It's the same blueprint. Under the boxes in Make and n8n, there's still code. The interface just wraps it in something friendlier.
 
 For a human, that wrapper was valuable. Dense code gives most people a headache. Boxes and arrows let you see the logic at a glance.
 
@@ -52,7 +52,7 @@ So you wire it up yourself through a generic HTTP node, a catch-all box for web 
 
 Then there's debugging. Code comes with decades of software engineering habits built in. An agent maintaining a code project can run the tests and read the logs. It follows the error, fixes the line, and tests again.
 
-And the changes are recorded. A tool called Git keeps a history of every change you save. You can see which line changed, compare versions, and undo a change in one click. The whole loop, from problem to fix to proof, happens inside the agent's workspace. You never open a single node.
+And the agent keeps a record. With a tool called Git, it saves each version deliberately. Later, you can see which line changed, compare versions, and undo a change in one click. The whole loop, from problem to fix to proof, happens inside the agent's workspace. You never open a single node.
 
 But maybe you're thinking, "I can't read code. Without the boxes, how do I know where it's stuck?" That worry used to be completely fair. But for a simple flow you use yourself, you don't need to read a single line.
 
