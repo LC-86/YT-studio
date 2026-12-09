@@ -23,6 +23,22 @@ python3 tools/youtube-upload/upload.py $M --unschedule --only s1                
 - 状态文件记着已经做完的步骤，重跑不会传两遍。想重传某条，先在 Studio 删掉旧视频，再删状态里那一条。
 - Google 的 OAuth 同意屏幕处在“测试”状态时，令牌 7 天过期，过期后重跑 `--auth`。
 
+## Ray Chui 每周取数
+
+沿用同一个桌面客户端和令牌，授权时勾选 YouTube 和 YouTube Analytics
+两项权限，选择 Ray Chui。授权程序先核对频道，再保存新令牌。
+
+```bash
+python3 tools/youtube-upload/upload.py --auth --channel-id UCcOq1sHODAc4UTiGGc8_5hw
+python3 tools/youtube-upload/analytics.py --video-ids=thaRy7NHyN8,HOCV6RHwg88
+python3 tools/youtube-upload/analytics.py --since 2025-12-08 --end-date 2026-12-07
+```
+
+- 如果 Google 返回 `SERVICE_DISABLED`，在桌面客户端所属的 Google Cloud 项目启用 YouTube Analytics API。
+- 默认以美西昨天为截止日。周报用频道订阅数、近 12 个月 `VIDEO_ON_DEMAND` 的观看分钟数除以 60，以及近 90 天 `SHORTS` 的播放。订阅数为查询时的 Data API 返回值，即使手动指定历史截止日也是如此。
+- 28 天播放从公开视频的美西发布日期算第 1 天，查到第 28 天为止。未确认数据满 28 天或查不到时，会显示状态和 `null`。API 会自动截到有数据的日期，最近几天可能尚未入账。
+- `--since` 用于核验指定区间的观看分钟、播放及平均观看百分比，分别查总计和 YouTube 的内容分类。输出只包含读数、频道和权限名称。
+
 ## 历史视频改版：`repackage.py`
 
 给已经发布的视频换标题、描述、标签和缩略图。一批一个目录（如 `channels/raychui/repackage/20261207/`），里面的 `config.json` 写目标频道和规则参数。授权、密钥目录和频道核对同上。
