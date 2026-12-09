@@ -94,7 +94,8 @@
      "at": "P17:fails",
      "show": [
       {
-       "from": "P17:fails"
+       "from": "P17:fails",
+       "to": "P20:walk"
       }
      ],
      "scale": {
@@ -195,8 +196,8 @@
     {
      "type": "image",
      "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
-     "x": -414.0,
-     "y": 834.0,
+     "x": -444.0,
+     "y": 804.0,
      "width": 640.0,
      "rotate": -15,
      "style": {
@@ -207,8 +208,8 @@
     {
      "type": "image",
      "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
-     "x": -390.0,
-     "y": 848.0,
+     "x": -420.0,
+     "y": 818.0,
      "width": 560.0,
      "rotate": -15,
      "style": {
@@ -226,6 +227,11 @@
      "style": {
       "transformOrigin": "50% 50%"
      },
+     "show": [
+      {
+       "to": "P20:walk"
+      }
+     ],
      "id": "A-fg-clip-shadow"
     },
     {
@@ -238,6 +244,11 @@
      "style": {
       "transformOrigin": "50% 50%"
      },
+     "show": [
+      {
+       "to": "P20:walk"
+      }
+     ],
      "id": "A-fg-clip"
     },
     {

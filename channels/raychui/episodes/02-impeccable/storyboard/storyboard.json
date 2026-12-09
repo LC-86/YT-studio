@@ -481,6 +481,28 @@
      ],
      "visuals": [
       {
+       "id": "A-key",
+       "what": "开场页上沿的关键词纸条「fails the first check」",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P20:walk",
+       "dur": 0,
+       "trigger": "z1",
+       "asset": "现有：B2 宽纸条（A-key）",
+       "note": "镜头已跟到报纸、开场页不在画内时收起（画外，看不到）；P22 回到开场页整页入画时不再露半截（样片 v8）"
+      },
+      {
+       "id": "A-fg-clip",
+       "what": "开场页上沿的长尾夹（连投影）",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P20:walk",
+       "dur": 0,
+       "trigger": "z1",
+       "asset": "现有：B2 长尾夹（A-fg-clip）",
+       "note": "同上，画外收起；P22 整页入画时上半截会落在上框外（样片 v8）"
+      },
+      {
        "id": "eye-line",
        "what": "视线虚线（小炸眼睛 → 头条）",
        "change": "出场",
