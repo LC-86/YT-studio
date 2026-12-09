@@ -1,0 +1,52 @@
+# 快轨模板
+
+用场景模板做长视频的快轨（流程见 `prompts/快轨流程.md`）。版式规则以本目录的 [快轨制作卡](快轨制作卡.md) 为准，代码里锁死的部分在画布底座 `stage/scripts/lib/fasttrack/`。
+
+## 怎么用
+
+1. 照分镜写一份模板数据 `spec.json`：每站选一个场景模板，只填文字、图片、数字和时刻。宽高、字号、位置不开放，多写就报错；文字太长放不下也报错（不缩字），改短文字。
+2. 生成画布底座的三份数据（另有 `props.json` 道具清单、`sizes.json` 尺寸清单）：
+
+   ```bash
+   cd channels/raychui/stage
+   npm run fasttrack -- build --spec <spec.json> --out <数据目录>
+   ```
+
+3. 按道具清单出图（纸张、双色印示意网页、翻面序列帧、风格小样），写到素材根下 spec 里 `props` 指的目录，没变的跳过：
+
+   ```bash
+   cd channels/raychui/fasttrack
+   RAYCHUI_MEDIA_ROOT=… uv run --quiet --with pillow --with numpy python -I tools/make_props.py <数据目录>/props.json --props-dir <props 目录>
+   ```
+
+4. 自查和渲染照常：`check look --pacing`、`check rules`，`npm run render -- --data <数据目录> --assets $RAYCHUI_MEDIA_ROOT --out <成片.mp4>`。
+
+整片结构（章节数、片中订阅句时间窗、片尾 13.6 秒、片尾画面 B1 对角的出现时刻、画布格子）：
+
+```bash
+npm run fasttrack -- plan --minutes 13 --stations 30 --json
+```
+
+## 模板
+
+| 模板 | `template` | 用在 | 数据里填什么 |
+|---|---|---|---|
+| T1 钩子卡 | `hook` | 冷开场 | 大标题（≤ 4 词）、主角示意网页、需求纸、关键数字、批注、换名、对勾、转折纸条、问题纸条、索引小签 |
+| T2 记分板 | `scoreboard` | 对比 | 标题、证据章（REPORTED / ILLUSTRATION）、两张选手卡（可贴上一站主角的小样）、VS、花费尺子 |
+| T3 步骤 | `steps`（`variant: timeline`） | 章节首站、时间线 | 章节页签、标签条、年份尺、三张小样卡（弹出 / 滑入 / 翻面）、圈、回看划掉、箭头和一摞卡翻开 |
+| T4 引用数字卡 | `steps.quote` | 出处 + 数字 | 标题、数字、署名；`source_kind: personal` 必须写 `avatar` |
+| T5 示意界面 | `mockups` | 主角位 | 品牌、抬头、标题、来电手机、三张功能卡、价格表；出图时装浏览器框（example.com）、印成双色印，角标 Illustration |
+| T6 结论提问 | `hook.question`、`steps.ask` | 问题纸条 | 问题和要划荧光笔的词 |
+
+- 首站的开场固定顺序（V01）：第 0 帧只有居中大标题（屏上字高 108）；0.30 秒标题移到左上缩到 84，牛皮垫纸拍下；0.75 秒主角落下；1.10 秒需求纸滑入；1.55 秒荧光笔；1.68 秒小炸从右边走进来。
+- 换站：`moves` 只写去哪一站、何时起步，时长按限速算（smoothstep，峰值 ≤ 12 画面像素/帧），小炸同时同向走；`zig` 里不写 walk，动作落在走路里会报错并告诉你挪到几秒。
+- 除第一站和章节页签站，每站要写 `links`（站点表「接上一站」，A03 V15）。
+- 片中订阅贴纸：`subscribe: {at, until}`，固定在取景右上（x 1600–1860、y 40–120），弹出 1.15→1，屏上 ≤ 8 秒，要在镜头停住时，出现前 0.8 秒内要有小炸 point。
+
+## 锁死的数（`stage/scripts/lib/fasttrack/sizes.ts`）
+
+画面 1920×1080，停住缩放 1.2；小炸 `zig.height` 500（屏上 600）；内容区 x 30–1500、y 30–735；格距 1720×1020；镜头峰值 11.8 画面像素/帧；字号下限手写 26、标签 28；各类元素的尺寸见尺寸表（制作卡第 3 节）。测试在 `stage/test/fasttrack.test.ts`，只看对外表现（生成的数据、`where` 量出来的画面位置）。
+
+## 样片
+
+`samples/a05-90s/`：第二期开头 P01–P07（0–93 秒）按 A04 分镜做的 90 秒样片的模板数据和计时记录。

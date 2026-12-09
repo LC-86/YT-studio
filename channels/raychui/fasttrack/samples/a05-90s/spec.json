@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "name": "a05-90s",
+  "script": "../../../episodes/02-impeccable/source/script.txt",
+  "words": "../../../episodes/02-impeccable/data/words.json",
+  "window": {"from": 0, "to": 93},
+  "audio": {"src": "episodes/02-impeccable/narration/full.wav"},
+  "props": "fasttrack/a05-90s",
+  "mockups": {
+    "nightwatch": {
+      "brand": "Nightwatch",
+      "kicker": "UPTIME MONITORING",
+      "headline": ["Your site goes down.", "Your phone rings."],
+      "phone": {"time": "3:12", "line": "site is down"},
+      "features": ["A phone call", "Checks every 30 s", "Two strikes"],
+      "pricing": 3
+    }
+  },
+  "images": {
+    "y22": {"swatch": "neon-gradient", "text": "Ship faster"},
+    "y25": {"swatch": "cream-italic", "text": "A quieter web"},
+    "y26": {"swatch": "brutalist", "text": "BUILD LOUD"},
+    "ex1": {"src": "episodes/02-impeccable/assets/B2-ex1.png", "crop": [0, 0, 494, 772]},
+    "ex2": {"src": "episodes/02-impeccable/assets/B2-ex2.png", "crop": [0, 0, 494, 772]},
+    "ex3": {"src": "episodes/02-impeccable/assets/B2-ex3.png", "crop": [0, 0, 494, 772]},
+    "ex4": {"src": "episodes/02-impeccable/assets/B2-ex4.png", "crop": [0, 0, 494, 772]},
+    "ex5": {"src": "episodes/02-impeccable/assets/B2-ex5.png", "crop": [0, 0, 494, 772]}
+  },
+  "stations": [
+    {
+      "id": "H",
+      "template": "hook",
+      "data": {
+        "title": "ONE SHORT BRIEF",
+        "highlight": "BRIEF",
+        "hero": {"mockup": "nightwatch", "revealAt": "P01:page"},
+        "slip": {
+          "title": "BRIEF",
+          "lines": ["Website monitor", "for solo engineers", "2 fails in a row: it calls"],
+          "linesAt": ["P01:website", "P01:fails"],
+          "phoneIcon": true
+        },
+        "key": {"text": "UNDER 2 MIN", "at": "P01:two#2"},
+        "notes": [
+          {"target": "headline", "at": "P02:headline"},
+          {"target": "phone", "at": "P02:phone"},
+          {"target": "cards", "at": "P02:three"},
+          {"target": "pricing", "at": "P02:pricing"}
+        ],
+        "grow": "P02:good",
+        "swap": {
+          "names": ["NIGHTWATCH", "PINGPAL", "NIGHTOWL"],
+          "at": "P03:Nightwatch",
+          "strikes": [{"index": 0, "at": "P03:PingPal"}, {"index": 1, "at": "P03:Nightowl+0.15"}],
+          "flip": {"to": "Nightowl", "at": "P03:Nightowl"}
+        },
+        "mark": {"at": "P03:Nightowl+1.0"},
+        "twist": {"text": "ANY COMPANY", "at": "P03:any", "shrinkAt": "P03:forget"},
+        "question": {"text": "SO WHAT GIVES IT AWAY?", "highlight": "AWAY?", "at": "P04:what", "highlightAt": "P04:away"},
+        "tabs": {"labels": ["1", "2", "3", "4"], "at": "P04:four"}
+      }
+    },
+    {
+      "id": "S",
+      "template": "scoreboard",
+      "links": "左卡贴上一站主角网页（Nightwatch）的小样",
+      "data": {
+        "title": "SAME BRIEF, TWO WAYS",
+        "evidence": "REPORTED",
+        "at": "P04:designer",
+        "contestants": [
+          {"name": "PLAIN PAGE", "value": "~2 MIN", "at": "P04:two", "mockup": "nightwatch"},
+          {"name": "WITH THE SKILL", "value": "1 HR+", "at": "P04:hour"}
+        ],
+        "vsAt": "P04:cost",
+        "bar": {
+          "unit": "min",
+          "max": 70,
+          "ticks": [0, 30, 60],
+          "values": [{"who": 0, "value": 2, "at": "P04:two+0.4"}, {"who": 1, "value": 65, "at": "P04:more"}]
+        }
+      }
+    },
+    {
+      "id": "T",
+      "template": "steps",
+      "links": "章节页签：新一章开头",
+      "data": {
+        "variant": "timeline",
+        "chapter": {"no": 1, "title": "WHAT AI-MADE LOOKS LIKE", "at": "P05:page", "titleAt": "P05:look"},
+        "label": {"text": "IMPECCABLE · BY YEAR", "at": "P05:page#2"},
+        "rulerAt": "P05:lines",
+        "steps": [
+          {"tick": "2022", "label": "PURPLE GRADIENT", "image": "y22", "at": "P05:twenty-two", "labelAt": "P05:purple", "enter": "pop"},
+          {"tick": "2025", "label": "CREAM PAPER", "image": "y25", "at": "P05:twenty-five", "labelAt": "P05:cream", "enter": "slide"},
+          {"tick": "2026", "label": "THICK BORDERS", "image": "y26", "at": "P05:twenty-six", "labelAt": "P05:thick", "enter": "flip"}
+        ],
+        "ring": {"at": "P05:spot"},
+        "revisit": {"index": 0, "growAt": "P06:Purple", "strikeAt": "P06:rarely", "shrinkAt": "P06:now"},
+        "next": {
+          "arrowAt": "P06:moved",
+          "stack": {"text": "NEW HABITS?", "at": "P06:new"},
+          "fan": {"images": ["ex1", "ex2", "ex3", "ex4", "ex5"], "at": "P07:these"}
+        },
+        "quote": {
+          "variant": "number",
+          "source_kind": "doc",
+          "title": "DESIGN TELLS",
+          "number": "67",
+          "attribution": "— Impeccable catalog",
+          "at": "P06:catalog",
+          "attributionAt": "P06:tells",
+          "numberAt": "P06:sixty-seven",
+          "waveAt": "P06:sixty-seven+0.4"
+        },
+        "ask": {"question": "WHO DID THESE?", "highlight": "WHO", "at": "P07:Who", "highlightAt": "P07:made"}
+      }
+    }
+  ],
+  "moves": [
+    {"id": "toS", "to": "S", "start": "P04:Then-0.2"},
+    {"id": "toT", "to": "T", "start": "P05:First-0.2"}
+  ],
+  "zig": [
+    {"action": "think", "facing": "left", "at": "=0"},
+    {"action": "point", "facing": "left", "at": "P01:website-0.1"},
+    {"action": "present", "facing": "left", "at": "P01:fails-0.3"},
+    {"action": "slap", "facing": "left", "at": "P01:page-0.3"},
+    {"action": "point", "facing": "left", "at": "P01:under-0.3"},
+    {"action": "nod", "facing": "left", "at": "P02:Honestly"},
+    {"action": "point", "facing": "left", "at": "P02:headline-0.35"},
+    {"action": "present", "facing": "left", "at": "P02:phone-0.2"},
+    {"action": "point", "facing": "left", "at": "P02:three-0.35"},
+    {"action": "slap", "facing": "left", "at": "P03:Nightwatch-0.3"},
+    {"action": "point", "facing": "left", "at": "P03:PingPal-0.35"},
+    {"action": "flip", "facing": "left", "at": "P03:Nightowl-0.4"},
+    {"action": "point", "facing": "left", "at": "P03:Nightowl+0.8"},
+    {"action": "nod", "facing": "left", "at": "P03:works-0.3"},
+    {"action": "shrug", "facing": "left", "at": "P03:nothing"},
+    {"action": "slap", "facing": "left", "at": "P03:any-0.3"},
+    {"action": "surprise", "facing": "left", "at": "P03:forget-0.2"},
+    {"action": "think", "facing": "left", "at": "P04:So-0.2"},
+    {"action": "present", "facing": "left", "at": "P04:four-0.35"},
+    {"action": "slap", "facing": "left", "at": "P04:designer-0.3"},
+    {"action": "point", "facing": "left", "at": "P04:cost-0.35"},
+    {"action": "push", "facing": "left", "at": "P04:more-0.2"},
+    {"action": "point", "facing": "left", "at": "P05:has+0.1"},
+    {"action": "slap", "facing": "left", "at": "P05:twenty-two-0.3"},
+    {"action": "present", "facing": "left", "at": "P05:twenty-five-0.35"},
+    {"action": "flip", "facing": "left", "at": "P05:twenty-six-0.4"},
+    {"action": "nod", "facing": "left", "at": "P05:Three"},
+    {"action": "present", "facing": "left", "at": "P06:catalog-0.35"},
+    {"action": "point", "facing": "left", "at": "P06:sixty-seven-0.35"},
+    {"action": "point", "facing": "left", "at": "P06:Purple-0.35"},
+    {"action": "shrug", "facing": "left", "at": "P06:rarely-0.1"},
+    {"action": "point", "facing": "left", "at": "P06:moved-0.35"},
+    {"action": "think", "facing": "left", "at": "P06:habits"},
+    {"action": "flip", "facing": "left", "at": "P07:these-0.4"},
+    {"action": "present", "facing": "left", "at": "P07:Who-0.2"},
+    {"action": "think", "facing": "left", "at": "P07:think"}
+  ],
+  "sfx": [
+    {"at": "P01:test+0.03", "src": "sfx/kenney/book-place-2.wav", "db": -15},
+    {"at": "P01:under", "src": "sfx/kenney/ui-click-3.wav", "db": -22},
+    {"at": "P03:Nightowl+1.0", "src": "sfx/kenney/card-place-2.wav", "db": -20},
+    {"at": "P03:any", "src": "sfx/kenney/card-place-3.wav", "db": -16},
+    {"at": "P05:has+0.1", "src": "sfx/kenney/book-flip-1.wav", "db": -20},
+    {"at": "P06:sixty-seven", "src": "sfx/kenney/card-place-4.wav", "db": -16},
+    {"at": "P07:these", "src": "sfx/kenney/book-place-1.wav", "db": -19}
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "name": "fasttrack-mini",
+  "script": "script.txt",
+  "words": "words.json",
+  "window": {
+    "from": 0,
+    "to": 15
+  },
+  "props": "fasttrack/mini",
+  "mockups": {
+    "page": {
+      "brand": "Nightwatch",
+      "kicker": "UPTIME MONITORING",
+      "headline": [
+        "Your site goes down.",
+        "Your phone rings."
+      ],
+      "phone": {
+        "time": "3:12",
+        "line": "site is down"
+      },
+      "features": [
+        "A phone call",
+        "Checks every 30 s",
+        "Two strikes"
+      ],
+      "pricing": 3
+    }
+  },
+  "stations": [
+    {
+      "id": "H",
+      "template": "hook",
+      "data": {
+        "title": "ONE SHORT BRIEF",
+        "highlight": "BRIEF",
+        "hero": {
+          "mockup": "page",
+          "revealAt": "P01:page"
+        },
+        "slip": {
+          "title": "BRIEF",
+          "lines": [
+            "Website monitor",
+            "for solo engineers"
+          ],
+          "linesAt": [
+            "P01:went"
+          ]
+        },
+        "key": {
+          "text": "UNDER 2 MIN",
+          "at": "P01:two"
+        },
+        "notes": [
+          {
+            "target": "headline",
+            "at": "P01:minutes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S",
+      "template": "scoreboard",
+      "links": "左卡贴上一站主角网页的小样",
+      "data": {
+        "title": "SAME BRIEF, TWO WAYS",
+        "evidence": "REPORTED",
+        "at": "@arrive.end",
+        "contestants": [
+          {
+            "name": "PLAIN PAGE",
+            "value": "~2 MIN",
+            "at": "P02:cost",
+            "mockup": "page"
+          },
+          {
+            "name": "WITH THE SKILL",
+            "value": "1 HR+",
+            "at": "P02:skill"
+          }
+        ],
+        "vsAt": "P02:weigh",
+        "bar": {
+          "unit": "min",
+          "max": 70,
+          "ticks": [
+            0,
+            30,
+            60
+          ],
+          "values": [
+            {
+              "who": 1,
+              "value": 65,
+              "at": "P02:with"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "moves": [
+    {
+      "id": "arrive",
+      "to": "S",
+      "start": "=5.0"
+    }
+  ],
+  "zig": [
+    {
+      "action": "think",
+      "facing": "left",
+      "at": "=0"
+    },
+    {
+      "action": "point",
+      "facing": "left",
+      "at": "P01:went-0.1"
+    },
+    {
+      "action": "present",
+      "facing": "left",
+      "at": "P01:page-0.2"
+    },
+    {
+      "action": "nod",
+      "facing": "left",
+      "at": "P01:minutes-0.2"
+    },
+    {
+      "action": "slap",
+      "facing": "left",
+      "at": "@arrive.end"
+    },
+    {
+      "action": "point",
+      "facing": "left",
+      "at": "P02:weigh-0.1"
+    }
+  ],
+  "sfx": [
+    {
+      "at": "=0.75",
+      "src": "sfx/kenney/book-place-2.wav",
+      "db": -15
+    },
+    {
+      "at": "P01:two",
+      "src": "sfx/kenney/ui-click-2.wav",
+      "db": -22
+    }
+  ]
+}

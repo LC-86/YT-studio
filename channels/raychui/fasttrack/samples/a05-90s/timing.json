@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "episode": "a05-90s",
+  "phase": 1,
+  "week": "2026-W50",
+  "stages": [
+    {
+      "step": "A05-模板",
+      "scene": "S2",
+      "startedAt": "2026-12-09T02:13:00-08:00",
+      "endedAt": "2026-12-09T02:30:00-08:00"
+    },
+    {
+      "step": "06",
+      "scene": "Y4b",
+      "startedAt": "2026-12-09T02:30:00-08:00",
+      "endedAt": "2026-12-09T02:37:00-08:00"
+    },
+    {
+      "step": "07",
+      "scene": "Y4b",
+      "startedAt": "2026-12-09T02:37:00-08:00",
+      "endedAt": "2026-12-09T02:39:00-08:00"
+    },
+    {
+      "step": "08",
+      "scene": "Y4b",
+      "startedAt": "2026-12-09T02:39:00-08:00",
+      "endedAt": "2026-12-09T03:26:54-08:00"
+    },
+    {
+      "step": "09",
+      "scene": "Y6",
+      "startedAt": "2026-12-09T03:26:54-08:00"
+    }
+  ],
+  "marks": {},
+  "reworks": [],
+  "editorInterventions": []
+}
