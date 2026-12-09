@@ -445,7 +445,7 @@
     "P07"
    ],
    "takeaway": "AI 写代码总会漏边界情况；自己查自己就像自己读不出错字，所以要换一个模型来审：Claude 当主力写方案，稳的 Codex 坐审稿席。",
-   "logic": "铺垫（C1-01：） → 举例（C1-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C1-03：时间尺画出、卡片弹出、卡片标签擦出） → 拆开（C1-04：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 举例（C1-05：卡片翻面落下、卡片标签擦出） → 过渡（C1b-01：） → 举例（C1b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C1b-03：卡片标签擦出、卡片翻面落下） → 拆开（C1b-04：卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C1c-01：） → 举例（C1c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C1c-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C1c-04：卡片翻面落下、卡片标签擦出） → 对比（S1-01：） → 对比（S1-02：记分板标题条擦出、选手卡拍上） → 对比（S1-03：选手卡拍上、VS 章弹出） → 过渡（C1d-01：） → 举例（C1d-02：站标题条擦出、时间尺画出、卡片弹出） → 拆开（C1d-03：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 结论（C1d-04：卡片翻面落下、卡片标签擦出）",
+   "logic": "铺垫（C1-01：） → 举例（C1-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C1-03：时间尺画出、卡片弹出、卡片标签擦出） → 拆开（C1-04：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 举例（C1-05：卡片翻面落下、卡片标签擦出） → 过渡（C1b-01：） → 举例（C1b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C1b-03：卡片标签擦出、卡片翻面落下） → 拆开（C1b-04：卡片标签擦出、旧卡长大回到焦点、旧卡被划掉） → 过渡（C1c-01：） → 举例（C1c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C1c-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C1c-04：卡片翻面落下、卡片标签擦出） → 对比（S1-01：） → 对比（S1-02：记分板标题条擦出、选手卡拍上） → 对比（S1-03：选手卡拍上、VS 章弹出） → 过渡（C1d-01：） → 举例（C1d-02：站标题条擦出、时间尺画出、卡片弹出） → 拆开（C1d-03：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 结论（C1d-04：卡片翻面落下、卡片标签擦出）",
    "beats": [
     {
      "id": "C1-01",
@@ -1050,8 +1050,8 @@
      "para": "P04",
      "at": "P04:[53]+0.000",
      "role": "拆开",
-     "says": "assumptions that wrote it. Of course it",
-     "viewer": "〔拆开〕卡片标签擦出、珊瑚框圈出当前这张",
+     "says": "assumptions that wrote it. Of course it looks fine.",
+     "viewer": "〔拆开〕卡片标签擦出、旧卡长大回到焦点、旧卡被划掉",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C1b-04.svg",
      "frame": {
@@ -1069,9 +1069,9 @@
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "shrug",
        "facing": "left",
-       "at": "P04:[56]+0.150"
+       "at": "P04:[56]+0.400"
       }
      ],
      "visuals": [
@@ -1087,11 +1087,33 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C1b-ring-2",
-       "what": "珊瑚框圈出当前这张",
+       "id": "C1b-grow2-2",
+       "what": "旧卡长大回到焦点",
        "change": "变化",
-       "how": "圈出",
+       "how": "长大",
+       "at": "P04:[55]+0.000",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C1b-strike-3",
+       "what": "旧卡被划掉",
+       "change": "变化",
+       "how": "划掉",
        "at": "P04:[57]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C1b-shrink2-4",
+       "what": "旧卡缩小变淡",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P04:[60]+0.000",
        "dur": 0.4,
        "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -1103,9 +1125,9 @@
     {
      "id": "C1c-01",
      "para": "P04",
-     "at": "P04:[59]+0.140",
+     "at": "P04:[61]+0.260",
      "role": "过渡",
-     "says": "looks fine. So the developer asks a second model to review the plan. That's",
+     "says": "So the developer asks a second model to review the plan. That's",
      "viewer": "〔过渡〕；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C1c-01.svg",
@@ -1120,19 +1142,19 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P04:[59]+0.140"
+       "at": "P04:[61]+0.260"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P04:[59]+0.140"
+       "at": "P04:[61]+0.260"
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "shrug",
        "facing": "left",
-       "at": "P05:[10]+0.143"
+       "at": "P05:[11]+0.563"
       },
       {
        "id": "z3",
@@ -1162,24 +1184,30 @@
      "zig": [
       {
        "id": "z1",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P05:[11]+0.563"
+      },
+      {
+       "id": "z2",
        "action": "point",
        "facing": "left",
        "at": "P05:[11]+0.690"
       },
       {
-       "id": "z2",
+       "id": "z3",
        "action": "present",
        "facing": "left",
        "at": "P05:[16]+0.050"
       },
       {
-       "id": "z3",
+       "id": "z4",
        "action": "shrug",
        "facing": "left",
        "at": "P05:[20]+0.210"
       },
       {
-       "id": "z4",
+       "id": "z5",
        "action": "point",
        "facing": "left",
        "at": "P05:[24]+0.210"
@@ -1193,7 +1221,7 @@
        "how": "擦出",
        "at": "P05:[13]+0.000",
        "dur": 0.5,
-       "trigger": "z1",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -1204,7 +1232,7 @@
        "how": "画出",
        "at": "P05:[17]+0.000",
        "dur": 1.0,
-       "trigger": "z2",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -1215,7 +1243,7 @@
        "how": "弹出",
        "at": "P05:[19]+0.000",
        "dur": 0.3,
-       "trigger": "z2",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/stick-claude.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -1893,7 +1921,7 @@
     "P12"
    ],
    "takeaway": "手动在两个聊天窗之间搬意见有用，但并行起来人成了瓶颈，还会偷懒跳过；靠自觉不行，要让审查自动发生。",
-   "logic": "铺垫（C2-01：） → 举例（C2-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C2-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C2-04：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C2b-01：） → 拆开（C2b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2b-03：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C2b-04：卡片翻面落下、卡片标签擦出） → 过渡（C2c-01：） → 举例（C2c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2c-03：卡片从上一张箭头尖滑入） → 拆开（C2c-04：卡片标签擦出、卡片翻面落下、珊瑚框圈出当前这张） → 举例（C2c-05：卡片标签擦出） → 对比（S2-01：） → 对比（S2-02：记分板标题条擦出） → 对比（S2-03：选手卡拍上、选手卡拍上） → 结论（S2-04：VS 章弹出）",
+   "logic": "铺垫（C2-01：） → 举例（C2-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C2-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C2-04：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C2b-01：） → 拆开（C2b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2b-03：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C2b-04：卡片翻面落下、卡片标签擦出） → 过渡（C2c-01：） → 举例（C2c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2c-03：卡片从上一张箭头尖滑入） → 拆开（C2c-04：卡片标签擦出、旧卡长大回到焦点、卡片翻面落下） → 拆开（C2c-05：卡片标签擦出、旧卡缩小变淡） → 对比（S2-01：） → 对比（S2-02：记分板标题条擦出） → 对比（S2-03：选手卡拍上、选手卡拍上） → 结论（S2-04：VS 章弹出）",
    "beats": [
     {
      "id": "C2-01",
@@ -2668,7 +2696,7 @@
      "at": "P10:[54]+0.000",
      "role": "拆开",
      "says": "once. Now three or four plans each need several rounds of review. Everything waits on one person's copy and",
-     "viewer": "〔拆开〕卡片标签擦出、卡片翻面落下、珊瑚框圈出当前这张",
+     "viewer": "〔拆开〕卡片标签擦出、旧卡长大回到焦点、卡片翻面落下",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C2c-04.svg",
      "frame": {
@@ -2698,9 +2726,9 @@
       },
       {
        "id": "z4",
-       "action": "point",
+       "action": "shrug",
        "facing": "left",
-       "at": "P10:[65]+0.320"
+       "at": "P10:[65]+0.570"
       },
       {
        "id": "z5",
@@ -2722,7 +2750,18 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C2c-flip-2",
+       "id": "C2c-grow2-2",
+       "what": "旧卡长大回到焦点",
+       "change": "变化",
+       "how": "长大",
+       "at": "P10:[55]+0.000",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C2c-flip-3",
        "what": "卡片翻面落下：pileup（4 PLANS WAITING）",
        "change": "出场",
        "how": "序列帧",
@@ -2733,10 +2772,10 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C2c-ring-3",
-       "what": "珊瑚框圈出当前这张",
+       "id": "C2c-strike-4",
+       "what": "旧卡被划掉",
        "change": "变化",
-       "how": "圈出",
+       "how": "划掉",
        "at": "P10:[66]+0.000",
        "dur": 0.4,
        "trigger": "z4",
@@ -2758,9 +2797,9 @@
      "id": "C2c-05",
      "para": "P10",
      "at": "P10:[73]+0.000",
-     "role": "举例",
-     "says": "paste.",
-     "viewer": "〔举例〕卡片标签擦出",
+     "role": "拆开",
+     "says": "paste. Just switching between",
+     "viewer": "〔拆开〕卡片标签擦出、旧卡缩小变淡",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C2c-05.svg",
      "frame": {
@@ -2775,6 +2814,12 @@
        "action": "point",
        "facing": "left",
        "at": "P10:[71]+0.010"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P10:[75]+0.000"
       }
      ],
      "visuals": [
@@ -2788,6 +2833,17 @@
        "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C2c-shrink2-2",
+       "what": "旧卡缩小变淡",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P10:[75]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
      "sfx": []
@@ -2795,9 +2851,9 @@
     {
      "id": "S2-01",
      "para": "P10",
-     "at": "P10:[73]+0.500",
+     "at": "P10:[76]+0.180",
      "role": "对比",
-     "says": "Just switching between all those plans was enough to drive the developer up the wall. And sometimes they got",
+     "says": "all those plans was enough to drive the developer up the wall. And sometimes they got",
      "viewer": "〔对比〕；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/S2-01.svg",
@@ -2812,25 +2868,25 @@
        "id": "zw",
        "action": "walk",
        "facing": "left",
-       "at": "P10:[73]+0.500"
+       "at": "P10:[76]+0.180"
       },
       {
        "id": "z1",
-       "action": "walk",
+       "action": "nod",
        "facing": "left",
-       "at": "P10:[73]+0.500"
+       "at": "P10:[75]+0.000"
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "walk",
        "facing": "left",
-       "at": "P10:[88]+0.763"
+       "at": "P10:[76]+0.180"
       },
       {
        "id": "z3",
-       "action": "point",
+       "action": "nod",
        "facing": "left",
-       "at": "P11:[3]+0.050"
+       "at": "P11:[3]+0.203"
       }
      ],
      "visuals": [],
@@ -2854,51 +2910,51 @@
      "zig": [
       {
        "id": "z1",
-       "action": "point",
+       "action": "nod",
        "facing": "left",
-       "at": "P11:[3]+0.050"
+       "at": "P11:[3]+0.203"
       },
       {
        "id": "z2",
        "action": "shrug",
        "facing": "left",
-       "at": "P11:[7]+0.210"
+       "at": "P11:[8]+0.083"
       },
       {
        "id": "z3",
        "action": "nod",
        "facing": "left",
-       "at": "P11:[11]+0.410"
+       "at": "P11:[11]+0.563"
       },
       {
        "id": "z4",
        "action": "talk",
        "facing": "left",
-       "at": "P11:[14]+0.140"
+       "at": "P11:[15]+0.083"
       },
       {
        "id": "z5",
        "action": "think",
        "facing": "left",
-       "at": "P11:[17]+0.630"
+       "at": "P11:[18]+0.053"
       },
       {
        "id": "z6",
        "action": "talk",
        "facing": "left",
-       "at": "P11:[22]+0.410"
+       "at": "P11:[22]+0.563"
       },
       {
        "id": "z7",
        "action": "nod",
        "facing": "left",
-       "at": "P11:[26]+0.310"
+       "at": "P11:[27]+0.083"
       },
       {
        "id": "z8",
        "action": "think",
        "facing": "left",
-       "at": "P11:[30]+0.110"
+       "at": "P11:[30]+0.263"
       },
       {
        "id": "z9",
@@ -4086,7 +4142,7 @@
     "P20"
    ],
    "takeaway": "Stop Hook 在 Claude 想结束时介入：要么放行，要么拦下再给一条指令；它查三件事，自己不审，只认标记；拆成两半各自好修。",
-   "logic": "铺垫（C4-01：） → 举例（C4-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C4-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C4-04：卡片翻面落下、卡片标签擦出） → 拆开（C4-05：珊瑚框圈出当前这张） → 过渡（C4b-01：） → 举例（C4b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C4b-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C4b-04：卡片翻面落下、珊瑚框圈出当前这张、卡片标签擦出） → 过渡（C4c-01：） → 举例（C4c-02：站标题条擦出、时间尺画出） → 举例（C4c-03：卡片弹出、卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C4c-04：卡片标签擦出） → 结论（C4c-05：问题纸条滑入、荧光笔划出问题里的关键词、卡片翻面落下）",
+   "logic": "铺垫（C4-01：） → 举例（C4-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C4-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C4-04：卡片翻面落下、卡片标签擦出、旧卡长大回到焦点） → 拆开（C4-05：旧卡被划掉、旧卡缩小变淡） → 过渡（C4b-01：） → 举例（C4b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C4b-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C4b-04：卡片翻面落下、珊瑚框圈出当前这张、卡片标签擦出） → 过渡（C4c-01：） → 举例（C4c-02：站标题条擦出、时间尺画出） → 举例（C4c-03：卡片弹出、卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C4c-04：卡片标签擦出） → 结论（C4c-05：问题纸条滑入、荧光笔划出问题里的关键词、卡片翻面落下）",
    "beats": [
     {
      "id": "C4-01",
@@ -4335,8 +4391,8 @@
      "para": "P17",
      "at": "P17:[48]+0.000",
      "role": "举例",
-     "says": "keep Claude going, and send it a message instead. Claude reads that message as a new instruction and keeps",
-     "viewer": "〔举例〕卡片翻面落下、卡片标签擦出",
+     "says": "keep Claude going, and send it a message instead. Claude reads that message as a new",
+     "viewer": "〔举例〕卡片翻面落下、卡片标签擦出、旧卡长大回到焦点",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C4-04.svg",
      "frame": {
@@ -4360,21 +4416,15 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "point",
        "facing": "left",
-       "at": "P17:[56]+0.610"
+       "at": "P17:[56]+0.670"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
-       "at": "P17:[60]+0.370"
-      },
-      {
-       "id": "z5",
-       "action": "point",
-       "facing": "left",
-       "at": "P17:[65]+0.290"
+       "at": "P17:[63]+0.060"
       }
      ],
      "visuals": [
@@ -4399,6 +4449,17 @@
        "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-grow2-3",
+       "what": "旧卡长大回到焦点",
+       "change": "变化",
+       "how": "长大",
+       "at": "P17:[58]+0.000",
+       "dur": 0.4,
+       "trigger": "z3",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
      "sfx": []
@@ -4406,10 +4467,10 @@
     {
      "id": "C4-05",
      "para": "P17",
-     "at": "P17:[67]+0.000",
+     "at": "P17:[64]+0.000",
      "role": "拆开",
-     "says": "working. Blocking the stop, then telling Claude what to do next:",
-     "viewer": "〔拆开〕珊瑚框圈出当前这张",
+     "says": "instruction and keeps working. Blocking the stop, then telling Claude what to do next:",
+     "viewer": "〔拆开〕旧卡被划掉、旧卡缩小变淡",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C4-05.svg",
      "frame": {
@@ -4421,32 +4482,49 @@
      "zig": [
       {
        "id": "z1",
-       "action": "point",
+       "action": "shrug",
        "facing": "left",
-       "at": "P17:[65]+0.290"
+       "at": "P17:[63]+0.060"
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "nod",
        "facing": "left",
-       "at": "P17:[67]+0.950"
+       "at": "P17:[67]+0.000"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
-       "at": "P18:[3]+0.570"
+       "at": "P18:[1]+0.250"
+      },
+      {
+       "id": "z4",
+       "action": "talk",
+       "facing": "left",
+       "at": "P18:[5]+0.140"
       }
      ],
      "visuals": [
       {
-       "id": "C4-ring-1",
-       "what": "珊瑚框圈出当前这张",
+       "id": "C4-strike-1",
+       "what": "旧卡被划掉",
        "change": "变化",
-       "how": "圈出",
-       "at": "P17:[67]+0.000",
+       "how": "划掉",
+       "at": "P17:[64]+0.000",
        "dur": 0.4,
        "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-shrink2-2",
+       "what": "旧卡缩小变淡",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P17:[67]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -4457,7 +4535,7 @@
        "kind": "ui-click-2",
        "src": "sfx/kenney/ui-click-2.wav",
        "relDb": -22,
-       "at": "P17:[67]+0.000"
+       "at": "P17:[64]+0.000"
       }
      ]
     },
@@ -4491,7 +4569,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P18:[17]+0.530"
       },
@@ -4541,13 +4619,13 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P18:[32]+0.480"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P18:[36]+0.170"
       },
@@ -4625,13 +4703,13 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P18:[47]+0.240"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P18:[51]+0.150"
       },
@@ -4723,7 +4801,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P18:[71]+0.250"
       },
@@ -4847,7 +4925,7 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P19:[15]+0.090"
       },
@@ -5036,7 +5114,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P20:[5]+0.050"
       },
@@ -5048,13 +5126,13 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P20:[16]+0.180"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P20:[19]+0.240"
       }
@@ -5160,7 +5238,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P20:[37]+0.220"
       },
@@ -5351,7 +5429,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P21:[34]+0.150"
       },
@@ -5565,7 +5643,7 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P22:[17]+0.190"
       },
@@ -5800,7 +5878,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P22:[57]+0.140"
       },
@@ -5907,7 +5985,7 @@
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P22:[80]+0.180"
       },
@@ -5990,7 +6068,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P22:[91]+0.430"
       }
@@ -6048,7 +6126,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P23:[19]+0.210"
       },
@@ -6086,13 +6164,13 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P24:[5]+0.190"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P24:[8]+0.350"
       },
@@ -6422,7 +6500,7 @@
     "P29"
    ],
    "takeaway": "模型总想挑出点毛病，新开对话会没完没了；同一个对话里第一轮抓主要问题、第二轮验收修改，再走向一致；3 轮上限反而让审查假装通过，最后只剩“一致”一个标准。",
-   "logic": "铺垫（C6-01：） → 举例（C6-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C6-03：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C6-04：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C6b-01：） → 举例（C6b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6b-03：卡片翻面落下、卡片从上一张箭头尖滑入、卡片标签擦出） → 提问（C6b-04：卡片标签擦出、问题纸条滑入、荧光笔划出问题里的关键词） → 对比（S6-01：） → 对比（S6-02：记分板标题条擦出、选手卡拍上） → 对比（S6-03：VS 章弹出） → 对比（S6-04：选手卡拍上） → 过渡（C6c-01：） → 举例（C6c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6c-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C6d-01：） → 举例（C6d-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6d-03：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C6d-04：卡片翻面落下、卡片标签擦出） → 过渡（C6e-01：） → 举例（C6e-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6e-03：卡片从上一张箭头尖滑入、卡片标签擦出、旧卡长大回到焦点） → 结论（C6e-04：旧卡被划掉、卡片翻面落下、旧卡缩小变淡）",
+   "logic": "铺垫（C6-01：） → 举例（C6-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C6-03：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C6-04：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C6b-01：） → 举例（C6b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6b-03：卡片翻面落下、卡片从上一张箭头尖滑入、卡片标签擦出） → 提问（C6b-04：卡片标签擦出、问题纸条滑入、荧光笔划出问题里的关键词） → 对比（S6-01：） → 对比（S6-02：记分板标题条擦出、选手卡拍上） → 对比（S6-03：VS 章弹出） → 对比（S6-04：选手卡拍上） → 过渡（C6c-01：） → 举例（C6c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6c-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C6d-01：） → 举例（C6d-02：站标题条擦出、时间尺画出、卡片弹出） → 拆开（C6d-03：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 举例（C6d-04：卡片翻面落下、卡片标签擦出） → 过渡（C6e-01：） → 举例（C6e-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C6e-03：卡片从上一张箭头尖滑入、卡片标签擦出、旧卡长大回到焦点） → 结论（C6e-04：旧卡被划掉、卡片翻面落下、旧卡缩小变淡）",
    "beats": [
     {
      "id": "C6-01",
@@ -6880,7 +6958,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P26:[32]+0.340"
       },
@@ -7082,7 +7160,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P27:[16]+0.030"
       },
@@ -7094,25 +7172,25 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P27:[25]+0.100"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P27:[28]+0.340"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P27:[33]+0.300"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P27:[37]+0.080"
       },
@@ -7173,7 +7251,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P27:[48]+0.060"
       },
@@ -7325,7 +7403,7 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P27:[90]+0.250"
       },
@@ -7549,7 +7627,7 @@
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P28:[19]+0.150"
       },
@@ -7612,9 +7690,9 @@
      "id": "C6d-03",
      "para": "P28",
      "at": "P28:[27]+0.000",
-     "role": "举例",
+     "role": "拆开",
      "says": "eighty percent of the problems. And it saves them a lot of time. They want Codex to catch the problems that",
-     "viewer": "〔举例〕卡片从上一张箭头尖滑入、卡片标签擦出",
+     "viewer": "〔拆开〕卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C6d-03.svg",
      "frame": {
@@ -7638,15 +7716,15 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "point",
        "facing": "left",
-       "at": "P28:[33]+0.090"
+       "at": "P28:[36]+0.130"
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "nod",
        "facing": "left",
-       "at": "P28:[39]+0.210"
+       "at": "P28:[42]+0.010"
       },
       {
        "id": "z5",
@@ -7675,6 +7753,17 @@
        "at": "P28:[31]+0.000",
        "dur": 0.5,
        "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C6d-ring-3",
+       "what": "珊瑚框圈出当前这张",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P28:[39]+0.000",
+       "dur": 0.4,
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -7818,7 +7907,7 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P29:[21]+0.120"
       },
@@ -8052,7 +8141,7 @@
     "P32"
    ],
    "takeaway": "假设的结账方案只写了“不许超卖”没写怎么做，第二个模型能看出这个缺口；真实审查里 Codex 第一轮就抓出 10 处基本错误，比如字段名写错。",
-   "logic": "铺垫（C7-01：） → 举例（C7-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C7-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 提问（C7-04：卡片翻面落下、卡片标签擦出、问题纸条滑入） → 举例（C7-05：荧光笔划出问题里的关键词） → 拆开（C7-06：珊瑚框圈出当前这张） → 过渡（C7c-01：） → 举例（C7c-02：站标题条擦出、时间尺画出） → 举例（C7c-03：卡片弹出、卡片标签擦出、卡片从上一张箭头尖滑入） → 结论（C7c-04：卡片标签擦出、署名条擦出、卡片翻面落下）",
+   "logic": "铺垫（C7-01：） → 举例（C7-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C7-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 提问（C7-04：卡片翻面落下、卡片标签擦出、问题纸条滑入） → 拆开（C7-05：荧光笔划出问题里的关键词、旧卡长大回到焦点、旧卡被划掉） → 拆开（C7-06：珊瑚框圈出当前这张） → 过渡（C7c-01：） → 举例（C7c-02：站标题条擦出、时间尺画出） → 举例（C7c-03：卡片弹出、卡片标签擦出、卡片从上一张箭头尖滑入） → 结论（C7c-04：卡片标签擦出、署名条擦出、卡片翻面落下）",
    "beats": [
     {
      "id": "C7-01",
@@ -8128,7 +8217,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P30:[20]+0.230"
       },
@@ -8224,7 +8313,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P30:[29]+0.120"
       },
@@ -8242,7 +8331,7 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P30:[44]+0.260"
       },
@@ -8326,7 +8415,7 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "nod",
        "facing": "left",
        "at": "P31:[12]+0.600"
       },
@@ -8338,7 +8427,7 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P31:[22]+0.050"
       }
@@ -8392,9 +8481,9 @@
      "id": "C7-05",
      "para": "P31",
      "at": "P31:[30]+0.000",
-     "role": "举例",
+     "role": "拆开",
      "says": "stopped? The plan never says. Maybe Claude's session had grown so long that details got dropped. Or maybe models are just careless with edge cases like this. Either way, a second model takes a fresh look at the plan. That makes it more likely to catch the",
-     "viewer": "〔举例〕荧光笔划出问题里的关键词",
+     "viewer": "〔拆开〕荧光笔划出问题里的关键词、旧卡长大回到焦点、旧卡被划掉",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C7-05.svg",
      "frame": {
@@ -8412,57 +8501,57 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
-       "at": "P31:[33]+0.100"
+       "at": "P31:[33]+0.140"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
-       "at": "P31:[36]+0.240"
+       "at": "P31:[36]+0.280"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
-       "at": "P31:[41]+0.020"
+       "at": "P31:[41]+0.060"
       },
       {
        "id": "z5",
        "action": "nod",
        "facing": "left",
-       "at": "P31:[45]+0.100"
+       "at": "P31:[45]+0.140"
       },
       {
        "id": "z6",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
-       "at": "P31:[48]+0.300"
+       "at": "P31:[48]+0.340"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
-       "at": "P31:[52]+0.200"
+       "at": "P31:[52]+0.240"
       },
       {
        "id": "z8",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
-       "at": "P31:[56]+0.400"
+       "at": "P31:[56]+0.440"
       },
       {
        "id": "z9",
        "action": "nod",
        "facing": "left",
-       "at": "P31:[59]+0.030"
+       "at": "P31:[59]+0.070"
       },
       {
        "id": "z10",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
-       "at": "P31:[64]+0.180"
+       "at": "P31:[65]+0.000"
       },
       {
        "id": "z11",
@@ -8480,6 +8569,39 @@
        "at": "P31:[30]+0.000",
        "dur": 0.4,
        "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-grow2-2",
+       "what": "旧卡长大回到焦点",
+       "change": "变化",
+       "how": "长大",
+       "at": "P31:[33]+0.000",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-strike-3",
+       "what": "旧卡被划掉",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P31:[34]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-shrink2-4",
+       "what": "旧卡缩小变淡",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P31:[35]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -8510,13 +8632,13 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P31:[78]+0.260"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P31:[85]+0.070"
       }
@@ -8574,7 +8696,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P32:[15]+0.010"
       },
@@ -8872,7 +8994,7 @@
     "P38"
    ],
    "takeaway": "这套做法是给 AI 搭的工作环境：钩子管执行、skill 管方法、标记管交接；不用花哨，去掉一个烦人的步骤就值；一个人也能有一整队的检查。最后收成三个检查，问观众审稿席给谁。",
-   "logic": "铺垫（C8-01：） → 举例（C8-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C8-03：时间尺画出、卡片弹出、卡片标签擦出） → 拆开（C8-04：卡片从上一张箭头尖滑入、珊瑚框圈出当前这张、卡片标签擦出） → 举例（C8-05：卡片标签擦出） → 过渡（C8b-01：） → 举例（C8b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C8b-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C8b-04：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C8c-01：） → 举例（C8c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C8c-03：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C8c-04：卡片标签擦出） → 举例（C8c-05：卡片翻面落下、卡片标签擦出） → 过渡（C8d-01：） → 举例（C8d-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C8d-03：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C8d-04：卡片翻面落下、卡片标签擦出） → 过渡（E1-01：） → 举例（E1-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（E1-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 举例（E1-04：箭头画出、新卡一摞滑入） → 回扣（E1-05：五张回顾卡扇形展开、问题纸条滑入、荧光笔划出问题里的关键词）",
+   "logic": "铺垫（C8-01：） → 举例（C8-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C8-03：时间尺画出、卡片弹出、卡片标签擦出） → 拆开（C8-04：卡片从上一张箭头尖滑入、珊瑚框圈出当前这张、卡片标签擦出） → 举例（C8-05：卡片标签擦出） → 过渡（C8b-01：） → 举例（C8b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C8b-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C8b-04：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C8c-01：） → 举例（C8c-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C8c-03：卡片标签擦出、卡片从上一张箭头尖滑入） → 拆开（C8c-04：珊瑚框圈出当前这张、卡片标签擦出） → 举例（C8c-05：卡片翻面落下、卡片标签擦出） → 过渡（C8d-01：） → 举例（C8d-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C8d-03：卡片从上一张箭头尖滑入、旧卡长大回到焦点、卡片标签擦出） → 拆开（C8d-04：旧卡被划掉、旧卡缩小变淡、卡片翻面落下） → 过渡（E1-01：） → 举例（E1-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（E1-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 举例（E1-04：箭头画出、新卡一摞滑入） → 回扣（E1-05：五张回顾卡扇形展开、问题纸条滑入、荧光笔划出问题里的关键词）",
    "beats": [
     {
      "id": "C8-01",
@@ -8942,7 +9064,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P33:[6]+0.040"
       },
@@ -9297,13 +9419,13 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P34:[13]+0.040"
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P34:[17]+0.120"
       },
@@ -9583,7 +9705,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P35:[10]+0.050"
       },
@@ -9656,7 +9778,7 @@
      "para": "P35",
      "at": "P35:[26]+0.000",
      "role": "举例",
-     "says": "step. For this developer, the Stop Hook just meant no more copying and pasting feedback between chats. That alone made them a lot more",
+     "says": "step. For this developer, the Stop Hook just meant no more copying and pasting feedback between chats. That",
      "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C8c-03.svg",
@@ -9675,13 +9797,13 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P35:[28]+0.070"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P35:[31]+0.170"
       },
@@ -9699,15 +9821,9 @@
       },
       {
        "id": "z6",
-       "action": "think",
-       "facing": "left",
-       "at": "P35:[42]+0.330"
-      },
-      {
-       "id": "z7",
        "action": "point",
        "facing": "left",
-       "at": "P35:[48]+0.050"
+       "at": "P35:[42]+0.690"
       }
      ],
      "visuals": [
@@ -9739,10 +9855,10 @@
     {
      "id": "C8c-04",
      "para": "P35",
-     "at": "P35:[50]+0.000",
-     "role": "举例",
-     "says": "productive. So when AI keeps producing weak work, don't just jump in and rescue it every time. Ask a different",
-     "viewer": "〔举例〕卡片标签擦出",
+     "at": "P35:[44]+0.000",
+     "role": "拆开",
+     "says": "alone made them a lot more productive. So when AI keeps producing weak work, don't just jump in and rescue it every time. Ask a different",
+     "viewer": "〔拆开〕珊瑚框圈出当前这张、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C8c-04.svg",
      "frame": {
@@ -9756,34 +9872,40 @@
        "id": "z1",
        "action": "point",
        "facing": "left",
-       "at": "P35:[48]+0.050"
+       "at": "P35:[42]+0.690"
       },
       {
        "id": "z2",
+       "action": "point",
+       "facing": "left",
+       "at": "P35:[48]+0.050"
+      },
+      {
+       "id": "z3",
        "action": "talk",
        "facing": "left",
        "at": "P35:[50]+0.950"
       },
       {
-       "id": "z3",
-       "action": "shrug",
+       "id": "z4",
+       "action": "think",
        "facing": "left",
        "at": "P36:[4]+0.250"
-      },
-      {
-       "id": "z4",
-       "action": "nod",
-       "facing": "left",
-       "at": "P36:[7]+0.330"
       },
       {
        "id": "z5",
        "action": "talk",
        "facing": "left",
-       "at": "P36:[11]+0.130"
+       "at": "P36:[7]+0.330"
       },
       {
        "id": "z6",
+       "action": "nod",
+       "facing": "left",
+       "at": "P36:[11]+0.130"
+      },
+      {
+       "id": "z7",
        "action": "flip",
        "facing": "left",
        "at": "P36:[17]+0.200"
@@ -9791,13 +9913,24 @@
      ],
      "visuals": [
       {
-       "id": "C8c-step-label-1",
+       "id": "C8c-ring-1",
+       "what": "珊瑚框圈出当前这张",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P35:[44]+0.000",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C8c-step-label-2",
        "what": "卡片标签擦出：NO COPY-PASTE",
        "change": "出场",
        "how": "擦出",
        "at": "P35:[50]+0.000",
        "dur": 0.5,
-       "trigger": "z1",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -10011,8 +10144,8 @@
      "para": "P37",
      "at": "P37:[22]+0.000",
      "role": "举例",
-     "says": "system that plays that coworker. It never gets tired, never slacks off, and stands guard around the clock.",
-     "viewer": "〔举例〕卡片从上一张箭头尖滑入、卡片标签擦出",
+     "says": "system that plays that coworker. It never gets tired, never slacks off, and",
+     "viewer": "〔举例〕卡片从上一张箭头尖滑入、旧卡长大回到焦点、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C8d-03.svg",
      "frame": {
@@ -10032,19 +10165,19 @@
        "id": "z2",
        "action": "point",
        "facing": "left",
-       "at": "P37:[28]+0.130"
+       "at": "P37:[26]+0.650"
       },
       {
        "id": "z3",
        "action": "talk",
        "facing": "left",
-       "at": "P37:[32]+0.090"
+       "at": "P37:[30]+0.470"
       },
       {
        "id": "z4",
-       "action": "flip",
+       "action": "shrug",
        "facing": "left",
-       "at": "P37:[39]+0.180"
+       "at": "P37:[34]+0.020"
       }
      ],
      "visuals": [
@@ -10060,7 +10193,18 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C8d-step-label-2",
+       "id": "C8d-grow2-2",
+       "what": "旧卡长大回到焦点",
+       "change": "变化",
+       "how": "长大",
+       "at": "P37:[28]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C8d-step-label-3",
        "what": "卡片标签擦出：SYSTEM COWORKER",
        "change": "出场",
        "how": "擦出",
@@ -10084,10 +10228,10 @@
     {
      "id": "C8d-04",
      "para": "P37",
-     "at": "P37:[40]+0.000",
-     "role": "举例",
-     "says": "One person, with a whole",
-     "viewer": "〔举例〕卡片翻面落下、卡片标签擦出",
+     "at": "P37:[35]+0.000",
+     "role": "拆开",
+     "says": "stands guard around the clock. One person, with a whole",
+     "viewer": "〔拆开〕旧卡被划掉、旧卡缩小变淡、卡片翻面落下",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C8d-04.svg",
      "frame": {
@@ -10099,31 +10243,59 @@
      "zig": [
       {
        "id": "z1",
-       "action": "flip",
+       "action": "shrug",
        "facing": "left",
-       "at": "P37:[39]+0.180"
+       "at": "P37:[34]+0.020"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P37:[39]+0.000"
       }
      ],
      "visuals": [
       {
-       "id": "C8d-flip-1",
+       "id": "C8d-strike-1",
+       "what": "旧卡被划掉",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P37:[35]+0.000",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C8d-shrink2-2",
+       "what": "旧卡缩小变淡",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P37:[39]+0.000",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C8d-flip-3",
        "what": "卡片翻面落下：team（A TEAM'S CHECKS）",
        "change": "出场",
        "how": "序列帧",
        "at": "P37:[40]+0.000",
        "dur": 0.6,
-       "trigger": "z1",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/team.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C8d-step-label-2",
+       "id": "C8d-step-label-4",
        "what": "卡片标签擦出：A TEAM'S CHECKS",
        "change": "出场",
        "how": "擦出",
        "at": "P37:[41]+0.000",
        "dur": 0.5,
-       "trigger": "z1",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -10160,7 +10332,7 @@
       },
       {
        "id": "z2",
-       "action": "flip",
+       "action": "nod",
        "facing": "left",
        "at": "P38:[9]+0.190"
       },
@@ -10318,7 +10490,7 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P38:[41]+0.070"
       },
@@ -10396,7 +10568,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P38:[61]+0.010"
       },
@@ -10475,19 +10647,19 @@
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P38:[87]+0.260"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P38:[89]+0.780"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P38:[95]+0.120"
       }

@@ -2004,97 +2004,221 @@
      "children": [
       {
        "type": "group",
-       "id": "T-card-0",
+       "id": "T-card-0-grow",
        "x": 0,
        "y": 0,
        "width": 250,
        "height": 175,
-       "rotate": -1.6,
-       "children": [
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-101-shadow.png",
-         "x": -20,
-         "y": -16.667,
-         "width": 300,
-         "height": 225
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-101.png",
-         "x": 0,
-         "y": 0,
-         "width": 250,
-         "height": 175
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/img-typo-self-272x182.png",
-         "x": 11.667,
-         "y": 11.667,
-         "width": 226.667,
-         "height": 151.667
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": -21,
-         "y": -11.667,
-         "width": 70,
-         "rotate": -27,
-         "z": 4,
-         "params": {
-          "color": "kraft"
-         }
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": 201,
-         "y": -11.667,
-         "width": 70,
-         "rotate": 24,
-         "z": 4,
-         "params": {
-          "color": "cream"
-         }
-        }
-       ],
-       "show": [
-        {
-         "from": 61.32
-        }
-       ],
        "scale": {
         "keys": [
          {
-          "t": 61.32,
-          "v": 1.12
+          "t": 73.62,
+          "v": 1
          },
          {
-          "t": 61.48,
-          "v": 0.97,
+          "t": 74.12,
+          "v": 1.1,
           "ease": "cubic"
          },
          {
-          "t": 61.58,
+          "t": 74.91,
+          "v": 1.1
+         },
+         {
+          "t": 75.42,
           "v": 1,
           "ease": "cubic"
          }
         ]
        },
-       "opacity": {
-        "keys": [
-         {
-          "t": 61.32,
-          "v": 0
+       "children": [
+        {
+         "type": "group",
+         "id": "T-card-0-fade",
+         "x": 0,
+         "y": 0,
+         "width": 250,
+         "height": 175,
+         "scale": {
+          "keys": [
+           {
+            "t": 74.92,
+            "v": 1
+           },
+           {
+            "t": 75.52,
+            "v": 0.9,
+            "ease": "cubic"
+           }
+          ]
          },
-         {
-          "t": 61.4,
-          "v": 1
-         }
-        ]
-       }
+         "opacity": {
+          "keys": [
+           {
+            "t": 74.92,
+            "v": 1
+           },
+           {
+            "t": 75.52,
+            "v": 0.55,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "children": [
+          {
+           "type": "group",
+           "id": "T-card-0",
+           "x": 0,
+           "y": 0,
+           "width": 250,
+           "height": 175,
+           "rotate": -1.6,
+           "children": [
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-101-shadow.png",
+             "x": -20,
+             "y": -16.667,
+             "width": 300,
+             "height": 225
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-101.png",
+             "x": 0,
+             "y": 0,
+             "width": 250,
+             "height": 175
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/img-typo-self-272x182.png",
+             "x": 11.667,
+             "y": 11.667,
+             "width": 226.667,
+             "height": 151.667
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": -21,
+             "y": -11.667,
+             "width": 70,
+             "rotate": -27,
+             "z": 4,
+             "params": {
+              "color": "kraft"
+             }
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": 201,
+             "y": -11.667,
+             "width": 70,
+             "rotate": 24,
+             "z": 4,
+             "params": {
+              "color": "cream"
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 61.32
+            }
+           ],
+           "scale": {
+            "keys": [
+             {
+              "t": 61.32,
+              "v": 1.12
+             },
+             {
+              "t": 61.48,
+              "v": 0.97,
+              "ease": "cubic"
+             },
+             {
+              "t": 61.58,
+              "v": 1,
+              "ease": "cubic"
+             }
+            ]
+           },
+           "opacity": {
+            "keys": [
+             {
+              "t": 61.32,
+              "v": 0
+             },
+             {
+              "t": 61.4,
+              "v": 1
+             }
+            ]
+           }
+          },
+          {
+           "type": "path",
+           "id": "T-card-0-strike",
+           "x": -8.333,
+           "y": -8.333,
+           "width": 266.667,
+           "height": 191.667,
+           "viewBox": "0 0 320 230",
+           "paths": [
+            {
+             "d": "M14 206 L306 18",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 74.32,
+                "v": 0
+               },
+               {
+                "t": 74.72,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            },
+            {
+             "d": "M18 22 L302 210",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 74.32,
+                "v": 0
+               },
+               {
+                "t": 74.72,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 74.32
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -2354,42 +2478,6 @@
        "style": {
         "textAlign": "center"
        }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "T-ring",
-     "x": 331.667,
-     "y": 218.333,
-     "width": 870,
-     "height": 211.667,
-     "viewBox": "0 0 1044 254",
-     "paths": [
-      {
-       "d": "M1016.0 4.0 L1025.2 5.8 L1033.0 11.0 L1038.2 18.8 L1040.0 28.0 L1040.0 226.0 L1038.2 235.2 L1033.0 243.0 L1025.2 248.2 L1016.0 250.0 L28.0 250.0 L18.8 248.2 L11.0 243.0 L5.8 235.2 L4.0 226.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1018.0 5.5 L1046.0 7.0",
-       "stroke": "#D97757",
-       "strokeWidth": 6,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 74.32,
-          "v": 0
-         },
-         {
-          "t": 74.92,
-          "v": 1,
-          "ease": "cubic"
-         }
-        ]
-       }
-      }
-     ],
-     "show": [
-      {
-       "from": 74.32
       }
      ]
     }
@@ -5732,97 +5820,221 @@
      "children": [
       {
        "type": "group",
-       "id": "T-card-0",
+       "id": "T-card-0-grow",
        "x": 0,
        "y": 0,
        "width": 250,
        "height": 175,
-       "rotate": -1.6,
-       "children": [
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-101-shadow.png",
-         "x": -20,
-         "y": -16.667,
-         "width": 300,
-         "height": 225
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-101.png",
-         "x": 0,
-         "y": 0,
-         "width": 250,
-         "height": 175
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/img-onetask-272x182.png",
-         "x": 11.667,
-         "y": 11.667,
-         "width": 226.667,
-         "height": 151.667
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": -21,
-         "y": -11.667,
-         "width": 70,
-         "rotate": -27,
-         "z": 4,
-         "params": {
-          "color": "kraft"
-         }
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": 201,
-         "y": -11.667,
-         "width": 70,
-         "rotate": 24,
-         "z": 4,
-         "params": {
-          "color": "cream"
-         }
-        }
-       ],
-       "show": [
-        {
-         "from": 182.23
-        }
-       ],
        "scale": {
         "keys": [
          {
-          "t": 182.23,
-          "v": 1.12
+          "t": 193.05,
+          "v": 1
          },
          {
-          "t": 182.39,
-          "v": 0.97,
+          "t": 193.55,
+          "v": 1.1,
           "ease": "cubic"
          },
          {
-          "t": 182.49,
+          "t": 198.8,
+          "v": 1.1
+         },
+         {
+          "t": 199.31,
           "v": 1,
           "ease": "cubic"
          }
         ]
        },
-       "opacity": {
-        "keys": [
-         {
-          "t": 182.23,
-          "v": 0
+       "children": [
+        {
+         "type": "group",
+         "id": "T-card-0-fade",
+         "x": 0,
+         "y": 0,
+         "width": 250,
+         "height": 175,
+         "scale": {
+          "keys": [
+           {
+            "t": 198.81,
+            "v": 1
+           },
+           {
+            "t": 199.41,
+            "v": 0.9,
+            "ease": "cubic"
+           }
+          ]
          },
-         {
-          "t": 182.31,
-          "v": 1
-         }
-        ]
-       }
+         "opacity": {
+          "keys": [
+           {
+            "t": 198.81,
+            "v": 1
+           },
+           {
+            "t": 199.41,
+            "v": 0.55,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "children": [
+          {
+           "type": "group",
+           "id": "T-card-0",
+           "x": 0,
+           "y": 0,
+           "width": 250,
+           "height": 175,
+           "rotate": -1.6,
+           "children": [
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-101-shadow.png",
+             "x": -20,
+             "y": -16.667,
+             "width": 300,
+             "height": 225
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-101.png",
+             "x": 0,
+             "y": 0,
+             "width": 250,
+             "height": 175
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/img-onetask-272x182.png",
+             "x": 11.667,
+             "y": 11.667,
+             "width": 226.667,
+             "height": 151.667
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": -21,
+             "y": -11.667,
+             "width": 70,
+             "rotate": -27,
+             "z": 4,
+             "params": {
+              "color": "kraft"
+             }
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": 201,
+             "y": -11.667,
+             "width": 70,
+             "rotate": 24,
+             "z": 4,
+             "params": {
+              "color": "cream"
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 182.23
+            }
+           ],
+           "scale": {
+            "keys": [
+             {
+              "t": 182.23,
+              "v": 1.12
+             },
+             {
+              "t": 182.39,
+              "v": 0.97,
+              "ease": "cubic"
+             },
+             {
+              "t": 182.49,
+              "v": 1,
+              "ease": "cubic"
+             }
+            ]
+           },
+           "opacity": {
+            "keys": [
+             {
+              "t": 182.23,
+              "v": 0
+             },
+             {
+              "t": 182.31,
+              "v": 1
+             }
+            ]
+           }
+          },
+          {
+           "type": "path",
+           "id": "T-card-0-strike",
+           "x": -8.333,
+           "y": -8.333,
+           "width": 266.667,
+           "height": 191.667,
+           "viewBox": "0 0 320 230",
+           "paths": [
+            {
+             "d": "M14 206 L306 18",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 196.26,
+                "v": 0
+               },
+               {
+                "t": 196.66,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            },
+            {
+             "d": "M18 22 L302 210",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 196.26,
+                "v": 0
+               },
+               {
+                "t": 196.66,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 196.26
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -6082,42 +6294,6 @@
        "style": {
         "textAlign": "center"
        }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "T-ring",
-     "x": 331.667,
-     "y": 218.333,
-     "width": 870,
-     "height": 211.667,
-     "viewBox": "0 0 1044 254",
-     "paths": [
-      {
-       "d": "M1016.0 4.0 L1025.2 5.8 L1033.0 11.0 L1038.2 18.8 L1040.0 28.0 L1040.0 226.0 L1038.2 235.2 L1033.0 243.0 L1025.2 248.2 L1016.0 250.0 L28.0 250.0 L18.8 248.2 L11.0 243.0 L5.8 235.2 L4.0 226.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1018.0 5.5 L1046.0 7.0",
-       "stroke": "#D97757",
-       "strokeWidth": 6,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 196.26,
-          "v": 0
-         },
-         {
-          "t": 196.86,
-          "v": 1,
-          "ease": "cubic"
-         }
-        ]
-       }
-      }
-     ],
-     "show": [
-      {
-       "from": 196.26
       }
      ]
     }
@@ -9572,80 +9748,204 @@
      "children": [
       {
        "type": "group",
-       "id": "T-card-1",
+       "id": "T-card-1-grow",
        "x": 0,
        "y": 0,
        "width": 250,
        "height": 175,
-       "rotate": 1.1,
-       "children": [
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-102-shadow.png",
-         "x": -20,
-         "y": -16.667,
-         "width": 300,
-         "height": 225
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-102.png",
-         "x": 0,
-         "y": 0,
-         "width": 250,
-         "height": 175
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/img-letend-272x182.png",
-         "x": 11.667,
-         "y": 11.667,
-         "width": 226.667,
-         "height": 151.667
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": -21,
-         "y": -11.667,
-         "width": 70,
-         "rotate": -28,
-         "z": 4,
-         "params": {
-          "color": "cream"
-         }
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": 201,
-         "y": -11.667,
-         "width": 70,
-         "rotate": 25,
-         "z": 4,
-         "params": {
-          "color": "cream-long"
-         }
-        }
-       ],
-       "show": [
-        {
-         "from": 302.23
-        }
-       ],
-       "translateY": {
+       "scale": {
         "keys": [
          {
-          "t": 302.23,
-          "v": -41.667
+          "t": 307.26,
+          "v": 1
          },
          {
-          "t": 302.73,
-          "v": 0,
+          "t": 307.76,
+          "v": 1.1,
+          "ease": "cubic"
+         },
+         {
+          "t": 309.91,
+          "v": 1.1
+         },
+         {
+          "t": 310.42,
+          "v": 1,
           "ease": "cubic"
          }
         ]
-       }
+       },
+       "children": [
+        {
+         "type": "group",
+         "id": "T-card-1-fade",
+         "x": 0,
+         "y": 0,
+         "width": 250,
+         "height": 175,
+         "scale": {
+          "keys": [
+           {
+            "t": 309.92,
+            "v": 1
+           },
+           {
+            "t": 310.52,
+            "v": 0.9,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "opacity": {
+          "keys": [
+           {
+            "t": 309.92,
+            "v": 1
+           },
+           {
+            "t": 310.52,
+            "v": 0.55,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "children": [
+          {
+           "type": "group",
+           "id": "T-card-1",
+           "x": 0,
+           "y": 0,
+           "width": 250,
+           "height": 175,
+           "rotate": 1.1,
+           "children": [
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-102-shadow.png",
+             "x": -20,
+             "y": -16.667,
+             "width": 300,
+             "height": 225
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-102.png",
+             "x": 0,
+             "y": 0,
+             "width": 250,
+             "height": 175
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/img-letend-272x182.png",
+             "x": 11.667,
+             "y": 11.667,
+             "width": 226.667,
+             "height": 151.667
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": -21,
+             "y": -11.667,
+             "width": 70,
+             "rotate": -28,
+             "z": 4,
+             "params": {
+              "color": "cream"
+             }
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": 201,
+             "y": -11.667,
+             "width": 70,
+             "rotate": 25,
+             "z": 4,
+             "params": {
+              "color": "cream-long"
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 302.23
+            }
+           ],
+           "translateY": {
+            "keys": [
+             {
+              "t": 302.23,
+              "v": -41.667
+             },
+             {
+              "t": 302.73,
+              "v": 0,
+              "ease": "cubic"
+             }
+            ]
+           }
+          },
+          {
+           "type": "path",
+           "id": "T-card-1-strike",
+           "x": -8.333,
+           "y": -8.333,
+           "width": 266.667,
+           "height": 191.667,
+           "viewBox": "0 0 320 230",
+           "paths": [
+            {
+             "d": "M14 206 L306 18",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 308.76,
+                "v": 0
+               },
+               {
+                "t": 309.16,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            },
+            {
+             "d": "M18 22 L302 210",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 308.76,
+                "v": 0
+               },
+               {
+                "t": 309.16,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 308.76
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -9771,42 +10071,6 @@
        "style": {
         "textAlign": "center"
        }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "T-ring",
-     "x": 331.667,
-     "y": 218.333,
-     "width": 870,
-     "height": 211.667,
-     "viewBox": "0 0 1044 254",
-     "paths": [
-      {
-       "d": "M1016.0 4.0 L1025.2 5.8 L1033.0 11.0 L1038.2 18.8 L1040.0 28.0 L1040.0 226.0 L1038.2 235.2 L1033.0 243.0 L1025.2 248.2 L1016.0 250.0 L28.0 250.0 L18.8 248.2 L11.0 243.0 L5.8 235.2 L4.0 226.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1018.0 5.5 L1046.0 7.0",
-       "stroke": "#D97757",
-       "strokeWidth": 6,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 309.92,
-          "v": 0
-         },
-         {
-          "t": 310.52,
-          "v": 1,
-          "ease": "cubic"
-         }
-        ]
-       }
-      }
-     ],
-     "show": [
-      {
-       "from": 309.92
       }
      ]
     }
@@ -17339,6 +17603,42 @@
        }
       }
      ]
+    },
+    {
+     "type": "path",
+     "id": "T-ring",
+     "x": 331.667,
+     "y": 218.333,
+     "width": 870,
+     "height": 211.667,
+     "viewBox": "0 0 1044 254",
+     "paths": [
+      {
+       "d": "M1016.0 4.0 L1025.2 5.8 L1033.0 11.0 L1038.2 18.8 L1040.0 28.0 L1040.0 226.0 L1038.2 235.2 L1033.0 243.0 L1025.2 248.2 L1016.0 250.0 L28.0 250.0 L18.8 248.2 L11.0 243.0 L5.8 235.2 L4.0 226.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1018.0 5.5 L1046.0 7.0",
+       "stroke": "#D97757",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 533.87,
+          "v": 0
+         },
+         {
+          "t": 534.47,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 533.87
+      }
+     ]
     }
    ]
   },
@@ -18595,80 +18895,204 @@
      "children": [
       {
        "type": "group",
-       "id": "T-card-1",
+       "id": "T-card-1-grow",
        "x": 0,
        "y": 0,
        "width": 250,
        "height": 175,
-       "rotate": 1.1,
-       "children": [
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-102-shadow.png",
-         "x": -20,
-         "y": -16.667,
-         "width": 300,
-         "height": 225
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-102.png",
-         "x": 0,
-         "y": 0,
-         "width": 250,
-         "height": 175
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/img-oversell-272x182.png",
-         "x": 11.667,
-         "y": 11.667,
-         "width": 226.667,
-         "height": 151.667
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": -21,
-         "y": -11.667,
-         "width": 70,
-         "rotate": -28,
-         "z": 4,
-         "params": {
-          "color": "cream"
-         }
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": 201,
-         "y": -11.667,
-         "width": 70,
-         "rotate": 25,
-         "z": 4,
-         "params": {
-          "color": "cream-long"
-         }
-        }
-       ],
-       "show": [
-        {
-         "from": 570.14
-        }
-       ],
-       "translateY": {
+       "scale": {
         "keys": [
          {
-          "t": 570.14,
-          "v": -41.667
+          "t": 585.09,
+          "v": 1
          },
          {
-          "t": 570.64,
-          "v": 0,
+          "t": 585.59,
+          "v": 1.1,
+          "ease": "cubic"
+         },
+         {
+          "t": 586.01,
+          "v": 1.1
+         },
+         {
+          "t": 586.52,
+          "v": 1,
           "ease": "cubic"
          }
         ]
-       }
+       },
+       "children": [
+        {
+         "type": "group",
+         "id": "T-card-1-fade",
+         "x": 0,
+         "y": 0,
+         "width": 250,
+         "height": 175,
+         "scale": {
+          "keys": [
+           {
+            "t": 586.02,
+            "v": 1
+           },
+           {
+            "t": 586.62,
+            "v": 0.9,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "opacity": {
+          "keys": [
+           {
+            "t": 586.02,
+            "v": 1
+           },
+           {
+            "t": 586.62,
+            "v": 0.55,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "children": [
+          {
+           "type": "group",
+           "id": "T-card-1",
+           "x": 0,
+           "y": 0,
+           "width": 250,
+           "height": 175,
+           "rotate": 1.1,
+           "children": [
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-102-shadow.png",
+             "x": -20,
+             "y": -16.667,
+             "width": 300,
+             "height": 225
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-102.png",
+             "x": 0,
+             "y": 0,
+             "width": 250,
+             "height": 175
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/img-oversell-272x182.png",
+             "x": 11.667,
+             "y": 11.667,
+             "width": 226.667,
+             "height": 151.667
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": -21,
+             "y": -11.667,
+             "width": 70,
+             "rotate": -28,
+             "z": 4,
+             "params": {
+              "color": "cream"
+             }
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": 201,
+             "y": -11.667,
+             "width": 70,
+             "rotate": 25,
+             "z": 4,
+             "params": {
+              "color": "cream-long"
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 570.14
+            }
+           ],
+           "translateY": {
+            "keys": [
+             {
+              "t": 570.14,
+              "v": -41.667
+             },
+             {
+              "t": 570.64,
+              "v": 0,
+              "ease": "cubic"
+             }
+            ]
+           }
+          },
+          {
+           "type": "path",
+           "id": "T-card-1-strike",
+           "x": -8.333,
+           "y": -8.333,
+           "width": 266.667,
+           "height": 191.667,
+           "viewBox": "0 0 320 230",
+           "paths": [
+            {
+             "d": "M14 206 L306 18",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 585.33,
+                "v": 0
+               },
+               {
+                "t": 585.73,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            },
+            {
+             "d": "M18 22 L302 210",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 585.33,
+                "v": 0
+               },
+               {
+                "t": 585.73,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 585.33
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -18800,14 +19224,14 @@
     {
      "type": "path",
      "id": "T-ring",
-     "x": 331.667,
-     "y": 218.333,
-     "width": 870,
-     "height": 211.667,
-     "viewBox": "0 0 1044 254",
+     "x": 319.167,
+     "y": 205.833,
+     "width": 895,
+     "height": 236.667,
+     "viewBox": "0 0 1074 284",
      "paths": [
       {
-       "d": "M1016.0 4.0 L1025.2 5.8 L1033.0 11.0 L1038.2 18.8 L1040.0 28.0 L1040.0 226.0 L1038.2 235.2 L1033.0 243.0 L1025.2 248.2 L1016.0 250.0 L28.0 250.0 L18.8 248.2 L11.0 243.0 L5.8 235.2 L4.0 226.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1018.0 5.5 L1046.0 7.0",
+       "d": "M1046.0 4.0 L1055.2 5.8 L1063.0 11.0 L1068.2 18.8 L1070.0 28.0 L1070.0 256.0 L1068.2 265.2 L1063.0 273.0 L1055.2 278.2 L1046.0 280.0 L28.0 280.0 L18.8 278.2 L11.0 273.0 L5.8 265.2 L4.0 256.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1048.0 5.5 L1076.0 7.0",
        "stroke": "#D97757",
        "strokeWidth": 6,
        "linecap": "round",
@@ -21752,6 +22176,42 @@
        }
       }
      ]
+    },
+    {
+     "type": "path",
+     "id": "T-ring",
+     "x": 331.667,
+     "y": 218.333,
+     "width": 870,
+     "height": 211.667,
+     "viewBox": "0 0 1044 254",
+     "paths": [
+      {
+       "d": "M1016.0 4.0 L1025.2 5.8 L1033.0 11.0 L1038.2 18.8 L1040.0 28.0 L1040.0 226.0 L1038.2 235.2 L1033.0 243.0 L1025.2 248.2 L1016.0 250.0 L28.0 250.0 L18.8 248.2 L11.0 243.0 L5.8 235.2 L4.0 226.0 L4.0 28.0 L5.8 18.8 L11.0 11.0 L18.8 5.8 L28.0 4.0 L1018.0 5.5 L1046.0 7.0",
+       "stroke": "#D97757",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 686.3,
+          "v": 0
+         },
+         {
+          "t": 686.9,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 686.3
+      }
+     ]
     }
    ]
   },
@@ -21977,97 +22437,221 @@
      "children": [
       {
        "type": "group",
-       "id": "T-card-0",
+       "id": "T-card-0-grow",
        "x": 0,
        "y": 0,
        "width": 250,
        "height": 175,
-       "rotate": -1.6,
-       "children": [
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-101-shadow.png",
-         "x": -20,
-         "y": -16.667,
-         "width": 300,
-         "height": 225
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/sheet-cream-300x210-101.png",
-         "x": 0,
-         "y": 0,
-         "width": 250,
-         "height": 175
-        },
-        {
-         "type": "image",
-         "src": "fasttrack/ep06/img-noreviewer-272x182.png",
-         "x": 11.667,
-         "y": 11.667,
-         "width": 226.667,
-         "height": 151.667
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": -21,
-         "y": -11.667,
-         "width": 70,
-         "rotate": -27,
-         "z": 4,
-         "params": {
-          "color": "kraft"
-         }
-        },
-        {
-         "type": "part",
-         "part": "tape",
-         "x": 201,
-         "y": -11.667,
-         "width": 70,
-         "rotate": 24,
-         "z": 4,
-         "params": {
-          "color": "cream"
-         }
-        }
-       ],
-       "show": [
-        {
-         "from": 705.17
-        }
-       ],
        "scale": {
         "keys": [
          {
-          "t": 705.17,
-          "v": 1.12
+          "t": 710.95,
+          "v": 1
          },
          {
-          "t": 705.33,
-          "v": 0.97,
+          "t": 711.45,
+          "v": 1.1,
           "ease": "cubic"
          },
          {
-          "t": 705.43,
+          "t": 714.52,
+          "v": 1.1
+         },
+         {
+          "t": 715.03,
           "v": 1,
           "ease": "cubic"
          }
         ]
        },
-       "opacity": {
-        "keys": [
-         {
-          "t": 705.17,
-          "v": 0
+       "children": [
+        {
+         "type": "group",
+         "id": "T-card-0-fade",
+         "x": 0,
+         "y": 0,
+         "width": 250,
+         "height": 175,
+         "scale": {
+          "keys": [
+           {
+            "t": 714.53,
+            "v": 1
+           },
+           {
+            "t": 715.13,
+            "v": 0.9,
+            "ease": "cubic"
+           }
+          ]
          },
-         {
-          "t": 705.25,
-          "v": 1
-         }
-        ]
-       }
+         "opacity": {
+          "keys": [
+           {
+            "t": 714.53,
+            "v": 1
+           },
+           {
+            "t": 715.13,
+            "v": 0.55,
+            "ease": "cubic"
+           }
+          ]
+         },
+         "children": [
+          {
+           "type": "group",
+           "id": "T-card-0",
+           "x": 0,
+           "y": 0,
+           "width": 250,
+           "height": 175,
+           "rotate": -1.6,
+           "children": [
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-101-shadow.png",
+             "x": -20,
+             "y": -16.667,
+             "width": 300,
+             "height": 225
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/sheet-cream-300x210-101.png",
+             "x": 0,
+             "y": 0,
+             "width": 250,
+             "height": 175
+            },
+            {
+             "type": "image",
+             "src": "fasttrack/ep06/img-noreviewer-272x182.png",
+             "x": 11.667,
+             "y": 11.667,
+             "width": 226.667,
+             "height": 151.667
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": -21,
+             "y": -11.667,
+             "width": 70,
+             "rotate": -27,
+             "z": 4,
+             "params": {
+              "color": "kraft"
+             }
+            },
+            {
+             "type": "part",
+             "part": "tape",
+             "x": 201,
+             "y": -11.667,
+             "width": 70,
+             "rotate": 24,
+             "z": 4,
+             "params": {
+              "color": "cream"
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 705.17
+            }
+           ],
+           "scale": {
+            "keys": [
+             {
+              "t": 705.17,
+              "v": 1.12
+             },
+             {
+              "t": 705.33,
+              "v": 0.97,
+              "ease": "cubic"
+             },
+             {
+              "t": 705.43,
+              "v": 1,
+              "ease": "cubic"
+             }
+            ]
+           },
+           "opacity": {
+            "keys": [
+             {
+              "t": 705.17,
+              "v": 0
+             },
+             {
+              "t": 705.25,
+              "v": 1
+             }
+            ]
+           }
+          },
+          {
+           "type": "path",
+           "id": "T-card-0-strike",
+           "x": -8.333,
+           "y": -8.333,
+           "width": 266.667,
+           "height": 191.667,
+           "viewBox": "0 0 320 230",
+           "paths": [
+            {
+             "d": "M14 206 L306 18",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 713.47,
+                "v": 0
+               },
+               {
+                "t": 713.87,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            },
+            {
+             "d": "M18 22 L302 210",
+             "stroke": "#D97757",
+             "strokeWidth": 6,
+             "linecap": "round",
+             "linejoin": "round",
+             "draw": {
+              "keys": [
+               {
+                "t": 713.47,
+                "v": 0
+               },
+               {
+                "t": 713.87,
+                "v": 1,
+                "ease": "cubic"
+               }
+              ]
+             }
+            }
+           ],
+           "show": [
+            {
+             "from": 713.47
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
