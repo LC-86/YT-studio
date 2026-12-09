@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "canvas": {
+  "width": 4160,
+  "height": 2340,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
+  }
+ },
+ "decor": [],
+ "stations": [
+  {
+   "id": "O",
+   "title": "开头 3 秒",
+   "region": {
+    "x": 200,
+    "y": 200,
+    "width": 1920,
+    "height": 1080
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "O-page",
+     "x": 758,
+     "y": 64,
+     "width": 742,
+     "height": 780.33,
+     "rotate": 1.2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/a-page-nightwatch-shadow.png",
+       "x": -21.38,
+       "y": -17.38,
+       "width": 796.76
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/a-page-nightwatch.png",
+       "x": 0,
+       "y": 0,
+       "width": 742
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "So what",
+     "x": 78,
+     "y": 52,
+     "font": {
+      "family": "hand",
+      "size": 108,
+      "color": "#26231F",
+      "lineHeight": 1
+     },
+     "style": {
+      "whiteSpace": "nowrap"
+     },
+     "id": "O-q1"
+    },
+    {
+     "type": "text",
+     "text": "gives it away?",
+     "x": 78,
+     "y": 165.4,
+     "font": {
+      "family": "hand",
+      "size": 108,
+      "color": "#26231F",
+      "lineHeight": 1
+     },
+     "style": {
+      "whiteSpace": "nowrap"
+     },
+     "id": "O-q2"
+    },
+    {
+     "type": "path",
+     "x": 84,
+     "y": 271.8,
+     "width": 631.5,
+     "height": 16,
+     "viewBox": "0 0 631.50 16.00",
+     "paths": [
+      {
+       "d": "M4 9 C 189.4 5, 391.5 11, 627.5 4",
+       "stroke": "#E03A2F",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round"
+      }
+     ],
+     "id": "O-q-mark"
+    },
+    {
+     "type": "group",
+     "id": "O-brief",
+     "x": 96,
+     "y": 384,
+     "width": 420,
+     "height": 196,
+     "rotate": -3,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/a-card-brief-shadow.png",
+       "x": -24,
+       "y": -20,
+       "width": 480
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/a-card-brief.png",
+       "x": 0,
+       "y": 0,
+       "width": 420
+      },
+      {
+       "type": "text",
+       "text": "A website monitor for solo engineers: if your site fails two checks in a row, it calls your phone.",
+       "x": 26,
+       "y": 22,
+       "font": {
+        "family": "hand",
+        "size": 25,
+        "color": "#26231F",
+        "lineHeight": 1.18
+       },
+       "width": 372
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "x": 518,
+     "y": 458,
+     "width": 220,
+     "height": 65.63,
+     "viewBox": "0 0 220.00 65.63",
+     "paths": [
+      {
+       "d": "M12.0 42.0 C 72.0 12.0, 132.0 22.0, 208.0 52.0 M186.1 53.6 L208.0 52.0 L193.1 35.8",
+       "stroke": "#26231F",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round"
+      }
+     ],
+     "id": "O-arrow"
+    },
+    {
+     "type": "text",
+     "text": "under two minutes",
+     "x": 520,
+     "y": 436,
+     "font": {
+      "family": "hand",
+      "size": 26,
+      "color": "#8A847A",
+      "lineHeight": 1
+     },
+     "rotate": -4,
+     "style": {
+      "whiteSpace": "nowrap"
+     },
+     "id": "O-arrow-note"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-stopwatch-shadow.png",
+     "x": -56,
+     "y": 679,
+     "width": 380,
+     "rotate": -16,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "O-fg-stopwatch-shadow"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-stopwatch.png",
+     "x": -32,
+     "y": 693,
+     "width": 300,
+     "rotate": -16,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "O-fg-stopwatch"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+  "formatVersion": 1,
+  "id": "0e0b65f6-f722-41a4-8d10-cc6ffa60b494",
+  "sha256": "4419572ae40a84ef09419c8998e8a2d865b7dccc188c15159cf00b2ac3f7bfe8",
+  "fps": 60,
+  "duration": 63.8,
+  "frameCount": 3828,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-08T10:18:27.092Z",
+  "annotations": [
+    {
+      "id": "0a20b8c3-ea0a-4a71-8fe7-5a83deb2bf0c",
+      "startFrame": 0,
+      "startSeconds": 0,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": {
+        "x": 0.15909697428684771,
+        "y": 0.017913241950581506,
+        "w": 0.4214937430127303,
+        "h": 0.7544141972380012
+      },
+      "text": "缺少浏览器的边框，贴纸效果跟第一期比差远了，不够丰富，不像是手帐的感觉",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "context": {
+        "station": "C",
+        "camera": {
+          "index": 0,
+          "kind": "hold",
+          "from": 0,
+          "to": 231.783
+        },
+        "zigAction": null,
+        "visible": [
+          "A-generic",
+          "A-card1",
+          "C-l-rest-1",
+          "C-l-rest-3",
+          "C-l-rest-4",
+          "C-l2",
+          "williams-contrast-ring"
+        ],
+        "recent": [
+          {
+            "id": "A-generic",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          },
+          {
+            "id": "A-card1",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          },
+          {
+            "id": "C-l-rest-1",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          },
+          {
+            "id": "C-l-rest-3",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          },
+          {
+            "id": "C-l-rest-4",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          },
+          {
+            "id": "C-l2",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          },
+          {
+            "id": "williams-contrast-ring",
+            "appearedAt": 0,
+            "secondsAgo": 0.008
+          }
+        ],
+        "inRect": [
+          "A-card1"
+        ],
+        "elementPaths": {
+          "A-generic": "layout.json › stations[0].elements[0]",
+          "A-card1": "layout.json › stations[0].elements[5]",
+          "C-l-rest-1": "layout.json › stations[1].elements[0].children[0]",
+          "C-l-rest-3": "layout.json › stations[1].elements[0].children[1]",
+          "C-l-rest-4": "layout.json › stations[1].elements[0].children[2]",
+          "C-l2": "layout.json › stations[1].elements[1]",
+          "williams-contrast-ring": "layout.json › stations[1].elements[6].children[1]"
+        }
+      },
+      "screenshot": "review-4419572ae40a-0e0b65f6-f722-41a4-8d10-cc6ffa60b494-01.png"
+    },
+    {
+      "id": "84031996-09f9-4c51-a4ad-9ff2a42c8dfd",
+      "startFrame": 219,
+      "startSeconds": 3.65,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": {
+        "x": 0.3193768257059396,
+        "y": 0.02491440881172503,
+        "w": 0.17015399040715495,
+        "h": 0.7456947952863939
+      },
+      "text": "没有设计感，很丑，没有层次没有阴影效果",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "context": {
+        "station": "C",
+        "camera": {
+          "index": 0,
+          "kind": "hold",
+          "from": 0,
+          "to": 231.783
+        },
+        "zigAction": null,
+        "visible": [
+          "A-generic",
+          "A-card1",
+          "C-l-rest-1",
+          "C-l-rest-3",
+          "C-l-rest-4",
+          "C-l2",
+          "williams-contrast-ring"
+        ],
+        "recent": [
+          {
+            "id": "A-generic",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          },
+          {
+            "id": "A-card1",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          },
+          {
+            "id": "C-l-rest-1",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          },
+          {
+            "id": "C-l-rest-3",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          },
+          {
+            "id": "C-l-rest-4",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          },
+          {
+            "id": "C-l2",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          },
+          {
+            "id": "williams-contrast-ring",
+            "appearedAt": 0,
+            "secondsAgo": 3.658
+          }
+        ],
+        "inRect": [],
+        "elementPaths": {
+          "A-generic": "layout.json › stations[0].elements[0]",
+          "A-card1": "layout.json › stations[0].elements[5]",
+          "C-l-rest-1": "layout.json › stations[1].elements[0].children[0]",
+          "C-l-rest-3": "layout.json › stations[1].elements[0].children[1]",
+          "C-l-rest-4": "layout.json › stations[1].elements[0].children[2]",
+          "C-l2": "layout.json › stations[1].elements[1]",
+          "williams-contrast-ring": "layout.json › stations[1].elements[6].children[1]"
+        }
+      },
+      "screenshot": "review-4419572ae40a-0e0b65f6-f722-41a4-8d10-cc6ffa60b494-02.png"
+    }
+  ],
+  "previousReviewId": null,
+  "previousReviewIds": [],
+  "recheck": [],
+  "ticket": 85,
+  "registrationId": "reg-85-4419572ae40a"
+}

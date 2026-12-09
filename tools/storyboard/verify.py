@@ -9,6 +9,8 @@ EPS = 1e-9
 FRAME = 1 / 60
 TRACKS = ("x", "y", "opacity", "wipe", "scale", "rotate", "translateX", "translateY", "background", "src")
 VISIBILITY = ("opacity", "wipe", "scale", "draw")
+# 「变化」里的这几种方式在数据里是新画一条线（圈、框、删除线），画出的「出场」也算这次变化。
+MARKS = {"圈出", "划掉"}
 
 
 @dataclass(frozen=True)
@@ -17,6 +19,9 @@ class Event:
     kind: str
     time: float
     beat: str = ""
+    dur: float = 0.0
+    how: str = ""
+    inherited: bool = False  # 随父元素一起出场，分镜没写就不报多出
 
 
 def ease(progress, kind):
@@ -158,27 +163,37 @@ def local_events(el):
     return sorted(events, key=lambda item: (item[1], item[0]))
 
 
+def canonical(name, ids):
+    """元素 id 是分镜 id，或以「分镜 id-」开头（分镜对象的部件），都归到这个分镜 id；取最长的那个。"""
+    if name in ids:
+        return name
+    owners = [i for i in ids if name.startswith(f"{i}-")]
+    return max(owners, key=len) if owners else name
+
+
 def layout_events(layout, named):
     events = []
     element_ids = set()
 
     def walk(element, where, ancestors, inherited_times):
-        name = element.get("id", where)
+        name = canonical(element.get("id", where), named)
         element_ids.add(name)
         local = set()
         for kind, t in local_events(element):
-            if kind == "出场" and t in inherited_times and name not in named:
+            if kind == "出场" and t in inherited_times:
                 local.add(t)
+                if name in named:
+                    events.append(Event(name, kind, t, inherited=True))
                 continue
             if all(visible(parent, t + (0 if kind == "退场" else FRAME / 2)) for parent in ancestors):
                 events.append(Event(name, kind, t))
                 if kind == "出场":
                     local.add(t)
-        # 父元素整体显现时，已有的子元素同时变为可见；仅在分镜点名时单独计入。
+        # 父元素整体显现时，已有的子元素同时变为可见；分镜点名的单独计入，但分镜没写这次出场时不算多出。
         for t in inherited_times - local:
             if visible(element, t + FRAME / 2):
                 if name in named:
-                    events.append(Event(name, "出场", t))
+                    events.append(Event(name, "出场", t, inherited=True))
                 local.add(t)
         for key, container in (("", element), ("params.", element.get("params", {}))):
             for collection in ("children", "before", "tapes"):
@@ -200,14 +215,23 @@ def compare(expected, actual, tolerance, *, extras=False, known_ids=None, window
     for event in sorted(actual, key=lambda e: e.time):
         reference[event.name, event.kind].append(event)
     unmatched = []
+
+    def pools(event):
+        kinds = [event.kind, "出场"] if event.kind == "变化" and event.how in MARKS else [event.kind]
+        return [reference[event.name, kind] for kind in kinds]
+
     for event in sorted(expected, key=lambda e: (e.time, e.name)):
-        candidates = reference[event.name, event.kind]
         # 优先取最早的可用候选，给后面的事件留出匹配机会。
-        found = next((i for i, a in enumerate(candidates) if abs(a.time - event.time) <= tolerance + EPS), None)
-        if found is None:
+        hit = next(((pool, i) for pool in pools(event) for i, a in enumerate(pool)
+                    if abs(a.time - event.time) <= tolerance + EPS), None)
+        if hit is None:
             unmatched.append(event)
-        else:
-            candidates.pop(found)
+            continue
+        pool, i = hit
+        match = pool.pop(i)
+        # 同一分镜对象同类的几下（几层一起缩、指针一秒跳一格）落在分镜写的时长里，算这一次。
+        end = event.time + event.dur + tolerance + EPS
+        pool[:] = [a for a in pool if not (a.kind == match.kind and match.time - EPS <= a.time <= end)]
     for event in unmatched:
         candidates = reference[event.name, event.kind]
         who = " ".join(s for s in (event.beat, event.name) if s)
@@ -223,7 +247,7 @@ def compare(expected, actual, tolerance, *, extras=False, known_ids=None, window
     if extras:
         start, end = window
         for event in sorted((a for group in reference.values() for a in group), key=lambda a: (a.time, a.name)):
-            if start <= event.time <= end:
+            if start <= event.time <= end and not event.inherited:
                 problems.append(f"多出的画面事件：{event.name}（{event.kind}，{event.time:.3f} 秒）")
     return problems
 
@@ -235,7 +259,8 @@ def verify(board, directory):
     for unit in board["units"]:
         for beat in unit["beats"]:
             bid = beat["id"]
-            expected_visuals.extend(Event(v["id"], v["change"], v["time"], bid) for v in beat["visuals"])
+            expected_visuals.extend(Event(v["id"], v["change"], v["time"], bid, v.get("dur", 0), v.get("how", ""))
+                                    for v in beat["visuals"])
             expected_actions.extend(Event(a["action"], "小炸动作", a["time"], bid) for a in beat["zig"])
             expected_sounds.extend(Event(s["kind"], "音效", s["time"], bid) for s in beat["sfx"])
     visuals, element_ids = layout_events(layout, {v.name for v in expected_visuals})

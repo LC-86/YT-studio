@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "duration": 877.795,
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "x": 1160,
+    "y": 740,
+    "scale": 1
+   },
+   {
+    "t": 877.795,
+    "x": 1160,
+    "y": 740,
+    "scale": 1,
+    "ease": "linear"
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "t": 0,
+    "x": 1924,
+    "y": 1084
+   }
+  ],
+  "actions": [
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 0,
+    "end": 8
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/02-impeccable/narration/full.wav"
+  }
+ ],
+ "sfx": []
+}

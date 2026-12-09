@@ -161,7 +161,27 @@ def load_board(path, words):
     beats = [beat for unit in units for beat in unit["beats"]]
     for i, beat in enumerate(beats):
         beat["end"] = beats[i + 1]["time"] if i + 1 < len(beats) else end
+        link_earlier_move(beats, i)
     return board
+
+
+def link_earlier_move(beats, i):
+    """movedBy 写「节拍.动作」：跨拍延续的一段镜头，引出它的动作在前面某一拍。那一拍的镜头就由这个动作引出，
+    从那一拍到本拍之间每一拍的镜头都没停住（同一段镜头从那个动作开始一直在动）。"""
+    beat = beats[i]
+    moved_by = beat["frame"]["movedBy"]
+    if not isinstance(moved_by, str) or "." not in moved_by:
+        return
+    where = f"{beat['id']}.frame.movedBy"
+    bid, aid = moved_by.split(".", 1)
+    j = next((k for k in range(i) if beats[k]["id"] == bid), None)
+    require(j is not None, where, f"{moved_by!r}：引用的节拍要在本拍之前")
+    origin = beats[j]
+    require(origin["frame"]["movedBy"] == aid and origin["frame"]["camera"] != "停住", where,
+            f"{moved_by!r}：那一拍的镜头要由这个动作引出，这一段镜头从它开始")
+    require(beat["frame"]["camera"] != "停住" and all(b["frame"]["camera"] != "停住" for b in beats[j + 1:i]), where,
+            f"{moved_by!r}：从 {bid} 到本拍之间镜头不能停住")
+    beat["frame"]["movedAction"] = origin["frame"]["movedAction"]
 
 
 def validate_beat(beat, bid, words, actions, directory):
@@ -190,8 +210,10 @@ def validate_beat(beat, bid, words, actions, directory):
         field(action, "facing", where, choices=("left", "right"))
         anchored(action, where, words)
     moved_by = frame["movedBy"]
-    require(moved_by is None or isinstance(moved_by, str) and moved_by in refs,
+    require(moved_by is None or isinstance(moved_by, str) and (moved_by in refs or "." in moved_by),
             f"{bid}.frame.movedBy", "找不到引用的小炸动作")
+    if moved_by in refs:
+        frame["movedAction"] = next(a for a in beat["zig"] if a["id"] == moved_by)
     for i, visual in enumerate(field(beat, "visuals", bid, list)):
         where = f"{bid}.visuals[{i}]"
         for key in ("id", "what", "note"):

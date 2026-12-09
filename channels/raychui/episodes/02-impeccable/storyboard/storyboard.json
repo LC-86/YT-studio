@@ -481,6 +481,28 @@
      ],
      "visuals": [
       {
+       "id": "A-key",
+       "what": "开场页上沿的关键词纸条「fails the first check」",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P20:walk",
+       "dur": 0,
+       "trigger": "z1",
+       "asset": "现有：B2 宽纸条（A-key）",
+       "note": "镜头已跟到报纸、开场页不在画内时收起（画外，看不到）；P22 回到开场页整页入画时不再露半截（样片 v8）"
+      },
+      {
+       "id": "A-fg-clip",
+       "what": "开场页上沿的长尾夹（连投影）",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P20:walk",
+       "dur": 0,
+       "trigger": "z1",
+       "asset": "现有：B2 长尾夹（A-fg-clip）",
+       "note": "同上，画外收起；P22 整页入画时上半截会落在上框外（样片 v8）"
+      },
+      {
        "id": "eye-line",
        "what": "视线虚线（小炸眼睛 → 头条）",
        "change": "出场",
@@ -864,9 +886,21 @@
        "at": "P21:best~+0.02"
       }
      ],
-     "visuals": [],
+     "visuals": [
+      {
+       "id": "C-l-rest",
+       "what": "清单第 3、4 条便签（已缩小变淡）",
+       "change": "变化",
+       "how": "移位",
+       "at": "P22:page",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "现有：paper-C-l3.png、paper-C-l4.png",
+       "note": "小炸动身后，3、4 号便签整组往右滑 360 像素，移出结尾取景；小炸停下时身后是空白纸面（样片 v7：放大的第 2 条和第 1 条也随这一组同时滑出，片尾整页取景时右上角不再露半张便签）"
+      }
+     ],
      "sfx": [],
-     "leaves": "AI 功能区留在右边画外；镜头停在开场页三卡前。"
+     "leaves": "AI 功能区留在右边画外；3、4 号便签已滑出结尾取景；镜头不停，接着推近到开场页三卡（同一段跟走，B17 里停稳）。"
     },
     {
      "id": "B17",
@@ -878,9 +912,9 @@
      "sketch": "sketches/B17.svg",
      "frame": {
       "station": "A′ 开场页三卡",
-      "camera": "推近",
+      "camera": "跟走",
       "zigHeightPx": 650,
-      "movedBy": "z1"
+      "movedBy": "B16.z1"
      },
      "zig": [
       {
@@ -942,17 +976,6 @@
      ],
      "visuals": [
       {
-       "id": "A-card1",
-       "what": "第 1 张卡「A phone call, not a notification」被框出",
-       "change": "变化",
-       "how": "圈出",
-       "at": "P22:phone",
-       "dur": 0.5,
-       "trigger": "z1",
-       "asset": "新做：珊瑚色手画框（路径，A-r22 拆成三段之一）",
-       "note": "口播念到哪张就框哪张"
-      },
-      {
        "id": "A-card2",
        "what": "第 2 张卡「Checks every 30 seconds」被框出",
        "change": "变化",
@@ -976,7 +999,7 @@
       }
      ],
      "sfx": [],
-     "leaves": "三个珊瑚框留在三张卡上。"
+     "leaves": "第 2、3 张卡的珊瑚框留在卡上；来电卡这时还没框，留到 B19 念到 the phone call 时再框（样片 v7）。"
     },
     {
      "id": "B19",
@@ -1001,12 +1024,18 @@
       },
       {
        "id": "z2",
+       "action": "point",
+       "facing": "left",
+       "at": "P22:phone#2-0.12"
+      },
+      {
+       "id": "z3",
        "action": "cover",
        "facing": "left",
        "at": "P22:gets"
       },
       {
-       "id": "z3",
+       "id": "z4",
        "action": "shrug",
        "facing": "left",
        "at": "P22:as"
@@ -1026,12 +1055,23 @@
       },
       {
        "id": "A-card1",
+       "what": "来电卡「A phone call, not a notification」被框出，比另两个框重",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P22:phone#2",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚色手画框（路径，线宽 8，另两个 5）加一圈手画强调；另两张卡同时略压暗",
+       "note": "样片 v7（v6 独立复检第 1 条，协调者定）：从 B18 的 P22:phone 挪到念 the phone call 这一刻；小炸站卡排右端顺着这一排往左指，框落在来电卡上，另两张卡略压暗，卡缩回时压暗淡回"
+      },
+      {
+       "id": "A-card1",
        "what": "来电卡被按回原大",
        "change": "变化",
        "how": "缩小",
        "at": "P22:same#2+0.06",
        "dur": 0.4,
-       "trigger": "z2",
+       "trigger": "z3",
        "asset": "新做：同上卡层",
        "note": "小炸一盖，卡片缩回 1.0 倍，正好落回自己的珊瑚框"
       }

@@ -80,8 +80,9 @@ def beat_card(beat, anchor, words):
     if frame["camera"] == "停住":
         camera += f"，小炸高 {frame['zigHeightPx']:g} 像素"
     elif frame["movedBy"]:
-        action = next(a for a in beat["zig"] if a["id"] == frame["movedBy"])
-        camera += f"，由小炸{esc(action['label'])}引出"
+        action = frame["movedAction"]
+        later = action not in beat["zig"]
+        camera += f"，由小炸{esc(action['label'])}引出" + ("（接前一拍的同一段镜头）" if later else "")
     else:
         camera += "，尚待说明由哪个动作引出"
     paragraph = words.segments[beat["para"]]
@@ -119,7 +120,8 @@ def timeline(beats, start, end):
         for a in beat["zig"]:
             lanes["小炸与镜头"].append((a["time"], a["label"], "小炸动作", "#344e70", anchor))
         if beat["frame"]["camera"] != "停住":
-            time = next((a["time"] for a in beat["zig"] if a["id"] == beat["frame"]["movedBy"]), beat["time"])
+            action = beat["frame"].get("movedAction")
+            time = action["time"] if action and action in beat["zig"] else beat["time"]
             lanes["小炸与镜头"].append((time, beat["frame"]["camera"], "镜头移动", "#675129", anchor))
         for s in beat["sfx"]:
             mark, color = SOUND_MARKS[s["tier"]]

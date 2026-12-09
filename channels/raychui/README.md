@@ -19,6 +19,7 @@
 | 写本期数据（画布布局、路线、逐词时间表）；校验、渲染、全片预演 | 画布底座 [stage/README.md](stage/README.md)；数据格式 [stage/docs/data-format.md](stage/docs/data-format.md)，预演 [stage/docs/previz.md](stage/docs/previz.md) |
 | 画面时间写成跟词、跟事件的源数据并编译；整轨对齐出逐词时间表；重配音 | 源数据格式 [stage/docs/source-format.md](stage/docs/source-format.md) |
 | 选带路角色的动作、取用；补做库里没有的动作 | 小炸动作库 [zig/README.md](zig/README.md)、动作目录 [zig/CATALOG.md](zig/CATALOG.md)；新增动作见 [zig/ENGINE.md](zig/ENGINE.md)「修改引擎」 |
+| 画面质感：纸张、胶带、投影、歪斜、叠压、网页的浏览器框、手绘点缀、配色 | [手帐材质规范](guide/手帐材质规范.md)（草案，主编认可后生效）；按它重画的样片静帧见第二期 [sample-p18-p22/journal/](episodes/02-impeccable/sample-p18-p22/journal/README.md) |
 | 选纸面部件；做截图纸边、印章、便签、会动贴纸的贴图；加新部件 | 纸面部件库 [parts/README.md](parts/README.md)、部件目录 [parts/CATALOG.md](parts/CATALOG.md) |
 | 选音效（片头、转场、重点、按钮）；加新音效 | 音效库 [sfx/README.md](sfx/README.md)、音效目录 [sfx/CATALOG.md](sfx/CATALOG.md)；用法原则见频道档案「频道声音」 |
 | 逐条判定硬规则；做审看片 | 检查工具 [checks/README.md](checks/README.md) |
