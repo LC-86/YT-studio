@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from criteria import evaluate
-from model import WordTable, load_board, read_json
+from model import WordTable, load_board, read_json, uncovered, uncovered_line
 from page import render
 from verify import verify
 
@@ -38,7 +38,8 @@ def main():
             print(f"已生成分镜页：{args.out}")
             return 0
         print("\n".join(result.line() for result in results))
-        return int(not all(result.passed for result in results))
+        print(uncovered_line(board))
+        return int(not all(result.passed for result in results) or bool(uncovered(board)))
     except (OSError, ValueError, KeyError, TypeError, ArithmeticError, IndexError, AttributeError) as error:
         print(f"输入有误：{error}", file=sys.stderr)
         return 2

@@ -38,8 +38,16 @@ class StoryboardCLI(unittest.TestCase):
 
     def test_lint_passes_all_nine_criteria(self):
         lines = self.command("lint").splitlines()
-        self.assertEqual(len(lines), 9)
-        self.assertTrue(all(line.endswith("｜通过") for line in lines))
+        self.assertEqual(len(lines), 10)
+        self.assertTrue(all(line.endswith("｜通过") for line in lines[:9]))
+        self.assertEqual(lines[-1], "未覆盖的段落：无")
+
+    def test_paragraph_without_beat_is_reported(self):
+        self.change(lambda beats: beats[2].update(para="P02"))
+        self.assertEqual(self.command("lint", code=1).splitlines()[-1], "未覆盖的段落：P03")
+        page = self.directory / "分镜页.html"
+        self.command("page", "--out", str(page))
+        self.assertIn("未覆盖的段落：P03", page.read_text())
 
     def test_all_entrances_pop(self):
         def pop(beats):
@@ -102,6 +110,7 @@ class StoryboardCLI(unittest.TestCase):
             self.assertNotIn(word, html)
         self.assertEqual(html.count("<article "), 3)
         self.assertEqual(html.count("class='ok'>通过"), 9)
+        self.assertIn("未覆盖的段落：无", html)
 
     def test_verify_matched_data(self):
         self.assertIn("均与分镜对得上", self.command("verify", "--data", str(SAMPLE / "matched")))
