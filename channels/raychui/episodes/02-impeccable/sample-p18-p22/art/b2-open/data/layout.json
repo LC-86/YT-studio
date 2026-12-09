@@ -1,7 +1,7 @@
 {
  "version": 1,
  "canvas": {
-  "width": 4160,
+  "width": 4560,
   "height": 2340,
   "color": "paper",
   "paper": {
@@ -18,8 +18,8 @@
    "id": "O",
    "title": "开头 3 秒",
    "region": {
-    "x": 200,
-    "y": 200,
+    "x": 2260,
+    "y": 300,
     "width": 1920,
     "height": 1080
    },
@@ -912,7 +912,7 @@
        "fn": "sin",
        "freq": 0.5,
        "amp": 4,
-       "from": 2.7,
+       "from": 2.45,
        "to": 3.45
       }
      },
@@ -957,7 +957,7 @@
        "fn": "sin",
        "freq": 0.5,
        "amp": 4,
-       "from": 2.7,
+       "from": 2.45,
        "to": 3.45
       }
      },
@@ -1167,6 +1167,649 @@
       ]
      },
      "id": "O-fg-clip"
+    }
+   ]
+  },
+  {
+   "id": "A",
+   "title": "A 开场页",
+   "region": {
+    "x": 550,
+    "y": 280,
+    "width": 1290,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "A-backing",
+     "x": -23.42,
+     "y": 169.97,
+     "width": 796.774194,
+     "height": 653.763441,
+     "rotate": -4.2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-kraft-page-shadow.png",
+       "x": -24.03,
+       "y": -20.03,
+       "width": 840.9
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-kraft-page.png",
+       "x": 0,
+       "y": 0,
+       "width": 780.84
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "A-generic",
+     "x": 44,
+     "y": 147.5,
+     "width": 760,
+     "height": 665.58,
+     "rotate": -2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-page-crop-shadow.png",
+       "x": -22.04,
+       "y": -18.04,
+       "width": 816.09,
+       "id": "A-generic-print-shadow"
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-page-crop.png",
+       "x": 0,
+       "y": 0,
+       "width": 760,
+       "id": "A-generic-print"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "A-key",
+     "x": 4,
+     "y": 51.5,
+     "width": 640,
+     "height": 100,
+     "rotate": -3.5,
+     "z": 6,
+     "scale": 1,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-wide-shadow.png",
+       "x": -24,
+       "y": -20,
+       "width": 700
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-wide.png",
+       "x": 0,
+       "y": 0,
+       "width": 640
+      },
+      {
+       "type": "path",
+       "x": 20,
+       "y": 26,
+       "width": 148.71,
+       "height": 50,
+       "viewBox": "0 0 148.71 50.00",
+       "paths": [
+        {
+         "d": "M2 25.0 C 52.1 22.0, 104.1 26.0, 146.7 22.0",
+         "stroke": "#FFD23F",
+         "strokeWidth": 46,
+         "linecap": "butt",
+         "linejoin": "round",
+         "opacity": 0.82
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "fails the first check",
+       "x": 26,
+       "y": 16,
+       "font": {
+        "family": "marker",
+        "size": 58,
+        "color": "#26231F",
+        "lineHeight": 1
+       },
+       "style": {
+        "whiteSpace": "nowrap"
+       }
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": -30,
+       "y": 36,
+       "width": 92,
+       "rotate": -62,
+       "params": {
+        "color": "kraft"
+       },
+       "z": 2
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 580,
+       "y": 30,
+       "width": 92,
+       "rotate": 58,
+       "params": {
+        "color": "cream"
+       },
+       "z": 2
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
+     "x": -414,
+     "y": 834,
+     "width": 640,
+     "rotate": -15,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "A-fg-pencil-shadow"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
+     "x": -390,
+     "y": 848,
+     "width": 560,
+     "rotate": -15,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "A-fg-pencil"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip-shadow.png",
+     "x": 586.55,
+     "y": 87.68,
+     "width": 154.18,
+     "rotate": 2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "A-fg-clip-shadow"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip.png",
+     "x": 604,
+     "y": 97.86,
+     "width": 96,
+     "rotate": 2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "A-fg-clip"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-star.png",
+     "x": -8,
+     "y": 783.08,
+     "width": 64,
+     "rotate": -12,
+     "z": 5,
+     "id": "A-star"
+    },
+    {
+     "type": "group",
+     "id": "A-card1-wrap",
+     "x": 44,
+     "y": 147.5,
+     "width": 760,
+     "height": 665.58,
+     "rotate": -2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-page-card1.png",
+       "x": 55.15,
+       "y": 481.43,
+       "width": 211.27,
+       "scale": 1,
+       "style": {
+        "transformOrigin": "50% 50%"
+       },
+       "id": "A-card1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "C 检查清单和原则板",
+   "region": {
+    "x": 1840,
+    "y": 380,
+    "width": 1100,
+    "height": 860
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "C-l-rest",
+     "x": 0,
+     "y": 0,
+     "children": [
+      {
+       "type": "group",
+       "id": "C-l-rest-board",
+       "x": 36,
+       "y": 66,
+       "width": 330,
+       "height": 640,
+       "rotate": -1.2,
+       "style": {
+        "transformOrigin": "50% 50%"
+       },
+       "children": [
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-kraft-list-shadow.png",
+         "x": -20.4,
+         "y": -16.4,
+         "width": 343.2
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-kraft-list.png",
+         "x": 0,
+         "y": 0,
+         "width": 290.4
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-star.png",
+         "x": -20,
+         "y": 500,
+         "width": 58,
+         "rotate": 14,
+         "z": 6,
+         "id": "C-l-rest-board-star"
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "x": 60,
+       "y": 90,
+       "width": 252,
+       "height": 116,
+       "rotate": -2.6,
+       "children": [
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -32,
+         "y": -22,
+         "width": 330
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": -8,
+         "y": -2,
+         "width": 270
+        },
+        {
+         "type": "text",
+         "text": "1",
+         "x": 14,
+         "y": 8,
+         "font": {
+          "family": "marker",
+          "size": 34,
+          "color": "#26231F",
+          "lineHeight": 1
+         }
+        },
+        {
+         "type": "text",
+         "text": "Does what it looks like",
+         "x": 46,
+         "y": 14,
+         "font": {
+          "family": "marker",
+          "size": 19,
+          "color": "#26231F",
+          "lineHeight": 1.12
+         },
+         "width": 200
+        },
+        {
+         "type": "part",
+         "part": "tape",
+         "x": 110,
+         "y": -12,
+         "width": 76,
+         "rotate": -3,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        }
+       ],
+       "id": "C-l-rest-1"
+      },
+      {
+       "type": "group",
+       "x": 60,
+       "y": 358,
+       "width": 252,
+       "height": 116,
+       "rotate": -1.6,
+       "children": [
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -32,
+         "y": -22,
+         "width": 330
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": -8,
+         "y": -2,
+         "width": 270
+        },
+        {
+         "type": "text",
+         "text": "3",
+         "x": 14,
+         "y": 8,
+         "font": {
+          "family": "marker",
+          "size": 34,
+          "color": "#26231F",
+          "lineHeight": 1
+         }
+        },
+        {
+         "type": "text",
+         "text": "Nothing without a job",
+         "x": 46,
+         "y": 14,
+         "font": {
+          "family": "marker",
+          "size": 19,
+          "color": "#26231F",
+          "lineHeight": 1.12
+         },
+         "width": 200
+        },
+        {
+         "type": "part",
+         "part": "tape",
+         "x": 90,
+         "y": -12,
+         "width": 76,
+         "rotate": 7,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        }
+       ],
+       "id": "C-l-rest-3"
+      },
+      {
+       "type": "group",
+       "x": 60,
+       "y": 492,
+       "width": 252,
+       "height": 116,
+       "rotate": 2.4,
+       "children": [
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -32,
+         "y": -22,
+         "width": 330
+        },
+        {
+         "type": "image",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": -8,
+         "y": -2,
+         "width": 270
+        },
+        {
+         "type": "text",
+         "text": "4",
+         "x": 14,
+         "y": 8,
+         "font": {
+          "family": "marker",
+          "size": 34,
+          "color": "#26231F",
+          "lineHeight": 1
+         }
+        },
+        {
+         "type": "text",
+         "text": "Made for these people",
+         "x": 46,
+         "y": 14,
+         "font": {
+          "family": "marker",
+          "size": 19,
+          "color": "#26231F",
+          "lineHeight": 1.12
+         },
+         "width": 200
+        },
+        {
+         "type": "part",
+         "part": "tape",
+         "x": 110,
+         "y": -12,
+         "width": 76,
+         "rotate": 12,
+         "params": {
+          "color": "kraft"
+         },
+         "z": 2
+        }
+       ],
+       "id": "C-l-rest-4"
+      }
+     ],
+     "translateX": 0,
+     "scale": 1,
+     "opacity": 1,
+     "style": {
+      "transformOrigin": "0% 50%"
+     }
+    },
+    {
+     "type": "group",
+     "x": 60,
+     "y": 224,
+     "width": 252,
+     "height": 116,
+     "rotate": 1.8,
+     "children": [
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+       "x": -32,
+       "y": -22,
+       "width": 330
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+       "x": -8,
+       "y": -2,
+       "width": 270
+      },
+      {
+       "type": "image",
+       "id": "C-l2-mark",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-hero-hl-0.png",
+       "x": 42,
+       "y": 44,
+       "width": 196
+      },
+      {
+       "type": "text",
+       "text": "2",
+       "x": 14,
+       "y": 8,
+       "font": {
+        "family": "marker",
+        "size": 34,
+        "color": "#26231F",
+        "lineHeight": 1
+       }
+      },
+      {
+       "type": "text",
+       "text": "One clear hero",
+       "x": 46,
+       "y": 42,
+       "font": {
+        "family": "marker",
+        "size": 25,
+        "color": "#26231F",
+        "lineHeight": 1.12
+       },
+       "width": 200
+      },
+      {
+       "type": "part",
+       "part": "tape",
+       "x": 130,
+       "y": -12,
+       "width": 76,
+       "rotate": 2,
+       "params": {
+        "color": "kraft"
+       },
+       "z": 2
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip-shadow.png",
+       "x": 207.35,
+       "y": -56.17,
+       "width": 82.17,
+       "rotate": 8,
+       "style": {
+        "transformOrigin": "50% 50%"
+       },
+       "id": "C-l2-clip-shadow"
+      },
+      {
+       "type": "image",
+       "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip.png",
+       "x": 223,
+       "y": -47.04,
+       "width": 30,
+       "rotate": 8,
+       "style": {
+        "transformOrigin": "50% 50%"
+       },
+       "id": "C-l2-clip"
+      }
+     ],
+     "id": "C-l2",
+     "scale": 1,
+     "style": {
+      "transformOrigin": "100% 50%"
+     }
+    },
+    {
+     "type": "group",
+     "id": "williams-contrast",
+     "x": -180,
+     "y": 0,
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "title": "E 报纸",
+   "region": {
+    "x": 3140,
+    "y": 420,
+    "width": 760,
+    "height": 820
+   },
+   "elements": []
+  },
+  {
+   "id": "E-ai",
+   "title": "E′ AI 功能区",
+   "region": {
+    "x": 1670,
+    "y": 1060,
+    "width": 980,
+    "height": 820
+   },
+   "elements": [
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-ruler-shadow.png",
+     "x": -206.86,
+     "y": 522.69,
+     "width": 302.86,
+     "rotate": -2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "E-fg-ruler-shadow"
+    },
+    {
+     "type": "image",
+     "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-ruler.png",
+     "x": -200,
+     "y": 526.69,
+     "width": 280,
+     "rotate": -2,
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "id": "E-fg-ruler"
     }
    ]
   }

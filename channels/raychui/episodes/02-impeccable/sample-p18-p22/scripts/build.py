@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 import os
@@ -52,12 +53,67 @@ def draw(t0, dur):
 # ================================================================ 站点（坐标都是画布像素，写进站点时换成相对区域左上角）
 # 区域包住站内内容和小炸在这一站的脚点（检查工具按区域判断小炸、镜头到了哪一站）
 REGIONS = {
-    "A": (440, 380, 1160, 980),      # 开场页（470, 400）–（1250, 1188），脚点 z1（1365, 1170）、z5（1550, 1315）
+    # v6：B2 开场页放大到宽 760（A_PAGE），区域跟着往左上扩；右缘收到 1430，不再和 C 区重叠。脚点 z1（1250, 1170）、z5 见 A_SPOT
+    "A": (150, 280, 1290, 1000),
     "C": (1440, 380, 1100, 860),     # 检查清单（1480, 410）–（1732, 1057）和原则板（2040, 440）–（2480, 980），脚点 z2（1910, 1170）
     "E": (2740, 420, 760, 820),      # 报纸（2800, 470）–（3340, 890），脚点 z3（3440, 1170）
     "E-ai": (1720, 1060, 980, 820),  # AI 功能区（1760, 1095）–（2530, 1660），脚点 z4（2650, 1830）
 }
 TITLES = {"A": "A 开场页", "C": "C 检查清单和原则板", "E": "E 报纸", "E-ai": "E′ AI 功能区"}
+
+# ---------------------------------------------------------------- v6 返修（主编 v5 意见第 3 条）的整体摆位
+# 结尾（P22）要三张卡居中、放大，小炸站在卡旁边指着来电卡。小炸从 AI 功能区走过来只有 3 秒左右（走路上限约 420 像素/秒），
+# 原来的摆法（开场页贴着画布左缘、AI 功能区在右下）他只走得到画面右侧，中间就空了。三处一起改：
+#   1. B2 开场页放大：宽 660 → 760（卡大约 15%）。右缘仍在 954（下一镜 C 站取景左缘 960 一点不露）；上沿 427.5，
+#      开场一镜（F0）整页加上方关键词纸条都在字幕胶带上方，镜头推到 1.2 倍时页底也压不到胶带。
+#   2. 整张画布往右加宽 DX：B2 的页更宽、卡更靠左，结尾把三卡放在画面正中时取景左缘会出画布，世界整体右移 DX 补上。
+#      所有站点区域、镜头、小炸脚点在最后统一加 DX（下面的坐标都按右移前写）。
+#   3. AI 功能区整站连同小炸在那里的站位往左挪 DX_EAI（取景、元素一起平移，构图不变），小炸到结尾的路缩短到约 1280 像素；
+#      B11、B16 两段走路只改到达时间（出发时间照分镜），速度都在 400 像素/秒以内。
+DX = 400
+DX_EAI = -450
+A_PAGE = {"PW": 760, "AY": 427.5, "ROT": -2.0}   # B2 开场页：宽、上沿、转角（art/scripts/build.py 的 station_A 照这里摆）
+
+
+def a_page_geom():
+    """B2 开场页在画布上的几何（右移前）：页框、三张卡的范围。卡片坐标按 b2-page-crop 的 info（窗口 72，内容按 2 倍）算"""
+    pw, ay = A_PAGE["PW"], A_PAGE["AY"]
+    k = pw / 1626
+    ax = 954 - pw
+    card = lambda cx, cy: (ax + (72 + 2 * cx) * k, ay + (72 + 2 * cy) * k)  # noqa: E731
+    l, t = card(26, 482)
+    r, b = card(714, 610)
+    return {"ax": ax, "ay": ay, "pw": pw, "ph": 1424 * k, "k": k, "cards": (l, t, r, b), "cx": (l + r) / 2, "cy": (t + b) / 2}
+
+
+GEO = a_page_geom()
+# 结尾一镜（FAP）：缩放 1.3（小炸素材框高 650，同分镜），三张卡中线放在画面 y 390（字幕区以上那块的中间偏上）。
+# 试过推近到 1.45：卡更大，但深色网页占到 22.4%，超过规范 T3 的 18%。卡放得越低，上面露出的深色网页越多：
+# 1.3 倍时卡中线 420 实测 17.9%，太贴线；390 见制作记录。小炸画出来约 400 高（素材框上方有留白），头顶离上沿还有约 190
+A_ZOOM, A_CARD_Y = 1.3, 390
+# 结尾小炸站位：三张卡右边。按 v6 渲出来的「指」实测：手在脚点左约 131、上约 161（画布像素）；
+# 站在这里手停在第 3 张卡右缘、和卡排中线同高，顺着这一排指向左边放大的「A phone call」
+A_HAND = (131, 161)
+A_SPOT = (round(GEO["cards"][2] + 6 + A_HAND[0]), round(GEO["cy"] + A_HAND[1]))
+
+
+def world(layout):
+    """站点区域整体右移 DX，AI 功能区再左移 DX_EAI；画布加宽 DX。元素坐标都相对区域，所以跟着区域一起动"""
+    layout["canvas"]["width"] += DX
+    for st in layout["stations"]:
+        st["region"]["x"] += DX + (DX_EAI if st["id"] == "E-ai" else 0)
+    return layout
+
+
+def world_route(route):
+    """镜头、小炸脚点整体右移 DX（AI 功能区那几处已在写的时候加了 DX_EAI）"""
+    for seg in route["camera"]["segments"]:
+        for key in ("drift", "samples"):
+            for smp in seg.get(key, []):
+                smp[1] = round(smp[1] + DX, 3)
+    for k in route["zig"]["path"]:
+        k["x"] = round(k["x"] + DX, 3)
+    return route
 
 
 def at(region, x, y):
@@ -376,17 +432,20 @@ LAYOUT = {
 # ================================================================ 路线
 # 小炸脚点（制作卡第 1 节）：走路出发跟分镜的 walk 动作，到达 = 出发 + 时长
 PATH = [
-    {"id": "k00", "t": "=0", "x": 1365, "y": 1170},
-    {"id": "k01", "t": "P18:now", "x": 1365, "y": 1170},
-    {"id": "k02", "t": "@k01+1.62", "x": 1910, "y": 1170, "ease": "linear"},
+    # v6：开场站位左移 115（离放大后的页近一些，开场一镜中间不空那么大一块），走到 C 的时间 1.62 → 1.8 秒，约 367 像素/秒
+    {"id": "k00", "t": "=0", "x": 1250, "y": 1170},
+    {"id": "k01", "t": "P18:now", "x": 1250, "y": 1170},
+    {"id": "k02", "t": "@k01+1.8", "x": 1910, "y": 1170, "ease": "linear"},
     {"id": "k03", "t": "P19:once~+0.07", "x": 1910, "y": 1170},
     {"id": "k04", "t": "@k03+2.1", "x": 2680, "y": 1170, "ease": "linear"},
     {"id": "k05", "t": "P20:walk", "x": 2680, "y": 1170},
     {"id": "k06", "t": "@k05+1.93", "x": 3440, "y": 1170, "ease": "linear"},
     {"id": "k07", "t": "P20:it~+0.06", "x": 3440, "y": 1170},
-    {"id": "k08", "t": "@k07+2.6", "x": 2650, "y": 1830, "ease": "linear"},
-    {"id": "k09", "t": "P21:best~+0.02", "x": 2650, "y": 1830},
-    {"id": "k10", "t": "@k09+2.98", "x": 1550, "y": 1315, "ease": "linear"},  # v2：开场页缩小后跟着上移，约 408 px/s
+    # v6：AI 功能区左移 450，站位跟着挪；路变长（约 1405 像素），到达 2.6 → 3.6 秒（P21:three 拍桌前 0.29 秒到），约 390 像素/秒
+    {"id": "k08", "t": "@k07+3.6", "x": 2650 + DX_EAI, "y": 1830, "ease": "linear"},
+    {"id": "k09", "t": "P21:best~+0.02", "x": 2650 + DX_EAI, "y": 1830},
+    # v6：走到三张卡右边 A_SPOT（约 1340 像素，横向 1170），2.98 → 3.2 秒，横向约 365 像素/秒；到站即吃惊，比分镜 P22:three 晚 0.16 秒（容差 0.3）
+    {"id": "k10", "t": "@k09+3.2", "x": A_SPOT[0], "y": A_SPOT[1], "ease": "linear"},
 ]
 # 元素 id 用分镜 id；一个分镜对象拆成几层时写「分镜 id-部件」（如 stopwatch-hand、A-card1-ring、C-l-rest-1），分镜对照按它归类。
 # 动作（分镜的 zig 全部照抄；空当用 talk 补满，朝向跟下一拍）
@@ -438,6 +497,7 @@ ACTIONS = [
     ("nod", L, "P22:two-0.1"),                 # B18 z3
     ("talk", L, "@a43+1.2"),
     ("present", L, "P22:its"),                 # B19 z1
+    ("point", L, "P22:phone#2-0.12"),          # v6（主编 v5 意见第 3 条）：念到「the phone call」指向三张卡（分镜外多加的动作）
     ("cover", L, "P22:gets"),                  # B19 z2
     ("shrug", L, "P22:as"),                    # B19 z3，保持到样片结束
 ]
@@ -481,21 +541,34 @@ def move_front(sid, start, dur, a, b, ax=(2, 4.5), ay=(3, 4), dip=0.2, step=0.1)
     return {"id": sid, "kind": "move", "start": start, "samples": samples}
 
 
+# v6：B16 跟走推近的进度曲线参数（x 先走、y 和缩放后跟、中途略拉远），按新的摆位调过：念到 page（281.90）后 0.5 秒三卡和小炸同在画内，
+#     取景一直在画布里；y 比 v5 再晚一点、中途多拉远一点（ay 3,4 → 4,3，dip 0.2 → 0.25），AI 功能区和它左下的木尺先从右边出画，
+#     不从字幕胶带下面扫过（v6 第一次出片 55.15–55.30 秒木尺压胶带）
+C09 = {"ax": (2, 4.5), "ay": (4, 3), "dip": 0.25}
+# v6：B11 走到 AI 功能区那一段改成先往下、后往左（y 按 Beta(2, 4.5) 先走，x 按 Beta(4, 3) 后跟）。功能区左移后，
+#     原来的直线缓入缓出让那页从左下斜着进画，页底从字幕胶带下面扫过（v6 第一次出片 39.25–39.58 秒，check_tape 不通过）；
+#     先往下时镜头底下是空纸，再往左时那页从左边、在胶带上面进画
+C07 = {"ax": (4, 3), "ay": (2, 4.5), "dip": 0.0}
+
 # v2 返修：F0 缩到 1.0、整页入画（独立检查 B01）；FAP 按缩小后的开场页重算，角标留在字幕上方（独立检查 B19）
-F0, FC, FCE, FE, FEAI, FAP = (1102, 930, 1.0), (1760, 840, 1.2), (2560, 840, 1.16), (3170, 840, 1.2), (2250, 1500, 1.2), (1040, 1150, 1.3)
+# v6：F0 跟着放大的页左移、y 840（和 C 站同高，B01 镜头只横移 + 推近，页底不往字幕里沉）；FEAI 跟 AI 功能区左移；
+#     FAP 把三张卡放在画面正中（x 对准三卡中线，y 见 A_CARD_Y），1.3 倍；页放大后三张卡一排约 840 像素（v5 约 765，放大的来电卡再宽 1.25 倍）
+F0, FC, FCE, FE = (900, 840, 1.0), (1760, 840, 1.2), (2560, 840, 1.16), (3170, 840, 1.2)
+FEAI = (2250 + DX_EAI, 1500, 1.2)
+FAP = (round(GEO["cx"], 1), round(GEO["cy"] + (540 - A_CARD_Y) / A_ZOOM, 1), A_ZOOM)
 CAMERA = [
     hold(*F0, "c00"), move("c01", "@k01+0.02", 1.8, F0, FC),          # 1：B01 walk 引出，231.6–233.4
     hold(*FC), move("c03", "@k03", 2.3, FC, FCE),                     # 2：B07 walk，252.9–255.2
     hold(*FCE), move("c05", "@k05-0.02", 2.2, FCE, FE),               # 3：B09 walk，258.2–260.4
-    hold(*FE), move("c07", "@k07", 2.75, FE, FEAI),                   # 4：B11 walk，264.85–267.6
+    hold(*FE), move_front("c07", "@k07", 3.65, FE, FEAI, **C07),      # 4：B11 walk，264.85–268.5（v6：跟走路一起变长，先下后左）
     # 5：B16 walk 引出，一路跟走到开场页三卡并推近到 FA′+，281.0–285.0（制作卡原第 5、6 次合并：硬规则 2 不认吃惊引出推近）
     # v2 返修（独立检查 B16）：前快后慢，念到 page（281.90）后 0.5 秒内开场页三卡已入画；仍是同一段跟走推近，281.0–285.0
-    hold(*FEAI), move_front("c09", "@k09-0.02", 4.0, FEAI, FAP),
+    hold(*FEAI), move_front("c09", "@k09-0.02", 4.0, FEAI, FAP, **C09),
     hold(*FAP),
 ]
 
 
-def sfx_volumes():
+def sfx_volumes():  # noqa: E302
     import soundlib as S
     audio = [{"src": "episodes/02-impeccable/narration/full.wav"}]
     ref, lift = S.levels(MEDIA, audio, 877.795)
@@ -529,9 +602,10 @@ def main():
         "audio": [{"src": "episodes/02-impeccable/narration/full.wav"}],
         "sfx": sfx,
     }
+    route = world_route(copy.deepcopy(route))   # v6：整体右移 DX（见 DX 那段说明）
     src = SAMPLE / "source"
     src.mkdir(exist_ok=True)
-    (src / "layout.src.json").write_text(json.dumps(LAYOUT, ensure_ascii=False, indent=1) + "\n")
+    (src / "layout.src.json").write_text(json.dumps(world(copy.deepcopy(LAYOUT)), ensure_ascii=False, indent=1) + "\n")
     (src / "route.src.json").write_text(json.dumps(route, ensure_ascii=False, indent=1) + "\n")
     script = src / "script.txt"
     if not script.is_symlink():

@@ -236,7 +236,8 @@ def station_A(d):
     # 开场页右缘不过画布 960：下一镜（C 站，取景左缘 960）里一点都不露（规范 K1），顺带解决上一版留给主编的「3.65 秒左边缘露半页」
     # B2（样片 v5）：页宽 744 → 660，右缘仍在 954，左缘往右收 84。P22 结尾镜头停在（1040, 1150）× 1.3，取景左缘 302；
     # 744 宽时第一张卡左缘在 267，停稳就裁掉左框和字，放大 1.25 倍裁得更多（v4 独立检查返修第 1 条）。660 宽时卡框左缘约 341，放大后约 319
-    PW, AY, ROT = {"a": (770, 518, -0.8), "b": (744, 506, -2.0), "b2": (660, 506, -2.0)}[d]
+    # B2（样片 v6，主编 v5 意见第 3 条）：页宽 660 → 760、上沿 506 → 427.5，数值在样片路线脚本的 A_PAGE（结尾镜头和小炸站位按它算）
+    PW, AY, ROT = {"a": (770, 518, -0.8), "b": (744, 506, -2.0), "b2": (sb.A_PAGE["PW"], sb.A_PAGE["AY"], sb.A_PAGE["ROT"])}[d]
     AX = 954 - PW
     K = PW / pc["size"][0]
     PH = pc["size"][1] * K
@@ -271,7 +272,8 @@ def station_A(d):
         st = INFO[KIT[d]["strip-wide"]]["display"]
         ks = 58
         sx0 = 26
-        els.append({"type": "group", "id": "A-key", "x": AX - 40 - rx, "y": 410 - ry, "width": st[0], "height": st[1], "rotate": -3.5, "z": 6,
+        ky = AY - 96 if d == "b2" else 410   # 纸条压在页的上沿（v6 起 B2 跟着页走）
+        els.append({"type": "group", "id": "A-key", "x": AX - 40 - rx, "y": ky - ry, "width": st[0], "height": st[1], "rotate": -3.5, "z": 6,
                     "at": "P17:fails", "show": key_show, "scale": sb.keys((0, 1.12), (0.22, 0.97), (0.36, 1.0)),
                     "style": {"transformOrigin": "50% 50%"}, "children": [
                         *paper(None, KIT[d]["strip-wide"], 0, 0, st[0]),
@@ -284,7 +286,9 @@ def station_A(d):
         els += prop("A-fg-pencil", "fg-pencil", *R("A", *cv("01", 205, 860)), 560, -21, show=first)
     else:
         # B2 的铅笔常驻（P22 回到开场页时还在桌上），不另起退场事件；B 照旧在镜头离开后收起
-        els += prop("A-fg-pencil", KIT[d]["pencil"], *R("A", *cv("01", 190, 905)), 560, -14, **({} if d == "b2" else {"show": first}))
+        # v6：B2 的页放大、结尾三卡居中后，铅笔挪到页的左下外侧：开场一镜在左下角（胶带左端 x 460 以左），结尾在左下、笔尖停在页底边外
+        pen = (40, 1150, -15) if d == "b2" else (*cv("01", 190, 905), -14)
+        els += prop("A-fg-pencil", KIT[d]["pencil"], *R("A", *pen[:2]), 560, pen[2], **({} if d == "b2" else {"show": first}))
         els += prop("A-fg-clip", KIT[d]["clip"], *R("A", AX + PW * 0.80, AY - 6), 96, 2)
         els.append(img("A-star", asset(KIT[d]["star"]), *R("A", AX - 52, AY + PH - 30), 64, rotate=-12, z=5))
 
@@ -321,6 +325,10 @@ def station_A(d):
 
 
 # ================================================================ C 检查清单（02：235.6 秒，第 2 条拍大之后）
+# 小炸上衣的橙：动作库角色「Z」的 shirt（channels/raychui/zig/engine/canvas/kids.py 的 CLAUDE = (217, 119, 87)），
+# 库里渲好的帧（如 point:right 第 0 帧）上衣像素同为 (217, 119, 87)。和 B2 的珊瑚色记号 mark 正好同值
+ZIG_ORANGE = "#D97757"
+C_PENCIL = (2555, 700, 340, 176)  # B2 清单一镜的铅笔：中心（画布，右移前）、长、转角，见 station_C
 NX, NW, NH = 1500, 252, 116
 NY = {1: 470, 2: 604, 3: 738, 4: 872}
 TEXTS = {1: "Does what it looks like", 2: "One clear hero", 3: "Nothing without a job", 4: "Made for these people"}
@@ -387,6 +395,14 @@ def station_C(d):
     # 前景物件：只在 C 站这一镜停住时出现
     if d == "a":  # 画布（2427, 448）：② 压右上角、③ 压左上角；① 取景（右缘 2062）、④ 和 P22（上缘 1050 / 735 且右缘 1778）都看不到
         els += prop("C-fg-pencil", "fg-pencil", *R("C", 2427, 448), 560, 168)
+    elif d == "b2":
+        # 样片 v6（主编 v5 意见第 2 条）：铅笔原先横在两个方块底边（画布 y 975），23.87 秒压着方块、抢眼。挪到方块右上方：
+        # 笔尖朝左，从清单这一镜的右缘伸进来（画面约 x 1710–1920、y 372），在 Contrast 卡右下、方块（大方块放大后上沿约 456）右上，都不碰。
+        # 缩短到 340，报纸前一段停镜（FCE）里停在报纸左缘外、小炸头顶上方，报纸那一镜里横在左缘、THE BIGGEST 纸条下面。
+        # 一直在纸上（不加出场窗口：分镜对照和观感检查都会算成多出的画面事件）。它在主体第一镜（F0）右缘外，开头这页正好占着那块纸，
+        # 开头只冻结 F0 里的主体元素（write_open），所以开头和第一镜都不多一支铅笔
+        cx, cy, ln, rot = C_PENCIL
+        els += prop("C-fg-pencil", KIT[d]["pencil"], *R("C", cx, cy), ln, rot)
     else:
         els += prop("C-fg-pencil", KIT[d]["pencil"], *R("C", 2368, 975), 560, 176)
     # 原则板（书封、作者名、Contrast、两个方块、秒表）照手帐版，这一刻还没出场
@@ -395,9 +411,10 @@ def station_C(d):
     for e in walk_all(rest_new):
         if e.get("id") == "williams-contrast-ring":
             e["show"] = [{"from": "P19:core"}]
-        if d == "b2":  # B2 不用藏青墨（规范 T3）：两个方块和秒表表盘换成中黑；书封、作者名卡是实物示意，保留原色
+        if d == "b2":  # B2 不用藏青墨（规范 T3）：秒表表盘换成中黑；书封、作者名卡是实物示意，保留原色
+            # 样片 v6（主编 v5 意见第 2 条）：两个方块从中黑换成小炸上衣的橙 ZIG_ORANGE
             if e.get("background") == "navy":
-                e["background"] = s["ink"]
+                e["background"] = ZIG_ORANGE if e.get("id", "").startswith("C-square-") else s["ink"]
             for p in e.get("paths", []):
                 if p.get("stroke") == "navy":
                     p["stroke"] = s["ink"]
@@ -596,11 +613,20 @@ def station_EAI(d):
     return els
 
 
-# ================================================================ 开头 3 秒（单独一个站点 O，镜头停在（960, 540），1.0 倍）
+# ================================================================ 开头 3 秒（单独一个站点 O）
 BRIEF = "A website monitor for solo engineers: if your site fails two checks in a row, it calls your phone."
-O_OFF = 200                      # 开头站点离画布左上角 200（前景秒表伸出取景左缘，仍要在画布内）
+O_OFF = 200                      # 方向 A、B：开头站点离画布左上角 200（前景秒表伸出取景左缘，仍要在画布内）
 ZIG_OPEN = (O_OFF + 1724, O_OFF + 884)
-ZIG_WALK = 320                   # B2 开头小炸从右缘外走进来的距离
+ZIG_WALK = 320                   # 方向 B：开头小炸从右缘外走进来的距离
+# 样片 v6（主编 v5 意见第 1 条）：B2 开头和主体一镜到底。开头这页摆在主体第一页（开场页那一镜 F0）正右边一屏宽（同一张纸、同一高度），
+# 镜头先停在开头这页，最后约 0.48 秒（2.95 秒起，到第 206 帧止）沿纸面往左平移一屏，落到 F0；主体第 0 帧（231.0 秒）接着从 F0 开始，
+# 不切、不淡。平移经过的主体内容按 231.0 秒那一刻的样子冻结摆进开头数据（freeze），和主体同一张画布、同一块纸纹。
+B2_F0 = (sb.F0[0] + sb.DX, sb.F0[1])          # 主体第一镜的镜头中心（右移后的画布坐标）
+B2_OCAM = (B2_F0[0] + 1920, B2_F0[1])         # 开头这页的镜头中心：F0 右边一屏
+B2_OREG = (B2_OCAM[0] - 960, B2_OCAM[1] - 540, 1920, 1080)
+B2_ZIG_OPEN = (B2_OREG[0] + 1724, B2_OREG[1] + 884)
+B2_ZIG_WALK = 200                # v6：小炸从右缘走进来 200（v5 是 320），早 0.25 秒站定托腮，平移开始前问号已经冒出来
+B2_PAN = (177, 206)              # 平移的起止帧（2.95 秒 → 3.433 秒，开头最后一帧）
 
 
 def station_open(d):
@@ -665,9 +691,10 @@ def station_open(d):
 # NIGHTOWL、AWAY? 压轴） → 小炸走进来。样片 v5：v4 里小炸 1.36 秒起步、第 92 帧（1.53 秒）就在右缘露出，早于两道荧光笔（1.60、1.85 秒起）
 # （v4 独立检查返修第 2 条）。改成两道荧光笔提前、1.95 秒前都画完，小炸 1.90 秒才从右缘外起步（起步后约 0.17 秒才露出第一像素，
 # 首次可见约 2.07 秒，以成片逐帧为准），2.70 秒站到静帧的位置开始托腮；之后只有星星贴纸轻转、小炸托腮问号浮动
+# 样片 v6：小炸 1.95 秒（两道荧光笔都画完）从右缘起步、走 200 像素，2.45 秒站定托腮（约 0.3 秒后冒问号），2.95 秒镜头开始往左平移
 OPEN_T = {"q": 0.00, "backing": 0.30, "nightwatch": 0.45, "pingpal": 0.60, "nightowl": 0.75, "pencil": 0.95, "name1": 1.00, "brief": 1.05,
           "fg-clip": 1.05, "name2": 1.08, "watch": 1.15, "name3": 1.16, "star1": 1.20, "brief-clip": 1.25, "note": 1.30, "star2": 1.30,
-          "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.55, "q-mark": 1.70, "zig": 1.90, "zig-in": 2.70, "end": 3.45}
+          "strike1": 1.35, "strike2": 1.45, "nightowl-hl": 1.55, "q-mark": 1.70, "zig": 1.95, "zig-in": 2.45, "end": 3.45}
 
 
 def ks(*pairs, ease="cubic"):
@@ -780,22 +807,54 @@ def write_sources(d):
     src.mkdir(parents=True, exist_ok=True)
     layout = copy.deepcopy(sb.LAYOUT)
     layout["stations"] = [station("A", station_A(d)), station("C", station_C(d)), station("E", station_E(d)), station("E-ai", station_EAI(d))]
+    sb.world(layout)   # v6：整体右移、AI 功能区左移（样片路线脚本的 DX、DX_EAI）
     (src / "layout.src.json").write_text(json.dumps(layout, ensure_ascii=False, indent=1) + "\n")
     shutil.copyfile(SAMPLE / "source" / "route.src.json", src / "route.src.json")
     link(src / "script.txt", "../../../../source/script.txt")
-    # 开头 3 秒：同一张纸、同样的字幕，只换路线（一段停住的镜头，小炸原地思考）
+
+
+def write_open(d):
+    """开头 3 秒：同一张纸、同样的字幕，只换路线。方向 A、B 是一段停住的镜头、小炸原地思考；
+    B2（v6）先停在开头这页、最后平移到主体第一镜，要在主体编译好（ART/b2/data）之后写"""
     o = ART / f"{d}-open" / "source"
     o.mkdir(parents=True, exist_ok=True)
     lo = copy.deepcopy(sb.LAYOUT)
-    lo["stations"] = [station("O", station_open(d), region=(O_OFF, O_OFF, 1920, 1080), title="开头 3 秒")]
-    (o / "layout.src.json").write_text(json.dumps(lo, ensure_ascii=False, indent=1) + "\n")
     route = json.loads((SAMPLE / "source" / "route.src.json").read_text())
-    route["camera"] = {"segments": [{"kind": "hold", "id": "c00", "drift": [[0, O_OFF + 960, O_OFF + 540, 1.0], [1, O_OFF + 960, O_OFF + 540, 1.0]]}]}
-    route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0], "y": ZIG_OPEN[1]}]
-    route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0", "end": "=8"}]
-    if d == "b2":
-        # 小炸最后出场：两道荧光笔画完后，从取景右缘外 ZIG_WALK（320）像素走进来（走路上限 420 像素/秒，这里 400），2.70 秒站到静帧的位置开始托腮
+    if d != "b2":
+        lo["stations"] = [station("O", station_open(d), region=(O_OFF, O_OFF, 1920, 1080), title="开头 3 秒")]
+        route["camera"] = {"segments": [{"kind": "hold", "id": "c00", "drift": [[0, O_OFF + 960, O_OFF + 540, 1.0], [1, O_OFF + 960, O_OFF + 540, 1.0]]}]}
+        route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0], "y": ZIG_OPEN[1]}]
+        route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0", "end": "=8"}]
+    else:
+        main = json.loads((ART / d / "data" / "layout.json").read_text())
+        lo["canvas"] = copy.deepcopy(main["canvas"])
+        t0 = 231.0                                   # 主体第 0 帧
+        # 只冻结落点那一镜（F0）里的主体元素：起点在 F0 右缘以右的不要。F0 右边那一屏纸在开头是开头这页（和 C 站同一块纸，
+        # 两边从不同时入画），主体在那里的东西（如 C 站铅笔）不进开头
+        f0_right = B2_F0[0] + 960
+        in_f0 = lambda st, e: not isinstance(e.get("x"), (int, float)) or st["region"]["x"] + e["x"] < f0_right  # noqa: E731
+        frozen = [{**{k: v for k, v in st.items() if k != "elements"},
+                   "elements": [e for e in (freeze(el, t0) for el in st["elements"]) if e and in_f0(st, e)]}
+                  for st in main["stations"]]
+        lo["stations"] = [station("O", station_open(d), region=B2_OREG, title="开头 3 秒"), *frozen]
+        cam, zig_main, f_tp = b2_pan(route)
+        route["camera"] = {"segments": cam}
         z0, z1 = f"={OPEN_T['zig']:.2f}", f"={OPEN_T['zig-in']:.2f}"
+        zx, zy = B2_ZIG_OPEN
+        # 小炸：两道荧光笔画完后从取景右缘外 200 像素走进来，站定托腮；平移时先跟着这页出右缘，等主体那边的小炸也还在左缘外的一帧换到
+        # 主体第 0 帧的站位（两边都在画外，看不到换位），接着照主体开头的样子朝左讲话，随平移从左缘进画
+        route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": zx + B2_ZIG_WALK, "y": zy},
+                                {"id": "k01", "t": z0, "x": zx + B2_ZIG_WALK, "y": zy},
+                                {"id": "k02", "t": z1, "x": zx, "y": zy, "ease": "linear"},
+                                {"id": "k03", "t": f"={(f_tp - 1) / 60:.4f}", "x": zx, "y": zy},
+                                {"id": "k04", "t": f"={f_tp / 60:.4f}", "x": zig_main[0], "y": zig_main[1], "ease": "linear"}]
+        route["zig"]["actions"] = [{"id": "a00", "action": "think", "facing": "left", "start": "=0"},
+                                   {"id": "a01", "action": "walk", "facing": "left", "start": "@k01"},
+                                   {"id": "a02", "action": "think", "facing": "left", "start": "@k02"},
+                                   {"id": "a03", "action": "talk", "facing": "left", "start": "@k04", "end": "=8"}]
+    if d == "b":
+        # 小炸最后出场：两道荧光笔画完后，从取景右缘外 ZIG_WALK（320）像素走进来（走路上限 420 像素/秒，这里 400），2.70 秒站到静帧的位置开始托腮
+        z0, z1 = "=1.90", "=2.70"
         route["zig"]["path"] = [{"id": "k00", "t": "=0", "x": ZIG_OPEN[0] + ZIG_WALK, "y": ZIG_OPEN[1]},
                                 {"id": "k01", "t": z0, "x": ZIG_OPEN[0] + ZIG_WALK, "y": ZIG_OPEN[1]},
                                 {"id": "k02", "t": z1, "x": ZIG_OPEN[0], "y": ZIG_OPEN[1], "ease": "linear"}]
@@ -803,8 +862,84 @@ def write_sources(d):
                                    {"id": "a01", "action": "walk", "facing": "left", "start": "@k01"},
                                    {"id": "a02", "action": "think", "facing": "left", "start": "@k02", "end": "=8"}]
     route["sfx"] = []
+    (o / "layout.src.json").write_text(json.dumps(lo, ensure_ascii=False, indent=1) + "\n")
     (o / "route.src.json").write_text(json.dumps(route, ensure_ascii=False, indent=1) + "\n")
     link(o / "script.txt", "../../../../source/script.txt")
+
+
+def b2_pan(route):
+    """B2 开头的镜头：停在开头这页 → 第 B2_PAN 帧之间逐帧采样、缓入缓出往左平移一屏 → 停在主体第一镜（F0）。
+    返回（镜头分段, 主体第 0 帧小炸脚点, 换位的那一帧）：换位帧是开头这页的小炸已出右缘、主体那边的小炸还在左缘外的第一帧"""
+    f0, f1 = B2_PAN
+    (ox, oy), (fx, fy) = B2_OCAM, B2_F0
+    ease = lambda u: u * u * (3 - 2 * u)  # noqa: E731  # 两头速度为 0、中段峰值 1.5 倍平均速度（三次缓入缓出要 3 倍，一帧跳近 200 像素）
+    xs = {f: ox + (fx - ox) * ease((f - f0) / (f1 - f0)) for f in range(f0, f1 + 1)}
+    samples = [[round((f - f0) / 60, 5), round(xs[f], 2), oy, 1.0] + (["linear"] if f > f0 else []) for f in range(f0, f1 + 1)]
+    cam = [{"kind": "hold", "id": "c00", "drift": [[0, ox, oy, 1.0], [1, ox, oy, 1.0]]},
+           {"kind": "move", "id": "c01", "start": f"={f0 / 60:.5f}", "samples": samples},
+           {"kind": "hold", "id": "c02", "drift": [[0, fx, fy, 1.0], [1, fx, fy, 1.0]]}]
+    k0 = route["zig"]["path"][0]
+    zig_main = (k0["x"], k0["y"])
+    for f in range(f0, f1 + 1):
+        left = xs[f] - 960
+        if B2_ZIG_OPEN[0] - 104 - left > 1920 and zig_main[0] + 116 - left < 0:
+            return cam, zig_main, f
+    raise SystemExit("开头平移：找不到两边小炸都在画外的帧，换位会被看见")
+
+
+FREEZE_TRACKS = ("x", "y", "opacity", "wipe", "scale", "rotate", "translateX", "translateY", "background", "src")
+
+
+def _ease(p, kind):
+    if kind == "cubic":
+        return 4 * p ** 3 if p < 0.5 else 1 - (-2 * p + 2) ** 3 / 2
+    return p
+
+
+def _value(track, t):
+    """编译后的轨道在 t 秒的值（只用到 keys、steps 两种）"""
+    if not isinstance(track, dict):
+        return track
+    if "keys" in track:
+        ks_ = track["keys"]
+        if t <= ks_[0]["t"]:
+            return ks_[0]["v"]
+        for a, b in zip(ks_, ks_[1:]):
+            if t <= b["t"]:
+                if isinstance(a["v"], (int, float)) and isinstance(b["v"], (int, float)):
+                    return a["v"] + _ease((t - a["t"]) / (b["t"] - a["t"]), b.get("ease")) * (b["v"] - a["v"])
+                return a["v"]
+        return ks_[-1]["v"]
+    if "steps" in track:
+        return next((st["v"] for st in reversed(track["steps"]) if st["t"] <= t), track["steps"][0]["v"])
+    raise SystemExit(f"冻结：不认识的轨道 {sorted(track)}")
+
+
+def freeze(el, t):
+    """主体元素冻结成 t 秒那一刻的样子：看不见的去掉，动画轨道换成当时的值，出场窗口去掉"""
+    el = copy.deepcopy(el)
+    shows = el.pop("show", None)
+    if shows and not any(w.get("from", 0) <= t < w.get("to", float("inf")) for w in shows):
+        return None
+    for key in FREEZE_TRACKS:
+        if isinstance(el.get(key), dict):
+            el[key] = _value(el[key], t)
+    if any(isinstance(el.get(k), (int, float)) and el[k] <= 1e-9 for k in ("opacity", "wipe", "scale")):
+        return None
+    if el.get("paths") is not None:
+        keep = []
+        for p in el["paths"]:
+            for key in ("draw", "opacity"):
+                if isinstance(p.get(key), dict):
+                    p[key] = _value(p[key], t)
+            if p.get("draw", 1) > 1e-9 and p.get("opacity", 1) > 1e-9:
+                keep.append(p)
+        if not keep:
+            return None
+        el["paths"] = keep
+    if "children" in el:
+        el["children"] = [c for c in (freeze(ch, t) for ch in el["children"]) if c]
+    return el
 
 
 def link(p: Path, target: str):
@@ -890,6 +1025,7 @@ def main():
     for d in dirs:
         write_sources(d)
         compile_data(ART / d, "../../../..")
+        write_open(d)
         compile_data(ART / f"{d}-open", "../../../..")
         for ep in (ART / d, ART / f"{d}-open"):
             npm("validate", "--", "--data", str(ep / "data"), "--assets", str(MEDIA))
