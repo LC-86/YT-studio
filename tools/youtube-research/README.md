@@ -9,7 +9,7 @@ cd tools/review-desk && npm ci
 npx playwright install --only-shell chromium
 ```
 
-浏览器装在 `PLAYWRIGHT_BROWSERS_PATH`，没设时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`。
+浏览器装在 `PLAYWRIGHT_BROWSERS_PATH`，没设时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`。设了 `YT_STUDIO_PLAYWRIGHT_CHANNEL=chromium`（本机检查在 macOS 上会设）时改用完整版 Chromium 的无头模式，安装命令换成 `npx playwright install --no-shell chromium`。
 
 ## 三个子命令
 
