@@ -9,6 +9,7 @@
 //
 // 浏览器用审片工作台已装的 Playwright（tools/review-desk 的依赖），一律无头运行。
 
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -46,7 +47,15 @@ function parseArgs(argv) {
   return { cmd, query, opts };
 }
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+// 文件名主干：英文数字照旧；含中文等非 ASCII 字符时附上原词的 6 位短哈希，避免纯中文词都变成空串、互相覆盖
+const slug = (s) => {
+  const base = s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  if (!/[^\x00-\x7f]/.test(s)) return base;
+  const h = createHash('sha1').update(s.normalize('NFC')).digest('hex').slice(0, 6);
+  return base ? `${base}-${h}` : h;
+};
+// 离线子命令：打印这个搜索词对应的文件名主干（serp-<主干>.json / .png）
+function printSlug(q) { console.log(slug(q)); }
 const searchUrl = (q) => 'https://www.youtube.com/results?hl=en&gl=US&search_query=' + encodeURIComponent(q);
 
 async function openSearch(q, { dark = false } = {}) {
@@ -225,6 +234,6 @@ async function mock(q, opts) {
 }
 
 const { cmd, query, opts } = parseArgs(process.argv.slice(2));
-const run = { suggest, search, mock }[cmd];
-if (!run) fail(`没有子命令 ${cmd}，可用：suggest、search、mock`);
+const run = { suggest, search, mock, slug: printSlug }[cmd];
+if (!run) fail(`没有子命令 ${cmd}，可用：suggest、search、mock、slug`);
 await run(query, opts);
