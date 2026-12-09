@@ -20,6 +20,61 @@ T=tools/storyboard/storyboard
 
 锚点沿用 [源数据格式](../../channels/raychui/stage/docs/source-format.md)。配音稿按空行分段，段号从 `P01` 起，词按位置和逐词时间表配对。可以用 `P01:word#2~+0.1`、`P01:[3]`、`P01:^`、`P01:$`。草图路径相对于分镜文件。小炸动作名来自[动作库](../../channels/raychui/zig/CATALOG.md)，`trigger` 和 `movedBy` 引用同一节拍里的动作编号。一段镜头跨拍延续时，后面那拍的 `movedBy` 写「节拍.动作」（如 `B16.z1`）：被引用的节拍要在本拍之前、它的镜头就由这个动作引出，从那一拍到本拍之间镜头不能停住，否则报输入有误。移动镜头留空引出动作会在第 10 项报不通过。
 
+## 交付物和文件格式
+
+一份分镜交三样，都放在期目录的 `storyboard/` 下：
+
+1. `storyboard.json`：可执行的制作参数，唯一正本。
+2. `sketches/`：关键构图草图，每个节拍至少一张（SVG 或 PNG，16:9，画出取景框、小炸位置和大小、主要元素的位置、字幕带）。
+3. `分镜页.html`：给主编和后续各步看的页面，由 `page` 从前两样生成，不手写。
+
+`storyboard.json` 的骨架（完整的例子是 `channels/raychui/episodes/02-impeccable/storyboard/storyboard.json`）：
+
+```json
+{
+  "version": 1,
+  "episode": "02-impeccable",
+  "window": {"from": 231.0, "to": 294.8, "paras": ["P18", "P19"]},
+  "canvas": {"note": "这一段用到的站点怎么摆、将来怎么放进整张画布"},
+  "units": [{
+    "id": "U-check2",
+    "title": "第二条检查：主次分明",
+    "paras": ["P18", "P19"],
+    "takeaway": "观众看完能用自己的话说出的一句话",
+    "logic": "这一单元怎么推进，一两句话",
+    "beats": [{
+      "id": "B03",
+      "para": "P20",
+      "at": "P20:newspaper-0.2",
+      "role": "举例",
+      "says": "这一拍口播在说什么（中文一句）",
+      "viewer": "观众此刻该看懂什么",
+      "sketch": "sketches/B03.svg",
+      "frame": {"station": "E", "camera": "停住", "zigHeightPx": 610, "movedBy": null},
+      "zig": [{"id": "z1", "action": "slap", "facing": "right", "at": "P20:newspaper-0.35"}],
+      "visuals": [{
+        "id": "E-news", "what": "报纸头版", "change": "出场", "how": "擦出",
+        "at": "P20:newspaper-0.1", "dur": 0.7, "trigger": "z1",
+        "asset": "新做：报纸拆成报头、头条、三条小新闻四层", "note": "头条先出，小新闻后出"
+      }],
+      "sfx": [{"at": "P20:newspaper", "tier": "重音", "kind": "纸张拍落", "src": "sfx/kenney/card-place-4.wav", "relDb": -16}],
+      "leaves": "这一拍结束后画面上留下什么，旧重点怎么退"
+    }]
+  }]
+}
+```
+
+字段约定：
+
+- **时间**一律用底座源数据的表达式（`段号:词`、`#次数`、`~`、`±秒`，见 [源数据格式](../../channels/raychui/stage/docs/source-format.md)），不写绝对秒；`window` 的两个秒数只作标注。
+- **`role`**：提问、铺垫、拆开、举例、对比、结论、回扣、过渡，八选一。
+- **`frame.camera`**：停住、跟走、推近、拉远；不是「停住」时 `movedBy` 必须写引出它的小炸动作 id。
+- **`visuals[].change`**：出场、变化、退场。`how`：出场用画出、擦出、弹出、淡入、滑入、序列帧；变化用长大、缩小、移位、划掉、圈出、换图、序列帧；退场用淡出、滑出、盖住。`trigger` 写引出它的小炸动作 id（章程硬规则 3）。
+- **`visuals[].asset`**：`现有：<文件或部件>`、`新做：<说明，含分层和要动的层>`。示意画面照旧标 Illustration。
+- **`sfx[].tier`**：重音、轻声。`src` 写音效库里的文件，或 `新做：<听起来像什么>`。没有音效的节拍写空数组。
+- **`zig[].action`** 从[动作库目录](../../channels/raychui/zig/CATALOG.md)里选。
+- **底座能力的边界**：出场和变化只用底座已有的写法：`draw`、`wipe`、`opacity`、`scale`、`rotate`、`translateX/Y`、`x/y` 轨道、换图（`src` 的 `steps`）和序列帧贴纸（`frames`）。翻转、形变这类底座没有的效果用序列帧或换图做。
+
 ## 九项标准
 
 从每个讲述单元首拍算到下一单元首拍，首尾使用分镜标注范围。节拍结束于下一拍开头，最后一拍结束于范围终点。每分钟密度按单元实际时长折算。
