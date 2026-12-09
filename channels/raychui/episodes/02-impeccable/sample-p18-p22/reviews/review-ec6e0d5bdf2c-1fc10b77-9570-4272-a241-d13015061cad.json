@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "id": "1fc10b77-9570-4272-a241-d13015061cad",
+  "sha256": "ec6e0d5bdf2c13fff2244edee24b9d5bbfa55031821b9209634d2963b2d42741",
+  "fps": 60,
+  "duration": 67.25,
+  "frameCount": 4035,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-09T03:10:29.564Z",
+  "annotations": [
+    {
+      "id": "24e62d97-b45c-49b7-bbfd-545408d28114",
+      "startFrame": 206,
+      "startSeconds": 3.433333,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "206 帧和 207 帧成了跳切，不是一镜到底",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "context": null,
+      "screenshot": "review-ec6e0d5bdf2c-1fc10b77-9570-4272-a241-d13015061cad-01.png"
+    },
+    {
+      "id": "7dde3ea9-81f9-4fae-a877-81dca0b89651",
+      "startFrame": 1432,
+      "startSeconds": 23.866667,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": {
+        "x": 0.6308764477709791,
+        "y": 0.4586064976689977,
+        "w": 0.34306367460664333,
+        "h": 0.3026539432789433
+      },
+      "text": "这支笔在这里会跟着两个黑色的区域有重叠和视觉冲突，黑色的方块换成小炸身上的橙色 ",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "context": null,
+      "screenshot": "review-ec6e0d5bdf2c-1fc10b77-9570-4272-a241-d13015061cad-02.png"
+    },
+    {
+      "id": "ff4f51c7-d73c-4d11-a245-a3a5aa307cde",
+      "startFrame": 3892,
+      "startSeconds": 64.866667,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "这个画面小炸在右侧，说的重点显示在左上角，中间很大一个区域是空白的。为什么这样设计呢？",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "context": null,
+      "screenshot": "review-ec6e0d5bdf2c-1fc10b77-9570-4272-a241-d13015061cad-03.png"
+    }
+  ],
+  "previousReviewId": null,
+  "previousReviewIds": [],
+  "recheck": [],
+  "ticket": 85,
+  "registrationId": "reg-85-ec6e0d5bdf2c"
+}
