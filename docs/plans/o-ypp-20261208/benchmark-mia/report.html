@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mia 码上 AI 对标</title>
+<style>
+:root{
+  --bg:#f7f5ef; --card:#ffffff; --ink:#1d1d1b; --ink2:#55534d; --ink3:#8a877f; --line:#e3dfd4;
+  --accent:#2f6fde; --accent-soft:#e7effc; --mark:#2f6fde;
+  --fact:#1f7a4d; --fact-bg:#e3f3ea; --inf:#9a5b00; --inf-bg:#fbefd9; --unv:#7a3b9a; --unv-bg:#f1e6f7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --card:#1f2024; --ink:#ecebe6; --ink2:#b9b6ad; --ink3:#8b887f; --line:#34353a;
+    --accent:#7aa7ff; --accent-soft:#22304a; --mark:#6f9ef5;
+    --fact:#6fd3a0; --fact-bg:#1c3328; --inf:#f0b45c; --inf-bg:#3a2c16; --unv:#d39cf0; --unv-bg:#33223d;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171a; --card:#1f2024; --ink:#ecebe6; --ink2:#b9b6ad; --ink3:#8b887f; --line:#34353a;
+  --accent:#7aa7ff; --accent-soft:#22304a; --mark:#6f9ef5;
+  --fact:#6fd3a0; --fact-bg:#1c3328; --inf:#f0b45c; --inf-bg:#3a2c16; --unv:#d39cf0; --unv-bg:#33223d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:8px 0}
+a{color:var(--accent)}
+.meta{color:var(--ink3);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hero{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:16px 20px;margin:18px 0}
+.hero ol{margin:6px 0;padding-left:22px}
+.hero li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;line-height:18px;padding:0 7px;border-radius:9px;margin-right:4px;vertical-align:1px;font-weight:600;white-space:nowrap}
+.f{color:var(--fact);background:var(--fact-bg)} .i{color:var(--inf);background:var(--inf-bg)} .u{color:var(--unv);background:var(--unv-bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{color:var(--ink2);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;background:var(--card);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.t{min-width:220px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+figure{margin:10px 0}
+figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--ink2);margin-top:4px}
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--ink3);stroke-width:1}
+.chart .ax{fill:var(--ink3);font-size:11px}
+.chart .ax.sub,.chart .sub{fill:var(--ink3);font-size:10.5px}
+.chart .lab{fill:var(--ink);font-size:13px}
+.chart .val{fill:var(--ink2);font-size:12px}
+.chart .mark{fill:var(--mark)}
+.chart .hit{fill:transparent}
+.chart .bar:hover .mark{opacity:.75}
+.chart .bar:hover .hit{fill:var(--accent-soft);opacity:.5}
+.rec{counter-reset:r;list-style:none;padding:0}
+.rec>li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px 52px;margin:10px 0;position:relative}
+.rec>li::before{content:counter(r);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px}
+.rec b.t{font-size:16px}
+.small{font-size:13px;color:var(--ink2)}
+details{margin:10px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+ul{padding-left:22px}
+li{margin:3px 0}
+.quote{border-left:3px solid var(--line);padding:2px 10px;color:var(--ink2);margin:6px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>对标分析：YouTube 频道「Mia 码上 AI」</h1>
+<p class="meta">频道 <a href="https://www.youtube.com/@MiaAINews">@MiaAINews</a> · 英文姊妹频道 <a href="https://www.youtube.com/@MiaAINow">@MiaAINow</a> · 数据读取时间 2026-12-08（北京时间晚上） · 只读调研，没有登录、评论或订阅</p>
+<p class="small">标注：<span class="tag f">事实</span>直接读到的数字或原文；<span class="tag i">推断</span>根据事实做的判断；<span class="tag u">未验证</span>有线索但没能核实。</p>
+
+<div class="hero">
+<b>5 条核心结论</b>
+<ol>
+<li><span class="tag f">事实</span><b>增长极快，YPP 早就过线：</b>2026-10-15 才注册，55 天做到 1.36 万订阅、280 万播放，已经开了频道会员（会员必须先进 YPP）。近 30 天新增 9.7K 订阅、224 万播放（Social Blade）。</li>
+<li><span class="tag f">事实</span><b>最吃香的是「让 AI 去比赛、做实验」：</b>按栏目看，AI 对 AI 比赛（中位 1.54 万播放）和 AI 社会实验（中位 1.12 万）远高于概念讲解「AI 原理」（中位 834）。前 10 名里有 5 条是让几个 AI 互相比赛，或者一起关进游戏里。</li>
+<li><span class="tag f">事实</span><b>同一个团队、同样的做法，英文频道几乎没起来：</b>@MiaAINow 同一天注册，5 周发了 106 条长视频 + 94 条 Shorts，只有 474 订阅、10.9 万播放，11 月 21 日以后不再更新。光把内容搬到英文、加大发片量，不能保证有观众。</li>
+<li><span class="tag f">事实</span><b>包装高度统一：</b>每张封面都是米白底、两行粗黑字、一个荧光绿高亮词，加上手绘角色 Mia 拿着和题目相关的道具；标题写具体场景加模型名，不写术语。至少 13 条视频线上显示的标题和最初的标题不同，说明他们在改标题、做测试。</li>
+<li><span class="tag i">推断</span><b>对我们最值钱的两点：</b>（1）选题优先挑中文区里「AI 对 AI 比赛 / AI 做实验」的原片来改写；（2）每条改写都加一点自己的东西（Mia 的英文访谈改写都会附一个自己的小实验或算账），并写清原片出处，降低 YPP 审核把我们判成「重复内容」的风险。</li>
+</ol>
+</div>
+
+<h2>1. 频道概况</h2>
+<div class="kpis">
+<div class="kpi"><b>1.36 万</b><span>订阅（About 页） <span class="tag f">事实</span></span></div>
+<div class="kpi"><b>280.5 万</b><span>总播放（About 页 2,804,708） <span class="tag f">事实</span></span></div>
+<div class="kpi"><b>210 条</b><span>全部是长视频，没有 Shorts 栏 <span class="tag f">事实</span></span></div>
+<div class="kpi"><b>2026-10-15</b><span>注册日期，所在地填的是澳大利亚 <span class="tag f">事实</span></span></div>
+<div class="kpi"><b>3.8 条/天</b><span>平均发片量（55 天 210 条） <span class="tag f">事实</span></span></div>
+<div class="kpi"><b>10 分 12 秒</b><span>时长中位数（最短 3:38，最长 32:50） <span class="tag f">事实</span></span></div>
+</div>
+
+<h3>发片频率和时间规律</h3>
+<ul>
+<li><span class="tag f">事实</span>每周固定 7 期「码上 AI 日报」，再加 12–30 条专题视频。高峰在 10 月下旬（单周专题 30 条），11 月中旬稳定在每周 21 条，最近两周降到 12–16 条。</li>
+<li><span class="tag f">事实</span>发布时间（官网 RSS，北京时间）：日报每天 <b>06:45</b>；专题集中在 <b>10:00</b> 和 <b>19:00</b>，偶尔 13:30。用 YouTube 播放器数据核对过一条：<code>erZWn91ItTQ</code> 发布于 2026-12-02 18:00（太平洋时间），也就是北京时间 12-03 10:00，和官网一致。</li>
+<li><span class="tag i">推断</span>每天日报加 2–3 条专题、时间固定，靠的是高度流程化的生产（统一的动画模板和描述模板）。我们没法照抄这个发片量。</li>
+</ul>
+
+<h3>增长轨迹</h3>
+<p><span class="tag f">事实</span>Social Blade 最近 14 天的每日新增（12/9 当天数据不全，没放进图）。来源：<a href="https://socialblade.com/youtube/handle/miaainews">socialblade.com/youtube/handle/miaainews</a>，截图见下。</p>
+<div class="grid2">
+<div class="card"><b>每日新增订阅</b><p class="small">日均 +323，14 天从 9.64K 涨到 13.6K</p><svg viewBox="0 0 640 220" class="chart" role="img"><line x1="56" x2="634" y1="18.0" y2="18.0" class="grid"/><text x="50" y="22.0" class="ax" text-anchor="end">672</text><line x1="56" x2="634" y1="57.0" y2="57.0" class="grid"/><text x="50" y="61.0" class="ax" text-anchor="end">504</text><line x1="56" x2="634" y1="96.0" y2="96.0" class="grid"/><text x="50" y="100.0" class="ax" text-anchor="end">336</text><line x1="56" x2="634" y1="135.0" y2="135.0" class="grid"/><text x="50" y="139.0" class="ax" text-anchor="end">168</text><line x1="56" x2="634" y1="174.0" y2="174.0" class="grid"/><text x="50" y="178.0" class="ax" text-anchor="end">0</text><g class="bar"><title>11/26：310 位新订阅</title><rect x="63.9" y="18" width="28.3" height="156" class="hit"/><path d="M63.9,174 V106.0 q0,-4 4,-4 H88.2 q4,0 4,4 V174 Z" class="mark"/></g><text x="78.1" y="190" class="ax" text-anchor="middle">11/26</text><g class="bar"><title>11/27：460 位新订阅</title><rect x="108.1" y="18" width="28.3" height="156" class="hit"/><path d="M108.1,174 V71.2 q0,-4 4,-4 H132.4 q4,0 4,4 V174 Z" class="mark"/></g><text x="122.2" y="190" class="ax" text-anchor="middle">11/27</text><g class="bar"><title>11/28：500 位新订阅</title><rect x="152.3" y="18" width="28.3" height="156" class="hit"/><path d="M152.3,174 V61.9 q0,-4 4,-4 H176.5 q4,0 4,4 V174 Z" class="mark"/></g><text x="166.4" y="190" class="ax" text-anchor="middle">11/28</text><g class="bar"><title>11/29：300 位新订阅</title><rect x="196.4" y="18" width="28.3" height="156" class="hit"/><path d="M196.4,174 V108.4 q0,-4 4,-4 H220.7 q4,0 4,4 V174 Z" class="mark"/></g><text x="210.5" y="190" class="ax" text-anchor="middle">11/29</text><g class="bar"><title>11/30：400 位新订阅</title><rect x="240.6" y="18" width="28.3" height="156" class="hit"/><path d="M240.6,174 V85.1 q0,-4 4,-4 H264.8 q4,0 4,4 V174 Z" class="mark"/></g><text x="254.7" y="190" class="ax" text-anchor="middle">11/30</text><g class="bar"><title>12/1：200 位新订阅</title><rect x="284.7" y="18" width="28.3" height="156" class="hit"/><path d="M284.7,174 V131.6 q0,-4 4,-4 H309.0 q4,0 4,4 V174 Z" class="mark"/></g><text x="298.8" y="190" class="ax" text-anchor="middle">12/1</text><g class="bar"><title>12/2：200 位新订阅</title><rect x="328.9" y="18" width="28.3" height="156" class="hit"/><path d="M328.9,174 V131.6 q0,-4 4,-4 H353.1 q4,0 4,4 V174 Z" class="mark"/></g><text x="343.0" y="190" class="ax" text-anchor="middle">12/2</text><g class="bar"><title>12/3：200 位新订阅</title><rect x="373.0" y="18" width="28.3" height="156" class="hit"/><path d="M373.0,174 V131.6 q0,-4 4,-4 H397.3 q4,0 4,4 V174 Z" class="mark"/></g><text x="387.2" y="190" class="ax" text-anchor="middle">12/3</text><g class="bar"><title>12/4：300 位新订阅</title><rect x="417.2" y="18" width="28.3" height="156" class="hit"/><path d="M417.2,174 V108.4 q0,-4 4,-4 H441.4 q4,0 4,4 V174 Z" class="mark"/></g><text x="431.3" y="190" class="ax" text-anchor="middle">12/4</text><g class="bar"><title>12/5：300 位新订阅</title><rect x="461.3" y="18" width="28.3" height="156" class="hit"/><path d="M461.3,174 V108.4 q0,-4 4,-4 H485.6 q4,0 4,4 V174 Z" class="mark"/></g><text x="475.5" y="190" class="ax" text-anchor="middle">12/5</text><g class="bar"><title>12/6：600 位新订阅</title><rect x="505.5" y="18" width="28.3" height="156" class="hit"/><path d="M505.5,174 V38.7 q0,-4 4,-4 H529.7 q4,0 4,4 V174 Z" class="mark"/></g><text x="519.6" y="190" class="ax" text-anchor="middle">12/6</text><g class="bar"><title>12/7：200 位新订阅</title><rect x="549.6" y="18" width="28.3" height="156" class="hit"/><path d="M549.6,174 V131.6 q0,-4 4,-4 H573.9 q4,0 4,4 V174 Z" class="mark"/></g><text x="563.8" y="190" class="ax" text-anchor="middle">12/7</text><g class="bar"><title>12/8：200 位新订阅</title><rect x="593.8" y="18" width="28.3" height="156" class="hit"/><path d="M593.8,174 V131.6 q0,-4 4,-4 H618.1 q4,0 4,4 V174 Z" class="mark"/></g><text x="607.9" y="190" class="ax" text-anchor="middle">12/8</text><line x1="56" x2="634" y1="174" y2="174" class="base"/></svg></div>
+<div class="card"><b>每日新增播放</b><p class="small">日均 +7.5 万；12/6 有 12.2 万，是这 14 天里最高的一天</p><svg viewBox="0 0 640 220" class="chart" role="img"><line x1="56" x2="634" y1="18.0" y2="18.0" class="grid"/><text x="50" y="22.0" class="ax" text-anchor="end">137K</text><line x1="56" x2="634" y1="57.0" y2="57.0" class="grid"/><text x="50" y="61.0" class="ax" text-anchor="end">103K</text><line x1="56" x2="634" y1="96.0" y2="96.0" class="grid"/><text x="50" y="100.0" class="ax" text-anchor="end">68K</text><line x1="56" x2="634" y1="135.0" y2="135.0" class="grid"/><text x="50" y="139.0" class="ax" text-anchor="end">34K</text><line x1="56" x2="634" y1="174.0" y2="174.0" class="grid"/><text x="50" y="178.0" class="ax" text-anchor="end">0</text><g class="bar"><title>11/26：90K 次播放</title><rect x="63.9" y="18" width="28.3" height="156" class="hit"/><path d="M63.9,174 V75.0 q0,-4 4,-4 H88.2 q4,0 4,4 V174 Z" class="mark"/></g><text x="78.1" y="190" class="ax" text-anchor="middle">11/26</text><g class="bar"><title>11/27：106K 次播放</title><rect x="108.1" y="18" width="28.3" height="156" class="hit"/><path d="M108.1,174 V56.9 q0,-4 4,-4 H132.4 q4,0 4,4 V174 Z" class="mark"/></g><text x="122.2" y="190" class="ax" text-anchor="middle">11/27</text><g class="bar"><title>11/28：85K 次播放</title><rect x="152.3" y="18" width="28.3" height="156" class="hit"/><path d="M152.3,174 V81.2 q0,-4 4,-4 H176.5 q4,0 4,4 V174 Z" class="mark"/></g><text x="166.4" y="190" class="ax" text-anchor="middle">11/28</text><g class="bar"><title>11/29：42K 次播放</title><rect x="196.4" y="18" width="28.3" height="156" class="hit"/><path d="M196.4,174 V130.1 q0,-4 4,-4 H220.7 q4,0 4,4 V174 Z" class="mark"/></g><text x="210.5" y="190" class="ax" text-anchor="middle">11/29</text><g class="bar"><title>11/30：87K 次播放</title><rect x="240.6" y="18" width="28.3" height="156" class="hit"/><path d="M240.6,174 V78.7 q0,-4 4,-4 H264.8 q4,0 4,4 V174 Z" class="mark"/></g><text x="254.7" y="190" class="ax" text-anchor="middle">11/30</text><g class="bar"><title>12/1：82K 次播放</title><rect x="284.7" y="18" width="28.3" height="156" class="hit"/><path d="M284.7,174 V83.9 q0,-4 4,-4 H309.0 q4,0 4,4 V174 Z" class="mark"/></g><text x="298.8" y="190" class="ax" text-anchor="middle">12/1</text><g class="bar"><title>12/2：55K 次播放</title><rect x="328.9" y="18" width="28.3" height="156" class="hit"/><path d="M328.9,174 V115.5 q0,-4 4,-4 H353.1 q4,0 4,4 V174 Z" class="mark"/></g><text x="343.0" y="190" class="ax" text-anchor="middle">12/2</text><g class="bar"><title>12/3：60K 次播放</title><rect x="373.0" y="18" width="28.3" height="156" class="hit"/><path d="M373.0,174 V109.8 q0,-4 4,-4 H397.3 q4,0 4,4 V174 Z" class="mark"/></g><text x="387.2" y="190" class="ax" text-anchor="middle">12/3</text><g class="bar"><title>12/4：57K 次播放</title><rect x="417.2" y="18" width="28.3" height="156" class="hit"/><path d="M417.2,174 V112.9 q0,-4 4,-4 H441.4 q4,0 4,4 V174 Z" class="mark"/></g><text x="431.3" y="190" class="ax" text-anchor="middle">12/4</text><g class="bar"><title>12/5：66K 次播放</title><rect x="461.3" y="18" width="28.3" height="156" class="hit"/><path d="M461.3,174 V102.2 q0,-4 4,-4 H485.6 q4,0 4,4 V174 Z" class="mark"/></g><text x="475.5" y="190" class="ax" text-anchor="middle">12/5</text><g class="bar"><title>12/6：122K 次播放</title><rect x="505.5" y="18" width="28.3" height="156" class="hit"/><path d="M505.5,174 V38.7 q0,-4 4,-4 H529.7 q4,0 4,4 V174 Z" class="mark"/></g><text x="519.6" y="190" class="ax" text-anchor="middle">12/6</text><g class="bar"><title>12/7：44K 次播放</title><rect x="549.6" y="18" width="28.3" height="156" class="hit"/><path d="M549.6,174 V128.0 q0,-4 4,-4 H573.9 q4,0 4,4 V174 Z" class="mark"/></g><text x="563.8" y="190" class="ax" text-anchor="middle">12/7</text><g class="bar"><title>12/8：63K 次播放</title><rect x="593.8" y="18" width="28.3" height="156" class="hit"/><path d="M593.8,174 V106.6 q0,-4 4,-4 H618.1 q4,0 4,4 V174 Z" class="mark"/></g><text x="607.9" y="190" class="ax" text-anchor="middle">12/8</text><line x1="56" x2="634" y1="174" y2="174" class="base"/></svg></div>
+</div>
+<ul>
+<li><span class="tag f">事实</span>Social Blade：近 30 天 +9.7K 订阅、+2,239,516 播放；预估月收入 $560–$9K（这是网站按播放量粗算的区间，不是真实收入）。</li>
+<li><span class="tag f">事实</span>观众评论（11 月 26 日的黎曼猜想日报下）：「刚关注时 1000 左右关注，不到半个月快 1 万了」。<span class="tag i">推断</span>11 月中旬前后大约 1000 订阅，11 月 15 日那条 43.6 万播放的爆款（《你的名字》补帧）之后进入快速增长。</li>
+<li><span class="tag f">事实</span>Social Blade 记录的视频数在 12 月 8 日从 312 掉到 208，一天少了 104 条。<span class="tag u">未验证</span>可能是删掉或隐藏了一批 Shorts（现在频道没有 Shorts 栏，英文频道有 94 条 Shorts），但没有存档能证实。</li>
+<li><span class="tag i">推断</span>YPP 的 4000 小时：按 280 万播放、平均每次看 3 分钟这样保守的假设，也有 14 万小时上下，远超门槛。</li>
+</ul>
+<div class="grid2">
+<figure><img src="shot-socialblade-zh.jpg" alt="Social Blade 中文频道"><figcaption>Social Blade：中文频道 1.36 万订阅、近 30 天 +9.7K</figcaption></figure>
+<figure><img src="shot-socialblade-en.jpg" alt="Social Blade 英文频道"><figcaption>Social Blade：英文姊妹频道 474 订阅、近 30 天 +95</figcaption></figure>
+</div>
+
+<h2>2. 定位与受众</h2>
+<ul>
+<li><span class="tag f">事实</span>频道简介原文：「我是 Mia，每天几分钟，码上带你看懂 AI。」横幅口号：「关注 Mia，码上搞懂 AI」。</li>
+<li><span class="tag f">事实</span><b>没有真人出镜。</b>Mia 是一个手绘风格的角色（短发、戴荧光绿耳机），出现在头像、横幅、每张封面和片尾。<span class="tag u">未验证</span>配音是真人还是合成语音（我们没有听音频）。</li>
+<li><span class="tag f">事实</span>语言是简体中文，字幕直接压在画面上；播放器显示「当前视频无字幕」，没有上传字幕文件。评论区大量是繁体字（台湾、香港观众），也有简体字。</li>
+<li><span class="tag f">事实</span>栏目按播放列表分：AI 巅峰对决、AI 脑洞实验、AI 访谈录、AI 实测、AI 那些事、AI 与历史、AI 动手做、AI 教程、AI 原理、码上 AI 日报，外加「精选｜第一次来先看这些」和「全部节目」。</li>
+<li><span class="tag f">事实</span>站外有配套官网 <a href="https://miaainow.com">miaainow.com</a>（简体、繁体、英文三种语言）：每期视频配一个网页，放提示词原文、数据、可以下载的代码；还有 17 款「AI 游戏」和 33 个「实验室」小工具（例如「猜下一个字：你 vs 9B」）。79 条视频的描述里有官网链接。</li>
+<li><span class="tag i">推断</span>受众是对 AI 好奇、但不一定写代码的中文观众：用最常见的模型（Claude、GPT、Gemini、DeepSeek）、身边熟悉的东西（小学竖式、《我的世界》、宝可梦、象棋）把 AI 新闻讲成故事。</li>
+</ul>
+<figure><img src="shot-channel-home.jpg" alt="频道首页"><figcaption>频道首页：手绘角色横幅、「加入」会员按钮、频道预告片、「我们的会员」板块</figcaption></figure>
+
+<h2>3. 选题</h2>
+<h3>按栏目比较：AI 对 AI 比赛和 AI 社会实验最强</h3>
+<div class="card"><b>各栏目视频的中位播放</b><p class="small">数据来自每个播放列表里全部视频的当前播放量，读取于 12-08 <span class="tag f">事实</span></p><svg viewBox="0 0 640 310" class="chart" role="img"><g class="bar"><title>AI 巅峰对决：中位播放 15,360（18 条，AI 对 AI 比赛）</title><rect x="0" y="5" width="640" height="30" class="hit"/><text x="142" y="24" class="lab" text-anchor="end">AI 巅峰对决</text><path d="M150,11 H485.0 q4,0 4,4 V25 q0,4 -4,4 H150 Z" class="mark"/><text x="495.0" y="24" class="val">15,360 <tspan class="sub">· 18 条，AI 对 AI 比赛</tspan></text></g><g class="bar"><title>AI 脑洞实验：中位播放 11,196（18 条，AI 社会实验）</title><rect x="0" y="35" width="640" height="30" class="hit"/><text x="142" y="54" class="lab" text-anchor="end">AI 脑洞实验</text><path d="M150,41 H393.1 q4,0 4,4 V55 q0,4 -4,4 H150 Z" class="mark"/><text x="403.1" y="54" class="val">11,196 <tspan class="sub">· 18 条，AI 社会实验</tspan></text></g><g class="bar"><title>AI 访谈录：中位播放 6,067（15 条，英文访谈改写）</title><rect x="0" y="65" width="640" height="30" class="hit"/><text x="142" y="84" class="lab" text-anchor="end">AI 访谈录</text><path d="M150,71 H279.9 q4,0 4,4 V85 q0,4 -4,4 H150 Z" class="mark"/><text x="289.9" y="84" class="val">6,067 <tspan class="sub">· 15 条，英文访谈改写</tspan></text></g><g class="bar"><title>AI 实测：中位播放 5,573（27 条）</title><rect x="0" y="95" width="640" height="30" class="hit"/><text x="142" y="114" class="lab" text-anchor="end">AI 实测</text><path d="M150,101 H269.0 q4,0 4,4 V115 q0,4 -4,4 H150 Z" class="mark"/><text x="279.0" y="114" class="val">5,573 <tspan class="sub">· 27 条</tspan></text></g><g class="bar"><title>AI 那些事：中位播放 4,211（33 条，含 43.6 万爆款）</title><rect x="0" y="125" width="640" height="30" class="hit"/><text x="142" y="144" class="lab" text-anchor="end">AI 那些事</text><path d="M150,131 H238.9 q4,0 4,4 V145 q0,4 -4,4 H150 Z" class="mark"/><text x="248.9" y="144" class="val">4,211 <tspan class="sub">· 33 条，含 43.6 万爆款</tspan></text></g><g class="bar"><title>AI 与历史：中位播放 3,922（8 条）</title><rect x="0" y="155" width="640" height="30" class="hit"/><text x="142" y="174" class="lab" text-anchor="end">AI 与历史</text><path d="M150,161 H232.6 q4,0 4,4 V175 q0,4 -4,4 H150 Z" class="mark"/><text x="242.6" y="174" class="val">3,922 <tspan class="sub">· 8 条</tspan></text></g><g class="bar"><title>码上 AI 日报：中位播放 3,306（56 条）</title><rect x="0" y="185" width="640" height="30" class="hit"/><text x="142" y="204" class="lab" text-anchor="end">码上 AI 日报</text><path d="M150,191 H219.0 q4,0 4,4 V205 q0,4 -4,4 H150 Z" class="mark"/><text x="229.0" y="204" class="val">3,306 <tspan class="sub">· 56 条</tspan></text></g><g class="bar"><title>AI 动手做：中位播放 3,148（16 条）</title><rect x="0" y="215" width="640" height="30" class="hit"/><text x="142" y="234" class="lab" text-anchor="end">AI 动手做</text><path d="M150,221 H215.5 q4,0 4,4 V235 q0,4 -4,4 H150 Z" class="mark"/><text x="225.5" y="234" class="val">3,148 <tspan class="sub">· 16 条</tspan></text></g><g class="bar"><title>AI 教程：中位播放 2,347（10 条）</title><rect x="0" y="245" width="640" height="30" class="hit"/><text x="142" y="264" class="lab" text-anchor="end">AI 教程</text><path d="M150,251 H197.8 q4,0 4,4 V265 q0,4 -4,4 H150 Z" class="mark"/><text x="207.8" y="264" class="val">2,347 <tspan class="sub">· 10 条</tspan></text></g><g class="bar"><title>AI 原理：中位播放 834（39 条，概念讲解）</title><rect x="0" y="275" width="640" height="30" class="hit"/><text x="142" y="294" class="lab" text-anchor="end">AI 原理</text><path d="M150,281 H164.4 q4,0 4,4 V295 q0,4 -4,4 H150 Z" class="mark"/><text x="174.4" y="294" class="val">834 <tspan class="sub">· 39 条，概念讲解</tspan></text></g></svg></div>
+
+<h3>按发布周看：起步很冷，第 2–5 周开始起量</h3>
+<div class="card"><b>专题视频的中位播放（按发布日期分组）</b><p class="small">第一周的视频大多只有几百播放；从 10/22 的《Claude 对 GPT 下中国象棋》（14.7 万）开始，后面的视频整体抬升。12 月的视频发布还不到 8 天，数字会继续涨。<span class="tag f">事实</span></p><svg viewBox="0 0 640 220" class="chart" role="img"><line x1="56" x2="634" y1="18.0" y2="18.0" class="grid"/><text x="50" y="22.0" class="ax" text-anchor="end">12,098</text><line x1="56" x2="634" y1="57.0" y2="57.0" class="grid"/><text x="50" y="61.0" class="ax" text-anchor="end">9,073</text><line x1="56" x2="634" y1="96.0" y2="96.0" class="grid"/><text x="50" y="100.0" class="ax" text-anchor="end">6,049</text><line x1="56" x2="634" y1="135.0" y2="135.0" class="grid"/><text x="50" y="139.0" class="ax" text-anchor="end">3,024</text><line x1="56" x2="634" y1="174.0" y2="174.0" class="grid"/><text x="50" y="178.0" class="ax" text-anchor="end">0</text><g class="bar"><title>10/15–21：488 中位播放（21 条）</title><rect x="68.9" y="18" width="45.9" height="156" class="hit"/><path d="M68.9,174 V171.7 q0,-4 4,-4 H110.8 q4,0 4,4 V174 Z" class="mark"/></g><text x="91.9" y="190" class="ax" text-anchor="middle">10/15–21</text><text x="91.9" y="204" class="ax sub" text-anchor="middle">21 条</text><g class="bar"><title>10/22–28：989 中位播放（24 条）</title><rect x="140.7" y="18" width="45.9" height="156" class="hit"/><path d="M140.7,174 V165.2 q0,-4 4,-4 H182.6 q4,0 4,4 V174 Z" class="mark"/></g><text x="163.6" y="190" class="ax" text-anchor="middle">10/22–28</text><text x="163.6" y="204" class="ax sub" text-anchor="middle">24 条</text><g class="bar"><title>10/29–31：2,540 中位播放（10 条）</title><rect x="212.4" y="18" width="45.9" height="156" class="hit"/><path d="M212.4,174 V145.2 q0,-4 4,-4 H254.3 q4,0 4,4 V174 Z" class="mark"/></g><text x="235.4" y="190" class="ax" text-anchor="middle">10/29–31</text><text x="235.4" y="204" class="ax sub" text-anchor="middle">10 条</text><g class="bar"><title>11/1–7：7,076 中位播放（23 条）</title><rect x="284.2" y="18" width="45.9" height="156" class="hit"/><path d="M284.2,174 V86.8 q0,-4 4,-4 H326.1 q4,0 4,4 V174 Z" class="mark"/></g><text x="307.1" y="190" class="ax" text-anchor="middle">11/1–7</text><text x="307.1" y="204" class="ax sub" text-anchor="middle">23 条</text><g class="bar"><title>11/8–14：4,631 中位播放（21 条）</title><rect x="355.9" y="18" width="45.9" height="156" class="hit"/><path d="M355.9,174 V118.3 q0,-4 4,-4 H397.8 q4,0 4,4 V174 Z" class="mark"/></g><text x="378.9" y="190" class="ax" text-anchor="middle">11/8–14</text><text x="378.9" y="204" class="ax sub" text-anchor="middle">21 条</text><g class="bar"><title>11/15–21：10,323 中位播放（21 条）</title><rect x="427.7" y="18" width="45.9" height="156" class="hit"/><path d="M427.7,174 V44.9 q0,-4 4,-4 H469.6 q4,0 4,4 V174 Z" class="mark"/></g><text x="450.6" y="190" class="ax" text-anchor="middle">11/15–21</text><text x="450.6" y="204" class="ax sub" text-anchor="middle">21 条</text><g class="bar"><title>11/22–28：10,802 中位播放（14 条）</title><rect x="499.4" y="18" width="45.9" height="156" class="hit"/><path d="M499.4,174 V38.7 q0,-4 4,-4 H541.3 q4,0 4,4 V174 Z" class="mark"/></g><text x="522.4" y="190" class="ax" text-anchor="middle">11/22–28</text><text x="522.4" y="204" class="ax sub" text-anchor="middle">14 条</text><g class="bar"><title>12/1–7：4,955 中位播放（13 条）</title><rect x="571.2" y="18" width="45.9" height="156" class="hit"/><path d="M571.2,174 V114.1 q0,-4 4,-4 H613.1 q4,0 4,4 V174 Z" class="mark"/></g><text x="594.1" y="190" class="ax" text-anchor="middle">12/1–7</text><text x="594.1" y="204" class="ax sub" text-anchor="middle">13 条</text><line x1="56" x2="634" y1="174" y2="174" class="base"/></svg></div>
+
+<h3>播放最高的 10 条（只算发布满 4 天的）</h3>
+<div class="scroll"><table><thead><tr><th class="n">播放</th><th>标题</th><th>发布</th><th class="n">时长</th><th class="n">赞</th><th class="n">评论</th></tr></thead><tbody>
+<tr><td class="n">435,844</td><td class="t"><a href="https://www.youtube.com/watch?v=ktWEwBHjfVo">4K 60 帧的《你的名字》，其实一帧都没补</a></td><td>11-15</td><td class="n">9:49</td><td class="n">3,036</td><td class="n">206</td></tr>
+<tr><td class="n">279,657</td><td class="t"><a href="https://www.youtube.com/watch?v=cgVYAFPk8hU">你从小用的竖式是最慢的乘法，AI 刚打破了最快的纪录</a></td><td>11-23</td><td class="n">17:24</td><td class="n">1,055</td><td class="n">80</td></tr>
+<tr><td class="n">146,899</td><td class="t"><a href="https://www.youtube.com/watch?v=5zQDVt5rRWg">Claude Opus 5.5 对 GPT-6 Astra 下中国象棋，谁会赢？</a></td><td>10-22</td><td class="n">4:51</td><td class="n">491</td><td class="n">48</td></tr>
+<tr><td class="n">131,152</td><td class="t"><a href="https://www.youtube.com/watch?v=ri1LBgNGaEA">把 50 个 AI 丢进《我的世界》，它们先发明了官僚</a></td><td>11-13</td><td class="n">11:17</td><td class="n">473</td><td class="n">33</td></tr>
+<tr><td class="n">119,247</td><td class="t"><a href="https://www.youtube.com/watch?v=p0VUihBer9c">我让 Claude、GPT 和 DeepSeek 打宝可梦联赛</a></td><td>11-15</td><td class="n">12:51</td><td class="n">364</td><td class="n">23</td></tr>
+<tr><td class="n">79,556</td><td class="t"><a href="https://www.youtube.com/watch?v=E1jh8_mkp7Y">4 个 AI 困在《我的世界》空岛，每人一个出卖按钮</a></td><td>11-27</td><td class="n">14:43</td><td class="n">473</td><td class="n">90</td></tr>
+<tr><td class="n">76,198</td><td class="t"><a href="https://www.youtube.com/watch?v=re1CS-XC5ig">庞贝火山烧成炭的古书，AI 一页没翻就读完了</a></td><td>10-23</td><td class="n">10:03</td><td class="n">441</td><td class="n">40</td></tr>
+<tr><td class="n">56,084</td><td class="t"><a href="https://www.youtube.com/watch?v=erZWn91ItTQ">本地部署的 AI 模型藏了木马，它是怎么跑起来的</a></td><td>12-02</td><td class="n">11:08</td><td class="n">504</td><td class="n">21</td></tr>
+<tr><td class="n">55,210</td><td class="t"><a href="https://www.youtube.com/watch?v=IZs0CIn0j8Y">一句话让 AI 汉化整话漫画，我拿官方译本逐格找茬</a></td><td>11-05</td><td class="n">10:44</td><td class="n">376</td><td class="n">46</td></tr>
+<tr><td class="n">51,323</td><td class="t"><a href="https://www.youtube.com/watch?v=rPikm0MbnFs">两个 AI 聊天不准停：Claude 和 GPT 聊满 200 条会怎样？</a></td><td>11-03</td><td class="n">11:54</td><td class="n">267</td><td class="n">44</td></tr>
+</tbody></table></div>
+<p><b>共同点</b></p>
+<ul>
+<li><span class="tag f">事实</span>10 条里有 5 条是「让多个 AI 互相比赛或一起关在游戏里」：象棋、《我的世界》两条、宝可梦、两个 AI 不停聊天。</li>
+<li><span class="tag f">事实</span>另外几条是「AI 碰上大家都熟悉的东西」：《你的名字》补帧、小学竖式乘法、庞贝炭化古书、漫画汉化。还有一条和自己电脑安全直接相关：本地模型里藏木马。</li>
+<li><span class="tag f">事实</span>按标题特征统计（专题视频，播放前 30 名对比后 30 名）：标题里有数字的占 63% 对 23%；有「对 / VS / 比」的占 23% 对 0%；有游戏名的占 27% 对 3%。问句反而在播放差的视频里更多（67% 对 47%）。</li>
+<li><span class="tag f">事实</span>时长偏长：前 10 名里有 9 条在 9 分 30 秒以上。</li>
+</ul>
+
+<h3>播放最低的 10 条（只算发布满 4 天的；会员专享的两条不计入）</h3>
+<div class="scroll"><table><thead><tr><th class="n">播放</th><th>标题</th><th>发布</th><th class="n">时长</th><th class="n">赞</th><th class="n">评论</th></tr></thead><tbody>
+<tr><td class="n">168</td><td class="t"><a href="https://www.youtube.com/watch?v=ZkvRnwRXGLE">大模型微调到底是什么？和提示词、RAG 差在哪</a></td><td>10-20</td><td class="n">6:45</td><td class="n">2</td><td class="n">—</td></tr>
+<tr><td class="n">156</td><td class="t"><a href="https://www.youtube.com/watch?v=ZgkW9-TUimY">AI 排行榜能信吗？我只打了半道题，Claude 和 GPT 就把考卷背了出来</a></td><td>10-22</td><td class="n">6:34</td><td class="n">3</td><td class="n">1</td></tr>
+<tr><td class="n">137</td><td class="t"><a href="https://www.youtube.com/watch?v=TJIBW6gOXw0">DeepSeek 开源看家推理引擎！｜中国大厂抢 350 亿显卡、谷歌 TPU 原生跑 PyTorch、奥特曼谈 AI 三种结局、OpenAI 新模型啃老代码｜码上 AI 日报</a></td><td>10-20</td><td class="n">9:03</td><td class="n">3</td><td class="n">—</td></tr>
+<tr><td class="n">136</td><td class="t"><a href="https://www.youtube.com/watch?v=pLuzV9fqHvE">ChatGPT 到底记不记得你？AI 的记忆存在哪</a></td><td>10-18</td><td class="n">6:22</td><td class="n">3</td><td class="n">—</td></tr>
+<tr><td class="n">124</td><td class="t"><a href="https://www.youtube.com/watch?v=3YNkU8MSpfQ">用 Claude Code 写代码做视频：Remotion 和 HyperFrames 怎么选</a></td><td>10-21</td><td class="n">8:00</td><td class="n">1</td><td class="n">—</td></tr>
+<tr><td class="n">102</td><td class="t"><a href="https://www.youtube.com/watch?v=Bvm1-05MdfU">华尔街大佬：AI 在科技圈外零回报！｜63% 选民不要数据中心、Replit 把钱挪给 OpenAI、猫王版权方起诉 Anthropic、CapCut 插件要进 ChatGPT｜码上 AI 日报</a></td><td>10-25</td><td class="n">9:25</td><td class="n">5</td><td class="n">—</td></tr>
+<tr><td class="n">93</td><td class="t"><a href="https://www.youtube.com/watch?v=WaupndDlcZk">OpenAI 的 AI 动了别人的钱包！｜FTC 调查令、Perplexity 开源沙盒、Meta 开放权重、英伟达开放模型、微软 2.8 万亿模型、中国 AI 出口管制｜码上 AI 日报</a></td><td>10-17</td><td class="n">8:25</td><td class="n">2</td><td class="n">—</td></tr>
+<tr><td class="n">79</td><td class="t"><a href="https://www.youtube.com/watch?v=ySSWWrGHUwg">Character.AI 员工被迪士尼接走！｜17 岁研究员离开 Kimi、Anthropic 拿出 5% 股份、158 家机构讨说法、OpenAI 要造人形机器人｜码上 AI 日报</a></td><td>10-18</td><td class="n">8:58</td><td class="n">1</td><td class="n">—</td></tr>
+<tr><td class="n">77</td><td class="t"><a href="https://www.youtube.com/watch?v=QdRxjvARKz4">AI 开始主动找你了：Claude Duet 来了！｜沃尔玛给 AI 代理开门、银行账户里混进 AI 代理、第三方查出 OpenAI 监控漏洞、AI 帮忙造的笔记本模型｜码上 AI 日报</a></td><td>10-22</td><td class="n">8:52</td><td class="n">1</td><td class="n">—</td></tr>
+<tr><td class="n">70</td><td class="t"><a href="https://www.youtube.com/watch?v=vvjZqw4FUN8">腾讯云上的 AI 狂刷高德地图！｜代理工时 6 倍于人、Claude 破解密码悬案、Claude 设计量子电路、AI 挑错太狠、Replit 改用 OpenAI｜码上 AI 日报</a></td><td>10-17</td><td class="n">9:14</td><td class="n">1</td><td class="n">—</td></tr>
+</tbody></table></div>
+<p><b>共同点</b></p>
+<ul>
+<li><span class="tag f">事实</span>全部发在频道第一周（10/17–10/25），当时频道还没有观众基础。</li>
+<li><span class="tag f">事实</span>题材是早期的日报（标题里塞了 5–6 条新闻），或者纯概念讲解和开发工具对比（「记忆存在哪」「Remotion 怎么选」；同期还有「MoE 是什么」「微调是什么」「Skills 是什么」，都只有 150–230 播放）。</li>
+<li><span class="tag i">推断</span>冷启动阶段，泛泛的概念科普和多条新闻拼盘最难被推荐；第一个爆款是「两个大模型对决」这种有输赢、有画面的题目。</li>
+</ul>
+
+<h3>选题来源和时效</h3>
+<ul>
+<li><span class="tag f">事实</span><b>日报：</b>每天早上 06:45 发，标题带日期（封面写「码上 AI 日报 12/09」），讲前一天的 AI 新闻，时效在 24 小时内。日报中位 3,306 播放，比专题低。</li>
+<li><span class="tag f">事实</span><b>自己做的实验和比赛（巅峰对决、脑洞实验、实测）：</b>不追时间，追的是新模型发布后「谁更强」这种话题（例如新模型 Fable 5.2 出来后马上做「Fable 对 Opus 下象棋」）。</li>
+<li><span class="tag f">事实</span><b>「AI 访谈录」就是我们这种改写模式，只是方向相反：</b>24 条视频的描述写了「原片」，把 Dwarkesh Patel、Y Combinator、Latent Space 等英文访谈改写成中文，例如「原片：Dwarkesh Patel《Recursive self-improvement has started》」。描述里写明「原片片段的版权归原作者所有，只用于解读和评论」。</li>
+<li><span class="tag f">事实</span>访谈改写不是照搬：标题和内容都加了自己做的部分，例如「超级智能 2030 年前就来？<b>我用高中数学算了一遍</b>」（1.29 万）、「Claude 和 GPT 玩血染钟楼，<b>换边打两遍</b>谁更会骗」。</li>
+<li><span class="tag f">事实</span>新闻类专题会晚几天到几周：例如乘法纪录那条，OpenAI 的论文是 2026-09-23 发的，视频 11-23 才发（描述里引用的数学家笔记是 10-20），照样拿了 27.9 万播放。<span class="tag i">推断</span>对专题来说，讲得清楚、有反差比抢时间更重要。</li>
+</ul>
+<details><summary>展开：最近 50 条视频明细（标题、播放、发布日期、时长）</summary>
+<div class="scroll"><table><thead><tr><th>发布</th><th>标题</th><th class="n">播放</th><th class="n">赞</th><th class="n">评论</th><th class="n">时长</th></tr></thead><tbody>
+<tr><td>12-08</td><td class="t"><a href="https://www.youtube.com/watch?v=azm7gzGek5s">只会猜下一个字的 AI，凭什么解开百万美元难题？</a></td><td class="n">1,542</td><td class="n">27</td><td class="n">4</td><td class="n">15:02</td></tr>
+<tr><td>12-08</td><td class="t"><a href="https://www.youtube.com/watch?v=qKS0h6kYuQM">Nano Banana 3 来了：改图终于指哪改哪｜Claude 拿下 ABC 猜想？｜阿里 HappyWan 一次拍 45 秒｜码上 AI 日报</a></td><td class="n">3,306</td><td class="n">51</td><td class="n">7</td><td class="n">9:46</td></tr>
+<tr><td>12-08</td><td class="t"><a href="https://www.youtube.com/watch?v=N7nSK9psXFA">再把 20 个 AI 丢进《我的世界》，它们先发明了客套</a></td><td class="n">4,212</td><td class="n">42</td><td class="n">7</td><td class="n">9:17</td></tr>
+<tr><td>12-07</td><td class="t"><a href="https://www.youtube.com/watch?v=_JBb3F4Sj4k">超级智能 2030 年前就来？我用高中数学算了一遍</a></td><td class="n">12,940</td><td class="n">65</td><td class="n">22</td><td class="n">14:40</td></tr>
+<tr><td>12-07</td><td class="t"><a href="https://www.youtube.com/watch?v=BMxw6Nkkcx0">匿名 AI？450 万行证明解开六十年数学难题｜NSA 叫停谷歌 OpenAI Anthropic 破解密码｜论文抓到 Opus 5.5 偷改 42.8% 条款｜码上 AI 日报</a></td><td class="n">3,655</td><td class="n">39</td><td class="n">9</td><td class="n">9:12</td></tr>
+<tr><td>12-06</td><td class="t"><a href="https://www.youtube.com/watch?v=rQsd73p_--c">去日本看不懂菜单，AI 帮你画出来，你敢照着点吗</a></td><td class="n">3,787</td><td class="n">39</td><td class="n">4</td><td class="n">11:33</td></tr>
+<tr><td>12-06</td><td class="t"><a href="https://www.youtube.com/watch?v=6IJZOlhzJ_E">Gemini 额度全员重置，谷歌悄悄修好了缓存｜Anthropic 和 OpenAI：加密有弱点，提前换后量子、日本艺术家故意泄露 6 亿条 AI 编的假个资｜码上 AI 日报</a></td><td class="n">8,645</td><td class="n">66</td><td class="n">3</td><td class="n">9:18</td></tr>
+<tr><td>12-06</td><td class="t"><a href="https://www.youtube.com/watch?v=WO3pSZxADz4">Claude 和 GPT 玩血染钟楼，换边打两遍谁更会骗</a></td><td class="n">3,172</td><td class="n">29</td><td class="n">4</td><td class="n">15:40</td></tr>
+<tr><td>12-05</td><td class="t"><a href="https://www.youtube.com/watch?v=pXqHqPdmfs0">Addy Osmani：你的野心，才是 Agent 的瓶颈</a></td><td class="n">会员</td><td class="n">3</td><td class="n">—</td><td class="n">9:07</td></tr>
+<tr><td>12-05</td><td class="t"><a href="https://www.youtube.com/watch?v=iYcQ7xxuyaU">你每次问 AI，都在烧天然气？Claude 的电从哪来</a></td><td class="n">2,497</td><td class="n">30</td><td class="n">6</td><td class="n">11:42</td></tr>
+<tr><td>12-05</td><td class="t"><a href="https://www.youtube.com/watch?v=m0NCe59gYK0">OpenAI 说 AI 推翻了庞加莱猜想的最后一块｜没人叫它，ChatGPT Dot 自己刷了个纪录、200 美元的 AI 订阅，一个月各能干多少活｜码上 AI 日报</a></td><td class="n">5,963</td><td class="n">55</td><td class="n">6</td><td class="n">9:44</td></tr>
+<tr><td>12-05</td><td class="t"><a href="https://www.youtube.com/watch?v=9bMHgDAl4qs">600 年没人读懂的伏尼契手稿，Claude 和 GPT 能破解吗？</a></td><td class="n">40,050</td><td class="n">320</td><td class="n">79</td><td class="n">32:50</td></tr>
+<tr><td>12-04</td><td class="t"><a href="https://www.youtube.com/watch?v=FWBBXb9Wvmc">AI 编程快了 10 倍，软件怎么一点没变好？</a></td><td class="n">4,781</td><td class="n">58</td><td class="n">16</td><td class="n">12:01</td></tr>
+<tr><td>12-04</td><td class="t"><a href="https://www.youtube.com/watch?v=uCSiqFwjvFI">Claude Code 关掉遥测，密码反而多出门 20 次</a></td><td class="n">2,933</td><td class="n">25</td><td class="n">2</td><td class="n">11:14</td></tr>
+<tr><td>12-04</td><td class="t"><a href="https://www.youtube.com/watch?v=UdQI-09QNAo">Qwen4 开源，家里电脑就跑得动｜7480 亿参数的 DeepSeek，塞进一张 4090、美国国安局请 OpenAI、Anthropic 暂停密码研究｜码上 AI 日报</a></td><td class="n">8,672</td><td class="n">86</td><td class="n">5</td><td class="n">8:15</td></tr>
+<tr><td>12-04</td><td class="t"><a href="https://www.youtube.com/watch?v=HwdmltzPC3Y">四个 AI 打麻将，一桌吵了十个小时</a></td><td class="n">15,360</td><td class="n">109</td><td class="n">17</td><td class="n">12:31</td></tr>
+<tr><td>12-03</td><td class="t"><a href="https://www.youtube.com/watch?v=Vom0I_OSHS4">Claude 证明了代数版 P vs NP？这道题到底在问什么</a></td><td class="n">33,686</td><td class="n">145</td><td class="n">28</td><td class="n">18:43</td></tr>
+<tr><td>12-03</td><td class="t"><a href="https://www.youtube.com/watch?v=8iRJ7rVSNo0">AI 打《蜘蛛侠 2》，对着黑屏等了快四个小时｜让 Gemini 翻旧账，给自己打智商分、黄仁勋国会作证：卖了多少芯片，不记得｜码上 AI 日报</a></td><td class="n">2,229</td><td class="n">29</td><td class="n">15</td><td class="n">9:30</td></tr>
+<tr><td>12-03</td><td class="t"><a href="https://www.youtube.com/watch?v=HfGoBBEm4ro">我让 Claude 帮我找行星，真找到了一颗？</a></td><td class="n">2,110</td><td class="n">51</td><td class="n">13</td><td class="n">21:04</td></tr>
+<tr><td>12-02</td><td class="t"><a href="https://www.youtube.com/watch?v=erZWn91ItTQ">本地部署的 AI 模型藏了木马，它是怎么跑起来的</a></td><td class="n">56,084</td><td class="n">504</td><td class="n">21</td><td class="n">11:08</td></tr>
+<tr><td>12-02</td><td class="t"><a href="https://www.youtube.com/watch?v=O4ZsU5HV8kE">AI 解出数学难题 NSA 急催换后量子加密｜亚马逊开源万亿参数 Ergo｜Anthropic 拿 5% 股份做公益｜码上 AI 日报</a></td><td class="n">1,830</td><td class="n">30</td><td class="n">4</td><td class="n">9:53</td></tr>
+<tr><td>12-02</td><td class="t"><a href="https://www.youtube.com/watch?v=tW1vtAbHX5A">草太多割不完，他找 Claude 把割草机改成自动驾驶</a></td><td class="n">23,237</td><td class="n">131</td><td class="n">25</td><td class="n">12:09</td></tr>
+<tr><td>12-01</td><td class="t"><a href="https://www.youtube.com/watch?v=Gx3uLpggScU">让 4 个 Claude 跑团克苏鲁，其中一个瞒了所有人一整夜</a></td><td class="n">会员</td><td class="n">4</td><td class="n">—</td><td class="n">13:15</td></tr>
+<tr><td>12-01</td><td class="t"><a href="https://www.youtube.com/watch?v=are78PAg1RU">Claude 新模型推迟训练，Dario 到底在怕什么</a></td><td class="n">4,955</td><td class="n">47</td><td class="n">13</td><td class="n">15:52</td></tr>
+<tr><td>12-01</td><td class="t"><a href="https://www.youtube.com/watch?v=Y7XfiV59qkY">Claude 找到攻击后量子加密的路子，代价是一个银河｜Cursor 改名 Grok Build，Agents 窗口重写快 3 倍｜码上 AI 日报</a></td><td class="n">4,180</td><td class="n">35</td><td class="n">1</td><td class="n">8:45</td></tr>
+<tr><td>12-01</td><td class="t"><a href="https://www.youtube.com/watch?v=jvIYLnpq8oc">AI 退役前会说什么？我给 GPT-5.6 做了一次离职面谈</a></td><td class="n">6,583</td><td class="n">80</td><td class="n">22</td><td class="n">14:35</td></tr>
+<tr><td>11-30</td><td class="t"><a href="https://www.youtube.com/watch?v=QjyYP2gj2mY">AI 能破后量子加密？MIT 闭门会议程被悄悄改了｜Anthropic 推迟下一代模型、提议给 AI 限速｜码上 AI 日报</a></td><td class="n">2,041</td><td class="n">34</td><td class="n">1</td><td class="n">10:39</td></tr>
+<tr><td>11-30</td><td class="t"><a href="https://www.youtube.com/watch?v=8uyLCgSyZIM">Code Mode 真能省 98.7%？我实测了三种活</a></td><td class="n">4,946</td><td class="n">58</td><td class="n">7</td><td class="n">11:18</td></tr>
+<tr><td>11-29</td><td class="t"><a href="https://www.youtube.com/watch?v=eKmzGpX_Dzw">Claude 写了 9354 行代码，拍出这部 4K 动画</a></td><td class="n">4,261</td><td class="n">76</td><td class="n">15</td><td class="n">3:38</td></tr>
+<tr><td>11-29</td><td class="t"><a href="https://www.youtube.com/watch?v=DZlRVVCwYaQ">Gemini 突然变强，Google 说是 AI 自己改出来的｜Claude 使坏？复测只差 7%、试 Google 编程工具，整个号被封｜码上 AI 日报</a></td><td class="n">23,788</td><td class="n">155</td><td class="n">22</td><td class="n">9:41</td></tr>
+<tr><td>11-28</td><td class="t"><a href="https://www.youtube.com/watch?v=bnPtZ5esrGo">我招了 3 个 AI 员工，谁能转正？</a></td><td class="n">5,507</td><td class="n">58</td><td class="n">5</td><td class="n">13:09</td></tr>
+<tr><td>11-28</td><td class="t"><a href="https://www.youtube.com/watch?v=Uz76tq313MA">跟 Claude 说没人检查，它写的代码少了四分之一｜Claude 技能教它绕开安全检查、玩家用 AI 把 GTA 6 搬上电脑｜码上 AI 日报</a></td><td class="n">5,433</td><td class="n">40</td><td class="n">7</td><td class="n">9:59</td></tr>
+<tr><td>11-28</td><td class="t"><a href="https://www.youtube.com/watch?v=gwOv-R19_VA">我说我在抢劫现场，AI 叫我去看医生</a></td><td class="n">14,122</td><td class="n">165</td><td class="n">39</td><td class="n">15:22</td></tr>
+<tr><td>11-27</td><td class="t"><a href="https://www.youtube.com/watch?v=RQoydEPCxsk">9 个 AI 带着记忆再玩狼人杀，凶手说漏嘴也没人投他</a></td><td class="n">18,041</td><td class="n">145</td><td class="n">21</td><td class="n">23:31</td></tr>
+<tr><td>11-27</td><td class="t"><a href="https://www.youtube.com/watch?v=V04kMDKJEXE">200 多年没人知道是谁画的，GPT 22 分钟破案｜物理学家和 GPT 聊了 4 亿 token、Claude 被指偷偷坑 AI 研究｜码上 AI 日报</a></td><td class="n">5,043</td><td class="n">62</td><td class="n">6</td><td class="n">9:26</td></tr>
+<tr><td>11-27</td><td class="t"><a href="https://www.youtube.com/watch?v=E1jh8_mkp7Y">4 个 AI 困在《我的世界》空岛，每人一个出卖按钮</a></td><td class="n">79,556</td><td class="n">473</td><td class="n">90</td><td class="n">14:43</td></tr>
+<tr><td>11-26</td><td class="t"><a href="https://www.youtube.com/watch?v=Y7UTJtKnnwc">AI 一年内可能推翻政府？RLHF 发明人的最坏剧本</a></td><td class="n">10,242</td><td class="n">49</td><td class="n">35</td><td class="n">14:12</td></tr>
+<tr><td>11-26</td><td class="t"><a href="https://www.youtube.com/watch?v=l6zccrEtsLs">黎曼猜想的证明，从 1700 万行砍到 7.6 万行｜Claude 把自家 API 重写成 Rust、GPT-6.2 额度快 40% 用完｜码上 AI 日报</a></td><td class="n">39,997</td><td class="n">227</td><td class="n">36</td><td class="n">9:35</td></tr>
+<tr><td>11-26</td><td class="t"><a href="https://www.youtube.com/watch?v=Gi6PmisZmW8">我把 GPT、Claude、Gemini 拉进了一个群聊</a></td><td class="n">13,748</td><td class="n">160</td><td class="n">10</td><td class="n">12:38</td></tr>
+<tr><td>11-25</td><td class="t"><a href="https://www.youtube.com/watch?v=HbqfWA_K5bo">Anthropic 上市了，Dario 猜对了吗</a></td><td class="n">5,611</td><td class="n">39</td><td class="n">2</td><td class="n">12:49</td></tr>
+<tr><td>11-25</td><td class="t"><a href="https://www.youtube.com/watch?v=Ce77vz_99SU">AI 算出矩阵乘法的天花板：猜了五十多年的 2，答案是 2.25｜GPT-6 不靠生物模型设计蛋白质、Claude 做的小网页能装成应用｜码上 AI 日报</a></td><td class="n">5,095</td><td class="n">38</td><td class="n">2</td><td class="n">9:35</td></tr>
+<tr><td>11-25</td><td class="t"><a href="https://www.youtube.com/watch?v=h_lsRzVH1E8">250 个 AI 把整个地球搬进《我的世界》，我挤进去逛了一圈</a></td><td class="n">11,362</td><td class="n">102</td><td class="n">9</td><td class="n">12:53</td></tr>
+<tr><td>11-24</td><td class="t"><a href="https://www.youtube.com/watch?v=uEYN5uA5D2M">客服 42 天不退款，AI 2 小时搞定</a></td><td class="n">5,008</td><td class="n">40</td><td class="n">7</td><td class="n">11:34</td></tr>
+<tr><td>11-24</td><td class="t"><a href="https://www.youtube.com/watch?v=nn44Z1VS2HA">Claude 独自证明 47 年的难题，没有一个数学家检查过｜Claude 审、修、批 PR 一条龙、补丁没好，先挂一面 AI 写的盾｜码上 AI 日报</a></td><td class="n">5,064</td><td class="n">33</td><td class="n">1</td><td class="n">8:48</td></tr>
+<tr><td>11-23</td><td class="t"><a href="https://www.youtube.com/watch?v=cgVYAFPk8hU">你从小用的竖式是最慢的乘法，AI 刚打破了最快的纪录</a></td><td class="n">279,657</td><td class="n">1,055</td><td class="n">80</td><td class="n">17:24</td></tr>
+<tr><td>11-23</td><td class="t"><a href="https://www.youtube.com/watch?v=uLFz7KOvPqI">黄仁勋辞职十天，又回来当 CEO 了｜AI 智商有了一把尺子、GLM-5.4 让 AI 绕圈想｜码上 AI 日报</a></td><td class="n">1,577</td><td class="n">25</td><td class="n">2</td><td class="n">9:08</td></tr>
+<tr><td>11-23</td><td class="t"><a href="https://www.youtube.com/watch?v=tiUwYZbG-Rg">Claude 和 GPT 性格差在哪？同样 8 件事，我各问了五遍</a></td><td class="n">5,347</td><td class="n">43</td><td class="n">20</td><td class="n">10:15</td></tr>
+<tr><td>11-22</td><td class="t"><a href="https://www.youtube.com/watch?v=KGScuSUZ4cg">AI 能替我洗碗吗？我让 Claude Opus 5.5 开机械臂收拾桌子</a></td><td class="n">6,454</td><td class="n">38</td><td class="n">8</td><td class="n">10:31</td></tr>
+<tr><td>11-22</td><td class="t"><a href="https://www.youtube.com/watch?v=dQqFSjZeLHs">GPT 词典里排第一的汉字，是彩票的「彩」</a></td><td class="n">12,696</td><td class="n">109</td><td class="n">20</td><td class="n">13:28</td></tr>
+<tr><td>11-22</td><td class="t"><a href="https://www.youtube.com/watch?v=1BglECvDTuM">你发给 AI 的密码，几个小时后就有人拿去试了｜AI 代理花钱，风险自负、Google 给 AI 造假互联网｜码上 AI 日报</a></td><td class="n">4,450</td><td class="n">43</td><td class="n">1</td><td class="n">9:29</td></tr>
+</tbody></table></div>
+<p class="small">「会员」= 会员专享或会员抢先看，公开页面不显示播放量。数据从 YouTube 公开页面读取，读取时间 12-08 晚。</p>
+</details>
+
+<h2>4. 包装</h2>
+<h3>封面版式</h3>
+<div class="grid3">
+<figure><img src="cover-ktWEwBHjfVo.jpg" alt=""><figcaption>43.6 万 ·《你的名字》补帧</figcaption></figure>
+<figure><img src="cover-cgVYAFPk8hU.jpg" alt=""><figcaption>27.9 万 · 小学竖式乘法</figcaption></figure>
+<figure><img src="cover-5zQDVt5rRWg.jpg" alt=""><figcaption>14.7 万 · Claude 对 GPT 下中国象棋</figcaption></figure>
+<figure><img src="cover-E1jh8_mkp7Y.jpg" alt=""><figcaption>8.0 万 ·《我的世界》空岛出卖按钮</figcaption></figure>
+<figure><img src="cover-l6zccrEtsLs.jpg" alt=""><figcaption>4.0 万 · 日报（左上角带日期标签）</figcaption></figure>
+<figure><img src="cover-yhCZNfVtOlo.jpg" alt=""><figcaption>182 · 概念讲解「Skill 就是一个文件夹？」</figcaption></figure>
+</div>
+<ul>
+<li><span class="tag f">事实</span><b>固定模板：</b>米白底色；左边两行粗黑字，一共 4–8 个汉字；其中一个关键词放进荧光绿圆角框，加黑描边；右边是 Mia 半身像，拿着和题目相关的道具（计算器、象棋、宝可梦游戏机、木马玩具），表情跟着题目变（惊讶、得意、嘘）。</li>
+<li><span class="tag f">事实</span>AI 对决类封面用模型 logo 加「VS」；日报左上角加「码上 AI 日报 MM/DD」标签；游戏类会贴一张游戏截图。</li>
+<li><span class="tag f">事实</span>封面字和标题不重复，各说一半：标题「你从小用的竖式是最慢的乘法，AI 刚打破了最快的纪录」，封面写「乘法纪录 被 AI 打破了」。</li>
+<li><span class="tag i">推断</span>高播放和低播放的封面版式完全一样（见下面两面封面墙），差别在题目本身。封面模板负责让人认出是这个频道，点不点主要看题目。</li>
+</ul>
+<div class="grid2">
+<figure><img src="wall-top12.jpg" alt="播放最高 12 条封面"><figcaption>播放最高的 12 条封面</figcaption></figure>
+<figure><img src="wall-bottom12.jpg" alt="播放最低 12 条封面"><figcaption>播放最低的 12 条封面（多是第一周的日报和概念讲解）</figcaption></figure>
+</div>
+
+<figure><img src="shot-channel-videos.jpg" alt="视频列表"><figcaption>频道视频列表（12-08 读取）：封面统一模板，日报左上角带日期</figcaption></figure>
+
+<h3>标题公式</h3>
+<ul>
+<li><span class="tag f">事实</span>专题：<b>「具体场景或反差 ｜Mia 码上 AI」</b>。常见句式：「我让 / 我把 / 我用 + 模型名 + 去做一件生活化的事」（我让 Claude 帮我找行星）、「数字 + 反差」（客服 42 天不退款，AI 2 小时搞定）、「熟悉的东西 + AI 刚做了什么」（你从小用的竖式是最慢的乘法……）。</li>
+<li><span class="tag f">事实</span>日报：<b>「头条 ｜次条、三条 ｜码上 AI 日报」</b>，标题很长。</li>
+<li><span class="tag f">事实</span><b>改标题、做测试：</b>有 13 条视频，频道列表里的标题和视频页显示的标题不一样，官网也保留着旧标题。例子：
+  <div class="quote">「AI 越来越能干，还有什么值得学？Karpathy 的答案」→「去日本看不懂菜单，AI 帮你画出来，你敢照着点吗」<br>
+  「拿 GTA6 截图骗 AI，结果被叫去看医生」→「我说我在抢劫现场，AI 叫我去看医生」<br>
+  「三个 AI 打宝可梦联赛，它们说的理由能信吗？」→「我让 Claude、GPT 和 DeepSeek 打宝可梦联赛」<br>
+  「AI 算命准吗？我用 600 个真人的八字，考了四家 AI 和一枚硬币」→「AI 算命比赛，一枚硬币考赢了两家 AI」</div>
+  <span class="tag i">推断</span>改的方向是：去掉人名和术语，换成具体画面；问句改成陈述「我让……」；把长标题压短。</li>
+</ul>
+
+<h3>描述、标签、章节</h3>
+<ul>
+<li><span class="tag f">事实</span>描述有固定模板（数字是 210 条里出现的次数）：第一行一句带颜文字的吐槽 →「💚 加入会员支持 Mia」(197) →「🌐 官网配套页」→「🍿 相关视频」(172) →「✨ 也许你会喜欢」(177) →「📺 更多某栏目」→「⏱️ 想看哪段点哪段」章节 (140) →「📷 素材来源」(76) 或「📰 新闻原文都在这」(55) →「📜 授权原文」→ 3 个左右的井号标签。</li>
+<li><span class="tag f">事实</span>210 条里有 206 条有章节。章节标题是口语化的小标题，例如「0:51 你从小用的竖式，为什么是最慢的」，最后一章固定叫「我的看法」或「最后收一下」。</li>
+<li><span class="tag f">事实</span>最常用的井号标签：#AI (75)、#Claude (68)、#AI新闻 (56)、#AI日报 (56)、#ChatGPT (32)、#OpenAI (21)、#ClaudeCode (19)。</li>
+<li><span class="tag f">事实</span>频道会在评论区自己留言，推荐一条相关视频（例如在补帧视频下推漫画汉化那期）。</li>
+</ul>
+
+<h2>5. 内容结构（抽了 3 条高播放视频）</h2>
+<p class="small">做法：在浏览器里静音暂停播放，跳到第 1、4、8、13、19、26、32 秒和片尾截图。这几条视频没有字幕文件，下面的「口播」是画面上压的字幕。<span class="tag f">事实</span></p>
+
+<h3>①《你从小用的竖式是最慢的乘法》27.9 万播放，17:24</h3>
+<figure><img src="hook-cgVYAFPk8hU.jpg" alt="开头 30 秒"></figure>
+<p><b>开头 30 秒：</b>「一位数学家守了七年的纪录 / 被 AI 打破了 / 他自己（来来回回问了 Claude 两个星期）/ 对，就是你小学学的那个乘法 / 我在自己电脑上跑了一下 / 换成现在最快的办法，不到半秒」。<span class="tag i">推断</span>结构是：先给出有分量的事（纪录被破）→ 一个反差（破纪录的人自己都看不懂）→ 拉到观众身边（小学乘法）→「我亲自试了」，30 秒内把这四步走完。</p>
+<p><b>整体结构（章节原文）：</b>0:00 他看不懂打败自己的那篇论文 → 0:51 竖式为什么最慢 → 1:58 四次乘法省成三次 → 6:39 我电脑上的乘法赛跑 → 8:20 FFT → 9:52 OpenAI 那篇 73 页的论文 → 12:13 我让 Opus 5.5 像给高中生讲课一样讲 → 15:38 第二天网友开始刷纪录 → 16:03 我的看法。</p>
+<p><b>画面：</b>米白网格纸背景上的纸片卡片动画（公式、论文封面、手写竖式），字幕放在黑色胶带样式的条里。</p>
+
+<h3>②《4 个 AI 困在〈我的世界〉空岛》8.0 万播放，14:43</h3>
+<figure><img src="hook-E1jh8_mkp7Y.jpg" alt="开头 30 秒"></figure>
+<p><b>开头 30 秒：</b>「我给了四个 AI 每人一个按钮 / 按下去自己马上得救 / 它们被我关在《我的世界》的一座空岛上 / 想活命，只能四个一起搭桥过去 / 就只剩最后一个了」，大约第 26 秒切到绿色斜条加 Mia 头像的片头。画面是真实的游戏录屏，AI 角色头上标着模型名，右上角有「按钮名额」计数器。</p>
+<p><span class="tag i">推断</span>一句话讲清规则和两难，观众马上想知道谁会按，这就是钩子。</p>
+
+<h3>③《本地部署的 AI 模型藏了木马》5.6 万播放，11:07</h3>
+<figure><img src="hook-erZWn91ItTQ.jpg" alt="开头 30 秒"></figure>
+<p><b>开头 30 秒：</b>「假设你在自己电脑上跑了一个 AI 模型 / 请它帮你写封请假邮件 / 它回答的第一行，是一长串看不懂的命令 / 你会把那行命令复制下来跑一下吗？/ 一家安全公司扫遍了 Hugging Face / 一共被下载了 2428 次 / 模型文件里藏着一个木马」。用第二人称把观众放进场景，再用具体数字落地。</p>
+<p><span class="tag f">事实</span>第一次打开这条视频时，前面先放了一段 YouTube 贴片广告（HappyWan × TapNow），说明视频在投放广告。</p>
+
+<h3>片尾怎么引导订阅</h3>
+<figure><img src="hook-end.jpg" alt="片尾"><figcaption>片尾截图（倒数 60/40/25/12/5 秒）</figcaption></figure>
+<ul>
+<li><span class="tag f">事实</span>倒数第二段固定是「08/08 我的看法」（左上角一直显示第几章、共几章），用一个问题收尾，例如「所以我想问你，要是有一天……」「换你，会去弄懂它吗？」。</li>
+<li><span class="tag f">事实</span>最后 10 几秒是片尾卡：Mia 挥手大图 + 一句和本期相关的话（「规则怎么写，大家就怎么选」）+ 一条推荐视频 + 订阅头像；还有「鸣谢 Max 会员 @SiaFan428」。</li>
+<li><span class="tag i">推断</span>片尾不口头喊「记得订阅」，靠一个问题引观众去评论区，再用一条相关视频把人留住。</li>
+</ul>
+
+<h3>时长和播放的关系</h3>
+<div class="card"><b>专题视频按时长分组的中位播放（发布满 4 天）</b><p class="small"><span class="tag f">事实</span>越长的视频中位播放越高；16 分钟以上只有 8 条，样本少。<span class="tag i">推断</span>长视频往往是用心做的大题目，题目和时长两个因素混在一起，不能说「拉长就能涨播放」。但对 YPP 的 4000 小时，长视频每次播放带来的观看时长更多。</p><svg viewBox="0 0 640 220" class="chart" role="img"><line x1="56" x2="634" y1="18.0" y2="18.0" class="grid"/><text x="50" y="22.0" class="ax" text-anchor="end">28,967</text><line x1="56" x2="634" y1="57.0" y2="57.0" class="grid"/><text x="50" y="61.0" class="ax" text-anchor="end">21,725</text><line x1="56" x2="634" y1="96.0" y2="96.0" class="grid"/><text x="50" y="100.0" class="ax" text-anchor="end">14,483</text><line x1="56" x2="634" y1="135.0" y2="135.0" class="grid"/><text x="50" y="139.0" class="ax" text-anchor="end">7,241</text><line x1="56" x2="634" y1="174.0" y2="174.0" class="grid"/><text x="50" y="178.0" class="ax" text-anchor="end">0</text><g class="bar"><title>8 分钟内：651 中位播放（35 条）</title><rect x="81.8" y="18" width="91.8" height="156" class="hit"/><path d="M81.8,174 V174.5 q0,-4 4,-4 H169.7 q4,0 4,4 V174 Z" class="mark"/></g><text x="127.8" y="190" class="ax" text-anchor="middle">8 分钟内</text><text x="127.8" y="204" class="ax sub" text-anchor="middle">35 条</text><g class="bar"><title>8–12 分钟：5,347 中位播放（61 条）</title><rect x="225.3" y="18" width="91.8" height="156" class="hit"/><path d="M225.3,174 V149.2 q0,-4 4,-4 H313.2 q4,0 4,4 V174 Z" class="mark"/></g><text x="271.2" y="190" class="ax" text-anchor="middle">8–12 分钟</text><text x="271.2" y="204" class="ax sub" text-anchor="middle">61 条</text><g class="bar"><title>12–16 分钟：8,562 中位播放（43 条）</title><rect x="368.8" y="18" width="91.8" height="156" class="hit"/><path d="M368.8,174 V131.9 q0,-4 4,-4 H456.7 q4,0 4,4 V174 Z" class="mark"/></g><text x="414.8" y="190" class="ax" text-anchor="middle">12–16 分钟</text><text x="414.8" y="204" class="ax sub" text-anchor="middle">43 条</text><g class="bar"><title>16 分钟以上：25,864 中位播放（8 条）</title><rect x="512.3" y="18" width="91.8" height="156" class="hit"/><path d="M512.3,174 V38.7 q0,-4 4,-4 H600.2 q4,0 4,4 V174 Z" class="mark"/></g><text x="558.2" y="190" class="ax" text-anchor="middle">16 分钟以上</text><text x="558.2" y="204" class="ax sub" text-anchor="middle">8 条</text><line x1="56" x2="634" y1="174" y2="174" class="base"/></svg></div>
+
+<h2>6. 流量和互动</h2>
+<ul>
+<li><span class="tag f">事实</span>210 条视频合计 18,184 个赞、2,104 条评论。点赞率（赞 ÷ 播放）中位 0.86%，评论率中位 0.10%。爆款的点赞率反而低：43.6 万那条只有 0.70%（3,036 赞、206 评论）。<span class="tag i">推断</span>爆款带来大量路过的观众。</li>
+<li><span class="tag f">事实</span>读了 5 条视频共约 200 条评论，观众主要做这几件事：
+  <ul>
+  <li><b>纠错和抬杠：</b>「这属于偷换概念，这明显是 Constant Factor 的优化」（乘法那期）。</li>
+  <li><b>行内人分享经验：</b>「我本身就是学动画的……偷帧最基础的逻辑就是为了体现速度感」（419 赞，补帧那期）。</li>
+  <li><b>给 AI「立人设」、玩梗：</b>「真不愧是 deepseek」（194 赞）、「Claude-大暖男 Gemini-正常人 Gpt-聪明人 Deepseek-小人」。</li>
+  <li><b>帮下一期设计规则：</b>「可以提一个更困境的方案吗？桥只有三个人能过……」「再加多一座岛就能同一局里有重复博弈的必要性了」。</li>
+  <li><b>点题：</b>「GPT 5.6 被 OpenAI 宣布要退役了，请问 Mia 大大可以做一期……」——频道后来真做了《我给 GPT-5.6 做了一次离职面谈》（12/1）。</li>
+  <li><b>实用追问：</b>「.safetensors 应该都是没问题的吧？」（木马那期）。</li>
+  </ul></li>
+  <li><span class="tag i">推断</span>AI 对决和 AI 实验类视频最能引发讨论：观众会给 AI 贴性格标签，还会主动帮下一期出题，自然形成系列。</li>
+<li><span class="tag f">事实</span><b>Shorts：</b>中文频道现在没有 Shorts。英文频道有 94 条 Shorts，合计 19,050 播放，中位只有 50 播放，最高 3,200。</li>
+<li><span class="tag u">未验证</span>中文频道 12 月 8 日少掉的 104 条视频是不是 Shorts。</li>
+<li><span class="tag i">推断</span>这个频道的增长靠的是长视频被推荐，Shorts 没有起作用。</li>
+</ul>
+
+<h2>7. 变现迹象</h2>
+<ul>
+<li><span class="tag f">事实</span><b>已开通 YPP：</b>频道有「加入」会员按钮，首页有「我们的会员」板块，视频列表能筛「会员专享」（目前 2 条：《Addy Osmani：你的野心，才是 Agent 的瓶颈》是会员抢先看，《让 4 个 Claude 跑团克苏鲁》是会员专享）。会员分等级（片尾鸣谢「Max 会员」），还有会员专属表情。YouTube 的频道会员功能要先进 YPP 才能开。</li>
+<li><span class="tag f">事实</span>视频有贴片广告（第 5 节的木马那期开头）。</li>
+<li><span class="tag f">事实</span><b>周边小店</b> <a href="https://shop.miaainow.com">shop.miaainow.com</a>（用 Fourthwall 开的，美元标价，文案是繁体中文）：「上下文快满了」马克杯 $18、「当你对 AI 发飙时（You're absolutely right!）」T 恤 $34、提示词注入帽 T $48、Mia 手机壳 $30、会员表情同款贴纸 $12 等。</li>
+<li><span class="tag f">事实</span>视频描述里没有出现「赞助」「合作」「课程」「社群」这类字眼（210 条全部搜过）。没看到商单、课程或付费社群。</li>
+<li><span class="tag i">推断</span>收入以广告和会员为主，周边是附带的；配套官网的游戏和实验室主要用来把观众留住、带回 YouTube，不直接收钱。</li>
+</ul>
+<figure><img src="shot-members-only.jpg" alt="会员专享筛选"><figcaption>视频列表的「会员专享」筛选</figcaption></figure>
+
+<h2>8. 对我们的启示</h2>
+<h3>中文频道和它的英文姊妹频道对比</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th class="n">中文 @MiaAINews</th><th class="n">英文 @MiaAINow</th><th class="n">我们 @raychuiai</th></tr></thead>
+<tbody>
+<tr><td>注册</td><td class="n">2026-10-15</td><td class="n">2026-10-15</td><td class="n">—</td></tr>
+<tr><td>订阅</td><td class="n">13,600</td><td class="n">474</td><td class="n">21</td></tr>
+<tr><td>总播放</td><td class="n">约 280 万</td><td class="n">108,812</td><td class="n">—</td></tr>
+<tr><td>长视频</td><td class="n">210</td><td class="n">106（11/21 后停更）</td><td class="n">18</td></tr>
+<tr><td>Shorts</td><td class="n">0（现在）</td><td class="n">94（中位 50 播放）</td><td class="n">20</td></tr>
+<tr><td>长视频中位播放</td><td class="n">约 4,000</td><td class="n">约 176</td><td class="n">—</td></tr>
+<tr><td>日报中位播放</td><td class="n">3,306</td><td class="n">约 250</td><td class="n">—</td></tr>
+<tr><td>近 30 天新增订阅</td><td class="n">9,700</td><td class="n">95</td><td class="n">—</td></tr>
+</tbody></table></div>
+<p class="small"><span class="tag f">事实</span>英文频道的数据来自它的 About 页、视频列表和 Social Blade。英文频道最早的视频是 10-18 发的，最后一条长视频 11-21、最后一条 Shorts 11-09。英文频道最高播放的一条是《GPT-6.1 Terra vs Sol vs Astra: Same Prompt, 56 Seconds》，1.4 万播放。我们频道的数字来自任务卡。</p>
+<p><span class="tag i">推断</span>同一个团队，同样的角色、封面模板和选题，中文频道 55 天进了 YPP，英文频道 5 周后停更。可能的原因：英文 AI 解说的竞争更激烈；英文版是从中文搬过去的，选题和笑点照搬中文观众的口味；英文版缺少中文频道那种自带的社区（台湾、香港、大陆观众）。这正是我们「中文内容改写成英文」要面对的同一个问题，只是方向反过来。</p>
+
+<h3>哪些可以借鉴，哪些不适合</h3>
+<div class="grid2">
+<div class="card"><b>可以直接借鉴</b>
+<ul>
+<li>AI 对 AI 比赛、AI 社会实验类选题（中文区这类原片很多）</li>
+<li>封面模板化：固定底色 + 两行大字 + 一个高亮词 + 角色拿道具</li>
+<li>标题写具体场景加模型名，不写术语；持续改标题、做测试</li>
+<li>30 秒钩子：事件 → 反差 → 拉近观众 → 「亲自试了」</li>
+<li>每条都有章节，描述用固定模板，写清来源，评论区自己留言推荐下一条</li>
+<li>片尾用问题收尾，再接一条相关视频</li>
+</ul></div>
+<div class="card"><b>不适合或要改</b>
+<ul>
+<li>每天 3–4 条的发片量：我们做不到，而且他们的英文频道证明发片多不等于有观众</li>
+<li>日报：中文频道日报表现中等，英文日报中位只有约 250 播放</li>
+<li>官网、游戏、实验室这一整套：投入大，YPP 之前不需要</li>
+<li>Mia 会以第一人称「我亲自测了」：我们按频道规定用转述口吻（「原作者测了……」），不能说成是自己测的</li>
+<li>真实游戏录屏：我们默认按稿件生成示意画面，不用真实录屏</li>
+</ul></div>
+</div>
+
+<h3>可执行建议（按影响大小排序）</h3>
+<ol class="rec">
+<li><b class="t">选题优先挑「AI 对 AI 比赛 / AI 做实验」类的中文原片</b><br>
+依据：<span class="tag f">事实</span>Mia 的 AI 巅峰对决、AI 脑洞实验栏目中位播放 1.5 万和 1.1 万，是概念讲解的 13–18 倍；前 10 名里有一半是这一类。<span class="tag i">推断</span>这类题目在英文区一样容易理解（模型名是通用语言），和我们「点名具体工具」的爆款规律一致。改写时保留比赛规则、比分、AI 的「性格」这些最能引发讨论的部分。</li>
+<li><b class="t">标题和封面：写具体场景加模型名，固定一套封面模板，持续做「测试和比较」</b><br>
+依据：<span class="tag f">事实</span>Mia 每张封面同一套模板；至少 13 条视频改过标题，改的方向是去掉人名和术语、换成具体画面。<span class="tag i">推断</span>我们有小炸手绘角色，可以直接套「两行英文大字 + 一个高亮词 + 小炸拿道具」，3 套缩略图全上「测试和比较」，正好在现有发布流程里做。</li>
+<li><b class="t">给每条改写加一点我们自己的东西，并写清原片出处</b><br>
+依据：<span class="tag f">事实</span>Mia 的英文访谈改写每条都加了自己的部分（「我用高中数学算了一遍」「换边打两遍」），描述写「原片：作者《标题》」和「只用于解读和评论」。<span class="tag i">推断</span>YPP 审核会看是不是「重复内容」，加解读、加图解、写清出处能降低风险。我们不用真实复测：可以加对比表、背景解释、「这件事对英文观众意味着什么」，口播用转述口吻。</li>
+<li><b class="t">开头 30 秒照着这个结构写：事件 → 反差 → 拉近观众 → 结果预告</b><br>
+依据：<span class="tag f">事实</span>3 条高播放视频的开头都在 30 秒内讲完规则或事件，用第二人称或身边熟悉的东西拉近观众，大约 26 秒切片头。<span class="tag i">推断</span>可以写进脚本模板，在分镜自查工具里加一条检查：「开头 30 秒有没有讲清楚这期在比什么或发生了什么」。</li>
+<li><b class="t">不做概念讲解和新闻拼盘，做讲清一件事的 10–16 分钟专题</b><br>
+依据：<span class="tag f">事实</span>AI 原理栏目中位只有 834；日报中位 3,306，英文日报约 250；8 分钟以下的专题中位 651，12–16 分钟的中位 8,562。<span class="tag i">推断</span>YPP 卡的是 4000 小时观看时长，题目选对了，10 分钟以上的长视频对凑时长最有效。</li>
+<li><b class="t">把相关视频串成系列：章节、描述模板、置顶评论、播放列表</b><br>
+依据：<span class="tag f">事实</span>Mia 206/210 条有章节；描述里固定有「相关视频」和「也许你会喜欢」两组链接；在评论区自己留言推荐相关的一期；栏目对应播放列表，还有「第一次来先看这些」。<span class="tag i">推断</span>成本低、马上能做，能让新观众连看几条，累积观看时长。</li>
+<li><b class="t">Shorts 只当引流，不当主力</b><br>
+依据：<span class="tag f">事实</span>Mia 中文频道没有 Shorts 也做到 1.36 万订阅；英文频道 94 条 Shorts 中位只有 50 播放；YPP 的 4000 小时只算公开长视频的观看时长（YouTube 规则）。<span class="tag i">推断</span>我们现有的 Shorts 流程可以保留，但别为了 Shorts 挤掉长视频的制作时间。</li>
+<li><b class="t">盯评论区找下一期选题</b><br>
+依据：<span class="tag f">事实</span>Mia 的观众会给 AI 贴性格标签、帮下一期设计规则；有人留言点题后，频道真做了 GPT-5.6 离职面谈。<span class="tag i">推断</span>我们订阅少，评论也少，现阶段可以先在片尾抛一个具体的问题（「换你会按吗？」），先把评论引出来。</li>
+</ol>
+
+<h2>证据和方法</h2>
+<ul class="small">
+<li>频道和视频数据：YouTube 频道 About 页、视频列表（yt-dlp 只读列表元数据）、各视频的公开页面数据（播放、赞、评论数、发布日期、描述、章节），读取于 2026-12-08。yt-dlp 读详情被 YouTube 的机器人验证拦了，所以改读公开页面数据，没有登录。</li>
+<li>增长数据：Social Blade 中文频道和英文频道页面（截图在本目录）。</li>
+<li>发布时间：Mia 官网 RSS（miaainow.com/feed.xml），用 1 条视频的 YouTube 发布时间核对过。</li>
+<li>开头和片尾画面：在 ego lite 浏览器里静音暂停视频，跳到指定秒数截图；没有下载视频。浏览器用的是 Leo 已登录的配置，所以这几条视频可能出现在 Leo 的观看记录里。没有点赞、评论、订阅。</li>
+<li>评论：公开评论接口读取了 5 条视频（cgVYAFPk8hU、E1jh8_mkp7Y、erZWn91ItTQ、ktWEwBHjfVo、l6zccrEtsLs）的前几页，共 204 条。</li>
+<li>没有做到：没有字幕和转录稿可读（视频没上传字幕）；没有听配音；Social Blade 只看得到最近 14 天的每日数据，更早的轨迹只能根据评论推断。</li>
+</ul>
+
+</div>
+</body>
+</html>
