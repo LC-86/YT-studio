@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "id": "9ca00de3-0035-4e11-a7fe-b8ba70d33e85",
+  "sha256": "f3a19bfdaff8df9adac43e0f188896842aaac0e327f9e5e8d7d458238686efba",
+  "fps": 60,
+  "duration": 89.749,
+  "frameCount": 5384,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-09T15:50:37.670Z",
+  "openedAt": "2026-12-09T15:47:57.678Z",
+  "annotations": [
+    {
+      "id": "93fd7823-7fe1-4910-9adc-13d1611f4dcb",
+      "startFrame": 38,
+      "startSeconds": 0.633333,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": {
+        "x": 0.28071732954545453,
+        "y": 0.13136169386169386,
+        "w": 0.12905649038461542,
+        "h": 0.13032973970473968
+      },
+      "text": "浏览器窗口的这几个按钮颜色按照 MacOS 实际的颜色来修改一下",
+      "destination": "this-episode",
+      "spokenSentence": "In one public test, someone gave an AI a short brief.",
+      "carriedFrom": null,
+      "context": {
+        "station": "H",
+        "camera": {
+          "index": 0,
+          "kind": "hold",
+          "from": 0,
+          "to": 37.667
+        },
+        "zigAction": {
+          "action": "think",
+          "facing": "left",
+          "from": 0,
+          "to": 1.68
+        },
+        "visible": [
+          "H-hero-tapes",
+          "H-hero-slot",
+          "H-hero-grow",
+          "H-hero-fade",
+          "H-hero-stack",
+          "H-kraft",
+          "H-hero",
+          "H-page",
+          "H-title",
+          "H-name-0",
+          "H-name-1",
+          "H-name-2",
+          "H-tab-0",
+          "H-tab-1",
+          "H-tab-2",
+          "H-tab-3"
+        ],
+        "recent": [
+          {
+            "id": "H-hero-tapes",
+            "appearedAt": 0.3,
+            "secondsAgo": 0.342
+          },
+          {
+            "id": "H-hero-slot",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          },
+          {
+            "id": "H-hero-grow",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          },
+          {
+            "id": "H-hero-fade",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          },
+          {
+            "id": "H-hero-stack",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          },
+          {
+            "id": "H-kraft",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          },
+          {
+            "id": "H-hero",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          },
+          {
+            "id": "H-page",
+            "appearedAt": 0,
+            "secondsAgo": 0.642
+          }
+        ],
+        "inRect": [
+          "H-hero-tapes",
+          "H-hero-slot",
+          "H-hero-grow",
+          "H-hero-fade",
+          "H-hero-stack",
+          "H-kraft",
+          "H-hero",
+          "H-page"
+        ],
+        "elementPaths": {
+          "H-hero-tapes": "layout.json › stations[0].elements[0].children[0].children[0].children[0].children[1].children[1]",
+          "H-hero-slot": "layout.json › stations[0].elements[0]",
+          "H-hero-grow": "layout.json › stations[0].elements[0].children[0]",
+          "H-hero-fade": "layout.json › stations[0].elements[0].children[0].children[0]",
+          "H-hero-stack": "layout.json › stations[0].elements[0].children[0].children[0].children[0]",
+          "H-kraft": "layout.json › stations[0].elements[0].children[0].children[0].children[0].children[0]",
+          "H-hero": "layout.json › stations[0].elements[0].children[0].children[0].children[0].children[1]",
+          "H-page": "layout.json › stations[0].elements[0].children[0].children[0].children[0].children[1].children[0]"
+        }
+      },
+      "screenshot": "review-f3a19bfdaff8-9ca00de3-0035-4e11-a7fe-b8ba70d33e85-01.png"
+    }
+  ],
+  "previousReviewId": "e18a2c56-f5fe-4c69-8836-ae2e476e6b5f",
+  "previousReviewIds": [
+    "e18a2c56-f5fe-4c69-8836-ae2e476e6b5f"
+  ],
+  "recheck": [
+    {
+      "annotationId": "4b820a8f-9ddb-46ea-bacc-0ef9b26a0472",
+      "text": "3 个关键词明显重叠了",
+      "startFrame": 1443,
+      "response": "三条改名纸条改成分开排：模板规定相邻两条按各自倾斜算出的上下沿至少隔 12 像素，放不下就报错；纸条改为 420×56、倾斜减小。以后每一期都按这个排。",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "86b91fb9-0cd7-4dbb-aaf4-1f354e972773",
+      "text": "这里明显声音有一段空白了",
+      "startFrame": 1627,
+      "response": "原因是原配音在 Nightowl 之后停了 2.0 秒，那一处的音效按词的开头算、在停顿开始前就响完了，所以有 1.5 秒全静。现在生成器把超过 0.7 秒的口播停顿自动压到 0.5 秒（这支片压了 6 处共 3.3 秒），自检也加了一条：正片中段静音超过 0.8 秒就不通过，v6 报红、v7 通过。",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 109,
+  "registrationId": "reg-109-f3a19bfdaff8"
+}
