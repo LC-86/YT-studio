@@ -152,6 +152,45 @@ def font_css() -> str:
     return "\n".join(faces)
 
 
+# 浏览器框左上角的三个窗口按钮：照 macOS（关闭 / 最小化 / 全屏），填色 + 一圈略深的描边；
+# 按钮直径 12、间距 8、离左边 12（macOS 标题栏 28 高里按钮 12、圆心间距 20）。所有浏览器框都用这一份。
+LIGHTS = [("#FF5F57", "#E0443E"), ("#FEBC2E", "#DEA123"), ("#28C840", "#1AAB29")]
+LIGHT = {"left": 12, "size": 12, "gap": 8}
+
+
+def lights_html(k: float = 1.0) -> str:
+    """三个窗口按钮的 HTML（k 按比例缩放，小样里的浏览器框用）。"""
+    d, g = LIGHT["size"] * k, LIGHT["gap"] * k
+    return "".join(
+        f"<i style='display:inline-block;flex:none;box-sizing:border-box;width:{d:.1f}px;height:{d:.1f}px;border-radius:50%;"
+        f"background:{fill};border:{max(0.5, k):.1f}px solid {edge};margin-right:{g if i < 2 else 0:.1f}px'></i>"
+        for i, (fill, edge) in enumerate(LIGHTS)
+    )
+
+
+def keep_lights(toned: Image.Image, page: Image.Image) -> Image.Image:
+    """双色印会把窗口按钮也印成灰的：印完把按钮按原色贴回去（圆形蒙版，边缘抗锯齿），再核对颜色。"""
+    s = SCALE
+    big = 4
+    mask = Image.new("L", (toned.width * big, BAR * s * big), 0)
+    dr = ImageDraw.Draw(mask)
+    r = LIGHT["size"] / 2 * s * big
+    for i in range(3):
+        cx = (LIGHT["left"] + LIGHT["size"] / 2 + i * (LIGHT["size"] + LIGHT["gap"])) * s * big
+        cy = BAR / 2 * s * big
+        dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+    mask = mask.resize((toned.width, BAR * s), Image.LANCZOS)
+    out = toned.copy()
+    out.paste(page.crop((0, 0, toned.width, BAR * s)), (0, 0), mask)
+    for i, (fill, _) in enumerate(LIGHTS):
+        cx = round((LIGHT["left"] + LIGHT["size"] / 2 + i * (LIGHT["size"] + LIGHT["gap"])) * s)
+        got = out.getpixel((cx, round(BAR / 2 * s)))[:3]
+        want = tuple(int(fill[j:j + 2], 16) for j in (1, 3, 5))
+        if sum((a - b) ** 2 for a, b in zip(got, want)) ** 0.5 > 40:
+            raise SystemExit(f"窗口按钮 {i + 1} 颜色 {got} 和 macOS 的 {fill} 对不上（浏览器框的格子改了？）")
+    return out
+
+
 def mockup_html(m: dict, brand: str, blank: bool) -> str:
     feats = "".join(
         f"<div class='card'><div class='ic'></div><div class='ft'>{'' if blank else t}</div><div class='ln'></div><div class='ln s'></div></div>" for t in m["features"]
@@ -162,8 +201,8 @@ def mockup_html(m: dict, brand: str, blank: bool) -> str:
     return f"""<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}
 *{{box-sizing:border-box}}html,body{{margin:0;background:transparent}}
 body{{width:{MOCK_W}px;height:{MOCK_H + BAR}px;overflow:hidden;font-family:Inter}}
-.bar{{height:{BAR}px;background:#ECEEF2;border-bottom:1px solid #D5D9DF;display:flex;align-items:center;padding:0 12px;gap:7px}}
-.bar .d{{width:11px;height:11px;border-radius:50%}}.ar{{font:600 15px Inter;color:#8A8F99;margin-left:8px}}
+.bar{{height:{BAR}px;background:#ECEEF2;border-bottom:1px solid #D5D9DF;display:flex;align-items:center;padding:0 0 0 {LIGHT['left']}px}}
+.ar{{font:600 15px Inter;color:#8A8F99;margin-left:16px}}
 .url{{flex:1;margin:0 70px 0 30px;height:22px;border-radius:11px;background:#fff;border:1px solid #D5D9DF;font:500 13px/20px Inter;color:#4B5563;text-align:center}}
 .pg{{position:relative;width:{MOCK_W}px;height:{MOCK_H}px;background:radial-gradient(circle at 60% 0,#2F2766 0,#141833 45%,#0C1022 100%);color:#fff;overflow:hidden}}
 .nav{{position:absolute;left:18px;top:6px;height:34px;display:flex;align-items:center;gap:10px;font:700 19px Inter}}
@@ -183,7 +222,7 @@ body{{width:{MOCK_W}px;height:{MOCK_H + BAR}px;overflow:hidden;font-family:Inter
 .ft{{font:700 13.5px Inter;margin-top:6px;height:18px}}.ln{{height:6px;border-radius:3px;background:#3A3F5C;margin-top:7px;width:70%}}.ln.s{{width:45%}}
 .dl{{font:800 22px Inter;height:28px}}
 </style></head><body>
-<div class='bar'><i class='d' style='background:#FF5F57'></i><i class='d' style='background:#FEBC2E'></i><i class='d' style='background:#28C840'></i><span class='ar'>‹ ›</span><div class='url'>🔒 example.com</div></div>
+<div class='bar'>{lights_html()}<span class='ar'>‹ ›</span><div class='url'>🔒 example.com</div></div>
 <div class='pg'>
  <div class='nav'><div class='logo'></div><span>{brand}</span></div>
  <div class='nb' style='left:470px;width:56px'></div><div class='nb' style='left:540px;width:62px'></div><div class='nb' style='left:616px;width:48px'></div>
@@ -251,7 +290,7 @@ def make_mockup(spec: dict, out: Path) -> None:
     page = shoot(mockup_html(m, spec["brand"], bool(spec.get("blank"))), MOCK_W, MOCK_H + BAR, out)
     page = page.resize(((MOCK_W) * SCALE, (MOCK_H + BAR) * SCALE))
     ink = FADED if spec.get("print") == "faded" else INK
-    torn_print(two_tone(page, ink, 0.18 if ink == INK else 0.0), out, 7)
+    torn_print(keep_lights(two_tone(page, ink, 0.18 if ink == INK else 0.0), page), out, 7)
 
 
 def make_flip(spec: dict, out_dir: Path) -> None:
@@ -323,8 +362,13 @@ def make_swatch(spec: dict, out: Path) -> Image.Image:
     if spec["swatch"] == "neon-gradient":
         extra = "<div style='position:absolute;left:22px;bottom:20px;width:110px;height:16px;border-radius:8px;background:#F0ABFC;box-shadow:0 0 18px #F0ABFC'></div>"
     if spec["swatch"] == "studio":
-        extra = ("<div style='position:absolute;left:0;top:0;right:0;height:58%;background:#1F1B16'></div>"
-                 "<div style='position:absolute;left:22px;top:12px;font:600 10px Inter;letter-spacing:.2em;color:#E4572E'>UPTIME · ON CALL</div>"
+        # 成品网页：装同一种浏览器框（标题栏 + 三个窗口按钮 + example.com），按小样宽度等比缩小
+        k = w / MOCK_W * 2.2
+        bar = round(BAR * k)
+        extra = (f"<div style='position:absolute;left:0;top:0;right:0;height:{bar}px;background:#ECEEF2;border-bottom:1px solid #D5D9DF;display:flex;align-items:center;padding-left:{LIGHT['left'] * k:.1f}px;z-index:2'>"
+                 f"{lights_html(k)}<div style='flex:1;margin:0 {30 * k:.0f}px 0 {24 * k:.0f}px;height:{22 * k:.1f}px;border-radius:{11 * k:.1f}px;background:#fff;border:1px solid #D5D9DF;font:500 {13 * k:.1f}px/{20 * k:.1f}px Inter;color:#4B5563;text-align:center'>example.com</div></div>"
+                 f"<div style='position:absolute;left:0;top:{bar}px;right:0;height:52%;background:#1F1B16'></div>"
+                 f"<div style='position:absolute;left:22px;top:{bar + 10}px;font:600 10px Inter;letter-spacing:.2em;color:#E4572E'>UPTIME · ON CALL</div>"
                  "<div style='position:absolute;left:22px;bottom:46px;width:60%;height:8px;background:#2B2622'></div>"
                  "<div style='position:absolute;left:22px;bottom:30px;width:42%;height:8px;background:#8C7F6E'></div>"
                  "<div style='position:absolute;right:22px;bottom:24px;width:84px;height:30px;border-radius:6px;background:#E4572E'></div>")
@@ -332,7 +376,7 @@ def make_swatch(spec: dict, out: Path) -> Image.Image:
         extra = "<div style='position:absolute;left:22px;top:10px;font:600 10px Inter;letter-spacing:.2em;color:#8C7F6E'>VOL. III · ESSAYS</div>"
     html = (f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}html,body{{margin:0}}body{{width:{w}px;height:{h}px;overflow:hidden}}"
             f".s{{position:relative;width:{w}px;height:{h}px;{SWATCH[spec['swatch']]}}}</style></head><body><div class='s'>{extra}"
-            f"<div style='position:absolute;left:22px;top:{30 if spec['swatch']=='brutalist' else 34}px;width:{w - 44 - (70 if spec['swatch']=='brutalist' else 0)}px'>{spec['text']}</div></div></body></html>")
+            f"<div style='position:absolute;left:22px;top:{30 if spec['swatch']=='brutalist' else (round(BAR * w / MOCK_W * 2.2) + 30 if spec['swatch']=='studio' else 34)}px;width:{w - 44 - (70 if spec['swatch']=='brutalist' else 0)}px'>{spec['text']}</div></div></body></html>")
     return shoot(html, w, h, out)
 
 
