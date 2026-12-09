@@ -1,4 +1,4 @@
-# 第三期成片音轨（拷自第二期 sound/mix.py；soundlib.voices 补了 route.audio 的 from）：人声第 3 版处理链 + 路线里的音效（route.json 的 sfx，音量相对原声，按处理链让人声响的量一起抬）+ 母带 −14 LUFS、真峰值 −1 dBTP。
+# 第 08 期成片音轨（拷自第三期，第三期拷自第二期 sound/mix.py；soundlib.voices 补了 route.audio 的 from）：人声第 3 版处理链 + 路线里的音效（route.json 的 sfx，音量相对原声，按处理链让人声响的量一起抬）+ 母带 −14 LUFS、真峰值 −1 dBTP。
 # 音效由快轨生成器和 scripts/post_route.py 写进路线，结束语按钮音效由 npm run outro 接入。
 # 用法（期目录下）：uv run --quiet --with numpy python -I sound/mix.py <data/route.json> <输出.wav> [--video 渲出的.mp4 --film 成片.mp4]
 #   给 --video 时把音轨换进渲出的视频（画面流照抄，音频 AAC 320k）。需要 RAYCHUI_MEDIA_ROOT。
