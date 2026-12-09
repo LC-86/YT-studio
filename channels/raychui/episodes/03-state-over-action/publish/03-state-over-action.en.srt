@@ -1,0 +1,1074 @@
+1
+00:00:00,040 --> 00:00:05,390
+One team spent months building a
+video-editing agent, only to lose to plain
+Claude Code.
+
+2
+00:00:05,570 --> 00:00:08,270
+It happened right after Opus 5.5 came out.
+
+3
+00:00:08,450 --> 00:00:10,940
+They plugged that same model into their
+own agent.
+
+4
+00:00:11,090 --> 00:00:11,980
+Same task.
+
+5
+00:00:12,160 --> 00:00:12,860
+Still lost.
+
+6
+00:00:13,360 --> 00:00:15,610
+If you build with AI, this matters.
+
+7
+00:00:15,840 --> 00:00:20,970
+It decides whether the next model upgrade
+makes your software stronger, or makes it
+pointless.
+
+8
+00:00:21,190 --> 00:00:23,520
+And the thing that exposed the problem was
+tiny.
+
+9
+00:00:23,770 --> 00:00:24,840
+One missing feature.
+
+10
+00:00:25,020 --> 00:00:26,010
+We'll get to which one.
+
+11
+00:00:26,510 --> 00:00:29,880
+What are months of engineering worth
+against one model update?
+
+12
+00:00:30,060 --> 00:00:32,250
+The team's honest answer: not much.
+
+13
+00:00:32,590 --> 00:00:36,740
+They admit that for general-purpose
+agents, coding agents have already won.
+
+14
+00:00:36,900 --> 00:00:39,870
+Codex and Claude Code beat them fair and
+square.
+
+15
+00:00:40,060 --> 00:00:42,380
+In their words, they were beaten into
+agreement.
+
+16
+00:00:42,550 --> 00:00:44,590
+Their own system suddenly felt awkward.
+
+17
+00:00:44,750 --> 00:00:46,750
+Hard to keep using, hard to throw away.
+
+18
+00:00:47,250 --> 00:00:49,120
+Many builders know the next scene.
+
+19
+00:00:49,360 --> 00:00:51,820
+You show a colleague the agent you
+carefully built.
+
+20
+00:00:52,320 --> 00:00:55,760
+They glance at it and say, "Can't you just
+give me a skill?
+
+21
+00:00:56,010 --> 00:00:58,250
+I'll run it inside Claude Code or Codex."
+
+22
+00:00:58,580 --> 00:01:03,060
+A skill, by the way, is just a packaged
+set of instructions a coding agent can
+load.
+
+23
+00:01:03,400 --> 00:01:06,350
+Months of architecture, reviewed in one
+sentence.
+
+24
+00:01:06,850 --> 00:01:07,960
+Sometimes it's worse.
+
+25
+00:01:08,100 --> 00:01:09,520
+You don't even need the skill.
+
+26
+00:01:09,710 --> 00:01:11,510
+Here's the kind of story builders tell.
+
+27
+00:01:11,690 --> 00:01:14,360
+A complex task works 60% of the time.
+
+28
+00:01:14,510 --> 00:01:18,470
+You design a whole agent system around it
+and push that to 70%.
+
+29
+00:01:18,590 --> 00:01:21,870
+Then the model updates, and the plain
+model hits 90%.
+
+30
+00:01:22,030 --> 00:01:23,850
+Your agent is now one model call.
+
+31
+00:01:24,010 --> 00:01:26,640
+Congratulations, you built a very
+expensive wrapper.
+
+32
+00:01:27,140 --> 00:01:29,230
+To be fair, the harness still matters.
+
+33
+00:01:29,420 --> 00:01:31,640
+That's the engineering shell around a
+model.
+
+34
+00:01:31,760 --> 00:01:36,030
+Permissions, sandboxing, and managing
+state are still real problems worth
+learning.
+
+35
+00:01:36,210 --> 00:01:38,670
+Those don't disappear when the model gets
+smarter.
+
+36
+00:01:38,830 --> 00:01:41,990
+But racing the model companies to build a
+better general agent?
+
+37
+00:01:42,200 --> 00:01:44,690
+One release from them can erase months of
+your work.
+
+38
+00:01:45,040 --> 00:01:45,790
+You just saw how.
+
+39
+00:01:45,790 --> 00:01:48,200
+The team decided that's a race they can't
+win.
+
+40
+00:01:48,700 --> 00:01:50,240
+So their answer was simple.
+
+41
+00:01:50,520 --> 00:01:52,460
+If you can't beat them, join them.
+
+42
+00:01:52,620 --> 00:01:56,940
+Take the coding agents that already exist,
+and make them part of your own software.
+
+43
+00:01:57,150 --> 00:02:00,840
+Let someone else's agent do the heavy
+lifting inside your product.
+
+44
+00:02:01,060 --> 00:02:01,720
+Easy, right?
+
+45
+00:02:01,920 --> 00:02:02,410
+It wasn't.
+
+46
+00:02:02,910 --> 00:02:07,320
+If Claude Code can edit your code, why is
+it so hard to plug into your app?
+
+47
+00:02:07,630 --> 00:02:10,110
+Because a running app holds two different
+things.
+
+48
+00:02:10,480 --> 00:02:11,310
+One is code.
+
+49
+00:02:11,670 --> 00:02:12,570
+Code is the rules.
+
+50
+00:02:12,890 --> 00:02:13,850
+The other is state.
+
+51
+00:02:14,220 --> 00:02:17,230
+State is the data those rules produce
+while the app runs.
+
+52
+00:02:17,680 --> 00:02:18,840
+Keep that split in mind.
+
+53
+00:02:19,200 --> 00:02:20,700
+Everything after this builds on it.
+
+54
+00:02:21,200 --> 00:02:22,450
+Picture a video editor.
+
+55
+00:02:22,450 --> 00:02:24,640
+Which clips sit on the timeline.
+
+56
+00:02:24,770 --> 00:02:26,080
+How those clips connect.
+
+57
+00:02:26,260 --> 00:02:27,460
+Where the captions go.
+
+58
+00:02:27,610 --> 00:02:28,960
+None of that is code.
+
+59
+00:02:29,140 --> 00:02:30,360
+It's the editor's state.
+
+60
+00:02:30,470 --> 00:02:34,490
+It's what the editor is holding right now,
+not what its code says.
+
+61
+00:02:34,990 --> 00:02:38,760
+Now look at what coding agents are
+naturally good at: files.
+
+62
+00:02:38,960 --> 00:02:42,900
+They edit code, run the program, and that
+program creates state.
+
+63
+00:02:43,390 --> 00:02:47,200
+That's the world they were built for:
+files they can open, read, and rewrite.
+
+64
+00:02:47,760 --> 00:02:51,290
+But once your app is running, it isn't a
+pile of files anymore.
+
+65
+00:02:51,450 --> 00:02:53,340
+So the agent has no way inside.
+
+66
+00:02:53,850 --> 00:02:58,510
+It's like a brilliant mechanic who can
+redesign the engine, but can't open the
+hood while it's running.
+
+67
+00:02:59,010 --> 00:03:02,060
+The agent can read the editor's source
+code all day.
+
+68
+00:03:02,440 --> 00:03:07,350
+It still can't see which clips are on your
+timeline right now, or where you just
+dragged one.
+
+69
+00:03:07,750 --> 00:03:08,930
+That's the real problem.
+
+70
+00:03:09,480 --> 00:03:13,560
+Without a way to read and change that
+state, a smarter model wouldn't fix it.
+
+71
+00:03:13,970 --> 00:03:14,910
+It isn't the model.
+
+72
+00:03:15,350 --> 00:03:18,500
+It's the missing path between the agent
+and your app's live state.
+
+73
+00:03:19,000 --> 00:03:21,540
+That's the setup, and the good part is
+next.
+
+74
+00:03:21,760 --> 00:03:24,210
+If you like breakdowns like this,
+subscribe.
+
+75
+00:03:24,710 --> 00:03:25,620
+No path in?
+
+76
+00:03:25,760 --> 00:03:26,590
+Then build one.
+
+77
+00:03:26,770 --> 00:03:29,200
+About two years ago, that was everyone's
+answer.
+
+78
+00:03:29,440 --> 00:03:32,920
+MCP, a command-line tool, an SDK, or RPC.
+
+79
+00:03:33,200 --> 00:03:34,830
+Different names, same idea.
+
+80
+00:03:35,280 --> 00:03:40,750
+Each one exposes an interface, a set of
+little doors that let the agent read and
+change the app's internal state.
+
+81
+00:03:41,060 --> 00:03:44,550
+MCP, for example, is a standard way to
+plug AI tools into apps.
+
+82
+00:03:45,050 --> 00:03:45,940
+Problem solved?
+
+83
+00:03:46,390 --> 00:03:47,010
+Not quite.
+
+84
+00:03:47,220 --> 00:03:52,410
+The bridge was there, but the building on
+the other side was still designed for
+humans, not for agents.
+
+85
+00:03:52,910 --> 00:03:55,210
+Take one simple action: moving a clip.
+
+86
+00:03:55,450 --> 00:03:57,780
+A person just drags it along the timeline.
+
+87
+00:03:57,950 --> 00:03:59,120
+What should the agent do?
+
+88
+00:03:59,370 --> 00:04:01,310
+Fake a mouse drag, like a human would?
+
+89
+00:04:01,520 --> 00:04:06,270
+Or skip the screen and edit the data
+directly, setting the clip's position to
+1440?
+
+90
+00:04:06,270 --> 00:04:06,970
+Both work.
+
+91
+00:04:07,290 --> 00:04:08,470
+That's exactly the trouble.
+
+92
+00:04:08,970 --> 00:04:14,710
+For the same action, do you write two sets
+of logic, one for people and one for
+agents?
+
+93
+00:04:14,930 --> 00:04:15,680
+Or just one?
+
+94
+00:04:15,850 --> 00:04:20,570
+When a team starts arguing about that,
+it's a sign the architecture itself needs
+rethinking.
+
+95
+00:04:21,070 --> 00:04:25,090
+Software built for people, or software
+where people and agents are equals?
+
+96
+00:04:25,310 --> 00:04:27,280
+Some people were already working on this.
+
+97
+00:04:27,460 --> 00:04:32,690
+In early 2026, Dan Shipper at Every wrote
+a guide called "Agent-native
+Architectures."
+
+98
+00:04:32,880 --> 00:04:34,740
+Its first principle is called parity.
+
+99
+00:04:35,240 --> 00:04:40,800
+The idea: whatever a user can do through
+the interface, the agent should be able to
+do through tools.
+
+100
+00:04:41,130 --> 00:04:43,700
+The guide calls it the foundational
+principle.
+
+101
+00:04:43,990 --> 00:04:45,900
+Without it, nothing else matters.
+
+102
+00:04:46,190 --> 00:04:47,540
+And it gives a simple test.
+
+103
+00:04:47,900 --> 00:04:49,480
+Pick any action in the UI.
+
+104
+00:04:49,780 --> 00:04:50,740
+Can the agent do it?
+
+105
+00:04:51,240 --> 00:04:58,060
+Then Builder.io published a more
+engineering-minded take, "Agent-Native:
+The Next Architecture for Software."
+
+106
+00:04:58,230 --> 00:05:01,630
+Their rule: define each business action
+once, then share it.
+
+107
+00:05:01,800 --> 00:05:04,160
+Their example is replying to an email
+thread.
+
+108
+00:05:04,290 --> 00:05:07,750
+It takes an email ID and a message body,
+and saves the reply.
+
+109
+00:05:07,750 --> 00:05:10,970
+Written once, that single action can
+become six things.
+
+110
+00:05:11,130 --> 00:05:12,120
+A change on screen.
+
+111
+00:05:12,280 --> 00:05:13,610
+A tool the agent can call.
+
+112
+00:05:13,760 --> 00:05:15,500
+A web address other programs can hit.
+
+113
+00:05:15,650 --> 00:05:16,450
+A command you type.
+
+114
+00:05:16,680 --> 00:05:17,560
+An MCP tool.
+
+115
+00:05:17,670 --> 00:05:19,180
+Even a tool for other agents.
+
+116
+00:05:19,350 --> 00:05:24,630
+In their words, the capability is defined
+once, then exposed through every surface
+that needs it.
+
+117
+00:05:25,130 --> 00:05:27,080
+Bring that back to the video editor.
+
+118
+00:05:27,230 --> 00:05:28,530
+You write one function.
+
+119
+00:05:28,660 --> 00:05:29,680
+Call it moveClip.
+
+120
+00:05:29,940 --> 00:05:32,990
+When a person drags a clip, the UI calls
+moveClip.
+
+121
+00:05:33,160 --> 00:05:36,950
+When the agent moves a clip through MCP,
+it calls the same moveClip.
+
+122
+00:05:37,050 --> 00:05:38,820
+One action, multiple surfaces.
+
+123
+00:05:39,320 --> 00:05:41,350
+That's what "agent native" really means.
+
+124
+00:05:41,530 --> 00:05:43,970
+It's not bolting a chat window onto your
+app.
+
+125
+00:05:44,140 --> 00:05:47,930
+It's designing the whole architecture
+around the agent's needs from day one.
+
+126
+00:05:48,130 --> 00:05:48,860
+Sounds right?
+
+127
+00:05:49,030 --> 00:05:50,290
+The team thought so too.
+
+128
+00:05:50,460 --> 00:05:52,490
+Then came the loss you saw at the start.
+
+129
+00:05:52,990 --> 00:05:57,430
+Same model, same task, so why did Claude
+Code make the better video?
+
+130
+00:05:57,600 --> 00:05:59,590
+When the team dug in, they found out.
+
+131
+00:05:59,770 --> 00:06:04,830
+Their editor gave the agent a list of
+actions: cut, move, rearrange the
+timeline.
+
+132
+00:06:05,010 --> 00:06:08,510
+An action is just a ready-made operation
+the agent can call.
+
+133
+00:06:08,710 --> 00:06:11,870
+And there it is, the one missing feature:
+color grading.
+
+134
+00:06:12,370 --> 00:06:14,760
+The software itself could adjust color.
+
+135
+00:06:14,950 --> 00:06:17,570
+Nobody had wrapped that as an action for
+the agent.
+
+136
+00:06:17,740 --> 00:06:22,110
+So when the job needed color work, their
+agent looked for a tool and found nothing.
+
+137
+00:06:22,320 --> 00:06:23,680
+Claude Code didn't care.
+
+138
+00:06:23,830 --> 00:06:27,140
+It wrote a small Python script and fixed
+the color itself.
+
+139
+00:06:27,320 --> 00:06:29,120
+One agent waited for a menu.
+
+140
+00:06:29,270 --> 00:06:30,310
+The other one cooked.
+
+141
+00:06:30,810 --> 00:06:31,460
+Same model.
+
+142
+00:06:31,640 --> 00:06:33,010
+One could do it, one couldn't.
+
+143
+00:06:33,180 --> 00:06:36,410
+The difference: Claude Code can create its
+own tools.
+
+144
+00:06:36,790 --> 00:06:39,890
+Their agent could only use tools someone
+defined in advance.
+
+145
+00:06:40,030 --> 00:06:41,790
+And here's the counterintuitive part.
+
+146
+00:06:41,980 --> 00:06:46,820
+The action layer they designed so
+carefully had become the ceiling on the
+model's intelligence.
+
+147
+00:06:47,320 --> 00:06:49,250
+Sure, you could add a color action.
+
+148
+00:06:49,410 --> 00:06:51,290
+But what about the next model upgrade?
+
+149
+00:06:51,590 --> 00:06:53,450
+Color was an easy gap to spot.
+
+150
+00:06:53,620 --> 00:06:55,090
+Some gaps are invisible.
+
+151
+00:06:55,450 --> 00:06:56,180
+Take taste.
+
+152
+00:06:56,350 --> 00:06:59,330
+How would you know the model is showing
+its best visual judgment?
+
+153
+00:06:59,550 --> 00:07:01,630
+Imagine the video comes out a bit flat.
+
+154
+00:07:01,730 --> 00:07:03,900
+Would anything tell you a tool was
+missing?
+
+155
+00:07:04,230 --> 00:07:07,650
+Is the model not smart enough, or did you
+just not give it enough tools?
+
+156
+00:07:08,150 --> 00:07:13,770
+If your software has to keep adding
+actions just to keep up with the model,
+you're not getting the upgrade.
+
+157
+00:07:14,040 --> 00:07:14,870
+You're chasing it.
+
+158
+00:07:15,150 --> 00:07:15,940
+It's a treadmill.
+
+159
+00:07:16,250 --> 00:07:19,580
+You run faster every release and end up in
+the same spot.
+
+160
+00:07:20,080 --> 00:07:22,490
+Combining tools, or writing new ones?
+
+161
+00:07:22,590 --> 00:07:26,520
+Dan Shipper's guide has another idea,
+called emergent capability.
+
+162
+00:07:26,640 --> 00:07:32,350
+The agent accomplishes things you never
+explicitly designed for, by combining the
+tools it already has.
+
+163
+00:07:32,490 --> 00:07:34,620
+The guide describes it as a flywheel.
+
+164
+00:07:34,730 --> 00:07:36,700
+Build with small tools and parity.
+
+165
+00:07:36,810 --> 00:07:39,120
+Users ask for things you didn't
+anticipate.
+
+166
+00:07:39,260 --> 00:07:42,920
+The agent combines tools to handle them,
+or fails and reveals a gap.
+
+167
+00:07:43,070 --> 00:07:47,200
+You notice patterns, add tools or prompts
+for the common ones, and repeat.
+
+168
+00:07:47,700 --> 00:07:50,790
+Its test: can it handle open-ended
+requests in your domain?
+
+169
+00:07:51,290 --> 00:07:53,460
+The team pushes that one step further.
+
+170
+00:07:53,640 --> 00:07:57,130
+What if the agent doesn't just combine
+tools, but writes them?
+
+171
+00:07:57,320 --> 00:08:00,290
+Then do you really need to define every
+action up front?
+
+172
+00:08:00,490 --> 00:08:01,980
+Where should the abstraction stop?
+
+173
+00:08:02,480 --> 00:08:04,200
+Think about what an action really is.
+
+174
+00:08:04,410 --> 00:08:07,700
+It's a predefined rule for turning one
+state into the next.
+
+175
+00:08:07,860 --> 00:08:10,190
+New state equals f of current state.
+
+176
+00:08:10,450 --> 00:08:11,840
+Cut is one fixed f.
+
+177
+00:08:12,000 --> 00:08:12,970
+Move is another.
+
+178
+00:08:13,190 --> 00:08:15,120
+Rearranging the timeline is another.
+
+179
+00:08:15,290 --> 00:08:18,130
+Developers used to write every one of them
+ahead of time.
+
+180
+00:08:18,630 --> 00:08:20,680
+But agents can write code now.
+
+181
+00:08:20,810 --> 00:08:22,790
+So why not let the agent write f?
+
+182
+00:08:23,030 --> 00:08:25,860
+Say a user asks for a really complex edit.
+
+183
+00:08:26,030 --> 00:08:28,250
+The agent reads the project's current
+state.
+
+184
+00:08:28,440 --> 00:08:31,270
+It understands the data structures and the
+business code.
+
+185
+00:08:31,610 --> 00:08:34,120
+It calls the processing features that
+already exist.
+
+186
+00:08:34,530 --> 00:08:37,210
+Then it writes a short program that
+produces the new state.
+
+187
+00:08:37,710 --> 00:08:44,420
+If that new state follows your rules,
+passes validation, and renders correctly,
+why script every step in between?
+
+188
+00:08:44,750 --> 00:08:46,350
+You can still define some actions.
+
+189
+00:08:46,640 --> 00:08:48,490
+You just don't force the agent to use
+them.
+
+190
+00:08:48,760 --> 00:08:53,930
+Your real job is giving the agent an
+environment where it can write and run its
+own state changes.
+
+191
+00:08:54,430 --> 00:08:56,650
+The team calls this "state over action."
+
+192
+00:08:56,810 --> 00:09:00,410
+Developers define the state, the rules,
+and the safety boundary.
+
+193
+00:09:00,560 --> 00:09:03,490
+The agent decides how to get from one
+state to the next.
+
+194
+00:09:03,670 --> 00:09:07,300
+And no, that doesn't mean the agent gets
+to scribble all over your database.
+
+195
+00:09:07,500 --> 00:09:12,350
+Permissions, isolated transactions, state
+checks, and undo all stay in normal,
+predictable code.
+
+196
+00:09:12,850 --> 00:09:14,440
+So are actions useless now?
+
+197
+00:09:14,680 --> 00:09:15,400
+Not at all.
+
+198
+00:09:15,500 --> 00:09:17,030
+Watch how people use your app.
+
+199
+00:09:17,210 --> 00:09:22,020
+If the agent keeps writing the same
+function again and again, lock it in as an
+action.
+
+200
+00:09:22,210 --> 00:09:25,910
+The model has less text to churn through,
+and the action runs faster.
+
+201
+00:09:26,410 --> 00:09:27,630
+That's the core idea.
+
+202
+00:09:27,970 --> 00:09:31,020
+An action shouldn't be the limit of what
+the agent can do.
+
+203
+00:09:31,420 --> 00:09:34,750
+It should be the result of optimizing what
+it already does.
+
+204
+00:09:35,250 --> 00:09:37,260
+The team ends with a bold prediction.
+
+205
+00:09:37,520 --> 00:09:41,590
+The agent inside future software may
+simply be a general coding agent.
+
+206
+00:09:41,960 --> 00:09:47,550
+It reads the source code it's authorized
+to see, understands the business, and
+reads and writes the app's live state.
+
+207
+00:09:48,010 --> 00:09:50,170
+All of it inside the same boundary from
+before.
+
+208
+00:09:50,650 --> 00:09:54,730
+Permissions, validation, and undo are
+still guaranteed by deterministic code.
+
+209
+00:09:55,230 --> 00:09:56,970
+That gives your software two loops.
+
+210
+00:09:57,130 --> 00:10:00,780
+Loop one: every time the model upgrades,
+your software gets stronger.
+
+211
+00:10:01,000 --> 00:10:06,260
+Loop two: as people use it, the agent
+keeps what works, so later tasks get
+faster.
+
+212
+00:10:06,450 --> 00:10:10,700
+You stop rewriting the harness for every
+model, and stop adding actions for every
+release.
+
+213
+00:10:10,990 --> 00:10:12,530
+Your workload actually shrinks.
+
+214
+00:10:13,030 --> 00:10:14,810
+Look at the path this team walked.
+
+215
+00:10:15,160 --> 00:10:16,560
+First a custom agent.
+
+216
+00:10:16,810 --> 00:10:18,120
+Then a bridge into the app.
+
+217
+00:10:18,630 --> 00:10:20,390
+Then one action with many doors.
+
+218
+00:10:20,730 --> 00:10:23,290
+Then a missing color button that showed
+the real limit.
+
+219
+00:10:23,600 --> 00:10:25,280
+And finally, state over action.
+
+220
+00:10:25,630 --> 00:10:27,250
+Back to that loss at the start.
+
+221
+00:10:27,470 --> 00:10:30,770
+On raw intelligence, it's very hard to
+outrun the model companies.
+
+222
+00:10:31,110 --> 00:10:33,260
+A lot of very smart people are racing
+there.
+
+223
+00:10:33,360 --> 00:10:36,060
+So don't enter that race, and don't
+pretend you'll win it.
+
+224
+00:10:36,410 --> 00:10:38,600
+Let the model makers handle getting
+smarter.
+
+225
+00:10:38,940 --> 00:10:41,620
+Your job is building software that catches
+every upgrade.
+
+226
+00:10:42,000 --> 00:10:44,810
+Don't let today's architecture become
+tomorrow's technical debt.
+
+227
+00:10:45,310 --> 00:10:46,370
+So here's my question.
+
+228
+00:10:46,370 --> 00:10:48,960
+In your app, what's the missing
+color-grade button?
+
+229
+00:10:49,260 --> 00:10:52,300
+Would you add one more action, or let the
+agent write it?
+
+230
+00:10:52,660 --> 00:10:53,710
+Tell me in the comments.
+
+231
+00:10:58,310 --> 00:11:04,600
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+232
+00:11:04,600 --> 00:11:08,080
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+233
+00:11:08,080 --> 00:11:09,146
+See you next time.

@@ -1,0 +1,37 @@
+Agent native apps can still lose to plain Claude Code. One team plugged the same new model into its own video-editing agent, ran the same task, and still lost, all because of one missing feature.
+Here's the AI agent architecture lesson behind it, explained step by step.
+
+• Code vs state: why Claude Code agents can edit your source code but can't see what your running app is holding right now.
+• Agent native architecture: Dan Shipper's parity principle and Builder.io's "define each action once" idea, with one moveClip function behind both the UI and MCP.
+• The missing color-grade action: when a custom AI agent can only use predefined tools, the action layer becomes the ceiling on the model.
+• State over action: let the agent write the function, New state = f(current state), while permissions, validation, and undo stay in normal code.
+• Two loops for agent native software: every model upgrade makes it stronger, and repeated work gets locked in as faster actions.
+
+Watch next
+• How one builder merged 2,500 AI PRs in a month: https://youtu.be/VF3tXDc4A1s
+• Why your Codex briefs shouldn't look like ChatGPT prompts: https://youtu.be/thaRy7NHyN8
+• More breakdowns like this in the "AI Coding Workflows from Top Builders" playlist: https://www.youtube.com/playlist?list=PLTNDxc7H9mEk
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Same Model, Still Lost to Claude Code
+0:26 60% to 90%: Why Custom Agents Get Erased
+2:02 Code vs State: Why Agents Can't Get In
+3:24 Build a Bridge: MCP, CLI, SDK, RPC
+4:21 Agent Native Architecture and Parity
+5:52 The Missing Color-Grade Action
+7:20 Let the Agent Write the Function
+9:12 State Over Action: Two Loops
+10:13 Build Software That Catches Upgrades
+
+Sources
+• Dan Shipper, "Agent-native Architectures," Every: https://every.to/guides/agent-native
+• Vishwas Gopinath, "Agent-Native: The Next Architecture for Software," Builder.io (May 8, 2026)
+
+Notes
+The video-editing team's story is retold from the team's own account; no scores, task details, or side-by-side outputs were published. The 60% to 70% to 90% example is the kind of story builders tell, not a named benchmark. The editor screens, the moveClip function, the 1440 position, and the color-grade script are illustrations made for this video, not recordings of real software. Models and tools change over time.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#AgentNative #ClaudeCode #AIAgents #AIAgentArchitecture
