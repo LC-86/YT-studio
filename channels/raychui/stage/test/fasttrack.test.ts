@@ -164,12 +164,12 @@ describe("fasttrack build：模板数据 → 底座数据", () => {
     spec.script = path.join(FIX, "script.txt");
     spec.words = path.join(FIX, "words.json");
     spec.window.to = 20;
-    spec.images = {
+    Object.assign(spec.images, {
       a: {swatch: "neon-gradient", text: "A"},
       b: {swatch: "cream-italic", text: "B"},
       c: {swatch: "brutalist", text: "C"},
       face: {swatch: "cream-italic", text: "@someone"},
-    };
+    });
     const step = (tick: string, image: string, at: number) => ({tick, label: tick, image, at: `=${at}`, labelAt: `=${at + 0.3}`, enter: "pop"});
     spec.stations.push({
       id: "T",
@@ -197,6 +197,92 @@ describe("fasttrack build：模板数据 → 底座数据", () => {
     const props = JSON.parse(readFileSync(path.join(dir, "o2", "props.json"), "utf8"));
     expect(JSON.stringify(props)).toMatch(/img-face-/);
     expect(readFileSync(path.join(dir, "o2", "layout.json"), "utf8")).toMatch(/img-face-/);
+  });
+
+  it("记分板每张卡都要有画（mockup 或 image），不许空卡；写了 image 画面上有这张图", () => {
+    const spec = JSON.parse(readFileSync(path.join(FIX, "spec.json"), "utf8"));
+    spec.script = path.join(FIX, "script.txt");
+    spec.words = path.join(FIX, "words.json");
+    delete spec.stations[1].data.contestants[1].image;
+    const dir = tmp();
+    writeFileSync(path.join(dir, "blank.json"), JSON.stringify(spec));
+    const r = run("fasttrack", ["build", "--spec", path.join(dir, "blank.json"), "--out", path.join(dir, "o")]);
+    expect(r.status, r.stderr).toBe(1);
+    expect(r.stderr).toMatch(/contestants\.1|contestants\[1\]/);
+    expect(r.stderr).toMatch(/空卡/);
+    // 夹具里第二张卡写了 image：画面数据里有这张图
+    expect(JSON.stringify(layout)).toMatch(/img-skill-/);
+  });
+
+  it("结尾问句（fan.focusAt）：新卡移到内容区中间并放大，旧内容缩小退到右边、不和新卡叠", () => {
+    const spec = JSON.parse(readFileSync(path.join(FIX, "spec.json"), "utf8"));
+    spec.script = path.join(FIX, "script.txt");
+    spec.words = path.join(FIX, "words.json");
+    spec.window.to = 20;
+    Object.assign(spec.images, {
+      a: {swatch: "neon-gradient", text: "A"},
+      b: {swatch: "cream-italic", text: "B"},
+      c: {swatch: "brutalist", text: "C"},
+    });
+    const step = (tick: string, image: string, at: number) => ({tick, label: tick, image, at: `=${at}`, labelAt: `=${at + 0.3}`, enter: "pop"});
+    spec.stations.push({
+      id: "T",
+      template: "steps",
+      links: "接记分板",
+      data: {
+        variant: "timeline",
+        label: {text: "BY YEAR", at: "=15.6"},
+        rulerAt: "=15.8",
+        steps: [step("2022", "a", 16.2), step("2025", "b", 16.6), step("2026", "c", 17)],
+        quote: {variant: "number", source_kind: "doc", title: "TELLS", number: "67", attribution: "— a catalog", at: "=17.2", attributionAt: "=17.4", numberAt: "=17.6"},
+        next: {arrowAt: "=17.9", stack: {text: "NEW?", at: "=18.1"}, fan: {images: ["a", "b", "c", "a", "b"], at: "=18.4", focusAt: "=19.0"}},
+        ask: {question: "WHO DID THESE?", at: "=19.3"},
+      },
+    });
+    spec.moves.push({id: "toT", to: "T", start: "=10.8"});
+    spec.zig = spec.zig.filter((z: {at: string}) => z.at !== "P02:weigh-0.1");
+    const dir = tmp();
+    writeFileSync(path.join(dir, "focus.json"), JSON.stringify(spec));
+    const r = run("fasttrack", ["build", "--spec", path.join(dir, "focus.json"), "--out", path.join(dir, "o")]);
+    expect(r.status, r.stderr).toBe(0);
+    const lay = JSON.parse(readFileSync(path.join(dir, "o", "layout.json"), "utf8"));
+    const st = lay.stations.find((x: any) => x.id === "T");
+    const last = (tr: any, base: number) => (tr?.keys ? tr.keys[tr.keys.length - 1].v : base);
+    const lastT = (tr: any) => (tr?.keys ? tr.keys[tr.keys.length - 1].t : 0);
+    // 停住后的画面框（画面像素，相对本站内容区）：CSS 先平移再绕中心缩放
+    const finalBox = (el: any) => {
+      const k = last(el.scale, 1);
+      const cx = (el.x + el.width / 2 + last(el.translateX, 0)) * SCREEN;
+      const cy = (el.y + el.height / 2 + last(el.translateY, 0)) * SCREEN;
+      const w = el.width * k * SCREEN;
+      const h = el.height * k * SCREEN;
+      return {x: cx - w / 2, y: cy - h / 2, width: w, height: h, cx, cy};
+    };
+    const firstBox = (el: any) => ({width: el.width * (el.scale?.keys ? el.scale.keys[0].v : 1) * SCREEN});
+    const fan = st.elements.find((e: any) => e.id === "T-fan");
+    const old = st.elements.find((e: any) => e.id === "T-recede");
+    expect(fan, "有 T-fan").toBeTruthy();
+    expect(old, "旧内容收进 T-recede").toBeTruthy();
+    for (const tr of [fan.scale, fan.translateX, old.scale, old.translateX]) expect(lastT(tr)).toBeLessThanOrEqual(19.0 + 1);
+    const f = finalBox(fan);
+    const o = finalBox(old);
+    expect(f.width).toBeGreaterThanOrEqual(1.5 * firstBox(fan).width);
+    expect(f.cx).toBeGreaterThan(520);
+    expect(f.cx).toBeLessThan(1010);
+    expect(f.cy).toBeGreaterThan(250);
+    expect(f.cy).toBeLessThan(520);
+    expect(last(old.scale, 1)).toBeLessThanOrEqual(0.5);
+    expect(o.x).toBeGreaterThanOrEqual(f.x + f.width);
+    expect(o.x + o.width).toBeLessThanOrEqual(1500.5);
+    // 旧内容里有年份卡和「67」
+    expect(JSON.stringify(old)).toMatch(/T-slot-0/);
+    expect(JSON.stringify(old)).toMatch(/T-number"/);
+    // 不写 focusAt 就不动
+    delete spec.stations[2].data.next.fan.focusAt;
+    writeFileSync(path.join(dir, "plain.json"), JSON.stringify(spec));
+    const r2 = run("fasttrack", ["build", "--spec", path.join(dir, "plain.json"), "--out", path.join(dir, "o2")]);
+    expect(r2.status, r2.stderr).toBe(0);
+    expect(readFileSync(path.join(dir, "o2", "layout.json"), "utf8")).not.toMatch(/T-recede/);
   });
 
   it("片中订阅贴纸：停住时在画面右上 x 1600–1860、y 40–120，屏上 ≤ 8 秒，要有小炸 point 引出", () => {

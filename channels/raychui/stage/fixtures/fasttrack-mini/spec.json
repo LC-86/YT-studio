@@ -28,6 +28,12 @@
       "pricing": 3
     }
   },
+  "images": {
+    "skill": {
+      "swatch": "cream-italic",
+      "text": "Nightwatch"
+    }
+  },
   "stations": [
     {
       "id": "H",
@@ -79,7 +85,8 @@
           {
             "name": "WITH THE SKILL",
             "value": "1 HR+",
-            "at": "P02:skill"
+            "at": "P02:skill",
+            "image": "skill"
           }
         ],
         "vsAt": "P02:weigh",

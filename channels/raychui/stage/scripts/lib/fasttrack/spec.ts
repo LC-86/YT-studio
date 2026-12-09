@@ -52,8 +52,16 @@ export const scoreboardSchema = z.strictObject({
   title: text,
   evidence: z.enum(["REPORTED", "ILLUSTRATION"]),
   at: T,
-  /** 选手卡上可贴上一站主角的小样（V15：沿用上一站的东西） */
-  contestants: z.array(z.strictObject({name: text, value: text, at: T, mockup: text.optional()})).length(2),
+  /** 每张选手卡都要有画，不许空卡：mockup 贴上一站主角的小样（V15：沿用上一站的东西），或 image 贴 images 里的一张图；二选一 */
+  contestants: z
+    .array(
+      z
+        .strictObject({name: text, value: text, at: T, mockup: text.optional(), image: text.optional()})
+        .refine((p) => Boolean(p.mockup) !== Boolean(p.image), {
+          message: "记分板选手卡不许空卡：mockup（示意网页）和 image（images 里的图）写且只写一个",
+        }),
+    )
+    .length(2),
   vsAt: T,
   bar: z
     .strictObject({
@@ -76,7 +84,8 @@ export const quoteSchema = z.strictObject({
   at: T,
   attributionAt: T,
   numberAt: T,
-  waveAt: T,
+  /** 数字下的波浪线，可不写 */
+  waveAt: T.optional(),
 }).refine((q) => q.source_kind !== "personal" || q.avatar, {
   message: "出处是个人渠道（source_kind personal）要配头像：写 avatar（images 里的图名）",
   path: ["avatar"],
@@ -107,7 +116,8 @@ export const stepsSchema = z.strictObject({
     .strictObject({
       arrowAt: T,
       stack: z.strictObject({text, at: T}),
-      fan: z.strictObject({images: z.array(text).length(5), at: T}),
+      /** focusAt：问到这组新卡时，新卡移到内容区中间放大，前面的旧内容缩小退到右边（A03 V13：问到什么就看什么） */
+      fan: z.strictObject({images: z.array(text).length(5), at: T, focusAt: T.optional()}),
     })
     .optional(),
   quote: quoteSchema.optional(),

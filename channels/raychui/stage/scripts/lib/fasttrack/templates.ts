@@ -306,6 +306,20 @@ const thumb = (c: Ctx, field: string, mockup: string, x: number, y: number, w: n
   return {type: "image", src, x, y, width: w, height: Math.round(w * full)};
 };
 
+/** 选手卡上缩略图的高（和示意网页小样一样高，两张卡对齐） */
+const THUMB_H = Math.round((260 * (MOCKUP.content.height + MOCKUP.bar + MOCKUP.edge * 2)) / (MOCKUP.content.width + MOCKUP.edge * 2));
+
+/** 结尾聚焦（steps.next.fan.focusAt）：新卡到内容区中间偏左放大，旧内容缩小退到右边，两块不叠；0.7 秒走完 */
+const FOCUS = {
+  dur: 0.7,
+  fanScale: 1.6,
+  fanCenter: {x: 640, y: 400},
+  area: {x: 30, y: 30, width: 1470, height: 705}, // 旧内容那一组的框＝内容区
+  oldScale: 0.36,
+  oldOpacity: 0.7,
+  oldCenter: {x: 1230, y: 400},
+};
+
 // ---------------------------------------------------------------- 模板 2 对比记分板
 export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
   const {kit} = c;
@@ -341,7 +355,9 @@ export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
         rotate: i ? 1.2 : -1.4,
         children: [
           text(kit, `contestants[${i}].name`, p.name, {x: 20, y: 26, family: "marker", size: S.nameFont, width: S.width - 40, align: "center"}),
-          ...(p.mockup ? [thumb(c, `contestants[${i}].mockup`, p.mockup, (S.width - 260) / 2, 86, 260)] : []),
+          p.mockup
+            ? thumb(c, `contestants[${i}].mockup`, p.mockup, (S.width - 260) / 2, 86, 260)
+            : {type: "image", src: image(c, `contestants[${i}].image`, p.image!, 260, THUMB_H), x: (S.width - 260) / 2, y: 86, width: 260, height: THUMB_H},
         ],
       }),
     ),
@@ -429,6 +445,7 @@ export const steps = (d: StepsData, c: Ctx): Built => {
     els.push({...paper(kit, {id: id("chapter-title"), paper: "news", x: 168, y: 34, w: cw, h: 70, seed: 92, rotate: -0.8, children: [text(kit, "chapter.title", d.chapter.title, {x: 22, y: 12, family: "marker", size: SIZE.chapterTitle.font, width: cw - 44})]}), ...show(tat), ...wipe(tat, 0.8)});
     kit.size(id("chapter-title"), "cardTitle", cw, 70, SIZE.chapterTitle.font);
   }
+  const head = els.length; // 章节页签和标题：结尾聚焦时不跟着退
   const lat = c.t("label.at", d.label.at);
   const lw = Math.min(560, textWidth(d.label.text, "marker", SIZE.label.font) + 60);
   els.push({...paper(kit, {id: id("label"), paper: "news", x: 40, y: 128, w: lw, h: 58, seed: 93, rotate: 1, tapes: 1, children: [text(kit, "label.text", d.label.text, {x: 26, y: 8, family: "marker", size: SIZE.label.font, width: lw - 52})]}), ...show(lat), ...wipe(lat, 0.6)});
@@ -506,8 +523,10 @@ export const steps = (d: StepsData, c: Ctx): Built => {
     kit.fit("quote.number", q.number, "marker", numberFont, 200);
     els.push({type: "group", id: id("number"), x: x + 30, y: y + 50, width: 200, height: 140, ...show(nat), ...pop(nat, 1.3), children: [text(kit, "quote.number", q.number, {x: 0, y: 0, family: "marker", size: numberFont, color: SIZE.ink})]});
     kit.size(id("number"), "key", 200, 140, numberFont);
-    const wat = c.t("quote.waveAt", q.waveAt);
-    els.push({...ink({id: id("number-wave"), x: x + 30, y: y + 178, w: 180, h: 30, d: ["M4 16 C24 2 40 30 60 16 C80 2 96 30 116 16 C136 2 152 30 176 14"], stroke: 5, draw: draw(wat, 0.4)}), ...show(wat)});
+    if (q.waveAt !== undefined) {
+      const wat = c.t("quote.waveAt", q.waveAt);
+      els.push({...ink({id: id("number-wave"), x: x + 30, y: y + 178, w: 180, h: 30, d: ["M4 16 C24 2 40 30 60 16 C80 2 96 30 116 16 C136 2 152 30 176 14"], stroke: 5, draw: draw(wat, 0.4)}), ...show(wat)});
+    }
     const aat = c.t("quote.attributionAt", q.attributionAt);
     const aw = Math.min(420, textWidth(q.attribution, "hand", SIZE.attribution.font) + 50);
     els.push({...paper(kit, {id: id("attribution"), paper: "news", x: x + w - aw - 10, y: y + h - 26, w: aw, h: 50, seed: 112, rotate: -2, tapes: 1, children: [text(kit, "quote.attribution", q.attribution, {x: 22, y: 6, family: "hand", size: SIZE.attribution.font, width: aw - 40})]}), ...show(aat), ...wipe(aat, 0.6)});
@@ -542,23 +561,52 @@ export const steps = (d: StepsData, c: Ctx): Built => {
         paper(kit, {id: id("stack-0"), paper: "kraft", x: 0, y: 0, w: sw, h: sh, seed: 123, rotate: 0.8, tapes: 1, children: [text(kit, "next.stack.text", n.stack.text, {x: 0, y: 80, family: "marker", size: SIZE.label.font, width: sw, align: "center"})]}),
       ],
     });
-    const pw = 118;
-    const ph = 184;
-    const fanW = 360;
+    // 扇形新卡：写了 focusAt 就按放大后的尺寸出图（放大后不糊），出场时先缩成原来大小
+    const fo = n.fan.focusAt === undefined ? undefined : c.t("next.fan.focusAt", n.fan.focusAt);
+    const k = fo === undefined ? 1 : FOCUS.fanScale;
+    const pw = Math.round(118 * k);
+    const ph = Math.round(184 * k);
+    const fanW = 360 * k;
+    const fanH = 250 * k;
+    const home = {cx: 26 + 180, cy: cardY + 125}; // 出场时扇形的中心
+    const enter = {translateX: keys([fat, 40], [fat + 0.6, 0, "cubic"]), rotate: keys([fat, 8], [fat + 0.6, 0, "cubic"])};
+    const focus =
+      fo === undefined
+        ? enter
+        : {
+            translateX: keys([fat, 40], [fat + 0.6, 0, "cubic"], ...(fo > fat + 0.6 ? [[fo, 0] as [number, number]] : []), [fo + FOCUS.dur, FOCUS.fanCenter.x - home.cx, "cubic"]),
+            translateY: keys([fo, 0], [fo + FOCUS.dur, FOCUS.fanCenter.y - home.cy, "cubic"]),
+            rotate: enter.rotate,
+            scale: keys([fat, 1 / k], [fo, 1 / k], [fo + FOCUS.dur, 1, "cubic"]),
+          };
+    if (fo !== undefined) {
+      if (fo < fat + 0.6) kit.fail("next.fan.focusAt", "要等新卡出场完（fan.at 之后 0.6 秒）再聚焦");
+      // 旧内容（年份卡、尺子、引用卡、箭头那摞）收进一组，一起缩小、往右退、变淡
+      const old = els.splice(head).map((e) => ({...e, x: (e.x as number) - FOCUS.area.x, y: (e.y as number) - FOCUS.area.y}));
+      els.push({
+        type: "group",
+        id: id("recede"),
+        ...FOCUS.area,
+        scale: keys([fo, 1], [fo + FOCUS.dur, FOCUS.oldScale, "cubic"]),
+        opacity: keys([fo, 1], [fo + FOCUS.dur, FOCUS.oldOpacity, "cubic"]),
+        translateX: keys([fo, 0], [fo + FOCUS.dur, FOCUS.oldCenter.x - (FOCUS.area.x + FOCUS.area.width / 2), "cubic"]),
+        translateY: keys([fo, 0], [fo + FOCUS.dur, FOCUS.oldCenter.y - (FOCUS.area.y + FOCUS.area.height / 2), "cubic"]),
+        children: old,
+      });
+    }
     els.push({
       type: "group",
       id: id("fan"),
-      x: 26,
-      y: cardY,
+      x: home.cx - fanW / 2,
+      y: home.cy - fanH / 2,
       width: fanW,
-      height: 250,
+      height: fanH,
       ...show(fat),
-      translateX: keys([fat, 40], [fat + 0.6, 0, "cubic"]),
-      rotate: keys([fat, 8], [fat + 0.6, 0, "cubic"]),
+      ...focus,
       children: n.fan.images.map((im, i) => ({
         type: "group",
-        x: 10 + i * 56,
-        y: 20 + Math.abs(i - 2) * 14,
+        x: (10 + i * 56) * k,
+        y: (20 + Math.abs(i - 2) * 14) * k,
         width: pw,
         height: ph,
         rotate: (i - 2) * 6,

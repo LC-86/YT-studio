@@ -20,6 +20,7 @@
     "y22": {"swatch": "neon-gradient", "text": "Ship faster"},
     "y25": {"swatch": "cream-italic", "text": "A quieter web"},
     "y26": {"swatch": "brutalist", "text": "BUILD LOUD"},
+    "skill": {"swatch": "cream-italic", "text": "Nightwatch"},
     "ex1": {"src": "episodes/02-impeccable/assets/B2-ex1.png", "crop": [0, 0, 494, 772]},
     "ex2": {"src": "episodes/02-impeccable/assets/B2-ex2.png", "crop": [0, 0, 494, 772]},
     "ex3": {"src": "episodes/02-impeccable/assets/B2-ex3.png", "crop": [0, 0, 494, 772]},
@@ -70,7 +71,7 @@
         "at": "P04:designer",
         "contestants": [
           {"name": "PLAIN PAGE", "value": "~2 MIN", "at": "P04:two", "mockup": "nightwatch"},
-          {"name": "WITH THE SKILL", "value": "1 HR+", "at": "P04:hour"}
+          {"name": "WITH THE SKILL", "value": "1 HR+", "at": "P04:hour", "image": "skill"}
         ],
         "vsAt": "P04:cost",
         "bar": {
@@ -100,7 +101,7 @@
         "next": {
           "arrowAt": "P06:moved",
           "stack": {"text": "NEW HABITS?", "at": "P06:new"},
-          "fan": {"images": ["ex1", "ex2", "ex3", "ex4", "ex5"], "at": "P07:these"}
+          "fan": {"images": ["ex1", "ex2", "ex3", "ex4", "ex5"], "at": "P07:these", "focusAt": "P07:these+0.6"}
         },
         "quote": {
           "variant": "number",
@@ -110,8 +111,7 @@
           "attribution": "— Impeccable catalog",
           "at": "P06:catalog",
           "attributionAt": "P06:tells",
-          "numberAt": "P06:sixty-seven",
-          "waveAt": "P06:sixty-seven+0.4"
+          "numberAt": "P06:sixty-seven"
         },
         "ask": {"question": "WHO DID THESE?", "highlight": "WHO", "at": "P07:Who", "highlightAt": "P07:made"}
       }
