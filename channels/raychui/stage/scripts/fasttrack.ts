@@ -1,14 +1,14 @@
 // 快轨模板（A04 快轨制作卡、A05）：
 //   npm run fasttrack -- build --spec <spec.json> --out <数据目录>     模板数据 → layout.json、route.json、words.json（底座直接渲染），
 //                                                                      外加 props.json（本期要做的纸张和道具贴图，交 fasttrack/tools/make_props.py）和 sizes.json（屏上尺寸清单）
-//   npm run fasttrack -- plan --minutes 13 [--stations 30] [--chapters 7] [--json]   全片结构：章节、片中订阅句、片尾留位、画布格数
+//   npm run fasttrack -- plan --minutes 10 [--stations 23] [--chapters 7] [--json]   全片结构：章节、片中订阅句、片尾留位、画布格数
 // 退出码：0 成功；1 模板数据不合法（列出原因，不写文件）；2 用法错。
 import {mkdirSync, writeFileSync} from "node:fs";
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {validateEpisode, formatProblems} from "../src/contract/validate";
 import {build, SpecError} from "./lib/fasttrack/build";
-import {plan} from "./lib/fasttrack/plan";
+import {LENGTH_MINUTES, plan} from "./lib/fasttrack/plan";
 
 const [cmd, ...rest] = process.argv.slice(2);
 const usage = "用法：npm run fasttrack -- build --spec <spec.json> --out <目录> ｜ plan --minutes <分钟> [--stations N] [--chapters N] [--json]";
@@ -51,6 +51,11 @@ if (cmd === "build") {
   if (!Number.isFinite(minutes) || minutes <= 1) {
     console.error(usage);
     process.exit(2);
+  }
+  if (minutes < LENGTH_MINUTES.min || minutes > LENGTH_MINUTES.max) {
+    const why = minutes < LENGTH_MINUTES.min ? `低于下限 ${LENGTH_MINUTES.min} 分钟` : `超过上限 ${LENGTH_MINUTES.max} 分钟`;
+    console.error(`不通过：片长 ${minutes} 分钟，${why}（频道档案：${LENGTH_MINUTES.min}–${LENGTH_MINUTES.max} 分钟，按内容定，${LENGTH_MINUTES.target} 分钟左右即可）`);
+    process.exit(1);
   }
   const p = plan(minutes, a.stations ? Number(a.stations) : undefined, a.chapters ? Number(a.chapters) : undefined);
   if (a.json) console.log(JSON.stringify(p, null, 1));

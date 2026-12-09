@@ -453,4 +453,28 @@ describe("fasttrack plan：全片结构模板", () => {
     expect(p.endScreen.subscribe.from).toBeCloseTo(p.outro.to - 8.5, 6);
     expect(p.endScreen.video.from).toBeCloseTo(p.outro.to - 8.0, 6);
   });
+
+  it("片长下限 9 分钟：8.9 分钟报不通过（退出码 1），9 分钟照常排", () => {
+    const short = run("fasttrack", ["plan", "--minutes", "8.9", "--json"]);
+    expect(short.status).toBe(1);
+    expect(short.stdout).toBe("");
+    expect(short.stderr).toContain("不通过");
+    expect(short.stderr).toContain("9 分钟");
+    const ok = run("fasttrack", ["plan", "--minutes", "9", "--json"]);
+    expect(ok.stderr).toBe("");
+    expect(ok.status).toBe(0);
+    expect(JSON.parse(ok.stdout).total).toBe(540);
+  });
+
+  it("片长上限 15 分钟：15.1 分钟报不通过（退出码 1），15 分钟照常排", () => {
+    const long = run("fasttrack", ["plan", "--minutes", "15.1", "--json"]);
+    expect(long.status).toBe(1);
+    expect(long.stdout).toBe("");
+    expect(long.stderr).toContain("不通过");
+    expect(long.stderr).toContain("15 分钟");
+    const ok = run("fasttrack", ["plan", "--minutes", "15", "--json"]);
+    expect(ok.stderr).toBe("");
+    expect(ok.status).toBe(0);
+    expect(JSON.parse(ok.stdout).total).toBe(900);
+  });
 });
