@@ -22,9 +22,9 @@ class AnalyticsTest(unittest.TestCase):
                             "publishedAt": "2026-12-01T01:00:00Z"}, "status": {"privacyStatus": "public"}}]},
             ]
             api.report.side_effect = [
-                [{"creatorContentType": "SHORTS", "estimatedMinutesWatched": 6000},
-                 {"creatorContentType": "VIDEO_ON_DEMAND", "estimatedMinutesWatched": 120}],
-                [{"creatorContentType": "SHORTS", "views": 300}],
+                [{"creatorContentType": "shorts", "estimatedMinutesWatched": 6000},
+                 {"creatorContentType": "videoOnDemand", "estimatedMinutesWatched": 120}],
+                [{"creatorContentType": "shorts", "views": 300}],
                 [{"day": "2026-12-05", "views": 1}],
                 [{"views": 40}],
             ]

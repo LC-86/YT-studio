@@ -84,9 +84,10 @@ def collect(api: yt.YouTube, end: date, ids: list[str], since: date | None) -> d
     shorts_start = end - timedelta(days=89)
     long_rows = report(api, year_start, end, "estimatedMinutesWatched", dimensions="creatorContentType")
     short_rows = report(api, shorts_start, end, "views", dimensions="creatorContentType")
+    # 实际返回 videoOnDemand / shorts，文档使用 VIDEO_ON_DEMAND / SHORTS。
     minutes = next((row["estimatedMinutesWatched"] for row in long_rows
-                    if row["creatorContentType"] == "VIDEO_ON_DEMAND"), None)
-    shorts = next((row["views"] for row in short_rows if row["creatorContentType"] == "SHORTS"), None)
+                    if row["creatorContentType"] in ("videoOnDemand", "VIDEO_ON_DEMAND")), None)
+    shorts = next((row["views"] for row in short_rows if row["creatorContentType"] in ("shorts", "SHORTS")), None)
     result.update(
         longVideoWatchHours12Months={"startDate": year_start.isoformat(), "endDate": end.isoformat(),
                                      "hours": round(minutes / 60, 2) if minutes is not None else None},
