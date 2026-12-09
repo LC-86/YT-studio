@@ -8,7 +8,7 @@ Every time Sam finishes a change, Claude Code starts the app on the laptop. A br
 
 This is one of the most common first mistakes for people building with AI. We're used to copying an address and sharing it. But localhost 3000 and an address like google.com are completely different things.
 
-In other words, the computer you're sitting at right now. When you type it in, the browser doesn't go out to the internet at all. It turns around and asks its own computer: is anything open behind door 3000? On Sam's laptop, the answer is yes. That's the app Claude Code started in the terminal. Close the terminal, and it's gone.
+Localhost is the computer you're sitting at right now. When you type it in, the browser doesn't go out to the internet at all. It turns around and asks its own computer: is anything open behind door 3000? On Sam's laptop, the answer is yes. That's the app Claude Code started in the terminal. Close the terminal, and it's gone.
 
 Now run the same thing on the friend's phone. Their browser makes exactly the same move. It asks the phone itself: is anything open behind door 3000? But that phone has never seen Sam's app. So nothing loads. Localhost isn't your app's public address. It's more like a note to the device itself. Whoever opens the link, their browser asks their own device.
 
