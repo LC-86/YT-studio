@@ -18,6 +18,7 @@ import {
   pop,
   roughBox,
   roughEllipse,
+  roughLoop,
   show,
   slide,
   text,
@@ -27,9 +28,9 @@ import {
 export type Ctx = {kit: Kit; t: (field: string, v: string | number) => number; mockups: Record<string, Mockup>; images: Record<string, Record<string, unknown>>; first: boolean};
 
 /** 本期道具图：按要摆的宽高裁好（居中裁成同样的宽高比） */
-const image = (c: Ctx, field: string, name: string, w: number, h: number): string => {
+const image = (c: Ctx, field: string, name: string, w: number, h: number, extra: Record<string, unknown> = {}): string => {
   const im = c.images[name] ?? c.kit.fail(field, `没有叫 "${name}" 的图（写在 images 里）`);
-  return c.kit.prop(`img-${name}-${Math.round(w)}x${Math.round(h)}`, {kind: "image", ...im, width: Math.round(w), height: Math.round(h)});
+  return c.kit.prop(`img-${name}-${Math.round(w)}x${Math.round(h)}`, {kind: "image", ...im, width: Math.round(w), height: Math.round(h), ...extra});
 };
 export type Built = {elements: El[]; entrance?: {start: number; end: number; fromX: number}};
 
@@ -227,31 +228,34 @@ export const hook = (d: HookData, c: Ctx): Built => {
   // 换名条：三张新闻纸条叠放在左下，划掉的用珊瑚线
   if (d.swap) {
     const at = c.t("swap.at", d.swap.at);
-    const nw = SIZE.nameStrip.width;
-    const nh = SIZE.nameStrip.height;
-    const top = ky2 + 128;
+    const {width: nw, height: nh, gap, tilt} = SIZE.nameStrip;
+    const top = ky2 + 118;
+    // 相邻两条的间距：条高 + gap + 两条倾斜各自多出来的半宽 × sin（按倾斜算上下沿，互不压字）
+    const lean = (r: number) => (nw / 2) * Math.abs(Math.sin((r * Math.PI) / 180)) + (nh / 2) * (1 - Math.cos((r * Math.PI) / 180));
+    const ys = [0];
+    for (let i = 1; i < 3; i++) ys.push(Math.ceil(ys[i - 1] + nh + gap + lean(tilt[i - 1]) + lean(tilt[i])));
     const strips = d.swap.names.map((n, i) =>
       paper(kit, {
         id: `H-name-${i}`,
         paper: "news",
         x: 0 + i * 18,
-        y: i * 44,
+        y: ys[i],
         w: nw,
         h: nh,
         seed: 31 + i,
-        rotate: [-2, 1.5, -1][i],
+        rotate: tilt[i],
         tapes: 1,
-        children: [text(kit, `swap.names[${i}]`, n, {x: 24, y: 10, family: "marker", size: SIZE.nameStrip.font, width: nw - 48})],
+        children: [text(kit, `swap.names[${i}]`, n, {x: 24, y: Math.round((nh - SIZE.nameStrip.font * 1.15) / 2), family: "marker", size: SIZE.nameStrip.font, width: nw - 48})],
       }),
     );
-    const sh2 = nh + 44 * 2;
+    const sh2 = ys[2] + nh;
     if (top + sh2 > CONTENT.bottom) kit.fail("swap", `换名条放不下（底边 ${top + sh2} 超过内容区 ${CONTENT.bottom}）；需求纸写短一点`);
     els.push({type: "group", id: "H-names", x: 50, y: top, width: nw + 36, height: sh2, ...show(at), ...slide(at, -60, 0, 0.5), children: strips});
     d.swap.strikes.forEach((s, i) => {
       const st = c.t(`swap.strikes[${i}].at`, s.at);
       const name = d.swap!.names[s.index];
       const w = Math.min(nw - 30, textWidth(name, "marker", SIZE.nameStrip.font) + 30);
-      els.push({...ink({id: `H-strike-${s.index}`, x: 50 + 12 + s.index * 18, y: top + s.index * 44 + 22, w, h: 24, d: [`M4 16 L${w - 4} 8`], stroke: 5, draw: draw(st, 0.3)}), ...show(st)});
+      els.push({...ink({id: `H-strike-${s.index}`, x: 50 + 12 + s.index * 18, y: top + ys[s.index] + nh / 2 - 12, w, h: 24, d: [`M4 16 L${w - 4} 8`], stroke: 5, draw: draw(st, 0.3)}), ...show(st)});
     });
   }
 
@@ -306,19 +310,37 @@ const thumb = (c: Ctx, field: string, mockup: string, x: number, y: number, w: n
   return {type: "image", src, x, y, width: w, height: Math.round(w * full)};
 };
 
+/** 选手卡上的图要和示意网页小样一样醒目（主编 v6：右卡小样偏淡）：出图后亮度标准差至少这么多（0–255；小样实测约 65），不够出图报错 */
+const THUMB_MIN_CONTRAST = 55;
+
 /** 选手卡上缩略图的高（和示意网页小样一样高，两张卡对齐） */
 const THUMB_H = Math.round((260 * (MOCKUP.content.height + MOCKUP.bar + MOCKUP.edge * 2)) / (MOCKUP.content.width + MOCKUP.edge * 2));
 
-/** 结尾聚焦（steps.next.fan.focusAt）：新卡到内容区中间偏左放大，旧内容缩小退到右边，两块不叠；0.7 秒走完 */
-const FOCUS = {
-  dur: 0.7,
-  fanScale: 1.6,
-  fanCenter: {x: 640, y: 400},
-  area: {x: 30, y: 30, width: 1470, height: 705}, // 旧内容那一组的框＝内容区
-  oldScale: 0.36,
-  oldOpacity: 0.7,
-  oldCenter: {x: 1230, y: 400},
-};
+/** 圈住年份卡时圈线离卡边的最小距离（画面像素），卡片倾斜 ±1.6° 的角也在里面 */
+const RING_MARGIN = 22;
+
+/** 结尾聚焦（steps.next.fan.focusAt）：新卡放大成主焦点、问句在它正下方，旧内容缩小退到右边；
+ *  新卡和旧内容两块按总宽在内容区里横向居中（V01 结构：不偏一边、左半边不空），0.7 秒走完 */
+const FOCUS = (() => {
+  const area = {x: CONTENT.left, y: CONTENT.top, width: CONTENT.right - CONTENT.left, height: CONTENT.bottom - CONTENT.top}; // 旧内容那一组的框＝内容区
+  const fanScale = 1.6;
+  const oldScale = 0.36;
+  const gap = 46;
+  const fanW = 360 * fanScale;
+  const oldW = area.width * oldScale;
+  const left = (CONTENT.left + CONTENT.right) / 2 - (fanW + gap + oldW) / 2;
+  const cy = 370;
+  return {
+    dur: 0.7,
+    fanScale,
+    fanCenter: {x: left + fanW / 2, y: cy},
+    askTop: cy + (250 * fanScale) / 2 + 30, // 问句纸条顶边：新卡下沿往下 30
+    area,
+    oldScale,
+    oldOpacity: 0.7,
+    oldCenter: {x: left + fanW + gap + oldW / 2, y: cy},
+  };
+})();
 
 // ---------------------------------------------------------------- 模板 2 对比记分板
 export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
@@ -357,7 +379,7 @@ export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
           text(kit, `contestants[${i}].name`, p.name, {x: 20, y: 26, family: "marker", size: S.nameFont, width: S.width - 40, align: "center"}),
           p.mockup
             ? thumb(c, `contestants[${i}].mockup`, p.mockup, (S.width - 260) / 2, 86, 260)
-            : {type: "image", src: image(c, `contestants[${i}].image`, p.image!, 260, THUMB_H), x: (S.width - 260) / 2, y: 86, width: 260, height: THUMB_H},
+            : {type: "image", src: image(c, `contestants[${i}].image`, p.image!, 260, THUMB_H, {minContrast: THUMB_MIN_CONTRAST}), x: (S.width - 260) / 2, y: 86, width: 260, height: THUMB_H},
         ],
       }),
     ),
@@ -468,10 +490,11 @@ export const steps = (d: StepsData, c: Ctx): Built => {
     y: rulerY - 10,
     width: RW,
     height: 60,
+    // 铅笔线和三个年份一起从左往右擦出来（一个画面事件，节奏密度不超上限）
+    ...wipe(rat, 1.1),
     children: [
-      ink({x: 0, y: 0, w: RW, h: 60, d: [`M4 10 L${RW - 4} 10`, ...centers.map((x) => `M${x - RX} 0 L${x - RX} 22`)], color: SIZE.ink, stroke: 4, draw: draw(rat, 1.0)}),
-      // 三个年份跟着铅笔线一笔擦出来（一个画面事件）
-      {type: "group", x: 0, y: 22, width: RW, height: 40, ...wipe(rat + 0.3, 0.8), children: d.steps.map((s, i) => text(kit, `steps[${i}].tick`, s.tick, {x: centers[i] - RX - 80, y: 0, family: "marker", size: SIZE.yearFont, width: 160, align: "center"}))},
+      ink({x: 0, y: 0, w: RW, h: 60, d: [`M4 10 L${RW - 4} 10`, ...centers.map((x) => `M${x - RX} 0 L${x - RX} 22`)], color: SIZE.ink, stroke: 4}),
+      {type: "group", x: 0, y: 22, width: RW, height: 40, children: d.steps.map((s, i) => text(kit, `steps[${i}].tick`, s.tick, {x: centers[i] - RX - 80, y: 0, family: "marker", size: SIZE.yearFont, width: 160, align: "center"}))},
     ],
   });
   kit.size(id("ruler"), "ruler", RW, 60);
@@ -508,7 +531,12 @@ export const steps = (d: StepsData, c: Ctx): Built => {
 
   if (d.ring) {
     const at = c.t("ring.at", d.ring.at);
-    els.push({...ink({id: id("ring"), x: cardX[0] - 30, y: cardY - 24, w: cardX[2] + SIZE.stepCard.width - cardX[0] + 60, h: 262, d: [roughEllipse(cardX[2] + SIZE.stepCard.width - cardX[0] + 60, 262, 8)], stroke: 6, draw: draw(at, 0.6)}), ...show(at)});
+    // 圈住三张卡：圆角框（椭圆会切掉卡角、压到卡上的字），留出回看放大 1.1 倍和卡片倾斜的余量
+    const grow = d.revisit ? 0.1 : 0;
+    const m = Math.ceil(RING_MARGIN + (Math.max(SIZE.stepCard.width, SIZE.stepCard.height) * grow) / 2);
+    const rw = cardX[2] + SIZE.stepCard.width - cardX[0] + m * 2;
+    const rh = SIZE.stepCard.height + m * 2;
+    els.push({...ink({id: id("ring"), x: cardX[0] - m, y: cardY - m, w: rw, h: rh, d: [roughLoop(rw, rh, 4)], stroke: 6, draw: draw(at, 0.6)}), ...show(at)});
   }
 
   if (d.quote) {
@@ -631,7 +659,12 @@ export const steps = (d: StepsData, c: Ctx): Built => {
       kids.push({...highlight({x: 28 + textWidth(a.question.slice(0, i), "marker", font) - 6, y: 30, w: textWidth(a.highlight, "marker", font) + 12, h: 48, at: hat}), ...show(hat)});
     }
     kids.push(text(kit, "ask.question", a.question, {x: 28, y: 20, family: "marker", size: font, width: w - 56}));
-    els.push({...paper(kit, {id: id("ask"), paper: "news", x: 930, y: 634, w, h, seed: 141, rotate: -1.5, tapes: 1, children: kids}), ...show(at), ...wipe(at, 0.7)});
+    // 结尾聚焦时问句跟着新卡走：放在新卡正下方居中
+    const focused = d.next?.fan.focusAt !== undefined;
+    const ax = focused ? Math.round(FOCUS.fanCenter.x - w / 2) : 930;
+    const ay = focused ? Math.round(FOCUS.askTop) : 634;
+    if (ay + h > CONTENT.bottom) kit.fail("ask", `问句纸条底边 ${ay + h} 超过内容区 ${CONTENT.bottom}`);
+    els.push({...paper(kit, {id: id("ask"), paper: "news", x: ax, y: ay, w, h, seed: 141, rotate: -1.5, tapes: 1, children: kids}), ...show(at), ...wipe(at, 0.7)});
     kit.size(id("ask"), "slip", w, h, font);
   }
   return {elements: els};

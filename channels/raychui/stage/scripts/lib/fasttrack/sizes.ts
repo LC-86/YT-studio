@@ -28,6 +28,8 @@ export const CANVAS_MARGIN = 240;
 /** 镜头 3、4：横移标准速度约 400 画布像素/秒；smoothstep 峰值是平均的 1.5 倍；峰值不超过 12 画面像素/帧，留一点余量取 11.8 */
 export const PAN_PEAK_PX_PER_FRAME = 11.8;
 export const FPS = 60;
+/** 口播停顿上限（主编 v6 意见「声音有一段空白」）：超过 max 秒的停顿压到 keep 秒；成片自检 check look --video 再量一遍，中段静音 ≤ 0.8 秒 */
+export const NARRATION_PAUSE = {max: 0.7, keep: 0.5} as const;
 
 /** 尺寸 2、3：各类元素的屏上尺寸（画面像素）。模板按这里取值，超出就报错 */
 export const SIZE = {
@@ -36,7 +38,8 @@ export const SIZE = {
   kraftPad: 0.06,
   slip: {width: 460, titleFont: 40, lineFont: 30},
   key: {font: 100, stopwatch: 120},
-  nameStrip: {width: 420, height: 66, font: 32},
+  /** 换名条：三条分开排（主编 v6「3 个关键词明显重叠了」），相邻两条按各自倾斜算出的上下沿至少隔 gap */
+  nameStrip: {width: 420, height: 56, font: 32, gap: 12, tilt: [-0.8, 0.6, -0.5]},
   question: {width: 980, height: 120, font: 58},
   twist: {width: 460, height: 110, font: 52},
   tab: {width: 110, height: 56, font: 32},

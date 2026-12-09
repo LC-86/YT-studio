@@ -20,7 +20,7 @@
     "y22": {"swatch": "neon-gradient", "text": "Ship faster"},
     "y25": {"swatch": "cream-italic", "text": "A quieter web"},
     "y26": {"swatch": "brutalist", "text": "BUILD LOUD"},
-    "skill": {"swatch": "cream-italic", "text": "Nightwatch"},
+    "skill": {"swatch": "studio", "text": "Nightwatch"},
     "ex1": {"src": "episodes/02-impeccable/assets/B2-ex1.png", "crop": [0, 0, 494, 772]},
     "ex2": {"src": "episodes/02-impeccable/assets/B2-ex2.png", "crop": [0, 0, 494, 772]},
     "ex3": {"src": "episodes/02-impeccable/assets/B2-ex3.png", "crop": [0, 0, 494, 772]},

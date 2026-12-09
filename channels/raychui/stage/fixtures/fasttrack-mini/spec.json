@@ -8,6 +8,10 @@
     "to": 15
   },
   "props": "fasttrack/mini",
+  "pauses": {
+    "max": 5,
+    "keep": 0.5
+  },
   "mockups": {
     "page": {
       "brand": "Nightwatch",

@@ -307,6 +307,8 @@ SWATCH = {
                      "box-shadow:inset 0 0 60px rgba(232,121,249,.6)",
     "cream-italic": "background:#F3EBDD;color:#2B2622;font:italic 400 25px/1.15 Georgia,serif;padding:22px;border-top:1px solid #8C7F6E",
     "brutalist": "background:#FFF7E0;color:#111;font:900 23px/1.1 'Arial Black',Inter;padding:18px;",
+    # 「用了设计技能」的成品页：深色抬头条、粗衬线大字、珊瑚色按钮，和深色示意网页小样一样醒目
+    "studio": "background:#F3EBDD;color:#F3EBDD;font:700 30px/1.05 Georgia,serif;padding:22px;",
 }
 
 
@@ -320,6 +322,12 @@ def make_swatch(spec: dict, out: Path) -> Image.Image:
                  "<div style='position:absolute;left:14px;bottom:22px;width:96px;height:30px;background:#111;box-shadow:5px 5px 0 #F472B6'></div>")
     if spec["swatch"] == "neon-gradient":
         extra = "<div style='position:absolute;left:22px;bottom:20px;width:110px;height:16px;border-radius:8px;background:#F0ABFC;box-shadow:0 0 18px #F0ABFC'></div>"
+    if spec["swatch"] == "studio":
+        extra = ("<div style='position:absolute;left:0;top:0;right:0;height:58%;background:#1F1B16'></div>"
+                 "<div style='position:absolute;left:22px;top:12px;font:600 10px Inter;letter-spacing:.2em;color:#E4572E'>UPTIME · ON CALL</div>"
+                 "<div style='position:absolute;left:22px;bottom:46px;width:60%;height:8px;background:#2B2622'></div>"
+                 "<div style='position:absolute;left:22px;bottom:30px;width:42%;height:8px;background:#8C7F6E'></div>"
+                 "<div style='position:absolute;right:22px;bottom:24px;width:84px;height:30px;border-radius:6px;background:#E4572E'></div>")
     if spec["swatch"] == "cream-italic":
         extra = "<div style='position:absolute;left:22px;top:10px;font:600 10px Inter;letter-spacing:.2em;color:#8C7F6E'>VOL. III · ESSAYS</div>"
     html = (f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}html,body{{margin:0}}body{{width:{w}px;height:{h}px;overflow:hidden}}"
@@ -328,10 +336,23 @@ def make_swatch(spec: dict, out: Path) -> Image.Image:
     return shoot(html, w, h, out)
 
 
+def check_contrast(spec: dict, out: Path) -> None:
+    """模板要求醒目的图（记分板选手卡）：出图后亮度标准差不够就报错，说清差多少。"""
+    need = spec.get("minContrast")
+    if need is None:
+        return
+    lum = np.asarray(Image.open(out).convert("L"), dtype=float)
+    got = float(lum.std())
+    if got < need:
+        out.unlink(missing_ok=True)
+        raise SystemExit(f"{out.name}：图太淡，亮度标准差 {got:.0f}，模板要求至少 {need}（和示意网页小样一样醒目）；换一张深浅对比更强的图或风格小样")
+
+
 def make_image(spec: dict, out: Path) -> None:
     w, h = spec["width"] * SCALE, spec["height"] * SCALE
     if "swatch" in spec:
         make_swatch(spec, out).resize((w, h)).save(out)
+        check_contrast(spec, out)
         return
     src = Image.open(MEDIA / spec["src"]).convert("RGBA")
     x, y, cw, ch = spec["crop"]
@@ -344,6 +365,7 @@ def make_image(spec: dict, out: Path) -> None:
         nh = int(im.width / want)
         im = im.crop((0, (im.height - nh) // 2, im.width, (im.height - nh) // 2 + nh))
     im.resize((w, h), Image.LANCZOS).save(out)
+    check_contrast(spec, out)
 
 
 def main() -> None:

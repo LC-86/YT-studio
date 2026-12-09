@@ -19,7 +19,7 @@
    RAYCHUI_MEDIA_ROOT=… uv run --quiet --with pillow --with numpy python -I tools/make_props.py <数据目录>/props.json --props-dir <props 目录>
    ```
 
-4. 自查和渲染照常：`check look --pacing`、`check rules`，`npm run render -- --data <数据目录> --assets $RAYCHUI_MEDIA_ROOT --out <成片.mp4>`。
+4. 自查和渲染照常：`check look --pacing`（渲出成片后加 `--video <成片>` 查中段静音）、`check rules`，`npm run render -- --data <数据目录> --assets $RAYCHUI_MEDIA_ROOT --out <成片.mp4>`。
 
 整片结构（章节数、片中订阅句时间窗、片尾 13.6 秒、片尾画面 B1 对角的出现时刻、画布格子）：
 
@@ -32,13 +32,15 @@ npm run fasttrack -- plan --minutes 13 --stations 30 --json
 | 模板 | `template` | 用在 | 数据里填什么 |
 |---|---|---|---|
 | T1 钩子卡 | `hook` | 冷开场 | 大标题（≤ 4 词）、主角示意网页、需求纸、关键数字、批注、换名、对勾、转折纸条、问题纸条、索引小签 |
-| T2 记分板 | `scoreboard` | 对比 | 标题、证据章（REPORTED / ILLUSTRATION）、两张选手卡（每张都要有画：`mockup` 贴上一站主角的小样，或 `image` 贴一张图，不许空卡）、VS、花费尺子 |
-| T3 步骤 | `steps`（`variant: timeline`） | 章节首站、时间线 | 章节页签、标签条、年份尺、三张小样卡（弹出 / 滑入 / 翻面）、圈、回看划掉、箭头和一摞卡翻开；`next.fan.focusAt` 让结尾问到的新卡移到中间放大、旧内容缩小退到右边 |
+| T2 记分板 | `scoreboard` | 对比 | 标题、证据章（REPORTED / ILLUSTRATION）、两张选手卡（每张都要有画：`mockup` 贴上一站主角的小样，或 `image` 贴一张图，不许空卡；图的亮度标准差不到 55 出图报错，要和小样一样醒目，风格小样可用 `studio`）、VS、花费尺子 |
+| T3 步骤 | `steps`（`variant: timeline`） | 章节首站、时间线 | 章节页签、标签条、年份尺、三张小样卡（弹出 / 滑入 / 翻面）、圈（圆角圈，留出回看放大的余量，不切卡角、不压字）、回看划掉、箭头和一摞卡翻开；`next.fan.focusAt` 让结尾问到的新卡放大成主焦点、问句在它正下方，旧内容缩小退到右边，整组在内容区里居中 |
 | T4 引用数字卡 | `steps.quote` | 出处 + 数字 | 标题、数字、署名（数字下的波浪线 `waveAt` 可不写）；`source_kind: personal` 必须写 `avatar` |
 | T5 示意界面 | `mockups` | 主角位 | 品牌、抬头、标题、来电手机、三张功能卡、价格表；出图时装浏览器框（example.com）、印成双色印，角标 Illustration |
 | T6 结论提问 | `hook.question`、`steps.ask` | 问题纸条 | 问题和要划荧光笔的词 |
 
 - 首站的开场固定顺序（A03 V01 不堆、不空、有结构）：第 0 帧只摆两件，居中的空白示意网页（连牛皮垫纸）是主焦点，大标题（屏上字高 108）压在它上沿、左边对齐；小炸在画外。0.30 秒标题移到左上缩到 84，1.10 秒需求纸滑入，1.55 秒荧光笔，1.68 秒小炸从右边走进来，主角网页的内容按口播换上。（A04 制作卡原写「第 0 帧只有居中大标题」，审片规程 12-09 改为只有一件判「没有主焦点」，按规程改。）
+- 口播停顿：超过 0.7 秒的自动压到 0.5 秒（剪掉中间，录音分段接上，逐词时间和锚点一起前移，`=秒` 指剪过之后的成片时刻）；生成时会提示剪了哪几处。只有停顿里专门排了换站之类时，才用 `pauses: {max, keep}` 放宽。成片自检加 `check look --video <成片>`：口播第一个词到最后一个词之间，低于 -40 dBFS 的静音超过 0.8 秒判不通过。
+- 换名条：三条分开排，相邻两条按各自倾斜算出的上下沿至少隔 12（`sizes.ts` 的 `nameStrip.gap`），放不下内容区就报错。
 - 换站：`moves` 只写去哪一站、何时起步，时长按限速算（smoothstep，峰值 ≤ 12 画面像素/帧），小炸同时同向走；`zig` 里不写 walk，动作落在走路里会报错并告诉你挪到几秒。
 - 除第一站和章节页签站，每站要写 `links`（站点表「接上一站」，A03 V15）。
 - 片中订阅贴纸：`subscribe: {at, until}`，固定在取景右上（x 1600–1860、y 40–120），弹出 1.15→1，屏上 ≤ 8 秒，要在镜头停住时，出现前 0.8 秒内要有小炸 point。

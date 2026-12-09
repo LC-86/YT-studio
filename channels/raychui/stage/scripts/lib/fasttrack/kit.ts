@@ -152,6 +152,28 @@ export const roughBox = (w: number, h: number, seed: number, pad = 8): string =>
   return `M${x0 + 14} ${y0 + j(1)} L${x1 + j(2)} ${y0 + j(3)} L${x1 + j(4)} ${y1 + j(5)} L${x0 + j(6)} ${y1 + j(7)} L${x0 + j(8)} ${y0 + 10} L${x0 + 40} ${y0 + j(9) - 2}`;
 };
 
+/** 手画的圆角圈：沿圆角矩形走一圈、首尾交叠一点，整圈都在 w×h 里，离边 pad；圈住的东西四角不被切 */
+export const roughLoop = (w: number, h: number, pad = 4): string => {
+  const r = Math.min(24, h / 4);
+  const x0 = pad;
+  const y0 = pad;
+  const x1 = w - pad;
+  const y1 = h - pad;
+  const pts: string[] = [];
+  const arc = (cx: number, cy: number, a0: number) => {
+    for (let k = 0; k <= 4; k++) {
+      const a = a0 + (k / 4) * (Math.PI / 2);
+      pts.push(`${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)}`);
+    }
+  };
+  arc(x1 - r, y0 + r, -Math.PI / 2);
+  arc(x1 - r, y1 - r, 0);
+  arc(x0 + r, y1 - r, Math.PI / 2);
+  arc(x0 + r, y0 + r, Math.PI);
+  pts.push(`${(x1 - r + 2).toFixed(1)} ${(y0 + 1.5).toFixed(1)}`, `${(x1 - r + 30).toFixed(1)} ${(y0 + 3).toFixed(1)}`);
+  return `M${pts.join(" L")}`;
+};
+
 export const roughEllipse = (w: number, h: number, pad = 8): string => {
   const cx = w / 2;
   const cy = h / 2;

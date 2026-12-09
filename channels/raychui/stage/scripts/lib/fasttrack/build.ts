@@ -5,7 +5,7 @@ import path from "node:path";
 import {createResolver, type EventDef} from "../anchors/resolve";
 import {pairWords, type WordsJson} from "../anchors/words";
 import {type El, Kit, SpecError, ink, keys, paper, pop, r3, show, text, toCanvas} from "./kit";
-import {CELL, CANVAS_MARGIN, FPS, FRAME, HOLD_SCALE, PAN_PEAK_PX_PER_FRAME, VIEW, ZIG_HEIGHT, ZIG_SPOT} from "./sizes";
+import {CELL, CANVAS_MARGIN, FPS, FRAME, HOLD_SCALE, NARRATION_PAUSE, PAN_PEAK_PX_PER_FRAME, VIEW, ZIG_HEIGHT, ZIG_SPOT} from "./sizes";
 import {type Spec, specSchema} from "./spec";
 import {type Built, type Ctx, hook, scoreboard, steps} from "./templates";
 import {SUBSCRIBE_STICKER, grid} from "./plan";
@@ -29,10 +29,28 @@ export const build = (specFile: string): Output => {
   const spec: Spec = parsed.data;
   const dir = path.dirname(specFile);
   const scriptText = readFileSync(path.resolve(dir, spec.script), "utf8");
-  const wordsAll = JSON.parse(readFileSync(path.resolve(dir, spec.words), "utf8")) as WordsJson;
-  const table = pairWords(scriptText, wordsAll);
-  const duration = spec.window.to;
+  const wordsSrc = JSON.parse(readFileSync(path.resolve(dir, spec.words), "utf8")) as WordsJson;
   const report: string[] = [];
+  // ---- 口播停顿：超过上限的剪短（剪掉中间），之后所有时刻（词、锚点、=秒）都是剪过之后的成片时刻
+  const pause = spec.pauses ?? NARRATION_PAUSE;
+  const flat = wordsSrc.sentences.flatMap((s) => s.lines.flat()).sort((a, b) => a.start - b.start);
+  const cuts: Array<{from: number; to: number}> = [];
+  let spoken = flat.length ? flat[0].end : 0;
+  for (const w of flat.slice(1)) {
+    if (w.start >= spec.window.to) break;
+    if (w.start - spoken > pause.max + 1e-6) cuts.push({from: r3(spoken + pause.keep / 2), to: r3(w.start - pause.keep / 2)});
+    spoken = Math.max(spoken, w.end);
+  }
+  const shift = (t: number) => {
+    let d = 0;
+    for (const c of cuts) d += t >= c.to ? c.to - c.from : t > c.from ? t - c.from : 0;
+    return r3(t - d);
+  };
+  const moveWord = <W extends {start: number; end: number}>(w: W): W => ({...w, start: shift(w.start), end: shift(w.end)});
+  const wordsAll: WordsJson = {...wordsSrc, sentences: wordsSrc.sentences.map((s) => ({...moveWord(s), lines: s.lines.map((l) => l.map(moveWord))}))};
+  if (cuts.length) report.push(`口播停顿超过 ${pause.max} 秒的 ${cuts.length} 处压到 ${pause.keep} 秒，共剪 ${r3(cuts.reduce((a, c) => a + c.to - c.from, 0))} 秒：${cuts.map((c) => `${c.from}–${c.to}`).join("、")}（录音时刻）`);
+  const table = pairWords(scriptText, wordsAll);
+  const duration = shift(spec.window.to);
 
   // ---- 画布：蛇形排站
   const ids = spec.stations.map((s) => s.id);
@@ -208,9 +226,20 @@ export const build = (specFile: string): Output => {
     frame: {...FRAME},
     camera: {keys: cam},
     zig: {height: ZIG_HEIGHT, path: zigPath, actions, source: {kind: "library"}},
-    ...(spec.audio ? {audio: [{src: spec.audio.src, end: duration}]} : {}),
+    ...(spec.audio ? {audio: audioSegments(spec.audio.src)} : {}),
     sfx,
   };
+  function audioSegments(src: string) {
+    if (!cuts.length) return [{src, end: duration}];
+    const keep: Array<[number, number]> = [];
+    let s0 = 0;
+    for (const c of cuts) {
+      keep.push([s0, c.from]);
+      s0 = c.to;
+    }
+    keep.push([s0, spec.window.to]);
+    return keep.map(([a, b]) => ({src, at: shift(a), from: r3(a), end: shift(b)}));
+  }
   const sentences = wordsAll.sentences.filter((s) => s.end <= duration + 1e-6);
   const dropped = wordsAll.sentences.filter((s) => s.start < duration && s.end > duration + 1e-6);
   if (dropped.length) report.push(`截到 ${duration} 秒：有 ${dropped.length} 句跨过截止时刻，字幕不收`);

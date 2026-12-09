@@ -19,6 +19,7 @@ const run = (script: string, args: string[]) =>
 type Box = {x: number; y: number; width: number; height: number};
 type Where = {t: number; camera: {x: number; y: number; scale: number}; frame: Box; station: {id: string; region: Box} | null};
 
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const tmp = () => mkdtempSync(path.join(os.tmpdir(), "fasttrack-"));
 
 let out = "";
@@ -235,6 +236,8 @@ describe("fasttrack build：模板数据 → 底座数据", () => {
         rulerAt: "=15.8",
         steps: [step("2022", "a", 16.2), step("2025", "b", 16.6), step("2026", "c", 17)],
         quote: {variant: "number", source_kind: "doc", title: "TELLS", number: "67", attribution: "— a catalog", at: "=17.2", attributionAt: "=17.4", numberAt: "=17.6"},
+        ring: {at: "=17.1"},
+        revisit: {index: 0, growAt: "=17.2", strikeAt: "=17.4", shrinkAt: "=17.8"},
         next: {arrowAt: "=17.9", stack: {text: "NEW?", at: "=18.1"}, fan: {images: ["a", "b", "c", "a", "b"], at: "=18.4", focusAt: "=19.0"}},
         ask: {question: "WHO DID THESE?", at: "=19.3"},
       },
@@ -267,13 +270,51 @@ describe("fasttrack build：模板数据 → 底座数据", () => {
     const f = finalBox(fan);
     const o = finalBox(old);
     expect(f.width).toBeGreaterThanOrEqual(1.5 * firstBox(fan).width);
-    expect(f.cx).toBeGreaterThan(520);
-    expect(f.cx).toBeLessThan(1010);
-    expect(f.cy).toBeGreaterThan(250);
-    expect(f.cy).toBeLessThan(520);
     expect(last(old.scale, 1)).toBeLessThanOrEqual(0.5);
     expect(o.x).toBeGreaterThanOrEqual(f.x + f.width);
     expect(o.x + o.width).toBeLessThanOrEqual(1500.5);
+    expect(f.x).toBeGreaterThanOrEqual(29.5);
+    // 问句在新卡正下方；新卡、旧内容、问句整组在内容区（x 30–1500）里横向居中（V01 结构：不偏一边）
+    const ask = st.elements.find((e: any) => e.id === "T-ask");
+    const q = {x: ask.x * SCREEN, y: ask.y * SCREEN, width: ask.width * SCREEN, height: ask.height * SCREEN};
+    expect(Math.abs(q.x + q.width / 2 - f.cx)).toBeLessThanOrEqual(40);
+    expect(q.y).toBeGreaterThanOrEqual(f.y + f.height);
+    expect(q.y + q.height).toBeLessThanOrEqual(735.5);
+    const left = Math.min(f.x, o.x, q.x);
+    const right = Math.max(f.x + f.width, o.x + o.width, q.x + q.width);
+    expect(Math.abs((left + right) / 2 - (30 + 1500) / 2)).toBeLessThanOrEqual(40);
+    // 圈（ring）完整包住三张年份卡，回看放大 1.1 倍的那张也包住：卡的四角都在圈线围成的形状里面
+    const all: any[] = [];
+    const walk = (e: any, dx: number, dy: number) => {
+      all.push({...e, ax: e.x + dx, ay: e.y + dy});
+      (e.children ?? []).forEach((k: any) => walk(k, dx + e.x, dy + e.y));
+    };
+    walk(old, 0, 0);
+    const ring = all.find((e) => e.id === "T-ring");
+    expect(ring, "有 T-ring").toBeTruthy();
+    const nums = ring.paths[0].d.match(/-?\d+(\.\d+)?/g)!.map(Number);
+    const poly: Array<[number, number]> = [];
+    for (let i = 0; i + 1 < nums.length; i += 2) poly.push([ring.ax + (nums[i] * ring.width) / Number(ring.viewBox.split(" ")[2]), ring.ay + (nums[i + 1] * ring.height) / Number(ring.viewBox.split(" ")[3])]);
+    const inside = (x: number, y: number) => {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, yi] = poly[i];
+        const [xj, yj] = poly[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
+    for (let i = 0; i < 3; i++) {
+      const slot = all.find((e) => e.id === `T-slot-${i}`);
+      const k = i === 0 ? 1.1 : 1; // revisit.index 0 会放大到 1.1
+      const cx = slot.ax + slot.width / 2;
+      const cy = slot.ay + slot.height / 2;
+      const hw = (slot.width * k) / 2 + 4;
+      const hh = (slot.height * k) / 2 + 4;
+      for (const [x, y] of [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh]]) {
+        expect(inside(x, y), `T-slot-${i} 的角 (${x.toFixed(0)},${y.toFixed(0)}) 在圈里`).toBe(true);
+      }
+    }
     // 旧内容里有年份卡和「67」
     expect(JSON.stringify(old)).toMatch(/T-slot-0/);
     expect(JSON.stringify(old)).toMatch(/T-number"/);
@@ -283,6 +324,73 @@ describe("fasttrack build：模板数据 → 底座数据", () => {
     const r2 = run("fasttrack", ["build", "--spec", path.join(dir, "plain.json"), "--out", path.join(dir, "o2")]);
     expect(r2.status, r2.stderr).toBe(0);
     expect(readFileSync(path.join(dir, "o2", "layout.json"), "utf8")).not.toMatch(/T-recede/);
+  });
+
+  it("改名纸条：三条分开排，上下相邻两条（按各自的倾斜算）至少隔 10 画面像素，不压字", () => {
+    const spec = JSON.parse(readFileSync(path.join(FIX, "spec.json"), "utf8"));
+    spec.script = path.join(FIX, "script.txt");
+    spec.words = path.join(FIX, "words.json");
+    spec.stations[0].data.swap = {names: ["NIGHTWATCH", "PINGPAL", "NIGHTOWL"], at: "P01:in", strikes: [{index: 0, at: "P01:a"}], flip: {to: "PingPal", at: "P01:a"}};
+    const dir = tmp();
+    writeFileSync(path.join(dir, "swap.json"), JSON.stringify(spec));
+    const r = run("fasttrack", ["build", "--spec", path.join(dir, "swap.json"), "--out", path.join(dir, "o")]);
+    expect(r.status, r.stderr).toBe(0);
+    const lay = JSON.parse(readFileSync(path.join(dir, "o", "layout.json"), "utf8"));
+    const names = lay.stations[0].elements.find((e: any) => e.id === "H-names");
+    const strips = names.children.filter((e: any) => /^H-name-\d$/.test(e.id));
+    expect(strips.length).toBe(3);
+    // 倾斜后的上下沿：中心 ± (h·cos + w·|sin|)/2（画面像素）
+    const span = (e: any) => {
+      const a = ((e.rotate ?? 0) * Math.PI) / 180;
+      const cy = (e.y + e.height / 2) * SCREEN;
+      const half = ((e.height * Math.cos(a) + e.width * Math.abs(Math.sin(a))) / 2) * SCREEN;
+      return [cy - half, cy + half];
+    };
+    for (let i = 1; i < 3; i++) {
+      const gap = span(strips[i])[0] - span(strips[i - 1])[1];
+      expect(gap, `第 ${i} 条和上一条的间隙`).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it("口播停顿超过 0.7 秒自动压到 0.5 秒：逐词时间前移、音轨分段接上、总长变短；spec.pauses 可放宽", () => {
+    const spec = JSON.parse(readFileSync(path.join(FIX, "spec.json"), "utf8"));
+    spec.script = path.join(FIX, "script.txt");
+    spec.words = path.join(FIX, "words.json");
+    delete spec.pauses;
+    spec.audio = {src: "voice/test.wav"};
+    spec.zig = spec.zig.filter((z: {at: string}) => z.at !== "P02:weigh-0.1");
+    const dir = tmp();
+    writeFileSync(path.join(dir, "p.json"), JSON.stringify(spec));
+    const r = run("fasttrack", ["build", "--spec", path.join(dir, "p.json"), "--out", path.join(dir, "o")]);
+    expect(r.status, r.stderr).toBe(0);
+    const words = JSON.parse(readFileSync(path.join(dir, "o", "words.json"), "utf8"));
+    const ws = words.sentences.flatMap((s: any) => s.lines.flat());
+    const minutes = ws.find((w: any) => w.text === "minutes.");
+    const then = ws.find((w: any) => w.text === "Then");
+    expect(minutes.end).toBeCloseTo(5.16, 3);
+    expect(then.start - minutes.end).toBeCloseTo(0.5, 3);
+    const cut = 9.24 - 5.16 - 0.5;
+    const rt = JSON.parse(readFileSync(path.join(dir, "o", "route.json"), "utf8"));
+    expect(rt.duration).toBeCloseTo(15 - cut, 3);
+    expect(rt.audio).toEqual([
+      {src: "voice/test.wav", at: 0, from: 0, end: 5.41},
+      {src: "voice/test.wav", at: 5.41, from: 8.99, end: r3(15 - cut)},
+    ]);
+    // 放宽：停顿上限写大就不压
+    spec.pauses = {max: 5, keep: 0.5};
+    writeFileSync(path.join(dir, "k.json"), JSON.stringify(spec));
+    const r2 = run("fasttrack", ["build", "--spec", path.join(dir, "k.json"), "--out", path.join(dir, "o2")]);
+    expect(r2.status, r2.stderr).toBe(0);
+    const rt2 = JSON.parse(readFileSync(path.join(dir, "o2", "route.json"), "utf8"));
+    expect(rt2.duration).toBe(15);
+    expect(rt2.audio.length).toBe(1);
+  });
+
+  it("记分板选手卡的图要醒目：出图清单里给图写了对比度下限（和示意网页小样同档）", () => {
+    const props = JSON.parse(readFileSync(path.join(out, "props.json"), "utf8"));
+    const thumb = Object.entries(props).find(([k]) => k.startsWith("img-skill-"));
+    expect(thumb, "有选手卡的图").toBeTruthy();
+    expect((thumb![1] as any).minContrast).toBeGreaterThanOrEqual(50);
   });
 
   it("片中订阅贴纸：停住时在画面右上 x 1600–1860、y 40–120，屏上 ≤ 8 秒，要有小炸 point 引出", () => {

@@ -30,6 +30,7 @@ def main(argv=None) -> None:
     look.add_argument("--to", dest="stop", type=float, help="终点秒数（最多查到正片末尾）")
     look.add_argument("--pacing", action="store_true", help="加查画面、动作和音效节奏")
     look.add_argument("--report", type=Path, help="把 look.md 和 look.json 写到这个目录")
+    look.add_argument("--video", type=Path, help="成片（或音轨）：加查正片中段静音，口播前后不算，超过 0.8 秒不通过")
 
     rv = sub.add_parser("review", help="输出审看片：成片原速带声，右侧面板画镜头轨迹和小炸位置")
     rv.add_argument("--data", required=True, type=Path)
@@ -58,7 +59,7 @@ def main(argv=None) -> None:
             from .look import run_look
 
             try:
-                report = run_look(a.data, a.start, a.stop, a.pacing)
+                report = run_look(a.data, a.start, a.stop, a.pacing, a.video)
                 md = report.to_markdown()
                 if a.report:
                     a.report.mkdir(parents=True, exist_ok=True)
