@@ -1,0 +1,37 @@
+n8n vs Claude Code: if you're starting automation from zero in 2026, you can skip drag-and-drop tools like Make and n8n.
+Here's why, explained for beginners: what changed is who maintains your automations, and an AI coding agent reads code natively.
+
+• Why Make vs n8n mattered: boxes and lines turned APIs, permissions and data formats into one afternoon of work, until flows turned into spiderwebs.
+• The 5 questions every automation answers (trigger, data, decisions, action, error handling), and why the same blueprint is easier for an agent as code.
+• One broken email digest, two views: an exported settings file full of node codes in Make, versus one clear error line in plain code. That's why Claude Code automation is easier to fix and retest.
+• Is n8n worth learning if you already use it? Leave the flows that run fine, and move only the ones that break a lot or keep changing.
+• What to type instead: the three-part note you give an AI agent (why and when, how you do it now, what done means), plus where to deploy it.
+
+Watch next
+• Every Claude Code term on one plain-English map: https://youtu.be/C_u0Q-n52lk
+• What your AI means by commit, branch and PR: https://youtu.be/ixc_QZZPF7U
+• More breakdowns like this in the "AI Coding for Beginners (No Coding Background)" playlist: https://www.youtube.com/playlist?list=PLei24p6zWM9o
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Should You Still Learn Make and n8n?
+0:25 Why Make and n8n Got Popular
+1:37 The Assumption AI Coding Agents Changed
+2:20 5 Questions Every Automation Answers
+3:42 Same Bug: Make Canvas vs Code
+4:56 Which Breaks Less: New Models, Tests, Git
+6:51 What n8n and Make Still Do Better
+7:41 Should You Move Old Flows to Code?
+9:08 What to Type to an AI Agent Instead
+10:26 Skip, Leave Alone, or Go Agent-First
+
+Tools mentioned
+• Make, n8n, Claude Code, Codex, Git, GitHub Actions, Netlify, Vercel
+
+Notes
+The YouTube email digest is a hypothetical flow made up for this video. The exported settings file, the digest.py error, the Git change, the plain-English reply about Gmail authorization, and the requirements note are illustrations made for this video, not recordings of real software. The new-model example is hypothetical. "If it works, don't touch it" is an old engineering rule of thumb, not a named study. Products and features change over time.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#n8nVsClaudeCode #ClaudeCode #AIAutomation #n8n

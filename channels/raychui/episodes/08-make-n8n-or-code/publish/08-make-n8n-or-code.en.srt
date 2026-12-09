@@ -1,0 +1,1026 @@
+1
+00:00:00,040 --> 00:00:06,150
+If you're starting automation from zero in
+2026, you can skip tools like Make and
+n8n.
+
+2
+00:00:06,370 --> 00:00:07,390
+They're not bad tools.
+
+3
+00:00:07,570 --> 00:00:09,930
+What changed is who keeps your automations
+running.
+
+4
+00:00:10,210 --> 00:00:11,170
+It used to be you.
+
+5
+00:00:11,380 --> 00:00:13,210
+Now it can be an AI coding agent.
+
+6
+00:00:13,710 --> 00:00:18,230
+By the end, you'll be able to look at any
+automation and know what to do with it.
+
+7
+00:00:18,710 --> 00:00:23,590
+And there's one kind you should leave
+alone for now, no matter how ugly it
+looks.
+
+8
+00:00:23,920 --> 00:00:25,020
+We'll get to that one.
+
+9
+00:00:25,520 --> 00:00:28,630
+So why did these tools get so popular in
+the first place?
+
+10
+00:00:28,630 --> 00:00:31,730
+Because connecting two apps used to mean
+writing code.
+
+11
+00:00:31,890 --> 00:00:35,690
+You had to handle APIs, the doors apps use
+to talk to each other.
+
+12
+00:00:35,870 --> 00:00:39,480
+You also had to handle permissions, data
+formats, and failures.
+
+13
+00:00:39,980 --> 00:00:43,810
+Make and n8n turned all that into boxes
+and lines.
+
+14
+00:00:44,020 --> 00:00:45,580
+Each box is called a node.
+
+15
+00:00:45,800 --> 00:00:47,230
+Someone fills in a form.
+
+16
+00:00:47,350 --> 00:00:49,080
+The answers land in a spreadsheet.
+
+17
+00:00:49,210 --> 00:00:50,690
+A notification goes out.
+
+18
+00:00:50,820 --> 00:00:54,000
+You hit run, and you watch the data flow
+from left to right.
+
+19
+00:00:54,210 --> 00:00:57,930
+Each step gets a green check, and you can
+see exactly what it passed along.
+
+20
+00:00:58,430 --> 00:01:00,200
+No coding rules to memorize.
+
+21
+00:01:00,360 --> 00:01:01,600
+No server to manage.
+
+22
+00:01:01,770 --> 00:01:04,460
+One afternoon, and your first automation
+works.
+
+23
+00:01:04,460 --> 00:01:05,970
+Back then, that was enough.
+
+24
+00:01:06,470 --> 00:01:08,540
+But real work isn't three boxes.
+
+25
+00:01:08,710 --> 00:01:10,050
+Someone skips a field.
+
+26
+00:01:10,190 --> 00:01:12,180
+A date arrives in the wrong format.
+
+27
+00:01:12,340 --> 00:01:15,280
+An API drops the connection and needs a
+retry.
+
+28
+00:01:15,410 --> 00:01:19,240
+Each exception gets its own branch, and
+soon you have dozens of nodes.
+
+29
+00:01:19,390 --> 00:01:22,410
+It looks less like a flowchart and more
+like a spiderweb.
+
+30
+00:01:22,910 --> 00:01:25,530
+Worse, the logic isn't on the canvas.
+
+31
+00:01:25,680 --> 00:01:29,160
+Every mapping and every condition hides
+inside its own pop-up.
+
+32
+00:01:29,290 --> 00:01:34,720
+When something breaks, you click open node
+after node, hunting for the one field
+that's mapped wrong.
+
+33
+00:01:34,850 --> 00:01:37,160
+And there's no search box that finds it
+for you.
+
+34
+00:01:37,660 --> 00:01:39,120
+So why did we put up with it?
+
+35
+00:01:39,340 --> 00:01:41,170
+Because there were only two options.
+
+36
+00:01:41,400 --> 00:01:44,260
+Learn to code and run servers, or drag
+boxes.
+
+37
+00:01:44,470 --> 00:01:47,280
+For most people, dragging was the obvious
+choice.
+
+38
+00:01:47,780 --> 00:01:49,990
+And that choice rested on one assumption.
+
+39
+00:01:50,150 --> 00:01:53,480
+The one building and babysitting the
+automation was a human.
+
+40
+00:01:53,660 --> 00:01:57,470
+Humans read pictures more easily than
+code, so the canvas felt safe.
+
+41
+00:01:57,970 --> 00:02:00,050
+That assumption has quietly changed.
+
+42
+00:02:00,310 --> 00:02:02,890
+Older AI could write a few lines of code.
+
+43
+00:02:03,080 --> 00:02:08,980
+Today's coding agents, like Claude Code
+and Codex, can take on a whole project in
+one workspace.
+
+44
+00:02:09,480 --> 00:02:11,950
+That tangled flow that took dozens of
+nodes?
+
+45
+00:02:12,180 --> 00:02:14,440
+Often, you can describe it in one
+sentence.
+
+46
+00:02:14,790 --> 00:02:17,220
+The agent builds it, and then it tests it.
+
+47
+00:02:17,260 --> 00:02:18,200
+Not every time.
+
+48
+00:02:18,640 --> 00:02:20,320
+But often enough to change the math.
+
+49
+00:02:20,820 --> 00:02:23,700
+So what's actually different between a
+canvas and code?
+
+50
+00:02:23,890 --> 00:02:24,810
+Less than you'd think.
+
+51
+00:02:25,000 --> 00:02:27,390
+Underneath, both describe the same logic.
+
+52
+00:02:27,520 --> 00:02:30,900
+Every automation, in any tool, answers
+just five questions.
+
+53
+00:02:31,400 --> 00:02:32,370
+When does it start?
+
+54
+00:02:32,570 --> 00:02:33,500
+That's the trigger.
+
+55
+00:02:33,800 --> 00:02:35,100
+What data does it read?
+
+56
+00:02:35,350 --> 00:02:37,730
+What decisions does it make along the way?
+
+57
+00:02:38,020 --> 00:02:39,320
+What action does it take?
+
+58
+00:02:39,650 --> 00:02:41,530
+And what happens when something fails?
+
+59
+00:02:42,030 --> 00:02:44,950
+Trigger, data, decisions, action, error
+handling.
+
+60
+00:02:45,230 --> 00:02:47,570
+Draw it as boxes or write it as code.
+
+61
+00:02:47,760 --> 00:02:48,900
+It's the same blueprint.
+
+62
+00:02:49,110 --> 00:02:52,630
+Under the boxes in Make and n8n, there's
+still code.
+
+63
+00:02:52,850 --> 00:02:55,260
+The interface just wraps it in something
+friendlier.
+
+64
+00:02:55,760 --> 00:02:58,230
+For a human, that wrapper was valuable.
+
+65
+00:02:58,370 --> 00:03:00,730
+Dense code gives most people a headache.
+
+66
+00:03:00,990 --> 00:03:04,140
+Boxes and arrows let you see the logic at
+a glance.
+
+67
+00:03:04,640 --> 00:03:08,460
+But hand the maintenance to an agent, and
+the wrapper becomes the obstacle.
+
+68
+00:03:08,710 --> 00:03:13,000
+The models behind Claude Code and Codex
+learned from huge amounts of code.
+
+69
+00:03:13,370 --> 00:03:14,740
+Code is their native language.
+
+70
+00:03:14,740 --> 00:03:16,740
+Boxes and arrows are a foreign one.
+
+71
+00:03:17,240 --> 00:03:20,920
+Point an agent at code, and it reads,
+edits, and finishes.
+
+72
+00:03:21,040 --> 00:03:27,210
+Point it at a platform, and it first has
+to learn that platform's node rules, data
+structures, and settings.
+
+73
+00:03:27,360 --> 00:03:31,940
+That detour burns tokens, the chunks of
+text that AI usage is billed by.
+
+74
+00:03:32,160 --> 00:03:36,430
+And if the docs are vague, or the node
+rules just changed, the agent ends up
+guessing.
+
+75
+00:03:36,930 --> 00:03:39,180
+That's the setup, and the good part is
+next.
+
+76
+00:03:39,360 --> 00:03:42,000
+If you like breakdowns like this,
+subscribe.
+
+77
+00:03:42,500 --> 00:03:44,830
+So what actually happens when something
+breaks?
+
+78
+00:03:45,020 --> 00:03:46,660
+Say you built a flow in Make.
+
+79
+00:03:46,900 --> 00:03:49,040
+Every morning, it checks a YouTube
+channel.
+
+80
+00:03:49,160 --> 00:03:54,690
+If there's a new video, it grabs the
+transcript, has AI summarize it, and
+emails you the summary.
+
+81
+00:03:55,190 --> 00:03:57,300
+One day, the email stops coming.
+
+82
+00:03:57,460 --> 00:03:59,230
+The first three steps still ran.
+
+83
+00:03:59,440 --> 00:04:00,880
+Only the last one failed.
+
+84
+00:04:01,080 --> 00:04:03,100
+So you hand the problem to an agent.
+
+85
+00:04:03,600 --> 00:04:05,860
+In Make, the agent isn't looking at code.
+
+86
+00:04:06,030 --> 00:04:11,860
+It's looking at an exported settings file,
+full of node numbers and field codes the
+platform invented.
+
+87
+00:04:12,060 --> 00:04:15,830
+Before it can fix anything, it has to
+figure out how the platform works.
+
+88
+00:04:16,440 --> 00:04:18,790
+It's like decoding someone else's
+codebook.
+
+89
+00:04:19,290 --> 00:04:21,680
+Now picture the same flow as plain code.
+
+90
+00:04:21,800 --> 00:04:25,920
+The agent reads the error message and
+finds the exact line that broke.
+
+91
+00:04:26,090 --> 00:04:29,110
+It fixes it, then reruns the tests to
+confirm.
+
+92
+00:04:29,290 --> 00:04:30,000
+Same bug.
+
+93
+00:04:30,160 --> 00:04:32,050
+One version hides it behind a wrapper.
+
+94
+00:04:32,250 --> 00:04:33,930
+The other shows it in plain text.
+
+95
+00:04:34,430 --> 00:04:35,270
+Fair question, though.
+
+96
+00:04:35,550 --> 00:04:38,520
+Don't Make and n8n have AI built in now?
+
+97
+00:04:38,680 --> 00:04:39,230
+They do.
+
+98
+00:04:39,340 --> 00:04:41,910
+You can chat with the canvas and get a
+basic flow.
+
+99
+00:04:41,910 --> 00:04:46,750
+For a quick prototype with three to five
+steps, that's fast and genuinely handy.
+
+100
+00:04:47,250 --> 00:04:49,070
+The real difference shows up later.
+
+101
+00:04:49,400 --> 00:04:52,260
+The flow grows, and you have to maintain
+it for months.
+
+102
+00:04:52,790 --> 00:04:54,090
+Which one breaks more easily?
+
+103
+00:04:54,090 --> 00:04:56,080
+And which one is easier to change?
+
+104
+00:04:56,580 --> 00:04:59,380
+First, what happens when you want to add
+something new?
+
+105
+00:04:59,800 --> 00:05:04,600
+On a platform, every new idea begins with
+the same question: is there a node for
+that?
+
+106
+00:05:05,180 --> 00:05:09,670
+Say a strong new model from Anthropic
+ships, and it connects in a slightly
+different way.
+
+107
+00:05:10,180 --> 00:05:11,970
+The official node hasn't caught up yet.
+
+108
+00:05:12,470 --> 00:05:18,130
+So you wire it up yourself through a
+generic HTTP node, a catch-all box for web
+requests.
+
+109
+00:05:18,470 --> 00:05:19,410
+Congratulations.
+
+110
+00:05:19,680 --> 00:05:23,340
+You're hand-writing an API connection
+inside a tool that promised no code.
+
+111
+00:05:23,670 --> 00:05:25,310
+An agent doesn't wait for a node.
+
+112
+00:05:25,600 --> 00:05:31,540
+It can connect the new model directly,
+grab an existing package from GitHub, or
+call the official API.
+
+113
+00:05:32,040 --> 00:05:33,220
+Then there's debugging.
+
+114
+00:05:33,380 --> 00:05:36,860
+Code comes with decades of software
+engineering habits built in.
+
+115
+00:05:36,990 --> 00:05:41,090
+An agent maintaining a code project can
+run the tests and read the logs.
+
+116
+00:05:41,250 --> 00:05:44,100
+It follows the error, fixes the line, and
+tests again.
+
+117
+00:05:44,600 --> 00:05:46,300
+And the agent keeps a record.
+
+118
+00:05:46,500 --> 00:05:49,900
+With a tool called Git, it saves each
+version deliberately.
+
+119
+00:05:50,070 --> 00:05:55,170
+Later, you can see which line changed,
+compare versions, and undo a change in one
+click.
+
+120
+00:05:55,420 --> 00:06:00,120
+The whole loop, from problem to fix to
+proof, happens inside the agent's
+workspace.
+
+121
+00:06:00,300 --> 00:06:01,800
+You never open a single node.
+
+122
+00:06:02,300 --> 00:06:04,840
+But maybe you're thinking, "I can't read
+code.
+
+123
+00:06:04,840 --> 00:06:07,630
+Without the boxes, how do I know where
+it's stuck?"
+
+124
+00:06:08,000 --> 00:06:09,980
+That worry used to be completely fair.
+
+125
+00:06:10,330 --> 00:06:14,570
+But for a simple flow you use yourself,
+you don't need to read a single line.
+
+126
+00:06:15,070 --> 00:06:19,220
+Now say, on another morning, the email
+goes missing for a different reason.
+
+127
+00:06:19,350 --> 00:06:20,820
+Just ask in plain English.
+
+128
+00:06:20,970 --> 00:06:22,200
+"How does this flow work?"
+
+129
+00:06:22,350 --> 00:06:24,320
+"Why didn't this morning's email go out?"
+
+130
+00:06:24,430 --> 00:06:28,350
+The agent reads the code, the run logs,
+and the test results.
+
+131
+00:06:28,600 --> 00:06:29,440
+Then it explains.
+
+132
+00:06:29,640 --> 00:06:32,250
+In the example on screen, the reply is
+short.
+
+133
+00:06:32,380 --> 00:06:36,560
+The Gmail authorization expired yesterday,
+so the sending step was blocked.
+
+134
+00:06:36,830 --> 00:06:39,260
+Re-authorize it once, and it works again.
+
+135
+00:06:39,760 --> 00:06:40,650
+Prefer pictures?
+
+136
+00:06:40,880 --> 00:06:42,500
+Ask it to draw you a flowchart.
+
+137
+00:06:42,630 --> 00:06:43,930
+Diagrams aren't dead.
+
+138
+00:06:44,270 --> 00:06:45,530
+They just changed jobs.
+
+139
+00:06:45,730 --> 00:06:48,830
+Now a diagram is your map, or your status
+dashboard.
+
+140
+00:06:48,980 --> 00:06:51,300
+It's no longer a place where you have to
+drag nodes around.
+
+141
+00:06:51,800 --> 00:06:55,940
+To be fair, Make and n8n do one thing
+better than raw code.
+
+142
+00:06:56,160 --> 00:06:57,790
+They handle deployment for you.
+
+143
+00:06:57,930 --> 00:07:01,320
+That means keeping your flow running on a
+computer that's always on.
+
+144
+00:07:01,460 --> 00:07:02,920
+The flow runs on schedule.
+
+145
+00:07:03,060 --> 00:07:05,270
+If it crashes midway, it retries.
+
+146
+00:07:05,500 --> 00:07:06,940
+Every run leaves a record.
+
+147
+00:07:07,110 --> 00:07:09,200
+You never wonder which computer it's
+running on.
+
+148
+00:07:09,700 --> 00:07:12,590
+Switch to code, and deployment becomes
+your job.
+
+149
+00:07:12,790 --> 00:07:15,290
+If you're not technical, here's what that
+looks like.
+
+150
+00:07:15,510 --> 00:07:19,510
+You put your code on a computer in the
+cloud, so it's on call around the clock.
+
+151
+00:07:20,010 --> 00:07:24,100
+That way, a morning automation doesn't
+need your laptop open all night.
+
+152
+00:07:24,260 --> 00:07:26,210
+Your laptop can finally get some sleep.
+
+153
+00:07:26,860 --> 00:07:29,000
+There are free, ready-made tools for this.
+
+154
+00:07:29,210 --> 00:07:32,880
+With GitHub Actions, you put your code on
+GitHub, and it runs on schedule.
+
+155
+00:07:33,100 --> 00:07:34,920
+If a run fails, it emails you.
+
+156
+00:07:35,430 --> 00:07:38,960
+With platforms like Netlify or Vercel, you
+sign up for an account.
+
+157
+00:07:39,230 --> 00:07:41,050
+Your agent can handle most of the rest.
+
+158
+00:07:41,550 --> 00:07:44,080
+So should you tear down the flows you
+already built?
+
+159
+00:07:44,290 --> 00:07:44,650
+No.
+
+160
+00:07:44,880 --> 00:07:48,340
+Remember the one kind of automation you
+should leave alone for now?
+
+161
+00:07:48,520 --> 00:07:50,200
+It's the one that's running fine.
+
+162
+00:07:50,700 --> 00:07:54,240
+There's an old engineering rule: if it
+works, don't touch it.
+
+163
+00:07:54,510 --> 00:07:59,790
+If a flow runs normally, rarely fails, and
+your team knows how to maintain it, leave
+it running.
+
+164
+00:08:00,020 --> 00:08:03,410
+Rebuilding it just because something newer
+exists only adds risk.
+
+165
+00:08:03,700 --> 00:08:05,810
+You'd be signing up for a weekend of
+firefighting.
+
+166
+00:08:06,310 --> 00:08:08,840
+There are only two good reasons to move a
+flow.
+
+167
+00:08:09,150 --> 00:08:10,630
+One: it breaks a lot.
+
+168
+00:08:10,840 --> 00:08:15,100
+Every edit feels risky, because there are
+no tests and no version history.
+
+169
+00:08:15,320 --> 00:08:17,360
+Maybe it's stuffed with custom JavaScript.
+
+170
+00:08:17,570 --> 00:08:19,800
+You fix one thing, and three others break.
+
+171
+00:08:20,150 --> 00:08:23,770
+Hand it to an agent to rebuild as standard
+code, and you stop firefighting.
+
+172
+00:08:24,270 --> 00:08:26,180
+Two: it's going to keep changing.
+
+173
+00:08:26,400 --> 00:08:30,890
+Maybe new requirements keep coming, or you
+can already see a big redesign ahead.
+
+174
+00:08:31,150 --> 00:08:34,880
+If you'll rebuild it anyway, let the agent
+rebuild it in code now.
+
+175
+00:08:35,380 --> 00:08:37,600
+Moving a flow is simpler than it sounds.
+
+176
+00:08:37,800 --> 00:08:42,780
+Export the flow's blueprint from Make or
+n8n, and paste it into the agent's chat.
+
+177
+00:08:42,910 --> 00:08:46,970
+Ask it to turn that into a structured
+requirements document, then rebuild from
+that.
+
+178
+00:08:47,110 --> 00:08:50,500
+That saves you from matching nodes by
+hand, one by one.
+
+179
+00:08:51,000 --> 00:08:55,060
+And if you spent hours learning these
+tools, that time wasn't wasted.
+
+180
+00:08:55,310 --> 00:08:57,680
+Dragging nodes taught you the core
+questions.
+
+181
+00:08:57,870 --> 00:08:58,780
+When does it trigger?
+
+182
+00:08:58,980 --> 00:09:00,240
+How does the data flow?
+
+183
+00:09:00,400 --> 00:09:01,570
+What catches the errors?
+
+184
+00:09:01,810 --> 00:09:03,930
+That's exactly what directing an agent
+takes.
+
+185
+00:09:04,090 --> 00:09:07,850
+You'll explain what you want more clearly,
+and you'll spot what the agent missed.
+
+186
+00:09:08,350 --> 00:09:10,290
+So what should a beginner learn instead?
+
+187
+00:09:10,510 --> 00:09:15,960
+If a tutorial still teaches you to drag
+nodes in Make or n8n, skip that stage.
+
+188
+00:09:16,180 --> 00:09:19,990
+Learn to build automations with tools like
+Claude Code or Codex.
+
+189
+00:09:20,100 --> 00:09:21,470
+But what do you actually type?
+
+190
+00:09:21,590 --> 00:09:23,540
+Treat the agent like a human engineer.
+
+191
+00:09:23,720 --> 00:09:25,170
+Cover three things in one go.
+
+192
+00:09:25,550 --> 00:09:28,270
+First, why you need this, and when it
+should run.
+
+193
+00:09:28,400 --> 00:09:30,560
+Second, how you do it by hand today.
+
+194
+00:09:30,690 --> 00:09:33,500
+Where does the data come from, and where
+does it go?
+
+195
+00:09:33,640 --> 00:09:36,910
+Third, what result you want, and what
+counts as done.
+
+196
+00:09:37,410 --> 00:09:40,680
+Then ask how it should be built, and where
+to deploy it.
+
+197
+00:09:40,850 --> 00:09:42,780
+If you're not technical, say so.
+
+198
+00:09:42,950 --> 00:09:48,620
+Add one line: "If I need an API key or
+permissions, walk me through it step by
+step."
+
+199
+00:09:48,960 --> 00:09:53,050
+An API key is basically a password that
+lets one app use another.
+
+200
+00:09:53,240 --> 00:09:57,190
+From there, the agent can write the code,
+run the tests, and walk you through the
+setup.
+
+201
+00:09:57,690 --> 00:10:00,510
+For the YouTube example, your note could
+be this short.
+
+202
+00:10:00,700 --> 00:10:04,620
+"Every morning at nine, summarize each new
+video and email it to me.
+
+203
+00:10:04,820 --> 00:10:06,540
+No new videos, no email.
+
+204
+00:10:06,730 --> 00:10:08,050
+If sending fails, tell me."
+
+205
+00:10:08,550 --> 00:10:10,490
+Notice what changed about your job.
+
+206
+00:10:10,710 --> 00:10:14,950
+You used to spend hours on which field
+goes where and how the nodes connect.
+
+207
+00:10:15,140 --> 00:10:16,900
+Now you're the owner of the system.
+
+208
+00:10:17,050 --> 00:10:18,640
+You decide what gets automated.
+
+209
+00:10:18,770 --> 00:10:21,650
+You set the safety limits on what the
+agent can touch.
+
+210
+00:10:21,920 --> 00:10:23,630
+You define what counts as done.
+
+211
+00:10:23,880 --> 00:10:25,630
+The agent turns that into code.
+
+212
+00:10:26,130 --> 00:10:28,850
+So, should you still learn Make and n8n?
+
+213
+00:10:29,130 --> 00:10:30,780
+If you're just starting, skip them.
+
+214
+00:10:30,940 --> 00:10:33,800
+If your old flows run smoothly, leave them
+alone.
+
+215
+00:10:34,080 --> 00:10:36,920
+And for any new automation, go
+agent-first.
+
+216
+00:10:37,270 --> 00:10:38,720
+Let an AI agent build it.
+
+217
+00:10:39,220 --> 00:10:40,390
+One question for you.
+
+218
+00:10:40,550 --> 00:10:43,660
+Think of the first automation you'd hand
+to an agent.
+
+219
+00:10:43,910 --> 00:10:47,250
+Is it the one that keeps breaking, or the
+one that keeps changing?
+
+220
+00:10:47,540 --> 00:10:48,490
+Tell me in the comments.
+
+221
+00:10:53,090 --> 00:10:59,380
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+222
+00:10:59,380 --> 00:11:02,860
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+223
+00:11:02,860 --> 00:11:03,926
+See you next time.
