@@ -169,12 +169,15 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--reschedule", metavar="时间", help="把 --only 那条改到这个时间公开（带时区的 ISO 8601）")
     mode.add_argument("--unschedule", action="store_true", help="去掉 --only 那条的定时，保持私享")
     parser.add_argument("--only", help="只处理清单里这一条（long、s1……）")
+    parser.add_argument("--channel-id", help="授权时核对频道 ID，通过后才保存令牌")
     parser.add_argument("--media-root", type=Path,
                         default=Path(os.environ.get("RAYCHUI_MEDIA_ROOT") or MEDIA_ROOT))
     args = parser.parse_args(argv)
+    if args.channel_id and not args.auth:
+        parser.error("--channel-id 只能与 --auth 一起使用")
     try:
         if args.auth:
-            yt.authorize(secret_dir(), say=lambda url: print(url, flush=True))
+            yt.authorize(secret_dir(), say=lambda url: print(url, flush=True), channel_id=args.channel_id)
             print("授权完成")
             return 0
         if not args.manifest:

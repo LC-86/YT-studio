@@ -14,8 +14,10 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
+SCOPES = ("https://www.googleapis.com/auth/youtube.force-ssl",
+          "https://www.googleapis.com/auth/yt-analytics.readonly")
 API = "https://www.googleapis.com/youtube/v3"
+ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
 CHUNK = 8 * 1024 * 1024
 BACKOFF = 1.0  # 秒；第 n 次连续失败等 BACKOFF * 2**n
@@ -75,7 +77,7 @@ def _token_request(client: dict, **fields: str) -> dict:
     return _json(status, raw)
 
 
-def authorize(secret_dir: Path, say=print) -> None:
+def authorize(secret_dir: Path, say=print, *, channel_id: str | None = None) -> None:
     """打印授权链接，等本人在浏览器里选频道、同意；换到的令牌存进 secret_dir。"""
     client = _client(secret_dir)
     verifier = secrets.token_urlsafe(64)
@@ -99,7 +101,8 @@ def authorize(secret_dir: Path, say=print) -> None:
     redirect = f"http://127.0.0.1:{server.server_port}"
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     say(client["auth_uri"] + "?" + urllib.parse.urlencode({
-        "client_id": client["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPE,
+        "client_id": client["client_id"], "redirect_uri": redirect, "response_type": "code",
+        "scope": " ".join(SCOPES),
         "access_type": "offline", "prompt": "consent select_account", "state": state,
         "code_challenge": challenge, "code_challenge_method": "S256",
     }))
@@ -110,8 +113,18 @@ def authorize(secret_dir: Path, say=print) -> None:
         raise ApiError(f"授权没有完成：{result.get('error')}")
     token = _token_request(client, grant_type="authorization_code", code=result["code"],
                            redirect_uri=redirect, code_verifier=verifier)
-    if SCOPE not in token.get("scope", "").split():
-        raise ApiError("授权时没有勾选 YouTube 权限，重新授权")
+    if not set(SCOPES).issubset(token.get("scope", "").split()):
+        raise ApiError("请勾选 YouTube 和 YouTube Analytics 两项权限后重新授权")
+    if channel_id:
+        request = urllib.request.Request(f"{API}/channels?part=id&mine=true", headers={
+            "Authorization": f"Bearer {token['access_token']}",
+        })
+        status, _, raw = _send(request)
+        channels = [item["id"] for item in _json(status, raw).get("items", [])]
+        if channels != [channel_id]:
+            raise ApiError(f"授权频道 {channels} 与目标 {channel_id} 不符，请重新选频道")
+    if not token.get("refresh_token"):
+        raise ApiError("Google 没有返回刷新令牌，请重新授权")
     write_private(secret_dir / "token.json", {"refresh_token": token["refresh_token"]})
 
 
@@ -123,11 +136,13 @@ class YouTube:
         self._client = _client(secret_dir)
         self._refresh = json.loads(path.read_text())["refresh_token"]
         self._access, self._expires = "", 0.0
+        self._scopes: list[str] = []
 
     def _headers(self, extra: dict | None = None) -> dict:
         if time.time() > self._expires:
             token = _token_request(self._client, grant_type="refresh_token", refresh_token=self._refresh)
             self._access, self._expires = token["access_token"], time.time() + token["expires_in"] - 120
+            self._scopes = token.get("scope", "").split()
         return {"Authorization": f"Bearer {self._access}", **(extra or {})}
 
     def _call(self, method: str, url: str, data: bytes | None = None, headers: dict | None = None):
@@ -141,6 +156,16 @@ class YouTube:
     def get(self, resource: str, **query: str) -> dict:
         status, _, raw = self._call("GET", f"{API}/{resource}?{urllib.parse.urlencode(query)}")
         return _json(status, raw)
+
+    def granted_scopes(self) -> list[str]:
+        self._headers()
+        return sorted(self._scopes)
+
+    def report(self, **query: str) -> list[dict]:
+        status, _, raw = self._call("GET", f"{ANALYTICS}?{urllib.parse.urlencode(query)}")
+        report = _json(status, raw)
+        names = [column["name"] for column in report["columnHeaders"]]
+        return [dict(zip(names, row, strict=True)) for row in report.get("rows", [])]
 
     def start_upload(self, query: dict, body: dict, size: int) -> str:
         """开一个可续传会话，返回会话地址。"""
