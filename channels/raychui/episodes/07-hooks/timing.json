@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "episode": "07-hooks",
+  "phase": 1,
+  "week": "2026-W50",
+  "stages": [
+    {
+      "step": "01",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:49:00-08:00",
+      "endedAt": "2026-12-09T09:59:00-08:00"
+    },
+    {
+      "step": "02",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:59:00-08:00",
+      "endedAt": "2026-12-09T10:01:38-08:00"
+    },
+    {
+      "step": "03",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T10:01:38-08:00",
+      "endedAt": "2026-12-09T10:07:12-08:00"
+    },
+    {
+      "step": "04",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T10:07:12-08:00",
+      "endedAt": "2026-12-09T10:09:35-08:00"
+    }
+  ],
+  "marks": {},
+  "reworks": [],
+  "editorInterventions": []
+}
