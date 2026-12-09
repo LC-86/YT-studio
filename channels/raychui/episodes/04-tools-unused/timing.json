@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "episode": "04-tools-unused",
+  "phase": 1,
+  "week": "2026-W50",
+  "stages": [
+    {
+      "step": "01",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:08:00-08:00",
+      "endedAt": "2026-12-09T09:24:50-08:00"
+    },
+    {
+      "step": "02",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:24:50-08:00",
+      "endedAt": "2026-12-09T09:26:03-08:00"
+    },
+    {
+      "step": "03",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:26:03-08:00",
+      "endedAt": "2026-12-09T09:32:58-08:00"
+    },
+    {
+      "step": "04",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:32:58-08:00",
+      "endedAt": "2026-12-09T09:35:17-08:00"
+    }
+  ],
+  "marks": {},
+  "reworks": [],
+  "editorInterventions": []
+}
