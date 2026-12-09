@@ -113,7 +113,7 @@
               "id": "z2",
               "action": "think",
               "facing": "left",
-              "at": "P01:^+2.33"
+              "at": "P01:^+2.45"
             }
           ],
           "visuals": [
@@ -129,26 +129,26 @@
               "note": "从上方 70 落下，0.29 秒略过头 5 再回位（样片 v5 起定稿；开头按定稿先于小炸出场，trigger 只为格式）"
             },
             {
-              "id": "O-backing",
-              "what": "牛皮纸垫",
+              "id": "O-page",
+              "what": "牛皮垫纸 + Nightowl 主角页（第 0 帧就在）",
               "change": "出场",
-              "how": "弹出",
-              "at": "P01:^+0.26",
-              "dur": 0.22,
+              "how": "淡入",
+              "at": "P01:^-0.04",
+              "dur": 0,
               "trigger": "z1",
-              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-backing",
-              "note": "1.06 倍拍下回到 1"
+              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-backing（牛皮垫纸）和 O-page-nightowl",
+              "note": "牛皮垫纸和 Nightowl 主角页第 0 帧就在原位、1.0 倍静止，不做样片的拍下和落下动作（画面底线 V01：整期第 0 帧不能空、要有主焦点和布局结构；协调者 12-09 定）；第 0 帧画里只有这两样，数据里合计 4 件（各带一张影子），守 V01 上限 4 件"
             },
             {
-              "id": "O-page",
-              "what": "Nightwatch、PingPal 淡复印件 + Nightowl 主角页",
+              "id": "O-copies",
+              "what": "Nightwatch、PingPal 两张淡复印件（压在主角页底下）",
               "change": "出场",
               "how": "滑入",
               "at": "P01:^+0.41",
-              "dur": 0.7,
+              "dur": 0.45,
               "trigger": "z1",
-              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-page-*",
-              "note": "两张淡复印件依次从上方 36 滑下叠上，主角 Nightowl 页最后落下，先超 3% 再回落"
+              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-page-nightwatch、O-page-pingpal",
+              "note": "两张淡复印件照样片时刻依次从上方 36 滑下（0.45、0.6 秒起），层次在主角页之下，从主角页左上、右上露出来"
             },
             {
               "id": "O-fg",
@@ -299,14 +299,25 @@
               "note": "画外收起（镜头已离开开头取景，观众看不到）"
             },
             {
-              "id": "O-page",
-              "what": "Nightwatch、PingPal 淡复印件 + Nightowl 主角页",
+              "id": "O-copies",
+              "what": "Nightwatch、PingPal 两张淡复印件（压在主角页底下）",
               "change": "退场",
               "how": "淡出",
               "at": "P01:a#2-0.18",
               "dur": 0,
               "trigger": "z1",
-              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-page-*",
+              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-page-nightwatch、O-page-pingpal",
+              "note": "画外收起（镜头已离开开头取景，观众看不到）"
+            },
+            {
+              "id": "O-page",
+              "what": "Nightowl 主角页（深色）",
+              "change": "退场",
+              "how": "淡出",
+              "at": "P01:a#2-0.18",
+              "dur": 0,
+              "trigger": "z1",
+              "asset": "现有：样片 art/b2-open 开头拼贴（按 1/1.2 等比缩放后放进整张画布） 的 O-page-nightowl",
               "note": "画外收起（镜头已离开开头取景，观众看不到）"
             },
             {

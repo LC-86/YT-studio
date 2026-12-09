@@ -22,6 +22,6 @@
 <text x="1478" y="672" font-size="19" fill="#555" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">蓝虚框＝中间三分之一（留白量这里）</text>
 <text x="20" y="862" font-size="20" fill="#333" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">画面：镜头沿纸面往左滑到 A 站（smoothstep，0.55 秒），小炸在画外换到开场页右边。</text>
 <text x="20" y="890" font-size="20" fill="#333" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">观众看懂：〔过渡〕这不是硬切：同一张纸上，镜头从开头那页滑到正题。</text>
-<text x="20" y="918" font-size="18" fill="#555" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">事件：O-q 退场·淡出 @3.5；O-backing 退场·淡出 @3.5；O-page 退场·淡出 @3.5；O-fg 退场·淡出 @3.5；O-name 退场·淡出 @3.5；O-brief 退场·淡出 @3.5；O-watch 退场·淡出 @3.5；O-star</text>
-<text x="20" y="943" font-size="18" fill="#555" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif"> 退场·淡出 @3.5；O-zigq 退场·淡出 @3.5</text>
+<text x="20" y="918" font-size="18" fill="#555" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">事件：O-q 退场·淡出 @3.5；O-backing 退场·淡出 @3.5；O-copies 退场·淡出 @3.5；O-page 退场·淡出 @3.5；O-fg 退场·淡出 @3.5；O-name 退场·淡出 @3.5；O-brief 退场·淡出 @3.5；O-wat</text>
+<text x="20" y="943" font-size="18" fill="#555" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">ch 退场·淡出 @3.5；O-star 退场·淡出 @3.5；O-zigq 退场·淡出 @3.5</text>
 </svg>
