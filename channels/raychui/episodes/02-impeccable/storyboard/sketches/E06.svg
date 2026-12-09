@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><line x1="0" y1="5" x2="10" y2="5" stroke="#e8664f" stroke-width="2"/></marker><clipPath id="f"><rect width="1920" height="1080"/></clipPath></defs>
+<rect width="1920" height="1080" fill="#fffdf7"/>
+<g transform="translate(16 16) scale(0.75)"><g clip-path="url(#f)">
+<rect width="1920" height="1080" fill="#f4efe4"/>
+<rect x="-960" y="96" width="1308" height="1321" rx="6" fill="#fbf8f1" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="-944" y="130" font-size="24" fill="#9a948a" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">A 开场页（A-generic，第一帧就在）</text>
+<rect x="-860" y="322" width="620" height="42" rx="6" fill="none" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<rect x="-860" y="373" width="692" height="125" rx="6" fill="none" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<text x="-845" y="444" font-size="22" fill="#9a948a" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">UPTIME MONITORING… 大标题</text>
+<rect x="-119" y="281" width="338" height="544" rx="18" fill="none" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<text x="-96" y="564" font-size="22" fill="#9a948a" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">来电手机</text>
+<rect x="-860" y="1116" width="1106" height="178" rx="6" fill="none" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<text x="-845" y="1212" font-size="22" fill="#9a948a" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">价格表</text>
+<rect x="-860" y="875" width="353" height="204" rx="6" fill="#ffffff" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<text x="-852" y="905" font-size="17" fill="#2b2b2b" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">A phone call, not a no…</text>
+<rect x="-482" y="875" width="352" height="204" rx="6" fill="#ffffff" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<text x="-474" y="905" font-size="17" fill="#2b2b2b" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">Checks every 30 second…</text>
+<rect x="-107" y="875" width="353" height="204" rx="6" fill="#ffffff" stroke="#9a948a" stroke-width="2" opacity="1"/>
+<text x="-99" y="905" font-size="17" fill="#2b2b2b" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">Two strikes before it …</text>
+<rect x="624" y="48" width="227" height="144" rx="6" fill="#fff3b0" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="636" y="78" font-size="24" fill="#2b2b2b" text-anchor="start" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">1 Does what it looks like</text>
+<rect x="624" y="206" width="394" height="204" rx="6" fill="#fff3b0" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="636" y="236" font-size="24" fill="#2b2b2b" text-anchor="start" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">2 One clear hero</text>
+<rect x="624" y="426" width="227" height="144" rx="6" fill="#fff3b0" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="636" y="456" font-size="24" fill="#2b2b2b" text-anchor="start" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">3 Nothing without a job</text>
+<rect x="624" y="632" width="227" height="144" rx="6" fill="#fff3b0" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="636" y="662" font-size="24" fill="#2b2b2b" text-anchor="start" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">4 Made for these people</text>
+<rect x="1296" y="60" width="216" height="288" rx="6" fill="#dfe6f1" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="1308" y="90" font-size="24" fill="#2b2b2b" text-anchor="start" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">书封示意 · Illustration</text>
+<rect x="1536" y="72" width="288" height="72" rx="6" fill="none" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="1680" y="118" font-size="30" fill="#2b2b2b" text-anchor="middle" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">Robin Williams</text>
+<rect x="1536" y="156" width="288" height="36" rx="6" fill="none" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="1680" y="181" font-size="22" fill="#2b2b2b" text-anchor="middle" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">the designer, not the actor</text>
+<rect x="1536" y="228" width="288" height="84" rx="6" fill="none" stroke="#2b2b2b" stroke-width="3" opacity="1"/>
+<text x="1680" y="280" font-size="30" fill="#2b2b2b" text-anchor="middle" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">Contrast</text>
+<rect x="1356" y="588" width="120" height="120" rx="2" fill="#24365c" stroke="#e8664f" stroke-width="6" stroke-dasharray="18 10" opacity="1"/>
+<rect x="1656" y="588" width="120" height="120" rx="2" fill="#24365c" stroke="#e8664f" stroke-width="6" stroke-dasharray="18 10" opacity="1"/>
+<rect x="1356" y="456" width="252" height="252" rx="2" fill="none" stroke="#e8664f" stroke-width="5" stroke-dasharray="14 8" opacity="1"/>
+<rect x="1716" y="648" width="60" height="60" rx="2" fill="none" stroke="#e8664f" stroke-width="5" stroke-dasharray="14 8" opacity="1"/>
+<text x="1356" y="444" font-size="24" fill="#e8664f" text-anchor="start" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">push 后：左 ×2.1、右 ×0.5</text>
+<ellipse cx="1680" cy="270" rx="158" ry="54" fill="none" stroke="#e8664f" stroke-width="6"/>
+<g opacity="1" stroke="#2b2b2b" stroke-width="7" fill="none" stroke-linecap="round"><ellipse cx="1140.0" cy="456" rx="126" ry="120" fill="#fffdf7"/><path d="M1068,372 q36,-72 72,-24 q36,-60 72,0"/><circle cx="1164" cy="456" r="14"/><circle cx="1200" cy="456" r="14"/><line x1="1140.0" y1="576" x2="1140.0" y2="768"/><polyline points="1044,696 1140.0,612 1260,648"/><polyline points="1086,936.0 1140.0,768 1194,936.0"/></g>
+<line x1="980" y1="336" x2="980" y2="936" stroke="#e8664f" stroke-width="3" marker-start="url(#tick)" marker-end="url(#tick)"/>
+<text x="968" y="636" font-size="26" fill="#e8664f" text-anchor="end" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">小炸 600 px</text>
+<rect x="0" y="766" width="1920" height="314" fill="#2b2b2b" opacity="0.18"/>
+<text x="960" y="933" font-size="26" fill="#555" text-anchor="middle" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">字幕带（3 行，约 314 px）</text>
+<rect x="4" y="4" width="1912" height="1072" fill="none" stroke="#2b2b2b" stroke-width="10"/>
+</g></g>
+<text x="1478" y="52" font-size="40" fill="#2b2b2b" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">E06 · 拆开</text>
+<text x="1478" y="92" font-size="22" fill="#444" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">P19 · C 原则板</text>
+<text x="1478" y="124" font-size="22" fill="#e8664f" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">镜头：停住 · 缩放 1.2 · 小炸 600 px</text>
+<text x="1478" y="162" font-size="21" fill="#333" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">248.9 两个方块；251.6 push</text>
+<text x="1478" y="192" font-size="21" fill="#333" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif"> → 一大一小</text>
+<g><rect x="1478" y="250" width="420" height="236" fill="#fffdf7" stroke="#2b2b2b" stroke-width="2"/><rect x="1494.2" y="297.5" width="110.0" height="111.2" fill="#ece7dc" stroke="#9a948a" stroke-width="1.5"/><rect x="1627.4" y="291.4" width="25.4" height="65.3" fill="#ece7dc" stroke="#9a948a" stroke-width="1.5"/><rect x="1684.0" y="294.4" width="44.4" height="54.5" fill="#ece7dc" stroke="#9a948a" stroke-width="1.5"/><rect x="1760.7" y="297.5" width="54.5" height="42.4" fill="#ece7dc" stroke="#9a948a" stroke-width="1.5"/><rect x="1655.7" y="360.6" width="77.7" height="57.0" fill="#ece7dc" stroke="#9a948a" stroke-width="1.5"/><text x="1496" y="296" font-size="13" fill="#2b2b2b">A</text><text x="1629" y="290" font-size="13" fill="#2b2b2b">C</text><text x="1686" y="293" font-size="13" fill="#2b2b2b">C</text><text x="1763" y="296" font-size="13" fill="#2b2b2b">E</text><text x="1658" y="360" font-size="13" fill="#2b2b2b">E′</text><polyline points="1615.8,362.1 1670.8,362.1 1748.6,362.1 1825.3,362.1 1745.5,428.7 1629.4,405.5" fill="none" stroke="#9a948a" stroke-width="2" stroke-dasharray="4 3"/><rect x="1574.9" y="289.4" width="161.5" height="90.9" fill="none" stroke="#e8664f" stroke-width="2.5"/><circle cx="1670.8" cy="362.1" r="5" fill="#e8664f"/><text x="1478" y="510" font-size="19" fill="#2b2b2b">画布 4160×2340 · 珊瑚框=本拍取景</text></g>
+<text x="1478" y="552" font-size="19" fill="#555" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">珊瑚实线＝本拍出场</text>
+<text x="1478" y="578" font-size="19" fill="#555" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">珊瑚虚线＝本拍变化</text>
+<text x="1478" y="604" font-size="19" fill="#555" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">灰虚线＝本拍退场</text>
+<text x="1478" y="630" font-size="19" fill="#555" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">灰／黑实线＝已有</text>
+<text x="20" y="860" font-size="24" fill="#2b2b2b" font-weight="bold" font-family="PingFang SC, Helvetica, Arial, sans-serif">口播：两样东西重要性不同，视觉上的差别就要大到一眼能看出。</text>
+<text x="20" y="900" font-size="21" fill="#333" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">观众看懂：〔原则〕两个一样大的方块分不出主次；一推，一个变大一个变小，主次立刻分明。</text>
+<text x="20" y="934" font-size="21" fill="#333" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">收尾：一大一小两个方块留在原则板下半；整块原则板（书封、Contrast、大小方块）原样留到镜头离开。</text>
+<text x="20" y="970" font-size="20" fill="#555" font-weight="normal" font-family="PingFang SC, Helvetica, Arial, sans-serif">事件：出场·弹出 C-squares；变化·长大 C-square-L；变化·缩小 C-square-R</text>
+</svg>
