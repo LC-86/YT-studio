@@ -1,0 +1,4237 @@
+{
+ "version": 1,
+ "name": "ep04-tools-unused",
+ "script": "../英文配音稿.txt",
+ "words": "../逐词时间表.json",
+ "window": {
+  "from": 0,
+  "to": 657.0
+ },
+ "audio": {
+  "src": "episodes/04-tools-unused/narration/full.wav"
+ },
+ "props": "fasttrack/ep04",
+ "mockups": {
+  "loaded": {
+   "brand": "Fully Loaded",
+   "kicker": "CLAUDE CODE SETUP",
+   "headline": [
+    "33 skills.",
+    "76 tools."
+   ],
+   "phone": {
+    "time": "9:41",
+    "line": "0 calls"
+   },
+   "features": [
+    "Superpowers",
+    "Official skills",
+    "8 MCP servers"
+   ],
+   "pricing": 3
+  }
+ },
+ "images": {
+  "audit": {
+   "src": "episodes/04-tools-unused/cards/audit.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "aug": {
+   "src": "episodes/04-tools-unused/cards/aug.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "balance": {
+   "src": "episodes/04-tools-unused/cards/balance.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "blind": {
+   "src": "episodes/04-tools-unused/cards/blind.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "bug83": {
+   "src": "episodes/04-tools-unused/cards/bug83.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "canvas": {
+   "src": "episodes/04-tools-unused/cards/canvas.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "caveat": {
+   "src": "episodes/04-tools-unused/cards/caveat.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "cents": {
+   "src": "episodes/04-tools-unused/cards/cents.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "changelog": {
+   "src": "episodes/04-tools-unused/cards/changelog.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "claudemd": {
+   "src": "episodes/04-tools-unused/cards/claudemd.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "csv": {
+   "src": "episodes/04-tools-unused/cards/csv.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "docs-exit2": {
+   "src": "episodes/04-tools-unused/cards/docs-exit2.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "docs-request": {
+   "src": "episodes/04-tools-unused/cards/docs-request.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "docx": {
+   "src": "episodes/04-tools-unused/cards/docx.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "doors404": {
+   "src": "episodes/04-tools-unused/cards/doors404.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "five-lines": {
+   "src": "episodes/04-tools-unused/cards/five-lines.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "folder12": {
+   "src": "episodes/04-tools-unused/cards/folder12.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "four-ok": {
+   "src": "episodes/04-tools-unused/cards/four-ok.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "gauge": {
+   "src": "episodes/04-tools-unused/cards/gauge.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "gloves": {
+   "src": "episodes/04-tools-unused/cards/gloves.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "guard": {
+   "src": "episodes/04-tools-unused/cards/guard.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "guards12": {
+   "src": "episodes/04-tools-unused/cards/guards12.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "handbook": {
+   "src": "episodes/04-tools-unused/cards/handbook.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "hl-1pct": {
+   "src": "episodes/04-tools-unused/cards/hl-1pct.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "hl-neg": {
+   "src": "episodes/04-tools-unused/cards/hl-neg.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "jobs3": {
+   "src": "episodes/04-tools-unused/cards/jobs3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "kevin2": {
+   "src": "episodes/04-tools-unused/cards/kevin2.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "kitchen": {
+   "src": "episodes/04-tools-unused/cards/kitchen.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lanes-ok": {
+   "src": "episodes/04-tools-unused/cards/lanes-ok.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lanes-runs": {
+   "src": "episodes/04-tools-unused/cards/lanes-runs.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lanes-start": {
+   "src": "episodes/04-tools-unused/cards/lanes-start.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lanes-zero": {
+   "src": "episodes/04-tools-unused/cards/lanes-zero.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "library": {
+   "src": "episodes/04-tools-unused/cards/library.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lydia": {
+   "src": "episodes/04-tools-unused/cards/lydia.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lydia-q": {
+   "src": "episodes/04-tools-unused/cards/lydia-q.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "lydia-q2": {
+   "src": "episodes/04-tools-unused/cards/lydia-q2.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "mcp30": {
+   "src": "episodes/04-tools-unused/cards/mcp30.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "menu": {
+   "src": "episodes/04-tools-unused/cards/menu.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "merge": {
+   "src": "episodes/04-tools-unused/cards/merge.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "museum": {
+   "src": "episodes/04-tools-unused/cards/museum.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "number2": {
+   "src": "episodes/04-tools-unused/cards/number2.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "onread": {
+   "src": "episodes/04-tools-unused/cards/onread.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "overapply": {
+   "src": "episodes/04-tools-unused/cards/overapply.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "pair": {
+   "src": "episodes/04-tools-unused/cards/pair.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "phone-out": {
+   "src": "episodes/04-tools-unused/cards/phone-out.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "phones": {
+   "src": "episodes/04-tools-unused/cards/phones.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "pitfalls": {
+   "src": "episodes/04-tools-unused/cards/pitfalls.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "plus440": {
+   "src": "episodes/04-tools-unused/cards/plus440.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "r-t1": {
+   "src": "episodes/04-tools-unused/cards/r-t1.png",
+   "crop": [
+    0,
+    0,
+    567,
+    882
+   ]
+  },
+  "r-t2": {
+   "src": "episodes/04-tools-unused/cards/r-t2.png",
+   "crop": [
+    0,
+    0,
+    567,
+    882
+   ]
+  },
+  "r-t3": {
+   "src": "episodes/04-tools-unused/cards/r-t3.png",
+   "crop": [
+    0,
+    0,
+    567,
+    882
+   ]
+  },
+  "r-t4": {
+   "src": "episodes/04-tools-unused/cards/r-t4.png",
+   "crop": [
+    0,
+    0,
+    567,
+    882
+   ]
+  },
+  "r-t5": {
+   "src": "episodes/04-tools-unused/cards/r-t5.png",
+   "crop": [
+    0,
+    0,
+    567,
+    882
+   ]
+  },
+  "reach": {
+   "src": "episodes/04-tools-unused/cards/reach.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "receipt": {
+   "src": "episodes/04-tools-unused/cards/receipt.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "repo-anth": {
+   "src": "episodes/04-tools-unused/cards/repo-anth.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "repo-sp": {
+   "src": "episodes/04-tools-unused/cards/repo-sp.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "report50": {
+   "src": "episodes/04-tools-unused/cards/report50.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "right3": {
+   "src": "episodes/04-tools-unused/cards/right3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "rollcall": {
+   "src": "episodes/04-tools-unused/cards/rollcall.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "rotate": {
+   "src": "episodes/04-tools-unused/cards/rotate.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "rules3": {
+   "src": "episodes/04-tools-unused/cards/rules3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "runs90": {
+   "src": "episodes/04-tools-unused/cards/runs90.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sb-ctx-empty": {
+   "src": "episodes/04-tools-unused/cards/sb-ctx-empty.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-ctx-loaded": {
+   "src": "episodes/04-tools-unused/cards/sb-ctx-loaded.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-exit1": {
+   "src": "episodes/04-tools-unused/cards/sb-exit1.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-exit2": {
+   "src": "episodes/04-tools-unused/cards/sb-exit2.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-skill0": {
+   "src": "episodes/04-tools-unused/cards/sb-skill0.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-tool0": {
+   "src": "episodes/04-tools-unused/cards/sb-tool0.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-x-empty": {
+   "src": "episodes/04-tools-unused/cards/sb-x-empty.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-x-loaded": {
+   "src": "episodes/04-tools-unused/cards/sb-x-loaded.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "script": {
+   "src": "episodes/04-tools-unused/cards/script.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "session": {
+   "src": "episodes/04-tools-unused/cards/session.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "settings": {
+   "src": "episodes/04-tools-unused/cards/settings.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "shop": {
+   "src": "episodes/04-tools-unused/cards/shop.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "shout-file": {
+   "src": "episodes/04-tools-unused/cards/shout-file.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sign1": {
+   "src": "episodes/04-tools-unused/cards/sign1.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "skill3": {
+   "src": "episodes/04-tools-unused/cards/skill3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "strip": {
+   "src": "episodes/04-tools-unused/cards/strip.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "tea": {
+   "src": "episodes/04-tools-unused/cards/tea.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "toolnames": {
+   "src": "episodes/04-tools-unused/cards/toolnames.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "trash": {
+   "src": "episodes/04-tools-unused/cards/trash.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "two-mega": {
+   "src": "episodes/04-tools-unused/cards/two-mega.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "wall": {
+   "src": "episodes/04-tools-unused/cards/wall.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "when-table": {
+   "src": "episodes/04-tools-unused/cards/when-table.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "wrong3": {
+   "src": "episodes/04-tools-unused/cards/wrong3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "yourcount": {
+   "src": "episodes/04-tools-unused/cards/yourcount.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  }
+ },
+ "stations": [
+  {
+   "id": "H",
+   "template": "hook",
+   "data": {
+    "title": "33 SKILLS. 76 TOOLS.",
+    "highlight": "76 TOOLS.",
+    "hero": {
+     "mockup": "loaded",
+     "revealAt": "P01:tools"
+    },
+    "slip": {
+     "title": "28 RUNS",
+     "lines": [
+      "Skill calls: 0",
+      "Tool calls: 0",
+      "Loaded vs Empty"
+     ],
+     "linesAt": [
+      "P01:public",
+      "P01:packed"
+     ]
+    },
+    "key": {
+     "text": "USED: 0",
+     "at": "P01:zero"
+    },
+    "notes": [
+     {
+      "target": "cards",
+      "at": "P02:pile"
+     },
+     {
+      "target": "headline",
+      "at": "P02:dumber"
+     }
+    ],
+    "grow": "P02:no",
+    "twist": {
+     "text": "+40-83% COST",
+     "at": "P02:expensive",
+     "shrinkAt": "P02:helped"
+    },
+    "question": {
+     "text": "5 LINES + 1 NUMBER",
+     "highlight": "1 NUMBER",
+     "at": "P02:lines",
+     "highlightAt": "P02:number#2"
+    }
+   }
+  },
+  {
+   "id": "C1",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 1,
+     "title": "DOES IT GET DUMBER?",
+     "at": "P03:Does",
+     "titleAt": "P03:dumber"
+    },
+    "label": {
+     "text": "THE TEST SETUP",
+     "at": "P03:checked"
+    },
+    "rulerAt": "P03:loaded#2",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "SUPERPOWERS",
+      "image": "repo-sp",
+      "at": "P03:Superpowers",
+      "labelAt": "P03:stars",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "+ 19 + 8 MCP",
+      "image": "repo-anth",
+      "at": "P03:official",
+      "labelAt": "P03:servers",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "LOADED VS EMPTY",
+      "image": "lanes-start",
+      "at": "P03:other",
+      "labelAt": "P03:nothing",
+      "enter": "flip"
+     }
+    ],
+    "quote": {
+     "variant": "number",
+     "source_kind": "doc",
+     "title": "SKILLS",
+     "number": "33",
+     "attribution": "— + 76 tools",
+     "at": "P03:thirty-three",
+     "numberAt": "P03:skills",
+     "attributionAt": "P03:seventy-six"
+    },
+    "ring": {
+     "at": "P03:servers+0.6"
+    }
+   }
+  },
+  {
+   "id": "S1",
+   "template": "scoreboard",
+   "links": "上一站的两条赛道：开工前各占多少 token，用 /context 量",
+   "data": {
+    "title": "/context · BEFORE ANY WORK",
+    "evidence": "REPORTED",
+    "at": "P04:context",
+    "contestants": [
+     {
+      "name": "EMPTY",
+      "value": "25.3k",
+      "at": "P04:Empty",
+      "image": "sb-ctx-empty"
+     },
+     {
+      "name": "LOADED",
+      "value": "26.8k",
+      "at": "P04:Fully",
+      "image": "sb-ctx-loaded"
+     }
+    ],
+    "vsAt": "P04:window",
+    "bar": {
+     "unit": "k",
+     "max": 1000,
+     "ticks": [
+      0,
+      250,
+      500,
+      750,
+      1000
+     ],
+     "values": [
+      {
+       "who": 0,
+       "value": 25.3,
+       "at": "P04:Out"
+      },
+      {
+       "who": 1,
+       "value": 26.8,
+       "at": "P04:extra"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C1b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "TABLE OF CONTENTS",
+     "at": "P05:contents"
+    },
+    "rulerAt": "P05:desk",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "1-LINE EACH",
+      "image": "menu",
+      "at": "P05:summary",
+      "labelAt": "P05:summary+0.4",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "TOOL = NAME",
+      "image": "toolnames",
+      "at": "P05:tool",
+      "labelAt": "P05:name",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "ON ORDER",
+      "image": "kitchen",
+      "at": "P05:restaurant",
+      "labelAt": "P05:menu",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P05:kitchen"
+    }
+   },
+   "links": "上一站两根几乎一样短的柱子：为什么只多 1.5k"
+  },
+  {
+   "id": "C1c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "A BILL SPLITTER",
+     "at": "P06:bill-splitting"
+    },
+    "rulerAt": "P06:jobs",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "3 JOBS",
+      "image": "jobs3",
+      "at": "P06:fix",
+      "labelAt": "P06:docs",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "4 RUNS EACH",
+      "image": "lanes-runs",
+      "at": "P06:Each",
+      "labelAt": "P06:side",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "ALL CORRECT",
+      "image": "lanes-ok",
+      "at": "P06:Both",
+      "labelAt": "P06:right",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P06:side+0.6"
+    }
+   },
+   "links": "上一站的菜单：装了不占地方，那干活呢"
+  },
+  {
+   "id": "C2",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 2,
+     "title": "DID IT USE ANY OF IT?",
+     "at": "P07:use",
+     "titleAt": "P07:talk"
+    },
+    "label": {
+     "text": "A RECENT TALK",
+     "at": "P07:comes"
+    },
+    "rulerAt": "P07:warned",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "LYDIA HALLIE",
+      "image": "lydia",
+      "at": "P07:Lydia",
+      "labelAt": "P07:Anthropic",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "ALL-CAPS LINES",
+      "image": "shout-file",
+      "at": "P07:IMPORTANT",
+      "labelAt": "P07:files",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "OFF TRACK",
+      "image": "lydia-q",
+      "at": "P07:today's",
+      "labelAt": "P07:result",
+      "enter": "flip"
+     }
+    ],
+    "ask": {
+     "question": "WHOLE SHELF?",
+     "highlight": "SHELF?",
+     "at": "P07:shelf",
+     "highlightAt": "P07:add-ons"
+    },
+    "ring": {
+     "at": "P07:files+0.6"
+    }
+   }
+  },
+  {
+   "id": "C2b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "SESSION START",
+     "at": "P08:session"
+    },
+    "rulerAt": "P08:starts",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "1% CHANCE",
+      "image": "session",
+      "at": "P08:percent",
+      "labelAt": "P08:applies",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "MUST USE",
+      "image": "hl-1pct",
+      "at": "P08:absolutely",
+      "labelAt": "P08:use",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "NON-NEGOTIABLE",
+      "image": "hl-neg",
+      "at": "P08:negotiable",
+      "labelAt": "P08:negotiable+0.4",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P08:words"
+    }
+   },
+   "links": "上一站说的「喊话」：满配里的技能包开场就在喊"
+  },
+  {
+   "id": "S2",
+   "template": "scoreboard",
+   "links": "上一站对着货架的喇叭：喊完之后，满配那边到底调了几次",
+   "data": {
+    "title": "28 RUNS · LOADED SIDE",
+    "evidence": "REPORTED",
+    "at": "P09:Across",
+    "contestants": [
+     {
+      "name": "SKILL CALLS",
+      "value": "0",
+      "at": "P09:zero",
+      "image": "sb-skill0"
+     },
+     {
+      "name": "TOOL CALLS",
+      "value": "0",
+      "at": "P09:zero#2",
+      "image": "sb-tool0"
+     }
+    ],
+    "vsAt": "P09:Also"
+   }
+  },
+  {
+   "id": "C2c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "ONLY WHEN NEEDED",
+     "at": "P10:reached"
+    },
+    "rulerAt": "P10:asked",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "LEFT ON READ",
+      "image": "onread",
+      "at": "P10:It's",
+      "labelAt": "P10:reached",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "DOCX: 2 OF 2",
+      "image": "docx",
+      "at": "P10:Word",
+      "labelAt": "P10:times",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "STILL 0 CALLS",
+      "image": "lanes-zero",
+      "at": "P10:test",
+      "labelAt": "P10:skill#2",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P10:times+0.6"
+    }
+   },
+   "links": "上一站两个 0：不是够不着，是没被需要"
+  },
+  {
+   "id": "C3",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 3,
+     "title": "FREE TO KEEP?",
+     "at": "P11:So",
+     "titleAt": "P11:harmless"
+    },
+    "label": {
+     "text": "MEDIAN COST PER JOB",
+     "at": "P11:median"
+    },
+    "rulerAt": "P11:jobs",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "THE RECEIPT",
+      "image": "receipt",
+      "at": "P11:loaded",
+      "labelAt": "P11:more",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "BUG FIX +83%",
+      "image": "bug83",
+      "at": "P11:bug",
+      "labelAt": "P11:jumped",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "33 CONSULTANTS",
+      "image": "tea",
+      "at": "P11:consultants",
+      "labelAt": "P11:tea",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P11:jumped+0.6"
+    }
+   }
+  },
+  {
+   "id": "C3b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "WHERE THE MONEY GOES",
+     "at": "P13:only"
+    },
+    "rulerAt": "P13:files",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "12 FILES",
+      "image": "folder12",
+      "at": "P13:twelve",
+      "labelAt": "P13:skill",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "+440 FILES",
+      "image": "plus440",
+      "at": "P13:hundred",
+      "labelAt": "P13:more",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "AT THE DOOR",
+      "image": "library",
+      "at": "P13:looks",
+      "labelAt": "P13:library",
+      "enter": "flip"
+     }
+    ]
+   },
+   "links": "上一站喝茶的 33 位顾问：钱花在哪"
+  },
+  {
+   "id": "C3c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "/doctor prompt-audit",
+     "at": "P14:doctor"
+    },
+    "rulerAt": "P14:flags",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "PROMPT AUDIT",
+      "image": "audit",
+      "at": "P14:audit",
+      "labelAt": "P14:anymore",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "OFFICIAL PACK",
+      "image": "report50",
+      "at": "P14:own",
+      "labelAt": "P14:pack",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "OVER-APPLY",
+      "image": "overapply",
+      "at": "P14:reads",
+      "labelAt": "P14:over-apply",
+      "enter": "flip"
+     }
+    ],
+    "quote": {
+     "variant": "number",
+     "source_kind": "doc",
+     "title": "SUGGESTIONS",
+     "number": "50",
+     "attribution": "— on anthropics/skills",
+     "at": "P14:raised",
+     "numberAt": "P14:fifty",
+     "attributionAt": "P14:suggestions"
+    },
+    "ring": {
+     "at": "P14:pack+0.6"
+    }
+   },
+   "links": "上一站堆在门口的书：官方工具来查这些说明"
+  },
+  {
+   "id": "C3d",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "canvas-design",
+     "at": "P15:mouth"
+    },
+    "rulerAt": "P15:file",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "SKILL.md",
+      "image": "canvas",
+      "at": "P15:claims",
+      "labelAt": "P15:said",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "NOBODY SAID",
+      "image": "museum",
+      "at": "P15:museum",
+      "labelAt": "P15:Nobody",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "STILL SHOUTING",
+      "image": "two-mega",
+      "at": "P15:Anthropic",
+      "labelAt": "P15:stop",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P15:Nobody+0.6"
+    }
+   },
+   "links": "上一站的「喊话让规则用过头」：官方包里的一个设计技能"
+  },
+  {
+   "id": "C4",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 4,
+     "title": "WHAT IT CAN'T SEE",
+     "at": "P16:plan",
+     "titleAt": "P16:job"
+    },
+    "label": {
+     "text": "ONE-LINE REQUEST",
+     "at": "P16:line"
+    },
+    "rulerAt": "P16:exported",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "DELETE ALL?",
+      "image": "trash",
+      "at": "P16:fourth",
+      "labelAt": "P16:request",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "export.csv",
+      "image": "csv",
+      "at": "P16:spreadsheet",
+      "labelAt": "P16:nicer",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "OUTSIDE",
+      "image": "phone-out",
+      "at": "P16:phone",
+      "labelAt": "P16:month",
+      "enter": "flip"
+     }
+    ],
+    "revisit": {
+     "index": 0,
+     "growAt": "P16:But",
+     "strikeAt": "P16:trap",
+     "shrinkAt": "P16:setup"
+    },
+    "ring": {
+     "at": "P16:nicer+0.6"
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "template": "scoreboard",
+   "links": "上一站项目外的手机：两边改表格的结果",
+   "data": {
+    "title": "8 RUNS · 8 FAILURES",
+    "evidence": "REPORTED",
+    "at": "P17:runs",
+    "contestants": [
+     {
+      "name": "LOADED",
+      "value": "0/4",
+      "at": "P17:eight#2",
+      "image": "sb-x-loaded"
+     },
+     {
+      "name": "EMPTY",
+      "value": "0/4",
+      "at": "P17:failures+0.6",
+      "image": "sb-x-empty"
+     }
+    ],
+    "vsAt": "P17:helpful"
+   }
+  },
+  {
+   "id": "C4b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "AMOUNTS IN CENTS",
+     "at": "P17:units"
+    },
+    "rulerAt": "P17:column",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "18000 → 180.00",
+      "image": "cents",
+      "at": "P17:renamed",
+      "labelAt": "P17:too",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "SHORTCUT BLIND",
+      "image": "blind",
+      "at": "P17:shortcut",
+      "labelAt": "P17:blind",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "CLAUDE.md",
+      "image": "claudemd",
+      "at": "P18:CLAUDE.md",
+      "labelAt": "P18:instruction",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P17:blind+0.6"
+    }
+   },
+   "links": "上一站 8 个叉：每一次都做了同一件「好事」"
+  },
+  {
+   "id": "C4c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "4 MORE RUNS",
+     "at": "P19:runs"
+    },
+    "rulerAt": "P19:correct",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "4 / 4",
+      "image": "four-ok",
+      "at": "P19:original",
+      "labelAt": "P19:column",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "1 LINE WINS",
+      "image": "balance",
+      "at": "P19:couldn't",
+      "labelAt": "P19:did",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "CAN'T SEE IT",
+      "image": "claudemd",
+      "at": "P19:matches",
+      "labelAt": "P19:code",
+      "enter": "flip"
+     }
+    ],
+    "quote": {
+     "variant": "number",
+     "source_kind": "doc",
+     "title": "LINE",
+     "number": "1",
+     "attribution": "— CLAUDE.md",
+     "at": "P19:That's",
+     "numberAt": "P19:one#2",
+     "attributionAt": "P19:one#2+0.4"
+    },
+    "ring": {
+     "at": "P19:did+0.6"
+    }
+   },
+   "links": "上一站 CLAUDE.md 那一行：再跑 4 次"
+  },
+  {
+   "id": "C5",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 5,
+     "title": "WHAT IT CAN'T LEARN",
+     "at": "P20:handbook",
+     "titleAt": "P20:small"
+    },
+    "label": {
+     "text": "web-game SKILL",
+     "at": "P20:phones"
+    },
+    "rulerAt": "P20:covered",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "12 RULES",
+      "image": "handbook",
+      "at": "P20:building",
+      "labelAt": "P20:games",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "TOUCH · SOUND",
+      "image": "rules3",
+      "at": "P20:touch",
+      "labelAt": "P20:play",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "8 VS 4",
+      "image": "phones",
+      "at": "P20:Eight",
+      "labelAt": "P20:four",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P20:play+0.6"
+    }
+   }
+  },
+  {
+   "id": "C5b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "6 PHONE PITFALLS",
+     "at": "P21:pitfalls"
+    },
+    "rulerAt": "P21:handled",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "5 OF 6 OK",
+      "image": "pitfalls",
+      "at": "P21:five",
+      "labelAt": "P21:baked",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "A THIN STRIP",
+      "image": "strip",
+      "at": "P22:strip",
+      "labelAt": "P22:experience",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "ROTATE BUTTON",
+      "image": "rotate",
+      "at": "P22:button",
+      "labelAt": "P22:screen",
+      "enter": "flip"
+     }
+    ],
+    "quote": {
+     "variant": "number",
+     "source_kind": "doc",
+     "title": "LINE",
+     "number": "2",
+     "attribution": "— web-game skill",
+     "at": "P23:worth",
+     "numberAt": "P23:two",
+     "attributionAt": "P23:two+0.4"
+    },
+    "ask": {
+     "question": "WHICH ONE?",
+     "highlight": "ONE?",
+     "at": "P22:Except",
+     "highlightAt": "P22:Except+0.5"
+    },
+    "ring": {
+     "at": "P22:experience+0.6"
+    }
+   },
+   "links": "上一站带不带手册的两组手机：六个大坑逐个看"
+  },
+  {
+   "id": "C6",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 6,
+     "title": "WHAT IT CAN'T REACH",
+     "at": "P24:tester",
+     "titleAt": "P24:fake"
+    },
+    "label": {
+     "text": "A FAKE STORE",
+     "at": "P24:store"
+    },
+    "rulerAt": "P24:backend",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "TOP 3 REFUNDS?",
+      "image": "shop",
+      "at": "P24:refund",
+      "labelAt": "P24:call",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "NO TOOLS",
+      "image": "aug",
+      "at": "P25:August",
+      "labelAt": "P25:answer",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "404 × 10",
+      "image": "doors404",
+      "at": "P25:four-oh-four",
+      "labelAt": "P25:guessing",
+      "enter": "flip"
+     }
+    ],
+    "revisit": {
+     "index": 1,
+     "growAt": "P25:Given",
+     "strikeAt": "P25:knocked",
+     "shrinkAt": "P25:Every"
+    },
+    "ring": {
+     "at": "P25:answer+0.6"
+    }
+   }
+  },
+  {
+   "id": "C6b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "STORE MCP",
+     "at": "P26:went"
+    },
+    "rulerAt": "P26:later",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "30 SECONDS",
+      "image": "mcp30",
+      "at": "P26:list",
+      "labelAt": "P26:solid",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "3 OF 3 WRONG",
+      "image": "wrong3",
+      "at": "P26:wrong",
+      "labelAt": "P26:runs",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "KEVIN × 2",
+      "image": "kevin2",
+      "at": "P26:Kevin",
+      "labelAt": "P26:third",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P26:runs+0.6"
+    }
+   },
+   "links": "上一站一排 404 门：接上店铺自己的 MCP"
+  },
+  {
+   "id": "C6c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "3-LINE SKILL",
+     "at": "P27:skill"
+    },
+    "rulerAt": "P27:lines",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "DONE REFUNDS",
+      "image": "skill3",
+      "at": "P27:done",
+      "labelAt": "P27:done+0.4",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "MERGE BY PHONE",
+      "image": "merge",
+      "at": "P27:merge",
+      "labelAt": "P27:ranking",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "3 / 3 RIGHT",
+      "image": "right3",
+      "at": "P27:right",
+      "labelAt": "P27:right+0.4",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P27:key"
+    }
+   },
+   "links": "上一站被拆成两个人的 Kevin：写三行技能"
+  },
+  {
+   "id": "C6d",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "A PAIR",
+     "at": "P28:pair"
+    },
+    "rulerAt": "P28:skill",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "MCP + SKILL",
+      "image": "pair",
+      "at": "P28:MCP",
+      "labelAt": "P28:right",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "6 OF 8 = GLOVES",
+      "image": "gloves",
+      "at": "P29:six",
+      "labelAt": "P29:gloves",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "REAL REACH",
+      "image": "reach",
+      "at": "P29:worth",
+      "labelAt": "P29:connecting",
+      "enter": "flip"
+     }
+    ],
+    "quote": {
+     "variant": "number",
+     "source_kind": "doc",
+     "title": "LINES 3 TO",
+     "number": "5",
+     "attribution": "— refund-callback skill",
+     "at": "P28:lines",
+     "numberAt": "P28:five",
+     "attributionAt": "P28:five+0.4"
+    },
+    "ring": {
+     "at": "P29:gloves+0.6"
+    }
+   },
+   "links": "上一站 MCP 加三行技能：两样配成一对"
+  },
+  {
+   "id": "C7",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 7,
+     "title": "REQUESTS VS RULES",
+     "at": "P30:number",
+     "titleAt": "P30:problem"
+    },
+    "label": {
+     "text": "REQUESTS, NOT GUARANTEES",
+     "at": "P30:requests"
+    },
+    "rulerAt": "P30:docs",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "A REQUEST",
+      "image": "docs-request",
+      "at": "P30:directly",
+      "labelAt": "P30:directly+0.4",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "EVERY TIME",
+      "image": "changelog",
+      "at": "P30:changelog",
+      "labelAt": "P30:hook",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "THE GUARD",
+      "image": "guard",
+      "at": "P31:automatically",
+      "labelAt": "P31:example",
+      "enter": "flip"
+     }
+    ],
+    "revisit": {
+     "index": 0,
+     "growAt": "P30:must",
+     "strikeAt": "P30:hook",
+     "shrinkAt": "P31:runs"
+    },
+    "ring": {
+     "at": "P30:hook+0.6"
+    }
+   }
+  },
+  {
+   "id": "C7b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "A SMALL SCRIPT",
+     "at": "P31:script"
+    },
+    "rulerAt": "P31:settings",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "check-log.sh",
+      "image": "script",
+      "at": "P31:yourself",
+      "labelAt": "P31:yourself+0.4",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "settings.json",
+      "image": "settings",
+      "at": "P31:register",
+      "labelAt": "P31:work",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "EXIT 1",
+      "image": "sign1",
+      "at": "P32:exit",
+      "labelAt": "P32:habit",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P31:work+0.6"
+    }
+   },
+   "links": "上一站门口的守卫：守卫是一段自己写的脚本"
+  },
+  {
+   "id": "S7",
+   "template": "scoreboard",
+   "links": "上一站举着「1」的守卫：换成 2 会怎样",
+   "data": {
+    "title": "EXIT 1 VS EXIT 2",
+    "evidence": "REPORTED",
+    "at": "P32:clocked",
+    "contestants": [
+     {
+      "name": "EXIT 1",
+      "value": "0/3",
+      "at": "P32:Three",
+      "image": "sb-exit1"
+     },
+     {
+      "name": "EXIT 2",
+      "value": "3/3",
+      "at": "P33:stopped",
+      "image": "sb-exit2"
+     }
+    ],
+    "vsAt": "P33:Switch",
+    "bar": {
+     "unit": "/3",
+     "max": 3,
+     "ticks": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "values": [
+      {
+       "who": 0,
+       "value": 0,
+       "at": "P32:entry"
+      },
+      {
+       "who": 1,
+       "value": 3,
+       "at": "P33:all"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C7c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "THE SAME TALK",
+     "at": "P34:talk"
+    },
+    "rulerAt": "P34:out",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "SENDS IT BACK",
+      "image": "lydia-q2",
+      "at": "P34:Make",
+      "labelAt": "P34:fix",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "DOCS: EXIT 2",
+      "image": "docs-exit2",
+      "at": "P34:blunter",
+      "labelAt": "P34:policy",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "WARN VS STOP",
+      "image": "guards12",
+      "at": "P34:warned",
+      "labelAt": "P34:here",
+      "enter": "flip"
+     }
+    ],
+    "quote": {
+     "variant": "number",
+     "source_kind": "doc",
+     "title": "THE NUMBER",
+     "number": "2",
+     "attribution": "— exit code",
+     "at": "P34:That's",
+     "numberAt": "P34:number",
+     "attributionAt": "P34:number+0.4"
+    },
+    "ring": {
+     "at": "P34:policy+0.6"
+    }
+   },
+   "links": "上一站 3 比 0：演讲和文档都这么说"
+  },
+  {
+   "id": "E1",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "IN THIS TEST",
+     "at": "P35:just"
+    },
+    "rulerAt": "P35:caveat",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "NOT DUMBER",
+      "image": "gauge",
+      "at": "P35:expensive",
+      "labelAt": "P35:expensive+0.4",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "ONE CAVEAT",
+      "image": "caveat",
+      "at": "P35:caveat",
+      "labelAt": "P35:projects",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "90+ RUNS",
+      "image": "runs90",
+      "at": "P35:install",
+      "labelAt": "P35:smarter",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P35:projects+0.6"
+    }
+   },
+   "links": "上一站翻开的数字 2：回到开头的问题"
+  },
+  {
+   "id": "E2",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "WHEN TO ADD WHAT",
+     "at": "P36:table"
+    },
+    "rulerAt": "P36:add",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "5 LINES",
+      "image": "five-lines",
+      "at": "P36:one",
+      "labelAt": "P36:number",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "+ 1 NUMBER",
+      "image": "number2",
+      "at": "P36:number+0.4",
+      "labelAt": "P36:docs",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "THE DOCS TABLE",
+      "image": "when-table",
+      "at": "P36:table",
+      "labelAt": "P36:add",
+      "enter": "flip"
+     }
+    ],
+    "next": {
+     "arrowAt": "P36:twice",
+     "stack": {
+      "text": "WHEN → ADD",
+      "at": "P36:CLAUDE.md"
+     },
+     "fan": {
+      "images": [
+       "r-t1",
+       "r-t2",
+       "r-t3",
+       "r-t4",
+       "r-t5"
+      ],
+      "at": "P36:playbook",
+      "focusAt": "P36:skill"
+     }
+    },
+    "ring": {
+     "at": "P36:docs+0.6"
+    }
+   },
+   "links": "上一站 90 多次运行：真正有用的很小"
+  },
+  {
+   "id": "E3",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "ROLL CALL",
+     "at": "P37:roll"
+    },
+    "rulerAt": "P37:first",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "PLUGIN WALL",
+      "image": "wall",
+      "at": "P37:plugins",
+      "labelAt": "P37:delete",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "WORKING VS TEA",
+      "image": "rollcall",
+      "at": "P37:working",
+      "labelAt": "P37:tea",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "YOUR NUMBERS",
+      "image": "yourcount",
+      "at": "P37:question",
+      "labelAt": "P37:comments",
+      "enter": "flip"
+     }
+    ],
+    "ask": {
+     "question": "WORK OR TEA?",
+     "highlight": "TEA?",
+     "at": "P37:After",
+     "highlightAt": "P37:drinking#2"
+    },
+    "ring": {
+     "at": "P37:tea+0.6"
+    }
+   },
+   "links": "上一站的四行表：回头点名你自己装的"
+  }
+ ],
+ "moves": [
+  {
+   "id": "toC1",
+   "to": "C1",
+   "start": "=26.34"
+  },
+  {
+   "id": "toS1",
+   "to": "S1",
+   "start": "=56.987"
+  },
+  {
+   "id": "toC1b",
+   "to": "C1b",
+   "start": "=79.547"
+  },
+  {
+   "id": "toC1c",
+   "to": "C1c",
+   "start": "=97.96"
+  },
+  {
+   "id": "toC2",
+   "to": "C2",
+   "start": "=113.32"
+  },
+  {
+   "id": "toC2b",
+   "to": "C2b",
+   "start": "=140.85"
+  },
+  {
+   "id": "toS2",
+   "to": "S2",
+   "start": "=154.61"
+  },
+  {
+   "id": "toC2c",
+   "to": "C2c",
+   "start": "=165.51"
+  },
+  {
+   "id": "toC3",
+   "to": "C3",
+   "start": "=182.39"
+  },
+  {
+   "id": "toC3b",
+   "to": "C3b",
+   "start": "=208.04"
+  },
+  {
+   "id": "toC3c",
+   "to": "C3c",
+   "start": "=220.69"
+  },
+  {
+   "id": "toC3d",
+   "to": "C3d",
+   "start": "=237.47"
+  },
+  {
+   "id": "toC4",
+   "to": "C4",
+   "start": "=251.51"
+  },
+  {
+   "id": "toS4",
+   "to": "S4",
+   "start": "=268.93"
+  },
+  {
+   "id": "toC4b",
+   "to": "C4b",
+   "start": "=277.59"
+  },
+  {
+   "id": "toC4c",
+   "to": "C4c",
+   "start": "=301.477"
+  },
+  {
+   "id": "toC5",
+   "to": "C5",
+   "start": "=324.11"
+  },
+  {
+   "id": "toC5b",
+   "to": "C5b",
+   "start": "=341.78"
+  },
+  {
+   "id": "toC6",
+   "to": "C6",
+   "start": "=384.24"
+  },
+  {
+   "id": "toC6b",
+   "to": "C6b",
+   "start": "=413.7"
+  },
+  {
+   "id": "toC6c",
+   "to": "C6c",
+   "start": "=437.17"
+  },
+  {
+   "id": "toC6d",
+   "to": "C6d",
+   "start": "=460.64"
+  },
+  {
+   "id": "toC7",
+   "to": "C7",
+   "start": "=489.97"
+  },
+  {
+   "id": "toC7b",
+   "to": "C7b",
+   "start": "=512.67"
+  },
+  {
+   "id": "toS7",
+   "to": "S7",
+   "start": "=530.937"
+  },
+  {
+   "id": "toC7c",
+   "to": "C7c",
+   "start": "=550.07"
+  },
+  {
+   "id": "toE1",
+   "to": "E1",
+   "start": "=576.29"
+  },
+  {
+   "id": "toE2",
+   "to": "E2",
+   "start": "=591.44"
+  },
+  {
+   "id": "toE3",
+   "to": "E3",
+   "start": "=612.657"
+  }
+ ],
+ "zig": [
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=0"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=3.94"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=5.82"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=7.57"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=8.87"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=10.77"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=12.07"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=13.37"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=14.67"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=15.97"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=17.89"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=19.71"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=21.43"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=22.46"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=24.36"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=25.49"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=31.42"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=33.3"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=35.0"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=36.16"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=37.67"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=38.97"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=40.27"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=41.74"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=43.96"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=45.26"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=46.91"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=48.1"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=49.21"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=50.67"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=51.79"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=53.09"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=54.39"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=62.67"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=63.97"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=65.27"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=66.57"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=68.9"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=70.2"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=72.14"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=73.44"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=74.74"
+  },
+  {
+   "action": "push",
+   "facing": "left",
+   "at": "=76.23"
+  },
+  {
+   "action": "surprise",
+   "facing": "left",
+   "at": "=77.48"
+  },
+  {
+   "action": "push",
+   "facing": "left",
+   "at": "=78.54"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=85.23"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=86.53"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=88.18"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=89.29"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=90.66"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=91.96"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=94.24"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=95.54"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=97.11"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=102.49"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=104.85"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=106.15"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=107.87"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=109.17"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=110.82"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=112.82"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=119.72"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=120.72"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=122.04"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=123.4"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=125.87"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=127.53"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=128.83"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=130.13"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=131.43"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=132.73"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=134.03"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=135.95"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=137.25"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=139.56"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=143.82"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=145.12"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=147.09"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=148.18"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=149.26"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=150.53"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=151.98"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=153.31"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=159.26"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=160.56"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=162.39"
+  },
+  {
+   "action": "surprise",
+   "facing": "left",
+   "at": "=164.33"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=170.2"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=171.78"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=173.12"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=174.42"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=175.72"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=177.02"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=179.19"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=180.49"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=181.89"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=188.35"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=190.39"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=191.65"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=192.58"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=194.95"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=196.55"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=197.68"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=200.16"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=202.94"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=204.02"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=205.32"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=206.62"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=212.66"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=214.22"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=215.355"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=216.41"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=217.71"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=220.19"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=226.7"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=228.0"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=230.08"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=231.8"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=232.86"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=234.05"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=235.11"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=236.97"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=240.76"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=241.99"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=243.24"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=244.54"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=245.84"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=247.48"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=248.54"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=251.01"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=256.53"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=257.69"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=259.44"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=260.76"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=263.09"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=264.55"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=266.03"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=268.43"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=274.02"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=274.92"
+  },
+  {
+   "action": "surprise",
+   "facing": "left",
+   "at": "=276.89"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=282.24"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=284.19"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=285.49"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=287.52"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=288.59"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=289.89"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=291.19"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=292.49"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=293.79"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=295.71"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=298.13"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=299.43"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=307.16"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=308.56"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=309.86"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=311.16"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=312.46"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=313.8"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=315.14"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=316.91"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=318.21"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=319.51"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=320.81"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=322.29"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=323.61"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=328.87"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=329.82"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=331.08"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=332.14"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=333.44"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=334.74"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=336.35"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=337.65"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=339.15"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=341.28"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=345.0"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=346.28"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=347.58"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=348.88"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=351.42"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=352.56"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=353.86"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=355.16"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=356.46"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=358.08"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=359.38"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=360.68"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=361.98"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=363.28"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=364.58"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=365.88"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=367.97"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=370.35"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=371.65"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=373.77"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=375.07"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=376.37"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=378.95"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=380.25"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=381.55"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=382.99"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=390.06"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=391.36"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=392.66"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=395.03"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=397.34"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=398.64"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=400.91"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=403.5"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=404.8"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=407.1"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=409.21"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=410.51"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=411.81"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=413.2"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=419.61"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=420.58"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=422.95"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=423.91"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=425.22"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=427.58"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=428.88"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=430.18"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=431.48"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=432.78"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=434.08"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=436.67"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=441.65"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=442.79"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=444.09"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=445.84"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=447.21"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=448.51"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=449.81"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=451.29"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=453.06"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=454.36"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=455.66"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=456.96"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=459.34"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=466.33"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=468.88"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=470.3"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=471.76"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=473.12"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=474.65"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=475.95"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=477.25"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=478.55"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=479.85"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=481.9"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=483.2"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=484.5"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=485.8"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=488.27"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=489.47"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=494.8"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=495.85"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=497.15"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=499.37"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=500.67"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=502.23"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=503.43"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=504.63"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=505.93"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=507.95"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=509.4"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=510.61"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=512.17"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=515.32"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=516.56"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=517.92"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=520.19"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=521.49"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=523.99"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=525.29"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=526.59"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=529.15"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=536.62"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=538.02"
+  },
+  {
+   "action": "push",
+   "facing": "left",
+   "at": "=540.37"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=541.67"
+  },
+  {
+   "action": "surprise",
+   "facing": "left",
+   "at": "=543.86"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=545.16"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=546.53"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=547.83"
+  },
+  {
+   "action": "push",
+   "facing": "left",
+   "at": "=549.37"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=555.28"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=557.45"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=558.75"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=560.94"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=563.14"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=564.86"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=566.16"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=567.46"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=569.33"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=571.93"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=574.43"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=575.79"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=580.83"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=581.87"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=583.17"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=584.47"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=586.24"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=587.54"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=589.26"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=590.94"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=596.31"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=598.43"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=599.74"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=602.18"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=603.5"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=605.83"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=607.13"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=608.56"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=609.86"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=611.16"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=618.39"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=619.96"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=621.14"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=622.44"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=623.78"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=626.35"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=627.9"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=629.2"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=630.5"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=631.8"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=633.59"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=635.49"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "=2.4",
+   "src": "sfx/kenney/card-place-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=18.24",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=31.72",
+   "src": "sfx/kenney/card-place-4.wav",
+   "db": -16
+  },
+  {
+   "at": "=46.91",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=63.02",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=77.68",
+   "src": "sfx/kenney/book-place-1.wav",
+   "db": -16
+  },
+  {
+   "at": "=90.66",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=105.2",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=118.05",
+   "src": "sfx/kenney/book-place-2.wav",
+   "db": -16
+  },
+  {
+   "at": "=135.95",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=148.53",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=164.53",
+   "src": "sfx/kenney/drop-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=174.29",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=187.08",
+   "src": "sfx/kenney/card-place-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=202.72",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=220.19",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=241.11",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=256.83",
+   "src": "sfx/kenney/card-place-4.wav",
+   "db": -16
+  },
+  {
+   "at": "=266.43",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=277.09",
+   "src": "sfx/kenney/book-place-1.wav",
+   "db": -16
+  },
+  {
+   "at": "=296.11",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=309.69",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=329.17",
+   "src": "sfx/kenney/book-place-2.wav",
+   "db": -16
+  },
+  {
+   "at": "=341.28",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=352.91",
+   "src": "sfx/kenney/drop-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=370.75",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=388.93",
+   "src": "sfx/kenney/card-place-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=404.1",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=419.96",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=436.67",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=447.56",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=466.63",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=482.25",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=495.1",
+   "src": "sfx/kenney/card-place-4.wav",
+   "db": -16
+  },
+  {
+   "at": "=511.01",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=529.15",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=544.06",
+   "src": "sfx/kenney/book-place-1.wav",
+   "db": -16
+  },
+  {
+   "at": "=561.29",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=575.39",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=590.94",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=606.23",
+   "src": "sfx/kenney/book-place-2.wav",
+   "db": -16
+  },
+  {
+   "at": "=618.69",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=628.25",
+   "src": "sfx/kenney/drop-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=635.49",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  }
+ ],
+ "subscribe": {
+  "at": "=203.34",
+  "until": "=207.94"
+ }
+}

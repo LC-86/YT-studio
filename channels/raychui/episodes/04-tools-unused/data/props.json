@@ -1,0 +1,1702 @@
+{
+ "mockup-loaded-blank": {
+  "kind": "mockup",
+  "mockup": {
+   "brand": "Fully Loaded",
+   "kicker": "CLAUDE CODE SETUP",
+   "headline": [
+    "33 skills.",
+    "76 tools."
+   ],
+   "phone": {
+    "time": "9:41",
+    "line": "0 calls"
+   },
+   "features": [
+    "Superpowers",
+    "Official skills",
+    "8 MCP servers"
+   ],
+   "pricing": 3
+  },
+  "brand": "Fully Loaded",
+  "blank": true,
+  "print": "ink"
+ },
+ "mockup-loaded": {
+  "kind": "mockup",
+  "mockup": {
+   "brand": "Fully Loaded",
+   "kicker": "CLAUDE CODE SETUP",
+   "headline": [
+    "33 skills.",
+    "76 tools."
+   ],
+   "phone": {
+    "time": "9:41",
+    "line": "0 calls"
+   },
+   "features": [
+    "Superpowers",
+    "Official skills",
+    "8 MCP servers"
+   ],
+   "pricing": 3
+  },
+  "brand": "Fully Loaded",
+  "print": "ink"
+ },
+ "sheet-kraft-903x596-11-illustration": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 903,
+  "height": 596,
+  "seed": 11,
+  "label": {
+   "text": "Illustration",
+   "size": 26,
+   "right": 18,
+   "bottom": 4,
+   "color": "#4A4238"
+  }
+ },
+ "sheet-news-460x218-21": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 460,
+  "height": 218,
+  "seed": 21
+ },
+ "sheet-news-460x110-41": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 460,
+  "height": 110,
+  "seed": 41
+ },
+ "sheet-news-980x120-51": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 980,
+  "height": 120,
+  "seed": 51
+ },
+ "sheet-kraft-110x56-91": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 110,
+  "height": 56,
+  "seed": 91
+ },
+ "sheet-news-760x70-92": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 760,
+  "height": 70,
+  "seed": 92
+ },
+ "sheet-news-334x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 334,
+  "height": 58,
+  "seed": 93
+ },
+ "img-repo-sp-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/repo-sp.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "sheet-cream-300x210-101": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 300,
+  "height": 210,
+  "seed": 101
+ },
+ "img-repo-anth-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/repo-anth.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "sheet-cream-300x210-102": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 300,
+  "height": 210,
+  "seed": 102
+ },
+ "img-lanes-start-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lanes-start.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "sheet-cream-300x210-103": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 300,
+  "height": 210,
+  "seed": 103
+ },
+ "sheet-kraft-300x210-103": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 300,
+  "height": 210,
+  "seed": 103
+ },
+ "flip-lanes-start": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-lanes-start-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-lined-560x230-111": {
+  "kind": "sheet",
+  "paper": "lined",
+  "width": 560,
+  "height": 230,
+  "seed": 111
+ },
+ "sheet-news-221x50-112": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 221,
+  "height": 50,
+  "seed": 112
+ },
+ "sheet-news-860x90-71": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 860,
+  "height": 90,
+  "seed": 71
+ },
+ "img-sb-ctx-empty-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-ctx-empty.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "sheet-cream-520x400-81": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 520,
+  "height": 400,
+  "seed": 81
+ },
+ "img-sb-ctx-loaded-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-ctx-loaded.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "sheet-cream-520x400-82": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 520,
+  "height": 400,
+  "seed": 82
+ },
+ "sheet-news-408x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 408,
+  "height": 58,
+  "seed": 93
+ },
+ "img-menu-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/menu.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-toolnames-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/toolnames.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-kitchen-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/kitchen.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-kitchen": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-kitchen-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-352x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 352,
+  "height": 58,
+  "seed": 93
+ },
+ "img-jobs3-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/jobs3.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-lanes-runs-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lanes-runs.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-lanes-ok-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lanes-ok.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-lanes-ok": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-lanes-ok-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-325x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 325,
+  "height": 58,
+  "seed": 93
+ },
+ "img-lydia-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lydia.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-shout-file-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/shout-file.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-lydia-q-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lydia-q.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-lydia-q": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-lydia-q-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-560x100-141": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 560,
+  "height": 100,
+  "seed": 141
+ },
+ "sheet-news-320x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 320,
+  "height": 58,
+  "seed": 93
+ },
+ "img-session-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/session.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-hl-1pct-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/hl-1pct.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-hl-neg-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/hl-neg.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-hl-neg": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-hl-neg-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "img-sb-skill0-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-skill0.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "img-sb-tool0-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-tool0.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "sheet-news-394x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 394,
+  "height": 58,
+  "seed": 93
+ },
+ "img-onread-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/onread.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-docx-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/docx.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-lanes-zero-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lanes-zero.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-lanes-zero": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-lanes-zero-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-451x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 451,
+  "height": 58,
+  "seed": 93
+ },
+ "img-receipt-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/receipt.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-bug83-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/bug83.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-tea-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/tea.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-tea": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-tea-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-489x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 489,
+  "height": 58,
+  "seed": 93
+ },
+ "img-folder12-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/folder12.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-plus440-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/plus440.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-library-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/library.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-library": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-library-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-414x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 414,
+  "height": 58,
+  "seed": 93
+ },
+ "img-audit-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/audit.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-report50-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/report50.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-overapply-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/overapply.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-overapply": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-overapply-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-339x50-112": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 339,
+  "height": 50,
+  "seed": 112
+ },
+ "sheet-news-287x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 287,
+  "height": 58,
+  "seed": 93
+ },
+ "img-canvas-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/canvas.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-museum-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/museum.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-two-mega-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/two-mega.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-two-mega": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-two-mega-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-393x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 393,
+  "height": 58,
+  "seed": 93
+ },
+ "img-trash-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/trash.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-csv-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/csv.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-phone-out-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/phone-out.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-phone-out": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-phone-out-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "img-sb-x-loaded-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-x-loaded.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "img-sb-x-empty-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-x-empty.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "img-cents-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/cents.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-blind-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/blind.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-claudemd-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/claudemd.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-claudemd": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-claudemd-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-290x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 290,
+  "height": 58,
+  "seed": 93
+ },
+ "img-four-ok-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/four-ok.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-balance-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/balance.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "sheet-news-242x50-112": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 242,
+  "height": 50,
+  "seed": 112
+ },
+ "sheet-news-346x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 346,
+  "height": 58,
+  "seed": 93
+ },
+ "img-handbook-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/handbook.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-rules3-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/rules3.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-phones-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/phones.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-phones": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-phones-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-377x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 377,
+  "height": 58,
+  "seed": 93
+ },
+ "img-pitfalls-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/pitfalls.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-strip-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/strip.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-rotate-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/rotate.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-rotate": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-rotate-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-286x50-112": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 286,
+  "height": 50,
+  "seed": 112
+ },
+ "sheet-news-304x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 304,
+  "height": 58,
+  "seed": 93
+ },
+ "img-shop-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/shop.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-aug-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/aug.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-doors404-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/doors404.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-doors404": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-doors404-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-253x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 253,
+  "height": 58,
+  "seed": 93
+ },
+ "img-mcp30-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/mcp30.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-wrong3-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/wrong3.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-kevin2-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/kevin2.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-kevin2": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-kevin2-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-297x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 297,
+  "height": 58,
+  "seed": 93
+ },
+ "img-skill3-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/skill3.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-merge-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/merge.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-right3-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/right3.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-right3": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-right3-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-179x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 179,
+  "height": 58,
+  "seed": 93
+ },
+ "img-pair-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/pair.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-gloves-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/gloves.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-reach-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/reach.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-reach": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-reach-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-356x50-112": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 356,
+  "height": 50,
+  "seed": 112
+ },
+ "sheet-news-550x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 550,
+  "height": 58,
+  "seed": 93
+ },
+ "img-docs-request-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/docs-request.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-changelog-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/changelog.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-guard-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/guard.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-guard": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-guard-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-345x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 345,
+  "height": 58,
+  "seed": 93
+ },
+ "img-script-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/script.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-settings-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/settings.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-sign1-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sign1.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-sign1": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-sign1-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "img-sb-exit1-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-exit1.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "img-sb-exit2-260x172": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/sb-exit2.png",
+  "crop": [
+   0,
+   0,
+   780,
+   516
+  ],
+  "width": 260,
+  "height": 172,
+  "minContrast": 55
+ },
+ "sheet-news-335x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 335,
+  "height": 58,
+  "seed": 93
+ },
+ "img-lydia-q2-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/lydia-q2.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-docs-exit2-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/docs-exit2.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-guards12-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/guards12.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-guards12": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-guards12-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-208x50-112": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 208,
+  "height": 50,
+  "seed": 112
+ },
+ "sheet-news-285x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 285,
+  "height": 58,
+  "seed": 93
+ },
+ "img-gauge-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/gauge.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-caveat-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/caveat.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-runs90-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/runs90.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-runs90": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-runs90-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-news-404x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 404,
+  "height": 58,
+  "seed": 93
+ },
+ "img-five-lines-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/five-lines.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-number2-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/number2.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-when-table-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/when-table.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-when-table": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-when-table-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-kraft-300x210-121": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 300,
+  "height": 210,
+  "seed": 121
+ },
+ "sheet-kraft-300x210-122": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 300,
+  "height": 210,
+  "seed": 122
+ },
+ "sheet-kraft-300x210-123": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 300,
+  "height": 210,
+  "seed": 123
+ },
+ "sheet-cream-189x294-131": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 189,
+  "height": 294,
+  "seed": 131
+ },
+ "img-r-t1-189x294": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/r-t1.png",
+  "crop": [
+   0,
+   0,
+   567,
+   882
+  ],
+  "width": 189,
+  "height": 294
+ },
+ "sheet-cream-189x294-132": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 189,
+  "height": 294,
+  "seed": 132
+ },
+ "img-r-t2-189x294": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/r-t2.png",
+  "crop": [
+   0,
+   0,
+   567,
+   882
+  ],
+  "width": 189,
+  "height": 294
+ },
+ "sheet-cream-189x294-133": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 189,
+  "height": 294,
+  "seed": 133
+ },
+ "img-r-t3-189x294": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/r-t3.png",
+  "crop": [
+   0,
+   0,
+   567,
+   882
+  ],
+  "width": 189,
+  "height": 294
+ },
+ "sheet-cream-189x294-134": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 189,
+  "height": 294,
+  "seed": 134
+ },
+ "img-r-t4-189x294": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/r-t4.png",
+  "crop": [
+   0,
+   0,
+   567,
+   882
+  ],
+  "width": 189,
+  "height": 294
+ },
+ "sheet-cream-189x294-135": {
+  "kind": "sheet",
+  "paper": "cream",
+  "width": 189,
+  "height": 294,
+  "seed": 135
+ },
+ "img-r-t5-189x294": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/r-t5.png",
+  "crop": [
+   0,
+   0,
+   567,
+   882
+  ],
+  "width": 189,
+  "height": 294
+ },
+ "sheet-news-247x58-93": {
+  "kind": "sheet",
+  "paper": "news",
+  "width": 247,
+  "height": 58,
+  "seed": 93
+ },
+ "img-wall-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/wall.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-rollcall-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/rollcall.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "img-yourcount-272x182": {
+  "kind": "image",
+  "src": "episodes/04-tools-unused/cards/yourcount.png",
+  "crop": [
+   0,
+   0,
+   816,
+   546
+  ],
+  "width": 272,
+  "height": 182
+ },
+ "flip-yourcount": {
+  "kind": "cardflip",
+  "face": "fasttrack/ep04/img-yourcount-272x182.png",
+  "back": "fasttrack/ep04/sheet-kraft-300x210-103.png",
+  "front": "fasttrack/ep04/sheet-cream-300x210-103.png",
+  "width": 300,
+  "height": 210,
+  "frames": 9
+ },
+ "sheet-kraft-260x80-151": {
+  "kind": "sheet",
+  "paper": "kraft",
+  "width": 260,
+  "height": 80,
+  "seed": 151
+ }
+}
