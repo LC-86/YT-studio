@@ -119,6 +119,9 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
       // 取起点帧画面中点的时刻，和口播句子同一个口径
       return (a) => (index ? frameContext(index, (a.startFrame + 0.5) / fps, a.rect) : null);
     },
+    firstOpenedAt(registrationId, sha) {
+      return contexts.firstOpenedAt(registrationId, sha, registrations.lastSubmittedAt(registrationId));
+    },
     async openManual(path, transcriptPath) {
       const info = await videos.open(path);
       transcripts.set(info.sha256, transcriptPath); // 以这次打开的选择为准：没指定就没有时间表，不沿用旧路径

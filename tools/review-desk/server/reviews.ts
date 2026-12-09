@@ -43,6 +43,8 @@ export interface ReviewRecord {
   frameCount: number;
   verdict: Verdict;
   submittedAt: string;
+  /** 从待审列表进入时才有：主编这一轮第一次打开这个版本的时间（同一版本补充提交时，从上次提交之后算）。旧记录没有。 */
+  openedAt?: string;
   annotations: RecordAnnotation[];
   /** 复审：上一份验收意见的标识（多份时是其中最新一份）；不是复审时为 null。 */
   previousReviewId: string | null;
@@ -74,6 +76,8 @@ export interface SubmitInput {
   recordDir: string;
   /** 写进记录的登记信息。 */
   registration?: { id: string; ticket: number };
+  /** 这一轮第一次打开的时间（只有登记版本才给）。 */
+  openedAt?: string | null;
   /** 复审：返修登记带来的上一份意见标识和要核对的旧标注。 */
   recheck?: { previousReviewIds: string[]; items: RecheckItem[] };
   verdict: unknown;
@@ -183,6 +187,7 @@ export function prepareReview(input: SubmitInput): PreparedReview {
     frameCount: video.frameCount,
     verdict,
     submittedAt,
+    ...(input.openedAt ? { openedAt: input.openedAt } : {}),
     annotations,
     previousReviewId: input.recheck?.previousReviewIds.at(-1) ?? null,
     previousReviewIds: input.recheck?.previousReviewIds ?? [],
