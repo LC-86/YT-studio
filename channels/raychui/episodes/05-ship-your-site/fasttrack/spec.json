@@ -1,0 +1,4268 @@
+{
+ "version": 1,
+ "name": "ep05-ship-your-site",
+ "script": "../英文配音稿.txt",
+ "words": "../逐词时间表.json",
+ "window": {
+  "from": 0,
+  "to": 708.62
+ },
+ "audio": {
+  "src": "episodes/05-ship-your-site/narration/full.wav"
+ },
+ "props": "fasttrack/ep05",
+ "mockups": {
+  "budget": {
+   "brand": "Pocketwise",
+   "kicker": "A SMALL BUDGETING TOOL",
+   "headline": [
+    "Where did this",
+    "month's money go?"
+   ],
+   "phone": {
+    "time": "9:41",
+    "line": "can't be reached"
+   },
+   "features": [
+    "Log in",
+    "Track spending",
+    "Ask AI to explain"
+   ],
+   "pricing": 3
+  }
+ },
+ "images": {
+  "ai-btn": {
+   "src": "episodes/05-ship-your-site/cards/ai-btn.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "always-on": {
+   "src": "episodes/05-ship-your-site/cards/always-on.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "api-key": {
+   "src": "episodes/05-ship-your-site/cards/api-key.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "app": {
+   "src": "episodes/05-ship-your-site/cards/app.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "ask-ai": {
+   "src": "episodes/05-ship-your-site/cards/ask-ai.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "ask-self": {
+   "src": "episodes/05-ship-your-site/cards/ask-self.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "auto-online": {
+   "src": "episodes/05-ship-your-site/cards/auto-online.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "awake": {
+   "src": "episodes/05-ship-your-site/cards/awake.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "back": {
+   "src": "episodes/05-ship-your-site/cards/back.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "box-always": {
+   "src": "episodes/05-ship-your-site/cards/box-always.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "box-serverless": {
+   "src": "episodes/05-ship-your-site/cards/box-serverless.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "box-static": {
+   "src": "episodes/05-ship-your-site/cards/box-static.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "cdn": {
+   "src": "episodes/05-ship-your-site/cards/cdn.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "checklist": {
+   "src": "episodes/05-ship-your-site/cards/checklist.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "commands": {
+   "src": "episodes/05-ship-your-site/cards/commands.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "counter": {
+   "src": "episodes/05-ship-your-site/cards/counter.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "decide": {
+   "src": "episodes/05-ship-your-site/cards/decide.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "deploy3": {
+   "src": "episodes/05-ship-your-site/cards/deploy3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "dev-friend": {
+   "src": "episodes/05-ship-your-site/cards/dev-friend.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "diner": {
+   "src": "episodes/05-ship-your-site/cards/diner.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "door3000": {
+   "src": "episodes/05-ship-your-site/cards/door3000.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "easy-deploy": {
+   "src": "episodes/05-ship-your-site/cards/easy-deploy.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "exposed": {
+   "src": "episodes/05-ship-your-site/cards/exposed.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "front": {
+   "src": "episodes/05-ship-your-site/cards/front.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "gh-once": {
+   "src": "episodes/05-ship-your-site/cards/gh-once.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "hang-sign": {
+   "src": "episodes/05-ship-your-site/cards/hang-sign.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "home-pc": {
+   "src": "episodes/05-ship-your-site/cards/home-pc.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "install-list": {
+   "src": "episodes/05-ship-your-site/cards/install-list.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "link-opens": {
+   "src": "episodes/05-ship-your-site/cards/link-opens.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "long-jobs": {
+   "src": "episodes/05-ship-your-site/cards/long-jobs.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "managed": {
+   "src": "episodes/05-ship-your-site/cards/managed.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "mcp": {
+   "src": "episodes/05-ship-your-site/cards/mcp.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "midnight": {
+   "src": "episodes/05-ship-your-site/cards/midnight.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "move-kitchen": {
+   "src": "episodes/05-ship-your-site/cards/move-kitchen.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "needs-kitchen": {
+   "src": "episodes/05-ship-your-site/cards/needs-kitchen.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "nextjs": {
+   "src": "episodes/05-ship-your-site/cards/nextjs.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "no-math": {
+   "src": "episodes/05-ship-your-site/cards/no-math.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "online-safe": {
+   "src": "episodes/05-ship-your-site/cards/online-safe.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "orders": {
+   "src": "episodes/05-ship-your-site/cards/orders.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "pay-use": {
+   "src": "episodes/05-ship-your-site/cards/pay-use.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "power-cut": {
+   "src": "episodes/05-ship-your-site/cards/power-cut.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "rent-move-hang": {
+   "src": "episodes/05-ship-your-site/cards/rent-move-hang.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "request": {
+   "src": "episodes/05-ship-your-site/cards/request.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sam": {
+   "src": "episodes/05-ship-your-site/cards/sam.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sam-q1": {
+   "src": "episodes/05-ship-your-site/cards/sam-q1.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sam-q2": {
+   "src": "episodes/05-ship-your-site/cards/sam-q2.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sam-q3": {
+   "src": "episodes/05-ship-your-site/cards/sam-q3.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sb-kitchen": {
+   "src": "episodes/05-ship-your-site/cards/sb-kitchen.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-laptop": {
+   "src": "episodes/05-ship-your-site/cards/sb-laptop.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-one": {
+   "src": "episodes/05-ship-your-site/cards/sb-one.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-phone": {
+   "src": "episodes/05-ship-your-site/cards/sb-phone.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-restaurant": {
+   "src": "episodes/05-ship-your-site/cards/sb-restaurant.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sb-two": {
+   "src": "episodes/05-ship-your-site/cards/sb-two.png",
+   "crop": [
+    0,
+    0,
+    780,
+    516
+   ]
+  },
+  "sent": {
+   "src": "episodes/05-ship-your-site/cards/sent.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "server": {
+   "src": "episodes/05-ship-your-site/cards/server.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "shell": {
+   "src": "episodes/05-ship-your-site/cards/shell.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "signup": {
+   "src": "episodes/05-ship-your-site/cards/signup.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "simple-path": {
+   "src": "episodes/05-ship-your-site/cards/simple-path.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "skip-dash": {
+   "src": "episodes/05-ship-your-site/cards/skip-dash.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "sleep": {
+   "src": "episodes/05-ship-your-site/cards/sleep.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "specs": {
+   "src": "episodes/05-ship-your-site/cards/specs.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "static4": {
+   "src": "episodes/05-ship-your-site/cards/static4.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "store247": {
+   "src": "episodes/05-ship-your-site/cards/store247.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "taiwan": {
+   "src": "episodes/05-ship-your-site/cards/taiwan.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "term-close": {
+   "src": "episodes/05-ship-your-site/cards/term-close.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "term-run": {
+   "src": "episodes/05-ship-your-site/cards/term-run.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "three-q": {
+   "src": "episodes/05-ship-your-site/cards/three-q.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "tool": {
+   "src": "episodes/05-ship-your-site/cards/tool.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "two-bldg": {
+   "src": "episodes/05-ship-your-site/cards/two-bldg.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "two-places": {
+   "src": "episodes/05-ship-your-site/cards/two-places.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "unreach": {
+   "src": "episodes/05-ship-your-site/cards/unreach.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "us": {
+   "src": "episodes/05-ship-your-site/cards/us.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "vps-slice": {
+   "src": "episodes/05-ship-your-site/cards/vps-slice.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "wake-tap": {
+   "src": "episodes/05-ship-your-site/cards/wake-tap.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  },
+  "which-box": {
+   "src": "episodes/05-ship-your-site/cards/which-box.png",
+   "crop": [
+    0,
+    0,
+    816,
+    546
+   ]
+  }
+ },
+ "stations": [
+  {
+   "id": "H",
+   "template": "hook",
+   "data": {
+    "title": "WORKS ON MINE",
+    "highlight": "MINE",
+    "hero": {
+     "mockup": "budget",
+     "revealAt": "P01:built"
+    },
+    "slip": {
+     "title": "THE LINK",
+     "lines": [
+      "localhost:3000",
+      "Sent to a friend",
+      "Can't be reached"
+     ],
+     "linesAt": [
+      "P01:sent",
+      "P01:friend's"
+     ],
+     "phoneIcon": true
+    },
+    "key": {
+     "text": "WON'T OPEN",
+     "at": "P01:load"
+    },
+    "notes": [
+     {
+      "target": "phone",
+      "at": "P01:phone"
+     },
+     {
+      "target": "cards",
+      "at": "P02:link"
+     }
+    ],
+    "grow": "P02:anyone",
+    "twist": {
+     "text": "DEPLOY",
+     "at": "P02:deploy",
+     "shrinkAt": "P02:No"
+    },
+    "question": {
+     "text": "OFF MOST OF THE TIME?",
+     "highlight": "OFF",
+     "at": "P02:setup",
+     "highlightAt": "P02:computer"
+    }
+   }
+  },
+  {
+   "id": "C1",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 1,
+     "title": "ASK YOURSELF",
+     "at": "P03:but",
+     "titleAt": "P03:happens"
+    },
+    "label": {
+     "text": "SAM'S APP",
+     "at": "P03:beginners"
+    },
+    "rulerAt": "P03:all",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "MADE-UP EXAMPLE",
+      "image": "sam",
+      "at": "P03:time",
+      "labelAt": "P03:It's",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "A BUDGETING TOOL",
+      "image": "app",
+      "at": "P03:budgeting",
+      "labelAt": "P03:log",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "ONE AI BUTTON",
+      "image": "ai-btn",
+      "at": "P03:button",
+      "labelAt": "P03:asks",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P03:asks+0.5"
+    }
+   }
+  },
+  {
+   "id": "C1b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "SHARE THE LINK",
+     "at": "P04:starts"
+    },
+    "rulerAt": "P04:laptop",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "LOCALHOST 3000",
+      "image": "term-run",
+      "at": "P04:browser",
+      "labelAt": "P04:localhost",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "SENT TO A FRIEND",
+      "image": "sent",
+      "at": "P04:copies",
+      "labelAt": "P04:compliments",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "CAN'T BE REACHED",
+      "image": "unreach",
+      "at": "P04:taps",
+      "labelAt": "P04:reached",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P05:common"
+    },
+    "ask": {
+     "question": "= GOOGLE.COM?",
+     "highlight": "GOOGLE.COM?",
+     "at": "P05:localhost",
+     "highlightAt": "P05:like"
+    },
+    "revisit": {
+     "index": 1,
+     "growAt": "P05:used",
+     "strikeAt": "P05:copying",
+     "shrinkAt": "P05:sharing"
+    }
+   },
+   "links": "上一站的记账 App：Sam 把它的链接发出去"
+  },
+  {
+   "id": "C1c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "LOCALHOST",
+     "at": "P06:when"
+    },
+    "rulerAt": "P06:browser",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "ASKS ITSELF",
+      "image": "ask-self",
+      "at": "P06:turns",
+      "labelAt": "P06:asks",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "DOOR 3000: OPEN",
+      "image": "door3000",
+      "at": "P06:door",
+      "labelAt": "P06:yes",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "CLOSE IT: GONE",
+      "image": "term-close",
+      "at": "P06:terminal",
+      "labelAt": "P06:Close",
+      "enter": "flip"
+     }
+    ]
+   },
+   "links": "上一站打不开的提示：localhost 到底指哪台设备"
+  },
+  {
+   "id": "S1",
+   "template": "scoreboard",
+   "links": "上一站的 3000 号门：换到朋友手机上再问一次",
+   "data": {
+    "title": "SAME LINK",
+    "evidence": "ILLUSTRATION",
+    "at": "P07:makes",
+    "contestants": [
+     {
+      "name": "SAM'S LAPTOP",
+      "value": "OPEN",
+      "at": "P07:move",
+      "image": "sb-laptop"
+     },
+     {
+      "name": "FRIEND'S PHONE",
+      "value": "EMPTY",
+      "at": "P07:phone#2",
+      "image": "sb-phone"
+     }
+    ],
+    "vsAt": "P07:nothing"
+   }
+  },
+  {
+   "id": "C2",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 2,
+     "title": "OPEN A RESTAURANT",
+     "at": "P08:So",
+     "titleAt": "P08:zips"
+    },
+    "label": {
+     "text": "SEND THE FOLDER?",
+     "at": "P08:folder"
+    },
+    "rulerAt": "P08:instead",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "A DEV RUNS IT",
+      "image": "dev-friend",
+      "at": "P08:developer",
+      "labelAt": "P08:themselves",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "ENGINEER'S WAY",
+      "image": "install-list",
+      "at": "P08:engineer's",
+      "labelAt": "P08:keys",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "KEY = PASSWORD",
+      "image": "api-key",
+      "at": "P08:basically",
+      "labelAt": "P08:model",
+      "enter": "flip"
+     }
+    ],
+    "ask": {
+     "question": "TAP A LINK?",
+     "highlight": "TAP",
+     "at": "P08:taps",
+     "highlightAt": "P08:installs"
+    },
+    "ring": {
+     "at": "P08:zero"
+    },
+    "revisit": {
+     "index": 0,
+     "growAt": "P08:actually",
+     "strikeAt": "P08:different",
+     "shrinkAt": "P08:Someone"
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "template": "scoreboard",
+   "links": "上一站「点开就能用」：中间差的那一步叫部署",
+   "data": {
+    "title": "WHO GETS A BITE?",
+    "evidence": "ILLUSTRATION",
+    "at": "P09:deploying",
+    "contestants": [
+     {
+      "name": "HOME KITCHEN",
+      "value": "YOU",
+      "at": "P09:kitchen",
+      "image": "sb-kitchen"
+     },
+     {
+      "name": "RESTAURANT",
+      "value": "ANYONE",
+      "at": "P09:deploying#2",
+      "image": "sb-restaurant"
+     }
+    ],
+    "vsAt": "P09:walking"
+   }
+  },
+  {
+   "id": "C2b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "THREE THINGS",
+     "at": "P10:takes"
+    },
+    "rulerAt": "P10:three",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "OPEN 24/7",
+      "image": "store247",
+      "at": "P10:Rent",
+      "labelAt": "P10:closes",
+      "enter": "pop"
+     },
+     {
+      "tick": "1",
+      "label": "A SERVER",
+      "image": "server",
+      "at": "P10:server",
+      "labelAt": "P10:people",
+      "enter": "slide"
+     },
+     {
+      "tick": "1",
+      "label": "STAYS AWAKE",
+      "image": "awake",
+      "at": "P10:closed",
+      "labelAt": "P10:midnight",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P10:midnight+0.5"
+    }
+   },
+   "links": "上一站的餐厅：开起来要三件事，先说第一件"
+  },
+  {
+   "id": "C2c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "MOVE · HANG",
+     "at": "P11:pots"
+    },
+    "rulerAt": "P11:sauces",
+    "steps": [
+     {
+      "tick": "2",
+      "label": "MOVE THE KITCHEN",
+      "image": "move-kitchen",
+      "at": "P11:code",
+      "labelAt": "P11:keys",
+      "enter": "pop"
+     },
+     {
+      "tick": "3",
+      "label": "HANG A SIGN",
+      "image": "hang-sign",
+      "at": "P11:Hang",
+      "labelAt": "P11:app",
+      "enter": "slide"
+     },
+     {
+      "tick": "=",
+      "label": "DEPLOYING",
+      "image": "deploy3",
+      "at": "P11:Rent",
+      "labelAt": "P11:deploying",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P11:deploying+0.5"
+    },
+    "ask": {
+     "question": "SAME TASTE?",
+     "highlight": "SAME",
+     "at": "P11:dish",
+     "highlightAt": "P11:same"
+    }
+   },
+   "links": "上一站租下的店面：再搬厨房、挂招牌"
+  },
+  {
+   "id": "C3",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 3,
+     "title": "THREE WAYS",
+     "at": "P13:one#2",
+     "titleAt": "P13:run"
+    },
+    "label": {
+     "text": "WAY ONE",
+     "at": "P13:machine"
+    },
+    "rulerAt": "P13:home",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "MACHINE AT HOME",
+      "image": "home-pc",
+      "at": "P13:laptop",
+      "labelAt": "P13:works",
+      "enter": "pop"
+     },
+     {
+      "tick": "1",
+      "label": "POWER CUT = DOWN",
+      "image": "power-cut",
+      "at": "P13:power",
+      "labelAt": "P13:down",
+      "enter": "slide"
+     },
+     {
+      "tick": "1",
+      "label": "NETWORK EXPOSED",
+      "image": "exposed",
+      "at": "P13:strangers",
+      "labelAt": "P13:network",
+      "enter": "flip"
+     }
+    ],
+    "revisit": {
+     "index": 0,
+     "growAt": "P13:nontechnical",
+     "strikeAt": "P13:hassle",
+     "shrinkAt": "P13:risk"
+    },
+    "ring": {
+     "at": "P13:network+0.5"
+    }
+   }
+  },
+  {
+   "id": "C3b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "WAY TWO · VPS",
+     "at": "P14:virtual"
+    },
+    "rulerAt": "P14:slice",
+    "steps": [
+     {
+      "tick": "2",
+      "label": "A RENTED SLICE",
+      "image": "vps-slice",
+      "at": "P14:huge",
+      "labelAt": "P14:computer",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "A BARE SHELL",
+      "image": "shell",
+      "at": "P14:bare",
+      "labelAt": "P14:desktop",
+      "enter": "slide"
+     },
+     {
+      "tick": "2",
+      "label": "EVERY COMMAND",
+      "image": "commands",
+      "at": "P14:operating",
+      "labelAt": "P14:yourself",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P14:yourself+0.5"
+    },
+    "revisit": {
+     "index": 2,
+     "growAt": "P14:AI",
+     "strikeAt": "P14:handle",
+     "shrinkAt": "P14:understanding"
+    }
+   },
+   "links": "上一站的家里机器：第二种办法，去云上租"
+  },
+  {
+   "id": "C3c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "WAY THREE · MANAGED",
+     "at": "P15:managed"
+    },
+    "rulerAt": "P15:packages",
+    "steps": [
+     {
+      "tick": "3",
+      "label": "A SERVER INSIDE",
+      "image": "managed",
+      "at": "P15:hood",
+      "labelAt": "P15:commands",
+      "enter": "pop"
+     },
+     {
+      "tick": "3",
+      "label": "GITHUB, ONCE",
+      "image": "gh-once",
+      "at": "P15:connect",
+      "labelAt": "P15:once",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "AUTO ONLINE",
+      "image": "auto-online",
+      "at": "P15:update",
+      "labelAt": "P15:online",
+      "enter": "flip"
+     }
+    ]
+   },
+   "links": "上一站的空壳：第三种办法，平台替你打包好"
+  },
+  {
+   "id": "C4",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 4,
+     "title": "DOES IT NEED A KITCHEN?",
+     "at": "P16:Every",
+     "titleAt": "P16:choose"
+    },
+    "label": {
+     "text": "HOW TO CHOOSE?",
+     "at": "P16:Many"
+    },
+    "rulerAt": "P16:people",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "SPECS PILE UP",
+      "image": "specs",
+      "at": "P16:comparing",
+      "labelAt": "P16:confusing",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "ONLY A TOOL",
+      "image": "tool",
+      "at": "P16:tool",
+      "labelAt": "P16:first",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "THREE QUESTIONS",
+      "image": "three-q",
+      "at": "P16:figure",
+      "labelAt": "P16:actually",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P16:actually+0.15"
+    }
+   }
+  },
+  {
+   "id": "C4b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "Q1 · A BACK END?",
+     "at": "P17:website"
+    },
+    "rulerAt": "P17:roles",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "DINING ROOM",
+      "image": "front",
+      "at": "P17:front",
+      "labelAt": "P17:animation",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "KITCHEN",
+      "image": "back",
+      "at": "P17:back#2",
+      "labelAt": "P17:sensitive",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "TO THE KITCHEN",
+      "image": "orders",
+      "at": "P17:math",
+      "labelAt": "P17:spending",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P17:spending+0.15"
+    },
+    "ask": {
+     "question": "THEY SEE IT?",
+     "highlight": "SEE",
+     "at": "P17:never",
+     "highlightAt": "P17:see#4"
+    }
+   },
+   "links": "上一站的三个问题：第一个，要不要后端"
+  },
+  {
+   "id": "C5",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 5,
+     "title": "NO KITCHEN NEEDED",
+     "at": "P18:kitchen",
+     "titleAt": "P18:all"
+    },
+    "label": {
+     "text": "A DISPLAY COUNTER",
+     "at": "P18:counter"
+    },
+    "rulerAt": "P18:static",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "STATIC SITES",
+      "image": "static4",
+      "at": "P18:portfolio",
+      "labelAt": "P18:game",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "SET WHEN BUILT",
+      "image": "counter",
+      "at": "P18:content",
+      "labelAt": "P18:look",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "NO SERVER MATH",
+      "image": "no-math",
+      "at": "P18:server",
+      "labelAt": "P18:them",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P18:them+0.8"
+    }
+   }
+  },
+  {
+   "id": "C5b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "CDN",
+     "at": "P19:CDN"
+    },
+    "rulerAt": "P19:delivery",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "COPIES WORLDWIDE",
+      "image": "cdn",
+      "at": "P19:copies",
+      "labelAt": "P19:world",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "TAIWAN",
+      "image": "taiwan",
+      "at": "P19:Taiwan",
+      "labelAt": "P19:Taiwan#2",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "THE US",
+      "image": "us",
+      "at": "P19:US",
+      "labelAt": "P19:US#2",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P19:US#2+0.3"
+    }
+   },
+   "links": "上一站的静态网站：怎么让全世界都打开得快"
+  },
+  {
+   "id": "C5c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "STATIC OR NOT?",
+     "at": "P20:simplest"
+    },
+    "rulerAt": "P20:move",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "ASK YOUR AI",
+      "image": "ask-ai",
+      "at": "P20:ask",
+      "labelAt": "P20:processing",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "ALL EMPTY",
+      "image": "checklist",
+      "at": "P20:login",
+      "labelAt": "P20:static#3",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "NEEDS A BACK END",
+      "image": "needs-kitchen",
+      "at": "P20:Users",
+      "labelAt": "P20:saved",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P20:saved+0.3"
+    }
+   },
+   "links": "上一站的 CDN 只管静态：你的项目算不算"
+  },
+  {
+   "id": "C6",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 6,
+     "title": "ONE PROJECT OR TWO?",
+     "at": "P21:but",
+     "titleAt": "P21:two"
+    },
+    "label": {
+     "text": "FULL-STACK",
+     "at": "P21:full-stack"
+    },
+    "rulerAt": "P21:dining",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "ONE ROOM",
+      "image": "diner",
+      "at": "P21:diner",
+      "labelAt": "P21:room#2",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "NEXT.JS",
+      "image": "nextjs",
+      "at": "P21:Next.js",
+      "labelAt": "P21:database",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "EASIEST",
+      "image": "easy-deploy",
+      "at": "P21:easiest",
+      "labelAt": "P21:hand",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P21:hand+0.12"
+    }
+   }
+  },
+  {
+   "id": "C6b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "SEPARATE",
+     "at": "P22:separate"
+    },
+    "rulerAt": "P22:scenes",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "A REQUEST",
+      "image": "request",
+      "at": "P22:request",
+      "labelAt": "P22:kitchen",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "TWO PROJECTS",
+      "image": "two-bldg",
+      "at": "P22:two",
+      "labelAt": "P22:Python",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "TWO PLACES",
+      "image": "two-places",
+      "at": "P22:independent",
+      "labelAt": "P22:systems",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P22:deploy"
+    },
+    "ask": {
+     "question": "YOUR LAPTOP?",
+     "highlight": "LAPTOP?",
+     "at": "P22:On",
+     "highlightAt": "P22:computer"
+    }
+   },
+   "links": "上一站的「一间屋」：另一种是分成两栋楼"
+  },
+  {
+   "id": "S6",
+   "template": "scoreboard",
+   "links": "上一站的两种结构：数终端窗口就知道是哪种",
+   "data": {
+    "title": "COUNT WINDOWS",
+    "evidence": "ILLUSTRATION",
+    "at": "P23:Look",
+    "contestants": [
+     {
+      "name": "FULL-STACK",
+      "value": "1",
+      "at": "P23:one#2",
+      "image": "sb-one"
+     },
+     {
+      "name": "SEPARATE",
+      "value": "2",
+      "at": "P23:second",
+      "image": "sb-two"
+     }
+    ],
+    "vsAt": "P23:Count",
+    "bar": {
+     "unit": "OPEN",
+     "max": 2,
+     "ticks": [
+      0,
+      1,
+      2
+     ],
+     "values": [
+      {
+       "who": 0,
+       "value": 1,
+       "at": "P23:full-stack"
+      },
+      {
+       "who": 1,
+       "value": 2,
+       "at": "P23:separate"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 7,
+     "title": "STAY AWAKE OR NOT?",
+     "at": "P24:Question",
+     "titleAt": "P24:not"
+    },
+    "label": {
+     "text": "ALWAYS-ON",
+     "at": "P24:always-on"
+    },
+    "rulerAt": "P24:server",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "NEVER OFF",
+      "image": "always-on",
+      "at": "P24:real",
+      "labelAt": "P24:off",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "LONG JOBS",
+      "image": "long-jobs",
+      "at": "P24:video",
+      "labelAt": "P24:chat",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "MONTHLY FEE",
+      "image": "midnight",
+      "at": "P24:waiting",
+      "labelAt": "P24:midnight",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P24:midnight+0.5"
+    }
+   }
+  },
+  {
+   "id": "C7b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "SERVERLESS",
+     "at": "P25:serverless"
+    },
+    "rulerAt": "P25:computer",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "MOSTLY OFF",
+      "image": "sleep",
+      "at": "P25:off",
+      "labelAt": "P25:time",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "WAKES ON A TAP",
+      "image": "wake-tap",
+      "at": "P25:taps",
+      "labelAt": "P25:seconds",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "PAY PER USE",
+      "image": "pay-use",
+      "at": "P25:pay",
+      "labelAt": "P25:nothing",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P25:nothing+0.5"
+    }
+   },
+   "links": "上一站一直开着的机器：另一种平时是关着的"
+  },
+  {
+   "id": "C7c",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "SAM'S APP",
+     "at": "P26:questions"
+    },
+    "rulerAt": "P26:one",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "BACK END: YES",
+      "image": "sam-q1",
+      "at": "P26:logins",
+      "labelAt": "P26:end",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "ONE WINDOW",
+      "image": "sam-q2",
+      "at": "P26:terminal",
+      "labelAt": "P26:Next.js",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "3-5 SECONDS",
+      "image": "sam-q3",
+      "at": "P26:presses",
+      "labelAt": "P26:fit",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P26:answer"
+    }
+   },
+   "links": "上一站的三个问题：拿 Sam 的 App 走一遍"
+  },
+  {
+   "id": "C8",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "chapter": {
+     "no": 8,
+     "title": "THREE BOXES",
+     "at": "P27:A",
+     "titleAt": "P27:boxes"
+    },
+    "label": {
+     "text": "PICK A BOX",
+     "at": "P27:questions"
+    },
+    "rulerAt": "P27:boxes#2",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "STATIC",
+      "image": "box-static",
+      "at": "P27:static",
+      "labelAt": "P27:everywhere",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "SERVERLESS",
+      "image": "box-serverless",
+      "at": "P28:serverless",
+      "labelAt": "P28:lands",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "ALWAYS-ON",
+      "image": "box-always",
+      "at": "P29:always-on",
+      "labelAt": "P29:minimum",
+      "enter": "flip"
+     }
+    ],
+    "revisit": {
+     "index": 0,
+     "growAt": "P28:apps",
+     "strikeAt": "P28:kitchen",
+     "shrinkAt": "P28:fires"
+    },
+    "ring": {
+     "at": "P29:What"
+    },
+    "ask": {
+     "question": "SAM'S BOX?",
+     "highlight": "SAM'S",
+     "at": "P28:where",
+     "highlightAt": "P28:Sam's#2"
+    }
+   }
+  },
+  {
+   "id": "C8b",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "THEN DEPLOY",
+     "at": "P30:picked"
+    },
+    "rulerAt": "P30:box",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "SIGN UP YOURSELF",
+      "image": "signup",
+      "at": "P30:sign",
+      "labelAt": "P30:yourself",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "SKIP DASHBOARD",
+      "image": "skip-dash",
+      "at": "P30:skip",
+      "labelAt": "P30:settings",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "MCP DEPLOYS IT",
+      "image": "mcp",
+      "at": "P30:connector",
+      "labelAt": "P30:lets",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P30:agent+0.3"
+    },
+    "ask": {
+     "question": "WHAT IS MCP?",
+     "highlight": "MCP?",
+     "at": "P30:Look",
+     "highlightAt": "P30:MCP"
+    }
+   },
+   "links": "上一站选好的盒子：剩下的怎么上线"
+  },
+  {
+   "id": "E1",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "THAT'S DEPLOYING",
+     "at": "P31:deploying"
+    },
+    "rulerAt": "P31:Taking",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "MOVE IT OUT",
+      "image": "rent-move-hang",
+      "at": "P31:moving",
+      "labelAt": "P31:link",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "NO EXPERT NEEDED",
+      "image": "link-opens",
+      "at": "P31:expert",
+      "labelAt": "P31:friends",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "AI DOES CHORES",
+      "image": "decide",
+      "at": "P31:decisions",
+      "labelAt": "P31:yourself",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P31:yourself+0.35"
+    }
+   },
+   "links": "上一站 AI 帮你部署：回头看部署到底是什么"
+  },
+  {
+   "id": "E2",
+   "template": "steps",
+   "data": {
+    "variant": "timeline",
+    "label": {
+     "text": "ONE WARNING",
+     "at": "P32:mean"
+    },
+    "rulerAt": "P32:being#2",
+    "steps": [
+     {
+      "tick": "1",
+      "label": "NOT SAFE YET",
+      "image": "online-safe",
+      "at": "P32:safe",
+      "labelAt": "P32:begin",
+      "enter": "pop"
+     },
+     {
+      "tick": "2",
+      "label": "A WHOLE FIELD",
+      "image": "simple-path",
+      "at": "P32:production",
+      "labelAt": "P32:own",
+      "enter": "slide"
+     },
+     {
+      "tick": "3",
+      "label": "WHICH BOX?",
+      "image": "which-box",
+      "at": "P33:kitchen",
+      "labelAt": "P33:awake",
+      "enter": "flip"
+     }
+    ],
+    "ring": {
+     "at": "P33:awake+0.3"
+    },
+    "ask": {
+     "question": "WHICH BOX?",
+     "highlight": "BOX?",
+     "at": "P33:Tell",
+     "highlightAt": "P33:box"
+    }
+   },
+   "links": "上一站「交给 AI」：最后一句提醒"
+  }
+ ],
+ "moves": [
+  {
+   "id": "toC1",
+   "to": "C1",
+   "start": "=24.477"
+  },
+  {
+   "id": "toC1b",
+   "to": "C1b",
+   "start": "=38.66"
+  },
+  {
+   "id": "toC1c",
+   "to": "C1c",
+   "start": "=68.98"
+  },
+  {
+   "id": "toS1",
+   "to": "S1",
+   "start": "=89.68"
+  },
+  {
+   "id": "toC2",
+   "to": "C2",
+   "start": "=106.167"
+  },
+  {
+   "id": "toS2",
+   "to": "S2",
+   "start": "=140.64"
+  },
+  {
+   "id": "toC2b",
+   "to": "C2b",
+   "start": "=162.87"
+  },
+  {
+   "id": "toC2c",
+   "to": "C2c",
+   "start": "=186.56"
+  },
+  {
+   "id": "toC3",
+   "to": "C3",
+   "start": "=222.27"
+  },
+  {
+   "id": "toC3b",
+   "to": "C3b",
+   "start": "=249.6"
+  },
+  {
+   "id": "toC3c",
+   "to": "C3c",
+   "start": "=278.26"
+  },
+  {
+   "id": "toC4",
+   "to": "C4",
+   "start": "=304.38"
+  },
+  {
+   "id": "toC4b",
+   "to": "C4b",
+   "start": "=320.93"
+  },
+  {
+   "id": "toC5",
+   "to": "C5",
+   "start": "=342.42"
+  },
+  {
+   "id": "toC5b",
+   "to": "C5b",
+   "start": "=368.26"
+  },
+  {
+   "id": "toC5c",
+   "to": "C5c",
+   "start": "=387.5"
+  },
+  {
+   "id": "toC6",
+   "to": "C6",
+   "start": "=409.27"
+  },
+  {
+   "id": "toC6b",
+   "to": "C6b",
+   "start": "=438.95"
+  },
+  {
+   "id": "toS6",
+   "to": "S6",
+   "start": "=465.36"
+  },
+  {
+   "id": "toC7",
+   "to": "C7",
+   "start": "=487.0"
+  },
+  {
+   "id": "toC7b",
+   "to": "C7b",
+   "start": "=514.28"
+  },
+  {
+   "id": "toC7c",
+   "to": "C7c",
+   "start": "=543.74"
+  },
+  {
+   "id": "toC8",
+   "to": "C8",
+   "start": "=571.23"
+  },
+  {
+   "id": "toC8b",
+   "to": "C8b",
+   "start": "=630.05"
+  },
+  {
+   "id": "toE1",
+   "to": "E1",
+   "start": "=648.11"
+  },
+  {
+   "id": "toE2",
+   "to": "E2",
+   "start": "=667.99"
+  }
+ ],
+ "zig": [
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=0"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=0.06"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=2.7"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=4.4"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=6.75"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=7.9"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=8.96"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=10.26"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=12.67"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=14.73"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=16.12"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=17.64"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=18.94"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=20.24"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=21.54"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=22.84"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=30.21"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=31.49"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=32.51"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=34.21"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=35.51"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=36.9"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=37.81"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=43.57"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=44.67"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=45.97"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=48.17"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=49.47"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=50.77"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=52.19"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=54.75"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=55.9"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=58.31"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=60.19"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=61.49"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=63.31"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=65.28"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=66.58"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=68.48"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=74.14"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=75.37"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=76.67"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=78.08"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=79.38"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=81.79"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=83.09"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=85.17"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=86.47"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=88.02"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=94.33"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=95.66"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=96.94"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=98.24"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=99.54"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=100.84"
+  },
+  {
+   "action": "surprise",
+   "facing": "left",
+   "at": "=102.96"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=104.26"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=111.9"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=113.11"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=114.49"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=115.85"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=116.82"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=118.12"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=119.43"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=121.01"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=122.31"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=123.61"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=124.91"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=126.21"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=127.75"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=129.66"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=130.96"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=133.55"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=134.79"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=136.06"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=137.17"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=138.25"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=139.48"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=144.54"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=145.84"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=147.14"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=148.44"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=149.74"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=151.04"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=152.34"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=154.05"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=155.35"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=156.65"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=157.95"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=159.25"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=161.25"
+  },
+  {
+   "action": "surprise",
+   "facing": "left",
+   "at": "=162.17"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=167.83"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=168.75"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=170.67"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=172.15"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=174.51"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=175.81"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=177.11"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=178.41"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=180.33"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=181.74"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=183.04"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=185.21"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=191.32"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=192.62"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=194.7"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=195.97"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=198.29"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=199.59"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=201.3"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=203.79"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=205.09"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=206.39"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=207.69"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=208.99"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=210.82"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=212.12"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=213.42"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=215.52"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=216.46"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=218.12"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=219.42"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=220.72"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=226.94"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=228.11"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=229.41"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=230.71"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=232.09"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=233.33"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=234.63"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=236.51"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=237.81"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=239.8"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=241.1"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=242.4"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=243.75"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=245.05"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=246.45"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=248.36"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=254.71"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=256.51"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=257.81"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=259.69"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=261.65"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=262.95"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=265.45"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=266.75"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=268.05"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=269.35"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=271.59"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=272.89"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=274.49"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=275.48"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=277.76"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=283.41"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=284.71"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=287.05"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=288.35"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=290.0"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=291.3"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=292.6"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=294.69"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=295.83"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=297.13"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=298.43"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=299.93"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=301.23"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=303.53"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=308.25"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=309.55"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=311.45"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=312.94"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=314.24"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=315.55"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=317.73"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=318.72"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=319.93"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=325.56"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=327.08"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=328.38"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=329.68"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=330.98"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=332.28"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=334.54"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=337.06"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=338.18"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=339.91"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=341.42"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=347.12"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=348.11"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=349.41"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=350.89"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=352.35"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=353.9"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=355.2"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=356.97"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=359.55"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=360.85"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=362.81"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=364.11"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=366.61"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=367.76"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=373.43"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=375.07"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=376.56"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=377.86"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=379.63"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=380.89"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=383.27"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=384.82"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=386.35"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=392.14"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=393.23"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=394.53"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=395.83"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=397.13"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=399.04"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=401.38"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=402.68"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=403.98"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=405.66"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=408.12"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=413.96"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=415.46"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=416.96"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=418.0"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=419.3"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=421.89"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=424.48"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=425.78"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=427.08"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=428.84"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=430.14"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=431.44"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=432.74"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=434.2"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=435.51"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=437.24"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=442.85"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=444.15"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=445.45"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=446.75"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=448.23"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=449.53"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=451.18"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=452.51"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=453.5"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=454.85"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=456.15"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=457.45"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=458.75"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=460.59"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=462.94"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=464.51"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=470.28"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=471.58"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=473.67"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=474.97"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=476.27"
+  },
+  {
+   "action": "push",
+   "facing": "left",
+   "at": "=477.69"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=478.99"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=480.29"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=482.07"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=483.37"
+  },
+  {
+   "action": "push",
+   "facing": "left",
+   "at": "=485.67"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=491.67"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=492.97"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=494.27"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=495.81"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=497.45"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=499.54"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=501.77"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=503.07"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=504.49"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=505.79"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=507.09"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=509.65"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=511.02"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=512.93"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=518.97"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=520.51"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=521.64"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=523.91"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=525.21"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=526.51"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=527.81"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=529.11"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=530.51"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=531.81"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=533.11"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=534.41"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=535.71"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=537.01"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=539.06"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=540.36"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=542.39"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=548.48"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=549.47"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=550.43"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=551.73"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=553.03"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=554.723"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=556.74"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=558.04"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=560.56"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=561.86"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=563.16"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=564.73"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=566.03"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=567.33"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=569.16"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=570.38"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=578.14"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=579.34"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=580.26"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=581.8"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=583.1"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=584.4"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=585.7"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=587.0"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=588.48"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=589.78"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=591.08"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=592.38"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=593.68"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=595.95"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=597.25"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=598.59"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=600.24"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=601.18"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=602.48"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=603.78"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=605.08"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=606.38"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=607.68"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=608.98"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=611.05"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=612.35"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=613.72"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=615.02"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=616.32"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=617.62"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=618.92"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=620.22"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=621.52"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=622.82"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=624.12"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=625.42"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=626.72"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=628.4"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=633.08"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=634.19"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=635.49"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=636.79"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=638.1"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=639.72"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=641.1"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=642.2"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=643.67"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=645.59"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=647.26"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=652.63"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=654.05"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=655.35"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=657.06"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=659.21"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=661.51"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=663.37"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=664.67"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=666.28"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=672.63"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=673.93"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=675.23"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=676.99"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=679.51"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=680.81"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=683.19"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=684.49"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=685.79"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=687.09"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=688.44"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=689.74"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=691.85"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=692.92"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=694.44"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "=0.36",
+   "src": "sfx/kenney/card-place-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=16.12",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=30.51",
+   "src": "sfx/kenney/card-place-4.wav",
+   "db": -16
+  },
+  {
+   "at": "=43.92",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=55.1",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=66.18",
+   "src": "sfx/kenney/book-place-1.wav",
+   "db": -16
+  },
+  {
+   "at": "=82.14",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=97.24",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=112.2",
+   "src": "sfx/kenney/book-place-2.wav",
+   "db": -16
+  },
+  {
+   "at": "=128.1",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=137.52",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=154.35",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=162.37",
+   "src": "sfx/kenney/drop-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=180.68",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=195.05",
+   "src": "sfx/kenney/card-place-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=211.17",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=227.24",
+   "src": "sfx/kenney/card-place-4.wav",
+   "db": -16
+  },
+  {
+   "at": "=240.2",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=255.06",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=266.74",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=283.76",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=295.04",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=308.55",
+   "src": "sfx/kenney/book-place-1.wav",
+   "db": -16
+  },
+  {
+   "at": "=320.43",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=334.89",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=347.42",
+   "src": "sfx/kenney/book-place-2.wav",
+   "db": -16
+  },
+  {
+   "at": "=359.9",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=373.78",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=387.0",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=401.73",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=414.26",
+   "src": "sfx/kenney/drop-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=429.19",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=443.2",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=453.85",
+   "src": "sfx/kenney/card-place-3.wav",
+   "db": -16
+  },
+  {
+   "at": "=464.86",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=477.89",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=491.97",
+   "src": "sfx/kenney/card-place-4.wav",
+   "db": -16
+  },
+  {
+   "at": "=504.84",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=519.32",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=530.86",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=548.83",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=560.91",
+   "src": "sfx/kenney/ui-click-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=575.93",
+   "src": "sfx/kenney/book-place-1.wav",
+   "db": -16
+  },
+  {
+   "at": "=588.83",
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=601.18",
+   "src": "sfx/kenney/ui-click-5.wav",
+   "db": -22
+  },
+  {
+   "at": "=614.12",
+   "src": "sfx/kenney/ui-click-3.wav",
+   "db": -22
+  },
+  {
+   "at": "=629.55",
+   "src": "sfx/kenney/card-shove-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=642.55",
+   "src": "sfx/kenney/book-place-2.wav",
+   "db": -16
+  },
+  {
+   "at": "=654.4",
+   "src": "sfx/kenney/book-flip-1.wav",
+   "db": -22
+  },
+  {
+   "at": "=667.49",
+   "src": "sfx/kenney/ui-click-4.wav",
+   "db": -22
+  },
+  {
+   "at": "=679.86",
+   "src": "sfx/kenney/card-place-2.wav",
+   "db": -22
+  },
+  {
+   "at": "=693.27",
+   "src": "sfx/kenney/drop-3.wav",
+   "db": -16
+  }
+ ],
+ "subscribe": {
+  "at": "=216.86",
+  "until": "=222.22"
+ }
+}

@@ -46,7 +46,7 @@ export const SIZE = {
   titleBar: {width: 860, height: 90, font: 44},
   contestant: {width: 520, height: 400, nameFont: 40, scoreFont: 110},
   vs: {size: 140, font: 60},
-  evidence: {width: 200, font: 30},
+  evidence: {width: 260, font: 30}, // 260 放得下 ILLUSTRATION（马克笔 30 号约 236 像素）
   ruler: {length: 1250, tickFont: 28, barHeight: 44},
   stepCard: {width: 300, height: 210, labelFont: 28},
   yearFont: 34,

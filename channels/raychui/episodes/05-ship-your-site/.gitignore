@@ -1,0 +1,3 @@
+# 中间产物，由 scripts/rebuild.sh 重建；渲染用 data-final/
+data/
+data-pre/

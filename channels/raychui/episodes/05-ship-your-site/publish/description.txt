@@ -1,0 +1,33 @@
+How to deploy a website when your app only works on localhost 3000? If you built something with Claude Code or another AI tool, this plain-English guide shows what deploying means and how to pick hosting, no coding background needed.
+
+• Why localhost 3000 opens on your laptop but shows "This site can't be reached" on a friend's phone
+• What deploying really means: rent a storefront that never closes, move the kitchen in, and hang a sign
+• Three ways to get an always-on computer: a machine at home, a VPS, or a managed hosting platform
+• Frontend vs backend explained for beginners, plus static vs dynamic websites and one project vs two
+• Serverless vs always-on servers, and the three hosting boxes: static, serverless full-stack, and always-on
+
+Watch next
+• What your AI means by commit, branch and PR, the GitHub basics every deploy starts from: https://youtu.be/ixc_QZZPF7U
+• What your AI checks before it merges and ships a change: https://youtu.be/-4HO6ZOc1dg
+• More breakdowns like this in the "AI Coding for Beginners (No Coding Background)" playlist: https://www.youtube.com/playlist?list=PLei24p6zWM9o
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Works on My Laptop, Fails on a Phone
+0:23 What Localhost 3000 Really Means
+1:52 What Deploying a Website Means: 3 Things
+3:42 3 Ways to Get an Always-On Computer
+5:08 How to Choose Hosting: Need a Back End?
+5:45 Static Websites and CDNs
+6:52 One Project or Two? Full-Stack vs Split
+8:11 Serverless vs Always-On Servers
+9:35 3 Hosting Boxes, Then Deploy With MCP
+10:52 Online Doesn't Mean Safe. Which Box?
+
+Notes
+Sam and the budgeting app are a made-up example. The app screens, terminal windows, browser pages and the "can't be reached" message in this video are hand-drawn illustrations, not screen recordings. Hosting features, free tiers and prices change; check each platform's current docs before you pick one. Getting a site online is not the same as making it secure; a real production app needs its own security work.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#HowToDeployAWebsite #ClaudeCode #VibeCoding

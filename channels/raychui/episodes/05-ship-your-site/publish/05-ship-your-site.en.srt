@@ -1,0 +1,1103 @@
+1
+00:00:00,040 --> 00:00:04,380
+Sam built an app with Claude Code, sent a
+friend the link, and it wouldn't open.
+
+2
+00:00:04,520 --> 00:00:06,610
+On Sam's laptop, it works perfectly.
+
+3
+00:00:06,880 --> 00:00:08,650
+On the friend's phone, it won't even load.
+
+4
+00:00:09,150 --> 00:00:11,120
+The link itself was the problem.
+
+5
+00:00:11,320 --> 00:00:15,960
+By the end, you'll know how to deploy an
+app like this, so anyone can open it.
+
+6
+00:00:16,120 --> 00:00:17,570
+No coding background needed.
+
+7
+00:00:17,730 --> 00:00:19,970
+And the setup that finally fits Sam's app?
+
+8
+00:00:20,030 --> 00:00:22,360
+A computer that's switched off most of the
+time.
+
+9
+00:00:22,550 --> 00:00:23,170
+We'll get there.
+
+10
+00:00:23,670 --> 00:00:27,350
+So why does a link work on one screen and
+fail on another?
+
+11
+00:00:27,530 --> 00:00:28,360
+Let's replay it.
+
+12
+00:00:28,530 --> 00:00:32,670
+Sam is a made-up example, but this happens
+to beginners all the time.
+
+13
+00:00:32,860 --> 00:00:34,300
+It's a small budgeting tool.
+
+14
+00:00:34,440 --> 00:00:40,880
+You log in, you record what you spend, and
+one button asks AI to explain where this
+month's money went.
+
+15
+00:00:41,380 --> 00:00:45,430
+Every time Sam finishes a change, Claude
+Code starts the app on the laptop.
+
+16
+00:00:45,690 --> 00:00:47,280
+A browser tab pops open.
+
+17
+00:00:47,420 --> 00:00:50,080
+The address bar says localhost 3000.
+
+18
+00:00:50,240 --> 00:00:52,150
+Localhost just means this device.
+
+19
+00:00:52,290 --> 00:00:55,690
+Sam copies that, sends it to a friend, and
+waits for the compliments.
+
+20
+00:00:55,850 --> 00:00:57,530
+The friend taps it on their phone.
+
+21
+00:00:57,710 --> 00:00:59,070
+"This site can't be reached."
+
+22
+00:00:59,570 --> 00:01:03,260
+This is one of the most common first
+mistakes for people building with AI.
+
+23
+00:01:03,490 --> 00:01:05,920
+We're used to copying an address and
+sharing it.
+
+24
+00:01:06,070 --> 00:01:11,020
+But localhost 3000 and an address like
+google.com are completely different
+things.
+
+25
+00:01:11,520 --> 00:01:14,360
+Localhost is the computer you're sitting
+at right now.
+
+26
+00:01:14,490 --> 00:01:17,870
+When you type it in, the browser doesn't
+go out to the internet at all.
+
+27
+00:01:18,260 --> 00:01:23,390
+It turns around and asks its own computer:
+is anything open behind door 3000?
+
+28
+00:01:23,560 --> 00:01:25,900
+On Sam's laptop, the answer is yes.
+
+29
+00:01:26,110 --> 00:01:28,950
+That's the app Claude Code started in the
+terminal.
+
+30
+00:01:29,180 --> 00:01:31,010
+Close the terminal, and it's gone.
+
+31
+00:01:31,510 --> 00:01:33,950
+Now run the same thing on the friend's
+phone.
+
+32
+00:01:34,090 --> 00:01:36,370
+Their browser makes exactly the same move.
+
+33
+00:01:36,560 --> 00:01:40,550
+It asks the phone itself: is anything open
+behind door 3000?
+
+34
+00:01:40,760 --> 00:01:42,790
+But that phone has never seen Sam's app.
+
+35
+00:01:43,000 --> 00:01:43,760
+So nothing loads.
+
+36
+00:01:43,760 --> 00:01:46,000
+Localhost isn't your app's public address.
+
+37
+00:01:46,200 --> 00:01:48,370
+It's more like a note to the device
+itself.
+
+38
+00:01:48,600 --> 00:01:51,700
+Whoever opens the link, their browser asks
+their own device.
+
+39
+00:01:52,200 --> 00:01:56,840
+So what if Sam just zips up the whole
+project folder and sends that instead?
+
+40
+00:01:57,040 --> 00:02:00,460
+A developer friend could download the code
+and run it themselves.
+
+41
+00:02:00,800 --> 00:02:02,300
+But that's the engineer's way.
+
+42
+00:02:02,690 --> 00:02:08,680
+They'd have to install the right tools,
+install all the packages, and ask Sam for
+the API keys.
+
+43
+00:02:08,900 --> 00:02:14,400
+An API key is basically a password that
+lets a program use a service, like an AI
+model.
+
+44
+00:02:14,650 --> 00:02:16,610
+What Sam actually wants is different.
+
+45
+00:02:16,890 --> 00:02:21,500
+Someone with zero tech background taps a
+link, installs nothing, and just starts
+using it.
+
+46
+00:02:22,000 --> 00:02:24,250
+So what's the gap between those two?
+
+47
+00:02:24,480 --> 00:02:29,100
+It's called deploying, and it sounds like
+something only professional engineers do.
+
+48
+00:02:29,390 --> 00:02:30,720
+It's much simpler than that.
+
+49
+00:02:31,110 --> 00:02:34,870
+Think of coding on your own computer as
+cooking in your home kitchen.
+
+50
+00:02:35,060 --> 00:02:36,280
+You make an amazing dish.
+
+51
+00:02:36,580 --> 00:02:37,090
+You love it.
+
+52
+00:02:37,350 --> 00:02:41,310
+But as long as it stays in your kitchen,
+nobody else in the world gets a bite.
+
+53
+00:02:41,550 --> 00:02:45,970
+Deploying means walking out the door and
+opening a real restaurant on a busy
+street.
+
+54
+00:02:46,470 --> 00:02:49,990
+And opening that restaurant takes exactly
+three things.
+
+55
+00:02:50,280 --> 00:02:50,630
+One.
+
+56
+00:02:50,970 --> 00:02:53,130
+Rent a storefront that never closes.
+
+57
+00:02:53,480 --> 00:02:57,460
+In tech terms, that's a server in the
+cloud that stays on all the time.
+
+58
+00:02:57,890 --> 00:03:01,100
+A server is just a computer that runs
+programs for other people.
+
+59
+00:03:01,350 --> 00:03:02,600
+Your laptop gets closed.
+
+60
+00:03:02,760 --> 00:03:03,740
+It goes in your bag.
+
+61
+00:03:04,100 --> 00:03:07,530
+But your users might show up at midnight,
+or from the other side of the planet.
+
+62
+00:03:07,640 --> 00:03:09,180
+So that machine has to stay awake.
+
+63
+00:03:09,680 --> 00:03:10,040
+Two.
+
+64
+00:03:10,220 --> 00:03:11,380
+Move your kitchen in.
+
+65
+00:03:11,540 --> 00:03:14,090
+The pots, the sauces, the ingredients.
+
+66
+00:03:14,270 --> 00:03:17,350
+Then make sure the dish tastes the same in
+the new place.
+
+67
+00:03:17,530 --> 00:03:23,300
+That means moving your code, the
+environment it needs to run, and your API
+keys to that remote server.
+
+68
+00:03:23,430 --> 00:03:23,890
+Three.
+
+69
+00:03:24,140 --> 00:03:26,580
+Hang a bright, easy-to-remember sign out
+front.
+
+70
+00:03:26,710 --> 00:03:31,510
+That's a fixed public address, like a
+dot-com any browser in the world can
+follow to your app.
+
+71
+00:03:31,690 --> 00:03:34,350
+Rent the space, move the kitchen, hang the
+sign.
+
+72
+00:03:34,350 --> 00:03:36,460
+Together, that's what we call deploying.
+
+73
+00:03:36,960 --> 00:03:39,560
+Most people watching this aren't
+subscribed yet.
+
+74
+00:03:39,730 --> 00:03:41,920
+If you want the next breakdown, it's one
+click.
+
+75
+00:03:42,420 --> 00:03:45,130
+So where do you get a computer that never
+sleeps?
+
+76
+00:03:45,350 --> 00:03:46,740
+There are three ways to get one.
+
+77
+00:03:46,740 --> 00:03:48,740
+Way one: run a machine at home.
+
+78
+00:03:48,880 --> 00:03:51,660
+Say, a laptop or a mini PC that never
+sleeps.
+
+79
+00:03:51,810 --> 00:03:52,940
+Technically, that works.
+
+80
+00:03:53,310 --> 00:03:58,610
+But one power cut or one internet hiccup,
+and your site is down until you fix it
+yourself.
+
+81
+00:03:59,130 --> 00:04:02,040
+Worse, you're letting strangers connect to
+your own computer.
+
+82
+00:04:02,260 --> 00:04:06,120
+That puts your personal device and your
+home network right out on the public
+internet.
+
+83
+00:04:06,530 --> 00:04:09,570
+For a non-technical person, that's hassle
+plus risk.
+
+84
+00:04:10,070 --> 00:04:12,880
+Way two: rent an empty server in the
+cloud.
+
+85
+00:04:13,170 --> 00:04:16,420
+People call this a VPS, a virtual private
+server.
+
+86
+00:04:16,610 --> 00:04:20,650
+It's a slice of a huge data center, rented
+to you as a virtual computer.
+
+87
+00:04:20,960 --> 00:04:23,160
+But what you get is a bare concrete shell.
+
+88
+00:04:23,340 --> 00:04:25,270
+Just a black terminal with white text.
+
+89
+00:04:25,600 --> 00:04:26,400
+No desktop.
+
+90
+00:04:26,650 --> 00:04:30,720
+The operating system, the firewall, the
+setup, keeping the app running.
+
+91
+00:04:31,010 --> 00:04:32,400
+You type every command yourself.
+
+92
+00:04:32,650 --> 00:04:34,620
+That's normally a server engineer's job.
+
+93
+00:04:34,840 --> 00:04:37,290
+AI can now handle most of that setup for
+you.
+
+94
+00:04:37,590 --> 00:04:42,250
+But understanding and maintaining it
+afterward still costs a lot, if you just
+want to ship a product.
+
+95
+00:04:42,750 --> 00:04:45,310
+Way three: a managed hosting platform.
+
+96
+00:04:45,690 --> 00:04:49,430
+It takes everything from way two and
+packages it as a ready-made service.
+
+97
+00:04:49,910 --> 00:04:53,180
+Under the hood, there's still a server, a
+setup, and an address.
+
+98
+00:04:53,520 --> 00:04:55,560
+The platform just hides all the commands.
+
+99
+00:04:56,100 --> 00:04:57,920
+You connect your code on GitHub once.
+
+100
+00:04:58,440 --> 00:05:04,470
+After that, each time you send an update
+to GitHub, the platform grabs the newest
+version and puts it online.
+
+101
+00:05:04,930 --> 00:05:08,050
+If you'd rather focus on the product, this
+is the easy pick.
+
+102
+00:05:08,550 --> 00:05:12,280
+Every platform says "one-click deploy," so
+how do you choose?
+
+103
+00:05:12,430 --> 00:05:14,280
+Many people start comparing specs.
+
+104
+00:05:14,440 --> 00:05:16,640
+Honestly, that just gets more confusing.
+
+105
+00:05:16,810 --> 00:05:18,480
+A platform is only a tool.
+
+106
+00:05:18,650 --> 00:05:21,110
+First, figure out what your project
+actually needs.
+
+107
+00:05:21,310 --> 00:05:22,350
+Three questions will do it.
+
+108
+00:05:22,850 --> 00:05:25,440
+Question one: does your site need a back
+end?
+
+109
+00:05:25,660 --> 00:05:27,920
+Every website you see is made of two
+roles.
+
+110
+00:05:28,140 --> 00:05:29,740
+The front end is the dining room.
+
+111
+00:05:29,900 --> 00:05:35,510
+It's everything visitors can see and
+touch: buttons, input boxes, colors,
+layout, animation.
+
+112
+00:05:35,620 --> 00:05:36,830
+The back end is the kitchen.
+
+113
+00:05:36,930 --> 00:05:40,240
+It does the sensitive work visitors never
+see, and should never see.
+
+114
+00:05:40,370 --> 00:05:45,240
+Like doing the math on someone's spending,
+protecting passwords, or using an API key
+to call an AI.
+
+115
+00:05:45,740 --> 00:05:47,840
+But does every restaurant need a kitchen?
+
+116
+00:05:48,100 --> 00:05:48,710
+Not at all.
+
+117
+00:05:48,860 --> 00:05:51,800
+Plenty of projects only need a nice
+display counter.
+
+118
+00:05:52,030 --> 00:05:53,600
+That's a purely static site.
+
+119
+00:05:53,910 --> 00:05:59,470
+Think a portfolio, blog posts, an event
+page, or a little game that runs entirely
+in the browser.
+
+120
+00:05:59,730 --> 00:06:02,150
+The content is usually set when you build
+it.
+
+121
+00:06:02,420 --> 00:06:03,520
+Visitors just look.
+
+122
+00:06:03,860 --> 00:06:07,260
+No server has to burn electricity in the
+cloud doing math for them.
+
+123
+00:06:07,760 --> 00:06:13,000
+A static site cares about two things:
+loading fast, and staying reliable
+worldwide.
+
+124
+00:06:13,150 --> 00:06:16,520
+That's where a CDN comes in, a content
+delivery network.
+
+125
+00:06:16,720 --> 00:06:20,330
+It copies your site's files to hundreds of
+data centers around the world.
+
+126
+00:06:20,550 --> 00:06:24,140
+A visitor in Taiwan gets the page from a
+nearby server in Taiwan.
+
+127
+00:06:24,490 --> 00:06:27,210
+A visitor in the US gets it from one in
+the US.
+
+128
+00:06:27,410 --> 00:06:29,320
+So the page opens almost instantly.
+
+129
+00:06:29,820 --> 00:06:32,110
+Not sure whether your project counts as
+static?
+
+130
+00:06:32,370 --> 00:06:34,580
+The simplest move is to ask your AI.
+
+131
+00:06:34,840 --> 00:06:40,110
+Something like: is my project a purely
+static site, or does it include back-end
+processing?
+
+132
+00:06:40,380 --> 00:06:41,310
+Or check it yourself.
+
+133
+00:06:41,520 --> 00:06:45,390
+No login, no private data stored, no
+secret keys to hide?
+
+134
+00:06:45,630 --> 00:06:46,440
+Then it's static.
+
+135
+00:06:46,720 --> 00:06:50,660
+Users log in, data gets saved, or the site
+calls an AI?
+
+136
+00:06:50,940 --> 00:06:52,100
+Then it needs a back end.
+
+137
+00:06:52,600 --> 00:06:56,210
+Your site needs a kitchen, but is it one
+project, or two?
+
+138
+00:06:56,410 --> 00:06:58,040
+The first is called full-stack.
+
+139
+00:06:58,240 --> 00:07:01,410
+The dining room and the kitchen are
+written in the same project.
+
+140
+00:07:01,620 --> 00:07:05,220
+Like a small diner where the counter and
+the stove share one room.
+
+141
+00:07:05,470 --> 00:07:10,070
+The most popular way to do this today is a
+full-stack framework like Next.js.
+
+142
+00:07:10,230 --> 00:07:15,220
+In one project, you build the buttons and
+screens, and the logic that talks to the
+database.
+
+143
+00:07:15,410 --> 00:07:17,280
+This is the easiest kind to deploy.
+
+144
+00:07:17,510 --> 00:07:21,410
+You hand the whole thing to a platform,
+and it sets up both halves at once.
+
+145
+00:07:21,910 --> 00:07:25,000
+The second way is a separate front end and
+back end.
+
+146
+00:07:25,180 --> 00:07:26,950
+The front end shows the screens.
+
+147
+00:07:27,150 --> 00:07:28,980
+The back end works behind the scenes.
+
+148
+00:07:29,170 --> 00:07:33,610
+When the front end needs data, it sends a
+request and asks the kitchen for it.
+
+149
+00:07:33,850 --> 00:07:36,450
+On your computer, you'd see two separate
+projects.
+
+150
+00:07:36,650 --> 00:07:39,040
+One for the screens, maybe written in
+React.
+
+151
+00:07:39,210 --> 00:07:42,480
+One for the kitchen, maybe in Python or
+Node.js.
+
+152
+00:07:42,710 --> 00:07:47,880
+Because they're two independent systems,
+you deploy them in two separate places,
+then connect them.
+
+153
+00:07:48,380 --> 00:07:50,410
+So how do you tell which one you have?
+
+154
+00:07:50,630 --> 00:07:53,180
+Look at how you start the app on your own
+computer.
+
+155
+00:07:53,450 --> 00:07:58,530
+If you open one terminal window, type one
+command, and the whole site runs, it's
+full-stack.
+
+156
+00:07:58,770 --> 00:08:03,010
+Maybe you start the back end in one
+window, then the front end in a second
+one.
+
+157
+00:08:03,290 --> 00:08:06,360
+If both must stay open for the site to
+work, it's separate.
+
+158
+00:08:06,500 --> 00:08:07,880
+Count the terminal windows.
+
+159
+00:08:08,150 --> 00:08:09,210
+It's the simplest clue.
+
+160
+00:08:09,470 --> 00:08:11,470
+No computer science degree required.
+
+161
+00:08:11,970 --> 00:08:16,540
+Question three: does this cloud computer
+need to stay on twenty-four seven, or not?
+
+162
+00:08:17,030 --> 00:08:18,990
+The first is an always-on server.
+
+163
+00:08:19,550 --> 00:08:22,500
+There's a real computer in a data center
+that never switches off.
+
+164
+00:08:22,820 --> 00:08:24,320
+It's great for long-running jobs.
+
+165
+00:08:24,750 --> 00:08:27,050
+A video conversion that runs for ten-plus
+minutes.
+
+166
+00:08:27,350 --> 00:08:29,230
+A scraper that collects data on a
+schedule.
+
+167
+00:08:29,490 --> 00:08:30,370
+A live group chat.
+
+168
+00:08:30,860 --> 00:08:34,920
+But it's always waiting, so it uses power
+even at midnight, when nobody's around.
+
+169
+00:08:35,280 --> 00:08:37,680
+So you usually pay a fixed monthly fee for
+it.
+
+170
+00:08:38,180 --> 00:08:40,050
+The second mode is serverless.
+
+171
+00:08:40,220 --> 00:08:43,170
+And this is the computer that's switched
+off most of the time.
+
+172
+00:08:43,300 --> 00:08:48,320
+The moment a visitor taps a button, the
+cloud starts a small piece of code within
+milliseconds.
+
+173
+00:08:48,320 --> 00:08:51,480
+It does the math, then shuts down again
+within seconds.
+
+174
+00:08:51,670 --> 00:08:53,910
+It's perfect for short, triggered actions.
+
+175
+00:08:54,120 --> 00:08:54,780
+Logging in.
+
+176
+00:08:55,000 --> 00:08:56,160
+Saving one expense.
+
+177
+00:08:56,390 --> 00:08:59,010
+Asking an AI once and getting an answer
+back.
+
+178
+00:08:59,360 --> 00:09:03,210
+You pay for actual use, so when nobody's
+using it, it costs nothing.
+
+179
+00:09:03,540 --> 00:09:06,400
+That's why these platforms often have a
+generous free tier.
+
+180
+00:09:06,900 --> 00:09:09,540
+Now run Sam's app through all three
+questions.
+
+181
+00:09:09,820 --> 00:09:10,250
+One.
+
+182
+00:09:10,440 --> 00:09:14,000
+It has logins, and it calls an AI to
+analyze spending.
+
+183
+00:09:14,170 --> 00:09:15,420
+So it needs a back end.
+
+184
+00:09:15,730 --> 00:09:16,080
+Two.
+
+185
+00:09:16,370 --> 00:09:17,640
+Sam checks the terminal.
+
+186
+00:09:17,920 --> 00:09:18,890
+Just one window.
+
+187
+00:09:19,210 --> 00:09:21,110
+It's a full-stack project built with
+Next.js.
+
+188
+00:09:21,110 --> 00:09:21,860
+Three.
+
+189
+00:09:22,150 --> 00:09:27,400
+Logging an expense and asking the AI are
+both button presses that finish in three
+to five seconds.
+
+190
+00:09:27,710 --> 00:09:29,840
+So serverless is the cheapest and best
+fit.
+
+191
+00:09:30,240 --> 00:09:31,720
+And there's the answer from the start.
+
+192
+00:09:32,060 --> 00:09:35,430
+The right home for Sam's app is a computer
+that's switched off most of the time.
+
+193
+00:09:35,930 --> 00:09:39,060
+A messy list of platforms, or three simple
+boxes?
+
+194
+00:09:39,260 --> 00:09:41,110
+Those three questions give you the boxes.
+
+195
+00:09:41,320 --> 00:09:43,080
+Kind one: static hosting.
+
+196
+00:09:43,190 --> 00:09:44,950
+It's built for sites with no kitchen.
+
+197
+00:09:45,120 --> 00:09:49,470
+Your files go out on a worldwide CDN, so
+pages load fast everywhere.
+
+198
+00:09:49,640 --> 00:09:53,690
+Some static hosts can even collect email
+sign-ups through a built-in form.
+
+199
+00:09:53,820 --> 00:09:54,930
+No back end needed.
+
+200
+00:09:55,430 --> 00:09:58,250
+Kind two: serverless full-stack hosting.
+
+201
+00:09:58,450 --> 00:10:03,160
+This is for apps like Sam's, with a
+kitchen that only fires up when someone
+presses a button.
+
+202
+00:10:03,160 --> 00:10:07,780
+These platforms work well with full-stack
+frameworks like Next.js.
+
+203
+00:10:07,990 --> 00:10:11,040
+Connect the project once, and they set up
+both halves together.
+
+204
+00:10:11,170 --> 00:10:12,600
+That's where Sam's app lands.
+
+205
+00:10:13,100 --> 00:10:15,220
+Kind three: always-on hosting.
+
+206
+00:10:15,490 --> 00:10:18,050
+This is the machine that really does stay
+on for you.
+
+207
+00:10:18,210 --> 00:10:20,150
+It takes long-running background jobs.
+
+208
+00:10:20,350 --> 00:10:22,010
+A scraper that never disconnects.
+
+209
+00:10:22,270 --> 00:10:23,220
+A live chat room.
+
+210
+00:10:23,480 --> 00:10:25,610
+Or the separate back end from question
+two.
+
+211
+00:10:25,790 --> 00:10:29,360
+Since a machine is reserved for you,
+there's usually a monthly minimum.
+
+212
+00:10:29,550 --> 00:10:32,520
+What you're paying for is not having to
+maintain a server yourself.
+
+213
+00:10:33,020 --> 00:10:35,980
+Once you've picked your box, sign up on a
+platform.
+
+214
+00:10:36,390 --> 00:10:39,040
+That's one of the few steps you really
+have to do yourself.
+
+215
+00:10:39,370 --> 00:10:42,030
+After that, skip the dashboard full of
+settings.
+
+216
+00:10:42,550 --> 00:10:44,440
+Look for the platform's MCP.
+
+217
+00:10:44,980 --> 00:10:49,130
+An MCP is a connector that lets your AI
+agent work the platform directly.
+
+218
+00:10:49,400 --> 00:10:51,800
+It can upload your project and deploy it
+for you.
+
+219
+00:10:52,300 --> 00:10:54,170
+So that's what deploying really is.
+
+220
+00:10:54,400 --> 00:10:59,870
+Taking an app that only runs on your
+computer, and moving it somewhere anyone
+can open with a link.
+
+221
+00:11:00,470 --> 00:11:04,200
+You don't need to become a deployment
+expert to share a small tool with friends.
+
+222
+00:11:04,560 --> 00:11:10,160
+Know these few ideas, make the key
+decisions yourself, and let AI handle the
+tedious parts.
+
+223
+00:11:10,660 --> 00:11:11,540
+One warning, though.
+
+224
+00:11:11,740 --> 00:11:14,000
+Being online doesn't mean being safe.
+
+225
+00:11:14,150 --> 00:11:17,900
+Once a site is public, that's often when
+the security risks begin.
+
+226
+00:11:18,100 --> 00:11:19,330
+This was the simple path.
+
+227
+00:11:19,610 --> 00:11:23,800
+A real production app takes security
+seriously, and that's a whole field of its
+own.
+
+228
+00:11:24,300 --> 00:11:25,510
+So here's my question.
+
+229
+00:11:25,730 --> 00:11:28,010
+Think about the last thing you built with
+AI.
+
+230
+00:11:28,230 --> 00:11:29,250
+Does it need a kitchen?
+
+231
+00:11:29,830 --> 00:11:30,830
+One project or two?
+
+232
+00:11:31,290 --> 00:11:32,650
+Does it need to stay awake?
+
+233
+00:11:33,270 --> 00:11:35,360
+Tell me in the comments which box it lands
+in.
+
+234
+00:11:39,960 --> 00:11:46,250
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+235
+00:11:46,250 --> 00:11:49,730
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+236
+00:11:49,730 --> 00:11:50,796
+See you next time.

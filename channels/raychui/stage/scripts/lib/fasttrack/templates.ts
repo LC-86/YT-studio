@@ -355,7 +355,7 @@ export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
     paper(kit, {id: "S-titlebar", paper: "news", x: 30, y: 10, w: SIZE.titleBar.width, h: SIZE.titleBar.height, seed: 71, rotate: -1, children: [text(kit, "title", d.title, {x: 30, y: 18, family: "marker", size: SIZE.titleBar.font, width: SIZE.titleBar.width - 60})]}),
     {
       type: "group",
-      x: 1250,
+      x: 1450 - SIZE.evidence.width, // 右沿固定在 1450，加宽只往左长
       y: 16,
       width: SIZE.evidence.width,
       height: 70,
