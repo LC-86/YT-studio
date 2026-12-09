@@ -165,6 +165,16 @@ def load_board(path, words):
     return board
 
 
+def uncovered(board):
+    """范围内没有任何节拍落在上面的配音稿段落。"""
+    used = {beat["para"] for unit in board["units"] for beat in unit["beats"]}
+    return [p for p in board["window"]["paras"] if p not in used]
+
+
+def uncovered_line(board):
+    return f"未覆盖的段落：{'、'.join(uncovered(board)) or '无'}"
+
+
 def link_earlier_move(beats, i):
     """movedBy 写「节拍.动作」：跨拍延续的一段镜头，引出它的动作在前面某一拍。那一拍的镜头就由这个动作引出，
     从那一拍到本拍之间每一拍的镜头都没停住（同一段镜头从那个动作开始一直在动）。"""

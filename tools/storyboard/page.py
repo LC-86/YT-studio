@@ -2,6 +2,8 @@
 from base64 import b64encode
 from html import escape as esc
 
+from model import uncovered_line
+
 
 CSS = """
 :root {color-scheme:light; --ink:#192c32; --muted:#53646a; --line:#d1dbd7; --paper:#f5f7f3}
@@ -188,6 +190,7 @@ def render(board, words, results):
 <h2>对照标准</h2>
 <div class="scroll"><table><thead><tr><th>标准</th><th>分镜数值</th><th>阈值</th><th>结果</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
+<p>{esc(uncovered_line(board))}</p>
 </main>
 </html>
 """
