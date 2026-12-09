@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "episode": "05-ship-your-site",
+  "phase": 1,
+  "week": "2026-W50",
+  "stages": [
+    {
+      "step": "01",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:20:47-08:00",
+      "endedAt": "2026-12-09T09:23:37-08:00"
+    },
+    {
+      "step": "02",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:23:37-08:00",
+      "endedAt": "2026-12-09T09:26:29-08:00"
+    },
+    {
+      "step": "03",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:26:29-08:00",
+      "endedAt": "2026-12-09T09:31:54-08:00"
+    },
+    {
+      "step": "04",
+      "scene": "Y2",
+      "startedAt": "2026-12-09T09:31:54-08:00",
+      "endedAt": "2026-12-09T09:34:12-08:00"
+    }
+  ],
+  "marks": {},
+  "reworks": [],
+  "editorInterventions": []
+}
