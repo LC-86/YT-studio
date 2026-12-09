@@ -78,6 +78,8 @@ $ node tools/youtube-research/research.mjs mock "how to use ai at work" \
 - 前 10 条的 `search`（不取标签）连截图约 20 秒。取标签时每条再多开一次视频页。
 - 视频页取标签的实测：无头浏览器打开会被要求“登录确认不是机器人”（`LOGIN_REQUIRED`），标签取不到，工具照实记下。
 
+`mock` 换图后会等图片真正解码完、连续 2 秒都还是我们的才截图；被页面写回就再换，反复换不上就报错退出、不写截图。自带离线检查 `test/mock.test.mjs`（本地假搜索页，用环境变量 `YT_RESEARCH_SEARCH_URL` 指过去）。
+
 `mock` 里的标题只是试工具用的，不是第一期的发布材料。
 
 ## 文件名规则

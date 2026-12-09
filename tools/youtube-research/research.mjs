@@ -56,7 +56,8 @@ const slug = (s) => {
 };
 // 离线子命令：打印这个搜索词对应的文件名主干（serp-<主干>.json / .png）
 function printSlug(q) { console.log(slug(q)); }
-const searchUrl = (q) => 'https://www.youtube.com/results?hl=en&gl=US&search_query=' + encodeURIComponent(q);
+// YT_RESEARCH_SEARCH_URL：测试用，把搜索结果页指到本地的假页面，不联网
+const searchUrl = (q) => process.env.YT_RESEARCH_SEARCH_URL || 'https://www.youtube.com/results?hl=en&gl=US&search_query=' + encodeURIComponent(q);
 
 async function openSearch(q, { dark = false } = {}) {
   const { chromium } = loadPlaywright();
@@ -159,6 +160,35 @@ async function search(q, opts) {
   if (blocked) console.log(`  注意：${blocked} 条视频的标签取不到。不要绕过人机验证；标签方向改用联想词和前排标题。`);
 }
 
+// 第 slot 条卡片里所有缩略图都已是 data、解码完成，且连续 stableMs 没被改动才算数；被改就重换，最多 6 轮
+async function waitThumbStable(page, slot, data, stableMs = 2000) {
+  const state = () => page.evaluate(({ slot, data }) => {
+    const e = document.querySelectorAll('ytd-video-renderer')[slot - 1];
+    const imgs = e ? [...e.querySelectorAll('ytd-thumbnail img, a#thumbnail img, yt-image img')] : [];
+    return imgs.length > 0 && imgs.every((i) => i.src === data && i.complete && i.naturalWidth > 0);
+  }, { slot, data });
+  for (let round = 0; round < 6; round++) {
+    let okSince = null;
+    const t0 = Date.now();
+    while (Date.now() - t0 < stableMs + 3000) {
+      if (await state()) {
+        okSince ??= Date.now();
+        if (Date.now() - okSince >= stableMs) return true;
+      } else {
+        okSince = null;
+        await page.evaluate(({ slot, data }) => {
+          const e = document.querySelectorAll('ytd-video-renderer')[slot - 1];
+          for (const img of e?.querySelectorAll('ytd-thumbnail img, a#thumbnail img, yt-image img') ?? []) {
+            if (img.src !== data) { img.removeAttribute('srcset'); img.src = data; }
+          }
+        }, { slot, data });
+      }
+      await page.waitForTimeout(100);
+    }
+  }
+  return false;
+}
+
 // 一个主题（浅色或深色）只打开一次搜索结果页，所有缩略图轮流换进同一条卡片、各截一张，前后的竞品完全相同
 async function mock(q, opts) {
   const thumbs = opts.thumb || [];
@@ -222,7 +252,9 @@ async function mock(q, opts) {
         return true;
       }, { slot, data: it.data, title: it.title, channel: opts.channel, desc: it.desc, duration: opts.duration });
       if (!ok) { await browser.close(); fail(`搜索结果里没有第 ${slot} 条`); }
-      await page.waitForTimeout(800);
+      // YouTube 的懒加载偶尔会把原缩略图写回来：等图真正解码完、连续稳定一段时间都还是我们的才截图，被写回就再换，换不上就报错退出
+      const good = await waitThumbStable(page, slot, it.data);
+      if (!good) { await browser.close(); fail(`第 ${slot} 条的封面换不上「${it.name}」（被页面反复写回），没有写出截图`); }
       const out = opts.out ? resolve(opts.out) : join(resolve(opts['out-dir']), `${it.name}-${theme}.png`);
       mkdirSync(dirname(out), { recursive: true });
       await page.screenshot({ path: out, fullPage: false });
