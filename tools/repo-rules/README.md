@@ -11,3 +11,5 @@
 Python 测试样例里的字面参数可用同行的 `# repo-rules: fixture --headed 理由` 放行。标记只放行该行写明的参数，也支持 `--ui` 和 `--debug`。
 
 `python3 -B -m unittest discover -s tools/repo-rules` 会在 `tools/workdir` 提供的临时目录里现造样例，结束后删除。
+
+内容分支（分支末段以 `ep` 开头）禁止修改 `tools/` 和频道的 `stage/`、`checks/`、`zig/`、`parts/`。必要的应急修改可在该次检查或提交时设置 `YT_ALLOW_CONTENT_TOOL_CHANGES=1`。

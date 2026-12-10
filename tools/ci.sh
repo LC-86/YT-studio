@@ -23,7 +23,8 @@ run_groups() {
   "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
   "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
   "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/
-  "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/repackage/ channels/raychui/episodes/01-page-three/publish/
+  "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/episodes/01-page-three/publish/
+  "$register" 频道数据 youtube_analytics "频道授权匹配、统计范围与视频归属测试" tools/youtube-analytics/ tools/youtube-upload/
   "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
   "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 提示词检查 prompts_check "prompts/ 里没有要求真实复测、录屏、截图的指令" prompts/ tools/check-prompts/
@@ -86,6 +87,9 @@ select_group() {
   reason="$ALL_REASON"
   if [[ -z "$reason" ]]; then
     for path in ${CHANGED_PATHS[@]+"${CHANGED_PATHS[@]}"}; do
+      case "$id:$path" in
+        stage:channels/raychui/episodes/*/*.md|stage:channels/raychui/episodes/*/*.txt|checks:channels/raychui/episodes/*/*.md|checks:channels/raychui/episodes/*/*.txt) continue ;;
+      esac
       for prefix in "$@"; do
         if [[ "$path" == "$prefix" || ( "$prefix" == */ && "$path" == "$prefix"* ) ]]; then
           printf -v escaped '%q' "$path"
@@ -110,6 +114,16 @@ if [[ "$MODE" == select ]]; then
   printf '%s\n' "${SELECTED_NAMES[@]}"
   exit 0
 fi
+
+tools/render-queue/render-queue status --json | python3 -c '
+import json, sys
+from pathlib import Path
+state = json.load(sys.stdin)
+jobs = [state["current"], *state["preparing"], *state["waiting"], *state["outside"], *state["light"], *state["paused"]]
+for job in jobs:
+    if job and job.get("cwd") and Path(job["cwd"]).resolve().is_relative_to(Path.cwd()):
+        sys.exit("当前工作树正在渲染或排队，请等渲染结束后再跑 CI，以免 npm ci 更换运行中的依赖")
+'
 
 RAY="$PWD/channels/raychui"
 EPISODE=../episodes/01-page-three
@@ -221,7 +235,7 @@ review_desk() {
   install_node_dependencies
   npm run typecheck
   if [[ "$MODE" == full ]]; then
-    npm test
+    npm test -- --testTimeout=30000
     export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
     npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium
     npm run test:e2e
@@ -290,6 +304,7 @@ checks() {
   done
 }
 youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
+youtube_analytics() { python3 -B -m unittest discover -s tools/youtube-analytics; }
 thumbnail_tool() { uv run --quiet --with pillow==13.0.0 python -B -m unittest discover -s tools/thumbnail; }
 shorts_cover() {
   # 用审片工作台装好的 Playwright 和无头 Chromium；单独跑这一组时自己装

@@ -72,6 +72,8 @@ class FrontCuts(unittest.TestCase):
         video = tiny_video(frames)
         plain = [round(t * 60) for t, _, _ in V.find_cuts(video)]
         self.assertEqual(plain, [40, 60])
+        local = V.find_cuts(video, window=(50, 75))
+        self.assertEqual([round(t * 60) for t, _, _ in local], [60])
         keep = (0, V.keep_mask((160, 0, 320, 180), 320, 180))
         masked = [round(t * 60) for t, _, _ in V.find_cuts(video, keep)]
         self.assertEqual(masked, [60])

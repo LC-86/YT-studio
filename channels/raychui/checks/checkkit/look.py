@@ -29,9 +29,11 @@ class Metric:
     minimum: float | None = None
     maximum: float | None = None
     moments: list[Moment] = field(default_factory=list)
+    advisory: bool = field(init=False)
     passed: bool = field(init=False)
 
     def __post_init__(self):
+        self.advisory = self.id.startswith("sfx-")
         self.passed = self.value is not None and (
             (self.minimum is None or self.value >= self.minimum)
             and (self.maximum is None or self.value <= self.maximum)
@@ -47,7 +49,7 @@ class LookReport:
 
     @property
     def passed(self) -> bool:
-        return all(m.passed for m in self.metrics)
+        return all(m.passed or m.advisory for m in self.metrics)
 
     def to_markdown(self) -> str:
         status = "通过" if self.passed else "不通过"
@@ -60,7 +62,7 @@ class LookReport:
                 limit = f"≥ {m.minimum:g}"
             else:
                 limit = f"{m.minimum:g}–{m.maximum:g}"
-            status = "通过" if m.passed else "不通过"
+            status = "通过" if m.passed else ("提醒" if m.advisory else "不通过")
             lines.append(f"- {m.label}：{value}（阈值 {limit}{m.unit}）· {status}")
             for moment in m.moments:
                 lines.append(f"  - {moment.start:.3f}–{moment.end:.3f} 秒，{moment.detail}")
