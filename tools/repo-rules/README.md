@@ -10,6 +10,4 @@
 
 Python 测试样例里的字面参数可用同行的 `# repo-rules: fixture --headed 理由` 放行。标记只放行该行写明的参数，也支持 `--ui` 和 `--debug`。
 
-接入快检前，目录登记规则临时豁免 `tools/repo-rules/test_repo_rules.py` 和 `tools/githooks/test_workflow.py`。卡 07 登记这两组时移除代码中的豁免和本段说明。
-
 `python3 -B -m unittest discover -s tools/repo-rules` 会在 `tools/workdir` 提供的临时目录里现造样例，结束后删除。

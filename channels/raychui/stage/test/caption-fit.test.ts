@@ -53,7 +53,9 @@ describe("字幕排版检查", () => {
 
   // 每一期的数据都要过：仓库里所有 channels/raychui/episodes/*/data
   const episodes = path.resolve(import.meta.dirname, "../../episodes");
-  for (const ep of readdirSync(episodes).sort()) {
+  // 按路径快检时，ci.sh 已逐期运行同一条字幕规则。
+  const episodeNames = process.env.YT_STUDIO_SCOPED_QUICK === "1" ? [] : readdirSync(episodes).sort();
+  for (const ep of episodeNames) {
     const data = path.join(episodes, ep, "data");
     if (!existsSync(path.join(data, "words.json")) || !existsSync(path.join(data, "route.json"))) continue;
     it(`${ep} 的字幕全部排得下`, () => {

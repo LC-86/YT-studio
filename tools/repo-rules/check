@@ -5,6 +5,7 @@ import json
 import os
 import re
 import stat
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -12,11 +13,6 @@ CI = Path("tools/ci.sh")
 SOURCE_SUFFIXES = {".ts", ".tsx", ".mjs", ".js", ".sh", ".py"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv"}
 TEST_NAME = re.compile(r"test_.*\.py$|.*\.(?:test\.(?:ts|mjs)|spec\.ts)$")
-# 卡 07 将两组接入 tools/ci.sh 时删除豁免，避免接入前的提交钩子阻断提交。
-PENDING_CI_TESTS = {
-    Path("tools/githooks/test_workflow.py"),
-    Path("tools/repo-rules/test_repo_rules.py"),
-}
 QUOTED = r'''(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)'''
 JS_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|/\*[\s\S]*?\*/|//[^\n]*")
 HASH_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|(?<!\S)(?P<comment>#[^\n]*)")
@@ -99,7 +95,7 @@ def check(root):
     findings = []
     for path in repo_files(root):
         directory = test_directory(path)
-        if directory is not None and path not in PENDING_CI_TESTS:
+        if directory is not None:
             tests.setdefault(directory, path)
         if path.suffix == ".md":
             continue
@@ -127,6 +123,14 @@ def check(root):
 
     ci_source = (root / CI).read_text(encoding="utf-8") if (root / CI).is_file() else ""
     ci_source = strip_comments(ci_source, HASH_COMMENTS)
+    if re.search(r"^run_groups\(\) \{", ci_source, re.M):
+        mapping = subprocess.run(
+            ["bash", str(root / CI), "check-mapping"], cwd=root, capture_output=True, text=True,
+        )
+        if mapping.returncode:
+            details = (mapping.stdout + mapping.stderr).strip().splitlines()
+            for detail in details or ["无法核对快检组的路径前缀"]:
+                findings.append((CI, 1, detail))
     expanded = ci_source.replace("$RAY/", "channels/raychui/").replace("$PWD/", "")
     for directory, test in tests.items():
         if not re.search(rf"(?<![\w./-]){re.escape(directory.as_posix())}(?![\w.-])", expanded):
