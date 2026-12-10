@@ -167,6 +167,37 @@ def group_same(st):
         print(f"  并组：{g['id']}")
 
 
+def lift_sample_b(cam5):
+    """只动整片：C4 尾的镜头上提了 LIFT_B（字幕挡插线板），样段 B 开头停在 (13600, 4733) 的镜头跟着提；
+    283.40–288.60 斜走到 (11560, 6633) 的关键帧按各自的进度 (y − 4733) / 1900 把上提收回，到 288.60 回到样段原样。"""
+    from v4_c4 import LIFT_B
+    out = []
+    for k in cam5:
+        t, x, y = k[0], k[1], k[2]
+        if t <= 283.40 + 1e-6:
+            dy = LIFT_B
+        elif t < 288.60 - 1e-6:
+            dy = LIFT_B * (1 - (y - 4733) / (6633 - 4733))
+        else:
+            dy = 0
+        out.append((t, x, round(y + dy, 2), *k[3:]))
+    return out
+
+
+def lead_y(cam, t0, t1, t_y):
+    """一次镜头移动里让上下方向先到位：t0–t1 之间的关键帧 x、缩放不动，y 改成 t0–t_y 内 cubic 走完。
+    用在 C4 尾 263.60–268.00：三行字幕 264.43 出来时速查台还在画面下沿，y 先提上去，字幕不压台子。"""
+    k0 = next(k for k in cam if abs(k[0] - t0) < 1e-6)
+    k1 = next(k for k in cam if abs(k[0] - t1) < 1e-6)
+    out = []
+    for k in cam:
+        if t0 < k[0] < t1:
+            u = min(1.0, (k[0] - t0) / (t_y - t0))
+            k = (k[0], k[1], round(k0[2] + (k1[2] - k0[2]) * ease_cubic(u), 2), *k[3:])
+        out.append(k)
+    return out
+
+
 def stitch(name, parts, tkey=0):
     out = []
     for p in parts:
@@ -194,9 +225,11 @@ def main():
     st8, cam8, path8, act8, sfx8 = c8()
     ste, came, pathe, acte, sfxe, holds, items = end(st_o)
 
+    cam5 = lift_sample_b(cam5)
     cam = stitch("镜头", [cam_o, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, came])
     path = stitch("路线", [path_o, path1, path2, path3, path4, path5, path6, path7, path8, pathe])
     cam = fit_walks(cam, path)
+    cam = lead_y(cam, 263.60, 268.00, 265.20)
     acts = [a for g in (act_o, act1, act2, act3, act4, act5, act6, act7, act8, acte) for a in g]
     for a, b in zip(acts, acts[1:]):
         if abs(a[1] - b[0]) > 1e-6:
