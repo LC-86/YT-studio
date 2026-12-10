@@ -7,3 +7,7 @@ channels/*/episodes/*/*/cover-work/
 client_secret*.json
 token.json
 state-*.json
+
+# Pi plugin cache (project-level skills are declared in .pi/settings.json)
+.pi/git/
+.DS_Store
