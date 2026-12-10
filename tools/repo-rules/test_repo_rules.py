@@ -37,6 +37,12 @@ class RepoRulesTest(unittest.TestCase):
             for diagnostic in diagnostics:
                 self.assertIn(diagnostic, result.stdout)
 
+    def test_new_quick_group_requires_path_prefix(self):
+        ci = (HERE.parent / "ci.sh").read_text(encoding="utf-8").split('\nRAY="', 1)[0]
+        extra_group = '  "$register" 新检查 new_check "测试未登记的检查组"\n'
+        self.write("tools/ci.sh", ci.replace('  local register="$1"\n', '  local register="$1"\n' + extra_group))
+        self.run_check(1, "tools/ci.sh:1: 快检组 新检查 缺少路径前缀")
+
     def test_package_playwright_flag(self):
         self.write("package.json", '{\n  "scripts": {"e2e": "playwright test --headed"}\n}\n')
         self.run_check(1, "package.json:2: 浏览器检查用了 --headed")

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import stat
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -122,6 +123,14 @@ def check(root):
 
     ci_source = (root / CI).read_text(encoding="utf-8") if (root / CI).is_file() else ""
     ci_source = strip_comments(ci_source, HASH_COMMENTS)
+    if re.search(r"^run_groups\(\) \{", ci_source, re.M):
+        mapping = subprocess.run(
+            ["bash", str(root / CI), "check-mapping"], cwd=root, capture_output=True, text=True,
+        )
+        if mapping.returncode:
+            details = (mapping.stdout + mapping.stderr).strip().splitlines()
+            for detail in details or ["无法核对快检组的路径前缀"]:
+                findings.append((CI, 1, detail))
     expanded = ci_source.replace("$RAY/", "channels/raychui/").replace("$PWD/", "")
     for directory, test in tests.items():
         if not re.search(rf"(?<![\w./-]){re.escape(directory.as_posix())}(?![\w.-])", expanded):
