@@ -141,7 +141,10 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         // 测试用完整版 Chrome 时用软件绘制，稳定逐像素检查。
         ? {chromeMode: "chrome-for-testing", chromiumOptions: {flags: {"disable-gpu": true}}}
         : {chromeMode: "headless-shell"};
-    const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions});
+    // 机器忙时加载根组件会超过 Remotion 默认的 30 秒；RAYCHUI_RENDER_TIMEOUT_MS 可放宽。
+    const timeoutInMilliseconds = Number(process.env.RAYCHUI_RENDER_TIMEOUT_MS ?? 30000);
+    const verbose = process.env.RAYCHUI_RENDER_VERBOSE === "1";
+    const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions, timeoutInMilliseconds, ...(verbose ? {logLevel: "verbose" as const} : {})});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
     const nFrames = o.stills ? o.stills.length : frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
@@ -159,7 +162,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     if (o.stills) {
       mkdirSync(o.out, {recursive: true});
       for (const [i, f] of o.stills.entries()) {
-        await renderStill({composition, serveUrl, inputProps, ...browserOptions, frame: f, output: path.join(o.out, `${String(f).padStart(6, "0")}.png`), imageFormat: "png"});
+        await renderStill({composition, serveUrl, inputProps, ...browserOptions, timeoutInMilliseconds, frame: f, output: path.join(o.out, `${String(f).padStart(6, "0")}.png`), imageFormat: "png"});
         onProgress((i + 1) / o.stills.length);
       }
     } else if (o.sequence) {
@@ -170,6 +173,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         serveUrl,
         inputProps,
         ...browserOptions,
+        timeoutInMilliseconds,
         outputDir: o.out,
         imageFormat: "png",
         frameRange,
@@ -184,6 +188,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         serveUrl,
         codec: "h264",
         imageFormat: "jpeg",
+        timeoutInMilliseconds,
         outputLocation: tmpOut,
         inputProps,
         ...browserOptions,
