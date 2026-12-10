@@ -21,8 +21,8 @@ EPNAME = "08-make-n8n-or-code"
 
 TITLES = [
     {"id": 1, "set": "A", "pattern": "A 输赢或数字（结论句：搜索词打头 + 数字 0 + 判断）",
-     "text": "n8n vs Claude Code: Starting From 0? Skip Both Tools",
-     "zh": "n8n 和 Claude Code：从 0 开始？两个工具都跳过",
+     "text": "n8n vs Claude Code: Starting at 0? Skip n8n and Make",
+     "zh": "n8n 和 Claude Code：从 0 开始？跳过 n8n 和 Make",
      "idea": "把本期结论直接放出来：从零开始就跳过 Make 和 n8n。T7：P01 第一句「If you're starting automation from zero in 2026, you can skip tools like Make and n8n.」在 0:00–0:04。和缩略图 A「IT WORKS? / [KEEP] IT」互补：标题说新手跳过，图说已经跑得好的留着，合起来是本期的两半结论。",
      "thumb": "a"},
     {"id": 2, "set": "B", "pattern": "B 工具名（L1 讲清楚句：搜索词, Clearly Explained）",
@@ -31,9 +31,9 @@ TITLES = [
      "idea": "搜索词原样打头，后面接给谁和讲清楚的承诺。缩略图 B「SAME / [5] STEPS」给出讲清楚的那个关键：方框和代码是同一张五步蓝图，标题不重复。T7：P01 一开头就点名 Make 和 n8n 并说维护者换成 AI coding agent。",
      "thumb": "b"},
     {"id": 3, "set": "C", "pattern": "C 反差（给人做的 vs 给 AI 用的）",
-     "text": "n8n vs Claude Code: 2 Tools Made for Humans, Not AI",
-     "zh": "n8n 和 Claude Code：2 个为人设计、不是为 AI 设计的工具",
-     "idea": "两样东西对着放：拖拽工具是给人看的包装，AI 读的是代码。T7：P01「They're not bad tools. What changed is who keeps your automations running. It used to be you. Now it can be an AI coding agent.」。2 指 Make 和 n8n。缩略图 C「NODES vs [CODE]」把同一个故障在两边的样子画成左右对比。",
+     "text": "n8n vs Claude Code: Make and n8n, 2 Tools for Humans",
+     "zh": "n8n 和 Claude Code：Make 和 n8n，2 个给人用的工具",
+     "idea": "两样东西对着放：拖拽工具是给人看的包装，AI 读的是代码。T7：P01「They're not bad tools. What changed is who keeps your automations running. It used to be you. Now it can be an AI coding agent.」。2 指 Make 和 n8n，标题里点名，不会误指 Claude Code（第 09 步审片意见）。缩略图 C「NODES vs [CODE]」把同一个故障在两边的样子画成左右对比。",
      "thumb": "c"},
 ]
 
@@ -120,7 +120,7 @@ KW = [
 ]
 
 UPLOAD = [
-    ("标题", "第 1 套：n8n vs Claude Code: Starting From 0? Skip Both Tools（《发布包.md》第 4 节标题 1）", "本期第 4 节；频道档案「交付形态」", False),
+    ("标题", "第 1 套：n8n vs Claude Code: Starting at 0? Skip n8n and Make（《发布包.md》第 4 节标题 1）", "本期第 4 节；频道档案「交付形态」", False),
     ("缩略图", "第 1 套：大文件库 episodes/08-make-n8n-or-code/publish/thumb-a.png（IT WORKS? / [KEEP] IT）", "本期第 7 节；publish/media.sha256", False),
     ("测试和比较（Test & compare）", "另外两套：缩略图 B 配标题 2，缩略图 C 配标题 3。第 13 步在 Studio 里设置；结果出来由主编看", "频道档案「交付形态」", False),
     ("描述", "《发布包.md》第 5.1 节全文（含转化部分、章节、提到的工具、说明、订阅引导、话题标签）", "本期第 5.1 节；频道档案「描述」", False),
@@ -174,7 +174,7 @@ def yt_tag_len(tags: list[str]) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--film", default="ep08-v1.mp4")
+    ap.add_argument("--film", default="ep08-v2.mp4")
     args = ap.parse_args()
     route = json.loads((EP / "data-final/route.json").read_text())
     duration = route["duration"]

@@ -119,11 +119,11 @@ STATIONS = [
         "question": {"text": "LEAVE WHICH ALONE?", "highlight": "ALONE?", "at": "P02:leave", "highlightAt": "P02:alone"},
     }},
     # 第 1 章：为什么大家爱方框
-    steps("C1", None, ("CONNECT TWO APPS", "P03:connecting"), "P03:code",
-          [st("1", "APIs", "c-api", "P03:APIs", "P03:doors", "pop"),
+    steps("C1", None, ("CONNECT TWO APPS", "P03:popular"), "P03:place",
+          [st("1", "APIs", "c-api", "P03:connecting", "P03:doors", "pop"),
            st("2", "PERMISSIONS", "c-perm", "P03:permissions", "P03:data", "slide"),
            st("3", "FAILURES", "c-fail", "P03:formats", "P03:failures", "flip")],
-          chapter=(1, "WHY BOXES WON", "P03:So", "P03:popular")),
+          chapter=(1, "WHY BOXES WON", "P03:So", "P03:tools")),
     steps("C1b", "上一站四件麻烦事：被方框和连线包起来", ("BOXES AND LINES", "P04:node"), "P04:Someone",
           [st("1", "FORM FILLED", "n-form", "P04:fills", "P04:form", "pop"),
            st("2", "ROW ADDED", "n-sheet", "P04:answers", "P04:spreadsheet", "slide"),
@@ -169,7 +169,7 @@ STATIONS = [
           next={"arrowAt": "P12:answers", "stack": {"text": "5 QUESTIONS", "at": "P12:five"},
                 "fan": {"images": ["q-trigger", "q-data", "q-decide", "q-action", "q-error"], "at": "P13:When", "focusAt": "P13:trigger"}}),
     {"id": "S3", "template": "scoreboard", "links": "上一站的五个问题：同一张五步蓝图分到方框和代码两边", "data": {
-        "title": "SAME BLUEPRINT", "evidence": "REPORTED", "at": "P14:Trigger",
+        "title": "SAME BLUEPRINT", "evidence": "REPORTED", "at": "P14:error",
         "contestants": [
             {"name": "AS BOXES", "value": "5 STEPS", "at": "P14:boxes", "image": "sb-bp-boxes"},
             {"name": "AS CODE", "value": "5 STEPS", "at": "P14:code", "image": "sb-bp-code"},
@@ -183,11 +183,11 @@ STATIONS = [
           revisit={"index": 2, "growAt": "P17:Point", "strikeAt": "P17:platform", "shrinkAt": "P17:detour"},
           ask=ask("DOCS VAGUE?", "VAGUE?", "P17:docs", "P17:vague")),
     # 第 4 章：同一个故障，两种语言
-    steps("C4", None, ("THE DAILY DIGEST", "P19:Make"), "P19:morning",
-          [st("1", "NEW VIDEO?", "d-check", "P19:checks", "P19:new", "pop"),
+    steps("C4", None, ("THE DAILY DIGEST", "P19:built"), "P19:Make",
+          [st("1", "WATCH + TEXT", "d-check", "P19:morning", "P19:new", "pop"),
            st("2", "AI SUMMARY", "d-sum", "P19:transcript", "P19:summarize", "slide"),
            st("3", "EMAIL ME", "d-mail", "P19:emails", "P19:summary", "flip")],
-          chapter=(4, "SAME BUG", "P19:So", "P19:breaks"),
+          chapter=(4, "SAME BUG", "P19:when", "P19:breaks"),
           ring={"at": "P20:One"},
           revisit={"index": 2, "growAt": "P20:email", "strikeAt": "P20:last", "shrinkAt": "P20:failed"}),
     {"id": "S4", "template": "scoreboard", "links": "上一站划掉的发邮件那一步：分别在 Make 和代码里修", "data": {
@@ -205,7 +205,7 @@ STATIONS = [
           ring={"at": "P24:months+0.6"},
           ask=ask("WHICH BREAKS?", "BREAKS?", "P24:Which", "P24:one")),
     # 第 5 章：谁更不容易坏
-    steps("C5", None, ("IS THERE A NODE?", "P25:node"), "P25:Say",
+    steps("C5", None, ("IS THERE A NODE?", "P25:platform"), "P25:every",
           [st("1", "NEW MODEL", "m-model", "P25:model", "P25:ships", "pop"),
            st("2", "NO NODE YET", "m-nonode", "P25:official", "P25:caught", "slide"),
            st("3", "HTTP NODE", "m-http", "P26:HTTP", "P26:requests", "flip")],
@@ -227,18 +227,18 @@ STATIONS = [
           ring={"at": "P27:again+0.5"},
           next={"arrowAt": "P28:record", "stack": {"text": "GIT HISTORY", "at": "P28:Git"},
                 "fan": {"images": ["git1", "git2", "git3", "git4", "git5"], "at": "P28:version", "focusAt": "P28:compare"}}),
-    steps("C5d", "上一站的修复循环：看不懂代码的人怎么用", ("CAN'T READ CODE?", "P29:read"), "P29:worry",
-          [st("1", "JUST ASK", "h-ask", "P30:ask", "P30:English", "pop"),
+    steps("C5d", "上一站的修复循环：看不懂代码的人怎么用", ("CAN'T READ CODE?", "P29:read"), "P29:boxes",
+          [st("1", "JUST ASK", "h-ask", "P29:need", "P30:English", "pop"),
            st("2", "IT READS LOGS", "h-read", "P30:reads", "P30:results", "slide"),
            st("3", "GMAIL EXPIRED", "h-gmail", "P30:Gmail", "P30:blocked", "flip")],
           ring={"at": "P30:works"},
           ask=ask("CHARTS DEAD?", "DEAD?", "P31:Diagrams", "P31:dead")),
     # 第 6 章：平台做得更好的地方
-    steps("C6", None, ("DEPLOYMENT", "P32:deployment"), "P32:running",
+    steps("C6", None, ("DEPLOYMENT", "P32:do"), "P32:better",
           [st("1", "ON SCHEDULE", "y-sched", "P32:schedule", "P32:schedule+0.4", "pop"),
            st("2", "RETRIES", "y-retry", "P32:crashes", "P32:retries", "slide"),
            st("3", "RUN RECORD", "y-log", "P32:Every", "P32:record", "flip")],
-          chapter=(6, "PLATFORMS DO BETTER", "P32:fair", "P32:better"),
+          chapter=(6, "PLATFORMS DO BETTER", "P32:fair", "P32:make"),
           ring={"at": "P32:wonder"},
           revisit={"index": 0, "growAt": "P33:Switch", "strikeAt": "P33:job", "shrinkAt": "P33:technical"}),
     steps("C6b", "上一站的三样部署：换成代码就归你", ("IN THE CLOUD", "P33:cloud"), "P33:clock",
@@ -247,11 +247,11 @@ STATIONS = [
            st("3", "NETLIFY · VERCEL", "y-host", "P34:Netlify", "P34:sign", "flip")],
           ring={"at": "P34:account"}),
     # 第 7 章：要不要搬
-    steps("C7", None, ("IF IT WORKS…", "P36:works"), "P36:touch",
+    steps("C7", None, ("IF IT WORKS…", "P35:one"), "P35:should#2",
           [st("1", "RUNS NORMALLY", "k-normal", "P36:normally", "P36:normally+0.4", "pop"),
            st("2", "RARELY FAILS", "k-rare", "P36:rarely", "P36:fails", "slide"),
            st("3", "TEAM KNOWS IT", "k-team", "P36:team", "P36:maintain", "flip")],
-          chapter=(7, "SHOULD YOU MOVE IT?", "P35:built", "P35:Remember"),
+          chapter=(7, "SHOULD YOU MOVE IT?", "P35:built", "P35:no"),
           ask=ask("REBUILD IT?", "REBUILD", "P36:Rebuilding", "P36:newer")),
     {"id": "S7", "template": "scoreboard", "links": "上一站那条跑得顺的旧线：和该搬的新线并排", "data": {
         "title": "TWO CONVEYOR BELTS", "evidence": "REPORTED", "at": "P37:only",
@@ -275,11 +275,15 @@ STATIONS = [
           next={"arrowAt": "P40:wasted", "stack": {"text": "CORE QUESTIONS", "at": "P40:questions"},
                 "fan": {"images": ["q-trigger", "q-data", "q-decide", "q-action", "q-error"], "at": "P40:trigger", "focusAt": "P40:errors"}}),
     # 第 8 章：到底打什么字
-    steps("C8", None, ("TELL IT 3 THINGS", "P41:Cover"), "P41:go",
+    steps("C8", None, ("LEARN INSTEAD", "P41:instead"), "P41:if",
+          [st("1", "SKIP DRAGGING", "l-skip", "P41:drag", "P41:skip", "pop"),
+           st("2", "CLAUDE CODE", "l-cc", "P41:build", "P41:Claude", "slide"),
+           st("3", "CODEX", "l-codex", "P41:or#2", "P41:Codex", "flip")],
+          chapter=(8, "WHAT TO TYPE", "P41:So", "P41:beginner")),
+    steps("C8a", "上一站改学的代理：打字时一次说清三件事", ("TELL IT 3 THINGS", "P41:Cover"), "P41:go",
           [st("1", "WHY · WHEN", "t-why", "P42:First", "P42:run", "pop"),
            st("2", "BY HAND TODAY", "t-hand", "P42:Second", "P42:hand", "slide"),
            st("3", "DONE MEANS", "t-done", "P42:Third", "P42:done", "flip")],
-          chapter=(8, "WHAT TO TYPE", "P41:So", "P41:instead"),
           ring={"at": "P43:Then"}),
     steps("C8b", "上一站的三件事：再加一句话", ("ONE MORE LINE", "P43:Add"), "P43:line",
           [st("1", "WALK ME THROUGH", "t-walk", "P43:walk", "P43:step#2", "pop"),
@@ -377,7 +381,9 @@ def main() -> None:
         start = round(max(lo, hi - 1.5), 3)
         if start < sub_until + 0.05 and start + dur > sub_at:  # 订阅贴纸在屏上时镜头不动：先试贴纸出现前走完，不行再等贴纸收起
             before = round(sub_at - 1.0 - dur, 3)
-            start = before if before >= lo else round(sub_until + 0.1, 3)
+            # 先试贴纸收起后再走（到站后不干等着空站点），不行再在贴纸出现前走完
+            after = round(sub_until + 0.1, 3)
+            start = after if after <= hi else before if before >= lo else after
             if start > hi:
                 bad.append(f"换站到 {STATIONS[i]['id']} 要等订阅贴纸收起，差 {start - hi:.2f} 秒")
         moves.append({"id": f"to{STATIONS[i]['id']}", "to": STATIONS[i]["id"], "start": f"={start}"})

@@ -2,7 +2,7 @@
 
     python3 -I post_route.py            # data/ → data-pre/（再用 npm run outro 接结束语 → data-final/）
 
-最后一个词说完 0.3 秒小炸 wave，0.5 秒起镜头 2.4 秒拉到整张画布全景（smoothstep，缩放按对数插值），
+最后一个词说完 0.3 秒小炸 wave，0.5 秒起镜头 2.4 秒拉到整张画布全景（smoothstep，缩放按对数插值，以小炸为锚：小炸在屏上的位置直线挪动），
 全景成形后 0.4 秒就是结束语开始（小炸起跳）。拉远段配 made/zoom-air，拉远中段（起点后 1.2 秒）加一层轻掠纸声（T6 写死的做法；两者隔开 ≥1 秒，过 check look 的音效最短间隔）。
 打印结束语的 at，交给 npm run outro。
 """
@@ -34,12 +34,20 @@ def main() -> None:
     if last["t"] < t0:
         keys.append({"t": t0, "x": last["x"], "y": last["y"], "scale": last["scale"], "ease": "linear"})
     a = keys[-1]
+    # 以小炸为锚拉远：小炸在屏上的位置从起点直线挪到全景里的位置，镜头中心由此反推。
+    # 直接插值镜头中心时，缩放还没跟上、中心已经上移，小炸会被挤出下边（v1 649.5–650.6 秒碰边）。
+    zk = [k for k in route["zig"]["path"] if k["t"] <= t0][-1]
+    zx, zy = zk["x"], zk["y"]
+    scr = lambda cx, cy, sc: ((zx - cx) * sc + 960, (zy - cy) * sc + 540)
+    s0, s1 = scr(a["x"], a["y"], a["scale"]), scr(pano["x"], pano["y"], pano["scale"])
     n = round(PULL * FPS)
     for f in range(1, n + 1):
         p = f / n
         p = p * p * (3 - 2 * p)
-        keys.append({"t": round(t0 + f / FPS, 4), "x": round(a["x"] + (pano["x"] - a["x"]) * p, 2), "y": round(a["y"] + (pano["y"] - a["y"]) * p, 2),
-                     "scale": round(math.exp(math.log(a["scale"]) + (math.log(pano["scale"]) - math.log(a["scale"])) * p), 5), "ease": "linear"})
+        sc = math.exp(math.log(a["scale"]) + (math.log(pano["scale"]) - math.log(a["scale"])) * p)
+        sx, sy = s0[0] + (s1[0] - s0[0]) * p, s0[1] + (s1[1] - s0[1]) * p
+        keys.append({"t": round(t0 + f / FPS, 4), "x": round(zx - (sx - 960) / sc, 2), "y": round(zy - (sy - 540) / sc, 2),
+                     "scale": round(sc, 5), "ease": "linear"})
     route["camera"]["keys"] = keys
 
     acts = [x for x in route["zig"]["actions"] if x["start"] < t_wave]

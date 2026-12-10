@@ -292,9 +292,9 @@ CARDS["c-fail"] = wide(node(40, 60, "date", 100, 40, size=14) + txt(150, 88, "�
                        + node(40, 120, "API", 100, 40, size=14, status="bad") + "<path d='M150 140 L190 140 M206 140 L246 140' stroke-dasharray='5 6'/>" + bigx(198, 140, 9)
                        + cap("formats · failures", 26))
 CARDS["n-form"] = wide(flow(24, 70, ["Form", "Sheet", "Notify"], [None, None, None], w=100, gap=40) + "<rect x='38' y='140' width='72' height='44' rx='4' fill='#fff' stroke-width='2'/>" + code_lines(46, 154, 2, 52)
-                       + cap("form filled", 28) + sub("box = node", 18, CORAL))
+                       + cap("form filled", 28) + sub("box = node", 18, CORAL), ill=True)
 CARDS["n-sheet"] = wide(flow(24, 70, ["Form", "Sheet", "Notify"], ["ok", None, None], w=100, gap=40) + "".join(f"<rect x='{168+j*24}' y='{140+i*14}' width='24' height='14' fill='{'#D8EEEA' if i==2 else '#fff'}' stroke-width='1.5'/>" for i in range(3) for j in range(3))
-                        + cap("row added", 28))
+                        + cap("row added", 28), ill=True)
 CARDS["n-notify"] = wide(flow(24, 70, ["Form", "Sheet", "Notify"], ["ok", "ok", "ok"], w=100, gap=40) + "<rect x='160' y='140' width='120' height='30' rx='6' fill='#FCEBC4' stroke-width='2'/>" + txt(220, 161, "3 rows passed", 14, INK, fam="Inter", weight="800")
                          + cap("notification sent", 26), ill=True)
 CARDS["x-field"] = wide(flow(30, 50, ["Form", "Sheet"], w=100, gap=40) + "<path d='M80 102 C80 150 120 160 160 160' stroke='" + RED + "' stroke-dasharray='6 6'/>" + node(164, 138, "Missing field?", 150, 42, fill="#FBE3D6", size=14)
@@ -352,19 +352,23 @@ CARDS["w-agent"] = wide(agent(60, 80, 1.2) + "<rect x='170' y='56' width='190' h
 CARDS["w-native"] = wide(agent(40, 80, 1.1) + txt(160, 100, "code", 28, TEAL, fam="Marker") + check(210, 92) + txt(160, 170, "boxes", 28, GREY, fam="Marker") + txt(236, 170, "?", 34, CORAL, fam="Marker")
                          + cap("code = native language", 24))
 # 第 4 章
-CARDS["d-check"] = wide("<rect x='70' y='40' width='130' height='90' rx='10' fill='" + RED + "'/><path d='M120 66 L150 85 L120 104 Z' fill='#fff' stroke='none'/>" + clock(290, 85, 36)
-                        + cap("new video?", 30) + sub("every morning"))
+CARDS["d-check"] = wide("<rect x='40' y='50' width='120' height='84' rx='10' fill='" + RED + "'/><path d='M86 74 L116 92 L86 110 Z' fill='#fff' stroke='none'/>" + arrow(170, 92, 214, 92)
+                        + "<rect x='226' y='44' width='120' height='96' rx='6' fill='#fff'/>" + code_lines(240, 66, 4, 90)
+                        + txt(100, 40, "1", 22, CORAL, fam="Marker") + txt(286, 36, "2", 22, CORAL, fam="Marker")
+                        + cap("① new video? ② transcript", 22) + sub("every morning"), ill=True)
 CARDS["d-sum"] = wide("<rect x='40' y='40' width='120' height='130' rx='6' fill='#fff'/>" + code_lines(54, 64, 6, 90) + arrow(170, 105, 220, 105)
                       + "<rect x='228' y='60' width='140' height='90' rx='12' fill='#FCEBC4'/>" + txt(298, 98, "AI", 22, INK, fam="Inter", weight="800") + txt(298, 126, "summary", 18, INK, fam="Inter", weight="600")
-                      + cap("transcript → summary", 24))
-CARDS["d-mail"] = wide(mail(150, 50, 1.6) + cap("email me", 30))
+                      + cap("③ AI summary", 26), ill=True)
+CARDS["d-mail"] = wide(mail(150, 50, 1.6) + cap("④ email me", 30), ill=True)
 CARDS["sb-export"] = score(f"<rect x='0' y='0' width='{SW}' height='{SH}' fill='#EDE6D6' stroke='none'/>"
                            + codebox(18, 16, 354, ['{"id": 9,', ' "module": "gmail:sendEmail",', ' "mapper": {', '  "to": "{{1.email}}",', '  "text": "{{7.summary}}"'], 13, title="blueprint-export.json")
                            + txt(SW / 2, 228, "only the platform reads this", 20, INK, fam="Marker"), ill=True)
 CARDS["sb-line6"] = score(f"<rect x='0' y='0' width='{SW}' height='{SH}' fill='{INK}' stroke='none'/>"
                           + codebox(18, 16, 354, ["import feeds, ai, mail", "", "def run():", "  video = feeds.latest()", "  text = ai.summarize(video)", "  mail.send(TO, text)"], 13, red=6, title="digest.py")
-                          + "<rect x='18' y='196' width='354' height='34' rx='6' fill='" + RED + "' stroke='#fff' stroke-width='2'/>"
-                          + txt(SW / 2, 219, "KeyError: 'body' — digest.py line 6", 15, "#fff", fam="Inter", weight="800"), ill=True)
+                          + "<rect x='18' y='180' width='354' height='26' rx='6' fill='" + RED + "' stroke='#fff' stroke-width='2'/>"
+                          + txt(SW / 2, 198, "KeyError: 'body' — digest.py line 6", 14, "#fff", fam="Inter", weight="800")
+                          + "<rect x='18' y='212' width='354' height='26' rx='6' fill='" + TEAL + "' stroke='#fff' stroke-width='2'/>"
+                          + txt(SW / 2, 230, "fixed → run tests again → tests passed", 14, "#fff", fam="Inter", weight="800"), ill=True)
 CARDS["p-chat"] = wide("<rect x='20' y='30' width='240' height='150' rx='8' fill='#fff'/>" + flow(34, 90, ["A", "B", "C"], w=50, gap=22, h=40)
                        + "<rect x='272' y='30' width='120' height='150' rx='8' fill='#FCEBC4'/>" + txt(332, 54, "AI helper", 14, INK, fam="Inter", weight="800")
                        + bubble(282, 70, 100, ["build a", "flow"], True, 13) + cap("chat → flow", 28), ill=True)
@@ -374,7 +378,7 @@ CARDS["p-big"] = wide("".join(f"<rect x='{20+(i%7)*54}' y='{30+(i//7)*42}' width
                       + cap("months later", 28, y=226) + sub("the flow keeps growing", 18, GREY, 254))
 # 第 5 章
 CARDS["m-model"] = wide(chip(110, 50, 1.5) + txt(290, 110, "NEW", 34, CORAL, fam="Marker") + cap("a new model ships", 26))
-CARDS["m-nonode"] = wide("<rect x='70' y='40' width='120' height='130' rx='8' fill='#fff'/>" + "".join(node(82, 52 + i * 38, n, 96, 30, size=12) for i, n in enumerate(["OpenAI", "Gemini", "Mistral"]))
+CARDS["m-nonode"] = wide("<rect x='70' y='40' width='120' height='130' rx='8' fill='#fff'/>" + "".join(node(82, 52 + i * 38, n, 96, 30, size=12) for i, n in enumerate(["Sheets", "Gmail", "Slack"]))
                          + "<rect x='230' y='70' width='120' height='60' rx='8' stroke-dasharray='7 7' stroke='" + RED + "'/>" + txt(290, 108, "new model?", 16, RED, fam="Inter", weight="800")
                          + cap("no official node yet", 24))
 CARDS["m-http"] = wide(node(30, 50, "HTTP", 90, 50) + codebox(140, 30, 250, ["POST /v1/messages", "header: x-api-key", "body: {model: ...}"], 13) + cap("hand-written request", 24), ill=True)
@@ -385,7 +389,7 @@ CARDS["sb-connect"] = score(f"<rect x='0' y='0' width='{SW}' height='{SH}' fill=
                             + "".join(f"<rect x='34' y='{24+i*52}' width='322' height='40' rx='8' fill='{c}' stroke='#fff' stroke-width='2'/>" + txt(52, 50 + i * 52, t, 17, INK, "start", "Inter", "800") for i, (t, c) in enumerate([
                                 ("① connect directly", "#FCEBC4"), ("② package from GitHub", "#D8EEEA"), ("③ official API", "#FCEBC4")]))
                             + txt(SW / 2, 228, "connect it now", 28, "#fff", fam="Marker"), ill=True)
-CARDS["g-tests"] = wide(term(30, 40, 348, [("$ pytest", "#FFFDF6"), ("1 failed, 2 passed", "#F4A38F")], 16) + cap("run the tests", 28), ill=True)
+CARDS["g-tests"] = wide(term(30, 30, 348, [("$ pytest", "#FFFDF6"), ("1 failed, 2 passed", "#F4A38F"), ("$ pytest  # after the fix", "#FFFDF6"), ("3 tests passed", "#8FD3C8")], 15) + cap("run the tests", 28, y=238), ill=True)
 CARDS["g-logs"] = wide(codebox(30, 30, 348, ["09:00 fetch ok", "09:01 summary ok", "09:01 send ERROR"], 14, red=3, title="run.log") + cap("read the logs", 28), ill=True)
 CARDS["g-fix"] = wide("<path d='M205 50 A60 60 0 1 1 146 116' stroke-width='4'/><path d='M136 102 L146 118 L160 104' stroke-width='4'/>"
                       + txt(205, 95, "fix", 22, CORAL, fam="Marker") + txt(205, 125, "→ test", 22, TEAL, fam="Marker") + cap("fix · test again", 28, y=224), ill=False)
@@ -408,14 +412,14 @@ CARDS["h-gmail"] = wide(bubble(20, 26, 370, ["Gmail authorization expired", "yes
 # 第 6 章
 CARDS["y-sched"] = wide(clock(140, 100, 46) + txt(260, 112, "9:00", 40, INK, fam="Marker") + cap("runs on schedule", 28))
 CARDS["y-retry"] = wide("<path d='M200 60 A50 50 0 1 1 152 120' stroke-width='4'/><path d='M140 106 L152 122 L166 108' stroke-width='4'/>" + txt(200, 118, "×3", 26, CORAL, fam="Marker")
-                        + cap("retries on crash", 28))
-CARDS["y-log"] = wide(codebox(60, 30, 290, ["09:00 run #212 ok", "09:00 run #213 ok", "09:00 run #214 ok"], 14) + cap("a record of every run", 24))
+                        + cap("retries on crash", 28), ill=True)
+CARDS["y-log"] = wide(codebox(60, 30, 290, ["09:00 run #212 ok", "09:00 run #213 ok", "09:00 run #214 ok"], 14) + cap("a record of every run", 24), ill=True)
 CARDS["y-laptop"] = wide(laptop(60, 50, 1.1, txt(80, 50, "Zzz", 26, TEAL, fam="Marker")) + cloud(240, 60, 1.1, "#D8EEEA") + check(290, 150) + cap("laptop can sleep", 28))
 CARDS["y-actions"] = wide("<rect x='40' y='40' width='330' height='130' rx='10' fill='#fff'/>" + txt(56, 72, "GitHub Actions", 20, INK, "start", "Inter", "800")
-                          + txt(56, 104, "• runs on schedule", 16, INK, "start", "Inter", "600") + mail(260, 100, 0.9, RED) + txt(56, 140, "run failed → email", 16, RED, "start", "Inter", "600")
-                          + cap("GitHub Actions", 28))
-CARDS["y-host"] = wide(node(40, 60, "Netlify", 140, 60, "#D8EEEA", size=18) + node(220, 60, "Vercel", 140, 60, "#FCEBC4", size=18) + txt(W / 2, 170, "sign up → your agent does the rest", 17, INK, fam="Inter", weight="600")
-                       + cap("free to start", 26, y=238))
+                          + clock(70, 104, 14) + txt(92, 110, "runs on schedule", 16, INK, "start", "Inter", "600") + mail(300, 92, 0.9, RED) + txt(56, 148, "run failed → email", 16, RED, "start", "Inter", "600")
+                          + cap("schedule · alerts: yours now", 22), ill=True)
+CARDS["y-host"] = wide(node(40, 60, "Netlify", 140, 60, "#D8EEEA", size=18) + node(220, 60, "Vercel", 140, 60, "#FCEBC4", size=18) + txt(W / 2, 170, "sign up → agent does most of the rest", 16, INK, fam="Inter", weight="600")
+                       + cap("free to start", 26, y=238), ill=True)
 # 第 7 章
 def belt(x, y, w, items, broken=False):
     s = f"<rect x='{x}' y='{y}' width='{w}' height='22' rx='11' fill='#555'/>" + "".join(f"<circle cx='{x+16+i*(w-32)/5:.0f}' cy='{y+11}' r='7' fill='#999' stroke-width='2'/>" for i in range(6))
@@ -451,22 +455,39 @@ CARDS["t-hand"] = wide(person(90, 50, 0.9) + "<rect x='150' y='70' width='80' he
                        + cap("② how you do it today", 24))
 CARDS["t-done"] = wide("<rect x='130' y='40' width='150' height='130' rx='8' fill='#fff'/>" + "".join(check(150, 76 + i * 36) + f"<path d='M180 {78+i*36} L260 {78+i*36}' stroke-width='3'/>" for i in range(3))
                        + cap("③ what counts as done", 24))
-CARDS["t-walk"] = wide(bubble(30, 30, 350, ["If I need an API key or", "permissions, walk me", "through it step by step."], True, 16) + cap("walk me through it", 26, y=246))
+CARDS["t-walk"] = wide(bubble(30, 30, 350, ["If I need an API key or", "permissions, walk me", "through it step by step."], True, 16) + cap("walk me through it", 26, y=246), ill=True)
 CARDS["t-key"] = wide("<circle cx='120' cy='100' r='34' fill='" + MUSTARD + "'/><circle cx='120' cy='100' r='10' fill='#fff'/><path d='M154 100 L300 100 M260 100 L260 126 M290 100 L290 120' stroke-width='6'/>"
                       + cap("API key = a password", 26) + sub("one app uses to access another"))
 CARDS["t-code"] = wide("".join(f"<rect x='{30+i*124}' y='60' width='110' height='80' rx='8' fill='{c}'/>" + txt(85 + i * 124, 108, n, 16, INK, fam="Inter", weight="800") for i, (n, c) in enumerate([("write code", "#FCEBC4"), ("run tests", "#D8EEEA"), ("setup", "#FCEBC4")]))
                        + cap("code · tests · setup", 26))
-NOTE = [("Why", "checking by hand", "takes time"), ("When", "every morning", "at 9"), ("What I want", "one email with", "key points"), ("Done means", "no new videos,", "no email"), ("If it fails", "if sending fails,", "tell me")]
-for i, (h, a, b) in enumerate(NOTE):
-    CARDS[f"note{i+1}"] = tall("<rect x='20' y='60' width='244' height='300' rx='6' fill='#FFFDF6'/>" + txt(TW / 2, 130, h, 30, CORAL, fam="Marker")
-                              + ("<path d='M36 194 L248 194 M36 226 L248 226' stroke='#FFE45C' stroke-width='24' stroke-linecap='butt'/>" if i >= 3 else "")
-                              + txt(TW / 2, 200, a, 22, INK, fam="Inter", weight="600") + txt(TW / 2, 232, b, 22, INK, fam="Inter", weight="600"),
-                              ill=True, title=str(i + 1))
+NOTE = [[("Why", ["checking by hand", "takes time"]), ("When", ["every morning at 9"])],
+        [("Now", ["find new videos,", "paste into AI,", "email myself"])],
+        [("What I want", ["one email at 9,", "key points from", "each new video"])],
+        [("Done means", ["no new videos → no email", "sending fails → tell me"])],
+        [("Please", ["suggest how and", "where to deploy"]), ("I'm not technical", ["walk me through", "API keys step by step"])]]
+for i, blocks in enumerate(NOTE):
+    body, y = "<rect x='20' y='60' width='244' height='300' rx='6' fill='#FFFDF6'/>", 112 if len(blocks) == 1 else 100
+    for h, lines in blocks:
+        body += txt(TW / 2, y, h, 26 if len(h) < 12 else 22, CORAL, fam="Marker")
+        y += 36
+        for ln in lines:
+            if i == 3:
+                body += f"<path d='M30 {y-7} L254 {y-7}' stroke='#FFE45C' stroke-width='24' stroke-linecap='butt'/>"
+            body += txt(TW / 2, y, ln, 17 if len(ln) > 18 else 19, INK, fam="Inter", weight="600")
+            y += 30
+        y += 14
+    CARDS[f"note{i+1}"] = tall(body, ill=True, title=str(i + 1))
 CARDS["j-what"] = wide("".join(f"<rect x='{80+i*90}' y='60' width='70' height='70' rx='8' fill='{'#FCEBC4' if i != 1 else '#fff'}'/>" for i in range(3)) + check(110, 150) + check(290, 150) + bigx(212, 160, 10)
                        + cap("decide what to automate", 22))
 CARDS["j-safe"] = wide("<path d='M205 40 L280 70 L280 120 C280 160 240 185 205 196 C170 185 130 160 130 120 L130 70 Z' fill='#D8EEEA'/>" + agent(178, 90, 0.9) + cap("set the safety limits", 24))
 CARDS["j-done"] = wide("<rect x='140' y='40' width='130' height='140' rx='8' fill='#fff'/>" + txt(205, 80, "DONE", 26, TEAL, fam="Marker") + "".join(check(160, 110 + i * 30) for i in range(2))
                        + cap("define what's done", 26))
+CARDS["l-skip"] = wide(flow(40, 40, ["Form", "Sheet", "Notify"], w=90, gap=34) + txt(W / 2, 140, "drag-the-nodes tutorial", 20, GREY, fam="Inter", weight="800")
+                       + "<path d='M70 134 L340 134' stroke='" + RED + "' stroke-width='4'/>" + cap("skip that stage", 26))
+CARDS["l-cc"] = wide(agent(60, 50, 1.3) + "<rect x='170' y='60' width='200' height='90' rx='10' fill='" + INK + "'/>" + txt(270, 112, "Claude Code", 22, "#FFFDF6", fam="Inter", weight="800")
+                     + cap("build with an agent", 24))
+CARDS["l-codex"] = wide(agent(60, 50, 1.3, TEAL) + "<rect x='170' y='60' width='200' height='90' rx='10' fill='" + INK + "'/>" + txt(270, 112, "Codex", 24, "#FFFDF6", fam="Inter", weight="800")
+                        + cap("or another agent", 24))
 # 收尾
 CARDS["e-skip"] = wide(txt(W / 2, 90, "Make · n8n tutorial", 22, GREY, fam="Inter", weight="800") + "<path d='M90 84 L320 84' stroke='" + RED + "' stroke-width='4'/>"
                        + "<path d='M90 120 L320 120' stroke='none'/>" + cap("just starting? skip", 26, y=180) + sub("learn an agent instead", 20, TEAL, 222))
