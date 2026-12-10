@@ -24305,6 +24305,125 @@
     },
     {
      "type": "group",
+     "id": "J-signal-paper",
+     "x": 510,
+     "y": 74,
+     "width": 640,
+     "height": 321,
+     "translateX": {
+      "keys": [
+       {
+        "t": 546.18,
+        "v": -490
+       },
+       {
+        "t": 546.78,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 546.18,
+        "v": 1
+       },
+       {
+        "t": 546.78,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 546.18,
+        "v": 1.6
+       },
+       {
+        "t": 546.78,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 542.58,
+        "v": 0
+       },
+       {
+        "t": 542.83,
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
+     },
+     "children": [
+      {
+       "type": "group",
+       "id": "J-signal-paper-sheet",
+       "x": -18,
+       "y": -8,
+       "width": 678,
+       "height": 342,
+       "rotate": -0.8,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-signal-paper-sheet-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief-shadow.png",
+         "x": -36.982,
+         "y": -34.2,
+         "width": 770.455,
+         "height": 444.6
+        },
+        {
+         "type": "image",
+         "id": "J-signal-paper-sheet-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief.png",
+         "x": 0,
+         "y": 0,
+         "width": 678,
+         "height": 342
+        },
+        {
+         "type": "part",
+         "id": "J-signal-paper-sheet-tape1",
+         "part": "tape",
+         "x": -26,
+         "y": 4,
+         "width": 96,
+         "rotate": -36,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        },
+        {
+         "type": "part",
+         "id": "J-signal-paper-sheet-tape2",
+         "part": "tape",
+         "x": 584,
+         "y": -6,
+         "width": 96,
+         "rotate": 34,
+         "params": {
+          "color": "kraft"
+         },
+         "z": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
      "id": "J-signal",
      "x": 510,
      "y": 74,
@@ -25337,6 +25456,125 @@
            }
           ]
          }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "J-toss-paper",
+     "x": 510,
+     "y": 98,
+     "width": 640,
+     "height": 334,
+     "translateX": {
+      "keys": [
+       {
+        "t": 593.06,
+        "v": -320
+       },
+       {
+        "t": 593.56,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 593.06,
+        "v": -23
+       },
+       {
+        "t": 593.56,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 593.06,
+        "v": 1.5
+       },
+       {
+        "t": 593.56,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 586.84,
+        "v": 0
+       },
+       {
+        "t": 587.09,
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
+     },
+     "children": [
+      {
+       "type": "group",
+       "id": "J-toss-paper-sheet",
+       "x": -14,
+       "y": 26,
+       "width": 562,
+       "height": 322,
+       "rotate": 0.9,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-toss-paper-sheet-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief-shadow.png",
+         "x": -30.655,
+         "y": -32.2,
+         "width": 638.636,
+         "height": 418.6
+        },
+        {
+         "type": "image",
+         "id": "J-toss-paper-sheet-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief.png",
+         "x": 0,
+         "y": 0,
+         "width": 562,
+         "height": 322
+        },
+        {
+         "type": "part",
+         "id": "J-toss-paper-sheet-tape1",
+         "part": "tape",
+         "x": -24,
+         "y": 36,
+         "width": 96,
+         "rotate": -36,
+         "params": {
+          "color": "sage"
+         },
+         "z": 2
+        },
+        {
+         "type": "part",
+         "id": "J-toss-paper-sheet-tape2",
+         "part": "tape",
+         "x": 474,
+         "y": 22,
+         "width": 96,
+         "rotate": 34,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
         }
        ]
       }

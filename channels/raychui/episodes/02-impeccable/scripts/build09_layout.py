@@ -218,6 +218,7 @@ class Asset:
         self.z = None
         self.hidden_nodes = set()  # 不画的层（状态、序列帧另行处理）
         self.decor = []  # 卡 09c：摆在组外的装饰（画布坐标的包装组，id 以本对象开头），出站时换到站点坐标
+        self.backer = None  # 卡 09c 补：垫在线稿下面的纸 {"kids": [本组坐标的子元素], "opacity": Track}
 
     # 层分类
     def layers(self, group):
@@ -236,6 +237,25 @@ class Asset:
 
     def tr(self, name):
         return self.tracks.setdefault(name, Track())
+
+    def backer_json(self, ox, oy):
+        """卡 09c 补：垫在线稿下面的纸。和本组同框、同变换（平移、缩放、转角、轴心），跟着放大、缩回；
+        不带擦出（擦出会把框外的撕边和投影裁掉），自己淡入。排在本组前面，所以画在下面。"""
+        b = self.backer
+        el = {"type": "group", "id": f"{self.aid}-paper", "x": r3(self.box[0] - ox), "y": r3(self.box[1] - oy),
+              "width": r3(self.bw), "height": r3(self.bh)}
+        for k, t in self.tracks.items():
+            if t and k not in ("wipe", "opacity"):
+                el[k] = t.to_json()
+        el["opacity"] = b["opacity"].to_json()
+        if self.rotate is not None:
+            el["rotate"] = self.rotate
+        if self.z is not None:
+            el["z"] = self.z
+        if self.origin:
+            el["style"] = {"transformOrigin": self.origin}
+        el["children"] = b["kids"]
+        return el
 
     def to_json(self, ox, oy):
         el = {"type": "group", "id": self.aid, "x": r3(self.box[0] - ox), "y": r3(self.box[1] - oy),
@@ -1780,6 +1800,33 @@ def fill_j(assets, evs):
     assets["J-toss"].decor.append(w)
 
 
+def paper_sheet(pid, x0, y0, x1, y1, rot, tapes):
+    """一张 B2 撕边纸（b2-strip-brief 拉到 x0..x1 × y0..y1，投影同比拉伸）+ 胶带，坐标在所垫对象的组里。"""
+    d, f = PROPS["b2-strip-brief"]
+    ds, fs = PROPS["b2-strip-brief-shadow"]
+    w, h = x1 - x0, y1 - y0
+    kx, ky = w / f["display"][0], h / f["display"][1]
+    kids = [{"type": "image", "id": f"{pid}-shadow", "src": f"{ds}/{fs['file']}", "x": r3(fs["offset"][0] * kx),
+             "y": r3(fs["offset"][1] * ky), "width": r3(fs["display"][0] * kx), "height": r3(fs["display"][1] * ky)},
+            {"type": "image", "id": f"{pid}-img", "src": f"{d}/{f['file']}", "x": 0, "y": 0, "width": r3(w), "height": r3(h)}]
+    kids += [tape_el(f"{pid}-tape{i + 1}", tx, ty, trot, tcol, tw) for i, (tx, ty, trot, tcol, tw) in enumerate(tapes)]
+    return {"type": "group", "id": pid, "x": r3(x0), "y": r3(y0), "width": r3(w), "height": r3(h), "rotate": rot,
+            "children": kids}
+
+
+def fill_j_paper(assets, evs):
+    # 卡 09c 补：J07 信号线、J15/J16 废纸篓的线稿下面垫一张 B2 撕边纸（两角胶带、投影），读起来是一张剪报；
+    # 纸跟线稿同框同变换（1.6 / 1.5 倍放大、移位时一起缩回），线稿出场时一起淡入
+    for aid, beat, rect, rot, tapes in (
+            ("J-signal", "J07", (-18, -8, 660, 334), -0.8,
+             [(-26, 4, -36, "cream", 96), (584, -6, 34, "kraft", 96)]),
+            ("J-toss", "J15", (-14, 26, 548, 348), 0.9,
+             [(-24, 36, -36, "sage", 96), (474, 22, 34, "cream", 96)])):
+        e = ev_of(evs, aid, beat, "出场")
+        assets[aid].backer = {"kids": [paper_sheet(f"{aid}-paper-sheet", *rect, rot, tapes)],
+                              "opacity": Track().go(e.at, 0, ex(e.at, 0.25), 1, None)}
+
+
 def fill_m(assets, evs):
     # M06：时长条 1.45 倍（c_cost_redraw），清单板右边、短条上方摆样片的秒表道具（两分钟）；M07 移位时收起
     m6 = ev_of(evs, "A-cost", "M06", "出场")
@@ -1821,6 +1868,7 @@ def fill_09c(assets, evs):
     fill_i(assets, evs)
     fill_i1(assets, evs)
     fill_j(assets, evs)
+    fill_j_paper(assets, evs)
     fill_m(assets, evs)
 
 
@@ -1933,6 +1981,8 @@ def build_layout(board):
         out = []
         for nm in names:
             if nm in assets and nm not in placed:
+                if assets[nm].backer:
+                    out.append(assets[nm].backer_json(*origin))
                 out.append(assets[nm].to_json(*origin))
                 for d in assets[nm].decor:
                     out.append({**d, "x": r3(-origin[0]), "y": r3(-origin[1])})
