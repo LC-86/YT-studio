@@ -45,9 +45,10 @@ class Queue:
             raise ValueError(f"状态目录的上级不存在：{self.root.parent}")
         self.tickets = self.root / "tickets"
         self.lights = self.root / "light"
+        self.preparing = self.root / "preparing"
         self.current = self.root / "current.json"
         self.journal = self.root / "journal.jsonl"
-        for directory in (self.tickets, self.lights):
+        for directory in (self.tickets, self.lights, self.preparing):
             directory.mkdir(parents=True, exist_ok=True)
         self.fixture = os.environ.get("RENDER_QUEUE_PS_FIXTURE")
         if self.fixture and self.root == DEFAULT_DIR.resolve():
@@ -96,17 +97,27 @@ class Queue:
                 self.record("中断", id=event["id"])
         return current, live
 
-    def scan(self, current, live):
-        rows = process_table(self.fixture)
-        lights = set()
-        for path in self.lights.glob("*.json"):
+    @staticmethod
+    def markers(directory, rows):
+        """申请者进程还在的标记；进程没了的顺手删掉。"""
+        found = []
+        for path in directory.glob("*.json"):
             marker = json.loads(path.read_text())
-            requester = marker["requester"]
-            if requester in rows:
-                lights.add(requester)
+            if marker["requester"] in rows:
+                found.append(marker)
             else:
                 path.unlink()
-        inside, outside = renders(rows, live, lights, current, self.threshold, self.fixture)
+        return found
+
+    def mark(self, directory, requester, **fields):
+        with self.transaction():
+            write_json(directory / f"{requester}.json", {"requester": requester, **fields})
+
+    def scan(self, current, live):
+        rows = process_table(self.fixture)
+        lights = {marker["requester"] for marker in self.markers(self.lights, rows)}
+        preparing = {marker["requester"] for marker in self.markers(self.preparing, rows)}
+        inside, outside = renders(rows, live, lights, preparing, current, self.threshold, self.fixture)
         if outside:
             seen = {(event["pid"], event["start"]) for event in self.events() if event["event"] == "队列外渲染"}
             for row in outside:
@@ -119,6 +130,9 @@ class Queue:
             current, live = self.snapshot()
             _, outside = self.scan(current, live)
             events = self.events()
+            queued = {ticket["requester"] for ticket in live}
+            preparing = [marker for marker in self.markers(self.preparing, process_table(self.fixture))
+                         if marker["requester"] not in queued]
         now = time.time()
         if current:
             age = now - current["started"]
@@ -139,7 +153,7 @@ class Queue:
                 {**ticket, "seconds": now - ticket["registered"]}
                 for ticket in live if not current or ticket["id"] != current["id"]
             ],
-            "outside": outside, "interrupted": interrupted, "recent": recent,
+            "preparing": preparing, "outside": outside, "interrupted": interrupted, "recent": recent,
         }
 
     def submit(self, command, cwd, label, out, hold=False, inherited=None, retry_id=None):
@@ -176,7 +190,8 @@ class Queue:
         if nested:
             if hold:
                 print(f"GRANTED {inherited} {current['concurrency']}", flush=True)
-                return self.hold(inherited)
+                self.hold(inherited)  # 结果由外层的 run 记
+                return 0
             return run_command(command, cwd, inherited)
 
         with ticket_lock, (self.root / "slot.lock").open("a") as slot:
@@ -191,11 +206,14 @@ class Queue:
                 return 0
             else:
                 with self.transaction():
-                    self.record("完成" if code == 0 else "失败", id=ticket_id,
-                                seconds=time.time() - ticket["started"], code=code)
+                    if code is None:
+                        self.record("中断", id=ticket_id)
+                    else:
+                        self.record("完成" if code == 0 else "失败", id=ticket_id,
+                                    seconds=time.time() - ticket["started"], code=code)
                     self.current.unlink()
                     path.unlink()
-                return code
+                return 0 if hold else code
 
     def wait(self, ticket, slot, hold):
         next_notice = 0
@@ -240,8 +258,14 @@ class Queue:
             remaining = deadline - time.monotonic()
 
     def hold(self, ticket_id):
+        """读调用方的进度，直到它关掉管道；返回它回报的退出码，没回报（崩了、被杀）返回 None。"""
+        code = None
         for line in sys.stdin:
             fields = line.split()
+            if fields == ["done"]:
+                code = 0
+            elif len(fields) == 2 and fields[0] == "failed" and fields[1].isdigit():
+                code = int(fields[1])
             if len(fields) != 2 or fields[0] != "progress":
                 continue
             try:
@@ -255,7 +279,7 @@ class Queue:
                 if current and current["id"] == ticket_id and progress != current["progress"]:
                     current.update(progress=progress, progress_at=time.time())
                     write_json(self.current, current)
-        return 0
+        return code
 
     def bump(self, ticket_id):
         with self.transaction():
@@ -323,6 +347,8 @@ def show_status(status):
     for position, ticket in enumerate(status["waiting"], 1):
         print(f"  {position}. {ticket['id']} ｜{ticket['episode']} ｜{ticket['workspace']}"
               f" ｜等了 {ticket['seconds']:.0f} 秒")
+    for marker in status["preparing"]:
+        print(f"准备中（还没排队）：{marker['label']} ｜{marker['workspace']}")
     print("队列外渲染：" if status["outside"] else "队列外渲染：无")
     for row in status["outside"]:
         print(f"  {row['pid']} ｜{row['workspace']}")
@@ -396,6 +422,9 @@ def main():
     run.add_argument("--label")
     run.add_argument("--out")
     run.add_argument("command", nargs=argparse.REMAINDER)
+    prepare = actions.add_parser("prepare", help="渲染进程一启动就登记「准备中」，不占位置")
+    for flag in ("label", "cwd"):
+        prepare.add_argument(f"--{flag}", required=True)
     hold = actions.add_parser("hold", help="申请并持有渲染位置")
     for flag in ("label", "out", "cwd", "cmd"):
         hold.add_argument(f"--{flag}", required=True)
@@ -418,16 +447,16 @@ def main():
                 parser.error("run 需要 -- 后接命令")
             return queue.submit(args.command[1:], os.getcwd(), args.label, args.out,
                                 inherited=os.environ.get("RENDER_QUEUE_TICKET"))
+        if args.action == "prepare":
+            queue.mark(queue.preparing, os.getppid(), label=args.label, workspace=workspace(args.cwd, args.label))
+            return 0
         if args.action == "hold":
             if args.frames < 0:
                 parser.error("--frames 必须为非负整数")
             if args.frames <= queue.threshold:
                 requester = os.getppid()
-                with queue.transaction():
-                    write_json(queue.lights / f"{requester}.json", {
-                        "requester": requester, "frames": args.frames, "command": args.cmd,
-                        "workspace": workspace(args.cwd, args.label),
-                    })
+                queue.mark(queue.lights, requester, frames=args.frames, command=args.cmd,
+                           workspace=workspace(args.cwd, args.label))
                 print("LIGHT", flush=True)
                 return 0
             command = shlex.split(args.cmd)

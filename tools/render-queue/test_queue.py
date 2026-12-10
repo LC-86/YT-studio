@@ -200,6 +200,32 @@ class QueueTests(unittest.TestCase):
         self.collect(holder)
         print("启动外壳不算队列外：放行。", flush=True)
 
+    def test_准备中不算队列外(self):
+        # render.ts 取小炸可以跑十几分钟才调 hold；一启动先 prepare，期间不该挡住队首。
+        self.processes([{"pid": os.getpid(), "parent": 1, "start": "准备中", "age": 1, "cwd": str(self.path),
+                         "command": "node scripts/render.ts --data x --out y"}])
+        self.call("prepare", "--cwd", str(self.path), "--label", "A", check=False)
+        a = self.spawn("run", "--", "touch", "已放行")
+        self.wait_for(lambda: (self.path / "已放行").exists(), timeout=8)
+        self.collect(a)
+        self.assertEqual([row["workspace"] for row in self.status()["preparing"]], ["A"])
+        self.assertIn("队列外 0", self.call("audit").stdout)
+        print("准备中的渲染进程不挡队首，audit 队列外 0。", flush=True)
+
+    def outcome(self, report):
+        holder = self.hold(1801, label=f"结果{len(report or '')}")
+        self.assertRegex(holder.stdout.readline(), r"^GRANTED ")
+        holder.communicate(report, timeout=10)
+        entries = [json.loads(line) for line in (self.root / "journal.jsonl").read_text().splitlines()]
+        return [(row["event"], row.get("code")) for row in entries if row["event"] in ("完成", "失败", "中断")][-1]
+
+    def test_结果回报(self):
+        self.assertEqual(self.outcome("done\n"), ("完成", 0))
+        self.assertEqual(self.outcome("failed 1\n"), ("失败", 1))
+        self.assertEqual(self.outcome(""), ("中断", None))
+        self.assertEqual(len(self.status()["interrupted"]), 1)
+        print("done 记完成、failed 1 记失败和退出码、没回报就断开记中断。", flush=True)
+
     def test_盘没挂载(self):
         result = self.call("status", check=False, env={
             **self.env, "RENDER_QUEUE_DIR": "/Volumes/render-queue-test-missing/runtime/queue",
