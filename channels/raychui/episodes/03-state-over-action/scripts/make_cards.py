@@ -203,8 +203,8 @@ CARDS["h-state"] = wide("".join(f"<rect x='{120}' y='{60+i*36}' width='170' heig
 CARDS["code"] = wide(f"<rect x='60' y='40' width='290' height='150' rx='10' fill='#FCEBC4'/>" + code_lines(84, 80, 5, 230) + txt(W / 2, 236, "CODE = the rules", 30, fam="Marker"))
 CARDS["state"] = wide(f"<rect x='60' y='40' width='290' height='150' rx='10' fill='#D8EEEA'/>" + clip(84, 80, 70) + clip(160, 80, 60) + clip(226, 80, 100)
                       + clip(84, 120, 110, 22, MUSTARD) + txt(W / 2, 236, "STATE = the data the rules produce", 22, fam="Marker"))
-CARDS["timeline"] = wide(timeline(50, 50, 310) + txt(120, 200, "clips", 22, CORAL) + txt(205, 200, "how they connect", 22, CORAL) + txt(310, 200, "captions", 22, CORAL)
-                         + arrow(255, 210, 255, 236, CORAL) + txt(W / 2, 258, "= the editor's state", 22))
+CARDS["timeline"] = wide(timeline(50, 50, 310) + txt(90, 196, "clips", 22, CORAL) + txt(330, 196, "captions", 22, CORAL) + txt(W / 2, 222, "how they connect", 22, CORAL)
+                         + txt(W / 2, 252, "= the editor's state", 22), ill=True)
 CARDS["files"] = wide(folder(80, 60, 1.4) + agent(260, 90, 1.1) + txt(W / 2, 236, "coding agents live in files", 24, fam="Marker"))
 CARDS["run"] = wide(folder(40, 80, 0.9) + arrow(140, 110, 200, 110) + "<circle cx='225' cy='110' r='22' fill='" + MUSTARD + "'/><path d='M218 98 L236 110 L218 122 Z' fill='" + INK + "'/>"
                     + arrow(250, 110, 290, 110) + clip(300, 90, 70, 18) + clip(300, 114, 50, 18) + txt(W / 2, 220, "edit → run → state", 28, fam="Marker"))
@@ -213,16 +213,16 @@ CARDS["nopath"] = wide(folder(20, 80, 0.7) + agent(30, 150, 0.7) + "<path d='M11
 # 第 3 章
 CARDS["bridge"] = wide("<path d='M10 190 L120 190 M290 190 L400 190' stroke-width='4'/><path d='M100 190 C160 110 250 110 310 190' stroke-width='4'/>"
                        + "".join(f"<rect x='{104+i*52}' y='{132 - (12 if i in (1,2) else 0)}' width='48' height='30' rx='4' fill='{KRAFT}' stroke-width='2.5'/>" + txt(128 + i * 52, 153 - (12 if i in (1, 2) else 0), n, 15, fam="Inter", weight="800") for i, n in enumerate(["MCP", "CLI", "SDK", "RPC"]))
-                       + agent(22, 120, 0.9) + editor(316, 104, 80, 74) + txt(W / 2, 248, "read / write state", 26, fam="Marker"))
+                       + agent(22, 120, 0.9) + editor(316, 104, 80, 74) + txt(W / 2 - 30, 238, "read / write state", 26, fam="Marker"), ill=True)
 CARDS["defs"] = wide("".join(txt(36, 64 + i * 50, f"<tspan font-family='Inter' font-weight='800'>{a}</tspan>  {b}", 21, INK, "start") for i, (a, b) in enumerate([
     ("MCP", "a standard plug for AI tools"), ("CLI", "commands typed in a terminal"), ("SDK", "a kit for building with the app"), ("RPC", "one program calling another")])))
 CARDS["humans"] = wide("<rect x='120' y='60' width='170' height='140' fill='#fff'/>" + "".join(f"<rect x='{138+(i%3)*50}' y='{78+(i//3)*40}' width='34' height='26' fill='#D8EEEA' stroke-width='2'/>" for i in range(6))
                        + "<circle cx='330' cy='120' r='12'/><path d='M330 132 L330 170 M330 145 L314 158 M330 145 L346 158 M330 170 L318 196 M330 170 L342 196'/>"
                        + txt(W / 2, 240, "designed for humans", 28, fam="Marker"))
 CARDS["drag"] = wide(timeline(40, 40, 330, False) + clip(250, 70, 90, 26, CORAL) + "<path d='M290 100 L290 150 L302 140 L312 160 L318 157 L308 137 L322 137 Z' fill='#fff' stroke-width='2.5'/>"
-                     + txt(W / 2, 230, "① simulate a mouse drag", 26, fam="Marker"))
+                     + txt(W / 2, 226, "① simulate a mouse drag", 26, fam="Marker"), ill=True)
 CARDS["db"] = wide("<ellipse cx='150' cy='70' rx='60' ry='18' fill='#fff'/><path d='M90 70 L90 160 C90 184 210 184 210 160 L210 70'/><path d='M90 115 C90 139 210 139 210 115'/>"
-                   + txt(300, 120, "x = 1440", 30, CORAL, fam="Inter", weight="800") + arrow(220, 110, 250, 110) + txt(W / 2, 236, "② edit the data", 28, fam="Marker"))
+                   + txt(300, 120, "x = 1440", 30, CORAL, fam="Inter", weight="800") + arrow(220, 110, 250, 110) + txt(W / 2, 226, "② edit the data", 28, fam="Marker"), ill=True)
 CARDS["twopaths"] = wide(clip(170, 110, 70, 26, CORAL) + "<path d='M40 60 C100 60 140 90 168 116' stroke-width='3'/><path d='M40 180 C100 180 140 150 168 136' stroke-width='3'/>"
                          + txt(30, 52, "for people", 18, INK, "start") + txt(30, 205, "for agents", 18, INK, "start") + txt(320, 140, "?", 70, CORAL, fam="Marker")
                          + txt(W / 2, 255, "two codepaths, or one?", 24, fam="Marker"))
@@ -231,8 +231,8 @@ CARDS["every"] = wide(browser("every.to/guides/agent-native",
     "<div style='padding:14px 18px;color:#26231F'><div style='font:italic 30px Georgia,serif;letter-spacing:3px;text-align:center'>EVERY</div>"
     "<div style='font:26px Georgia,serif;margin-top:10px'>Agent-native Architectures</div>"
     "<div style='font:600 12px Inter;color:#7A7166;margin-top:4px'>A technical guide for building applications where agents are first-class citizens</div>"
-    "<div style='display:flex;align-items:center;gap:8px;margin-top:12px;font:600 12px Inter'><span style='width:24px;height:24px;border-radius:50%;background:#C9A27A;display:inline-block;border:2px solid #26231F'></span>"
-    "Dan Shipper · Claude</div></div>"), ill=False)
+    "<div style='display:flex;align-items:center;gap:8px;margin-top:12px;font:600 12px Inter'><svg width='30' height='30' viewBox='0 0 30 30' style='flex:none'><circle cx='15' cy='15' r='13' fill='#E9C9A4' stroke='#26231F' stroke-width='2'/><path d='M6 10 C9 3 21 3 24 10' fill='#5A4636' stroke='#26231F' stroke-width='1.5'/><circle cx='11' cy='15' r='1.6' fill='#26231F'/><circle cx='19' cy='15' r='1.6' fill='#26231F'/><path d='M10 20 C13 23 17 23 20 20' fill='none' stroke='#26231F' stroke-width='1.6'/></svg>"
+    "Dan Shipper · Claude</div></div>"), ill=True)
 CARDS["parity"] = wide("<div style='position:absolute;inset:14px;background:#FFFDF6;border:2.5px solid #26231F;border-radius:8px;padding:18px 20px;color:#26231F'>"
                        "<div style='font:24px Georgia,serif;color:#E0533D'>1 Parity</div><div style='font:600 17px/1.35 Inter;margin-top:10px'>"
                        "<span style='background:#FFE45C'>Whatever the user can do through the UI,</span> the agent should be able to achieve through tools.</div></div>")
@@ -262,7 +262,7 @@ CARDS["mcp-move"] = wide(into_move(agent(30, 94, 1.0), "MCP") + txt(W / 2, 236, 
 CARDS["once"] = wide(txt(60, 60, "UI", 20, fam="Inter", weight="800") + txt(60, 122, "MCP", 20, fam="Inter", weight="800") + txt(60, 184, "CLI", 20, fam="Inter", weight="800")
                      + arrow(90, 54, 220, 110) + arrow(100, 116, 220, 118) + arrow(90, 178, 220, 126)
                      + "<rect x='226' y='90' width='150' height='58' rx='8' fill='#FCEBC4' stroke-width='3'/>" + txt(301, 125, "moveClip()", 20, fam="Inter", weight="800")
-                     + txt(301, 80, "written once", 18, CORAL) + txt(W / 2, 250, "One Action, Multiple Surfaces", 24, fam="Marker"))
+                     + txt(301, 80, "written once", 18, CORAL) + txt(W / 2, 228, "One Action, Multiple Surfaces", 24, fam="Marker"), ill=True)
 # 第 5 章
 CARDS["act-cut"] = wide("<circle cx='175' cy='130' r='18'/><circle cx='235' cy='130' r='18'/><path d='M188 118 L250 50 M222 118 L160 50'/>" + txt(W / 2, 220, "Cut", 34, fam="Marker"))
 CARDS["act-move"] = wide(clip(130, 90, 70, 30) + arrow(210, 105, 280, 105) + clip(286, 90, 50, 30, "#fff") + txt(W / 2, 220, "Move", 34, fam="Marker"))
@@ -312,9 +312,9 @@ def abc(x, y, labels, w=36):
 
 
 CARDS["f-cut"] = wide(abc(16, 70, "ABC") + arrow(136, 82, 160, 82) + fbox(166, 54, "cut") + arrow(242, 82, 266, 82) + abc(272, 70, "AC")
-                      + txt(W / 2, 236, "New State = f(Current State)", 23, fam="Inter", weight="800"))
+                      + txt(W / 2, 222, "New State = f(Current State)", 23, fam="Inter", weight="800"), ill=True)
 CARDS["f-rearr"] = wide(abc(16, 70, "ABC") + arrow(136, 82, 160, 82) + fbox(166, 54, "rearrange") + arrow(242, 82, 266, 82) + abc(272, 70, "CBA")
-                        + txt(W / 2, 236, "written by developers", 24, fam="Marker"))
+                        + txt(W / 2, 226, "written by developers", 24, fam="Marker"), ill=True)
 CARDS["f-agent"] = wide(abc(10, 70, "ABC", 30) + arrow(112, 82, 136, 82) + fbox(142, 54, "agent-written", True) + arrow(218, 82, 240, 82)
                         + "".join(clip(244 + i * 32, 70, 28, 24, TEAL, l) for i, l in enumerate(["C1", "A1", "B", "C2", "A2"]))
                         + txt(W / 2, 236, "the agent writes f", 26, CORAL, fam="Marker"), ill=True)
@@ -324,7 +324,7 @@ CARDS["boundary"] = wide("<rect x='20' y='26' width='368' height='186' rx='10' s
                          + "<rect x='160' y='52' width='90' height='32' rx='6' fill='#FCEBC4' stroke-width='2.5'/>" + txt(205, 74, "rules", 18, fam="Inter", weight="800")
                          + "<rect x='40' y='110' width='90' height='50' rx='6' fill='#D8EEEA'/>" + txt(85, 141, "state", 18, fam="Inter", weight="800")
                          + "<path d='M132 135 C180 95 220 175 268 135' stroke='" + CORAL + "' stroke-width='3'/>" + "<rect x='272' y='110' width='100' height='50' rx='6' fill='#D8EEEA'/>" + txt(322, 141, "new state", 17, fam="Inter", weight="800")
-                         + agent(176, 152, 0.6) + txt(W / 2, 252, "the agent picks the path", 20))
+                         + agent(176, 152, 0.6) + txt(W / 2 - 30, 238, "the agent picks the path", 20), ill=True)
 CARDS["bricks"] = wide("".join(f"<rect x='{24+(i%2)*184}' y='{40+(i//2)*62}' width='176' height='50' rx='6' fill='{KRAFT}' stroke-width='2.5'/>" + txt(112 + (i % 2) * 184, 72 + (i // 2) * 62, n, 18, fam="Inter", weight="800")
                                for i, n in enumerate(["permissions", "isolated transactions", "state validation", "undo"]))
                        + txt(W / 2, 236, "deterministic code", 28, fam="Marker"))
@@ -341,9 +341,9 @@ CARDS["future"] = wide("<rect x='150' y='30' width='230' height='190' rx='10' fi
                        + agent(30, 100, 1.2) + arrow(104, 116, 160, 96) + arrow(104, 130, 160, 170), ill=True)
 loop = "<path d='M0 -50 A50 50 0 1 1 -48 12' stroke-width='4'/><path d='M-60 2 L-48 14 L-36 0' stroke-width='4'/>"
 CARDS["loop1"] = wide(f"<g transform='translate(110,110)'>{loop}</g>" + chip(86, 86, 1.0) + txt(275, 92, "model upgrades", 22, INK, fam="Marker") + arrow(230, 112, 230, 136) + txt(275, 166, "software gets stronger", 20, TEAL, fam="Marker")
-                      + txt(W / 2, 246, "Loop 1", 28, CORAL, fam="Marker"))
+                      + txt(W / 2, 230, "Loop 1", 28, CORAL, fam="Marker"), ill=True)
 CARDS["loop2"] = wide(f"<g transform='translate(110,110)'>{loop}</g>" + "<circle cx='110' cy='96' r='10'/><path d='M110 106 L110 128 M98 114 L122 114'/>" + txt(275, 92, "people use it", 22, INK, fam="Marker")
-                      + arrow(230, 112, 230, 136) + txt(275, 166, "agent keeps what works", 20, TEAL, fam="Marker") + txt(W / 2, 246, "Loop 2", 28, CORAL, fam="Marker"))
+                      + arrow(230, 112, 230, 136) + txt(275, 166, "agent keeps what works", 20, TEAL, fam="Marker") + txt(W / 2, 230, "Loop 2", 28, CORAL, fam="Marker"), ill=True)
 # 收尾
 CARDS["race"] = wide("<path d='M20 180 L390 180' stroke-width='3'/>" + "".join(chip(60 + i * 90, 110 - (i % 2) * 10, 0.8) for i in range(4)) + arrow(30, 70, 370, 70, "#7A7166")
                      + txt(W / 2, 236, "let the model makers race", 24, fam="Marker"))

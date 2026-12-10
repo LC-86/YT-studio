@@ -24,15 +24,15 @@ TITLES = [
      "zh": "Agent-Native 应用输给了 Claude Code，就差 1 个功能",
      "idea": "把最硬的结果放出来：输了，而且只输在一个功能上。和缩略图 A「LOST OVER [1] TOOL」互补：标题点名双方，图给出“缺的那一格”。",
      "thumb": "a"},
-    {"id": 2, "set": "B", "pattern": "L1 讲清楚句（A vs B 点名）",
-     "text": "Agent-Native vs Claude Code, Clearly Explained",
-     "zh": "Agent-Native 和 Claude Code 的区别，讲清楚",
-     "idea": "点名两个工具和架构，承诺讲清楚。缩略图 B「CODE OR [STATE]?」给出讲清楚的那个关键区分（代码还是状态），标题不重复。",
+    {"id": 2, "set": "B", "pattern": "L1 讲清楚句（A vs B 点名 + 数字）",
+     "text": "Agent-Native vs Claude Code: 1 Gap, Clearly Explained",
+     "zh": "Agent-Native 对 Claude Code：差的那 1 处，讲清楚",
+     "idea": "点名两个工具和架构，带上“差 1 处”，承诺讲清楚。0:00–0:13 对决、0:12.8 屏显 1 MISSING。缩略图 B「CODE OR [STATE]?」给出讲清楚的那个关键区分（代码还是状态），标题不重复。",
      "thumb": "b"},
-    {"id": 3, "set": "C", "pattern": "C 反差（一个等菜单、一个自己写）",
-     "text": "Agent-Native Was 1 Action Short. Claude Code Wrote It",
-     "zh": "Agent-Native 差 1 个动作，Claude Code 自己写了出来",
-     "idea": "两种做法对着放：预先定义的动作缺一个就卡住，另一个直接写代码补上。缩略图 C「MENU vs [CODE]」把这个反差画成左右对比。",
+    {"id": 3, "set": "C", "pattern": "C 反差（花了几个月 vs 什么都没加）",
+     "text": "Agent-Native Took Months. Plain Claude Code Still Won",
+     "zh": "Agent-Native 花了几个月，什么都没加的 Claude Code 还是赢了",
+     "idea": "几个月的工程对一个原样的 Claude Code，结果反着来。0:00–0:05 首句就是这个反差。缩略图 C「MENU vs [CODE]」补上为什么：一个等菜单、一个自己写代码。",
      "thumb": "c"},
 ]
 
@@ -175,7 +175,7 @@ def yt_tag_len(tags: list[str]) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--film", default="ep03-v1.mp4")
+    ap.add_argument("--film", default="ep03-v3.mp4")
     args = ap.parse_args()
     route = json.loads((EP / "data-final/route.json").read_text())
     duration = route["duration"]

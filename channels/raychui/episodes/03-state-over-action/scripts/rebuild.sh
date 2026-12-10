@@ -1,7 +1,7 @@
 #!/bin/bash
 # 第三期：从逐词时间表重建全部本期数据和分镜（gen_spec → build → 道具 → 片尾 → 结束语 → 分镜 → lint）。
 # 用法：bash scripts/rebuild.sh（在任意目录）。中间产物 data/、data-pre/ 不进仓库；data-final/ 是渲染用的本期数据。
-set -e
+set -eo pipefail
 : "${RAYCHUI_MEDIA_ROOT:=/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media}"
 export RAYCHUI_MEDIA_ROOT
 EP=$(cd "$(dirname "$0")/.." && pwd)

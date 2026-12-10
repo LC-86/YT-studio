@@ -16,6 +16,8 @@ SCRIPT = EP / "英文配音稿.txt"
 WORDS = EP / "逐词时间表.json"
 OUT = EP / "fasttrack/spec.json"
 PAUSE_MAX, PAUSE_KEEP = 0.7, 0.5  # 同生成器默认 NARRATION_PAUSE
+# 稿件指定的读图留白原样保留（P18 末 2 秒读 parity test，P27 “and repeat.” 后 3 秒读飞轮）：写停顿后第一个词的录音起点
+PAUSE_HOLD = [299.43, 481.87]
 CELL_W, CELL_H, HOLD, PEAK, FPS = 1600 + 120, 900 + 120, 1.2, 11.8, 60
 
 
@@ -31,7 +33,7 @@ class Words:
         flat = sorted((w for s in d["sentences"] for l in s["lines"] for w in l), key=lambda w: w["start"])
         cuts, spoken = [], flat[0]["end"]
         for w in flat[1:]:
-            if w["start"] - spoken > PAUSE_MAX + 1e-6:
+            if w["start"] - spoken > PAUSE_MAX + 1e-6 and not any(abs(h - w["start"]) < 0.05 for h in PAUSE_HOLD):
                 cuts.append((spoken + PAUSE_KEEP / 2, w["start"] - PAUSE_KEEP / 2))
             spoken = max(spoken, w["end"])
         self.cuts = cuts
@@ -113,7 +115,7 @@ STATIONS = [
         "key": {"text": "STILL LOST", "at": "P01:Still"},
         "notes": [{"target": "headline", "at": "P02:matters"}, {"target": "cards", "at": "P02:decides"}],
         "grow": "P02:stronger",
-        "twist": {"text": "1 MISSING", "at": "P02:missing", "shrinkAt": "P02:We'll"},
+        "twist": {"text": "1 MISSING", "at": "P01:Still+0.6", "shrinkAt": "P02:We'll"},
         "question": {"text": "WHICH ONE?", "highlight": "ONE?", "at": "P02:which", "highlightAt": "P02:which+0.4"},
     }},
     steps("C1", None, ("GENERAL AGENTS", "P03:admit"), "P03:that",
@@ -124,7 +126,7 @@ STATIONS = [
           revisit={"index": 2, "growAt": "P04:show", "strikeAt": "P04:glance", "shrinkAt": "P04:Months"},
           ask=ask("JUST A SKILL?", "SKILL?", "P04:Can't", "P04:skill")),
     {"id": "S1", "template": "scoreboard", "links": "上一站被划掉的白旗机器人：它的成绩换成一根长条，和模型升级比", "data": {
-        "title": "60% → 70% → 90%", "evidence": "REPORTED", "at": "P05:story",
+        "title": "60% → 70% → 90%", "evidence": "ILLUSTRATION", "at": "P05:story",
         "contestants": [
             {"name": "AGENT DESIGN", "value": "70%", "at": "P05:design", "image": "sb-design"},
             {"name": "MODEL UPDATE", "value": "90%", "at": "P05:updates", "image": "sb-upgrade"},
@@ -209,10 +211,13 @@ STATIONS = [
            st("2", "INVISIBLE GAPS", "q-gaps", "P25:gaps", "P25:invisible", "slide"),
            st("3", "TASTE?", "q-taste", "P25:Take", "P25:flat", "flip")],
           ask=ask("NO TOOL?", "TOOL?", "P25:Is", "P25:tools"),
+          # V13（成片检查第 1 轮返修 6）：天花板卡之后到 INVISIBLE GAPS 之间 20 秒只有一张小卡，补一张数字卡接住“再加一个动作”
+          quote={"variant": "number", "source_kind": "history", "title": "ADD ONE MORE", "number": "+1",
+                 "attribution": "— every upgrade", "at": "P24:ceiling+0.3", "attributionAt": "P25:upgrade", "numberAt": "P25:add"},
           next={"arrowAt": "P26:keep", "stack": {"text": "A TREADMILL", "at": "P26:treadmill"},
                 "fan": {"images": [f"r-rel{i}" for i in range(1, 6)], "at": "P26:faster", "focusAt": "P26:faster+0.65"}}),
     steps("C6", None, ("EVERY · EMERGENT", "P27:guide"), "P27:accomplishes",
-          [st("1", "EMERGENT", "emergent", "P27:explicitly", "P27:combining#2", "pop"),
+          [st("1", "EMERGENT", "emergent", "P27:called", "P27:combining#2", "pop"),
            st("2", "THE FLYWHEEL", "flywheel", "P27:flywheel", "P27:parity", "slide"),
            st("3", "WRITE TOOLS", "write-tools", "P28:writes", "P28:define", "flip")],
           chapter=(6, "LET THE AGENT WRITE IT", "P27:Dan", "P27:emergent"),
@@ -370,6 +375,17 @@ def main() -> None:
     zig = [{"action": a, "facing": "left", "at": f"={t}"} for t, a in zig]
     zig.insert(0, {"action": "think", "facing": "left", "at": "=0"})
 
+    # 稿件指定的读图留白（PAUSE_HOLD）：小炸指着卡看，留白长的中段再点一下头（V09 不干等）
+    ends = sorted(w[2] for ws in W.seg.values() for w in ws)
+    for h in PAUSE_HOLD:
+        e = W.shift(h)
+        s0 = max(x for x in ends if x < e)
+        zig = [z for z in zig if not (s0 - 0.2 <= float(z["at"][1:]) <= e)]
+        zig.append({"action": "point", "facing": "left", "at": f"={round(s0 + 0.2, 3)}"})
+        if e - s0 > 2.2:
+            zig.append({"action": "nod", "facing": "left", "at": f"={round(s0 + (e - s0) / 2 + 0.2, 3)}"})
+    zig.sort(key=lambda z: float(z["at"][1:]))
+
     # 片中订阅句（结构 5）：P12 "like" 起，小炸 point 朝上引出
     zig = [z for z in zig if not (sub_at - 0.9 <= float(z["at"][1:]) <= sub_at + 0.6)]
     zig.append({"action": "point", "facing": "left", "at": f"={round(sub_at - 0.4, 3)}"})
@@ -431,6 +447,7 @@ def main() -> None:
         "script": "../英文配音稿.txt",
         "words": "../逐词时间表.json",
         "window": {"from": 0, "to": round(W.raw_end + 1.0, 3)},
+        "pauses": {"max": PAUSE_MAX, "keep": PAUSE_KEEP, "hold": PAUSE_HOLD},
         "audio": {"src": "episodes/03-state-over-action/narration/full.wav"},
         "props": "fasttrack/ep03",
         "mockups": MOCKUPS,

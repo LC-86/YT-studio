@@ -477,598 +477,598 @@ Pick any action in the UI.
 Can the agent do it?
 
 105
-00:04:51,240 --> 00:04:58,060
+00:04:52,840 --> 00:04:59,660
 Then Builder.io published a more
 engineering-minded take, "Agent-Native:
 The Next Architecture for Software."
 
 106
-00:04:58,230 --> 00:05:01,630
+00:04:59,830 --> 00:05:03,230
 Their rule: define each business action
 once, then share it.
 
 107
-00:05:01,800 --> 00:05:04,160
+00:05:03,400 --> 00:05:05,760
 Their example is replying to an email
 thread.
 
 108
-00:05:04,290 --> 00:05:07,750
+00:05:05,890 --> 00:05:09,350
 It takes an email ID and a message body,
 and saves the reply.
 
 109
-00:05:07,750 --> 00:05:10,970
+00:05:09,350 --> 00:05:12,570
 Written once, that single action can
 become six things.
 
 110
-00:05:11,130 --> 00:05:12,120
+00:05:12,730 --> 00:05:13,720
 A change on screen.
 
 111
-00:05:12,280 --> 00:05:13,610
+00:05:13,880 --> 00:05:15,210
 A tool the agent can call.
 
 112
-00:05:13,760 --> 00:05:15,500
+00:05:15,360 --> 00:05:17,100
 A web address other programs can hit.
 
 113
-00:05:15,650 --> 00:05:16,450
+00:05:17,250 --> 00:05:18,050
 A command you type.
 
 114
-00:05:16,680 --> 00:05:17,560
+00:05:18,280 --> 00:05:19,160
 An MCP tool.
 
 115
-00:05:17,670 --> 00:05:19,180
+00:05:19,270 --> 00:05:20,780
 Even a tool for other agents.
 
 116
-00:05:19,350 --> 00:05:24,630
+00:05:20,950 --> 00:05:26,230
 In their words, the capability is defined
 once, then exposed through every surface
 that needs it.
 
 117
-00:05:25,130 --> 00:05:27,080
+00:05:26,730 --> 00:05:28,680
 Bring that back to the video editor.
 
 118
-00:05:27,230 --> 00:05:28,530
+00:05:28,830 --> 00:05:30,130
 You write one function.
 
 119
-00:05:28,660 --> 00:05:29,680
+00:05:30,260 --> 00:05:31,280
 Call it moveClip.
 
 120
-00:05:29,940 --> 00:05:32,990
+00:05:31,540 --> 00:05:34,590
 When a person drags a clip, the UI calls
 moveClip.
 
 121
-00:05:33,160 --> 00:05:36,950
+00:05:34,760 --> 00:05:38,550
 When the agent moves a clip through MCP,
 it calls the same moveClip.
 
 122
-00:05:37,050 --> 00:05:38,820
+00:05:38,650 --> 00:05:40,420
 One action, multiple surfaces.
 
 123
-00:05:39,320 --> 00:05:41,350
+00:05:40,920 --> 00:05:42,950
 That's what "agent native" really means.
 
 124
-00:05:41,530 --> 00:05:43,970
+00:05:43,130 --> 00:05:45,570
 It's not bolting a chat window onto your
 app.
 
 125
-00:05:44,140 --> 00:05:47,930
+00:05:45,740 --> 00:05:49,530
 It's designing the whole architecture
 around the agent's needs from day one.
 
 126
-00:05:48,130 --> 00:05:48,860
+00:05:49,730 --> 00:05:50,460
 Sounds right?
 
 127
-00:05:49,030 --> 00:05:50,290
+00:05:50,630 --> 00:05:51,890
 The team thought so too.
 
 128
-00:05:50,460 --> 00:05:52,490
+00:05:52,060 --> 00:05:54,090
 Then came the loss you saw at the start.
 
 129
-00:05:52,990 --> 00:05:57,430
+00:05:54,590 --> 00:05:59,030
 Same model, same task, so why did Claude
 Code make the better video?
 
 130
-00:05:57,600 --> 00:05:59,590
+00:05:59,200 --> 00:06:01,190
 When the team dug in, they found out.
 
 131
-00:05:59,770 --> 00:06:04,830
+00:06:01,370 --> 00:06:06,430
 Their editor gave the agent a list of
 actions: cut, move, rearrange the
 timeline.
 
 132
-00:06:05,010 --> 00:06:08,510
+00:06:06,610 --> 00:06:10,110
 An action is just a ready-made operation
 the agent can call.
 
 133
-00:06:08,710 --> 00:06:11,870
+00:06:10,310 --> 00:06:13,470
 And there it is, the one missing feature:
 color grading.
 
 134
-00:06:12,370 --> 00:06:14,760
+00:06:13,970 --> 00:06:16,360
 The software itself could adjust color.
 
 135
-00:06:14,950 --> 00:06:17,570
+00:06:16,550 --> 00:06:19,170
 Nobody had wrapped that as an action for
 the agent.
 
 136
-00:06:17,740 --> 00:06:22,110
+00:06:19,340 --> 00:06:23,710
 So when the job needed color work, their
 agent looked for a tool and found nothing.
 
 137
-00:06:22,320 --> 00:06:23,680
+00:06:23,920 --> 00:06:25,280
 Claude Code didn't care.
 
 138
-00:06:23,830 --> 00:06:27,140
+00:06:25,430 --> 00:06:28,740
 It wrote a small Python script and fixed
 the color itself.
 
 139
-00:06:27,320 --> 00:06:29,120
+00:06:28,920 --> 00:06:30,720
 One agent waited for a menu.
 
 140
-00:06:29,270 --> 00:06:30,310
+00:06:30,870 --> 00:06:31,910
 The other one cooked.
 
 141
-00:06:30,810 --> 00:06:31,460
+00:06:32,410 --> 00:06:33,060
 Same model.
 
 142
-00:06:31,640 --> 00:06:33,010
+00:06:33,240 --> 00:06:34,610
 One could do it, one couldn't.
 
 143
-00:06:33,180 --> 00:06:36,410
+00:06:34,780 --> 00:06:38,010
 The difference: Claude Code can create its
 own tools.
 
 144
-00:06:36,790 --> 00:06:39,890
+00:06:38,390 --> 00:06:41,490
 Their agent could only use tools someone
 defined in advance.
 
 145
-00:06:40,030 --> 00:06:41,790
+00:06:41,630 --> 00:06:43,390
 And here's the counterintuitive part.
 
 146
-00:06:41,980 --> 00:06:46,820
+00:06:43,580 --> 00:06:48,420
 The action layer they designed so
 carefully had become the ceiling on the
 model's intelligence.
 
 147
-00:06:47,320 --> 00:06:49,250
+00:06:48,920 --> 00:06:50,850
 Sure, you could add a color action.
 
 148
-00:06:49,410 --> 00:06:51,290
+00:06:51,010 --> 00:06:52,890
 But what about the next model upgrade?
 
 149
-00:06:51,590 --> 00:06:53,450
+00:06:53,190 --> 00:06:55,050
 Color was an easy gap to spot.
 
 150
-00:06:53,620 --> 00:06:55,090
+00:06:55,220 --> 00:06:56,690
 Some gaps are invisible.
 
 151
-00:06:55,450 --> 00:06:56,180
+00:06:57,050 --> 00:06:57,780
 Take taste.
 
 152
-00:06:56,350 --> 00:06:59,330
+00:06:57,950 --> 00:07:00,930
 How would you know the model is showing
 its best visual judgment?
 
 153
-00:06:59,550 --> 00:07:01,630
+00:07:01,150 --> 00:07:03,230
 Imagine the video comes out a bit flat.
 
 154
-00:07:01,730 --> 00:07:03,900
+00:07:03,330 --> 00:07:05,500
 Would anything tell you a tool was
 missing?
 
 155
-00:07:04,230 --> 00:07:07,650
+00:07:05,830 --> 00:07:09,250
 Is the model not smart enough, or did you
 just not give it enough tools?
 
 156
-00:07:08,150 --> 00:07:13,770
+00:07:09,750 --> 00:07:15,370
 If your software has to keep adding
 actions just to keep up with the model,
 you're not getting the upgrade.
 
 157
-00:07:14,040 --> 00:07:14,870
+00:07:15,640 --> 00:07:16,470
 You're chasing it.
 
 158
-00:07:15,150 --> 00:07:15,940
+00:07:16,750 --> 00:07:17,540
 It's a treadmill.
 
 159
-00:07:16,250 --> 00:07:19,580
+00:07:17,850 --> 00:07:21,180
 You run faster every release and end up in
 the same spot.
 
 160
-00:07:20,080 --> 00:07:22,490
+00:07:21,680 --> 00:07:24,090
 Combining tools, or writing new ones?
 
 161
-00:07:22,590 --> 00:07:26,520
+00:07:24,190 --> 00:07:28,120
 Dan Shipper's guide has another idea,
 called emergent capability.
 
 162
-00:07:26,640 --> 00:07:32,350
+00:07:28,240 --> 00:07:33,950
 The agent accomplishes things you never
 explicitly designed for, by combining the
 tools it already has.
 
 163
-00:07:32,490 --> 00:07:34,620
+00:07:34,090 --> 00:07:36,220
 The guide describes it as a flywheel.
 
 164
-00:07:34,730 --> 00:07:36,700
+00:07:36,330 --> 00:07:38,300
 Build with small tools and parity.
 
 165
-00:07:36,810 --> 00:07:39,120
+00:07:38,410 --> 00:07:40,720
 Users ask for things you didn't
 anticipate.
 
 166
-00:07:39,260 --> 00:07:42,920
+00:07:40,860 --> 00:07:44,520
 The agent combines tools to handle them,
 or fails and reveals a gap.
 
 167
-00:07:43,070 --> 00:07:47,200
+00:07:44,670 --> 00:07:48,800
 You notice patterns, add tools or prompts
 for the common ones, and repeat.
 
 168
-00:07:47,700 --> 00:07:50,790
+00:07:51,800 --> 00:07:54,890
 Its test: can it handle open-ended
 requests in your domain?
 
 169
-00:07:51,290 --> 00:07:53,460
+00:07:55,390 --> 00:07:57,560
 The team pushes that one step further.
 
 170
-00:07:53,640 --> 00:07:57,130
+00:07:57,740 --> 00:08:01,230
 What if the agent doesn't just combine
 tools, but writes them?
 
 171
-00:07:57,320 --> 00:08:00,290
+00:08:01,420 --> 00:08:04,390
 Then do you really need to define every
 action up front?
 
 172
-00:08:00,490 --> 00:08:01,980
+00:08:04,590 --> 00:08:06,080
 Where should the abstraction stop?
 
 173
-00:08:02,480 --> 00:08:04,200
+00:08:06,580 --> 00:08:08,300
 Think about what an action really is.
 
 174
-00:08:04,410 --> 00:08:07,700
+00:08:08,510 --> 00:08:11,800
 It's a predefined rule for turning one
 state into the next.
 
 175
-00:08:07,860 --> 00:08:10,190
+00:08:11,960 --> 00:08:14,290
 New state equals f of current state.
 
 176
-00:08:10,450 --> 00:08:11,840
+00:08:14,550 --> 00:08:15,940
 Cut is one fixed f.
 
 177
-00:08:12,000 --> 00:08:12,970
+00:08:16,100 --> 00:08:17,070
 Move is another.
 
 178
-00:08:13,190 --> 00:08:15,120
+00:08:17,290 --> 00:08:19,220
 Rearranging the timeline is another.
 
 179
-00:08:15,290 --> 00:08:18,130
+00:08:19,390 --> 00:08:22,230
 Developers used to write every one of them
 ahead of time.
 
 180
-00:08:18,630 --> 00:08:20,680
+00:08:22,730 --> 00:08:24,780
 But agents can write code now.
 
 181
-00:08:20,810 --> 00:08:22,790
+00:08:24,910 --> 00:08:26,890
 So why not let the agent write f?
 
 182
-00:08:23,030 --> 00:08:25,860
+00:08:27,130 --> 00:08:29,960
 Say a user asks for a really complex edit.
 
 183
-00:08:26,030 --> 00:08:28,250
+00:08:30,130 --> 00:08:32,350
 The agent reads the project's current
 state.
 
 184
-00:08:28,440 --> 00:08:31,270
+00:08:32,540 --> 00:08:35,370
 It understands the data structures and the
 business code.
 
 185
-00:08:31,610 --> 00:08:34,120
+00:08:35,710 --> 00:08:38,220
 It calls the processing features that
 already exist.
 
 186
-00:08:34,530 --> 00:08:37,210
+00:08:38,630 --> 00:08:41,310
 Then it writes a short program that
 produces the new state.
 
 187
-00:08:37,710 --> 00:08:44,420
+00:08:41,810 --> 00:08:48,520
 If that new state follows your rules,
 passes validation, and renders correctly,
 why script every step in between?
 
 188
-00:08:44,750 --> 00:08:46,350
+00:08:48,850 --> 00:08:50,450
 You can still define some actions.
 
 189
-00:08:46,640 --> 00:08:48,490
+00:08:50,740 --> 00:08:52,590
 You just don't force the agent to use
 them.
 
 190
-00:08:48,760 --> 00:08:53,930
+00:08:52,860 --> 00:08:58,030
 Your real job is giving the agent an
 environment where it can write and run its
 own state changes.
 
 191
-00:08:54,430 --> 00:08:56,650
+00:08:58,530 --> 00:09:00,750
 The team calls this "state over action."
 
 192
-00:08:56,810 --> 00:09:00,410
+00:09:00,910 --> 00:09:04,510
 Developers define the state, the rules,
 and the safety boundary.
 
 193
-00:09:00,560 --> 00:09:03,490
+00:09:04,660 --> 00:09:07,590
 The agent decides how to get from one
 state to the next.
 
 194
-00:09:03,670 --> 00:09:07,300
+00:09:07,770 --> 00:09:11,400
 And no, that doesn't mean the agent gets
 to scribble all over your database.
 
 195
-00:09:07,500 --> 00:09:12,350
+00:09:11,600 --> 00:09:16,450
 Permissions, isolated transactions, state
 checks, and undo all stay in normal,
 predictable code.
 
 196
-00:09:12,850 --> 00:09:14,440
+00:09:16,950 --> 00:09:18,540
 So are actions useless now?
 
 197
-00:09:14,680 --> 00:09:15,400
+00:09:18,780 --> 00:09:19,500
 Not at all.
 
 198
-00:09:15,500 --> 00:09:17,030
+00:09:19,600 --> 00:09:21,130
 Watch how people use your app.
 
 199
-00:09:17,210 --> 00:09:22,020
+00:09:21,310 --> 00:09:26,120
 If the agent keeps writing the same
 function again and again, lock it in as an
 action.
 
 200
-00:09:22,210 --> 00:09:25,910
+00:09:26,310 --> 00:09:30,010
 The model has less text to churn through,
 and the action runs faster.
 
 201
-00:09:26,410 --> 00:09:27,630
+00:09:30,510 --> 00:09:31,730
 That's the core idea.
 
 202
-00:09:27,970 --> 00:09:31,020
+00:09:32,070 --> 00:09:35,120
 An action shouldn't be the limit of what
 the agent can do.
 
 203
-00:09:31,420 --> 00:09:34,750
+00:09:35,520 --> 00:09:38,850
 It should be the result of optimizing what
 it already does.
 
 204
-00:09:35,250 --> 00:09:37,260
+00:09:39,350 --> 00:09:41,360
 The team ends with a bold prediction.
 
 205
-00:09:37,520 --> 00:09:41,590
+00:09:41,620 --> 00:09:45,690
 The agent inside future software may
 simply be a general coding agent.
 
 206
-00:09:41,960 --> 00:09:47,550
+00:09:46,060 --> 00:09:51,650
 It reads the source code it's authorized
 to see, understands the business, and
 reads and writes the app's live state.
 
 207
-00:09:48,010 --> 00:09:50,170
+00:09:52,110 --> 00:09:54,270
 All of it inside the same boundary from
 before.
 
 208
-00:09:50,650 --> 00:09:54,730
+00:09:54,750 --> 00:09:58,830
 Permissions, validation, and undo are
 still guaranteed by deterministic code.
 
 209
-00:09:55,230 --> 00:09:56,970
+00:09:59,330 --> 00:10:01,070
 That gives your software two loops.
 
 210
-00:09:57,130 --> 00:10:00,780
+00:10:01,230 --> 00:10:04,880
 Loop one: every time the model upgrades,
 your software gets stronger.
 
 211
-00:10:01,000 --> 00:10:06,260
+00:10:05,100 --> 00:10:10,360
 Loop two: as people use it, the agent
 keeps what works, so later tasks get
 faster.
 
 212
-00:10:06,450 --> 00:10:10,700
+00:10:10,550 --> 00:10:14,800
 You stop rewriting the harness for every
 model, and stop adding actions for every
 release.
 
 213
-00:10:10,990 --> 00:10:12,530
+00:10:15,090 --> 00:10:16,630
 Your workload actually shrinks.
 
 214
-00:10:13,030 --> 00:10:14,810
+00:10:17,130 --> 00:10:18,910
 Look at the path this team walked.
 
 215
-00:10:15,160 --> 00:10:16,560
+00:10:19,260 --> 00:10:20,660
 First a custom agent.
 
 216
-00:10:16,810 --> 00:10:18,120
+00:10:20,910 --> 00:10:22,220
 Then a bridge into the app.
 
 217
-00:10:18,630 --> 00:10:20,390
+00:10:22,730 --> 00:10:24,490
 Then one action with many doors.
 
 218
-00:10:20,730 --> 00:10:23,290
+00:10:24,830 --> 00:10:27,390
 Then a missing color button that showed
 the real limit.
 
 219
-00:10:23,600 --> 00:10:25,280
+00:10:27,700 --> 00:10:29,380
 And finally, state over action.
 
 220
-00:10:25,630 --> 00:10:27,250
+00:10:29,730 --> 00:10:31,350
 Back to that loss at the start.
 
 221
-00:10:27,470 --> 00:10:30,770
+00:10:31,570 --> 00:10:34,870
 On raw intelligence, it's very hard to
 outrun the model companies.
 
 222
-00:10:31,110 --> 00:10:33,260
+00:10:35,210 --> 00:10:37,360
 A lot of very smart people are racing
 there.
 
 223
-00:10:33,360 --> 00:10:36,060
+00:10:37,460 --> 00:10:40,160
 So don't enter that race, and don't
 pretend you'll win it.
 
 224
-00:10:36,410 --> 00:10:38,600
+00:10:40,510 --> 00:10:42,700
 Let the model makers handle getting
 smarter.
 
 225
-00:10:38,940 --> 00:10:41,620
+00:10:43,040 --> 00:10:45,720
 Your job is building software that catches
 every upgrade.
 
 226
-00:10:42,000 --> 00:10:44,810
+00:10:46,100 --> 00:10:48,910
 Don't let today's architecture become
 tomorrow's technical debt.
 
 227
-00:10:45,310 --> 00:10:46,370
+00:10:49,410 --> 00:10:50,470
 So here's my question.
 
 228
-00:10:46,370 --> 00:10:48,960
+00:10:50,470 --> 00:10:53,060
 In your app, what's the missing
 color-grade button?
 
 229
-00:10:49,260 --> 00:10:52,300
+00:10:53,360 --> 00:10:56,400
 Would you add one more action, or let the
 agent write it?
 
 230
-00:10:52,660 --> 00:10:53,710
+00:10:56,760 --> 00:10:57,810
 Tell me in the comments.
 
 231
-00:10:58,310 --> 00:11:04,600
+00:11:02,410 --> 00:11:08,700
 If you enjoyed this video, please like, share,
 save, and subscribe — it’s what keeps me going.
 
 232
-00:11:04,600 --> 00:11:08,080
+00:11:08,700 --> 00:11:12,180
 If there’s something you’d like me
 to cover, leave it in the comments.
 
 233
-00:11:08,080 --> 00:11:09,146
+00:11:12,180 --> 00:11:13,246
 See you next time.

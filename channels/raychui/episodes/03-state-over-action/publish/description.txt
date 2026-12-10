@@ -20,10 +20,10 @@ Chapters
 2:02 Code vs State: Why Agents Can't Get In
 3:24 Build a Bridge: MCP, CLI, SDK, RPC
 4:21 Agent Native Architecture and Parity
-5:52 The Missing Color-Grade Action
-7:20 Let the Agent Write the Function
-9:12 State Over Action: Two Loops
-10:13 Build Software That Catches Upgrades
+5:54 The Missing Color-Grade Action
+7:21 Let the Agent Write the Function
+9:16 State Over Action: Two Loops
+10:17 Build Software That Catches Upgrades
 
 Sources
 • Dan Shipper, "Agent-native Architectures," Every: https://every.to/guides/agent-native

@@ -1,0 +1,4 @@
+# rebuild.sh 的中间产物，不进仓库；渲染用 data-final/
+data/
+data-pre/
+__pycache__/

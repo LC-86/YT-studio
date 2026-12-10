@@ -142,7 +142,7 @@ export const specSchema = z.strictObject({
   /** 旁白整轨，相对素材根 */
   audio: z.strictObject({src: text}).optional(),
   /** 口播停顿：超过 max 秒的压到 keep 秒（剪掉中间，两头各留一半），逐词时间和录音一起前移。默认 NARRATION_PAUSE；只有停顿里专门排了换站之类时才放宽 */
-  pauses: z.strictObject({max: z.number().min(0.3).max(10), keep: z.number().min(0.2).max(2)}).refine((p) => p.keep < p.max, {message: "keep 要小于 max"}).optional(),
+  pauses: z.strictObject({max: z.number().min(0.3).max(10), keep: z.number().min(0.2).max(2), /** 原样保留的停顿：写停顿后第一个词的录音起点（秒），稿件指定的读图留白用 */ hold: z.array(z.number().nonnegative()).optional()}).refine((p) => p.keep < p.max, {message: "keep 要小于 max"}).optional(),
   /** 本期道具和纸张贴图放在素材根下的哪个目录 */
   props: z.string().regex(/^[\w./-]+$/),
   mockups: z.record(z.string(), mockupSchema).optional(),

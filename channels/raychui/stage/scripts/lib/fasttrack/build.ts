@@ -38,7 +38,8 @@ export const build = (specFile: string): Output => {
   let spoken = flat.length ? flat[0].end : 0;
   for (const w of flat.slice(1)) {
     if (w.start >= spec.window.to) break;
-    if (w.start - spoken > pause.max + 1e-6) cuts.push({from: r3(spoken + pause.keep / 2), to: r3(w.start - pause.keep / 2)});
+    const held = "hold" in pause && pause.hold?.some((h) => Math.abs(h - w.start) < 0.05);
+    if (!held && w.start - spoken > pause.max + 1e-6) cuts.push({from: r3(spoken + pause.keep / 2), to: r3(w.start - pause.keep / 2)});
     spoken = Math.max(spoken, w.end);
   }
   const shift = (t: number) => {

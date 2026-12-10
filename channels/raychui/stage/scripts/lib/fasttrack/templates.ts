@@ -351,18 +351,20 @@ export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
   const cardX = [70, 890];
   const cardY = 160;
   kit.fit("title", d.title, "marker", SIZE.titleBar.font, SIZE.titleBar.width - 60);
+  // 印章按字宽放宽，右边不动：ILLUSTRATION 在 200 宽里放不下（第三期 S1）
+  const ew = Math.max(SIZE.evidence.width, Math.ceil(textWidth(d.evidence, "marker", SIZE.evidence.font) + 40));
   const boardKids: El[] = [
     paper(kit, {id: "S-titlebar", paper: "news", x: 30, y: 10, w: SIZE.titleBar.width, h: SIZE.titleBar.height, seed: 71, rotate: -1, children: [text(kit, "title", d.title, {x: 30, y: 18, family: "marker", size: SIZE.titleBar.font, width: SIZE.titleBar.width - 60})]}),
     {
       type: "group",
-      x: 1250,
+      x: 1250 + SIZE.evidence.width - ew,
       y: 16,
-      width: SIZE.evidence.width,
+      width: ew,
       height: 70,
       rotate: 8,
       children: [
-        ink({x: 0, y: 0, w: SIZE.evidence.width, h: 70, d: [roughBox(SIZE.evidence.width, 70, 5, 4)], color: SIZE.coral, stroke: 4}),
-        text(kit, "evidence", d.evidence, {x: 0, y: 14, family: "marker", size: SIZE.evidence.font, color: SIZE.coral, width: SIZE.evidence.width, align: "center"}),
+        ink({x: 0, y: 0, w: ew, h: 70, d: [roughBox(ew, 70, 5, 4)], color: SIZE.coral, stroke: 4}),
+        text(kit, "evidence", d.evidence, {x: 0, y: 14, family: "marker", size: SIZE.evidence.font, color: SIZE.coral, width: ew, align: "center"}),
       ],
     },
     ...d.contestants.map((p, i) =>
@@ -452,6 +454,9 @@ export const scoreboard = (d: ScoreboardData, c: Ctx): Built => {
   }
   return {elements: els};
 };
+
+/** 结尾那摞纸换成扇形新卡时的交叉淡变时长（秒） */
+const FAN_XFADE = 0.3;
 
 // ---------------------------------------------------------------- 模板 3 步骤流程（时间线变体），带模板 4 数字卡、模板 6 章中提问两个插位
 export const steps = (d: StepsData, c: Ctx): Built => {
@@ -581,8 +586,10 @@ export const steps = (d: StepsData, c: Ctx): Built => {
       y: cardY,
       width: sw + 20,
       height: sh + 20,
-      show: [{from: sat, to: fat}],
+      // 和扇形新卡交叉淡变 0.3 秒：原来一帧整组换掉，check rules 第 1 条判成切镜（第三期 v2 7:16.533）
+      show: [{from: sat, to: fat + FAN_XFADE}],
       ...slide(sat, -60, 0, 0.4),
+      opacity: keys([fat, 1], [fat + FAN_XFADE, 0]),
       children: [
         paper(kit, {id: id("stack-2"), paper: "kraft", x: 16, y: 14, w: sw, h: sh, seed: 121, rotate: 3, tapes: 0}),
         paper(kit, {id: id("stack-1"), paper: "kraft", x: 8, y: 6, w: sw, h: sh, seed: 122, rotate: -2, tapes: 0}),
@@ -631,6 +638,7 @@ export const steps = (d: StepsData, c: Ctx): Built => {
       height: fanH,
       ...show(fat),
       ...focus,
+      opacity: keys([fat, 0], [fat + FAN_XFADE, 1]),
       children: n.fan.images.map((im, i) => ({
         type: "group",
         x: (10 + i * 56) * k,
