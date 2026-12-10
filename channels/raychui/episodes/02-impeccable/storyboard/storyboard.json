@@ -898,7 +898,7 @@
               "dur": 2.0,
               "trigger": "z2",
               "asset": "新做：B2 新闻纸条 700×131（两行，字照 paper-A-checks4.png）",
-              "note": "第一行 So what gives it away? 0.7 秒擦出；第二行 four checks that catch it 在 four 时擦出；先 1.6 倍单独占画面中间（卡 09b），A13 预告纸条出来时缩回上方纸条位"
+              "note": "第一行 So what gives it away? 0.7 秒擦出；第二行 four checks that catch it 在 four 时擦出；先 1.6 倍摆在中心右上半，four 写出时下面拍下四张编号检查卡（1–4，内容先打问号，卡 09c），A13 预告纸条出来时卡片收起、纸条缩回 1.0 倍回到上方纸条位"
             }
           ],
           "sfx": [
@@ -961,7 +961,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 700×131（两行，字照 paper-A-checks4.png）",
-              "note": "缩回 1.0 倍、回到上方纸条位，给预告纸条让位（它先 1.6 倍单独占画面中间）"
+              "note": "四张检查卡往下收起，纸条缩回 1.0 倍、回到上方纸条位，给预告纸条让位（它先 1.6 倍占中心右上半）"
             }
           ],
           "sfx": [],
@@ -3056,7 +3056,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：B2 小纸条 1120×55",
-              "note": "小标题擦出"
+              "note": "小标题擦出；一支铅笔（样片道具）跟着摆在规则卡右下"
             }
           ],
           "sfx": [],
@@ -3094,7 +3094,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "现有：D-rule1.png、D-rule1-pressed.png（缩到 1120×185）",
-              "note": "规则卡擦出"
+              "note": "规则卡 1.5 倍擦出在左上（三张卡左右错落、稍歪，卡 09c）"
             },
             {
               "id": "D-rule1",
@@ -3157,7 +3157,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "现有：D-rule2.png（缩到 1120×185）；状态灯 3 帧另出",
-              "note": "规则卡擦出"
+              "note": "规则卡 1.5 倍擦出在右边中间"
             },
             {
               "id": "D-rule2",
@@ -3212,7 +3212,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "现有：D-rule3.png、D-rule3-ov-caret.png（缩到 1120×185）；打字 3 帧另出",
-              "note": "规则卡擦出"
+              "note": "规则卡 1.5 倍擦出在左下"
             },
             {
               "id": "D-rule3",
@@ -3261,7 +3261,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "现有：D-pill.png、D-pill-clicked.png（改 1120×340，胶囊放大居中）",
-              "note": "从左边 150 滑进来；先单独占 D3 画面中间（卡 09b），D15 绿点卡出来时移回上方原位"
+              "note": "从左边 150 滑进来；先 1.3 倍、稍歪占 D3 画面（两角胶带，右下一支铅笔，卡 09c），D15 绿点卡出来时缩回上方原位；左下贴一张 RULE 1 小纸条（looks clickable → clicks）"
             }
           ],
           "sfx": [],
@@ -3305,7 +3305,7 @@
               "dur": 0.1,
               "trigger": "z1",
               "asset": "现有：D-pill.png、D-pill-clicked.png（改 1120×340，胶囊放大居中）",
-              "note": "换成点后态，出现 Nothing happens."
+              "note": "换成点后态，出现 Nothing happens.；RULE 1 纸条的 → clicks 后面同时打一个珊瑚叉"
             }
           ],
           "sfx": [
@@ -3390,7 +3390,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "现有：D-pill.png、D-pill-clicked.png（改 1120×340，胶囊放大居中）",
-              "note": "胶囊卡移回上方原位，给绿点卡让位（它先单独占画面中间）"
+              "note": "胶囊卡缩回 1.0 倍、摆正回上方原位，铅笔收起，给绿点卡让位"
             }
           ],
           "sfx": [],
@@ -5086,7 +5086,7 @@
               "dur": 0.8,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 700×180（引语一行大字 + 署名一行；better 的荧光笔单独一层）",
-              "note": "引语一行大字擦出，署名随后；先摆在小样页左边、竖向居中（卡 09b），F05 三行小纸条出来时挪回顶上"
+              "note": "引语一行大字擦出，署名随后；下面跟着贴出 DIETER RAMS 卡片（借 N-trio 卡 2）和一支铅笔（卡 09c）"
             },
             {
               "id": "F-mini",
@@ -5248,7 +5248,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 700×180（引语一行大字 + 署名一行；better 的荧光笔单独一层）",
-              "note": "引语纸条挪回顶上，给三行小纸条让位（它先竖向居中）"
+              "note": "DIETER RAMS 卡片和铅笔往左下收起，给三行小纸条让位"
             }
           ],
           "sfx": [],
@@ -6641,7 +6641,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "表头 the style depends on… 擦出"
+              "note": "表头 the style depends on… 擦出（三个词先空着，G15 才写进纸条）"
             }
           ],
           "sfx": [],
@@ -6680,34 +6680,34 @@
               "id": "G-factors",
               "what": "positioning 一词",
               "change": "出场",
-              "how": "擦出",
+              "how": "弹出",
               "at": "P31:product",
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "positioning 擦出（先在纸条下面 1.6 倍竖排成一列，卡 09b）"
+              "note": "1 POSITIONING / what the product is 卡片拍下在纸条左下（B2 纸条 + 手写字，三张卡片往右下错落，卡 09c）；卡上的字跟卡片一起出现"
             },
             {
               "id": "G-factors",
               "what": "audience 一词",
               "change": "出场",
-              "how": "擦出",
+              "how": "弹出",
               "at": "P31:who",
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "audience 擦出（先在纸条下面 1.6 倍竖排成一列，卡 09b）"
+              "note": "2 AUDIENCE / who it's for 卡片拍下"
             },
             {
               "id": "G-factors",
               "what": "state of mind 一词",
               "change": "出场",
-              "how": "擦出",
+              "how": "弹出",
               "at": "P31:feel",
               "dur": 0.5,
               "trigger": "z2",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "state of mind 擦出（先在纸条下面 1.6 倍竖排成一列，卡 09b）"
+              "note": "3 STATE OF MIND / how they feel when they arrive 卡片拍下"
             }
           ],
           "sfx": [],
@@ -6790,7 +6790,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "三个词从下面那一列收回纸条里的位置，给 MediAI 页让位（它们先 1.6 倍竖排占画面中间）"
+              "note": "三张卡片收进纸条（缩小、淡掉），三个词在纸条里写出，给 MediAI 页让位"
             }
           ],
           "sfx": [
@@ -7338,7 +7338,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：对话窗口线稿 1150×523；安装进度 3 帧",
-              "note": "窗口边框画出，Claude Code / Codex 两个标签"
+              "note": "窗口边框画出，Claude Code / Codex 两个标签；用户消息下面贴着链接卡片，agent 一行灰字在读链接（卡 09c：窗口 1.0 倍，对话写满）"
             },
             {
               "id": "H-chat",
@@ -7349,7 +7349,7 @@
               "dur": 1.0,
               "trigger": "z2",
               "asset": "新做：对话窗口线稿 1150×523；安装进度 3 帧",
-              "note": "3 帧：installing… → ✓ installed"
+              "note": "灰字换成 agent 的回复 Sure — installing…，3 帧 installing… → ✓ installed，再回一句装好了"
             }
           ],
           "sfx": [],
@@ -7457,7 +7457,18 @@
               "dur": 0.8,
               "trigger": "z1",
               "asset": "新做：线稿 570×286（眼睛、锤子、积木 3 帧）",
-              "note": "眼睛和锤子线稿画出"
+              "note": "眼睛和锤子线稿 1.55 倍画在安装窗口原来的位置（卡 09c：占 I1 画面中间），I03 终端窗口出来时缩回右上原位"
+            },
+            {
+              "id": "I-regular",
+              "what": "普通 AI 扫一眼的需求单",
+              "change": "出场",
+              "how": "弹出",
+              "at": "P36:glances",
+              "dur": 0.25,
+              "trigger": "z1",
+              "asset": "现有：A-brief 纸条（借层，1.4 倍）+ 胶带；珊瑚箭头（底座路径）",
+              "note": "glances 时线稿右上拍下开头那张需求单（1.4 倍，稍歪），眼睛拉一支珊瑚箭头指向它；I03 线稿缩回原位时一起往上收起"
             },
             {
               "id": "I-regular",
@@ -7589,6 +7600,17 @@
               "note": "终端窗口擦出"
             },
             {
+              "id": "I-regular",
+              "what": "普通 AI：看一眼就动手（眼睛 → 锤子，积木一下堆起）",
+              "change": "变化",
+              "how": "移位",
+              "at": "P37:typed",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：线稿 570×286（眼睛、锤子、积木 3 帧）",
+              "note": "普通 AI 线稿从 1.55 倍缩回右上原位（和三步进度标左对齐），给终端窗口让位"
+            },
+            {
               "id": "I-term",
               "what": "终端：/impeccable + 同一份需求",
               "change": "变化",
@@ -7698,7 +7720,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "对话窗口从左边滑进来"
+              "note": "对话窗口从左边滑进来；简报纸条和三步进度标小纸条跟着窗口一起摆在下面（卡 09c，素材借 A-brief、I-steps）"
             }
           ],
           "sfx": [],
@@ -7736,7 +7758,18 @@
               "dur": 0.7,
               "trigger": "z1",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "第 1 问擦出"
+              "note": "第 1 问 2 倍擦出在窗口中间（卡 09c：问答先放大占窗口，下一问出来时缩回第 1 行）"
+            },
+            {
+              "id": "I-4q",
+              "what": "第 1 问的回答",
+              "change": "出场",
+              "how": "擦出",
+              "at": "P38:data",
+              "dur": 0.6,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "第 1 条回答 Sample data is fine if labeled 写在问句右下（同样 2 倍）"
             }
           ],
           "sfx": [],
@@ -7774,7 +7807,29 @@
               "dur": 0.7,
               "trigger": "z1",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "第 2 问擦出"
+              "note": "第 2 问 1.7 倍擦出在第 1 行下面"
+            },
+            {
+              "id": "I-4q",
+              "what": "访谈四问 + 测试者回答（对话示意）",
+              "change": "变化",
+              "how": "移位",
+              "at": "P38:what#2",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "第 1 问和回答缩回第 1 行（1.0 倍）"
+            },
+            {
+              "id": "I-4q",
+              "what": "第 2 问的回答",
+              "change": "出场",
+              "how": "擦出",
+              "at": "P38:main",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "第 2 条回答 Collect email + URL on the page 写在问句右下"
             }
           ],
           "sfx": [],
@@ -7812,7 +7867,18 @@
               "dur": 0.8,
               "trigger": "z1",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "第 3 问擦出"
+              "note": "第 3 问 2.2 倍擦出在第 2 行下面"
+            },
+            {
+              "id": "I-4q",
+              "what": "访谈四问 + 测试者回答（对话示意）",
+              "change": "变化",
+              "how": "移位",
+              "at": "P38:besides",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "第 2 问和回答缩回第 2 行"
             },
             {
               "id": "I-4q",
@@ -7823,7 +7889,18 @@
               "dur": 0.4,
               "trigger": "z1",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "珊瑚细线划在 thirty seconds、two failures 下面（这两条已知，问的是还有什么）"
+              "note": "珊瑚细线划在放大的第 3 问下面（thirty seconds、two failures 已知，问的是还有什么）"
+            },
+            {
+              "id": "I-4q",
+              "what": "第 3 问的回答",
+              "change": "出场",
+              "how": "擦出",
+              "at": "P38:does",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "第 3 条回答 Just this one thing 写在问句右下"
             }
           ],
           "sfx": [
@@ -7842,7 +7919,7 @@
           "para": "P38",
           "at": "P38:and#2-0.1",
           "role": "拆开",
-          "says": "「And however good it looks, what would make it feel wrong to you?」第 4 问擦出，feel wrong 被标出；读图 4 秒，测试者的回答一条条打出来。",
+          "says": "「And however good it looks, what would make it feel wrong to you?」第 4 问擦出，feel wrong 被标出；读图 4 秒里第 4 条回答写出，四问四答齐了。",
           "viewer": "〔拆开〕第四问：再好看，什么情况会让你觉得「不对」。",
           "sketch": "sketches/I09.svg",
           "frame": {
@@ -7881,7 +7958,18 @@
               "dur": 0.7,
               "trigger": "z1",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "第 4 问擦出"
+              "note": "第 4 问直接擦出在第 4 行"
+            },
+            {
+              "id": "I-4q",
+              "what": "访谈四问 + 测试者回答（对话示意）",
+              "change": "变化",
+              "how": "移位",
+              "at": "P38:however",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "第 3 问和回答缩回第 3 行"
             },
             {
               "id": "I-4q",
@@ -7896,14 +7984,14 @@
             },
             {
               "id": "I-4q",
-              "what": "访谈四问 + 测试者回答（对话示意）",
-              "change": "变化",
-              "how": "序列帧",
+              "what": "第 4 问的回答",
+              "change": "出场",
+              "how": "擦出",
               "at": "P38:$+1.8",
-              "dur": 1.6,
+              "dur": 0.6,
               "trigger": "z3",
               "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
-              "note": "3 帧：测试者的回答逐条打出（读图 4 秒里）"
+              "note": "第 4 条回答 No enterprise-SaaS look, but not bare either 写在第 4 行右边（读图 4 秒里）；四问四答齐了"
             }
           ],
           "sfx": [],
@@ -7948,6 +8036,17 @@
               "trigger": "z1",
               "asset": "新做：B2 纸条 770×180",
               "note": "纸条擦出"
+            },
+            {
+              "id": "I-4q",
+              "what": "访谈四问 + 测试者回答（对话示意）",
+              "change": "变化",
+              "how": "移位",
+              "at": "P39:missing",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：对话窗口 1150×458，四问各一层（逐条擦出），回答 3 帧打出；feel wrong 荧光笔一层",
+              "note": "窗口下面的简报纸条和三步进度标小纸条往下收起，给不问清单让位"
             },
             {
               "id": "I-swatch",
@@ -8053,7 +8152,7 @@
               "dur": 0.7,
               "trigger": "z1",
               "asset": "新做：文件页 730×662（浅色），四段各一层；Explicitly NOT built 印章一层；三条 no 逐条 3 帧",
-              "note": "文件页从左边滑进来（只有标题）"
+              "note": "文件页从左边滑进来（只有标题），长尾夹夹在页顶；FROM THE INTERVIEW 小纸条（四条回答）夹在文件页下半截（卡 09c）"
             }
           ],
           "sfx": [
@@ -8126,6 +8225,17 @@
             },
             {
               "id": "I-pmd",
+              "what": "PRODUCT.md 文件",
+              "change": "变化",
+              "how": "移位",
+              "at": "P40:explicitly-0.45",
+              "dur": 0.4,
+              "trigger": "z3",
+              "asset": "新做：文件页 730×662（浅色），四段各一层；Explicitly NOT built 印章一层；三条 no 逐条 3 帧",
+              "note": "夹在文件页下半截的访谈小纸条挪到页右上，珊瑚箭头从小纸条指进文件，给印章和三条 no 让位"
+            },
+            {
+              "id": "I-pmd",
               "what": "Explicitly NOT built 印章",
               "change": "出场",
               "how": "弹出",
@@ -8194,7 +8304,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：文件页 730×662（浅色），四段各一层；Explicitly NOT built 印章一层；三条 no 逐条 3 帧",
-              "note": "PRODUCT.md 往左挪到左栏，给 AGENTS.md 让位（它先单独占画面中间）"
+              "note": "文件页往左让 150，访谈小纸条收起，给 our tip 贴纸和 AGENTS.md 便签让位"
             },
             {
               "id": "I-tip",
@@ -8596,7 +8706,7 @@
               "dur": 1.4,
               "trigger": "z1",
               "asset": "新做：中黑细线图 640×321（按描线画出），冲高处珊瑚圈一层；角上加 Illustration 小字",
-              "note": "平线慢慢画出，到 raise 时一下冲高；先低 80 画在 J2 中间（卡 09b），J08 表格滑上来时一起往上让位"
+              "note": "信号线 1.6 倍画出占 J2 画面（左上月亮 quiet the rest of the time、底下一支铅笔、冲高处一只警铃，借 J-quiet、J-loud 和样片铅笔，卡 09c）"
             },
             {
               "id": "J-signal",
@@ -8607,7 +8717,7 @@
               "dur": 0.4,
               "trigger": "z2",
               "asset": "新做：中黑细线图 640×321（按描线画出），冲高处珊瑚圈一层；角上加 Illustration 小字",
-              "note": "珊瑚圈圈住冲高处"
+              "note": "冲高处珊瑚圈圈住，警铃亮出"
             }
           ],
           "sfx": [],
@@ -8735,7 +8845,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：中黑细线图 640×321（按描线画出），冲高处珊瑚圈一层；角上加 Illustration 小字",
-              "note": "信号线往上挪 80 回原位，给表格让位（它先单独占画面中间）"
+              "note": "信号线缩回 1.0 倍、回右上原位，月亮、铅笔和警铃收起，给候选表让位"
             }
           ],
           "sfx": [
@@ -9137,7 +9247,7 @@
               "dur": 0.6,
               "trigger": "z2",
               "asset": "新做：线稿 640×334；划线一层",
-              "note": "废纸篓和纸团画出（卡 09b：从 toss 提前到 website 说完，论证纸条不单独停 3.6 秒）"
+              "note": "废纸篓和纸团 1.5 倍画在论证纸条下面（卡 09c：占 J3 画面中间，从 toss 提前到 website 说完），J17 灯塔光束出来时缩回右边原位；纸篓旁贴一张带星的 THE BOLD IDEA 小纸条（a page that feels like a lighthouse，不许因为太大胆扔掉），J17 时一起收起"
             }
           ],
           "sfx": [],
@@ -9243,6 +9353,17 @@
               "trigger": "z1",
               "asset": "新做：线稿 230×237，3 帧光束",
               "note": "3 帧光束一闪一闪"
+            },
+            {
+              "id": "J-toss",
+              "what": "废纸篓：揉皱的 too bold 纸团 + 珊瑚 ✗ not allowed",
+              "change": "变化",
+              "how": "移位",
+              "at": "P46:flashing",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：线稿 640×334；划线一层",
+              "note": "废纸篓从 1.5 倍缩回右边原位，给灯塔光束、夜色和示警波纹让位"
             },
             {
               "id": "J-night",
@@ -11781,7 +11902,7 @@
               "dur": 0.6,
               "trigger": "z2",
               "asset": "新做：两根中黑细框时长条（短条 60 高、长条 420 高，各 120 宽）+ 两个标签，长条单独一层从底边长出",
-              "note": "坐标线和短条 2 min 在开场时的位置画出（回访）；整组先摆在画面中间（离开右边原位 300，卡 09b），M07 说到 from the interview 时滑回原位"
+              "note": "坐标线和短条 2 min 1.45 倍画在清单板右边（回访）；短条上方摆样片的秒表道具（卡 09c），M07 说到 from the interview 前缩回开场时的位置"
             }
           ],
           "sfx": [],
@@ -11858,7 +11979,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：两根中黑细框时长条（短条 60 高、长条 420 高，各 120 宽）+ 两个标签，长条单独一层从底边长出",
-              "note": "时长条整组滑回开场时的位置，给 interview → reviews 纸条让位（它先单独占画面中间）"
+              "note": "时长条缩回 1.0 倍滑回开场时的位置，秒表收起，给 interview → reviews 纸条让位"
             }
           ],
           "sfx": [
