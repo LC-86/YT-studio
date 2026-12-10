@@ -1,7 +1,7 @@
 // 开渲前的停帧探针：用渲染要用的同一个浏览器开一页空白页，数 requestAnimationFrame 帧数。
 // 2026-12-10 本机两次出现所有 headless-shell 一帧不发（定时器照走），渲染干等超时、反复拉浏览器；原因不明，重启才好。
 // 只起一次、不重试；结束时只杀本次起的这一组进程。
-import {spawn} from "node:child_process";
+import {spawn, spawnSync} from "node:child_process";
 import {mkdtempSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
@@ -141,6 +141,14 @@ export const probeRaf = async (chromeMode: ChromeMode = "headless-shell"): Promi
 /** 没通过时给人看的话；通过返回 undefined */
 export const probeProblem = (r: ProbeResult): string | undefined => {
   if (r.verdict === "PASS") return undefined;
+  if (process.platform === "darwin" && r.verdict === "STALLED" && r.frames === 0) {
+    const query = spawnSync("/usr/bin/osascript", ["-l", "JavaScript", "-e",
+      'ObjC.import("CoreGraphics"); $.CGDisplayIsAsleep($.CGMainDisplayID())'],
+      {encoding: "utf8", timeout: 2000});
+    const value = query.status === 0 ? query.stdout.trim() : "";
+    const state = value === "1" ? "已息屏" : value === "0" ? "已亮屏" : "未知";
+    return `本机渲染浏览器停帧（rAF 0 帧），主显示器状态：${state}。若本机处于息屏/锁屏，CVDisplayLink 会暂停导致 rAF 0 帧，请亮屏或配合 caffeinate 重试。探针：${PROBE_COMMAND}`;
+  }
   const what = r.verdict === "STALLED" ? `停帧（rAF ${r.frames} 帧）` : `起不来（${r.error}）`;
   return `本机渲染浏览器${what}，需要重启电脑后再渲；探针：${PROBE_COMMAND}`;
 };

@@ -54,7 +54,12 @@ describe("停帧探针", {timeout: 60_000}, () => {
     process.env.RAYCHUI_RAF_BROWSER = browser;
     const r = await probeRaf();
     expect(r).toMatchObject({verdict: "STALLED", frames: 0});
-    expect(probeProblem(r)).toContain("本机渲染浏览器停帧（rAF 0 帧），需要重启电脑后再渲；探针：");
+    const problem = probeProblem(r);
+    expect(problem).toContain("本机渲染浏览器停帧（rAF 0 帧）");
+    if (process.platform === "darwin") {
+      expect(problem).toMatch(/主显示器状态：(已息屏|已亮屏|未知)/);
+      expect(problem).toContain("请亮屏或配合 caffeinate 重试");
+    }
     expect(launches()).toHaveLength(1);
     expect(alive(launches()[0]!)).toBe(false);
   });

@@ -11,7 +11,8 @@ try {
   });
   const body = await res.json();
   if (!res.ok) throw new Error(body.error?.message ?? `HTTP ${res.status}`);
-  console.log(`已撤销登记 ${body.id}`);
+  const registeredAt = new Date(body.registeredAt).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" });
+  console.log(`已撤销登记 ${body.id}\n成片：${body.videoPath}\nSHA-256：${body.sha256}\n登记时间（北京时间）：${registeredAt}`);
 } catch (e) {
   console.error((e as Error).message);
   process.exit(1);

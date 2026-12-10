@@ -46,11 +46,21 @@ class RepoRulesTest(unittest.TestCase):
         self.write("tools/example.py", "# content branch")
         self.run_check(1, "tools/example.py:1: 内容分支禁改工具或底座")
 
+    def mapping_fixture(self, prefixes):
+        ci = (HERE.parent / "ci.sh").read_text(encoding="utf-8")
+        start = ci.index('  "$register"')
+        end = ci.index("\n}", start)
+        self.write("tools/ci.sh", ci[:start] + '  "$register" 新检查 new_check "样例" ' + prefixes + ci[end:ci.index("ALL_REASON=")])
+
     def test_new_quick_group_requires_path_prefix(self):
-        ci = (HERE.parent / "ci.sh").read_text(encoding="utf-8").split('\nRAY="', 1)[0]
-        extra_group = '  "$register" 新检查 new_check "测试未登记的检查组"\n'
-        self.write("tools/ci.sh", ci.replace('  local register="$1"\n', '  local register="$1"\n' + extra_group))
-        self.run_check(1, "tools/ci.sh:1: 快检组 新检查 缺少路径前缀")
+        self.mapping_fixture("")
+        self.run_check(1, "快检组 新检查 缺少路径前缀")
+
+    def test_mapping_requires_existing_paths(self):
+        self.mapping_fixture("tools/ tools/ci.sh")
+        self.run_check(0)
+        self.mapping_fixture("tools/ tools/dead/")
+        self.run_check(1, "tools/dead/")
 
     def test_package_playwright_flag(self):
         self.write("package.json", '{\n  "scripts": {"e2e": "playwright test --headed"}\n}\n')

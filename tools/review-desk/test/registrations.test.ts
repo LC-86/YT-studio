@@ -393,15 +393,32 @@ describe("登记命令", () => {
   const cli = join(dirname(fileURLToPath(import.meta.url)), "..", "cli", "register.ts");
   const tsx = join(dirname(fileURLToPath(import.meta.url)), "..", "node_modules", ".bin", "tsx");
   // 必须异步：服务和测试在同一个进程里，同步等待命令会把服务堵住
-  const run = async (args: string[], url: string) => {
+  const run = async (args: string[], url: string, command = cli) => {
     try {
-      const { stdout, stderr } = await promisify(execFile)(tsx, [cli, ...args], { encoding: "utf8", env: { ...process.env, REVIEW_DESK_URL: url } });
+      const { stdout, stderr } = await promisify(execFile)(tsx, [command, ...args], { encoding: "utf8", env: { ...process.env, REVIEW_DESK_URL: url } });
       return { status: 0, stdout, stderr };
     } catch (e) {
       const x = e as { code: number; stdout: string; stderr: string };
       return { status: x.code, stdout: x.stdout, stderr: x.stderr };
     }
   };
+
+  it("撤销命令只接受单条登记标识，并输出成片摘要", async () => {
+    const t = await boot();
+    const reg = await (await t.register()).json();
+    const command = join(dirname(cli), "withdraw.ts");
+    for (const args of [[], ["ep01"], [reg.id, reg.id]]) {
+      expect((await run(args, t.url(), command)).status).toBe(2);
+    }
+    expect((await t.call("POST", "/api/registrations/ep01/withdraw")).ok).toBe(false);
+    expect(await t.list()).toHaveLength(1);
+    const result = await run([reg.id], t.url(), command);
+    expect(result.status, result.stderr).toBe(0);
+    for (const value of [reg.id, reg.videoPath, reg.sha256,
+      new Date(reg.registeredAt).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })]) {
+      expect(result.stdout).toContain(value);
+    }
+  });
 
   it("成功：打印登记标识，退出码 0；列表里出现；重复登记打印同一标识", async () => {
     const t = await boot();
