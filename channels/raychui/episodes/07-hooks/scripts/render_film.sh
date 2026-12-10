@@ -10,7 +10,7 @@ TMP="${RAYCHUI_TMP:-/Volumes/MySSD/80-Runtime/tmp}/ep07-render"
 mkdir -p "$TMP"
 RAW="$TMP/${NAME%.mp4}.raw.mp4"
 OUT="$RAYCHUI_MEDIA_ROOT/episodes/07-hooks/film/$NAME"
-(cd "$EP/../../stage" && npm run --silent render -- --data "$EP/data-final" --assets "$RAYCHUI_MEDIA_ROOT" --out "$RAW")
-uv run --quiet --with numpy python -I "$EP/scripts/mix.py" "$EP/data-final" "$RAW" "$OUT"
+(cd "$EP/../../stage" && npm run --silent render -- --data "$EP/${DATA:-data-final}" --assets "$RAYCHUI_MEDIA_ROOT" --out "$RAW")
+uv run --quiet --with numpy python -I "$EP/scripts/mix.py" "$EP/${DATA:-data-final}" "$RAW" "$OUT"
 rm -f "$RAW"
 (cd "$RAYCHUI_MEDIA_ROOT" && shasum -a 256 "episodes/07-hooks/film/$NAME")

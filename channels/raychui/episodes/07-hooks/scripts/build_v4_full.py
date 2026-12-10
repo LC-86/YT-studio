@@ -7,6 +7,7 @@
 之后 `npm run outro` 接片尾输出 data-v4/。
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -25,6 +26,124 @@ from v4_c8 import c8  # noqa: E402
 from v4_end import end  # noqa: E402
 
 DUR = 642.85
+
+
+SAMPLES = [(147.80, 209.80), (280.30, 381.90)]  # 样段原样，不动
+PLANE_SEG = (604.90, 609.30)                   # 纸飞机段镜头在 v4_end 里单独排
+
+
+def ease_cubic(p):
+    return 4 * p ** 3 if p < 0.5 else 1 - (-2 * p + 2) ** 3 / 2
+
+
+def zig_at(path, t):
+    if t <= path[0][0]:
+        return path[0][1:3]
+    for a, b in zip(path, path[1:]):
+        if t <= b[0]:
+            u = (t - a[0]) / (b[0] - a[0])
+            return a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u
+    return path[-1][1:3]
+
+
+def fit_walks(cam, path, lead=25, trail=100):
+    """镜头 cubic 移动、小炸匀速走，中途会错开（小炸出画）。每段 cubic 移动找最小的 λ，
+    把进度曲线换成 (1−λ)·cubic + λ·匀速，按 0.1 秒采成 linear 关键帧，直到小炸身体框
+    （脚底 x±100、y −300…+10）一直在取景里。走路时实际脚底比直线插值最多落后约 72，
+    所以身后一侧留 trail=100、前面一侧留 lead=25。不需要改的段保持卡上的 cubic 原样
+    （样段里只有 B 328.80→333.40 这一段会被改）。"""
+
+    def over(a, b, lam):
+        """按留白算的最大越界量（≤0 表示留白也够）。"""
+        worst = -1e9
+        for k in range(1, int((b[0] - a[0]) * 60)):
+            t = a[0] + k / 60
+            u = k / 60 / (b[0] - a[0])
+            p = (1 - lam) * ease_cubic(u) + lam * u
+            x, y, sc = (a[j] + (b[j] - a[j]) * p for j in (1, 2, 3))
+            zx, zy = zig_at(path, t)
+            dx = zig_at(path, t + 0.05)[0] - zig_at(path, t - 0.05)[0]
+            ml = trail if dx > 0.5 else lead          # 往右走时身后是左边
+            mr = trail if dx < -0.5 else lead
+            hw, hh = 960 / sc, 540 / sc
+            worst = max(worst, (x - hw) - (zx - 100 - ml), (zx + 100 + mr) - (x + hw),
+                        (y - hh) - (zy - 300 - lead), (zy + 10 + lead) - (y + hh))
+        return worst
+
+    def bad(a, b, lam):
+        return over(a, b, lam) > 0
+
+    out = [cam[0]]
+    for a, b in zip(cam, cam[1:]):
+        moving = b[1:4] != a[1:4] and len(b) > 4 and b[4] == "cubic"
+        if not moving or (a[0] < PLANE_SEG[1] and b[0] > PLANE_SEG[0]) or not bad(a, b, 0):
+            out.append(b)
+            continue
+        # 小炸常比镜头早 0.2 秒起步：前一段是停住时，允许镜头最多提前 0.3 秒起步
+        can_shift = len(out) >= 2 and out[-2][1:4] == a[1:4]
+        found = None
+        for shift in ([0, 0.1, 0.2, 0.3] if can_shift else [0]):
+            a2 = (round(a[0] - shift, 3),) + tuple(a[1:4])
+            if can_shift and a2[0] <= out[-2][0]:
+                break
+            lam = next((l / 20 for l in range(0 if shift else 1, 21) if not bad(a2, b, l / 20)), None)
+            if lam is not None:
+                found = (shift, lam, a2)
+                break
+        if found is None:
+            # 留白给不满时取越界最小的一组；只要不超过前侧留白（身体框本身仍在画里）就接受，交给入画检查复核
+            cands = [(over((round(a[0] - sh, 3),) + tuple(a[1:4]), b, l / 20), sh, l / 20)
+                     for sh in ([0, 0.1, 0.2, 0.3] if can_shift else [0]) for l in range(21)
+                     if not can_shift or round(a[0] - sh, 3) > out[-2][0]]
+            ov, sh, lam = min(cands)
+            if ov > lead:
+                sys.exit(f"镜头 {a[0]}–{b[0]}：提前起步、改成匀速也挡不住小炸出画（最少越界 {ov:.0f}）")
+            found = (sh, lam, (round(a[0] - sh, 3),) + tuple(a[1:4]))
+            print(f"  镜头 {a[0]}–{b[0]}：留白只剩 {lead - ov:.0f}")
+        shift, lam, a = found
+        out[-1] = a
+        n = max(2, round((b[0] - a[0]) / 0.1))
+        for i in range(1, n):
+            u = i / n
+            p = (1 - lam) * ease_cubic(u) + lam * u
+            out.append((round(a[0] + (b[0] - a[0]) * u, 3), *(round(a[j] + (b[j] - a[j]) * p, 4 if j == 3 else 0) for j in (1, 2, 3)), "linear"))
+        out.append(b[:4] + ("linear",))
+        print(f"  镜头 {a[0]}–{b[0]}：提前 {shift} 秒、λ={lam}")
+    return out
+
+SAFE_TRACKS = {"opacity", "translateX", "translateY"}
+ALL_TRACKS = ("opacity", "translateX", "translateY", "scale", "rotate", "wipe")
+
+
+def group_same(st):
+    """同一站里同一时刻、同样入场（只有淡入/位移，show、z 也相同）的几个顶层元素并成一组一起出：
+    画面不变，事件密度少算几个（主编定的方案 A）。"""
+    d = st.d
+    seen = {}
+    for e in d["elements"]:
+        tr = {k: e[k] for k in ALL_TRACKS if isinstance(e.get(k), dict)}
+        if not tr or not set(tr) <= SAFE_TRACKS:
+            continue
+        key = json.dumps([tr, e.get("show"), e.get("z")], sort_keys=True)
+        seen.setdefault(key, []).append(e)
+    for key, es in seen.items():
+        if len(es) < 2:
+            continue
+        tr, show, z = json.loads(key)
+        g = {"type": "group", "id": "+".join(e["id"] for e in es), "x": 0, "y": 0,
+             "width": d["region"]["width"], "height": d["region"]["height"], "children": [], **tr}
+        if show is not None:
+            g["show"] = show
+        if z is not None:
+            g["z"] = z
+        i = d["elements"].index(es[0])
+        for e in es:
+            for k in list(tr) + ["show", "z"]:
+                e.pop(k, None)
+            d["elements"].remove(e)
+            g["children"].append(e)
+        d["elements"].insert(i, g)
+        print(f"  并组：{g['id']}")
 
 
 def stitch(name, parts, tkey=0):
@@ -56,6 +175,7 @@ def main():
 
     cam = stitch("镜头", [cam_o, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, came])
     path = stitch("路线", [path_o, path1, path2, path3, path4, path5, path6, path7, path8, pathe])
+    cam = fit_walks(cam, path)
     acts = [a for g in (act_o, act1, act2, act3, act4, act5, act6, act7, act8, acte) for a in g]
     for a, b in zip(acts, acts[1:]):
         if abs(a[1] - b[0]) > 1e-6:
@@ -69,6 +189,8 @@ def main():
     route = {"version": 1, "duration": DUR, "frame": {"width": 1920, "height": 1080}, "camera": camera(cam), "zig": z,
              "audio": [{"src": NARR, "at": 0, "from": 0, "end": 640.78}], "sfx": sfx_list(sfx)}
     stations = st_o + st1 + st2 + st3 + st4 + st5 + st6 + st7 + st8 + ste
+    for st in st_o + st1 + st2 + st4 + st6 + st7 + st8 + ste:  # 样段两章（st3、st5）不动
+        group_same(st)
     write("data-v4-pre", canvas(stations), route, words(1, 218), out=EP / "data-v4-pre")
     print(f"站点 {len(stations)}、镜头关键帧 {len(cam)}、路线关键帧 {len(path)}、动作 {len(acts)}、音效 {len(sfx)}")
 

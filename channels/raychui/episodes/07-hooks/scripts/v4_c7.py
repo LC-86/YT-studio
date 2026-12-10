@@ -39,8 +39,11 @@ def c7():
         t0 = 529.90 + 0.7 * i
         loop += ([(t0, 0)] if i == 0 else []) + [(t0 + 0.2, -150, "cubic"), (t0 + 0.35, -230), (t0 + 0.5, -150), (t0 + 0.7, 0, "cubic")]
     cy = keys((522.07, 0), (522.70, 0), (523.00, -20, "cubic"), (523.30, 0, "cubic"), (526.60, 0), (526.90, -20, "cubic"), (527.20, 0, "cubic"))
-    E(s.img("c7/cursor", 3650, 6830 - 70 + 0, eid="c7-cursor", opacity=keys((521.80, 0), (522.07, 1)), show=win((521.80, None)),
-            translateX=keys(*(cx + loop)), translateY=wave(4, 3, 524.42, 0.58, track=cy), z=2))
+    # 光标原地敲两下（524.42）放在外面一层组上：和走进走出分开，算一个独立的画面动作
+    cur = s.img("c7/cursor", 0, 0, eid="c7-cursor", local=True, opacity=keys((521.80, 0), (522.07, 1)), show=win((521.80, None)),
+                translateX=keys(*(cx + loop)), translateY=cy)
+    E(s.group("c7-cursor-tap", 3650, 6830 - 70, INFO["c7/cursor"]["w"], INFO["c7/cursor"]["h"], [cur],
+              translateY=wave(4, 3, 524.42, 0.58), z=2))
     E(s.img("c7/rev-front", 3260, 6300, eid="c7-rev-front", opacity=rv, show=win((520.70, None)), z=3))
     E(s.img("c7/bell", 3660, 6480, eid="c7-bell", opacity=app, z=2,
             rotate={"value": 0, "wave": {"fn": "sin", "freq": round(8 * 2 * math.pi, 3), "phase": 0, "from": T(500.34), "to": T(507.1),
@@ -72,9 +75,17 @@ def c7():
                 translateX=keys((t0, 0), (t0 + 0.3, (x1 - x0) * 0.3 + 30), (t0 + 0.6, (x1 - x0) * 0.7 - 30), (tl, x1 - x0, "cubic")),
                 rotate=keys((t0, 0), (t0 + 0.3, 35), (t0 + 0.6, -25), (tl, 10 + 30 * r.random()))))
         x, y = dings[i]
-        E(txt(s, f"c7-ding-{i + 1}", "DING!", x, y, "marker", 34 + (i * 7) % 11, rotate=(-8, 6, 3, -4, 8, -6, 2, -3, 7, -5)[i],
-              scale=keys((tl, 0.6), (tl + 0.08, 1.1, "cubic"), (tl + 0.15, 1, "cubic")), opacity=keys((tl, 0), (tl + 0.05, 1), (508.30, 1), (508.60, 0)),
-              show=win((tl, 508.65)), z=5))
+        rot = (-8, 6, 3, -4, 8, -6, 2, -3, 7, -5)[i]
+        if i in (5, 7):
+            continue  # 和下一个一起弹（卡 §16 退路：后 5 个两两合并）
+        pop_kw = dict(scale=keys((tl, 0.6), (tl + 0.08, 1.1, "cubic"), (tl + 0.15, 1, "cubic")), opacity=keys((tl, 0), (tl + 0.05, 1), (508.30, 1), (508.60, 0)),
+                      show=win((tl, 508.65)), z=5)
+        if i in (6, 8):
+            pair = [txt(s, f"c7-ding-{j + 1}", "DING!", dings[j][0], dings[j][1], "marker", 34 + (j * 7) % 11, rotate=(-8, 6, 3, -4, 8, -6, 2, -3, 7, -5)[j])
+                    for j in (i - 1, i)]
+            E(s.group(f"c7-ding-{i}-{i + 1}", s.x0, s.y0, s.w, s.h, pair, style={"transformOrigin": f"{(dings[i - 1][0] + x) / 2 - s.x0 + 60}px {(dings[i - 1][1] + y) / 2 - s.y0 + 20}px"}, **pop_kw))
+            continue
+        E(txt(s, f"c7-ding-{i + 1}", "DING!", x, y, "marker", 34 + (i * 7) % 11, rotate=rot, **pop_kw))
     # 小漏斗 + 窄扇面 + 两片被弹开的叶子
     E(s.img("c7/funnel-mini", 3560, 6470, eid="c7-funnel", z=3, translateX=spring(509.22, 80, 0), opacity=fade_in(509.22, 0.15)))
     E(s.path("c7-fan-narrow", [(dashes(3680, 6560, 3300, 6860, 14, 10), CORAL, 4, wipe(509.40, 0.4)), (dashes(3680, 6560, 3600, 6900, 14, 10), CORAL, 4, wipe(509.40, 0.4))], z=2))

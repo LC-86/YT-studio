@@ -96,12 +96,12 @@ def c6():
     nums, uls = [], []
     for j, i in enumerate(bb["nots"]):
         x0, y, x1 = bb["lines"][i]
-        t = 460.62 + 0.26 * j
-        nums.append(txt(w, f"c6-num{j + 1}", str(j + 1), x1 + 6, y - 26, "marker", 22, local=True,
-                        opacity=keys((t, 0), (t + 0.1, 1), (466.88, 1), (467.40, 0)), scale=keys((t, 1.4), (t + 0.15, 1, "cubic"))))
+        t = 460.62  # 卡 §16 退路（事件密度）：7 个编号连同下划线一次全出
+        nums.append(txt(w, f"c6-num{j + 1}", str(j + 1), x1 + 6, y - 26, "marker", 22, local=True))
         uls.append((hand_d([(x0, y + 5), (x1, y + 4)], 30 + j, .5, 12), CORAL, 3, wipe(t, 0.15)))
     pk.append(local_path("c6-ul", 420, 520, uls, opacity=keys((466.88, 1), (467.40, 0))))
-    pk += nums
+    pk.append(w.group("c6-nums", 0, 0, 420, 520, nums, opacity=keys((460.62, 0), (460.72, 1), (466.88, 1), (467.40, 0))))
+    pk[-1]["x"], pk[-1]["y"] = 0, 0
     x0, y4, x1 = bb["lines"][3]
     pk.append(local_path("c6-pencil", 420, 520, [(hand_d([(x0, y4 - 6), (x1, y4 - 9)], 44, 1.6, 8), MUTED, 3, wipe(474.94, 0.4))]))
     for k, (X, Y) in enumerate(((60, -6), (350, -8))):

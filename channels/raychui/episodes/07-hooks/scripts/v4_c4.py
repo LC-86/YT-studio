@@ -114,15 +114,15 @@ def c4():
 
     # 尾：分层插线板（样段 B 的 ctx-strip 交接前由它演）
     t = Station("c4-tail", "C4 尾：分层插线板（交接前）", 12850, 4300, 14350, 5100)
+    t.d["z"] = 1  # 整站压在样段 ctx 站上面：样段里腿/线画在卡/插线板下面，分层件也得这样，交接才对得上
     E = t.add
     show = win((0, HAND))
     E(t.img("c4/strip-base", 13150, 4885, eid="c4-strip-base", show=show, translateY=spring(267.30, 30, 0), opacity=fade_in(267.30, 0.2)))
-    for i, tp in enumerate((267.65, 268.29, 269.38, 270.34, 270.86)):
-        kw = {"translateY": spring(tp, -20, 0), "opacity": fade_in(tp, 0.25)}
-        if i == 0:
-            kw["scale"] = keys((279.12, 1), (279.32, 1.08, "cubic"), (279.52, 1, "cubic"))
-            kw["style"] = {"transformOrigin": origin("c4/strip-plug-0", 84, 32)}
-        E(t.img(f"c4/strip-plug-{i}", 13150, 4885, eid=f"c4-strip-plug-{i}", show=show, **kw))
+    E(t.img("c4/strip-plug-0", 13150, 4885, eid="c4-strip-plug-0", show=show, translateY=spring(267.65, -20, 0), opacity=fade_in(267.65, 0.25),
+            scale=keys((279.12, 1), (279.32, 1.08, "cubic"), (279.52, 1, "cubic")), style={"transformOrigin": origin("c4/strip-plug-0", 84, 32)}))
+    # 卡 §16 退路（事件密度）：command 单独插，其余四个 268.29 一起插（四层同尺寸同位置，整组动和各自动一样）
+    E(t.group("c4-strip-plugs", t.x0, t.y0, t.w, t.h, [t.img(f"c4/strip-plug-{i}", 13150, 4885, eid=f"c4-strip-plug-{i}") for i in range(1, 5)],
+              show=show, translateY=spring(268.29, -20, 0), opacity=fade_in(268.29, 0.25)))
     cables = [keys((271.86 + 0.14 * i, 0), (272.36 + 0.14 * i, 1)) for i in range(4)] + [keys((276.73, 0), (277.18, 1))]
     enter = {
         "ctx-cables": {"draw": cables},
