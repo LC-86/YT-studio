@@ -36,6 +36,11 @@ class CheckPrompts(unittest.TestCase):
         self.assertEqual(rc, 1, out)
         self.assertIn("11-样例.md:3", out)
 
+    def test_scans_subdirectories(self):
+        rc, out = run(FIX / "nested", "--allow", FIX / "empty-allow.json")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("optional/样例.md:4: 出现「录屏」", out)
+
     def test_stale_allow_entry_fails(self):
         rc, out = run(FIX / "ok", "--allow", FIX / "allowed" / "allow.json")
         self.assertEqual(rc, 1, out)

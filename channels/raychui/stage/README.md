@@ -40,14 +40,14 @@ npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目�
 npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
-npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
+npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（可选 Shorts 步骤），见下「竖版 Shorts」
 npm run anchors  -- check|compile|lift|align|stretch …            # 见下「锚点编译器」
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
 **渲染排队、并发、浏览器模式**（`render`、`previz`、`short -- make` 都适用）：
 
-- 超过 1800 帧（30 秒）的渲染自动进本机整片队列，同时只渲一条；短段和静帧不排。整片放后台跑，位置和进度用仓库根的 `tools/render-queue/render-queue status` 看。重渲要不要插队见仓库根 `AGENTS.md`「渲染排队」。
+- 超过 1800 帧（30 秒）的渲染自动进本机整片队列，同时只渲一条；短段和静帧不排。整片放后台跑，位置和进度用仓库根的 `tools/render-queue/render-queue status` 看。重渲要不要插队见仓库根 `skills/yt-render/SKILL.md`。
 - 整片的并发由队列定，传了 `--concurrency` 会被忽略；这个参数只对不排队的短渲染有效（默认 2，最高 4）。
 - 出成片不设 `RAYCHUI_RENDER_CHROME_MODE`：`chrome-for-testing` 是测试做逐像素比对用的软件绘制模式。
 
@@ -89,7 +89,7 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 
 ### 竖版 Shorts
 
-流程第 12 步把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道规定用**分区版式**（设计里写 `zones`，见下）；版式、上区、字幕、片尾引导和声音的规定见频道档案「Shorts」，做法见 `prompts/12-Shorts竖版.md` 第 3 节。
+可选 Shorts 步骤（`workflows/optional/shorts.md`）把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道规定用**分区版式**（设计里写 `zones`，见下）；版式、上区、字幕、片尾引导和声音的规定见频道档案「Shorts」，做法见 `prompts/12-Shorts竖版.md` 第 3 节。
 
 ```bash
 npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>          # 这一段里镜头看过的站点、顶层元素（画布坐标、出现和看得见的时刻、移入和移动的起止）、小炸位置和 to 时的位置朝向

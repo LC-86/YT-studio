@@ -1,6 +1,6 @@
 # youtube-research：关键词调研和搜索结果页对比
 
-流程层工具，第 0 步（选题取证）和第 11 步（发布包关键词）用。只读 YouTube 的公开页面：不登录、不用 API 密钥、不花钱。浏览器一律无头运行，不弹窗口。
+流程层工具，`workflows/00-discover.md`（选题取证）和 `workflows/04-publish-retro.md`（发布包关键词）用。只读 YouTube 的公开页面：不登录、不用 API 密钥、不花钱。浏览器一律无头运行，不弹窗口。
 
 依赖审片工作台已装的 Playwright。新检出先运行：
 

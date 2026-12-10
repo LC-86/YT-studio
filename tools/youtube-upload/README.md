@@ -1,6 +1,6 @@
 # 用 YouTube Data API 上传一期
 
-按期目录 `publish/upload.json`（由流程第 13 步 `prompts/13-上传.md` 从《发布包.md》第 4、5、12 节和《Shorts.md》第 6、7 节生成）上传：一律**私享 + 定时公开**（`publishAt`）。只用 Python 标准库。
+按期目录 `publish/upload.json`（由 `workflows/04-publish-retro.md` 的上传一节从《发布包.md》和《Shorts.md》生成）上传：一律**私享 + 定时公开**（`publishAt`）。只用 Python 标准库。
 
 ```bash
 M=channels/raychui/episodes/01-page-three/publish/upload.json
