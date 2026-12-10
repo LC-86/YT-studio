@@ -99,7 +99,8 @@ MOCKUPS = {
         "brand": "Pocketwise",
         "kicker": "A SMALL BUDGETING TOOL",
         "headline": ["Where did this", "month's money go?"],
-        "phone": {"time": "9:41", "line": "can't be reached"},
+        "url": "localhost:3000",  # Y6 第 1 轮：Sam 发出去的就是这个地址，主图地址栏要一致
+        "phone": {"time": "9:41", "label": "CAN'T OPEN PAGE", "line": "can't connect to server", "buttons": False},
         "features": ["Log in", "Track spending", "Ask AI to explain"],
         "pricing": 3,
     }
@@ -109,11 +110,11 @@ STATIONS = [
     {"id": "H", "template": "hook", "data": {
         "title": "WORKS ON MINE", "highlight": "MINE",
         "hero": {"mockup": "budget", "revealAt": "P01:built"},
-        "slip": {"title": "THE LINK", "lines": ["localhost:3000", "Sent to a friend", "Can't be reached"], "linesAt": ["P01:sent", "P01:friend's"], "phoneIcon": True},
+        "slip": {"title": "THE LINK", "lines": ["localhost:3000", "Sent to a friend", "Can't be reached"], "linesAt": ["P01:sent", "P01:friend's"]},
         "key": {"text": "WON'T OPEN", "at": "P01:load"},
         "notes": [{"target": "phone", "at": "P01:phone"}, {"target": "cards", "at": "P02:link"}],
         "grow": "P02:anyone",
-        "twist": {"text": "DEPLOY", "at": "P02:deploy", "shrinkAt": "P02:No"},
+        "twist": {"text": "12 MINUTES", "at": "P02:deploy", "shrinkAt": "P02:No"},  # T7：标题 A 的 12 前 15 秒要出现
         "question": {"text": "OFF MOST OF THE TIME?", "highlight": "OFF", "at": "P02:setup", "highlightAt": "P02:computer"},
     }},
     steps("C1", None, ("SAM'S APP", "P03:beginners"), "P03:all",
@@ -129,8 +130,8 @@ STATIONS = [
           ring={"at": "P05:common"},
           ask=ask("= GOOGLE.COM?", "GOOGLE.COM?", "P05:localhost", "P05:like"),
           revisit={"index": 1, "growAt": "P05:used", "strikeAt": "P05:copying", "shrinkAt": "P05:sharing"}),
-    steps("C1c", "上一站打不开的提示：localhost 到底指哪台设备", ("LOCALHOST", "P06:when"), "P06:browser",
-          [st("1", "ASKS ITSELF", "ask-self", "P06:turns", "P06:asks", "pop"),
+    steps("C1c", "上一站打不开的提示：localhost 到底指哪台设备", ("LOCALHOST", "P06:when"), "P06:type",
+          [st("1", "ASKS ITSELF", "ask-self", "P06:doesn't", "P06:asks", "pop"),
            st("2", "DOOR 3000: OPEN", "door3000", "P06:door", "P06:yes", "slide"),
            st("3", "CLOSE IT: GONE", "term-close", "P06:terminal", "P06:Close", "flip")]),
     {"id": "S1", "template": "scoreboard", "links": "上一站的 3000 号门：换到朋友手机上再问一次", "data": {
@@ -145,7 +146,7 @@ STATIONS = [
           [st("1", "A DEV RUNS IT", "dev-friend", "P08:developer", "P08:themselves", "pop"),
            st("2", "ENGINEER'S WAY", "install-list", "P08:engineer's", "P08:keys", "slide"),
            st("3", "KEY = PASSWORD", "api-key", "P08:basically", "P08:model", "flip")],
-          chapter=(2, "OPEN A RESTAURANT", "P08:project", "P08:folder"),
+          chapter=(2, "OPEN A RESTAURANT", "P08:folder", "P08:and"),
           ask=ask("TAP A LINK?", "TAP", "P08:taps", "P08:installs"),
           ring={"at": "P08:zero"},
           revisit={"index": 0, "growAt": "P08:actually", "strikeAt": "P08:different", "shrinkAt": "P08:Someone"}),
@@ -157,7 +158,7 @@ STATIONS = [
         ],
         "vsAt": "P09:walking",
     }},
-    steps("C2b", "上一站的餐厅：开起来要三件事，先说第一件", ("THREE THINGS", "P10:takes"), "P10:three",
+    steps("C2b", "上一站的餐厅：开起来要三件事，先说第一件", ("THREE THINGS", "P10:three"), "P10:things",
           [st("1", "OPEN 24/7", "store247", "P10:Rent", "P10:closes", "pop"),
            st("1", "A SERVER", "server", "P10:server", "P10:people", "slide"),
            st("1", "STAYS AWAKE", "awake", "P10:closed", "P10:midnight", "flip")],
@@ -197,14 +198,14 @@ STATIONS = [
            st("3", "TO THE KITCHEN", "orders", "P17:math", "P17:spending", "flip")],
           ring={"at": "P17:spending+0.15"},
           ask=ask("THEY SEE IT?", "SEE", "P17:never", "P17:see#4")),
-    steps("C5", None, ("A DISPLAY COUNTER", "P18:counter"), "P18:purely",
+    steps("C5", None, ("A DISPLAY COUNTER", "P18:that's"), "P18:purely",
           [st("1", "STATIC SITES", "static4", "P18:static", "P18:game", "pop"),
            st("2", "SET WHEN BUILT", "counter", "P18:content", "P18:look", "slide"),
            st("3", "NO SERVER MATH", "no-math", "P18:server", "P18:them", "flip")],
-          chapter=(5, "NO KITCHEN NEEDED", "P18:only", "P18:nice"),
+          chapter=(5, "NO KITCHEN NEEDED", "P18:nice", "P18:counter"),
           ring={"at": "P18:them+0.8"}),
     steps("C5b", "上一站的静态网站：怎么让全世界都打开得快", ("CDN", "P19:CDN"), "P19:delivery",
-          [st("1", "COPIES WORLDWIDE", "cdn", "P19:copies", "P19:world", "pop"),
+          [st("1", "COPIES WORLDWIDE", "cdn", "P19:network", "P19:world", "pop"),
            st("2", "TAIWAN", "taiwan", "P19:Taiwan", "P19:Taiwan#2", "slide"),
            st("3", "THE US", "us", "P19:US", "P19:US#2", "flip")],
           ring={"at": "P19:US#2+0.3"}),
@@ -213,14 +214,14 @@ STATIONS = [
            st("2", "ALL EMPTY", "checklist", "P20:login", "P20:static#3", "slide"),
            st("3", "NEEDS A BACK END", "needs-kitchen", "P20:Users", "P20:saved", "flip")],
           ring={"at": "P20:saved+0.3"}),
-    steps("C6", None, ("FULL-STACK", "P21:full-stack"), "P21:dining",
-          [st("1", "ONE ROOM", "diner", "P21:kitchen#2", "P21:room#2", "pop"),
+    steps("C6", None, ("FULL-STACK", "P21:full-stack"), "P21:full-stack+0.6",
+          [st("1", "ONE ROOM", "diner", "P21:dining", "P21:room#2", "pop"),
            st("2", "NEXT.JS", "nextjs", "P21:Next.js", "P21:database", "slide"),
            st("3", "EASIEST", "easy-deploy", "P21:easiest", "P21:hand", "flip")],
           chapter=(6, "ONE PROJECT OR TWO?", "P21:first", "P21:called"),
           ring={"at": "P21:hand+0.12"}),
     steps("C6b", "上一站的「一间屋」：另一种是分成两栋楼", ("SEPARATE", "P22:screens"), "P22:works",
-          [st("1", "A REQUEST", "request", "P22:When", "P22:kitchen", "pop"),
+          [st("1", "A REQUEST", "request", "P22:behind", "P22:kitchen", "pop"),
            st("2", "TWO PROJECTS", "two-bldg", "P22:two", "P22:Python", "slide"),
            st("3", "TWO PLACES", "two-places", "P22:independent", "P22:systems", "flip")],
           ring={"at": "P22:deploy"},
@@ -239,10 +240,10 @@ STATIONS = [
           [st("1", "NEVER OFF", "always-on", "P24:server", "P24:off", "pop"),
            st("2", "LONG JOBS", "long-jobs", "P24:video", "P24:chat", "slide"),
            st("3", "MONTHLY FEE", "midnight", "P24:waiting", "P24:midnight", "flip")],
-          chapter=(7, "STAY AWAKE OR NOT?", "P24:or", "P24:not"),
+          chapter=(7, "STAY AWAKE OR NOT?", "P24:not", "P24:the"),
           ring={"at": "P24:midnight+0.5"}),
-    steps("C7b", "上一站一直开着的机器：另一种平时是关着的", ("SERVERLESS", "P25:serverless"), "P25:computer",
-          [st("1", "MOSTLY OFF", "sleep", "P25:off", "P25:time", "pop"),
+    steps("C7b", "上一站一直开着的机器：另一种平时是关着的", ("SERVERLESS", "P25:serverless"), "P25:and",
+          [st("1", "MOSTLY OFF", "sleep", "P25:computer", "P25:time", "pop"),
            st("2", "WAKES ON A TAP", "wake-tap", "P25:taps", "P25:seconds", "slide"),
            st("3", "PAY PER USE", "pay-use", "P25:pay", "P25:nothing", "flip")],
           ring={"at": "P25:nothing+0.5"}),
@@ -255,7 +256,7 @@ STATIONS = [
           [st("1", "STATIC", "box-static", "P27:Kind", "P27:everywhere", "pop"),
            st("2", "SERVERLESS", "box-serverless", "P28:serverless", "P28:lands", "slide"),
            st("3", "ALWAYS-ON", "box-always", "P29:always-on", "P29:minimum", "flip")],
-          chapter=(8, "THREE BOXES", "P27:boxes", "P27:Those"),
+          chapter=(8, "THREE BOXES", "P27:Those", "P27:questions"),
           revisit={"index": 0, "growAt": "P28:apps", "strikeAt": "P28:kitchen", "shrinkAt": "P28:fires"},
           ring={"at": "P29:What"},
           ask=ask("SAM'S BOX?", "SAM'S", "P28:where", "P28:Sam's#2")),
@@ -265,8 +266,8 @@ STATIONS = [
            st("3", "MCP DEPLOYS IT", "mcp", "P30:connector", "P30:lets", "flip")],
           ring={"at": "P30:agent+0.3"},
           ask=ask("WHAT IS MCP?", "MCP?", "P30:Look", "P30:MCP")),
-    steps("E1", "上一站 AI 帮你部署：回头看部署到底是什么", ("THAT'S DEPLOYING", "P31:deploying"), "P31:Taking",
-          [st("1", "MOVE IT OUT", "rent-move-hang", "P31:moving", "P31:link", "pop"),
+    steps("E1", "上一站 AI 帮你部署：回头看部署到底是什么", ("THAT'S DEPLOYING", "P31:Taking"), "P31:only",
+          [st("1", "MOVE IT OUT", "rent-move-hang", "P31:computer", "P31:link", "pop"),
            st("2", "NO EXPERT NEEDED", "link-opens", "P31:expert", "P31:friends", "slide"),
            st("3", "AI DOES CHORES", "decide", "P31:decisions", "P31:yourself", "flip")],
           ring={"at": "P31:yourself+0.35"}),
@@ -342,7 +343,7 @@ def main() -> None:
         if i and ev[0][0] < st_ev[i - 1][-1][0]:
             raise SystemExit(f"{STATIONS[i]['id']} 的第一个出场 {ev[0]} 早于上一站最后一个 {st_ev[i - 1][-1]}")
 
-    # 换站：在上一站最后一个出场之后、本站第一个出场之前走完；尽量早走（留够时间看完上一站最后一下 0.8 秒）
+    # 换站：在上一站最后一个出场之后、本站第一个出场之前走完；尽量晚走，到站就有东西出场（留够时间看完上一站最后一下 0.5 秒）
     # 片中订阅句（结构 5）的贴纸时段：贴纸要在镜头停住时出现，换站不许碰上
     sub_at = W.t("P12:Most") - 0.1
     sub_until = min(W.t("P12:click~") + 0.3, sub_at + 7.9)
@@ -354,7 +355,7 @@ def main() -> None:
         if hi < lo:
             bad.append(f"换站到 {STATIONS[i]['id']} 差 {lo - hi:.2f} 秒：上一站最后出场 {st_ev[i - 1][-1]}，本站第一个 {st_ev[i][0]}，走一次 {dur:.2f} 秒")
             continue
-        start = round(max(lo, hi - 1.5), 3)
+        start = round(max(lo, hi - 0.3), 3)  # 晚走早到：到站后 0.45 秒内就有出场（Y6 第 1 轮 V13：到站空等）
         if start < sub_until + 0.05 and start + dur > sub_at - 0.05:  # 碰上订阅贴纸：等贴纸收了再走
             start = round(sub_until + 0.05, 3)
             if start > hi:

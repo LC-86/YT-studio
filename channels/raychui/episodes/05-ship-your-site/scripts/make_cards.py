@@ -368,7 +368,7 @@ CARDS["deploy3"] = wide(f"<rect x='40' y='50' width='100' height='120' rx='8' fi
                         + storefront(55, 70, 70, "24/7").replace("font-size='14'", "font-size='10'") + box(174, 100, 60, 44, "code", KRAFT, 12) + sign(280, 104, 76, ".com").replace("font-size='18'", "font-size='14'"), "= deploying")
 # 第 3 章
 CARDS["home-pc"] = wide(house(60, 60, 1.1, False) + f"<rect x='220' y='130' width='80' height='40' rx='6' fill='#fff'/><circle cx='236' cy='150' r='4' fill='{TEAL}'/>" + txt(260, 120, "mini PC", 16, INK, fam="Inter", weight="800"), "way 1: a machine at home")
-CARDS["power-cut"] = wide(bolt(90, 50, 1.6) + f"<rect x='200' y='110' width='90' height='44' rx='6' fill='#D9D3C7'/><circle cx='216' cy='132' r='5' fill='#B9AE9C'/>" + browser_svg(220, 30, 150, 64, "your site").replace("#FFFDF6", "#D9D3C7"), "site down")
+CARDS["power-cut"] = wide(bolt(90, 50, 1.6) + f"<rect x='200' y='110' width='90' height='44' rx='6' fill='#D9D3C7'/><circle cx='216' cy='132' r='5' fill='#B9AE9C'/>" + browser_svg(220, 30, 150, 64, "your site").replace("#FFFDF6", "#D9D3C7"), "site down", ill=True)
 CARDS["exposed"] = wide(house(40, 60, 1.0, False) + "".join(arrow(380, 60 + i * 40, 190, 110 + i * 10, CORAL) for i in range(3)) + warn(250, 170, 0.7), "home network exposed")
 CARDS["vps-slice"] = wide(server(50, 50, 1.1) + server(150, 50, 1.1) + f"<rect x='266' y='60' width='100' height='90' rx='6' fill='#FFF3C4' stroke-dasharray='6 5'/>" + txt(316, 112, "yours", 18, INK, fam="Marker"), "way 2: rent a slice")
 CARDS["shell"] = wide(f"<rect x='60' y='40' width='150' height='140' fill='#C9C2B6'/><path d='M60 40 L135 10 L210 40' fill='#B9AE9C'/>" + term(230, 60, 150, 100, ("$ _",)), "a bare concrete shell", ill=True)

@@ -197,7 +197,10 @@ def mockup_html(m: dict, brand: str, blank: bool) -> str:
     )
     prices = "".join(f"<div class='pc{' hi' if i == 1 else ''}'><div class='dl'>{'' if blank else '$'}</div><div class='ln'></div><div class='ln s'></div></div>" for i in range(3))
     head = "" if blank else f"{m['headline'][0]}<br><span class='acc'>{m['headline'][1] if len(m['headline']) > 1 else ''}</span>"
-    phone = "" if blank else f"<div class='tm'>{m['phone']['time']}</div><div class='nm'>{brand.upper()}</div><div class='ic2'>INCOMING CALL</div><div class='dn'>{m['phone']['line']}</div><div class='bt'><i class='r'></i><i class='g'></i></div>"
+    ph = m["phone"]
+    # 手机小屏：默认是来电界面；写了 label 就换掉 INCOMING CALL，buttons: false 去掉接听按钮（比如画成打不开网页）
+    buttons = "<div class='bt'><i class='r'></i><i class='g'></i></div>" if ph.get("buttons", True) else ""
+    phone = "" if blank else f"<div class='tm'>{ph['time']}</div><div class='nm'>{brand.upper()}</div><div class='ic2'>{ph.get('label', 'INCOMING CALL')}</div><div class='dn'>{ph['line']}</div>{buttons}"
     return f"""<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}
 *{{box-sizing:border-box}}html,body{{margin:0;background:transparent}}
 body{{width:{MOCK_W}px;height:{MOCK_H + BAR}px;overflow:hidden;font-family:Inter}}
@@ -222,7 +225,7 @@ body{{width:{MOCK_W}px;height:{MOCK_H + BAR}px;overflow:hidden;font-family:Inter
 .ft{{font:700 13.5px Inter;margin-top:6px;height:18px}}.ln{{height:6px;border-radius:3px;background:#3A3F5C;margin-top:7px;width:70%}}.ln.s{{width:45%}}
 .dl{{font:800 22px Inter;height:28px}}
 </style></head><body>
-<div class='bar'>{lights_html()}<span class='ar'>‹ ›</span><div class='url'>🔒 example.com</div></div>
+<div class='bar'>{lights_html()}<span class='ar'>‹ ›</span><div class='url'>{'' if m.get('url') else '🔒 '}{m.get('url', 'example.com')}</div></div>
 <div class='pg'>
  <div class='nav'><div class='logo'></div><span>{brand}</span></div>
  <div class='nb' style='left:470px;width:56px'></div><div class='nb' style='left:540px;width:62px'></div><div class='nb' style='left:616px;width:48px'></div>

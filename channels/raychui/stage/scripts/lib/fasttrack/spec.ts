@@ -10,7 +10,10 @@ export const mockupSchema = z.strictObject({
   brand: text,
   kicker: text,
   headline: z.array(text).min(1).max(2),
-  phone: z.strictObject({time: text, line: text}),
+  /** 地址栏写什么；不写是 example.com（带锁）。写了就照写、不带锁（比如 localhost:3000） */
+  url: text.optional(),
+  /** 手机小屏：label 换掉 INCOMING CALL，buttons: false 去掉接听按钮 */
+  phone: z.strictObject({time: text, line: text, label: text.optional(), buttons: z.boolean().optional()}),
   features: z.array(text).length(3),
   pricing: z.literal(3),
   /** 换名的版本：只换品牌名，其余照抄 */
