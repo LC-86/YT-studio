@@ -12,7 +12,7 @@ import {PUBLIC} from "../../src/theme";
 import type {ZigPlan} from "../../src/zigPlan";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
-import {queueToolProblem, type QueueSlot, requestSlot} from "./render-queue";
+import {announcePreparing, queueToolProblem, type QueueSlot, requestSlot} from "./render-queue";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
 import type {FrontPlan} from "../../src/front";
@@ -77,6 +77,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
 
   const queueProblem = o.stills ? undefined : queueToolProblem();
   if (queueProblem) return {ok: false, message: queueProblem};
+  if (!o.stills) announcePreparing(o.out, log);
   const loaded = loadEpisode(o.dataDir, o.assetsDir);
   if (!loaded.ok) return {ok: false, message: `本期数据不合法，未渲染：\n${formatProblems(loaded.problems)}`};
   const mediaProblems = await verifyForRender(o.assetsDir, o.manifest);
@@ -130,6 +131,8 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
 
   const tmpOut = `${o.out}.part-${process.pid}.mp4`;
   let slot: QueueSlot | undefined;
+  // 只有走到出片才改成 0；提前返回和抛错都按失败回报（render.ts 退出码 1）
+  let exitCode = 1;
   try {
     const {bundle} = await import("@remotion/bundler");
     const {renderFrames, renderMedia, renderStill, selectComposition} = await import("@remotion/renderer");
@@ -209,10 +212,11 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     }
     timings.render = since(tr);
     timings.total = since(t0);
+    exitCode = 0;
     return {ok: true, data: loaded.data, zig, ...(front ? {front} : {}), frames: nFrames, timings};
   } finally {
     rmSync(tmpOut, {force: true});
     rmSync(work, {recursive: true, force: true});
-    await slot?.release();
+    await slot?.release(exitCode);
   }
 };
