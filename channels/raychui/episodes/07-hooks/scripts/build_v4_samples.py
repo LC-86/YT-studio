@@ -151,11 +151,11 @@ def sign(st, name, X, Y, rot, pop_t, fly=None, jump=None):
     inner = {"type": "group", "id": name + "-in", "x": 0, "y": 0, "width": a["cw"], "height": a["ch"],
              "children": [st.img(name, 0, 0, local=True), tape(-30, -18)], **inner_kw}
     kw = {"rotate": rot}
-    if fly:
-        t0, fx, fy = fly
+    if fly:  # 揭下来抬一下，再拍回自己那台部件上的新位置（不排成一行）
+        t0, fx, fy, frot = fly
         kw["translateX"] = keys((t0, 0), (t0 + 0.7, fx - X, "cubic"))
-        kw["translateY"] = keys((t0, 0), (t0 + 0.35, fy - Y - 40, "cubic"), (t0 + 0.7, fy - Y, "cubic"))
-        kw["rotate"] = keys((t0, rot), (t0 + 0.7, 0, "cubic"))
+        kw["translateY"] = keys((t0, 0), (t0 + 0.35, min(0, fy - Y) - 46, "cubic"), (t0 + 0.7, fy - Y, "cubic"))
+        kw["rotate"] = keys((t0, rot), (t0 + 0.35, rot + (6 if frot > rot else -6), "cubic"), (t0 + 0.7, frot, "cubic"))
         kw["scale"] = {"spring": {"start": T(t0 + 0.7), **SPR}, "from": 1.08, "to": 1}
         kw["z"] = 8
     return st.group(name + "-g", X, Y, a["cw"], a["ch"], [inner], **kw)
@@ -233,11 +233,12 @@ def sample_a():
     hs = INFO["ctx-hook-strip"]
     ctx.add(ctx.group("ctx-hook-strip-g", 9180, 2290, hs["cw"], hs["ch"],
                       [ctx.img("ctx-hook-strip", 0, 0, local=True), tape(-26, -16, 80)], rotate=-3))
-    ctx.add(ctx.path("ctx-settings-legs", [(hand_d([(9730, 2680), (9724, 2760)], 5, .6), INK, 7),
-                                           (hand_d([(10090, 2680), (10096, 2760)], 6, .6), INK, 7),
-                                           (hand_d([(9700, 2760), (9760, 2760)], 7, .4), INK, 5),
-                                           (hand_d([(10060, 2760), (10126, 2760)], 8, .4), INK, 5)]))
-    ctx.add(ctx.img("ctx-settings", 9660, 2190))
+    # settings.json 卡：x 9440–9940（原 9660 会在 150.6–179.6 的闹钟 + 漏斗取景左边露出半截），两根支脚落在坡下平地
+    ctx.add(ctx.path("ctx-settings-legs", [(hand_d([(9700, 2680), (9694, 2760)], 5, .6), INK, 7),
+                                           (hand_d([(9880, 2680), (9886, 2760)], 6, .6), INK, 7),
+                                           (hand_d([(9668, 2760), (9728, 2760)], 7, .4), INK, 5),
+                                           (hand_d([(9852, 2760), (9916, 2760)], 8, .4), INK, 5)]))
+    ctx.add(ctx.img("ctx-settings", 9440, 2190))
 
     c3 = Station("c3", "C3 机器：闹钟（事件）→ 漏斗（匹配）→ 终端（处理）", 10300, 1950, 12200, 2950)
     E = c3.add
@@ -306,7 +307,7 @@ def sample_a():
         local_path("authts-ring", 180, 120, [(hand_d([(p[0], p[1]) for p in
                                                       [(10 + 76 + 84 * math.cos(a / 18 * math.pi), 78 + 26 * math.sin(a / 18 * math.pi)) for a in range(-9, 33)]],
                                                      12, .8, 8), CORAL, 4, wipe(191.26, 0.4))]),
-    ], rotate=3, opacity=keys((152.38, 0), (152.6, 1, "cubic"), (199.40, 1), (199.80, 0, "cubic")), scale=spring(152.38, 0.7, 1)))
+    ], rotate=3, opacity=spring(152.38, 0, 1), scale=spring(152.38, 0.7, 1)))
     # 终端组 + 桌铃
     ta = INFO["terminal"]
     lamps = [c3.img("lamp-" + k.lower(), ta["lamps"][k][0], ta["lamps"][k][1], local=True,
@@ -323,10 +324,11 @@ def sample_a():
     E(c3.path("term-ul", [(hand_d([(11648, 2400), (11960, 2396)], 13, .8), CORAL, 4, wipe(190.70, 0.3)),
                           (hand_d([(11648, 2434), (11975, 2431)], 14, .8), CORAL, 4, wipe(191.26, 0.3))], z=6))
     E(code_tag(c3, "tag-lint", 11810, 2640, 2, 188.24))
-    # 三张问号条（最后飞上去）
-    E(sign(c3, "sign-when", 10372, 2470, -3, 154.83, (199.40, 10560, 2010), 195.20))
-    E(sign(c3, "sign-which", 10905, 2470, 2, 165.55, (199.55, 10980, 2010), 195.69))
-    E(sign(c3, "sign-what", 11636, 2590, -1.5, 181.77, (199.70, 11420, 2010), 196.23))
+    # 三张问号条：199.4 起揭下来，拍回各自的部件（闹钟架、漏斗身、出餐机外壳），高低不一，不排成一行
+    STICK = {"sign-when": (10373, 2420, -5), "sign-which": (10985, 2300, 3), "sign-what": (11630, 2568, 2)}
+    E(sign(c3, "sign-when", 10372, 2470, -3, 154.83, (199.40, *STICK["sign-when"]), 195.20))
+    E(sign(c3, "sign-which", 10905, 2470, 2, 165.55, (199.55, *STICK["sign-which"]), 195.69))
+    E(sign(c3, "sign-what", 11636, 2590, -1.5, 181.77, (199.70, *STICK["sign-what"]), 196.23))
     for txt, x, y, t in (("EVENT", 10382, 2546, 196.72), ("MATCHER", 10915, 2546, 197.16), ("HANDLER", 11650, 2690, 197.64)):
         E({"type": "text", "id": "sub-" + txt.lower(), "text": txt, "font": {"family": "marker", "size": 24, "color": "ink"},
            "x": x - c3.x0, "y": y - c3.y0, "z": 7, "wipe": wipe(t, 0.35), "style": {"whiteSpace": "nowrap"}})
@@ -342,8 +344,9 @@ def sample_a():
         t = 198.27 + 0.8 * i / n
         segs.append(("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts), CORAL, 3.5, keys((t, 0), (t + 0.8 / n + 0.01, 1))))
     E(c3.path("engine-ring", segs, opacity=keys((201.0, 1), (201.4, 0.4, "cubic"))))
-    for i, (x, nm) in enumerate(((10560, "sign-when"), (10980, "sign-which"), (11420, "sign-what"))):
-        yb = 2010 + INFO[nm]["ch"] + 14
+    for i, nm in enumerate(("sign-when", "sign-which", "sign-what")):
+        x, y0, _ = STICK[nm]
+        yb = y0 + INFO[nm]["ch"] + 14
         t = 201.96 + 0.12 * i
         E(c3.path("card-blank-" + str(i + 1), [(hand_d([(x + 6, yb), (x + 146, yb - 1.5)], 20 + i, .7), INK, 3, wipe(t, 0.25))]))
     E(c3.img("sub-sticker", 11850, 2000, z=9, translateY=keys((203.97, -40), (204.37, 0, "cubic")),
@@ -403,6 +406,7 @@ def sample_b():
 
     rq = Station("c5-req", "C5 请求窗口（区域含小炸站位 b1）", 10780, 6230, 12400, 6910)
     E = rq.add
+    DY = 50  # 整组下移 50：窗口不再贴着画面顶，空白匀到上下
     # 请求窗口
     lines_t = [(294.42, 295.75), (296.53, 297.95), (298.59, 299.40), (300.09, 302.70), (302.72, 305.80), (306.33, 307.30), (307.88, 308.70)]
     kids = [rq.img("req-card", 0, 0, local=True)]
@@ -411,13 +415,13 @@ def sample_b():
     for key, t in (("hl-git", 319.62), ("hl-block", 321.10)):
         h = INFO[key]
         kids.append(rq.img(key, 26 + h["x"] - 4, 55 + 41.85 * (h["line"] - 1), local=True, wipe=wipe(t, 0.5)))
-    E(rq.group("req-g", 11060, 6250, 1000, 420, kids, rotate=-0.8, opacity=keys((292.58, 0), (292.83, 1, "cubic")),
+    E(rq.group("req-g", 11060, 6250 + DY, 1000, 420, kids, rotate=-0.8, opacity=keys((292.58, 0), (292.83, 1, "cubic")),
                scale=spring(292.58, 0.92, 1)))
-    E(rq.path("brackets", [(hand_d([(11040, 6352), (11014, 6352), (11014, 6392), (11040, 6392)], 41, .6, 10), CORAL, 5, wipe(297.95, 0.4)),
-                           (hand_d([(11040, 6398), (11014, 6398), (11014, 6562), (11040, 6562)], 42, .6, 10), CORAL, 5, wipe(307.30, 0.4))], z=4))
-    E(rq.path("ul-l7", [(hand_d([(11150, 6606), (11400, 6603)], 43, .7), CORAL, 4, wipe(312.14, 0.4))], z=4))
+    E(rq.path("brackets", [(hand_d([(11040, 6352 + DY), (11014, 6352 + DY), (11014, 6392 + DY), (11040, 6392 + DY)], 41, .6, 10), CORAL, 5, wipe(297.95, 0.4)),
+                           (hand_d([(11040, 6398 + DY), (11014, 6398 + DY), (11014, 6562 + DY), (11040, 6562 + DY)], 42, .6, 10), CORAL, 5, wipe(307.30, 0.4))], z=4))
+    E(rq.path("ul-l7", [(hand_d([(11150, 6606 + DY), (11400, 6603 + DY)], 43, .7), CORAL, 4, wipe(312.14, 0.4))], z=4))
     # 两张半截纸条
-    for nm, X, Y, rot, sx, sy, dx0, t in (("half-when", 11120, 6330, -3, 10840, 6362, -300, 288.80), ("half-do", 11560, 6350, 2, 10900, 6500, 300, 289.36)):
+    for nm, X, Y, rot, sx, sy, dx0, t in (("half-when", 11120, 6330 + DY, -3, 10840, 6362 + DY, -300, 288.80), ("half-do", 11560, 6350 + DY, 2, 10900, 6500 + DY, 300, 289.36)):
         a = INFO[nm]
         E(rq.group(nm + "-g", X, Y, a["cw"], a["ch"], [rq.img(nm, 0, 0, local=True), tape(-24 if nm == "half-when" else a["cw"] - 70, -16, 80)],
                    rotate=rot, z=5,
@@ -426,18 +430,19 @@ def sample_b():
                    opacity=keys((t, 0), (t + 0.5, 1, "cubic")),
                    scale=keys((292.58, 1), (293.30, 0.65, "cubic"), (318.06, 0.65), (318.20, 0.75, "cubic"), (318.50, 0.65, "cubic")),
                    style={"transformOrigin": "0% 0%"}))
-    E(rq.img("door-stamp", 11760, 6260, z=5, opacity=keys((290.04, 0), (290.24, 1), (292.58, 1), (292.98, 0, "cubic")),
+    E(rq.img("door-stamp", 11760, 6260 + DY, z=5, opacity=keys((290.04, 0), (290.24, 1), (292.58, 1), (292.98, 0, "cubic")),
              scale=keys((290.04, 1.3), (290.24, 1, "cubic")), show=win((290.04, 293.0))))
     # 两格勾选
-    E(rq.group("checklist-g", 11160, 6700, 470, 112, [rq.img("checklist", 0, 0, local=True),
+    # 空白卡片在窗口落下后就贴在纸上（填满窗口下方），两行字仍按原时刻写出
+    E(rq.group("checklist-g", 11160, 6745, 470, 112, [rq.img("checklist", 0, 0, local=True),
                                                        rq.img("check-1", 18, 30, local=True, wipe=wipe(313.74, 0.5)),
                                                        rq.img("check-2", 18, 64, local=True, wipe=wipe(314.78, 0.5))],
-               rotate=1.2, opacity=keys((313.6, 0), (313.8, 1, "cubic"))))
+               rotate=1.2, opacity=keys((293.0, 0), (293.4, 1, "cubic"))))
     # GLOBAL 伞牌
     folders = [rq.img(f"folder-{i + 1}", x, 122, local=True, scale=spring(t, 0, 1))
                for i, (x, t) in enumerate(((42, 327.38), (92, 327.74), (142, 328.08)))]
     ua = INFO["umbrella"]
-    E(rq.group("umbrella-g", 10800, 6630, 250, 180, [rq.img("umbrella", 0, 0, local=True)] + folders,
+    E(rq.group("umbrella-g", 10800, 6670, 250, 180, [rq.img("umbrella", 0, 0, local=True)] + folders,
                rotate=spring(325.56, -20, -4), opacity=keys((325.56, 0), (325.76, 1)), style={"transformOrigin": "91% 11%"}))
 
     xr = Station("c5-xray", "C5 安检口", 8960, 6190, 10560, 6910)
@@ -511,11 +516,31 @@ def sample_b():
     qd = "M9205 6300 C9205 6270 9255 6268 9255 6296 C9255 6316 9230 6318 9230 6340 M9230 6362 L9231 6366"
     E(xr.path("fog", [(fog, MUTED, 2.5, wipe(379.94, 0.7)), (qd, INK, 4, keys((380.55, 0), (380.84, 1)))], z=6))
 
+    B1 = (12192, 6900)  # 小炸站位 b1：在窗口右沿和画面右沿之间
+    # 斜走时镜头跟拍：和小炸同时起步，0.6 秒加速、匀速、0.6 秒减速（每 0.2 秒一个线性关键帧），小炸始终在画面里
+    K0, K1 = (13600, 4733), (11560, 6633)
+    t0, t1, r = 283.40, 288.60, 0.6
+    vmax = 1 / (t1 - t0 - r)
+
+    def prog(t):
+        x = t - t0
+        if x < r:
+            return 0.5 * vmax * x * x / r
+        if x > (t1 - t0) - r:
+            y = (t1 - t0) - x
+            return 1 - 0.5 * vmax * y * y / r
+        return 0.5 * vmax * r + vmax * (x - r)
+    follow = []
+    n = round((t1 - t0) / 0.2)
+    for i in range(1, n):
+        t = round(t0 + i * 0.2, 2)
+        u = prog(t)
+        follow.append((t, round(K0[0] + (K1[0] - K0[0]) * u), round(K0[1] + (K1[1] - K0[1]) * u), 1.2, "linear"))
     route = {
         "version": 1, "duration": 101.6, "frame": {"width": 1920, "height": 1080},
-        "camera": camera([(280.30, 13600, 4733, 1.2), (283.60, 13600, 4733, 1.2), (288.60, 11560, 6633, 1.2, "cubic"),
+        "camera": camera([(280.30, 13600, 4733, 1.2), (283.40, 13600, 4733, 1.2)] + follow + [(288.60, 11560, 6633, 1.2, "linear"),
                           (328.80, 11560, 6633, 1.2), (333.40, 9760, 6633, 1.2, "cubic")]),
-        "zig": zig([(280.30, 14000, 5000), (283.40, 14000, 5000), (288.30, 12220, 6900, "linear"), (328.60, 12220, 6900),
+        "zig": zig([(280.30, 14000, 5000), (283.40, 14000, 5000), (288.30, B1[0], B1[1], "linear"), (328.60, B1[0], B1[1]),
                     (333.20, 10420, 6900, "linear"), (381.90, 10420, 6900)],
                    [(280.30, 283.40, "think", "left"), (283.40, 288.30, "walk", "left"), (288.30, 291.10, "present", "left"),
                     (291.10, 304.10, "talk", "left"), (304.10, 306.30, "point", "left"), (306.30, 311.20, "talk", "left"),
