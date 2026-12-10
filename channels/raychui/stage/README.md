@@ -55,6 +55,16 @@ npm test                                                        # 数据校验�
 
 临时文件放本机工作目录（环境变量 `RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；所在的盘没挂载就报错，不写内置盘，见 `tools/workdir/README.md`）：`render`、`previz` 和 `short` 的打包和帧在 `raychui-render-*` 等目录，`npm test` 的测试数据在 `raychui-stage-test-*`，跑完删掉。
 
+超过 30 秒的整片自动排队（`tools/render-queue`），并发由队列定；出成片不要设 `RAYCHUI_RENDER_CHROME_MODE`（`chrome-for-testing` 的软件绘制会随机丢整条字幕，只给测试用）。
+
+**分段渲染和续渲。** 整片视频超过 3600 帧（60 帧/秒下 1 分钟）时分段渲：渲完一段存一段，中途停掉、崩溃或电脑重启后，**重跑同一条命令**（或 `render-queue rerun <编号>`）只补没渲完的段，日志写「已有 X/Y 段，补渲 Z 段」。
+
+- 段文件在 `/Volumes/MySSD/80-Runtime/render-segments/<数据指纹>/`，成片出来后删掉，7 天没用的自动清。
+- 数据、引用的素材、清单、打包出的代码或渲染设置有任何变化，旧段整体作废、全部重渲。
+- 画面各段直接拼、不重编码；声音每段另存无损文件，裁齐采样数后接起来，只压一次 AAC。拼完核对帧数、帧间隔和声画时长，不过就报错，不产出成片，段文件保留。
+- 要给别的渲染让路：`render-queue pause`（渲完当前段让出，进程原地等着）、`render-queue resume <编号>`；见 `tools/render-queue/README.md`「暂停」。
+- 退路：`RAYCHUI_RENDER_SEGMENTS=off` 整片一口气渲（这样渲的不能暂停）。
+
 例：重渲 v11（本机，约 30 秒）
 
 ```bash

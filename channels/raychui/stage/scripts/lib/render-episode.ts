@@ -2,6 +2,7 @@
 // 步骤：校验数据与素材 → 核对大文件清单 → 小炸按动作库取用（kind library）→ 打包底座 → 渲染。
 // 任何一步不合法都不产出输出文件。
 // 超过 30 秒的整片在开渲前经 render-queue 排队（lib/render-queue.ts），所有渲染入口都走这里；静帧不排队。
+// 整片视频超过一段（1 分钟）的分段渲染、断点续渲（lib/segments.ts），RAYCHUI_RENDER_SEGMENTS=off 时一口气渲。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
 import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
@@ -14,6 +15,7 @@ import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
 import {probeProblem, probeRaf} from "./raf-probe";
 import {announcePreparing, queueToolProblem, recordStall, type QueueSlot, requestSlot} from "./render-queue";
+import {dropSegments, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
 import type {FrontPlan} from "../../src/front";
@@ -204,6 +206,27 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         onStart: () => {},
         onFrameUpdate: (n) => onProgress(n / nFrames),
       });
+    } else if (slot?.concurrency && segmentsEnabled() && nFrames > segmentFrames()) {
+      // 队列判为整片且超过一段：分段渲，中断后重跑只补没渲完的段
+      mkdirSync(path.dirname(o.out), {recursive: true});
+      await renderSegments({
+        composition,
+        serveUrl,
+        inputProps,
+        browserOptions,
+        frames: frameRange ?? [0, composition.durationInFrames - 1],
+        concurrency,
+        slot,
+        out: o.out,
+        tmpOut,
+        publicDir: work,
+        assetsDir: o.assetsDir,
+        manifest: o.manifest,
+        onProgress,
+        log,
+      });
+      renameSync(tmpOut, o.out);
+      dropSegments(o.out);
     } else {
       mkdirSync(path.dirname(o.out), {recursive: true});
       await renderMedia({
