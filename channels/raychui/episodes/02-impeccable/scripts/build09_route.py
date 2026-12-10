@@ -15,6 +15,7 @@ import math
 import re
 
 from build09_common import EP, SAMPLE, SAMPLE_SHIFT, card_section, ex, load_board, r3, smooth, split, tsec, words
+import build09_frame as FR
 
 FPS = 60
 LIFT = 0.3  # 纸飞机在 plane_takeoff 起跳那一下（0.3 秒）离地；动作库建议 0.9，制作卡 4.1 节的航线从起飞那一刻就开始，取起跳时刻折中
@@ -295,26 +296,6 @@ def o_time(expr):
 
 # ---------------------------------------------------------------- 主体
 
-def plane_path(p0, p1, dur):
-    """直线 + 轻微上拱（最高 min(240, 0.08×距离)），时间按 smoothstep；每 0.2 秒一个点。返回 [(相对离地秒, x, y, 俯仰角)]。"""
-    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
-    dist = math.hypot(dx, dy)
-    lift = min(240.0, 0.08 * dist)
-    n = max(6, int(round(dur / 0.2)))
-    facing = 1 if dx >= 0 else -1
-    out = []
-    prev = p0
-    for i in range(1, n + 1):
-        u = smooth(i / n)
-        x = p0[0] + dx * u
-        y = p0[1] + dy * u - lift * math.sin(math.pi * u)
-        ang = math.degrees(math.atan2(y - prev[1], (x - prev[0]) * facing or 1e-6)) * 0.35
-        ang = max(-12.0, min(12.0, ang)) if i < n else 0.0
-        out.append((r3(dur * i / n), round(x, 1), round(y, 1), round(ang, 2)))
-        prev = (x, y)
-    return out
-
-
 def build_route(board, moves, acts, sfx_volumes):
     """返回 route.src.json（不含结束语，结束语由调用方从旧源数据接上）。"""
     ev_t = {a["ev"]: a["t"] for a in acts}
@@ -358,20 +339,26 @@ def build_route(board, moves, acts, sfx_volumes):
     e_start = tsec("P18:now")  # 样片 k01
     e_done = False
     last_walk = None  # 上一段走路的到站时刻（秒）
+    raw_cur = cur
     for a in body:
         if not e_done and a["t"] > e_start:
             e_done = True
             pk = add_sample_e(samp, path, actions, segs, sfx, sx, sy)
-            cur = None
+            cur = raw_cur = None
             zx, zy = SAMPLE_E_END
         mv = mv_by_act.get(a["ev"])
         start = a["at"]
+        z_before = (zx, zy)
+        fly_cam = None
         if mv and mv.get("fly"):
             f = mv["fly"]
             takeoff, land = f["takeoff"], f["land"]
             face = "right" if mv["zig"]["p1"][0] >= mv["zig"]["p0"][0] else "left"
             p0, p1 = (zx, zy), mv["zig"]["p1"]
-            samples = plane_path(p0, p1, f["dur"])
+            # 卡 09e：镜头带着飞机走，飞机整架一直在画内（build09_frame.flight）
+            f_src = cur if cur is not None else (mv["src"]["x"], mv["src"]["y"], mv["src"]["s"])
+            f_dst = FR.hold_framing(mv["beat"], (mv["dst"]["x"], mv["dst"]["y"], mv["dst"]["s"]))
+            fly_cam, samples = FR.flight(mv["beat"], f_src, f_dst, p0, p1, f["dur"])
             kid = f"k{a['beat']}"
             path.append({"id": f"{kid}a", "t": ex(f"@{a['ev']}", LIFT), "x": p0[0], "y": p0[1]})
             for j, (t, x, y, _) in enumerate(samples[:-1]):
@@ -405,11 +392,29 @@ def build_route(board, moves, acts, sfx_volumes):
             c = mv["cam"]
             src = (mv["src"]["x"], mv["src"]["y"], mv["src"]["s"])
             dst = (mv["dst"]["x"], mv["dst"]["y"], mv["dst"]["s"])
-            if cur is not None and (abs(cur[0] - src[0]) > 1 or abs(cur[1] - src[1]) > 1 or abs(cur[2] - src[2]) > 1e-3):
-                raise SystemExit(f"{mv['beat']}：镜头起点 {src} 和上一段终点 {cur} 不同")
-            samples = cam_samples_via(src, dst, mv["via"]["s"], c["dur"]) if mv.get("via") else cam_samples(src, dst, c["dur"])
-            segs.append({"id": f"c{mv['beat']}", "kind": "move", "start": ex(f"@{c['start_ref']}", c["start_off"]),
-                         "samples": samples})
+            if raw_cur is not None and (abs(raw_cur[0] - src[0]) > 1 or abs(raw_cur[1] - src[1]) > 1 or abs(raw_cur[2] - src[2]) > 1e-3):
+                raise SystemExit(f"{mv['beat']}：镜头起点 {src} 和上一段终点 {raw_cur} 不同")
+            raw_cur = dst
+            # 卡 09e：停住的取景按次改（字幕胶带下不压内容、飞机整架在画内），起点接上一次停住的实际取景
+            if cur is not None:
+                src = cur
+            dst = FR.hold_framing(mv["beat"], dst)
+            seg_start = ex(f"@{c['start_ref']}", c["start_off"])
+            if fly_cam is not None:
+                samples = fly_cam
+                seg_start = ex(f"@{a['ev']}", LIFT)
+            elif mv.get("walk") and mv["kind"] == "跟走" and abs(mv["zig"]["p1"][0] - z_before[0]) >= 400:
+                w = mv["walk"]
+                # 停稳那一下不能压到下一次镜头移动（L01 → L02 紧挨着）
+                nxt_t = min((m2["cam"]["t"] for m2 in moves if m2["cam"]["t"] > w["depart"] + 1e-6), default=1e9)
+                post = max(0.0, min(FR.FOLLOW_PRE, nxt_t - w["arrive"] - 0.02))
+                samples = FR.follow_walk_samples(src, dst, z_before[0], mv["zig"]["p1"][0], w["dur"], post=post)
+                seg_start = ex(f"@{a['ev']}", -FR.FOLLOW_PRE)
+            elif mv.get("via"):
+                samples = cam_samples_via(src, dst, mv["via"]["s"], c["dur"])
+            else:
+                samples = cam_samples(src, dst, c["dur"])
+            segs.append({"id": f"c{mv['beat']}", "kind": "move", "start": seg_start, "samples": samples})
             segs.append(hold(*dst))
             cur = dst
     actions = fill_actions(actions)

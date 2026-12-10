@@ -1008,6 +1008,10 @@ def c_cost_redraw(r, ev):
         a.extra_nodes[nm].tr("opacity").jump(hide_t, 1, 0)
 
 
+def c_09e_fit(r, ev):
+    """开场页纸面弹回原大 / 画外收回 0.92 倍：由 build09_frame.fit_station_a 统一做（牛皮纸垫、铅笔、星一起），这里不出轨道。"""
+
+
 SPEC = {
     # 制作卡 §2：开头 1.6 倍贴在页的位置（3810, 2895），11.4 起缩回 1.0 倍到左侧纸条位（3283, 2730）–（3575, 2920）。
     # 元素按终点框摆（292×190），起点用平移 +527/+165 和 1.6 倍表示；不能按表里第一个框摆，否则移完停在页上。
@@ -1923,7 +1927,8 @@ def build_assets(board):
             spec = {"states": ["pingpal", "nightowl", "covered", ("src", "nightwatch", "nightwatch.png"),
                                "nightwatch-faded", "upalert-faded", "wakecall-faded", "wakecall",
                                ("src", "nightwatch", "nightwatch.png"), "covered"],
-                    "marks": [{"rect": (93.5, 88.3, 193.0, 107.5), "pad": 9}], "seqs": [{"grp": "tape"}]}
+                    "marks": [{"rect": (93.5, 88.3, 193.0, 107.5), "pad": 9}], "seqs": [{"grp": "tape"}],
+                    "custom": {"D20长大": c_09e_fit, "G01缩小": c_09e_fit}}
         r = Realizer(a, evs[aid], spec)
         r.run()
         assets[aid] = a
