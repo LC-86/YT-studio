@@ -132,6 +132,7 @@ youtube_research() {
 }
 fasttrack_timing() { python3 -B -m unittest discover -s tools/fasttrack-timing; }
 storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
+render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 verify_map() { python3 -B -m unittest discover -s tools/verify; }
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }
@@ -151,6 +152,7 @@ group 分镜工具 storyboard_tool
 group 快轨计时 fasttrack_timing
 group YouTube调研 youtube_research
 group 功能地图 verify_map
+group 渲染排队 render_queue
 if [[ "$MODE" == full ]]; then
   group 小炸动作库 zig_lib
   group 纸面部件库 parts_lib
