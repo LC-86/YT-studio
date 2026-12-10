@@ -43,9 +43,13 @@ def card_moves():
         fr = FRAME.findall(cam)
         cols = line.split("|")
         zig = cols[6].strip()
+        frame = lambda f: dict(name=f[0], x=float(f[1]), y=float(f[2]), s=float(f[3]))  # noqa: E731
         mv = dict(beat=bid, ref=ref, act=act, kind=kind, t0=float(t0), t1=float(t1),
-                  src=dict(name=fr[0][0], x=float(fr[0][1]), y=float(fr[0][2]), s=float(fr[0][3])),
-                  dst=dict(name=fr[1][0], x=float(fr[1][1]), y=float(fr[1][2]), s=float(fr[1][3])), zig=None)
+                  src=frame(fr[0]), dst=frame(fr[-1]), via=frame(fr[1]) if len(fr) == 3 else None, zig=None)
+        if mv["via"]:
+            # 「经」一个取景：中点正好是起点、终点连线的中点，缩放在中点掉到这一档（cam_samples_via）
+            mx, my = (mv["src"]["x"] + mv["dst"]["x"]) / 2, (mv["src"]["y"] + mv["dst"]["y"]) / 2
+            assert abs(mv["via"]["x"] - mx) < 1 and abs(mv["via"]["y"] - my) < 1, (bid, mv["via"], mx, my)
         zm = ZIGXY.search(zig)
         if zm:
             x0, y0, x1, y1, z0, z1 = map(float, zm.groups())
@@ -134,6 +138,10 @@ def plan_moves(board):
         a = by[(mv["beat"], mv["ref"])]
         mv["act_ev"] = a["ev"]
         cam_off = mv["t0"] - a["t"]
+        if mv["zig"] and mv["zig"]["kind"] == "walk":
+            # 镜头跟走路的相对时刻照 4.1 节（镜头起点 − 走路起点）。不能用分镜里的动作时刻：改过的起步已经写回分镜，
+            # 再拿 4.1 节的原始镜头起点去减，镜头会比走路晚一截（v5 G07 晚 0.85 秒，规则 5 报小炸出画）。
+            cam_off = mv["t0"] - mv["zig"]["z0"]
         cam_dur = mv["t1"] - mv["t0"]
         z = mv["zig"]
         if z and z["kind"] == "plane":
@@ -245,6 +253,24 @@ def cam_samples(a, b, dur):
     return out
 
 
+def cam_samples_via(a, b, via_s, dur):
+    """「经」一个取景的过渡：位置照直线 smoothstep，缩放在 log 上叠一个中点最深的凹（16p²(1−p)²，两头斜率为 0），
+    中点缩放正好是 via_s。整段一次连续运动：检查工具按缩放最深那一刻算拉远（硬规则 2，由走路或挥手引出）。"""
+    n = max(2, int(round(dur * FPS)))
+    la, lb = math.log(a[2]), math.log(b[2])
+    dip = (la + lb) / 2 - math.log(via_s)
+    out = []
+    for i in range(n + 1):
+        u = i / n
+        p = smooth(u)
+        s = math.exp(la + (lb - la) * p - dip * 16 * u * u * (1 - u) * (1 - u))
+        row = [r3(dur * u), round(a[0] + (b[0] - a[0]) * p, 2), round(a[1] + (b[1] - a[1]) * p, 2), round(s, 5)]
+        if i:
+            row.append("linear")
+        out.append(row)
+    return out
+
+
 def hold(x, y, s):
     return {"kind": "hold", "drift": [[0, x, y, s], [1, x, y, s]]}
 
@@ -331,6 +357,7 @@ def build_route(board, moves, acts, sfx_volumes):
     pk = 0
     e_start = tsec("P18:now")  # 样片 k01
     e_done = False
+    last_walk = None  # 上一段走路的到站时刻（秒）
     for a in body:
         if not e_done and a["t"] > e_start:
             e_done = True
@@ -361,8 +388,11 @@ def build_route(board, moves, acts, sfx_volumes):
             w = mv["walk"]
             kid = f"k{a['beat']}"
             p1 = mv["zig"]["p1"]
-            path.append({"id": f"{kid}a", "t": f"@{a['ev']}", "x": zx, "y": zy})
+            if not (last_walk and abs(last_walk - a["t"]) < 1e-3):
+                # 紧接着上一段走路到站再走（L01 → L02 退一步）：到站那个关键帧就是这一段的起点，不另起一个同时刻的
+                path.append({"id": f"{kid}a", "t": f"@{a['ev']}", "x": zx, "y": zy})
             path.append({"id": f"{kid}b", "t": ex(f"@{a['ev']}", w["dur"]), "x": p1[0], "y": p1[1], "ease": "linear"})
+            last_walk = w["arrive"]
             actions.append({"id": a["ev"], "action": "walk", "facing": a["facing"], "start": start, "_t": a["t"], "_busy": a["t"] + w["dur"]})
             zx, zy = p1
         else:
@@ -377,8 +407,9 @@ def build_route(board, moves, acts, sfx_volumes):
             dst = (mv["dst"]["x"], mv["dst"]["y"], mv["dst"]["s"])
             if cur is not None and (abs(cur[0] - src[0]) > 1 or abs(cur[1] - src[1]) > 1 or abs(cur[2] - src[2]) > 1e-3):
                 raise SystemExit(f"{mv['beat']}：镜头起点 {src} 和上一段终点 {cur} 不同")
+            samples = cam_samples_via(src, dst, mv["via"]["s"], c["dur"]) if mv.get("via") else cam_samples(src, dst, c["dur"])
             segs.append({"id": f"c{mv['beat']}", "kind": "move", "start": ex(f"@{c['start_ref']}", c["start_off"]),
-                         "samples": cam_samples(src, dst, c["dur"])})
+                         "samples": samples})
             segs.append(hold(*dst))
             cur = dst
     actions = fill_actions(actions)
@@ -452,12 +483,16 @@ def add_sample_e(samp, path, actions, segs, sfx, sx, sy):
 
 def swap_time(mv, x_from, x_to):
     """A02：镜头 F_O → F_A1 平移时，开头站位的小炸出右缘、开场页站位的小炸进左缘之间的那一帧（制作卡 1.1 节 J3）。"""
-    half = 1920 / 2 / 1.14
     body = 150  # 小炸身体左右半宽（画布像素，500 高）
     t0, dur = mv["t0"], mv["t1"] - mv["t0"]
+    la, lb = math.log(mv["src"]["s"]), math.log(mv["dst"]["s"])
+
+    def half_at(i):  # 取景半宽跟缩放走（起点、终点缩放不同时也对）
+        return 1920 / 2 / math.exp(la + (lb - la) * smooth(i / (dur * FPS)))
     best = None
     for i in range(int(dur * FPS) + 1):
         t = t0 + i / FPS
+        half = half_at(i)
         cx = mv["src"]["x"] + (mv["dst"]["x"] - mv["src"]["x"]) * smooth(i / (dur * FPS))
         gone = x_from - body > cx + half  # 开头那个整个人在右缘外
         hidden = x_to + body < cx - half  # 开场页那个整个人还在左缘外
@@ -468,7 +503,7 @@ def swap_time(mv, x_from, x_to):
         # 没有两边都在画外的帧：取两边露出最少的一帧
         def cost(i):
             cx = mv["src"]["x"] + (mv["dst"]["x"] - mv["src"]["x"]) * smooth(i / (dur * FPS))
-            return max(0, cx + half - (x_from - body)) + max(0, (x_to + body) - (cx - half))
+            return max(0, cx + half_at(i) - (x_from - body)) + max(0, (x_to + body) - (cx - half_at(i)))
         i = min(range(int(dur * FPS) + 1), key=cost)
         best = t0 + i / FPS
     return round(math.ceil(best * FPS - 1e-6) / FPS, 4)
