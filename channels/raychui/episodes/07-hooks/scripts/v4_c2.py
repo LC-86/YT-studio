@@ -27,7 +27,7 @@ def c2():
     E(txt(s, "c2-chat-txt", "say it in the chat", 8050, 2600, "hand", 24, wipe=wipe(116.54, 0.5)))
     E(s.group("c2-page", 8570, 2430, 260, 250, [s.img("c2/mini-page", 0, 0, local=True, eid="c2-page-img"),
                                                  s.img("c2/mini-lines", 0, 0, local=True, eid="c2-page-lines", wipe=wipe(120.42, 0.8))],
-              translateY=spring(119.86, -120, 0), opacity=fade_in(119.86, 0.15)))
+              translateY=spring(113.42, -120, 0), opacity=fade_in(113.42, 0.15)))
     E(txt(s, "c2-ref", "a reference", 8840, 2445, "hand", 24, rotate=-6, wipe=wipe(123.48, 0.5)))
 
     f = Station("c2-file", "C2 settings.json 卡（分层，交接前）", 9380, 2100, 10100, 2780)

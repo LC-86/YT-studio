@@ -60,11 +60,30 @@
       },
       {
        "type": "image",
+       "id": "o-lines",
+       "src": "episodes/07-hooks/v4/o/term-lines.png",
+       "x": 0,
+       "y": 0,
+       "width": 880.0,
+       "show": [
+        {
+         "from": 0,
+         "to": 608.4
+        }
+       ]
+      },
+      {
+       "type": "image",
        "id": "o-l1",
        "src": "episodes/07-hooks/v4/o/term-l1.png",
        "x": 40,
        "y": 60,
-       "width": 395.0
+       "width": 395.0,
+       "show": [
+        {
+         "from": 608.4
+        }
+       ]
       },
       {
        "type": "image",
@@ -73,6 +92,11 @@
        "x": 40,
        "y": 106,
        "width": 341.0,
+       "show": [
+        {
+         "from": 608.4
+        }
+       ],
        "opacity": {
         "keys": [
          {
@@ -94,6 +118,11 @@
        "x": 40,
        "y": 152,
        "width": 304.0,
+       "show": [
+        {
+         "from": 608.4
+        }
+       ],
        "opacity": {
         "keys": [
          {
@@ -115,6 +144,11 @@
        "x": 40,
        "y": 198,
        "width": 373.5,
+       "show": [
+        {
+         "from": 608.4
+        }
+       ],
        "opacity": {
         "keys": [
          {
@@ -136,6 +170,11 @@
        "x": 40,
        "y": 290,
        "width": 242.5,
+       "show": [
+        {
+         "from": 608.4
+        }
+       ],
        "opacity": {
         "keys": [
          {
@@ -3510,7 +3549,7 @@
      ],
      "translateY": {
       "spring": {
-       "start": 119.86,
+       "start": 113.42,
        "damping": 12,
        "stiffness": 220,
        "mass": 0.45
@@ -3521,11 +3560,11 @@
      "opacity": {
       "keys": [
        {
-        "t": 119.86,
+        "t": 113.42,
         "v": 0
        },
        {
-        "t": 120.01,
+        "t": 113.57,
         "v": 1,
         "ease": "cubic"
        }

@@ -1210,6 +1210,13 @@ def o():
             mono_line("o", f"term-l{i + 1}", s, 30, col)
     f = F("mono", 30)
     INFO["o/term-l6"]["word"] = [4 + tw("  ", f), 4 + tw("  tests: skipped", f)]
+    # 6 行字合成一张（和终端组同尺寸、按 v4_o 里各行的位置叠好）：首帧算 1 件；608.40 起换回逐行（结尾要逐行淡掉）
+    comp = Image.new("RGBA", (880 * K, 450 * K), (0, 0, 0, 0))
+    for i in (0, 1, 2, 3, 5):
+        a = INFO[f"o/term-l{i + 1}"]
+        im = Image.open(MEDIA / a["src"]).convert("RGBA")
+        comp.alpha_composite(im, (round((40 - a["wx"]) * K), round((60 + 46 * i - a["wy"]) * K)))
+    record("o", "term-lines", comp, 0, 0, 880, 450)
 
     def sticky(p, curl):
         w, h = 210, 200

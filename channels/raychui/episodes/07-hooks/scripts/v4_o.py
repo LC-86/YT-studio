@@ -13,11 +13,13 @@ def o():
     E = st.add
     E(ground(st, 640, 2160, 3900, 101))
     # 终端组（结尾 v4_end 往里加三行）
-    kids = [st.img("o/terminal", 0, 0, local=True, eid="o-term-img")]
+    kids = [st.img("o/terminal", 0, 0, local=True, eid="o-term-img"),
+            # 首帧底线 V01 按最底层元素数件：6 行先用合成的一张，608.40 结尾要逐行淡掉时换回逐行（像素相同）
+            st.img("o/term-lines", 0, 0, local=True, eid="o-lines", show=win((0, 608.40)))]
     for i in range(6):
         if i == 4:
             continue
-        kids.append(st.img(f"o/term-l{i + 1}", 40, 60 + 46 * i, local=True, eid=f"o-l{i + 1}"))
+        kids.append(st.img(f"o/term-l{i + 1}", 40, 60 + 46 * i, local=True, eid=f"o-l{i + 1}", show=win((608.40, None))))
     wx0, wx1 = INFO["o/term-l6"]["word"]
     kids.append(local_path("o-ring", 880, 450, [(ell(40 + (wx0 + wx1) / 2, 60 + 46 * 5 + 22, (wx1 - wx0) / 2 + 26, 30, 3), CORAL, 4, wipe(3.98, 0.5))]))
     E(st.group("o-term", 700, 3330, 880, 450, kids, rotate=-1.2))
