@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/../.."
+
+if [ ! -x tools/githooks/pre-commit ]; then
+    echo "✗ 提交前钩子不存在或不可执行"
+    exit 1
+fi
+if [ "$(git config --get core.hooksPath)" = tools/githooks ]; then
+    echo "✓ 提交前钩子已安装"
+    exit 0
+fi
+if git config --local core.hooksPath tools/githooks &&
+    [ "$(git config --get core.hooksPath)" = tools/githooks ]; then
+    echo "✓ 已安装提交前钩子（同一仓库的工作区共用设置）"
+else
+    echo "✗ 无法启用提交前钩子"
+    exit 1
+fi

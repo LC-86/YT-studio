@@ -1,0 +1,230 @@
+{
+  "features": [
+    {
+      "id": "review-desk",
+      "name": "审片工作台",
+      "where": "tools/review-desk",
+      "verify": "tools/verify/verify review-desk",
+      "evidence": [
+        "screenshots",
+        "video",
+        "text"
+      ],
+      "cost": "light",
+      "notes": "真实 gh 评论、真实远端推送、macOS 文件选择对话框需手动验证。"
+    },
+    {
+      "id": "thumbnail",
+      "name": "缩略图叠字",
+      "where": "tools/thumbnail",
+      "verify": "tools/verify/verify thumbnail",
+      "evidence": [
+        "image"
+      ],
+      "cost": "light",
+      "notes": "现画底图，使用频道 K1 版式叠字。"
+    },
+    {
+      "id": "shorts-cover",
+      "name": "Shorts 封面",
+      "where": "tools/shorts-cover",
+      "verify": "tools/verify/verify shorts-cover",
+      "evidence": [
+        "image"
+      ],
+      "cost": "light",
+      "notes": "使用现画贴纸和样例文案，不登记素材清单。"
+    },
+    {
+      "id": "youtube-upload",
+      "name": "YouTube 上传",
+      "where": "tools/youtube-upload",
+      "verify": "tools/verify/verify youtube-upload",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "使用本机假服务和示例清单验证上传。"
+    },
+    {
+      "id": "storyboard",
+      "name": "分镜工具",
+      "where": "tools/storyboard",
+      "verify": "tools/verify/verify storyboard",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "检查第二期分镜。"
+    },
+    {
+      "id": "check-prompts",
+      "name": "提示词检查",
+      "where": "tools/check-prompts",
+      "verify": "tools/verify/verify check-prompts",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "扫描 prompts/。"
+    },
+    {
+      "id": "fasttrack-timing",
+      "name": "快轨计时",
+      "where": "tools/fasttrack-timing",
+      "verify": "tools/verify/verify fasttrack-timing",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "使用 a05-90s 样例计时和验收记录。"
+    },
+    {
+      "id": "words-to-srt",
+      "name": "逐词表转字幕",
+      "where": "tools/words-to-srt",
+      "verify": "tools/verify/verify words-to-srt",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "转换第一期逐词表，保留前 20 行。"
+    },
+    {
+      "id": "youtube-research",
+      "name": "YouTube 调研",
+      "where": "tools/youtube-research",
+      "verify": "tools/verify/verify youtube-research",
+      "evidence": [
+        "image",
+        "text"
+      ],
+      "cost": "light",
+      "notes": "对本地样例搜索页换图并截图。"
+    },
+    {
+      "id": "check-rules-data",
+      "name": "硬规则数据检查",
+      "where": "channels/raychui/checks",
+      "verify": "tools/verify/verify check-rules-data",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "只检查 v11 数据。"
+    },
+    {
+      "id": "captions",
+      "name": "字幕排版检查",
+      "where": "channels/raychui/stage",
+      "verify": "tools/verify/verify captions",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "遍历已具备路线和逐词表的各期。"
+    },
+    {
+      "id": "stage-render",
+      "name": "画布按帧范围渲染",
+      "where": "channels/raychui/stage",
+      "verify": "tools/verify/verify stage-render",
+      "evidence": [
+        "video",
+        "screenshots"
+      ],
+      "cost": "heavy",
+      "notes": "渲染 v11 的前 60 帧。"
+    },
+    {
+      "id": "check-review",
+      "name": "审看片",
+      "where": "channels/raychui/checks",
+      "verify": "tools/verify/verify check-review",
+      "evidence": [
+        "video",
+        "screenshots"
+      ],
+      "cost": "heavy",
+      "notes": "使用 v11 原片出审看片。"
+    },
+    {
+      "id": "zig",
+      "name": "小炸动作库",
+      "where": "channels/raychui/zig",
+      "verify": "tools/verify/verify zig",
+      "evidence": [
+        "image"
+      ],
+      "cost": "heavy",
+      "notes": "取用 point 动作并保留一张中间帧。"
+    },
+    {
+      "id": "parts",
+      "name": "纸面部件库",
+      "where": "channels/raychui/parts",
+      "verify": "tools/verify/verify parts",
+      "evidence": [
+        "image"
+      ],
+      "cost": "heavy",
+      "notes": "生成纸飞机并保留两层合成预览。"
+    },
+    {
+      "id": "githooks",
+      "name": "Git 开工与交付检查",
+      "where": "tools/githooks",
+      "verify": "tools/verify/verify githooks",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "使用临时检出和本地裸仓库检查开工、钩子及交付。"
+    },
+    {
+      "id": "repo-rules",
+      "name": "仓库规矩检查",
+      "where": "tools/repo-rules",
+      "verify": "tools/verify/verify repo-rules",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "对当前仓库运行规矩检查。"
+    },
+    {
+      "id": "verify",
+      "name": "功能地图检查",
+      "where": "tools/verify",
+      "verify": "tools/verify/verify verify",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "核对验证入口和工具目录覆盖。"
+    },
+    {
+      "id": "workdir",
+      "name": "本机工作目录",
+      "where": "tools/workdir",
+      "verify": "tools/verify/verify workdir",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "检查本次临时目录位置和退出清理。"
+    },
+    {
+      "id": "render-queue",
+      "name": "整片渲染排队",
+      "where": "tools/render-queue",
+      "verify": "tools/verify/verify render-queue",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "用临时状态目录和假任务跑命令行测试，不覆盖真实渲染。"
+    }
+  ],
+  "pending": []
+}

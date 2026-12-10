@@ -20,6 +20,7 @@
 // make：data（写在临时目录，用完删掉；要留就另跑 data）→ 渲染 → 音轨（scripts/lib/short-audio.ts）→ <输出目录>/<name>.mp4，
 //       报告（帧范围、提醒、时长、响度、片尾音效电平、渲染用时）写进 <name>.report.json。
 //
+// make 渲超过 30 秒（1800 帧）时自动排队（tools/render-queue），并发由队列定；--concurrency 只对 30 秒以内的短渲染有效（默认 2、最高 4）。
 // 需要环境变量 RAYCHUI_MEDIA_ROOT。临时文件（打包、帧、音轨中间件）放本机工作目录（RAYCHUI_TMP，见 tools/workdir），用完删掉。
 import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";

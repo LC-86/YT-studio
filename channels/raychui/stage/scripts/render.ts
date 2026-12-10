@@ -3,6 +3,7 @@
 //   npm run render -- --data <数据目录> --out <输出.mp4> [--assets <素材根>] [--manifest <清单>]
 //                     [--frames 0-599] [--concurrency 8] [--sequence] [--zig-cache <目录>]
 //
+// 超过 30 秒（1800 帧）的渲染自动排队（tools/render-queue），并发由队列定；--concurrency 只对 30 秒以内的短渲染有效（默认 2、最高 4）。
 // --sequence 不压视频，把每帧存成 PNG（--out 是目录，文件名 element-<帧号>.png），用于逐像素对比
 // --data     放 layout.json、route.json、words.json 的目录
 // --assets   本期素材根（数据里的素材路径都相对它），默认 <数据目录>/assets
