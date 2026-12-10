@@ -18,6 +18,7 @@
     "tools/check-prompts",
     "tools/fasttrack-timing",
     "tools/githooks",
+    "tools/repo-rules",
     "tools/shorts-cover",
     "tools/storyboard",
     "tools/thumbnail",

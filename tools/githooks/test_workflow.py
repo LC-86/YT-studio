@@ -91,7 +91,8 @@ class GitWorkflowTest(unittest.TestCase):
     def install_rules_stub(self, code):
         self.ok("tools/githooks/install")
         (self.repo / "package.json").write_text(
-            '{"scripts":{"test":"playwright test --headed"}}\n', encoding="utf-8",
+            '{"scripts":{"test":"playwright test --headed"}}\n',  # repo-rules: fixture --headed 仅写入钩子测试的临时仓库
+            encoding="utf-8",
         )
         rules = self.repo / "tools" / "repo-rules" / "check"
         rules.parent.mkdir()
