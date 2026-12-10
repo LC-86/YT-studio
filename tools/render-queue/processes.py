@@ -122,6 +122,15 @@ def renders(rows, tickets, lights, current, threshold, fixture):
         if parent in tsx_wrappers and kinds.get(row["pid"]) == kinds.get(parent):
             kinds[parent] = None
 
+    # 申请者的祖先只是启动它的外壳（npm exec、sh -c），命令行复述了渲染脚本，实际在等申请者。
+    for pid in managed:
+        seen = set()
+        while pid in rows and pid not in seen:
+            seen.add(pid)
+            pid = rows[pid]["parent"]
+            if pid not in managed:
+                kinds[pid] = None
+
     inside, outside = [], []
     for pid, row in rows.items():
         is_render = kinds.get(pid) == "整片"

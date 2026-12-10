@@ -13,7 +13,7 @@
 
 超过 1800 帧的任务要排队，整片默认并发 8，可用 `RAYCHUI_RENDER_CONCURRENCY` 设置。每 5 秒尝试放行，等待时每分钟报告一次前面还有几条。`run` 把票号放入子命令环境，内部再次调用 `run` 或 `hold` 会沿用持锁票。
 
-进程扫描会检查 `scripts/render.ts`、`scripts/previz.ts`、`scripts/short.ts make` 和 `remotion render`。没指定 `--frames` 或指定范围超过门槛时算整片。未识别为短渲染、已运行三分钟的 Remotion 浏览器主进程也算整片。活票的申请者进程及其子孙归队列托管。还在运行的队列外整片会挡住放行，工具等它自己结束。
+进程扫描会检查 `scripts/render.ts`、`scripts/previz.ts`、`scripts/short.ts make` 和 `remotion render`。没指定 `--frames` 或指定范围超过门槛时算整片。未识别为短渲染、已运行三分钟的 Remotion 浏览器主进程也算整片。活票的申请者进程及其子孙归队列托管；它的祖先只是启动外壳（如 `npm exec`），不算渲染。还在运行的队列外整片会挡住放行，工具等它自己结束。
 
 | 运行文件 | 内容 |
 | --- | --- |

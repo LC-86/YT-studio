@@ -1,6 +1,7 @@
 // 从本期数据渲出成片（render 与 previz 命令共用）。
 // 步骤：校验数据与素材 → 核对大文件清单 → 小炸按动作库取用（kind library）→ 打包底座 → 渲染。
 // 任何一步不合法都不产出输出文件。
+// 超过 30 秒的整片在开渲前经 render-queue 排队（lib/render-queue.ts），所有渲染入口都走这里；静帧不排队。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
 import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
@@ -11,6 +12,7 @@ import {PUBLIC} from "../../src/theme";
 import type {ZigPlan} from "../../src/zigPlan";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
+import {queueToolProblem, type QueueSlot, requestSlot} from "./render-queue";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
 import type {FrontPlan} from "../../src/front";
@@ -73,6 +75,8 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   const t0 = Date.now();
   const timings: Timings = {check: 0, zig: 0, bundle: 0, render: 0, total: 0};
 
+  const queueProblem = o.stills ? undefined : queueToolProblem();
+  if (queueProblem) return {ok: false, message: queueProblem};
   const loaded = loadEpisode(o.dataDir, o.assetsDir);
   if (!loaded.ok) return {ok: false, message: `本期数据不合法，未渲染：\n${formatProblems(loaded.problems)}`};
   const mediaProblems = await verifyForRender(o.assetsDir, o.manifest);
@@ -125,6 +129,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   if (frontDir) symlinkSync(frontDir, path.join(work, FRONT_PUBLIC));
 
   const tmpOut = `${o.out}.part-${process.pid}.mp4`;
+  let slot: QueueSlot | undefined;
   try {
     const {bundle} = await import("@remotion/bundler");
     const {renderFrames, renderMedia, renderStill, selectComposition} = await import("@remotion/renderer");
@@ -145,15 +150,24 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
     const nFrames = o.stills ? o.stills.length : frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
+    // 校验、取素材、打包都已做完，到这里才占位置
+    if (!o.stills) {
+      const got = await requestSlot({frames: nFrames, out: o.out}, log);
+      if (!got.ok) return {ok: false, message: got.message};
+      slot = got.slot;
+    }
     log(`渲染 ${nFrames} 帧（${composition.width}×${composition.height}，${composition.fps}fps）…`);
     let lastPct = -10;
     const tr = Date.now();
-    const concurrency = o.concurrency ?? null;
+    // 整片用队列给的并发；短段不排队，默认 2、最高 4
+    const concurrency = slot?.concurrency ?? Math.min(o.concurrency ?? 2, 4);
+    if (slot?.concurrency) log(`整片渲染独占机器：并发 ${concurrency}${o.concurrency ? `（忽略 --concurrency ${o.concurrency}）` : ""}`);
     const onProgress = (progress: number) => {
       const pct = Math.floor(progress * 100);
       if (pct >= lastPct + 10) {
         lastPct = pct;
         log(`  ${pct}%（${since(tr).toFixed(0)} 秒）`);
+        slot?.progress(pct);
       }
     };
     if (o.stills) {
@@ -199,5 +213,6 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   } finally {
     rmSync(tmpOut, {force: true});
     rmSync(work, {recursive: true, force: true});
+    await slot?.release();
   }
 };
