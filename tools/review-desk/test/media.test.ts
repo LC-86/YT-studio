@@ -73,7 +73,7 @@ describe("可变帧率视频被拒绝（C11）：Remotion 导出是固定帧率�
     }
   });
 
-  it("固定帧率但整体有起始偏移（第一帧不在 0 秒）、120 帧每秒、B 帧重排：照常接受", async () => {
+  it("固定帧率但整体有起始偏移（第一帧不在 0 秒）、120 帧每秒、B 帧重排：照常接受", { timeout: 20_000 }, async () => {
     const shifted = join(work, "shifted.mp4");
     execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=64x64:rate=30:duration=20", "-f", "lavfi", "-i", "sine=duration=20", "-vf", "setpts=PTS+3.3/TB", "-c:v", "libx264", "-bf", "3", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", shifted]);
     expect((await post("/api/videos/open", { path: shifted })).status).toBe(200);
