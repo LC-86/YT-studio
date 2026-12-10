@@ -12563,7 +12563,7 @@
        "type": "group",
        "id": "D-head-pencil",
        "x": 2370.0,
-       "y": 4905.0,
+       "y": 4843.0,
        "width": 520.0,
        "height": 40.857,
        "children": [
@@ -12584,7 +12584,7 @@
          "width": 520.0
         }
        ],
-       "rotate": -6
+       "rotate": -3
       }
      ],
      "opacity": {

@@ -254,9 +254,10 @@ def cam_samples(a, b, dur):
     return out
 
 
-def cam_samples_via(a, b, via_s, dur):
+def cam_samples_via(a, b, via_s, dur, dy=0.0):
     """「经」一个取景的过渡：位置照直线 smoothstep，缩放在 log 上叠一个中点最深的凹（16p²(1−p)²，两头斜率为 0），
-    中点缩放正好是 via_s。整段一次连续运动：检查工具按缩放最深那一刻算拉远（硬规则 2，由走路或挥手引出）。"""
+    中点缩放正好是 via_s。整段一次连续运动：检查工具按缩放最深那一刻算拉远（硬规则 2，由走路或挥手引出）。
+    dy：镜头 y 中途多走的 sin² 鼓包（画布像素，正数＝画面内容往上让；卡 09e，见 build09_frame.MOVE_LEAD）。"""
     n = max(2, int(round(dur * FPS)))
     la, lb = math.log(a[2]), math.log(b[2])
     dip = (la + lb) / 2 - math.log(via_s)
@@ -265,7 +266,8 @@ def cam_samples_via(a, b, via_s, dur):
         u = i / n
         p = smooth(u)
         s = math.exp(la + (lb - la) * p - dip * 16 * u * u * (1 - u) * (1 - u))
-        row = [r3(dur * u), round(a[0] + (b[0] - a[0]) * p, 2), round(a[1] + (b[1] - a[1]) * p, 2), round(s, 5)]
+        y = a[1] + (b[1] - a[1]) * p + dy * math.sin(math.pi * u) ** 2
+        row = [r3(dur * u), round(a[0] + (b[0] - a[0]) * p, 2), round(y, 2), round(s, 5)]
         if i:
             row.append("linear")
         out.append(row)
@@ -411,17 +413,48 @@ def build_route(board, moves, acts, sfx_volumes):
                 samples = FR.follow_walk_samples(src, dst, z_before[0], mv["zig"]["p1"][0], w["dur"], post=post)
                 seg_start = ex(f"@{a['ev']}", -FR.FOLLOW_PRE)
             elif mv.get("via"):
-                samples = cam_samples_via(src, dst, mv["via"]["s"], c["dur"])
+                lead, dy = FR.MOVE_LEAD.get(mv["beat"], (0.0, 0.0))
+                samples = cam_samples_via(src, dst, mv["via"]["s"], c["dur"], dy)
+                if lead:
+                    seg_start = ex(seg_start, -lead)
             else:
                 samples = cam_samples(src, dst, c["dur"])
             segs.append({"id": f"c{mv['beat']}", "kind": "move", "start": seg_start, "samples": samples})
             segs.append(hold(*dst))
             cur = dst
-    actions = fill_actions(actions)
+    actions = fill_actions(actions, holds)
     return dict(path=path, actions=actions, holds=holds, segments=segs, sfx=sfx)
 
 
-def fill_actions(actions):
+def land_with_flight(out, holds):
+    """卡 09e：落地动作朝飞行方向（parts/plane.md：起飞、飞、落地三个都朝飞行方向，飞机跟着翻面）。
+
+    分镜里 13 次落地写的是落地后要面对的方向（向右飞、朝左落），落地那一帧小炸连飞机整个左右镜像；v7 镜头已在落地
+    前停稳，规则 1 判成画面突变（3:40.50、7:12.87、9:32.33、12:54.53）。现在落地照飞行方向，转身留给后面的动作；
+    飞机放下前就有朝向不同的动作开始时（含 5:53.62 那次 push），飞机提前到那一刻放到纸上（停在飞行朝向），
+    之后只有小炸自己转身。"""
+    for i, a in enumerate(out):
+        if a["action"] != "plane_land":
+            continue
+        fly = next(x for x in reversed(out[:i]) if x["action"] in ("plane_fly", "plane_takeoff"))
+        a["facing"] = fly["facing"]
+        end = ex(f"@{a['id']}", LAND)
+        t_end = a["_t"] + LAND
+        prev = a
+        for nxt in out[i + 1:]:
+            t_next = nxt["_t"] if "_t" in nxt else prev["_busy"]  # 补的 talk 从前一个动作做完那一刻开始
+            if t_next >= t_end - 1e-6:
+                break
+            if nxt["facing"] != fly["facing"]:
+                hit = [h for h in holds if h["item"] in ("plane-front", "plane-back") and h["end"] == end]
+                assert len(hit) == 2, (a["id"], end, hit)
+                for h in hit:
+                    h["end"] = nxt["start"]
+                break
+            prev = nxt
+
+
+def fill_actions(actions, holds):
     """动作之间的空当用 talk 补满（朝向跟下一个动作）；起飞到落地之间够长时补 plane_fly。"""
     out = []
     for i, a in enumerate(actions):
@@ -437,6 +470,7 @@ def fill_actions(actions):
         gap = b["_t"] - a["_busy"]
         if gap > 0.25:
             out.append({"id": a["id"] + "t", "action": "talk", "facing": b["facing"], "start": ex(f"@{a['id']}", a["_busy"] - a["_t"])})
+    land_with_flight(out, holds)
     for a in out:
         a.pop("_t", None)
         a.pop("_busy", None)

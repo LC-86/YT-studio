@@ -1574,10 +1574,12 @@ def fill_a(assets, evs):
 
 def fill_d(assets, evs):
     # D2：三张规则卡 1.5 倍左右错落、稍歪；表头擦出时右下摆一支铅笔
+    # 卡 09e：铅笔上移 62、斜度 −6° → −3°（左端不再往下垂）：3:17.73 跟走刚起步时出来一条三行字幕，铅笔左半截连投影
+    # 压进胶带 68 像素（v7 试渲 3:17.68–3:18.65）；D2 整站在 ×1.14 下放不进三行胶带上方，镜头抬不了
     for aid, rot in (("D-rule1", -1.2), ("D-rule2", 1.0), ("D-rule3", -0.6)):
         assets[aid].rotate = rot
     t = ev_of(evs, "D-head", "D09", "出场").at
-    w = wrap("D-head-props", [prop_el("D-head-pencil", "b2-fg-pencil", 2370, 4905, 520, -6)])
+    w = wrap("D-head-props", [prop_el("D-head-pencil", "b2-fg-pencil", 2370, 4843, 520, -3)])
     fade_in(w, t)
     follow_exits(w, evs, "D-head", T(t))
     assets["D-head"].decor.append(w)

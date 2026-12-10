@@ -129,6 +129,16 @@ HOLD = {
 }
 
 
+# 提前起步的「经」移动：键是移动的节拍号，值是 (提前秒数, 镜头 y 中途的 sin² 鼓包画布像素)；时长、起止取景不变。
+# L09：12:10.58 三行字幕和这次移动同时出现，起点那次停住（L08，×1.2）开场页 A 底下的红虚线和垫纸铅笔压在三行胶带里，
+# A 整页在 ×1.14 下也放不进胶带上方；v7 试渲 12:10.60–12:11.10 压住 0.5 秒，镜头推回 L09 时铅笔又从胶带右端
+# 经过（12:11.72–12:11.90）。提前 0.6 秒起步（口播 "…under any name." 最后一个词上），字幕出来时镜头已经拉开；
+# 中途镜头往下让 180（画面内容上移，拉到最远 ×0.8 时约 144 画面像素），推回时铅笔从胶带上方过去。
+# 不用「平移先走完」：拉到最远那一刻的取景就包不住起点取景的 85%，硬规则 2 会把这次移动改判成平移、要求小炸跟着走。
+# 按 v7 对照片的内容蒙版模拟：胶带下最多 316 像素（0.13%，门槛 0.5%），起点取景被包住 88%（同原路线）。
+MOVE_LEAD = {"L09": (0.6, 180.0)}
+
+
 def hold_framing(beat, dst):
     return HOLD.get(beat, dst)
 
@@ -166,6 +176,9 @@ FLIGHT = {
     "N11": (0.0, 1.0, 0.05, 0.75, 300, 1.0),
 }
 PLAIN = (0.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+ANG_RAMP = 0.25  # 俯仰角两头的缓动段，占航程的比例
+ANG_DX0 = 40.0  # 算俯仰角时 0.2 秒水平位移的下限（画布像素）
+ANG_SMOOTH = 6  # 俯仰角平滑窗：前后各 6 个点（每点 2 帧，共约 ±0.2 秒）
 
 
 def flight_cam(src, dst, u, prm):
@@ -208,15 +221,29 @@ def flight(beat, src, dst, p0, p1, dur, hop=None):
         pts.append((dur * u, cx + fx / cs, cy + fy / cs))
     pts[0] = (0.0, p0[0], p0[1])
     pts[-1] = (dur, p1[0], p1[1])
-    facing = 1 if p1[0] >= p0[0] else -1
-    out = []
-    for i in range(2, n + 1, 2) if n % 2 == 0 else list(range(2, n, 2)) + [n]:
-        t, x, y = pts[i]
+    idx = list(range(2, n + 1, 2)) if n % 2 == 0 else list(range(2, n, 2)) + [n]
+    raw = []
+    for i in idx:
         j = max(0, i - 6)
         k = min(n, i + 6)
         dx, dy = pts[k][1] - pts[j][1], pts[k][2] - pts[j][2]
-        ang = math.degrees(math.atan2(dy, (dx * facing) or 1e-6)) * 0.35 if abs(dx) + abs(dy) > 1 else 0.0
-        ang = max(-12.0, min(12.0, ang)) if i < n else 0.0
+        # 水平位移取绝对值、且不小于 ANG_DX0：起飞和落地前后飞机在画布上近乎原地上下拱一下（镜头带着走），水平几乎不动，
+        # 原来按方向算角度会在 ±90° 两头来回翻、夹成 ±12°，拱顶那两帧从 −12° 翻到 +12°（v6 / v7 试渲的 7:00、7:12、
+        # 8:46、10:01、13:09、13:25、13:39、13:41）。现在慢慢上下漂只给小倾角，正常巡航（0.2 秒几百像素）不受影响。
+        raw.append(max(-12.0, min(12.0, math.degrees(math.atan2(dy, max(abs(dx), ANG_DX0))) * 0.35)))
+    out = []
+    for m, i in enumerate(idx):
+        t, x, y = pts[i]
+        # 再做一次三角窗平滑（前后各 ANG_SMOOTH 个点），拱顶上下换向时角度不再两帧内拐弯
+        acc = wsum = 0.0
+        for d in range(-ANG_SMOOTH, ANG_SMOOTH + 1):
+            w = ANG_SMOOTH + 1 - abs(d)
+            acc += w * raw[min(len(raw) - 1, max(0, m + d))]
+            wsum += w
+        # 两头各 ANG_RAMP 的航程里俯仰角从 0 缓到位、再缓回 0：v7 试渲时落地那一帧角度从 ±12° 一下归零（人和飞机一起
+        # 被转了一下），镜头这时已经停稳，规则 1 判成画面突变（3:40.50、7:12.87、9:32.33、12:54.53）
+        u = t / dur
+        ang = acc / wsum * ss5(min(1.0, u / ANG_RAMP)) * ss5(min(1.0, (1.0 - u) / ANG_RAMP)) if i < n else 0.0
         out.append((r3(t), round(x, 1), round(y, 1), round(ang, 2)))
     return cams, out
 
