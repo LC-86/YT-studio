@@ -186,7 +186,7 @@ def yt_tag_len(tags: list[str]) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--film", default="ep05-v1.mp4")
+    ap.add_argument("--film", default="ep05-v2.mp4")
     args = ap.parse_args()
     route = json.loads((EP / "data-final/route.json").read_text())
     duration = route["duration"]

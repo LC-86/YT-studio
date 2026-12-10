@@ -141,11 +141,11 @@ STATIONS = [
         ],
         "vsAt": "P07:nothing",
     }},
-    steps("C2", None, ("SEND THE FOLDER?", "P08:folder"), "P08:instead",
+    steps("C2", None, ("SEND THE FOLDER?", "P08:sends"), "P08:instead",
           [st("1", "A DEV RUNS IT", "dev-friend", "P08:developer", "P08:themselves", "pop"),
            st("2", "ENGINEER'S WAY", "install-list", "P08:engineer's", "P08:keys", "slide"),
            st("3", "KEY = PASSWORD", "api-key", "P08:basically", "P08:model", "flip")],
-          chapter=(2, "OPEN A RESTAURANT", "P08:So", "P08:zips"),
+          chapter=(2, "OPEN A RESTAURANT", "P08:project", "P08:folder"),
           ask=ask("TAP A LINK?", "TAP", "P08:taps", "P08:installs"),
           ring={"at": "P08:zero"},
           revisit={"index": 0, "growAt": "P08:actually", "strikeAt": "P08:different", "shrinkAt": "P08:Someone"}),
@@ -163,7 +163,7 @@ STATIONS = [
            st("1", "STAYS AWAKE", "awake", "P10:closed", "P10:midnight", "flip")],
           ring={"at": "P10:midnight+0.5"}),
     steps("C2c", "上一站租下的店面：再搬厨房、挂招牌", ("MOVE · HANG", "P11:pots"), "P11:sauces",
-          [st("2", "MOVE THE KITCHEN", "move-kitchen", "P11:code", "P11:keys", "pop"),
+          [st("2", "MOVE THE KITCHEN", "move-kitchen", "P11:ingredients", "P11:keys", "pop"),
            st("3", "HANG A SIGN", "hang-sign", "P11:Hang", "P11:app", "slide"),
            st("=", "DEPLOYING", "deploy3", "P11:Rent", "P11:deploying", "flip")],
           ring={"at": "P11:deploying+0.5"},
@@ -181,7 +181,7 @@ STATIONS = [
            st("2", "EVERY COMMAND", "commands", "P14:operating", "P14:yourself", "flip")],
           ring={"at": "P14:yourself+0.5"},
           revisit={"index": 2, "growAt": "P14:AI", "strikeAt": "P14:handle", "shrinkAt": "P14:understanding"}),
-    steps("C3c", "上一站的空壳：第三种办法，平台替你打包好", ("WAY THREE · MANAGED", "P15:managed"), "P15:packages",
+    steps("C3c", "上一站的空壳：第三种办法，平台替你打包好", ("WAY THREE · MANAGED", "P15:ready-made"), "P15:service",
           [st("3", "A SERVER INSIDE", "managed", "P15:hood", "P15:commands", "pop"),
            st("3", "GITHUB, ONCE", "gh-once", "P15:connect", "P15:once", "slide"),
            st("3", "AUTO ONLINE", "auto-online", "P15:update", "P15:online", "flip")]),
@@ -189,7 +189,7 @@ STATIONS = [
           [st("1", "SPECS PILE UP", "specs", "P16:comparing", "P16:confusing", "pop"),
            st("2", "ONLY A TOOL", "tool", "P16:tool", "P16:first", "slide"),
            st("3", "THREE QUESTIONS", "three-q", "P16:figure", "P16:actually", "flip")],
-          chapter=(4, "DOES IT NEED A KITCHEN?", "P16:Every", "P16:choose"),
+          chapter=(4, "DOES IT NEED A KITCHEN?", "P16:so", "P16:choose"),
           ring={"at": "P16:actually+0.15"}),
     steps("C4b", "上一站的三个问题：第一个，要不要后端", ("Q1 · A BACK END?", "P17:website"), "P17:roles",
           [st("1", "DINING ROOM", "front", "P17:front", "P17:animation", "pop"),
@@ -197,11 +197,11 @@ STATIONS = [
            st("3", "TO THE KITCHEN", "orders", "P17:math", "P17:spending", "flip")],
           ring={"at": "P17:spending+0.15"},
           ask=ask("THEY SEE IT?", "SEE", "P17:never", "P17:see#4")),
-    steps("C5", None, ("A DISPLAY COUNTER", "P18:counter"), "P18:static",
-          [st("1", "STATIC SITES", "static4", "P18:portfolio", "P18:game", "pop"),
+    steps("C5", None, ("A DISPLAY COUNTER", "P18:counter"), "P18:purely",
+          [st("1", "STATIC SITES", "static4", "P18:static", "P18:game", "pop"),
            st("2", "SET WHEN BUILT", "counter", "P18:content", "P18:look", "slide"),
            st("3", "NO SERVER MATH", "no-math", "P18:server", "P18:them", "flip")],
-          chapter=(5, "NO KITCHEN NEEDED", "P18:kitchen", "P18:all"),
+          chapter=(5, "NO KITCHEN NEEDED", "P18:only", "P18:nice"),
           ring={"at": "P18:them+0.8"}),
     steps("C5b", "上一站的静态网站：怎么让全世界都打开得快", ("CDN", "P19:CDN"), "P19:delivery",
           [st("1", "COPIES WORLDWIDE", "cdn", "P19:copies", "P19:world", "pop"),
@@ -214,13 +214,13 @@ STATIONS = [
            st("3", "NEEDS A BACK END", "needs-kitchen", "P20:Users", "P20:saved", "flip")],
           ring={"at": "P20:saved+0.3"}),
     steps("C6", None, ("FULL-STACK", "P21:full-stack"), "P21:dining",
-          [st("1", "ONE ROOM", "diner", "P21:diner", "P21:room#2", "pop"),
+          [st("1", "ONE ROOM", "diner", "P21:kitchen#2", "P21:room#2", "pop"),
            st("2", "NEXT.JS", "nextjs", "P21:Next.js", "P21:database", "slide"),
            st("3", "EASIEST", "easy-deploy", "P21:easiest", "P21:hand", "flip")],
-          chapter=(6, "ONE PROJECT OR TWO?", "P21:but", "P21:two"),
+          chapter=(6, "ONE PROJECT OR TWO?", "P21:first", "P21:called"),
           ring={"at": "P21:hand+0.12"}),
-    steps("C6b", "上一站的「一间屋」：另一种是分成两栋楼", ("SEPARATE", "P22:separate"), "P22:scenes",
-          [st("1", "A REQUEST", "request", "P22:request", "P22:kitchen", "pop"),
+    steps("C6b", "上一站的「一间屋」：另一种是分成两栋楼", ("SEPARATE", "P22:screens"), "P22:works",
+          [st("1", "A REQUEST", "request", "P22:When", "P22:kitchen", "pop"),
            st("2", "TWO PROJECTS", "two-bldg", "P22:two", "P22:Python", "slide"),
            st("3", "TWO PLACES", "two-places", "P22:independent", "P22:systems", "flip")],
           ring={"at": "P22:deploy"},
@@ -235,11 +235,11 @@ STATIONS = [
         "bar": {"unit": "OPEN", "max": 2, "ticks": [0, 1, 2],
                 "values": [{"who": 0, "value": 1, "at": "P23:full-stack"}, {"who": 1, "value": 2, "at": "P23:separate"}]},
     }},
-    steps("C7", None, ("ALWAYS-ON", "P24:always-on"), "P24:server",
-          [st("1", "NEVER OFF", "always-on", "P24:real", "P24:off", "pop"),
+    steps("C7", None, ("ALWAYS-ON", "P24:first"), "P24:always-on",
+          [st("1", "NEVER OFF", "always-on", "P24:server", "P24:off", "pop"),
            st("2", "LONG JOBS", "long-jobs", "P24:video", "P24:chat", "slide"),
            st("3", "MONTHLY FEE", "midnight", "P24:waiting", "P24:midnight", "flip")],
-          chapter=(7, "STAY AWAKE OR NOT?", "P24:Question", "P24:not"),
+          chapter=(7, "STAY AWAKE OR NOT?", "P24:or", "P24:not"),
           ring={"at": "P24:midnight+0.5"}),
     steps("C7b", "上一站一直开着的机器：另一种平时是关着的", ("SERVERLESS", "P25:serverless"), "P25:computer",
           [st("1", "MOSTLY OFF", "sleep", "P25:off", "P25:time", "pop"),
@@ -251,11 +251,11 @@ STATIONS = [
            st("2", "ONE WINDOW", "sam-q2", "P26:terminal", "P26:Next.js", "slide"),
            st("3", "3-5 SECONDS", "sam-q3", "P26:presses", "P26:fit", "flip")],
           ring={"at": "P26:answer"}),
-    steps("C8", None, ("PICK A BOX", "P27:questions"), "P27:boxes#2",
-          [st("1", "STATIC", "box-static", "P27:static", "P27:everywhere", "pop"),
+    steps("C8", None, ("PICK A BOX", "P27:give"), "P27:boxes#2",
+          [st("1", "STATIC", "box-static", "P27:Kind", "P27:everywhere", "pop"),
            st("2", "SERVERLESS", "box-serverless", "P28:serverless", "P28:lands", "slide"),
            st("3", "ALWAYS-ON", "box-always", "P29:always-on", "P29:minimum", "flip")],
-          chapter=(8, "THREE BOXES", "P27:A", "P27:boxes"),
+          chapter=(8, "THREE BOXES", "P27:boxes", "P27:Those"),
           revisit={"index": 0, "growAt": "P28:apps", "strikeAt": "P28:kitchen", "shrinkAt": "P28:fires"},
           ring={"at": "P29:What"},
           ask=ask("SAM'S BOX?", "SAM'S", "P28:where", "P28:Sam's#2")),
@@ -296,8 +296,9 @@ def events(s: dict) -> list[tuple[str, str]]:
         if "chapter" in d:
             ev += [(d["chapter"]["at"], "slap"), (d["chapter"]["titleAt"], "point")]
         ev += [(d["label"]["at"], "point"), (d["rulerAt"], "present")]
-        for x in d["steps"]:
-            ev += [(x["at"], {"pop": "slap", "slide": "present", "flip": "flip"}[x["enter"]]), (x["labelAt"], "point")]
+        for j, x in enumerate(d["steps"]):
+            lab = "nod" if (s["id"], j) in CALM_LABEL else "point"
+            ev += [(x["at"], {"pop": "slap", "slide": "present", "flip": "flip"}[x["enter"]]), (x["labelAt"], lab)]
         if "ring" in d:
             ev.append((d["ring"]["at"], RING_ACT.get(s["id"], "point")))
         if "revisit" in d:
@@ -314,8 +315,10 @@ def events(s: dict) -> list[tuple[str, str]]:
     return ev
 
 
-# 第 5 章三站的圈出不用 point：指与展示原来占 70%（分镜自查 ≤ 65%）
-RING_ACT = {"C5": "nod", "C5b": "surprise", "C5c": "think"}
+# 第 4、5 章各站的圈出不用 point：指与展示原来占 70%（分镜自查 ≤ 65%）
+RING_ACT = {"C5": "nod", "C5b": "surprise", "C5c": "think", "C4": "nod", "C4b": "think"}
+# 第 4 章两站第 2 张卡的标签改点头：入场挪近后这一单元指与展示又到 70%
+CALM_LABEL = {("C4", 1), ("C4b", 1)}
 # 这些站的问题卡／记分板 VS 不配重音：C4b 所在单元重音会超过每分钟 2.5 个；S6 的 VS 离第 7 章页签不到 8 秒，会把章节重音挤掉
 QUIET_ASK = {"C4b", "S6", "S1"}  # S1：第 1 单元合计音效超过每分钟 5 个
 FILL = ["talk", "nod", "think", "talk", "shrug", "nod", "talk", "think"]

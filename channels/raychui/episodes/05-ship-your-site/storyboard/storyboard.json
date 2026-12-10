@@ -1454,7 +1454,7 @@
      "para": "P07",
      "at": "P07:[36]+0.110",
      "role": "结论",
-     "says": "nothing loads. Localhost isn't your app's public address.",
+     "says": "nothing loads. Localhost isn't your app's public address. It's more like a note to the device itself.",
      "viewer": "〔结论〕VS 章弹出",
      "leaves": "本单元的结论留在纸上，下一站接着用",
      "sketch": "sketches/S1-02.svg",
@@ -1476,6 +1476,18 @@
        "action": "shrug",
        "facing": "left",
        "at": "P07:[39]+0.500"
+      },
+      {
+       "id": "z3",
+       "action": "nod",
+       "facing": "left",
+       "at": "P07:[44]+0.060"
+      },
+      {
+       "id": "z4",
+       "action": "talk",
+       "facing": "left",
+       "at": "P07:[49]+0.020"
       }
      ],
      "visuals": [
@@ -1506,14 +1518,14 @@
     "P11"
    ],
    "takeaway": "发文件夹是工程师的办法；部署就像从家里厨房走出去开餐厅：租不打烊的店面、搬厨房、挂招牌。",
-   "logic": "铺垫（C2-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C2-02：卡片弹出、卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C2-03：卡片标签擦出、卡片翻面落下） → 拆开（C2-04：卡片标签擦出、旧卡长大回到焦点、旧卡被划掉） → 提问（C2-05：问题纸条滑入、荧光笔划出问题里的关键词） → 对比（S2-01：记分板标题条擦出） → 对比（S2-02：选手卡拍上） → 对比（S2-03：选手卡拍上、VS 章弹出） → 过渡（C2b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2b-02：卡片从上一张箭头尖滑入） → 举例（C2b-03：卡片标签擦出、卡片翻面落下） → 拆开（C2b-04：卡片标签擦出、珊瑚框圈出当前这张） → 提问（C2c-01：站标题条擦出、时间尺画出、问题纸条滑入） → 举例（C2c-02：卡片弹出、卡片标签擦出） → 举例（C2c-03：卡片从上一张箭头尖滑入） → 举例（C2c-04：卡片标签擦出、卡片翻面落下） → 结论（C2c-05：卡片标签擦出、珊瑚框圈出当前这张）",
+   "logic": "铺垫（C2-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C2-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C2-03：卡片标签擦出、卡片翻面落下） → 拆开（C2-04：卡片标签擦出、旧卡长大回到焦点、旧卡被划掉） → 提问（C2-05：问题纸条滑入、荧光笔划出问题里的关键词） → 对比（S2-01：记分板标题条擦出） → 对比（S2-02：选手卡拍上） → 对比（S2-03：选手卡拍上、VS 章弹出） → 过渡（C2b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2b-02：卡片从上一张箭头尖滑入） → 举例（C2b-03：卡片标签擦出、卡片翻面落下） → 拆开（C2b-04：卡片标签擦出、珊瑚框圈出当前这张） → 提问（C2c-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C2c-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C2c-03：卡片标签擦出、卡片翻面落下） → 结论（C2c-04：卡片标签擦出、珊瑚框圈出当前这张）",
    "beats": [
     {
      "id": "C2-01",
      "para": "P07",
-     "at": "P07:[44]+0.667",
+     "at": "P07:[53]+0.527",
      "role": "铺垫",
-     "says": "It's more like a note to the device itself. Whoever opens the link, their browser asks their own device. So what if Sam just zips up the whole project folder and sends that instead? A",
+     "says": "Whoever opens the link, their browser asks their own device. So what if Sam just zips up the whole project folder and sends that instead? A developer friend could download the code and run it",
      "viewer": "〔铺垫〕章节页签滑入、章节标题擦出、站标题条擦出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C2-01.svg",
@@ -1528,49 +1540,49 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P07:[44]+0.667"
+       "at": "P07:[53]+0.527"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P07:[44]+0.667"
+       "at": "P07:[53]+0.527"
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
-       "at": "P07:[60]+0.150"
+       "at": "P08:[3]+0.070"
       },
       {
        "id": "z3",
        "action": "slap",
        "facing": "left",
-       "at": "P07:[63]+0.700"
+       "at": "P08:[8]+0.060"
       },
       {
        "id": "z4",
        "action": "point",
        "facing": "left",
-       "at": "P08:[4]+0.290"
+       "at": "P08:[11]+0.490"
       },
       {
        "id": "z5",
-       "action": "point",
-       "facing": "left",
-       "at": "P08:[10]+0.090"
-      },
-      {
-       "id": "z6",
-       "action": "present",
-       "facing": "left",
-       "at": "P08:[13]+0.170"
-      },
-      {
-       "id": "z7",
        "action": "slap",
        "facing": "left",
        "at": "P08:[15]+0.620"
+      },
+      {
+       "id": "z6",
+       "action": "think",
+       "facing": "left",
+       "at": "P08:[19]+0.200"
+      },
+      {
+       "id": "z7",
+       "action": "point",
+       "facing": "left",
+       "at": "P08:[24]+0.030"
       }
      ],
      "visuals": [
@@ -1579,7 +1591,7 @@
        "what": "章节页签滑入：第 2 章",
        "change": "出场",
        "how": "滑入",
-       "at": "P08:[1]+0.000",
+       "at": "P08:[10]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -1590,9 +1602,9 @@
        "what": "章节标题擦出：OPEN A RESTAURANT",
        "change": "出场",
        "how": "擦出",
-       "at": "P08:[6]+0.000",
+       "at": "P08:[11]+0.000",
        "dur": 0.6,
-       "trigger": "z4",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -1601,9 +1613,9 @@
        "what": "站标题条擦出：SEND THE FOLDER?",
        "change": "出场",
        "how": "擦出",
-       "at": "P08:[11]+0.000",
+       "at": "P08:[13]+0.000",
        "dur": 0.5,
-       "trigger": "z5",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -1614,8 +1626,19 @@
        "how": "画出",
        "at": "P08:[15]+0.000",
        "dur": 1.0,
-       "trigger": "z6",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C2-pop-5",
+       "what": "卡片弹出：dev-friend（A DEV RUNS IT）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P08:[17]+0.000",
+       "dur": 0.3,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/dev-friend.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -1625,17 +1648,17 @@
        "kind": "book-place-2",
        "src": "sfx/kenney/book-place-2.wav",
        "relDb": -16,
-       "at": "P08:[1]+0.000"
+       "at": "P08:[10]+0.000"
       }
      ]
     },
     {
      "id": "C2-02",
      "para": "P08",
-     "at": "P08:[16]+0.030",
+     "at": "P08:[25]+0.110",
      "role": "举例",
-     "says": "developer friend could download the code and run it themselves. But that's the engineer's way. They'd have to install the right tools, install all the packages, and ask Sam for the API",
-     "viewer": "〔举例〕卡片弹出、卡片标签擦出、卡片从上一张箭头尖滑入",
+     "says": "themselves. But that's the engineer's way. They'd have to install the right tools, install all the packages, and ask Sam for the API",
+     "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C2-02.svg",
      "frame": {
@@ -1647,54 +1670,42 @@
      "zig": [
       {
        "id": "z1",
-       "action": "slap",
-       "facing": "left",
-       "at": "P08:[15]+0.620"
-      },
-      {
-       "id": "z2",
-       "action": "nod",
-       "facing": "left",
-       "at": "P08:[19]+0.200"
-      },
-      {
-       "id": "z3",
        "action": "point",
        "facing": "left",
        "at": "P08:[24]+0.030"
       },
       {
-       "id": "z4",
+       "id": "z2",
        "action": "present",
        "facing": "left",
        "at": "P08:[28]+0.070"
       },
       {
-       "id": "z5",
+       "id": "z3",
        "action": "talk",
        "facing": "left",
        "at": "P08:[31]+0.390"
       },
       {
-       "id": "z6",
-       "action": "think",
+       "id": "z4",
+       "action": "nod",
        "facing": "left",
        "at": "P08:[36]+0.070"
       },
       {
-       "id": "z7",
-       "action": "talk",
+       "id": "z5",
+       "action": "think",
        "facing": "left",
        "at": "P08:[39]+0.190"
       },
       {
-       "id": "z8",
-       "action": "nod",
+       "id": "z6",
+       "action": "talk",
        "facing": "left",
        "at": "P08:[42]+0.710"
       },
       {
-       "id": "z9",
+       "id": "z7",
        "action": "point",
        "facing": "left",
        "at": "P08:[48]+0.050"
@@ -1702,35 +1713,24 @@
      ],
      "visuals": [
       {
-       "id": "C2-pop-1",
-       "what": "卡片弹出：dev-friend（A DEV RUNS IT）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P08:[17]+0.000",
-       "dur": 0.3,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/dev-friend.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C2-step-label-2",
+       "id": "C2-step-label-1",
        "what": "卡片标签擦出：A DEV RUNS IT",
        "change": "出场",
        "how": "擦出",
        "at": "P08:[26]+0.000",
        "dur": 0.5,
-       "trigger": "z3",
+       "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C2-slide-3",
+       "id": "C2-slide-2",
        "what": "卡片从上一张箭头尖滑入：install-list（ENGINEER'S WAY）",
        "change": "出场",
        "how": "滑入",
        "at": "P08:[30]+0.000",
        "dur": 0.5,
-       "trigger": "z4",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/install-list.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -1767,7 +1767,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P08:[56]+0.260"
       },
@@ -1808,7 +1808,7 @@
        "kind": "ui-click-2",
        "src": "sfx/kenney/ui-click-2.wav",
        "relDb": -22,
-       "at": "P08:[49]+0.000"
+       "at": "P08:[54]+0.000"
       }
      ]
     },
@@ -1916,15 +1916,7 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "soft-thud-1",
-       "src": "sfx/kenney/soft-thud-1.wav",
-       "relDb": -22,
-       "at": "P08:[76]+0.000"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "C2-05",
@@ -2023,19 +2015,19 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P09:[10]+0.950"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P09:[15]+0.310"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P09:[18]+0.330"
       },
@@ -2047,13 +2039,13 @@
       },
       {
        "id": "z8",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P09:[24]+0.690"
       },
       {
        "id": "z9",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P09:[30]+0.170"
       },
@@ -2077,7 +2069,15 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "soft-thud-1",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -22,
+       "at": "P09:[10]+0.000"
+      }
+     ]
     },
     {
      "id": "S2-02",
@@ -2103,25 +2103,25 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P09:[40]+0.000"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P09:[43]+0.070"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P09:[49]+0.060"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P09:[54]+0.500"
       },
@@ -2145,15 +2145,7 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "ui-click-5",
-       "src": "sfx/kenney/ui-click-5.wav",
-       "relDb": -22,
-       "at": "P09:[37]+0.000"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "S2-03",
@@ -2355,7 +2347,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P10:[25]+0.010"
       },
@@ -2367,7 +2359,7 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P10:[33]+0.110"
       },
@@ -2423,7 +2415,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P10:[48]+0.180"
       },
@@ -2461,8 +2453,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-3",
-       "src": "sfx/kenney/ui-click-3.wav",
+       "kind": "ui-click-5",
+       "src": "sfx/kenney/ui-click-5.wav",
        "relDb": -22,
        "at": "P10:[42]+0.000"
       }
@@ -2522,8 +2514,8 @@
      "para": "P10",
      "at": "P10:[63]+0.000",
      "role": "提问",
-     "says": "other side of the planet. So that machine has to stay awake. Two. Move your kitchen in. The pots, the sauces, the ingredients. Then make sure the dish tastes the same in the new place. That means moving your",
-     "viewer": "〔提问〕站标题条擦出、时间尺画出、问题纸条滑入；镜头随小炸走到新的一站",
+     "says": "other side of the planet. So that machine has to stay awake. Two. Move your kitchen in. The pots, the sauces, the ingredients. Then make sure the dish tastes the same in the new place. That means moving your code, the environment it needs to run, and your API",
+     "viewer": "〔提问〕站标题条擦出、时间尺画出、卡片弹出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C2c-01.svg",
      "frame": {
@@ -2559,9 +2551,9 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "slap",
        "facing": "left",
-       "at": "P11:[9]+0.150"
+       "at": "P11:[9]+0.580"
       },
       {
        "id": "z5",
@@ -2577,9 +2569,27 @@
       },
       {
        "id": "z7",
-       "action": "slap",
+       "action": "talk",
        "facing": "left",
-       "at": "P11:[26]+0.280"
+       "at": "P11:[23]+0.460"
+      },
+      {
+       "id": "z8",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P11:[27]+0.200"
+      },
+      {
+       "id": "z9",
+       "action": "nod",
+       "facing": "left",
+       "at": "P11:[31]+0.100"
+      },
+      {
+       "id": "z10",
+       "action": "point",
+       "facing": "left",
+       "at": "P11:[36]+0.150"
       }
      ],
      "visuals": [
@@ -2606,7 +2616,18 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C2c-ask-3",
+       "id": "C2c-pop-3",
+       "what": "卡片弹出：move-kitchen（MOVE THE KITCHEN）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P11:[11]+0.000",
+       "dur": 0.3,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/move-kitchen.png",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C2c-ask-4",
        "what": "问题纸条滑入：SAME TASTE?",
        "change": "出场",
        "how": "滑入",
@@ -2617,7 +2638,7 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C2c-ask-hl-4",
+       "id": "C2c-ask-hl-5",
        "what": "荧光笔划出问题里的关键词：SAME",
        "change": "变化",
        "how": "圈出",
@@ -2641,10 +2662,10 @@
     {
      "id": "C2c-02",
      "para": "P11",
-     "at": "P11:[27]+0.170",
+     "at": "P11:[37]+0.290",
      "role": "举例",
-     "says": "code, the environment it needs to run, and your API keys to that remote server. Three.",
-     "viewer": "〔举例〕卡片弹出、卡片标签擦出",
+     "says": "keys to that remote server. Three. Hang a bright, easy-to-remember sign out front. That's a fixed public address, like a dot-com any browser in the world can follow to your",
+     "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C2c-02.svg",
      "frame": {
@@ -2656,50 +2677,68 @@
      "zig": [
       {
        "id": "z1",
-       "action": "slap",
-       "facing": "left",
-       "at": "P11:[26]+0.280"
-      },
-      {
-       "id": "z2",
-       "action": "think",
-       "facing": "left",
-       "at": "P11:[30]+0.300"
-      },
-      {
-       "id": "z3",
        "action": "point",
        "facing": "left",
        "at": "P11:[36]+0.150"
       },
       {
-       "id": "z4",
+       "id": "z2",
        "action": "present",
        "facing": "left",
        "at": "P11:[43]+0.360"
+      },
+      {
+       "id": "z3",
+       "action": "talk",
+       "facing": "left",
+       "at": "P11:[47]+0.080"
+      },
+      {
+       "id": "z4",
+       "action": "think",
+       "facing": "left",
+       "at": "P11:[50]+0.260"
+      },
+      {
+       "id": "z5",
+       "action": "talk",
+       "facing": "left",
+       "at": "P11:[55]+0.040"
+      },
+      {
+       "id": "z6",
+       "action": "nod",
+       "facing": "left",
+       "at": "P11:[58]+0.360"
+      },
+      {
+       "id": "z7",
+       "action": "point",
+       "facing": "left",
+       "at": "P11:[66]+0.010"
       }
      ],
      "visuals": [
       {
-       "id": "C2c-pop-1",
-       "what": "卡片弹出：move-kitchen（MOVE THE KITCHEN）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P11:[28]+0.000",
-       "dur": 0.3,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/move-kitchen.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C2c-step-label-2",
+       "id": "C2c-step-label-1",
        "what": "卡片标签擦出：MOVE THE KITCHEN",
        "change": "出场",
        "how": "擦出",
        "at": "P11:[38]+0.000",
        "dur": 0.5,
-       "trigger": "z3",
+       "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C2c-slide-2",
+       "what": "卡片从上一张箭头尖滑入：hang-sign（HANG A SIGN）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P11:[44]+0.000",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/hang-sign.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -2708,80 +2747,12 @@
     {
      "id": "C2c-03",
      "para": "P11",
-     "at": "P11:[43]+0.660",
-     "role": "举例",
-     "says": "Hang a bright, easy-to-remember sign out front. That's a fixed public address, like a dot-com any browser in the world can follow to your",
-     "viewer": "〔举例〕卡片从上一张箭头尖滑入",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C2c-03.svg",
-     "frame": {
-      "station": "C2c steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P11:[43]+0.360"
-      },
-      {
-       "id": "z2",
-       "action": "talk",
-       "facing": "left",
-       "at": "P11:[47]+0.080"
-      },
-      {
-       "id": "z3",
-       "action": "shrug",
-       "facing": "left",
-       "at": "P11:[50]+0.260"
-      },
-      {
-       "id": "z4",
-       "action": "nod",
-       "facing": "left",
-       "at": "P11:[55]+0.040"
-      },
-      {
-       "id": "z5",
-       "action": "talk",
-       "facing": "left",
-       "at": "P11:[58]+0.360"
-      },
-      {
-       "id": "z6",
-       "action": "point",
-       "facing": "left",
-       "at": "P11:[66]+0.010"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C2c-slide-1",
-       "what": "卡片从上一张箭头尖滑入：hang-sign（HANG A SIGN）",
-       "change": "出场",
-       "how": "滑入",
-       "at": "P11:[44]+0.000",
-       "dur": 0.5,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/hang-sign.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": []
-    },
-    {
-     "id": "C2c-04",
-     "para": "P11",
      "at": "P11:[67]+0.130",
      "role": "举例",
      "says": "app. Rent the space, move the kitchen, hang the sign. Together, that's what we call",
      "viewer": "〔举例〕卡片标签擦出、卡片翻面落下",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C2c-04.svg",
+     "sketch": "sketches/C2c-03.svg",
      "frame": {
       "station": "C2c steps",
       "camera": "停住",
@@ -2841,22 +2812,22 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "card-shove-1",
-       "src": "sfx/kenney/card-shove-1.wav",
+       "kind": "ui-click-3",
+       "src": "sfx/kenney/ui-click-3.wav",
        "relDb": -22,
        "at": "P11:[68]+0.000"
       }
      ]
     },
     {
-     "id": "C2c-05",
+     "id": "C2c-04",
      "para": "P11",
      "at": "P11:[82]+0.170",
      "role": "结论",
      "says": "deploying. Most people watching this aren't subscribed yet. If you want the next breakdown, it's one click.",
      "viewer": "〔结论〕卡片标签擦出、珊瑚框圈出当前这张",
      "leaves": "本单元的结论留在纸上，下一站接着用",
-     "sketch": "sketches/C2c-05.svg",
+     "sketch": "sketches/C2c-04.svg",
      "frame": {
       "station": "C2c steps",
       "camera": "停住",
@@ -2878,7 +2849,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P12:[4]+0.210"
       },
@@ -2890,7 +2861,7 @@
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P12:[13]+0.270"
       }
@@ -2933,7 +2904,7 @@
     "P15"
    ],
    "takeaway": "拿到常开电脑有三种办法：家里放一台、云上租一台空的 VPS、用托管平台；不懂技术的人选托管平台最省事。",
-   "logic": "铺垫（C3-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C3-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C3-03：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 拆开（C3-04：旧卡长大回到焦点、旧卡被划掉、旧卡缩小变淡） → 过渡（C3b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C3b-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C3b-03：卡片标签擦出、卡片翻面落下） → 拆开（C3b-04：卡片标签擦出、珊瑚框圈出当前这张、旧卡长大回到焦点） → 拆开（C3b-05：旧卡缩小变淡） → 过渡（C3c-01：站标题条擦出、时间尺画出） → 举例（C3c-02：卡片弹出） → 举例（C3c-03：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 结论（C3c-04：卡片翻面落下、卡片标签擦出）",
+   "logic": "铺垫（C3-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C3-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C3-03：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 拆开（C3-04：旧卡长大回到焦点、旧卡被划掉、旧卡缩小变淡） → 过渡（C3b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C3b-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C3b-03：卡片标签擦出、卡片翻面落下） → 拆开（C3b-04：卡片标签擦出、珊瑚框圈出当前这张、旧卡长大回到焦点） → 拆开（C3b-05：旧卡缩小变淡） → 过渡（C3c-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C3c-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 结论（C3c-03：卡片翻面落下、卡片标签擦出）",
    "beats": [
     {
      "id": "C3-01",
@@ -2965,7 +2936,7 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P13:[17]+0.153"
       },
@@ -2983,13 +2954,13 @@
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P13:[27]+0.130"
       },
       {
        "id": "z6",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P13:[32]+0.130"
       },
@@ -3181,13 +3152,13 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P13:[61]+0.080"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P13:[65]+0.140"
       },
@@ -3248,8 +3219,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "book-flip-1",
-       "src": "sfx/kenney/book-flip-1.wav",
+       "kind": "card-shove-1",
+       "src": "sfx/kenney/card-shove-1.wav",
        "relDb": -22,
        "at": "P13:[59]+0.000"
       }
@@ -3369,7 +3340,7 @@
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P14:[25]+0.010"
       },
@@ -3418,8 +3389,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-4",
-       "src": "sfx/kenney/ui-click-4.wav",
+       "kind": "book-flip-1",
+       "src": "sfx/kenney/book-flip-1.wav",
        "relDb": -22,
        "at": "P14:[16]+0.000"
       }
@@ -3455,7 +3426,7 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P14:[42]+0.270"
       },
@@ -3516,7 +3487,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P14:[53]+0.010"
       },
@@ -3566,8 +3537,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "card-place-2",
-       "src": "sfx/kenney/card-place-2.wav",
+       "kind": "ui-click-4",
+       "src": "sfx/kenney/ui-click-4.wav",
        "relDb": -22,
        "at": "P14:[53]+0.000"
       }
@@ -3597,7 +3568,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P14:[68]+0.240"
       },
@@ -3667,7 +3638,7 @@
      "para": "P14",
      "at": "P14:[84]+0.120",
      "role": "拆开",
-     "says": "understanding",
+     "says": "understanding and maintaining it afterward still costs a lot, if you just want to ship a product.",
      "viewer": "〔拆开〕旧卡缩小变淡",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C3b-05.svg",
@@ -3683,6 +3654,18 @@
        "action": "nod",
        "facing": "left",
        "at": "P14:[85]+0.000"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P14:[87]+0.420"
+      },
+      {
+       "id": "z3",
+       "action": "talk",
+       "facing": "left",
+       "at": "P14:[91]+0.340"
       }
      ],
      "visuals": [
@@ -3703,10 +3686,10 @@
     {
      "id": "C3c-01",
      "para": "P14",
-     "at": "P14:[85]+0.500",
+     "at": "P14:[101]+0.587",
      "role": "过渡",
-     "says": "and maintaining it afterward still costs a lot, if you just want to ship a product. Way three: a managed hosting platform. It takes everything from way two and packages it as a ready-made service. Under the",
-     "viewer": "〔过渡〕站标题条擦出、时间尺画出；镜头随小炸走到新的一站",
+     "says": "Way three: a managed hosting platform. It takes everything from way two and packages it as a ready-made service. Under the hood, there's still a server, a setup, and an address. The platform just hides all the",
+     "viewer": "〔过渡〕站标题条擦出、时间尺画出、卡片弹出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C3c-01.svg",
      "frame": {
@@ -3720,55 +3703,49 @@
        "id": "zw",
        "action": "walk",
        "facing": "left",
-       "at": "P14:[85]+0.500"
+       "at": "P14:[101]+0.587"
       },
       {
        "id": "z1",
-       "action": "nod",
+       "action": "walk",
        "facing": "left",
-       "at": "P14:[85]+0.000"
+       "at": "P14:[101]+0.587"
       },
       {
        "id": "z2",
-       "action": "walk",
+       "action": "talk",
        "facing": "left",
-       "at": "P14:[85]+0.500"
+       "at": "P15:[11]+0.090"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "point",
        "facing": "left",
-       "at": "P14:[101]+0.783"
+       "at": "P15:[15]+0.290"
       },
       {
        "id": "z4",
-       "action": "point",
+       "action": "slap",
        "facing": "left",
-       "at": "P15:[2]+0.470"
+       "at": "P15:[20]+0.090"
       },
       {
        "id": "z5",
        "action": "think",
        "facing": "left",
-       "at": "P15:[6]+0.090"
+       "at": "P15:[26]+0.200"
       },
       {
        "id": "z6",
-       "action": "present",
+       "action": "talk",
        "facing": "left",
-       "at": "P15:[12]+0.130"
+       "at": "P15:[30]+0.020"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "point",
        "facing": "left",
-       "at": "P15:[17]+0.010"
-      },
-      {
-       "id": "z8",
-       "action": "slap",
-       "facing": "left",
-       "at": "P15:[20]+0.090"
+       "at": "P15:[35]+0.270"
       }
      ],
      "visuals": [
@@ -3777,9 +3754,9 @@
        "what": "站标题条擦出：WAY THREE · MANAGED",
        "change": "出场",
        "how": "擦出",
-       "at": "P15:[4]+0.000",
+       "at": "P15:[18]+0.000",
        "dur": 0.5,
-       "trigger": "z4",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -3788,88 +3765,43 @@
        "what": "时间尺画出",
        "change": "出场",
        "how": "画出",
-       "at": "P15:[14]+0.000",
+       "at": "P15:[19]+0.000",
        "dur": 1.0,
-       "trigger": "z6",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C3c-pop-3",
+       "what": "卡片弹出：managed（A SERVER INSIDE）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P15:[22]+0.000",
+       "dur": 0.3,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/managed.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-2",
-       "src": "sfx/kenney/ui-click-2.wav",
+       "kind": "card-place-2",
+       "src": "sfx/kenney/card-place-2.wav",
        "relDb": -22,
-       "at": "P15:[4]+0.000"
+       "at": "P15:[18]+0.000"
       }
      ]
     },
     {
      "id": "C3c-02",
      "para": "P15",
-     "at": "P15:[21]+0.110",
-     "role": "举例",
-     "says": "hood, there's still a server, a setup, and an address. The platform just hides all the",
-     "viewer": "〔举例〕卡片弹出",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C3c-02.svg",
-     "frame": {
-      "station": "C3c steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "slap",
-       "facing": "left",
-       "at": "P15:[20]+0.090"
-      },
-      {
-       "id": "z2",
-       "action": "shrug",
-       "facing": "left",
-       "at": "P15:[26]+0.200"
-      },
-      {
-       "id": "z3",
-       "action": "nod",
-       "facing": "left",
-       "at": "P15:[30]+0.020"
-      },
-      {
-       "id": "z4",
-       "action": "point",
-       "facing": "left",
-       "at": "P15:[35]+0.270"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C3c-pop-1",
-       "what": "卡片弹出：managed（A SERVER INSIDE）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P15:[22]+0.000",
-       "dur": 0.3,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/managed.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": []
-    },
-    {
-     "id": "C3c-03",
-     "para": "P15",
      "at": "P15:[37]+0.090",
      "role": "举例",
      "says": "commands. You connect your code on GitHub once. After that, each time you send an",
      "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C3c-03.svg",
+     "sketch": "sketches/C3c-02.svg",
      "frame": {
       "station": "C3c steps",
       "camera": "停住",
@@ -3897,7 +3829,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P15:[45]+0.950"
       },
@@ -3946,22 +3878,22 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "soft-thud-1",
-       "src": "sfx/kenney/soft-thud-1.wav",
+       "kind": "ui-click-2",
+       "src": "sfx/kenney/ui-click-2.wav",
        "relDb": -22,
-       "at": "P15:[38]+0.000"
+       "at": "P15:[45]+0.000"
       }
      ]
     },
     {
-     "id": "C3c-04",
+     "id": "C3c-03",
      "para": "P15",
      "at": "P15:[52]+0.320",
      "role": "结论",
-     "says": "update to GitHub, the platform grabs the newest version and puts it online.",
+     "says": "update to GitHub, the platform grabs the newest version and puts it online. If you'd rather focus on the product,",
      "viewer": "〔结论〕卡片翻面落下、卡片标签擦出",
      "leaves": "本单元的结论留在纸上，下一站接着用",
-     "sketch": "sketches/C3c-04.svg",
+     "sketch": "sketches/C3c-03.svg",
      "frame": {
       "station": "C3c steps",
       "camera": "停住",
@@ -3986,6 +3918,12 @@
        "action": "point",
        "facing": "left",
        "at": "P15:[63]+0.030"
+      },
+      {
+       "id": "z4",
+       "action": "talk",
+       "facing": "left",
+       "at": "P15:[65]+0.950"
       }
      ],
      "visuals": [
@@ -4025,14 +3963,14 @@
     "P17"
    ],
    "takeaway": "选平台别比参数，先问三个问题；第一个：要不要后端。前端是餐厅大堂，后端是厨房。",
-   "logic": "铺垫（C4-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C4-02：卡片弹出、卡片标签擦出） → 拆开（C4-03：卡片从上一张箭头尖滑入、卡片标签擦出、卡片翻面落下） → 过渡（C4b-01：站标题条擦出、时间尺画出、卡片弹出） → 提问（C4b-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 结论（C4b-03：荧光笔划出问题里的关键词、卡片翻面落下、卡片标签擦出）",
+   "logic": "铺垫（C4-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C4-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C4-03：珊瑚框圈出当前这张） → 过渡（C4b-01：站标题条擦出、时间尺画出、卡片弹出） → 提问（C4b-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 结论（C4b-03：荧光笔划出问题里的关键词、卡片翻面落下、卡片标签擦出）",
    "beats": [
     {
      "id": "C4-01",
      "para": "P15",
-     "at": "P15:[65]+0.500",
+     "at": "P15:[72]+0.750",
      "role": "铺垫",
-     "says": "If you'd rather focus on the product, this is the easy pick. Every platform says \"one-click deploy,\" so how do you choose? Many people start",
+     "says": "this is the easy pick. Every platform says \"one-click deploy,\" so how do you choose? Many people start comparing specs. Honestly, that just gets more",
      "viewer": "〔铺垫〕章节页签滑入、章节标题擦出、站标题条擦出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C4-01.svg",
@@ -4047,43 +3985,43 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P15:[65]+0.500"
+       "at": "P15:[72]+0.750"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P15:[65]+0.500"
+       "at": "P15:[72]+0.750"
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "talk",
        "facing": "left",
-       "at": "P15:[72]+0.840"
+       "at": "P16:[3]+0.250"
       },
       {
        "id": "z3",
        "action": "slap",
        "facing": "left",
-       "at": "P15:[77]+0.470"
+       "at": "P16:[5]+0.500"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "point",
        "facing": "left",
-       "at": "P16:[3]+0.310"
+       "at": "P16:[10]+0.280"
       },
       {
        "id": "z5",
-       "action": "point",
+       "action": "shrug",
        "facing": "left",
-       "at": "P16:[7]+0.150"
+       "at": "P16:[14]+0.140"
       },
       {
        "id": "z6",
-       "action": "slap",
+       "action": "point",
        "facing": "left",
-       "at": "P16:[13]+0.000"
+       "at": "P16:[19]+0.130"
       }
      ],
      "visuals": [
@@ -4092,7 +4030,7 @@
        "what": "章节页签滑入：第 4 章",
        "change": "出场",
        "how": "滑入",
-       "at": "P16:[1]+0.000",
+       "at": "P16:[6]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -4105,7 +4043,7 @@
        "how": "擦出",
        "at": "P16:[10]+0.000",
        "dur": 0.6,
-       "trigger": "z5",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -4116,7 +4054,7 @@
        "how": "擦出",
        "at": "P16:[11]+0.000",
        "dur": 0.5,
-       "trigger": "z5",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -4127,8 +4065,19 @@
        "how": "画出",
        "at": "P16:[12]+0.000",
        "dur": 1.0,
-       "trigger": "z5",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-pop-5",
+       "what": "卡片弹出：specs（SPECS PILE UP）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P16:[14]+0.000",
+       "dur": 0.3,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/specs.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -4138,17 +4087,17 @@
        "kind": "book-place-1",
        "src": "sfx/kenney/book-place-1.wav",
        "relDb": -16,
-       "at": "P16:[1]+0.000"
+       "at": "P16:[6]+0.000"
       }
      ]
     },
     {
      "id": "C4-02",
      "para": "P16",
-     "at": "P16:[13]+0.250",
+     "at": "P16:[20]+0.170",
      "role": "举例",
-     "says": "comparing specs. Honestly, that just gets more confusing. A platform is only a",
-     "viewer": "〔举例〕卡片弹出、卡片标签擦出",
+     "says": "confusing. A platform is only a tool. First, figure out what your project actually",
+     "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C4-02.svg",
      "frame": {
@@ -4160,49 +4109,82 @@
      "zig": [
       {
        "id": "z1",
-       "action": "slap",
-       "facing": "left",
-       "at": "P16:[13]+0.000"
-      },
-      {
-       "id": "z2",
-       "action": "nod",
-       "facing": "left",
-       "at": "P16:[15]+0.520"
-      },
-      {
-       "id": "z3",
        "action": "point",
        "facing": "left",
        "at": "P16:[19]+0.130"
       },
       {
-       "id": "z4",
+       "id": "z2",
        "action": "present",
        "facing": "left",
        "at": "P16:[25]+0.090"
+      },
+      {
+       "id": "z3",
+       "action": "nod",
+       "facing": "left",
+       "at": "P16:[28]+0.000"
+      },
+      {
+       "id": "z4",
+       "action": "point",
+       "facing": "left",
+       "at": "P16:[33]+0.030"
       }
      ],
      "visuals": [
       {
-       "id": "C4-pop-1",
-       "what": "卡片弹出：specs（SPECS PILE UP）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P16:[14]+0.000",
-       "dur": 0.3,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/specs.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C4-step-label-2",
+       "id": "C4-step-label-1",
        "what": "卡片标签擦出：SPECS PILE UP",
        "change": "出场",
        "how": "擦出",
        "at": "P16:[21]+0.000",
        "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-slide-2",
+       "what": "卡片从上一张箭头尖滑入：tool（ONLY A TOOL）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P16:[27]+0.000",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/tool.png",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-step-label-3",
+       "what": "卡片标签擦出：ONLY A TOOL",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P16:[28]+0.000",
+       "dur": 0.5,
        "trigger": "z3",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-flip-4",
+       "what": "卡片翻面落下：three-q（THREE QUESTIONS）",
+       "change": "出场",
+       "how": "序列帧",
+       "at": "P16:[29]+0.000",
+       "dur": 0.6,
+       "trigger": "z3",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/three-q.png",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C4-step-label-5",
+       "what": "卡片标签擦出：THREE QUESTIONS",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P16:[34]+0.000",
+       "dur": 0.5,
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -4212,10 +4194,10 @@
     {
      "id": "C4-03",
      "para": "P16",
-     "at": "P16:[26]+0.110",
+     "at": "P16:[34]+0.100",
      "role": "拆开",
-     "says": "tool. First, figure out what your project actually needs.",
-     "viewer": "〔拆开〕卡片从上一张箭头尖滑入、卡片标签擦出、卡片翻面落下",
+     "says": "needs.",
+     "viewer": "〔拆开〕珊瑚框圈出当前这张",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C4-03.svg",
      "frame": {
@@ -4227,18 +4209,6 @@
      "zig": [
       {
        "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P16:[25]+0.090"
-      },
-      {
-       "id": "z2",
-       "action": "flip",
-       "facing": "left",
-       "at": "P16:[28]+0.070"
-      },
-      {
-       "id": "z3",
        "action": "point",
        "facing": "left",
        "at": "P16:[33]+0.030"
@@ -4246,70 +4216,18 @@
      ],
      "visuals": [
       {
-       "id": "C4-slide-1",
-       "what": "卡片从上一张箭头尖滑入：tool（ONLY A TOOL）",
-       "change": "出场",
-       "how": "滑入",
-       "at": "P16:[27]+0.000",
-       "dur": 0.5,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/tool.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C4-step-label-2",
-       "what": "卡片标签擦出：ONLY A TOOL",
-       "change": "出场",
-       "how": "擦出",
-       "at": "P16:[28]+0.000",
-       "dur": 0.5,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C4-flip-3",
-       "what": "卡片翻面落下：three-q（THREE QUESTIONS）",
-       "change": "出场",
-       "how": "序列帧",
-       "at": "P16:[29]+0.000",
-       "dur": 0.6,
-       "trigger": "z2",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/three-q.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C4-step-label-4",
-       "what": "卡片标签擦出：THREE QUESTIONS",
-       "change": "出场",
-       "how": "擦出",
-       "at": "P16:[34]+0.000",
-       "dur": 0.5,
-       "trigger": "z3",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C4-ring-5",
+       "id": "C4-ring-1",
        "what": "珊瑚框圈出当前这张",
        "change": "变化",
        "how": "圈出",
        "at": "P16:[34]+0.150",
        "dur": 0.4,
-       "trigger": "z3",
+       "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "ui-click-5",
-       "src": "sfx/kenney/ui-click-5.wav",
-       "relDb": -22,
-       "at": "P16:[34]+0.150"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "C4b-01",
@@ -4359,7 +4277,7 @@
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P17:[20]+0.110"
       },
@@ -4371,13 +4289,13 @@
       },
       {
        "id": "z7",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P17:[29]+0.150"
       },
       {
        "id": "z8",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P17:[33]+0.300"
       },
@@ -4423,7 +4341,15 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "soft-thud-1",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -22,
+       "at": "P17:[11]+0.000"
+      }
+     ]
     },
     {
      "id": "C4b-02",
@@ -4449,15 +4375,15 @@
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "nod",
        "facing": "left",
-       "at": "P17:[46]+0.030"
+       "at": "P17:[40]+0.110"
       },
       {
        "id": "z3",
-       "action": "present",
+       "action": "nod",
        "facing": "left",
-       "at": "P17:[50]+0.050"
+       "at": "P17:[48]+0.000"
       }
      ],
      "visuals": [
@@ -4490,7 +4416,7 @@
        "how": "擦出",
        "at": "P17:[48]+0.000",
        "dur": 0.5,
-       "trigger": "z2",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -4509,10 +4435,10 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-3",
-       "src": "sfx/kenney/ui-click-3.wav",
+       "kind": "ui-click-5",
+       "src": "sfx/kenney/ui-click-5.wav",
        "relDb": -22,
-       "at": "P17:[38]+0.000"
+       "at": "P17:[48]+0.000"
       }
      ]
     },
@@ -4521,7 +4447,7 @@
      "para": "P17",
      "at": "P17:[55]+0.210",
      "role": "结论",
-     "says": "see. Like doing the math on someone's spending, protecting",
+     "says": "see. Like doing the math on someone's spending, protecting passwords, or using",
      "viewer": "〔结论〕荧光笔划出问题里的关键词、卡片翻面落下、卡片标签擦出",
      "leaves": "本单元的结论留在纸上，下一站接着用",
      "sketch": "sketches/C4b-03.svg",
@@ -4605,14 +4531,14 @@
     "P20"
    ],
    "takeaway": "纯静态网站只要一个展示柜台，靠 CDN 在全世界就近打开；判断方法是问 AI 或看有没有登录、存数据、密钥。",
-   "logic": "铺垫（C5-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C5-02：时间尺画出、卡片弹出） → 举例（C5-03：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C5-04：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 拆开（C5-05：珊瑚框圈出当前这张） → 过渡（C5b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C5b-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C5b-03：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C5c-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C5c-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 结论（C5c-03：卡片标签擦出、卡片翻面落下、卡片标签擦出）",
+   "logic": "铺垫（C5-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C5-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C5-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 拆开（C5-04：珊瑚框圈出当前这张） → 过渡（C5b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C5b-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C5b-03：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C5c-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C5c-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 结论（C5c-03：卡片标签擦出、卡片翻面落下、卡片标签擦出）",
    "beats": [
     {
      "id": "C5-01",
      "para": "P17",
-     "at": "P17:[64]+0.150",
+     "at": "P17:[67]+0.257",
      "role": "铺垫",
-     "says": "passwords, or using an API key to call an AI. But does every restaurant need a kitchen? Not at all. Plenty of projects only need a nice display counter. That's a purely",
+     "says": "an API key to call an AI. But does every restaurant need a kitchen? Not at all. Plenty of projects only need a nice display counter. That's a purely static site. Think a portfolio, blog posts, an event page, or a little",
      "viewer": "〔铺垫〕章节页签滑入、章节标题擦出、站标题条擦出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C5-01.svg",
@@ -4627,49 +4553,55 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P17:[64]+0.150"
+       "at": "P17:[67]+0.257"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P17:[64]+0.150"
+       "at": "P17:[67]+0.257"
       },
       {
        "id": "z2",
        "action": "point",
        "facing": "left",
-       "at": "P18:[4]+0.283"
+       "at": "P18:[8]+0.010"
       },
       {
        "id": "z3",
        "action": "slap",
        "facing": "left",
-       "at": "P18:[5]+0.180"
+       "at": "P18:[13]+0.160"
       },
       {
        "id": "z4",
        "action": "point",
        "facing": "left",
-       "at": "P18:[8]+0.010"
-      },
-      {
-       "id": "z5",
-       "action": "talk",
-       "facing": "left",
-       "at": "P18:[13]+0.110"
-      },
-      {
-       "id": "z6",
-       "action": "point",
-       "facing": "left",
        "at": "P18:[18]+0.090"
       },
       {
-       "id": "z7",
+       "id": "z5",
        "action": "present",
        "facing": "left",
-       "at": "P18:[21]+0.070"
+       "at": "P18:[20]+0.000"
+      },
+      {
+       "id": "z6",
+       "action": "think",
+       "facing": "left",
+       "at": "P18:[24]+0.210"
+      },
+      {
+       "id": "z7",
+       "action": "talk",
+       "facing": "left",
+       "at": "P18:[27]+0.430"
+      },
+      {
+       "id": "z8",
+       "action": "point",
+       "facing": "left",
+       "at": "P18:[33]+0.090"
       }
      ],
      "visuals": [
@@ -4678,7 +4610,7 @@
        "what": "章节页签滑入：第 5 章",
        "change": "出场",
        "how": "滑入",
-       "at": "P18:[7]+0.000",
+       "at": "P18:[14]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -4689,9 +4621,9 @@
        "what": "章节标题擦出：NO KITCHEN NEEDED",
        "change": "出场",
        "how": "擦出",
-       "at": "P18:[10]+0.000",
+       "at": "P18:[17]+0.000",
        "dur": 0.6,
-       "trigger": "z4",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -4702,8 +4634,30 @@
        "how": "擦出",
        "at": "P18:[19]+0.000",
        "dur": 0.5,
-       "trigger": "z6",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C5-ruler-4",
+       "what": "时间尺画出",
+       "change": "出场",
+       "how": "画出",
+       "at": "P18:[22]+0.000",
+       "dur": 1.0,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C5-pop-5",
+       "what": "卡片弹出：static4（STATIC SITES）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P18:[23]+0.000",
+       "dur": 0.3,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/static4.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -4713,86 +4667,19 @@
        "kind": "book-place-2",
        "src": "sfx/kenney/book-place-2.wav",
        "relDb": -16,
-       "at": "P18:[7]+0.000"
+       "at": "P18:[14]+0.000"
       }
      ]
     },
     {
      "id": "C5-02",
      "para": "P18",
-     "at": "P18:[22]+0.270",
-     "role": "举例",
-     "says": "static site. Think a portfolio, blog posts, an event page, or a little",
-     "viewer": "〔举例〕时间尺画出、卡片弹出",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C5-02.svg",
-     "frame": {
-      "station": "C5 steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P18:[21]+0.070"
-      },
-      {
-       "id": "z2",
-       "action": "slap",
-       "facing": "left",
-       "at": "P18:[24]+0.780"
-      },
-      {
-       "id": "z3",
-       "action": "think",
-       "facing": "left",
-       "at": "P18:[29]+0.000"
-      },
-      {
-       "id": "z4",
-       "action": "point",
-       "facing": "left",
-       "at": "P18:[33]+0.090"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C5-ruler-1",
-       "what": "时间尺画出",
-       "change": "出场",
-       "how": "画出",
-       "at": "P18:[23]+0.000",
-       "dur": 1.0,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C5-pop-2",
-       "what": "卡片弹出：static4（STATIC SITES）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P18:[27]+0.000",
-       "dur": 0.3,
-       "trigger": "z2",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/static4.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": []
-    },
-    {
-     "id": "C5-03",
-     "para": "P18",
      "at": "P18:[35]+0.110",
      "role": "举例",
      "says": "game that runs entirely in the browser. The content is usually set when you build it. Visitors just",
      "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C5-03.svg",
+     "sketch": "sketches/C5-02.svg",
      "frame": {
       "station": "C5 steps",
       "camera": "停住",
@@ -4814,7 +4701,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P18:[46]+0.210"
       },
@@ -4849,25 +4736,17 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "card-shove-1",
-       "src": "sfx/kenney/card-shove-1.wav",
-       "relDb": -22,
-       "at": "P18:[44]+0.000"
-      }
-     ]
+     "sfx": []
     },
     {
-     "id": "C5-04",
+     "id": "C5-03",
      "para": "P18",
      "at": "P18:[53]+0.230",
      "role": "举例",
      "says": "look. No server has to burn electricity in the cloud doing math for them.",
      "viewer": "〔举例〕卡片标签擦出、卡片翻面落下、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C5-04.svg",
+     "sketch": "sketches/C5-03.svg",
      "frame": {
       "station": "C5 steps",
       "camera": "停住",
@@ -4929,17 +4808,25 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "ui-click-3",
+       "src": "sfx/kenney/ui-click-3.wav",
+       "relDb": -22,
+       "at": "P18:[54]+0.000"
+      }
+     ]
     },
     {
-     "id": "C5-05",
+     "id": "C5-04",
      "para": "P18",
      "at": "P18:[67]+0.750",
      "role": "拆开",
      "says": "A static site",
      "viewer": "〔拆开〕珊瑚框圈出当前这张",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C5-05.svg",
+     "sketch": "sketches/C5-04.svg",
      "frame": {
       "station": "C5 steps",
       "camera": "停住",
@@ -5029,7 +4916,7 @@
       },
       {
        "id": "z7",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P19:[27]+0.400"
       },
@@ -5078,10 +4965,10 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "book-flip-1",
-       "src": "sfx/kenney/book-flip-1.wav",
+       "kind": "card-shove-1",
+       "src": "sfx/kenney/card-shove-1.wav",
        "relDb": -22,
-       "at": "P19:[17]+0.000"
+       "at": "P19:[25]+0.000"
       }
      ]
     },
@@ -5227,15 +5114,7 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "ui-click-4",
-       "src": "sfx/kenney/ui-click-4.wav",
-       "relDb": -22,
-       "at": "P19:[61]+0.300"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "C5c-01",
@@ -5285,13 +5164,13 @@
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P20:[16]+0.520"
       },
       {
        "id": "z6",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P20:[20]+0.040"
       },
@@ -5343,7 +5222,15 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "book-flip-1",
+       "src": "sfx/kenney/book-flip-1.wav",
+       "relDb": -22,
+       "at": "P20:[10]+0.000"
+      }
+     ]
     },
     {
      "id": "C5c-02",
@@ -5375,13 +5262,13 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P20:[39]+0.030"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P20:[41]+0.710"
       },
@@ -5419,8 +5306,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "card-place-2",
-       "src": "sfx/kenney/card-place-2.wav",
+       "kind": "ui-click-4",
+       "src": "sfx/kenney/ui-click-4.wav",
        "relDb": -22,
        "at": "P20:[37]+0.000"
       }
@@ -5431,7 +5318,7 @@
      "para": "P20",
      "at": "P20:[48]+0.210",
      "role": "结论",
-     "says": "static. Users log in, data gets saved, or",
+     "says": "static. Users log in, data gets saved, or the site calls an AI?",
      "viewer": "〔结论〕卡片标签擦出、卡片翻面落下、卡片标签擦出",
      "leaves": "本单元的结论留在纸上，下一站接着用",
      "sketch": "sketches/C5c-03.svg",
@@ -5515,14 +5402,14 @@
     "P23"
    ],
    "takeaway": "全栈是一间屋，前后端分离是两栋楼；数一数启动时开几个终端窗口就知道。",
-   "logic": "铺垫（C6-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C6-02：卡片弹出、卡片标签擦出） → 举例（C6-03：卡片从上一张箭头尖滑入） → 拆开（C6-04：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C6b-01：站标题条擦出） → 举例（C6b-02：时间尺画出、卡片弹出、卡片标签擦出） → 提问（C6b-03：问题纸条滑入、荧光笔划出问题里的关键词、卡片从上一张箭头尖滑入） → 拆开（C6b-04：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 对比（S6-01：记分板标题条擦出、选手卡拍上） → 对比（S6-02：长度条从 0 长出、选手卡拍上） → 结论（S6-03：长度条从 0 长出、VS 章弹出）",
+   "logic": "铺垫（C6-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C6-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 拆开（C6-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C6b-01：站标题条擦出、时间尺画出、卡片弹出） → 提问（C6b-02：卡片标签擦出、问题纸条滑入、荧光笔划出问题里的关键词） → 拆开（C6b-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 对比（S6-01：记分板标题条擦出、选手卡拍上） → 对比（S6-02：长度条从 0 长出、选手卡拍上） → 结论（S6-03：长度条从 0 长出、VS 章弹出）",
    "beats": [
     {
      "id": "C6-01",
      "para": "P20",
-     "at": "P20:[56]+0.040",
+     "at": "P20:[61]+0.307",
      "role": "铺垫",
-     "says": "the site calls an AI? Then it needs a back end. Your site needs a kitchen, but is it one project, or two? The first is called full-stack. The dining room and the kitchen are written in the same project. Like a small",
+     "says": "Then it needs a back end. Your site needs a kitchen, but is it one project, or two? The first is called full-stack. The dining room and the kitchen are written in the same project. Like a small diner where the counter and the stove share one",
      "viewer": "〔铺垫〕章节页签滑入、章节标题擦出、站标题条擦出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C6-01.svg",
@@ -5537,55 +5424,61 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P20:[56]+0.040"
+       "at": "P20:[61]+0.307"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P20:[56]+0.040"
+       "at": "P20:[61]+0.307"
       },
       {
        "id": "z2",
        "action": "point",
        "facing": "left",
-       "at": "P21:[5]+0.123"
+       "at": "P21:[9]+0.070"
       },
       {
        "id": "z3",
        "action": "slap",
        "facing": "left",
-       "at": "P21:[5]+0.430"
+       "at": "P21:[12]+0.400"
       },
       {
        "id": "z4",
-       "action": "point",
-       "facing": "left",
-       "at": "P21:[10]+0.490"
-      },
-      {
-       "id": "z5",
-       "action": "point",
-       "facing": "left",
-       "at": "P21:[15]+0.150"
-      },
-      {
-       "id": "z6",
        "action": "present",
        "facing": "left",
        "at": "P21:[17]+0.690"
       },
       {
-       "id": "z7",
-       "action": "talk",
+       "id": "z5",
+       "action": "slap",
        "facing": "left",
-       "at": "P21:[22]+0.110"
+       "at": "P21:[21]+0.060"
+      },
+      {
+       "id": "z6",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P21:[26]+0.100"
+      },
+      {
+       "id": "z7",
+       "action": "nod",
+       "facing": "left",
+       "at": "P21:[29]+0.860"
       },
       {
        "id": "z8",
-       "action": "slap",
+       "action": "talk",
        "facing": "left",
-       "at": "P21:[31]+0.080"
+       "at": "P21:[35]+0.000"
+      },
+      {
+       "id": "z9",
+       "action": "point",
+       "facing": "left",
+       "at": "P21:[40]+0.210"
       }
      ],
      "visuals": [
@@ -5594,7 +5487,7 @@
        "what": "章节页签滑入：第 6 章",
        "change": "出场",
        "how": "滑入",
-       "at": "P21:[6]+0.000",
+       "at": "P21:[14]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -5605,9 +5498,9 @@
        "what": "章节标题擦出：ONE PROJECT OR TWO?",
        "change": "出场",
        "how": "擦出",
-       "at": "P21:[12]+0.000",
+       "at": "P21:[16]+0.000",
        "dur": 0.6,
-       "trigger": "z4",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -5618,7 +5511,7 @@
        "how": "擦出",
        "at": "P21:[17]+0.000",
        "dur": 0.5,
-       "trigger": "z5",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -5629,8 +5522,19 @@
        "how": "画出",
        "at": "P21:[19]+0.000",
        "dur": 1.0,
-       "trigger": "z6",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C6-pop-5",
+       "what": "卡片弹出：diner（ONE ROOM）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P21:[23]+0.000",
+       "dur": 0.3,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/diner.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -5640,17 +5544,17 @@
        "kind": "drop-3",
        "src": "sfx/kenney/drop-3.wav",
        "relDb": -16,
-       "at": "P21:[6]+0.000"
+       "at": "P21:[14]+0.000"
       }
      ]
     },
     {
      "id": "C6-02",
      "para": "P21",
-     "at": "P21:[32]+0.210",
+     "at": "P21:[41]+0.170",
      "role": "举例",
-     "says": "diner where the counter and the stove share one room. The most popular way to do this today is a full-stack framework like",
-     "viewer": "〔举例〕卡片弹出、卡片标签擦出",
+     "says": "room. The most popular way to do this today is a full-stack framework like Next.js. In one project, you build the buttons and screens, and the logic that talks to the",
+     "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C6-02.svg",
      "frame": {
@@ -5662,103 +5566,48 @@
      "zig": [
       {
        "id": "z1",
-       "action": "slap",
-       "facing": "left",
-       "at": "P21:[31]+0.080"
-      },
-      {
-       "id": "z2",
        "action": "point",
        "facing": "left",
        "at": "P21:[40]+0.210"
       },
       {
-       "id": "z3",
-       "action": "nod",
+       "id": "z2",
+       "action": "think",
        "facing": "left",
        "at": "P21:[44]+0.190"
       },
       {
-       "id": "z4",
-       "action": "think",
+       "id": "z3",
+       "action": "talk",
        "facing": "left",
        "at": "P21:[50]+0.110"
       },
       {
+       "id": "z4",
+       "action": "present",
+       "facing": "left",
+       "at": "P21:[54]+0.390"
+      },
+      {
        "id": "z5",
-       "action": "present",
-       "facing": "left",
-       "at": "P21:[54]+0.390"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C6-pop-1",
-       "what": "卡片弹出：diner（ONE ROOM）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P21:[33]+0.000",
-       "dur": 0.3,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/diner.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C6-step-label-2",
-       "what": "卡片标签擦出：ONE ROOM",
-       "change": "出场",
-       "how": "擦出",
-       "at": "P21:[42]+0.000",
-       "dur": 0.5,
-       "trigger": "z2",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": []
-    },
-    {
-     "id": "C6-03",
-     "para": "P21",
-     "at": "P21:[55]+0.270",
-     "role": "举例",
-     "says": "Next.js. In one project, you build the buttons and screens, and the logic that talks to the",
-     "viewer": "〔举例〕卡片从上一张箭头尖滑入",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C6-03.svg",
-     "frame": {
-      "station": "C6 steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P21:[54]+0.390"
-      },
-      {
-       "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P21:[56]+0.950"
       },
       {
-       "id": "z3",
-       "action": "shrug",
+       "id": "z6",
+       "action": "think",
        "facing": "left",
        "at": "P21:[60]+0.040"
       },
       {
-       "id": "z4",
-       "action": "nod",
+       "id": "z7",
+       "action": "talk",
        "facing": "left",
        "at": "P21:[65]+0.270"
       },
       {
-       "id": "z5",
+       "id": "z8",
        "action": "point",
        "facing": "left",
        "at": "P21:[70]+0.190"
@@ -5766,13 +5615,24 @@
      ],
      "visuals": [
       {
-       "id": "C6-slide-1",
+       "id": "C6-step-label-1",
+       "what": "卡片标签擦出：ONE ROOM",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P21:[42]+0.000",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C6-slide-2",
        "what": "卡片从上一张箭头尖滑入：nextjs（NEXT.JS）",
        "change": "出场",
        "how": "滑入",
        "at": "P21:[56]+0.000",
        "dur": 0.5,
-       "trigger": "z1",
+       "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/nextjs.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -5780,22 +5640,22 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-2",
-       "src": "sfx/kenney/ui-click-2.wav",
+       "kind": "card-place-2",
+       "src": "sfx/kenney/card-place-2.wav",
        "relDb": -22,
        "at": "P21:[56]+0.000"
       }
      ]
     },
     {
-     "id": "C6-04",
+     "id": "C6-03",
      "para": "P21",
      "at": "P21:[72]+0.070",
      "role": "拆开",
-     "says": "database. This is the easiest kind to deploy. You hand the whole thing to a platform,",
+     "says": "database. This is the easiest kind to deploy. You hand the whole thing to a platform, and it sets up both halves at once. The second",
      "viewer": "〔拆开〕卡片标签擦出、卡片翻面落下、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C6-04.svg",
+     "sketch": "sketches/C6-03.svg",
      "frame": {
       "station": "C6 steps",
       "camera": "停住",
@@ -5820,6 +5680,18 @@
        "action": "point",
        "facing": "left",
        "at": "P21:[80]+0.470"
+      },
+      {
+       "id": "z4",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P21:[86]+0.150"
+      },
+      {
+       "id": "z5",
+       "action": "nod",
+       "facing": "left",
+       "at": "P21:[91]+0.110"
       }
      ],
      "visuals": [
@@ -5868,15 +5740,23 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "ui-click-2",
+       "src": "sfx/kenney/ui-click-2.wav",
+       "relDb": -22,
+       "at": "P21:[82]+0.120"
+      }
+     ]
     },
     {
      "id": "C6b-01",
-     "para": "P21",
-     "at": "P21:[88]+0.300",
+     "para": "P22",
+     "at": "P22:[2]+0.130",
      "role": "过渡",
-     "says": "and it sets up both halves at once. The second way is a separate front end and back end. The front end shows the screens. The back end works behind the",
-     "viewer": "〔过渡〕站标题条擦出；镜头随小炸走到新的一站",
+     "says": "way is a separate front end and back end. The front end shows the screens. The back end works behind the scenes. When the front end needs data, it sends a request and asks the",
+     "viewer": "〔过渡〕站标题条擦出、时间尺画出、卡片弹出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C6b-01.svg",
      "frame": {
@@ -5890,49 +5770,49 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P21:[88]+0.300"
+       "at": "P22:[2]+0.130"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P21:[88]+0.300"
+       "at": "P22:[2]+0.130"
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "nod",
        "facing": "left",
-       "at": "P21:[96]+0.580"
+       "at": "P22:[11]+0.050"
       },
       {
        "id": "z3",
        "action": "point",
        "facing": "left",
-       "at": "P22:[3]+0.530"
+       "at": "P22:[15]+0.150"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "present",
        "facing": "left",
-       "at": "P22:[8]+0.230"
+       "at": "P22:[19]+0.110"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "slap",
        "facing": "left",
-       "at": "P22:[13]+0.130"
+       "at": "P22:[24]+0.290"
       },
       {
        "id": "z6",
        "action": "talk",
        "facing": "left",
-       "at": "P22:[17]+0.370"
+       "at": "P22:[29]+0.090"
       },
       {
        "id": "z7",
-       "action": "present",
+       "action": "point",
        "facing": "left",
-       "at": "P22:[22]+0.190"
+       "at": "P22:[36]+0.270"
       }
      ],
      "visuals": [
@@ -5941,30 +5821,44 @@
        "what": "站标题条擦出：SEPARATE",
        "change": "出场",
        "how": "擦出",
-       "at": "P22:[6]+0.000",
+       "at": "P22:[17]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C6b-ruler-2",
+       "what": "时间尺画出",
+       "change": "出场",
+       "how": "画出",
+       "at": "P22:[21]+0.000",
+       "dur": 1.0,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C6b-pop-3",
+       "what": "卡片弹出：request（A REQUEST）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P22:[25]+0.000",
+       "dur": 0.3,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/request.png",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "soft-thud-1",
-       "src": "sfx/kenney/soft-thud-1.wav",
-       "relDb": -22,
-       "at": "P22:[6]+0.000"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "C6b-02",
      "para": "P22",
-     "at": "P22:[23]+0.170",
-     "role": "举例",
-     "says": "scenes. When the front end needs data, it sends a request and asks the kitchen for it.",
-     "viewer": "〔举例〕时间尺画出、卡片弹出、卡片标签擦出",
+     "at": "P22:[37]+0.130",
+     "role": "提问",
+     "says": "kitchen for it. On your computer, you'd see two separate projects. One for the screens, maybe written in React. One for the kitchen, maybe in",
+     "viewer": "〔提问〕卡片标签擦出、问题纸条滑入、荧光笔划出问题里的关键词",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C6b-02.svg",
      "frame": {
@@ -5976,120 +5870,42 @@
      "zig": [
       {
        "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P22:[22]+0.190"
-      },
-      {
-       "id": "z2",
-       "action": "nod",
-       "facing": "left",
-       "at": "P22:[27]+0.050"
-      },
-      {
-       "id": "z3",
-       "action": "slap",
-       "facing": "left",
-       "at": "P22:[32]+0.100"
-      },
-      {
-       "id": "z4",
        "action": "point",
        "facing": "left",
        "at": "P22:[36]+0.270"
       },
       {
-       "id": "z5",
-       "action": "present",
-       "facing": "left",
-       "at": "P22:[40]+0.100"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C6b-ruler-1",
-       "what": "时间尺画出",
-       "change": "出场",
-       "how": "画出",
-       "at": "P22:[24]+0.000",
-       "dur": 1.0,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C6b-pop-2",
-       "what": "卡片弹出：request（A REQUEST）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P22:[34]+0.000",
-       "dur": 0.3,
-       "trigger": "z3",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/request.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C6b-step-label-3",
-       "what": "卡片标签擦出：A REQUEST",
-       "change": "出场",
-       "how": "擦出",
-       "at": "P22:[38]+0.000",
-       "dur": 0.5,
-       "trigger": "z4",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": []
-    },
-    {
-     "id": "C6b-03",
-     "para": "P22",
-     "at": "P22:[40]+0.400",
-     "role": "提问",
-     "says": "On your computer, you'd see two separate projects. One for the screens, maybe written in React. One for the kitchen, maybe in",
-     "viewer": "〔提问〕问题纸条滑入、荧光笔划出问题里的关键词、卡片从上一张箭头尖滑入",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C6b-03.svg",
-     "frame": {
-      "station": "C6b steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P22:[40]+0.100"
-      },
-      {
        "id": "z2",
+       "action": "present",
+       "facing": "left",
+       "at": "P22:[40]+0.100"
+      },
+      {
+       "id": "z3",
        "action": "present",
        "facing": "left",
        "at": "P22:[44]+0.050"
       },
       {
-       "id": "z3",
+       "id": "z4",
        "action": "think",
        "facing": "left",
        "at": "P22:[48]+0.350"
       },
       {
-       "id": "z4",
+       "id": "z5",
        "action": "talk",
        "facing": "left",
        "at": "P22:[52]+0.250"
       },
       {
-       "id": "z5",
-       "action": "shrug",
+       "id": "z6",
+       "action": "nod",
        "facing": "left",
        "at": "P22:[56]+0.150"
       },
       {
-       "id": "z6",
+       "id": "z7",
        "action": "point",
        "facing": "left",
        "at": "P22:[61]+0.290"
@@ -6097,35 +5913,46 @@
      ],
      "visuals": [
       {
-       "id": "C6b-ask-1",
+       "id": "C6b-step-label-1",
+       "what": "卡片标签擦出：A REQUEST",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P22:[38]+0.000",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C6b-ask-2",
        "what": "问题纸条滑入：YOUR LAPTOP?",
        "change": "出场",
        "how": "滑入",
        "at": "P22:[41]+0.000",
        "dur": 0.5,
-       "trigger": "z1",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C6b-ask-hl-2",
+       "id": "C6b-ask-hl-3",
        "what": "荧光笔划出问题里的关键词：LAPTOP?",
        "change": "变化",
        "how": "圈出",
        "at": "P22:[43]+0.000",
        "dur": 0.4,
-       "trigger": "z1",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
-       "id": "C6b-slide-3",
+       "id": "C6b-slide-4",
        "what": "卡片从上一张箭头尖滑入：two-bldg（TWO PROJECTS）",
        "change": "出场",
        "how": "滑入",
        "at": "P22:[46]+0.000",
        "dur": 0.5,
-       "trigger": "z2",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/two-bldg.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -6141,14 +5968,14 @@
      ]
     },
     {
-     "id": "C6b-04",
+     "id": "C6b-03",
      "para": "P22",
      "at": "P22:[62]+0.270",
      "role": "拆开",
      "says": "Python or Node.js. Because they're two independent systems, you deploy them",
      "viewer": "〔拆开〕卡片标签擦出、卡片翻面落下、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C6b-04.svg",
+     "sketch": "sketches/C6b-03.svg",
      "frame": {
       "station": "C6b steps",
       "camera": "停住",
@@ -6221,15 +6048,7 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "ui-click-5",
-       "src": "sfx/kenney/ui-click-5.wav",
-       "relDb": -22,
-       "at": "P22:[72]+0.000"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "S6-01",
@@ -6273,7 +6092,7 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P23:[15]+0.010"
       },
@@ -6291,7 +6110,7 @@
       },
       {
        "id": "z7",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P23:[29]+0.480"
       },
@@ -6326,7 +6145,15 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "soft-thud-1",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -22,
+       "at": "P23:[10]+0.000"
+      }
+     ]
     },
     {
      "id": "S6-02",
@@ -6352,13 +6179,13 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P23:[37]+0.220"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P23:[44]+0.060"
       },
@@ -6408,10 +6235,10 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-3",
-       "src": "sfx/kenney/ui-click-3.wav",
+       "kind": "ui-click-5",
+       "src": "sfx/kenney/ui-click-5.wav",
        "relDb": -22,
-       "at": "P23:[36]+0.000"
+       "at": "P23:[52]+0.000"
       }
      ]
     },
@@ -6420,7 +6247,7 @@
      "para": "P23",
      "at": "P23:[64]+0.150",
      "role": "结论",
-     "says": "separate. Count the terminal",
+     "says": "separate. Count the terminal windows. It's the simplest clue. No computer",
      "viewer": "〔结论〕长度条从 0 长出、VS 章弹出",
      "leaves": "本单元的结论留在纸上，下一站接着用",
      "sketch": "sketches/S6-03.svg",
@@ -6436,6 +6263,18 @@
        "action": "push",
        "facing": "left",
        "at": "P23:[64]+0.000"
+      },
+      {
+       "id": "z2",
+       "action": "talk",
+       "facing": "left",
+       "at": "P23:[68]+0.000"
+      },
+      {
+       "id": "z3",
+       "action": "nod",
+       "facing": "left",
+       "at": "P23:[70]+0.120"
       }
      ],
      "visuals": [
@@ -6476,15 +6315,15 @@
     "P26"
    ],
    "takeaway": "常开服务器适合长任务、按月付费；无服务器平时关着、按用量付费；Sam 的 App 三问走完，答案是无服务器。",
-   "logic": "铺垫（C7-01：章节页签滑入、章节标题擦出） → 举例（C7-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C7-03：卡片从上一张箭头尖滑入） → 拆开（C7-04：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C7b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C7b-02：卡片从上一张箭头尖滑入） → 举例（C7b-03：卡片标签擦出） → 拆开（C7b-04：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C7c-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C7c-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C7c-03：卡片标签擦出、卡片翻面落下） → 结论（C7c-04：卡片标签擦出、珊瑚框圈出当前这张）",
+   "logic": "铺垫（C7-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C7-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 拆开（C7-03：卡片标签擦出、卡片翻面落下、卡片标签擦出） → 过渡（C7b-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C7b-02：卡片从上一张箭头尖滑入） → 举例（C7b-03：卡片标签擦出） → 拆开（C7b-04：卡片翻面落下、卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C7c-01：站标题条擦出、时间尺画出、卡片弹出） → 举例（C7c-02：卡片标签擦出、卡片从上一张箭头尖滑入） → 举例（C7c-03：卡片标签擦出、卡片翻面落下） → 结论（C7c-04：卡片标签擦出、珊瑚框圈出当前这张）",
    "beats": [
     {
      "id": "C7-01",
      "para": "P23",
-     "at": "P23:[68]+0.030",
+     "at": "P23:[75]+0.037",
      "role": "铺垫",
-     "says": "windows. It's the simplest clue. No computer science degree required. Question three: does this cloud computer need to stay on twenty-four seven, or not? The first is an",
-     "viewer": "〔铺垫〕章节页签滑入、章节标题擦出；镜头随小炸走到新的一站",
+     "says": "science degree required. Question three: does this cloud computer need to stay on twenty-four seven, or not? The first is an always-on server. There's a real computer in a data center that never switches",
+     "viewer": "〔铺垫〕章节页签滑入、章节标题擦出、站标题条擦出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C7-01.svg",
      "frame": {
@@ -6498,49 +6337,49 @@
        "id": "zw",
        "action": "walk",
        "facing": "left",
-       "at": "P23:[68]+0.030"
+       "at": "P23:[75]+0.037"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "left",
-       "at": "P23:[68]+0.030"
+       "at": "P23:[75]+0.037"
       },
       {
        "id": "z2",
-       "action": "push",
+       "action": "nod",
        "facing": "left",
-       "at": "P23:[78]+0.553"
+       "at": "P24:[6]+0.470"
       },
       {
        "id": "z3",
        "action": "slap",
        "facing": "left",
-       "at": "P23:[78]+0.840"
+       "at": "P24:[12]+0.080"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "point",
        "facing": "left",
-       "at": "P24:[3]+0.040"
+       "at": "P24:[14]+0.630"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "slap",
        "facing": "left",
-       "at": "P24:[7]+0.110"
+       "at": "P24:[19]+0.340"
       },
       {
        "id": "z6",
-       "action": "point",
+       "action": "think",
        "facing": "left",
-       "at": "P24:[13]+0.050"
+       "at": "P24:[20]+1.000"
       },
       {
        "id": "z7",
        "action": "point",
        "facing": "left",
-       "at": "P24:[16]+0.310"
+       "at": "P24:[30]+0.250"
       }
      ],
      "visuals": [
@@ -6549,7 +6388,7 @@
        "what": "章节页签滑入：第 7 章",
        "change": "出场",
        "how": "滑入",
-       "at": "P24:[1]+0.000",
+       "at": "P24:[13]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -6562,8 +6401,41 @@
        "how": "擦出",
        "at": "P24:[14]+0.000",
        "dur": 0.6,
-       "trigger": "z6",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-label-3",
+       "what": "站标题条擦出：ALWAYS-ON",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P24:[16]+0.000",
+       "dur": 0.5,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-ruler-4",
+       "what": "时间尺画出",
+       "change": "出场",
+       "how": "画出",
+       "at": "P24:[19]+0.000",
+       "dur": 1.0,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-pop-5",
+       "what": "卡片弹出：always-on（NEVER OFF）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P24:[20]+0.000",
+       "dur": 0.3,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/always-on.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -6573,17 +6445,17 @@
        "kind": "card-place-4",
        "src": "sfx/kenney/card-place-4.wav",
        "relDb": -16,
-       "at": "P24:[1]+0.000"
+       "at": "P24:[13]+0.000"
       }
      ]
     },
     {
      "id": "C7-02",
      "para": "P24",
-     "at": "P24:[18]+0.090",
+     "at": "P24:[31]+0.290",
      "role": "举例",
-     "says": "always-on server. There's a real computer in a data center that never switches off. It's great for long-running jobs. A",
-     "viewer": "〔举例〕站标题条擦出、时间尺画出、卡片弹出",
+     "says": "off. It's great for long-running jobs. A video conversion that runs for ten-plus minutes. A scraper that collects data on a schedule. A live group",
+     "viewer": "〔举例〕卡片标签擦出、卡片从上一张箭头尖滑入",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C7-02.svg",
      "frame": {
@@ -6597,76 +6469,60 @@
        "id": "z1",
        "action": "point",
        "facing": "left",
-       "at": "P24:[16]+0.310"
-      },
-      {
-       "id": "z2",
-       "action": "slap",
-       "facing": "left",
-       "at": "P24:[20]+1.100"
-      },
-      {
-       "id": "z3",
-       "action": "point",
-       "facing": "left",
        "at": "P24:[30]+0.250"
       },
       {
-       "id": "z4",
-       "action": "nod",
+       "id": "z2",
+       "action": "talk",
        "facing": "left",
        "at": "P24:[34]+0.090"
       },
       {
-       "id": "z5",
+       "id": "z3",
        "action": "present",
        "facing": "left",
        "at": "P24:[37]+0.670"
+      },
+      {
+       "id": "z4",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P24:[42]+0.030"
+      },
+      {
+       "id": "z5",
+       "action": "nod",
+       "facing": "left",
+       "at": "P24:[45]+0.510"
+      },
+      {
+       "id": "z6",
+       "action": "point",
+       "facing": "left",
+       "at": "P24:[55]+0.070"
       }
      ],
      "visuals": [
       {
-       "id": "C7-label-1",
-       "what": "站标题条擦出：ALWAYS-ON",
-       "change": "出场",
-       "how": "擦出",
-       "at": "P24:[19]+0.000",
-       "dur": 0.5,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C7-ruler-2",
-       "what": "时间尺画出",
-       "change": "出场",
-       "how": "画出",
-       "at": "P24:[20]+0.000",
-       "dur": 1.0,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C7-pop-3",
-       "what": "卡片弹出：always-on（NEVER OFF）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P24:[23]+0.000",
-       "dur": 0.3,
-       "trigger": "z2",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/always-on.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C7-step-label-4",
+       "id": "C7-step-label-1",
        "what": "卡片标签擦出：NEVER OFF",
        "change": "出场",
        "how": "擦出",
        "at": "P24:[32]+0.000",
        "dur": 0.5,
-       "trigger": "z3",
+       "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C7-slide-2",
+       "what": "卡片从上一张箭头尖滑入：long-jobs（LONG JOBS）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P24:[39]+0.000",
+       "dur": 0.5,
+       "trigger": "z3",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/long-jobs.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -6675,76 +6531,12 @@
     {
      "id": "C7-03",
      "para": "P24",
-     "at": "P24:[38]+0.040",
-     "role": "举例",
-     "says": "video conversion that runs for ten-plus minutes. A scraper that collects data on a schedule. A live group",
-     "viewer": "〔举例〕卡片从上一张箭头尖滑入",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C7-03.svg",
-     "frame": {
-      "station": "C7 steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "present",
-       "facing": "left",
-       "at": "P24:[37]+0.670"
-      },
-      {
-       "id": "z2",
-       "action": "talk",
-       "facing": "left",
-       "at": "P24:[42]+0.030"
-      },
-      {
-       "id": "z3",
-       "action": "think",
-       "facing": "left",
-       "at": "P24:[45]+0.510"
-      },
-      {
-       "id": "z4",
-       "action": "point",
-       "facing": "left",
-       "at": "P24:[55]+0.070"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C7-slide-1",
-       "what": "卡片从上一张箭头尖滑入：long-jobs（LONG JOBS）",
-       "change": "出场",
-       "how": "滑入",
-       "at": "P24:[39]+0.000",
-       "dur": 0.5,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/long-jobs.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "card-shove-1",
-       "src": "sfx/kenney/card-shove-1.wav",
-       "relDb": -22,
-       "at": "P24:[39]+0.000"
-      }
-     ]
-    },
-    {
-     "id": "C7-04",
-     "para": "P24",
      "at": "P24:[56]+0.150",
      "role": "拆开",
      "says": "chat. But it's always waiting, so it uses power even at midnight, when nobody's",
      "viewer": "〔拆开〕卡片标签擦出、卡片翻面落下、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C7-04.svg",
+     "sketch": "sketches/C7-03.svg",
      "frame": {
       "station": "C7 steps",
       "camera": "停住",
@@ -6817,7 +6609,15 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "ui-click-3",
+       "src": "sfx/kenney/ui-click-3.wav",
+       "relDb": -22,
+       "at": "P24:[57]+0.000"
+      }
+     ]
     },
     {
      "id": "C7b-01",
@@ -6927,10 +6727,10 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "book-flip-1",
-       "src": "sfx/kenney/book-flip-1.wav",
+       "kind": "card-shove-1",
+       "src": "sfx/kenney/card-shove-1.wav",
        "relDb": -22,
-       "at": "P25:[5]+0.000"
+       "at": "P25:[17]+0.000"
       }
      ]
     },
@@ -6964,19 +6764,19 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P25:[29]+0.030"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P25:[34]+0.030"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P25:[38]+0.070"
       },
@@ -7026,25 +6826,25 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P25:[45]+0.140"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P25:[49]+0.030"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P25:[52]+0.030"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P25:[55]+0.150"
       },
@@ -7074,15 +6874,7 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "ui-click-4",
-       "src": "sfx/kenney/ui-click-4.wav",
-       "relDb": -22,
-       "at": "P25:[44]+0.000"
-      }
-     ]
+     "sfx": []
     },
     {
      "id": "C7b-04",
@@ -7108,7 +6900,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P25:[69]+0.180"
       },
@@ -7154,7 +6946,15 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "book-flip-1",
+       "src": "sfx/kenney/book-flip-1.wav",
+       "relDb": -22,
+       "at": "P25:[66]+0.000"
+      }
+     ]
     },
     {
      "id": "C7c-01",
@@ -7210,13 +7010,13 @@
       },
       {
        "id": "z6",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P26:[13]+0.090"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P26:[19]+0.100"
       },
@@ -7265,10 +7065,10 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "card-place-2",
-       "src": "sfx/kenney/card-place-2.wav",
+       "kind": "ui-click-4",
+       "src": "sfx/kenney/ui-click-4.wav",
        "relDb": -22,
-       "at": "P26:[8]+0.000"
+       "at": "P26:[12]+0.000"
       }
      ]
     },
@@ -7302,7 +7102,7 @@
       },
       {
        "id": "z3",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P26:[32]+0.120"
       },
@@ -7363,13 +7163,13 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P26:[42]+0.750"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P26:[46]+0.150"
       },
@@ -7381,7 +7181,7 @@
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P26:[55]+0.300"
       },
@@ -7425,10 +7225,10 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-2",
-       "src": "sfx/kenney/ui-click-2.wav",
+       "kind": "card-place-2",
+       "src": "sfx/kenney/card-place-2.wav",
        "relDb": -22,
-       "at": "P26:[41]+0.000"
+       "at": "P26:[53]+0.000"
       }
      ]
     },
@@ -7437,7 +7237,7 @@
      "para": "P26",
      "at": "P26:[67]+0.170",
      "role": "结论",
-     "says": "fit. And there's the answer from",
+     "says": "fit. And there's the answer from the start. The right home",
      "viewer": "〔结论〕卡片标签擦出、珊瑚框圈出当前这张",
      "leaves": "本单元的结论留在纸上，下一站接着用",
      "sketch": "sketches/C7c-04.svg",
@@ -7500,14 +7300,14 @@
     "P30"
    ],
    "takeaway": "三个问题对应三种托管：静态、无服务器全栈、常开；选好后自己注册，再让 AI 通过 MCP 部署。",
-   "logic": "铺垫（C8-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C8-02：时间尺画出、卡片弹出） → 举例（C8-03：卡片标签擦出） → 拆开（C8-04：卡片从上一张箭头尖滑入、旧卡长大回到焦点、旧卡被划掉） → 拆开（C8-05：旧卡缩小变淡） → 提问（C8-06：问题纸条滑入、荧光笔划出问题里的关键词、卡片标签擦出） → 拆开（C8-07：卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C8b-01：站标题条擦出、时间尺画出、卡片弹出） → 提问（C8b-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 结论（C8b-03：荧光笔划出问题里的关键词、卡片翻面落下、卡片标签擦出）",
+   "logic": "铺垫（C8-01：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C8-02：卡片标签擦出） → 拆开（C8-03：卡片从上一张箭头尖滑入、旧卡长大回到焦点、旧卡被划掉） → 拆开（C8-04：旧卡缩小变淡） → 提问（C8-05：问题纸条滑入、荧光笔划出问题里的关键词、卡片标签擦出） → 拆开（C8-06：卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C8b-01：站标题条擦出、时间尺画出、卡片弹出） → 提问（C8b-02：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 结论（C8b-03：荧光笔划出问题里的关键词、卡片翻面落下、卡片标签擦出）",
    "beats": [
     {
      "id": "C8-01",
      "para": "P26",
-     "at": "P26:[74]+0.000",
+     "at": "P26:[78]+0.127",
      "role": "铺垫",
-     "says": "the start. The right home for Sam's app is a computer that's switched off most of the time. A messy list of platforms, or three simple boxes? Those three questions give you the",
+     "says": "for Sam's app is a computer that's switched off most of the time. A messy list of platforms, or three simple boxes? Those three questions give you the boxes. Kind one: static hosting. It's built for sites with no kitchen. Your files go out on a worldwide CDN, so pages load fast",
      "viewer": "〔铺垫〕章节页签滑入、章节标题擦出、站标题条擦出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C8-01.svg",
@@ -7522,37 +7322,67 @@
        "id": "zw",
        "action": "walk",
        "facing": "left",
-       "at": "P26:[74]+0.000"
+       "at": "P26:[78]+0.127"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "left",
-       "at": "P26:[74]+0.000"
+       "at": "P26:[78]+0.127"
       },
       {
        "id": "z2",
        "action": "point",
        "facing": "left",
-       "at": "P26:[91]+0.503"
+       "at": "P27:[4]+0.150"
       },
       {
        "id": "z3",
-       "action": "point",
+       "action": "slap",
        "facing": "left",
-       "at": "P27:[8]+0.030"
+       "at": "P27:[8]+0.080"
       },
       {
        "id": "z4",
        "action": "point",
        "facing": "left",
-       "at": "P27:[10]+0.080"
+       "at": "P27:[12]+0.070"
       },
       {
        "id": "z5",
-       "action": "present",
+       "action": "slap",
        "facing": "left",
-       "at": "P27:[13]+0.150"
+       "at": "P27:[16]+0.410"
+      },
+      {
+       "id": "z6",
+       "action": "think",
+       "facing": "left",
+       "at": "P27:[19]+0.220"
+      },
+      {
+       "id": "z7",
+       "action": "talk",
+       "facing": "left",
+       "at": "P27:[23]+0.030"
+      },
+      {
+       "id": "z8",
+       "action": "nod",
+       "facing": "left",
+       "at": "P27:[27]+0.450"
+      },
+      {
+       "id": "z9",
+       "action": "think",
+       "facing": "left",
+       "at": "P27:[32]+0.150"
+      },
+      {
+       "id": "z10",
+       "action": "point",
+       "facing": "left",
+       "at": "P27:[38]+0.250"
       }
      ],
      "visuals": [
@@ -7561,9 +7391,9 @@
        "what": "章节页签滑入：第 8 章",
        "change": "出场",
        "how": "滑入",
-       "at": "P27:[1]+0.000",
+       "at": "P27:[9]+0.000",
        "dur": 0.5,
-       "trigger": "z2",
+       "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -7572,7 +7402,7 @@
        "what": "章节标题擦出：THREE BOXES",
        "change": "出场",
        "how": "擦出",
-       "at": "P27:[9]+0.000",
+       "at": "P27:[10]+0.000",
        "dur": 0.6,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
@@ -7583,10 +7413,32 @@
        "what": "站标题条擦出：PICK A BOX",
        "change": "出场",
        "how": "擦出",
-       "at": "P27:[12]+0.000",
+       "at": "P27:[13]+0.000",
        "dur": 0.5,
        "trigger": "z4",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C8-ruler-4",
+       "what": "时间尺画出",
+       "change": "出场",
+       "how": "画出",
+       "at": "P27:[16]+0.000",
+       "dur": 1.0,
+       "trigger": "z4",
+       "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "C8-pop-5",
+       "what": "卡片弹出：box-static（STATIC）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P27:[17]+0.000",
+       "dur": 0.3,
+       "trigger": "z5",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/box-static.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
@@ -7596,17 +7448,17 @@
        "kind": "book-place-1",
        "src": "sfx/kenney/book-place-1.wav",
        "relDb": -16,
-       "at": "P27:[1]+0.000"
+       "at": "P27:[9]+0.000"
       }
      ]
     },
     {
      "id": "C8-02",
      "para": "P27",
-     "at": "P27:[15]+0.070",
+     "at": "P27:[39]+0.270",
      "role": "举例",
-     "says": "boxes. Kind one: static hosting. It's built for sites with no kitchen. Your files go out on a worldwide CDN, so pages load fast",
-     "viewer": "〔举例〕时间尺画出、卡片弹出",
+     "says": "everywhere. Some static hosts can even collect email sign-ups through a built-in form. No back end needed. Kind two:",
+     "viewer": "〔举例〕卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C8-02.svg",
      "frame": {
@@ -7618,110 +7470,25 @@
      "zig": [
       {
        "id": "z1",
-       "action": "present",
+       "action": "point",
        "facing": "left",
-       "at": "P27:[13]+0.150"
+       "at": "P27:[38]+0.250"
       },
       {
        "id": "z2",
-       "action": "slap",
-       "facing": "left",
-       "at": "P27:[18]+0.270"
-      },
-      {
-       "id": "z3",
-       "action": "nod",
-       "facing": "left",
-       "at": "P27:[20]+0.590"
-      },
-      {
-       "id": "z4",
-       "action": "think",
-       "facing": "left",
-       "at": "P27:[26]+0.090"
-      },
-      {
-       "id": "z5",
        "action": "talk",
-       "facing": "left",
-       "at": "P27:[30]+0.110"
-      },
-      {
-       "id": "z6",
-       "action": "shrug",
-       "facing": "left",
-       "at": "P27:[35]+0.290"
-      },
-      {
-       "id": "z7",
-       "action": "point",
-       "facing": "left",
-       "at": "P27:[38]+0.250"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "C8-ruler-1",
-       "what": "时间尺画出",
-       "change": "出场",
-       "how": "画出",
-       "at": "P27:[16]+0.000",
-       "dur": 1.0,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "C8-pop-2",
-       "what": "卡片弹出：box-static（STATIC）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P27:[19]+0.000",
-       "dur": 0.3,
-       "trigger": "z2",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/box-static.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      }
-     ],
-     "sfx": []
-    },
-    {
-     "id": "C8-03",
-     "para": "P27",
-     "at": "P27:[39]+0.270",
-     "role": "举例",
-     "says": "everywhere. Some static hosts can even collect email sign-ups through a built-in form. No back end needed. Kind two:",
-     "viewer": "〔举例〕卡片标签擦出",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C8-03.svg",
-     "frame": {
-      "station": "C8 steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "point",
-       "facing": "left",
-       "at": "P27:[38]+0.250"
-      },
-      {
-       "id": "z2",
-       "action": "nod",
        "facing": "left",
        "at": "P27:[41]+0.140"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P27:[45]+0.110"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P27:[48]+0.490"
       },
@@ -7754,22 +7521,22 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "soft-thud-1",
-       "src": "sfx/kenney/soft-thud-1.wav",
+       "kind": "ui-click-2",
+       "src": "sfx/kenney/ui-click-2.wav",
        "relDb": -22,
        "at": "P27:[40]+0.000"
       }
      ]
     },
     {
-     "id": "C8-04",
+     "id": "C8-03",
      "para": "P28",
      "at": "P28:[2]+0.550",
      "role": "拆开",
      "says": "serverless full-stack hosting. This is for apps like Sam's, with a kitchen that only",
      "viewer": "〔拆开〕卡片从上一张箭头尖滑入、旧卡长大回到焦点、旧卡被划掉",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C8-04.svg",
+     "sketch": "sketches/C8-03.svg",
      "frame": {
       "station": "C8 steps",
       "camera": "停住",
@@ -7785,7 +7552,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P28:[4]+0.290"
       },
@@ -7840,14 +7607,14 @@
      "sfx": []
     },
     {
-     "id": "C8-05",
+     "id": "C8-04",
      "para": "P28",
      "at": "P28:[16]+0.290",
      "role": "拆开",
      "says": "fires up when someone presses a button. These platforms work well with full-stack frameworks like Next.js. Connect the project once, and they set up both halves together. That's",
      "viewer": "〔拆开〕旧卡缩小变淡",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C8-05.svg",
+     "sketch": "sketches/C8-04.svg",
      "frame": {
       "station": "C8 steps",
       "camera": "停住",
@@ -7863,37 +7630,37 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P28:[21]+0.140"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P28:[25]+0.200"
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P28:[28]+0.220"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P28:[30]+0.700"
       },
       {
        "id": "z6",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P28:[32]+0.880"
       },
       {
        "id": "z7",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P28:[36]+0.140"
       },
@@ -7920,22 +7687,22 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-5",
-       "src": "sfx/kenney/ui-click-5.wav",
+       "kind": "soft-thud-1",
+       "src": "sfx/kenney/soft-thud-1.wav",
        "relDb": -22,
        "at": "P28:[17]+0.000"
       }
      ]
     },
     {
-     "id": "C8-06",
+     "id": "C8-05",
      "para": "P28",
      "at": "P28:[44]+0.180",
      "role": "提问",
      "says": "where Sam's app lands. Kind three: always-on hosting. This is the machine that really does stay on for you. It takes long-running background jobs. A scraper that never disconnects. A live chat room. Or the separate back end from question two. Since a machine is reserved for you, there's usually a monthly",
      "viewer": "〔提问〕问题纸条滑入、荧光笔划出问题里的关键词、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C8-06.svg",
+     "sketch": "sketches/C8-05.svg",
      "frame": {
       "station": "C8 steps",
       "camera": "停住",
@@ -7963,43 +7730,43 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P29:[4]+0.370"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[9]+0.050"
       },
       {
        "id": "z6",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P29:[14]+0.050"
       },
       {
        "id": "z7",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P29:[18]+0.350"
       },
       {
        "id": "z8",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[20]+0.670"
       },
       {
        "id": "z9",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P29:[25]+0.230"
       },
       {
        "id": "z10",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P29:[28]+0.250"
       },
@@ -8011,13 +7778,13 @@
       },
       {
        "id": "z12",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P29:[37]+0.230"
       },
       {
        "id": "z13",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[42]+0.010"
       },
@@ -8077,22 +7844,22 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-3",
-       "src": "sfx/kenney/ui-click-3.wav",
+       "kind": "ui-click-5",
+       "src": "sfx/kenney/ui-click-5.wav",
        "relDb": -22,
        "at": "P29:[3]+0.000"
       }
      ]
     },
     {
-     "id": "C8-07",
+     "id": "C8-06",
      "para": "P29",
      "at": "P29:[48]+0.230",
      "role": "拆开",
      "says": "minimum. What you're paying for",
      "viewer": "〔拆开〕卡片标签擦出、珊瑚框圈出当前这张",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C8-07.svg",
+     "sketch": "sketches/C8-06.svg",
      "frame": {
       "station": "C8 steps",
       "camera": "停住",
@@ -8134,8 +7901,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "card-shove-1",
-       "src": "sfx/kenney/card-shove-1.wav",
+       "kind": "ui-click-3",
+       "src": "sfx/kenney/ui-click-3.wav",
        "relDb": -22,
        "at": "P29:[50]+0.000"
       }
@@ -8189,13 +7956,13 @@
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P30:[10]+0.180"
       },
       {
        "id": "z6",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P30:[13]+0.080"
       },
@@ -8485,7 +8252,7 @@
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P31:[11]+0.030"
       },
@@ -8540,8 +8307,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "book-flip-1",
-       "src": "sfx/kenney/book-flip-1.wav",
+       "kind": "card-shove-1",
+       "src": "sfx/kenney/card-shove-1.wav",
        "relDb": -22,
        "at": "P31:[7]+0.000"
       }
@@ -8583,7 +8350,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P31:[41]+0.110"
       },
@@ -8692,8 +8459,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "ui-click-4",
-       "src": "sfx/kenney/ui-click-4.wav",
+       "kind": "book-flip-1",
+       "src": "sfx/kenney/book-flip-1.wav",
        "relDb": -22,
        "at": "P31:[49]+0.350"
       }
@@ -8741,7 +8508,7 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P32:[9]+0.450"
       },
@@ -8836,7 +8603,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P32:[31]+0.250"
       },
@@ -8848,19 +8615,19 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P33:[2]+0.010"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P33:[5]+0.060"
       },
       {
        "id": "z6",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P33:[11]+0.070"
       },
@@ -8898,8 +8665,8 @@
      "sfx": [
       {
        "tier": "轻声",
-       "kind": "card-place-2",
-       "src": "sfx/kenney/card-place-2.wav",
+       "kind": "ui-click-4",
+       "src": "sfx/kenney/ui-click-4.wav",
        "relDb": -22,
        "at": "P32:[29]+0.000"
       }
@@ -8929,7 +8696,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P33:[18]+0.900"
       },
