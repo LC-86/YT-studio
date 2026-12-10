@@ -61,7 +61,7 @@ const searchUrl = (q) => process.env.YT_RESEARCH_SEARCH_URL || 'https://www.yout
 
 async function openSearch(q, { dark = false } = {}) {
   const { chromium } = loadPlaywright();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL });
   const ctx = await browser.newContext({
     viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 1, locale: 'en-US',
     colorScheme: dark ? 'dark' : 'light',

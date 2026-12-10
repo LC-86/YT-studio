@@ -1,4 +1,4 @@
-"""check rules | look | review | fixture   （通过 channels/raychui/checks/check 运行，见 README.md）
+"""check rules | look | review | names | fixture   （通过 channels/raychui/checks/check 运行，见 README.md）
 
 退出码：0 可判定的规则全部通过；1 有规则不通过或没查完；2 输入有误（数据不合法、文件缺失、渲染失败等）。
 """
@@ -17,6 +17,9 @@ from workroot import WorkDirError
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="check")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    names = sub.add_parser("names", help="检查本期对外文字和数据是否含源视频作者信息")
+    names.add_argument("--episode", required=True, type=Path, help="期目录")
 
     ru = sub.add_parser("rules", help="逐条判定硬规则，打印报告")
     ru.add_argument("--data", required=True, type=Path, help="放 layout.json、route.json、words.json 的目录")
@@ -55,6 +58,10 @@ def main(argv=None) -> None:
                 (a.report / "report.md").write_text(md)
                 (a.report / "report.json").write_text(report.to_json())
             sys.exit(0 if report.passed else 1)
+        elif a.cmd == "names":
+            from .names import check_names
+
+            sys.exit(check_names(a.episode))
         elif a.cmd == "look":
             from .look import run_look
 

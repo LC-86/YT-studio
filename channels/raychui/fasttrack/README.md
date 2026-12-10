@@ -20,6 +20,7 @@
    ```
 
 4. 自查和渲染照常：`check look --pacing`（渲出成片后加 `--video <成片>` 查中段静音）、`check rules`，`npm run render -- --data <数据目录> --assets $RAYCHUI_MEDIA_ROOT --out <成片.mp4>`。
+   整片渲染自动排队（仓库根 `tools/render-queue/render-queue status` 看位置），放后台跑。
 
 整片结构（章节数、片中订阅句时间窗、片尾 13.6 秒、片尾画面 B1 对角的出现时刻、画布格子）：
 

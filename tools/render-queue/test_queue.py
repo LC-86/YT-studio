@@ -1,0 +1,238 @@
+"""在临时状态目录里通过命令行验收，所有子命令都是假任务。"""
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import select
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+HERE = Path(__file__).resolve().parent
+CLI = str(HERE / "render-queue")
+sys.path.insert(0, str(HERE.parent / "workdir"))
+from workroot import work_root
+
+
+class QueueTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="render-queue-test-", dir=work_root())
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name)
+        self.root = self.path / "state"
+        self.fixture = self.path / "ps.json"
+        self.processes([])
+        self.env = {
+            **os.environ, "RENDER_QUEUE_DIR": str(self.root),
+            "RENDER_QUEUE_PS_FIXTURE": str(self.fixture), "RENDER_QUEUE_HEAVY_FRAMES": "1800",
+            "RAYCHUI_RENDER_CONCURRENCY": "8",
+        }
+        self.env.pop("RENDER_QUEUE_TICKET", None)
+
+    def processes(self, rows):
+        staging = self.fixture.with_suffix(".tmp")
+        staging.write_text(json.dumps(rows))
+        staging.replace(self.fixture)
+
+    def call(self, *args, check=True, env=None):
+        return subprocess.run([CLI, *args], env=env or self.env, cwd=self.path,
+                              capture_output=True, text=True, check=check, timeout=12)
+
+    def spawn(self, *args):
+        process = subprocess.Popen([CLI, *args], env=self.env, cwd=self.path, stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.addCleanup(self.reap, process)
+        return process
+
+    @staticmethod
+    def reap(process):
+        if process.poll() is None:
+            process.terminate()
+        process.communicate(timeout=12)
+
+    def status(self):
+        return json.loads(self.call("status", "--json").stdout)
+
+    def wait_for(self, condition, timeout=10):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            value = condition()
+            if value:
+                return value
+            time.sleep(0.05)
+        self.fail(f"{timeout} 秒内没有出现目标状态")
+
+    def collect(self, process, timeout=10):
+        stdout, stderr = process.communicate(timeout=timeout)
+        self.assertEqual(process.returncode, 0, (stdout, stderr))
+        return stdout, stderr
+
+    def hold(self, frames, label="A"):
+        return self.spawn("hold", "--label", label, "--out", label, "--frames", str(frames),
+                          "--cwd", str(self.path), "--cmd", "date")
+
+    def test_第二条被挡(self):
+        a = self.spawn("run", "--label", "A", "--", "sleep", "3")
+        self.wait_for(lambda: self.status()["current"])
+        b = self.spawn("run", "--label", "B", "--", "touch", "标记")
+        self.wait_for(lambda: self.status()["waiting"])
+        self.assertFalse((self.path / "标记").exists())
+        self.collect(a)
+        _, waiting = self.collect(b)
+        self.assertIn("排队中，前面 1 条", waiting)
+        self.assertTrue((self.path / "标记").exists())
+        print("第二条被挡：A 结束前无标记，结束后 B 写出标记。", flush=True)
+
+    def order(self, bump):
+        a = self.hold(1801)
+        self.wait_for(lambda: self.status()["current"])
+        b = self.spawn("run", "--label", "B", "--", "sh", "-c", "echo B >> order")
+        self.wait_for(lambda: self.status()["waiting"])
+        c = self.spawn("run", "--label", "C", "--", "sh", "-c", "echo C >> order")
+        waiting = self.wait_for(self.two_waiting)
+        if bump:
+            self.call("bump", waiting[1]["id"])
+        self.collect(a, timeout=2)
+        self.collect(b, timeout=12)
+        self.collect(c, timeout=12)
+        return (self.path / "order").read_text().split()
+
+    def two_waiting(self):
+        waiting = self.status()["waiting"]
+        return waiting if len(waiting) == 2 else None
+
+    def test_先来先到(self):
+        order = self.order(False)
+        self.assertEqual(order, ["B", "C"])
+        print(f"先来先到：{' → '.join(order)}。", flush=True)
+
+    def test_提到最前(self):
+        order = self.order(True)
+        self.assertEqual(order, ["C", "B"])
+        print(f"提到最前：{' → '.join(order)}。", flush=True)
+
+    def test_崩了自动放锁(self):
+        a = self.spawn("run", "--label", "A", "--", "sleep", "3")
+        active = self.wait_for(lambda: self.status()["current"])
+        b = self.spawn("run", "--", "date")
+        self.wait_for(lambda: self.status()["waiting"])
+        a.kill()  # 只杀测试自己启动的排队工具。
+        a.communicate(timeout=10)
+        self.assertEqual(a.returncode, -9)
+        date, _ = self.collect(b)
+        interrupted = self.status()["interrupted"]
+        self.assertEqual([(row["id"], row["status"]) for row in interrupted], [(active["id"], "中断")])
+        print(f"崩了自动放锁：A 状态中断，B 输出 {date.strip()}。", flush=True)
+
+    def test_重复输出被拒(self):
+        a = self.hold(1801)
+        active = self.wait_for(lambda: self.status()["current"])
+        duplicate = self.call("run", "--out", "./A", "--", "date", check=False)
+        self.assertEqual(duplicate.returncode, 3)
+        self.assertIn(active["id"], duplicate.stderr)
+        self.collect(a)
+        print(f"重复输出被拒：退出码 3，{duplicate.stderr.strip()}。", flush=True)
+
+    def test_短的不排并握到对方结束(self):
+        a = self.hold(1801)
+        active = self.wait_for(lambda: self.status()["current"])
+        light = self.call("hold", "--label", "短段", "--out", "短段", "--frames", "1800",
+                          "--cwd", str(self.path), "--cmd", "date")
+        self.assertEqual(light.stdout, "LIGHT\n")
+        b = self.hold(1801, "B")
+        self.wait_for(lambda: self.status()["waiting"])
+        self.assertIsNone(b.poll())
+        self.assertEqual(self.status()["current"]["id"], active["id"])
+        granted, _ = self.collect(a, timeout=2)
+        self.assertRegex(granted, r"^GRANTED \S+ 8\n$")
+        self.wait_for(lambda: (self.status()["current"] or {}).get("label") == "B")
+        b.stdin.write("progress 50\n")
+        b.stdin.flush()
+        self.wait_for(lambda: (self.status()["current"] or {}).get("progress") == 50)
+        following, _ = self.collect(b, timeout=2)
+        self.assertRegex(following, r"^GRANTED \S+ 8\n$")
+        print(f"短的不排、握到对方结束：LIGHT；关 A 输入后 2 秒内退出，B {following.strip()}，进度 50%。", flush=True)
+
+    def test_已在队里不重复排(self):
+        result = self.call("run", "--", CLI, "run", "--", "date")
+        self.assertTrue(result.stdout.strip())
+        self.assertEqual(len(self.status()["recent"]), 1)
+        print(f"已在队里不重复排：{result.stdout.strip()}。", flush=True)
+
+    def test_外部渲染挡住放行(self):
+        fake = subprocess.Popen(["sleep", "30"])
+        self.addCleanup(self.reap, fake)
+        self.processes([{
+            "pid": fake.pid, "parent": os.getpid(), "start": "假进程", "age": 1,
+            "command": "node scripts/render.ts --data x --out y", "cwd": str(self.path),
+        }])
+        a = self.spawn("run", "--", "touch", "已放行")
+        self.wait_for(lambda: self.status()["waiting"])
+        self.assertFalse((self.path / "已放行").exists())
+        audit = self.call("audit", check=False)
+        self.assertEqual(audit.returncode, 1)
+        self.assertIn("队列外 1", audit.stdout)
+        self.assertIn(str(fake.pid), audit.stdout)
+        entries = [json.loads(line) for line in (self.root / "journal.jsonl").read_text().splitlines()]
+        self.assertEqual([row["pid"] for row in entries if row["event"] == "队列外渲染"], [fake.pid])
+        fake.terminate()
+        fake.wait(timeout=2)
+        self.processes([])
+        self.collect(a)
+        self.assertTrue((self.path / "已放行").exists())
+        print(f"队列外渲染挡住放行：audit 退出码 1，{audit.stdout.splitlines()[0]}，流水只记一次，假进程退出后放行。", flush=True)
+
+    def test_启动外壳不算队列外(self):
+        # npx tsx 会留下命令行里带 scripts/render.ts 的 npm exec 外壳，它在等自己启动的申请者。
+        # 假进程表：本测试进程是 hold 的申请者，它的父进程是外壳。
+        self.processes([
+            {"pid": os.getpid(), "parent": 999999, "start": "申请者", "age": 1, "command": "node x"},
+            {"pid": 999999, "parent": 1, "start": "外壳", "age": 1, "cwd": str(self.path),
+             "command": "npm exec tsx scripts/render.ts --data x --out y"},
+        ])
+        holder = self.hold(1801)
+        ready, _, _ = select.select([holder.stdout], [], [], 9)
+        self.assertTrue(ready, "9 秒内没有放行：外壳被当成了队列外渲染")
+        self.assertRegex(holder.stdout.readline(), r"^GRANTED ")
+        self.assertFalse(self.status()["outside"])
+        self.collect(holder)
+        print("启动外壳不算队列外：放行。", flush=True)
+
+    def test_盘没挂载(self):
+        result = self.call("status", check=False, env={
+            **self.env, "RENDER_QUEUE_DIR": "/Volumes/render-queue-test-missing/runtime/queue",
+        })
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("没有挂载", result.stderr)
+        missing = self.call("status", check=False, env={
+            **self.env, "RENDER_QUEUE_DIR": str(self.path / "missing" / "state"),
+        })
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("上级不存在", missing.stderr)
+        print(f"盘没挂载：退出码 {result.returncode}；不存在的上级目录也被拒绝。", flush=True)
+
+    def test_重启恢复(self):
+        self.root.mkdir()
+        events = [
+            {"event": "登记", "id": label, "command": ["sh", "-c", f"echo {label} >> order"],
+             "cwd": str(self.path), "label": label}
+            for label in ["A", "B"]
+        ]
+        (self.root / "journal.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events))
+        self.assertEqual([row["id"] for row in self.status()["interrupted"]], ["A", "B"])
+        result = self.call("rerun", "--interrupted")
+        self.assertIn("后台恢复 2 条", result.stdout)
+        self.wait_for(lambda: len(self.status()["recent"]) == 2)
+        self.assertEqual((self.path / "order").read_text().split(), ["A", "B"])
+        self.assertFalse(self.status()["interrupted"])
+        print("重启恢复：A、B 均列为中断，后台按 A → B 跑完。", flush=True)
+
+
+if __name__ == "__main__":
+    # 每条用例独占临时状态目录。独立等待窗口并行，快检仍能在两分钟内结束。
+    cases = unittest.defaultTestLoader.loadTestsFromTestCase(QueueTests)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda case: unittest.TextTestRunner(verbosity=1).run(case), cases))
+    sys.exit(not all(result.wasSuccessful() for result in results))
