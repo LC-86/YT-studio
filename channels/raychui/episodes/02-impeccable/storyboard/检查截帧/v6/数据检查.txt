@@ -1,0 +1,34 @@
+$ npm run anchors -- check --episode ../episodes/02-impeccable
+警告 4 条：
+  走路步子跟不上：zig.actions[1]（A01z1） 到 zig.path[2]（kO2）（2.37 秒）横向 459 画布像素/秒，范围 60–420
+  走路步子跟不上：zig.actions[63]（B11z1） 到 zig.path[29]（kB11b）（89.26 秒）横向 443 画布像素/秒，范围 60–420
+  停留段太短：camera.segments[84] 只有 0.1 秒（701.94 秒起）
+  停留段太短：camera.segments[90] 只有 0.05 秒（726.58 秒起）
+layout 一致，route 一致，words 一致；最大误差 0；布局时间值 2120 个，布局源 "=0" 36 个、不为 0 的绝对秒 0 个
+路线源（不含镜头）时间：词 453 个、事件 1576 个、绝对秒 0 个（其中 "=0" 0 个）
+镜头：运动段 57 个、停留段 58 个
+exit 0
+$ ... --shift 10
+  停留段太短：camera.segments[90] 只有 0.05 秒（736.58 秒起）
+布局：2084 个时间值全部 +10 秒，36 个 0 秒起点不动（共 2120 个）
+其中原值为 0、相对元素 at 而跟着移动的：5 个
+路线（不含镜头）：2669 个时间值全部 +10 秒，0 个不晚于第一个词的起点不动（共 2669 个）
+镜头：运动段 57 个，全部 +10 秒
+exit 
+$ checks/check look --data $E/data --pacing
+- 音效密度：4.305 个/分钟（阈值 3–5 个/分钟）· 通过
+- 音效最短间隔：1.39 秒（阈值 ≥ 1 秒）· 通过
+- 最长无音效：24.41 秒（阈值 ≤ 25 秒）· 通过
+- 同文件连用：0 次（阈值 ≤ 0 次）· 通过
+- 同文件任意 60 秒内最多次数：2 次（阈值 ≤ 2 次）· 通过
+- 有声的画面事件占比：9.459%（阈值 ≤ 35%）· 通过
+exit 
+$ storyboard verify
+通过：画面、小炸动作和音效均与分镜对得上
+exit 
+$ git diff --stat origin/main -- data/words.json source/script.txt
+(end diff)
+shift10 exit 0
+look exit 0
+# 观感检查 · 通过
+verify exit 0

@@ -286,7 +286,7 @@
             "v": "episodes/02-impeccable/assets-v5/A-generic/covered.png"
            },
            {
-            "t": "P04:so",
+            "t": "P16:dot#2+0.8",
             "v": "episodes/02-impeccable/assets-v5/A-generic/nightwatch.png"
            },
            {
@@ -302,7 +302,7 @@
             "v": "episodes/02-impeccable/assets-v5/A-generic/wakecall-faded.png"
            },
            {
-            "t": "P61:our",
+            "t": "P65:next-0.47",
             "v": "episodes/02-impeccable/assets-v5/A-generic/wakecall.png"
            },
            {
@@ -2331,11 +2331,11 @@
         "v": 0.001
        },
        {
-        "t": "P61:our",
+        "t": "P65:next-0.47",
         "v": 0.001
        },
        {
-        "t": "P61:our+0.017",
+        "t": "P65:next-0.453",
         "v": 1
        }
       ]
@@ -2385,6 +2385,45 @@
        }
       ]
      },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P04:same",
+        "v": -53.3
+       },
+       {
+        "t": "P04:same+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P04:same",
+        "v": 110.0
+       },
+       {
+        "t": "P04:same+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P04:same",
+        "v": 1.6
+       },
+       {
+        "t": "P04:same+0.5",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
@@ -2397,6 +2436,9 @@
         "ease": "cubic"
        }
       ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -2474,6 +2516,403 @@
        ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "A-checks4-cards",
+     "x": -4850.0,
+     "y": -2720.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "A-checks4-row",
+       "x": 4780.0,
+       "y": 3100.0,
+       "width": 1200,
+       "height": 230,
+       "children": [
+        {
+         "type": "group",
+         "id": "A-checks4-card1",
+         "x": 20.0,
+         "y": 32.0,
+         "width": 320.0,
+         "height": 132.741,
+         "children": [
+          {
+           "type": "image",
+           "id": "A-checks4-card1-shadow",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+           "x": -28.444,
+           "y": -23.704,
+           "width": 391.111
+          },
+          {
+           "type": "image",
+           "id": "A-checks4-card1-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+           "x": 0,
+           "y": 0,
+           "width": 320.0
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card1-t0",
+           "text": "1",
+           "x": 28.0,
+           "y": 22.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#26231F",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card1-t1",
+           "text": "?",
+           "x": 210.0,
+           "y": 28.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#D97757",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "part",
+           "id": "A-checks4-card1-tape",
+           "part": "tape",
+           "x": 110.0,
+           "y": -16.0,
+           "width": 84,
+           "rotate": -5,
+           "params": {
+            "color": "cream"
+           },
+           "z": 2
+          }
+         ],
+         "rotate": -3.0
+        },
+        {
+         "type": "group",
+         "id": "A-checks4-card2",
+         "x": 300.0,
+         "y": 50.0,
+         "width": 320.0,
+         "height": 132.741,
+         "children": [
+          {
+           "type": "image",
+           "id": "A-checks4-card2-shadow",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+           "x": -28.444,
+           "y": -23.704,
+           "width": 391.111
+          },
+          {
+           "type": "image",
+           "id": "A-checks4-card2-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+           "x": 0,
+           "y": 0,
+           "width": 320.0
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card2-t0",
+           "text": "2",
+           "x": 28.0,
+           "y": 22.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#26231F",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card2-t1",
+           "text": "?",
+           "x": 210.0,
+           "y": 28.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#D97757",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "part",
+           "id": "A-checks4-card2-tape",
+           "part": "tape",
+           "x": 110.0,
+           "y": -16.0,
+           "width": 84,
+           "rotate": 6,
+           "params": {
+            "color": "kraft"
+           },
+           "z": 2
+          }
+         ],
+         "rotate": 2.0
+        },
+        {
+         "type": "group",
+         "id": "A-checks4-card3",
+         "x": 580.0,
+         "y": 28.0,
+         "width": 320.0,
+         "height": 132.741,
+         "children": [
+          {
+           "type": "image",
+           "id": "A-checks4-card3-shadow",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+           "x": -28.444,
+           "y": -23.704,
+           "width": 391.111
+          },
+          {
+           "type": "image",
+           "id": "A-checks4-card3-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+           "x": 0,
+           "y": 0,
+           "width": 320.0
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card3-t0",
+           "text": "3",
+           "x": 28.0,
+           "y": 22.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#26231F",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card3-t1",
+           "text": "?",
+           "x": 210.0,
+           "y": 28.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#D97757",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "part",
+           "id": "A-checks4-card3-tape",
+           "part": "tape",
+           "x": 110.0,
+           "y": -16.0,
+           "width": 84,
+           "rotate": -5,
+           "params": {
+            "color": "sage"
+           },
+           "z": 2
+          }
+         ],
+         "rotate": -1.5
+        },
+        {
+         "type": "group",
+         "id": "A-checks4-card4",
+         "x": 860.0,
+         "y": 46.0,
+         "width": 320.0,
+         "height": 132.741,
+         "children": [
+          {
+           "type": "image",
+           "id": "A-checks4-card4-shadow",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+           "x": -28.444,
+           "y": -23.704,
+           "width": 391.111
+          },
+          {
+           "type": "image",
+           "id": "A-checks4-card4-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+           "x": 0,
+           "y": 0,
+           "width": 320.0
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card4-t0",
+           "text": "4",
+           "x": 28.0,
+           "y": 22.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#26231F",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "text",
+           "id": "A-checks4-card4-t1",
+           "text": "?",
+           "x": 210.0,
+           "y": 28.0,
+           "font": {
+            "family": "marker",
+            "size": 62,
+            "color": "#D97757",
+            "lineHeight": 1.0
+           },
+           "style": {
+            "whiteSpace": "nowrap"
+           }
+          },
+          {
+           "type": "part",
+           "id": "A-checks4-card4-tape",
+           "part": "tape",
+           "x": 110.0,
+           "y": -16.0,
+           "width": 84,
+           "rotate": 6,
+           "params": {
+            "color": "cream"
+           },
+           "z": 2
+          }
+         ],
+         "rotate": 2.5
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": "P04:four",
+          "v": 0
+         },
+         {
+          "t": "P04:four+0.08",
+          "v": 1
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P04:four",
+          "v": 1.06
+         },
+         {
+          "t": "P04:four+0.15",
+          "v": 0.98,
+          "ease": "cubic"
+         },
+         {
+          "t": "P04:four+0.25",
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "group",
+       "id": "A-checks4-pencil",
+       "x": 5800.0,
+       "y": 3300.0,
+       "width": 520.0,
+       "height": 40.857,
+       "children": [
+        {
+         "type": "image",
+         "id": "A-checks4-pencil-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
+         "x": -22.286,
+         "y": -13.0,
+         "width": 594.286
+        },
+        {
+         "type": "image",
+         "id": "A-checks4-pencil-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
+         "x": 0,
+         "y": 0,
+         "width": 520.0
+        }
+       ],
+       "rotate": 176
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P04:gives",
+        "v": 0
+       },
+       {
+        "t": "P04:gives+0.3",
+        "v": 1
+       },
+       {
+        "t": "P04:same",
+        "v": 1.0
+       },
+       {
+        "t": "P04:same+0.45",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P04:same",
+        "v": 0
+       },
+       {
+        "t": "P04:same+0.45",
+        "v": 140.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -2590,6 +3029,72 @@
         "ease": "cubic"
        }
       ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P60:two-1",
+        "v": 0
+       },
+       {
+        "t": "P60:two-0.983",
+        "v": -390.0
+       },
+       {
+        "t": "P60:from-0.3",
+        "v": -390.0
+       },
+       {
+        "t": "P60:from+0.2",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P60:two-1",
+        "v": 0
+       },
+       {
+        "t": "P60:two-0.983",
+        "v": 19.0
+       },
+       {
+        "t": "P60:from-0.3",
+        "v": 19.0
+       },
+       {
+        "t": "P60:from+0.2",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P60:two-1",
+        "v": 1
+       },
+       {
+        "t": "P60:two-0.983",
+        "v": 1.45
+       },
+       {
+        "t": "P60:from-0.3",
+        "v": 1.45
+       },
+       {
+        "t": "P60:from+0.2",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -2882,6 +3387,75 @@
        ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "A-cost-watch",
+     "x": -4850.0,
+     "y": -2720.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "A-cost-watch-prop",
+       "x": 5300.0,
+       "y": 2905.0,
+       "width": 220.0,
+       "height": 256.667,
+       "children": [
+        {
+         "type": "image",
+         "id": "A-cost-watch-prop-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-stopwatch-shadow.png",
+         "x": -17.6,
+         "y": -10.267,
+         "width": 278.667
+        },
+        {
+         "type": "image",
+         "id": "A-cost-watch-prop-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-stopwatch.png",
+         "x": 0,
+         "y": 0,
+         "width": 220.0
+        }
+       ],
+       "rotate": 6
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P60:two",
+        "v": 0
+       },
+       {
+        "t": "P60:two+0.3",
+        "v": 1
+       },
+       {
+        "t": "P60:from-0.3",
+        "v": 1.0
+       },
+       {
+        "t": "P60:from+0.15",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P60:from-0.3",
+        "v": 0
+       },
+       {
+        "t": "P60:from+0.15",
+        "v": -160.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -5257,11 +5831,11 @@
      "wipe": {
       "keys": [
        {
-        "t": "P60:impeccable",
+        "t": "P60:interview",
         "v": 0
        },
        {
-        "t": "P60:impeccable+0.6",
+        "t": "P60:interview+0.6",
         "v": 1
        }
       ]
@@ -9032,11 +9606,11 @@
          "draw": {
           "keys": [
            {
-            "t": "P45:edges-0.3",
+            "t": "P45:edges-0.2",
             "v": 0
            },
            {
-            "t": "P45:edges+0.3",
+            "t": "P45:edges+0.4",
             "v": 1,
             "ease": "cubic"
            }
@@ -11483,7 +12057,7 @@
      "type": "group",
      "id": "D-head",
      "x": 0.0,
-     "y": 0.0,
+     "y": -8.0,
      "width": 1120.0,
      "height": 55.0,
      "wipe": {
@@ -11547,11 +12121,58 @@
     },
     {
      "type": "group",
+     "id": "D-head-props",
+     "x": -1720.0,
+     "y": -4280.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "D-head-pencil",
+       "x": 2370.0,
+       "y": 4905.0,
+       "width": 520.0,
+       "height": 40.857,
+       "children": [
+        {
+         "type": "image",
+         "id": "D-head-pencil-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
+         "x": -22.286,
+         "y": -13.0,
+         "width": 594.286
+        },
+        {
+         "type": "image",
+         "id": "D-head-pencil-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
+         "x": 0,
+         "y": 0,
+         "width": 520.0
+        }
+       ],
+       "rotate": -6
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P15:three",
+        "v": 0
+       },
+       {
+        "t": "P15:three+0.3",
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "group",
      "id": "D-rule1",
-     "x": 0.0,
-     "y": 70.0,
-     "width": 1120.0,
-     "height": 185.0,
+     "x": -550.0,
+     "y": 38.0,
+     "width": 1680.0,
+     "height": 277.5,
      "wipe": {
       "keys": [
        {
@@ -11564,14 +12185,15 @@
        }
       ]
      },
+     "rotate": -1.2,
      "children": [
       {
        "type": "group",
        "id": "D-rule1-page",
        "x": 0.0,
        "y": 0.0,
-       "width": 1120.0,
-       "height": 185.0,
+       "width": 1680.0,
+       "height": 277.5,
        "children": [
         {
          "type": "image",
@@ -11590,7 +12212,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1120.0
+         "width": 1680.0
         }
        ]
       }
@@ -11599,10 +12221,10 @@
     {
      "type": "group",
      "id": "D-rule2",
-     "x": 0.0,
-     "y": 270.0,
-     "width": 1120.0,
-     "height": 185.0,
+     "x": 60.0,
+     "y": 172.0,
+     "width": 1680.0,
+     "height": 277.5,
      "wipe": {
       "keys": [
        {
@@ -11615,14 +12237,15 @@
        }
       ]
      },
+     "rotate": 1.0,
      "children": [
       {
        "type": "group",
        "id": "D-rule2-page",
        "x": 0.0,
        "y": 0.0,
-       "width": 1120.0,
-       "height": 185.0,
+       "width": 1680.0,
+       "height": 277.5,
        "children": [
         {
          "type": "image",
@@ -11630,7 +12253,7 @@
          "src": "episodes/02-impeccable/assets-v5/D-rule2/page.png",
          "x": 0,
          "y": 0,
-         "width": 1120.0
+         "width": 1680.0
         }
        ]
       },
@@ -11639,8 +12262,8 @@
        "id": "D-rule2-light-1",
        "x": 0.0,
        "y": 0.0,
-       "width": 1120.0,
-       "height": 185.0,
+       "width": 1680.0,
+       "height": 277.5,
        "opacity": {
         "keys": [
          {
@@ -11687,7 +12310,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1120.0
+         "width": 1680.0
         }
        ]
       }
@@ -11696,10 +12319,10 @@
     {
      "type": "group",
      "id": "D-rule3",
-     "x": 0.0,
-     "y": 470.0,
-     "width": 1120.0,
-     "height": 185.0,
+     "x": -550.0,
+     "y": 410.0,
+     "width": 1680.0,
+     "height": 277.5,
      "wipe": {
       "keys": [
        {
@@ -11712,14 +12335,15 @@
        }
       ]
      },
+     "rotate": -0.6,
      "children": [
       {
        "type": "group",
        "id": "D-rule3-page",
        "x": 0.0,
        "y": 0.0,
-       "width": 1120.0,
-       "height": 185.0,
+       "width": 1680.0,
+       "height": 277.5,
        "children": [
         {
          "type": "image",
@@ -11727,7 +12351,7 @@
          "src": "episodes/02-impeccable/assets-v5/D-rule3/page.png",
          "x": 0,
          "y": 0,
-         "width": 1120.0
+         "width": 1680.0
         }
        ]
       },
@@ -11736,8 +12360,8 @@
        "id": "D-rule3-type-1",
        "x": 0.0,
        "y": 0.0,
-       "width": 1120.0,
-       "height": 185.0,
+       "width": 1680.0,
+       "height": 277.5,
        "opacity": {
         "keys": [
          {
@@ -11772,7 +12396,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1120.0
+         "width": 1680.0
         }
        ]
       }
@@ -11797,14 +12421,23 @@
      "y": 0.0,
      "width": 1120.0,
      "height": 340.0,
-     "translateX": {
+     "translateY": {
       "keys": [
        {
         "t": "P16:pill",
-        "v": -100.0
+        "v": -25.0
        },
        {
         "t": "P16:pill+0.6",
+        "v": 75.0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P16:green",
+        "v": 75.0
+       },
+       {
+        "t": "P16:green+0.5",
         "v": 0.0,
         "ease": "cubic"
        }
@@ -11821,6 +12454,48 @@
         "v": 1
        }
       ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P16:green",
+        "v": -220.0
+       },
+       {
+        "t": "P16:green+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P16:green",
+        "v": 1.3
+       },
+       {
+        "t": "P16:green+0.5",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": "P16:green",
+        "v": -1.0
+       },
+       {
+        "t": "P16:green+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -11851,8 +12526,242 @@
          "width": 1120.0
         }
        ]
+      },
+      {
+       "type": "part",
+       "id": "D-pill-tape1",
+       "part": "tape",
+       "x": 150.0,
+       "y": 6.0,
+       "width": 84,
+       "rotate": -32,
+       "params": {
+        "color": "cream"
+       },
+       "z": 2
+      },
+      {
+       "type": "part",
+       "id": "D-pill-tape2",
+       "part": "tape",
+       "x": 890.0,
+       "y": 6.0,
+       "width": 84,
+       "rotate": 30,
+       "params": {
+        "color": "kraft"
+       },
+       "z": 2
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "D-pill-props",
+     "x": -120.0,
+     "y": -4310.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "D-pill-pencil",
+       "x": 760.0,
+       "y": 4848.0,
+       "width": 520.0,
+       "height": 40.857,
+       "children": [
+        {
+         "type": "image",
+         "id": "D-pill-pencil-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
+         "x": -22.286,
+         "y": -13.0,
+         "width": 594.286
+        },
+        {
+         "type": "image",
+         "id": "D-pill-pencil-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
+         "x": 0,
+         "y": 0,
+         "width": 520.0
+        }
+       ],
+       "rotate": -8
+      },
+      {
+       "type": "group",
+       "id": "D-pill-rule",
+       "x": 110.0,
+       "y": 4748.0,
+       "width": 360.0,
+       "height": 149.333,
+       "children": [
+        {
+         "type": "image",
+         "id": "D-pill-rule-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -32.0,
+         "y": -26.667,
+         "width": 440.0
+        },
+        {
+         "type": "image",
+         "id": "D-pill-rule-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": 0,
+         "y": 0,
+         "width": 360.0
+        },
+        {
+         "type": "text",
+         "id": "D-pill-rule-t0",
+         "text": "RULE 1",
+         "x": 22.0,
+         "y": 18.0,
+         "font": {
+          "family": "marker",
+          "size": 30,
+          "color": "#D97757",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "D-pill-rule-t1",
+         "text": "looks clickable",
+         "x": 22.0,
+         "y": 60.0,
+         "font": {
+          "family": "hand",
+          "size": 34,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "D-pill-rule-t2",
+         "text": "→ clicks",
+         "x": 22.0,
+         "y": 104.0,
+         "font": {
+          "family": "hand",
+          "size": 34,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "part",
+         "id": "D-pill-rule-tape",
+         "part": "tape",
+         "x": 140.0,
+         "y": -14.0,
+         "width": 84,
+         "rotate": -3,
+         "params": {
+          "color": "kraft"
+         },
+         "z": 2
+        },
+        {
+         "type": "path",
+         "id": "D-pill-x",
+         "x": 178.0,
+         "y": 96.0,
+         "width": 50,
+         "height": 50,
+         "viewBox": "0 0 50 50",
+         "z": 3,
+         "paths": [
+          {
+           "d": "M6 8 L44 44",
+           "stroke": "#D97757",
+           "strokeWidth": 6,
+           "linecap": "round",
+           "linejoin": "round"
+          },
+          {
+           "d": "M42 6 L9 43",
+           "stroke": "#D97757",
+           "strokeWidth": 6,
+           "linecap": "round",
+           "linejoin": "round"
+          }
+         ],
+         "opacity": {
+          "keys": [
+           {
+            "t": "P16:nothing",
+            "v": 0.001
+           },
+           {
+            "t": "P16:nothing+0.017",
+            "v": 1
+           }
+          ]
+         }
+        }
+       ],
+       "rotate": -2.0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P16:pill",
+        "v": 0
+       },
+       {
+        "t": "P16:pill+0.3",
+        "v": 1
+       },
+       {
+        "t": "P16:green",
+        "v": 1.0
+       },
+       {
+        "t": "P16:green+0.45",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P16:green",
+        "v": 0
+       },
+       {
+        "t": "P16:green+0.45",
+        "v": 120.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P16:green",
+        "v": 0
+       },
+       {
+        "t": "P16:green+0.45",
+        "v": 80.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -15149,6 +16058,128 @@
     },
     {
      "type": "group",
+     "id": "F-rams-props",
+     "x": -4940.0,
+     "y": -4283.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "F-rams-card",
+       "x": 5020,
+       "y": 4550,
+       "width": 345.0,
+       "height": 255.0,
+       "rotate": -3,
+       "children": [
+        {
+         "type": "image",
+         "id": "F-rams-card-shadow",
+         "src": "episodes/02-impeccable/assets-v5/N-trio/card-2-shadow.png",
+         "x": -36.0,
+         "y": -30.0,
+         "width": 435.0
+        },
+        {
+         "type": "image",
+         "id": "F-rams-card-img",
+         "src": "episodes/02-impeccable/assets-v5/N-trio/card-2.png",
+         "x": 0,
+         "y": 0,
+         "width": 345.0
+        },
+        {
+         "type": "part",
+         "id": "F-rams-card-tape",
+         "part": "tape",
+         "x": 130.0,
+         "y": -16.0,
+         "width": 84,
+         "rotate": -6,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "F-rams-pencil",
+       "x": 5080.0,
+       "y": 4865.0,
+       "width": 520.0,
+       "height": 40.857,
+       "children": [
+        {
+         "type": "image",
+         "id": "F-rams-pencil-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
+         "x": -22.286,
+         "y": -13.0,
+         "width": 594.286
+        },
+        {
+         "type": "image",
+         "id": "F-rams-pencil-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
+         "x": 0,
+         "y": 0,
+         "width": 520.0
+        }
+       ],
+       "rotate": -4
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P24:put+0.3",
+        "v": 0
+       },
+       {
+        "t": "P24:put+0.6",
+        "v": 1
+       },
+       {
+        "t": "P24:border",
+        "v": 1.0
+       },
+       {
+        "t": "P24:border+0.45",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P24:border",
+        "v": 0
+       },
+       {
+        "t": "P24:border+0.45",
+        "v": -160.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P24:border",
+        "v": 0
+       },
+       {
+        "t": "P24:border+0.45",
+        "v": 90.0,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "group",
      "id": "F-mini",
      "x": 730.0,
      "y": 0.0,
@@ -15968,7 +16999,7 @@
             "v": "episodes/02-impeccable/assets-v5/F-lumina/after.png"
            },
            {
-            "t": "P65:cover",
+            "t": "P28:the+1.1",
             "v": "episodes/02-impeccable/assets-v5/F-lumina/faded.png"
            }
           ]
@@ -17717,6 +18748,55 @@
          }
         ]
        },
+       "rotate": {
+        "keys": [
+         {
+          "t": "P30:colorful",
+          "v": 0.0
+         },
+         {
+          "t": "P30:colorful+0.176",
+          "v": -5.0,
+          "ease": "cubic"
+         },
+         {
+          "t": "P30:colorful+0.4",
+          "v": 4.0,
+          "ease": "cubic"
+         },
+         {
+          "t": "P30:colorful+0.6",
+          "v": -2.5,
+          "ease": "cubic"
+         },
+         {
+          "t": "P30:colorful+0.8",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P30:colorful+0.28",
+          "v": 1.0
+         },
+         {
+          "t": "P30:colorful+0.4",
+          "v": 1.04,
+          "ease": "cubic"
+         },
+         {
+          "t": "P30:colorful+0.52",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "50% 96%"
+       },
        "children": [
         {
          "type": "group",
@@ -17733,104 +18813,6 @@
            "x": 0,
            "y": 0,
            "width": 540.0
-          }
-         ]
-        },
-        {
-         "type": "group",
-         "id": "G-chip-wobble-1",
-         "x": 0.0,
-         "y": 0.0,
-         "width": 540.0,
-         "height": 555.0,
-         "opacity": {
-          "keys": [
-           {
-            "t": "P30:colorful",
-            "v": 0.001
-           },
-           {
-            "t": "P30:colorful+0.017",
-            "v": 1
-           },
-           {
-            "t": "P30:colorful+0.8",
-            "v": 1
-           },
-           {
-            "t": "P30:colorful+0.817",
-            "v": 0.001
-           }
-          ]
-         },
-         "children": [
-          {
-           "type": "image",
-           "id": "G-chip-wobble-1-img",
-           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-1.png",
-           "x": 0,
-           "y": 0,
-           "width": 540.0,
-           "opacity": {
-            "keys": [
-             {
-              "t": "P30:colorful+0.267",
-              "v": 1
-             },
-             {
-              "t": "P30:colorful+0.516",
-              "v": 0.001
-             }
-            ]
-           }
-          },
-          {
-           "type": "image",
-           "id": "G-chip-wobble-1-img-s1",
-           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-2.png",
-           "x": 0,
-           "y": 0,
-           "width": 540.0,
-           "opacity": {
-            "keys": [
-             {
-              "t": "P30:colorful+0.267",
-              "v": 0.001
-             },
-             {
-              "t": "P30:colorful+0.516",
-              "v": 1
-             },
-             {
-              "t": "P30:colorful+0.533",
-              "v": 1
-             },
-             {
-              "t": "P30:colorful+0.833",
-              "v": 0.001
-             }
-            ]
-           }
-          },
-          {
-           "type": "image",
-           "id": "G-chip-wobble-1-img-s2",
-           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-3.png",
-           "x": 0,
-           "y": 0,
-           "width": 540.0,
-           "opacity": {
-            "keys": [
-             {
-              "t": "P30:colorful+0.533",
-              "v": 0.001
-             },
-             {
-              "t": "P30:colorful+0.833",
-              "v": 1
-             }
-            ]
-           }
           }
          ]
         }
@@ -18117,15 +19099,16 @@
        "y": 0.0,
        "width": 1120.0,
        "height": 90.0,
-       "wipe": {
+       "opacity": {
         "keys": [
          {
-          "t": "P31:product",
-          "v": 0
+          "t": "P32:medical+0.25",
+          "v": 0.001
          },
          {
-          "t": "P31:product+0.5",
-          "v": 1
+          "t": "P32:medical+0.55",
+          "v": 1,
+          "ease": "cubic"
          }
         ]
        },
@@ -18147,15 +19130,16 @@
        "y": 0.0,
        "width": 1120.0,
        "height": 90.0,
-       "wipe": {
+       "opacity": {
         "keys": [
          {
-          "t": "P31:who",
-          "v": 0
+          "t": "P32:medical+0.25",
+          "v": 0.001
          },
          {
-          "t": "P31:who+0.5",
-          "v": 1
+          "t": "P32:medical+0.55",
+          "v": 1,
+          "ease": "cubic"
          }
         ]
        },
@@ -18177,15 +19161,16 @@
        "y": 0.0,
        "width": 1120.0,
        "height": 90.0,
-       "wipe": {
+       "opacity": {
         "keys": [
          {
-          "t": "P31:feel",
-          "v": 0
+          "t": "P32:medical+0.25",
+          "v": 0.001
          },
          {
-          "t": "P31:feel+0.5",
-          "v": 1
+          "t": "P32:medical+0.55",
+          "v": 1,
+          "ease": "cubic"
          }
         ]
        },
@@ -18199,6 +19184,534 @@
          "width": 1120.0
         }
        ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "G-factors-cards",
+     "x": -10220.0,
+     "y": -2725.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "G-factors-card1",
+       "x": 10240.0,
+       "y": 2850.0,
+       "width": 470.0,
+       "height": 194.963,
+       "children": [
+        {
+         "type": "image",
+         "id": "G-factors-card1-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -41.778,
+         "y": -34.815,
+         "width": 574.444
+        },
+        {
+         "type": "image",
+         "id": "G-factors-card1-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": 0,
+         "y": 0,
+         "width": 470.0
+        },
+        {
+         "type": "part",
+         "id": "G-factors-card1-tape",
+         "part": "tape",
+         "x": 190.0,
+         "y": -18.0,
+         "width": 84,
+         "rotate": -4,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card1-t0",
+         "text": "1",
+         "x": 30.0,
+         "y": 20.0,
+         "font": {
+          "family": "marker",
+          "size": 60,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card1-t1",
+         "text": "POSITIONING",
+         "x": 95.0,
+         "y": 30.0,
+         "font": {
+          "family": "marker",
+          "size": 40,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card1-t2",
+         "text": "what the product is",
+         "x": 100.0,
+         "y": 86.0,
+         "font": {
+          "family": "hand",
+          "size": 30,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "group",
+         "id": "G-factors-card1-star",
+         "x": 6.0,
+         "y": 150.0,
+         "width": 60.0,
+         "height": 60.0,
+         "children": [
+          {
+           "type": "image",
+           "id": "G-factors-card1-star-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-star.png",
+           "x": 0,
+           "y": 0,
+           "width": 60.0
+          }
+         ]
+        }
+       ],
+       "rotate": -2.5,
+       "opacity": {
+        "keys": [
+         {
+          "t": "P31:product",
+          "v": 0
+         },
+         {
+          "t": "P31:product+0.08",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.2",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 0.001,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P31:product",
+          "v": 1.06
+         },
+         {
+          "t": "P31:product+0.15",
+          "v": 0.98,
+          "ease": "cubic"
+         },
+         {
+          "t": "P31:product+0.25",
+          "v": 1,
+          "ease": "cubic"
+         },
+         {
+          "t": "P32:medical",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 0.25,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P32:medical",
+          "v": 0
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 215.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P32:medical",
+          "v": 0
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": -173.981,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "group",
+       "id": "G-factors-card2",
+       "x": 10560.0,
+       "y": 3010.0,
+       "width": 470.0,
+       "height": 194.963,
+       "children": [
+        {
+         "type": "image",
+         "id": "G-factors-card2-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -41.778,
+         "y": -34.815,
+         "width": 574.444
+        },
+        {
+         "type": "image",
+         "id": "G-factors-card2-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": 0,
+         "y": 0,
+         "width": 470.0
+        },
+        {
+         "type": "part",
+         "id": "G-factors-card2-tape",
+         "part": "tape",
+         "x": 190.0,
+         "y": -18.0,
+         "width": 84,
+         "rotate": 3,
+         "params": {
+          "color": "sage"
+         },
+         "z": 2
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card2-t0",
+         "text": "2",
+         "x": 30.0,
+         "y": 20.0,
+         "font": {
+          "family": "marker",
+          "size": 60,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card2-t1",
+         "text": "AUDIENCE",
+         "x": 95.0,
+         "y": 30.0,
+         "font": {
+          "family": "marker",
+          "size": 40,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card2-t2",
+         "text": "who it's for",
+         "x": 100.0,
+         "y": 86.0,
+         "font": {
+          "family": "hand",
+          "size": 30,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        }
+       ],
+       "rotate": 1.5,
+       "opacity": {
+        "keys": [
+         {
+          "t": "P31:who",
+          "v": 0
+         },
+         {
+          "t": "P31:who+0.08",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.2",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 0.001,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P31:who",
+          "v": 1.06
+         },
+         {
+          "t": "P31:who+0.15",
+          "v": 0.98,
+          "ease": "cubic"
+         },
+         {
+          "t": "P31:who+0.25",
+          "v": 1,
+          "ease": "cubic"
+         },
+         {
+          "t": "P32:medical",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 0.25,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P32:medical",
+          "v": 0
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 127.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P32:medical",
+          "v": 0
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": -333.731,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "group",
+       "id": "G-factors-card3",
+       "x": 10880.0,
+       "y": 3165.0,
+       "width": 470.0,
+       "height": 194.963,
+       "children": [
+        {
+         "type": "image",
+         "id": "G-factors-card3-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -41.778,
+         "y": -34.815,
+         "width": 574.444
+        },
+        {
+         "type": "image",
+         "id": "G-factors-card3-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": 0,
+         "y": 0,
+         "width": 470.0
+        },
+        {
+         "type": "part",
+         "id": "G-factors-card3-tape",
+         "part": "tape",
+         "x": 190.0,
+         "y": -18.0,
+         "width": 84,
+         "rotate": -4,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card3-t0",
+         "text": "3",
+         "x": 30.0,
+         "y": 20.0,
+         "font": {
+          "family": "marker",
+          "size": 60,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card3-t1",
+         "text": "STATE OF MIND",
+         "x": 95.0,
+         "y": 30.0,
+         "font": {
+          "family": "marker",
+          "size": 40,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card3-t2",
+         "text": "how they feel",
+         "x": 100.0,
+         "y": 86.0,
+         "font": {
+          "family": "hand",
+          "size": 28,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "G-factors-card3-t3",
+         "text": "when they arrive",
+         "x": 100.0,
+         "y": 118.0,
+         "font": {
+          "family": "hand",
+          "size": 28,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        }
+       ],
+       "rotate": -1.5,
+       "opacity": {
+        "keys": [
+         {
+          "t": "P31:feel",
+          "v": 0
+         },
+         {
+          "t": "P31:feel+0.08",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.2",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 0.001,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P31:feel",
+          "v": 1.06
+         },
+         {
+          "t": "P31:feel+0.15",
+          "v": 0.98,
+          "ease": "cubic"
+         },
+         {
+          "t": "P31:feel+0.25",
+          "v": 1,
+          "ease": "cubic"
+         },
+         {
+          "t": "P32:medical",
+          "v": 1
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 0.25,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P32:medical",
+          "v": 0
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": 68.75,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P32:medical",
+          "v": 0
+         },
+         {
+          "t": "P32:medical+0.5",
+          "v": -488.981,
+          "ease": "cubic"
+         }
+        ]
+       }
       }
      ]
     },
@@ -18261,7 +19774,7 @@
             "v": "episodes/02-impeccable/assets-v5/G-medai/page.png"
            },
            {
-            "t": "P65:cover",
+            "t": "P33:this+1.65",
             "v": "episodes/02-impeccable/assets-v5/G-medai/faded.png"
            }
           ]
@@ -19210,8 +20723,8 @@
       {
        "type": "group",
        "id": "H-chat-install-1",
-       "x": 0.0,
-       "y": 0.0,
+       "x": 240.0,
+       "y": 170.0,
        "width": 1150.0,
        "height": 523.0,
        "opacity": {
@@ -19249,10 +20762,203 @@
          "x": 0,
          "y": 0,
          "width": 1150.0
+        },
+        {
+         "type": "text",
+         "id": "H-chat-agent1",
+         "text": "Sure — installing Impeccable from GitHub...",
+         "x": -180.0,
+         "y": 122.0,
+         "font": {
+          "family": "hand",
+          "size": 32,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "H-chat-card",
+       "x": 600,
+       "y": 138,
+       "width": 497,
+       "height": 106,
+       "viewBox": "0 0 497 106",
+       "paths": [
+        {
+         "d": "M14 0 H483 Q497 0 497 14 V92 Q497 106 483 106 H14 Q0 106 0 92 V14 Q0 0 14 0 Z",
+         "stroke": "#26231F",
+         "strokeWidth": 2.5,
+         "fill": "#FFFDF8",
+         "linejoin": "round"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "id": "H-chat-card-url",
+       "text": "github.com/pbakaus/impeccable",
+       "x": 622.0,
+       "y": 150.0,
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#7A7368",
+        "lineHeight": 1.0
+       },
+       "style": {
+        "whiteSpace": "nowrap"
+       }
+      },
+      {
+       "type": "text",
+       "id": "H-chat-card-name",
+       "text": "Impeccable",
+       "x": 622.0,
+       "y": 178.0,
+       "font": {
+        "family": "marker",
+        "size": 30,
+        "color": "#26231F",
+        "lineHeight": 1.0
+       },
+       "style": {
+        "whiteSpace": "nowrap"
+       }
+      },
+      {
+       "type": "text",
+       "id": "H-chat-card-sub",
+       "text": "a front-end design skill for AI agents",
+       "x": 622.0,
+       "y": 212.0,
+       "font": {
+        "family": "hand",
+        "size": 22,
+        "color": "#26231F",
+        "lineHeight": 1.0
+       },
+       "style": {
+        "whiteSpace": "nowrap"
+       }
+      },
+      {
+       "type": "text",
+       "id": "H-chat-agent0",
+       "text": "Reading github.com/pbakaus/impeccable ...",
+       "x": 60.0,
+       "y": 292.0,
+       "font": {
+        "family": "hand",
+        "size": 30,
+        "color": "#8A8378",
+        "lineHeight": 1.0
+       },
+       "style": {
+        "whiteSpace": "nowrap"
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": "P35:install",
+          "v": 1
+         },
+         {
+          "t": "P35:install+0.2",
+          "v": 0.001
+         }
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "id": "H-chat-agent2",
+       "text": "Done — Impeccable skill added. Ready when you are.",
+       "x": 60.0,
+       "y": 440.0,
+       "font": {
+        "family": "hand",
+        "size": 32,
+        "color": "#26231F",
+        "lineHeight": 1.0
+       },
+       "style": {
+        "whiteSpace": "nowrap"
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": "P35:install+0.8",
+          "v": 0.001
+         },
+         {
+          "t": "P35:install+1",
+          "v": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "H-chat-props",
+     "x": -8110.0,
+     "y": -1725.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "H-chat-clip",
+       "x": 8640.0,
+       "y": 1812.0,
+       "width": 120.0,
+       "height": 109.091,
+       "children": [
+        {
+         "type": "image",
+         "id": "H-chat-clip-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip-shadow.png",
+         "x": -21.818,
+         "y": -12.727,
+         "width": 192.727
+        },
+        {
+         "type": "image",
+         "id": "H-chat-clip-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip.png",
+         "x": 0,
+         "y": 0,
+         "width": 120.0
         }
        ]
       }
-     ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P35:claude+0.2",
+        "v": 0
+       },
+       {
+        "t": "P35:claude+0.5",
+        "v": 1
+       },
+       {
+        "t": "P36:no",
+        "v": 1
+       },
+       {
+        "t": "P36:no+0.3",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -19546,7 +21252,7 @@
     {
      "type": "group",
      "id": "I-regular",
-     "x": 400.0,
+     "x": 530.0,
      "y": 139.0,
      "width": 570.0,
      "height": 286.0,
@@ -19561,6 +21267,48 @@
         "v": 1
        }
       ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P37:typed",
+        "v": -490.0
+       },
+       {
+        "t": "P37:typed+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P37:typed",
+        "v": 36.0
+       },
+       {
+        "t": "P37:typed+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P37:typed",
+        "v": 1.55
+       },
+       {
+        "t": "P37:typed+0.5",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -19627,6 +21375,151 @@
        ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "I-regular-props",
+     "x": -8110.0,
+     "y": -1725.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "I-regular-brief",
+       "x": 8738.0,
+       "y": 1735.0,
+       "width": 408.8,
+       "height": 266.0,
+       "children": [
+        {
+         "type": "image",
+         "id": "I-regular-brief-paper-shadow",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/paper-shadow.png",
+         "x": -33.6,
+         "y": -28.0,
+         "width": 492.8
+        },
+        {
+         "type": "image",
+         "id": "I-regular-brief-paper",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/paper.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 408.8
+        },
+        {
+         "type": "image",
+         "id": "I-regular-brief-title",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/title.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 408.8
+        },
+        {
+         "type": "image",
+         "id": "I-regular-brief-need",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/need.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 408.8
+        },
+        {
+         "type": "part",
+         "id": "I-regular-brief-tape",
+         "part": "tape",
+         "x": 150.0,
+         "y": -14.0,
+         "width": 84,
+         "rotate": -4,
+         "params": {
+          "color": "kraft"
+         },
+         "z": 2
+        },
+        {
+         "type": "path",
+         "id": "I-regular-arrow",
+         "x": -384.908,
+         "y": 98.557,
+         "width": 398.373,
+         "height": 291.026,
+         "viewBox": "0 0 398.4 291.0",
+         "paths": [
+          {
+           "d": "M30.0 261.0 Q153.0 77.8 368.4 30.0",
+           "stroke": "#D97757",
+           "strokeWidth": 5,
+           "linecap": "round",
+           "linejoin": "round"
+          },
+          {
+           "d": "M344.5 24.0 L368.4 30.0 L349.3 45.5",
+           "stroke": "#D97757",
+           "strokeWidth": 5,
+           "linecap": "round",
+           "linejoin": "round"
+          }
+         ]
+        }
+       ],
+       "rotate": 3,
+       "opacity": {
+        "keys": [
+         {
+          "t": "P36:glances",
+          "v": 0
+         },
+         {
+          "t": "P36:glances+0.08",
+          "v": 1
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P36:glances",
+          "v": 1.06
+         },
+         {
+          "t": "P36:glances+0.15",
+          "v": 0.98,
+          "ease": "cubic"
+         },
+         {
+          "t": "P36:glances+0.25",
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P37:typed",
+        "v": 1.0
+       },
+       {
+        "t": "P37:typed+0.45",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P37:typed",
+        "v": 0
+       },
+       {
+        "t": "P37:typed+0.45",
+        "v": -120.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -19837,6 +21730,48 @@
          }
         ]
        },
+       "scale": {
+        "keys": [
+         {
+          "t": "P38:what#2",
+          "v": 2.0
+         },
+         {
+          "t": "P38:what#2+0.5",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P38:what#2",
+          "v": 5
+         },
+         {
+          "t": "P38:what#2+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P38:what#2",
+          "v": 69
+         },
+         {
+          "t": "P38:what#2+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "2.696% 17.686%"
+       },
        "children": [
         {
          "type": "image",
@@ -19866,6 +21801,48 @@
           "v": 1
          }
         ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": "P38:besides",
+          "v": 1.7
+         },
+         {
+          "t": "P38:besides+0.5",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P38:besides",
+          "v": 6
+         },
+         {
+          "t": "P38:besides+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P38:besides",
+          "v": -14
+         },
+         {
+          "t": "P38:besides+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "2.609% 35.808%"
        },
        "children": [
         {
@@ -19897,6 +21874,48 @@
          }
         ]
        },
+       "scale": {
+        "keys": [
+         {
+          "t": "P38:however",
+          "v": 2.2
+         },
+         {
+          "t": "P38:however+0.5",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P38:however",
+          "v": 5
+         },
+         {
+          "t": "P38:however+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P38:however",
+          "v": -27
+         },
+         {
+          "t": "P38:however+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "2.696% 60.480%"
+       },
        "children": [
         {
          "type": "image",
@@ -19905,6 +21924,37 @@
          "x": 0,
          "y": 0,
          "width": 1150.0
+        },
+        {
+         "type": "path",
+         "id": "I-4q-mki08",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 1150.0,
+         "height": 458.0,
+         "viewBox": "0 0 1150.0 458.0",
+         "paths": [
+          {
+           "d": "M31.0 303.5 Q49.7 311.5 68.4 303.5 Q87.1 295.5 105.8 303.5 Q124.4 311.5 143.1 303.5 Q161.8 295.5 180.5 303.5 Q199.2 311.5 217.9 303.5 Q236.6 295.5 255.2 303.5 Q273.9 311.5 292.6 303.5 Q311.3 295.5 330.0 303.5",
+           "stroke": "#D97757",
+           "strokeWidth": 4,
+           "linecap": "round",
+           "linejoin": "round",
+           "draw": {
+            "keys": [
+             {
+              "t": "P38:failures",
+              "v": 0
+             },
+             {
+              "t": "P38:failures+0.4",
+              "v": 1,
+              "ease": "cubic"
+             }
+            ]
+           }
+          }
+         ]
         }
        ]
       },
@@ -19970,19 +22020,23 @@
       },
       {
        "type": "group",
-       "id": "I-4q-ans-1",
-       "x": 0.0,
-       "y": 0.0,
-       "width": 1150.0,
-       "height": 458.0,
-       "opacity": {
+       "id": "I-4q-a1",
+       "x": 696,
+       "y": 75,
+       "width": 360,
+       "height": 33,
+       "style": {
+        "overflow": "hidden",
+        "transformOrigin": "0% 0%"
+       },
+       "wipe": {
         "keys": [
          {
-          "t": "P38:$+1.8",
-          "v": 0.001
+          "t": "P38:data",
+          "v": 0
          },
          {
-          "t": "P38:$+1.817",
+          "t": "P38:data+0.6",
           "v": 1
          }
         ]
@@ -19990,61 +22044,443 @@
        "children": [
         {
          "type": "image",
-         "id": "I-4q-ans-1-img",
-         "src": {
-          "steps": [
-           {
-            "t": 0,
-            "v": "episodes/02-impeccable/assets-v5/I-4q/ans-1.png"
-           },
-           {
-            "t": "P38:$+2.333",
-            "v": "episodes/02-impeccable/assets-v5/I-4q/ans-2.png"
-           },
-           {
-            "t": "P38:$+2.867",
-            "v": "episodes/02-impeccable/assets-v5/I-4q/ans-3.png"
-           }
-          ]
+         "id": "I-4q-a1-img",
+         "src": "episodes/02-impeccable/assets-v5/I-4q/ans-3.png",
+         "x": -696,
+         "y": -75,
+         "width": 1150
+        }
+       ],
+       "scale": {
+        "keys": [
+         {
+          "t": "P38:what#2",
+          "v": 2.0
          },
-         "x": 0,
-         "y": 0,
-         "width": 1150.0
+         {
+          "t": "P38:what#2+0.5",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P38:what#2",
+          "v": -316.0
+         },
+         {
+          "t": "P38:what#2+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P38:what#2",
+          "v": 187.0
+         },
+         {
+          "t": "P38:what#2+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "group",
+       "id": "I-4q-a2",
+       "x": 696,
+       "y": 173,
+       "width": 392,
+       "height": 33,
+       "style": {
+        "overflow": "hidden",
+        "transformOrigin": "0% 0%"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": "P38:main",
+          "v": 0
+         },
+         {
+          "t": "P38:main+0.5",
+          "v": 1
+         }
+        ]
+       },
+       "children": [
+        {
+         "type": "image",
+         "id": "I-4q-a2-img",
+         "src": "episodes/02-impeccable/assets-v5/I-4q/ans-3.png",
+         "x": -696,
+         "y": -173,
+         "width": 1150
+        }
+       ],
+       "scale": {
+        "keys": [
+         {
+          "t": "P38:besides",
+          "v": 1.7
+         },
+         {
+          "t": "P38:besides+0.5",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P38:besides",
+          "v": -262.4
+         },
+         {
+          "t": "P38:besides+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P38:besides",
+          "v": 99.0
+         },
+         {
+          "t": "P38:besides+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "group",
+       "id": "I-4q-a3",
+       "x": 696,
+       "y": 271,
+       "width": 248,
+       "height": 33,
+       "style": {
+        "overflow": "hidden",
+        "transformOrigin": "0% 0%"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": "P38:does",
+          "v": 0
+         },
+         {
+          "t": "P38:does+0.5",
+          "v": 1
+         }
+        ]
+       },
+       "children": [
+        {
+         "type": "image",
+         "id": "I-4q-a3-img",
+         "src": "episodes/02-impeccable/assets-v5/I-4q/ans-3.png",
+         "x": -696,
+         "y": -271,
+         "width": 1150
+        }
+       ],
+       "scale": {
+        "keys": [
+         {
+          "t": "P38:however",
+          "v": 2.2
+         },
+         {
+          "t": "P38:however+0.5",
+          "v": 1.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P38:however",
+          "v": -141.6
+         },
+         {
+          "t": "P38:however+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P38:however",
+          "v": 59.0
+         },
+         {
+          "t": "P38:however+0.5",
+          "v": 0.0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "group",
+       "id": "I-4q-a4",
+       "x": 696,
+       "y": 355,
+       "width": 394,
+       "height": 54,
+       "style": {
+        "overflow": "hidden",
+        "transformOrigin": "0% 0%"
+       },
+       "wipe": {
+        "keys": [
+         {
+          "t": "P38:$+1.8",
+          "v": 0
+         },
+         {
+          "t": "P38:$+2.4",
+          "v": 1
+         }
+        ]
+       },
+       "children": [
+        {
+         "type": "image",
+         "id": "I-4q-a4-img",
+         "src": "episodes/02-impeccable/assets-v5/I-4q/ans-3.png",
+         "x": -696,
+         "y": -355,
+         "width": 1150
         }
        ]
       },
       {
-       "type": "path",
-       "id": "I-4q-mki08",
-       "x": 0.0,
-       "y": 0.0,
-       "width": 1150.0,
-       "height": 458.0,
-       "viewBox": "0 0 1150.0 458.0",
-       "paths": [
+       "type": "group",
+       "id": "I-4q-clip",
+       "x": 480.0,
+       "y": -49.0,
+       "width": 130.0,
+       "height": 118.182,
+       "children": [
         {
-         "d": "M31.0 303.5 Q49.7 311.5 68.4 303.5 Q87.1 295.5 105.8 303.5 Q124.4 311.5 143.1 303.5 Q161.8 295.5 180.5 303.5 Q199.2 311.5 217.9 303.5 Q236.6 295.5 255.2 303.5 Q273.9 311.5 292.6 303.5 Q311.3 295.5 330.0 303.5",
-         "stroke": "#D97757",
-         "strokeWidth": 4,
-         "linecap": "round",
-         "linejoin": "round",
-         "draw": {
-          "keys": [
-           {
-            "t": "P38:failures",
-            "v": 0
-           },
-           {
-            "t": "P38:failures+0.4",
-            "v": 1,
-            "ease": "cubic"
-           }
-          ]
-         }
+         "type": "image",
+         "id": "I-4q-clip-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip-shadow.png",
+         "x": -23.636,
+         "y": -13.788,
+         "width": 208.788
+        },
+        {
+         "type": "image",
+         "id": "I-4q-clip-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip.png",
+         "x": 0,
+         "y": 0,
+         "width": 130.0
         }
        ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "I-4q-notes",
+     "x": -6510.0,
+     "y": -1725.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "I-4q-brief",
+       "x": 6540.0,
+       "y": 2232.0,
+       "width": 306.6,
+       "height": 199.5,
+       "children": [
+        {
+         "type": "image",
+         "id": "I-4q-brief-paper-shadow",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/paper-shadow.png",
+         "x": -25.2,
+         "y": -21.0,
+         "width": 369.6
+        },
+        {
+         "type": "image",
+         "id": "I-4q-brief-paper",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/paper.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 306.6
+        },
+        {
+         "type": "image",
+         "id": "I-4q-brief-title",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/title.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 306.6
+        },
+        {
+         "type": "image",
+         "id": "I-4q-brief-need",
+         "src": "episodes/02-impeccable/assets-v5/A-brief/need.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 306.6
+        }
+       ],
+       "rotate": -2.5
+      },
+      {
+       "type": "group",
+       "id": "I-4q-brief-clip",
+       "x": 6578.0,
+       "y": 2198.0,
+       "width": 34.0,
+       "height": 97.565,
+       "children": [
+        {
+         "type": "image",
+         "id": "I-4q-brief-clip-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip-shadow.png",
+         "x": -17.739,
+         "y": -10.348,
+         "width": 93.13
+        },
+        {
+         "type": "image",
+         "id": "I-4q-brief-clip-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip.png",
+         "x": 0,
+         "y": 0,
+         "width": 34.0
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "I-4q-steps",
+       "x": 6930.0,
+       "y": 2262.0,
+       "width": 620.0,
+       "height": 114.0,
+       "children": [
+        {
+         "type": "image",
+         "id": "I-4q-steps-paper-shadow",
+         "src": "episodes/02-impeccable/assets-v5/I-steps/paper-shadow.png",
+         "x": -24.0,
+         "y": -20.0,
+         "width": 680.0
+        },
+        {
+         "type": "image",
+         "id": "I-4q-steps-paper",
+         "src": "episodes/02-impeccable/assets-v5/I-steps/paper.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 620.0
+        },
+        {
+         "type": "image",
+         "id": "I-4q-steps-step-1",
+         "src": "episodes/02-impeccable/assets-v5/I-steps/step-1.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 620.0
+        },
+        {
+         "type": "image",
+         "id": "I-4q-steps-step-2",
+         "src": "episodes/02-impeccable/assets-v5/I-steps/step-2.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 620.0
+        },
+        {
+         "type": "image",
+         "id": "I-4q-steps-step-3",
+         "src": "episodes/02-impeccable/assets-v5/I-steps/step-3.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 620.0
+        },
+        {
+         "type": "image",
+         "id": "I-4q-steps-ring-1",
+         "src": "episodes/02-impeccable/assets-v5/I-steps/ring-1.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 620.0
+        }
+       ],
+       "rotate": 1.2
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P37:questions",
+        "v": 0
+       },
+       {
+        "t": "P37:questions+0.3",
+        "v": 1
+       },
+       {
+        "t": "P39:missing",
+        "v": 1.0
+       },
+       {
+        "t": "P39:missing+0.5",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P37:questions",
+        "v": -100.0
+       },
+       {
+        "t": "P37:questions+0.5",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P39:missing",
+        "v": 0
+       },
+       {
+        "t": "P39:missing+0.5",
+        "v": 260.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -20257,16 +22693,16 @@
       "keys": [
        {
         "t": "P40:answers",
-        "v": -100.0
+        "v": -180.0
        },
        {
         "t": "P40:answers+0.7",
-        "v": 0.0,
+        "v": -80.0,
         "ease": "cubic"
        },
        {
         "t": "P40:one",
-        "v": 0.0
+        "v": -80.0
        },
        {
         "t": "P40:one+0.5",
@@ -20346,11 +22782,11 @@
        "wipe": {
         "keys": [
          {
-          "t": "P40:confirmed",
+          "t": "P40:what+0.182",
           "v": 0
          },
          {
-          "t": "P40:confirmed+0.7",
+          "t": "P40:what+0.882",
           "v": 1
          }
         ]
@@ -20492,8 +22928,319 @@
          }
         }
        ]
+      },
+      {
+       "type": "group",
+       "id": "I-pmd-clip",
+       "x": 300.0,
+       "y": -56.0,
+       "width": 130.0,
+       "height": 118.182,
+       "children": [
+        {
+         "type": "image",
+         "id": "I-pmd-clip-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip-shadow.png",
+         "x": -23.636,
+         "y": -13.788,
+         "width": 208.788
+        },
+        {
+         "type": "image",
+         "id": "I-pmd-clip-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-clip.png",
+         "x": 0,
+         "y": 0,
+         "width": 130.0
+        }
+       ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "I-pmd-props",
+     "x": -4910.0,
+     "y": -1725.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "I-pmd-note",
+       "x": 5330.0,
+       "y": 2120.0,
+       "width": 400.0,
+       "height": 181.818,
+       "children": [
+        {
+         "type": "image",
+         "id": "I-pmd-note-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief-shadow.png",
+         "x": -21.818,
+         "y": -18.182,
+         "width": 454.545
+        },
+        {
+         "type": "image",
+         "id": "I-pmd-note-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief.png",
+         "x": 0,
+         "y": 0,
+         "width": 400.0
+        },
+        {
+         "type": "text",
+         "id": "I-pmd-note-t0",
+         "text": "FROM THE INTERVIEW",
+         "x": 28.0,
+         "y": 24.0,
+         "font": {
+          "family": "marker",
+          "size": 24,
+          "color": "#D97757",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "I-pmd-note-t1",
+         "text": "- sample data, labeled",
+         "x": 30.0,
+         "y": 62.0,
+         "font": {
+          "family": "hand",
+          "size": 24,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "I-pmd-note-t2",
+         "text": "- email + URL on the page",
+         "x": 30.0,
+         "y": 90.0,
+         "font": {
+          "family": "hand",
+          "size": 24,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "I-pmd-note-t3",
+         "text": "- just this one thing",
+         "x": 30.0,
+         "y": 118.0,
+         "font": {
+          "family": "hand",
+          "size": 24,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "I-pmd-note-t4",
+         "text": "- no enterprise-SaaS look",
+         "x": 30.0,
+         "y": 146.0,
+         "font": {
+          "family": "hand",
+          "size": 24,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "group",
+         "id": "I-pmd-note-clip",
+         "x": 330.0,
+         "y": -30.0,
+         "width": 32.0,
+         "height": 91.826,
+         "children": [
+          {
+           "type": "image",
+           "id": "I-pmd-note-clip-shadow",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip-shadow.png",
+           "x": -16.696,
+           "y": -9.739,
+           "width": 87.652
+          },
+          {
+           "type": "image",
+           "id": "I-pmd-note-clip-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets/fg-paperclip.png",
+           "x": 0,
+           "y": 0,
+           "width": 32.0
+          }
+         ]
+        }
+       ],
+       "rotate": {
+        "keys": [
+         {
+          "t": "P40:explicitly-0.45",
+          "v": -3
+         },
+         {
+          "t": "P40:explicitly-0.05",
+          "v": 3,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": "P40:explicitly-0.45",
+          "v": 0
+         },
+         {
+          "t": "P40:explicitly-0.05",
+          "v": 440,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": "P40:explicitly-0.45",
+          "v": 0
+         },
+         {
+          "t": "P40:explicitly-0.05",
+          "v": -340,
+          "ease": "cubic"
+         }
+        ]
+       }
+      },
+      {
+       "type": "path",
+       "id": "I-pmd-arrow",
+       "x": 5625.0,
+       "y": 1965.0,
+       "width": 205.0,
+       "height": 155.0,
+       "viewBox": "0 0 205.0 155.0",
+       "paths": [
+        {
+         "d": "M175.0 30.0 Q85.4 51.4 30.0 125.0",
+         "stroke": "#D97757",
+         "strokeWidth": 5,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": "P40:explicitly",
+            "v": 0.001
+           },
+           {
+            "t": "P40:explicitly+0.25",
+            "v": 1,
+            "ease": "cubic"
+           }
+          ]
+         }
+        },
+        {
+         "d": "M52.0 114.0 L30.0 125.0 L34.4 100.8",
+         "stroke": "#D97757",
+         "strokeWidth": 5,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": "P40:explicitly+0.25",
+            "v": 0.001
+           },
+           {
+            "t": "P40:explicitly+0.5",
+            "v": 1,
+            "ease": "cubic"
+           }
+          ]
+         }
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": "P40:explicitly",
+          "v": 0.001
+         },
+         {
+          "t": "P40:explicitly+0.017",
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P40:answers+0.3",
+        "v": 0
+       },
+       {
+        "t": "P40:answers+0.6",
+        "v": 1
+       },
+       {
+        "t": "P40:one",
+        "v": 1.0
+       },
+       {
+        "t": "P40:one+0.45",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P40:answers+0.3",
+        "v": 60.0
+       },
+       {
+        "t": "P40:answers+0.8",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P40:one",
+        "v": 0
+       },
+       {
+        "t": "P40:one+0.45",
+        "v": 160.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -21589,6 +24336,125 @@
     },
     {
      "type": "group",
+     "id": "J-signal-paper",
+     "x": 510.0,
+     "y": 74.0,
+     "width": 640.0,
+     "height": 321.0,
+     "translateX": {
+      "keys": [
+       {
+        "t": "P43:listed",
+        "v": -490.0
+       },
+       {
+        "t": "P43:listed+0.6",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P43:listed",
+        "v": 1.0
+       },
+       {
+        "t": "P43:listed+0.6",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P43:listed",
+        "v": 1.6
+       },
+       {
+        "t": "P43:listed+0.6",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": "P43:watch",
+        "v": 0
+       },
+       {
+        "t": "P43:watch+0.25",
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
+     },
+     "children": [
+      {
+       "type": "group",
+       "id": "J-signal-paper-sheet",
+       "x": -18.0,
+       "y": -8.0,
+       "width": 678.0,
+       "height": 342.0,
+       "rotate": -0.8,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-signal-paper-sheet-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief-shadow.png",
+         "x": -36.982,
+         "y": -34.2,
+         "width": 770.455,
+         "height": 444.6
+        },
+        {
+         "type": "image",
+         "id": "J-signal-paper-sheet-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief.png",
+         "x": 0,
+         "y": 0,
+         "width": 678.0,
+         "height": 342.0
+        },
+        {
+         "type": "part",
+         "id": "J-signal-paper-sheet-tape1",
+         "part": "tape",
+         "x": -26.0,
+         "y": 4.0,
+         "width": 96,
+         "rotate": -36,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        },
+        {
+         "type": "part",
+         "id": "J-signal-paper-sheet-tape2",
+         "part": "tape",
+         "x": 584.0,
+         "y": -6.0,
+         "width": 96,
+         "rotate": 34,
+         "params": {
+          "color": "kraft"
+         },
+         "z": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
      "id": "J-signal",
      "x": 510.0,
      "y": 74.0,
@@ -21605,6 +24471,48 @@
         "v": 1
        }
       ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P43:listed",
+        "v": -490.0
+       },
+       {
+        "t": "P43:listed+0.6",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P43:listed",
+        "v": 1.0
+       },
+       {
+        "t": "P43:listed+0.6",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P43:listed",
+        "v": 1.6
+       },
+       {
+        "t": "P43:listed+0.6",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -21656,6 +24564,127 @@
        ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "J-signal-moon",
+     "x": -4910.0,
+     "y": -625.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "J-signal-moon-c",
+       "x": 4880.0,
+       "y": 700.0,
+       "width": 376.0,
+       "height": 309.6,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-signal-moon-c-moon",
+         "src": "episodes/02-impeccable/assets-v5/J-quiet/moon.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 376.0
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "J-signal-pencil",
+       "x": 5050.0,
+       "y": 1212.0,
+       "width": 520.0,
+       "height": 40.857,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-signal-pencil-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil-shadow.png",
+         "x": -22.286,
+         "y": -13.0,
+         "width": 594.286
+        },
+        {
+         "type": "image",
+         "id": "J-signal-pencil-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-fg-pencil.png",
+         "x": 0,
+         "y": 0,
+         "width": 520.0
+        }
+       ],
+       "rotate": -3
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P43:watch+0.2",
+        "v": 0
+       },
+       {
+        "t": "P43:watch+0.6",
+        "v": 1
+       },
+       {
+        "t": "P43:listed",
+        "v": 1.0
+       },
+       {
+        "t": "P43:listed+0.4",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "id": "J-signal-bell",
+     "x": -4910.0,
+     "y": -625.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "J-signal-bell-c",
+       "x": 5770.0,
+       "y": 740.0,
+       "width": 360.0,
+       "height": 167.0,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-signal-bell-c-bell-2",
+         "src": "episodes/02-impeccable/assets-v5/J-loud/bell-2.png",
+         "x": 0.0,
+         "y": 0.0,
+         "width": 360.0
+        }
+       ]
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P43:fast",
+        "v": 0
+       },
+       {
+        "t": "P43:fast+0.2",
+        "v": 1
+       },
+       {
+        "t": "P43:listed",
+        "v": 1
+       },
+       {
+        "t": "P43:listed+0.4",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -22465,6 +25494,125 @@
     },
     {
      "type": "group",
+     "id": "J-toss-paper",
+     "x": 510.0,
+     "y": 98.0,
+     "width": 640.0,
+     "height": 334.0,
+     "translateX": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": -320.0
+       },
+       {
+        "t": "P46:flashing+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": -23.0
+       },
+       {
+        "t": "P46:flashing+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": 1.5
+       },
+       {
+        "t": "P46:flashing+0.5",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": "P46:website+0.4",
+        "v": 0
+       },
+       {
+        "t": "P46:website+0.65",
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
+     },
+     "children": [
+      {
+       "type": "group",
+       "id": "J-toss-paper-sheet",
+       "x": -14.0,
+       "y": 26.0,
+       "width": 562.0,
+       "height": 322.0,
+       "rotate": 0.9,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-toss-paper-sheet-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief-shadow.png",
+         "x": -30.655,
+         "y": -32.2,
+         "width": 638.636,
+         "height": 418.6
+        },
+        {
+         "type": "image",
+         "id": "J-toss-paper-sheet-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-brief.png",
+         "x": 0,
+         "y": 0,
+         "width": 562.0,
+         "height": 322.0
+        },
+        {
+         "type": "part",
+         "id": "J-toss-paper-sheet-tape1",
+         "part": "tape",
+         "x": -24.0,
+         "y": 36.0,
+         "width": 96,
+         "rotate": -36,
+         "params": {
+          "color": "sage"
+         },
+         "z": 2
+        },
+        {
+         "type": "part",
+         "id": "J-toss-paper-sheet-tape2",
+         "part": "tape",
+         "x": 474.0,
+         "y": 22.0,
+         "width": 96,
+         "rotate": 34,
+         "params": {
+          "color": "cream"
+         },
+         "z": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
      "id": "J-toss",
      "x": 510.0,
      "y": 98.0,
@@ -22473,14 +25621,56 @@
      "wipe": {
       "keys": [
        {
-        "t": "P46:toss",
+        "t": "P46:website+0.4",
         "v": 0
        },
        {
-        "t": "P46:toss+0.6",
+        "t": "P46:website+1",
         "v": 1
        }
       ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": -320.0
+       },
+       {
+        "t": "P46:flashing+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": -23.0
+       },
+       {
+        "t": "P46:flashing+0.5",
+        "v": 0.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": 1.5
+       },
+       {
+        "t": "P46:flashing+0.5",
+        "v": 1.0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -22532,6 +25722,154 @@
        ]
       }
      ]
+    },
+    {
+     "type": "group",
+     "id": "J-toss-props",
+     "x": -9710.0,
+     "y": -625.0,
+     "children": [
+      {
+       "type": "group",
+       "id": "J-toss-idea",
+       "x": 10566.0,
+       "y": 828.0,
+       "width": 290.0,
+       "height": 120.296,
+       "children": [
+        {
+         "type": "image",
+         "id": "J-toss-idea-shadow",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip-shadow.png",
+         "x": -25.778,
+         "y": -21.481,
+         "width": 354.444
+        },
+        {
+         "type": "image",
+         "id": "J-toss-idea-img",
+         "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-strip.png",
+         "x": 0,
+         "y": 0,
+         "width": 290.0
+        },
+        {
+         "type": "text",
+         "id": "J-toss-idea-t0",
+         "text": "THE BOLD IDEA",
+         "x": 20.0,
+         "y": 18.0,
+         "font": {
+          "family": "marker",
+          "size": 28,
+          "color": "#D97757",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "J-toss-idea-t1",
+         "text": "a page that feels",
+         "x": 20.0,
+         "y": 58.0,
+         "font": {
+          "family": "hand",
+          "size": 30,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "text",
+         "id": "J-toss-idea-t2",
+         "text": "like a lighthouse",
+         "x": 20.0,
+         "y": 94.0,
+         "font": {
+          "family": "hand",
+          "size": 30,
+          "color": "#26231F",
+          "lineHeight": 1.0
+         },
+         "style": {
+          "whiteSpace": "nowrap"
+         }
+        },
+        {
+         "type": "part",
+         "id": "J-toss-idea-tape",
+         "part": "tape",
+         "x": 120.0,
+         "y": -14.0,
+         "width": 84,
+         "rotate": 4,
+         "params": {
+          "color": "sage"
+         },
+         "z": 2
+        },
+        {
+         "type": "group",
+         "id": "J-toss-idea-star",
+         "x": 236.0,
+         "y": -18.0,
+         "width": 56.0,
+         "height": 56.0,
+         "children": [
+          {
+           "type": "image",
+           "id": "J-toss-idea-star-img",
+           "src": "episodes/02-impeccable/sample-p18-p22/art/assets-b2/b2-star.png",
+           "x": 0,
+           "y": 0,
+           "width": 56.0
+          }
+         ]
+        }
+       ],
+       "rotate": 3.0
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": "P46:website+0.6",
+        "v": 0
+       },
+       {
+        "t": "P46:website+1",
+        "v": 1
+       },
+       {
+        "t": "P46:flashing",
+        "v": 1.0
+       },
+       {
+        "t": "P46:flashing+0.45",
+        "v": 0.001,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P46:flashing",
+        "v": 0
+       },
+       {
+        "t": "P46:flashing+0.45",
+        "v": 120.0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -22647,7 +25985,7 @@
             "v": "episodes/02-impeccable/assets-v5/J-night/night.png"
            },
            {
-            "t": "P65:cover",
+            "t": "P47:then+1.0",
             "v": "episodes/02-impeccable/assets-v5/J-night/faded.png"
            }
           ]
@@ -23609,7 +26947,7 @@
             "v": "episodes/02-impeccable/assets-v5/I-page/covered.png"
            },
            {
-            "t": "P59:even+0.2",
+            "t": "P64:tools+0.3",
             "v": "episodes/02-impeccable/assets-v5/I-page/covered-faded.png"
            }
           ]
@@ -23692,11 +27030,11 @@
           "v": 1
          },
          {
-          "t": "P59:even+0.2",
+          "t": "P64:tools+0.3",
           "v": 1
          },
          {
-          "t": "P59:even+0.217",
+          "t": "P64:tools+0.317",
           "v": 0.001
          }
         ]
