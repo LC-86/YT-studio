@@ -47,6 +47,12 @@ npm run fasttrack -- plan --minutes <分钟> [--stations <站数>] [--json]   # 
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
+**渲染排队、并发、浏览器模式**（`render`、`previz`、`short -- make` 都适用）：
+
+- 超过 1800 帧（30 秒）的渲染自动进本机整片队列，同时只渲一条；短段和静帧不排。整片放后台跑，位置和进度用仓库根的 `tools/render-queue/render-queue status` 看。重渲要不要插队见仓库根 `AGENTS.md`「渲染排队」。
+- 整片的并发由队列定，传了 `--concurrency` 会被忽略；这个参数只对不排队的短渲染有效（默认 2，最高 4）。
+- 出成片不设 `RAYCHUI_RENDER_CHROME_MODE`：`chrome-for-testing` 是测试做逐像素比对用的软件绘制模式。
+
 临时文件放本机工作目录（环境变量 `RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；所在的盘没挂载就报错，不写内置盘，见 `tools/workdir/README.md`）：`render`、`previz` 和 `short` 的打包和帧在 `raychui-render-*` 等目录，`npm test` 的测试数据在 `raychui-stage-test-*`，跑完删掉。
 
 例：重渲 v11（本机，约 30 秒）
