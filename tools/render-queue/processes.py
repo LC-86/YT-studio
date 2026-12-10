@@ -97,7 +97,7 @@ def process_cwds(pids):
     return paths
 
 
-def renders(rows, tickets, lights, current, threshold, fixture):
+def renders(rows, tickets, lights, preparing, current, threshold, fixture):
     managed = {ticket["requester"] for ticket in tickets}
     running = {current["requester"]} if current else set()
     kinds = {}
@@ -123,12 +123,12 @@ def renders(rows, tickets, lights, current, threshold, fixture):
             kinds[parent] = None
 
     # 申请者的祖先只是启动它的外壳（npm exec、sh -c），命令行复述了渲染脚本，实际在等申请者。
-    for pid in managed:
+    for pid in managed | preparing:
         seen = set()
         while pid in rows and pid not in seen:
             seen.add(pid)
             pid = rows[pid]["parent"]
-            if pid not in managed:
+            if pid not in managed | preparing:
                 kinds[pid] = None
 
     inside, outside = [], []
@@ -150,7 +150,7 @@ def renders(rows, tickets, lights, current, threshold, fixture):
             continue
         if chain & running:
             inside.append(row)
-        elif not chain & managed:
+        elif not chain & (managed | preparing):
             outside.append(row)
 
     cwd_map = {} if fixture else process_cwds([row["pid"] for row in inside + outside])

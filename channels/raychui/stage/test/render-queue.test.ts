@@ -1,10 +1,11 @@
 // 在命令行 scripts/render.ts 上验证渲染排队（tools/render-queue）。状态目录和进程清单都是临时的，不碰真实队列。
 // 要渲染的用例需要 RAYCHUI_MEDIA_ROOT；工具缺失的用例在渲染前就退出，快检也跑。
 import {type ChildProcess, spawn, spawnSync} from "node:child_process";
-import {existsSync, mkdtempSync, rmSync, writeFileSync} from "node:fs";
+import {chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {afterEach, beforeEach, describe, expect, it} from "vitest";
+import {requestSlot} from "../scripts/lib/render-queue";
 import {ROOT} from "./support";
 
 const MEDIA = process.env.RAYCHUI_MEDIA_ROOT;
@@ -93,6 +94,39 @@ describe("渲染排队：不需要渲染的", () => {
   });
 });
 
+/** 假排队工具：把每次调用的子命令和收到的输入记进 calls，hold 一律放行 */
+const fakeTool = () => {
+  const calls = path.join(tmp, "calls");
+  const tool = path.join(tmp, "fake-queue");
+  writeFileSync(tool, `#!/bin/sh\necho "$1" >> '${calls}'\nif [ "$1" = hold ]; then echo "GRANTED 1 8"; cat >> '${calls}'; fi\n`);
+  chmodSync(tool, 0o755);
+  return {tool, calls: () => readFileSync(calls, "utf8").split("\n").filter(Boolean)};
+};
+
+describe("渲染排队：和工具的对话", () => {
+  it("一启动先登记准备中，校验数据、取小炸之前就登记", () => {
+    const fake = fakeTool();
+    const r = spawnSync("npx", ["tsx", "scripts/render.ts", "--data", path.join(tmp, "没有数据"), "--out", path.join(tmp, "out.mp4")], {
+      cwd: ROOT, encoding: "utf8", env: {...env, RENDER_QUEUE_BIN: fake.tool},
+    });
+    expect(r.status).toBe(1);
+    expect(fake.calls()).toEqual(["prepare"]);
+  });
+
+  it.each([[0, "done"], [1, "failed 1"]])("放开位置时回报退出码 %i", async (code, line) => {
+    const fake = fakeTool();
+    process.env.RENDER_QUEUE_BIN = fake.tool;
+    try {
+      const got = await requestSlot({frames: 5000, out: path.join(tmp, "out.mp4")}, () => {});
+      if (!got.ok) throw new Error(got.message);
+      await got.slot.release(code);
+    } finally {
+      delete process.env.RENDER_QUEUE_BIN;
+    }
+    expect(fake.calls()).toEqual(["hold", line]);
+  });
+});
+
 describe.skipIf(!MEDIA)("渲染排队：整片", {timeout: 600_000}, () => {
   it("长的被挡", async () => {
     env.RENDER_QUEUE_HEAVY_FRAMES = "10";
@@ -137,6 +171,15 @@ describe.skipIf(!MEDIA)("渲染排队：整片", {timeout: 600_000}, () => {
     const next = spawnSync(QUEUE, ["run", "--", "date"], {env, encoding: "utf8", timeout: 15_000});
     expect(next.status, next.stderr).toBe(0);
     expect(next.stderr).not.toContain("排队中");
+  });
+
+  it("没出片记失败和退出码", async () => {
+    env.RENDER_QUEUE_HEAVY_FRAMES = "10";
+    // 输出目录不是空的：排到位置以后才发现，报错退出
+    const render = startRender(tmp, ["--sequence"]);
+    expect(await render.done, render.output()).toBe(1);
+    const journal = readFileSync(path.join(env.RENDER_QUEUE_DIR as string, "journal.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    expect(journal.at(-1)).toMatchObject({event: "失败", code: 1});
   });
 
   it("已在队里不重复排", async () => {
