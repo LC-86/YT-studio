@@ -28,10 +28,13 @@ beforeEach(() => {
     RAYCHUI_RENDER_SEGMENTS_DIR: segments,
     RAYCHUI_RENDER_SEGMENT_FRAMES: "30",
     RAYCHUI_TMP: tmp,
+    RAYCHUI_RENDER_CONCURRENCY: "2",
   };
   delete env.RENDER_QUEUE_TICKET;
   delete env.RAYCHUI_RENDER_SEGMENTS;
-  delete env.RAYCHUI_RENDER_CONCURRENCY;
+  // 用出成片的默认浏览器模式：vitest 全局设置的 chrome-for-testing 会随机丢整条字幕（逐帧比对对不上），
+  // 机器忙时开 8 并发还会偶发连不上本机渲染服务
+  delete env.RAYCHUI_RENDER_CHROME_MODE;
   children = [];
 });
 
@@ -143,8 +146,7 @@ describe.skipIf(!MEDIA)("分段渲染", {timeout: 900_000}, () => {
 
   it("浏览器模式变了旧段作废", async () => {
     const out = path.join(tmp, "out.mp4");
-    // vitest 的全局设置在 macOS 上默认带着 chrome-for-testing；这里从不设开始
-    await interrupted(out, {extra: {RAYCHUI_RENDER_CHROME_MODE: undefined}});
+    await interrupted(out);
     const log = await finish(out, {extra: {RAYCHUI_RENDER_CHROME_MODE: "chrome-for-testing"}});
     expect(log).toContain("旧的 2 段作废");
     expect(log).toContain("已有 0/5 段，补渲 5 段");
@@ -166,8 +168,6 @@ describe.skipIf(!MEDIA)("分段渲染", {timeout: 900_000}, () => {
   });
 
   it("拼接后和一口气渲的一致", async () => {
-    // 逐帧比对要用出成片的默认模式：chrome-for-testing 的软件绘制会随机丢整条字幕，两份一口气渲的都对不上
-    delete env.RAYCHUI_RENDER_CHROME_MODE;
     const part = path.join(tmp, "part.mp4");
     const whole = path.join(tmp, "whole.mp4");
     const log = await finish(part, {frames: "0-239", extra: {RAYCHUI_RENDER_SEGMENT_FRAMES: "60"}});
