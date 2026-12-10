@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+import select
 import subprocess
 import sys
 import tempfile
@@ -182,6 +183,22 @@ class QueueTests(unittest.TestCase):
         self.collect(a)
         self.assertTrue((self.path / "已放行").exists())
         print(f"队列外渲染挡住放行：audit 退出码 1，{audit.stdout.splitlines()[0]}，流水只记一次，假进程退出后放行。", flush=True)
+
+    def test_启动外壳不算队列外(self):
+        # npx tsx 会留下命令行里带 scripts/render.ts 的 npm exec 外壳，它在等自己启动的申请者。
+        # 假进程表：本测试进程是 hold 的申请者，它的父进程是外壳。
+        self.processes([
+            {"pid": os.getpid(), "parent": 999999, "start": "申请者", "age": 1, "command": "node x"},
+            {"pid": 999999, "parent": 1, "start": "外壳", "age": 1, "cwd": str(self.path),
+             "command": "npm exec tsx scripts/render.ts --data x --out y"},
+        ])
+        holder = self.hold(1801)
+        ready, _, _ = select.select([holder.stdout], [], [], 9)
+        self.assertTrue(ready, "9 秒内没有放行：外壳被当成了队列外渲染")
+        self.assertRegex(holder.stdout.readline(), r"^GRANTED ")
+        self.assertFalse(self.status()["outside"])
+        self.collect(holder)
+        print("启动外壳不算队列外：放行。", flush=True)
 
     def test_盘没挂载(self):
         result = self.call("status", check=False, env={
