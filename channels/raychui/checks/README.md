@@ -17,6 +17,7 @@ C=channels/raychui/checks/check
 
 $C rules --data <数据目录> [--video <成片.mp4>] [--assets <本期素材根>] [--report <目录>]
 $C review --data <数据目录> --video <成片.mp4> --out <审看片.mp4> [--report <目录>/report.json]
+$C names --episode <期目录>                         # 检查署名和源视频信息
 $C fixture --list                                   # 违规样例：名字、违反的规则、改了什么
 $C fixture <名字> --out <目录> [--film <成片.mp4>]   # 写出样例数据（v11 + 补丁），需要时连成片
 $C test                                             # 只查数据的部分，约 5 秒
@@ -37,6 +38,25 @@ OUT=${RAYCHUI_TMP:-/Volumes/MySSD/80-Runtime/tmp}/v11-check
 $C rules --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --assets $V11/assets --report $OUT
 $C review --data channels/raychui/stage/fixtures/v11 --video $V11/ray-artifacts-oneshot-opening-v11.mp4 --out $OUT/review.mp4 --report $OUT/report.json
 ```
+
+## 署名检查
+
+对外文字和数据须去掉源视频作者的名字、频道名、原片标题和链接，引用的第三方照常署名。
+
+每期在根目录登记 `source-creator.json`。`names` 填作者姓名和已知变体，`channels` 填频道名，`titles` 填原片标题及明显片段，`links` 填原片链接和视频编号，`allow` 填可放行的第三方完整写法。五项都是字符串数组。原创期用空的 `names` 并填 `reason`，例如 `"reason": "原创节目"`。
+
+`check names --episode <期目录>` 不分大小写，英文按词边界匹配，中文、链接和视频编号按子串匹配。先识别允许的完整写法，再报出命中的文件、JSON 指针或行号，以及上下文。逐词字幕会按句检查。退出码 `0` 表示无命中，`1` 表示有命中，`2` 表示缺登记、登记格式错误或扫描输入无法读取。
+
+| 不通过 | 通过 |
+| --- | --- |
+| 屏显 `as Gary Chen showed` | `Gary Latham's goal-setting research` |
+| 素材路径 `assets/garychen-card.png` | `Robin Williams, The Non-Designer's Design Book` |
+| 发布包描述含原片编号 `QuQ2FOznK18` | `Sam Altman` |
+| 字幕里出现登记的原片频道名 | `Dieter Rams: "Less, but better."` |
+
+- 扫描 `data/*.json`、根目录 `words.json` 和 `英文配音稿.txt`、`source/`、`storyboard/storyboard.json`、`素材写法片段.json`、`publish/`、`shorts/` 的文字文件。JSON 中的文件路径和素材文件名也参与匹配。
+- 期目录的 README、《来源素材.md》《原片内容清单.md》《改稿选材清单.md》《成片检查记录.md》等内部工作文档，以及 `reviews/`、制作脚本、工作样片、检查截帧和对齐报告，按 `checkkit/names.py` 中的清单排除。清单之外的文字文件会报告 `未归类`，退出码不受影响。
+- 覆盖缺口包括图片里的字（OCR）、成片画面和音轨。历史视频改版的 `forbiddenNames` 由 `tools/youtube-upload/repackage.py` 在重打包时检查。
 
 ## 观感检查
 
