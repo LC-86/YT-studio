@@ -22,6 +22,24 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 
 放哪只在一处决定：环境变量 `RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；所在的盘没挂载就报错，不退回系统临时目录。新写的命令和测试调 `tools/workdir` 里的函数，见 `tools/workdir/README.md`。
 
+## 渲染排队
+本机同时只渲一条整片。超过 1800 帧（60 帧/秒下 30 秒）的视频或 PNG 序列渲染自动排队，先到先渲；30 秒以内的短段和静帧不排。检查工具发起的全长对照渲染也排队。命令细节见 `tools/render-queue/README.md`。
+
+- 渲染只用画布底座的命令（`npm run render`、`previz`、`short -- make`）或 `tools/render-queue/render-queue run -- <命令>`。不直接 `npx remotion render`，不自写分段脚本，不写等负载降下来的循环。
+- 不传 `--concurrency`（整片的并发由队列定）；出成片不设 `RAYCHUI_RENDER_CHROME_MODE`（只给测试用）。
+- 整片渲染放后台跑。排队中是正常等待，不算卡住，不要重复提交。
+- **主编审片后提交的修改需要整片重渲时，提交渲染后立刻 `tools/render-queue/render-queue bump <编号>`**，插到正在渲的那条后面，不打断当前条。这次返修之后成片检查发起的全长对照渲染，排上队后也照样 `bump`。
+- **机器检查打回、主编还没看过的重渲，不 `bump`，排队尾。**
+- 编号在 `status` 的排队列表里。打包完才登记，所以等渲染日志出现「排队中」再查；没出现「排队中」就开渲的不用 `bump`。
+- 工作区的底座还没带排队（`audit` 列为「未带排队」）时，先合入主分支；暂时合不了的，用主目录那份包着跑：`/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/tools/render-queue/render-queue run --label <期名> --out <成片.mp4> -- npm run render -- …`。
+
+| 要做什么 | 命令（在仓库根运行） |
+| --- | --- |
+| 看在渲、排队、中断的任务和进度 | `tools/render-queue/render-queue status` |
+| 查有没有队列外的整片渲染、哪些工作区没带排队 | `tools/render-queue/render-queue audit`（有队列外整片时退出码 1） |
+| 把排队中的一条提到队首 | `tools/render-queue/render-queue bump <编号>` |
+| 电脑或 Orca 重启后恢复中断的任务 | 先看 `status`，确认列出的中断任务都还要渲，再 `tools/render-queue/render-queue rerun --interrupted`；只恢复一条用 `rerun <编号>` |
+
 ## 开工前检查
 开始修改前运行 `tools/preflight`，通过才动手。不通过时先核对改动的用途和归属；需要处理归属不明的内容，或清理可能丢失已有工作时，保留现场，等用户确认处理方式。
 

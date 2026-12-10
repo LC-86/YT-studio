@@ -27,6 +27,7 @@ CHECKS_VIDEO=1 $C test                              # 连成片一起：v11 原�
 - `rules` 把报告打印出来；给了 `--report` 就在该目录写 `report.md`（给人看）和 `report.json`（给程序读，字段同 `checkkit/report.py`）。退出码：0 可判定的规则全部通过；1 有规则不通过或没查完；2 输入有误（数据不合法、缺文件、渲染失败）。
 - `--assets` 默认 `<数据目录>/assets`，规则同底座的 `render`。v11 的是 `$RAYCHUI_MEDIA_ROOT/reference/v11/assets`。
 - 查成片要渲两支对照片（无字幕、无字幕且无站点内容），耗时约等于渲两遍成片（v11 共约 1 分钟）。同样的数据只渲一次，缓存在本机工作目录的 `raychui-checks/`（默认 `/Volumes/MySSD/80-Runtime/tmp/raychui-checks/`；`RAYCHUI_TMP` 改整个工作目录，`RAYCHUI_CHECKS_WORK` 只改这份缓存；所在的盘没挂载就报错，见 `tools/workdir/README.md`）。
+- 对照片超过 30 秒时和整片渲染排同一个队（仓库根 `tools/render-queue/render-queue status` 看位置），等待是正常的。
 - `review` 用 `--report` 时，审看片按报告（含成片部分）标问题时段；不给就按数据重新判定。v11 38 秒的审看片约 10 秒做完。
 
 例：v11 全套
