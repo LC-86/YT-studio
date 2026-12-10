@@ -1,4 +1,5 @@
-// 整片分段渲染：每段只有画面，渲完一段存一段；声音整片单独出一条无损音轨。全部齐了不重编码拼画面、声音只压一次 AAC。
+// 整片分段渲染：渲完一段存一段，每段是只有画面的视频加一份无损声音。全部齐了画面不重编码直接拼；
+// 声音按每段帧数裁齐采样数后接起来，只压一次 AAC。
 // 中途停掉后重跑同一条命令，只补没渲完的段。段文件按数据指纹分目录，数据、素材、代码或渲染设置一变就是新目录。
 import {createHash} from "node:crypto";
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from "node:fs";
@@ -18,8 +19,10 @@ export const segmentsEnabled = (): boolean => process.env.RAYCHUI_RENDER_SEGMENT
 
 const DEFAULT_ROOT = "/Volumes/MySSD/80-Runtime/render-segments";
 /** 段文件格式或拼接做法变了就加一，旧段整体作废 */
-const FORMAT = 1;
+const FORMAT = 2;
 const KEEP_MS = 7 * 24 * 3600 * 1000;
+const SAMPLE_RATE = 48000;
+const BYTES_PER_SAMPLE = 4; // 16 位立体声
 /** libfdk_aac 在开头多出的采样数；和 Remotion 一口气渲时一样往回拨（见 @remotion/renderer aac-priming） */
 const AAC_PRIMING = 2048;
 
@@ -182,25 +185,68 @@ const videoPackets = async (file: string): Promise<number> =>
 
 const recordOf = (file: string) => file.replace(/\.[^.]+$/, ".json");
 
-const record = async (file: string, extra: Record<string, unknown>) => {
-  writeJson(recordOf(file), {...extra, bytes: statSync(file).size, sha256: await sha256File(file), finishedAt: new Date().toISOString()});
-};
+const soundOf = (file: string) => file.replace(/\.mp4$/, ".wav");
 
-/** 文件和完成记录对得上时返回 undefined，否则返回哪条不符 */
-const mismatch = async (file: string): Promise<string | undefined> => {
+/** 段的两个文件和完成记录对得上、视频帧数对时返回 undefined，否则返回哪条不符 */
+const checkSegment = async (file: string, frames: number): Promise<string | undefined> => {
   if (!existsSync(file)) return "段文件不在";
   const rec = readJson(recordOf(file));
   if (!rec) return "没有完成记录";
-  if (statSync(file).size !== rec.bytes) return `字节数与记录不符（记录 ${rec.bytes}，实际 ${statSync(file).size}）`;
-  if ((await sha256File(file)) !== rec.sha256) return "sha256 与记录不符";
-  return undefined;
-};
-
-const checkSegment = async (file: string, frames: number): Promise<string | undefined> => {
-  const bad = await mismatch(file);
-  if (bad) return bad;
+  for (const [f, want, label] of [[file, rec, "画面"], [soundOf(file), rec.audio, "声音"]] as const) {
+    if (!existsSync(f)) return `${label}文件不在`;
+    if (statSync(f).size !== want?.bytes) return `${label}字节数与记录不符（记录 ${want?.bytes}，实际 ${statSync(f).size}）`;
+    if ((await sha256File(f)) !== want.sha256) return `${label} sha256 与记录不符`;
+  }
   const n = await videoPackets(file).catch(() => Number.NaN);
   return n === frames ? undefined : `视频包数 ${n}，应为 ${frames}`;
+};
+
+const stamp = async (file: string) => ({bytes: statSync(file).size, sha256: await sha256File(file)});
+
+/** wav 里的采样数据；只认 Remotion 出的 48000Hz 16 位立体声 */
+const pcmOf = (file: string): Buffer => {
+  const wav = readFileSync(file);
+  let format: Buffer | undefined;
+  for (let at = 12; at + 8 <= wav.length; at += 8 + wav.readUInt32LE(at + 4) + (wav.readUInt32LE(at + 4) % 2)) {
+    const id = wav.toString("ascii", at, at + 4);
+    const body = wav.subarray(at + 8, at + 8 + wav.readUInt32LE(at + 4));
+    if (id === "fmt ") format = body;
+    if (id !== "data") continue;
+    if (format?.readUInt16LE(2) !== 2 || format.readUInt32LE(4) !== SAMPLE_RATE || format.readUInt16LE(14) !== 16) {
+      throw new Error(`段声音格式不是 48000Hz 16 位立体声：${file}`);
+    }
+    return body;
+  }
+  throw new Error(`段声音里没有采样数据：${file}`);
+};
+
+/** 每段声音裁（或用静音补）到正好 帧数÷帧率 那么长，接成一个 wav */
+const joinSound = (parts: Array<{file: string; frames: number}>, fps: number, out: string) => {
+  const data = parts.map(({file, frames}) => {
+    const exact = Buffer.alloc(Math.round((frames * SAMPLE_RATE) / fps) * BYTES_PER_SAMPLE);
+    const pcm = pcmOf(file);
+    // 差得多说明这段声音本身不对，裁齐会掩盖问题
+    if (Math.abs(pcm.length - exact.length) > exact.length / frames) {
+      throw new Error(`拼接核对不过：${file} 有 ${pcm.length / BYTES_PER_SAMPLE} 个采样，应约为 ${exact.length / BYTES_PER_SAMPLE}`);
+    }
+    pcm.copy(exact);
+    return exact;
+  });
+  const size = data.reduce((n, d) => n + d.length, 0);
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0);
+  header.writeUInt32LE(36 + size, 4);
+  header.write("WAVEfmt ", 8);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(2, 22);
+  header.writeUInt32LE(SAMPLE_RATE, 24);
+  header.writeUInt32LE(SAMPLE_RATE * BYTES_PER_SAMPLE, 28);
+  header.writeUInt16LE(BYTES_PER_SAMPLE, 32);
+  header.writeUInt16LE(16, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(size, 40);
+  writeFileSync(out, Buffer.concat([header, ...data]));
 };
 
 /** 切点对齐到从第 0 帧起的整数倍；指定帧范围时首尾是不满的残段 */
@@ -250,8 +296,7 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
     if (!bad) s.done = true;
     else {
       log(`第 ${i + 1}/${segments.length} 段（帧 ${s.a}-${s.b}）不完整：${bad}，删掉重渲`);
-      rmSync(s.file, {force: true});
-      rmSync(recordOf(s.file), {force: true});
+      for (const f of [s.file, soundOf(s.file), recordOf(s.file)]) rmSync(f, {force: true});
     }
   }
   const have = segments.filter((s) => s.done).length;
@@ -259,7 +304,7 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
   let doneFrames = segments.reduce((n, s) => n + (s.done ? s.n : 0), 0);
   if (doneFrames) job.onProgress(doneFrames / total);
 
-  // 浏览器由这里开关（每段和音轨各开一个：复用同一个时高负载下出过段与段之间连不上渲染服务）。进程被叫停时先关掉它：留下的浏览器 3 分钟后会被队列当成队列外渲染挡住后面的。
+  // 浏览器由这里开关（每段各开一个：复用同一个时高负载下出过段与段之间连不上渲染服务）。进程被叫停时先关掉它：留下的浏览器 3 分钟后会被队列当成队列外渲染挡住后面的。
   let browser: Awaited<ReturnType<typeof openBrowser>> | undefined;
   const close = async () => {
     const b = browser;
@@ -287,71 +332,57 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
       if (s.done) continue;
       const t = Date.now();
       const tmp = path.join(dir, `tmp-${process.pid}-${path.basename(s.file)}`);
-      await renderMedia({
-        ...common,
-        puppeteerInstance: await open(),
-        codec: "h264",
-        imageFormat: "jpeg",
-        muted: true,
-        frameRange: [s.a, s.b],
-        outputLocation: tmp,
-        onProgress: ({progress}) => job.onProgress((doneFrames + progress * s.n) / total),
-      });
-      renameSync(tmp, s.file);
-      await record(s.file, {frames: s.n});
-      doneFrames += s.n;
-      touch();
-      log(`第 ${i + 1}/${segments.length} 段完成（帧 ${s.a}-${s.b}，${since(t)} 秒）`);
-    }
-
-    // 整片音轨是一个整体：没渲完就重做
-    const wav = path.join(dir, "audio.wav");
-    let audio: {hasAudio: boolean} | undefined = readJson(recordOf(wav));
-    if (!audio || (audio.hasAudio && (await mismatch(wav)))) {
-      const t = Date.now();
-      const tmp = path.join(dir, `tmp-${process.pid}-audio.wav`);
+      const sound = soundOf(tmp);
       // 和一口气渲时判断有没有音轨的规则一样：画面里挂了声音素材，Remotion 才会去取
       let hasAudio = false;
       await renderMedia({
         ...common,
         puppeteerInstance: await open(),
-        codec: "wav",
-        frameRange: job.frames,
+        codec: "h264",
+        imageFormat: "jpeg",
+        // 声音单独存成无损文件（编码由 .wav 扩展名定），视频里不带音轨；没声音的段存的是静音。
+        // 别另传 audioCodec: "pcm-16"：中间文件会变成 mkv，画面时间戳只剩毫秒精度
+        separateAudioTo: sound,
+        sampleRate: SAMPLE_RATE,
+        frameRange: [s.a, s.b],
         outputLocation: tmp,
         onDownload: () => {
           hasAudio = true;
           return undefined;
         },
+        onProgress: ({progress}) => job.onProgress((doneFrames + progress * s.n) / total),
       });
-      if (hasAudio) {
-        renameSync(tmp, wav);
-        await record(wav, {hasAudio});
-      } else {
-        rmSync(tmp, {force: true});
-        writeJson(recordOf(wav), {hasAudio});
-      }
-      audio = {hasAudio};
-      log(hasAudio ? `整片音轨完成（${since(t)} 秒）` : "这条片子没有声音");
+      renameSync(sound, soundOf(s.file));
+      renameSync(tmp, s.file);
+      writeJson(recordOf(s.file), {frames: s.n, hasAudio, ...(await stamp(s.file)), audio: await stamp(soundOf(s.file)), finishedAt: new Date().toISOString()});
+      doneFrames += s.n;
+      touch();
+      log(`第 ${i + 1}/${segments.length} 段完成（帧 ${s.a}-${s.b}，${since(t)} 秒）`);
     }
     await close();
 
     const t = Date.now();
+    const hasAudio = segments.some((x) => readJson(recordOf(x.file)).hasAudio);
+    if (!hasAudio) log("这条片子没有声音");
+    const wav = path.join(dir, `tmp-${process.pid}-audio.wav`);
+    if (hasAudio) joinSound(segments.map((x) => ({file: soundOf(x.file), frames: x.n})), composition.fps, wav);
     const list = path.join(dir, `tmp-${process.pid}-list.txt`);
     writeFileSync(list, segments.map((s) => `file '${s.file.replaceAll("'", "'\\''")}'\n`).join(""));
     const aac = path.join(dir, `tmp-${process.pid}-audio.aac`);
-    if (audio.hasAudio) {
+    if (hasAudio) {
       await ff("ffmpeg", ["-v", "error", "-i", wav, "-c:a", "libfdk_aac", "-f", "adts", "-b:a", "320k", "-cutoff", "18000", "-y", aac]);
     }
     await ff("ffmpeg", [
       "-v", "error", "-f", "concat", "-safe", "0", "-i", list,
-      ...(audio.hasAudio ? ["-itsoffset", `-${Math.round((AAC_PRIMING / 48000) * 1e6)}us`, "-i", aac, "-map", "0:v:0", "-map", "1:a:0"] : ["-map", "0:v:0"]),
+      ...(hasAudio ? ["-itsoffset", `-${Math.round((AAC_PRIMING / 48000) * 1e6)}us`, "-i", aac, "-map", "0:v:0", "-map", "1:a:0"] : ["-map", "0:v:0"]),
       "-c", "copy", "-r", String(composition.fps), "-video_track_timescale", "90000",
       "-map_metadata", "-1", "-metadata", `comment=Made with Remotion ${REMOTION_VERSION}`,
       "-movflags", "faststart", "-f", "mp4", "-y", job.tmpOut,
     ]);
-    await verify(job.tmpOut, total, composition.fps, audio.hasAudio);
+    await verify(job.tmpOut, total, composition.fps, hasAudio);
     rmSync(list, {force: true});
     rmSync(aac, {force: true});
+    rmSync(wav, {force: true});
     log(`拼接 ${segments.length} 段并核对通过（${since(t)} 秒）`);
   } finally {
     for (const s of signals) process.off(s, onSignal);

@@ -125,7 +125,7 @@ describe.skipIf(!MEDIA)("分段渲染", {timeout: 900_000}, () => {
     const first = path.join(segmentDirs()[0], "seg-0-29.mp4");
     truncateSync(first, statSync(first).size - 100);
     const log = await finish(out);
-    expect(log).toMatch(/第 1\/5 段（帧 0-29）不完整：字节数与记录不符/);
+    expect(log).toMatch(/第 1\/5 段（帧 0-29）不完整：画面字节数与记录不符/);
     expect(log).toContain("已有 1/5 段，补渲 4 段");
     expect(frameCount(out)).toBe(150);
   });
