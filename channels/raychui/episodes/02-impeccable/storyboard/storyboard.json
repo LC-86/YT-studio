@@ -1070,7 +1070,7 @@
               "id": "z3",
               "action": "plane_land",
               "facing": "left",
-              "at": "P05:look-0.6"
+              "at": "P05:look+0.5"
             }
           ],
           "visuals": [
@@ -1149,7 +1149,7 @@
               "id": "z1",
               "action": "present",
               "facing": "left",
-              "at": "P05:impeccable-0.3"
+              "at": "P05:impeccable+0.02"
             }
           ],
           "visuals": [
@@ -1823,7 +1823,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "right",
-              "at": "P09:few-0.9"
+              "at": "P09:few+0.34"
             }
           ],
           "visuals": [
@@ -2756,7 +2756,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P14:of"
+              "at": "P14:of+1.02"
             }
           ],
           "visuals": [],
@@ -2782,7 +2782,7 @@
               "id": "z1",
               "action": "point",
               "facing": "left",
-              "at": "P14:pull-0.2"
+              "at": "P14:pull+0.66"
             }
           ],
           "visuals": [
@@ -3467,7 +3467,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P17:start-0.6"
+              "at": "P17:start+0.9"
             }
           ],
           "visuals": [
@@ -3538,7 +3538,7 @@
               "id": "z1",
               "action": "point",
               "facing": "left",
-              "at": "P17:above-0.15"
+              "at": "P17:above+0.44"
             },
             {
               "id": "z2",
@@ -5007,7 +5007,7 @@
               "id": "z3",
               "action": "plane_land",
               "facing": "left",
-              "at": "P24:dieter-0.9"
+              "at": "P24:dieter+0.97"
             }
           ],
           "visuals": [],
@@ -5033,7 +5033,7 @@
               "id": "z1",
               "action": "present",
               "facing": "left",
-              "at": "P24:put-0.1"
+              "at": "P24:put+0.43"
             },
             {
               "id": "z2",
@@ -5493,7 +5493,7 @@
               "id": "z1",
               "action": "point",
               "facing": "left",
-              "at": "P26:fake-0.15"
+              "at": "P26:fake+1.65"
             }
           ],
           "visuals": [
@@ -5859,7 +5859,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P28:about-0.4"
+              "at": "P28:about+1.32"
             }
           ],
           "visuals": [],
@@ -5893,13 +5893,13 @@
               "id": "z1",
               "action": "push",
               "facing": "right",
-              "at": "P28:built-0.25"
+              "at": "P28:built+0.6"
             },
             {
               "id": "z2",
               "action": "slap",
               "facing": "right",
-              "at": "P28:last-0.2"
+              "at": "P28:last+0.1"
             },
             {
               "id": "z3",
@@ -6064,7 +6064,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P29:vignelli-0.6"
+              "at": "P29:vignelli+0.84"
             }
           ],
           "visuals": [
@@ -6102,7 +6102,7 @@
               "id": "z1",
               "action": "present",
               "facing": "left",
-              "at": "P29:designed-0.15"
+              "at": "P29:designed+0.44"
             },
             {
               "id": "z2",
@@ -6254,7 +6254,7 @@
               "id": "z1",
               "action": "walk",
               "facing": "right",
-              "at": "P30:compare-0.3"
+              "at": "P30:compare-1.15"
             }
           ],
           "visuals": [
@@ -6884,11 +6884,19 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P34:nobody"
+              "at": "P34:nobody+1.12"
             }
           ],
           "visuals": [],
-          "sfx": [],
+          "sfx": [
+            {
+              "at": "P33:this+0.2",
+              "tier": "轻声",
+              "kind": "短促上扬的嗖：起飞",
+              "src": "sfx/kenney/maximize-2.wav",
+              "relDb": -22
+            }
+          ],
           "leaves": "MediAI 站留在右边。"
         },
         {
@@ -6910,7 +6918,7 @@
               "id": "z1",
               "action": "present",
               "facing": "left",
-              "at": "P34:all-0.05"
+              "at": "P34:all+0.66"
             },
             {
               "id": "z2",
@@ -7037,7 +7045,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P34:every-1.0"
+              "at": "P34:every+0.89"
             }
           ],
           "visuals": [
@@ -7053,15 +7061,7 @@
               "note": "曲线从左往右描出，镜头到位时画完"
             }
           ],
-          "sfx": [
-            {
-              "at": "P34:average-0.05",
-              "tier": "重音",
-              "kind": "纸张拍落（重）：平均值",
-              "src": "sfx/kenney/card-place-3.wav",
-              "relDb": -16
-            }
-          ],
+          "sfx": [],
           "leaves": "三问站留在下方。"
         },
         {
@@ -7083,7 +7083,7 @@
               "id": "z1",
               "action": "point",
               "facing": "left",
-              "at": "P34:with-0.1"
+              "at": "P34:with+0.06"
             },
             {
               "id": "z2",
@@ -7116,7 +7116,15 @@
               "note": "4 帧一张张堆上来"
             }
           ],
-          "sfx": [],
+          "sfx": [
+            {
+              "at": "P34:fake-0.05",
+              "tier": "重音",
+              "kind": "纸张拍落（重）：渐层块和假按钮堆满顶点",
+              "src": "sfx/kenney/card-place-3.wav",
+              "relDb": -16
+            }
+          ],
           "leaves": "贴纸堆留在顶点下；J、N 段回来时还在。"
         },
         {
@@ -7182,7 +7190,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P35:design-0.6"
+              "at": "P35:design+0.97"
             }
           ],
           "visuals": [
@@ -7220,7 +7228,7 @@
               "id": "z1",
               "action": "present",
               "facing": "left",
-              "at": "P35:github-0.2"
+              "at": "P35:github+0.07"
             },
             {
               "id": "z2",
@@ -7264,15 +7272,7 @@
               "note": "3 帧：installing… → ✓ installed"
             }
           ],
-          "sfx": [
-            {
-              "at": "P35:install-0.02",
-              "tier": "轻声",
-              "kind": "轻按键：装好",
-              "src": "sfx/kenney/ui-click-4.wav",
-              "relDb": -23
-            }
-          ],
+          "sfx": [],
           "leaves": "对话窗口留着，I 段开头被收起。"
         },
         {
@@ -7643,7 +7643,7 @@
               "id": "z1",
               "action": "point",
               "facing": "left",
-              "at": "P38:real-0.15"
+              "at": "P38:real+2.31"
             }
           ],
           "visuals": [
@@ -8190,7 +8190,7 @@
               "id": "z1",
               "action": "plane_takeoff",
               "facing": "right",
-              "at": "P41:the-0.3"
+              "at": "P41:the-1.66"
             },
             {
               "id": "z2",
@@ -8214,7 +8214,7 @@
           ],
           "sfx": [
             {
-              "at": "P41:the-0.25",
+              "at": "P41:the-1.61",
               "tier": "轻声",
               "kind": "短促上扬的嗖：起飞",
               "src": "sfx/kenney/maximize-2.wav",
@@ -8286,7 +8286,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P42:this-0.4"
+              "at": "P42:this+1.2"
             }
           ],
           "visuals": [
@@ -8839,7 +8839,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P45:because-0.4"
+              "at": "P45:because+1.09"
             }
           ],
           "visuals": [],
@@ -8865,7 +8865,7 @@
               "id": "z1",
               "action": "point",
               "facing": "left",
-              "at": "P45:slides-0.15"
+              "at": "P45:slides+0.33"
             },
             {
               "id": "z2",
@@ -9209,7 +9209,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P47:local-0.5"
+              "at": "P47:local+1.73"
             }
           ],
           "visuals": [
@@ -9255,7 +9255,7 @@
               "id": "z1",
               "action": "present",
               "facing": "left",
-              "at": "P47:main-0.04"
+              "at": "P47:main+0.65"
             },
             {
               "id": "z2",
@@ -9696,7 +9696,7 @@
               "id": "z1",
               "action": "think",
               "facing": "left",
-              "at": "P49:stop-0.2"
+              "at": "P49:stop+1.42"
             }
           ],
           "visuals": [
@@ -9740,7 +9740,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "right",
-              "at": "P50:it-0.6"
+              "at": "P50:it+0.75"
             }
           ],
           "visuals": [
@@ -9786,7 +9786,7 @@
               "id": "z1",
               "action": "present",
               "facing": "right",
-              "at": "P50:called-0.1"
+              "at": "P50:called+0.01"
             },
             {
               "id": "z2",
@@ -11274,7 +11274,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P59:even-0.9"
+              "at": "P59:even+0.35"
             }
           ],
           "visuals": [
@@ -11641,7 +11641,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "right",
-              "at": "P60:reported-0.4"
+              "at": "P60:reported+1.07"
             }
           ],
           "visuals": [
@@ -11814,7 +11814,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P61:company's-0.6"
+              "at": "P61:company's+2.71"
             }
           ],
           "visuals": [
@@ -12061,7 +12061,7 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "right",
-              "at": "P62:rams-0.6"
+              "at": "P62:rams+0.89"
             }
           ],
           "visuals": [
@@ -12249,7 +12249,7 @@
               "id": "z1",
               "action": "plane_takeoff",
               "facing": "right",
-              "at": "P62:the#2-0.2"
+              "at": "P62:the#2-1.3"
             },
             {
               "id": "z2",
@@ -12279,7 +12279,7 @@
           ],
           "sfx": [
             {
-              "at": "P62:the#2-0.15",
+              "at": "P62:the#2-1.25",
               "tier": "轻声",
               "kind": "纸面滑过：纸飞机掠过纸面",
               "src": "sfx/kenney/card-shove-1.wav",
@@ -12313,13 +12313,13 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P63:are-0.3"
+              "at": "P63:are+0.61"
             },
             {
               "id": "z3",
               "action": "point",
               "facing": "left",
-              "at": "P63:borrowed+0.1"
+              "at": "P63:borrowed+0.85"
             }
           ],
           "visuals": [
@@ -12363,13 +12363,13 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "right",
-              "at": "P63:places-0.3"
+              "at": "P63:places+0.69"
             },
             {
               "id": "z3",
               "action": "present",
               "facing": "right",
-              "at": "P63:then-0.15"
+              "at": "P63:then-0.04"
             }
           ],
           "visuals": [
@@ -12658,13 +12658,13 @@
               "id": "z2",
               "action": "plane_land",
               "facing": "left",
-              "at": "P64:it's-0.3"
+              "at": "P64:it's+0.77"
             },
             {
               "id": "z3",
               "action": "point",
               "facing": "left",
-              "at": "P64:tomorrow-0.15"
+              "at": "P64:tomorrow+0.07"
             },
             {
               "id": "z4",
@@ -12719,7 +12719,7 @@
               "id": "z1",
               "action": "plane_takeoff",
               "facing": "right",
-              "at": "P65:next-0.2"
+              "at": "P65:next-1.17"
             },
             {
               "id": "z2",

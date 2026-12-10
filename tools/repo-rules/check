@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""检查浏览器无头运行、测试目录登记和快检排除项。"""
+import argparse
+import json
+import os
+import re
+import stat
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CI = Path("tools/ci.sh")
+SOURCE_SUFFIXES = {".ts", ".tsx", ".mjs", ".js", ".sh", ".py"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv"}
+TEST_NAME = re.compile(r"test_.*\.py$|.*\.(?:test\.(?:ts|mjs)|spec\.ts)$")
+QUOTED = r'''(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)'''
+JS_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|/\*[\s\S]*?\*/|//[^\n]*")
+HASH_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|(?<!\S)(?P<comment>#[^\n]*)")
+FIXTURE_ALLOW = re.compile(r"# repo-rules: fixture (--headed|--ui|--debug) \S.*")
+PLAYWRIGHT = re.compile(r"(?<![\w@/.-])playwright(?:\.cmd)?(?![\w./-])")
+BROWSER_FLAG = re.compile(r"(?<![\w-])--(?:headed|ui|debug)(?![\w-])")
+BROWSER_SETTING = re.compile(r"\bpage\s*\.\s*pause\s*\(|\bheadless['\"]?\s*:\s*false\b")
+SHELL_WORD = r'''(?:"[^"]+"|'[^']+'|[^\s'"\\;&|)]+)'''
+EXCLUDE = re.compile(rf"(?<!\S)--exclude(?:[ \t]+\\\n[ \t]*|[ \t]+|=)({SHELL_WORD})")
+CD = re.compile(rf"^\s*cd[ \t]+({SHELL_WORD})")
+
+
+def strip_comments(source, pattern):
+    def replacement(match):
+        if match["string"]:
+            return match[0]
+        return "".join("\n" if char == "\n" else " " for char in match[0])
+
+    return pattern.sub(replacement, source)
+
+
+def repo_files(root):
+    for directory, dirs, names in os.walk(root):
+        relative = Path(directory).relative_to(root)
+        dirs[:] = sorted(
+            name for name in dirs
+            if name not in SKIP_DIRS and not (relative == Path(".") and name == "samples")
+        )
+        for name in sorted(names):
+            yield relative / name
+
+
+def browser_findings(path, source):
+    if path.suffix in {".ts", ".tsx", ".mjs", ".js"}:
+        source = strip_comments(source, JS_COMMENTS)
+    elif path.name != "package.json":
+        source = strip_comments(source, HASH_COMMENTS)
+    for match in BROWSER_SETTING.finditer(source):
+        yield source.count("\n", 0, match.start()) + 1, match[0]
+    # Keep backslash continuations in a single command while preserving line numbers.
+    start = 0
+    for separator in re.finditer(r"&&|\|\||;|(?<!\\)\n|\Z", source):
+        command = source[start:separator.start()]
+        if PLAYWRIGHT.search(command):
+            for match in BROWSER_FLAG.finditer(command):
+                yield source.count("\n", 0, start + match.start()) + 1, match[0]
+        start = separator.end()
+
+
+def test_directory(path):
+    parts = path.parts
+    if not TEST_NAME.fullmatch(path.name):
+        return None
+    if len(parts) >= 3 and parts[0] == "tools":
+        return Path(*parts[:2])
+    if len(parts) >= 4 and parts[:2] == ("channels", "raychui"):
+        return Path(*parts[:3])
+    return None
+
+
+def ci_path(value):
+    return value.strip("'\"").replace("$RAY/", "channels/raychui/").removeprefix("$PWD/")
+
+
+def fixture_flags(path, source):
+    if path.suffix != ".py" or "# repo-rules: fixture " not in source:
+        return set()
+    allowed = set()
+    for token in HASH_COMMENTS.finditer(source):
+        marker = FIXTURE_ALLOW.fullmatch(token["comment"] or "")
+        if marker:
+            line = source.count("\n", 0, token.start()) + 1
+            allowed.add((line, marker[1]))
+    return allowed
+
+
+def check(root):
+    allow = json.loads((HERE / "allow.json").read_text(encoding="utf-8"))
+    tests = {}
+    findings = []
+    for path in repo_files(root):
+        directory = test_directory(path)
+        if directory is not None:
+            tests.setdefault(directory, path)
+        if path.suffix == ".md":
+            continue
+        full_path = root / path
+        mode = full_path.lstat().st_mode
+        if not stat.S_ISREG(mode):
+            continue
+        if path.suffix not in SOURCE_SUFFIXES and path.name != "package.json":
+            if not mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH):
+                continue
+        try:
+            source = full_path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if not any(word in source for word in ("playwright", "pause", "headless")):
+            continue
+        lines = source.split("\n")
+        allowed_flags = fixture_flags(path, source)
+        for line, match in browser_findings(path, source):
+            if (line, match) in allowed_flags:
+                continue
+            if any(entry["file"] == path.as_posix() and entry["text"] in lines[line - 1] for entry in allow):
+                continue
+            findings.append((path, line, f"浏览器检查用了 {match} → 改为无头运行并移除暂停"))
+
+    ci_source = (root / CI).read_text(encoding="utf-8") if (root / CI).is_file() else ""
+    ci_source = strip_comments(ci_source, HASH_COMMENTS)
+    if re.search(r"^run_groups\(\) \{", ci_source, re.M):
+        mapping = subprocess.run(
+            ["bash", str(root / CI), "check-mapping"], cwd=root, capture_output=True, text=True,
+        )
+        if mapping.returncode:
+            details = (mapping.stdout + mapping.stderr).strip().splitlines()
+            for detail in details or ["无法核对快检组的路径前缀"]:
+                findings.append((CI, 1, detail))
+    expanded = ci_source.replace("$RAY/", "channels/raychui/").replace("$PWD/", "")
+    for directory, test in tests.items():
+        if not re.search(rf"(?<![\w./-]){re.escape(directory.as_posix())}(?![\w.-])", expanded):
+            findings.append((test, 1, f"{directory} 有测试但 tools/ci.sh 没有跑它 → 在快检中登记测试命令"))
+
+    current = root
+    exclusions = iter(EXCLUDE.finditer(ci_source))
+    exclusion = next(exclusions, None)
+    offset = 0
+    for line, code in enumerate(ci_source.splitlines(keepends=True), 1):
+        if re.match(r"^\w+\(\)\s*\{", code):
+            current = root
+        if match := CD.match(code):
+            # CI first changes to the repository root, then each test group
+            # may change to its own directory before calling the test runner.
+            target = ci_path(match[1])
+            if not target.startswith("$("):
+                current = current / target
+        offset += len(code)
+        while exclusion is not None and exclusion.start() < offset:
+            path = ci_path(exclusion[1])
+            if not (current / path).is_file():
+                findings.append((CI, line, f"排除项指向不存在的文件 {path} → 更新或删除该 --exclude"))
+            exclusion = next(exclusions, None)
+    return sorted(findings)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=HERE.parent.parent)
+    args = parser.parse_args()
+    if not args.root.is_dir():
+        parser.error(f"目录不存在：{args.root}")
+
+    findings = check(args.root.resolve())
+    for path, line, message in findings:
+        print(f"{path}:{line}: {message}")
+    if findings:
+        return 1
+    print("仓库规矩检查通过")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

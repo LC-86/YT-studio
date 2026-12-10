@@ -1,0 +1,43 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+
+if ! status=$(git status --short --untracked-files=all); then
+    echo "交付检查失败：无法检查工作区"
+    exit 1
+fi
+if [ -n "$status" ]; then
+    echo "交付检查失败：有未提交改动"
+    printf '%s\n' "$status"
+    exit 1
+fi
+
+if ! branch=$(git symbolic-ref --quiet --short HEAD); then
+    echo "交付检查失败：当前是游离提交，请切换到交付分支"
+    exit 1
+fi
+if ! head=$(git rev-parse --verify HEAD); then
+    echo "交付检查失败：当前分支还没有提交"
+    exit 1
+fi
+if ! remote_ref=$(git ls-remote origin "refs/heads/$branch"); then
+    echo "交付检查失败：无法查询 origin" >&2
+    exit 2
+fi
+if [ -z "$remote_ref" ]; then
+    echo "交付检查失败：远端没有这个分支 origin/$branch"
+    exit 1
+fi
+
+remote_head=${remote_ref%%$'\t'*}
+if [ "$remote_head" = "$head" ]; then
+    echo "交付检查通过：origin/$branch 已收到 $head"
+    exit 0
+fi
+if git merge-base --is-ancestor "$remote_head" "$head" 2>/dev/null; then
+    count=$(git rev-list --count "$remote_head..$head")
+    echo "交付检查失败：origin/$branch 落后 $count 个提交"
+else
+    echo "交付检查失败：origin/$branch 的提交是 $remote_head，本地是 $head"
+fi
+exit 1

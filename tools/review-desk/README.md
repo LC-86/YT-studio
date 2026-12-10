@@ -304,7 +304,7 @@ npm run register -- \
 - 故障注入（只给测试）：`startServer({ crashPoint })` 在记录落盘后的每个后续步骤开始前调用，抛错就中断整个流程，相当于进程在这一步退出，之后用同一状态目录重启服务检查恢复；评论出口的假实现可模拟失败、卡住、回执丢失（`loseReceiptNext`）、查询失败（`findFails`）。
 - `npm run typecheck`
 - **测试的临时文件在外置盘**：`npm test` 和 `npm run test:e2e` 开始前在本机工作目录（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`，见 `tools/workdir/README.md`）下建 `review-desk-tests/run-<进程号>-xxxx/` 并把 `TMPDIR` 指向它（`test/support/tmp-root.ts`，vitest 的 `globalSetup` 和 Playwright 的 `globalSetup` 共用），测试里的所有临时目录都落在这里，结束时整个目录删除；上次被强行中断留下的（进程已不在）下次启动时顺手清掉。外置盘没挂载直接报错，不回落写内置盘。
-- 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）在本机**无头**运行，不弹窗口、不抢鼠标键盘：无头模式写死在 `playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`。需要本机有 ffmpeg 和 git。
+- 浏览器检查（Playwright，如逐帧前进 10 次帧号正好增加 10）在本机**无头**运行，不弹窗口、不抢鼠标键盘：无头模式写死在 `playwright.config.ts`，禁止 `--headed`、`--ui`、`--debug` 和 `page.pause()`（`tools/repo-rules/check` 检查）。需要本机有 ffmpeg 和 git。
 
   ```bash
   npx playwright install --only-shell chromium   # 第一次；浏览器装在 PLAYWRIGHT_BROWSERS_PATH
