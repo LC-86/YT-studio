@@ -3,7 +3,7 @@
 import {createHash} from "node:crypto";
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from "node:fs";
 import path from "node:path";
-import {RenderInternals, openBrowser, renderFrames, renderMedia, stitchFramesToVideo} from "@remotion/renderer";
+import {RenderInternals, openBrowser, renderMedia} from "@remotion/renderer";
 import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
 import type {VideoConfig} from "remotion/no-react";
 import {VERSION as REMOTION_VERSION} from "remotion/version";
@@ -259,7 +259,7 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
   let doneFrames = segments.reduce((n, s) => n + (s.done ? s.n : 0), 0);
   if (doneFrames) job.onProgress(doneFrames / total);
 
-  // 各段和音轨共用一个浏览器。进程被叫停时先关掉它：留下的浏览器 3 分钟后会被队列当成队列外渲染挡住后面的。
+  // 浏览器由这里开关（每段和音轨各开一个：复用同一个时高负载下出过段与段之间连不上渲染服务）。进程被叫停时先关掉它：留下的浏览器 3 分钟后会被队列当成队列外渲染挡住后面的。
   let browser: Awaited<ReturnType<typeof openBrowser>> | undefined;
   const close = async () => {
     const b = browser;
@@ -276,7 +276,10 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
     void close().finally(again);
   };
   for (const s of signals) process.on(s, onSignal);
-  const open = async () => (browser ??= await openBrowser("chrome", browserOptions));
+  const open = async () => {
+    await close();
+    return (browser = await openBrowser("chrome", browserOptions));
+  };
 
   try {
     const common = {composition, serveUrl, inputProps, ...browserOptions, concurrency};
@@ -306,23 +309,27 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
     let audio: {hasAudio: boolean} | undefined = readJson(recordOf(wav));
     if (!audio || (audio.hasAudio && (await mismatch(wav)))) {
       const t = Date.now();
-      const {assetsInfo} = await renderFrames({
+      const tmp = path.join(dir, `tmp-${process.pid}-audio.wav`);
+      // 和一口气渲时判断有没有音轨的规则一样：画面里挂了声音素材，Remotion 才会去取
+      let hasAudio = false;
+      await renderMedia({
         ...common,
         puppeteerInstance: await open(),
-        imageFormat: "none",
-        outputDir: null,
+        codec: "wav",
         frameRange: job.frames,
-        onStart: () => {},
-        onFrameUpdate: () => {},
+        outputLocation: tmp,
+        onDownload: () => {
+          hasAudio = true;
+          return undefined;
+        },
       });
-      // 和 Remotion 一口气渲时判断有没有音轨的规则一样
-      const hasAudio = assetsInfo.assets.some((f) => f.audioAndVideoAssets.length > 0 || f.inlineAudioAssets.length > 0);
       if (hasAudio) {
-        const tmp = path.join(dir, `tmp-${process.pid}-audio.wav`);
-        await stitchFramesToVideo({assetsInfo, codec: "wav", fps: composition.fps, width: composition.width, height: composition.height, outputLocation: tmp, force: true});
         renameSync(tmp, wav);
         await record(wav, {hasAudio});
-      } else writeJson(recordOf(wav), {hasAudio});
+      } else {
+        rmSync(tmp, {force: true});
+        writeJson(recordOf(wav), {hasAudio});
+      }
       audio = {hasAudio};
       log(hasAudio ? `整片音轨完成（${since(t)} 秒）` : "这条片子没有声音");
     }
