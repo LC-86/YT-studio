@@ -286,7 +286,7 @@
             "v": "episodes/02-impeccable/assets-v5/A-generic/covered.png"
            },
            {
-            "t": 36.05,
+            "t": 217.86,
             "v": "episodes/02-impeccable/assets-v5/A-generic/nightwatch.png"
            },
            {
@@ -302,7 +302,7 @@
             "v": "episodes/02-impeccable/assets-v5/A-generic/wakecall-faded.png"
            },
            {
-            "t": 792.79,
+            "t": 849.22,
             "v": "episodes/02-impeccable/assets-v5/A-generic/wakecall.png"
            },
            {
@@ -2325,11 +2325,11 @@
         "v": 0.001
        },
        {
-        "t": 792.79,
+        "t": 849.22,
         "v": 0.001
        },
        {
-        "t": 792.807,
+        "t": 849.237,
         "v": 1
        }
       ]
@@ -2379,6 +2379,45 @@
        }
       ]
      },
+     "translateX": {
+      "keys": [
+       {
+        "t": 40.86,
+        "v": -53.3
+       },
+       {
+        "t": 41.36,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 40.86,
+        "v": 185.3
+       },
+       {
+        "t": 41.36,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 40.86,
+        "v": 1.6
+       },
+       {
+        "t": 41.36,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
      "opacity": {
       "keys": [
        {
@@ -2391,6 +2430,9 @@
         "ease": "cubic"
        }
       ]
+     },
+     "style": {
+      "transformOrigin": "0% 0%"
      },
      "children": [
       {
@@ -2580,6 +2622,27 @@
        },
        {
         "t": 804.48,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 773.43,
+        "v": 0
+       },
+       {
+        "t": 773.447,
+        "v": -300
+       },
+       {
+        "t": 778.28,
+        "v": -300
+       },
+       {
+        "t": 778.78,
         "v": 0,
         "ease": "cubic"
        }
@@ -5251,11 +5314,11 @@
      "wipe": {
       "keys": [
        {
-        "t": 777.56,
+        "t": 778.84,
         "v": 0
        },
        {
-        "t": 778.16,
+        "t": 779.44,
         "v": 1
        }
       ]
@@ -9026,11 +9089,11 @@
          "draw": {
           "keys": [
            {
-            "t": 580.66,
+            "t": 580.76,
             "v": 0
            },
            {
-            "t": 581.26,
+            "t": 581.36,
             "v": 1,
             "ease": "cubic"
            }
@@ -11468,7 +11531,7 @@
     {
      "type": "group",
      "id": "D-head",
-     "x": 0,
+     "x": 200,
      "y": 0,
      "width": 1120,
      "height": 55,
@@ -11534,10 +11597,10 @@
     {
      "type": "group",
      "id": "D-rule1",
-     "x": 0,
-     "y": 70,
-     "width": 1120,
-     "height": 185,
+     "x": 144,
+     "y": 65.4,
+     "width": 1232,
+     "height": 203.5,
      "wipe": {
       "keys": [
        {
@@ -11556,8 +11619,8 @@
        "id": "D-rule1-page",
        "x": 0,
        "y": 0,
-       "width": 1120,
-       "height": 185,
+       "width": 1232,
+       "height": 203.5,
        "children": [
         {
          "type": "image",
@@ -11576,7 +11639,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1120
+         "width": 1232
         }
        ]
       }
@@ -11585,10 +11648,10 @@
     {
      "type": "group",
      "id": "D-rule2",
-     "x": 0,
-     "y": 270,
-     "width": 1120,
-     "height": 185,
+     "x": 144,
+     "y": 259.6,
+     "width": 1232,
+     "height": 203.5,
      "wipe": {
       "keys": [
        {
@@ -11607,8 +11670,8 @@
        "id": "D-rule2-page",
        "x": 0,
        "y": 0,
-       "width": 1120,
-       "height": 185,
+       "width": 1232,
+       "height": 203.5,
        "children": [
         {
          "type": "image",
@@ -11616,7 +11679,7 @@
          "src": "episodes/02-impeccable/assets-v5/D-rule2/page.png",
          "x": 0,
          "y": 0,
-         "width": 1120
+         "width": 1232
         }
        ]
       },
@@ -11625,8 +11688,8 @@
        "id": "D-rule2-light-1",
        "x": 0,
        "y": 0,
-       "width": 1120,
-       "height": 185,
+       "width": 1232,
+       "height": 203.5,
        "opacity": {
         "keys": [
          {
@@ -11673,7 +11736,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1120
+         "width": 1232
         }
        ]
       }
@@ -11682,10 +11745,10 @@
     {
      "type": "group",
      "id": "D-rule3",
-     "x": 0,
-     "y": 470,
-     "width": 1120,
-     "height": 185,
+     "x": 144,
+     "y": 453.8,
+     "width": 1232,
+     "height": 203.5,
      "wipe": {
       "keys": [
        {
@@ -11704,8 +11767,8 @@
        "id": "D-rule3-page",
        "x": 0,
        "y": 0,
-       "width": 1120,
-       "height": 185,
+       "width": 1232,
+       "height": 203.5,
        "children": [
         {
          "type": "image",
@@ -11713,7 +11776,7 @@
          "src": "episodes/02-impeccable/assets-v5/D-rule3/page.png",
          "x": 0,
          "y": 0,
-         "width": 1120
+         "width": 1232
         }
        ]
       },
@@ -11722,8 +11785,8 @@
        "id": "D-rule3-type-1",
        "x": 0,
        "y": 0,
-       "width": 1120,
-       "height": 185,
+       "width": 1232,
+       "height": 203.5,
        "opacity": {
         "keys": [
          {
@@ -11758,7 +11821,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1120
+         "width": 1232
         }
        ]
       }
@@ -11783,14 +11846,23 @@
      "y": 0,
      "width": 1120,
      "height": 340,
-     "translateX": {
+     "translateY": {
       "keys": [
        {
         "t": 201.06,
-        "v": -100
+        "v": 5.8
        },
        {
         "t": 201.66,
+        "v": 105.8,
+        "ease": "cubic"
+       },
+       {
+        "t": 207.58,
+        "v": 105.8
+       },
+       {
+        "t": 208.08,
         "v": 0,
         "ease": "cubic"
        }
@@ -11805,6 +11877,19 @@
        {
         "t": 201.21,
         "v": 1
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 207.58,
+        "v": 197.5
+       },
+       {
+        "t": 208.08,
+        "v": 0,
+        "ease": "cubic"
        }
       ]
      },
@@ -15009,6 +15094,19 @@
        }
       ]
      },
+     "translateY": {
+      "keys": [
+       {
+        "t": 310.28,
+        "v": 228
+       },
+       {
+        "t": 310.78,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
      "children": [
       {
        "type": "group",
@@ -15937,7 +16035,7 @@
             "v": "episodes/02-impeccable/assets-v5/F-lumina/after.png"
            },
            {
-            "t": 852.42,
+            "t": 351.5,
             "v": "episodes/02-impeccable/assets-v5/F-lumina/faded.png"
            }
           ]
@@ -17686,6 +17784,55 @@
          }
         ]
        },
+       "rotate": {
+        "keys": [
+         {
+          "t": 381.48,
+          "v": 0
+         },
+         {
+          "t": 381.656,
+          "v": -5,
+          "ease": "cubic"
+         },
+         {
+          "t": 381.88,
+          "v": 4,
+          "ease": "cubic"
+         },
+         {
+          "t": 382.08,
+          "v": -2.5,
+          "ease": "cubic"
+         },
+         {
+          "t": 382.28,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 381.76,
+          "v": 1
+         },
+         {
+          "t": 381.88,
+          "v": 1.04,
+          "ease": "cubic"
+         },
+         {
+          "t": 382,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "50% 96%"
+       },
        "children": [
         {
          "type": "group",
@@ -17702,104 +17849,6 @@
            "x": 0,
            "y": 0,
            "width": 540
-          }
-         ]
-        },
-        {
-         "type": "group",
-         "id": "G-chip-wobble-1",
-         "x": 0,
-         "y": 0,
-         "width": 540,
-         "height": 555,
-         "opacity": {
-          "keys": [
-           {
-            "t": 381.48,
-            "v": 0.001
-           },
-           {
-            "t": 381.497,
-            "v": 1
-           },
-           {
-            "t": 382.28,
-            "v": 1
-           },
-           {
-            "t": 382.297,
-            "v": 0.001
-           }
-          ]
-         },
-         "children": [
-          {
-           "type": "image",
-           "id": "G-chip-wobble-1-img",
-           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-1.png",
-           "x": 0,
-           "y": 0,
-           "width": 540,
-           "opacity": {
-            "keys": [
-             {
-              "t": 381.747,
-              "v": 1
-             },
-             {
-              "t": 381.996,
-              "v": 0.001
-             }
-            ]
-           }
-          },
-          {
-           "type": "image",
-           "id": "G-chip-wobble-1-img-s1",
-           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-2.png",
-           "x": 0,
-           "y": 0,
-           "width": 540,
-           "opacity": {
-            "keys": [
-             {
-              "t": 381.747,
-              "v": 0.001
-             },
-             {
-              "t": 381.996,
-              "v": 1
-             },
-             {
-              "t": 382.013,
-              "v": 1
-             },
-             {
-              "t": 382.313,
-              "v": 0.001
-             }
-            ]
-           }
-          },
-          {
-           "type": "image",
-           "id": "G-chip-wobble-1-img-s2",
-           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-3.png",
-           "x": 0,
-           "y": 0,
-           "width": 540,
-           "opacity": {
-            "keys": [
-             {
-              "t": 382.013,
-              "v": 0.001
-             },
-             {
-              "t": 382.313,
-              "v": 1
-             }
-            ]
-           }
           }
          ]
         }
@@ -18022,18 +18071,6 @@
      "y": 0,
      "width": 1120,
      "height": 90,
-     "wipe": {
-      "keys": [
-       {
-        "t": 395,
-        "v": 0
-       },
-       {
-        "t": 395.6,
-        "v": 1
-       }
-      ]
-     },
      "children": [
       {
        "type": "group",
@@ -18042,6 +18079,18 @@
        "y": 0,
        "width": 1120,
        "height": 90,
+       "wipe": {
+        "keys": [
+         {
+          "t": 395,
+          "v": 0
+         },
+         {
+          "t": 395.6,
+          "v": 1
+         }
+        ]
+       },
        "children": [
         {
          "type": "image",
@@ -18068,6 +18117,18 @@
        "y": 0,
        "width": 1120,
        "height": 90,
+       "wipe": {
+        "keys": [
+         {
+          "t": 395,
+          "v": 0
+         },
+         {
+          "t": 395.6,
+          "v": 1
+         }
+        ]
+       },
        "children": [
         {
          "type": "image",
@@ -18097,6 +18158,48 @@
           "v": 1
          }
         ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 180.7
+         },
+         {
+          "t": 403.16,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 179.5
+         },
+         {
+          "t": 403.16,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 1.6
+         },
+         {
+          "t": 403.16,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "32.23% 39.44%"
        },
        "children": [
         {
@@ -18128,6 +18231,48 @@
          }
         ]
        },
+       "translateX": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": -78.3
+         },
+         {
+          "t": 403.16,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 287.3
+         },
+         {
+          "t": 403.16,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 1.6
+         },
+         {
+          "t": 403.16,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "55.36% 40%"
+       },
        "children": [
         {
          "type": "image",
@@ -18157,6 +18302,48 @@
           "v": 1
          }
         ]
+       },
+       "translateX": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": -298.3
+         },
+         {
+          "t": 403.16,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 395.7
+         },
+         {
+          "t": 403.16,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "scale": {
+        "keys": [
+         {
+          "t": 402.56,
+          "v": 1.6
+         },
+         {
+          "t": 403.16,
+          "v": 1,
+          "ease": "cubic"
+         }
+        ]
+       },
+       "style": {
+        "transformOrigin": "75% 40%"
        },
        "children": [
         {
@@ -18230,7 +18417,7 @@
             "v": "episodes/02-impeccable/assets-v5/G-medai/page.png"
            },
            {
-            "t": 852.42,
+            "t": 419.77,
             "v": "episodes/02-impeccable/assets-v5/G-medai/faded.png"
            }
           ]
@@ -19130,8 +19317,8 @@
      "id": "H-chat",
      "x": 0,
      "y": 139,
-     "width": 1150,
-     "height": 523,
+     "width": 862.5,
+     "height": 392.25,
      "wipe": {
       "keys": [
        {
@@ -19163,8 +19350,8 @@
        "id": "H-chat-window",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 523,
+       "width": 862.5,
+       "height": 392.25,
        "children": [
         {
          "type": "image",
@@ -19172,7 +19359,7 @@
          "src": "episodes/02-impeccable/assets-v5/H-chat/window.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 862.5
         }
        ]
       },
@@ -19181,8 +19368,8 @@
        "id": "H-chat-install-1",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 523,
+       "width": 862.5,
+       "height": 392.25,
        "opacity": {
         "keys": [
          {
@@ -19217,7 +19404,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 862.5
         }
        ]
       }
@@ -19515,7 +19702,7 @@
     {
      "type": "group",
      "id": "I-regular",
-     "x": 400,
+     "x": 530,
      "y": 139,
      "width": 570,
      "height": 286,
@@ -19740,9 +19927,9 @@
      "type": "group",
      "id": "I-4q",
      "x": 0,
-     "y": 0,
-     "width": 1150,
-     "height": 458,
+     "y": 90,
+     "width": 920,
+     "height": 366.4,
      "translateX": {
       "keys": [
        {
@@ -19774,8 +19961,8 @@
        "id": "I-4q-window",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "children": [
         {
          "type": "image",
@@ -19783,7 +19970,7 @@
          "src": "episodes/02-impeccable/assets-v5/I-4q/window.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19792,8 +19979,8 @@
        "id": "I-4q-q1",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "wipe": {
         "keys": [
          {
@@ -19813,7 +20000,7 @@
          "src": "episodes/02-impeccable/assets-v5/I-4q/q1.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19822,8 +20009,8 @@
        "id": "I-4q-q2",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "wipe": {
         "keys": [
          {
@@ -19843,7 +20030,7 @@
          "src": "episodes/02-impeccable/assets-v5/I-4q/q2.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19852,8 +20039,8 @@
        "id": "I-4q-q3",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "wipe": {
         "keys": [
          {
@@ -19873,7 +20060,7 @@
          "src": "episodes/02-impeccable/assets-v5/I-4q/q3.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19882,8 +20069,8 @@
        "id": "I-4q-q4",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "wipe": {
         "keys": [
          {
@@ -19903,7 +20090,7 @@
          "src": "episodes/02-impeccable/assets-v5/I-4q/q4.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19912,8 +20099,8 @@
        "id": "I-4q-hl-feel",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "wipe": {
         "keys": [
          {
@@ -19933,7 +20120,7 @@
          "src": "episodes/02-impeccable/assets-v5/I-4q/hl-feel.png",
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19942,8 +20129,8 @@
        "id": "I-4q-ans-1",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
+       "width": 920,
+       "height": 366.4,
        "opacity": {
         "keys": [
          {
@@ -19978,7 +20165,7 @@
          },
          "x": 0,
          "y": 0,
-         "width": 1150
+         "width": 920
         }
        ]
       },
@@ -19987,12 +20174,12 @@
        "id": "I-4q-mki08",
        "x": 0,
        "y": 0,
-       "width": 1150,
-       "height": 458,
-       "viewBox": "0 0 1150.0 458.0",
+       "width": 920,
+       "height": 366.4,
+       "viewBox": "0 0 920.0 366.4",
        "paths": [
         {
-         "d": "M31.0 303.5 Q49.7 311.5 68.4 303.5 Q87.1 295.5 105.8 303.5 Q124.4 311.5 143.1 303.5 Q161.8 295.5 180.5 303.5 Q199.2 311.5 217.9 303.5 Q236.6 295.5 255.2 303.5 Q273.9 311.5 292.6 303.5 Q311.3 295.5 330.0 303.5",
+         "d": "M24.8 244.0 Q44.7 252.0 64.7 244.0 Q84.6 236.0 104.5 244.0 Q124.5 252.0 144.4 244.0 Q164.3 236.0 184.3 244.0 Q204.2 252.0 224.1 244.0 Q244.1 236.0 264.0 244.0",
          "stroke": "#D97757",
          "strokeWidth": 4,
          "linecap": "round",
@@ -20315,11 +20502,11 @@
        "wipe": {
         "keys": [
          {
-          "t": 506.9,
+          "t": 505.942,
           "v": 0
          },
          {
-          "t": 507.6,
+          "t": 506.642,
           "v": 1
          }
         ]
@@ -21575,6 +21762,19 @@
        }
       ]
      },
+     "translateY": {
+      "keys": [
+       {
+        "t": 546.18,
+        "v": 80
+       },
+       {
+        "t": 546.78,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
      "children": [
       {
        "type": "group",
@@ -22442,11 +22642,11 @@
      "wipe": {
       "keys": [
        {
-        "t": 589.28,
+        "t": 586.84,
         "v": 0
        },
        {
-        "t": 589.88,
+        "t": 587.44,
         "v": 1
        }
       ]
@@ -22616,7 +22816,7 @@
             "v": "episodes/02-impeccable/assets-v5/J-night/night.png"
            },
            {
-            "t": 852.42,
+            "t": 600.53,
             "v": "episodes/02-impeccable/assets-v5/J-night/faded.png"
            }
           ]
@@ -23578,7 +23778,7 @@
             "v": "episodes/02-impeccable/assets-v5/I-page/covered.png"
            },
            {
-            "t": 752.84,
+            "t": 842.37,
             "v": "episodes/02-impeccable/assets-v5/I-page/covered-faded.png"
            }
           ]
@@ -23661,11 +23861,11 @@
           "v": 1
          },
          {
-          "t": 752.84,
+          "t": 842.37,
           "v": 1
          },
          {
-          "t": 752.857,
+          "t": 842.387,
           "v": 0.001
          }
         ]

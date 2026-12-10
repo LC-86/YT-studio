@@ -843,7 +843,7 @@
           "para": "P04",
           "at": "P04:so-0.15",
           "role": "提问",
-          "says": "「So what gives it away?」小炸往右一推，镜头跟着移到右边空纸面；胶带揭掉，开头那句大字的问题写在纸条上。",
+          "says": "「So what gives it away?」小炸往右走一步、一推，镜头先拉远看见两页、再推到右边空纸面；开头那句大字的问题写在纸条上（胶带留着，D17 飞回来之前在画外揭掉）。",
           "viewer": "〔提问〕开头那个问题回来了：它到底哪里像 AI？",
           "sketch": "sketches/A12.svg",
           "frame": {
@@ -855,23 +855,18 @@
           "zig": [
             {
               "id": "z1",
+              "action": "walk",
+              "facing": "right",
+              "at": "P04:so-0.15"
+            },
+            {
+              "id": "z2",
               "action": "push",
               "facing": "right",
-              "at": "P04:so"
+              "at": "P04:so+0.25"
             }
           ],
           "visuals": [
-            {
-              "id": "A-generic",
-              "what": "A 开场页 Nightwatch（深色主角页）",
-              "change": "变化",
-              "how": "换图",
-              "at": "P04:so",
-              "dur": 0.1,
-              "trigger": "z1",
-              "asset": "现有：A-generic.png 的 B2 版",
-              "note": "胶带揭掉，名字回到 Nightwatch"
-            },
             {
               "id": "A-ticks",
               "what": "四个珊瑚色勾（大标题、手机、三卡、价格表）",
@@ -901,9 +896,9 @@
               "how": "擦出",
               "at": "P04:gives",
               "dur": 2.0,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：B2 新闻纸条 700×131（两行，字照 paper-A-checks4.png）",
-              "note": "第一行 So what gives it away? 0.7 秒擦出；第二行 four checks that catch it 在 four 时擦出"
+              "note": "第一行 So what gives it away? 0.7 秒擦出；第二行 four checks that catch it 在 four 时擦出；先 1.6 倍单独占画面中间（卡 09b），A13 预告纸条出来时缩回上方纸条位"
             }
           ],
           "sfx": [
@@ -956,6 +951,17 @@
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 710×188（四行，字照 paper-A-teaser.png）",
               "note": "第一行 the same brief through a skill 擦出"
+            },
+            {
+              "id": "A-checks4",
+              "what": "纸条：So what gives it away? / four checks that catch it",
+              "change": "变化",
+              "how": "移位",
+              "at": "P04:same",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：B2 新闻纸条 700×131（两行，字照 paper-A-checks4.png）",
+              "note": "缩回 1.0 倍、回到上方纸条位，给预告纸条让位（它先 1.6 倍单独占画面中间）"
             }
           ],
           "sfx": [],
@@ -3255,7 +3261,7 @@
               "dur": 0.6,
               "trigger": "z1",
               "asset": "现有：D-pill.png、D-pill-clicked.png（改 1120×340，胶囊放大居中）",
-              "note": "从左边 150 滑进来"
+              "note": "从左边 150 滑进来；先单独占 D3 画面中间（卡 09b），D15 绿点卡出来时移回上方原位"
             }
           ],
           "sfx": [],
@@ -3374,6 +3380,17 @@
               "trigger": "z2",
               "asset": "新做：珊瑚色虚线 + 空框 + 手写 Nothing.（路径）",
               "note": "虚线画到空框，手写 Nothing."
+            },
+            {
+              "id": "D-pill",
+              "what": "胶囊 NEW（点下去：Nothing happens.）",
+              "change": "变化",
+              "how": "移位",
+              "at": "P16:green",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "现有：D-pill.png、D-pill-clicked.png（改 1120×340，胶囊放大居中）",
+              "note": "胶囊卡移回上方原位，给绿点卡让位（它先单独占画面中间）"
             }
           ],
           "sfx": [],
@@ -3514,6 +3531,17 @@
               "trigger": "z1",
               "asset": "新做：B2 纸条 410×237，引语三行一层、No manual needed. 一层",
               "note": "画外收起"
+            },
+            {
+              "id": "A-generic",
+              "what": "A 开场页 Nightwatch（深色主角页）",
+              "change": "变化",
+              "how": "换图",
+              "at": "P16:dot#2+0.8",
+              "dur": 0.1,
+              "trigger": "z1",
+              "asset": "现有：A-generic.png 的 B2 版",
+              "note": "画外揭掉胶带、名字回到 Nightwatch：小炸已起飞、正朝开场页飞，镜头还在 D3（开场页不在画内）。卡 09b 从 A12 挪来：U-A 加了 A-checks4 让位那一下后画面事件 36.8 个/分钟，超上限 36"
             }
           ],
           "sfx": [],
@@ -3650,7 +3678,7 @@
           "para": "P17",
           "at": "P17:so-0.1",
           "role": "结论",
-          "says": "「So that page already fails the first check.」小炸朝右一摊，镜头开始拉开；需求纸条往左滑走，FAILS THE FIRST CHECK 纸条连长尾夹从上方拍进页上方纸条位，FAILS 被荧光笔标出。",
+          "says": "「So that page already fails the first check.」小炸往右退一步（站到样片 E 段的起点）、朝右一摊，镜头开始拉开；需求纸条往左滑走，FAILS THE FIRST CHECK 纸条连长尾夹从上方拍进页上方纸条位，FAILS 被荧光笔标出。",
           "viewer": "〔结论〕所以开场页第一条检查就不合格。",
           "sketch": "sketches/D20.svg",
           "frame": {
@@ -3662,12 +3690,18 @@
           "zig": [
             {
               "id": "z1",
-              "action": "present",
+              "action": "walk",
               "facing": "right",
               "at": "P17:so-0.1"
             },
             {
               "id": "z2",
+              "action": "present",
+              "facing": "right",
+              "at": "P17:so+0.3"
+            },
+            {
+              "id": "z3",
               "action": "slap",
               "facing": "left",
               "at": "P17:fails-0.2"
@@ -3692,7 +3726,7 @@
               "how": "滑入",
               "at": "P17:fails",
               "dur": 0.4,
-              "trigger": "z2",
+              "trigger": "z3",
               "asset": "现有：样片 v9 的 A-key 纸条和 A-fg-clip 长尾夹（art/assets-b2）",
               "note": "从上方 80 拍进页上方纸条位（样片位置），长尾夹同组；此刻镜头已拉开一半，纸条位在画内"
             },
@@ -3703,7 +3737,7 @@
               "how": "圈出",
               "at": "P17:fails+0.3",
               "dur": 0.3,
-              "trigger": "z2",
+              "trigger": "z3",
               "asset": "现有：样片 v9 的 A-key 纸条和 A-fg-clip 长尾夹（art/assets-b2）",
               "note": "FAILS 黄荧光笔扫过"
             }
@@ -5052,7 +5086,7 @@
               "dur": 0.8,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 700×180（引语一行大字 + 署名一行；better 的荧光笔单独一层）",
-              "note": "引语一行大字擦出，署名随后"
+              "note": "引语一行大字擦出，署名随后；先摆在小样页左边、竖向居中（卡 09b），F05 三行小纸条出来时挪回顶上"
             },
             {
               "id": "F-mini",
@@ -5204,6 +5238,17 @@
               "trigger": "z1",
               "asset": "新做：B2 便签 700×424，三行各一层（逐行擦出）",
               "note": "第三行 every gap … should have a job 擦出"
+            },
+            {
+              "id": "F-rams",
+              "what": "引语纸条 Less, but better. — Dieter Rams",
+              "change": "变化",
+              "how": "移位",
+              "at": "P24:border",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：B2 新闻纸条 700×180（引语一行大字 + 署名一行；better 的荧光笔单独一层）",
+              "note": "引语纸条挪回顶上，给三行小纸条让位（它先竖向居中）"
             }
           ],
           "sfx": [],
@@ -5534,7 +5579,7 @@
           "frame": {
             "station": "F3 Lumina",
             "camera": "停住",
-            "zigHeightPx": 600,
+            "zigHeightPx": 585,
             "movedBy": null
           },
           "zig": [
@@ -5606,7 +5651,7 @@
           "frame": {
             "station": "F3 Lumina",
             "camera": "停住",
-            "zigHeightPx": 600,
+            "zigHeightPx": 585,
             "movedBy": null
           },
           "zig": [
@@ -5644,7 +5689,7 @@
           "frame": {
             "station": "F3 Lumina",
             "camera": "停住",
-            "zigHeightPx": 600,
+            "zigHeightPx": 585,
             "movedBy": null
           },
           "zig": [
@@ -5712,7 +5757,7 @@
           "frame": {
             "station": "F3 Lumina",
             "camera": "停住",
-            "zigHeightPx": 600,
+            "zigHeightPx": 585,
             "movedBy": null
           },
           "zig": [
@@ -5784,7 +5829,7 @@
           "frame": {
             "station": "F3 Lumina",
             "camera": "停住",
-            "zigHeightPx": 600,
+            "zigHeightPx": 585,
             "movedBy": null
           },
           "zig": [
@@ -5862,7 +5907,19 @@
               "at": "P28:about+1.32"
             }
           ],
-          "visuals": [],
+          "visuals": [
+            {
+              "id": "F-lumina",
+              "what": "Lumina 示意页（AI 默认样板，深色主角页）",
+              "change": "变化",
+              "how": "换图",
+              "at": "P28:the+1.1",
+              "dur": 0.1,
+              "trigger": "z1",
+              "asset": "新做：F-lumina 淡复印版（T4 淡墨重印；片尾全景用）",
+              "note": "画外换成淡复印版：镜头已离开 F3（这一站不在画内），小炸刚飞离、还在 F3 500 以内；之后不再回 F3，片尾全景里只留开场页一个深色主角（T2）"
+            }
+          ],
           "sfx": [
             {
               "at": "P28:the-0.28",
@@ -6434,7 +6491,7 @@
               "dur": 0.8,
               "trigger": "z1",
               "asset": "新做：薯片袋 540×555（珊瑚 + 黄色块，按 T8 只用 #D97757 和荧光黄），晃动 3 帧；角上加 Illustration 小字",
-              "note": "3 帧左右晃动、闪一下"
+              "note": "整只袋子以底边为轴左右晃两下、放大一下（卡 09b：不换帧，换帧一帧换完是突变、交叉淡化有叠影）"
             },
             {
               "id": "G-eye",
@@ -6628,7 +6685,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "positioning 擦出"
+              "note": "positioning 擦出（先在纸条下面 1.6 倍竖排成一列，卡 09b）"
             },
             {
               "id": "G-factors",
@@ -6639,7 +6696,7 @@
               "dur": 0.5,
               "trigger": "z1",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "audience 擦出"
+              "note": "audience 擦出（先在纸条下面 1.6 倍竖排成一列，卡 09b）"
             },
             {
               "id": "G-factors",
@@ -6650,7 +6707,7 @@
               "dur": 0.5,
               "trigger": "z2",
               "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
-              "note": "state of mind 擦出"
+              "note": "state of mind 擦出（先在纸条下面 1.6 倍竖排成一列，卡 09b）"
             }
           ],
           "sfx": [],
@@ -6723,6 +6780,17 @@
               "trigger": "z3",
               "asset": "新做：MediAI 示意页 B2 印刷版 740×539（深色主角页）；3D 人体 4 帧转动；99% 横幅单独一层弹出",
               "note": "99% AI accuracy 横幅出现（换图态）"
+            },
+            {
+              "id": "G-factors",
+              "what": "三因素纸条 positioning · audience · state of mind",
+              "change": "变化",
+              "how": "移位",
+              "at": "P32:medical",
+              "dur": 0.6,
+              "trigger": "z1",
+              "asset": "新做：B2 新闻纸条 1120×90，三个词各一层（逐个擦出），表头 the style depends on… 一层",
+              "note": "三个词从下面那一列收回纸条里的位置，给 MediAI 页让位（它们先 1.6 倍竖排占画面中间）"
             }
           ],
           "sfx": [
@@ -6887,7 +6955,19 @@
               "at": "P34:nobody+1.12"
             }
           ],
-          "visuals": [],
+          "visuals": [
+            {
+              "id": "G-medai",
+              "what": "MediAI 假设页（科技蓝、旋转 3D 人体、99% 横幅）",
+              "change": "变化",
+              "how": "换图",
+              "at": "P33:this+1.65",
+              "dur": 0.1,
+              "trigger": "z1",
+              "asset": "新做：G-medai 淡复印版（T4 淡墨重印；片尾全景用）",
+              "note": "画外换成淡复印版：镜头已离开 G3（这一站不在画内），小炸刚飞离、还在 G3 500 以内；之后不再回 G3，片尾全景里只留开场页一个深色主角（T2）"
+            }
+          ],
           "sfx": [
             {
               "at": "P33:this+0.2",
@@ -8012,7 +8092,7 @@
               "id": "z2",
               "action": "point",
               "facing": "left",
-              "at": "P40:confirmed-0.15"
+              "at": "P40:what-0.15"
             },
             {
               "id": "z3",
@@ -8038,11 +8118,11 @@
               "what": "PRODUCT.md Confirmed 一段",
               "change": "出场",
               "how": "擦出",
-              "at": "P40:confirmed",
+              "at": "P40:what",
               "dur": 0.7,
               "trigger": "z2",
               "asset": "新做：文件页 730×662（浅色），四段各一层；Explicitly NOT built 印章一层；三条 no 逐条 3 帧",
-              "note": "Confirmed 一段擦出"
+              "note": "Confirmed 一段擦出（卡 09b：挪到 what it does，Users 之后不空等 2 秒）"
             },
             {
               "id": "I-pmd",
@@ -8516,7 +8596,7 @@
               "dur": 1.4,
               "trigger": "z1",
               "asset": "新做：中黑细线图 640×321（按描线画出），冲高处珊瑚圈一层；角上加 Illustration 小字",
-              "note": "平线慢慢画出，到 raise 时一下冲高"
+              "note": "平线慢慢画出，到 raise 时一下冲高；先低 80 画在 J2 中间（卡 09b），J08 表格滑上来时一起往上让位"
             },
             {
               "id": "J-signal",
@@ -8645,6 +8725,17 @@
               "trigger": "z5",
               "asset": "新做：B2 表格纸 1150×255，七行各一层（第 4 行可单独放大）；圈和勾各一层",
               "note": "读图 4 秒里其余四行依次打上小勾（4 帧）"
+            },
+            {
+              "id": "J-signal",
+              "what": "信号线：长时间平线，然后一下冲高",
+              "change": "变化",
+              "how": "移位",
+              "at": "P43:listed",
+              "dur": 0.6,
+              "trigger": "z1",
+              "asset": "新做：中黑细线图 640×321（按描线画出），冲高处珊瑚圈一层；角上加 Illustration 小字",
+              "note": "信号线往上挪 80 回原位，给表格让位（它先单独占画面中间）"
             }
           ],
           "sfx": [
@@ -8928,7 +9019,7 @@
           "para": "P45",
           "at": "P45:those-0.1",
           "role": "回扣",
-          "says": "「Those official examples from earlier sit out at the edges, where few pages go.」小炸朝左一指，镜头拉远到第 2 行最左的官方范例，范例被圈出，一条长虚线从曲线尾端连过去。",
+          "says": "「Those official examples from earlier sit out at the edges, where few pages go.」小炸朝左一指，镜头拉远，小炸往左朝范例走一步到第 2 行最左的官方范例，范例被圈出，一条长虚线从曲线尾端连过去。",
           "viewer": "〔回扣〕B 段那些官方范例，就落在曲线很远的边上。",
           "sketch": "sketches/J14.svg",
           "frame": {
@@ -8943,6 +9034,12 @@
               "action": "point",
               "facing": "left",
               "at": "P45:those-0.1"
+            },
+            {
+              "id": "z2",
+              "action": "walk",
+              "facing": "left",
+              "at": "P45:at-0.2"
             }
           ],
           "visuals": [
@@ -8951,9 +9048,9 @@
               "what": "五张官方范例（淡复印件一排）",
               "change": "变化",
               "how": "圈出",
-              "at": "P45:edges-0.3",
+              "at": "P45:edges-0.2",
               "dur": 0.6,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "现有：B2-ex1.png–B2-ex5.png（各缩到 210×330，一排五张，各一层）",
               "note": "珊瑚圈圈住五张范例（0.3 倍下线宽约 4 px）"
             },
@@ -8964,7 +9061,7 @@
               "how": "画出",
               "at": "P45:edges",
               "dur": 0.6,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色长虚线 + 手写字（路径，线宽在 0.3 倍下约 4 px）",
               "note": "长虚线从曲线尾端画到范例"
             }
@@ -9030,6 +9127,17 @@
               "trigger": "z2",
               "asset": "新做：B2 新闻纸条 1150×74",
               "note": "≠ 号被珊瑚圈出"
+            },
+            {
+              "id": "J-toss",
+              "what": "废纸篓：揉皱的 too bold 纸团 + 珊瑚 ✗ not allowed",
+              "change": "出场",
+              "how": "画出",
+              "at": "P46:website+0.4",
+              "dur": 0.6,
+              "trigger": "z2",
+              "asset": "新做：线稿 640×334；划线一层",
+              "note": "废纸篓和纸团画出（卡 09b：从 toss 提前到 website 说完，论证纸条不单独停 3.6 秒）"
             }
           ],
           "sfx": [],
@@ -9074,17 +9182,6 @@
               "trigger": "z1",
               "asset": "新做：珊瑚色长虚线 + 手写字（路径，线宽在 0.3 倍下约 4 px）",
               "note": "长虚线在画外收起（之后几站的取景会切到它）"
-            },
-            {
-              "id": "J-toss",
-              "what": "废纸篓：揉皱的 too bold 纸团 + 珊瑚 ✗ not allowed",
-              "change": "出场",
-              "how": "画出",
-              "at": "P46:toss",
-              "dur": 0.6,
-              "trigger": "z1",
-              "asset": "新做：线稿 640×334；划线一层",
-              "note": "废纸篓和纸团画出"
             },
             {
               "id": "J-toss",
@@ -9223,6 +9320,17 @@
               "trigger": "z2",
               "asset": "新做：浅色浏览器框 1150×670",
               "note": "浏览器框从下方滑上来"
+            },
+            {
+              "id": "J-night",
+              "what": "夜色小块（深色）",
+              "change": "变化",
+              "how": "换图",
+              "at": "P47:then+1.0",
+              "dur": 0.1,
+              "trigger": "z1",
+              "asset": "新做：J-night 淡复印版（T4 淡墨重印；片尾全景用）",
+              "note": "画外换成淡复印版：镜头已往下离开 J3（这一站不在画内），小炸刚飞离、还在 J3 500 以内；之后不再回 J3，片尾全景里只留开场页一个深色主角（T2）"
             }
           ],
           "sfx": [
@@ -9827,7 +9935,7 @@
           "para": "P50",
           "at": "P50:as-0.1",
           "role": "回扣",
-          "says": "「No card soup. No gradient text. No decorative eyebrow labels.」小炸朝左一指，镜头移到开场页；三个珊瑚印章依次盖在三卡、大标题、胶囊上。",
+          "says": "「No card soup. No gradient text. No decorative eyebrow labels.」小炸往左走一步、一指，镜头拉远看见两页、再推到开场页；三个珊瑚印章依次盖在三卡、大标题、胶囊上。",
           "viewer": "〔回扣〕三条禁令，正好盖在开场那一页上。",
           "sketch": "sketches/K05.svg",
           "frame": {
@@ -9839,12 +9947,18 @@
           "zig": [
             {
               "id": "z1",
-              "action": "point",
+              "action": "walk",
               "facing": "left",
               "at": "P50:as-0.1"
             },
             {
               "id": "z2",
+              "action": "point",
+              "facing": "left",
+              "at": "P50:as+0.25"
+            },
+            {
+              "id": "z3",
               "action": "slap",
               "facing": "left",
               "at": "P50:gradient-0.2"
@@ -9858,7 +9972,7 @@
               "how": "弹出",
               "at": "P50:card",
               "dur": 0.25,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色印章（路径）",
               "note": "印章盖在三张功能卡上（E 段那三张等大卡片的毛病）"
             },
@@ -9869,7 +9983,7 @@
               "how": "弹出",
               "at": "P50:gradient",
               "dur": 0.25,
-              "trigger": "z2",
+              "trigger": "z3",
               "asset": "新做：珊瑚色印章（路径）",
               "note": "印章盖在大标题上"
             },
@@ -9880,7 +9994,7 @@
               "how": "弹出",
               "at": "P50:eyebrow",
               "dur": 0.25,
-              "trigger": "z2",
+              "trigger": "z3",
               "asset": "新做：珊瑚色印章（路径）",
               "note": "印章盖在胶囊上"
             }
@@ -10068,7 +10182,7 @@
           "para": "P52",
           "at": "P52:after-0.2",
           "role": "过渡",
-          "says": "「After the code is written, there are two separate reviews.」小炸朝右一推，镜头回到板面；手册缩到右上角。",
+          "says": "「After the code is written, there are two separate reviews.」小炸往右走一步、一推，镜头拉远看见两页、再推回板面；手册缩到右上角。",
           "viewer": "〔过渡〕写完代码，还有两层审查。",
           "sketch": "sketches/K09.svg",
           "frame": {
@@ -10080,9 +10194,15 @@
           "zig": [
             {
               "id": "z1",
-              "action": "push",
+              "action": "walk",
               "facing": "right",
               "at": "P52:after-0.2"
+            },
+            {
+              "id": "z2",
+              "action": "push",
+              "facing": "right",
+              "at": "P52:after+0.15"
             }
           ],
           "visuals": [
@@ -10093,7 +10213,7 @@
               "how": "缩小",
               "at": "P52:separate",
               "dur": 0.5,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：文件页 610×400（浅色），标题一层、禁令三行 3 帧写出",
               "note": "以右上角为轴缩到 0.4 倍"
             }
@@ -10605,7 +10725,7 @@
           "para": "P55",
           "at": "P55:at+0.1",
           "role": "对比",
-          "says": "「At first glance, the two pages look alike: both dark, with similar headlines.」小炸朝右一摊，镜头拉远到两页并排；中间画出 ≈，两条标题下各画一道下划线。",
+          "says": "「At first glance, the two pages look alike: both dark, with similar headlines.」小炸往右退一步、朝右一摊，镜头拉远到两页并排；中间画出 ≈，两条标题下各画一道下划线。",
           "viewer": "〔对比〕第一眼差不多：都是深色底，标题也像。",
           "sketch": "sketches/L02.svg",
           "frame": {
@@ -10617,9 +10737,15 @@
           "zig": [
             {
               "id": "z1",
+              "action": "walk",
+              "facing": "right",
+              "at": "P55:at"
+            },
+            {
+              "id": "z2",
               "action": "present",
               "facing": "right",
-              "at": "P55:at+0.1"
+              "at": "P55:at+0.35"
             }
           ],
           "visuals": [
@@ -10630,7 +10756,7 @@
               "how": "画出",
               "at": "P55:alike",
               "dur": 0.6,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色手写符号（路径）",
               "note": "≈ 画出"
             },
@@ -10641,7 +10767,7 @@
               "how": "画出",
               "at": "P55:headlines",
               "dur": 0.5,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色手画下划线（路径）",
               "note": "成品页标题下划线画出"
             },
@@ -10652,7 +10778,7 @@
               "how": "画出",
               "at": "P55:headlines+0.3",
               "dur": 0.5,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色手画下划线（路径）",
               "note": "开场页标题下划线画出"
             }
@@ -10887,7 +11013,7 @@
           "para": "P55",
           "at": "P55:word+0.25",
           "role": "对比",
-          "says": "读图 3 秒：小炸朝右一摊，镜头慢慢拉远，两页并排看。",
+          "says": "读图 3 秒：小炸往左走回一步、朝右一摊，镜头慢慢拉远，两页并排看。",
           "viewer": "〔对比〕并排再看一眼两版。",
           "sketch": "sketches/L07.svg",
           "frame": {
@@ -10899,9 +11025,15 @@
           "zig": [
             {
               "id": "z1",
+              "action": "walk",
+              "facing": "left",
+              "at": "P55:word+0.25"
+            },
+            {
+              "id": "z2",
               "action": "present",
               "facing": "right",
-              "at": "P55:word+0.25"
+              "at": "P55:word+0.6"
             }
           ],
           "visuals": [
@@ -10912,7 +11044,7 @@
               "how": "长大",
               "at": "P55:word+0.8",
               "dur": 0.6,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色手写符号（路径）",
               "note": "≈ 放大到 1.4 倍，提醒两页第一眼很像"
             }
@@ -10997,7 +11129,7 @@
           "para": "P56",
           "at": "P56:this-0.1",
           "role": "对比",
-          "says": "「this one is still recognizable with the name covered,」小炸朝左一盖，镜头移回成品页；名字被胶带盖住，底下写 still recognizable。",
+          "says": "「this one is still recognizable with the name covered,」小炸往左走一步、一盖，镜头拉远看见两页、再推回成品页；名字被胶带盖住，底下写 still recognizable。",
           "viewer": "〔对比〕这一版遮住名字也认得出。",
           "sketch": "sketches/L09.svg",
           "frame": {
@@ -11009,9 +11141,15 @@
           "zig": [
             {
               "id": "z1",
-              "action": "cover",
+              "action": "walk",
               "facing": "left",
               "at": "P56:this-0.1"
+            },
+            {
+              "id": "z2",
+              "action": "cover",
+              "facing": "left",
+              "at": "P56:this+0.25"
             }
           ],
           "visuals": [
@@ -11022,7 +11160,7 @@
               "how": "换图",
               "at": "P56:covered",
               "dur": 0.1,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "现有：A-impec-covered.png 的 B2 版（遮名态：页眉名字换成实心色块）",
               "note": "胶带贴上，页眉名字换成遮名态"
             },
@@ -11033,7 +11171,7 @@
               "how": "擦出",
               "at": "P56:recognizable",
               "dur": 0.6,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：B2 小纸条 660×50",
               "note": "小纸条擦出"
             }
@@ -11450,17 +11588,6 @@
               "trigger": "z2",
               "asset": "新做：珊瑚色手画弯箭头（路径）",
               "note": "淡出"
-            },
-            {
-              "id": "I-page",
-              "what": "Impeccable 版成品页（深色开发者控制台，示意重建）",
-              "change": "变化",
-              "how": "换图",
-              "at": "P59:even+0.2",
-              "dur": 0.1,
-              "trigger": "z1",
-              "asset": "新做：A-impec-covered.png 的淡复印版（T4 淡墨重印）",
-              "note": "画外换成淡复印版：成品页不在画内；之后开场页换回深色，两页再同框时只有开场页是深色（T2）"
             }
           ],
           "sfx": [],
@@ -11654,7 +11781,7 @@
               "dur": 0.6,
               "trigger": "z2",
               "asset": "新做：两根中黑细框时长条（短条 60 高、长条 420 高，各 120 宽）+ 两个标签，长条单独一层从底边长出",
-              "note": "坐标线和短条 2 min 在开场时的位置画出（回访）"
+              "note": "坐标线和短条 2 min 在开场时的位置画出（回访）；整组先摆在画面中间（离开右边原位 300，卡 09b），M07 说到 from the interview 时滑回原位"
             }
           ],
           "sfx": [],
@@ -11705,11 +11832,11 @@
               "what": "纸条 interview → reviews（一个多小时花在哪）",
               "change": "出场",
               "how": "擦出",
-              "at": "P60:impeccable",
+              "at": "P60:interview",
               "dur": 0.6,
               "trigger": "z1",
               "asset": "新做：B2 纸条 340×82（一行，中间一串小点）",
-              "note": "纸条擦出：interview → reviews"
+              "note": "纸条擦出：interview → reviews（卡 09b：挪到 interview，时长条先滑回原位）"
             },
             {
               "id": "A-cost2",
@@ -11721,6 +11848,17 @@
               "trigger": "z2",
               "asset": "新做：B2 小纸条 340×73（不写数字）",
               "note": "纸条擦出"
+            },
+            {
+              "id": "A-cost",
+              "what": "两根时长条：2 min / 60+ min",
+              "change": "变化",
+              "how": "移位",
+              "at": "P60:from-0.3",
+              "dur": 0.5,
+              "trigger": "z1",
+              "asset": "新做：两根中黑细框时长条（短条 60 高、长条 420 高，各 120 宽）+ 两个标签，长条单独一层从底边长出",
+              "note": "时长条整组滑回开场时的位置，给 interview → reviews 纸条让位（它先单独占画面中间）"
             }
           ],
           "sfx": [
@@ -11894,17 +12032,6 @@
               "trigger": "z2",
               "asset": "新做：B2 卡片 570×408",
               "note": "珊瑚勾和圈画在门面卡上"
-            },
-            {
-              "id": "A-generic",
-              "what": "A 开场页 Nightwatch（深色主角页）",
-              "change": "变化",
-              "how": "换图",
-              "at": "P61:our",
-              "dur": 0.1,
-              "trigger": "z1",
-              "asset": "现有：A-generic-wakecall.png 的 B2 版（深色）",
-              "note": "画外换回深色（镜头在第 5 行，开场页不在画内），名字仍是 WakeCall，N11 再换回 Nightwatch"
             }
           ],
           "sfx": [
@@ -12695,6 +12822,17 @@
               "trigger": "z4",
               "asset": "新做：B1-67 的 68? 态（荧光笔数字换图）",
               "note": "「67」换成「68?」（数目会变）"
+            },
+            {
+              "id": "I-page",
+              "what": "Impeccable 版成品页（深色开发者控制台，示意重建）",
+              "change": "变化",
+              "how": "换图",
+              "at": "P64:tools+0.3",
+              "dur": 0.1,
+              "trigger": "z1",
+              "asset": "新做：A-impec-covered.png 的淡复印版（T4 淡墨重印）",
+              "note": "画外换成淡复印版：小炸刚起飞、正朝 L 那边飞，L 还不在画内（镜头在中心右）；之后开场页换回深色，两页再同框时只有开场页是深色（T2）"
             }
           ],
           "sfx": [],
@@ -12745,6 +12883,17 @@
               "trigger": "z3",
               "asset": "现有：A-generic.png 的 B2 版",
               "note": "名字从 WakeCall 换回 Nightwatch"
+            },
+            {
+              "id": "A-generic",
+              "what": "A 开场页 Nightwatch（深色主角页）",
+              "change": "变化",
+              "how": "换图",
+              "at": "P65:next-0.47",
+              "dur": 0.1,
+              "trigger": "z1",
+              "asset": "现有：A-generic-wakecall.png 的 B2 版（深色）",
+              "note": "画外换回深色：小炸已起飞、正朝开场页飞，镜头还停在 B2（开场页不在画内），名字仍是 WakeCall，N11 z3 再换回 Nightwatch"
             }
           ],
           "sfx": [],
@@ -12783,39 +12932,6 @@
               "trigger": "z1",
               "asset": "现有：A-generic-covered.png 的 B2 版（遮名态）",
               "note": "页名换成胶带盖住的状态（同 A10）"
-            },
-            {
-              "id": "F-lumina",
-              "what": "Lumina 示意页（AI 默认样板，深色主角页）",
-              "change": "变化",
-              "how": "换图",
-              "at": "P65:cover",
-              "dur": 0.1,
-              "trigger": "z1",
-              "asset": "新做：F-lumina 淡复印版（T4 淡墨重印；片尾全景用）",
-              "note": "画外换成淡复印版（镜头在开场页，这一站不在画内）：片尾全景里只留开场页一个深色主角（T2）"
-            },
-            {
-              "id": "G-medai",
-              "what": "MediAI 假设页（科技蓝、旋转 3D 人体、99% 横幅）",
-              "change": "变化",
-              "how": "换图",
-              "at": "P65:cover",
-              "dur": 0.1,
-              "trigger": "z1",
-              "asset": "新做：G-medai 淡复印版（T4 淡墨重印；片尾全景用）",
-              "note": "画外换成淡复印版（镜头在开场页，这一站不在画内）：片尾全景里只留开场页一个深色主角（T2）"
-            },
-            {
-              "id": "J-night",
-              "what": "夜色小块（深色）",
-              "change": "变化",
-              "how": "换图",
-              "at": "P65:cover",
-              "dur": 0.1,
-              "trigger": "z1",
-              "asset": "新做：J-night 淡复印版（T4 淡墨重印；片尾全景用）",
-              "note": "画外换成淡复印版（镜头在开场页，这一站不在画内）：片尾全景里只留开场页一个深色主角（T2）"
             }
           ],
           "sfx": [
@@ -12872,7 +12988,7 @@
           "para": "P65",
           "at": "P65:go-0.1",
           "role": "回扣",
-          "says": "「go back and give it the answers to those three questions: what it is, who it's for, and where it'll be used.」小炸张开双臂，镜头一路拉到整张画布；三张问题卡随三个词依次弹一下（放大到 1.15 倍再回原大）；停在全景，接固定结束语。",
+          "says": "「go back and give it the answers to those three questions: what it is, who it's for, and where it'll be used.」小炸往右退一步、张开双臂，镜头一路拉到整张画布；三张问题卡随三个词依次弹一下（放大到 1.15 倍再回原大）；停在全景，接固定结束语。",
           "viewer": "〔回扣〕回去把三个问题的答案交给它：是什么、给谁用、在哪用。",
           "sketch": "sketches/N14.svg",
           "frame": {
@@ -12884,9 +13000,15 @@
           "zig": [
             {
               "id": "z1",
-              "action": "wave_big",
+              "action": "walk",
               "facing": "right",
               "at": "P65:go-0.1"
+            },
+            {
+              "id": "z2",
+              "action": "wave_big",
+              "facing": "right",
+              "at": "P65:go+0.25"
             }
           ],
           "visuals": [
@@ -12897,7 +13019,7 @@
               "how": "长大",
               "at": "P65:what",
               "dur": 0.4,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：B2 问题卡 ×3（各 720×200），各一层；后面回访用的问号印章一层；N14 全景里三张卡各自以中心为轴弹到 1.15 倍再回原大",
               "note": "What is it? 卡以中心为轴弹到 1.15 倍再回原大（全景里看得到）"
             },
@@ -12908,7 +13030,7 @@
               "how": "长大",
               "at": "P65:who",
               "dur": 0.4,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：B2 问题卡 ×3（各 720×200），各一层；后面回访用的问号印章一层；N14 全景里三张卡各自以中心为轴弹到 1.15 倍再回原大",
               "note": "Who is it for? 卡弹一下"
             },
@@ -12919,7 +13041,7 @@
               "how": "长大",
               "at": "P65:where",
               "dur": 0.4,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：B2 问题卡 ×3（各 720×200），各一层；后面回访用的问号印章一层；N14 全景里三张卡各自以中心为轴弹到 1.15 倍再回原大",
               "note": "Where is it used? 卡弹一下"
             },
@@ -12930,7 +13052,7 @@
               "how": "画出",
               "at": "P65:$+0.6",
               "dur": 2.0,
-              "trigger": "z1",
+              "trigger": "z2",
               "asset": "新做：珊瑚色细虚线路线图（按 route 各段连成，0.16 倍下约 3 px）",
               "note": "全景里淡淡画出小炸一路走过、飞过的路线（珊瑚细虚线）"
             }

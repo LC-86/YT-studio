@@ -97,7 +97,7 @@ class Steps:
 # 每张图拆成一个子图，后面的图以 0.001 留在纸上（EPS_OP，分镜检查算「变化」不算出场），换图时刻起 0.3 秒淡到 1。
 # over：旧图留在下面不撤（新图不透明的部分盖得住旧图：B-alike 的卡、D-door 的门和开门帧）；
 # cross：旧图同时淡回 0.001（G-chip 的抖动帧形状会转，留着会从边上露出来）。两次换图间隔不足 0.3 秒时，淡入缩到间隔减 1 帧。
-SOFT_SWAP = {**{f"B-alike-page-{i}": "over" for i in range(1, 5)}, "D-door-door": "over", "G-chip-wobble-1": "cross"}
+SOFT_SWAP = {**{f"B-alike-page-{i}": "over" for i in range(1, 5)}, "D-door-door": "over"}
 SOFT_DUR = 0.3
 
 
@@ -422,6 +422,7 @@ class Realizer:
         self.sc = self.spec.get("scale0", 1.0)
         self.visible = False
         self.ntx = {}
+        self.nsc = {}
         self.log = []
 
     # ---- 小工具
@@ -464,6 +465,11 @@ class Realizer:
         a, sp = self.a, self.spec
         if sp.get("origin0"):
             a.origin = sp["origin0"]
+        for name, (dx, dy, v, origin) in sp.get("node_t0", {}).items():
+            # 层的起始位置和缩放（之后由「移位」带回原位）：轨道只在移位那一下写关键帧，之前保持第一个关键帧的值
+            self.ntx[name] = (dx, dy)
+            self.nsc[name] = v
+            a.nodes[name].origin = origin
         apps = [e for e in self.evs if e.kind == "出场" and e.how not in ("圈出", "划掉")]
         plan = sp.get("appear")
         if plan is None:
@@ -782,7 +788,8 @@ class Realizer:
         a = self.a
         dx, dy = m.get("dx", 0.0), m.get("dy", 0.0)
         if m.get("nodes"):
-            for name, (ndx, ndy) in m["nodes"].items():
+            for name, d in m["nodes"].items():
+                ndx, ndy = d[0], d[1]
                 n = a.nodes[name]
                 cx, cy = self.ntx.get(name, (0.0, 0.0))
                 if ndx:
@@ -790,6 +797,9 @@ class Realizer:
                 if ndy:
                     n.tr("translateY").go(ev.at, cy, ev.end(), cy + ndy)
                 self.ntx[name] = (cx + ndx, cy + ndy)
+                if len(d) > 2:
+                    n.tr("scale").go(ev.at, self.nsc.get(name, 1.0), ev.end(), d[2])
+                    self.nsc[name] = d[2]
             return
         if m.get("nudge"):
             a.tr("translateX").path([(ev.at, self.tx), (ex(ev.at, ev.dur / 2), self.tx + dx), (ev.end(), self.tx)])
@@ -886,6 +896,18 @@ def c_ipage_faded(r, ev):
     a.nodes["tape"].tr("opacity").jump(ev.at, 1, EPS_OP)
 
 
+def c_chip_wobble(r, ev):
+    """G10 薯片袋晃两下、闪一下：整只袋子以底边中点为轴左右转（-5°、+4°、-2.5°、回正），转到第二下时放大 4% 再回来。
+    原来 3 张抖动帧一帧换完（规则 1 报画面突变），v5 改交叉淡化又有叠影（卡 09b 换成连续转动，没有换图）。"""
+    a = r.a
+    a.origin = "50% 96%"
+    t, d = ev.at, ev.dur
+    a.tr("rotate").path([(t, 0.0), (ex(t, d * 0.22), -5.0), (ex(t, d * 0.5), 4.0), (ex(t, d * 0.75), -2.5), (ex(t, d), 0.0)])
+    a.tr("scale").path([(ex(t, d * 0.35), 1.0), (ex(t, d * 0.5), 1.04), (ex(t, d * 0.65), 1.0)])
+    for n in a.frames("wobble"):
+        a.hidden_nodes.add(n.name)
+
+
 def dormant_grow(v, origin="0% 50%"):
     """平时 0.001 留在页上，长大时亮出来，缩回后再藏起（A-pill）。"""
     def grow(r, ev):
@@ -939,11 +961,17 @@ def c_cost_draw(r, ev):
         a.extra_nodes[nm].tr("wipe").go(ex(ev.at, 0.0), 0, ev.end(), 1, None)
 
 
+COST_MID_DX = -300.0  # M06–M07：时长条先摆在中心右的中间（卡 09b，K6 留白），M07 再滑回开场时的位置
+
+
 def c_cost_redraw(r, ev):
-    """M06 回访：整组拉回，坐标线重新画出；长条和标签回到起点（画外换好）。"""
+    """M06 回访：整组拉回，坐标线重新画出；长条和标签回到起点（画外换好）。
+    整组先往左挪 300 摆在画面中间（中间那一栏的纸条要到 M07 才出来，时长条单独占中间），M07 移位时滑回开场时的位置。"""
     a = r.a
     hide_t = ex(ev.at, -1.0)
     a.tr("opacity").jump(ev.at, 0, 1)
+    a.tr("translateX").jump(hide_t, 0, COST_MID_DX)
+    r.tx = COST_MID_DX
     a.nodes["axis-short"].tr("wipe").go(hide_t, 1, ex(hide_t, FRAME), 0, None).go(ev.at, 0, ev.end(), 1, None)
     a.nodes["long"].tr("scale").go(hide_t, 1, ex(hide_t, FRAME), 0.02, None)
     a.nodes["asrep"].tr("opacity").jump(hide_t, 1, EPS_OP)
@@ -959,10 +987,13 @@ SPEC = {
                 "moves": [{"dx": -527.0, "dy": -165.0, "v": 1.0}], "slide_out": (-420.0, 0.0)},
     "A-ticks": {"stagger": {0: [word_near("P02", 16.24), word_near("P02", 17.14), word_near("P02", 19.80), word_near("P02", 20.58)]}},
     "A-price": {"slide": (-120.0, 0.0), "slide_out": (-120.0, 0.0)},
-    "A-checks4": {"stagger": {0: ["P04:gives", "P04:four"]}},
+    # 卡 09b（K6 留白）：A12 出来时 1.6 倍单独占中心右的画面中间（小炸在左边，纸条从屏上 x 440 起），
+    # A13 预告纸条出来时缩回 1.0 倍、回到上方纸条位（同 A-brief「先占中间、下一个出来时让位」）
+    "A-checks4": {"stagger": {0: ["P04:gives", "P04:four"]}, "t0": (-53.3, 185.3), "scale0": 1.6, "origin0": "0% 0%",
+                  "moves": [{"dx": 53.3, "dy": -185.3, "v": 1.0}]},
     "A-teaser": {"appear": [["paper", "line1"]], "hide": ["line2", "line3", "line4"]},
     "A-cost": {"custom": {"A14画出": c_cost_draw, "A14长大": c_cost_long, "M06画出": c_cost_redraw,
-                          "M07长大": c_cost_long}},
+                          "M07长大": c_cost_long}, "moves": [{"dx": -COST_MID_DX}]},
     "A-phone": {"custom": {"A06序列帧": c_phone_shake}, "keep": ["shake-1"]},
     "A-pill": {"custom": {"D18长大": PILL_GROW, "D19缩小": PILL_SHRINK, "K06长大": PILL_GROW, "K08缩小": PILL_SHRINK},
                "dormant": True},
@@ -979,8 +1010,17 @@ SPEC = {
     "D-door": {"marks": [{"rect": (0.66 * 470, 0.40 * 600, 0.86 * 470, 0.60 * 600)}],
                "seqs": [{"grp": "open", "order": ["open-1", "door", "open-2", "open-3"]}]},
     "D-afford": {"appear": [["paper", "blank"], ["def"]], "states": [c_afford_word], "keep": ["blank"], "hide": ["word"]},
-    "D-rule2": {"seqs": [{"grp": "light", "order": ["light-1", "light-2", "light-3", "light-1", "light-2", "light-3"]}]},
+    # 卡 09b（K6 留白）：D2 三张规则卡放大到 1.1 倍、连表头一起挪到取景正中（原来卡片偏左，右半边整栏空着）
+    "D-head": {"box": [1920.0, 4280.0, 3040.0, 4335.0]},
+    "D-rule1": {"box": [1864.0, 4345.4, 3096.0, 4548.9]},
+    "D-rule2": {"box": [1864.0, 4539.6, 3096.0, 4743.1],
+                "seqs": [{"grp": "light", "order": ["light-1", "light-2", "light-3", "light-1", "light-2", "light-3"]}]},
+    "D-rule3": {"box": [1864.0, 4733.8, 3096.0, 4937.3]},
+    # 卡 09b：胶囊卡先单独占 D3 画面中间（D15 绿点卡出来时移回上方原位）
+    "D-pill": {"t0": (197.5, 105.8), "moves": [{"dx": -197.5, "dy": -105.8}]},
     "F-mini": {"seqs": [{"grp": "fill"}, {"grp": "tear", "off": ["fill-1"]}]},
+    # 卡 09b：引语纸条先摆在小样页旁边、竖向居中（F05 三行小纸条出来时挪回顶上）
+    "F-rams": {"t0": (0.0, 228.0), "moves": [{"dy": -228.0}]},
     "F-attn": {"appear": [["frame", "fill-100", "pct-100"]], "keep": ["fill-100", "pct-100"],
                "custom": {"F09缩小": c_attn}},
     "F-timer": {"appear": [["sticker", "d1"]], "keep": ["d1"],
@@ -992,14 +1032,24 @@ SPEC = {
     "G-med": {"appear": [["bag", "dose"]], "marks": [{"rect": (60, 100, 480, 250)}],
               "scales": [{"target": "dose", "v": 1.3, "origin": "50% 50%"}],
               "moves": [{"dx": -470.0}, {"dx": 15.0}]},
-    "G-chip": {"seqs": [{"grp": "wobble", "end": "back"}]},
+    "G-chip": {"custom": {"G10序列帧": c_chip_wobble}},
+    # 卡 09b（K6 留白）：三个词先在纸条下面 1.6 倍竖排成一列（左对齐在屏上 x 722，行顶 300 / 430 / 560），
+    # G15 MediAI 页滑上来时收回纸条里的位置
+    "G-factors": {"node_level": True, "node_t0": {"w1": (180.7, 179.5, 1.6, "32.23% 39.44%"), "w2": (-78.3, 287.3, 1.6, "55.36% 40%"),
+                              "w3": (-298.3, 395.7, 1.6, "75% 40%")},
+                  "moves": [{"nodes": {"w1": (-180.7, -179.5, 1.0), "w2": (78.3, -287.3, 1.0), "w3": (298.3, -395.7, 1.0)}}]},
     "G-vs": {"appear": [["line"]], "custom": {"G12圈出": lambda r, ev: [
         r.a.nodes["hl-people"].tr("wipe").go(ev.at, 0, ex(ev.at, ev.dur / 2), 1, None),
         r.a.nodes["hl-moment"].tr("wipe").go(ex(ev.at, ev.dur / 2), 0, ev.end(), 1, None)]}},
     "G-medai": {"appear": [["page"]], "states": ["banner", "faded"]},
     "H-prompt": {"appear": [["paper", "box"]]},
+    # 卡 09b（K6 留白）：普通 AI 线稿往右挪 130，左缘和上方三步进度标对齐（原来偏左，安装对话收起后中间偏右一整条空着）
+    "I-regular": {"box": [8640.0, 1864.0, 9210.0, 2150.0]},
     "I-steps": {"appear": [["paper", "step-1"], ["step-2"], ["step-3"]], "states": ["tick-1", "tick-2"]},
-    "I-4q": {"marks": [{"style": "wave", "layer": "q3", "frac": (0.0, 0.55, 1.0, 1.0)}, "hl-feel"]},
+    # 卡 09b（K6 留白）：安装窗口 0.75 倍、访谈窗口 0.8 倍（下半截原来整块空白，窗口收小、访谈窗口竖向居中）
+    "H-chat": {"box": [8110.0, 1864.0, 8972.5, 2256.25]},
+    "I-4q": {"box": [6510.0, 1815.0, 7430.0, 2181.4],
+             "marks": [{"style": "wave", "layer": "q3", "frac": (0.0, 0.55, 1.0, 1.0)}, "hl-feel"]},
     "I-pmd": {"moves": [{"dx": -230.0}], "marks": [{"layer": "page", "frac": (0.0, 0.0, 0.45, 0.1)}]},
     "I-page": {"appear": [["page", "name-strip", "marks", "phone-icon"]], "keep": ["tape"],
                "marks": [{"rect": (40, 310, 725, 395)}],
@@ -1011,6 +1061,8 @@ SPEC = {
     "J-cards": {"appear": [["card"], ["sec-1"], ["sec-2"], ["sec-3"]], "marks": ["passed"]},
     "J-rivals": {"scales": [{"target": "dark-first", "v": 1.25, "origin": "50% 50%"}], "seqs": [{"grp": "light"}]},
     "J-arg": {"marks": [{"rect": (500, 5, 650, 70)}]},
+    # 卡 09b：信号线先低 80 画在 J2 中间，J08 表格滑上来时一起往上让位
+    "J-signal": {"t0": (0.0, 80.0), "moves": [{"dy": -80.0}]},
     "K-craft": {"marks": [{"layer": "page", "frac": (0.0, 0.0, 0.6, 0.18)}]},
     "K-detect": {"appear": [["window"], ["item-1", "item-2", "item-3"]], "seqs": [{"grp": "scan", "end": "back"}]},
     "L-mag": {"scales": [{"target": "lens", "v": 2.0, "bbox_origin": "center"}]},
@@ -1135,14 +1187,14 @@ def fix_sample_a(els):
     clip = [by["A-fg-clip-shadow"], by["A-fg-clip"]]
     wrap = {"type": "group", "id": "A-key-clip", "x": 0, "y": 0, "opacity": Track().jump("P17:fails", 0, 1).to_json(),
             "children": clip}
-    # 来电卡裁片：开场页换淡复印版（L01–M10）时藏起；包装组改名归到 A-generic
+    # 来电卡裁片：开场页换淡复印版（L01–N11 起飞）时藏起；包装组改名归到 A-generic
     # D20：FAILS 的荧光笔在拍下后 0.3 秒扫过（样片里随纸条一起出现；全片分镜单列这一下）。先以 0.001 留在纸条上，扫过算变化。
     hlp = next(c for c in by["A-key"]["children"] if c.get("type") == "path")
     hlp["paths"][0]["draw"] = Track().go("P17:fails+0.3", 0.001, "P17:fails+0.6", 1).to_json()
     hlp["opacity"] = Track().jump("P17:fails+0.3", EPS_OP, 1).to_json()
     c1 = by["A-card1-wrap"]
     c1["id"] = "A-generic-c1"
-    add(c1, "opacity", ("P54:so-0.05", 1, EPS_OP), ("P61:our", EPS_OP, 1))
+    add(c1, "opacity", ("P54:so-0.05", 1, EPS_OP), ("P65:next-0.47", EPS_OP, 1))  # 卡 09b：开场页换回深色挪到 N11 起飞后
     # 样片从 E 段开始，这张裁片一直在；全片里它要跟开场页一起在 A05 从下方滑上来，之前不露面
     c1["opacity"]["keys"][:0] = [{"t": "P01:came", "v": 0}, {"t": "P01:came+0.15", "v": 1}]
     c1["translateY"] = {"keys": [{"t": "P01:came", "v": 120.0}, {"t": "P01:came+0.7", "v": 0.0, "ease": "cubic"}]}
