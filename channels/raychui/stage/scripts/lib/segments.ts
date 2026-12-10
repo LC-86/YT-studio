@@ -4,13 +4,14 @@
 import {createHash} from "node:crypto";
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from "node:fs";
 import path from "node:path";
-import {RenderInternals, openBrowser, renderMedia} from "@remotion/renderer";
+import {RenderInternals, makeCancelSignal, openBrowser, renderMedia} from "@remotion/renderer";
 import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
 import type {VideoConfig} from "remotion/no-react";
 import {VERSION as REMOTION_VERSION} from "remotion/version";
 import {requireDisk} from "../../../../../tools/workdir/work-root";
 import {assetFile} from "./episode";
 import {PARTS_MANIFEST, SFX_MANIFEST, STAGE_MANIFEST, sha256File} from "./media";
+import type {QueueSlot} from "./render-queue";
 
 /** 一段的帧数（60 帧/秒下 1 分钟）。只在这里定义；环境变量只给测试调小。 */
 const SEGMENT_FRAMES = 3600;
@@ -35,6 +36,8 @@ export type SegmentJob = {
   browserOptions: BrowserOptions;
   frames: [number, number];
   concurrency: number;
+  /** 队列给的整片位置：报段数、听暂停请求 */
+  slot: QueueSlot;
   /** 最终成片路径；只用来认出同一输出的旧段 */
   out: string;
   /** 拼接结果先写到这里，核对过了由调用方改名成 out */
@@ -272,7 +275,7 @@ const verify = async (file: string, frames: number, fps: number, hasAudio: boole
 };
 
 export const renderSegments = async (job: SegmentJob): Promise<void> => {
-  const {composition, serveUrl, inputProps, browserOptions, concurrency, log} = job;
+  const {composition, serveUrl, inputProps, browserOptions, concurrency, slot, log} = job;
   const root = requireDisk(process.env.RAYCHUI_RENDER_SEGMENTS_DIR || DEFAULT_ROOT);
   mkdirSync(root, {recursive: true});
 
@@ -299,7 +302,8 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
       for (const f of [s.file, soundOf(s.file), recordOf(s.file)]) rmSync(f, {force: true});
     }
   }
-  const have = segments.filter((s) => s.done).length;
+  const count = () => segments.filter((s) => s.done).length;
+  const have = count();
   log(`已有 ${have}/${segments.length} 段，补渲 ${segments.length - have} 段`);
   let doneFrames = segments.reduce((n, s) => n + (s.done ? s.n : 0), 0);
   if (doneFrames) job.onProgress(doneFrames / total);
@@ -326,18 +330,52 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
     return (browser = await openBrowser("chrome", browserOptions));
   };
 
+  /** 让出位置等续渲。回来后核对一遍：暂停期间段文件可能被别的任务清掉，素材也可能改了 */
+  const stepAside = async () => {
+    await close();
+    log(`暂停：已完成 ${count()}/${segments.length} 段，让出渲染位置，原地等着续渲`);
+    await slot.yieldSlot();
+    if (sha(stable(await sources(job))) !== fingerprint) {
+      throw new Error("暂停期间数据、素材或代码变了，旧段不能接着用：重新提交这条渲染");
+    }
+    mkdirSync(dir, {recursive: true});
+    touch();
+    for (const s of segments) {
+      if (s.done && (await checkSegment(s.file, s.n))) {
+        s.done = false;
+        doneFrames -= s.n;
+      }
+    }
+    log(`接着渲：已有 ${count()}/${segments.length} 段`);
+  };
+
   try {
     const common = {composition, serveUrl, inputProps, ...browserOptions, concurrency};
-    for (const [i, s] of segments.entries()) {
-      if (s.done) continue;
+    slot.pausable();
+    slot.segments(count(), segments.length);
+    for (let s = segments.find((x) => !x.done); s; s = segments.find((x) => !x.done)) {
+      if (slot.pauseRequested()) {
+        await stepAside();
+        continue;
+      }
+      const i = segments.indexOf(s);
       const t = Date.now();
       const tmp = path.join(dir, `tmp-${process.pid}-${path.basename(s.file)}`);
       const sound = soundOf(tmp);
       // 和一口气渲时判断有没有音轨的规则一样：画面里挂了声音素材，Remotion 才会去取
       let hasAudio = false;
-      await renderMedia({
+      const puppeteerInstance = await open();
+      if (slot.pauseRequested() === "now") continue;
+      const {cancelSignal, cancel} = makeCancelSignal();
+      let cancelled = false;
+      slot.onPauseNow(() => {
+        cancelled = true;
+        cancel();
+      });
+      const rendering = renderMedia({
         ...common,
-        puppeteerInstance: await open(),
+        puppeteerInstance,
+        cancelSignal,
         codec: "h264",
         imageFormat: "jpeg",
         // 声音单独存成无损文件（编码由 .wav 扩展名定），视频里不带音轨；没声音的段存的是静音。
@@ -352,11 +390,23 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
         },
         onProgress: ({progress}) => job.onProgress((doneFrames + progress * s.n) / total),
       });
+      try {
+        await rendering;
+      } catch (err) {
+        if (!cancelled || stopping) throw err;
+        log(`第 ${i + 1}/${segments.length} 段放弃（立刻暂停）`);
+        for (const f of [tmp, sound]) rmSync(f, {force: true});
+        continue;
+      } finally {
+        slot.onPauseNow(() => {});
+      }
+      s.done = true;
       renameSync(sound, soundOf(s.file));
       renameSync(tmp, s.file);
       writeJson(recordOf(s.file), {frames: s.n, hasAudio, ...(await stamp(s.file)), audio: await stamp(soundOf(s.file)), finishedAt: new Date().toISOString()});
       doneFrames += s.n;
       touch();
+      slot.segments(count(), segments.length);
       log(`第 ${i + 1}/${segments.length} 段完成（帧 ${s.a}-${s.b}，${since(t)} 秒）`);
     }
     await close();

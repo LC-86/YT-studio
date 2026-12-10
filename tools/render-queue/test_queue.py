@@ -226,6 +226,139 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(len(self.status()["interrupted"]), 1)
         print("done 记完成、failed 1 记失败和退出码、没回报就断开记中断。", flush=True)
 
+    def peer(self, label):
+        """假的分段渲染：按 hold 协议应答的对端。"""
+        return self.hold(1801, label)
+
+    def line(self, holder, timeout=10):
+        ready, _, _ = select.select([holder.stdout], [], [], timeout)
+        self.assertTrue(ready, f"{timeout} 秒内工具没有发话")
+        return holder.stdout.readline().strip()
+
+    @staticmethod
+    def say(holder, text):
+        holder.stdin.write(text + "\n")
+        holder.stdin.flush()
+
+    def running(self, label):
+        holder = self.peer(label)
+        self.assertRegex(self.line(holder), r"^GRANTED ")
+        self.say(holder, "pausable")
+        self.say(holder, "segments 6 11")
+        ticket = self.wait_for(lambda: (c := self.status()["current"]) and c.get("pausable") and c)
+        return holder, ticket["id"]
+
+    def queued(self, label, count):
+        holder = self.peer(label)
+        self.wait_for(lambda: len(self.status()["waiting"]) == count)
+        return holder
+
+    def label(self):
+        current = self.status()["current"]
+        return current and current["label"]
+
+    def finish(self, holder):
+        self.say(holder, "done")
+        self.collect(holder)
+
+    def test_暂停后放行下一条(self):
+        a, a_id = self.running("A")
+        b = self.queued("B", 1)
+        self.call("pause")
+        self.assertEqual(self.line(a), "PAUSE")
+        self.say(a, "yielded")
+        self.assertRegex(self.line(b), r"^GRANTED ")
+        status = self.status()
+        self.assertEqual([(row["id"], row["segments"]) for row in status["paused"]], [(a_id, [6, 11])])
+        self.assertEqual(status["current"]["label"], "B")
+        self.assertFalse(status["waiting"])
+        self.assertIn("已完成 6/11 段", self.call("status").stdout)
+        self.assertIn("队列外 0", self.call("audit").stdout)
+        self.finish(b)
+        self.call("resume", a_id)
+        self.assertRegex(self.line(a), r"^GRANTED ")
+        self.finish(a)
+        print("暂停后放行下一条：A 让出，B 开始；A 记为已暂停 6/11 段。", flush=True)
+
+    def test_resume回队首(self):
+        a, a_id = self.running("A")
+        b = self.queued("B", 1)
+        self.call("pause", a_id)
+        self.line(a)
+        self.say(a, "yielded")
+        self.assertRegex(self.line(b), r"^GRANTED ")
+        c = self.queued("C", 1)
+        self.call("resume", a_id)
+        self.assertEqual([row["label"] for row in self.status()["waiting"]], ["A", "C"])
+        self.finish(b)
+        self.assertRegex(self.line(a), r"^GRANTED ")
+        self.assertEqual(self.label(), "A")
+        self.finish(a)
+        self.assertRegex(self.line(c), r"^GRANTED ")
+        self.finish(c)
+        print("resume 回队首：B → A → C。", flush=True)
+
+    def test_插队让一次路(self):
+        a, a_id = self.running("A")
+        b = self.queued("B", 1)
+        c = self.queued("C", 2)
+        b_id = self.status()["waiting"][0]["id"]
+        self.call("bump", b_id, "--now")
+        self.assertEqual(self.line(a), "PAUSE")
+        self.say(a, "yielded")
+        self.assertRegex(self.line(b), r"^GRANTED ")
+        self.assertEqual([row["label"] for row in self.status()["waiting"]], ["A", "C"])
+        self.assertFalse(self.status()["paused"])
+        self.finish(b)
+        self.assertRegex(self.line(a), r"^GRANTED ")
+        self.finish(a)
+        self.assertRegex(self.line(c), r"^GRANTED ")
+        self.finish(c)
+        print("bump --now 让一次路：B 先渲，A 自动接着渲，C 在后。", flush=True)
+
+    def test_暂停中被杀算中断(self):
+        a, a_id = self.running("A")
+        self.call("pause")
+        self.line(a)
+        self.say(a, "yielded")
+        self.wait_for(lambda: self.status().get("paused"))
+        a.kill()  # 只杀测试自己启动的排队工具。
+        a.communicate(timeout=10)
+        status = self.status()
+        self.assertEqual([row["id"] for row in status["interrupted"]], [a_id])
+        self.assertFalse(status["paused"])
+        b = self.peer("B")
+        self.assertRegex(self.line(b), r"^GRANTED ")
+        self.finish(b)
+        print("暂停中被杀：记中断，不留暂停票，不挡后面的。", flush=True)
+
+    def test_立刻暂停和暂停时关管道(self):
+        a, a_id = self.running("A")
+        self.call("pause")
+        self.assertEqual(self.line(a), "PAUSE")
+        self.call("pause", "--now")
+        self.assertEqual(self.line(a), "PAUSE NOW")
+        self.say(a, "yielded")
+        self.wait_for(lambda: self.status()["paused"])
+        a.stdin.close()  # 渲染进程自己退出
+        a.wait(timeout=12)
+        self.assertEqual([row["id"] for row in self.status()["interrupted"]], [a_id])
+        print("pause --now 发 PAUSE NOW；暂停中渲染进程退出记中断。", flush=True)
+
+    def test_不支持就明说(self):
+        a = self.spawn("run", "--label", "A", "--", "sleep", "3")
+        active = self.wait_for(lambda: self.status()["current"])
+        b = self.spawn("run", "--label", "B", "--", "true")
+        waiting = self.wait_for(lambda: self.status()["waiting"])
+        for args in (("pause",), ("pause", active["id"]), ("bump", waiting[0]["id"], "--now")):
+            refused = self.call(*args, check=False)
+            self.assertNotEqual(refused.returncode, 0, args)
+            self.assertIn("不能暂停", refused.stderr, args)
+        self.assertFalse(self.status()["paused"])
+        self.collect(a)
+        self.collect(b)
+        print("run 包着的任务：pause、bump --now 都拒绝并说明。", flush=True)
+
     def test_盘没挂载(self):
         result = self.call("status", check=False, env={
             **self.env, "RENDER_QUEUE_DIR": "/Volumes/render-queue-test-missing/runtime/queue",

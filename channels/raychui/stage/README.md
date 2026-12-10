@@ -62,7 +62,8 @@ npm test                                                        # 数据校验�
 - 段文件在 `/Volumes/MySSD/80-Runtime/render-segments/<数据指纹>/`，成片出来后删掉，7 天没用的自动清。
 - 数据、引用的素材、清单、打包出的代码或渲染设置有任何变化，旧段整体作废、全部重渲。
 - 画面各段直接拼、不重编码；声音每段另存无损文件，裁齐采样数后接起来，只压一次 AAC。拼完核对帧数、帧间隔和声画时长，不过就报错，不产出成片，段文件保留。
-- 退路：`RAYCHUI_RENDER_SEGMENTS=off` 整片一口气渲。
+- 要给别的渲染让路：`render-queue pause`（渲完当前段让出，进程原地等着）、`render-queue resume <编号>`；见 `tools/render-queue/README.md`「暂停」。
+- 退路：`RAYCHUI_RENDER_SEGMENTS=off` 整片一口气渲（这样渲的不能暂停）。
 
 例：重渲 v11（本机，约 30 秒）
 

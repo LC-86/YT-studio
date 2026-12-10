@@ -102,6 +102,41 @@ describe.skipIf(!MEDIA)("分段渲染", {timeout: 900_000}, () => {
     expect(segmentDirs()).toEqual([]);
   });
 
+  const rq = (...args: string[]) => {
+    const r = spawnSync(path.resolve(ROOT, "../../../tools/render-queue/render-queue"), args, {env, encoding: "utf8", timeout: 60_000});
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    return r.stdout;
+  };
+  const until = async (r: ReturnType<typeof render>, found: () => boolean) => {
+    const end = Date.now() + 300_000;
+    while (!found()) {
+      if (r.child.exitCode !== null || Date.now() > end) throw new Error(r.output());
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  };
+
+  for (const [how, args, when] of [
+    ["渲完当前段就让出", ["pause"], /第 1\/3 段完成/],
+    ["--now 放弃当前段", ["pause", "--now"], /第 1\/3 段完成[\s\S]*  [45]\d%/],
+  ] as const) {
+    it(`暂停（${how}），别的先跑完，续渲出整片`, async () => {
+      const out = path.join(tmp, "out.mp4");
+      const r = render(out, {frames: "0-359", extra: {RAYCHUI_RENDER_SEGMENT_FRAMES: "120"}});
+      await until(r, () => when.test(r.output()));
+      rq(...args);
+      await until(r, () => r.output().includes("让出渲染位置"));
+      if (args.length > 1) expect(r.output()).toContain("放弃（立刻暂停）");
+      const [paused] = JSON.parse(rq("status", "--json")).paused;
+      expect(paused.segments).toEqual([args.length > 1 ? 1 : 2, 3]);
+      expect(spawnSync("ps", ["-axww", "-o", "command="], {encoding: "utf8", maxBuffer: 1 << 24}).stdout.split("\n").filter((l) => l.includes(tmp) && /chrom/i.test(l))).toEqual([]);
+      rq("run", "--", "true");
+      rq("resume", paused.id);
+      expect(await r.done, r.output()).toBe(0);
+      expect(r.output()).toContain(`接着渲：已有 ${paused.segments[0]}/3 段`);
+      expect(frameCount(out)).toBe(360);
+    });
+  }
+
   it("被叫停时记中断、不留渲染浏览器", async () => {
     const r = render(path.join(tmp, "out.mp4"));
     const end = Date.now() + 300_000;

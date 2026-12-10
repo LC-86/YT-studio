@@ -25,6 +25,15 @@ export type QueueSlot = {
   progress: (percent: number) => void;
   /** 回报这次渲染的退出码（0 完成，非 0 失败）并放开位置；等持锁进程退出后返回 */
   release: (code: number) => Promise<void>;
+  /** 告诉队列这条能暂停（分段渲染的整片） */
+  pausable: () => void;
+  segments: (done: number, total: number) => void;
+  /** 队列要求暂停："soft" 渲完当前段，"now" 立刻 */
+  pauseRequested: () => "soft" | "now" | undefined;
+  /** 收到「立刻暂停」时调用 */
+  onPauseNow: (cancel: () => void) => void;
+  /** 让出整片位置（浏览器先关掉），原地等到队列重新放行 */
+  yieldSlot: () => Promise<void>;
 };
 
 const quote = (arg: string) => `'${arg.replaceAll("'", `'\\''`)}'`;
@@ -64,7 +73,23 @@ export const requestSlot = async (
     child.once("error", (err) => resolve(err.message));
     child.once("close", (code) => resolve(`退出码 ${code}`));
   });
-  const reply = new Promise<string>((resolve) => createInterface({input: child.stdout}).once("line", resolve));
+  let paused: "soft" | "now" | undefined;
+  let pauseNow: (() => void) | undefined;
+  let regranted: (() => void) | undefined;
+  let answer: (line: string) => void;
+  const reply = new Promise<string>((resolve) => (answer = resolve));
+  // 第一行是放行与否；之后只有暂停请求和让出后的再次放行
+  let awaitingGrant = true;
+  createInterface({input: child.stdout}).on("line", (line) => {
+    if (awaitingGrant) {
+      awaitingGrant = false;
+      answer(line);
+    } else if (line === "PAUSE") paused ??= "soft";
+    else if (line === "PAUSE NOW") {
+      paused = "now";
+      pauseNow?.();
+    } else if (line.startsWith("GRANTED ")) regranted?.();
+  });
   const first = await Promise.race([reply, closed.then(() => "")]);
 
   const granted = /^GRANTED \S+ (\d+)$/.exec(first);
@@ -83,6 +108,23 @@ export const requestSlot = async (
       release: async (code) => {
         child.stdin.end(granted ? (code === 0 ? "done\n" : `failed ${code}\n`) : "");
         await closed;
+      },
+      pausable: () => {
+        if (granted) child.stdin.write("pausable\n");
+      },
+      segments: (done, total) => {
+        if (granted) child.stdin.write(`segments ${done} ${total}\n`);
+      },
+      pauseRequested: () => paused,
+      onPauseNow: (cancel) => {
+        pauseNow = cancel;
+      },
+      yieldSlot: async () => {
+        paused = undefined;
+        const back = new Promise<undefined>((resolve) => (regranted = () => resolve(undefined)));
+        child.stdin.write("yielded\n");
+        const gone = await Promise.race([back, closed]);
+        if (gone !== undefined) throw new Error(`暂停中排队工具退出了（${gone}）：\n${errors.join("\n")}`);
       },
     },
   };

@@ -18,6 +18,10 @@ from workroot import require_disk
 
 DEFAULT_DIR = Path("/Volumes/MySSD/80-Runtime/render-queue")
 POLL_SECONDS = 5
+# 渲染中隔多久看一次有没有暂停请求
+PAUSE_POLL_SECONDS = 1
+# 暂停票的登记时间加上它：排在所有票后面。还没合入暂停功能的旧版工具照登记时间排队，也不会被暂停票挡住。
+PARKED = 1e12
 TERMINAL = {"完成", "失败", "中断", "已重提"}
 SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 
@@ -28,6 +32,33 @@ def try_lock(handle):
     except BlockingIOError:
         return False
     return True
+
+
+def rewrite(path, data):
+    """原地改票：换文件的话，原主人握着的是旧 inode 的锁。调用者持有登记锁。"""
+    with path.open("r+") as handle:
+        json.dump(data, handle, ensure_ascii=False)
+        handle.truncate()
+
+
+class Lines:
+    """按行读标准输入，可以限时等；等到暂停请求要能插话，不能用阻塞的 for line in sys.stdin。"""
+
+    def __init__(self):
+        self.buffer = b""
+        self.closed = False
+
+    def read(self, timeout):
+        """返回这段时间里收到的整行。"""
+        if not self.closed and select.select([sys.stdin], [], [], timeout)[0]:
+            chunk = os.read(sys.stdin.fileno(), 4096)
+            self.buffer += chunk
+            self.closed = not chunk
+        *lines, self.buffer = self.buffer.split(b"\n")
+        if self.closed and self.buffer:
+            lines.append(self.buffer)
+            self.buffer = b""
+        return [line.decode(errors="replace") for line in lines]
 
 
 def write_json(path, data):
@@ -46,9 +77,10 @@ class Queue:
         self.tickets = self.root / "tickets"
         self.lights = self.root / "light"
         self.preparing = self.root / "preparing"
+        self.pauses = self.root / "pause"
         self.current = self.root / "current.json"
         self.journal = self.root / "journal.jsonl"
-        for directory in (self.tickets, self.lights, self.preparing):
+        for directory in (self.tickets, self.lights, self.preparing, self.pauses):
             directory.mkdir(parents=True, exist_ok=True)
         self.fixture = os.environ.get("RENDER_QUEUE_PS_FIXTURE")
         if self.fixture and self.root == DEFAULT_DIR.resolve():
@@ -151,8 +183,10 @@ class Queue:
             "current": current,
             "waiting": [
                 {**ticket, "seconds": now - ticket["registered"]}
-                for ticket in live if not current or ticket["id"] != current["id"]
+                for ticket in live
+                if not ticket.get("paused") and (not current or ticket["id"] != current["id"])
             ],
+            "paused": [{**ticket, "seconds": now - ticket["paused_at"]} for ticket in live if ticket.get("paused")],
             "preparing": preparing, "outside": outside, "interrupted": interrupted, "recent": recent,
         }
 
@@ -190,19 +224,31 @@ class Queue:
         if nested:
             if hold:
                 print(f"GRANTED {inherited} {current['concurrency']}", flush=True)
-                self.hold(inherited)  # 结果由外层的 run 记
+                self.hold(inherited, Lines())  # 结果由外层的 run 记；锁在外层手里，不能暂停
                 return 0
             return run_command(command, cwd, inherited)
 
         with ticket_lock, (self.root / "slot.lock").open("a") as slot:
+            lines = Lines()
             try:
-                self.wait(ticket, slot, hold)
+                self.wait(ticket, slot, lines if hold else None)
                 if hold:
-                    print(f"GRANTED {ticket_id} {self.concurrency}", flush=True)
-                    code = self.hold(ticket_id)
+                    while True:
+                        print(f"GRANTED {ticket_id} {self.concurrency}", flush=True)
+                        code = self.hold(ticket_id, lines)
+                        if code != "yielded":
+                            break
+                        self.step_aside(ticket, slot)
+                        self.wait(ticket, slot, lines)
                 else:
                     code = run_command(command, cwd, ticket_id)
             except HoldClosed:
+                with self.transaction():
+                    # 让出过位置的是渲到一半的任务：没等到续渲就走了算中断
+                    if "started" in ticket:
+                        self.record("中断", id=ticket_id)
+                        path.unlink()
+                        (self.pauses / f"{ticket_id}.json").unlink(missing_ok=True)
                 return 0
             else:
                 with self.transaction():
@@ -213,81 +259,161 @@ class Queue:
                                     seconds=time.time() - ticket["started"], code=code)
                     self.current.unlink()
                     path.unlink()
+                    (self.pauses / f"{ticket_id}.json").unlink(missing_ok=True)
                 return 0 if hold else code
 
-    def wait(self, ticket, slot, hold):
+    def step_aside(self, ticket, slot):
+        """渲染进程渲完当前段让出了：放开整片锁，票和票锁留着。"""
+        ticket_id = ticket["id"]
+        request = self.pauses / f"{ticket_id}.json"
+        with self.transaction():
+            current, _ = self.snapshot()
+            requeue = request.exists() and json.loads(request.read_text())["requeue"]
+            request.unlink(missing_ok=True)
+            ticket.update(pausable=True, segments=current.get("segments"))
+            if not requeue:
+                ticket.update(paused=True, paused_at=time.time(), queued_at=ticket["registered"],
+                              registered=PARKED + ticket["registered"])
+            rewrite(self.tickets / f"{ticket_id}.json", ticket)
+            self.record("让出" if requeue else "暂停", id=ticket_id)
+            self.current.unlink()
+            fcntl.flock(slot, fcntl.LOCK_UN)
+
+    def wait(self, ticket, slot, lines):
+        """排到整片位置才返回；lines 是 hold 调用方的标准输入，run 没有。"""
         next_notice = 0
         while True:
             with self.transaction():
                 current, live = self.snapshot()
-                ahead = next(index for index, entry in enumerate(live) if entry["id"] == ticket["id"])
-                # 在渲票不参加排序，bump 的第一张仍要等槽锁。
-                if current:
-                    waiting = [entry for entry in live if entry["id"] != current["id"]]
-                    ahead = 1 + next(index for index, entry in enumerate(waiting) if entry["id"] == ticket["id"])
-                if ahead == 0 and try_lock(slot):
-                    _, outside = self.scan(current, live)
-                    if not outside:
-                        started = time.time()
-                        ticket.update(started=started, progress=0, progress_at=started,
-                                      concurrency=self.concurrency)
-                        write_json(self.current, ticket)
-                        self.record("开渲", id=ticket["id"])
-                        return
-                    fcntl.flock(slot, fcntl.LOCK_UN)
-                now = time.monotonic()
-                if now >= next_notice:
-                    print(f"排队中，前面 {ahead} 条", file=sys.stderr, flush=True)
-                    next_notice = now + 60
-            if hold:
-                self.wait_for_input_close()
+                entry = next(entry for entry in live if entry["id"] == ticket["id"])
+                if not entry.get("paused"):
+                    # 在渲票和暂停票不参加排序；bump 的第一张仍要等槽锁。
+                    queue = [other["id"] for other in live
+                             if not other.get("paused") and (not current or other["id"] != current["id"])]
+                    ahead = queue.index(ticket["id"]) + bool(current)
+                    if ahead == 0 and try_lock(slot):
+                        _, outside = self.scan(current, live)
+                        if not outside:
+                            started = time.time()
+                            ticket.pop("paused", None)
+                            ticket.update(registered=entry["registered"], started=started, progress=0,
+                                          progress_at=started, concurrency=self.concurrency)
+                            write_json(self.current, ticket)
+                            self.record("开渲", id=ticket["id"])
+                            return
+                        fcntl.flock(slot, fcntl.LOCK_UN)
+                    now = time.monotonic()
+                    if now >= next_notice:
+                        print(f"排队中，前面 {ahead} 条", file=sys.stderr, flush=True)
+                        next_notice = now + 60
+            if lines:
+                self.wait_for_input_close(lines)
             else:
                 time.sleep(POLL_SECONDS)
 
     @staticmethod
-    def wait_for_input_close():
+    def wait_for_input_close(lines):
         # GRANTED 前调用方不发送进度，但可能退出并关闭管道。
         deadline = time.monotonic() + POLL_SECONDS
-        remaining = POLL_SECONDS
-        while remaining > 0:
-            readable, _, _ = select.select([sys.stdin], [], [], remaining)
-            if not readable:
-                return
-            if not os.read(sys.stdin.fileno(), 4096):
+        while (remaining := deadline - time.monotonic()) > 0:
+            lines.read(remaining)
+            if lines.closed:
                 raise HoldClosed()
-            remaining = deadline - time.monotonic()
 
-    def hold(self, ticket_id):
-        """读调用方的进度，直到它关掉管道；返回它回报的退出码，没回报（崩了、被杀）返回 None。"""
+    def hold(self, ticket_id, lines):
+        """听调用方的话直到它关掉管道，返回它回报的退出码，没回报（崩了、被杀）返回 None。
+        期间有暂停请求就转告它；它回 yielded 时返回 "yielded"。"""
         code = None
-        for line in sys.stdin:
-            fields = line.split()
-            if fields == ["done"]:
-                code = 0
-            elif len(fields) == 2 and fields[0] == "failed" and fields[1].isdigit():
-                code = int(fields[1])
-            if len(fields) != 2 or fields[0] != "progress":
-                continue
-            try:
-                progress = float(fields[1].rstrip("%"))
-            except ValueError:
-                continue
-            if not 0 <= progress <= 100:
-                continue
+        told = None
+        request = self.pauses / f"{ticket_id}.json"
+        while True:
+            received = lines.read(PAUSE_POLL_SECONDS)
+            for line in received:
+                fields = line.split()
+                if fields == ["yielded"]:
+                    return "yielded"
+                if fields == ["done"]:
+                    code = 0
+                elif len(fields) == 2 and fields[0] == "failed" and fields[1].isdigit():
+                    code = int(fields[1])
+                elif fields == ["pausable"]:
+                    self.update_current(ticket_id, pausable=True)
+                elif len(fields) == 3 and fields[0] == "segments" and fields[1].isdigit() and fields[2].isdigit():
+                    self.update_current(ticket_id, segments=[int(fields[1]), int(fields[2])])
+                elif len(fields) == 2 and fields[0] == "progress":
+                    try:
+                        progress = float(fields[1].rstrip("%"))
+                    except ValueError:
+                        continue
+                    if 0 <= progress <= 100:
+                        self.update_current(ticket_id, progress=progress)
+            if lines.closed:
+                return code
             with self.transaction():
-                current, _ = self.snapshot()
-                if current and current["id"] == ticket_id and progress != current["progress"]:
-                    current.update(progress=progress, progress_at=time.time())
-                    write_json(self.current, current)
-        return code
+                wanted = None
+                if request.exists():
+                    wanted = "PAUSE NOW" if json.loads(request.read_text())["now"] else "PAUSE"
+            if wanted and wanted != told:
+                print(wanted, flush=True)
+                told = wanted
 
-    def bump(self, ticket_id):
+    def update_current(self, ticket_id, **fields):
+        with self.transaction():
+            current, _ = self.snapshot()
+            if not current or current["id"] != ticket_id:
+                return
+            if all(current.get(key) == value for key, value in fields.items()):
+                return
+            current.update(fields)
+            if "progress" in fields:
+                current["progress_at"] = time.time()
+            write_json(self.current, current)
+
+    def request_pause(self, current, now, requeue):
+        """调用者持有登记锁。"""
+        if not current.get("pausable"):
+            raise ValueError(f"{current['id']}（{current['episode']}）不能暂停：只有分段渲染中的整片可以"
+                             "（被 render-queue run 包着的命令、PNG 序列、还没开始分段的都不行）")
+        write_json(self.pauses / f"{current['id']}.json", {"now": now, "requeue": requeue})
+
+    def pause(self, ticket_id, now):
+        with self.transaction():
+            current, _ = self.snapshot()
+            if not current:
+                raise ValueError("没有在渲的任务")
+            if ticket_id and ticket_id != current["id"]:
+                raise ValueError(f"只能暂停在渲的那条（现在是 {current['id']}），{ticket_id} 不能暂停")
+            self.request_pause(current, now, requeue=False)
+        when = "立刻放弃当前段" if now else "渲完当前这一段就让出"
+        print(f"已请它暂停：{current['id']}（{when}）。接着渲用 resume {current['id']}")
+        return 0
+
+    def resume(self, ticket_id):
+        with self.transaction():
+            _, live = self.snapshot()
+            ticket = next((ticket for ticket in live if ticket["id"] == ticket_id and ticket.get("paused")), None)
+            if not ticket:
+                raise ValueError(f"{ticket_id} 不在暂停中")
+            ticket.update(paused=False, registered=ticket.pop("queued_at"))
+            rewrite(self.tickets / f"{ticket_id}.json", ticket)
+            self.record("提到队首", id=ticket_id)
+        print(f"已回到队首：{ticket_id}")
+        return 0
+
+    def bump(self, ticket_id, now=False):
         with self.transaction():
             current, live = self.snapshot()
             if current and current["id"] == ticket_id:
                 raise ValueError(f"{ticket_id} 已在渲染")
-            if not any(ticket["id"] == ticket_id for ticket in live):
+            ticket = next((ticket for ticket in live if ticket["id"] == ticket_id), None)
+            if not ticket:
                 raise ValueError(f"找不到等待票 {ticket_id}")
+            if ticket.get("paused"):
+                raise ValueError(f"{ticket_id} 暂停中，用 resume 让它回队首")
+            if now and current:
+                # 让路的那条也提一次，排在被提的这条后面
+                self.request_pause(current, now=False, requeue=True)
+                self.record("提到队首", id=current["id"])
             # 不能替换票文件，否则原主人握着的是旧 inode 的锁。
             self.record("提到队首", id=ticket_id)
         print(f"已提到队首：{ticket_id}")
@@ -349,6 +475,10 @@ def show_status(status):
               f" ｜等了 {ticket['seconds']:.0f} 秒")
     for marker in status["preparing"]:
         print(f"准备中（还没排队）：{marker['label']} ｜{marker['workspace']}")
+    for ticket in status["paused"]:
+        done = f"已完成 {ticket['segments'][0]}/{ticket['segments'][1]} 段" if ticket.get("segments") else ""
+        print(f"暂停：{ticket['id']} ｜{ticket['episode']} ｜{ticket['workspace']} ｜{done}"
+              f" ｜停了 {ticket['seconds']:.0f} 秒")
     print("队列外渲染：" if status["outside"] else "队列外渲染：无")
     for row in status["outside"]:
         print(f"  {row['pid']} ｜{row['workspace']}")
@@ -431,7 +561,13 @@ def main():
     hold.add_argument("--frames", type=int, required=True)
     actions.add_parser("status", help="查看状态").add_argument("--json", action="store_true")
     actions.add_parser("audit", help="检查整片进程和工作区")
-    actions.add_parser("bump", help="将等待票提到最前").add_argument("id")
+    bump = actions.add_parser("bump", help="将等待票提到最前")
+    bump.add_argument("id")
+    bump.add_argument("--now", action="store_true", help="在渲的那条让一次路，之后自动接着渲")
+    pause = actions.add_parser("pause", help="让在渲的整片渲完当前段后让出位置")
+    pause.add_argument("id", nargs="?")
+    pause.add_argument("--now", action="store_true", help="不等当前段渲完")
+    actions.add_parser("resume", help="让暂停的任务回到队首").add_argument("id")
     retry = actions.add_parser("rerun", help="重新提交任务")
     choice = retry.add_mutually_exclusive_group(required=True)
     choice.add_argument("id", nargs="?")
@@ -474,7 +610,11 @@ def main():
         if args.action == "audit":
             return audit(queue)
         if args.action == "bump":
-            return queue.bump(args.id)
+            return queue.bump(args.id, args.now)
+        if args.action == "pause":
+            return queue.pause(args.id, args.now)
+        if args.action == "resume":
+            return queue.resume(args.id)
         return rerun(queue, args)
     except QueueSignal as error:
         return 128 + error.signum

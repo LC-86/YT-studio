@@ -31,6 +31,7 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 - **主编审片后提交的修改需要整片重渲时，提交渲染后立刻 `tools/render-queue/render-queue bump <编号>`**，插到正在渲的那条后面，不打断当前条。这次返修之后成片检查发起的全长对照渲染，排上队后也照样 `bump`。
 - **机器检查打回、主编还没看过的重渲，不 `bump`，排队尾。**
 - 编号在 `status` 的排队列表里。打包完才登记，所以等渲染日志出现「排队中」再查；没出现「排队中」就开渲的不用 `bump`。
+- 在渲的整片要给别的让路用 `pause` / `resume` / `bump <编号> --now`，不杀进程。只对画布底座的分段整片（超过 1 分钟）有效；
 - 工作区的底座还没带排队（`audit` 列为「未带排队」）时，先合入主分支；暂时合不了的，用主目录那份包着跑：`/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/tools/render-queue/render-queue run --label <期名> --out <成片.mp4> -- npm run render -- …`。
 
 | 要做什么 | 命令（在仓库根运行） |
@@ -38,6 +39,8 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 | 看在渲、排队、中断的任务和进度 | `tools/render-queue/render-queue status` |
 | 查有没有队列外的整片渲染、哪些工作区没带排队 | `tools/render-queue/render-queue audit`（有队列外整片时退出码 1） |
 | 把排队中的一条提到队首 | `tools/render-queue/render-queue bump <编号>` |
+| 让在渲的整片让路、再接着渲 | `tools/render-queue/render-queue pause [编号] [--now]`、`resume <编号>` |
+| 插队并让在渲的让一次路（它自动接着渲） | `tools/render-queue/render-queue bump <编号> --now` |
 | 电脑或 Orca 重启后恢复中断的任务 | 先看 `status`，确认列出的中断任务都还要渲，再 `tools/render-queue/render-queue rerun --interrupted`；只恢复一条用 `rerun <编号>` |
 
 ## 开工前检查
