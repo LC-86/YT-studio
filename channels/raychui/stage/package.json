@@ -42,7 +42,6 @@
     "anchors": "tsx scripts/anchors.ts",
     "caption-glyphs": "tsx scripts/caption-glyphs.ts",
     "captions": "tsx scripts/captions.ts",
-    "fasttrack": "tsx scripts/fasttrack.ts",
     "raf-probe": "tsx scripts/raf-probe.ts"
   },
   "allowScripts": {

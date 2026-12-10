@@ -28,7 +28,6 @@ run_groups() {
   "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 提示词检查 prompts_check "prompts/ 里没有要求真实复测、录屏、截图的指令" prompts/ tools/check-prompts/
   "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/stage/zig/CATALOG.md
-  "$register" 快轨计时 fasttrack_timing "计时记录与 M1–M5 指标的测试" tools/fasttrack-timing/
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
@@ -310,7 +309,6 @@ youtube_research() {
   (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
   node --test tools/youtube-research/test/*.test.mjs
 }
-fasttrack_timing() { python3 -B -m unittest discover -s tools/fasttrack-timing; }
 storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
 render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 zig_lib() { "$RAY/zig/zig" test; }

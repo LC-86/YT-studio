@@ -467,7 +467,7 @@ export const routeSchema = z.strictObject({
   /** front 可省：前景小炸（片尾结束语）。见说明「前景小炸」 */
   front: front.optional(),
   /** end 可省：播到这一时刻收住（末尾 3 帧淡出），交“开头部分”时让旁白停在句末。at 可省：从这一时刻开始播（默认 0）。
-   *  from 可省：从录音的第几秒开始取（要和 at 一起写；快轨剪短口播长停顿时把一条录音分几段接上） */
+   *  from 可省：从录音的第几秒开始取（要和 at 一起写；剪短口播长停顿时把一条录音分几段接上） */
   audio: z
     .array(
       z

@@ -1,0 +1,1673 @@
+{
+ "metrics": {
+  "words": 2134,
+  "transcriptWords": 2150,
+  "missing": 0,
+  "replaced": 26,
+  "extra": 1,
+  "missingRate": 0,
+  "replacedRate": 0.01218369259606373,
+  "extraRate": 0.00046511627906976747,
+  "longestInterpolationWords": 0,
+  "longestInterpolationSeconds": 0
+ },
+ "byParagraph": [
+  {
+   "id": "P01",
+   "words": 30,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P02",
+   "words": 47,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P03",
+   "words": 54,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P04",
+   "words": 55,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P05",
+   "words": 35,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P06",
+   "words": 60,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P07",
+   "words": 63,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P08",
+   "words": 88,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P09",
+   "words": 77,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P10",
+   "words": 74,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P11",
+   "words": 83,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.024096385542168676,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P12",
+   "words": 16,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P13",
+   "words": 87,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P14",
+   "words": 101,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.019801980198019802,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P15",
+   "words": 77,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.025974025974025976,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P16",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P17",
+   "words": 74,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P18",
+   "words": 67,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P19",
+   "words": 67,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.014925373134328358,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P20",
+   "words": 67,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P21",
+   "words": 96,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P22",
+   "words": 80,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P23",
+   "words": 78,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.01282051282051282,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P24",
+   "words": 81,
+   "missing": 0,
+   "replaced": 4,
+   "extra": 1,
+   "missingRate": 0,
+   "replacedRate": 0.04938271604938271,
+   "extraRate": 0.012345679012345678,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P25",
+   "words": 87,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P26",
+   "words": 91,
+   "missing": 0,
+   "replaced": 6,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.06593406593406594,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P27",
+   "words": 56,
+   "missing": 0,
+   "replaced": 3,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.05357142857142857,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P28",
+   "words": 48,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.020833333333333332,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P29",
+   "words": 61,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.03278688524590164,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P30",
+   "words": 59,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P31",
+   "words": 56,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P32",
+   "words": 41,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P33",
+   "words": 38,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.05263157894736842,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  }
+ ],
+ "failures": [],
+ "interpolations": [],
+ "changes": [
+  {
+   "kind": "split",
+   "script": 96,
+   "spoken": 96,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P03",
+   "expected": [
+    "made-up"
+   ],
+   "heard": [
+    {
+     "text": "made",
+     "start": 30.14,
+     "end": 30.34
+    },
+    {
+     "text": "up",
+     "start": 30.34,
+     "end": 30.5
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 216,
+   "spoken": 217,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P05",
+   "expected": [
+    "google.com"
+   ],
+   "heard": [
+    {
+     "text": "google",
+     "start": 70.28,
+     "end": 70.5
+    },
+    {
+     "text": ".com",
+     "start": 70.5,
+     "end": 71.06
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 625,
+   "spoken": 627,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P11",
+   "expected": [
+    "Three."
+   ],
+   "heard": [
+    {
+     "text": "3.",
+     "start": 206.98,
+     "end": 207.2
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 629,
+   "spoken": 631,
+   "scriptCount": 1,
+   "spokenCount": 3,
+   "paragraph": "P11",
+   "expected": [
+    "easy-to-remember"
+   ],
+   "heard": [
+    {
+     "text": "easy",
+     "start": 208.54,
+     "end": 208.7
+    },
+    {
+     "text": "-to",
+     "start": 208.7,
+     "end": 208.84
+    },
+    {
+     "text": "-remember",
+     "start": 208.84,
+     "end": 209.2
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 640,
+   "spoken": 644,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P11",
+   "expected": [
+    "dot-com"
+   ],
+   "heard": [
+    {
+     "text": ".com",
+     "start": 212.16,
+     "end": 212.66
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 763,
+   "spoken": 767,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P13",
+   "expected": [
+    "non-technical"
+   ],
+   "heard": [
+    {
+     "text": "non",
+     "start": 251.52,
+     "end": 251.7
+    },
+    {
+     "text": "-technical",
+     "start": 251.7,
+     "end": 252.28
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 770,
+   "spoken": 775,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P14",
+   "expected": [
+    "two:"
+   ],
+   "heard": [
+    {
+     "text": "2.",
+     "start": 255.2,
+     "end": 255.5
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 857,
+   "spoken": 862,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P14",
+   "expected": [
+    "afterward"
+   ],
+   "heard": [
+    {
+     "text": "afterwards",
+     "start": 284.26,
+     "end": 284.66
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 871,
+   "spoken": 876,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P15",
+   "expected": [
+    "three:"
+   ],
+   "heard": [
+    {
+     "text": "3,",
+     "start": 288.3,
+     "end": 288.6
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 881,
+   "spoken": 886,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P15",
+   "expected": [
+    "two"
+   ],
+   "heard": [
+    {
+     "text": "2",
+     "start": 292.28,
+     "end": 292.5
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 887,
+   "spoken": 892,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P15",
+   "expected": [
+    "ready-made"
+   ],
+   "heard": [
+    {
+     "text": "ready",
+     "start": 293.84,
+     "end": 294.02
+    },
+    {
+     "text": "-made",
+     "start": 294.02,
+     "end": 294.2
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 950,
+   "spoken": 956,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P16",
+   "expected": [
+    "\"one-click"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 315.7,
+     "end": 316.02
+    },
+    {
+     "text": "click",
+     "start": 316.02,
+     "end": 316.32
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 994,
+   "spoken": 1001,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P17",
+   "expected": [
+    "back",
+    "end?"
+   ],
+   "heard": [
+    {
+     "text": "backend?",
+     "start": 331.08,
+     "end": 331.46
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1185,
+   "spoken": 1191,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P19",
+   "expected": [
+    "one"
+   ],
+   "heard": [
+    {
+     "text": "1",
+     "start": 393.32,
+     "end": 393.54
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1224,
+   "spoken": 1230,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P20",
+   "expected": [
+    "back-end"
+   ],
+   "heard": [
+    {
+     "text": "back",
+     "start": 406.26,
+     "end": 406.58
+    },
+    {
+     "text": "-end",
+     "start": 406.58,
+     "end": 406.72
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1317,
+   "spoken": 1324,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P21",
+   "expected": [
+    "Next.js."
+   ],
+   "heard": [
+    {
+     "text": "Next",
+     "start": 437.12,
+     "end": 437.38
+    },
+    {
+     "text": ".js.",
+     "start": 437.38,
+     "end": 437.88
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1422,
+   "spoken": 1430,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P22",
+   "expected": [
+    "Node.js."
+   ],
+   "heard": [
+    {
+     "text": "Node",
+     "start": 469.84,
+     "end": 470.06
+    },
+    {
+     "text": ".js.",
+     "start": 470.06,
+     "end": 470.56
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1472,
+   "spoken": 1481,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P23",
+   "expected": [
+    "it's"
+   ],
+   "heard": [
+    {
+     "text": "its",
+     "start": 486.1,
+     "end": 486.36
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1473,
+   "spoken": 1482,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P23",
+   "expected": [
+    "full-stack."
+   ],
+   "heard": [
+    {
+     "text": "full",
+     "start": 486.36,
+     "end": 486.58
+    },
+    {
+     "text": "stack.",
+     "start": 486.58,
+     "end": 486.86
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1517,
+   "spoken": 1527,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P24",
+   "expected": [
+    "three:"
+   ],
+   "heard": [
+    {
+     "text": "3.",
+     "start": 501.34,
+     "end": 501.64
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1526,
+   "spoken": 1536,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P24",
+   "expected": [
+    "twenty-four"
+   ],
+   "heard": [
+    {
+     "text": "24",
+     "start": 504.06,
+     "end": 504.42
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1527,
+   "spoken": 1537,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P24",
+   "expected": [
+    "seven,"
+   ],
+   "heard": [
+    {
+     "text": "-7",
+     "start": 504.42,
+     "end": 504.8
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1534,
+   "spoken": 1544,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P24",
+   "expected": [
+    "always-on"
+   ],
+   "heard": [
+    {
+     "text": "always",
+     "start": 506.84,
+     "end": 507.2
+    },
+    {
+     "text": "-on",
+     "start": 507.2,
+     "end": 507.48
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1551,
+   "spoken": 1562,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P24",
+   "expected": [
+    "long-running"
+   ],
+   "heard": [
+    {
+     "text": "long",
+     "start": 512.4,
+     "end": 512.66
+    },
+    {
+     "text": "-running",
+     "start": 512.66,
+     "end": 512.86
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1559,
+   "spoken": 1571,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P24",
+   "expected": [],
+   "heard": [
+    {
+     "text": "10",
+     "start": 515.2,
+     "end": 515.4
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1559,
+   "spoken": 1572,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P24",
+   "expected": [
+    "ten-plus"
+   ],
+   "heard": [
+    {
+     "text": "plus",
+     "start": 515.4,
+     "end": 515.62
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1692,
+   "spoken": 1705,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "One."
+   ],
+   "heard": [
+    {
+     "text": "1.",
+     "start": 559.08,
+     "end": 559.7
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1708,
+   "spoken": 1721,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "back",
+    "end."
+   ],
+   "heard": [
+    {
+     "text": "backend.",
+     "start": 564.58,
+     "end": 564.9
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1710,
+   "spoken": 1722,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "Two."
+   ],
+   "heard": [
+    {
+     "text": "2.",
+     "start": 565.32,
+     "end": 565.56
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1720,
+   "spoken": 1732,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P26",
+   "expected": [
+    "full-stack"
+   ],
+   "heard": [
+    {
+     "text": "full",
+     "start": 569.14,
+     "end": 569.32
+    },
+    {
+     "text": "stack",
+     "start": 569.32,
+     "end": 569.56
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1724,
+   "spoken": 1737,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "Next.js."
+   ],
+   "heard": [
+    {
+     "text": "Next",
+     "start": 570.6,
+     "end": 570.8
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1725,
+   "spoken": 1738,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "Three."
+   ],
+   "heard": [
+    {
+     "text": ".js3.",
+     "start": 570.8,
+     "end": 571.42
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1740,
+   "spoken": 1753,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "three"
+   ],
+   "heard": [
+    {
+     "text": "3",
+     "start": 576,
+     "end": 576.2
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1742,
+   "spoken": 1755,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P26",
+   "expected": [
+    "five"
+   ],
+   "heard": [
+    {
+     "text": "5",
+     "start": 576.36,
+     "end": 576.58
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1781,
+   "spoken": 1794,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P27",
+   "expected": [
+    "three"
+   ],
+   "heard": [
+    {
+     "text": "3",
+     "start": 588.12,
+     "end": 588.36
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1785,
+   "spoken": 1798,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P27",
+   "expected": [
+    "three"
+   ],
+   "heard": [
+    {
+     "text": "3",
+     "start": 589.74,
+     "end": 589.94
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1792,
+   "spoken": 1805,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P27",
+   "expected": [
+    "one:"
+   ],
+   "heard": [
+    {
+     "text": "1.",
+     "start": 591.78,
+     "end": 592.12
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1825,
+   "spoken": 1838,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P27",
+   "expected": [
+    "built-in"
+   ],
+   "heard": [
+    {
+     "text": "built",
+     "start": 603.2,
+     "end": 603.42
+    },
+    {
+     "text": "-in",
+     "start": 603.42,
+     "end": 603.58
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1828,
+   "spoken": 1842,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P27",
+   "expected": [
+    "back",
+    "end"
+   ],
+   "heard": [
+    {
+     "text": "backend",
+     "start": 604.28,
+     "end": 604.66
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1832,
+   "spoken": 1845,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P28",
+   "expected": [
+    "two:"
+   ],
+   "heard": [
+    {
+     "text": "2.",
+     "start": 606.16,
+     "end": 606.48
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1834,
+   "spoken": 1847,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P28",
+   "expected": [
+    "full-stack"
+   ],
+   "heard": [
+    {
+     "text": "full",
+     "start": 607.42,
+     "end": 607.72
+    },
+    {
+     "text": "stack",
+     "start": 607.72,
+     "end": 608.02
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1859,
+   "spoken": 1873,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P28",
+   "expected": [
+    "full-stack"
+   ],
+   "heard": [
+    {
+     "text": "full",
+     "start": 615.6,
+     "end": 615.86
+    },
+    {
+     "text": "stack",
+     "start": 615.86,
+     "end": 616.14
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1862,
+   "spoken": 1877,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P28",
+   "expected": [
+    "Next.js."
+   ],
+   "heard": [
+    {
+     "text": "Next",
+     "start": 617.26,
+     "end": 617.56
+    },
+    {
+     "text": ".js,",
+     "start": 617.56,
+     "end": 618.1
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1880,
+   "spoken": 1896,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P29",
+   "expected": [
+    "three:"
+   ],
+   "heard": [
+    {
+     "text": "3.",
+     "start": 624.08,
+     "end": 624.4
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1881,
+   "spoken": 1897,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P29",
+   "expected": [
+    "always-on"
+   ],
+   "heard": [
+    {
+     "text": "Always",
+     "start": 624.76,
+     "end": 625.18
+    },
+    {
+     "text": "on",
+     "start": 625.18,
+     "end": 625.38
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1896,
+   "spoken": 1913,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P29",
+   "expected": [
+    "long-running"
+   ],
+   "heard": [
+    {
+     "text": "long",
+     "start": 629.3,
+     "end": 629.58
+    },
+    {
+     "text": "running",
+     "start": 629.58,
+     "end": 629.92
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1906,
+   "spoken": 1924,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P29",
+   "expected": [
+    "chat",
+    "room."
+   ],
+   "heard": [
+    {
+     "text": "chatroom,",
+     "start": 633.3,
+     "end": 633.84
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1911,
+   "spoken": 1928,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P29",
+   "expected": [
+    "back",
+    "end"
+   ],
+   "heard": [
+    {
+     "text": "backend",
+     "start": 634.84,
+     "end": 635.26
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1915,
+   "spoken": 1931,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P29",
+   "expected": [
+    "two."
+   ],
+   "heard": [
+    {
+     "text": "2.",
+     "start": 635.92,
+     "end": 636.22
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 2114,
+   "spoken": 2130,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P33",
+   "expected": [
+    "One"
+   ],
+   "heard": [
+    {
+     "text": "1",
+     "start": 701.46,
+     "end": 702.24
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 2117,
+   "spoken": 2133,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P33",
+   "expected": [
+    "two?"
+   ],
+   "heard": [
+    {
+     "text": "2?",
+     "start": 702.78,
+     "end": 703
+    }
+   ]
+  }
+ ],
+ "reflowed": [
+  "Sam built an app with Claude Code, sent a friend the link, and it wouldn't open.",
+  "On Sam's laptop, it works perfectly.",
+  "On the friend's phone, it won't even load.",
+  "The link itself was the problem.",
+  "By the end, you'll know how to deploy an app like this, so anyone can open it.",
+  "No coding background needed.",
+  "And the setup that finally fits Sam's app?",
+  "A computer that's switched off most of the time.",
+  "We'll get there.",
+  "So why does a link work on one screen and fail on another?",
+  "Let's replay it.",
+  "Sam is a made-up example, but this happens to beginners all the time.",
+  "It's a small budgeting tool.",
+  "You log in, you record what you spend, and one button asks AI to explain where this month's money went.",
+  "Every time Sam finishes a change, Claude Code starts the app on the laptop.",
+  "A browser tab pops open.",
+  "The address bar says localhost 3000.",
+  "Localhost just means this device.",
+  "Sam copies that, sends it to a friend, and waits for the compliments.",
+  "The friend taps it on their phone.",
+  "\"This site can't be reached.\"",
+  "This is one of the most common first mistakes for people building with AI.",
+  "We're used to copying an address and sharing it.",
+  "But localhost 3000 and an address like google.com are completely different things.",
+  "Localhost is the computer you're sitting at right now.",
+  "When you type it in, the browser doesn't go out to the internet at all.",
+  "It turns around and asks its own computer: is anything open behind door 3000?",
+  "On Sam's laptop, the answer is yes.",
+  "That's the app Claude Code started in the terminal.",
+  "Close the terminal, and it's gone.",
+  "Now run the same thing on the friend's phone.",
+  "Their browser makes exactly the same move.",
+  "It asks the phone itself: is anything open behind door 3000?",
+  "But that phone has never seen Sam's app.",
+  "So nothing loads.",
+  "Localhost isn't your app's public address.",
+  "It's more like a note to the device itself.",
+  "Whoever opens the link, their browser asks their own device.",
+  "So what if Sam just zips up the whole project folder and sends that instead?",
+  "A developer friend could download the code and run it themselves.",
+  "But that's the engineer's way.",
+  "They'd have to install the right tools, install all the packages, and ask Sam for the API keys.",
+  "An API key is basically a password that lets a program use a service, like an AI model.",
+  "What Sam actually wants is different.",
+  "Someone with zero tech background taps a link, installs nothing, and just starts using it.",
+  "So what's the gap between those two?",
+  "It's called deploying, and it sounds like something only professional engineers do.",
+  "It's much simpler than that.",
+  "Think of coding on your own computer as cooking in your home kitchen.",
+  "You make an amazing dish.",
+  "You love it.",
+  "But as long as it stays in your kitchen, nobody else in the world gets a bite.",
+  "Deploying means walking out the door and opening a real restaurant on a busy street.",
+  "And opening that restaurant takes exactly three things.",
+  "One.",
+  "Rent a storefront that never closes.",
+  "In tech terms, that's a server in the cloud that stays on all the time.",
+  "A server is just a computer that runs programs for other people.",
+  "Your laptop gets closed.",
+  "It goes in your bag.",
+  "But your users might show up at midnight, or from the other side of the planet.",
+  "So that machine has to stay awake.",
+  "Two.",
+  "Move your kitchen in.",
+  "The pots, the sauces, the ingredients.",
+  "Then make sure the dish tastes the same in the new place.",
+  "That means moving your code, the environment it needs to run, and your API keys to that remote server.",
+  "Three.",
+  "Hang a bright, easy-to-remember sign out front.",
+  "That's a fixed public address, like a dot-com any browser in the world can follow to your app.",
+  "Rent the space, move the kitchen, hang the sign.",
+  "Together, that's what we call deploying.",
+  "Most people watching this aren't subscribed yet.",
+  "If you want the next breakdown, it's one click.",
+  "So where do you get a computer that never sleeps?",
+  "There are three ways to get one.",
+  "Way one: run a machine at home.",
+  "Say, a laptop or a mini PC that never sleeps.",
+  "Technically, that works.",
+  "But one power cut or one internet hiccup, and your site is down until you fix it yourself.",
+  "Worse, you're letting strangers connect to your own computer.",
+  "That puts your personal device and your home network right out on the public internet.",
+  "For a non-technical person, that's hassle plus risk.",
+  "Way two: rent an empty server in the cloud.",
+  "People call this a VPS, a virtual private server.",
+  "It's a slice of a huge data center, rented to you as a virtual computer.",
+  "But what you get is a bare concrete shell.",
+  "Just a black terminal with white text.",
+  "No desktop.",
+  "The operating system, the firewall, the setup, keeping the app running.",
+  "You type every command yourself.",
+  "That's normally a server engineer's job.",
+  "AI can now handle most of that setup for you.",
+  "But understanding and maintaining it afterward still costs a lot, if you just want to ship a product.",
+  "Way three: a managed hosting platform.",
+  "It takes everything from way two and packages it as a ready-made service.",
+  "Under the hood, there's still a server, a setup, and an address.",
+  "The platform just hides all the commands.",
+  "You connect your code on GitHub once.",
+  "After that, each time you send an update to GitHub, the platform grabs the newest version and puts it online.",
+  "If you'd rather focus on the product, this is the easy pick.",
+  "Every platform says \"one-click deploy,\" so how do you choose?",
+  "Many people start comparing specs.",
+  "Honestly, that just gets more confusing.",
+  "A platform is only a tool.",
+  "First, figure out what your project actually needs.",
+  "Three questions will do it.",
+  "Question one: does your site need a back end?",
+  "Every website you see is made of two roles.",
+  "The front end is the dining room.",
+  "It's everything visitors can see and touch: buttons, input boxes, colors, layout, animation.",
+  "The back end is the kitchen.",
+  "It does the sensitive work visitors never see, and should never see.",
+  "Like doing the math on someone's spending, protecting passwords, or using an API key to call an AI.",
+  "But does every restaurant need a kitchen?",
+  "Not at all.",
+  "Plenty of projects only need a nice display counter.",
+  "That's a purely static site.",
+  "Think a portfolio, blog posts, an event page, or a little game that runs entirely in the browser.",
+  "The content is usually set when you build it.",
+  "Visitors just look.",
+  "No server has to burn electricity in the cloud doing math for them.",
+  "A static site cares about two things: loading fast, and staying reliable worldwide.",
+  "That's where a CDN comes in, a content delivery network.",
+  "It copies your site's files to hundreds of data centers around the world.",
+  "A visitor in Taiwan gets the page from a nearby server in Taiwan.",
+  "A visitor in the US gets it from one in the US.",
+  "So the page opens almost instantly.",
+  "Not sure whether your project counts as static?",
+  "The simplest move is to ask your AI.",
+  "Something like: is my project a purely static site, or does it include back-end processing?",
+  "Or check it yourself.",
+  "No login, no private data stored, no secret keys to hide?",
+  "Then it's static.",
+  "Users log in, data gets saved, or the site calls an AI?",
+  "Then it needs a back end.",
+  "Your site needs a kitchen, but is it one project, or two?",
+  "The first is called full-stack.",
+  "The dining room and the kitchen are written in the same project.",
+  "Like a small diner where the counter and the stove share one room.",
+  "The most popular way to do this today is a full-stack framework like Next.js.",
+  "In one project, you build the buttons and screens, and the logic that talks to the database.",
+  "This is the easiest kind to deploy.",
+  "You hand the whole thing to a platform, and it sets up both halves at once.",
+  "The second way is a separate front end and back end.",
+  "The front end shows the screens.",
+  "The back end works behind the scenes.",
+  "When the front end needs data, it sends a request and asks the kitchen for it.",
+  "On your computer, you'd see two separate projects.",
+  "One for the screens, maybe written in React.",
+  "One for the kitchen, maybe in Python or Node.js.",
+  "Because they're two independent systems, you deploy them in two separate places, then connect them.",
+  "So how do you tell which one you have?",
+  "Look at how you start the app on your own computer.",
+  "If you open one terminal window, type one command, and the whole site runs, it's full-stack.",
+  "Maybe you start the back end in one window, then the front end in a second one.",
+  "If both must stay open for the site to work, it's separate.",
+  "Count the terminal windows.",
+  "It's the simplest clue.",
+  "No computer science degree required.",
+  "Question three: does this cloud computer need to stay on twenty-four seven, or not?",
+  "The first is an always-on server.",
+  "There's a real computer in a data center that never switches off.",
+  "It's great for long-running jobs.",
+  "A video conversion that runs for ten-plus minutes.",
+  "A scraper that collects data on a schedule.",
+  "A live group chat.",
+  "But it's always waiting, so it uses power even at midnight, when nobody's around.",
+  "So you usually pay a fixed monthly fee for it.",
+  "The second mode is serverless.",
+  "And this is the computer that's switched off most of the time.",
+  "The moment a visitor taps a button, the cloud starts a small piece of code within milliseconds.",
+  "It does the math, then shuts down again within seconds.",
+  "It's perfect for short, triggered actions.",
+  "Logging in.",
+  "Saving one expense.",
+  "Asking an AI once and getting an answer back.",
+  "You pay for actual use, so when nobody's using it, it costs nothing.",
+  "That's why these platforms often have a generous free tier.",
+  "Now run Sam's app through all three questions.",
+  "One.",
+  "It has logins, and it calls an AI to analyze spending.",
+  "So it needs a back end.",
+  "Two.",
+  "Sam checks the terminal.",
+  "Just one window.",
+  "It's a full-stack project built with Next.js.",
+  "Three.",
+  "Logging an expense and asking the AI are both button presses that finish in three to five seconds.",
+  "So serverless is the cheapest and best fit.",
+  "And there's the answer from the start.",
+  "The right home for Sam's app is a computer that's switched off most of the time.",
+  "A messy list of platforms, or three simple boxes?",
+  "Those three questions give you the boxes.",
+  "Kind one: static hosting.",
+  "It's built for sites with no kitchen.",
+  "Your files go out on a worldwide CDN, so pages load fast everywhere.",
+  "Some static hosts can even collect email sign-ups through a built-in form.",
+  "No back end needed.",
+  "Kind two: serverless full-stack hosting.",
+  "This is for apps like Sam's, with a kitchen that only fires up when someone presses a button.",
+  "These platforms work well with full-stack frameworks like Next.js.",
+  "Connect the project once, and they set up both halves together.",
+  "That's where Sam's app lands.",
+  "Kind three: always-on hosting.",
+  "This is the machine that really does stay on for you.",
+  "It takes long-running background jobs.",
+  "A scraper that never disconnects.",
+  "A live chat room.",
+  "Or the separate back end from question two.",
+  "Since a machine is reserved for you, there's usually a monthly minimum.",
+  "What you're paying for is not having to maintain a server yourself.",
+  "Once you've picked your box, sign up on a platform.",
+  "That's one of the few steps you really have to do yourself.",
+  "After that, skip the dashboard full of settings.",
+  "Look for the platform's MCP.",
+  "An MCP is a connector that lets your AI agent work the platform directly.",
+  "It can upload your project and deploy it for you.",
+  "So that's what deploying really is.",
+  "Taking an app that only runs on your computer, and moving it somewhere anyone can open with a link.",
+  "You don't need to become a deployment expert to share a small tool with friends.",
+  "Know these few ideas, make the key decisions yourself, and let AI handle the tedious parts.",
+  "One warning, though.",
+  "Being online doesn't mean being safe.",
+  "Once a site is public, that's often when the security risks begin.",
+  "This was the simple path.",
+  "A real production app takes security seriously, and that's a whole field of its own.",
+  "So here's my question.",
+  "Think about the last thing you built with AI.",
+  "Does it need a kitchen?",
+  "One project or two?",
+  "Does it need to stay awake?",
+  "Tell me in the comments which box it lands in."
+ ],
+ "anchors": []
+}

@@ -97,10 +97,6 @@ image.save(sys.argv[1])
     def check_prompts(self):
         self.run(sys.executable, "-B", "tools/check-prompts/check_prompts.py")
 
-    def fasttrack_timing(self):
-        self.run(sys.executable, "-B", "tools/fasttrack-timing/timing.py", "report",
-                 RAY / "fasttrack/samples/a05-90s")
-
     def words_to_srt(self):
         srt = self.scratch / "sample.srt"
         self.run(sys.executable, "-B", "tools/words-to-srt/words_to_srt.py",
