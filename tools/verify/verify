@@ -59,19 +59,24 @@ def check_map(root, features, pending):
     return 0
 
 
-def run_review_desk(output):
-    use_work_tmp("verify-review-desk-")
-    browsers = os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or "/Volumes/MySSD/80-Runtime/dev-cache/playwright"
-    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(require_disk(browsers))
+def run_review_desk(walk):
     desk = TOOLS / "review-desk"
     tsx = desk / "node_modules/.bin/tsx"
     if not tsx.is_file():
         raise ValueError("缺少审片工作台依赖，请先运行 npm ci --prefix tools/review-desk")
-    return subprocess.run([tsx, "verify-walkthrough.ts", str(output)], cwd=desk).returncode
+    browsers = os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or "/Volumes/MySSD/80-Runtime/dev-cache/playwright"
+    walk.run(tsx, "verify-walkthrough.ts", walk.output, cwd=desk,
+             env={"PLAYWRIGHT_BROWSERS_PATH": str(require_disk(browsers))})
 
 
 def run_feature(feature, output_root):
-    directory = require_disk(output_root) / feature
+    from walkthroughs import Walkthrough
+
+    feature_id = feature["id"]
+    if feature["cost"] == "heavy" and not os.environ.get("RAYCHUI_MEDIA_ROOT"):
+        print(f"{feature_id}：需要大文件库，请设置 RAYCHUI_MEDIA_ROOT", file=sys.stderr)
+        return 2, None
+    directory = require_disk(output_root) / feature_id
     directory.mkdir(parents=True, exist_ok=True)
     # 同一功能串行写证据，确保 latest 和保留规则不会碰到仍在写入的运行。
     with (directory / ".lock").open("a") as lock:
@@ -81,9 +86,32 @@ def run_feature(feature, output_root):
             time.sleep(0.1)
             output = directory / datetime.now().strftime("%Y%m%d-%H%M%S")
         output.mkdir()
+        code = 1
+        commands = []
         try:
-            return run_review_desk(output)
+            scratch = use_work_tmp(f"verify-{feature_id}-")
+            walk = Walkthrough(output, scratch)
+            commands = walk.commands
+            if feature_id == "review-desk":
+                run_review_desk(walk)
+            else:
+                getattr(walk, feature_id.replace("-", "_"))()
+            code = 0
+        except subprocess.CalledProcessError as error:
+            code = error.returncode
+        except (OSError, ValueError, WorkDirError) as error:
+            print(error, file=sys.stderr)
+            (output / "error.txt").write_text(f"{error}\n")
         finally:
+            summary = output / "summary.md"
+            evidence = sorted(str(path.relative_to(output)) for path in output.rglob("*")
+                              if path.is_file() and path != summary)
+            with summary.open("a") as stream:
+                print(f"\n## 验证命令与证据\n\n- 功能：{feature_id}\n- 退出码：{code}", file=stream)
+                print("\n### 命令与退出码\n", file=stream)
+                print("\n".join(commands) or "命令尚未启动", file=stream)
+                print("\n### 证据文件\n", file=stream)
+                print("\n".join(f"- {name}" for name in evidence) or "无", file=stream)
             temporary_link = directory / ".latest"
             temporary_link.unlink(missing_ok=True)
             temporary_link.symlink_to(output.name)
@@ -95,11 +123,13 @@ def run_feature(feature, output_root):
             for old_run in runs[:-5]:
                 shutil.rmtree(old_run)
             print(f"证据目录：{output}", flush=True)
+        return code, output
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", metavar="list|check-map|<id>")
+    parser.add_argument("command", metavar="list|check-map|all|<id>")
+    parser.add_argument("--light", action="store_true", help="all 只运行 light 功能")
     parser.add_argument("--out", default=os.environ.get("YT_STUDIO_VERIFY_OUT") or DEFAULT_OUT)
     args = parser.parse_args()
     data = json.loads((TOOLS / "verify/features.json").read_text())
@@ -112,8 +142,25 @@ def main():
         return 0
     if args.command == "check-map":
         return check_map(ROOT, features, data["pending"])
-    if args.command == "review-desk" and any(f["id"] == args.command for f in features):
-        return run_feature(args.command, args.out)
+    if args.light != (args.command == "all"):
+        parser.error("批量走查请使用 all --light")
+    if args.command == "all":
+        results = []
+        for feature in features:
+            if feature["cost"] == "light":
+                try:
+                    code, output = run_feature(feature, args.out)
+                except (OSError, ValueError, WorkDirError) as error:
+                    print(error, file=sys.stderr)
+                    code, output = 1, None
+                results.append((feature["id"], code, output))
+        print("\n功能\t通过与否\t证据目录")
+        for feature_id, code, output in results:
+            print(f"{feature_id}\t{'通过' if code == 0 else '失败'}\t{output or '—'}")
+        return int(any(code != 0 for _, code, _ in results))
+    for feature in features:
+        if feature["id"] == args.command:
+            return run_feature(feature, args.out)[0]
     parser.error(f"未知功能：{args.command}。用 list 查看功能地图。")
 
 
