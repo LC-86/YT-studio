@@ -69,17 +69,6 @@
       "notes": "扫描 prompts/。"
     },
     {
-      "id": "fasttrack-timing",
-      "name": "快轨计时",
-      "where": "tools/fasttrack-timing",
-      "verify": "tools/verify/verify fasttrack-timing",
-      "evidence": [
-        "text"
-      ],
-      "cost": "light",
-      "notes": "使用 a05-90s 样例计时和验收记录。"
-    },
-    {
       "id": "words-to-srt",
       "name": "逐词表转字幕",
       "where": "tools/words-to-srt",

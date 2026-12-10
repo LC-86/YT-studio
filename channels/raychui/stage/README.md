@@ -42,8 +42,6 @@ npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
 npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
 npm run anchors  -- check|compile|lift|align|stretch …            # 见下「锚点编译器」
-npm run fasttrack -- build --spec <spec.json> --out <数据目录>     # 已停用（2026-12-10）的快轨：6 个场景模板 + 尺寸表，模板数据生成三份数据，见 ../fasttrack/README.md
-npm run fasttrack -- plan --minutes <分钟> [--stations <站数>] [--json]   # 快轨整片结构：章节、片中订阅句、片尾位、片尾画面、画布格子
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
