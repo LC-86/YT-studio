@@ -45,5 +45,3 @@ def measure(rgb: np.ndarray) -> dict:
     c, r, cw, ch = largest_empty(~cells)
     area = cw * ch / (gw * gh)
     return {"share": round(area, 3), "rect": [BAND[0] + c * CELL, BAND[2] + r * CELL, cw * CELL, ch * CELL]}
-
-
