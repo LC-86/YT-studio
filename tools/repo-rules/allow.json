@@ -1,0 +1,22 @@
+[
+  {
+    "file": "tools/repo-rules/test_repo_rules.py",
+    "text": "playwright test --headed",
+    "why": "命令行测试生成带 Playwright 参数的 package.json"
+  },
+  {
+    "file": "tools/repo-rules/test_repo_rules.py",
+    "text": "page.pause(",
+    "why": "命令行测试生成含暂停语句的样例"
+  },
+  {
+    "file": "tools/repo-rules/test_repo_rules.py",
+    "text": "headless: false",
+    "why": "命令行测试生成有头设置样例"
+  },
+  {
+    "file": "tools/repo-rules/test_repo_rules.py",
+    "text": "npx playwright test ",
+    "why": "命令行测试生成含续行 Playwright 参数的脚本"
+  }
+]

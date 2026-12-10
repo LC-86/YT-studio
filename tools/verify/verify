@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""列出功能、静态核对入口，或运行一次走查。"""
+import argparse
+import fcntl
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parents[1]
+ROOT = TOOLS.parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(TOOLS / "workdir"))
+from workroot import WorkDirError, require_disk, use_work_tmp
+
+DEFAULT_OUT = "/Volumes/MySSD/80-Runtime/ai-test/YT-studio/verify"
+
+
+def check_map(root, features, pending):
+    errors = []
+    covered = set()
+    for feature in features:
+        location = root / feature["where"]
+        covered.add(location.resolve())
+        if not location.is_dir():
+            errors.append(f'{feature["id"]}：目录不存在 {feature["where"]}')
+        command = shlex.split(feature["verify"])
+        if command[:2] == ["npm", "run"] and len(command) >= 3:
+            package = location / "package.json"
+            scripts = json.loads(package.read_text()).get("scripts", {}) if package.is_file() else {}
+            valid = command[2] in scripts
+        else:
+            entry = root / command[0] if command else root
+            valid = entry.is_file() and os.access(entry, os.X_OK)
+        if not valid:
+            errors.append(f'{feature["id"]}：验证入口不存在或不可执行 {feature["verify"]}')
+    missing = []
+    for directory in sorted((root / "tools").iterdir()):
+        if not directory.is_dir() or directory.resolve() in covered:
+            continue
+        name = directory.relative_to(root).as_posix()
+        if name in pending:
+            missing.append(name)
+        else:
+            errors.append(f"未覆盖目录：{name}")
+    for error in errors:
+        print(error, file=sys.stderr)
+    if errors:
+        return 1
+    if missing:
+        print(f"待登记 {len(missing)} 个目录：" + "、".join(missing))
+    print("功能地图检查通过")
+    return 0
+
+
+def run_review_desk(walk):
+    desk = TOOLS / "review-desk"
+    tsx = desk / "node_modules/.bin/tsx"
+    if not tsx.is_file():
+        raise ValueError("缺少审片工作台依赖，请先运行 npm ci --prefix tools/review-desk")
+    browsers = os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or "/Volumes/MySSD/80-Runtime/dev-cache/playwright"
+    walk.run(tsx, "verify-walkthrough.ts", walk.output, cwd=desk,
+             env={"PLAYWRIGHT_BROWSERS_PATH": str(require_disk(browsers))})
+
+
+def run_feature(feature, output_root):
+    from walkthroughs import Walkthrough
+
+    feature_id = feature["id"]
+    if feature["cost"] == "heavy" and not os.environ.get("RAYCHUI_MEDIA_ROOT"):
+        print(f"{feature_id}：需要大文件库，请设置 RAYCHUI_MEDIA_ROOT", file=sys.stderr)
+        return 2, None
+    directory = require_disk(output_root) / feature_id
+    directory.mkdir(parents=True, exist_ok=True)
+    # 同一功能串行写证据，确保 latest 和保留规则不会碰到仍在写入的运行。
+    with (directory / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        output = directory / datetime.now().strftime("%Y%m%d-%H%M%S")
+        while output.exists():
+            time.sleep(0.1)
+            output = directory / datetime.now().strftime("%Y%m%d-%H%M%S")
+        output.mkdir()
+        code = 1
+        commands = []
+        try:
+            scratch = use_work_tmp(f"verify-{feature_id}-")
+            walk = Walkthrough(output, scratch)
+            commands = walk.commands
+            if feature_id == "review-desk":
+                run_review_desk(walk)
+            else:
+                getattr(walk, feature_id.replace("-", "_"))()
+            code = 0
+        except subprocess.CalledProcessError as error:
+            code = error.returncode
+        except (OSError, ValueError, WorkDirError) as error:
+            print(error, file=sys.stderr)
+            (output / "error.txt").write_text(f"{error}\n")
+        finally:
+            summary = output / "summary.md"
+            evidence = sorted(str(path.relative_to(output)) for path in output.rglob("*")
+                              if path.is_file() and path != summary)
+            with summary.open("a") as stream:
+                print(f"\n## 验证命令与证据\n\n- 功能：{feature_id}\n- 退出码：{code}", file=stream)
+                print("\n### 命令与退出码\n", file=stream)
+                print("\n".join(commands) or "命令尚未启动", file=stream)
+                print("\n### 证据文件\n", file=stream)
+                print("\n".join(f"- {name}" for name in evidence) or "无", file=stream)
+            temporary_link = directory / ".latest"
+            temporary_link.unlink(missing_ok=True)
+            temporary_link.symlink_to(output.name)
+            temporary_link.replace(directory / "latest")
+            runs = sorted(
+                path for path in directory.iterdir()
+                if re.fullmatch(r"[0-9]{8}-[0-9]{6}", path.name) and path.is_dir() and not path.is_symlink()
+            )
+            for old_run in runs[:-5]:
+                shutil.rmtree(old_run)
+            print(f"证据目录：{output}", flush=True)
+        return code, output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", metavar="list|check-map|all|<id>")
+    parser.add_argument("--light", action="store_true", help="all 只运行 light 功能")
+    parser.add_argument("--out", default=os.environ.get("YT_STUDIO_VERIFY_OUT") or DEFAULT_OUT)
+    args = parser.parse_args()
+    data = json.loads((TOOLS / "verify/features.json").read_text())
+    features = data["features"]
+    if args.command == "list":
+        print("ID\t名称\t验证命令\t证据\t轻重")
+        for feature in features:
+            print("\t".join([feature["id"], feature["name"], feature["verify"],
+                             ", ".join(feature["evidence"]), feature["cost"]]))
+        return 0
+    if args.command == "check-map":
+        return check_map(ROOT, features, data["pending"])
+    if args.light != (args.command == "all"):
+        parser.error("批量走查请使用 all --light")
+    if args.command == "all":
+        results = []
+        for feature in features:
+            if feature["cost"] == "light":
+                try:
+                    code, output = run_feature(feature, args.out)
+                except (OSError, ValueError, WorkDirError) as error:
+                    print(error, file=sys.stderr)
+                    code, output = 1, None
+                results.append((feature["id"], code, output))
+        print("\n功能\t通过与否\t证据目录")
+        for feature_id, code, output in results:
+            print(f"{feature_id}\t{'通过' if code == 0 else '失败'}\t{output or '—'}")
+        return int(any(code != 0 for _, code, _ in results))
+    for feature in features:
+        if feature["id"] == args.command:
+            return run_feature(feature, args.out)[0]
+    parser.error(f"未知功能：{args.command}。用 list 查看功能地图。")
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, WorkDirError) as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)
