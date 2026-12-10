@@ -13,7 +13,8 @@ import {PUBLIC} from "../../src/theme";
 import type {ZigPlan} from "../../src/zigPlan";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
-import {announcePreparing, queueToolProblem, type QueueSlot, requestSlot} from "./render-queue";
+import {probeProblem, probeRaf} from "./raf-probe";
+import {announcePreparing, queueToolProblem, recordStall, type QueueSlot, requestSlot} from "./render-queue";
 import {dropSegments, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
@@ -86,6 +87,15 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   if (mediaProblems.length) return {ok: false, message: `大文件库与清单不符，未渲染：\n${mediaProblems.join("\n")}`};
   timings.check = since(t0);
 
+  const chromeMode: ChromeMode = process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing" ? "chrome-for-testing" : "headless-shell";
+  // 打包、排队、开渲之前先看浏览器出不出帧；停帧时渲染只会干等超时
+  const probe = await probeRaf(chromeMode);
+  const stall = probeProblem(probe);
+  if (stall) {
+    recordStall({out: o.out, verdict: probe.verdict, frames: probe.frames}, log);
+    return {ok: false, message: stall};
+  }
+
   let zig: ZigPlan | undefined;
   let zigDir: string | undefined;
   if (loaded.data.route.zig.source.kind === "library") {
@@ -147,10 +157,10 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     });
     const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {}), ...(o.props ?? {})};
     const browserOptions: {chromeMode: ChromeMode; chromiumOptions?: ChromiumOptions} =
-      process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing"
+      chromeMode === "chrome-for-testing"
         // 测试用完整版 Chrome 时用软件绘制，稳定逐像素检查。
         ? {chromeMode: "chrome-for-testing", chromiumOptions: {flags: {"disable-gpu": true}}}
-        : {chromeMode: "headless-shell"};
+        : {chromeMode};
     const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;

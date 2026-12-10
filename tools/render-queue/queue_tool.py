@@ -555,6 +555,10 @@ def main():
     prepare = actions.add_parser("prepare", help="渲染进程一启动就登记「准备中」，不占位置")
     for flag in ("label", "cwd"):
         prepare.add_argument(f"--{flag}", required=True)
+    stalled = actions.add_parser("stalled", help="开渲前的停帧探针没通过，记进日志")
+    for flag in ("out", "verdict", "cwd"):
+        stalled.add_argument(f"--{flag}", required=True)
+    stalled.add_argument("--frames", type=int, required=True)
     hold = actions.add_parser("hold", help="申请并持有渲染位置")
     for flag in ("label", "out", "cwd", "cmd"):
         hold.add_argument(f"--{flag}", required=True)
@@ -585,6 +589,11 @@ def main():
                                 inherited=os.environ.get("RENDER_QUEUE_TICKET"))
         if args.action == "prepare":
             queue.mark(queue.preparing, os.getppid(), label=args.label, workspace=workspace(args.cwd, args.label))
+            return 0
+        if args.action == "stalled":
+            with queue.transaction():
+                queue.record("停帧", out=args.out, verdict=args.verdict, frames=args.frames,
+                             workspace=workspace(args.cwd, "未知"))
             return 0
         if args.action == "hold":
             if args.frames < 0:
