@@ -216,6 +216,7 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         browserOptions,
         frames: frameRange ?? [0, composition.durationInFrames - 1],
         concurrency,
+        slot,
         out: o.out,
         tmpOut,
         publicDir: work,
