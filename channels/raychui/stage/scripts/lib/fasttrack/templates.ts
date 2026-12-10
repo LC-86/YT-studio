@@ -223,7 +223,10 @@ export const hook = (d: HookData, c: Ctx): Built => {
     ...show(kat + 0.1),
   });
   const keyFont = 38;
-  els.push({type: "group", id: "H-key", x: 190, y: ky2 + 30, width: 330, height: 50, ...show(kat + 0.54), ...wipe(kat + 0.54, 0.6), children: [text(kit, "key.text", d.key.text, {x: 0, y: 0, family: "marker", size: keyFont, width: 330, color: SIZE.coral})]});
+  const keyKids = [text(kit, "key.text", d.key.text, {x: 0, y: 0, family: "marker", size: keyFont, width: 330, color: SIZE.coral})];
+  // 可选角标：结果是示意时，在这句下方写一行 Illustration，和这句同组出现、同组退场
+  if (d.key.label) keyKids.push(text(kit, "key.label", d.key.label, {x: 0, y: 50, family: "hand", size: SIZE.illustration.font, width: 330, color: "#4A4238"}));
+  els.push({type: "group", id: "H-key", x: 190, y: ky2 + 30, width: 330, height: d.key.label ? 84 : 50, ...show(kat + 0.54), ...wipe(kat + 0.54, 0.6), children: keyKids});
 
   // 换名条：三张新闻纸条叠放在左下，划掉的用珊瑚线
   if (d.swap) {

@@ -726,7 +726,7 @@
      "x": 158.333,
      "y": 362.5,
      "width": 275,
-     "height": 41.667,
+     "height": 70,
      "show": [
       {
        "from": 4.52
@@ -760,6 +760,19 @@
          "width": 0.667,
          "color": "#D97757"
         }
+       }
+      },
+      {
+       "type": "text",
+       "x": 0,
+       "y": 41.667,
+       "width": 275,
+       "text": "Illustration",
+       "font": {
+        "family": "hand",
+        "size": 21.666666666666668,
+        "color": "#4A4238",
+        "lineHeight": 1.1
        }
       }
      ]

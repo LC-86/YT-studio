@@ -31,7 +31,7 @@ export const hookSchema = z.strictObject({
   highlight: text.optional(),
   hero: z.strictObject({mockup: text, revealAt: T}),
   slip: z.strictObject({title: text, lines: z.array(text).min(1).max(3), linesAt: z.array(T).min(1).max(2), phoneIcon: z.boolean().optional()}),
-  key: z.strictObject({text, at: T}),
+  key: z.strictObject({text, at: T, /** 结果是示意时写 "Illustration"，在这句下方加同款角标，随它出现 */ label: text.optional()}),
   notes: z.array(note).max(4).optional(),
   grow: T.optional(),
   swap: z

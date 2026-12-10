@@ -110,7 +110,7 @@ STATIONS = [
         "title": "RULE SKIPPED", "highlight": "SKIPPED",
         "hero": {"mockup": "tasklane", "revealAt": "P01:wrote"},
         "slip": {"title": "CLAUDE.md", "lines": ["Always run the tests", "Stop before risky git", "Follow the lint rules"], "linesAt": ["P01:always", "P01:CLAUDE.md"]},
-        "key": {"text": "TESTS: SKIPPED", "at": "P01:skipped"},
+        "key": {"text": "TESTS: SKIPPED", "at": "P01:skipped", "label": "Illustration"},
         "notes": [{"target": "headline", "at": "P01:sticky"}, {"target": "cards", "at": "P01:ignored"}],
         "grow": "P01:every",
         "twist": {"text": "2 THINGS", "at": "P01:two", "shrinkAt": "P02:By"},

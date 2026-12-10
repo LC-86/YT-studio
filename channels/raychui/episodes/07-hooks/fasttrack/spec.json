@@ -760,7 +760,8 @@
     },
     "key": {
      "text": "TESTS: SKIPPED",
-     "at": "P01:skipped"
+     "at": "P01:skipped",
+     "label": "Illustration"
     },
     "notes": [
      {
