@@ -1,40 +1,117 @@
 #!/usr/bin/env bash
-# 本机检查：tools/ci.sh quick|full（.local-ci.json 调它）；tools/ci.sh list 打印两档各跑哪些组
+# 本机检查：tools/ci.sh quick [--all] | full；tools/ci.sh list 打印各档的组
 set -euo pipefail
 MODE="${1:-}"
-[[ "$MODE" == quick || "$MODE" == full || "$MODE" == list ]] || { echo "用法：tools/ci.sh quick|full|list" >&2; exit 2; }
+if (($#)); then shift; fi
+case "$MODE" in
+  select) ;; # 给定路径时只输出选组，供测试和排查使用
+  quick) [[ $# == 0 || ( $# == 1 && "$1" == --all ) ]] || MODE=invalid ;;
+  full|list|check-mapping) [[ $# == 0 ]] || MODE=invalid ;;
+  *) MODE=invalid ;;
+esac
+if [[ "$MODE" == invalid ]]; then
+  echo "用法：tools/ci.sh quick [--all] | full | list | select [改动路径 ...]" >&2
+  exit 2
+fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-# 两档跑哪些组、每组查什么，只写在这里：新加一组就在这里加一行（list 打印的也是它）
+# group <名字> <函数> <说明> <路径前缀...>；目录前缀以 / 结尾，文件用完整路径。
+# 跑哪些组、每组查什么和受哪些路径影响，都在这里登记。
 run_groups() {
-  group 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试"
-  group 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查"
-  group 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试"
-  group 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例"
-  group YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网"
-  group 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归"
-  group Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染"
-  group 提示词检查 prompts_check "prompts/ 里没有要求真实复测、录屏、截图的指令"
-  group 分镜工具 storyboard_tool "分镜文件自查工具的测试"
-  group 快轨计时 fasttrack_timing "计时记录与 M1–M5 指标的测试"
-  group YouTube调研 youtube_research "选题调研脚本的测试"
-  group 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务"
+  local register="$1"
+  "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight/ tools/handoff/ AGENTS.md
+  "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
+  "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
+  "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/
+  "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/repackage/ channels/raychui/episodes/01-page-three/publish/
+  "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
+  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" 提示词检查 prompts_check "prompts/ 里没有要求真实复测、录屏、截图的指令" prompts/ tools/check-prompts/
+  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/stage/zig/CATALOG.md
+  "$register" 快轨计时 fasttrack_timing "计时记录与 M1–M5 指标的测试" tools/fasttrack-timing/
+  "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
-    group 小炸动作库 zig_lib "zig test（读大文件库）"
-    group 纸面部件库 parts_lib "parts test 全部"
+    "$register" 小炸动作库 zig_lib "zig test（读大文件库）"
+    "$register" 纸面部件库 parts_lib "parts test 全部"
   else
-    group "纸面部件库（不读大文件库的部分）" parts_quick "只跑 tests/test_plane.py；这里新增的测试默认只进全量"
+    "$register" "纸面部件库（不读大文件库的部分）" parts_quick "只跑 tests/test_plane.py；这里新增的测试默认只进全量" channels/raychui/parts/
   fi
 }
 
 if [[ "$MODE" == list ]]; then
-  group() { printf '  %s：%s\n' "$1" "$3"; }
+  list_group() { printf '  %s：%s\n' "$1" "$3"; }
   echo "quick（快检，每次改动后跑；不用频道大文件库、不渲染成片）"
-  MODE=quick; run_groups
+  MODE=quick; run_groups list_group
   echo; echo "full（全量，每晚后台、发布或对外之前跑；读大文件库、看成片）"
-  MODE=full; run_groups
+  MODE=full; run_groups list_group
   exit 0
 fi
+# 用同一份组定义验证映射，新增快检组缺少前缀时仓库规矩报错。
+if [[ "$MODE" == check-mapping ]]; then
+  invalid_mapping=0
+  validate_group() {
+    if (($# < 4)) || [[ -z "$4" ]]; then
+      printf '快检组 %s 缺少路径前缀\n' "$1"
+      invalid_mapping=1
+    fi
+  }
+  run_groups validate_group
+  exit "$invalid_mapping"
+fi
+
+ALL_REASON=
+CHANGED_PATHS=()
+SELECTED_IDS=()
+SELECTED_NAMES=()
+SELECTED_REASONS=()
+select_groups() {
+  local path
+  if [[ -z "$ALL_REASON" ]]; then
+    for path in "$@"; do
+      case "$path" in
+        tools/ci.sh|.local-ci.json|tools/workdir/*)
+          printf -v ALL_REASON '共用检查配置或工具改动 %q' "$path"
+          break
+          ;;
+      esac
+    done
+  fi
+  CHANGED_PATHS=("$@")
+  run_groups select_group
+}
+
+select_group() {
+  local name="$1" id="$2" prefix path reason escaped
+  shift 3
+  reason="$ALL_REASON"
+  if [[ -z "$reason" ]]; then
+    for path in ${CHANGED_PATHS[@]+"${CHANGED_PATHS[@]}"}; do
+      for prefix in "$@"; do
+        if [[ "$path" == "$prefix" || ( "$prefix" == */ && "$path" == "$prefix"* ) ]]; then
+          printf -v escaped '%q' "$path"
+          reason="${reason:+${reason}、}$escaped"
+          break
+        fi
+      done
+    done
+    if [[ "$id" == repo_rules ]]; then
+      reason="始终运行${reason:+，匹配 $reason}"
+    fi
+  fi
+  if [[ -n "$reason" ]]; then
+    SELECTED_IDS+=("$id")
+    SELECTED_NAMES+=("$name")
+    SELECTED_REASONS+=("$reason")
+  fi
+}
+
+if [[ "$MODE" == select ]]; then
+  select_groups "$@"
+  printf '%s\n' "${SELECTED_NAMES[@]}"
+  exit 0
+fi
+
 RAY="$PWD/channels/raychui"
 EPISODE=../episodes/01-page-three
 
@@ -48,6 +125,39 @@ WARNINGS="$TMPDIR/warnings"
 STARTED="$SECONDS"
 read -r START_LOAD CORES <<< "$(python3 -B -c 'import os; print(os.getloadavg()[0], os.cpu_count())')"
 echo "== 负载 $START_LOAD / 核数 $CORES"
+
+if [[ "$MODE" == quick ]]; then
+  paths=()
+  if [[ "${1:-}" == --all ]]; then
+    ALL_REASON='指定 --all'
+  elif base="$(git merge-base HEAD origin/main)"; then
+    # 分别收集已提交、暂存、未暂存和未跟踪路径。改名按删除及新增处理。
+    {
+      git diff --no-renames --name-only -z "$base" HEAD --
+      git diff --cached --no-renames --name-only -z --
+      git diff --no-renames --name-only -z --
+      git ls-files --others --exclude-standard -z --
+    } > "$TMPDIR/changed-paths"
+    LC_ALL=C sort -zu "$TMPDIR/changed-paths" > "$TMPDIR/unique-paths"
+    while IFS= read -r -d '' path; do paths+=("$path"); done < "$TMPDIR/unique-paths"
+  else
+    ALL_REASON='找不到与 origin/main 的共同基点'
+  fi
+  select_groups ${paths[@]+"${paths[@]}"}
+  echo "== 快检选组：${SELECTED_NAMES[*]}"
+  for index in "${!SELECTED_NAMES[@]}"; do
+    printf '  %s：%s\n' "${SELECTED_NAMES[index]}" "${SELECTED_REASONS[index]}"
+  done
+fi
+
+episode_selected() {
+  if [[ "$MODE" == full || -n "$ALL_REASON" ]]; then return 0; fi
+  local prefix="channels/raychui/episodes/$1/" path
+  for path in ${CHANGED_PATHS[@]+"${CHANGED_PATHS[@]}"}; do
+    if [[ "$path" == "$prefix"* ]]; then return 0; fi
+  done
+  return 1
+}
 
 PLAYWRIGHT_CHROMIUM_INSTALL=--only-shell
 if [[ "$(uname -s)" == Darwin ]]; then
@@ -68,7 +178,14 @@ fi
 # 每一组独立跑：一组失败不挡住后面的组，最后汇总并以非 0 退出
 FAILED=()
 TIMINGS=()
-group() { # group <名字> <函数> <说明>
+group() { # group <名字> <函数> <说明> <路径前缀...>
+  if [[ "$MODE" == quick ]]; then
+    local selected
+    for selected in "${SELECTED_IDS[@]}"; do
+      if [[ "$selected" == "$2" ]]; then break; fi
+    done
+    if [[ "$selected" != "$2" ]]; then return 0; fi
+  fi
   local started="$SECONDS" result=通过
   echo; echo "== $1 （已用 ${SECONDS}s）"
   # 不能写成 `( … ) || …`：那样子 shell 里的 set -e 会失效
@@ -123,7 +240,9 @@ stage() {
     npx vitest run --no-file-parallelism --testTimeout=120000
   else
     # 排除要大文件库或要渲染的文件；新增的测试文件默认进快检
-    npx vitest run --testTimeout=30000 \
+    local scoped=0
+    if [[ -z "$ALL_REASON" ]]; then scoped=1; fi
+    YT_STUDIO_SCOPED_QUICK="$scoped" npx vitest run --testTimeout=30000 \
       --exclude test/front-render.test.ts \
       --exclude test/previz.test.ts \
       --exclude test/previz-report.test.ts \
@@ -131,10 +250,15 @@ stage() {
       --exclude test/validate-zig-cli.test.ts \
       --exclude test/zig-library.test.ts
   fi
-  npm run anchors -- check --episode "$EPISODE"
-  npm run anchors -- check --episode "$EPISODE" --shift 10
+  if episode_selected "${EPISODE##*/}"; then
+    npm run anchors -- check --episode "$EPISODE"
+    npm run anchors -- check --episode "$EPISODE" --shift 10
+  fi
   # 字幕排版：每一期的字幕块不超过 3 行、胶带在画面内、一句拆块不留尾巴（scripts/lib/caption-fit.ts）
+  local data episode
   for data in "$RAY"/episodes/*/data; do
+    episode="${data%/data}"
+    episode_selected "${episode##*/}" || continue
     if [[ -f "$data/words.json" && -f "$data/route.json" ]]; then
       echo "字幕排版 ${data#"$RAY"/episodes/}"
       npm run --silent captions -- --data "$data"
@@ -153,9 +277,11 @@ repo_rules() {
 
 checks() {
   "$RAY/checks/check" test
-  # 署名检查：每一期都查。还在制作、没登记的期只提醒；登记了的，命中或读不了都算失败
+  # 署名检查：按选中的期跑。没登记的期只提醒；登记了的，命中或读不了都算失败。
+  local episode
   for episode in "$RAY"/episodes/*/; do
     episode="${episode%/}"
+    episode_selected "${episode##*/}" || continue
     echo "署名检查 ${episode##*/}"
     if [[ -f "$episode/source-creator.json" ]]; then
       "$RAY/checks/check" names --episode "$episode"
@@ -194,7 +320,7 @@ parts_quick() {
   PYTHONPATH="$PWD" uv run --project . --locked --quiet python -B -m unittest tests.test_plane
 }
 
-run_groups
+run_groups group
 
 TOTAL="$((SECONDS - STARTED))"
 python3 -B - "$WORK" "$MODE" "$TOTAL" "$START_LOAD" "$CORES" "${TIMINGS[@]}" <<'PY'

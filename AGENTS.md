@@ -26,7 +26,7 @@ YT-studio 是一套由 AI Agent 协作完成的 YouTube 视频制作工作流。
 开始修改前运行 `tools/preflight`，通过才动手。不通过时先核对改动的用途和归属；需要处理归属不明的内容，或清理可能丢失已有工作时，保留现场，等用户确认处理方式。
 
 ## 检查
-- 每次改动后跑 `local-ci <仓库目录> quick`（即 `tools/ci.sh quick`）；`full` 每晚后台、发布或对外之前跑。各档跑什么看 `tools/ci.sh list`。需要 Node、`uv`、系统 `ffmpeg`。
+- 每次改动后跑 `local-ci <仓库目录> quick`（即 `tools/ci.sh quick`，按改动路径选组；需要全跑快检时用 `tools/ci.sh quick --all`）；`full` 每晚后台、发布或对外之前跑。各档跑什么看 `tools/ci.sh list`。需要 Node、`uv`、系统 `ffmpeg`。
 - 快检目标 2 分钟内，超了脚本会提醒；耗时记在工作目录的 `yt-studio-ci-timing.jsonl`。临时文件和工作目录见 `tools/workdir/README.md`。
 - 新增测试默认进快检；要渲染、要大文件库或慢的，在测试里按 `RAYCHUI_MEDIA_ROOT` 跳过（由 `tools/repo-rules/check` 检查目录已接入）。
 - 测试一律不弹窗口、不抢鼠标键盘（由 `tools/repo-rules/check` 检查）。
