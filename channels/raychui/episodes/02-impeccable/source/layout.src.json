@@ -121,17 +121,84 @@
       "keys": [
        {
         "t": "P01:page",
-        "v": 1.06
+        "v": 0.9752
        },
        {
         "t": "P01:page+0.15",
-        "v": 0.98,
+        "v": 0.9016,
         "ease": "cubic"
        },
        {
         "t": "P01:page+0.25",
+        "v": 0.92,
+        "ease": "cubic"
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails+0.25",
         "v": 1,
         "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 1
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.92
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": 3.92
+       },
+       {
+        "t": "P17:fails",
+        "v": 3.92
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 3.92
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": -27.95
+       },
+       {
+        "t": "P17:fails",
+        "v": -27.95
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": -27.95
        }
       ]
      }
@@ -147,12 +214,29 @@
       "keys": [
        {
         "t": "P01:came",
-        "v": 120.0
+        "v": -136.62
        },
        {
         "t": "P01:came+0.7",
-        "v": 0.0,
+        "v": -26.62,
         "ease": "cubic"
+       },
+       {
+        "t": "P17:fails",
+        "v": -26.62
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": -26.62
        }
       ]
      },
@@ -1241,6 +1325,56 @@
      "rotate": -2.0,
      "style": {
       "transformOrigin": "50% 50%"
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P01:came",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 1,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 1
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.92
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P01:came",
+        "v": 0.0
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.0
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.0
+       }
+      ]
      }
     },
     {
@@ -1830,17 +1964,84 @@
       "keys": [
        {
         "t": "P01:page",
-        "v": 1.06
+        "v": 0.9752
        },
        {
         "t": "P01:page+0.15",
-        "v": 0.98,
+        "v": 0.9016,
         "ease": "cubic"
        },
        {
         "t": "P01:page+0.25",
+        "v": 0.92,
+        "ease": "cubic"
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails+0.25",
         "v": 1,
         "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 1
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.92
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": 43.84
+       },
+       {
+        "t": "P17:fails",
+        "v": 43.84
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 43.84
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": -57.48
+       },
+       {
+        "t": "P17:fails",
+        "v": -57.48
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": -57.48
        }
       ]
      }
@@ -1872,17 +2073,84 @@
       "keys": [
        {
         "t": "P01:page",
-        "v": 1.06
+        "v": 0.9752
        },
        {
         "t": "P01:page+0.15",
-        "v": 0.98,
+        "v": 0.9016,
         "ease": "cubic"
        },
        {
         "t": "P01:page+0.25",
+        "v": 0.92,
+        "ease": "cubic"
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails+0.25",
         "v": 1,
         "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 1
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.92
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": 45.12
+       },
+       {
+        "t": "P17:fails",
+        "v": 45.12
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 45.12
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": -55.4
+       },
+       {
+        "t": "P17:fails",
+        "v": -55.4
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": -55.4
        }
       ]
      }
@@ -1966,22 +2234,89 @@
       "keys": [
        {
         "t": "P01:page",
-        "v": 1.06
+        "v": 0.9752
        },
        {
         "t": "P01:page+0.15",
-        "v": 0.98,
+        "v": 0.9016,
         "ease": "cubic"
        },
        {
         "t": "P01:page+0.25",
+        "v": 0.92,
+        "ease": "cubic"
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails+0.25",
         "v": 1,
         "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 1
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.92
        }
       ]
      },
      "style": {
       "transformOrigin": "50% 50%"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": 32.0
+       },
+       {
+        "t": "P17:fails",
+        "v": 32.0
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 32.0
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": "P01:page",
+        "v": -53.41
+       },
+       {
+        "t": "P17:fails",
+        "v": -53.41
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": -53.41
+       }
+      ]
      }
     },
     {
@@ -2344,12 +2679,79 @@
       "keys": [
        {
         "t": "P01:came",
-        "v": 120.0
+        "v": -136.62
        },
        {
         "t": "P01:came+0.7",
-        "v": 0.0,
+        "v": -26.62,
         "ease": "cubic"
+       },
+       {
+        "t": "P17:fails",
+        "v": -26.62
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": -26.62
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": "P01:came",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.92
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 1,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 1
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.92
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P01:came",
+        "v": 0.0
+       },
+       {
+        "t": "P17:fails",
+        "v": 0.0
+       },
+       {
+        "t": "P17:fails+0.25",
+        "v": 0,
+        "ease": "cubic"
+       },
+       {
+        "t": "P28:three",
+        "v": 0
+       },
+       {
+        "t": "P28:three+0.02",
+        "v": 0.0
        }
       ]
      }
@@ -5405,19 +5807,6 @@
      "y": 402.0,
      "width": 730.0,
      "height": 213.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P53:command",
-        "v": 100.0
-       },
-       {
-        "t": "P53:command+0.6",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -5631,7 +6020,20 @@
         }
        ]
       }
-     ]
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": "P53:command",
+        "v": 60
+       },
+       {
+        "t": "P53:command+0.6",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -6074,7 +6476,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "365px 0px"
+     }
     },
     {
      "type": "group",
@@ -6198,7 +6604,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "365px -82px"
+     }
     },
     {
      "type": "group",
@@ -6400,7 +6810,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "365px -278px"
+     }
     },
     {
      "type": "group",
@@ -6524,7 +6938,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "365px -425px"
+     }
     },
     {
      "type": "group",
@@ -6577,7 +6995,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "185px -437px"
+     }
     },
     {
      "type": "group",
@@ -6630,7 +7052,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "-75px -437px"
+     }
     },
     {
      "type": "group",
@@ -6696,7 +7122,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "365px -425px"
+     }
     },
     {
      "type": "group",
@@ -6705,19 +7135,6 @@
      "y": 484.0,
      "width": 730.0,
      "height": 196.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P64:knowhow",
-        "v": 100.0
-       },
-       {
-        "t": "P64:knowhow+0.6",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -6868,7 +7285,24 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.94,
+     "style": {
+      "transformOrigin": "365px -474px"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": "P64:knowhow",
+        "v": 100
+       },
+       {
+        "t": "P64:knowhow+0.6",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     }
    ]
   },
@@ -9164,19 +9598,6 @@
      "y": 460.0,
      "width": 670.0,
      "height": 210.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P06:purple",
-        "v": 100.0
-       },
-       {
-        "t": "P06:purple+0.6",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -9255,7 +9676,20 @@
         }
        ]
       }
-     ]
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": "P06:purple",
+        "v": -100
+       },
+       {
+        "t": "P06:purple+0.6",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -12129,7 +12563,7 @@
        "type": "group",
        "id": "D-head-pencil",
        "x": 2370.0,
-       "y": 4905.0,
+       "y": 4843.0,
        "width": 520.0,
        "height": 40.857,
        "children": [
@@ -12150,7 +12584,7 @@
          "width": 520.0
         }
        ],
-       "rotate": -6
+       "rotate": -3
       }
      ],
      "opacity": {
@@ -16608,19 +17042,6 @@
      "y": 123.0,
      "width": 620.0,
      "height": 539.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P25:headphone",
-        "v": 120.0
-       },
-       {
-        "t": "P25:headphone+0.6",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -16660,7 +17081,20 @@
         }
        ]
       }
-     ]
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": "P25:headphone",
+        "v": -80
+       },
+       {
+        "t": "P25:headphone+0.6",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -18188,19 +18622,6 @@
      "y": 352.0,
      "width": 360.0,
      "height": 285.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P34:all",
-        "v": 100.0
-       },
-       {
-        "t": "P34:all+0.6",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -18315,7 +18736,20 @@
         }
        ]
       }
-     ]
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": "P34:all",
+        "v": 60
+       },
+       {
+        "t": "P34:all+0.6",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -19722,19 +20156,6 @@
      "y": 123.0,
      "width": 740.0,
      "height": 539.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P32:medical",
-        "v": 120.0
-       },
-       {
-        "t": "P32:medical+0.6",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -19864,7 +20285,20 @@
         }
        ]
       }
-     ]
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": "P32:medical",
+        "v": -80
+       },
+       {
+        "t": "P32:medical+0.6",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",
@@ -22297,7 +22731,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.93,
+     "style": {
+      "transformOrigin": "575px 0px"
+     }
     },
     {
      "type": "group",
@@ -22465,21 +22903,21 @@
         "t": "P37:questions+0.5",
         "v": 0,
         "ease": "cubic"
-       }
-      ]
-     },
-     "translateY": {
-      "keys": [
+       },
        {
         "t": "P39:missing",
         "v": 0
        },
        {
         "t": "P39:missing+0.5",
-        "v": 260.0,
+        "v": -260,
         "ease": "cubic"
        }
       ]
+     },
+     "scale": 0.93,
+     "style": {
+      "transformOrigin": "7085px 1725px"
      }
     },
     {
@@ -22546,7 +22984,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.93,
+     "style": {
+      "transformOrigin": "575px -482px"
+     }
     },
     {
      "type": "group",
@@ -22628,7 +23070,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.93,
+     "style": {
+      "transformOrigin": "-225px -482px"
+     }
     },
     {
      "type": "group",
@@ -22668,7 +23114,11 @@
         }
        ]
       }
-     ]
+     ],
+     "scale": 0.93,
+     "style": {
+      "transformOrigin": "575px 0px"
+     }
     }
    ]
   },
@@ -26123,19 +26573,6 @@
      "y": 0.0,
      "width": 1150.0,
      "height": 670.0,
-     "translateY": {
-      "keys": [
-       {
-        "t": "P47:decision",
-        "v": 100.0
-       },
-       {
-        "t": "P47:decision+0.7",
-        "v": 0.0,
-        "ease": "cubic"
-       }
-      ]
-     },
      "opacity": {
       "keys": [
        {
@@ -26167,7 +26604,20 @@
         }
        ]
       }
-     ]
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": "P47:decision",
+        "v": 100
+       },
+       {
+        "t": "P47:decision+0.7",
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
     },
     {
      "type": "group",

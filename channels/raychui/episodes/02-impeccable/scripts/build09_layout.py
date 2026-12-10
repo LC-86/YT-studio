@@ -1008,6 +1008,10 @@ def c_cost_redraw(r, ev):
         a.extra_nodes[nm].tr("opacity").jump(hide_t, 1, 0)
 
 
+def c_09e_fit(r, ev):
+    """开场页纸面弹回原大 / 画外收回 0.92 倍：由 build09_frame.fit_station_a 统一做（牛皮纸垫、铅笔、星一起），这里不出轨道。"""
+
+
 SPEC = {
     # 制作卡 §2：开头 1.6 倍贴在页的位置（3810, 2895），11.4 起缩回 1.0 倍到左侧纸条位（3283, 2730）–（3575, 2920）。
     # 元素按终点框摆（292×190），起点用平移 +527/+165 和 1.6 倍表示；不能按表里第一个框摆，否则移完停在页上。
@@ -1570,10 +1574,12 @@ def fill_a(assets, evs):
 
 def fill_d(assets, evs):
     # D2：三张规则卡 1.5 倍左右错落、稍歪；表头擦出时右下摆一支铅笔
+    # 卡 09e：铅笔上移 62、斜度 −6° → −3°（左端不再往下垂）：3:17.73 跟走刚起步时出来一条三行字幕，铅笔左半截连投影
+    # 压进胶带 68 像素（v7 试渲 3:17.68–3:18.65）；D2 整站在 ×1.14 下放不进三行胶带上方，镜头抬不了
     for aid, rot in (("D-rule1", -1.2), ("D-rule2", 1.0), ("D-rule3", -0.6)):
         assets[aid].rotate = rot
     t = ev_of(evs, "D-head", "D09", "出场").at
-    w = wrap("D-head-props", [prop_el("D-head-pencil", "b2-fg-pencil", 2370, 4905, 520, -6)])
+    w = wrap("D-head-props", [prop_el("D-head-pencil", "b2-fg-pencil", 2370, 4843, 520, -3)])
     fade_in(w, t)
     follow_exits(w, evs, "D-head", T(t))
     assets["D-head"].decor.append(w)
@@ -1923,7 +1929,8 @@ def build_assets(board):
             spec = {"states": ["pingpal", "nightowl", "covered", ("src", "nightwatch", "nightwatch.png"),
                                "nightwatch-faded", "upalert-faded", "wakecall-faded", "wakecall",
                                ("src", "nightwatch", "nightwatch.png"), "covered"],
-                    "marks": [{"rect": (93.5, 88.3, 193.0, 107.5), "pad": 9}], "seqs": [{"grp": "tape"}]}
+                    "marks": [{"rect": (93.5, 88.3, 193.0, 107.5), "pad": 9}], "seqs": [{"grp": "tape"}],
+                    "custom": {"D20长大": c_09e_fit, "G01缩小": c_09e_fit}}
         r = Realizer(a, evs[aid], spec)
         r.run()
         assets[aid] = a

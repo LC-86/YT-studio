@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build09_common import BOARD, EP, MEDIA, REPO, STAGE, ex, tsec  # noqa: E402
+import build09_frame as FR  # noqa: E402
 import build09_layout as L  # noqa: E402
 import build09_route as R  # noqa: E402
 
@@ -97,6 +98,8 @@ def build(write=True):
     sfx_shift = {m["beat"]: m["sfx_shift"] for m in moves if "sfx_shift" in m}
     board = R.apply_fixes(board, fixes, sfx_shift)
     layout, logs = L.build_layout(board)
+    FR.fit_station_a(layout, MEDIA)  # 卡 09e：开场页 A 纸面收小，字幕胶带下不压内容
+    FR.compact_stations(layout)  # 卡 09e：I2、中心右 N 段内容收拢
     layout["canvas"] = {"width": 12160, "height": 6840, "color": "paper",
                         "paper": {"src": "reference/v11/assets/paper/lab-notes-canvas.png", "tile": {"width": 3192, "height": 1800}}}
     old = json.loads((EP / "source" / "route.src.json").read_text())

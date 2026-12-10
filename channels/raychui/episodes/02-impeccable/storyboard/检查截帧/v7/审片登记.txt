@@ -1,0 +1,15 @@
+--- tools/review-desk: npm run register -- --video <full-v7 成片> --ticket 18 --record-dir <主目录>/channels/raychui/episodes/02-impeccable/reviews --repo <主目录> --word-timing <主目录>/channels/raychui/episodes/02-impeccable/data/words.json --context-index <最终数据生成的上下文索引>
+登记标识：reg-18-c493f3aec363
+已登记：验收票 #18，校验值 c493f3aec363…，记录目录 /Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/channels/raychui/episodes/02-impeccable/reviews
+退出码 0
+--- GET http://127.0.0.1:5174/api/registrations（只列这一条的主要字段）
+{
+ "id": "reg-18-c493f3aec363",
+ "sha256": "c493f3aec3638047d30271e9a185f479b49cac758430070a491e673667be4ffb",
+ "ticket": 18,
+ "status": "pending",
+ "registeredAt": "2026-12-10T17:59:50.768Z",
+ "videoPath": "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media/episodes/02-impeccable/full-v7/02-impeccable-full-p01-p65-v7.mp4",
+ "recordDir": "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/channels/raychui/episodes/02-impeccable/reviews",
+ "wordTimingPath": "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/channels/raychui/episodes/02-impeccable/data/words.json"
+}
