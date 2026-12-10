@@ -1390,15 +1390,15 @@
     "variant": "timeline",
     "label": {
      "text": "CDN",
-     "at": "P19:CDN"
+     "at": "P19:That's"
     },
-    "rulerAt": "P19:delivery",
+    "rulerAt": "P19:comes",
     "steps": [
      {
       "tick": "1",
       "label": "COPIES WORLDWIDE",
       "image": "cdn",
-      "at": "P19:network",
+      "at": "P19:CDN",
       "labelAt": "P19:world",
       "enter": "pop"
      },
@@ -1760,7 +1760,7 @@
       "tick": "1",
       "label": "STATIC",
       "image": "box-static",
-      "at": "P27:Kind",
+      "at": "P27:questions",
       "labelAt": "P27:everywhere",
       "enter": "pop"
      },
@@ -2011,7 +2011,7 @@
   {
    "id": "toC5b",
    "to": "C5b",
-   "start": "=368.947"
+   "start": "=368.317"
   },
   {
    "id": "toC5c",
@@ -3098,22 +3098,27 @@
   {
    "action": "point",
    "facing": "left",
-   "at": "=373.43"
+   "at": "=372.8"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=375.07"
+   "at": "=373.81"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=376.37"
+   "at": "=375.11"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=377.67"
+   "at": "=376.41"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=377.71"
   },
   {
    "action": "point",
@@ -3151,17 +3156,17 @@
    "at": "=393.23"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=394.53"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=395.83"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=397.13"
   },
@@ -3176,12 +3181,12 @@
    "at": "=401.38"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=402.68"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=403.98"
   },
@@ -3196,7 +3201,7 @@
    "at": "=408.12"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=409.42"
   },
@@ -3211,22 +3216,22 @@
    "at": "=417.56"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=418.86"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=420.16"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=421.46"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=422.76"
   },
@@ -3236,12 +3241,12 @@
    "at": "=424.48"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=425.78"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=427.08"
   },
@@ -3251,17 +3256,17 @@
    "at": "=428.84"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=430.14"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=431.44"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=432.74"
   },
@@ -3281,17 +3286,17 @@
    "at": "=437.24"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=438.54"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=439.84"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=441.14"
   },
@@ -3306,12 +3311,12 @@
    "at": "=447.39"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=448.69"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=449.99"
   },
@@ -3331,17 +3336,17 @@
    "at": "=454.85"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=456.15"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=457.45"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=458.75"
   },
@@ -3366,7 +3371,7 @@
    "at": "=470.28"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=471.58"
   },
@@ -3376,12 +3381,12 @@
    "at": "=473.67"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=474.97"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=476.27"
   },
@@ -3391,12 +3396,12 @@
    "at": "=477.69"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=478.99"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=480.29"
   },
@@ -3406,7 +3411,7 @@
    "at": "=482.07"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=483.37"
   },
@@ -3416,17 +3421,17 @@
    "at": "=485.67"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=486.97"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=488.27"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=489.57"
   },
@@ -3446,7 +3451,7 @@
    "at": "=498.14"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=499.44"
   },
@@ -3456,7 +3461,7 @@
    "at": "=501.77"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=503.07"
   },
@@ -3466,12 +3471,12 @@
    "at": "=504.49"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=505.79"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=507.09"
   },
@@ -3511,22 +3516,22 @@
    "at": "=523.91"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=525.21"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=526.51"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=527.81"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=529.11"
   },
@@ -3536,27 +3541,27 @@
    "at": "=530.51"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=531.81"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=533.11"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=534.41"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=535.71"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=537.01"
   },
@@ -3566,7 +3571,7 @@
    "at": "=539.06"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=540.36"
   },
@@ -3591,12 +3596,12 @@
    "at": "=550.43"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=551.73"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=553.03"
   },
@@ -3611,7 +3616,7 @@
    "at": "=556.74"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=558.04"
   },
@@ -3621,12 +3626,12 @@
    "at": "=560.56"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=561.86"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=563.16"
   },
@@ -3636,12 +3641,12 @@
    "at": "=564.73"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=566.03"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=567.33"
   },
@@ -3656,12 +3661,12 @@
    "at": "=570.38"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=571.68"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=572.98"
   },
@@ -3676,27 +3681,27 @@
    "at": "=580.26"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=581.56"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=582.86"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=584.16"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=585.46"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=586.76"
   },
@@ -3706,22 +3711,22 @@
    "at": "=588.48"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=589.78"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=591.08"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=592.38"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=593.68"
   },
@@ -3731,7 +3736,7 @@
    "at": "=595.95"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=597.25"
   },
@@ -3751,32 +3756,32 @@
    "at": "=601.18"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=602.48"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=603.78"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=605.08"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=606.38"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=607.68"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=608.98"
   },
@@ -3786,7 +3791,7 @@
    "at": "=611.05"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=612.35"
   },
@@ -3796,52 +3801,52 @@
    "at": "=613.72"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=615.02"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=616.32"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=617.62"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=618.92"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=620.22"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=621.52"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=622.82"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=624.12"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=625.42"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=626.72"
   },
@@ -3861,12 +3866,12 @@
    "at": "=634.19"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=635.49"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=636.79"
   },
@@ -3921,7 +3926,7 @@
    "at": "=655.9"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=657.2"
   },
@@ -3941,7 +3946,7 @@
    "at": "=663.37"
   },
   {
-   "action": "shrug",
+   "action": "nod",
    "facing": "left",
    "at": "=664.67"
   },
@@ -3956,12 +3961,12 @@
    "at": "=672.63"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
    "at": "=673.93"
   },
   {
-   "action": "talk",
+   "action": "think",
    "facing": "left",
    "at": "=675.23"
   },
@@ -3976,7 +3981,7 @@
    "at": "=679.51"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=680.81"
   },
@@ -3986,17 +3991,17 @@
    "at": "=683.19"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
    "at": "=684.49"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
    "at": "=685.79"
   },
   {
-   "action": "think",
+   "action": "talk",
    "facing": "left",
    "at": "=687.09"
   },
@@ -4006,7 +4011,7 @@
    "at": "=688.44"
   },
   {
-   "action": "talk",
+   "action": "shrug",
    "facing": "left",
    "at": "=689.74"
   },
@@ -4158,7 +4163,7 @@
    "db": -22
   },
   {
-   "at": "=375.9",
+   "at": "=374.16",
    "src": "sfx/kenney/card-shove-1.wav",
    "db": -22
   },
