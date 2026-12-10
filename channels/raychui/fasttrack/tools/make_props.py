@@ -431,7 +431,10 @@ def main() -> None:
     CODE = hashlib.sha256(Path(__file__).read_bytes()).digest()
     for name, spec in order:
         # 画法改了（本文件变了）也要重出：把本文件的校验值算进去
-        key = hashlib.sha256(json.dumps(spec, sort_keys=True).encode() + CODE).hexdigest()
+        # 引用的源图（卡片图、翻面的正反面）内容改了也要重出：同名换内容时只看 spec 会误用旧贴图
+        srcs = b"".join(hashlib.sha256((MEDIA / spec[k]).read_bytes()).digest() for k in ("src", "back", "front", "face")
+                        if isinstance(spec.get(k), str) and (MEDIA / spec[k]).is_file())
+        key = hashlib.sha256(json.dumps(spec, sort_keys=True).encode() + CODE + srcs).hexdigest()
         target = out_root / (name if spec["kind"] in ("flip", "cardflip") else f"{name}.png")
         if not a.force and done.get(name) == key and target.exists():
             continue
