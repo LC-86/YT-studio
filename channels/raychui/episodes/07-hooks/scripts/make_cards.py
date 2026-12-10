@@ -57,7 +57,7 @@ body{{width:var(--w);height:var(--h);background:{PAPER};color:{INK};font-family:
 def page(kind: str, body: str, ill: bool = False) -> str:
     w, h = SIZES[kind]
     return (f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>"
-            f"<body style='--w:{w*K}px;--h:{h*K}px'>{body}{(chr(60)+'div class=ill style="' + ('' if kind == 'score' else 'top:6px;bottom:auto;right:14px') + '">Illustration</div>') if ill else ''}</body></html>")
+            f"<body style='--w:{w*K}px;--h:{h*K}px'>{body}{(chr(60)+'div class=ill style="' + ('' if kind == 'score' else 'top:auto;bottom:24px;right:30px' if 'class=req' in body else 'top:6px;bottom:auto;right:14px') + '">Illustration</div>') if ill else ''}</body></html>")
 
 
 def browser(url: str, inner: str) -> str:
@@ -274,7 +274,7 @@ def article(x, y, w=170, h=150, marks=True):
     return s
 
 
-def timeline_strip(x, y, w, lit=None, labels=("SESSION START", "PRE TOOL USE", "[tool runs]", "POST TOOL USE", "STOP")):
+def timeline_strip(x, y, w, lit=None, labels=("SessionStart", "PreToolUse", "[tool runs]", "PostToolUse", "Stop")):
     s = f"<path d='M{x} {y} L{x+w} {y}' stroke-width='4'/>" + arrow(x + w - 20, y, x + w + 6, y)
     n = len(labels)
     for i, l in enumerate(labels):
@@ -290,7 +290,7 @@ def req_card(title, lines, hl):
     rows = "".join(f"<div style='margin:3px 0'>{l}</div>" for l in lines)
     for h in hl:
         rows = rows.replace(h, f"<span class=hl>{h}</span>")
-    return ("<div style='position:absolute;inset:14px;background:#FFFDF6;border:2.5px solid #26231F;border-radius:8px;padding:12px 16px;color:#26231F;font:600 13.4px/1.32 Inter'>"
+    return ("<div class=req style='position:absolute;inset:14px;background:#FFFDF6;border:2.5px solid #26231F;border-radius:8px;padding:12px 16px;color:#26231F;font:600 13.4px/1.32 Inter'>"
             f"<div style='font:20px Marker;margin-bottom:4px'>{title}</div>{rows}</div>")
 
 
@@ -323,9 +323,9 @@ CARDS["terms-map"] = wide(f"<rect x='60' y='30' width='290' height='170' rx='8' 
 CARDS["split-say"] = wide(bubble(110, 50, 190, 90, ["just say it"], 26) + label("one-off", 30))
 CARDS["split-write"] = wide(sticky(130, 40, 150, 120, ["CLAUDE.md"], size=22) + label("project rule", 30))
 CARDS["split-hook"] = wide(door(120, 50, 0.9, opened=True) + check(330, 90) + label("must happen", 30))
-CARDS["json-lines"] = wide(json_card(70, 30, 270, 160, ['"hooks": {', '  "PostToolUse": [ … ]', '}', '']) + label("a few lines of JSON", 26))
+CARDS["json-lines"] = wide(json_card(70, 30, 270, 160, ['"hooks": {', '  "PostToolUse": [ … ]', '}', '']) + label("a few lines of JSON", 26), ill=True)
 CARDS["json-path"] = wide(folder(40, 70, 1.0) + arrow(150, 110, 190, 110) + f"<rect x='196' y='92' width='190' height='38' rx='6' fill='#fff'/>"
-                          + f"<text x='206' y='117' font-family='Menlo,monospace' font-size='14' fill='{TEAL}' stroke='none'>.claude/settings.json</text>" + label("inside your project", 26))
+                          + f"<text x='206' y='117' font-family='Menlo,monospace' font-size='14' fill='{TEAL}' stroke='none'>.claude/settings.json</text>" + label("inside your project", 26), ill=True)
 CARDS["json-layers"] = wide("".join(f"<circle cx='{110+i*95}' cy='110' r='34' fill='{c}'/>" + txt(110 + i * 95, 122, str(i + 1), 34, "#fff", fam="Marker") for i, c in enumerate([CORAL, MUSTARD, TEAL])) + label("read 3 layers", 30))
 
 # ---------- 第 3 章：三层 ----------
@@ -340,8 +340,8 @@ CARDS["l-handler"] = wide(json_card(30, 22, 250, 110, ['"command":', '  "npm run
 CARDS["ev-many"] = wide("".join(f"<rect x='{30+(i%11)*33}' y='{40+(i//11)*40}' width='26' height='30' rx='4' fill='#fff' stroke-width='2'/>" for i in range(31)) + label("31 events (Aug 2026)", 26))
 CARDS["ev-four"] = wide("".join(f"<rect x='{30+(i%11)*33}' y='{40+(i//11)*40}' width='26' height='30' rx='4' fill='{CORAL if i in (3, 9, 14, 25) else '#EDE6D6'}' stroke='{INK if i in (3, 9, 14, 25) else '#C9C2B6'}' stroke-width='2'/>" for i in range(31)) + label("you need 4", 30))
 CARDS["ev-line"] = wide(timeline_strip(30, 120, 340) + label("one timeline", 30))
-for i, (n, lab, sub) in enumerate([("r-session", "SESSION START", "session begins"), ("r-pre", "PRE TOOL USE", "picked a tool, not used yet"),
-                                   ("r-tool", "[ tool runs ]", "Edit · Bash · …"), ("r-post", "POST TOOL USE", "tool succeeded"), ("r-stop", "STOP", "turn ends")]):
+for i, (n, lab, sub) in enumerate([("r-session", "SessionStart", "session begins"), ("r-pre", "PreToolUse", "picked a tool, not used yet"),
+                                   ("r-tool", "[ tool runs ]", "Edit · Bash · …"), ("r-post", "PostToolUse", "tool succeeded"), ("r-stop", "Stop", "turn ends")]):
     col = GREY if i == 2 else CORAL
     CARDS[n] = tall(f"<circle cx='{TW/2}' cy='150' r='42' fill='{col}'/>" + txt(TW / 2, 166, str(i + 1) if i != 2 else "·", 44, "#fff", fam="Marker")
                     + txt(TW / 2, 250, lab, 22, INK, fam="Inter", weight="800") + "".join(txt(TW / 2, 290 + j * 26, w, 19, GREY) for j, w in enumerate(sub.split(", ")))
