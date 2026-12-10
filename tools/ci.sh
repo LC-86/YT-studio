@@ -19,7 +19,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # 跑哪些组、每组查什么和受哪些路径影响，都在这里登记。
 run_groups() {
   local register="$1"
-  "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight/ tools/handoff/ AGENTS.md
+  "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight tools/handoff AGENTS.md
   "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
   "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
   "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/
@@ -28,7 +28,7 @@ run_groups() {
   "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
   "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
-  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/stage/zig/CATALOG.md
+  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/CATALOG.md
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
@@ -51,10 +51,19 @@ fi
 if [[ "$MODE" == check-mapping ]]; then
   invalid_mapping=0
   validate_group() {
+    local group="$1" prefix
     if (($# < 4)) || [[ -z "$4" ]]; then
       printf '快检组 %s 缺少路径前缀\n' "$1"
       invalid_mapping=1
+      return
     fi
+    shift 3
+    # select_groups 按字面匹配，不支持通配符；以 / 结尾的路径必须是目录。
+    for prefix in "$@"; do
+      if [[ "$prefix" == */ && -d "$prefix" || "$prefix" != */ && -f "$prefix" ]]; then continue; fi
+      printf '快检组 %s 的触发路径不存在或类型错误：%s\n' "$group" "$prefix"
+      invalid_mapping=1
+    done
   }
   run_groups validate_group
   exit "$invalid_mapping"
