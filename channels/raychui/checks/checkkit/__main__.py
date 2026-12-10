@@ -15,9 +15,14 @@ from workroot import WorkDirError
 
 
 def main(argv=None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["baseline"]:
+        from .baseline import main as baseline
+        return baseline(argv[1:])
     ap = argparse.ArgumentParser(prog="check")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    sub.add_parser("baseline", help="频道画面基线，见 check baseline --help")
     names = sub.add_parser("names", help="检查本期对外文字和数据是否含源视频作者信息")
     names.add_argument("--episode", required=True, type=Path, help="期目录")
 
@@ -25,6 +30,7 @@ def main(argv=None) -> None:
     ru.add_argument("--data", required=True, type=Path, help="放 layout.json、route.json、words.json 的目录")
     ru.add_argument("--video", type=Path, help="渲染出的成片（不给就只查数据）")
     ru.add_argument("--assets", type=Path, help="本期素材根，默认 <数据目录>/assets；查成片时要用它渲染对照片")
+    ru.add_argument("--full-compare", action="store_true", help="显式渲染两条全长对照片核对字幕遮挡")
     ru.add_argument("--report", type=Path, help="把 report.md 和 report.json 写到这个目录")
 
     look = sub.add_parser("look", help="实测小炸屏上大小、镜头稳定度和画面节奏")
@@ -50,7 +56,9 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     try:
         if a.cmd == "rules":
-            report = run_checks(a.data, video=a.video, assets=a.assets)
+            if a.full_compare and not a.video:
+                ap.error("--full-compare 需要 --video")
+            report = run_checks(a.data, video=a.video, assets=a.assets, full_compare=a.full_compare)
             md = report.to_markdown()
             print(md, end="")
             if a.report:

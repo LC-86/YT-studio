@@ -85,6 +85,9 @@ image.save(sys.argv[1])
                  "--zig", sticker, "--out", self.output / "shorts-cover.png",
                  "--check-dir", self.output)
 
+    def youtube_analytics(self):
+        self.run(sys.executable, "-B", "-m", "unittest", "discover", "-s", "tools/youtube-analytics", "-v")
+
     def youtube_upload(self):
         self.run(sys.executable, "-B", Path(__file__).resolve(), "upload", self.output,
                  log="requests.txt")

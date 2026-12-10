@@ -165,7 +165,22 @@ def main():
     if not args.root.is_dir():
         parser.error(f"目录不存在：{args.root}")
 
-    findings = check(args.root.resolve())
+    root = args.root.resolve()
+    findings = check(root)
+    if (root / ".git").exists() and os.environ.get("YT_ALLOW_CONTENT_TOOL_CHANGES") != "1":
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=root)
+        branch = git("branch", "--show-current").decode().strip().split("/")[-1]
+        if re.match(r"^ep", branch):
+            base = subprocess.run(["git", "merge-base", "HEAD", "origin/main"], cwd=root, capture_output=True)
+            ref = base.stdout.decode().strip() if base.returncode == 0 else "HEAD"
+            has_head = subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD"], cwd=root, capture_output=True)
+            paths = git("diff", "--no-renames", "--name-only", "-z", ref).split(b"\0") if has_head.returncode == 0 else []
+            paths += git("diff", "--cached", "--no-renames", "--name-only", "-z").split(b"\0")
+            paths += git("ls-files", "--others", "--exclude-standard", "-z").split(b"\0")
+            for path in sorted(set(os.fsdecode(p) for p in paths)):
+                if re.match(r"^(tools/|channels/raychui/(stage|checks|zig|parts)/)", path):
+                    findings.append((path, 1, "内容分支禁改工具或底座；应急可设 YT_ALLOW_CONTENT_TOOL_CHANGES=1"))
     for path, line, message in findings:
         print(f"{path}:{line}: {message}")
     if findings:

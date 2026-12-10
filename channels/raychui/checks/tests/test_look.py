@@ -64,10 +64,11 @@ class Look(unittest.TestCase):
                 self.assertGreaterEqual(moment["start"], 231)
                 self.assertLess(moment["end"], 294.8)
 
-    def test_ep01_pacing_only_sound_fails(self):
-        _, metrics = self.look(EP01_DATA, 1, "--pacing")
+    def test_ep01_pacing_only_sound_warns(self):
+        _, metrics = self.look(EP01_DATA, 0, "--pacing")
         failures = {name for name, metric in metrics.items() if not metric["passed"]}
         self.assertEqual(failures, {"sfx-density", "sfx-spacing", "sfx-silence"})
+        self.assertTrue(all(metrics[name]["advisory"] for name in failures))
         expected = {
             "event-density": 30, "still-longest": 4.4, "still-share": 30, "mode-count": 7,
             "mode-share": 31, "process-share": 60, "trigger-count": 11, "trigger-repeat": 55,

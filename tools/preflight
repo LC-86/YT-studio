@@ -23,6 +23,9 @@ def main():
         return 1
     print(f"✓ 工作目录可用：{root}", flush=True)
 
+    if sys.argv[1:] == ["--disk-only"]:
+        return 0
+
     status = subprocess.run(
         ["git", "status", "--short", "--untracked-files=all"],
         capture_output=True, text=True,

@@ -113,7 +113,6 @@ class GitWorkflowTest(unittest.TestCase):
         self.install_rules_stub(0)
         self.assertIn("package.json: --headed", self.ok("git", "commit", "-m", "Allowed"))
 
-    def test_hook_skips_missing_rules(self):
+    def test_hook_rejects_missing_rules(self):
         self.ok("tools/githooks/install")
-        output = self.ok("git", "commit", "--allow-empty", "-m", "No checker")
-        self.assertIn("tools/repo-rules/check 未找到，跳过", output)
+        self.fails_with(1, "未找到", "git", "commit", "--allow-empty", "-m", "No checker")

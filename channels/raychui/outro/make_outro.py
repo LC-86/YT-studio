@@ -35,7 +35,7 @@ from workroot import WorkDirError, require_disk, work_root  # noqa: E402
 
 CHANNEL = HERE.parent  # channels/raychui
 # 本机依赖（主编放行，只读调用，带 -I -B；该目录其余内容不读）
-TTS_DIR = Path("/Volumes/MySSD/20-Content/youtube/RayChui/_shared/voice-tests/local-tts-20261103")
+TTS_DIR = Path(os.environ.get("RAYCHUI_TTS_DIR", "."))
 TTS_PYTHON = TTS_DIR / ".venv/bin/python"
 TTS_MODEL = TTS_DIR / "models/Qwen3-TTS-12Hz-1.7B-Base-bf16"
 WHISPER = "mlx-community/whisper-large-v3-turbo"
@@ -95,7 +95,7 @@ def run_helper(mode: str, job: dict, work: Path) -> None:
     path.write_text(json.dumps(job, ensure_ascii=False, indent=1))
     env = {**os.environ, "HF_HUB_OFFLINE": "1", "TMPDIR": str(work)}
     # 转写模型的缓存放 MySSD：没设 HF_HOME 时跟 XDG_CACHE_HOME（本机是 /Volumes/MySSD/80-Runtime/dev-cache/xdg）
-    env.setdefault("HF_HOME", str(Path(os.environ.get("XDG_CACHE_HOME", "/Volumes/MySSD/80-Runtime/dev-cache/xdg")) / "huggingface"))
+    env.setdefault("HF_HOME", str(Path(os.environ.get("XDG_CACHE_HOME", work)) / "huggingface"))
     proc = subprocess.run([str(TTS_PYTHON), "-I", "-B", str(HERE / "tts_helper.py"), mode, str(path)],
                           capture_output=True, text=True, env=env)
     if proc.returncode:
@@ -442,6 +442,8 @@ def main() -> None:
     media = os.environ.get("RAYCHUI_MEDIA_ROOT")
     if not media:
         sys.exit("需要环境变量 RAYCHUI_MEDIA_ROOT（频道大文件库）")
+    if not os.environ.get("RAYCHUI_TTS_DIR") or not TTS_PYTHON.is_file() or not TTS_MODEL.is_dir():
+        sys.exit("请将 RAYCHUI_TTS_DIR 指向包含 .venv 和 models 的本地语音环境")
     media = Path(media)
     if a.reference_track is None or a.reference_words is None:
         sys.exit("重录结束语要给 --reference-track 和 --reference-words：对齐响度用的整轨和它只含正文的逐词时间表（见 README.md）")

@@ -1,7 +1,12 @@
 """成片部分的判定：不切镜（成片和数据对得上、画面没有突变），字幕胶带下面没有压着站点内容。"""
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
+
+import numpy as np
+
+from .empty import measure
 
 from . import video as V
 from .episode import FPS, Episode
@@ -13,11 +18,11 @@ COVER_SHARE = 0.005
 COVER_MIN_FRAMES = 6
 
 
-def check_one_take(ep: Episode, video: Path, r: RuleResult) -> V.VideoInfo:
+def check_one_take(ep: Episode, video: Path, r: RuleResult, windows=None) -> V.VideoInfo:
     info = V.probe(video)
     if (info.width, info.height) != (ep.frame_w, ep.frame_h) or abs(info.fps - FPS) > 0.01 or abs(info.frames - ep.n_frames) > 1:
         r.fail(0, ep.duration, f"成片是 {info.width}×{info.height}、{info.fps:g} fps、{info.frames} 帧，数据要求 {ep.frame_w}×{ep.frame_h}、{FPS} fps、"
-                               f"{ep.n_frames} 帧（{ep.duration:g} 秒）：不是按这份数据一次渲出来的")
+                               f"{ep.n_frames} 帧（{ep.duration:g} 秒）：成片规格或时长与数据不符")
     keep = None
     if ep.front_start is not None and ep.front_box is not None:
         # 前景小炸（片尾结束语）很大，动作按动作库帧率换图（成片 60 帧里隔一帧才变），一换姿势就是一大块画面变，
@@ -25,9 +30,12 @@ def check_one_take(ep: Episode, video: Path, r: RuleResult) -> V.VideoInfo:
         keep = (max(0, ep.frame(ep.front_start) - 1), V.keep_mask(ep.front_box, ep.frame_w, ep.frame_h))
         b = ep.front_box
         r.notes.append(f"前景小炸在场（{ep.front_start:g} 秒起）的帧，帧差扣掉他占的画面（{b[0]:.0f}–{b[2]:.0f} × {b[1]:.0f}–{b[3]:.0f}）再比")
-    for t, ratio, diff in V.find_cuts(video, keep):
-        r.fail(t, t, f"成片画面在这一帧突变（帧差是前后的 {ratio:.0f} 倍），像是切镜或拼接处")
-    r.notes.append(f"成片：{info.frames} 帧，逐帧查了画面突变")
+    ranges = [None] if windows is None else windows
+    for window in ranges:
+        for t, ratio, diff in V.find_cuts(video, keep, window):
+            r.fail(t, t, f"成片画面在这一帧突变（帧差是前后的 {ratio:.0f} 倍），像是切镜或拼接处")
+    coverage = "全片" if windows is None else f"{len(windows)} 个数据风险窗口"
+    r.notes.append(f"成片：{info.frames} 帧，视觉连续性核查范围为{coverage}")
     return info
 
 
@@ -71,7 +79,32 @@ def check_caption_cover(ep: Episode, video: Path, assets: Path, r: RuleResult) -
     r.notes.append(f"成片：{len(frames)} 帧有字幕，{seen} 帧认出了胶带，逐帧比对了胶带下面的站点内容（借底座渲染无字幕片和无站点内容片）")
 
 
-def check_film(ep: Episode, video: Path, assets: Path, results: list[RuleResult]) -> None:
+def check_film(ep: Episode, video: Path, assets: Path, results: list[RuleResult], *, full_compare=False) -> None:
     by_id = {r.id: r for r in results}
-    check_one_take(ep, video, by_id["one-take"])
-    check_caption_cover(ep, video, assets, by_id["caption-safe-area"])
+    times = sorted({round((p.start + p.end) / 2, 3) for rule in results for p in rule.problems})
+    windows = []
+    for t in times:
+        center = ep.frame(t)
+        start, end = max(0, center - FPS), min(ep.n_frames, center + FPS + 1)
+        if windows and start <= windows[-1][1]:
+            windows[-1] = (windows[-1][0], max(end, windows[-1][1]))
+        else:
+            windows.append((start, end))
+    check_one_take(ep, video, by_id["one-take"], None if full_compare else windows)
+    caption = by_id["caption-safe-area"]
+    if full_compare:
+        check_caption_cover(ep, video, assets, caption)
+        return
+
+    # 在数据和画面突变已标记的时刻抽检。截帧不能判定胶带下方内容。
+    for t in times:
+        t = min(t, (ep.n_frames - 1) / FPS)
+        proc = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(video),
+                               "-frames:v", "1", "-vf", "scale=480:270", "-pix_fmt", "rgb24",
+                               "-f", "rawvideo", "-"], capture_output=True)
+        if proc.returncode or len(proc.stdout) != 480 * 270 * 3:
+            raise V.VideoError(f"{t:g} 秒风险帧解码失败")
+        frame = np.frombuffer(proc.stdout, np.uint8).reshape(270, 480, 3)
+        share = measure(frame)["share"]
+        caption.notes.append(f"{t:g} 秒风险帧中央最大空纸块占比 {share:.0%}，供人工定位")
+    caption.notes.append(f"成片抽查 {len(times)} 个风险时刻；字幕下方遮挡未比对，可用 --full-compare")

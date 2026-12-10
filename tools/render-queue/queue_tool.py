@@ -163,6 +163,7 @@ class Queue:
             _, outside = self.scan(current, live)
             events = self.events()
             queued = {ticket["requester"] for ticket in live}
+            lights = self.markers(self.lights, process_table(self.fixture))
             preparing = [marker for marker in self.markers(self.preparing, process_table(self.fixture))
                          if marker["requester"] not in queued]
         now = time.time()
@@ -187,7 +188,7 @@ class Queue:
                 if not ticket.get("paused") and (not current or ticket["id"] != current["id"])
             ],
             "paused": [{**ticket, "seconds": now - ticket["paused_at"]} for ticket in live if ticket.get("paused")],
-            "preparing": preparing, "outside": outside, "interrupted": interrupted, "recent": recent,
+            "light": lights, "preparing": preparing, "outside": outside, "interrupted": interrupted, "recent": recent,
         }
 
     def submit(self, command, cwd, label, out, hold=False, inherited=None, retry_id=None):
@@ -588,7 +589,7 @@ def main():
             return queue.submit(args.command[1:], os.getcwd(), args.label, args.out,
                                 inherited=os.environ.get("RENDER_QUEUE_TICKET"))
         if args.action == "prepare":
-            queue.mark(queue.preparing, os.getppid(), label=args.label, workspace=workspace(args.cwd, args.label))
+            queue.mark(queue.preparing, os.getppid(), label=args.label, cwd=str(Path(args.cwd).resolve()), workspace=workspace(args.cwd, args.label))
             return 0
         if args.action == "stalled":
             with queue.transaction():
@@ -600,7 +601,7 @@ def main():
                 parser.error("--frames 必须为非负整数")
             if args.frames <= queue.threshold:
                 requester = os.getppid()
-                queue.mark(queue.lights, requester, frames=args.frames, command=args.cmd,
+                queue.mark(queue.lights, requester, frames=args.frames, command=args.cmd, cwd=str(Path(args.cwd).resolve()),
                            workspace=workspace(args.cwd, args.label))
                 print("LIGHT", flush=True)
                 return 0

@@ -46,16 +46,20 @@ def probe(video: Path) -> VideoInfo:
                      any(s["codec_type"] == "audio" for s in doc["streams"]))
 
 
-def read_frames(video: Path, vf: str, w: int, h: int, channels: int):
+def read_frames(video: Path, vf: str, w: int, h: int, channels: int, window=None):
     """逐帧读出解码后的画面（numpy 数组）。"""
     fmt = {1: "gray", 3: "rgb24"}[channels]
-    proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(video), "-vf", f"{vf},format={fmt}", "-f", "rawvideo", "-"],
+    seek = ["-ss", str(window[0] / FPS)] if window else []
+    count = ["-frames:v", str(window[1] - window[0])] if window else []
+    proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", *seek, "-i", str(video), *count, "-vf", f"{vf},format={fmt}", "-f", "rawvideo", "-"],
                             stdout=subprocess.PIPE)
     size = w * h * channels
     try:
         while True:
             buf = proc.stdout.read(size)  # type: ignore[union-attr]
             if len(buf) < size:
+                if proc.wait() or buf:
+                    raise VideoError(f"成片解码失败：{video}")
                 break
             yield np.frombuffer(buf, np.uint8).reshape(h, w, channels) if channels > 1 else np.frombuffer(buf, np.uint8).reshape(h, w)
     finally:
@@ -80,15 +84,15 @@ def keep_mask(box: tuple[float, float, float, float], frame_w: int, frame_h: int
     return keep
 
 
-def frame_diffs(video: Path, keep_from: tuple[int, np.ndarray] | None = None) -> np.ndarray:
+def frame_diffs(video: Path, keep_from: tuple[int, np.ndarray] | None = None, window=None) -> np.ndarray:
     """相邻两帧缩成 160×90 灰度后的平均绝对差，d[i] 是第 i 帧到第 i+1 帧。
     keep_from = (i0, keep)：从 d[i0] 起只平均 keep 为真的像素（扣掉前景小炸，见 Episode.front_box）。"""
     d, prev = [], None
-    for f in read_frames(video, f"scale={CUT_W}:{CUT_H}:flags=area", CUT_W, CUT_H, 1):
+    for f in read_frames(video, f"scale={CUT_W}:{CUT_H}:flags=area", CUT_W, CUT_H, 1, window):
         f = f.astype(np.float32)
         if prev is not None:
             diff = np.abs(f - prev)
-            if keep_from is not None and len(d) >= keep_from[0]:
+            if keep_from is not None and len(d) + (window[0] if window else 0) >= keep_from[0]:
                 d.append(float(diff[keep_from[1]].mean()))
             else:
                 d.append(float(diff.mean()))
@@ -96,15 +100,15 @@ def frame_diffs(video: Path, keep_from: tuple[int, np.ndarray] | None = None) ->
     return np.array(d)
 
 
-def find_cuts(video: Path, keep_from: tuple[int, np.ndarray] | None = None) -> list[tuple[float, float, float]]:
+def find_cuts(video: Path, keep_from: tuple[int, np.ndarray] | None = None, window=None) -> list[tuple[float, float, float]]:
     """返回 (时间, 帧差/邻近中位数, 帧差)：画面突变、与前后帧的变化不连续的地方。keep_from 见 frame_diffs。"""
-    d = frame_diffs(video, keep_from)
+    d = frame_diffs(video, keep_from, window)
     cuts = []
     for i in range(len(d)):
         nb = np.concatenate([d[max(0, i - CUT_WINDOW):i], d[i + 1:i + 1 + CUT_WINDOW]])
         ratio = d[i] / (float(np.median(nb)) + 0.5) if len(nb) else 0.0
         if ratio >= CUT_RATIO and d[i] >= CUT_MIN_DIFF:
-            cuts.append(((i + 1) / FPS, ratio, float(d[i])))
+            cuts.append(((i + 1 + (window[0] if window else 0)) / FPS, ratio, float(d[i])))
     return cuts
 
 

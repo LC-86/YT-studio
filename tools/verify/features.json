@@ -47,6 +47,17 @@
       "notes": "使用本机假服务和示例清单验证上传。"
     },
     {
+      "id": "youtube-analytics",
+      "name": "YouTube 频道数据",
+      "where": "tools/youtube-analytics",
+      "verify": "tools/verify/verify youtube-analytics",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "模拟频道授权与统计接口，验证数据区间和归属。"
+    },
+    {
       "id": "storyboard",
       "name": "分镜工具",
       "where": "tools/storyboard",
