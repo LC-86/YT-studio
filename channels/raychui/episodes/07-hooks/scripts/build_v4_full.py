@@ -36,6 +36,27 @@ def ease_cubic(p):
     return 4 * p ** 3 if p < 0.5 else 1 - (-2 * p + 2) ** 3 / 2
 
 
+def trap(u, q):
+    """梯形速度进度：前 q 加速、后 q 减速、中间匀速；u、返回值都在 0–1。"""
+    v = 1 / (1 - q)
+    if u < q:
+        return 0.5 * v * u * u / q
+    if u > 1 - q:
+        return 1 - 0.5 * v * (1 - u) ** 2 / q
+    return 0.5 * v * q + v * (u - q)
+
+
+def prog(u, lam):
+    """lam=0 是卡上的 cubic；0<lam≤1 换成梯形速度，lam 越大加速段越短（q = 0.5 − 0.45·lam）；
+    1<lam≤2 是退路：cubic 和匀速按 (lam−1) 混合（起止有速度跳变，只在梯形挡不住出画时用）。"""
+    if lam == 0:
+        return ease_cubic(u)
+    if lam <= 1:
+        return trap(u, 0.5 - 0.45 * lam)
+    w = lam - 1
+    return (1 - w) * ease_cubic(u) + w * u
+
+
 def zig_at(path, t):
     if t <= path[0][0]:
         return path[0][1:3]
@@ -48,7 +69,7 @@ def zig_at(path, t):
 
 def fit_walks(cam, path, lead=25, trail=100):
     """镜头 cubic 移动、小炸匀速走，中途会错开（小炸出画）。每段 cubic 移动找最小的 λ，
-    把进度曲线换成 (1−λ)·cubic + λ·匀速，按 0.1 秒采成 linear 关键帧，直到小炸身体框
+    把进度曲线换成梯形速度（λ 越大匀速段越长、首尾速度仍为 0），按 0.05 秒采成 linear 关键帧，直到小炸身体框
     （脚底 x±100、y −300…+10）一直在取景里。走路时实际脚底比直线插值最多落后约 72，
     所以身后一侧留 trail=100、前面一侧留 lead=25。不需要改的段保持卡上的 cubic 原样
     （样段里只有 B 328.80→333.40 这一段会被改）。"""
@@ -59,7 +80,7 @@ def fit_walks(cam, path, lead=25, trail=100):
         for k in range(1, int((b[0] - a[0]) * 60)):
             t = a[0] + k / 60
             u = k / 60 / (b[0] - a[0])
-            p = (1 - lam) * ease_cubic(u) + lam * u
+            p = prog(u, lam)
             x, y, sc = (a[j] + (b[j] - a[j]) * p for j in (1, 2, 3))
             zx, zy = zig_at(path, t)
             dx = zig_at(path, t + 0.05)[0] - zig_at(path, t - 0.05)[0]
@@ -86,14 +107,14 @@ def fit_walks(cam, path, lead=25, trail=100):
             a2 = (round(a[0] - shift, 3),) + tuple(a[1:4])
             if can_shift and a2[0] <= out[-2][0]:
                 break
-            lam = next((l / 20 for l in range(0 if shift else 1, 21) if not bad(a2, b, l / 20)), None)
+            lam = next((l / 20 for l in range(0 if shift else 1, 41) if not bad(a2, b, l / 20)), None)
             if lam is not None:
                 found = (shift, lam, a2)
                 break
         if found is None:
             # 留白给不满时取越界最小的一组；只要不超过前侧留白（身体框本身仍在画里）就接受，交给入画检查复核
             cands = [(over((round(a[0] - sh, 3),) + tuple(a[1:4]), b, l / 20), sh, l / 20)
-                     for sh in ([0, 0.1, 0.2, 0.3] if can_shift else [0]) for l in range(21)
+                     for sh in ([0, 0.1, 0.2, 0.3] if can_shift else [0]) for l in range(41)
                      if not can_shift or round(a[0] - sh, 3) > out[-2][0]]
             ov, sh, lam = min(cands)
             if ov > lead:
@@ -102,10 +123,10 @@ def fit_walks(cam, path, lead=25, trail=100):
             print(f"  镜头 {a[0]}–{b[0]}：留白只剩 {lead - ov:.0f}")
         shift, lam, a = found
         out[-1] = a
-        n = max(2, round((b[0] - a[0]) / 0.1))
+        n = max(2, round((b[0] - a[0]) / 0.05))
         for i in range(1, n):
             u = i / n
-            p = (1 - lam) * ease_cubic(u) + lam * u
+            p = prog(u, lam)
             out.append((round(a[0] + (b[0] - a[0]) * u, 3), *(round(a[j] + (b[j] - a[j]) * p, 4 if j == 3 else 0) for j in (1, 2, 3)), "linear"))
         out.append(b[:4] + ("linear",))
         print(f"  镜头 {a[0]}–{b[0]}：提前 {shift} 秒、λ={lam}")
