@@ -51939,24 +51939,30 @@
     "action": "point",
     "facing": "left",
     "start": 149.59,
-    "end": 151.45
-   },
-   {
-    "action": "point",
-    "facing": "left",
-    "start": 151.45,
-    "end": 152.7
+    "end": 150.62
    },
    {
     "action": "slap",
     "facing": "left",
-    "start": 152.7,
-    "end": 154
+    "start": 150.62,
+    "end": 151.92
    },
    {
     "action": "think",
     "facing": "left",
-    "start": 154,
+    "start": 151.92,
+    "end": 153.22
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 153.22,
+    "end": 154.52
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 154.52,
     "end": 156.03
    },
    {
@@ -51966,13 +51972,13 @@
     "end": 157.33
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 157.33,
     "end": 158.63
    },
    {
-    "action": "shrug",
+    "action": "talk",
     "facing": "left",
     "start": 158.63,
     "end": 160.67
@@ -51984,7 +51990,7 @@
     "end": 161.97
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 161.97,
     "end": 163.27
@@ -51996,37 +52002,37 @@
     "end": 164.57
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 164.57,
     "end": 165.87
    },
    {
-    "action": "talk",
+    "action": "think",
     "facing": "left",
     "start": 165.87,
     "end": 167.17
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 167.17,
     "end": 168.47
    },
    {
-    "action": "think",
+    "action": "shrug",
     "facing": "left",
     "start": 168.47,
     "end": 169.77
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 169.77,
     "end": 171.07
    },
    {
-    "action": "shrug",
+    "action": "talk",
     "facing": "left",
     "start": 171.07,
     "end": 172.68
@@ -52038,7 +52044,7 @@
     "end": 173.98
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 173.98,
     "end": 176.53
@@ -52062,13 +52068,13 @@
     "end": 180.47
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 180.47,
     "end": 181.77
    },
    {
-    "action": "talk",
+    "action": "think",
     "facing": "left",
     "start": 181.77,
     "end": 184.14
@@ -52080,19 +52086,19 @@
     "end": 185.44
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 185.44,
     "end": 186.74
    },
    {
-    "action": "think",
+    "action": "shrug",
     "facing": "left",
     "start": 186.74,
     "end": 188.04
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 188.04,
     "end": 189.4
@@ -52188,7 +52194,7 @@
     "end": 216.18
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 216.18,
     "end": 218.62
@@ -52206,7 +52212,7 @@
     "end": 221.22
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 221.22,
     "end": 223
@@ -52218,37 +52224,37 @@
     "end": 224.3
    },
    {
-    "action": "talk",
+    "action": "think",
     "facing": "left",
     "start": 224.3,
     "end": 225.6
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 225.6,
     "end": 226.9
    },
    {
-    "action": "think",
+    "action": "shrug",
     "facing": "left",
     "start": 226.9,
     "end": 228.2
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 228.2,
     "end": 229.5
    },
    {
-    "action": "shrug",
+    "action": "talk",
     "facing": "left",
     "start": 229.5,
     "end": 230.8
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 230.8,
     "end": 232.85
@@ -52296,19 +52302,19 @@
     "end": 244.71
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 244.71,
     "end": 246.01
    },
    {
-    "action": "talk",
+    "action": "think",
     "facing": "left",
     "start": 246.01,
     "end": 247.31
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 247.31,
     "end": 248.67
@@ -52320,13 +52326,13 @@
     "end": 249.97
    },
    {
-    "action": "think",
+    "action": "shrug",
     "facing": "left",
     "start": 249.97,
     "end": 251.27
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 251.27,
     "end": 252.72
@@ -52335,24 +52341,24 @@
     "action": "nod",
     "facing": "left",
     "start": 252.72,
-    "end": 254.04
+    "end": 254.02
    },
    {
-    "action": "point",
+    "action": "talk",
     "facing": "left",
-    "start": 254.04,
-    "end": 256.3
+    "start": 254.02,
+    "end": 255.32
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
-    "start": 256.3,
-    "end": 257.6
+    "start": 255.32,
+    "end": 256.62
    },
    {
-    "action": "shrug",
+    "action": "talk",
     "facing": "left",
-    "start": 257.6,
+    "start": 256.62,
     "end": 259.08
    },
    {
@@ -52368,7 +52374,7 @@
     "end": 261.68
    },
    {
-    "action": "talk",
+    "action": "think",
     "facing": "left",
     "start": 261.68,
     "end": 263.47
@@ -52380,13 +52386,13 @@
     "end": 264.77
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 264.77,
     "end": 266.07
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 266.07,
     "end": 268.24
@@ -52431,12 +52437,18 @@
     "action": "nod",
     "facing": "left",
     "start": 278.05,
-    "end": 280.44
+    "end": 279.35
    },
    {
-    "action": "slap",
+    "action": "talk",
     "facing": "left",
-    "start": 280.44,
+    "start": 279.35,
+    "end": 280.65
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 280.65,
     "end": 282.11
    },
    {
@@ -52452,7 +52464,7 @@
     "end": 285.66
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 285.66,
     "end": 287.31
@@ -52464,31 +52476,31 @@
     "end": 288.61
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 288.61,
     "end": 289.91
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 289.91,
     "end": 291.21
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 291.21,
     "end": 292.51
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 292.51,
     "end": 293.81
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 293.81,
     "end": 295.11
@@ -52500,13 +52512,13 @@
     "end": 296.41
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 296.41,
     "end": 297.71
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 297.71,
     "end": 299.79
@@ -52542,19 +52554,19 @@
     "end": 310.82
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 310.82,
     "end": 312.12
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 312.12,
     "end": 313.42
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 313.42,
     "end": 315.51
@@ -52578,13 +52590,13 @@
     "end": 321.44
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 321.44,
     "end": 322.74
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 322.74,
     "end": 324.23
@@ -52602,19 +52614,19 @@
     "end": 326.83
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 326.83,
     "end": 328.13
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 328.13,
     "end": 329.43
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 329.43,
     "end": 330.98
@@ -52626,7 +52638,7 @@
     "end": 332.28
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 332.28,
     "end": 334.71
@@ -52650,19 +52662,19 @@
     "end": 338.89
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 338.89,
     "end": 340.19
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 340.19,
     "end": 341.49
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 341.49,
     "end": 342.98
@@ -52698,7 +52710,7 @@
     "end": 349.18
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 349.18,
     "end": 351.65
@@ -52791,36 +52803,36 @@
     "action": "present",
     "facing": "left",
     "start": 377.25,
-    "end": 378.2
+    "end": 378.85
    },
    {
-    "action": "slap",
+    "action": "point",
     "facing": "left",
-    "start": 378.2,
-    "end": 379.5
-   },
-   {
-    "action": "think",
-    "facing": "left",
-    "start": 379.5,
-    "end": 380.8
+    "start": 378.85,
+    "end": 380.15
    },
    {
     "action": "talk",
     "facing": "left",
-    "start": 380.8,
-    "end": 382.1
-   },
-   {
-    "action": "shrug",
-    "facing": "left",
-    "start": 382.1,
-    "end": 383.4
+    "start": 380.15,
+    "end": 381.45
    },
    {
     "action": "nod",
     "facing": "left",
-    "start": 383.4,
+    "start": 381.45,
+    "end": 382.75
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 382.75,
+    "end": 384.05
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 384.05,
     "end": 385.94
    },
    {
@@ -52830,13 +52842,13 @@
     "end": 387.24
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 387.24,
     "end": 388.54
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 388.54,
     "end": 389.84
@@ -52848,13 +52860,13 @@
     "end": 391.14
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 391.14,
     "end": 392.44
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 392.44,
     "end": 394.79
@@ -52878,7 +52890,7 @@
     "end": 399.49
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 399.49,
     "end": 401.27
@@ -52890,13 +52902,13 @@
     "end": 402.57
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 402.57,
     "end": 403.87
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 403.87,
     "end": 405.75
@@ -52932,13 +52944,13 @@
     "end": 416.01
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 416.01,
     "end": 417.31
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 417.31,
     "end": 418.68
@@ -52968,7 +52980,7 @@
     "end": 425.27
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 425.27,
     "end": 427.12
@@ -52980,7 +52992,7 @@
     "end": 428.42
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 428.42,
     "end": 430.44
@@ -53016,31 +53028,31 @@
     "end": 441.58
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 441.58,
     "end": 442.88
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 442.88,
     "end": 444.18
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 444.18,
     "end": 445.48
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 445.48,
     "end": 446.78
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 446.78,
     "end": 448.08
@@ -53052,13 +53064,13 @@
     "end": 449.38
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 449.38,
     "end": 450.68
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 450.68,
     "end": 452.13
@@ -53076,13 +53088,13 @@
     "end": 454.7
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 454.7,
     "end": 456
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 456,
     "end": 457.34
@@ -53154,7 +53166,7 @@
     "end": 477.4
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 477.4,
     "end": 479.77
@@ -53172,13 +53184,13 @@
     "end": 483.62
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 483.62,
     "end": 484.92
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 484.92,
     "end": 486.22
@@ -53190,13 +53202,13 @@
     "end": 487.52
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 487.52,
     "end": 488.82
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 488.82,
     "end": 490.53
@@ -53220,7 +53232,7 @@
     "end": 494.73
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 494.73,
     "end": 496.42
@@ -53232,7 +53244,7 @@
     "end": 497.72
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 497.72,
     "end": 499.247
@@ -53244,7 +53256,7 @@
     "end": 503.63
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 503.63,
     "end": 504.93
@@ -53268,19 +53280,19 @@
     "end": 508.93
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 508.93,
     "end": 510.23
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 510.23,
     "end": 511.53
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 511.53,
     "end": 512.83
@@ -53292,7 +53304,7 @@
     "end": 514.13
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 514.13,
     "end": 515.84
@@ -53310,7 +53322,7 @@
     "end": 519.67
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 519.67,
     "end": 521.38
@@ -53370,13 +53382,13 @@
     "end": 537.27
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 537.27,
     "end": 538.57
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 538.57,
     "end": 540.33
@@ -53400,13 +53412,13 @@
     "end": 545.49
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 545.49,
     "end": 546.79
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 546.79,
     "end": 548.29
@@ -53430,7 +53442,7 @@
     "end": 552.17
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 552.17,
     "end": 553.47
@@ -53496,7 +53508,7 @@
     "end": 571.05
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 571.05,
     "end": 573.527
@@ -53508,7 +53520,7 @@
     "end": 577.91
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 577.91,
     "end": 579.21
@@ -53574,7 +53586,7 @@
     "end": 595.94
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 595.94,
     "end": 597.54
@@ -53586,31 +53598,31 @@
     "end": 598.84
    },
    {
-    "action": "talk",
+    "action": "nod",
     "facing": "left",
     "start": 598.84,
     "end": 600.14
    },
    {
-    "action": "shrug",
+    "action": "think",
     "facing": "left",
     "start": 600.14,
     "end": 601.44
    },
    {
-    "action": "nod",
+    "action": "talk",
     "facing": "left",
     "start": 601.44,
     "end": 602.74
    },
    {
-    "action": "talk",
+    "action": "shrug",
     "facing": "left",
     "start": 602.74,
     "end": 604.04
    },
    {
-    "action": "think",
+    "action": "nod",
     "facing": "left",
     "start": 604.04,
     "end": 605.34
@@ -53622,7 +53634,7 @@
     "end": 606.64
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 606.64,
     "end": 608.69
@@ -53634,7 +53646,7 @@
     "end": 611.29
    },
    {
-    "action": "nod",
+    "action": "think",
     "facing": "left",
     "start": 611.29,
     "end": 612.59
@@ -53664,7 +53676,7 @@
     "end": 618.82
    },
    {
-    "action": "think",
+    "action": "talk",
     "facing": "left",
     "start": 618.82,
     "end": 620.43
@@ -54056,7 +54068,7 @@
   },
   {
    "src": "sfx/kenney/ui-click-4.wav",
-   "at": 256.3,
+   "at": 259.48,
    "volume": 0.079
   },
   {

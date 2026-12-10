@@ -2202,24 +2202,30 @@
       },
       {
        "id": "z2",
-       "action": "point",
+       "action": "slap",
        "facing": "left",
-       "at": "P10:[20]+0.120"
+       "at": "P10:[18]+0.020"
       },
       {
        "id": "z3",
-       "action": "slap",
+       "action": "think",
        "facing": "left",
-       "at": "P10:[24]+0.260"
+       "at": "P10:[23]+0.120"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
-       "at": "P10:[26]+1.000"
+       "at": "P10:[26]+0.220"
       },
       {
        "id": "z5",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P10:[28]+0.220"
+      },
+      {
+       "id": "z6",
        "action": "point",
        "facing": "left",
        "at": "P10:[33]+0.170"
@@ -2253,9 +2259,9 @@
        "what": "站标题条擦出：SYNTAX CHECK",
        "change": "出场",
        "how": "擦出",
-       "at": "P10:[23]+0.000",
+       "at": "P10:[15]+0.000",
        "dur": 0.5,
-       "trigger": "z2",
+       "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -2264,9 +2270,9 @@
        "what": "时间尺画出",
        "change": "出场",
        "how": "画出",
-       "at": "P10:[24]+0.000",
+       "at": "P10:[16]+0.020",
        "dur": 1.0,
-       "trigger": "z2",
+       "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
@@ -2275,9 +2281,9 @@
        "what": "卡片弹出：l-event（EVENT: WHEN?）",
        "change": "出场",
        "how": "弹出",
-       "at": "P10:[26]+0.000",
+       "at": "P10:[19]+0.200",
        "dur": 0.3,
-       "trigger": "z3",
+       "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/l-event.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
@@ -2310,13 +2316,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P10:[37]+0.190"
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P10:[42]+0.430"
       },
@@ -2360,7 +2366,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P11:[7]+0.030"
       },
@@ -2372,37 +2378,37 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P11:[13]+0.310"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P11:[16]+0.490"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P11:[19]+0.310"
       },
       {
        "id": "z6",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P11:[22]+0.190"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P11:[28]+0.230"
       },
       {
        "id": "z8",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P11:[33]+0.010"
       }
@@ -2454,7 +2460,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P11:[41]+0.150"
       },
@@ -2510,13 +2516,13 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P12:[14]+0.080"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P12:[19]+0.080"
       },
@@ -2590,19 +2596,19 @@
      "zig": [
       {
        "id": "z1",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P12:[30]+0.090"
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P12:[34]+0.110"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P12:[38]+0.330"
       },
@@ -2843,7 +2849,7 @@
     "P19"
    ],
    "takeaway": "2026 年 8 月时有 31 个事件，先记 4 个：SessionStart、PreToolUse、PostToolUse、Stop 的先后顺序；脚本里还能再加一道过滤；处理器当时有 5 种，常用 command。",
-   "logic": "铺垫（C4-01：右上角订阅贴纸弹出（小炸 point 朝上引出）） → 过渡（C4-02：） → 举例（C4-03：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C4-04：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C4-05：珊瑚框圈出当前这张） → 举例（C4-06：箭头画出、新卡一摞滑入） → 举例（C4-07：五张回顾卡扇形展开） → 过渡（C4b-01：） → 举例（C4b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C4b-03：卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C4b-04：旧卡长大回到焦点、旧卡被划掉、旧卡缩小变淡） → 举例（C4b-05：卡片翻面落下、卡片标签擦出） → 结论（C4b-06：珊瑚框圈出当前这张）",
+   "logic": "铺垫（C4-01：右上角订阅贴纸弹出（小炸 point 朝上引出）） → 过渡（C4-02：） → 举例（C4-03：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C4-04：卡片标签擦出、卡片从上一张箭头尖滑入、卡片标签擦出） → 拆开（C4-05：珊瑚框圈出当前这张） → 举例（C4-06：箭头画出、新卡一摞滑入） → 举例（C4-07：五张回顾卡扇形展开） → 过渡（C4b-01：） → 举例（C4b-02：站标题条擦出、时间尺画出、卡片弹出） → 举例（C4b-03：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C4b-04：卡片翻面落下、卡片标签擦出） → 结论（C4b-05：珊瑚框圈出当前这张）",
    "beats": [
     {
      "id": "C4-01",
@@ -3172,7 +3178,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P16:[2]+0.120"
       },
@@ -3190,7 +3196,7 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P16:[15]+0.080"
       },
@@ -3245,37 +3251,37 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P16:[27]+0.000"
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P16:[31]+0.120"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P16:[35]+0.160"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P16:[36]+0.670"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P16:[41]+0.120"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P16:[44]+0.080"
       },
@@ -3416,19 +3422,19 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P17:[15]+0.160"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P17:[20]+0.130"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P18:[3]+0.130"
       },
@@ -3500,7 +3506,7 @@
      "para": "P18",
      "at": "P18:[11]+0.000",
      "role": "举例",
-     "says": "second filter inside the script. For example, only check files ending in dot T S.",
+     "says": "second filter inside the script. For example, only check files ending in dot T S. Both gates pass, then the handler runs. And at the time, the handler came in",
      "viewer": "〔举例〕卡片从上一张箭头尖滑入、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C4b-03.svg",
@@ -3513,13 +3519,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "think",
+       "action": "shrug",
        "facing": "left",
        "at": "P18:[13]+0.250"
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P18:[17]+0.150"
       },
@@ -3531,9 +3537,27 @@
       },
       {
        "id": "z4",
-       "action": "point",
+       "action": "talk",
        "facing": "left",
-       "at": "P18:[25]+0.290"
+       "at": "P18:[25]+0.270"
+      },
+      {
+       "id": "z5",
+       "action": "think",
+       "facing": "left",
+       "at": "P18:[28]+0.320"
+      },
+      {
+       "id": "z6",
+       "action": "talk",
+       "facing": "left",
+       "at": "P18:[32]+0.320"
+      },
+      {
+       "id": "z7",
+       "action": "flip",
+       "facing": "left",
+       "at": "P19:[7]+0.200"
       }
      ],
      "visuals": [
@@ -3564,104 +3588,13 @@
     },
     {
      "id": "C4b-04",
-     "para": "P18",
-     "at": "P18:[26]+0.000",
-     "role": "拆开",
-     "says": "Both gates pass, then the handler runs. And at the time, the handler came in",
-     "viewer": "〔拆开〕旧卡长大回到焦点、旧卡被划掉、旧卡缩小变淡",
-     "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C4b-04.svg",
-     "frame": {
-      "station": "C4b steps",
-      "camera": "停住",
-      "zigHeightPx": 600,
-      "movedBy": null
-     },
-     "zig": [
-      {
-       "id": "z1",
-       "action": "nod",
-       "facing": "left",
-       "at": "P18:[32]+0.000"
-      },
-      {
-       "id": "z2",
-       "action": "shrug",
-       "facing": "left",
-       "at": "P19:[2]+0.080"
-      },
-      {
-       "id": "z3",
-       "action": "flip",
-       "facing": "left",
-       "at": "P19:[7]+0.200"
-      }
-     ],
-     "visuals": [
-      {
-       "id": "T-card-1-grow",
-       "what": "旧卡长大回到焦点",
-       "change": "变化",
-       "how": "长大",
-       "at": "P18:[26]+0.000",
-       "dur": 0.4,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "T-card-1-strike",
-       "what": "旧卡被划掉",
-       "change": "变化",
-       "how": "划掉",
-       "at": "P18:[28]+0.000",
-       "dur": 0.4,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "T-card-1-fade",
-       "what": "旧卡缩小变淡",
-       "change": "变化",
-       "how": "缩小",
-       "at": "P18:[32]+0.000",
-       "dur": 0.4,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "T-card-1-grow",
-       "what": "生成器排出的部件 T-card-1-grow（变化）",
-       "change": "变化",
-       "how": "长大",
-       "at": "P18:[31]+0.270",
-       "dur": 0.4,
-       "trigger": "z3",
-       "asset": "现有：快轨模板（生成器按站点表排出）",
-       "note": "随主件或模板动作一起出现，时刻取自 data-final"
-      }
-     ],
-     "sfx": [
-      {
-       "tier": "轻声",
-       "kind": "ui-click-4",
-       "src": "sfx/kenney/ui-click-4.wav",
-       "relDb": -22,
-       "at": "P18:[32]+0.000"
-      }
-     ]
-    },
-    {
-     "id": "C4b-05",
      "para": "P19",
      "at": "P19:[9]+0.000",
      "role": "举例",
      "says": "five types: command, HTTP, MCP tool, prompt, and agent. The last four hand the job to an outside service or another AI. The",
      "viewer": "〔举例〕卡片翻面落下、卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
-     "sketch": "sketches/C4b-05.svg",
+     "sketch": "sketches/C4b-04.svg",
      "frame": {
       "station": "C4b steps",
       "camera": "停住",
@@ -3677,7 +3610,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P19:[12]+0.430"
       },
@@ -3689,13 +3622,13 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P19:[19]+0.230"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P19:[25]+0.090"
       }
@@ -3724,17 +3657,25 @@
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
-     "sfx": []
+     "sfx": [
+      {
+       "tier": "轻声",
+       "kind": "ui-click-4",
+       "src": "sfx/kenney/ui-click-4.wav",
+       "relDb": -22,
+       "at": "P19:[9]+0.000"
+      }
+     ]
     },
     {
-     "id": "C4b-06",
+     "id": "C4b-05",
      "para": "P19",
      "at": "P19:[32]+0.000",
      "role": "结论",
      "says": "workhorse",
      "viewer": "〔结论〕珊瑚框圈出当前这张",
      "leaves": "本单元的结论留在纸上，下一站接着用",
-     "sketch": "sketches/C4b-06.svg",
+     "sketch": "sketches/C4b-05.svg",
      "frame": {
       "station": "C4b steps",
       "camera": "停住",
@@ -3780,7 +3721,7 @@
     "P26"
    ],
    "takeaway": "一段请求做出提交前的密钥门卫：全局设置、PreToolUse + Bash、脚本只查 git commit；实测带 .env 的提交被拦、去掉后放行；规则清楚时脚本就够。",
-   "logic": "铺垫（C5-01：） → 举例（C5-02：章节页签滑入、章节标题擦出、时间尺画出） → 举例（C5-03：卡片弹出、卡片标签擦出） → 举例（C5-04：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C5-05：卡片翻面落下） → 拆开（C5-06：卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C5b-01：） → 举例（C5b-02：站标题条擦出、时间尺画出） → 举例（C5b-03：卡片弹出、卡片标签擦出） → 举例（C5b-04：卡片从上一张箭头尖滑入、卡片标签擦出） → 提问（C5b-05：卡片翻面落下、问题纸条滑入） → 举例（C5b-06：荧光笔划出问题里的关键词、卡片标签擦出） → 拆开（C5b-07：珊瑚框圈出当前这张） → 对比（S5-01：） → 对比（S5-02：记分板标题条擦出） → 对比（S5-03：选手卡拍上、VS 章弹出、选手卡拍上） → 过渡（C5c-01：） → 举例（C5c-02：站标题条擦出、时间尺画出、卡片弹出） → 结论（C5c-03：卡片标签擦出、卡片翻面落下、珊瑚框圈出当前这张）",
+   "logic": "铺垫（C5-01：） → 举例（C5-02：章节页签滑入、章节标题擦出、时间尺画出） → 举例（C5-03：卡片标签擦出） → 举例（C5-04：卡片从上一张箭头尖滑入、卡片标签擦出） → 举例（C5-05：卡片翻面落下） → 拆开（C5-06：卡片标签擦出、珊瑚框圈出当前这张） → 过渡（C5b-01：） → 举例（C5b-02：站标题条擦出、时间尺画出） → 举例（C5b-03：卡片弹出、卡片标签擦出） → 举例（C5b-04：卡片从上一张箭头尖滑入、卡片标签擦出） → 提问（C5b-05：卡片翻面落下、问题纸条滑入） → 举例（C5b-06：荧光笔划出问题里的关键词、卡片标签擦出） → 拆开（C5b-07：珊瑚框圈出当前这张） → 对比（S5-01：） → 对比（S5-02：记分板标题条擦出） → 对比（S5-03：选手卡拍上、VS 章弹出、选手卡拍上） → 过渡（C5c-01：） → 举例（C5c-02：站标题条擦出、时间尺画出、卡片弹出） → 结论（C5c-03：卡片标签擦出、卡片翻面落下、珊瑚框圈出当前这张）",
    "beats": [
     {
      "id": "C5-01",
@@ -3825,7 +3766,7 @@
      "para": "P20",
      "at": "P20:[1]+0.000",
      "role": "举例",
-     "says": "So how do you actually build one? You don't write JSON. You tell Claude Code two things: when it should fire, and what it should",
+     "says": "So how do you actually build one? You don't write JSON. You tell Claude Code two things: when it should fire, and what it should do. Same two halves as the",
      "viewer": "〔举例〕章节页签滑入、章节标题擦出、时间尺画出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C5-02.svg",
@@ -3856,9 +3797,21 @@
       },
       {
        "id": "z4",
-       "action": "slap",
+       "action": "talk",
        "facing": "left",
-       "at": "P20:[24]+0.040"
+       "at": "P20:[20]+0.090"
+      },
+      {
+       "id": "z5",
+       "action": "think",
+       "facing": "left",
+       "at": "P20:[25]+0.110"
+      },
+      {
+       "id": "z6",
+       "action": "point",
+       "facing": "left",
+       "at": "P20:[29]+0.330"
       }
      ],
      "visuals": [
@@ -3905,6 +3858,17 @@
        "trigger": "z2",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "T-card-0",
+       "what": "卡片弹出：fill-blank（WHEN + WHAT）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P20:[14]+0.040",
+       "dur": 0.3,
+       "trigger": "z2",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/fill-blank.png",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
      "sfx": [
@@ -3920,10 +3884,10 @@
     {
      "id": "C5-03",
      "para": "P20",
-     "at": "P20:[26]+0.000",
+     "at": "P20:[32]+0.000",
      "role": "举例",
-     "says": "do. Same two halves as the door. In one walkthrough, the",
-     "viewer": "〔举例〕卡片弹出、卡片标签擦出",
+     "says": "door. In one walkthrough, the",
+     "viewer": "〔举例〕卡片标签擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C5-03.svg",
      "frame": {
@@ -3935,29 +3899,12 @@
      "zig": [
       {
        "id": "z1",
-       "action": "point",
-       "facing": "left",
-       "at": "P20:[29]+0.330"
-      },
-      {
-       "id": "z2",
        "action": "present",
        "facing": "left",
        "at": "P21:[3]+0.730"
       }
      ],
      "visuals": [
-      {
-       "id": "T-card-0",
-       "what": "卡片弹出：fill-blank（WHEN + WHAT）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P20:[26]+0.000",
-       "dur": 0.3,
-       "trigger": "z1",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/fill-blank.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
       {
        "id": "T-step-label-0",
        "what": "卡片标签擦出：WHEN + WHAT",
@@ -3990,7 +3937,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P21:[8]+0.010"
       },
@@ -4002,31 +3949,31 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P21:[15]+0.960"
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P21:[22]+0.000"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P21:[25]+0.040"
       },
       {
        "id": "z6",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P21:[28]+0.060"
       },
       {
        "id": "z7",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P21:[32]+0.480"
       },
@@ -4038,13 +3985,13 @@
       },
       {
        "id": "z9",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P21:[41]+0.080"
       },
       {
        "id": "z10",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P21:[46]+0.240"
       }
@@ -4234,19 +4181,19 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P23:[12]+0.190"
       },
       {
        "id": "z3",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P23:[15]+0.050"
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P23:[19]+0.050"
       },
@@ -4356,13 +4303,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P23:[41]+0.950"
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P23:[46]+0.090"
       },
@@ -4380,19 +4327,19 @@
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P23:[59]+0.520"
       },
       {
        "id": "z6",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P24:[3]+0.250"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P24:[8]+0.090"
       },
@@ -4455,7 +4402,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P24:[14]+0.070"
       },
@@ -4530,19 +4477,19 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P24:[34]+0.060"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P24:[39]+0.070"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P24:[44]+0.050"
       }
@@ -4673,7 +4620,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P25:[11]+0.050"
       },
@@ -4992,7 +4939,7 @@
     "P33"
    ],
    "takeaway": "文风这种品味问题写不成规则：Stop hook 的脚本只点名哪些文章还没过，再叫一个 Agent 来评；第一轮 7 处同一句式判不过，第二轮通过盖章；交给第二个模型评审另有一期。",
-   "logic": "铺垫（C6-01：） → 举例（C6-02：章节页签滑入、章节标题擦出、站标题条擦出） → 举例（C6-03：卡片标签擦出） → 举例（C6-04：卡片从上一张箭头尖滑入） → 拆开（C6-05：卡片标签擦出、旧卡长大回到焦点、旧卡被划掉） → 拆开（C6-06：旧卡缩小变淡） → 拆开（C6-07：卡片翻面落下、珊瑚框圈出当前这张、卡片标签擦出） → 过渡（C6b-01：） → 提问（C6b-02：问题纸条滑入、荧光笔划出问题里的关键词、站标题条擦出） → 举例（C6b-03：卡片弹出、卡片标签擦出） → 拆开（C6b-04：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 举例（C6b-05：卡片翻面落下、卡片标签擦出） → 对比（S6-01：） → 对比（S6-02：记分板标题条擦出） → 对比（S6-03：选手卡拍上） → 对比（S6-04：VS 章弹出、选手卡拍上） → 过渡（C6c-01：） → 举例（C6c-02：站标题条擦出、卡片弹出、卡片标签擦出） → 结论（C6c-03：卡片标签擦出、卡片翻面落下、卡片标签擦出）",
+   "logic": "铺垫（C6-01：） → 举例（C6-02：章节页签滑入、卡片弹出、章节标题擦出） → 举例（C6-03：卡片标签擦出） → 举例（C6-04：卡片从上一张箭头尖滑入） → 拆开（C6-05：卡片标签擦出、旧卡长大回到焦点、旧卡被划掉） → 拆开（C6-06：旧卡缩小变淡） → 拆开（C6-07：卡片翻面落下、珊瑚框圈出当前这张、卡片标签擦出） → 过渡（C6b-01：） → 提问（C6b-02：问题纸条滑入、荧光笔划出问题里的关键词、站标题条擦出） → 举例（C6b-03：卡片弹出、卡片标签擦出） → 拆开（C6b-04：卡片从上一张箭头尖滑入、卡片标签擦出、珊瑚框圈出当前这张） → 举例（C6b-05：卡片翻面落下、卡片标签擦出） → 对比（S6-01：） → 对比（S6-02：记分板标题条擦出） → 对比（S6-03：选手卡拍上） → 对比（S6-04：VS 章弹出、选手卡拍上） → 过渡（C6c-01：） → 举例（C6c-02：站标题条擦出、卡片弹出、卡片标签擦出） → 结论（C6c-03：卡片标签擦出、卡片翻面落下、卡片标签擦出）",
    "beats": [
     {
      "id": "C6-01",
@@ -5032,7 +4979,7 @@
      "at": "P27:[13]+0.000",
      "role": "举例",
      "says": "blog post. The facts are fine. But it reads like AI wrote it. Same sentence",
-     "viewer": "〔举例〕章节页签滑入、章节标题擦出、站标题条擦出",
+     "viewer": "〔举例〕章节页签滑入、卡片弹出、章节标题擦出",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/C6-02.svg",
      "frame": {
@@ -5062,9 +5009,9 @@
       },
       {
        "id": "z4",
-       "action": "slap",
+       "action": "point",
        "facing": "left",
-       "at": "P27:[25]+0.240"
+       "at": "P27:[27]+0.070"
       }
      ],
      "visuals": [
@@ -5077,6 +5024,17 @@
        "dur": 0.5,
        "trigger": "z1",
        "asset": "现有：快轨模板 T3 步骤卡",
+       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
+      },
+      {
+       "id": "T-card-0",
+       "what": "卡片弹出：article（READS LIKE AI）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P27:[13]+0.000",
+       "dur": 0.3,
+       "trigger": "z1",
+       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/article.png",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       },
       {
@@ -5111,17 +5069,6 @@
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
        "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
-      },
-      {
-       "id": "T-card-0",
-       "what": "卡片弹出：article（READS LIKE AI）",
-       "change": "出场",
-       "how": "弹出",
-       "at": "P27:[26]+0.000",
-       "dur": 0.3,
-       "trigger": "z4",
-       "asset": "现有：快轨模板 T3 步骤卡；本期示意图卡 cards/article.png",
-       "note": "生成器按站点表排位，时刻对齐口播；示意画面标 Illustration"
       }
      ],
      "sfx": [
@@ -5152,27 +5099,27 @@
      "zig": [
       {
        "id": "z1",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
-       "at": "P27:[28]+0.300"
+       "at": "P27:[30]+0.090"
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
-       "at": "P27:[31]+0.540"
+       "at": "P27:[34]+0.050"
       },
       {
        "id": "z3",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
-       "at": "P27:[36]+0.160"
+       "at": "P27:[38]+0.190"
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
-       "at": "P27:[39]+0.620"
+       "at": "P27:[42]+0.130"
       },
       {
        "id": "z5",
@@ -5214,13 +5161,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P28:[5]+0.170"
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P28:[10]+0.030"
       },
@@ -5232,13 +5179,13 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P28:[19]+0.170"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P28:[23]+0.150"
       }
@@ -5294,7 +5241,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P28:[43]+0.240"
       }
@@ -5379,13 +5326,13 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P29:[1]+0.260"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[6]+0.020"
       }
@@ -5527,13 +5474,13 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P30:[13]+0.010"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P30:[16]+0.170"
       },
@@ -5679,7 +5626,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P30:[42]+0.210"
       },
@@ -5691,7 +5638,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P30:[52]+0.220"
       },
@@ -5852,31 +5799,31 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P31:[5]+0.050"
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P31:[10]+0.030"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P31:[14]+0.230"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P31:[18]+0.170"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P31:[22]+0.130"
       },
@@ -5888,13 +5835,13 @@
       },
       {
        "id": "z7",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P31:[32]+0.170"
       },
       {
        "id": "z8",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P31:[36]+0.010"
       },
@@ -5984,13 +5931,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P32:[4]+0.120"
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P32:[9]+0.040"
       },
@@ -6309,7 +6256,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P34:[5]+0.180"
       },
@@ -6400,13 +6347,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P34:[26]+0.460"
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P34:[31]+0.180"
       },
@@ -6418,13 +6365,13 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P34:[43]+0.000"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P34:[46]+0.120"
       },
@@ -6542,7 +6489,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P35:[5]+0.100"
       },
@@ -6554,7 +6501,7 @@
       },
       {
        "id": "z3",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P35:[15]+0.010"
       }
@@ -6620,7 +6567,7 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P35:[33]+0.180"
       },
@@ -6664,19 +6611,19 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P36:[16]+0.070"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P36:[18]+0.190"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P36:[22]+0.110"
       },
@@ -6688,7 +6635,7 @@
       },
       {
        "id": "z7",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P36:[30]+0.730"
       },
@@ -6822,7 +6769,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P37:[6]+0.490"
       },
@@ -7106,13 +7053,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P38:[19]+0.030"
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P38:[24]+0.010"
       },
@@ -7211,13 +7158,13 @@
      "zig": [
       {
        "id": "z1",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P39:[5]+0.020"
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P39:[7]+0.840"
       },
@@ -7284,7 +7231,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P39:[19]+0.150"
       },
@@ -7573,7 +7520,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P40:[23]+0.000"
       }
@@ -7636,7 +7583,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P40:[45]+0.180"
       },
@@ -7980,7 +7927,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P42:[22]+0.120"
       },
@@ -7992,31 +7939,31 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P42:[29]+0.340"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "think",
        "facing": "left",
        "at": "P42:[35]+0.020"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P42:[38]+0.440"
       },
       {
        "id": "z7",
-       "action": "talk",
+       "action": "shrug",
        "facing": "left",
        "at": "P42:[43]+0.020"
       },
       {
        "id": "z8",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P42:[46]+0.200"
       },
@@ -8028,7 +7975,7 @@
       },
       {
        "id": "z10",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P42:[54]+0.380"
       }
@@ -8113,7 +8060,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "think",
        "facing": "left",
        "at": "P42:[68]+0.190"
       },
@@ -8239,7 +8186,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P43:[19]+0.360"
       },
