@@ -69,6 +69,7 @@ async function submit(ctx: Ctx, res: ServerResponse, sha: string, body: Record<s
   // 日志写不出来则整个提交失败、什么都没落盘；记录没能落盘就撤销日志。之后任何一步失败或进程退出，
   // 这份意见都能在首页找回并补做，启动时也会扫描：日志在记录也在则续做，日志在记录不在则这次提交没有发生。
   const screenshotDir = reg ? join(ctx.stateDir, "screenshots", written.id) : recordDir;
+  if (reg) ctx.registrations.assertActive(reg.id);
   ctx.submissions.begin({
     reviewId: written.id,
     sha256: sha,

@@ -4,11 +4,12 @@ interface Props {
   items: PendingItem[] | null;
   error: string | null;
   busy: boolean;
+  onWithdraw: (item: PendingItem) => void;
   onOpen: (item: PendingItem) => void;
 }
 
 /** 首页的待审版本列表：由交付成片的 Agent 登记，主编点一下就进入审片。 */
-export function PendingList({ items, error, busy, onOpen }: Props) {
+export function PendingList({ items, error, busy, onOpen, onWithdraw }: Props) {
   return (
     <section className="pending" data-testid="pending-list">
       <h2>待审版本</h2>
@@ -40,6 +41,7 @@ export function PendingList({ items, error, busy, onOpen }: Props) {
                   审片
                 </button>
               )}
+              <button disabled={busy} onClick={() => onWithdraw(item)}>撤销登记</button>
             </li>
           ))}
         </ul>
