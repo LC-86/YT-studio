@@ -2705,6 +2705,14 @@
        "opacity": {
         "keys": [
          {
+          "t": 45.82,
+          "v": 0
+         },
+         {
+          "t": 45.837,
+          "v": 0.001
+         },
+         {
           "t": 49.9,
           "v": 0.001
          },
@@ -2960,21 +2968,30 @@
         {
          "type": "image",
          "id": "B-alike-page-1-img",
-         "src": {
-          "steps": [
-           {
-            "t": 0,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-1.png"
-           },
-           {
-            "t": 113.18,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-1-b.png"
-           }
-          ]
-         },
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-1.png",
          "x": 0,
          "y": 0,
          "width": 420
+        },
+        {
+         "type": "image",
+         "id": "B-alike-page-1-img-s1",
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-1-b.png",
+         "x": 0,
+         "y": 0,
+         "width": 420,
+         "opacity": {
+          "keys": [
+           {
+            "t": 113.18,
+            "v": 0.001
+           },
+           {
+            "t": 113.48,
+            "v": 1
+           }
+          ]
+         }
         }
        ]
       },
@@ -3035,21 +3052,30 @@
         {
          "type": "image",
          "id": "B-alike-page-2-img",
-         "src": {
-          "steps": [
-           {
-            "t": 0,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-2.png"
-           },
-           {
-            "t": 113.18,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-2-b.png"
-           }
-          ]
-         },
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-2.png",
          "x": 0,
          "y": 0,
          "width": 420
+        },
+        {
+         "type": "image",
+         "id": "B-alike-page-2-img-s1",
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-2-b.png",
+         "x": 0,
+         "y": 0,
+         "width": 420,
+         "opacity": {
+          "keys": [
+           {
+            "t": 113.18,
+            "v": 0.001
+           },
+           {
+            "t": 113.48,
+            "v": 1
+           }
+          ]
+         }
         }
        ]
       },
@@ -3110,21 +3136,30 @@
         {
          "type": "image",
          "id": "B-alike-page-3-img",
-         "src": {
-          "steps": [
-           {
-            "t": 0,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-3.png"
-           },
-           {
-            "t": 113.18,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-3-b.png"
-           }
-          ]
-         },
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-3.png",
          "x": 0,
          "y": 0,
          "width": 420
+        },
+        {
+         "type": "image",
+         "id": "B-alike-page-3-img-s1",
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-3-b.png",
+         "x": 0,
+         "y": 0,
+         "width": 420,
+         "opacity": {
+          "keys": [
+           {
+            "t": 113.18,
+            "v": 0.001
+           },
+           {
+            "t": 113.48,
+            "v": 1
+           }
+          ]
+         }
         }
        ]
       },
@@ -3185,21 +3220,30 @@
         {
          "type": "image",
          "id": "B-alike-page-4-img",
-         "src": {
-          "steps": [
-           {
-            "t": 0,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-4.png"
-           },
-           {
-            "t": 113.18,
-            "v": "episodes/02-impeccable/assets-v5/B-alike/page-4-b.png"
-           }
-          ]
-         },
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-4.png",
          "x": 0,
          "y": 0,
          "width": 420
+        },
+        {
+         "type": "image",
+         "id": "B-alike-page-4-img-s1",
+         "src": "episodes/02-impeccable/assets-v5/B-alike/page-4-b.png",
+         "x": 0,
+         "y": 0,
+         "width": 420,
+         "opacity": {
+          "keys": [
+           {
+            "t": 113.18,
+            "v": 0.001
+           },
+           {
+            "t": 113.48,
+            "v": 1
+           }
+          ]
+         }
         }
        ]
       }
@@ -10915,33 +10959,90 @@
         {
          "type": "image",
          "id": "D-door-door-img",
-         "src": {
-          "steps": [
-           {
-            "t": 0,
-            "v": "episodes/02-impeccable/assets-v5/D-door/door.png"
-           },
-           {
-            "t": 170.3,
-            "v": "episodes/02-impeccable/assets-v5/D-door/open-1.png"
-           },
-           {
-            "t": 170.65,
-            "v": "episodes/02-impeccable/assets-v5/D-door/door.png"
-           },
-           {
-            "t": 171,
-            "v": "episodes/02-impeccable/assets-v5/D-door/open-2.png"
-           },
-           {
-            "t": 171.35,
-            "v": "episodes/02-impeccable/assets-v5/D-door/open-3.png"
-           }
-          ]
-         },
+         "src": "episodes/02-impeccable/assets-v5/D-door/door.png",
          "x": 0,
          "y": 0,
          "width": 470
+        },
+        {
+         "type": "image",
+         "id": "D-door-door-img-s1",
+         "src": "episodes/02-impeccable/assets-v5/D-door/open-1.png",
+         "x": 0,
+         "y": 0,
+         "width": 470,
+         "opacity": {
+          "keys": [
+           {
+            "t": 170.3,
+            "v": 0.001
+           },
+           {
+            "t": 170.6,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "type": "image",
+         "id": "D-door-door-img-s2",
+         "src": "episodes/02-impeccable/assets-v5/D-door/door.png",
+         "x": 0,
+         "y": 0,
+         "width": 470,
+         "opacity": {
+          "keys": [
+           {
+            "t": 170.65,
+            "v": 0.001
+           },
+           {
+            "t": 170.95,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "type": "image",
+         "id": "D-door-door-img-s3",
+         "src": "episodes/02-impeccable/assets-v5/D-door/open-2.png",
+         "x": 0,
+         "y": 0,
+         "width": 470,
+         "opacity": {
+          "keys": [
+           {
+            "t": 171,
+            "v": 0.001
+           },
+           {
+            "t": 171.3,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "type": "image",
+         "id": "D-door-door-img-s4",
+         "src": "episodes/02-impeccable/assets-v5/D-door/open-3.png",
+         "x": 0,
+         "y": 0,
+         "width": 470,
+         "opacity": {
+          "keys": [
+           {
+            "t": 171.35,
+            "v": 0.001
+           },
+           {
+            "t": 171.65,
+            "v": 1
+           }
+          ]
+         }
         }
        ]
       },
@@ -17635,25 +17736,70 @@
           {
            "type": "image",
            "id": "G-chip-wobble-1-img",
-           "src": {
-            "steps": [
-             {
-              "t": 0,
-              "v": "episodes/02-impeccable/assets-v5/G-chip/wobble-1.png"
-             },
+           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-1.png",
+           "x": 0,
+           "y": 0,
+           "width": 540,
+           "opacity": {
+            "keys": [
              {
               "t": 381.747,
-              "v": "episodes/02-impeccable/assets-v5/G-chip/wobble-2.png"
+              "v": 1
+             },
+             {
+              "t": 381.996,
+              "v": 0.001
+             }
+            ]
+           }
+          },
+          {
+           "type": "image",
+           "id": "G-chip-wobble-1-img-s1",
+           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-2.png",
+           "x": 0,
+           "y": 0,
+           "width": 540,
+           "opacity": {
+            "keys": [
+             {
+              "t": 381.747,
+              "v": 0.001
+             },
+             {
+              "t": 381.996,
+              "v": 1
              },
              {
               "t": 382.013,
-              "v": "episodes/02-impeccable/assets-v5/G-chip/wobble-3.png"
+              "v": 1
+             },
+             {
+              "t": 382.313,
+              "v": 0.001
              }
             ]
-           },
+           }
+          },
+          {
+           "type": "image",
+           "id": "G-chip-wobble-1-img-s2",
+           "src": "episodes/02-impeccable/assets-v5/G-chip/wobble-3.png",
            "x": 0,
            "y": 0,
-           "width": 540
+           "width": 540,
+           "opacity": {
+            "keys": [
+             {
+              "t": 382.013,
+              "v": 0.001
+             },
+             {
+              "t": 382.313,
+              "v": 1
+             }
+            ]
+           }
           }
          ]
         }

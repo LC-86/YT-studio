@@ -91,6 +91,37 @@ class Steps:
         return {"steps": out}
 
 
+# ---------------------------------------------------------------- 换图改淡入（卡 09 待重渲）
+
+# v5 成片 check rules 规则 1 报的 5 处画面突变都是换图一帧换完（B19、D06、G10）。照 v2 的先例改成 0.3 秒淡入：
+# 每张图拆成一个子图，后面的图以 0.001 留在纸上（EPS_OP，分镜检查算「变化」不算出场），换图时刻起 0.3 秒淡到 1。
+# over：旧图留在下面不撤（新图不透明的部分盖得住旧图：B-alike 的卡、D-door 的门和开门帧）；
+# cross：旧图同时淡回 0.001（G-chip 的抖动帧形状会转，留着会从边上露出来）。两次换图间隔不足 0.3 秒时，淡入缩到间隔减 1 帧。
+SOFT_SWAP = {**{f"B-alike-page-{i}": "over" for i in range(1, 5)}, "D-door-door": "over", "G-chip-wobble-1": "cross"}
+SOFT_DUR = 0.3
+
+
+def soft_swap_images(nid, steps, width, mode):
+    st = []
+    for sec, expr, v in sorted(steps.steps, key=lambda s: s[0]):
+        if not st or st[-1][2] != v:
+            st.append((sec, expr, v))
+    durs = [min(SOFT_DUR, st[i + 1][0] - st[i][0] - FRAME) if i + 1 < len(st) else SOFT_DUR for i in range(len(st))]
+    out = []
+    for i, (sec, expr, v) in enumerate(st):
+        op = Track()
+        if i:
+            op.go(expr, EPS_OP, ex(expr, durs[i]), 1, None)
+        if i + 1 < len(st) and mode == "cross":
+            nxt = st[i + 1][1]
+            op.go(nxt, 1, ex(nxt, durs[i + 1]), EPS_OP, None)
+        img = {"type": "image", "id": f"{nid}-img" if i == 0 else f"{nid}-img-s{i}", "src": v, "x": 0, "y": 0, "width": width}
+        if op:
+            img["opacity"] = op.to_json()
+        out.append(img)
+    return out
+
+
 # ---------------------------------------------------------------- 素材
 
 def src(aid, file):
@@ -141,8 +172,12 @@ class Node:
         if sh:
             kids.append({"type": "image", "id": f"{self.nid or self.owner.aid + '-' + self.name}-shadow", "src": src(self.owner.aid, sh["file"]), "x": r3(sh["offset"][0] * self.k),
                          "y": r3(sh["offset"][1] * self.k), "width": r3(sh["display"][0] * self.k)})
-        kids.append({"type": "image", "id": f"{self.nid or self.owner.aid + '-' + self.name}-img", "src": self.src.to_json(),
-                     "x": 0, "y": 0, "width": r3(self.w)})
+        nid = self.nid or f"{self.owner.aid}-{self.name}"
+        if nid in SOFT_SWAP and len(self.src.steps) > 1:
+            kids += soft_swap_images(nid, self.src, r3(self.w), SOFT_SWAP[nid])
+        else:
+            kids.append({"type": "image", "id": f"{nid}-img", "src": self.src.to_json(),
+                         "x": 0, "y": 0, "width": r3(self.w)})
         kids += self.kids_after
         el = {"type": "group", "id": self.nid or f"{self.owner.aid}-{self.name}", "x": r3(self.x), "y": r3(self.y),
               "width": r3(self.w), "height": r3(self.h)}
@@ -895,6 +930,9 @@ def c_cost_long(r, ev):
 
 def c_cost_draw(r, ev):
     a = r.a
+    # (as reported) 第 0 帧在开场取景里，0.001 透明度会被画面底线 V01（first-frame）数成一件内容：先是 0，
+    # 和坐标轴同一刻（A-cost 出场）才预放到 0.001，分镜检查只算一次出场（卡 09 待重渲）
+    a.nodes["asrep"].tr("opacity").jump(ev.at, 0, EPS_OP)
     a.nodes["axis-short"].tr("wipe").go(ev.at, 0, ev.end(), 1, None)
     a.nodes["long"].tr("opacity").jump(ev.at, 0, 1)
     for nm in ("line2", "line3", "line4"):
