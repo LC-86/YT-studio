@@ -1,0 +1,5 @@
+# 中间产物和一次性工作目录（重建：scripts/rebuild.sh；publish/work 见 prompts/11-发布包.md 第 0 节）
+data/
+data-pre/
+scripts/__pycache__/
+publish/work/

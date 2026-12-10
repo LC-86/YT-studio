@@ -1,0 +1,37 @@
+Claude Code hooks are how you make a rule actually happen every time, instead of hoping Claude remembers a line in CLAUDE.md.
+This Claude Code hooks tutorial shows how to build one just by telling Claude two things: when it should fire and what it should do.
+
+• CLAUDE.md vs hooks: why a rule in CLAUDE.md is a sticky note the model may skip, while a hook works like an automatic door that opens every time.
+• How Claude Code hooks work: every hook answers three questions, with an event for when, a matcher for which actions, and a handler for what runs.
+• A PreToolUse hook that stops a secrets file: one plain-English request builds a guard that blocks a commit with a .env file or an API key.
+• A Claude stop hook that checks writing style, where the script only takes attendance and an agent does the judging.
+• Codex hooks: what carries over from Claude Code, what doesn't (as of August 2026), and why you should ask Codex to rebuild the hook instead of copying the config.
+
+Watch next
+• Every Claude Code term on one plain-English map: https://youtu.be/C_u0Q-n52lk
+• Why your /init CLAUDE.md draft is too complete: https://youtu.be/kyUZAskMdPA
+• More breakdowns like this in the "Claude Code & Codex Tips" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Why Claude Code Skips Your CLAUDE.md Rule
+0:28 CLAUDE.md vs Hooks: A Note vs a Door
+1:45 When to Use a Hook Instead
+2:25 How Hooks Work: Event, Matcher, Handler
+3:24 4 Hook Events on One Timeline
+4:33 Build a Secret-Guard Hook by Asking
+6:10 A Stop Hook That Checks Writing Style
+7:55 Keep Hooks Narrow and Know When to Stop
+8:51 Codex Hooks: What Carries Over
+9:48 Your First Claude Code Hook
+
+Sources
+• The counts of hook events and handler types for Claude Code and Codex are as of August 2026, as described in the walkthrough this video retells. Both tools change often, so check the current docs.
+
+Notes
+The secret-guard and writing-style hooks are retold from one walkthrough; the requests, the blocked commit, and the two review rounds are described, not re-run for this video. The settings files, terminal screens, the Tasklane app, and the checklists are illustrations made for this video, not recordings of real software.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#ClaudeCodeHooks #ClaudeCode #AICoding #CodexHooks
