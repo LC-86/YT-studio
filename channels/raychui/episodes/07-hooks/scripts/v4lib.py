@@ -268,3 +268,105 @@ def apply_enter(stations, enter):
 
 def sfx_list(items):
     return [{"src": s, "at": T(t), "volume": db(v)} for s, t, v in items]
+
+
+# ======================================================================== 整片新章节用的小工具
+NAVY = "#2F4B7C"
+LIGHTTXT = "#EDE6D6"
+
+
+def txt(st, eid, s, X, Y, fam="hand", size=26, color="ink", local=False, **kw):
+    """文字元素（底座字体 hand = Kalam 700、marker = Permanent Marker），(X, Y) 是字框左上角。"""
+    ox, oy = (0, 0) if local else (st.x0, st.y0)
+    e = {"type": "text", "id": eid, "text": s, "font": {"family": fam, "size": size, "color": color},
+         "x": r2(X - ox), "y": r2(Y - oy), "style": {"whiteSpace": "nowrap"}}
+    e.update(kw)
+    return e
+
+
+def imgs(st, key, X, Y, sc, eid, local=False, **kw):
+    """按比例 sc 缩放的图：(X, Y) 是缩放后本体的左上角。"""
+    a = INFO[key]
+    ox, oy = (0, 0) if local else (st.x0, st.y0)
+    e = {"type": "image", "id": eid, "src": a["src"], "x": r2(X - a["wx"] * sc - ox), "y": r2(Y - a["wy"] * sc - oy), "width": r2(a["w"] * sc)}
+    e.update(kw)
+    return e
+
+
+def wave(amp, hz, t0, dur, base=0, track=None):
+    """在 t0 起 dur 秒里叠一个摆动；hz 是每秒来回次数（卡里的 freq），最后 0.2 秒收住。"""
+    tr = track if track is not None else {"value": base}
+    tr["wave"] = {"fn": "sin", "freq": round(hz * 2 * math.pi, 3), "phase": 0, "from": T(t0), "to": T(t0 + dur),
+                  "amp": keys((t0, amp), (t0 + max(0.01, dur - 0.2), amp), (t0 + dur, 0))}
+    return tr
+
+
+def pop(t, s0=0.6, d=0.15):
+    return {"scale": spring(t, s0, 1), "opacity": fade_in(t, d)}
+
+
+def fade_out(t, d=0.3, v0=1):
+    return keys((t, v0), (t + d, 0, "cubic"))
+
+
+def hang_img(st, key, X, Y, eid, t, r0, r1=0, local=False, extra=None, **kw):
+    """挂着的牛皮签：绕挂点从 r0 荡到 r1。"""
+    a = INFO[key]
+    rot = spring(t, r0, r1)
+    if extra:
+        rot = wave(*extra, track=rot)
+    return st.img(key, X, Y, eid=eid, local=local, rotate=rot, opacity=fade_in(t, 0.12),
+                  style={"transformOrigin": origin(key, a["hang"][0], a["hang"][1])}, **kw)
+
+
+def ctag(st, key, X, Y, rot, t, eid):
+    a = INFO[key]
+    return st.img(key, X, Y - a["tag_top"], eid=eid, rotate=spring(t, -25, rot), opacity=fade_in(t, 0.2),
+                  style={"transformOrigin": origin(key, a["hang"][0], a["hang"][1])})
+
+
+def ground(st, x0, x1, y, seed):
+    return st.path("ground", [(hand_d([(x0, y + 2), (x1, y - 2)], seed, .8, 40), INK, 3, None, {"opacity": 0.35})])
+
+
+def ell(cx, cy, rx, ry, seed=1, a0=-100, a1=275, n=40):
+    r = random.Random(seed)
+    pts = [(cx + rx * (1 + r.uniform(-.03, .03)) * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+            cy + ry * (1 + r.uniform(-.03, .03)) * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+
+
+def arrow_d(x0, y0, x1, y1, head=16, bend=0):
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    nx, ny = -(y1 - y0), x1 - x0
+    L = math.hypot(nx, ny) or 1
+    cx, cy = mx + nx / L * bend, my + ny / L * bend
+    a = math.atan2(y1 - cy, x1 - cx)
+    hx1, hy1 = x1 - head * math.cos(a - .45), y1 - head * math.sin(a - .45)
+    hx2, hy2 = x1 - head * math.cos(a + .45), y1 - head * math.sin(a + .45)
+    return f"M{x0:.1f} {y0:.1f} Q{cx:.1f} {cy:.1f} {x1:.1f} {y1:.1f} M{hx1:.1f} {hy1:.1f} L{x1:.1f} {y1:.1f} L{hx2:.1f} {hy2:.1f}"
+
+
+def check_d(x, y, s=1.0):
+    return f"M{x:.1f} {y:.1f} L{x + 10 * s:.1f} {y + 12 * s:.1f} L{x + 30 * s:.1f} {y - 16 * s:.1f}"
+
+
+def cross_d(x, y, s=20):
+    return f"M{x - s} {y - s} L{x + s} {y + s} M{x + s} {y - s} L{x - s} {y + s}"
+
+
+def dashes(x0, y0, x1, y1, on=12, off=9):
+    L = math.hypot(x1 - x0, y1 - y0)
+    out, d = [], 0
+    while d < L:
+        e = min(L, d + on)
+        out.append(f"M{x0 + (x1 - x0) * d / L:.1f} {y0 + (y1 - y0) * d / L:.1f} L{x0 + (x1 - x0) * e / L:.1f} {y0 + (y1 - y0) * e / L:.1f}")
+        d = e + off
+    return " ".join(out)
+
+
+def tapei(x, y, w=90, rot=-18, eid=None):
+    t = tape(x, y, w, rot)
+    if eid:
+        t["id"] = eid
+    return t
