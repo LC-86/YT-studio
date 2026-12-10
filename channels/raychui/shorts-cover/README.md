@@ -1,6 +1,6 @@
 # RayChui Shorts 封面
 
-每条 Shorts 一张 1080×1920 的自定义封面。第 12 步（`prompts/12-Shorts竖版.md` 第 7 节）照这里做；频道档案「Shorts」的「封面」一节指到这里。
+每条 Shorts 一张 1080×1920 的自定义封面。可选 Shorts 步骤（`workflows/optional/shorts.md`）照这里做；`channels/raychui/shorts.md`「封面」一节指到这里。
 
 - 主编 2026-12-07 在三个方案里选了 **C「视频呼应」**：封面上半是和竖版视频开头同一套的近黑方格纸上区，下半是小炸大头特写（方案对比见 [20261207/compare.html](20261207/compare.html)）。
 - 同日按主编意见改了两处：
@@ -58,7 +58,7 @@
 
 ## 怎么出图
 
-做法在第 12 步第 7 节，命令在 [`tools/shorts-cover/README.md`](../../../tools/shorts-cover/README.md)。概括：
+做法在 `workflows/optional/shorts.md` 第 5 节，命令在 [`tools/shorts-cover/README.md`](../../../tools/shorts-cover/README.md)。概括：
 
 1. 写设计卡，把大字、小炸摆放、生图的 4 个空写进参数文件 `<名字>.cover.json`（和这条的 Shorts 设计文件放在一起）。
 2. `cover.mjs prompt` 从 `生图提示词模板.md` 拼出完整提示词，交生图员（Codex）画绿幕贴纸。

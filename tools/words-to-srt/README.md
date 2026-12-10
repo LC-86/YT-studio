@@ -1,6 +1,6 @@
 # words-to-srt：逐词时间表导出字幕 SRT
 
-流程层工具，所有频道共用，第 11 步《发布包》用它导出上传 YouTube 的英文字幕文件。只用 Python 3 标准库，不用装依赖。
+流程层工具，所有频道共用，发布包（`workflows/04-publish-retro.md`）用它导出上传 YouTube 的英文字幕文件。只用 Python 3 标准库，不用装依赖。
 
 **输入**是本期数据目录里渲染成片用的逐词时间表 `words.json`。格式见频道画布底座的数据格式说明，也就是 `sentences[]`：每句有 `start`、`end` 和分行的 `lines`，每个词有 `text`、`start`、`end`。
 

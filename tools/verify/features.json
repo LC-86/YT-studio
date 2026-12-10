@@ -77,7 +77,7 @@
         "text"
       ],
       "cost": "light",
-      "notes": "扫描 prompts/。"
+      "notes": "扫描 workflows/（递归）。"
     },
     {
       "id": "words-to-srt",

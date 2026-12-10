@@ -23,8 +23,8 @@ AI Agent 协作制作 YouTube 解说视频：把 AI 概念、工具和用法改�
 ## 硬铁律
 
 1. **渲染只走底座和队列**：整片一律用底座命令（`npm run render` / `previz` / `short -- make`）或 `tools/render-queue/render-queue run`，不直接 `npx remotion render`；Remotion 插件的 `remotion-render`、`remotion-upgrade` 技能在本仓库不用。细节见 `skills/yt-render/SKILL.md`。
-2. **渲染中不在同一工作区跑 `tools/ci.sh`**（它可能重跑 `npm ci` 冲掉渲染）；杀卡死的渲染浏览器只按本工作区路径精准杀：`pkill -f 'worktrees/<本工作区名>/'`。
-3. **解耦纪律**：内容期分支只改本期和频道运营文件，不顺手改 `tools/` 或底座代码；工具优化需求记进 `channels/raychui/ops/tool-improvement-queue.md`，另开工程任务。
+2. **渲染中不在同一工作区跑 `tools/ci.sh`**（它可能重跑 `npm ci` 冲掉渲染，检测到本工作区在渲或排队会拒跑）；杀卡死的渲染浏览器只按本工作区路径精准杀：`pkill -f 'worktrees/<本工作区名>/'`。
+3. **解耦纪律**：内容期分支只改本期和频道运营文件，不顺手改 `tools/` 或底座代码；工具优化需求记进 `channels/raychui/ops/tool-improvement-queue.md`，另开工程任务（`ep` 开头的分支改这些路径会被 `tools/repo-rules/check` 拦下）。
 4. **红灯不发布、大文件不进仓**：开工前跑 `tools/preflight`，通过才动手（不通过时保留现场，归属不明的内容等用户确认）；全量 `tools/ci.sh full` 红灯不发布、不对外；临时和大文件放 MySSD（`RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`，见 `tools/workdir/README.md`），过程截帧和 `compare.html` 不进仓库。
 
 ## 检查与交付

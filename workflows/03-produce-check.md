@@ -32,11 +32,12 @@
 
 ## 4. 轻量检查（成片只渲一次）
 
-默认**不**为检查再渲全长对照片：全片的 `check rules` 不带 `--video`（带了会渲全长对照片）。先用数据定位风险时段，再对这些时段局部抽帧或渲短段（≤ 30 秒，不进队列）核查。
+默认**不**为检查再渲全长对照片：`check rules` 默认只在风险时段局部核查成片，不加 `--full-compare`。先用数据定位风险时段，再对这些时段局部抽帧或渲短段（≤ 30 秒，不进队列）核查。
 
 1. **客观硬检（全片，读数据或读成片，不渲染）**
    - 底座校验带素材根和本期清单。
-   - `channels/<频道>/checks/check rules --data <数据目录>`：可判定的硬规则全部通过。
+   - `channels/<频道>/checks/check rules --data <数据目录> --video <成片>`：可判定的硬规则全部通过（默认局部核查，不渲对照片）。
+   - `check baseline` 各子命令（首帧、干等、跳切、片尾、留白、深色铺块、静音）：命令清单见画面底线清单「怎么跑」。
    - `check look --data <数据目录> --pacing --video <成片>`：小炸大小、镜头稳定、节奏、正片中段静音。
    - `tools/storyboard/storyboard verify <期>/storyboard/storyboard.json --data <数据目录> --script <期>/source/script.txt`：画面事件、动作、音效与分镜一致。
    - `check names --episode <期目录>`；成片规格（`ffprobe`：1920×1080、60/1 恒定帧率、H.264+AAC）；响度 −14 LUFS、真峰值 ≤ −1 dBTP。

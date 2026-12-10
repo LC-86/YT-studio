@@ -1,6 +1,6 @@
 # thumbnail：缩略图叠字、自检和对比页
 
-流程层工具，所有频道共用。第 11 步用它在无字底图上按构图骨架叠大字、高亮框、卡片小标签和官方标志。
+流程层工具，所有频道共用。发布包（`workflows/04-publish-retro.md`）用它在无字底图上按构图骨架叠大字、高亮框、卡片小标签和官方标志。
 
 - 版式（`layouts` K1–K6）、字体、颜色、阈值全部来自频道的模板 JSON，本工具不含任何频道设定。
 - RayChui 的模板是 `channels/raychui/thumbnail/template.json`。

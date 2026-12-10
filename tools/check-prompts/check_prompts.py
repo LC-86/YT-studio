@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""扫描 prompts/*.md：出现要求真实复做、复测、录屏、截图的指令就报错。
+"""扫描 workflows/ 下全部 .md（含子目录）：出现要求真实复做、复测、录屏、截图的指令就报错。
 
 规则见同目录 README.md。用法：
   python3 tools/check-prompts/check_prompts.py [提示词目录] [--allow 白名单.json]
-不带参数时扫仓库的 prompts/，白名单用同目录的 allow.json。
+不带参数时扫仓库的 workflows/，白名单用同目录的 allow.json。
 """
 from __future__ import annotations
 
@@ -47,15 +47,16 @@ def load_allow(path: Path | None) -> list[dict]:
 def check(prompt_dir: Path, allow: list[dict]) -> list[str]:
     problems: list[str] = []
     used = [False] * len(allow)
-    for path in sorted(prompt_dir.glob("*.md")):
+    for path in sorted(prompt_dir.rglob("*.md")):
         rel = path.relative_to(REPO) if path.is_relative_to(REPO) else path
+        key = path.relative_to(prompt_dir).as_posix()
         for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             hits = [m for m in TERMS.finditer(line) if not negated(line, m.start())]
             if not hits:
                 continue
             allowed = False
             for i, e in enumerate(allow):
-                if e["file"] == path.name and e["text"] in line:
+                if e["file"] == key and e["text"] in line:
                     used[i] = allowed = True
             if allowed:
                 continue
@@ -69,7 +70,7 @@ def check(prompt_dir: Path, allow: list[dict]) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("dir", nargs="?", default=str(REPO / "prompts"))
+    ap.add_argument("dir", nargs="?", default=str(REPO / "workflows"))
     ap.add_argument("--allow", default=str(HERE / "allow.json"), help="白名单 JSON；写 none 表示不用白名单")
     args = ap.parse_args(argv)
     allow = load_allow(None if args.allow == "none" else Path(args.allow))

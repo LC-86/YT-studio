@@ -33,7 +33,7 @@ description: YT-studio 渲染操作卡。渲整片、预演、Shorts、短段或
 
 ## 渲染中的禁区
 
-- **渲染中不在同一工作区跑 `tools/ci.sh`**：快检发现依赖戳不对会重跑 `npm ci`，冲掉 `node_modules/.remotion/` 里的浏览器，正在渲的全部挂掉。新工作区先跑一次 `tools/ci.sh quick` 再开渲。
+- **渲染中不在同一工作区跑 `tools/ci.sh`**：快检发现依赖戳不对会重跑 `npm ci`，冲掉 `node_modules/.remotion/` 里的浏览器，正在渲的全部挂掉。`ci.sh` 查到本工作区在渲或排队会拒跑，等渲完再跑；新工作区先跑一次 `tools/ci.sh quick` 再开渲。
 - **杀卡死的渲染浏览器只按本工作区路径精准杀**：`pkill -f 'worktrees/<本工作区名>/'`。多个工作区共用同一版 chrome-headless-shell，按进程名、版本号或 `chrome-for-testing` 全局杀会杀掉别人的渲染。
 
 ## 出问题时
