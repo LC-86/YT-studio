@@ -366,7 +366,7 @@ CARDS["guard-gate"] = wide(toolchip(20, 150, "ls", "#fff", INK, 44) + toolchip(7
 CARDS["sb-blocked"] = score(terminal(18, 18, 354, 170, [("$ git commit -m \"add config\"", "#FFFDF6"), ("BLOCKED", "#FF6B5B"), (".env — environment file,", "#FFB4A8"), ("shouldn't be committed", "#FFB4A8")]) + gate(260, 170, 0.5), ill=True)
 CARDS["sb-passed"] = score(terminal(18, 18, 354, 170, [("$ git commit -m \"load key", "#FFFDF6"), ("   from env\"", "#FFFDF6"), ("check passed ✓", "#7EE0C7"), ("committed", "#7EE0C7")]) + gate(260, 170, 0.5, down=False), ill=True)
 CARDS["clear-rules"] = wide(toolchip(90, 80, ".env", "#fff", INK, 90) + toolchip(220, 80, "sk-ant-…", "#fff", INK, 110) + label("clear rules", 30))
-CARDS["script-enough"] = wide(terminal(110, 40, 190, 120, [("if .env:", "#7EE0C7"), ("  block()", "#7EE0C7")], "script") + label("a script is enough", 28))
+CARDS["script-enough"] = wide(terminal(110, 40, 190, 120, [("if .env:", "#7EE0C7"), ("  block()", "#7EE0C7")], "script") + label("a script is enough", 28), ill=True)
 CARDS["no-rule"] = wide(article(120, 30, 170, 150, False) + txt(330, 110, "?", 80, CORAL, fam="Marker") + label("no rule to write?", 28))
 
 # ---------- 第 6 章：门卫不是评委 ----------
