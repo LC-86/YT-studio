@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "duration": 101.6,
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0.0,
+    "x": 13600,
+    "y": 4733,
+    "scale": 1.2
+   },
+   {
+    "t": 3.3,
+    "x": 13600,
+    "y": 4733,
+    "scale": 1.2
+   },
+   {
+    "t": 8.3,
+    "x": 11560,
+    "y": 6633,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 48.5,
+    "x": 11560,
+    "y": 6633,
+    "scale": 1.2
+   },
+   {
+    "t": 53.1,
+    "x": 9760,
+    "y": 6633,
+    "scale": 1.2,
+    "ease": "cubic"
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "t": 0.0,
+    "x": 14000,
+    "y": 5000
+   },
+   {
+    "t": 3.1,
+    "x": 14000,
+    "y": 5000
+   },
+   {
+    "t": 8.0,
+    "x": 12220,
+    "y": 6900,
+    "ease": "linear"
+   },
+   {
+    "t": 48.3,
+    "x": 12220,
+    "y": 6900
+   },
+   {
+    "t": 52.9,
+    "x": 10420,
+    "y": 6900,
+    "ease": "linear"
+   },
+   {
+    "t": 101.6,
+    "x": 10420,
+    "y": 6900
+   }
+  ],
+  "actions": [
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 0.0,
+    "end": 3.1
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 3.1,
+    "end": 8.0
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 8.0,
+    "end": 10.8
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 10.8,
+    "end": 23.8
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 23.8,
+    "end": 26.0
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 26.0,
+    "end": 30.9
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 30.9,
+    "end": 32.7
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 32.7,
+    "end": 37.2
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 37.2,
+    "end": 43.5
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 43.5,
+    "end": 48.3
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 48.3,
+    "end": 52.9
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 52.9,
+    "end": 55.8
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 55.8,
+    "end": 64.0
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 64.0,
+    "end": 66.6
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 66.6,
+    "end": 68.5
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 68.5,
+    "end": 76.2
+   },
+   {
+    "action": "push",
+    "facing": "left",
+    "start": 76.2,
+    "end": 77.7
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 77.7,
+    "end": 81.6
+   },
+   {
+    "action": "surprise",
+    "facing": "left",
+    "start": 81.6,
+    "end": 83.1
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 83.1,
+    "end": 86.1
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 86.1,
+    "end": 89.2
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 89.2,
+    "end": 92.2
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 92.2,
+    "end": 96.3
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 96.3,
+    "end": 98.5
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 98.5,
+    "end": 101.6
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/07-hooks/narration/full.wav",
+   "at": 0,
+   "from": 280.3,
+   "end": 101.6
+  }
+ ],
+ "sfx": [
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 8.38,
+   "volume": 0.089
+  },
+  {
+   "src": "sfx/kenney/card-place-4.wav",
+   "at": 11.94,
+   "volume": 0.158
+  },
+  {
+   "src": "sfx/kenney/ui-click-3.wav",
+   "at": 33.42,
+   "volume": 0.079
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 45.25,
+   "volume": 0.079
+  },
+  {
+   "src": "sfx/kenney/card-place-2.wav",
+   "at": 60.91,
+   "volume": 0.158
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 67.26,
+   "volume": 0.079
+  },
+  {
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": 81.6,
+   "volume": 0.178
+  },
+  {
+   "src": "sfx/kenney/ui-click-4.wav",
+   "at": 88.61,
+   "volume": 0.079
+  }
+ ]
+}
