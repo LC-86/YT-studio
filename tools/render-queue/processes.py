@@ -155,5 +155,6 @@ def renders(rows, tickets, lights, preparing, current, threshold, fixture):
 
     cwd_map = {} if fixture else process_cwds([row["pid"] for row in inside + outside])
     for row in inside + outside:
-        row["workspace"] = workspace(row.get("cwd") or cwd_map.get(row["pid"]), "未知")
+        row["cwd"] = row.get("cwd") or cwd_map.get(row["pid"])
+        row["workspace"] = workspace(row["cwd"], "未知")
     return inside, outside

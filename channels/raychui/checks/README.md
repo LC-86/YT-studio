@@ -7,7 +7,7 @@
 ## 准备
 
 - `uv`（按 `uv.lock` 装 Python 3.13 和锁定的 Pillow / numpy）、系统 `ffmpeg` / `ffprobe`。
-- 画布底座装好依赖：在 `channels/raychui/stage/` 运行 `npm ci`。工具只通过底座的两条命令和它打交道（`checkkit/stage.py`、`checkkit/video.py`）：先用 `npm run validate -- --expanded` 校验数据，并取回纸面部件（`type: "part"`）展开后的画布布局，部件里面的显现也按它判定；小炸按动作库取用（`zig.source.kind: "library"`）时，再用 `npm run validate -- --zig` 取回小炸每帧的位置（走路段内按动作库的步子走，只有底座算得出）；查成片时用 `npm run render` 渲染对照片。
+- 画布底座装好依赖：在 `channels/raychui/stage/` 运行 `npm ci`。工具只通过底座的两条命令和它打交道（`checkkit/stage.py`、`checkkit/video.py`）：先用 `npm run validate -- --expanded` 校验数据，并取回纸面部件（`type: "part"`）展开后的画布布局，部件里面的显现也按它判定；小炸按动作库取用（`zig.source.kind: "library"`）时，再用 `npm run validate -- --zig` 取回小炸每帧的位置（走路段内按动作库的步子走，只有底座算得出）；显式全长对照时用 `npm run render` 渲染对照片。
 - 查成片时设好 `RAYCHUI_MEDIA_ROOT`（频道大文件库）。小炸按动作库取用的数据，只查数据也要设（底座要先从动作库取用小炸，首次十分钟的路线约 2 分钟，之后用底座 `.work/zig/` 的缓存）。
 
 ## 命令
@@ -26,7 +26,7 @@ CHECKS_VIDEO=1 $C test                              # 连成片一起：v11 原�
 
 - `rules` 把报告打印出来；给了 `--report` 就在该目录写 `report.md`（给人看）和 `report.json`（给程序读，字段同 `checkkit/report.py`）。退出码：0 可判定的规则全部通过；1 有规则不通过或没查完；2 输入有误（数据不合法、缺文件、渲染失败）。
 - `--assets` 默认 `<数据目录>/assets`，规则同底座的 `render`。v11 的是 `$RAYCHUI_MEDIA_ROOT/reference/v11/assets`。
-- 查成片要渲两支对照片（无字幕、无字幕且无站点内容），耗时约等于渲两遍成片（v11 共约 1 分钟）。同样的数据只渲一次，缓存在本机工作目录的 `raychui-checks/`（默认 `/Volumes/MySSD/80-Runtime/tmp/raychui-checks/`；`RAYCHUI_TMP` 改整个工作目录，`RAYCHUI_CHECKS_WORK` 只改这份缓存；所在的盘没挂载就报错，见 `tools/workdir/README.md`）。
+- 默认先查全片路线和字幕数据，再核对成片规格；在各风险时段中点前后各一秒检查视觉连续性，并抽取中间一帧测中央留白，不比较字幕底下的像素。只有加上 `--full-compare` 才渲两支对照片（无字幕、无字幕且无站点内容），耗时约等于渲两遍成片（v11 共约 1 分钟）。同样的数据只渲一次，缓存在本机工作目录的 `raychui-checks/`（默认 `/Volumes/MySSD/80-Runtime/tmp/raychui-checks/`；`RAYCHUI_TMP` 改整个工作目录，`RAYCHUI_CHECKS_WORK` 只改这份缓存；所在的盘没挂载就报错，见 `tools/workdir/README.md`）。
 - 对照片超过 30 秒时和整片渲染排同一个队（仓库根 `tools/render-queue/render-queue status` 看位置），等待是正常的。
 - `review` 用 `--report` 时，审看片按报告（含成片部分）标问题时段；不给就按数据重新判定。v11 38 秒的审看片约 10 秒做完。
 
@@ -90,8 +90,8 @@ channels/raychui/checks/check look --data channels/raychui/episodes/02-impeccabl
 - **过程型占比**：画出、擦出、位移、长大或缩小、序列帧合计至少 50%。每分钟方式种类和过程的 0.4 秒门槛
   由分镜自查检查。
 - **小炸触发动作**：排除 talk、idle、walk 和 `plane_` 动作，合计至少 4 种，point 与 present 合计不超过 65%。
-- **音效**：按所查范围内 `route.sfx` 条数计，每分钟 3–5 个，相邻至少 1 秒，最长无音效（含首尾）不超过 25 秒，
-  同文件不可连用且任意 60 秒内最多 2 次。前后 0.3 秒内有音效的画面事件不超过 35%。第一期实测每分钟 2.5 个。
+- **音效（提醒，不阻断）**：按所查范围内 `route.sfx` 条数计，每分钟 3–5 个，相邻至少 1 秒，最长无音效（含首尾）不超过 25 秒，
+  同文件不可连用且任意 60 秒内最多 2 次。前后 0.3 秒内有音效的画面事件不超过 35%。第一期实测每分钟 2.5 个，标为提醒，保留时段供复核。
 
 ## 报告怎么读
 
@@ -149,3 +149,7 @@ channels/raychui/checks/check look --data channels/raychui/episodes/02-impeccabl
 - 小炸位置认两种来源（`checkkit/episode.py` 的 `zig_feet`）：`zig.source.kind: "sequence"` 按 `zig.path` 插值；`"library"`（按动作库取用）由底座 `npm run validate -- --data <目录> --zig <文件>` 算出逐帧脚底位置（停留点、到达时刻同 `zig.path`，走路段内按动作库的步子前进），所以只查数据也要先在底座 `npm ci`，并设好 `RAYCHUI_MEDIA_ROOT`、装好 `uv`（首次取用约 2 分钟/十分钟路线，之后走底座 `.work/zig/` 的缓存）。其他来源报错停下。
 - 显现检测按 data-format.md 重算动画轨道；弹簧只区分起点前后，`wave` 让值在 0 上下来回穿越的写法不会逐次报出。
 - 小炸“在画内”按精灵外框算（含透明边），比画出的身体略宽。
+
+用 `check baseline --help` 查看首帧构图、干等、静音、跳切、片尾、留白与深色铺块检查。
+
+`check baseline center-void --video 成片.mp4 --data 本期/data` 每半秒抽一帧，停住且中央出现贯穿大空带超过 6 秒才报错，超过 2 秒到 6 秒只提示。

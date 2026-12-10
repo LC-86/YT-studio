@@ -8,6 +8,9 @@ client_secret*.json
 token.json
 state-*.json
 
-# Pi plugin cache (project-level skills are declared in .pi/settings.json)
+# Pi plugin cache
 .pi/git/
 .DS_Store
+
+**/检查截帧/
+compare.html

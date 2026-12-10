@@ -80,7 +80,8 @@ test('截图里我们这张的封面是传入的图，页面把原图写回也�
     const env = { ...process.env, YT_RESEARCH_SEARCH_URL: pathToFileURL(join(dir, 'page.html')).href };
     for (let n = 0; n < 4; n++) {
       const out = join(dir, `shot-${n}.png`);
-      const r = spawnSync('node', [script, 'mock', '测试', '--thumb', join(dir, 'mine.png'), '--title', '我们的标题', '--out', out], { env, encoding: 'utf8' });
+      const r = spawnSync('node', [script, 'mock', '测试', '--thumb', join(dir, 'mine.png'), '--title', '我们的标题', '--out', out], { env, encoding: 'utf8', timeout: 60000 });
+      if (r.error) throw r.error;
       assert.equal(r.status, 0, r.stderr || r.stdout);
       const [pr, pg, pb] = pixelAt(readFileSync(out), 200, 121);
       assert.ok(pb > 200 && pr < 60 && pg < 60, `第 ${n + 1} 次：封面不是传入的蓝图，像素 rgb(${pr},${pg},${pb})`);

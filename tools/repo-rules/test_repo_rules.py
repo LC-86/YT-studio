@@ -37,6 +37,15 @@ class RepoRulesTest(unittest.TestCase):
             for diagnostic in diagnostics:
                 self.assertIn(diagnostic, result.stdout)
 
+    def test_episode_branch_blocks_tool_edits(self):
+        def git(*args):
+            subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
+        git("init", "-b", "author/episode-04")
+        git("add", ".")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-m", "fixture")
+        self.write("tools/example.py", "# content branch")
+        self.run_check(1, "tools/example.py:1: 内容分支禁改工具或底座")
+
     def test_new_quick_group_requires_path_prefix(self):
         ci = (HERE.parent / "ci.sh").read_text(encoding="utf-8").split('\nRAY="', 1)[0]
         extra_group = '  "$register" 新检查 new_check "测试未登记的检查组"\n'

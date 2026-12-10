@@ -129,7 +129,7 @@ async function search(q, opts) {
   // 截图从页顶截到第 N 条卡片的底边，中间夹着的 Shorts 架子等照样截进去，和观众往下翻看到的一样
   const shot = join(dir, `serp-${slug(q)}.png`);
   const bottom = await scrollThrough(page, top);
-  await page.screenshot({ path: shot, fullPage: true, clip: { x: 0, y: 0, width: 1280, height: Math.max(1000, Math.ceil(bottom) + 16) } });
+  await page.screenshot({ timeout: 30000, path: shot, fullPage: true, clip: { x: 0, y: 0, width: 1280, height: Math.max(1000, Math.ceil(bottom) + 16) } });
   if (!opts['no-tags']) {
     for (const it of items) {
       if (!it.url) continue;
@@ -257,7 +257,7 @@ async function mock(q, opts) {
       if (!good) { await browser.close(); fail(`第 ${slot} 条的封面换不上「${it.name}」（被页面反复写回），没有写出截图`); }
       const out = opts.out ? resolve(opts.out) : join(resolve(opts['out-dir']), `${it.name}-${theme}.png`);
       mkdirSync(dirname(out), { recursive: true });
-      await page.screenshot({ path: out, fullPage: false });
+      await page.screenshot({ timeout: 30000, path: out, fullPage: false });
       console.log(`已写出 ${out}：「${q}」的真实搜索结果页（${theme === 'dark' ? '深色' : '浅色'}），第 ${slot} 条换成 ${it.name}`);
     }
     await browser.close();

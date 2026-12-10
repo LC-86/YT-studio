@@ -14,13 +14,13 @@ class QuickSelectionTest(unittest.TestCase):
         return result.stdout.splitlines()
 
     def test_tool_path(self):
-        self.assertEqual(self.select("tools/youtube-upload/upload.py"), ["仓库规矩", "YouTube上传"])
+        self.assertEqual(self.select("tools/youtube-upload/upload.py"), ["仓库规矩", "YouTube上传", "频道数据"])
 
     def test_multiple_paths_select_each_group_once(self):
         self.assertEqual(
             self.select("tools/storyboard/model.py", "tools/youtube-upload/test_manifest.py",
                         "tools/youtube-upload/upload.py"),
-            ["仓库规矩", "YouTube上传", "分镜工具"],
+            ["仓库规矩", "YouTube上传", "频道数据", "分镜工具"],
         )
 
     def test_ci_configuration_selects_all_quick_groups(self):
@@ -33,6 +33,10 @@ class QuickSelectionTest(unittest.TestCase):
     def test_unmapped_path_and_empty_diff(self):
         self.assertEqual(self.select("docs/notes.md", "tools/youtube-upload-old/upload.py"), ["仓库规矩"])
         self.assertEqual(self.select(), ["仓库规矩"])
+
+    def test_episode_text(self):
+        self.assertEqual(self.select("channels/raychui/episodes/01/notes/a.md",
+                                     "channels/raychui/episodes/01/script.txt"), ["仓库规矩"])
 
     def test_episode_paths_select_caption_and_attribution_checks(self):
         self.assertEqual(
