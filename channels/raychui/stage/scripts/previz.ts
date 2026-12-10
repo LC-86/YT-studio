@@ -3,6 +3,7 @@
 //   npm run previz -- --data <数据目录> --out <预演片.mp4> [--assets <素材根>] [--manifest <期目录的 media.sha256>]
 //                     [--frames 0-599] [--concurrency 8] [--zig-cache <目录>]
 //
+// 超过 30 秒（1800 帧）的渲染自动排队（tools/render-queue），并发由队列定；--concurrency 只对 30 秒以内的短渲染有效（默认 2、最高 4）。
 // 渲染与 render 相同（数据不合法时列出全部问题、退出码 1、不出片）；报告写到 <预演片>.report.md 和 .report.json。
 // 用法和数据怎么写见 docs/previz.md。
 import {readFileSync, writeFileSync} from "node:fs";

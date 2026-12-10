@@ -1,0 +1,15 @@
+#!/usr/bin/env -S python3 -IB
+"""本机整片渲染排队。"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "workdir")]
+from queue_tool import main
+from workroot import WorkDirError
+
+try:
+    sys.exit(main())
+except (OSError, ValueError, WorkDirError) as error:
+    print(f"渲染排队：{error}", file=sys.stderr)
+    sys.exit(1)
