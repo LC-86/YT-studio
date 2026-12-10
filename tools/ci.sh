@@ -12,6 +12,9 @@ WORK="$(PYTHONPATH="$PWD/tools/workdir" python3 -B -c 'from workroot import work
 TMPDIR="$(mktemp -d "$WORK/yt-studio-ci.XXXXXX")"
 export TMPDIR
 trap 'rm -rf "$TMPDIR"' EXIT
+STARTED="$SECONDS"
+read -r START_LOAD CORES <<< "$(python3 -B -c 'import os; print(os.getloadavg()[0], os.cpu_count())')"
+echo "== 负载 $START_LOAD / 核数 $CORES"
 
 PLAYWRIGHT_CHROMIUM_INSTALL=--only-shell
 if [[ "$(uname -s)" == Darwin ]]; then
@@ -31,28 +34,56 @@ fi
 
 # 每一组独立跑：一组失败不挡住后面的组，最后汇总并以非 0 退出
 FAILED=()
+TIMINGS=()
 group() { # group <名字> <函数>
+  local started="$SECONDS" result=通过
   echo; echo "== $1 （已用 ${SECONDS}s）"
   # 不能写成 `( … ) || …`：那样子 shell 里的 set -e 会失效
   set +e; (set -e; "$2"); local rc=$?; set -e
-  if ((rc)); then echo "== $1 失败（退出码 ${rc}）"; FAILED+=("$1"); fi
+  if ((rc)); then
+    echo "== $1 失败（退出码 ${rc}）"
+    FAILED+=("$1")
+    result=失败
+  fi
+  TIMINGS+=("$1" "$((SECONDS - started))" "$result")
+}
+
+install_node_dependencies() {
+  if [[ "$MODE" == full ]]; then
+    npm ci --no-audit --no-fund
+    return
+  fi
+
+  local stamp=node_modules/.yt-studio-ci-dependencies fingerprint
+  fingerprint="$(node --version && npm --version && shasum -a 256 package.json package-lock.json)" || fingerprint=
+  if [[ -n "$fingerprint" && -f node_modules/.package-lock.json && -f "$stamp" ]] &&
+     [[ "$(<"$stamp")" == "$fingerprint"$'\n'"$(shasum -a 256 node_modules/.package-lock.json)" ]]; then
+    echo "== npm 依赖已安装，跳过 npm ci"
+    return
+  fi
+  npm ci --no-audit --no-fund
+  if [[ -n "$fingerprint" ]]; then
+    { printf '%s\n' "$fingerprint"; shasum -a 256 node_modules/.package-lock.json; } > "$stamp"
+  fi
 }
 
 review_desk() {
   cd tools/review-desk
-  npm ci --no-audit --no-fund
+  install_node_dependencies
   npm run typecheck
-  npm test
   if [[ "$MODE" == full ]]; then
+    npm test
     export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
     npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium
     npm run test:e2e
+  else
+    npm test -- --testTimeout=30000
   fi
 }
 
 stage() {
   cd "$RAY/stage"
-  npm ci --no-audit --no-fund
+  install_node_dependencies
   npm run typecheck
   if [[ "$MODE" == full ]]; then
     # 全部测试文件；逐个文件跑，渲染和小炸取用本身已占满 CPU
@@ -125,9 +156,73 @@ else
   group "纸面部件库（不读大文件库的部分）" parts_quick
 fi
 
+TOTAL="$((SECONDS - STARTED))"
+python3 -B - "$WORK" "$MODE" "$TOTAL" "$START_LOAD" "$CORES" "${TIMINGS[@]}" <<'PY'
+import fcntl
+import json
+import os
+import sys
+import tempfile
+from collections import deque
+from datetime import datetime, timezone
+from pathlib import Path
+
+root, mode, total, start_load, cores, *timings = sys.argv[1:]
+total, start_load, cores = int(total), float(start_load), int(cores)
+end_load = os.getloadavg()[0]
+groups = sorted(
+    ((name, int(seconds), status)
+     for name, seconds, status in zip(timings[::3], timings[1::3], timings[2::3])),
+    key=lambda group: group[1],
+    reverse=True,
+)
+print("\n== 每组耗时")
+print("组名\t秒数\t结果")
+for name, seconds, status in groups:
+    print(f"{name}\t{seconds}s\t{status}")
+
+if mode == "quick":
+    try:
+        budget = int(os.environ.get("CI_QUICK_BUDGET") or "120")
+    except ValueError:
+        budget = 120
+    if total > budget:
+        slowest = "、".join(f"{name} {seconds}s" for name, seconds, _ in groups[:3])
+        print(f"== 提醒：快检用了 {total}s，超过 {budget}s。最慢的组：{slowest}")
+if max(start_load, end_load) > cores and any(status == "失败" for _, _, status in groups):
+    print(f"== 注意：机器很忙（开跑 {start_load:g}，结束 {end_load:g} / 核数 {cores}）。"
+          "超时类失败可能是假红，建议空闲时重跑。")
+
+path = Path(root) / "yt-studio-ci-timing.jsonl"
+record = {
+    "at": datetime.now(timezone.utc).isoformat(),
+    "mode": mode,
+    "total": total,
+    "groups": {name: seconds for name, seconds, _ in groups},
+    "load1": start_load,
+}
+# 共用日志要串行更新，读日志时只会看到完整的一版。
+with path.with_suffix(".lock").open("a") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    lines = deque(maxlen=200)
+    if path.exists():
+        with path.open(encoding="utf-8") as previous:
+            lines.extend(previous)
+    lines.append(json.dumps(record, ensure_ascii=False) + "\n")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root, delete=False) as output:
+        temporary = Path(output.name)
+        try:
+            output.writelines(lines)
+            output.close()
+            temporary.replace(path)
+        finally:
+            if temporary.exists():
+                temporary.unlink()
+PY
+
 echo
 if ((${#FAILED[@]})); then
-  echo "== $MODE 失败：${FAILED[*]} （共 ${SECONDS}s）"
+  echo "== $MODE 失败：${FAILED[*]} （共 ${TOTAL}s）"
   exit 1
 fi
-echo "== $MODE 通过（共 ${SECONDS}s）"
+echo "== $MODE 通过（共 ${TOTAL}s）"
