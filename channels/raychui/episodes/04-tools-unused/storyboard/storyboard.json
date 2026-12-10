@@ -982,25 +982,19 @@
        "id": "z3",
        "action": "slap",
        "facing": "left",
-       "at": "P04:[50]+0.680"
+       "at": "P04:[50]+0.760"
       },
       {
        "id": "z4",
        "action": "think",
        "facing": "left",
-       "at": "P04:[52]+0.740"
+       "at": "P04:[53]+0.120"
       },
       {
        "id": "z5",
-       "action": "talk",
-       "facing": "left",
-       "at": "P04:[52]+2.040"
-      },
-      {
-       "id": "z6",
        "action": "push",
        "facing": "left",
-       "at": "P04:[56]+0.340"
+       "at": "P04:[56]+0.550"
       }
      ],
      "visuals": [
@@ -1049,7 +1043,7 @@
        "id": "z1",
        "action": "push",
        "facing": "left",
-       "at": "P04:[56]+0.340"
+       "at": "P04:[56]+0.550"
       },
       {
        "id": "z2",
@@ -1177,7 +1171,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P05:[14]+0.190"
       },
@@ -1277,7 +1271,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P05:[30]+0.100"
       },
@@ -1289,7 +1283,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P05:[40]+0.500"
       },
@@ -1463,7 +1457,7 @@
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P06:[18]+0.120"
       },
@@ -1543,7 +1537,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P06:[26]+0.070"
       },
@@ -1931,31 +1925,31 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P07:[35]+0.080"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P07:[39]+0.380"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P07:[45]+0.060"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P07:[49]+0.540"
       },
       {
        "id": "z6",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P07:[54]+0.120"
       }
@@ -1999,7 +1993,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P07:[65]+0.040"
       },
@@ -2123,7 +2117,7 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P08:[11]+0.730"
       },
@@ -2397,7 +2391,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P09:[8]+0.210"
       },
@@ -2577,19 +2571,19 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P10:[14]+0.130"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P10:[17]+0.250"
       },
       {
        "id": "z6",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P10:[22]+0.070"
       }
@@ -2685,7 +2679,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P10:[31]+0.040"
       },
@@ -3121,19 +3115,19 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P12:[4]+0.000"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P12:[7]+0.120"
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P12:[10]+0.120"
       }
@@ -3183,7 +3177,7 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P13:[10]+0.053"
       },
@@ -3215,7 +3209,7 @@
      "zig": [
       {
        "id": "z1",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P13:[10]+0.053"
       },
@@ -3321,7 +3315,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P13:[25]+0.120"
       },
@@ -3451,7 +3445,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P14:[15]+0.110"
       },
@@ -3762,13 +3756,13 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P15:[19]+0.110"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P15:[23]+0.190"
       },
@@ -4496,7 +4490,7 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P17:[37]+0.220"
       },
@@ -4585,25 +4579,25 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P18:[2]+0.000"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P18:[5]+0.240"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P18:[10]+0.100"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P18:[15]+0.200"
       },
@@ -4681,7 +4675,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P18:[29]+0.180"
       }
@@ -4750,7 +4744,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P18:[49]+0.210"
       },
@@ -4794,19 +4788,19 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P19:[10]+0.170"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P19:[13]+0.170"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P19:[15]+0.410"
       },
@@ -4898,19 +4892,19 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P19:[35]+0.040"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P19:[39]+0.220"
       },
       {
        "id": "z6",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P19:[42]+0.220"
       }
@@ -5241,13 +5235,13 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P20:[28]+0.670"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P20:[33]+0.050"
       },
@@ -5319,7 +5313,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P20:[41]+0.220"
       },
@@ -5461,13 +5455,13 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P21:[16]+0.310"
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P21:[20]+0.350"
       },
@@ -5583,19 +5577,19 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P22:[2]+0.690"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P22:[5]+0.490"
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P22:[9]+0.410"
       },
@@ -5664,37 +5658,37 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P22:[17]+0.070"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P22:[20]+0.070"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P22:[26]+0.010"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P22:[30]+0.610"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P22:[36]+0.010"
       },
       {
        "id": "z7",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P22:[40]+0.130"
       }
@@ -5744,7 +5738,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P22:[56]+0.160"
       }
@@ -5818,13 +5812,13 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P23:[2]+0.210"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P23:[6]+0.170"
       },
@@ -5874,13 +5868,13 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P23:[16]+0.250"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P23:[19]+0.470"
       },
@@ -6012,13 +6006,13 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P24:[21]+0.530"
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P24:[26]+0.190"
       },
@@ -6115,7 +6109,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P25:[1]+0.090"
       },
@@ -6182,7 +6176,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P25:[19]+0.380"
       },
@@ -6279,13 +6273,13 @@
       },
       {
        "id": "z3",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P25:[38]+0.110"
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P25:[41]+0.530"
       }
@@ -6608,31 +6602,31 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P26:[39]+0.220"
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P26:[45]+0.240"
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P26:[48]+0.280"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P26:[52]+0.100"
       },
       {
        "id": "z6",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P26:[55]+0.780"
       }
@@ -6784,7 +6778,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P27:[21]+0.140"
       },
@@ -6856,13 +6850,13 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P27:[34]+0.110"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P27:[37]+0.490"
       },
@@ -6937,19 +6931,19 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P27:[51]+0.180"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P27:[54]+0.100"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P27:[57]+0.300"
       },
@@ -7201,25 +7195,25 @@
       },
       {
        "id": "z4",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[4]+0.340"
       },
       {
        "id": "z5",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P29:[7]+0.060"
       },
       {
        "id": "z6",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P29:[11]+0.060"
       },
       {
        "id": "z7",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[13]+0.220"
       },
@@ -7302,19 +7296,19 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P29:[24]+0.030"
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P29:[28]+0.170"
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P29:[32]+0.110"
       }
@@ -7515,7 +7509,7 @@
       },
       {
        "id": "z3",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P30:[10]+0.090"
       },
@@ -7584,7 +7578,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P30:[18]+0.120"
       },
@@ -7679,7 +7673,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P30:[34]+0.110"
       },
@@ -8030,7 +8024,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P32:[3]+0.120"
       },
@@ -8091,13 +8085,13 @@
       },
       {
        "id": "z2",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P32:[14]+0.620"
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P32:[18]+0.340"
       }
@@ -8243,7 +8237,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P32:[65]+0.100"
       },
@@ -8315,7 +8309,7 @@
       },
       {
        "id": "z2",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P33:[6]+0.110"
       },
@@ -8327,7 +8321,7 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P33:[13]+0.140"
       },
@@ -8484,7 +8478,7 @@
       },
       {
        "id": "z3",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P34:[20]+0.120"
       },
@@ -8568,13 +8562,13 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P34:[42]+0.170"
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P34:[47]+0.230"
       }
@@ -8863,13 +8857,13 @@
       },
       {
        "id": "z4",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P35:[20]+0.190"
       },
       {
        "id": "z5",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P35:[23]+0.330"
       }
@@ -8957,7 +8951,7 @@
       },
       {
        "id": "z2",
-       "action": "talk",
+       "action": "nod",
        "facing": "left",
        "at": "P35:[30]+0.180"
       },
@@ -9313,7 +9307,7 @@
       },
       {
        "id": "z3",
-       "action": "think",
+       "action": "talk",
        "facing": "left",
        "at": "P36:[39]+0.200"
       },
@@ -9325,13 +9319,13 @@
       },
       {
        "id": "z5",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P36:[48]+0.110"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P36:[52]+0.230"
       }
@@ -9400,7 +9394,7 @@
       },
       {
        "id": "z2",
-       "action": "nod",
+       "action": "talk",
        "facing": "left",
        "at": "P36:[69]+0.330"
       },
@@ -9450,7 +9444,7 @@
       },
       {
        "id": "z4",
-       "action": "think",
+       "action": "nod",
        "facing": "left",
        "at": "P37:[16]+0.450"
       },
@@ -9553,19 +9547,19 @@
       },
       {
        "id": "z4",
-       "action": "talk",
+       "action": "think",
        "facing": "left",
        "at": "P37:[37]+0.310"
       },
       {
        "id": "z5",
-       "action": "shrug",
+       "action": "talk",
        "facing": "left",
        "at": "P37:[42]+0.210"
       },
       {
        "id": "z6",
-       "action": "nod",
+       "action": "shrug",
        "facing": "left",
        "at": "P37:[45]+0.310"
       }

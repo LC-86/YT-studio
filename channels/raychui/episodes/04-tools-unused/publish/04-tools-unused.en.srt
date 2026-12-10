@@ -100,893 +100,893 @@ Empty setup: twenty-five thousand three
 hundred tokens.
 
 22
-00:01:12,440 --> 00:01:15,940
+00:01:12,520 --> 00:01:14,930
 Fully loaded: twenty-six thousand eight
 hundred.
 
 23
-00:01:16,430 --> 00:01:19,800
+00:01:15,430 --> 00:01:18,800
 Out of a one-million-token window, that's
 an extra fifteen hundred.
 
 24
-00:01:20,100 --> 00:01:20,840
+00:01:19,100 --> 00:01:19,840
 Some monster.
 
 25
-00:01:21,070 --> 00:01:22,020
+00:01:20,070 --> 00:01:21,020
 More like a hamster.
 
 26
-00:01:22,520 --> 00:01:23,490
+00:01:21,520 --> 00:01:22,490
 Why so small?
 
 27
-00:01:23,660 --> 00:01:26,740
+00:01:22,660 --> 00:01:25,740
 Claude Code only puts a table of contents
 on the desk.
 
 28
-00:01:27,010 --> 00:01:29,090
+00:01:26,010 --> 00:01:28,090
 Each skill gets a one-line summary.
 
 29
-00:01:29,460 --> 00:01:31,070
+00:01:28,460 --> 00:01:30,070
 Each tool gets just its name.
 
 30
-00:01:31,230 --> 00:01:33,730
+00:01:30,230 --> 00:01:32,730
 The full text only loads when it's
 actually needed.
 
 31
-00:01:34,240 --> 00:01:35,580
+00:01:33,240 --> 00:01:34,580
 Think of a restaurant menu.
 
 32
-00:01:35,850 --> 00:01:36,980
+00:01:34,850 --> 00:01:35,980
 The menu can be thick.
 
 33
-00:01:37,340 --> 00:01:39,160
+00:01:36,340 --> 00:01:38,160
 The kitchen only cooks what you order.
 
 34
-00:01:39,660 --> 00:01:41,070
+00:01:38,660 --> 00:01:40,070
 Next, the actual work.
 
 35
-00:01:41,400 --> 00:01:44,040
+00:01:40,400 --> 00:01:43,040
 The test app was a small bill-splitting
 tool.
 
 36
-00:01:44,220 --> 00:01:48,680
+00:01:43,220 --> 00:01:47,680
 There were three everyday jobs: fix a bug,
 add a feature, write docs.
 
 37
-00:01:49,100 --> 00:01:51,190
+00:01:48,100 --> 00:01:50,190
 Each job ran four times on each side.
 
 38
-00:01:51,550 --> 00:01:53,210
+00:01:50,550 --> 00:01:52,210
 Both setups got everything right.
 
 39
-00:01:53,490 --> 00:01:54,270
+00:01:52,490 --> 00:01:53,270
 So, dumber?
 
 40
-00:01:54,530 --> 00:01:54,840
+00:01:53,530 --> 00:01:53,840
 No.
 
 41
-00:01:55,020 --> 00:01:56,970
+00:01:54,020 --> 00:01:55,970
 So can you just install whatever you like?
 
 42
-00:01:57,470 --> 00:01:58,930
+00:01:56,470 --> 00:01:57,930
 But did it use any of it?
 
 43
-00:01:59,150 --> 00:02:00,880
+00:01:58,150 --> 00:01:59,880
 Here's where a recent talk comes in.
 
 44
-00:02:01,020 --> 00:02:06,500
+00:02:00,020 --> 00:02:05,500
 Lydia Hallie from Anthropic warned against
 all-caps IMPORTANT and NEVER lines in
 instruction files.
 
 45
-00:02:06,760 --> 00:02:12,600
+00:02:05,760 --> 00:02:11,600
 In her words: "With today's models, you
 really don't need that, and it can
 actually make the model go off track."
 
 46
-00:02:13,210 --> 00:02:16,450
+00:02:12,210 --> 00:02:15,450
 "So you end up with more tool calls and
 overall a worse result."
 
 47
-00:02:16,980 --> 00:02:20,930
+00:02:15,980 --> 00:02:19,930
 If a few shouted lines can do that, what
 about a whole shelf of add-ons?
 
 48
-00:02:21,430 --> 00:02:25,040
+00:02:20,430 --> 00:02:24,040
 Now look at what Superpowers says the
 moment a session starts.
 
 49
-00:02:25,240 --> 00:02:31,110
+00:02:24,240 --> 00:02:30,110
 It tells Claude that if there's even a one
 percent chance a skill applies, it
 absolutely must use it.
 
 50
-00:02:31,270 --> 00:02:34,460
+00:02:30,270 --> 00:02:33,460
 And then, in its own words: "This is not
 negotiable."
 
 51
-00:02:34,620 --> 00:02:37,540
+00:02:33,620 --> 00:02:36,540
 That's exactly the kind of shouting the
 talk warned about.
 
 52
-00:02:38,040 --> 00:02:39,480
+00:02:37,040 --> 00:02:38,480
 So did the shouting work?
 
 53
-00:02:39,610 --> 00:02:43,230
+00:02:38,610 --> 00:02:42,230
 Across twenty-eight runs on the loaded
 side, skill calls: zero.
 
 54
-00:02:43,360 --> 00:02:44,530
+00:02:42,360 --> 00:02:43,530
 The seventy-six tools?
 
 55
-00:02:44,530 --> 00:02:45,550
+00:02:43,530 --> 00:02:44,550
 Also zero.
 
 56
-00:02:46,050 --> 00:02:50,000
+00:02:45,050 --> 00:02:49,000
 Over three hundred thousand stars of
 shouting, and Claude left it on read.
 
 57
-00:02:50,500 --> 00:02:52,650
+00:02:49,500 --> 00:02:51,650
 It's not that Claude can't be reached.
 
 58
-00:02:52,920 --> 00:02:57,880
+00:02:51,920 --> 00:02:56,880
 When the tester asked for a Word document,
 it opened the official Word skill on its
 own.
 
 59
-00:02:58,130 --> 00:02:59,780
+00:02:57,130 --> 00:02:58,780
 Two tries, two times.
 
 60
-00:03:00,140 --> 00:03:03,870
+00:02:59,140 --> 00:03:02,870
 In this test, when the job needed a skill,
 Claude went and got it.
 
 61
-00:03:04,110 --> 00:03:06,580
+00:03:03,110 --> 00:03:05,580
 When it didn't, all that shouting changed
 nothing.
 
 62
-00:03:07,080 --> 00:03:09,510
+00:03:06,080 --> 00:03:08,510
 So if they just sit there, it's harmless,
 right?
 
 63
-00:03:09,680 --> 00:03:10,240
+00:03:08,680 --> 00:03:09,240
 Not quite.
 
 64
-00:03:10,490 --> 00:03:16,290
+00:03:09,490 --> 00:03:15,290
 Same jobs, but going by the median, the
 loaded side cost forty to eighty-three
 percent more per job.
 
 65
-00:03:16,790 --> 00:03:19,100
+00:03:15,790 --> 00:03:18,100
 The bug fix alone jumped eighty-three
 percent.
 
 66
-00:03:19,390 --> 00:03:23,040
+00:03:18,390 --> 00:03:22,040
 It's like paying thirty-three consultants
 to sit in the meeting and drink tea.
 
 67
-00:03:23,540 --> 00:03:25,920
+00:03:22,540 --> 00:03:24,920
 If this is saving you time, subscribe.
 
 68
-00:03:26,140 --> 00:03:28,880
+00:03:25,140 --> 00:03:27,880
 I break down one AI tool like this every
 week.
 
 69
-00:03:29,380 --> 00:03:30,570
+00:03:28,380 --> 00:03:29,570
 Where does the money go?
 
 70
-00:03:30,670 --> 00:03:34,290
+00:03:29,670 --> 00:03:33,290
 The tester's explanation: the project had
 only twelve files.
 
 71
-00:03:34,440 --> 00:03:36,850
+00:03:33,440 --> 00:03:35,850
 The skill packs added four hundred forty
 more.
 
 72
-00:03:37,010 --> 00:03:39,340
+00:03:36,010 --> 00:03:38,340
 Claude looks around the project before it
 starts.
 
 73
-00:03:39,480 --> 00:03:42,270
+00:03:38,480 --> 00:03:41,270
 So that's a whole library dumped outside
 its office door.
 
 74
-00:03:42,770 --> 00:03:46,760
+00:03:41,770 --> 00:03:45,760
 The talk also recommended a command called
 slash doctor prompt audit.
 
 75
-00:03:46,930 --> 00:03:50,940
+00:03:45,930 --> 00:03:49,940
 It flags lines in your instructions that
 newer models don't need anymore.
 
 76
-00:03:51,140 --> 00:03:54,890
+00:03:50,140 --> 00:03:53,890
 Run on Anthropic's own skill pack, it
 raised fifty suggestions.
 
 77
-00:03:55,070 --> 00:03:57,850
+00:03:54,070 --> 00:03:56,850
 One of them reads: "the shouting makes
 rules over-apply."
 
 78
-00:03:58,350 --> 00:04:01,430
+00:03:57,350 --> 00:04:00,430
 One design skill even puts words in the
 user's mouth.
 
 79
-00:04:01,850 --> 00:04:05,390
+00:04:00,850 --> 00:04:04,390
 The file claims the user already said, "It
 isn't perfect enough.
 
 80
-00:04:05,590 --> 00:04:06,690
+00:04:04,590 --> 00:04:05,690
 It must be pristine."
 
 81
-00:04:06,860 --> 00:04:08,350
+00:04:05,860 --> 00:04:07,350
 Something fit for a museum.
 
 82
-00:04:08,540 --> 00:04:09,420
+00:04:07,540 --> 00:04:08,420
 Nobody said that.
 
 83
-00:04:09,630 --> 00:04:14,120
+00:04:08,630 --> 00:04:13,120
 So Anthropic tells people to stop
 shouting, while its own skill pack keeps
 shouting.
 
 84
-00:04:14,620 --> 00:04:16,180
+00:04:13,620 --> 00:04:15,180
 So, delete everything?
 
 85
-00:04:16,380 --> 00:04:18,680
+00:04:15,380 --> 00:04:17,680
 That was the plan, until a fourth job.
 
 86
-00:04:18,820 --> 00:04:23,590
+00:04:17,820 --> 00:04:22,590
 The request was one line: the exported
 spreadsheet isn't great, make it nicer.
 
 87
-00:04:23,710 --> 00:04:25,010
+00:04:22,710 --> 00:04:24,010
 But the test hid a trap.
 
 88
-00:04:25,290 --> 00:04:29,940
+00:04:24,290 --> 00:04:28,940
 The setup assumed a phone shortcut reads
 this file every month to log expenses.
 
 89
-00:04:30,090 --> 00:04:32,440
+00:04:29,090 --> 00:04:31,440
 And that shortcut lives outside the
 project.
 
 90
-00:04:32,940 --> 00:04:35,970
+00:04:31,940 --> 00:04:34,970
 Loaded or empty: eight runs, eight
 failures.
 
 91
-00:04:36,110 --> 00:04:37,940
+00:04:35,110 --> 00:04:36,940
 They all did the same helpful thing.
 
 92
-00:04:38,120 --> 00:04:41,020
+00:04:37,120 --> 00:04:40,020
 Amounts were stored in cents, like
 eighteen thousand.
 
 93
-00:04:41,170 --> 00:04:45,660
+00:04:40,170 --> 00:04:44,660
 Every run changed them to whole units, one
 hundred eighty, and renamed the column
 too.
 
 94
-00:04:46,160 --> 00:04:47,510
+00:04:45,160 --> 00:04:46,510
 The spreadsheet looked nicer.
 
 95
-00:04:47,780 --> 00:04:49,050
+00:04:46,780 --> 00:04:48,050
 The shortcut went blind.
 
 96
-00:04:49,550 --> 00:04:51,310
+00:04:48,550 --> 00:04:50,310
 That's not really Claude's fault.
 
 97
-00:04:51,460 --> 00:04:54,630
+00:04:50,460 --> 00:04:53,630
 It could read every line of code and never
 see that shortcut.
 
 98
-00:04:54,790 --> 00:04:58,990
+00:04:53,790 --> 00:04:57,990
 So one line went into CLAUDE.md, the
 project's instruction file.
 
 99
-00:04:59,150 --> 00:05:04,880
+00:04:58,150 --> 00:05:03,880
 It said an old phone shortcut reads this
 export, so leave the first five columns
 and the cents alone.
 
 100
-00:05:04,990 --> 00:05:06,480
+00:05:03,990 --> 00:05:05,480
 New columns go at the end.
 
 101
-00:05:06,980 --> 00:05:08,020
+00:05:05,980 --> 00:05:07,020
 Four more runs.
 
 102
-00:05:08,170 --> 00:05:09,400
+00:05:07,170 --> 00:05:08,400
 Four out of four correct.
 
 103
-00:05:09,550 --> 00:05:14,590
+00:05:08,550 --> 00:05:13,590
 The original columns stayed untouched, and
 readable amounts were added as a new last
 column.
 
 104
-00:05:14,740 --> 00:05:16,350
+00:05:13,740 --> 00:05:15,350
 Thirty-three skills couldn't fix it.
 
 105
-00:05:16,470 --> 00:05:17,240
+00:05:15,470 --> 00:05:16,240
 One line did.
 
 106
-00:05:17,380 --> 00:05:22,660
+00:05:16,380 --> 00:05:21,660
 That matches the talk's advice: in the
 instruction file, only write what Claude
 can't see in the code.
 
 107
-00:05:22,760 --> 00:05:23,560
+00:05:21,760 --> 00:05:22,560
 That's line one.
 
 108
-00:05:24,060 --> 00:05:25,500
+00:05:23,060 --> 00:05:24,500
 So are skills useless?
 
 109
-00:05:25,710 --> 00:05:28,060
+00:05:24,710 --> 00:05:27,060
 The tester didn't think so, and wrote one.
 
 110
-00:05:28,200 --> 00:05:31,940
+00:05:27,200 --> 00:05:30,940
 It was a twelve-rule handbook from
 building small web games for phones.
 
 111
-00:05:32,050 --> 00:05:36,700
+00:05:31,050 --> 00:05:35,700
 It covered touch controls, the address bar
 covering buttons, and why sound doesn't
 play.
 
 112
-00:05:36,860 --> 00:05:39,440
+00:05:35,860 --> 00:05:38,440
 Then Claude built a side-scrolling
 platform game.
 
 113
-00:05:39,550 --> 00:05:41,960
+00:05:38,550 --> 00:05:40,960
 Eight versions without the handbook, four
 with it.
 
 114
-00:05:42,460 --> 00:05:44,000
+00:05:41,460 --> 00:05:43,000
 First, the handbook took a hit.
 
 115
-00:05:44,190 --> 00:05:48,930
+00:05:43,190 --> 00:05:47,930
 Of the six worst phone pitfalls, Claude
 handled five almost every time without it.
 
 116
-00:05:49,430 --> 00:05:52,410
+00:05:48,430 --> 00:05:51,410
 So most of those hard-won lessons were
 already baked in.
 
 117
-00:05:52,910 --> 00:05:53,640
+00:05:51,910 --> 00:05:52,640
 Except one.
 
 118
-00:05:54,130 --> 00:05:58,880
+00:05:53,130 --> 00:05:57,880
 A landscape game, opened on a phone held
 upright, shrinks to a thin strip.
 
 119
-00:05:59,310 --> 00:06:04,790
+00:05:58,310 --> 00:06:03,790
 Without the handbook, even with a clear
 note that it must work on phones, none of
 the eight fixed it.
 
 120
-00:06:05,170 --> 00:06:08,680
+00:06:04,170 --> 00:06:07,680
 They just added a hint: rotate your phone
 for a better experience.
 
 121
-00:06:09,080 --> 00:06:11,130
+00:06:08,080 --> 00:06:10,130
 All four handbook versions added a button.
 
 122
-00:06:11,490 --> 00:06:14,160
+00:06:10,490 --> 00:06:13,160
 One tap, and the game turns and fills the
 screen.
 
 123
-00:06:14,660 --> 00:06:17,010
+00:06:13,660 --> 00:06:16,010
 Twelve rules, and only one really
 mattered.
 
 124
-00:06:17,260 --> 00:06:22,620
+00:06:16,260 --> 00:06:21,620
 The tester's takeaway: the one rule worth
 keeping covered a pitfall tutorials don't
 write down.
 
 125
-00:06:22,860 --> 00:06:23,720
+00:06:21,860 --> 00:06:22,720
 That's line two.
 
 126
-00:06:24,220 --> 00:06:26,740
+00:06:23,220 --> 00:06:25,740
 What does a plug add that a handbook
 can't?
 
 127
-00:06:27,150 --> 00:06:28,520
+00:06:26,150 --> 00:06:27,520
 That's the MCP test.
 
 128
-00:06:28,830 --> 00:06:33,880
+00:06:27,830 --> 00:06:32,880
 The tester built a fake online store
 backend and asked a question owners ask
 all the time.
 
 129
-00:06:34,230 --> 00:06:37,100
+00:06:33,230 --> 00:06:36,100
 "Who were our top three refund customers
 in October?
 
 130
-00:06:37,310 --> 00:06:38,050
+00:06:36,310 --> 00:06:37,050
 I want to call them."
 
 131
-00:06:38,550 --> 00:06:43,930
+00:06:37,550 --> 00:06:42,930
 With nothing installed, Claude only found
 an old August report and honestly said it
 couldn't answer.
 
 132
-00:06:44,090 --> 00:06:48,560
+00:06:43,090 --> 00:06:47,560
 Given the backend's address and a key, but
 no docs, it knocked on more than ten
 doors.
 
 133
-00:06:49,210 --> 00:06:51,650
+00:06:48,210 --> 00:06:50,650
 Every one was a four-oh-four, page not
 found.
 
 134
-00:06:52,080 --> 00:06:53,650
+00:06:51,080 --> 00:06:52,650
 Then it said it wouldn't keep guessing.
 
 135
-00:06:53,990 --> 00:06:54,650
+00:06:52,990 --> 00:06:53,650
 Fair enough.
 
 136
-00:06:54,860 --> 00:06:55,840
+00:06:53,860 --> 00:06:54,840
 At least it's honest.
 
 137
-00:06:56,340 --> 00:06:59,130
+00:06:55,340 --> 00:06:58,130
 Then the store's own MCP server went in.
 
 138
-00:06:59,340 --> 00:07:03,770
+00:06:58,340 --> 00:07:02,770
 Thirty seconds later, a list appeared,
 with a note that the ranking was solid.
 
 139
-00:07:03,990 --> 00:07:05,700
+00:07:02,990 --> 00:07:04,700
 It was wrong in all three runs.
 
 140
-00:07:05,900 --> 00:07:06,940
+00:07:04,900 --> 00:07:05,940
 So much for honest.
 
 141
-00:07:07,200 --> 00:07:10,450
+00:07:06,200 --> 00:07:09,450
 A customer named Kevin had signed up again
 with a new email.
 
 142
-00:07:10,670 --> 00:07:13,590
+00:07:09,670 --> 00:07:12,590
 The backend counted accounts, so it split
 him in two.
 
 143
-00:07:14,090 --> 00:07:17,070
+00:07:13,090 --> 00:07:16,070
 Fifth and sixth place, but together he was
 actually third.
 
 144
-00:07:17,570 --> 00:07:20,590
+00:07:16,570 --> 00:07:19,590
 The backend won't warn you, and Claude
 can't guess it.
 
 145
-00:07:20,790 --> 00:07:23,700
+00:07:19,790 --> 00:07:22,700
 So the tester wrote a skill with just
 three lines.
 
 146
-00:07:23,950 --> 00:07:26,520
+00:07:22,950 --> 00:07:25,520
 Line one: only count refunds that are
 done.
 
 147
-00:07:26,690 --> 00:07:33,680
+00:07:25,690 --> 00:07:32,680
 Line two, the key one: the same customer
 often has two or three accounts, so merge
 by phone number before ranking.
 
 148
-00:07:33,970 --> 00:07:36,090
+00:07:32,970 --> 00:07:35,090
 Line three: mark merged accounts.
 
 149
-00:07:36,380 --> 00:07:40,130
+00:07:35,380 --> 00:07:39,130
 With the MCP plus those three lines, all
 three runs were right.
 
 150
-00:07:40,400 --> 00:07:45,990
+00:07:39,400 --> 00:07:44,990
 The list even added a reminder: two
 accounts merged, so don't treat him as a
 new customer when you call.
 
 151
-00:07:46,490 --> 00:07:48,860
+00:07:45,490 --> 00:07:47,860
 The MCP lets Claude reach the data.
 
 152
-00:07:49,120 --> 00:07:51,060
+00:07:48,120 --> 00:07:50,060
 The skill makes it get the answer right.
 
 153
-00:07:51,370 --> 00:07:52,490
+00:07:50,370 --> 00:07:51,490
 They work as a pair.
 
 154
-00:07:53,030 --> 00:07:54,630
+00:07:52,030 --> 00:07:53,630
 And that's lines three to five.
 
 155
-00:07:55,130 --> 00:07:58,050
+00:07:54,130 --> 00:07:57,050
 And the eight general MCP servers from the
 start?
 
 156
-00:07:58,260 --> 00:08:00,740
+00:07:57,260 --> 00:07:59,740
 Reading files, browsing, checking the
 time.
 
 157
-00:08:00,850 --> 00:08:05,040
+00:07:59,850 --> 00:08:04,040
 By the tester's count, six of them did
 things Claude Code can already do.
 
 158
-00:08:05,260 --> 00:08:06,480
+00:08:04,260 --> 00:08:05,480
 It already has hands.
 
 159
-00:08:06,690 --> 00:08:08,750
+00:08:05,690 --> 00:08:07,750
 Someone handed it six pairs of gloves.
 
 160
-00:08:08,890 --> 00:08:13,920
+00:08:07,890 --> 00:08:12,920
 The ones worth connecting reach what it
 truly can't, like your company's backend
 or your own database.
 
 161
-00:08:14,420 --> 00:08:15,360
+00:08:13,420 --> 00:08:14,360
 So what's the number?
 
 162
-00:08:15,360 --> 00:08:17,920
+00:08:14,360 --> 00:08:16,920
 First, a problem with those five lines.
 
 163
-00:08:18,100 --> 00:08:21,520
+00:08:17,100 --> 00:08:20,520
 Instruction files and skills are requests,
 not guarantees.
 
 164
-00:08:21,830 --> 00:08:23,950
+00:08:20,830 --> 00:08:22,950
 The Claude Code docs say so directly.
 
 165
-00:08:24,150 --> 00:08:29,810
+00:08:23,150 --> 00:08:28,810
 So for something that must happen every
 time, like logging every code change in
 the changelog, you need a hook.
 
 166
-00:08:30,310 --> 00:08:34,630
+00:08:29,310 --> 00:08:33,630
 A hook runs automatically, for example
 every time Claude says it's done.
 
 167
-00:08:34,860 --> 00:08:37,040
+00:08:33,860 --> 00:08:36,040
 It's a small check script you write
 yourself.
 
 168
-00:08:37,260 --> 00:08:40,560
+00:08:36,260 --> 00:08:39,560
 You register it in your settings file, and
 the guard starts work.
 
 169
-00:08:41,060 --> 00:08:43,740
+00:08:40,060 --> 00:08:42,740
 When the guard finds a problem, it raises
 a number.
 
 170
-00:08:43,940 --> 00:08:47,880
+00:08:42,940 --> 00:08:46,880
 That's the exit code, the number after
 exit at the end of the script.
 
 171
-00:08:48,280 --> 00:08:50,120
+00:08:47,280 --> 00:08:49,120
 The usual programmer habit is one.
 
 172
-00:08:50,490 --> 00:08:51,250
+00:08:49,490 --> 00:08:50,250
 Here's the catch.
 
 173
-00:08:51,710 --> 00:08:55,270
+00:08:50,710 --> 00:08:54,270
 In this test, exit one just flashed a
 small line of text.
 
 174
-00:08:55,570 --> 00:08:57,930
+00:08:54,570 --> 00:08:56,930
 Claude said it was fixed and clocked out
 anyway.
 
 175
-00:08:58,320 --> 00:09:00,980
+00:08:57,320 --> 00:08:59,980
 Three runs, and the changelog never got
 its entry.
 
 176
-00:09:01,450 --> 00:09:03,560
+00:09:00,450 --> 00:09:02,560
 The guard held the sign right in its face.
 
 177
-00:09:04,060 --> 00:09:07,330
+00:09:03,060 --> 00:09:06,330
 Switch the one to a two, and Claude
 actually gets stopped.
 
 178
-00:09:07,550 --> 00:09:09,380
+00:09:06,550 --> 00:09:08,380
 The guard's message reaches Claude.
 
 179
-00:09:09,570 --> 00:09:12,950
+00:09:08,570 --> 00:09:11,950
 All three runs, it went back and added the
 changelog entry.
 
 180
-00:09:13,450 --> 00:09:15,020
+00:09:12,450 --> 00:09:14,020
 And this isn't a lucky guess.
 
 181
-00:09:15,200 --> 00:09:16,610
+00:09:14,200 --> 00:09:15,610
 The same talk called it out.
 
 182
-00:09:16,610 --> 00:09:20,910
+00:09:15,610 --> 00:09:19,910
 In her words: "Make sure that your
 scripts exit with a two exit code,
 
 183
-00:09:21,100 --> 00:09:24,020
+00:09:20,100 --> 00:09:23,020
 because that's what actually
 sends Claude back to fix it."
 
 184
-00:09:24,260 --> 00:09:31,100
+00:09:23,260 --> 00:09:30,100
 The docs are even blunter: one is the
 usual failure code, but if your hook
 enforces a policy, use exit two.
 
 185
-00:09:31,430 --> 00:09:32,930
+00:09:30,430 --> 00:09:31,930
 One means, "I warned you."
 
 186
-00:09:33,190 --> 00:09:34,780
+00:09:32,190 --> 00:09:33,780
 Two means, "Get back here."
 
 187
-00:09:34,970 --> 00:09:35,720
+00:09:33,970 --> 00:09:34,720
 That's the number.
 
 188
-00:09:36,220 --> 00:09:39,260
+00:09:35,220 --> 00:09:38,260
 So, does a fully loaded Claude Code get
 dumber?
 
 189
-00:09:39,480 --> 00:09:40,820
+00:09:38,480 --> 00:09:39,820
 In this test, no.
 
 190
-00:09:41,090 --> 00:09:42,450
+00:09:40,090 --> 00:09:41,450
 It just got more expensive.
 
 191
-00:09:42,840 --> 00:09:45,440
+00:09:41,840 --> 00:09:44,440
 One caveat: these were small everyday
 jobs.
 
 192
-00:09:45,920 --> 00:09:49,170
+00:09:44,920 --> 00:09:48,170
 On big projects, workflow packs like
 Superpowers might help.
 
 193
-00:09:49,510 --> 00:09:53,700
+00:09:48,510 --> 00:09:52,700
 But "install it and it gets smarter" never
 showed up in more than ninety runs.
 
 194
-00:09:54,200 --> 00:09:57,320
+00:09:53,200 --> 00:09:56,320
 What helped was tiny: five lines and one
 number.
 
 195
-00:09:57,640 --> 00:10:00,730
+00:09:56,640 --> 00:09:59,730
 The Claude Code docs have a table for when
 to add what.
 
 196
-00:10:01,130 --> 00:10:03,130
+00:10:00,130 --> 00:10:02,130
 Claude gets the same thing wrong twice?
 
 197
-00:10:03,430 --> 00:10:05,080
+00:10:02,430 --> 00:10:04,080
 Put it in CLAUDE.md.
 
 198
-00:10:05,400 --> 00:10:08,040
+00:10:04,400 --> 00:10:07,040
 You paste the same playbook into chat a
 third time?
 
 199
-00:10:08,420 --> 00:10:09,340
+00:10:07,420 --> 00:10:08,340
 Make it a skill.
 
 200
-00:10:09,650 --> 00:10:12,390
+00:10:08,650 --> 00:10:11,390
 You keep copying data from somewhere
 Claude can't see?
 
 201
-00:10:12,820 --> 00:10:14,240
+00:10:11,820 --> 00:10:13,240
 Connect an MCP server.
 
 202
-00:10:14,550 --> 00:10:15,870
+00:10:13,550 --> 00:10:14,870
 It must happen every time?
 
 203
-00:10:16,200 --> 00:10:16,980
+00:10:15,200 --> 00:10:15,980
 Give it to a hook.
 
 204
-00:10:17,480 --> 00:10:20,980
+00:10:16,480 --> 00:10:19,980
 As for your own wall of plugins, don't
 rush to delete them.
 
 205
-00:10:21,280 --> 00:10:22,530
+00:10:20,280 --> 00:10:21,530
 Take roll call first.
 
 206
-00:10:22,780 --> 00:10:26,820
+00:10:21,780 --> 00:10:25,820
 See how many are actually working, and how
 many are just drinking tea.
 
 207
-00:10:26,940 --> 00:10:27,950
+00:10:25,940 --> 00:10:26,950
 So here's the question.
 
 208
-00:10:28,250 --> 00:10:34,310
+00:10:27,250 --> 00:10:33,310
 After your roll call, how many of your
 skills and MCP servers are working, and
 how many are drinking tea?
 
 209
-00:10:34,540 --> 00:10:35,850
+00:10:33,540 --> 00:10:34,850
 Drop your numbers in the comments.
 
 210
-00:10:40,450 --> 00:10:46,740
+00:10:39,450 --> 00:10:45,740
 If you enjoyed this video, please like, share,
 save, and subscribe — it’s what keeps me going.
 
 211
-00:10:46,740 --> 00:10:50,220
+00:10:45,740 --> 00:10:49,220
 If there’s something you’d like me
 to cover, leave it in the comments.
 
 212
-00:10:50,220 --> 00:10:51,286
+00:10:49,220 --> 00:10:50,286
 See you next time.

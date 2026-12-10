@@ -2223,137 +2223,137 @@
   {
    "id": "toC1b",
    "to": "C1b",
-   "start": "=79.547"
+   "start": "=78.547"
   },
   {
    "id": "toC1c",
    "to": "C1c",
-   "start": "=97.96"
+   "start": "=96.96"
   },
   {
    "id": "toC2",
    "to": "C2",
-   "start": "=113.32"
+   "start": "=112.32"
   },
   {
    "id": "toC2b",
    "to": "C2b",
-   "start": "=140.85"
+   "start": "=139.85"
   },
   {
    "id": "toS2",
    "to": "S2",
-   "start": "=154.61"
+   "start": "=153.61"
   },
   {
    "id": "toC2c",
    "to": "C2c",
-   "start": "=165.51"
+   "start": "=164.51"
   },
   {
    "id": "toC3",
    "to": "C3",
-   "start": "=182.39"
+   "start": "=181.39"
   },
   {
    "id": "toC3b",
    "to": "C3b",
-   "start": "=208.04"
+   "start": "=207.04"
   },
   {
    "id": "toC3c",
    "to": "C3c",
-   "start": "=220.69"
+   "start": "=219.69"
   },
   {
    "id": "toC3d",
    "to": "C3d",
-   "start": "=237.47"
+   "start": "=236.47"
   },
   {
    "id": "toC4",
    "to": "C4",
-   "start": "=251.51"
+   "start": "=250.51"
   },
   {
    "id": "toS4",
    "to": "S4",
-   "start": "=268.93"
+   "start": "=267.93"
   },
   {
    "id": "toC4b",
    "to": "C4b",
-   "start": "=277.59"
+   "start": "=276.59"
   },
   {
    "id": "toC4c",
    "to": "C4c",
-   "start": "=301.477"
+   "start": "=300.477"
   },
   {
    "id": "toC5",
    "to": "C5",
-   "start": "=324.11"
+   "start": "=323.11"
   },
   {
    "id": "toC5b",
    "to": "C5b",
-   "start": "=341.78"
+   "start": "=340.78"
   },
   {
    "id": "toC6",
    "to": "C6",
-   "start": "=384.24"
+   "start": "=383.24"
   },
   {
    "id": "toC6b",
    "to": "C6b",
-   "start": "=413.7"
+   "start": "=412.7"
   },
   {
    "id": "toC6c",
    "to": "C6c",
-   "start": "=437.17"
+   "start": "=436.17"
   },
   {
    "id": "toC6d",
    "to": "C6d",
-   "start": "=460.64"
+   "start": "=459.64"
   },
   {
    "id": "toC7",
    "to": "C7",
-   "start": "=489.97"
+   "start": "=488.97"
   },
   {
    "id": "toC7b",
    "to": "C7b",
-   "start": "=512.67"
+   "start": "=511.67"
   },
   {
    "id": "toS7",
    "to": "S7",
-   "start": "=530.937"
+   "start": "=529.937"
   },
   {
    "id": "toC7c",
    "to": "C7c",
-   "start": "=550.07"
+   "start": "=549.07"
   },
   {
    "id": "toE1",
    "to": "E1",
-   "start": "=576.29"
+   "start": "=575.29"
   },
   {
    "id": "toE2",
    "to": "E2",
-   "start": "=591.44"
+   "start": "=590.44"
   },
   {
    "id": "toE3",
    "to": "E3",
-   "start": "=612.657"
+   "start": "=611.657"
   }
  ],
  "zig": [
@@ -2555,1457 +2555,1452 @@
   {
    "action": "slap",
    "facing": "left",
-   "at": "=72.14"
+   "at": "=72.22"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=73.44"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=74.74"
+   "at": "=73.52"
   },
   {
    "action": "push",
    "facing": "left",
-   "at": "=76.23"
+   "at": "=75.23"
   },
   {
    "action": "surprise",
    "facing": "left",
-   "at": "=77.48"
+   "at": "=76.48"
   },
   {
    "action": "push",
    "facing": "left",
-   "at": "=78.54"
+   "at": "=77.54"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=85.23"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=86.53"
-  },
-  {
-   "action": "slap",
-   "facing": "left",
-   "at": "=88.18"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=89.29"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=90.66"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=91.96"
-  },
-  {
-   "action": "flip",
-   "facing": "left",
-   "at": "=94.24"
+   "at": "=84.23"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=95.54"
+   "at": "=85.53"
   },
   {
-   "action": "point",
+   "action": "slap",
    "facing": "left",
-   "at": "=97.11"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=102.49"
+   "at": "=87.18"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=104.85"
-  },
-  {
-   "action": "shrug",
-   "facing": "left",
-   "at": "=106.15"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=107.87"
+   "at": "=88.29"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=109.17"
+   "at": "=89.66"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=110.82"
+   "at": "=90.96"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=93.24"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=112.82"
+   "at": "=94.54"
   },
   {
    "action": "point",
+   "facing": "left",
+   "at": "=96.11"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=101.49"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=103.85"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=105.15"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=106.87"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=108.17"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=109.82"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=111.82"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=118.72"
+  },
+  {
+   "action": "slap",
    "facing": "left",
    "at": "=119.72"
   },
   {
-   "action": "slap",
+   "action": "present",
    "facing": "left",
-   "at": "=120.72"
+   "at": "=121.04"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=122.04"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=123.4"
+   "at": "=122.4"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=125.87"
+   "at": "=124.87"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=127.53"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=128.83"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=130.13"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=131.43"
+   "at": "=126.53"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=132.73"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=134.03"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=135.95"
+   "at": "=127.83"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=137.25"
+   "at": "=129.13"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=130.43"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=131.73"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=133.03"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=134.95"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=136.25"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=139.56"
+   "at": "=138.56"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=143.82"
+   "at": "=142.82"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=144.12"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=146.09"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=147.18"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=148.26"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=149.53"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=150.98"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=152.31"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=158.26"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=145.12"
+   "at": "=159.56"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=147.09"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=148.18"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=149.26"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=150.53"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=151.98"
-  },
-  {
-   "action": "flip",
-   "facing": "left",
-   "at": "=153.31"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=159.26"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=160.56"
-  },
-  {
-   "action": "slap",
-   "facing": "left",
-   "at": "=162.39"
+   "at": "=161.39"
   },
   {
    "action": "surprise",
    "facing": "left",
-   "at": "=164.33"
+   "at": "=163.33"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=170.2"
+   "at": "=169.2"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=171.78"
+   "at": "=170.78"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=173.12"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=174.42"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=175.72"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=177.02"
+   "at": "=172.12"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=179.19"
+   "at": "=173.42"
   },
   {
-   "action": "nod",
+   "action": "talk",
    "facing": "left",
-   "at": "=180.49"
+   "at": "=174.72"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=181.89"
+   "at": "=176.02"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=178.19"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=179.49"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=180.89"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=188.35"
+   "at": "=187.35"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=190.39"
+   "at": "=189.39"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=191.65"
+   "at": "=190.65"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=192.58"
+   "at": "=191.58"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=194.95"
+   "at": "=193.95"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=196.55"
+   "at": "=195.55"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=197.68"
+   "at": "=196.68"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=200.16"
+   "at": "=199.16"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=202.94"
+   "at": "=201.94"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=203.02"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=204.02"
+   "at": "=204.32"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=205.32"
+   "at": "=205.62"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=211.66"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=213.22"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=214.355"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=215.41"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=206.62"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=212.66"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=214.22"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=215.355"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=216.41"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=217.71"
+   "at": "=216.71"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=220.19"
+   "at": "=219.19"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=226.7"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=228.0"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=230.08"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=231.8"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=232.86"
+   "at": "=225.7"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=234.05"
+   "at": "=227.0"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=229.08"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=230.8"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=231.86"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=233.05"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=235.11"
+   "at": "=234.11"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=236.97"
+   "at": "=235.97"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=240.76"
+   "at": "=239.76"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=241.99"
+   "at": "=240.99"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=243.24"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=244.54"
+   "at": "=242.24"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=245.84"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=247.48"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=248.54"
+   "at": "=243.54"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=251.01"
-  },
-  {
-   "action": "slap",
-   "facing": "left",
-   "at": "=256.53"
-  },
-  {
-   "action": "slap",
-   "facing": "left",
-   "at": "=257.69"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=259.44"
+   "at": "=244.84"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=260.76"
+   "at": "=246.48"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=263.09"
+   "at": "=247.54"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=250.01"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=255.53"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=256.69"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=258.44"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=259.76"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=262.09"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=264.55"
+   "at": "=263.55"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=266.03"
+   "at": "=265.03"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=268.43"
+   "at": "=267.43"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=274.02"
+   "at": "=273.02"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=274.92"
+   "at": "=273.92"
   },
   {
    "action": "surprise",
    "facing": "left",
-   "at": "=276.89"
+   "at": "=275.89"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=282.24"
+   "at": "=281.24"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=284.19"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=285.49"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=287.52"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=288.59"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=289.89"
+   "at": "=283.19"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=291.19"
+   "at": "=284.49"
   },
   {
-   "action": "shrug",
+   "action": "present",
    "facing": "left",
-   "at": "=292.49"
+   "at": "=286.52"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=293.79"
+   "at": "=287.59"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=288.89"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=290.19"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=291.49"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=292.79"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=295.71"
+   "at": "=294.71"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=298.13"
+   "at": "=297.13"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
-   "at": "=299.43"
+   "at": "=298.43"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=307.16"
+   "at": "=306.16"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=308.56"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=309.86"
+   "at": "=307.56"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=311.16"
+   "at": "=308.86"
   },
   {
-   "action": "nod",
+   "action": "think",
    "facing": "left",
-   "at": "=312.46"
+   "at": "=310.16"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=311.46"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=313.8"
+   "at": "=312.8"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=315.14"
+   "at": "=314.14"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=316.91"
+   "at": "=315.91"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=317.21"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=318.21"
+   "at": "=318.51"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=319.51"
-  },
-  {
-   "action": "shrug",
-   "facing": "left",
-   "at": "=320.81"
+   "at": "=319.81"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=322.29"
+   "at": "=321.29"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=323.61"
+   "at": "=322.61"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=328.87"
+   "at": "=327.87"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=329.82"
+   "at": "=328.82"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=331.08"
+   "at": "=330.08"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=332.14"
+   "at": "=331.14"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=332.44"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=333.44"
+   "at": "=333.74"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=335.35"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=334.74"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=336.35"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=337.65"
+   "at": "=336.65"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=339.15"
+   "at": "=338.15"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=341.28"
+   "at": "=340.28"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=345.0"
+   "at": "=344.0"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=346.28"
+   "at": "=345.28"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=346.58"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=347.58"
+   "at": "=347.88"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=350.42"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=351.56"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=348.88"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=351.42"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=352.56"
+   "at": "=352.86"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=353.86"
+   "at": "=354.16"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=355.16"
+   "at": "=355.46"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=357.08"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=356.46"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=358.08"
+   "at": "=358.38"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=359.38"
+   "at": "=359.68"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=360.68"
+   "at": "=360.98"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=361.98"
+   "at": "=362.28"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=363.28"
+   "at": "=363.58"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=364.58"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=365.88"
+   "at": "=364.88"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=367.97"
+   "at": "=366.97"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=370.35"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=371.65"
+   "at": "=369.35"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=373.77"
+   "at": "=370.65"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=372.77"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=374.07"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=375.07"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=376.37"
+   "at": "=375.37"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=378.95"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=380.25"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=381.55"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=382.99"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=390.06"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=391.36"
+   "at": "=377.95"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=392.66"
+   "at": "=379.25"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=380.55"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=381.99"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=389.06"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=390.36"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=391.66"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=395.03"
+   "at": "=394.03"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=397.34"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=398.64"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=400.91"
+   "at": "=396.34"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=403.5"
+   "at": "=397.64"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=399.91"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=402.5"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=403.8"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=406.1"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=408.21"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=404.8"
+   "at": "=409.51"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=407.1"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=409.21"
-  },
-  {
-   "action": "shrug",
-   "facing": "left",
-   "at": "=410.51"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=411.81"
+   "at": "=410.81"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=413.2"
+   "at": "=412.2"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=419.61"
+   "at": "=418.61"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=420.58"
+   "at": "=419.58"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=422.95"
+   "at": "=421.95"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=423.91"
+   "at": "=422.91"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=425.22"
+   "at": "=424.22"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=427.58"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=428.88"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=430.18"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=431.48"
+   "at": "=426.58"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=432.78"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=434.08"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=436.67"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=441.65"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=442.79"
+   "at": "=427.88"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=444.09"
+   "at": "=429.18"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=430.48"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=431.78"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=433.08"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=435.67"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=440.65"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=441.79"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=443.09"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=445.84"
+   "at": "=444.84"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=447.21"
+   "at": "=446.21"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=447.51"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=448.51"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=449.81"
+   "at": "=448.81"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=451.29"
+   "at": "=450.29"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=453.06"
+   "at": "=452.06"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=453.36"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=454.36"
+   "at": "=454.66"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=455.66"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=456.96"
+   "at": "=455.96"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=459.34"
+   "at": "=458.34"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=466.33"
+   "at": "=465.33"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=468.88"
+   "at": "=467.88"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=470.3"
+   "at": "=469.3"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=471.76"
+   "at": "=470.76"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=473.12"
+   "at": "=472.12"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=474.65"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=475.95"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=477.25"
+   "at": "=473.65"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=478.55"
+   "at": "=474.95"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=476.25"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=477.55"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=478.85"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=480.9"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=479.85"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=481.9"
+   "at": "=482.2"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=483.2"
+   "at": "=483.5"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=484.5"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=485.8"
+   "at": "=484.8"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=488.27"
+   "at": "=487.27"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=489.47"
+   "at": "=488.47"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=494.8"
+   "at": "=493.8"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=495.85"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=497.15"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=499.37"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=500.67"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=502.23"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=503.43"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=504.63"
+   "at": "=494.85"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=505.93"
+   "at": "=496.15"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=498.37"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=499.67"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=507.95"
+   "at": "=501.23"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=502.43"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=503.63"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=504.93"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=506.95"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=509.4"
+   "at": "=508.4"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=510.61"
+   "at": "=509.61"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=512.17"
+   "at": "=511.17"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=515.32"
+   "at": "=514.32"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=516.56"
+   "at": "=515.56"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=517.92"
+   "at": "=516.92"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=520.19"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=521.49"
-  },
-  {
-   "action": "flip",
-   "facing": "left",
-   "at": "=523.99"
-  },
-  {
-   "action": "shrug",
-   "facing": "left",
-   "at": "=525.29"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=526.59"
+   "at": "=519.19"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=529.15"
+   "at": "=520.49"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=522.99"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=524.29"
+  },
+  {
+   "action": "shrug",
+   "facing": "left",
+   "at": "=525.59"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=528.15"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=536.62"
+   "at": "=535.62"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=538.02"
+   "at": "=537.02"
   },
   {
    "action": "push",
    "facing": "left",
-   "at": "=540.37"
+   "at": "=539.37"
   },
   {
-   "action": "talk",
+   "action": "nod",
    "facing": "left",
-   "at": "=541.67"
+   "at": "=540.67"
   },
   {
    "action": "surprise",
    "facing": "left",
-   "at": "=543.86"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=545.16"
-  },
-  {
-   "action": "slap",
-   "facing": "left",
-   "at": "=546.53"
+   "at": "=542.86"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=547.83"
+   "at": "=544.16"
+  },
+  {
+   "action": "slap",
+   "facing": "left",
+   "at": "=545.53"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=546.83"
   },
   {
    "action": "push",
    "facing": "left",
-   "at": "=549.37"
+   "at": "=548.37"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=555.28"
+   "at": "=554.28"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=557.45"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=558.75"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=560.94"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=563.14"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=564.86"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=566.16"
+   "at": "=556.45"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=567.46"
+   "at": "=557.75"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=559.94"
+  },
+  {
+   "action": "point",
+   "facing": "left",
+   "at": "=562.14"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=563.86"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=569.33"
-  },
-  {
-   "action": "flip",
-   "facing": "left",
-   "at": "=571.93"
+   "at": "=565.16"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=574.43"
+   "at": "=566.46"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=575.79"
+   "at": "=568.33"
+  },
+  {
+   "action": "flip",
+   "facing": "left",
+   "at": "=570.93"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=573.43"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=574.79"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=580.83"
+   "at": "=579.83"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=581.87"
+   "at": "=580.87"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=582.17"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=583.17"
+   "at": "=583.47"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=584.47"
+   "at": "=585.24"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=586.24"
-  },
-  {
-   "action": "talk",
-   "facing": "left",
-   "at": "=587.54"
+   "at": "=586.54"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=589.26"
+   "at": "=588.26"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=590.94"
+   "at": "=589.94"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=596.31"
+   "at": "=595.31"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=598.43"
+   "at": "=597.43"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=599.74"
+   "at": "=598.74"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=602.18"
+   "at": "=601.18"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=603.5"
+   "at": "=602.5"
   },
   {
    "action": "flip",
    "facing": "left",
-   "at": "=605.83"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=607.13"
-  },
-  {
-   "action": "point",
-   "facing": "left",
-   "at": "=608.56"
+   "at": "=604.83"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=609.86"
+   "at": "=606.13"
   },
   {
-   "action": "nod",
+   "action": "point",
    "facing": "left",
-   "at": "=611.16"
+   "at": "=607.56"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=608.86"
+  },
+  {
+   "action": "talk",
+   "facing": "left",
+   "at": "=610.16"
   },
   {
    "action": "slap",
    "facing": "left",
-   "at": "=618.39"
+   "at": "=617.39"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=619.96"
+   "at": "=618.96"
   },
   {
    "action": "point",
    "facing": "left",
-   "at": "=621.14"
-  },
-  {
-   "action": "think",
-   "facing": "left",
-   "at": "=622.44"
-  },
-  {
-   "action": "present",
-   "facing": "left",
-   "at": "=623.78"
+   "at": "=620.14"
   },
   {
    "action": "nod",
    "facing": "left",
-   "at": "=626.35"
+   "at": "=621.44"
   },
   {
    "action": "present",
    "facing": "left",
-   "at": "=627.9"
+   "at": "=622.78"
+  },
+  {
+   "action": "nod",
+   "facing": "left",
+   "at": "=625.35"
+  },
+  {
+   "action": "present",
+   "facing": "left",
+   "at": "=626.9"
+  },
+  {
+   "action": "think",
+   "facing": "left",
+   "at": "=628.2"
   },
   {
    "action": "talk",
    "facing": "left",
-   "at": "=629.2"
+   "at": "=629.5"
   },
   {
    "action": "shrug",
    "facing": "left",
-   "at": "=630.5"
-  },
-  {
-   "action": "nod",
-   "facing": "left",
-   "at": "=631.8"
+   "at": "=630.8"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=633.59"
+   "at": "=632.59"
   },
   {
    "action": "think",
    "facing": "left",
-   "at": "=635.49"
+   "at": "=634.49"
   }
  ],
  "sfx": [
@@ -4035,203 +4030,203 @@
    "db": -22
   },
   {
-   "at": "=77.68",
+   "at": "=76.68",
    "src": "sfx/kenney/book-place-1.wav",
    "db": -16
   },
   {
-   "at": "=90.66",
+   "at": "=89.66",
    "src": "sfx/kenney/ui-click-4.wav",
    "db": -22
   },
   {
-   "at": "=105.2",
+   "at": "=104.2",
    "src": "sfx/kenney/card-place-2.wav",
    "db": -22
   },
   {
-   "at": "=118.05",
+   "at": "=117.05",
    "src": "sfx/kenney/book-place-2.wav",
    "db": -16
   },
   {
-   "at": "=135.95",
+   "at": "=134.95",
    "src": "sfx/kenney/ui-click-2.wav",
    "db": -22
   },
   {
-   "at": "=148.53",
+   "at": "=147.53",
    "src": "sfx/kenney/soft-thud-1.wav",
    "db": -22
   },
   {
-   "at": "=164.53",
+   "at": "=163.53",
    "src": "sfx/kenney/drop-3.wav",
    "db": -16
   },
   {
-   "at": "=174.29",
+   "at": "=173.29",
    "src": "sfx/kenney/ui-click-5.wav",
    "db": -22
   },
   {
-   "at": "=187.08",
+   "at": "=186.08",
    "src": "sfx/kenney/card-place-3.wav",
    "db": -16
   },
   {
-   "at": "=202.72",
+   "at": "=201.72",
    "src": "sfx/kenney/ui-click-3.wav",
    "db": -22
   },
   {
-   "at": "=220.19",
+   "at": "=219.19",
    "src": "sfx/kenney/card-shove-1.wav",
    "db": -22
   },
   {
-   "at": "=241.11",
+   "at": "=240.11",
    "src": "sfx/kenney/book-flip-1.wav",
    "db": -22
   },
   {
-   "at": "=256.83",
+   "at": "=255.83",
    "src": "sfx/kenney/card-place-4.wav",
    "db": -16
   },
   {
-   "at": "=266.43",
+   "at": "=265.43",
    "src": "sfx/kenney/ui-click-4.wav",
    "db": -22
   },
   {
-   "at": "=277.09",
+   "at": "=276.09",
    "src": "sfx/kenney/book-place-1.wav",
    "db": -16
   },
   {
-   "at": "=296.11",
+   "at": "=295.11",
    "src": "sfx/kenney/card-place-2.wav",
    "db": -22
   },
   {
-   "at": "=309.69",
+   "at": "=308.69",
    "src": "sfx/kenney/ui-click-2.wav",
    "db": -22
   },
   {
-   "at": "=329.17",
+   "at": "=328.17",
    "src": "sfx/kenney/book-place-2.wav",
    "db": -16
   },
   {
-   "at": "=341.28",
+   "at": "=340.28",
    "src": "sfx/kenney/soft-thud-1.wav",
    "db": -22
   },
   {
-   "at": "=352.91",
+   "at": "=351.91",
    "src": "sfx/kenney/drop-3.wav",
    "db": -16
   },
   {
-   "at": "=370.75",
+   "at": "=369.75",
    "src": "sfx/kenney/ui-click-5.wav",
    "db": -22
   },
   {
-   "at": "=388.93",
+   "at": "=387.93",
    "src": "sfx/kenney/card-place-3.wav",
    "db": -16
   },
   {
-   "at": "=404.1",
+   "at": "=403.1",
    "src": "sfx/kenney/ui-click-3.wav",
    "db": -22
   },
   {
-   "at": "=419.96",
+   "at": "=418.96",
    "src": "sfx/kenney/card-shove-1.wav",
    "db": -22
   },
   {
-   "at": "=436.67",
+   "at": "=435.67",
    "src": "sfx/kenney/book-flip-1.wav",
    "db": -22
   },
   {
-   "at": "=447.56",
+   "at": "=446.56",
    "src": "sfx/kenney/ui-click-4.wav",
    "db": -22
   },
   {
-   "at": "=466.63",
+   "at": "=465.63",
    "src": "sfx/kenney/card-place-2.wav",
    "db": -22
   },
   {
-   "at": "=482.25",
+   "at": "=481.25",
    "src": "sfx/kenney/ui-click-2.wav",
    "db": -22
   },
   {
-   "at": "=495.1",
+   "at": "=494.1",
    "src": "sfx/kenney/card-place-4.wav",
    "db": -16
   },
   {
-   "at": "=511.01",
+   "at": "=510.01",
    "src": "sfx/kenney/soft-thud-1.wav",
    "db": -22
   },
   {
-   "at": "=529.15",
+   "at": "=528.15",
    "src": "sfx/kenney/ui-click-5.wav",
    "db": -22
   },
   {
-   "at": "=544.06",
+   "at": "=543.06",
    "src": "sfx/kenney/book-place-1.wav",
    "db": -16
   },
   {
-   "at": "=561.29",
+   "at": "=560.29",
    "src": "sfx/kenney/ui-click-3.wav",
    "db": -22
   },
   {
-   "at": "=575.39",
+   "at": "=574.39",
    "src": "sfx/kenney/card-shove-1.wav",
    "db": -22
   },
   {
-   "at": "=590.94",
+   "at": "=589.94",
    "src": "sfx/kenney/book-flip-1.wav",
    "db": -22
   },
   {
-   "at": "=606.23",
+   "at": "=605.23",
    "src": "sfx/kenney/book-place-2.wav",
    "db": -16
   },
   {
-   "at": "=618.69",
+   "at": "=617.69",
    "src": "sfx/kenney/ui-click-4.wav",
    "db": -22
   },
   {
-   "at": "=628.25",
+   "at": "=627.25",
    "src": "sfx/kenney/drop-3.wav",
    "db": -16
   },
   {
-   "at": "=635.49",
+   "at": "=634.49",
    "src": "sfx/kenney/card-place-2.wav",
    "db": -22
   }
  ],
  "subscribe": {
-  "at": "=203.34",
-  "until": "=207.94"
+  "at": "=202.34",
+  "until": "=206.94"
  }
 }
