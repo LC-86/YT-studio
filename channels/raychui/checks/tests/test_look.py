@@ -10,7 +10,8 @@ from workroot import work_root
 
 EPISODES = STAGE.parent / "episodes"
 EP01_DATA = EPISODES / "01-page-three" / "data"
-EP02_DATA = EPISODES / "02-impeccable" / "data"
+# 第二期 v4（卡 09 重做前，c61e44b）的数据冻结在这里当“观感不通过”的反例；期目录的 data/ 已按分镜重做、会通过。
+EP02_DATA = Path(__file__).resolve().parent / "fixtures" / "ep02-v4"
 
 
 @unittest.skipUnless((STAGE / "node_modules").is_dir(), "需要画布底座依赖")
