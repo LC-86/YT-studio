@@ -266,7 +266,7 @@ STATIONS = [
            st("3", "MCP DEPLOYS IT", "mcp", "P30:connector", "P30:lets", "flip")],
           ring={"at": "P30:agent+0.3"},
           ask=ask("WHAT IS MCP?", "MCP?", "P30:Look", "P30:MCP")),
-    steps("E1", "上一站 AI 帮你部署：回头看部署到底是什么", ("THAT'S DEPLOYING", "P31:Taking"), "P31:only",
+    steps("E1", "上一站 AI 帮你部署：回头看部署到底是什么", ("THAT'S DEPLOYING", "P31:really"), "P31:only",
           [st("1", "MOVE IT OUT", "rent-move-hang", "P31:computer", "P31:link", "pop"),
            st("2", "NO EXPERT NEEDED", "link-opens", "P31:expert", "P31:friends", "slide"),
            st("3", "AI DOES CHORES", "decide", "P31:decisions", "P31:yourself", "flip")],

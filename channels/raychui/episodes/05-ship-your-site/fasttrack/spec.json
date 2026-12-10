@@ -1853,7 +1853,7 @@
     "variant": "timeline",
     "label": {
      "text": "THAT'S DEPLOYING",
-     "at": "P31:Taking"
+     "at": "P31:really"
     },
     "rulerAt": "P31:only",
     "steps": [
@@ -2061,7 +2061,7 @@
   {
    "id": "toE1",
    "to": "E1",
-   "start": "=649.567"
+   "start": "=648.587"
   },
   {
    "id": "toE2",
@@ -3908,7 +3908,7 @@
   {
    "action": "point",
    "facing": "left",
-   "at": "=654.05"
+   "at": "=653.07"
   },
   {
    "action": "present",

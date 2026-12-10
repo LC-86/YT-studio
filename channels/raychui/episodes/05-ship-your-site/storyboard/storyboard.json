@@ -8166,7 +8166,7 @@
      "para": "P30",
      "at": "P30:[34]+0.610",
      "role": "结论",
-     "says": "MCP. An MCP is a connector that lets your AI agent work the platform directly. It can",
+     "says": "MCP. An MCP is a connector that lets your AI agent work the platform directly.",
      "viewer": "〔结论〕荧光笔划出问题里的关键词、卡片翻面落下、卡片标签擦出",
      "leaves": "本单元的结论留在纸上，下一站接着用",
      "sketch": "sketches/C8b-03.svg",
@@ -8261,9 +8261,9 @@
     {
      "id": "E1-01",
      "para": "P30",
-     "at": "P30:[51]+0.077",
+     "at": "P30:[49]+0.077",
      "role": "铺垫",
-     "says": "upload your project and deploy it for you. So that's what deploying really is. Taking an app that only runs on your computer, and moving it somewhere anyone can open with a",
+     "says": "It can upload your project and deploy it for you. So that's what deploying really is. Taking an app that only runs on your computer, and moving it somewhere anyone can open with a",
      "viewer": "〔铺垫〕站标题条擦出、时间尺画出、卡片弹出；镜头随小炸走到新的一站",
      "leaves": "新出的纸留在本站，后面只缩小、划掉或被盖住，不撤",
      "sketch": "sketches/E1-01.svg",
@@ -8278,25 +8278,25 @@
        "id": "zw",
        "action": "walk",
        "facing": "right",
-       "at": "P30:[51]+0.077"
+       "at": "P30:[49]+0.077"
       },
       {
        "id": "z1",
        "action": "walk",
        "facing": "right",
-       "at": "P30:[51]+0.077"
+       "at": "P30:[49]+0.077"
       },
       {
        "id": "z2",
        "action": "point",
        "facing": "left",
-       "at": "P31:[6]+0.190"
+       "at": "P31:[3]+0.150"
       },
       {
        "id": "z3",
        "action": "point",
        "facing": "left",
-       "at": "P31:[6]+0.290"
+       "at": "P31:[4]+0.090"
       },
       {
        "id": "z4",
@@ -8329,7 +8329,7 @@
        "what": "站标题条擦出：THAT'S DEPLOYING",
        "change": "出场",
        "how": "擦出",
-       "at": "P31:[7]+0.000",
+       "at": "P31:[5]+0.000",
        "dur": 0.5,
        "trigger": "z3",
        "asset": "现有：快轨模板 T3 步骤卡",
