@@ -213,6 +213,17 @@
       ],
       "cost": "light",
       "notes": "检查本次临时目录位置和退出清理。"
+    },
+    {
+      "id": "render-queue",
+      "name": "整片渲染排队",
+      "where": "tools/render-queue",
+      "verify": "tools/verify/verify render-queue",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "用临时状态目录和假任务跑命令行测试，不覆盖真实渲染。"
     }
   ],
   "pending": []
