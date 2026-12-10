@@ -68,13 +68,11 @@ const stable = (v: unknown): string => {
   return JSON.stringify(v) ?? "null";
 };
 
-/** 目录下全部文件（符号链接跟进去） */
+/** 目录下全部文件（符号链接跟进去，断掉的链接不算文件）；dir 本身可以是一个文件 */
 const walk = (dir: string): string[] => {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).flatMap((name) => {
-    const p = path.join(dir, name);
-    return statSync(p).isDirectory() ? walk(p) : [p];
-  });
+  const stat = statSync(dir, {throwIfNoEntry: false});
+  if (!stat) return [];
+  return stat.isDirectory() ? readdirSync(dir).flatMap((name) => walk(path.join(dir, name))) : [dir];
 };
 
 const hashAll = async (files: Array<[string, string]>): Promise<Record<string, string>> => {
@@ -118,10 +116,12 @@ const referencedFiles = (inputProps: unknown, assetsDir: string): string[] => {
 
 const sources = async (job: SegmentJob) => {
   const bundleDir = job.serveUrl;
-  const code = walk(bundleDir)
+  // public/ 是素材链接，不能走进去（素材根可能是整个大文件库）；index.html 里是素材清单和本机路径，.map 不参与画面
+  const code = readdirSync(bundleDir)
+    .filter((name) => name !== "public" && name !== "index.html")
+    .flatMap((name) => walk(path.join(bundleDir, name)))
     .map((f) => [path.relative(bundleDir, f), f] as [string, string])
-    // public/ 是素材链接（另算）；index.html 里是素材清单和本机路径，.map 不参与画面
-    .filter(([rel]) => !rel.startsWith(`public${path.sep}`) && rel !== "index.html" && !rel.endsWith(".map"));
+    .filter(([rel]) => !rel.endsWith(".map"));
   const bundled = ["stage", "paper", "zig-take", "zig-front"].flatMap((dir) =>
     walk(path.join(job.publicDir, dir)).map((f) => [path.relative(job.publicDir, f), f] as [string, string]),
   );

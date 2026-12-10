@@ -1,7 +1,7 @@
 // 整片分段渲染（scripts/lib/segments.ts），在命令行 scripts/render.ts 上验证。段长调到几十帧、门槛调小；
 // 队列状态、进程清单、段目录和工作目录都是临时的，不碰真实队列和段目录。
 import {type ChildProcess, spawn, spawnSync} from "node:child_process";
-import {cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, truncateSync, writeFileSync} from "node:fs";
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, truncateSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {afterEach, beforeEach, describe, expect, it} from "vitest";
@@ -45,10 +45,10 @@ afterEach(() => {
   rmSync(tmp, {recursive: true, force: true, maxRetries: 5, retryDelay: 100});
 });
 
-const render = (out: string, o: {frames?: string; data?: string; extra?: NodeJS.ProcessEnv} = {}) => {
+const render = (out: string, o: {frames?: string; data?: string; assets?: string; extra?: NodeJS.ProcessEnv} = {}) => {
   const child = spawn(
     process.execPath,
-    ["--import", "tsx", "scripts/render.ts", "--data", o.data ?? FIX, "--assets", ASSETS, "--out", out, "--frames", o.frames ?? "0-149"],
+    ["--import", "tsx", "scripts/render.ts", "--data", o.data ?? FIX, "--assets", o.assets ?? ASSETS, "--out", out, "--frames", o.frames ?? "0-149"],
     {cwd: ROOT, env: {...env, ...o.extra}, stdio: ["ignore", "pipe", "pipe"]},
   );
   children.push(child);
@@ -150,6 +150,17 @@ describe.skipIf(!MEDIA)("分段渲染", {timeout: 900_000}, () => {
     const log = await finish(out, {extra: {RAYCHUI_RENDER_CHROME_MODE: "chrome-for-testing"}});
     expect(log).toContain("旧的 2 段作废");
     expect(log).toContain("已有 0/5 段，补渲 5 段");
+  });
+
+  it("素材根里有断掉的链接、无关的大目录也照样分段", async () => {
+    // 真片的素材根是整个大文件库：算指纹只能看画面会读的文件
+    const assets = path.join(tmp, "assets");
+    mkdirSync(path.join(assets, "别的期"), {recursive: true});
+    for (const name of readdirSync(ASSETS)) symlinkSync(path.join(ASSETS, name), path.join(assets, name));
+    symlinkSync(path.join(tmp, "不存在"), path.join(assets, "别的期", "videos"));
+    const out = path.join(tmp, "out.mp4");
+    expect(await finish(out, {assets, frames: "0-59"})).toContain("补渲 2 段");
+    expect(frameCount(out)).toBe(60);
   });
 
   it("短的不分段", async () => {
