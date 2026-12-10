@@ -1,6 +1,5 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { homedir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ReviewContexts } from "./contexts.ts";
@@ -60,7 +59,14 @@ export interface RunningServer {
   close(): Promise<void>;
 }
 
-export const defaultStateDir = () => process.env.REVIEW_DESK_STATE_DIR ?? join(homedir(), ".review-desk");
+export function defaultStateDir(): string {
+  if (process.env.REVIEW_DESK_STATE_DIR) return process.env.REVIEW_DESK_STATE_DIR;
+  const volume = "/Volumes/MySSD";
+  const mount = statSync(volume, { throwIfNoEntry: false });
+  if (!mount?.isDirectory() || mount.dev === statSync("/Volumes").dev)
+    throw new Error("MySSD 未挂载，无法打开审片工作台状态目录");
+  return join(volume, "80-Runtime/review-desk");
+}
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

@@ -60,6 +60,22 @@ async function boot() {
 }
 
 describe("登记待审版本", () => {
+  it("撤销指定待审版本后保留历史，重试和重启仍只隐藏这一条", async () => {
+    const t = await boot();
+    const reg = await (await t.register()).json();
+    const other = await (await t.register({ ticket: 18 })).json();
+    await t.open(reg.id);
+    const withdraw = () => t.call("POST", `/api/registrations/${reg.id}/withdraw`);
+    expect((await withdraw()).status).toBe(200);
+    expect((await withdraw()).status).toBe(200);
+    expect((await t.submit("approved")).status).toBe(409);
+    await t.restart();
+    expect((await t.list()).map(v => v.id)).toEqual([other.id]);
+    expect(await t.list(true)).toContainEqual(expect.objectContaining({ id: reg.id, status: "withdrawn" }));
+    expect((await t.register()).status).toBe(409);
+    expect((await t.call("POST", `/api/registrations/${reg.id}/open`)).status).toBe(409);
+  });
+
   it("登记成功后出现在待审列表，带验收票号、校验值和登记标识", async () => {
     const t = await boot();
     const res = await t.register();
@@ -254,6 +270,7 @@ describe("从列表进入、提交", () => {
     const all = await t.list(true);
     expect(all).toHaveLength(1);
     expect(all[0]).toMatchObject({ id: reg.id, status: "submitted" });
+    expect((await t.call("POST", `/api/registrations/${reg.id}/withdraw`)).status).toBe(409);
     expect(all[0].submittedReviewIds).toEqual([body.id]);
     await t.restart();
     expect(await t.list()).toHaveLength(0);
