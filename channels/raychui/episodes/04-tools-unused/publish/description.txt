@@ -1,0 +1,39 @@
+Do Claude Code skills and MCP servers make it dumber? In one public test, a fully loaded setup did the same everyday jobs as an empty one. It scored the same, cost more, and used none of its 33 skills and 76 tools in 28 runs.
+
+• Why Claude Code skills and MCP servers barely touch the context window: 25,300 vs 26,800 tokens out of one million, because Claude only loads a table of contents.
+• What happened when the Superpowers Claude Code plugin told Claude it "absolutely must" use its skills: skill calls zero, tool calls zero, while the median cost per job rose 40 to 83 percent.
+• One line in CLAUDE.md fixed a spreadsheet job that all eight runs had failed. The CLAUDE.md file best practice behind it: write only what Claude can't see in the code.
+• Claude Code skills vs MCP, used as a pair: a store's own MCP server plus a three-line skill got the top refund customers right in all three runs.
+• Claude Code hooks explained: why exit code 2, not 1, actually sends Claude back to fix it.
+
+Watch next
+• Ask AI to prepare decisions, not fill in templates: https://youtu.be/hSCRiJhorjE
+• WATCH_NEXT_2_PLACEHOLDER
+• More breakdowns like this in the "Claude Code & Codex Tips" playlist: https://www.youtube.com/playlist?list=PLAYLIST_ID_PLACEHOLDER
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 33 Skills, 76 Tools, 0 Used
+0:31 Do Claude Code Skills Make It Dumber?
+1:56 Did It Use Any of Them?
+3:06 What Idle Skills and MCP Cost
+4:13 One CLAUDE.md Line It Couldn't See
+5:23 The One Skill Rule Worth Keeping
+6:23 Claude Code Skills vs MCP, as a Pair
+8:13 Hooks: Why Exit Code 2, Not 1
+9:35 When to Add What, Then Roll Call
+
+Sources
+• The test retold here: one public comparison of a fully loaded and an empty Claude Code setup (28 runs on the loaded side, more than ninety runs in total). All results are as reported by the tester.
+• Lydia Hallie (Anthropic), a recent talk on writing instructions for Claude (AI Engineer talk recording). Quotes as cited in the video.
+• Claude Code documentation: CLAUDE.md and skills as "a request, not a guarantee", hooks and exit code 2, and the table of when to add what.
+• obra/superpowers on GitHub: the SessionStart text quoted in the video.
+• anthropics/skills on GitHub: the official skill pack, including the canvas-design skill quoted in the video.
+
+Notes
+The terminals, receipts, spreadsheet, phone shortcut, game screens, store backend and settings files shown are illustrations rebuilt from the reported results, not recordings. The portrait of Lydia Hallie is a drawing. The experiments were not rerun for this video; they are retold.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#ClaudeCodeSkills #MCP #AICoding #ClaudeCodeHooks
