@@ -31,6 +31,8 @@
 | `journal.jsonl` | 登记、开渲和结果等历史事件 |
 | `logs/` | 后台恢复任务的日志 |
 
+经画布底座渲的整片是分段的（超过 1 分钟时），重跑或 `rerun` 只补没渲完的段，见 `channels/raychui/stage/README.md`。
+
 重启后，系统会释放文件锁。先用 `status` 查看「中断」，再决定是否用 `rerun` 从原目录重新执行。失败任务由调用方修正后再提交。
 
 测试用 `RENDER_QUEUE_DIR` 指向已有上级目录下的临时状态目录，可用 `RENDER_QUEUE_HEAVY_FRAMES` 调门槛。`RENDER_QUEUE_PS_FIXTURE` 可以在临时目录下替代真实进程扫描。

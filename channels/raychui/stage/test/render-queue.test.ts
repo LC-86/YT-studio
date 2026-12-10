@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {afterEach, beforeEach, describe, expect, it} from "vitest";
 import {requestSlot} from "../scripts/lib/render-queue";
-import {ROOT} from "./support";
+import {killRendersUnder, ROOT} from "./support";
 
 const MEDIA = process.env.RAYCHUI_MEDIA_ROOT;
 const QUEUE = path.resolve(ROOT, "../../../tools/render-queue/render-queue");
@@ -21,7 +21,7 @@ beforeEach(() => {
   // 假进程清单：本机别处正在跑的渲染不该挡住测试
   const processes = path.join(tmp, "ps.json");
   writeFileSync(processes, "[]");
-  env = {...process.env, RENDER_QUEUE_DIR: path.join(tmp, "state"), RENDER_QUEUE_PS_FIXTURE: processes};
+  env = {...process.env, RENDER_QUEUE_DIR: path.join(tmp, "state"), RENDER_QUEUE_PS_FIXTURE: processes, RAYCHUI_TMP: tmp, RAYCHUI_RENDER_SEGMENTS_DIR: path.join(tmp, "segments")};
   delete env.RENDER_QUEUE_TICKET;
   delete env.RENDER_QUEUE_HEAVY_FRAMES;
   delete env.RAYCHUI_RENDER_CONCURRENCY;
@@ -39,6 +39,8 @@ afterEach(async () => {
         }),
     ),
   );
+  // kill -9 留下的渲染浏览器不会自己退出，留着会被本机队列当成队列外渲染
+  killRendersUnder(tmp);
   rmSync(tmp, {recursive: true, force: true, maxRetries: 5, retryDelay: 100});
 });
 
