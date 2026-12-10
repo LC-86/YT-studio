@@ -1,0 +1,30 @@
+{
+  "features": [
+    {
+      "id": "review-desk",
+      "name": "审片工作台",
+      "where": "tools/review-desk",
+      "verify": "tools/verify/verify review-desk",
+      "evidence": [
+        "screenshots",
+        "video",
+        "text"
+      ],
+      "cost": "light",
+      "notes": "真实 gh 评论、真实远端推送、macOS 文件选择对话框需手动验证。"
+    }
+  ],
+  "pending": [
+    "tools/check-prompts",
+    "tools/fasttrack-timing",
+    "tools/githooks",
+    "tools/shorts-cover",
+    "tools/storyboard",
+    "tools/thumbnail",
+    "tools/verify",
+    "tools/words-to-srt",
+    "tools/workdir",
+    "tools/youtube-research",
+    "tools/youtube-upload"
+  ]
+}
