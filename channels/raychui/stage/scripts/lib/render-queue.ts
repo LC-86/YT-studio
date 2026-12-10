@@ -38,6 +38,12 @@ export const announcePreparing = (out: string, log: (line: string) => void): voi
   if (r.status !== 0) log(`「准备中」没登记上（不影响出片）：${r.error?.message ?? r.stderr}`);
 };
 
+/** 停帧探针没通过：记进队列日志 */
+export const recordStall = (r: {out: string; verdict: string; frames: number}, log: (line: string) => void): void => {
+  const res = spawnSync(tool(), ["stalled", `--out=${r.out}`, `--verdict=${r.verdict}`, `--frames=${r.frames}`, `--cwd=${process.cwd()}`], {encoding: "utf8"});
+  if (res.status !== 0) log(`停帧没记进队列日志：${res.error?.message ?? res.stderr}`);
+};
+
 export const requestSlot = async (
   req: {frames: number; out: string},
   log: (line: string) => void,
