@@ -173,6 +173,9 @@ image.save(sys.argv[1])
     def repo_rules(self):
         self.run("tools/repo-rules/check")
 
+    def render_queue(self):
+        self.run(sys.executable, "-IB", "tools/render-queue/test_queue.py")
+
     def verify(self):
         self.run("tools/verify/verify", "check-map")
 

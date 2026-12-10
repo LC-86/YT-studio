@@ -18,6 +18,7 @@ run_groups() {
   group 分镜工具 storyboard_tool "分镜文件自查工具的测试"
   group 快轨计时 fasttrack_timing "计时记录与 M1–M5 指标的测试"
   group YouTube调研 youtube_research "选题调研脚本的测试"
+  group 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务"
   if [[ "$MODE" == full ]]; then
     group 小炸动作库 zig_lib "zig test（读大文件库）"
     group 纸面部件库 parts_lib "parts test 全部"
@@ -185,6 +186,7 @@ youtube_research() {
 }
 fasttrack_timing() { python3 -B -m unittest discover -s tools/fasttrack-timing; }
 storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
+render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }
 parts_quick() {
