@@ -1,0 +1,6 @@
+#!/bin/bash
+if [ ! -f tools/repo-rules/check ]; then
+    echo "tools/repo-rules/check 未找到，跳过"
+    exit 0
+fi
+exec tools/repo-rules/check

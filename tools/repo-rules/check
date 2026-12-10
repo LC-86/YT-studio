@@ -12,9 +12,15 @@ CI = Path("tools/ci.sh")
 SOURCE_SUFFIXES = {".ts", ".tsx", ".mjs", ".js", ".sh", ".py"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv"}
 TEST_NAME = re.compile(r"test_.*\.py$|.*\.(?:test\.(?:ts|mjs)|spec\.ts)$")
+# 卡 07 将两组接入 tools/ci.sh 时删除豁免，避免接入前的提交钩子阻断提交。
+PENDING_CI_TESTS = {
+    Path("tools/githooks/test_workflow.py"),
+    Path("tools/repo-rules/test_repo_rules.py"),
+}
 QUOTED = r'''(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)'''
 JS_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|/\*[\s\S]*?\*/|//[^\n]*")
-HASH_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|(?<!\S)#[^\n]*")
+HASH_COMMENTS = re.compile(rf"(?P<string>{QUOTED})|(?<!\S)(?P<comment>#[^\n]*)")
+FIXTURE_ALLOW = re.compile(r"# repo-rules: fixture (--headed|--ui|--debug) \S.*")
 PLAYWRIGHT = re.compile(r"(?<![\w@/.-])playwright(?:\.cmd)?(?![\w./-])")
 BROWSER_FLAG = re.compile(r"(?<![\w-])--(?:headed|ui|debug)(?![\w-])")
 BROWSER_SETTING = re.compile(r"\bpage\s*\.\s*pause\s*\(|\bheadless['\"]?\s*:\s*false\b")
@@ -75,14 +81,25 @@ def ci_path(value):
     return value.strip("'\"").replace("$RAY/", "channels/raychui/").removeprefix("$PWD/")
 
 
+def fixture_flags(path, source):
+    if path.suffix != ".py" or "# repo-rules: fixture " not in source:
+        return set()
+    allowed = set()
+    for token in HASH_COMMENTS.finditer(source):
+        marker = FIXTURE_ALLOW.fullmatch(token["comment"] or "")
+        if marker:
+            line = source.count("\n", 0, token.start()) + 1
+            allowed.add((line, marker[1]))
+    return allowed
+
+
 def check(root):
     allow = json.loads((HERE / "allow.json").read_text(encoding="utf-8"))
     tests = {}
     findings = []
     for path in repo_files(root):
         directory = test_directory(path)
-        # 卡 07 将本组接入 tools/ci.sh 时删除此豁免，避免接入前的提交钩子阻断所有提交。
-        if directory is not None and path != Path("tools/repo-rules/test_repo_rules.py"):
+        if directory is not None and path not in PENDING_CI_TESTS:
             tests.setdefault(directory, path)
         if path.suffix == ".md":
             continue
@@ -100,7 +117,10 @@ def check(root):
         if not any(word in source for word in ("playwright", "pause", "headless")):
             continue
         lines = source.split("\n")
+        allowed_flags = fixture_flags(path, source)
         for line, match in browser_findings(path, source):
+            if (line, match) in allowed_flags:
+                continue
             if any(entry["file"] == path.as_posix() and entry["text"] in lines[line - 1] for entry in allow):
                 continue
             findings.append((path, line, f"浏览器检查用了 {match} → 改为无头运行并移除暂停"))

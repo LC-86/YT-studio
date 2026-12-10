@@ -41,6 +41,25 @@ class RepoRulesTest(unittest.TestCase):
         self.write("package.json", '{\n  "scripts": {"e2e": "playwright test --headed"}\n}\n')
         self.run_check(1, "package.json:2: 浏览器检查用了 --headed")
 
+    def test_python_fixture_marker_only_allows_its_flag_on_its_line(self):
+        headed = "--headed"
+        ui = "--ui"
+        fixture = f"sample = 'playwright test {headed}'"
+        marker = f"# repo-rules: fixture {headed} 临时仓库样例"
+        self.write(
+            "example.py",
+            f"{fixture}  {marker}\n"
+            f"{fixture}\n"
+            f"sample = 'playwright test {headed} {ui}'  {marker}\n"
+            f'sample = "playwright test {marker}"\n',
+        )
+        self.run_check(
+            1,
+            "example.py:2: 浏览器检查用了 --headed",
+            "example.py:3: 浏览器检查用了 --ui",
+            "example.py:4: 浏览器检查用了 --headed",
+        )
+
     def test_page_pause(self):
         self.write("x.spec.ts", "// setup\nawait page.pause()\n")
         self.run_check(1, "x.spec.ts:2: 浏览器检查用了 page.pause(")
