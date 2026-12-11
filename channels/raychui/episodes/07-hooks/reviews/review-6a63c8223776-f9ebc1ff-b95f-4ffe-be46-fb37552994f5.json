@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "f9ebc1ff-b95f-4ffe-be46-fb37552994f5",
+  "sha256": "6a63c822377673ae5992dba593d4962b26131815252d81d0fd8934ccacad0eef",
+  "fps": 60,
+  "duration": 656.483333,
+  "frameCount": 39389,
+  "verdict": "approved",
+  "submittedAt": "2026-12-11T07:42:22.428Z",
+  "openedAt": "2026-12-11T07:41:13.085Z",
+  "annotations": [],
+  "previousReviewId": "c1a9da02-3654-4803-aa38-6942680925d2",
+  "previousReviewIds": [
+    "c1a9da02-3654-4803-aa38-6942680925d2"
+  ],
+  "recheck": [
+    {
+      "annotationId": "36fd4ff2-488b-4fdc-82fc-1951c2c2f416",
+      "text": "浏览器窗口左上角的按钮颜色错误",
+      "startFrame": 8401,
+      "response": "2:20 settings.json 窗口左上角三点已改成标准 macOS 红黄绿（#FF5F56/#FFBD2E/#27C93F）；全片其余 5 种窗口（开场终端、C5 请求窗口、C6 博客页和第二个请求窗口、软木板博客页）一并改了",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 138,
+  "registrationId": "reg-138-6a63c8223776"
+}

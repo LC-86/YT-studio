@@ -128,8 +128,11 @@
 | Sawe（Sabastian Sawe） | “Sah-way”，两个音节 | 01 |
 | Claude Code | Claude 读如 “Clawd” | 01 |
 | PRODUCT.md、AGENTS.md | “product dot M D”“agents dot M D”；屏显照原写法 | 02 |
+| CLAUDE.md、.claude | “Clawd dot M D”“dot Clawd”；屏显照原写法 | 07 |
+| PreToolUse、PostToolUse、SessionStart | 拆成三个词读：pre tool use、post tool use、session start；屏显照原写法 | 07 |
+| env（单独出现） | 逐字母 E-N-V；“dot env” 照常读 | 07 |
 
-**实测语速**（第 01 步交付整轨时追加）：01-page-three 1,849 词 / 10:06 ≈ 183 词/分（含 3 处 1 秒留白）；02-impeccable 2,441 词 / 14:22 ≈ 170 词/分（不含留白约 175，段间停顿偏多）。
+**实测语速**（第 01 步交付整轨时追加）：01-page-three 1,849 词 / 10:06 ≈ 183 词/分（含 3 处 1 秒留白）；02-impeccable 2,441 词 / 14:22 ≈ 170 词/分（不含留白约 175，段间停顿偏多）；07-hooks 1,878 词 / 10:41 ≈ 176 词/分（含 2 处读图留白，段内口播中位数约 186.5）。
 
 **认可样稿**（收库时追加，供写稿校准语气）：[认可样稿/01-page-three.txt](认可样稿/01-page-three.txt)（第一期 v8，1,849 词）。
 

@@ -1,0 +1,57 @@
+{
+ "episode": "07-hooks",
+ "channelHandle": "@raychuiai",
+ "checksums": [
+  "media.sha256",
+  "publish/media.sha256"
+ ],
+ "settings": {
+  "categoryId": "28",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "license": "youtube",
+  "embeddable": true,
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false,
+  "hasPaidProductPlacement": false,
+  "notifySubscribers": true
+ },
+ "videos": [
+  {
+   "key": "long",
+   "file": "episodes/07-hooks/film/07-hooks-full-v5.mp4",
+   "sha256": "6a63c822377673ae5992dba593d4962b26131815252d81d0fd8934ccacad0eef",
+   "title": "Claude Code Hooks Built by Telling Claude 2 Things",
+   "description": "Claude Code hooks are how you make a rule actually happen every time, instead of hoping Claude remembers a line in CLAUDE.md.\nThis Claude Code hooks tutorial shows how to build one just by telling Claude two things: when it should fire and what it should do.\n\n• CLAUDE.md vs hooks: why a rule in CLAUDE.md is a sticky note the model may skip, while a hook works like an automatic door that opens every time.\n• How Claude Code hooks work: every hook answers three questions, with an event for when, a matcher for which actions, and a handler for what runs.\n• A PreToolUse hook that stops a secrets file: one plain-English request builds a guard that blocks a commit with a .env file or an API key.\n• A Claude stop hook that checks writing style, where the script only takes attendance and an agent does the judging.\n• Codex hooks: what carries over from Claude Code, what doesn't (as of August 2026), and why you should ask Codex to rebuild the hook instead of copying the config.\n\nWatch next\n• Every Claude Code term on one plain-English map: https://youtu.be/C_u0Q-n52lk\n• Why your /init CLAUDE.md draft is too complete: https://youtu.be/kyUZAskMdPA\n• More breakdowns like this in the \"Claude Code & Codex Tips\" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ\n\nNew here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1\n\nChapters\n0:00 Why Claude Code Skips a CLAUDE.md Rule\n0:29 CLAUDE.md vs Hooks: A Note vs a Door\n1:48 When to Use a Hook Instead\n2:28 How Hooks Work: Event, Matcher, Handler\n3:30 4 Hook Events on One Timeline\n4:41 Build a Secret-Guard Hook by Asking\n6:22 A Stop Hook That Checks Writing Style\n8:10 Keep Hooks Narrow and Know When to Stop\n9:06 Codex Hooks: What Carries Over\n10:06 Your First Claude Code Hook\n\nSources\n• The counts of hook events and handler types for Claude Code and Codex are as of August 2026. Both tools change often, so check the current docs.\n\nNotes\nThe secret-guard and writing-style hooks are retold from one walkthrough; the requests, the blocked commit, and the two review rounds are described, not re-run for this video. The terminal screens, settings files, request windows, blog page, and checklists are illustrations made for this video (marked Illustration on screen), not recordings of real software.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#ClaudeCodeHooks #ClaudeCode #AICoding #CodexHooks",
+   "tags": [
+    "claude code hooks",
+    "claude hooks",
+    "claude code hooks tutorial",
+    "how to use claude code hooks",
+    "how claude hooks work",
+    "claude code hooks explained",
+    "claude stop hooks",
+    "pretooluse hook",
+    "claude md",
+    "claude md vs hooks",
+    "claude md file explained",
+    "claude code",
+    "claude code tips",
+    "codex hooks",
+    "codex hooks explained",
+    "codex cli hooks",
+    "claude hooks and skills",
+    "ai coding",
+    "claude code hoks",
+    "claud code hooks"
+   ],
+   "publishAt": "2026-12-11T19:00:00Z",
+   "thumbnail": "episodes/07-hooks/publish/thumb-a.png",
+   "captions": {
+    "file": "publish/07-hooks.en.srt",
+    "language": "en",
+    "name": ""
+   }
+  }
+ ]
+}

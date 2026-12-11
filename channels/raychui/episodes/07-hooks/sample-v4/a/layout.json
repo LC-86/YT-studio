@@ -1,0 +1,3471 @@
+{
+ "version": 1,
+ "canvas": {
+  "width": 14400,
+  "height": 8100,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
+  }
+ },
+ "stations": [
+  {
+   "id": "ctx-c2",
+   "title": "C2 收尾（上下文）",
+   "region": {
+    "x": 8800,
+    "y": 2100,
+    "width": 1460,
+    "height": 850
+   },
+   "elements": [
+    {
+     "type": "path",
+     "id": "ctx-ramp",
+     "x": 0,
+     "y": 0,
+     "width": 1460,
+     "height": 850,
+     "viewBox": "8800 2100 1460 850",
+     "paths": [
+      {
+       "d": "M9379.4 2590.1 L9401.4 2604.4 L9423.6 2617.3 L9443.8 2633.3 L9466.1 2646.0 L9489.5 2660.8 L9510.8 2674.9 L9532.0 2688.3 L9553.7 2704.2 L9575.1 2718.1 L9597.1 2730.6 L9619.0 2746.1 L9640.0 2760.0",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "opacity": 0.32
+      },
+      {
+       "d": "M9639.4 2761.0 L9664.2 2761.2 L9687.8 2761.8 L9714.3 2762.7 L9738.4 2761.3 L9762.3 2761.5 L9785.9 2761.1 L9810.4 2763.0 L9836.3 2762.7 L9860.7 2761.3 L9884.0 2762.3 L9909.4 2762.9 L9934.2 2761.0 L9958.0 2762.4 L9982.2 2761.2 L10006.6 2761.0 L10032.2 2762.9 L10055.7 2761.5 L10081.0 2762.2 L10105.4 2762.8 L10128.9 2761.8 L10153.6 2761.8 L10177.0 2761.5 L10203.0 2760.9 L10225.6 2762.3 L10250.6 2762.1 L10275.5 2761.6 L10300.0 2762.0",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "opacity": 0.32
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "ctx-step3",
+     "src": "episodes/07-hooks/v4/ctx/ctx-step3.png",
+     "x": 36,
+     "y": 466,
+     "width": 568.0
+    },
+    {
+     "type": "image",
+     "id": "ctx-hook",
+     "src": "episodes/07-hooks/v4/ctx/ctx-hook.png",
+     "x": 313.0,
+     "y": 223.0,
+     "width": 294.0
+    },
+    {
+     "type": "group",
+     "id": "ctx-hook-strip-g",
+     "x": 380,
+     "y": 190,
+     "width": 134.5,
+     "height": 56,
+     "children": [
+      {
+       "type": "image",
+       "id": "ctx-hook-strip",
+       "src": "episodes/07-hooks/v4/ctx/ctx-hook-strip.png",
+       "x": -24,
+       "y": -24,
+       "width": 182.5
+      },
+      {
+       "type": "image",
+       "src": "@paper/tape/cream.png",
+       "x": -26,
+       "y": -16,
+       "width": 80,
+       "rotate": -18,
+       "opacity": 0.92
+      }
+     ],
+     "rotate": -3
+    },
+    {
+     "type": "path",
+     "id": "ctx-settings-legs",
+     "x": 0,
+     "y": 0,
+     "width": 1460,
+     "height": 850,
+     "viewBox": "8800 2100 1460 850",
+     "paths": [
+      {
+       "d": "M9700.1 2680.3 L9698.4 2707.2 L9696.3 2733.8 L9694.0 2760.0",
+       "stroke": "#26231F",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round"
+      },
+      {
+       "d": "M9880.4 2680.4 L9882.0 2706.4 L9883.4 2733.5 L9886.0 2760.0",
+       "stroke": "#26231F",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round"
+      },
+      {
+       "d": "M9667.9 2759.7 L9698.1 2759.7 L9728.0 2760.0",
+       "stroke": "#26231F",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round"
+      },
+      {
+       "d": "M9851.8 2760.4 L9883.7 2760.2 L9916.0 2760.0",
+       "stroke": "#26231F",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "ctx-settings",
+     "src": "episodes/07-hooks/v4/ctx/ctx-settings.png",
+     "x": 616,
+     "y": 66,
+     "width": 548.0
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "C3 机器：闹钟（事件）→ 漏斗（匹配）→ 终端（处理）",
+   "region": {
+    "x": 10300,
+    "y": 1950,
+    "width": 1900,
+    "height": 1000
+   },
+   "elements": [
+    {
+     "type": "path",
+     "id": "ground",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M10299.9 2761.8 L10340.1 2762.5 L10380.5 2761.8 L10422.6 2761.0 L10462.8 2761.7 L10502.6 2761.3 L10544.3 2761.3 L10585.0 2760.7 L10624.9 2760.5 L10666.0 2761.7 L10706.8 2761.3 L10747.1 2761.2 L10787.4 2760.3 L10828.9 2760.9 L10869.2 2759.8 L10909.6 2759.9 L10950.3 2760.7 L10990.9 2760.7 L11032.6 2759.3 L11072.5 2759.9 L11112.6 2759.7 L11154.7 2759.0 L11194.8 2758.9 L11235.5 2760.1 L11275.5 2758.5 L11316.0 2759.3 L11356.6 2758.4 L11398.0 2759.7 L11438.5 2758.7 L11479.6 2758.1 L11520.1 2758.1 L11560.8 2759.3 L11600.6 2758.5 L11642.2 2757.8 L11682.3 2759.0 L11724.1 2757.5 L11764.3 2758.7 L11804.2 2758.1 L11844.6 2757.6 L11886.3 2757.8 L11927.1 2756.9 L11967.1 2758.0 L12008.1 2757.3 L12048.5 2758.0 L12089.5 2756.3 L12130.0 2757.0",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "opacity": 0.35
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pipe",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M11080 2600 C11080 2735 11200 2738 11600 2738",
+       "stroke": "#26231F",
+       "strokeWidth": 20,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 33.06,
+          "v": 0
+         },
+         {
+          "t": 33.56,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11080 2600 C11080 2735 11200 2738 11600 2738",
+       "stroke": "#EFE9D8",
+       "strokeWidth": 11,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 33.06,
+          "v": 0
+         },
+         {
+          "t": 33.56,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "clock-bp",
+     "src": "episodes/07-hooks/v4/c3/clock-bp.png",
+     "x": 50,
+     "y": 160,
+     "width": 240.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 1.04,
+        "v": 0
+       },
+       {
+        "t": 1.64,
+        "v": 0.35,
+        "ease": "cubic"
+       },
+       {
+        "t": 1.8,
+        "v": 0.5,
+        "ease": "cubic"
+       },
+       {
+        "t": 2.15,
+        "v": 0.35,
+        "ease": "cubic"
+       },
+       {
+        "t": 5.92,
+        "v": 0.35
+       },
+       {
+        "t": 6.62,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 1.04,
+       "to": 6.92
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "funnel-bp",
+     "src": "episodes/07-hooks/v4/c3/funnel-bp.png",
+     "x": 590,
+     "y": 190,
+     "width": 420.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 1.04,
+        "v": 0
+       },
+       {
+        "t": 1.64,
+        "v": 0.35,
+        "ease": "cubic"
+       },
+       {
+        "t": 1.8,
+        "v": 0.5,
+        "ease": "cubic"
+       },
+       {
+        "t": 2.15,
+        "v": 0.35,
+        "ease": "cubic"
+       },
+       {
+        "t": 16.3,
+        "v": 0.35
+       },
+       {
+        "t": 17.0,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 1.04,
+       "to": 17.3
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "terminal-bp",
+     "src": "episodes/07-hooks/v4/c3/terminal-bp.png",
+     "x": 1300,
+     "y": 350,
+     "width": 460.0,
+     "rotate": 0.8,
+     "opacity": {
+      "keys": [
+       {
+        "t": 1.04,
+        "v": 0
+       },
+       {
+        "t": 1.64,
+        "v": 0.35,
+        "ease": "cubic"
+       },
+       {
+        "t": 1.8,
+        "v": 0.5,
+        "ease": "cubic"
+       },
+       {
+        "t": 2.15,
+        "v": 0.35,
+        "ease": "cubic"
+       },
+       {
+        "t": 33.06,
+        "v": 0.35
+       },
+       {
+        "t": 33.56,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 1.04,
+       "to": 33.86
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pull-string",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M10575 2250 C10690 2268 10800 2268 10915 2250",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 5.92,
+          "v": 0
+         },
+         {
+          "t": 6.62,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10575 2250 C10690 2268 10800 2268 10915 2250",
+       "stroke": "#D97757",
+       "strokeWidth": 4.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 14.54,
+          "v": 0
+         },
+         {
+          "t": 15.04,
+          "v": 1
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 15.8,
+          "v": 1
+         },
+         {
+          "t": 16.1,
+          "v": 0
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "clock-g",
+     "x": 50,
+     "y": 160,
+     "width": 240,
+     "height": 660,
+     "children": [
+      {
+       "type": "image",
+       "id": "clock",
+       "src": "episodes/07-hooks/v4/c3/clock.png",
+       "x": -37.0,
+       "y": -37.0,
+       "width": 314.0,
+       "wipe": {
+        "keys": [
+         {
+          "t": 5.92,
+          "v": 0
+         },
+         {
+          "t": 6.62,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "clock-hands",
+       "src": "episodes/07-hooks/v4/c3/clock-hands.png",
+       "x": 40,
+       "y": 120,
+       "width": 160.0,
+       "wipe": {
+        "keys": [
+         {
+          "t": 5.92,
+          "v": 0
+         },
+         {
+          "t": 6.62,
+          "v": 1
+         }
+        ]
+       },
+       "rotate": {
+        "steps": [
+         {
+          "t": 0,
+          "v": 0
+         },
+         {
+          "t": 11.24,
+          "v": 30
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "clock-label",
+       "src": "episodes/07-hooks/v4/c3/clock-label.png",
+       "x": 64,
+       "y": 236,
+       "width": 110.0,
+       "wipe": {
+        "keys": [
+         {
+          "t": 8.7,
+          "v": 0
+         },
+         {
+          "t": 9.5,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "rotate": {
+      "value": 0,
+      "wave": {
+       "fn": "sin",
+       "freq": 40,
+       "phase": 0,
+       "from": 11.24,
+       "to": 15.34,
+       "amp": {
+        "keys": [
+         {
+          "t": 11.24,
+          "v": 3
+         },
+         {
+          "t": 12.04,
+          "v": 3
+         },
+         {
+          "t": 12.05,
+          "v": 0
+         },
+         {
+          "t": 14.53,
+          "v": 0
+         },
+         {
+          "t": 14.54,
+          "v": 3
+         },
+         {
+          "t": 15.34,
+          "v": 3
+         }
+        ]
+       }
+      }
+     },
+     "style": {
+      "transformOrigin": "50% 97%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "clock-ring",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M10330 2200 L10306 2184",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 11.24,
+          "v": 0
+         },
+         {
+          "t": 11.39,
+          "v": 1
+         },
+         {
+          "t": 14.53,
+          "v": 1
+         },
+         {
+          "t": 14.54,
+          "v": 0
+         },
+         {
+          "t": 14.69,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10326 2226 L10298 2228",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 11.24,
+          "v": 0
+         },
+         {
+          "t": 11.39,
+          "v": 1
+         },
+         {
+          "t": 14.53,
+          "v": 1
+         },
+         {
+          "t": 14.54,
+          "v": 0
+         },
+         {
+          "t": 14.69,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10610 2200 L10634 2184",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 11.24,
+          "v": 0
+         },
+         {
+          "t": 11.39,
+          "v": 1
+         },
+         {
+          "t": 14.53,
+          "v": 1
+         },
+         {
+          "t": 14.54,
+          "v": 0
+         },
+         {
+          "t": 14.69,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10614 2226 L10642 2228",
+       "stroke": "#D97757",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 11.24,
+          "v": 0
+         },
+         {
+          "t": 11.39,
+          "v": 1
+         },
+         {
+          "t": 14.53,
+          "v": 1
+         },
+         {
+          "t": 14.54,
+          "v": 0
+         },
+         {
+          "t": 14.69,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 11.24,
+        "v": 1
+       },
+       {
+        "t": 11.39,
+        "v": 1
+       },
+       {
+        "t": 11.89,
+        "v": 0
+       },
+       {
+        "t": 14.53,
+        "v": 0
+       },
+       {
+        "t": 14.54,
+        "v": 1
+       },
+       {
+        "t": 14.69,
+        "v": 1
+       },
+       {
+        "t": 15.19,
+        "v": 0
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tag-post",
+     "src": "episodes/07-hooks/v4/c3/tag-post.png",
+     "x": 68,
+     "y": 641,
+     "width": 228.0,
+     "rotate": {
+      "spring": {
+       "start": 9.2,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -25,
+      "to": 4
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 9.2,
+        "v": 0
+       },
+       {
+        "t": 9.4,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "16.67% 17.91%"
+     }
+    },
+    {
+     "type": "image",
+     "id": "funnel",
+     "src": "episodes/07-hooks/v4/c3/funnel.png",
+     "x": 553.0,
+     "y": 153.0,
+     "width": 494.0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 16.3,
+        "v": 0
+       },
+       {
+        "t": 17.0,
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "bin-back",
+     "src": "episodes/07-hooks/v4/c3/bin-back.png",
+     "x": 985,
+     "y": 679,
+     "width": 110.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 16.7,
+        "v": 0
+       },
+       {
+        "t": 17.0,
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "id": "tk-edit",
+     "x": 615,
+     "y": 255,
+     "width": 92,
+     "height": 42,
+     "children": [
+      {
+       "type": "image",
+       "id": "t-edit",
+       "src": "episodes/07-hooks/v4/c3/t-edit.png",
+       "x": -24,
+       "y": -24,
+       "width": 140.0,
+       "translateY": {
+        "spring": {
+         "start": 19.8,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": -180,
+        "to": 0
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 19.8,
+          "v": 0
+         },
+         {
+          "t": 19.95,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 28.7,
+        "v": 0
+       },
+       {
+        "t": 29.0,
+        "v": 135
+       },
+       {
+        "t": 29.3,
+        "v": 155,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 28.7,
+        "v": 0
+       },
+       {
+        "t": 29.0,
+        "v": 195
+       },
+       {
+        "t": 29.3,
+        "v": 355,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": -4
+       },
+       {
+        "t": 28.7,
+        "v": -4
+       },
+       {
+        "t": 29.3,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ],
+      "wave": {
+       "fn": "sin",
+       "freq": 22,
+       "phase": 4,
+       "amp": 2,
+       "from": 25.36,
+       "to": 25.8
+      }
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 29.15,
+        "v": 1
+       },
+       {
+        "t": 29.3,
+        "v": 0
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 19.8,
+       "to": 29.3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "tk-write",
+     "x": 685,
+     "y": 235,
+     "width": 100,
+     "height": 42,
+     "children": [
+      {
+       "type": "image",
+       "id": "t-write",
+       "src": "episodes/07-hooks/v4/c3/t-write.png",
+       "x": -24,
+       "y": -24,
+       "width": 148.0,
+       "translateY": {
+        "spring": {
+         "start": 20.28,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": -180,
+        "to": 0
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 20.28,
+          "v": 0
+         },
+         {
+          "t": 20.43,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 29.16,
+        "v": 0
+       },
+       {
+        "t": 29.46,
+        "v": 65
+       },
+       {
+        "t": 29.76,
+        "v": 85,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 29.16,
+        "v": 0
+       },
+       {
+        "t": 29.46,
+        "v": 215
+       },
+       {
+        "t": 29.76,
+        "v": 375,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": 5
+       },
+       {
+        "t": 29.16,
+        "v": 5
+       },
+       {
+        "t": 29.76,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ],
+      "wave": {
+       "fn": "sin",
+       "freq": 22,
+       "phase": 5,
+       "amp": 2,
+       "from": 25.36,
+       "to": 25.8
+      }
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 29.61,
+        "v": 1
+       },
+       {
+        "t": 29.76,
+        "v": 0
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 20.28,
+       "to": 29.76
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "tk-read",
+     "x": 760,
+     "y": 250,
+     "width": 92,
+     "height": 42,
+     "children": [
+      {
+       "type": "image",
+       "id": "t-read",
+       "src": "episodes/07-hooks/v4/c3/t-read.png",
+       "x": -24,
+       "y": -24,
+       "width": 140.0,
+       "translateY": {
+        "spring": {
+         "start": 21.12,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": -180,
+        "to": 0
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 21.12,
+          "v": 0
+         },
+         {
+          "t": 21.27,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 29.85,
+        "v": 0
+       },
+       {
+        "t": 30.25,
+        "v": 202
+       },
+       {
+        "t": 30.75,
+        "v": 240,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 29.85,
+        "v": 0
+       },
+       {
+        "t": 30.25,
+        "v": 100
+       },
+       {
+        "t": 30.75,
+        "v": 398,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": -2
+       },
+       {
+        "t": 29.85,
+        "v": -2
+       },
+       {
+        "t": 30.25,
+        "v": 62
+       },
+       {
+        "t": 30.75,
+        "v": -14,
+        "ease": "cubic"
+       }
+      ],
+      "wave": {
+       "fn": "sin",
+       "freq": 22,
+       "phase": 4,
+       "amp": 2,
+       "from": 25.36,
+       "to": 25.8
+      }
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 30.75,
+        "v": 1
+       },
+       {
+        "t": 30.95,
+        "v": 0.8
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 21.12
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "tk-grep",
+     "x": 820,
+     "y": 238,
+     "width": 92,
+     "height": 42,
+     "children": [
+      {
+       "type": "image",
+       "id": "t-grep",
+       "src": "episodes/07-hooks/v4/c3/t-grep.png",
+       "x": -24,
+       "y": -24,
+       "width": 140.0,
+       "translateY": {
+        "spring": {
+         "start": 22.1,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": -180,
+        "to": 0
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 22.1,
+          "v": 0
+         },
+         {
+          "t": 22.25,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 29.97,
+        "v": 0
+       },
+       {
+        "t": 30.37,
+        "v": 142
+       },
+       {
+        "t": 30.87,
+        "v": 176,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 29.97,
+        "v": 0
+       },
+       {
+        "t": 30.37,
+        "v": 112
+       },
+       {
+        "t": 30.87,
+        "v": 382,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": 6
+       },
+       {
+        "t": 29.97,
+        "v": 6
+       },
+       {
+        "t": 30.37,
+        "v": 62
+       },
+       {
+        "t": 30.87,
+        "v": 9,
+        "ease": "cubic"
+       }
+      ],
+      "wave": {
+       "fn": "sin",
+       "freq": 22,
+       "phase": 4,
+       "amp": 2,
+       "from": 25.36,
+       "to": 25.8
+      }
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 30.87,
+        "v": 1
+       },
+       {
+        "t": 31.07,
+        "v": 0.8
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 22.1
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "tk-bash",
+     "x": 880,
+     "y": 256,
+     "width": 92,
+     "height": 42,
+     "children": [
+      {
+       "type": "image",
+       "id": "t-bash",
+       "src": "episodes/07-hooks/v4/c3/t-bash.png",
+       "x": -24,
+       "y": -24,
+       "width": 140.0,
+       "translateY": {
+        "spring": {
+         "start": 22.7,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": -180,
+        "to": 0
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 22.7,
+          "v": 0
+         },
+         {
+          "t": 22.85,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 30.09,
+        "v": 0
+       },
+       {
+        "t": 30.49,
+        "v": 82
+       },
+       {
+        "t": 30.99,
+        "v": 122,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 30.09,
+        "v": 0
+       },
+       {
+        "t": 30.49,
+        "v": 94
+       },
+       {
+        "t": 30.99,
+        "v": 336,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "keys": [
+       {
+        "t": 25.8,
+        "v": -5
+       },
+       {
+        "t": 30.09,
+        "v": -5
+       },
+       {
+        "t": 30.49,
+        "v": 62
+       },
+       {
+        "t": 30.99,
+        "v": -5,
+        "ease": "cubic"
+       }
+      ],
+      "wave": {
+       "fn": "sin",
+       "freq": 22,
+       "phase": 4,
+       "amp": 2,
+       "from": 25.36,
+       "to": 25.8
+      }
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 30.99,
+        "v": 1
+       },
+       {
+        "t": 31.19,
+        "v": 0.8
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 22.7
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "bin-front",
+     "src": "episodes/07-hooks/v4/c3/bin-front.png",
+     "x": 961,
+     "y": 661,
+     "width": 158.0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 16.3,
+        "v": 0
+       },
+       {
+        "t": 17.0,
+        "v": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tag-match",
+     "src": "episodes/07-hooks/v4/c3/tag-match.png",
+     "x": 806,
+     "y": 546,
+     "width": 215.0,
+     "rotate": {
+      "spring": {
+       "start": 27.64,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -25,
+      "to": -3
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 27.64,
+        "v": 0
+       },
+       {
+        "t": 27.84,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "17.67% 17.91%"
+     }
+    },
+    {
+     "type": "group",
+     "id": "authts-g",
+     "x": 1000,
+     "y": 115,
+     "width": 180,
+     "height": 120,
+     "children": [
+      {
+       "type": "image",
+       "id": "authts",
+       "src": "episodes/07-hooks/v4/c3/authts.png",
+       "x": -24,
+       "y": -24,
+       "width": 228.0
+      },
+      {
+       "type": "path",
+       "id": "authts-waves",
+       "x": 0,
+       "y": 0,
+       "width": 180,
+       "height": 120,
+       "viewBox": "0 0 180 120",
+       "paths": [
+        {
+         "d": "M24 67.5 L30 72.5 L36 67.5 L42 72.5 L48 67.5 L54 72.5 L60 67.5 L66 72.5 L72 67.5 L78 72.5 L84 67.5 L90 72.5 L96 67.5 L102 72.5 L108 67.5 L114 72.5 L120 67.5 L126 72.5 L132 67.5 L138 72.5 L144 67.5",
+         "stroke": "#D97757",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 4.94,
+            "v": 0
+           },
+           {
+            "t": 5.34,
+            "v": 1
+           }
+          ]
+         }
+        },
+        {
+         "d": "M24 85.5 L30 90.5 L36 85.5 L42 90.5 L48 85.5 L54 90.5 L60 85.5 L66 90.5 L72 85.5 L78 90.5 L84 85.5 L90 90.5",
+         "stroke": "#D97757",
+         "strokeWidth": 3,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 4.94,
+            "v": 0
+           },
+           {
+            "t": 5.34,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "id": "authts-ring",
+       "x": 0,
+       "y": 0,
+       "width": 180,
+       "height": 120,
+       "viewBox": "0 0 180 120",
+       "paths": [
+        {
+         "d": "M86.0 52.3 L100.9 51.8 L113.9 53.4 L127.6 56.0 L140.3 58.2 L150.4 61.5 L158.2 64.9 L164.4 69.8 L168.0 74.0 L169.3 78.3 L168.5 82.4 L165.5 86.1 L158.0 91.7 L150.4 94.1 L140.8 98.6 L127.4 100.4 L114.1 102.1 L100.8 103.1 L86.3 103.3 L70.9 104.1 L57.1 102.3 L44.2 100.5 L31.8 97.2 L22.0 95.5 L14.0 91.3 L6.8 86.7 L3.6 82.8 L1.4 77.6 L3.1 73.5 L7.6 69.1 L12.5 65.5 L21.5 61.3 L31.6 58.0 L43.8 55.9 L56.6 53.6 L70.9 52.7 L85.3 51.6 L100.3 52.6 L114.0 53.5 L127.5 55.1 L140.0 58.8 L150.3 61.3",
+         "stroke": "#D97757",
+         "strokeWidth": 4,
+         "linecap": "round",
+         "linejoin": "round",
+         "draw": {
+          "keys": [
+           {
+            "t": 43.46,
+            "v": 0
+           },
+           {
+            "t": 43.86,
+            "v": 1
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "rotate": 3,
+     "opacity": {
+      "spring": {
+       "start": 4.58,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0,
+      "to": 1
+     },
+     "scale": {
+      "spring": {
+       "start": 4.58,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 0.7,
+      "to": 1
+     }
+    },
+    {
+     "type": "group",
+     "id": "terminal-g",
+     "x": 1300,
+     "y": 350,
+     "width": 460,
+     "height": 460,
+     "children": [
+      {
+       "type": "image",
+       "id": "terminal",
+       "src": "episodes/07-hooks/v4/c3/terminal.png",
+       "x": -24,
+       "y": -24,
+       "width": 508.0
+      },
+      {
+       "type": "image",
+       "id": "lamp-when",
+       "src": "episodes/07-hooks/v4/c3/lamp-when.png",
+       "x": 28,
+       "y": 250,
+       "width": 14.0,
+       "opacity": {
+        "spring": {
+         "start": 35.34,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 35.34,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.4,
+        "to": 1
+       }
+      },
+      {
+       "type": "image",
+       "id": "lamp-which",
+       "src": "episodes/07-hooks/v4/c3/lamp-which.png",
+       "x": 125.25,
+       "y": 250,
+       "width": 14.0,
+       "opacity": {
+        "spring": {
+         "start": 35.66,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 35.66,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.4,
+        "to": 1
+       }
+      },
+      {
+       "type": "image",
+       "id": "term-l1",
+       "src": "episodes/07-hooks/v4/c3/term-l1.png",
+       "x": 44,
+       "y": 40,
+       "width": 171.0,
+       "wipe": {
+        "keys": [
+         {
+          "t": 39.88,
+          "v": 0
+         },
+         {
+          "t": 40.78,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "term-l2",
+       "src": "episodes/07-hooks/v4/c3/term-l2.png",
+       "x": 44,
+       "y": 74,
+       "width": 258.5,
+       "wipe": {
+        "keys": [
+         {
+          "t": 41.82,
+          "v": 0
+         },
+         {
+          "t": 42.17,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "term-l3",
+       "src": "episodes/07-hooks/v4/c3/term-l3.png",
+       "x": 44,
+       "y": 108,
+       "width": 264.5,
+       "wipe": {
+        "keys": [
+         {
+          "t": 42.18,
+          "v": 0
+         },
+         {
+          "t": 42.53,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "image",
+       "id": "term-l4",
+       "src": "episodes/07-hooks/v4/c3/term-l4.png",
+       "x": 44,
+       "y": 142,
+       "width": 209.0,
+       "wipe": {
+        "keys": [
+         {
+          "t": 43.98,
+          "v": 0
+         },
+         {
+          "t": 44.38,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "rotate": 0.8,
+     "translateX": {
+      "keys": [
+       {
+        "t": 33.06,
+        "v": 120
+       },
+       {
+        "t": 33.56,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 33.06,
+        "v": 0
+       },
+       {
+        "t": 33.56,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "bell",
+     "src": "episodes/07-hooks/v4/c3/bell.png",
+     "x": 1583.0,
+     "y": 245.0,
+     "width": 194.0,
+     "translateX": {
+      "keys": [
+       {
+        "t": 33.06,
+        "v": 120
+       },
+       {
+        "t": 33.56,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 33.06,
+        "v": 0
+       },
+       {
+        "t": 33.56,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "rotate": {
+      "value": 0,
+      "wave": {
+       "fn": "sin",
+       "freq": 50,
+       "phase": 0,
+       "amp": 6,
+       "from": 36.66,
+       "to": 37.16
+      }
+     },
+     "style": {
+      "transformOrigin": "50.0% 72.92%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "bell-ring",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M11905 2242 L11885 2226",
+       "stroke": "#D97757",
+       "strokeWidth": 4.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 36.66,
+          "v": 0
+         },
+         {
+          "t": 36.81,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12055 2242 L12077 2226",
+       "stroke": "#D97757",
+       "strokeWidth": 4.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 36.66,
+          "v": 0
+         },
+         {
+          "t": 36.81,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11980 2214 L11980 2192",
+       "stroke": "#D97757",
+       "strokeWidth": 4.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 36.66,
+          "v": 0
+         },
+         {
+          "t": 36.81,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 36.81,
+        "v": 1
+       },
+       {
+        "t": 37.31,
+        "v": 0
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "term-ul",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M11647.6 2400.3 L11672.3 2400.3 L11695.5 2399.0 L11719.4 2398.6 L11744.4 2398.2 L11768.1 2398.0 L11791.7 2398.0 L11816.5 2398.0 L11839.2 2397.2 L11863.4 2397.8 L11888.5 2397.4 L11912.5 2397.0 L11936.7 2396.8 L11960.0 2396.0",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 42.9,
+          "v": 0
+         },
+         {
+          "t": 43.2,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11647.4 2434.3 L11673.4 2434.5 L11697.9 2433.1 L11723.8 2433.6 L11748.3 2433.4 L11773.6 2433.3 L11798.3 2432.2 L11824.7 2432.2 L11848.8 2432.6 L11874.6 2431.4 L11899.6 2432.0 L11924.2 2431.7 L11949.2 2431.0 L11975.0 2431.0",
+       "stroke": "#D97757",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 43.46,
+          "v": 0
+         },
+         {
+          "t": 43.76,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "z": 6
+    },
+    {
+     "type": "image",
+     "id": "tag-lint",
+     "src": "episodes/07-hooks/v4/c3/tag-lint.png",
+     "x": 1486,
+     "y": 626,
+     "width": 229.0,
+     "rotate": {
+      "spring": {
+       "start": 40.44,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": -25,
+      "to": 2
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 40.44,
+        "v": 0
+       },
+       {
+        "t": 40.64,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "16.59% 17.91%"
+     }
+    },
+    {
+     "type": "group",
+     "id": "sign-when-g",
+     "x": 72,
+     "y": 520,
+     "width": 181.25,
+     "height": 68,
+     "children": [
+      {
+       "type": "group",
+       "id": "sign-when-in",
+       "x": 0,
+       "y": 0,
+       "width": 181.25,
+       "height": 68,
+       "children": [
+        {
+         "type": "image",
+         "id": "sign-when",
+         "src": "episodes/07-hooks/v4/c3/sign-when.png",
+         "x": -24,
+         "y": -24,
+         "width": 229.0
+        },
+        {
+         "type": "image",
+         "src": "@paper/tape/cream.png",
+         "x": -30,
+         "y": -18,
+         "width": 90,
+         "rotate": -18,
+         "opacity": 0.92
+        }
+       ],
+       "opacity": {
+        "spring": {
+         "start": 7.03,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 7.03,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 47.4,
+          "v": 0
+         },
+         {
+          "t": 47.52,
+          "v": -16,
+          "ease": "cubic"
+         },
+         {
+          "t": 47.7,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "rotate": {
+      "keys": [
+       {
+        "t": 51.6,
+        "v": -3
+       },
+       {
+        "t": 51.95,
+        "v": -9,
+        "ease": "cubic"
+       },
+       {
+        "t": 52.3,
+        "v": -5,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 51.6,
+        "v": 0
+       },
+       {
+        "t": 52.3,
+        "v": 1,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 51.6,
+        "v": 0
+       },
+       {
+        "t": 51.95,
+        "v": -96,
+        "ease": "cubic"
+       },
+       {
+        "t": 52.3,
+        "v": -50,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "spring": {
+       "start": 52.3,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 1.08,
+      "to": 1
+     },
+     "z": 8
+    },
+    {
+     "type": "group",
+     "id": "sign-which-g",
+     "x": 605,
+     "y": 520,
+     "width": 200.75,
+     "height": 68,
+     "children": [
+      {
+       "type": "group",
+       "id": "sign-which-in",
+       "x": 0,
+       "y": 0,
+       "width": 200.75,
+       "height": 68,
+       "children": [
+        {
+         "type": "image",
+         "id": "sign-which",
+         "src": "episodes/07-hooks/v4/c3/sign-which.png",
+         "x": -24,
+         "y": -24,
+         "width": 249.0
+        },
+        {
+         "type": "image",
+         "src": "@paper/tape/cream.png",
+         "x": -30,
+         "y": -18,
+         "width": 90,
+         "rotate": -18,
+         "opacity": 0.92
+        }
+       ],
+       "opacity": {
+        "spring": {
+         "start": 17.75,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 17.75,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 47.89,
+          "v": 0
+         },
+         {
+          "t": 48.01,
+          "v": -16,
+          "ease": "cubic"
+         },
+         {
+          "t": 48.19,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "rotate": {
+      "keys": [
+       {
+        "t": 51.75,
+        "v": 2
+       },
+       {
+        "t": 52.1,
+        "v": 8,
+        "ease": "cubic"
+       },
+       {
+        "t": 52.45,
+        "v": 3,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 51.75,
+        "v": 0
+       },
+       {
+        "t": 52.45,
+        "v": 80,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 51.75,
+        "v": 0
+       },
+       {
+        "t": 52.1,
+        "v": -216,
+        "ease": "cubic"
+       },
+       {
+        "t": 52.45,
+        "v": -170,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "spring": {
+       "start": 52.45,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 1.08,
+      "to": 1
+     },
+     "z": 8
+    },
+    {
+     "type": "group",
+     "id": "sign-what-g",
+     "x": 1336,
+     "y": 640,
+     "width": 159.7265625,
+     "height": 62,
+     "children": [
+      {
+       "type": "group",
+       "id": "sign-what-in",
+       "x": 0,
+       "y": 0,
+       "width": 159.7265625,
+       "height": 62,
+       "children": [
+        {
+         "type": "image",
+         "id": "sign-what",
+         "src": "episodes/07-hooks/v4/c3/sign-what.png",
+         "x": -24,
+         "y": -24,
+         "width": 207.5
+        },
+        {
+         "type": "image",
+         "src": "@paper/tape/cream.png",
+         "x": -30,
+         "y": -18,
+         "width": 90,
+         "rotate": -18,
+         "opacity": 0.92
+        }
+       ],
+       "opacity": {
+        "spring": {
+         "start": 33.97,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0,
+        "to": 1
+       },
+       "scale": {
+        "spring": {
+         "start": 33.97,
+         "damping": 12,
+         "stiffness": 220,
+         "mass": 0.45
+        },
+        "from": 0.7,
+        "to": 1
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 48.43,
+          "v": 0
+         },
+         {
+          "t": 48.55,
+          "v": -16,
+          "ease": "cubic"
+         },
+         {
+          "t": 48.73,
+          "v": 0,
+          "ease": "cubic"
+         }
+        ]
+       }
+      }
+     ],
+     "rotate": {
+      "keys": [
+       {
+        "t": 51.9,
+        "v": -1.5
+       },
+       {
+        "t": 52.25,
+        "v": 4.5,
+        "ease": "cubic"
+       },
+       {
+        "t": 52.6,
+        "v": 2,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 51.9,
+        "v": 0
+       },
+       {
+        "t": 52.6,
+        "v": -6,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 51.9,
+        "v": 0
+       },
+       {
+        "t": 52.25,
+        "v": -68,
+        "ease": "cubic"
+       },
+       {
+        "t": 52.6,
+        "v": -22,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "scale": {
+      "spring": {
+       "start": 52.6,
+       "damping": 12,
+       "stiffness": 220,
+       "mass": 0.45
+      },
+      "from": 1.08,
+      "to": 1
+     },
+     "z": 8
+    },
+    {
+     "type": "text",
+     "id": "sub-event",
+     "text": "EVENT",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "ink"
+     },
+     "x": 82,
+     "y": 596,
+     "z": 7,
+     "wipe": {
+      "keys": [
+       {
+        "t": 48.92,
+        "v": 0
+       },
+       {
+        "t": 49.27,
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "whiteSpace": "nowrap"
+     }
+    },
+    {
+     "type": "text",
+     "id": "sub-matcher",
+     "text": "MATCHER",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "ink"
+     },
+     "x": 615,
+     "y": 596,
+     "z": 7,
+     "wipe": {
+      "keys": [
+       {
+        "t": 49.36,
+        "v": 0
+       },
+       {
+        "t": 49.71,
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "whiteSpace": "nowrap"
+     }
+    },
+    {
+     "type": "text",
+     "id": "sub-handler",
+     "text": "HANDLER",
+     "font": {
+      "family": "marker",
+      "size": 24,
+      "color": "ink"
+     },
+     "x": 1350,
+     "y": 740,
+     "z": 7,
+     "wipe": {
+      "keys": [
+       {
+        "t": 49.84,
+        "v": 0
+       },
+       {
+        "t": 50.19,
+        "v": 1
+       }
+      ]
+     },
+     "style": {
+      "whiteSpace": "nowrap"
+     }
+    },
+    {
+     "type": "path",
+     "id": "engine-ring",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M10498.2 2127.7 L10506.0 2125.9 L10514.1 2124.2 L10522.5 2122.6 L10531.1 2121.0",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.47,
+          "v": 0
+         },
+         {
+          "t": 50.497,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10554.5 2116.8 L10564.3 2115.4 L10574.5 2114.2 L10585.0 2112.9 L10595.9 2111.8",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.487,
+          "v": 0
+         },
+         {
+          "t": 50.515,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10629.6 2108.7 L10642.2 2107.7 L10655.3 2106.9 L10669.0 2106.0 L10683.4 2105.2",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.505,
+          "v": 0
+         },
+         {
+          "t": 50.532,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10731.4 2103.3 L10748.9 2102.7 L10767.6 2102.2 L10787.6 2101.7 L10809.1 2101.3",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.522,
+          "v": 0
+         },
+         {
+          "t": 50.55,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10886.7 2100.5 L10920.1 2100.3 L10960.7 2100.1 L11014.9 2100.0 L11117.6 2100.0",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.54,
+          "v": 0
+         },
+         {
+          "t": 50.567,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11481.7 2100.2 L11517.9 2100.4 L11548.7 2100.6 L11575.7 2100.9 L11599.9 2101.2",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.557,
+          "v": 0
+         },
+         {
+          "t": 50.584,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11661.4 2102.5 L11679.3 2103.0 L11696.3 2103.6 L11712.3 2104.3 L11727.5 2105.0",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.574,
+          "v": 0
+         },
+         {
+          "t": 50.602,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11770.9 2107.3 L11783.7 2108.2 L11796.0 2109.2 L11807.9 2110.3 L11819.3 2111.3",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.592,
+          "v": 0
+         },
+         {
+          "t": 50.619,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11851.5 2114.8 L11861.5 2116.1 L11871.2 2117.5 L11880.6 2119.0 L11889.6 2120.5",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.609,
+          "v": 0
+         },
+         {
+          "t": 50.637,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11911.9 2125.1 L11919.9 2126.9 L11927.7 2128.7 L11935.2 2130.5 L11942.5 2132.5",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.627,
+          "v": 0
+         },
+         {
+          "t": 50.654,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11958.1 2138.5 L11964.6 2140.7 L11970.8 2142.9 L11976.8 2145.3 L11982.7 2147.7",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.644,
+          "v": 0
+         },
+         {
+          "t": 50.671,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11996.4 2155.2 L12001.6 2157.9 L12006.5 2160.7 L12011.3 2163.6 L12015.9 2166.6",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.661,
+          "v": 0
+         },
+         {
+          "t": 50.689,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12030.7 2175.9 L12034.7 2179.2 L12038.6 2182.7 L12042.3 2186.3 L12045.8 2190.1",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.679,
+          "v": 0
+         },
+         {
+          "t": 50.706,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12060.1 2201.6 L12063.0 2205.9 L12065.8 2210.3 L12068.5 2214.8 L12071.0 2219.6",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.696,
+          "v": 0
+         },
+         {
+          "t": 50.723,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12080.5 2234.6 L12082.5 2240.2 L12084.3 2246.1 L12086.0 2252.3 L12087.5 2258.9",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.713,
+          "v": 0
+         },
+         {
+          "t": 50.741,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12089.4 2280.6 L12090.4 2289.2 L12091.2 2298.7 L12091.9 2309.3 L12092.5 2321.4",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.731,
+          "v": 0
+         },
+         {
+          "t": 50.758,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12088.4 2377.4 L12088.5 2481.7 L12088.4 2517.8 L12088.1 2538.2 L12087.7 2553.7",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.748,
+          "v": 0
+         },
+         {
+          "t": 50.776,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12082.3 2586.4 L12081.4 2595.5 L12080.3 2603.7 L12079.1 2611.4 L12077.8 2618.6",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.766,
+          "v": 0
+         },
+         {
+          "t": 50.793,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12074.3 2637.1 L12072.4 2642.8 L12070.4 2648.3 L12068.2 2653.6 L12065.9 2658.6",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.783,
+          "v": 0
+         },
+         {
+          "t": 50.81,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12063.0 2672.1 L12060.1 2676.4 L12057.0 2680.6 L12053.8 2684.6 L12050.5 2688.5",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.8,
+          "v": 0
+         },
+         {
+          "t": 50.828,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12043.7 2699.1 L12039.8 2702.6 L12035.7 2705.9 L12031.4 2709.1 L12026.9 2712.2",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.818,
+          "v": 0
+         },
+         {
+          "t": 50.845,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M12012.7 2720.8 L12007.6 2723.6 L12002.3 2726.2 L11996.9 2728.9 L11991.2 2731.4",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.835,
+          "v": 0
+         },
+         {
+          "t": 50.863,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11969.9 2738.3 L11963.6 2740.5 L11957.0 2742.7 L11950.3 2744.8 L11943.3 2746.8",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.853,
+          "v": 0
+         },
+         {
+          "t": 50.88,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11918.2 2752.3 L11910.4 2754.1 L11902.3 2755.8 L11894.0 2757.4 L11885.4 2759.0",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.87,
+          "v": 0
+         },
+         {
+          "t": 50.897,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11858.7 2763.2 L11849.0 2764.6 L11838.9 2765.8 L11828.5 2767.1 L11817.7 2768.2",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.887,
+          "v": 0
+         },
+         {
+          "t": 50.915,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11786.8 2771.3 L11774.3 2772.3 L11761.2 2773.1 L11747.6 2774.0 L11733.3 2774.8",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.905,
+          "v": 0
+         },
+         {
+          "t": 50.932,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11690.4 2776.7 L11672.8 2777.3 L11654.1 2777.8 L11634.0 2778.3 L11612.4 2778.7",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.922,
+          "v": 0
+         },
+         {
+          "t": 50.95,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M11536.6 2779.5 L11502.9 2779.7 L11461.9 2779.9 L11407.2 2780.0 L11303.4 2780.0",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.94,
+          "v": 0
+         },
+         {
+          "t": 50.967,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10936.3 2779.8 L10899.8 2779.6 L10868.8 2779.4 L10841.6 2779.1 L10817.2 2778.8",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.957,
+          "v": 0
+         },
+         {
+          "t": 50.984,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10759.7 2777.5 L10741.7 2777.0 L10724.9 2776.4 L10708.9 2775.7 L10693.7 2775.0",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.974,
+          "v": 0
+         },
+         {
+          "t": 51.002,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10654.6 2772.7 L10641.9 2771.8 L10629.7 2770.8 L10618.0 2769.7 L10606.6 2768.7",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 50.992,
+          "v": 0
+         },
+         {
+          "t": 51.019,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10573.8 2765.2 L10563.9 2763.9 L10554.3 2762.5 L10545.0 2761.0 L10536.0 2759.5",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.009,
+          "v": 0
+         },
+         {
+          "t": 51.037,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10507.5 2754.9 L10499.5 2753.1 L10491.7 2751.3 L10484.2 2749.5 L10476.9 2747.5",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.027,
+          "v": 0
+         },
+         {
+          "t": 51.054,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10454.9 2741.5 L10448.4 2739.3 L10442.1 2737.1 L10436.0 2734.7 L10430.1 2732.3",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.044,
+          "v": 0
+         },
+         {
+          "t": 51.071,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10416.3 2724.8 L10411.1 2722.1 L10406.1 2719.3 L10401.3 2716.4 L10396.6 2713.4",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.061,
+          "v": 0
+         },
+         {
+          "t": 51.089,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10388.8 2704.1 L10384.7 2700.8 L10380.9 2697.3 L10377.2 2693.7 L10373.7 2689.9",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.079,
+          "v": 0
+         },
+         {
+          "t": 51.106,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10367.1 2678.4 L10364.2 2674.1 L10361.4 2669.7 L10358.7 2665.2 L10356.2 2660.4",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.096,
+          "v": 0
+         },
+         {
+          "t": 51.123,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10348.0 2645.4 L10346.0 2639.8 L10344.2 2633.9 L10342.6 2627.7 L10341.0 2621.1",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.113,
+          "v": 0
+         },
+         {
+          "t": 51.141,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10332.5 2599.4 L10331.5 2590.8 L10330.6 2581.3 L10329.9 2570.7 L10329.3 2558.6",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.131,
+          "v": 0
+         },
+         {
+          "t": 51.158,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10324.9 2502.6 L10324.9 2398.3 L10325.0 2362.2 L10325.3 2341.8 L10325.7 2326.3",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.148,
+          "v": 0
+         },
+         {
+          "t": 51.176,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10328.7 2293.6 L10329.6 2284.5 L10330.7 2276.3 L10331.9 2268.6 L10333.2 2261.4",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.166,
+          "v": 0
+         },
+         {
+          "t": 51.193,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10342.7 2242.9 L10344.5 2237.2 L10346.6 2231.7 L10348.7 2226.4 L10351.1 2221.4",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.183,
+          "v": 0
+         },
+         {
+          "t": 51.21,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10362.5 2207.9 L10365.4 2203.6 L10368.4 2199.4 L10371.5 2195.4 L10374.9 2191.5",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.2,
+          "v": 0
+         },
+         {
+          "t": 51.228,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10384.9 2180.9 L10388.9 2177.4 L10392.9 2174.1 L10397.2 2170.9 L10401.6 2167.8",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.218,
+          "v": 0
+         },
+         {
+          "t": 51.245,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10411.2 2159.2 L10416.3 2156.4 L10421.6 2153.8 L10427.0 2151.1 L10432.6 2148.6",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.235,
+          "v": 0
+         },
+         {
+          "t": 51.263,
+          "v": 1
+         }
+        ]
+       }
+      },
+      {
+       "d": "M10446.1 2141.7 L10452.5 2139.5 L10459.1 2137.3 L10465.9 2135.2 L10472.9 2133.2",
+       "stroke": "#D97757",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 51.253,
+          "v": 0
+         },
+         {
+          "t": 51.28,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 53.2,
+        "v": 1
+       },
+       {
+        "t": 53.6,
+        "v": 0.4,
+        "ease": "cubic"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "card-blank-1",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M10379.6 2502.3 L10407.4 2502.3 L10434.7 2501.6 L10463.6 2501.6 L10491.1 2500.3 L10519.0 2500.5",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 54.16,
+          "v": 0
+         },
+         {
+          "t": 54.41,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "card-blank-2",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M10990.5 2382.3 L11019.2 2381.7 L11046.6 2381.8 L11075.4 2381.1 L11103.0 2380.4 L11131.0 2380.5",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 54.28,
+          "v": 0
+         },
+         {
+          "t": 54.53,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "card-blank-3",
+     "x": 0,
+     "y": 0,
+     "width": 1900,
+     "height": 1000,
+     "viewBox": "10300 1950 1900 1000",
+     "paths": [
+      {
+       "d": "M11636.6 2643.5 L11663.3 2644.4 L11691.6 2642.9 L11720.2 2642.9 L11748.5 2642.4 L11776.0 2642.5",
+       "stroke": "#26231F",
+       "strokeWidth": 3,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 54.4,
+          "v": 0
+         },
+         {
+          "t": 54.65,
+          "v": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "sub-sticker",
+     "src": "episodes/07-hooks/v4/c3/sub-sticker.png",
+     "x": 1513.0,
+     "y": 13.0,
+     "width": 304.0,
+     "z": 9,
+     "translateY": {
+      "keys": [
+       {
+        "t": 56.17,
+        "v": -40
+       },
+       {
+        "t": 56.57,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 56.17,
+        "v": 0
+       },
+       {
+        "t": 56.57,
+        "v": 1,
+        "ease": "cubic"
+       },
+       {
+        "t": 61.48,
+        "v": 1
+       },
+       {
+        "t": 61.88,
+        "v": 0,
+        "ease": "cubic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "version": 1,
+ "duration": 62.0,
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0.0,
+    "x": 9800,
+    "y": 2493,
+    "scale": 1.2
+   },
+   {
+    "t": 0.9,
+    "x": 9800,
+    "y": 2493,
+    "scale": 1.2
+   },
+   {
+    "t": 2.8,
+    "x": 10800,
+    "y": 2493,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 31.8,
+    "x": 10800,
+    "y": 2493,
+    "scale": 1.2
+   },
+   {
+    "t": 33.9,
+    "x": 11440,
+    "y": 2493,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 45.0,
+    "x": 11440,
+    "y": 2493,
+    "scale": 1.2
+   },
+   {
+    "t": 46.6,
+    "x": 11215,
+    "y": 2470,
+    "scale": 1.08,
+    "ease": "cubic"
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "t": 0.0,
+    "x": 10250,
+    "y": 2760
+   },
+   {
+    "t": 0.8,
+    "x": 10250,
+    "y": 2760
+   },
+   {
+    "t": 2.2,
+    "x": 10728,
+    "y": 2760,
+    "ease": "linear"
+   },
+   {
+    "t": 31.6,
+    "x": 10728,
+    "y": 2760
+   },
+   {
+    "t": 33.6,
+    "x": 11490,
+    "y": 2760,
+    "ease": "linear"
+   },
+   {
+    "t": 62.0,
+    "x": 11490,
+    "y": 2760
+   }
+  ],
+  "actions": [
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 0.0,
+    "end": 0.8
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 0.8,
+    "end": 2.2
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 2.2,
+    "end": 5.5
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 5.5,
+    "end": 8.1
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 8.1,
+    "end": 12.5
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 12.5,
+    "end": 14.3
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 14.3,
+    "end": 16.0
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 16.0,
+    "end": 19.1
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 19.1,
+    "end": 24.2
+   },
+   {
+    "action": "oops",
+    "facing": "right",
+    "start": 24.2,
+    "end": 26.3
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 26.3,
+    "end": 29.8
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 29.8,
+    "end": 31.6
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 31.6,
+    "end": 33.6
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 33.6,
+    "end": 36.5
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 36.5,
+    "end": 41.2
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 41.2,
+    "end": 44.9
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 44.9,
+    "end": 50.4
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 50.4,
+    "end": 51.5
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 51.5,
+    "end": 56.1
+   },
+   {
+    "action": "wave",
+    "facing": "right",
+    "start": 56.1,
+    "end": 58.5
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 58.5,
+    "end": 62.0
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/07-hooks/narration/full.wav",
+   "at": 0,
+   "from": 147.8,
+   "end": 62.0
+  }
+ ],
+ "sfx": [
+  {
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": 6.69,
+   "volume": 0.158
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 28.7,
+   "volume": 0.079
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 32.98,
+   "volume": 0.089
+  },
+  {
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": 43.39,
+   "volume": 0.158
+  },
+  {
+   "src": "sfx/kenney/card-place-2.wav",
+   "at": 53.21,
+   "volume": 0.089
+  }
+ ]
+}
