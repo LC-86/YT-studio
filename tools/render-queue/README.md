@@ -1,6 +1,6 @@
 # 本机整片渲染排队
 
-各工作区共用 `/Volumes/MySSD/80-Runtime/render-queue/`。工作盘挂载后才能运行。
+各工作区共用 `/Volumes/MySSD/80-Runtime/render-queue/`。工作盘挂载后才能运行。macOS 的 `run` 在实际执行命令期间默认用 `/usr/bin/caffeinate -dimsu` 保持唤醒。设 `RENDER_QUEUE_NO_CAFFEINATE=1` 可关闭。
 
 | 命令（前缀 `tools/render-queue/render-queue`） | 用途 |
 | --- | --- |
