@@ -262,12 +262,12 @@ strip("M-v1", 570, 147, [R("t", "worth an hour: homepage, landing page, first im
       screen=["worth an hour: homepage, landing page, first impression"], box=[3310, 5890, 3880, 6037], pad=(18, 12, 18, 12))
 strip("M-v2", 550, 147, [R("t", "two minutes is fine: internal tools", 1, size=38)], seed=1462, screen=["two minutes is fine: internal tools"],
       box=[3910, 5890, 4460, 6037], pad=(18, 12, 18, 12))
-a = Asset("M-simple", 510, 392, box=[3930, 5473, 4440, 5865], screen=["Illustration"], nature="示意（淡复印示意页，自己生成）")
+a = Asset("M-simple", 510, 392, box=[3930, 5473, 4440, 5865], screen=["Illustration"], nature="示意（彩色示意页，自己生成）")
 a.page("page", "<div style='position:absolute;inset:0;background:#fff'></div>"
        "<div class='abs' style='left:24px;top:22px;width:160px;height:18px;border-radius:4px;background:#1B2A4A'></div>"
        + "".join(f"<div class='abs' style='left:24px;top:{70 + 40 * k}px;width:390px;height:28px;border-radius:5px;border:1.5px solid #C9CED6'></div>" for k in range(4))
-       + "<div class='abs' style='left:24px;top:240px;width:120px;height:34px;border-radius:7px;background:#1B2A4A'></div>"
-       + "<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>", css=BASE_CSS, ink="faded", seed=1471)
+       + "<div class='abs' style='left:24px;top:240px;width:120px;height:34px;border-radius:7px;background:#2563EB'></div>"
+       + "<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>", css=BASE_CSS, ink="dark", seed=1471)
 a = Asset("M-ok", 180, 66, box=[4280, 5440, 4460, 5506], screen=["decent ✓"], nature="珊瑚色小贴纸")
 a.add(DIV("ok", 4, 4, 172, 58, T("ok", 0, 0, 172, 58, "decent ✓", size=30, align="center", color="#FFF7E6"),
           f"background:{CORAL};border:4px solid #fff;outline:2px solid {INK};border-radius:12px;transform:rotate(3deg)"))

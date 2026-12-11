@@ -13,7 +13,8 @@ LIGHT_WIN = f"background:#FBFAF6;border:3px solid {INK};border-radius:10px"
 
 def win_bar(w, title="", tabs=()):
     tab = "".join(f"<span style='margin-left:10px;font:600 13px Inter;color:{INK};border:2px solid {INK};border-radius:6px;padding:2px 8px'>{t}</span>" for t in tabs)
-    dots = f"<span style='width:11px;height:11px;border-radius:50%;border:2px solid {INK};margin-right:6px'></span>" * 3
+    dots = "".join(f"<span style='width:13px;height:13px;border-radius:50%;background:{c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);margin-right:6px'></span>"
+                   for c in ("#FF5F56", "#FFBD2E", "#27C93F"))  # 标准红黄绿，不用灰点
     return (f"<div style='position:absolute;left:0;top:0;width:{w}px;height:34px;border-bottom:3px solid {INK};display:flex;align-items:center;padding-left:12px'>"
             + dots + f"<span style='margin-left:12px;font:600 14px Menlo,monospace;color:{INK}'>{title}</span>{tab}</div>")
 
@@ -308,9 +309,9 @@ for f, op in enumerate((1, 0.35, 1)):
     a.html(f"beam-{f + 1}", group="frame:beam", role=f"光束第 {f + 1} 帧")
 
 a = Asset("J-night", 220, 237, box=[9960, 723, 10180, 960], screen=["dark night"], nature="示意（夜色小块；深色主角 + 淡复印版）")
-NIGHT = ("<div style='position:absolute;inset:0;background:#26231F'></div>"
+NIGHT = ("<div style='position:absolute;inset:0;background:linear-gradient(180deg,#141B3C,#26305E)'></div>"
          + "".join(f"<div class='abs' style='left:{x}px;top:{y}px;width:4px;height:4px;border-radius:50%;background:#F5F0E4'></div>" for x, y in ((30, 30), (110, 22), (60, 70), (130, 90), (20, 110)))
-         + "<div class='abs' style='left:100px;top:40px;width:36px;height:36px;border-radius:50%;box-shadow:-9px 4px 0 0 #F5F0E4'></div>"
+         + "<div class='abs' style='left:100px;top:40px;width:36px;height:36px;border-radius:50%;box-shadow:-9px 4px 0 0 #FFE08A'></div>"
          + "<div class='abs' style='left:0;right:0;bottom:16px;text-align:center;font:400 26px Marker;color:#F5F0E4'>dark night</div>")
 a.page("night", NIGHT, ink="dark", seed=1111, edge=False)
 a.page("faded", NIGHT, ink="faded", seed=1111, group="state", edge=False)
