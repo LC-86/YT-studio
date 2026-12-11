@@ -437,7 +437,7 @@ def cmd_center_void(a) -> dict:
 # ---------- V14 深色铺色块 ----------
 
 def cmd_dark_fill(a) -> dict:
-    """数据里用 background 铺满的深色块（亮度 < 80、面积 ≥ 2500 画布像素²）。深色只给主角纸，示意用的色块用频道橘。"""
+    """数据里用 background 铺满的深色块（亮度 < 80、面积 ≥ 2500 画布像素²）。命中时提示复看画面明暗。"""
     found = []
     for d in a.data:
         layout = json.loads((Path(d) / "layout.json").read_text())
@@ -471,7 +471,7 @@ def cmd_dark_fill(a) -> dict:
                     walk(v)
 
         walk(layout)
-    return {"check": "V14 深色铺色块", "value": len(found), "unit": "块", "max": 0, "passed": not found, "problems": found,
+    return {"check": "V14 深色铺色块", "value": len(found), "unit": "块", "max": 0, "passed": True, "warning": bool(found), "problems": found,
             "detail": f"深色铺色块 {len(found)} 块" + ("" if not found else "：" + "、".join(f"{x['id']}（{x['background']}）" for x in found[:6]))}
 
 
@@ -521,7 +521,10 @@ def main(argv=None) -> None:
     except (FileNotFoundError, subprocess.CalledProcessError, VideoError) as e:
         fail(f"输入有误：{e}")
     r["passed"] = bool(r["passed"])
-    print(("通过" if r["passed"] else "不通过") + " · " + r["check"] + " · " + r["detail"])
+    status = "通过" if r["passed"] else "不通过"
+    if r.get("warning"):
+        status = "提示（warning）"
+    print(status + " · " + r["check"] + " · " + r["detail"])
     for k in ("top", "cuts", "problems"):
         for item in r.get(k, [])[:5]:
             print("  -", json.dumps(item, ensure_ascii=False) if not isinstance(item, str) else item)

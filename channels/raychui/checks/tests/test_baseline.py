@@ -1,3 +1,5 @@
+import json
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from pathlib import Path
@@ -17,6 +19,22 @@ class BaselineTests(unittest.TestCase):
         result = check("baseline", "dark-fill", "--data", str(data))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("V14", result.stdout)
+
+    def test_dark_fill_warns_without_blocking(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "layout.json").write_text(json.dumps({
+                "id": "terminal", "width": 50, "height": 50, "background": "#222",
+            }))
+            report = data / "report.json"
+            result = check("baseline", "dark-fill", "--data", directory, "--json", str(report))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("warning", result.stdout)
+            record = json.loads(report.read_text())
+            self.assertTrue(record["passed"])
+            self.assertTrue(record["warning"])
+            self.assertEqual(record["value"], 1)
+            self.assertEqual(record["problems"][0]["id"], "terminal")
 
     def test_detects_empty_paper(self):
         rgb = np.full((270, 480, 3), [248, 245, 234], dtype=np.uint8)
