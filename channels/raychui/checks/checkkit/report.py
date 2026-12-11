@@ -26,6 +26,8 @@ class RuleResult:
     problems: list[Problem] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)  # 判定口径、核对过的项目、未检查的部分
 
+    geometry_checked: bool = False
+
     def fail(self, start: float, end: float, message: str) -> None:
         self.problems.append(Problem(round(start, 3), round(end, 3), message))
         self.status = "fail"

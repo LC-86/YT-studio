@@ -478,6 +478,14 @@ def cmd_dark_fill(a) -> dict:
 def main(argv=None) -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
+    from .baseline_cover import check as check_cover
+    from .video import VideoError
+    for name in ("edges", "tape"):
+        s = sub.add_parser(name)
+        s.add_argument("--video", required=True, help="与整期数据对齐的成片")
+        s.add_argument("--data", required=True)
+        s.add_argument("--assets", help="素材根，默认数据目录下的 assets")
+        s.add_argument("--json")
     s = sub.add_parser("first-frame")
     s.add_argument("--data", required=True)
     s.add_argument("--t", type=float, default=0.0, help="首帧时刻（样片接在整期中间时写样片起点）")
@@ -506,11 +514,11 @@ def main(argv=None) -> None:
         s.add_argument("--to", type=float)
         s.add_argument("--json")
     a = p.parse_args(argv)
-    fn = {"first-frame": cmd_first_frame, "dry-wait": cmd_dry_wait, "silence": cmd_silence, "cuts": cmd_cuts,
+    fn = {"edges": check_cover, "tape": check_cover, "first-frame": cmd_first_frame, "dry-wait": cmd_dry_wait, "silence": cmd_silence, "cuts": cmd_cuts,
           "outro": cmd_outro, "dark-fill": cmd_dark_fill, "center-void": cmd_center_void}[a.cmd]
     try:
         r = fn(a)
-    except (FileNotFoundError, subprocess.CalledProcessError) as e:
+    except (FileNotFoundError, subprocess.CalledProcessError, VideoError) as e:
         fail(f"输入有误：{e}")
     r["passed"] = bool(r["passed"])
     print(("通过" if r["passed"] else "不通过") + " · " + r["check"] + " · " + r["detail"])

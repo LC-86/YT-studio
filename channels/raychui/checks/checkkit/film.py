@@ -6,17 +6,13 @@ from pathlib import Path
 
 import numpy as np
 
+from .caption_geometry import MIN_FRAMES as COVER_MIN_FRAMES, MIN_SHARE as COVER_SHARE
 from .empty import measure
 
 from . import video as V
 from .episode import FPS, Episode
 from .report import RuleResult
 from .rules import runs
-
-# 字幕胶带下站点内容占胶带面积超过 0.5%、连续 0.1 秒以上，算压住了（v11 全片是 0）。
-COVER_SHARE = 0.005
-COVER_MIN_FRAMES = 6
-
 
 def check_one_take(ep: Episode, video: Path, r: RuleResult, windows=None) -> V.VideoInfo:
     info = V.probe(video)
@@ -72,6 +68,10 @@ def check_caption_cover(ep: Episode, video: Path, assets: Path, r: RuleResult) -
                f"底下是站点 {_stations_under(ep, worst.frame, worst.tape)}）")
     seen = sum(1 for f in frames if f.tape)
     off = [f.frame for f in frames if f.mismatch]
+    if len(frames) != sum(active) or (any(active) and not seen):
+        if r.status == "pass":
+            r.status = "skipped"
+        r.notes.append("字幕比对未覆盖全部活动帧或未识别到胶带，需复核")
     if off:
         r.status = "skipped" if r.status == "pass" else r.status
         spans = "、".join(f"{a[0] / FPS:.2f}–{a[-1] / FPS:.2f}" for a in runs(off)[:5])
@@ -93,8 +93,14 @@ def check_film(ep: Episode, video: Path, assets: Path, results: list[RuleResult]
     check_one_take(ep, video, by_id["one-take"], None if full_compare else windows)
     caption = by_id["caption-safe-area"]
     if full_compare:
+        if caption.status == "manual":
+            caption.status = "pass"
         check_caption_cover(ep, video, assets, caption)
         return
+
+    if not caption.geometry_checked and caption.status == "pass":
+        caption.status = "skipped"
+        caption.notes.append("未做数据几何预检，字幕遮挡需复核")
 
     # 在数据和画面突变已标记的时刻抽检。截帧不能判定胶带下方内容。
     for t in times:

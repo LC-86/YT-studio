@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .caption_geometry import inspect_geometry
 from . import criteria as K
 from .episode import FPS, Episode, rect_area, rect_overlap
 from .reveals import find_reveals
@@ -254,12 +255,13 @@ def paper_layers(ep: Episode) -> RuleResult:
 
 
 def caption_safe_area(ep: Episode) -> RuleResult:
-    """数据部分：每句不超过三行。胶带下面压没压住站点内容要看成片，见 video.py。"""
+    """数据部分：每句不超过三行。并按站点元素外框预检胶带遮挡。"""
     r = RuleResult("caption-safe-area", 7, "字幕安全区沿用 v11，不被遮挡")
     for i, s in enumerate(ep.words["sentences"]):
         if len(s["lines"]) > K.CAPTION_MAX_LINES:
             text = " ".join(w["text"] for w in s["lines"][0])
             r.fail(s["start"], s["end"], f"words.json › sentences[{i}]：字幕 {len(s['lines'])} 行（“{text} …”），超出 v11 按 {K.CAPTION_MAX_LINES} 行定的字幕安全区")
+    inspect_geometry(ep, r)
     return r
 
 
