@@ -1,0 +1,55 @@
+{
+ "episode": "02-impeccable",
+ "channelHandle": "@raychuiai",
+ "checksums": [
+  "media.sha256"
+ ],
+ "settings": {
+  "categoryId": "28",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "license": "youtube",
+  "embeddable": true,
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false,
+  "hasPaidProductPlacement": false,
+  "notifySubscribers": true
+ },
+ "videos": [
+  {
+   "key": "long",
+   "file": "episodes/02-impeccable/full-v9/02-impeccable-full-p01-p65-v9.mp4",
+   "sha256": "674ca15cb047ee84e12a124089d603368bfaca2bcf12f9f6904ac7ed32220e4f",
+   "title": "Impeccable Skill Took an Hour. Plain AI Took 2 Minutes",
+   "description": "The Impeccable skill makes an AI coding agent like Claude Code or Codex design like a designer, so your landing page stops looking AI-made.\nSame brief, two results: a plain AI page in about 2 minutes, and an Impeccable page that took more than an hour. Here's what that hour buys.\n\n• The name test: swap the product name on an AI-generated website, and if the page still works for any company, it has the generic AI look people call AI slop.\n• 4 design checks for AI website design, borrowed from Don Norman, Robin Williams, Dieter Rams and Massimo Vignelli: does what it looks like, one clear hero, nothing without a job, made for these people.\n• How the Impeccable design skill works once installed in Claude Code or Codex: an interview before any code (4 questions, none about color), a PRODUCT.md file, and a direction borrowed from real life.\n• Why the skill rolls a die and reads a ban list (no card soup, no gradient text, no eyebrow labels) to avoid AI slop design, then runs two reviews with impeccable detect.\n• Is the Impeccable skill worth an hour? When the extra time pays off, and when a 2-minute page is fine.\n\nWatch next\n• Another skill that makes your AI ask questions before it builds: https://youtu.be/yrp9mIYF1zM\n• Make a Claude Code rule actually run every time with hooks: https://youtu.be/iRQZBdEWTuk\n• More breakdowns like this in the \"Claude Code & Codex Tips\" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ\n\nNew here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1\n\nChapters\n0:00 The Name Test for an AI-Made Page\n0:51 AI Design Tells Change Every Year\n2:01 Good Design in One Sentence, 4 Checks\n2:36 Check 1: Does What It Looks Like\n3:51 Check 2: One Clear Hero\n4:55 Check 3: Nothing Without a Job\n5:50 Check 4: Made for These People\n6:56 Why AI Gives You the Average Page\n7:16 Impeccable Skill: Interview Before Code\n8:40 A Lighthouse, a Die Roll, a Decision\n10:32 A Ban List and 2 Reviews\n11:38 Same Brief, Different Result?\n12:30 Is an Hour Worth It vs 2 Minutes?\n13:24 Turn Your Know-How Into a Skill\n\nSources\n• Impeccable, the open-source front-end design skill: https://github.com/pbakaus/impeccable and https://impeccable.style\n• Don Norman on affordance (The Design of Everyday Things), Robin Williams on contrast (The Non-Designer's Design Book), Dieter Rams (\"Less, but better\"), Massimo Vignelli (what is it, who is it for, where is it used). Their ideas are paraphrased.\n• The count of 67 AI design tells was the number on the Impeccable site at the time of capture; the list keeps changing.\n\nNotes\nThe two landing pages, the interview, the dice roll, the decision page and the timings are retold from one public test of the skill; they were described, not re-run for this video. Every web page, chat window and file on screen is an illustration recreated for this video (marked Illustration on screen), not a screenshot or recording. The 2-minute and more-than-an-hour timings are as reported by the tester.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#ImpeccableSkill #ClaudeCode #AICoding #AISlop",
+   "tags": [
+    "impeccable skill",
+    "impeccable",
+    "impeccable claude skill",
+    "impeccable design skill",
+    "impeccable skill tutorial",
+    "impeccable skill codex",
+    "claude code design skill",
+    "claude code frontend design",
+    "frontend design skill",
+    "ai website design",
+    "ai generated website design",
+    "avoid ai slop design",
+    "ai slop",
+    "claude skills design",
+    "vibe coding website design",
+    "claude code",
+    "ai coding",
+    "impeccable skillz",
+    "impecable skill"
+   ],
+   "publishAt": "2026-12-12T19:00:00Z",
+   "thumbnail": "episodes/02-impeccable/publish/thumb-a.png",
+   "captions": {
+    "file": "publish/02-impeccable.en.srt",
+    "language": "en",
+    "name": ""
+   }
+  }
+ ]
+}
