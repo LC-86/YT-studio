@@ -15,7 +15,7 @@ description: YT-studio 定调小样操作卡。分镜完成后出 5–8 张关�
 
 ## 出关键帧（5–8 张）
 
-- 挑：第 0 帧、第一个干货兑现、最密的一屏、一处接缝中间、一处读图停顿、片尾全景（小样没到片尾就用分镜草图代替并注明）。
+- 挑：第 0 帧、第一个干货兑现、最密的一屏、一处接缝中间、一处读图停顿、片尾全景（小样没到片尾就用单元级大纲的示意草图代替并注明）。定调前只有小样段有逐拍草图，见 `workflows/02-preview-gate.md` 第 1 节。
 - 单帧渲染：`npm run render -- --data <数据> --assets <素材根> --frames <帧>-<帧> --sequence --out <目录>`（不排队）。
 - 放 `RAYCHUI_TMP/<期名>-sample/frames/`，文件名写秒数；不进仓库。
 
@@ -26,7 +26,7 @@ description: YT-studio 定调小样操作卡。分镜完成后出 5–8 张关�
 
 ## 自审清单（全过才交主编）
 
-对照 profile「活基准」成片的同类时刻，逐条判「过 / 不过（哪一帧、哪样东西）」：
+对照 profile「活基准」成片的同类时刻（观感、层次、手帐质感看第二期样片 v9，结构看第一期 v8），并对照 `channels/raychui/guide/主编红线清单.md`，逐条判「过 / 不过（哪一帧、哪样东西）」：
 
 1. **固定基因**：小炸是动作库原样的潦草涂鸦；手帐纸面质感；全程一个镜头没有硬切；（含片尾时）全景后小炸跳出说结束语。
 2. **首帧**：不堆（≤ 4 件）、不空、有结构，主焦点在中间一圈（画面底线 V01）。
@@ -38,8 +38,10 @@ description: YT-studio 定调小样操作卡。分镜完成后出 5–8 张关�
 8. **声音**：音效疏密和电平符合 profile「频道声音」，没有冷场或干等。
 9. **一眼像频道**：和活基准并排看，像同一个频道。
 
-再跑 `check look --data <小样数据> --pacing --video <小样.mp4>` 和 `storyboard verify`（小样范围），退出码 0。
+10. **主编红线**：《主编红线清单》R1–R14 一条都没踩。
+
+再跑 `check look --data <小样数据> --pacing --video <小样.mp4>` 和 `storyboard verify`（小样范围），退出码 0。全过后交异模型审片 Agent（`orca orchestration worker-start --agent codex`），做法见 `channels/raychui/guide/异模型审片.md`；它判「需返修」就先改。
 
 ## 交主编
 
-用 `skills/yt-review-desk/SKILL.md` 登记小样，登记说明里附关键帧目录。主编定调通过后，小样 mp4 和关键帧留在 `RAYCHUI_TMP` 直到整片通过，再删。
+用 `skills/yt-review-desk/SKILL.md` 登记小样（`--ticket` 取期目录 README 的「审片票号」），登记说明里附关键帧目录和异模型审片证据目录。主编定调通过后，小样 mp4 和关键帧留在 `RAYCHUI_TMP` 直到整片通过，再删。
