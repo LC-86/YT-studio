@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "id": "cad88315-13d9-4bd4-b9f3-3b57beac5e73",
+  "sha256": "2477066eb004c64b5ff5c0cd2e7caf21ff4cacd55b3e2e461530c0d8a49003f5",
+  "fps": 60,
+  "duration": 877.8,
+  "frameCount": 52668,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-11T10:28:59.888Z",
+  "openedAt": "2026-12-11T10:27:36.587Z",
+  "annotations": [
+    {
+      "id": "5c6bf359-5a51-49e8-be6e-2db87b84b503",
+      "startFrame": 51867,
+      "startSeconds": 864.45,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": null,
+      "text": "为什么最后又出现这个路线图的线，这里之前明确过不显示的",
+      "destination": "this-episode",
+      "spokenSentence": null,
+      "carriedFrom": null,
+      "context": {
+        "station": "A",
+        "camera": {
+          "index": 114,
+          "kind": "hold",
+          "from": 861.133,
+          "to": 877.795
+        },
+        "zigAction": null,
+        "visible": [
+          "A-card1-ring",
+          "A-card3-ring",
+          "A-card2-ring",
+          "A-guide",
+          "E-question",
+          "E-eyepath",
+          "E-equals",
+          "E-title3",
+          "E-title2",
+          "E-title1",
+          "E-icons",
+          "E-guides",
+          "E-guides-nt",
+          "E-card3",
+          "E-card2",
+          "E-card1",
+          "E-frame",
+          "news-headline",
+          "news-headline-key",
+          "news-sheet",
+          "C-squares",
+          "williams-contrast-ring",
+          "williams-note",
+          "williams-name",
+          "williams-cover",
+          "N-trail",
+          "N-trail-trail",
+          "N-trail-trail-img",
+          "A-backing",
+          "A-backing-n0",
+          "A-backing-n1",
+          "A-generic",
+          "A-price",
+          "A-price-price",
+          "A-price-price-shadow",
+          "A-price-price-img",
+          "A-generic-print-shadow",
+          "A-generic-nightwatch",
+          "A-generic-nightwatch-img",
+          "A-generic-tape-1"
+        ],
+        "recent": [],
+        "inRect": [],
+        "elementPaths": {}
+      },
+      "screenshot": "review-2477066eb004-cad88315-13d9-4bd4-b9f3-3b57beac5e73-01.png"
+    }
+  ],
+  "previousReviewId": "e626976e-1e53-4e56-9300-1b84286c875a",
+  "previousReviewIds": [
+    "e626976e-1e53-4e56-9300-1b84286c875a"
+  ],
+  "recheck": [
+    {
+      "annotationId": "4245737d-6058-4460-9c1e-bf4a6a31e5ae",
+      "text": "这几个年代的网页显示颜色是不是不对，怎么都成灰白的了，这里需要重新检查",
+      "startFrame": 4202,
+      "response": "1:10 站 B1：三个年代网页改回彩色印——2022 紫色渐变加霓虹发光按钮，2025 暖米纸配衬线斜体，2026 粗黑边框、硬投影和彩色贴纸；根子是旧 T4 灰白双色印（make_b2.print_b2），已改成保留原配色的彩色印样，全片同一套印法一并恢复。",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "f740599e-81de-4c85-88d2-ac2801b2dd6f",
+      "text": "都是同样的问题，现在画面中没有了色彩的设计和搭配",
+      "startFrame": 5617,
+      "response": "1:33 站 B3：五张风格示范卡（Journeys / Make ideas tactile / MUSIC MADE CLEAR / See the patterns / Every brick has a place）各自恢复原有配色；同时全片所有网页、示范卡、示意页（开场页、AI 落地页、Lumina、MediAI 改科技蓝、耳机页、夜空等）都按彩色印重出，保留纸纹、撕边、投影和胶带。",
+      "result": "resolved"
+    },
+    {
+      "annotationId": "a864402a-9179-42d1-99d4-7d9d26a2bd1d",
+      "text": "浏览器左上角的按钮也是没有颜色的了，又是重复的错误",
+      "startFrame": 39325,
+      "response": "10:55 站 A：Nightwatch 浏览器框三点改回标准 #FF5F56 / #FFBD2E / #27C93F；全片其余带顶栏的窗口（terminal、impeccable、Claude Code/Codex、decision.html，原是中黑空心圈）也一律改成实心红黄绿。",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 18,
+  "registrationId": "reg-18-2477066eb004"
+}
