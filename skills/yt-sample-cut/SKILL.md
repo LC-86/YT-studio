@@ -38,7 +38,7 @@ description: YT-studio 定调小样操作卡。分镜完成后出 5–8 张关�
 8. **声音**：音效疏密和电平符合 profile「频道声音」，没有冷场或干等。
 9. **一眼像频道**：和活基准并排看，像同一个频道。
 
-10. **主编红线**：《主编红线清单》R1–R14 一条都没踩。
+10. **主编红线**：《主编红线清单》R1–R16 一条都没踩。
 
 再跑 `check look --data <小样数据> --pacing --video <小样.mp4>` 和 `storyboard verify`（小样范围），退出码 0。全过后交异模型审片 Agent（`orca orchestration worker-start --agent codex`），做法见 `channels/raychui/guide/异模型审片.md`；它判「需返修」就先改。
 
