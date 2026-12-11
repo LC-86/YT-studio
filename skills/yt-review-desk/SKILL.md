@@ -20,6 +20,8 @@ npm run register -- --video <成片绝对路径> --ticket <票号> \
   [--word-timing <words.json>] [--episode-data <期目录>/data] [--context-index <context.json>]
 ```
 
+**票号从哪来**：每期开期时在 `LC-86/YT-studio` 开 1 个 GitHub Issue（`docs/agents/issue-tracker.md`），Issue 编号就是票号，写进期目录 README 的「**审片票号**：#<号>」一行；本期小样、整片、返修都用这一个号。登记前先读 README 这一行，没有就先开 Issue 写上再登记，不临时编号。
+
 成功时第一行是 `登记标识：reg-<票号>-<校验值前 12 位>`。给主编只说一句：**打开工作台**（定调小样就说「看本期定调小样」）。
 
 ## 读意见
