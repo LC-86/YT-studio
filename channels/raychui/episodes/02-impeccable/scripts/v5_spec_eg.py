@@ -34,15 +34,15 @@ a = strip("F-rams", 700, 180, [R("quote", "Less, but " + HW("better.", "hl-bette
 a.hl("hl-better")
 
 # F-mini：淡复印小样页（标题、一句说明、一个按钮——都画成字块，不写字）；贴纸 6 张做 3 帧贴满、3 帧撕掉；核心圈、问号贴纸各一层
-a = Asset("F-mini", 390, 637, box=[5670, 4283, 6060, 4920], screen=["Illustration"], nature="示意（淡复印小样页）")
+a = Asset("F-mini", 390, 637, box=[5670, 4283, 6060, 4920], screen=["Illustration"], nature="示意（彩色小样页）")
 a.page("page", "<div style='position:absolute;inset:0;background:#fff'></div>"
        "<div class='abs' style='left:30px;top:70px;width:240px;height:26px;border-radius:6px;background:#1B2A4A'></div>"
        "<div class='abs' style='left:30px;top:110px;width:200px;height:26px;border-radius:6px;background:#1B2A4A'></div>"
        "<div class='abs' style='left:30px;top:162px;width:250px;height:10px;border-radius:5px;background:#9CA3AF'></div>"
        "<div class='abs' style='left:30px;top:182px;width:210px;height:10px;border-radius:5px;background:#9CA3AF'></div>"
-       "<div class='abs' style='left:30px;top:226px;width:150px;height:46px;border-radius:10px;background:#1B2A4A'></div>"
+       "<div class='abs' style='left:30px;top:226px;width:150px;height:46px;border-radius:10px;background:#2563EB'></div>"
        "<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>",
-       css=BASE_CSS, ink="faded", seed=702, group="base")
+       css=BASE_CSS, ink="dark", seed=702, group="base")
 STK = [(40, 300, CORAL, "SALE!"), (190, 330, HL, "NEW"), (90, 420, "#D3B68A", "HOT"), (230, 450, CORAL, "★"), (50, 530, HL, "WOW"), (200, 540, INK, "50%")]
 
 
@@ -75,21 +75,21 @@ a = strip("F-rule", 1120, 90, [R("t", "Can't say what it's for? " + HW("Delete i
           screen=["Can't say what it's for? Delete it."], box=[6540, 4275, 7660, 4365])
 a.hl("hl-delete")
 
-a = Asset("F-phones", 620, 539, box=[6540, 4398, 7160, 4937], screen=["Illustration"], nature="示意（淡复印耳机商品页，自己生成）")
+a = Asset("F-phones", 620, 539, box=[6540, 4398, 7160, 4937], screen=["Illustration"], nature="示意（彩色耳机商品页，自己生成）")
 a.page("page", f"""<div style='position:absolute;inset:0;background:#fff'></div>
-<svg class='abs' style='left:30px;top:40px' width='250' height='250' viewBox='0 0 190 190'><rect width='190' height='190' rx='12' fill='#F1F3F6'/>
- <path d='M45 110 V90 a50 50 0 0 1 100 0 V110' fill='none' stroke='#1B2A4A' stroke-width='9' stroke-linecap='round'/>
- <rect x='32' y='100' width='30' height='52' rx='12' fill='#1B2A4A'/><rect x='128' y='100' width='30' height='52' rx='12' fill='#1B2A4A'/></svg>
+<svg class='abs' style='left:30px;top:40px' width='250' height='250' viewBox='0 0 190 190'><rect width='190' height='190' rx='12' fill='#FDEBD9'/>
+ <path d='M45 110 V90 a50 50 0 0 1 100 0 V110' fill='none' stroke='#2F4A6D' stroke-width='9' stroke-linecap='round'/>
+ <rect x='32' y='100' width='30' height='52' rx='12' fill='#E2683C'/><rect x='128' y='100' width='30' height='52' rx='12' fill='#E2683C'/></svg>
 <div class='abs' style='left:310px;top:60px;width:200px;height:20px;border-radius:5px;background:#3B4252'></div>
 <div class='abs' style='left:310px;top:92px;width:150px;height:20px;border-radius:5px;background:#3B4252'></div>
 <div class='abs' style='left:310px;top:140px;font:800 30px Inter;color:#1B2A4A'>$</div>
 <div class='abs' style='left:336px;top:148px;width:70px;height:18px;border-radius:4px;background:#8E949E'></div>
 <div class='abs' style='left:310px;top:200px;width:200px;height:9px;border-radius:5px;background:#C2C7CF'></div>
 <div class='abs' style='left:310px;top:218px;width:170px;height:9px;border-radius:5px;background:#C2C7CF'></div>
-<div class='abs' style='left:310px;top:258px;width:170px;height:48px;border-radius:10px;background:#1B2A4A'></div>
+<div class='abs' style='left:310px;top:258px;width:170px;height:48px;border-radius:10px;background:#E2683C'></div>
 <div class='abs' style='left:30px;top:330px;width:480px;height:9px;border-radius:5px;background:#D5D9E0'></div>
 <div class='abs' style='left:30px;top:350px;width:420px;height:9px;border-radius:5px;background:#D5D9E0'></div>
-<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>""", css=BASE_CSS, ink="faded", seed=705)
+<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>""", css=BASE_CSS, ink="dark", seed=705)
 
 # F-attn：中黑细框竖条，填充（小炸橘，T8）从底边对齐缩短三档，百分比各一层
 a = Asset("F-attn", 440, 539, box=[7220, 4398, 7660, 4937], screen=["attention", "100%", "40%", "32%", "(illustration)"], nature="示意图")
@@ -300,7 +300,7 @@ for k, w in enumerate(("positioning", "audience", "state of mind")):
 
 # G-medai：深色主角页 B2 印刷（印样深色 ≤ 62%），3D 人体 4 帧、99% 横幅一层、淡复印版
 MEDAI_CSS = """
-.md{position:absolute;inset:0;background:linear-gradient(180deg,#10151F 0,#10151F 420px,#D5DBE6 420px);color:#E6E9EF}
+.md{position:absolute;inset:0;background:linear-gradient(180deg,transparent 420px,#DCE9FB 420px),linear-gradient(160deg,#0B3D91,#1565D8 55%,#0E4FB8);color:#F3F8FF}
 """
 
 
@@ -309,7 +309,7 @@ def body3d(rot):
     s = abs(math.cos(rot))
     cx = 160
     sk = f"transform='translate({cx} 0) scale({max(s, 0.35):.2f} 1) translate({-cx} 0)'"
-    return (f"<svg class='abs' style='left:400px;top:60px' width='320' height='380' viewBox='0 0 320 380'><g {sk} fill='none' stroke='#9FB7D9' stroke-width='3'>"
+    return (f"<svg class='abs' style='left:400px;top:60px' width='320' height='380' viewBox='0 0 320 380'><g {sk} fill='none' stroke='#7DE3FF' stroke-width='3'>"
             f"<ellipse cx='160' cy='50' rx='30' ry='36'/><path d='M110 100 Q160 84 210 100 L222 230 L196 236 L190 370 L166 370 L160 250 L154 370 L130 370 L124 236 L98 230 Z'/>"
             f"<path d='M110 100 L70 210 M210 100 L250 210' stroke-width='3'/><ellipse cx='160' cy='160' rx='46' ry='12' opacity='.6'/><ellipse cx='160' cy='220' rx='40' ry='10' opacity='.6'/></g></svg>")
 
@@ -318,12 +318,12 @@ def medai_page(rot=0.0, banner=False, show_body=True):
     return f"""<div class='md'>
 <div class='abs row' style='left:26px;top:18px;gap:9px'><div style='width:22px;height:22px;border-radius:50%;border:3px solid #E6E9EF'></div><div style='font:800 21px Inter'>MediAI</div></div>
 <div class='abs' style='left:26px;top:90px;width:360px;font:800 34px/1.1 Inter'>Your health, powered by AI</div>
-<div class='abs' style='left:26px;top:180px;width:320px;height:9px;border-radius:5px;background:#7A8496'></div>
-<div class='abs' style='left:26px;top:198px;width:260px;height:9px;border-radius:5px;background:#7A8496'></div>
-<div class='abs' style='left:26px;top:236px;width:150px;height:42px;border-radius:9px;background:#DCE2EC'></div>
-<div class='abs' style='left:26px;top:310px;width:340px;height:110px;border-radius:10px;background:#D5DBE6'></div>
+<div class='abs' style='left:26px;top:180px;width:320px;height:9px;border-radius:5px;background:#8FB8F5'></div>
+<div class='abs' style='left:26px;top:198px;width:260px;height:9px;border-radius:5px;background:#8FB8F5'></div>
+<div class='abs' style='left:26px;top:236px;width:150px;height:42px;border-radius:9px;background:#22D3EE'></div>
+<div class='abs' style='left:26px;top:310px;width:340px;height:110px;border-radius:10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35)'></div>
 {body3d(rot) if show_body else ''}
-<div class='abs' style='left:26px;top:432px;font:600 13px Inter;color:#2B3145'>hypothetical · Illustration</div></div>"""
+<div class='abs' style='left:26px;top:432px;font:600 13px Inter;color:#1E3A6E'>hypothetical · Illustration</div></div>"""
 
 
 a = Asset("G-medai", 740, 539, box=[10220, 2848, 10960, 3387], screen=["MediAI", "99% AI accuracy", "hypothetical · Illustration"],

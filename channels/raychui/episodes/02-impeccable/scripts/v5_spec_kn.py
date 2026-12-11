@@ -262,12 +262,12 @@ strip("M-v1", 570, 147, [R("t", "worth an hour: homepage, landing page, first im
       screen=["worth an hour: homepage, landing page, first impression"], box=[3310, 5890, 3880, 6037], pad=(18, 12, 18, 12))
 strip("M-v2", 550, 147, [R("t", "two minutes is fine: internal tools", 1, size=38)], seed=1462, screen=["two minutes is fine: internal tools"],
       box=[3910, 5890, 4460, 6037], pad=(18, 12, 18, 12))
-a = Asset("M-simple", 510, 392, box=[3930, 5473, 4440, 5865], screen=["Illustration"], nature="示意（淡复印示意页，自己生成）")
+a = Asset("M-simple", 510, 392, box=[3930, 5473, 4440, 5865], screen=["Illustration"], nature="示意（彩色示意页，自己生成）")
 a.page("page", "<div style='position:absolute;inset:0;background:#fff'></div>"
        "<div class='abs' style='left:24px;top:22px;width:160px;height:18px;border-radius:4px;background:#1B2A4A'></div>"
        + "".join(f"<div class='abs' style='left:24px;top:{70 + 40 * k}px;width:390px;height:28px;border-radius:5px;border:1.5px solid #C9CED6'></div>" for k in range(4))
-       + "<div class='abs' style='left:24px;top:240px;width:120px;height:34px;border-radius:7px;background:#1B2A4A'></div>"
-       + "<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>", css=BASE_CSS, ink="faded", seed=1471)
+       + "<div class='abs' style='left:24px;top:240px;width:120px;height:34px;border-radius:7px;background:#2563EB'></div>"
+       + "<div class='tag br' style='right:8px;bottom:8px;font-size:9px;padding:2px 5px'>Illustration</div>", css=BASE_CSS, ink="dark", seed=1471)
 a = Asset("M-ok", 180, 66, box=[4280, 5440, 4460, 5506], screen=["decent ✓"], nature="珊瑚色小贴纸")
 a.add(DIV("ok", 4, 4, 172, 58, T("ok", 0, 0, 172, 58, "decent ✓", size=30, align="center", color="#FFF7E6"),
           f"background:{CORAL};border:4px solid #fff;outline:2px solid {INK};border-radius:12px;transform:rotate(3deg)"))
@@ -324,45 +324,4 @@ for f in range(3):
 strip("N-tomorrow", 405, 240, [R("l1", "today: Impeccable", 1, size=40), R("l2", "tomorrow: something else", 1, size=40)], seed=1581,
       screen=["today: Impeccable", "tomorrow: something else"], box=[1710, 1840, 2115, 2080], pad=(22, 20, 22, 20))
 
-# N-trail：全景里淡淡画出小炸一路走过、飞过的路线。路线点照《全片制作卡.md》4.1 节每次移动的小炸起止点连成；
-# 显示框 10800×5400，0.16 倍下线宽约 3 像素 → 显示线宽 19；成图按 0.25 倍（显示 4 像素 = 成图 1 像素）
-TRAIL_BOX = (700, 900, 11500, 6300)
-
-
-def trail_points():
-    card = (EP / "storyboard/全片制作卡.md").read_text()
-    sec = card[card.index("### 4.1"):card.index("### 4.2")]
-    pts = []
-    for line in sec.splitlines():
-        cells = line.split("|")
-        if len(cells) < 7:
-            continue
-        for m in re.finditer(r"（(\d+), (\d+)）→（(\d+), (\d+)）", cells[6]):
-            p1, p2 = (int(m[1]), int(m[2])), (int(m[3]), int(m[4]))
-            if not pts or pts[-1] != p1:
-                pts.append(p1)
-            pts.append(p2)
-    return pts
-
-
-def trail(W, H):
-    s = W / (TRAIL_BOX[2] - TRAIL_BOX[0])
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    pts = [((x - TRAIL_BOX[0]) * s, (y - TRAIL_BOX[1]) * s) for x, y in trail_points()]
-    col = (217, 119, 87, 200)
-    dash, gap = 60 * s, 45 * s
-    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-        L = math.hypot(x2 - x1, y2 - y1)
-        t = 0.0
-        while t < L:
-            t2 = min(L, t + dash)
-            d.line([(x1 + (x2 - x1) * t / L, y1 + (y2 - y1) * t / L), (x1 + (x2 - x1) * t2 / L, y1 + (y2 - y1) * t2 / L)], fill=col, width=max(1, round(19 * s)))
-            t = t2 + gap
-    return im
-
-
-a = Asset("N-trail", TRAIL_BOX[2] - TRAIL_BOX[0], TRAIL_BOX[3] - TRAIL_BOX[1], box=list(TRAIL_BOX), nature="珊瑚色细虚线路线图（按 4.1 节小炸起止点连成）")
-a.scale = 0.25
-a.note = "成图按 0.25 倍（显示 4 像素 = 成图 1 像素），只在 0.16 倍全景里用；点列照制作卡 4.1 节小炸那一列"
-a.pil("trail", trail, role="路线（细虚线）")
+# N-trail（全景珊瑚虚线路线图）v9 起删除：片尾全景不画路线（主编审 v8 退回，红线 R7）

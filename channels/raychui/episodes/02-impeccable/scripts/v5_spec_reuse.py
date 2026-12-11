@@ -76,8 +76,8 @@ def find_color(im, rgb, tol=40):
     return (xs.mean(), ys.mean(), max(np.ptp(xs), np.ptp(ys))) if len(xs) else None
 
 
-def pulse(name, seed, rgb, scale, alpha, crop=None):
-    """在原图里找到那个彩色圆点，叠一层放大/变淡的光晕（印成中黑两色前的颜色位置），和底图同框对齐"""
+def pulse(name, seed, rgb, scale, alpha, crop=None, glow=(34, 197, 94)):
+    """在原图里找到那个彩色圆点，叠一层放大/变淡的同色光晕（默认状态灯绿），和底图同框对齐"""
     def fn(W, H):
         src = Image.open(V4 / f"{name}.png").convert("RGBA")
         if crop:
@@ -91,7 +91,7 @@ def pulse(name, seed, rgb, scale, alpha, crop=None):
             r = max(6, d / 2 * scale) * s
             dr = ImageDraw.Draw(out)
             X, Y = ox + cx * s, oy + cy * s
-            dr.ellipse((X - r, Y - r, X + r, Y + r), fill=(217, 119, 87, round(255 * alpha)))
+            dr.ellipse((X - r, Y - r, X + r, Y + r), fill=(*glow, round(255 * alpha)))
             out = out.filter(ImageFilter.GaussianBlur(r * 0.25))
         return out
     return fn
@@ -120,10 +120,10 @@ def year_page(year):
 for year, box, seed in (("2022", [700, 1850, 1060, 2250], 1601), ("2025", [520, 1850, 880, 2250], 1602), ("2026", [910, 1850, 1270, 2250], 1603)):
     a = Asset(f"B1-{year}", 360, 400, box=box, screen=(["VOL. III · ESSAYS"] if year == "2025" else []) + ["Build faster with intelligent workflows", "Illustration"],
               nature=f"示意（v4 B1-{year}.png 的样页部分改成竖版淡复印件，同一示例标题）")
-    a.page("page", year_page(year), css=BASE_CSS, ink="faded", seed=seed)
+    a.page("page", year_page(year), css=BASE_CSS, ink="dark", seed=seed)  # v8：三个年代的网页是主角，彩色印
     if year == "2026":
-        a.add(SVG("border", 360, 400, f"<rect x='44' y='176' width='264' height='88' fill='none' stroke='#5E5850' stroke-width='6'/>"
-                  + path("M308 182 L314 182 L314 270 L50 270 L50 264", "#5E5850", 6)))
+        a.add(SVG("border", 360, 400, f"<rect x='44' y='176' width='264' height='88' fill='none' stroke='#111' stroke-width='6'/>"
+                  + path("M308 182 L314 182 L314 270 L50 270 L50 264", "#111", 6)))
         a.html("border", role="粗边框（单独一层，按描线画出）")
 
 a = Asset("B1-cyan", 670, 210, box=[2145, 2190, 2815, 2400], screen=["2022", "purple gradient + bright cyan", "Illustration"], nature="示意（v4 B1-cyan.png，B2 两色印）")

@@ -1998,6 +1998,7 @@ def build_layout(board):
 
     for name, (x0, y0, x1, y1), names in table:
         code = STATION_CODE[name]
+        names = [n for n in names if n != "—"]  # 全景：v9 起是空站（删了 N-trail 路线图），只留区域给检查判定小炸所在站
         origin = (x0, y0)
         els = []
         if code == "O":
@@ -2040,7 +2041,7 @@ def build_layout(board):
     for st in stations:
         for e in st["elements"]:
             name_kids(e, e.get("id"))
-    # 全景路线压在最底下
+    # 全景空站排最前（原来压最底下的路线图已删）
     stations.sort(key=lambda s: 0 if s["id"] == "PAN" else 1)
     cur = json.loads((EP / "source" / "layout.src.json").read_text())
     layout = {"version": 1, "canvas": cur["canvas"], "decor": [], "stations": stations}

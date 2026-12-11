@@ -23,48 +23,7 @@
     "width": 10800,
     "height": 5400
    },
-   "elements": [
-    {
-     "type": "group",
-     "id": "N-trail",
-     "x": 0,
-     "y": 0,
-     "width": 10800,
-     "height": 5400,
-     "wipe": {
-      "keys": [
-       {
-        "t": 861.76,
-        "v": 0
-       },
-       {
-        "t": 863.76,
-        "v": 1
-       }
-      ]
-     },
-     "children": [
-      {
-       "type": "group",
-       "id": "N-trail-trail",
-       "x": 0,
-       "y": 0,
-       "width": 10800,
-       "height": 5400,
-       "children": [
-        {
-         "type": "image",
-         "id": "N-trail-trail-img",
-         "src": "episodes/02-impeccable/assets-v5/N-trail/trail.png",
-         "x": 0,
-         "y": 0,
-         "width": 10800
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "elements": []
   },
   {
    "id": "A",

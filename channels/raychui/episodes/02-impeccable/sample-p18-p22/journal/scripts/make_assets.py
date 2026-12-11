@@ -81,7 +81,7 @@ CHEV = ("<svg width='9' height='12' viewBox='0 0 9 12'><path d='M7 1 L2 6 L7 11'
 def browser(w, h, inner, url="example.com", page_bg="#fff"):
     """浏览器窗口：上面 34 像素的标题栏（红黄绿三点、前进后退、带锁的地址栏），下面是页面"""
     return f"""<div class='bwin' style='width:{w}px;height:{h}px;background:{page_bg}'>
-<div class='bbar'><span class='d' style='background:#EC6A5E'></span><span class='d' style='background:#F4BF4F'></span><span class='d' style='background:#61C554'></span>
+<div class='bbar'><span class='d' style='background:#FF5F56'></span><span class='d' style='background:#FFBD2E'></span><span class='d' style='background:#27C93F'></span>
  <div class='nav'>{CHEV}</div><div class='url'>{LOCK}<span>{url}</span></div><div class='more'><i></i><i></i><i></i></div></div>
 <div class='abs' style='left:0;top:34px;width:{w}px;height:{h - 34}px;overflow:hidden'>{inner}</div></div>"""
 

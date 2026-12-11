@@ -7,8 +7,8 @@ B2 在 B「复印拼贴」上重新设计，主编的两条要求：
 - 不用死黑：所有黑都用 A「编辑台」的中黑 #26231F（make_art.py 的 INK_A、build.py 里 A 的 ink）。
 - 报纸回到上一版（手帐版）的配色：新闻纸底 #EFE9D8 + 颗粒 + 泛黄、红栏标、灰字块，只把字的黑换成中黑。
 其余素材跟着报纸统一成一套：
-- 网页、AI 功能区印在暖白纸上（中黑 → 暖白两色，带轻颗粒，不压出死黑）。
-- 只有主角网页是深色；开头 3 秒背后两张换掉名字的网页印成淡复印件，退到后面。
+- 网页、AI 功能区印在暖白纸上：v8 起保留网页自己的配色（T4 灰白双色印已废除），只加纸色、轻颗粒，暗部抬到中黑不出死黑。
+- 只有主角网页是深色；开头 3 秒背后两张换掉名字的网页印成淡印（颜色仍在，降饱和、提亮），退到后面。
 - B 的黑卡纸衬底换成牛皮纸，纸条换成新闻纸，长尾夹、铅笔、星星贴纸换成中黑。
 底图 HTML、撕边、投影都沿用 make_art.py 和手帐版的画法，只改颜色。
 """
@@ -45,19 +45,31 @@ KRAFT = "#D3B68A"             # 牛皮纸衬底
 
 
 def print_b2(im: Image.Image, seed: int, ink=INK, paper=PAPER, grain=0.035) -> Image.Image:
-    """暖白纸上的两色印：色阶同 A 的单色墨印（暗部抬 3%，不出死黑），再加 B 的复印颗粒和大块浓淡，但不压硬反差"""
+    """彩色印样（v8 起，T4 灰白双色印已废除）：保留网页自己的配色，只做手帐纸感——
+    每个通道乘暖白纸色、暗部抬到中黑（不出死黑，颜色略带纸的暖），再加轻颗粒、大块浓淡和零星墨粉点。
+    ink=FADED 时是「退到后面」的淡印：颜色仍在，只降一点饱和度、往纸色提亮，绝不抽成灰。"""
     rng = np.random.default_rng(seed)
-    L = ma._lum(im)
-    L = 0.03 + 0.97 * np.clip((L - 0.06) / (0.90 - 0.06), 0, 1) ** 0.95
-    h, w = L.shape
+    a = np.asarray(im.convert("RGBA"), np.float32)
+    rgb, alpha = a[..., :3] / 255, im.split()[-1]
+    faded = tuple(ink) == tuple(FADED)
+    lum = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])[..., None]
+    sat = 0.72 if faded else 0.97
+    rgb = np.clip(lum + (rgb - lum) * sat, 0, 1)
+    if faded:
+        rgb = 0.22 + 0.78 * rgb
+    h, w = rgb.shape[:2]
     blot = Image.fromarray((rng.random((h // 8 + 1, w // 8 + 1)) * 255).astype(np.uint8)).resize((w, h), Image.BILINEAR)
-    blot = (np.asarray(blot.filter(ImageFilter.GaussianBlur(24)), np.float32) / 255 - 0.5) * 0.08
-    L = np.clip(L + rng.normal(0, grain, L.shape) + blot, 0, 1)
-    sp = rng.random(L.shape)
-    L[sp < 0.0006] = 0.0                      # 零星墨粉点（中黑）
-    L[(sp > 0.9988) & (L < 0.35)] += 0.30      # 暗部零星掉色
-    out = ma._compose(np.clip(L, 0, 1), ink, paper, im.split()[-1])
-    return out.filter(ImageFilter.GaussianBlur(0.45))
+    blot = (np.asarray(blot.filter(ImageFilter.GaussianBlur(24)), np.float32) / 255 - 0.5) * 0.06
+    n = (rng.normal(0, grain * 0.8, (h, w)) + blot)[..., None]
+    rgb = np.clip(rgb + n, 0, 1)
+    sp = rng.random((h, w))
+    ink_, paper_ = np.array(INK, np.float32), np.array(paper, np.float32)
+    lum = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])[..., None]
+    out = rgb * paper_ + ink_ * (1 - lum) ** 3   # 白落在暖白纸上；只有暗部抬到中黑，饱和色（红黄绿三点）基本不变
+    out[sp < 0.0004] = ink_                     # 零星墨粉点（中黑）
+    o = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    o.putalpha(alpha)
+    return o.filter(ImageFilter.GaussianBlur(0.45))
 
 
 def inked(body: str) -> str:
