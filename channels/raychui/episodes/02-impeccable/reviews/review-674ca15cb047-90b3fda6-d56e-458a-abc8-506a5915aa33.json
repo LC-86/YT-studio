@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "90b3fda6-d56e-458a-abc8-506a5915aa33",
+  "sha256": "674ca15cb047ee84e12a124089d603368bfaca2bcf12f9f6904ac7ed32220e4f",
+  "fps": 60,
+  "duration": 877.8,
+  "frameCount": 52668,
+  "verdict": "approved",
+  "submittedAt": "2026-12-11T14:48:19.379Z",
+  "openedAt": "2026-12-11T14:47:53.441Z",
+  "annotations": [],
+  "previousReviewId": "cad88315-13d9-4bd4-b9f3-3b57beac5e73",
+  "previousReviewIds": [
+    "cad88315-13d9-4bd4-b9f3-3b57beac5e73"
+  ],
+  "recheck": [
+    {
+      "annotationId": "5c6bf359-5a51-49e8-be6e-2db87b84b503",
+      "text": "为什么最后又出现这个路线图的线，这里之前明确过不显示的",
+      "startFrame": 51867,
+      "response": "已从脚本与 layout.json 彻底删除 N-trail 珊瑚色虚线路线图，片尾全景干净无路线。",
+      "result": "resolved"
+    }
+  ],
+  "ticket": 18,
+  "registrationId": "reg-18-674ca15cb047"
+}
