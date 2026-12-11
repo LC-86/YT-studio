@@ -30,7 +30,7 @@ ZH = [
  "屏显：清单示意（Illustration，非实测）：P1 + `/impeccable harden`；P2 + `/impeccable distill`"),
 (None, "Impeccable 还有第二个检查指令，叫 audit。区别是：critique 站在用户这边，问这个站到底好不好用；audit 站在工程师这边，问代码写得对不对：手机上会不会跑版？加载慢不慢？颜色对比度够不够看清？简单说，critique 查的是体验，并拿你的页面去对 AI 设计习惯清单；audit 更像无障碍检查。",
  "屏显：同一页两半：左 critique（用户视角）右 audit（手机跑版 / 加载 / 对比度 / Accessibility）"),
-(None, "两者分工清楚。但实际用时，先跑 critique，再跑 audit。先修用户头几秒就能感受到的问题，这永远排第一。", "屏显：① critique → ② audit 编号贴"),
+(None, "两者分工清楚。但实际用时，先从 critique 开始。先修用户头几秒就能感受到的问题，这永远排第一。", "屏显：① critique 编号贴顶到前面，audit 退后（可选）"),
 ("（片中订阅句 S2）", "看这个视频的大多数人还没订阅。想看下一期拆解，点一下就行。", "屏显：角落小订阅贴纸"),
 ("U2 · 阶段二：分科对症修 + live（3:54–6:51）",
  "第二阶段：修。你手里有清单了。最诱人的做法是把整张贴回去说「全部帮我改好」。别这样。", "屏显：「Fix all of this」便签被划掉"),
@@ -73,14 +73,21 @@ ZH = [
 (None, "所以下次 AI 做的页面感觉不对，别再重写 prompt。先 critique，再把每个问题交给对的专科，然后把修法写下来。", ""),
 (None, "你现在用 AI 做前端设计是怎么处理的？在评论里告诉我。", "接固定结束语（片尾全景）"),
 ]
-if len(ZH) != len(paras):
-    sys.exit(f"段数不符：配音稿 {len(paras)} 段，回译 {len(ZH)} 段")
-out = []
-for i, (p, (head, zh, vis)) in enumerate(zip(paras, ZH), 1):
-    if head:
-        out.append(f"### {head}\n")
-    out.append(f"**P{i:02d}**（{len(p.split())} 词）中文回译：{zh}\n")
-    out.append("```text\n" + p + "\n```\n")
-    if vis:
-        out.append(f"画面：{vis}\n")
-print("\n".join(out))
+
+
+def main():
+    if len(ZH) != len(paras):
+        sys.exit(f"段数不符：配音稿 {len(paras)} 段，回译 {len(ZH)} 段")
+    out = []
+    for i, (p, (head, zh, vis)) in enumerate(zip(paras, ZH), 1):
+        if head:
+            out.append(f"### {head}\n")
+        out.append(f"**P{i:02d}**（{len(p.split())} 词）中文回译：{zh}\n")
+        out.append("```text\n" + p + "\n```\n")
+        if vis:
+            out.append(f"画面：{vis}\n")
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()
