@@ -15,22 +15,22 @@ Watch next
 New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
 
 Chapters
-0:00 Why Claude Code Skips Your CLAUDE.md Rule
-0:28 CLAUDE.md vs Hooks: A Note vs a Door
-1:45 When to Use a Hook Instead
-2:25 How Hooks Work: Event, Matcher, Handler
-3:24 4 Hook Events on One Timeline
-4:33 Build a Secret-Guard Hook by Asking
-6:10 A Stop Hook That Checks Writing Style
-7:55 Keep Hooks Narrow and Know When to Stop
-8:51 Codex Hooks: What Carries Over
-9:48 Your First Claude Code Hook
+0:00 Why Claude Code Skips a CLAUDE.md Rule
+0:29 CLAUDE.md vs Hooks: A Note vs a Door
+1:48 When to Use a Hook Instead
+2:28 How Hooks Work: Event, Matcher, Handler
+3:30 4 Hook Events on One Timeline
+4:41 Build a Secret-Guard Hook by Asking
+6:22 A Stop Hook That Checks Writing Style
+8:10 Keep Hooks Narrow and Know When to Stop
+9:06 Codex Hooks: What Carries Over
+10:06 Your First Claude Code Hook
 
 Sources
-• The counts of hook events and handler types for Claude Code and Codex are as of August 2026, as described in the walkthrough this video retells. Both tools change often, so check the current docs.
+• The counts of hook events and handler types for Claude Code and Codex are as of August 2026. Both tools change often, so check the current docs.
 
 Notes
-The secret-guard and writing-style hooks are retold from one walkthrough; the requests, the blocked commit, and the two review rounds are described, not re-run for this video. The settings files, terminal screens, the Tasklane app, and the checklists are illustrations made for this video, not recordings of real software.
+The secret-guard and writing-style hooks are retold from one walkthrough; the requests, the blocked commit, and the two review rounds are described, not re-run for this video. The terminal screens, settings files, request windows, blog page, and checklists are illustrations made for this video (marked Illustration on screen), not recordings of real software.
 
 If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
 

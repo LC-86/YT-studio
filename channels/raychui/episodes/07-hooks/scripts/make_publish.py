@@ -23,24 +23,24 @@ TITLES = [
     {"id": 1, "set": "A", "pattern": "L2 教程承诺句的变体（搜索词打头 + 数字承诺）",
      "text": "Claude Code Hooks Built by Telling Claude 2 Things",
      "zh": "Claude Code 的 hook，只要告诉 Claude 两件事就能建好",
-     "idea": "把最具体的承诺放出来：不用写 JSON，说清「何时」和「做什么」两件事。和缩略图 A「TEST RULE / [SKIPPED]」互补：标题给办法，图给痛点（写了规则，测试还是被跳过）。",
+     "idea": "把最具体的承诺放出来：不用写 JSON，说清「何时」和「做什么」两件事（0:14 口播 “telling Claude two things”）。缩略图 A「SAY [2] THINGS」把两件事画成闹钟卡 + 终端卡，拼出第三张红卡上的铁钩：标题说办法，图把办法画成算式。",
      "thumb": "a"},
     {"id": 2, "set": "B", "pattern": "L1 讲清楚句（A vs B 点名）",
      "text": "Claude Code Hooks vs CLAUDE.md, Clearly Explained",
      "zh": "Claude Code 的 hook 和 CLAUDE.md，讲清楚",
-     "idea": "点名两样东西，承诺讲清楚，接住「claude md」一类搜索。缩略图 B「JUST READ / [3] LAYERS」给出讲清楚的关键：看着吓人的设置只要读三层。",
+     "idea": "点名两样东西，承诺讲清楚，接住「claude md」一类搜索。缩略图 B「AI GETS / [NO] VOTE」给出讲清楚的那句结论（P06 “The model doesn't get a vote”）：铁钩把终端提起来，执行的是软件，不是模型。",
      "thumb": "b"},
-    {"id": 3, "set": "C", "pattern": "C 反差（每次都跑 vs 不一定）",
-     "text": "Claude Code Hooks Run Every Time. CLAUDE.md Doesn't",
-     "zh": "Claude Code 的 hook 每次都执行，CLAUDE.md 不一定",
-     "idea": "两样东西对着放：写进 CLAUDE.md 的规则模型可能忘，hook 到点就跑。缩略图 C「NOTE vs [DOOR]」把这个反差画成便签对自动门。",
+    {"id": 3, "set": "C", "pattern": "C 反差（只要两件事 vs 被忽略）",
+     "text": "Claude Code Hooks Need 2 Things. CLAUDE.md Gets Ignored",
+     "zh": "Claude Code 的 hook 只要两件事；CLAUDE.md 会被忽略",
+     "idea": "两样东西对着放：写进 CLAUDE.md 的便签会被忽略（0:06 “notes get ignored”），hook 说清两件事就每次执行（0:14）。缩略图 C「MAYBE vs [ALWAYS]」把反差画成被红叉划掉的黄便签对铁钩：标题讲道理，图给结论。",
      "thumb": "c"},
 ]
 
 THUMBS = {
-    "a": {"copy": ["TEST RULE", "[SKIPPED]", "测试规则被跳过"], "layout": "K1 举牌"},
-    "b": {"copy": ["JUST READ", "[3] LAYERS", "只要读懂三层"], "layout": "K2 大物件"},
-    "c": {"copy": ["NOTE vs [DOOR]", "标签 MAYBE / ALWAYS", "便签对自动门；可能 / 每次"], "layout": "K3 对比"},
+    "a": {"copy": ["SAY [2] THINGS", "卡下标签 WHEN / WHAT / HOOK", "说两件事（何时 / 做什么 / 得到钩子）"], "layout": "K4 一排"},
+    "b": {"copy": ["AI GETS", "[NO] VOTE", "AI 没有投票权（执行的是软件）"], "layout": "K2 大物件"},
+    "c": {"copy": ["MAYBE vs [ALWAYS]", "标签 CLAUDE.MD / HOOK", "可能 vs 每次；便签 / 钩子"], "layout": "K3 对比"},
 }
 
 HEAD = ("Claude Code hooks are how you make a rule actually happen every time, instead of hoping Claude remembers a line in CLAUDE.md.\n"
@@ -64,17 +64,17 @@ WATCH = ("Watch next\n"
          "New here? Subscribe for one AI coding tool explained in plain English every week: "
          "https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1")
 SOURCES = ("Sources\n"
-           "• The counts of hook events and handler types for Claude Code and Codex are as of August 2026, as described in the walkthrough this video retells. Both tools change often, so check the current docs.")
+           "• The counts of hook events and handler types for Claude Code and Codex are as of August 2026. Both tools change often, so check the current docs.")
 NOTES = ("Notes\n"
          "The secret-guard and writing-style hooks are retold from one walkthrough; the requests, the blocked commit, and the two review rounds are described, not re-run for this video. "
-         "The settings files, terminal screens, the Tasklane app, and the checklists are illustrations made for this video, not recordings of real software.")
+         "The terminal screens, settings files, request windows, blog page, and checklists are illustrations made for this video (marked Illustration on screen), not recordings of real software.")
 SUBSCRIBE = ("If you enjoyed this video, please like, share, save, and subscribe. "
              "If there's something you'd like me to cover, leave it in the comments.")
 HASHTAGS = ["#ClaudeCodeHooks", "#ClaudeCode", "#AICoding", "#CodexHooks"]
 HASHTAGS_ZH = ["主关键词 claude code hooks", "本期工具 Claude Code", "大类话题「AI 写代码」", "次关键词 codex hooks"]
 
 CHAPTERS = [
-    ("P01", "Why Claude Code Skips Your CLAUDE.md Rule", "为什么 Claude Code 会跳过 CLAUDE.md 里的规则"),
+    ("P01", "Why Claude Code Skips a CLAUDE.md Rule", "为什么 Claude Code 会跳过 CLAUDE.md 里的规则"),
     ("P03", "CLAUDE.md vs Hooks: A Note vs a Door", "CLAUDE.md 和 hook：便签和自动门"),
     ("P08", "When to Use a Hook Instead", "什么时候该用 hook"),
     ("P10", "How Hooks Work: Event, Matcher, Handler", "hook 怎么运作：事件、匹配器、处理器"),
@@ -134,7 +134,7 @@ UPLOAD = [
     ("评论", "开启", "频道档案「上传设置」", False),
     ("置顶评论", PINNED.replace("\n", " ／ "), "频道档案「上传设置」置顶评论模板；问题取自 P43", False),
     ("片尾画面元素", "推荐视频 C_u0Q-n52lk（Claude Code Concepts: A Plain-English Map for Non-Coders，就是 P07 提到的术语地图）左上 (40, 24)，倒数 8.0 秒到结束；订阅头像右下，倒数 8.5 秒到结束（方案 B1）", "频道档案「上传设置」片尾画面元素", False),
-    ("可见性", "私享 + 定时公开，北京时间 03:00；排在第六期之后（P33 指向第六期），哪天公开照本周公开时间表（确认点 1）", "频道档案「上传设置」可见性；主编派活说明", False),
+    ("可见性", "私享 + 定时公开。建议北京时间 2026-12-12（周六）03:00，即 UTC 2026-12-11T19:00:00Z：最早一个当天没有长视频的 03:00 空档（2026-12-11 15:44 北京时间用 YouTube Data API 只读查 Ray Chui 频道 @raychuiai 全部上传：没有已排期的私享视频；最近一条长视频 12-08 03:00；12-11 03:00 是一条 Short；12-12 当天没有任何视频）。主编确认晚于 12-12 02:15 就顺延到 12-13 03:00（上传工具要求定时至少晚 45 分钟）", "频道档案「上传设置」可见性；publish/schedule-check.json", True),
 ]
 
 
@@ -152,7 +152,7 @@ def description(chapter_lines: list[str]) -> str:
 
 
 def para_starts() -> dict[str, float]:
-    w = json.loads((EP / "data-final/words.json").read_text())
+    w = json.loads((EP / "data-v4/words.json").read_text())
     S = w["sentences"]
     words = [(si, x) for si, s in enumerate(S) for l in s["lines"] for x in l]
     paras = [p.split() for p in (EP / "英文配音稿.txt").read_text().split("\n\n") if p.strip()]
@@ -171,9 +171,9 @@ def yt_tag_len(tags: list[str]) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--film", default="ep07-v1.mp4")
+    ap.add_argument("--film", default="07-hooks-full-v5.mp4")
     args = ap.parse_args()
-    route = json.loads((EP / "data-final/route.json").read_text())
+    route = json.loads((EP / "data-v4/route.json").read_text())
     duration = route["duration"]
     starts = para_starts()
     chapters, lines = [], []
@@ -212,8 +212,8 @@ def main() -> None:
     D = {
         "titles": TITLES, "recommended": 1, "chapters": chapters, "description": desc,
         "desc_parts": {"head": HEAD, "bullets": [[b[0], b[1]] for b in BULLETS],
-                       "sources_zh": "出处：事件和处理器的数量是 2026 年 8 月时的说法，来自本片转述的那份讲解；两个工具变化快，以当前文档为准。本期没有要署名的第三方作者或文章，不放链接。",
-                       "notes_zh": "说明：拦密钥和查文风两个 hook 是转述一份讲解，请求、被拦的提交、两轮审查都是转述，本片没有重做；设置文件、终端画面、Tasklane 应用、清单都是本片做的示意。",
+                       "sources_zh": "出处：事件和处理器的数量是 2026 年 8 月时的说法；两个工具变化快，以当前文档为准。本期没有要署名的第三方作者或文章，不放链接；按主编要求不写原片作者和原片出处。",
+                       "notes_zh": "说明：拦密钥和查文风两个 hook 是转述一份讲解，请求、被拦的提交、两轮审查都是转述，本片没有重做；终端画面、设置文件、请求窗口、博客页、清单都是本片做的示意（屏上标 Illustration），不是真实软件录屏。",
                        "subscribe_zh": "订阅引导：固定段落。"},
         "hashtags": HASHTAGS, "hashtags_zh": HASHTAGS_ZH, "tags": TAGS, "tags_yt": yt_tag_len(TAGS), "shorts": [],
         "kw": {"rows": [dict(zip(["kw", "zh", "role", "suggest", "top", "why"], r)) for r in KW], "meta": {"date": "2026-12-09"}},
@@ -227,7 +227,7 @@ def main() -> None:
         ("<title>第一期发布包预览</title>", "<title>第七期发布包预览</title>"),
         ("<h1>第一期《Page Three》发布包预览</h1>", "<h1>第七期《Hooks》发布包预览</h1>"),
         ('<div class="box"><b>主编 2026-12-06 已确认：三套全上 YouTube「测试和比较」（Test &amp; compare）</b>，第 1 套作默认。上传步骤见第 6 块「上传设置清单」。</div>',
-         '<div class="box"><b>待主编确认（确认点 2，和成片一起看）：默认三套全上 YouTube「测试和比较」（Test &amp; compare）</b>，第 1 套作默认。确认方式见页面最后。</div>'),
+         '<div class="box"><b>成片 v5（reg-138-6a63c8223776，10:56）主编已通过。本页待主编确认：默认三套全上 YouTube「测试和比较」（Test &amp; compare）</b>，第 1 套作默认；建议北京时间 <b>2026-12-12（周六）03:00</b> 定时公开（依据见第 6 块「可见性」）。确认前不上传。确认方式见页面最后。</div>'),
         ("<h2>2. 文字材料</h2>",
          '<h2>2. 真实搜索结果对比</h2>\n<p>「claude code hooks」真实搜索结果页，第 2 条换成本期。同一主题的三张截自同一次打开的结果页，前后竞品相同。</p>\n'
          '<h3>浅色</h3><div class="serp3">' + "".join(f'<img src="work/serp/{k}-light.png" alt="{k} 浅色">' for k in "abc") + '</div>\n'
@@ -239,7 +239,7 @@ def main() -> None:
         ('<p>按发布包第 9 节的顺序。<span class="pending" style="padding:0 4px">黄底标“已确认”</span>的 12 项原为“待主编确认”，主编 2026-12-06 照表确认。</p>',
          "<p>按发布包第 9 节的顺序。各项照频道档案「上传设置」（主编 2026-12-06 起逐项确认过），本期没有新的待确认项。</p>"),
         ("<h2>6. 主编的确认</h2>\n<div class=\"box\"><p>2026-12-06：三套缩略图和标题都留，全上 YouTube「测试和比较」；A 配标题 1、B 配标题 2、C 配标题 3，A + 标题 1 排第一作默认。上传设置原“待主编确认”的 12 项全部照表确认（主编原话说 13 项，表里实际是 12 行）。</p></div>",
-         "<h2>7. 确认方式</h2>\n<div class=\"box\"><p>默认三套全上「测试和比较」：A 配标题 1（默认）、B 配标题 2、C 配标题 3。在审片工作台给成片结论时一起写，例如“三套都上”，或“去掉 C 套，B 套排第一，描述第二条要点改成……”。新建一条标注，开头写「发布包：」。</p></div>"),
+         "<h2>7. 确认方式</h2>\n<div class=\"box\"><p>默认三套全上「测试和比较」：A 配标题 1（默认）、B 配标题 2、C 配标题 3。审片工作台只登记成片，发布包不在那里确认：直接回一句话，例如“三套都上，12-12 03:00 公开”，或“去掉 C 套，B 套排第一，描述第二条要点改成……”。确认后才进第 13 步上传。</p></div>"),
         ('<span class="dur">10:37</span>', f'<span class="dur">{dur}</span>'),
         (".serp img{", ".serp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.serp3 img{width:100%;border:1px solid var(--line);border-radius:6px}\n@media (max-width:760px){.serp3{grid-template-columns:1fr}}\n.serp img{"),
         ("zh:'中文释义：开头两行说“怎样对 AI 更有野心，先从比‘填模板’更好的问题开始；本片讲解 Felix Rieseberg 的文章，给出把更大的活交给 AI 的四个角度”。要点：'",

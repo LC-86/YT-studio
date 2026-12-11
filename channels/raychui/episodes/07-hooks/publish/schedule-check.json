@@ -1,0 +1,406 @@
+{
+ "note": "YouTube Data API v3 只读查询（channels.list mine、playlistItems.list 上传列表、videos.list、playlists.list mine），令牌在 /Volumes/MySSD/80-Runtime/secrets/youtube/。beijing 列是 publishAt（私享定时）或 publishedAt 换算到 Asia/Shanghai。",
+ "queriedAt": "2026-12-11T07:43:58.342409+00:00",
+ "queriedAtBeijing": "2026-12-11 15:44",
+ "channels": [
+  {
+   "id": "UCcOq1sHODAc4UTiGGc8_5hw",
+   "title": "Ray Chui",
+   "customUrl": "@raychuiai"
+  }
+ ],
+ "scheduledPrivate": [],
+ "proposedSlot": {
+  "beijing": "2026-12-12T03:00:00+08:00",
+  "utc": "2026-12-11T19:00:00Z",
+  "why": "最早一个当天没有长视频的北京时间 03:00；12-12 当天 0 条视频；无私享定时视频"
+ },
+ "playlists": [
+  {
+   "id": "PLei24p6zWM9o",
+   "title": "AI Coding for Beginners (No Coding Background)",
+   "items": 7
+  },
+  {
+   "id": "PLWlAJQfJHHRQ",
+   "title": "Claude Code & Codex Tips",
+   "items": 9
+  },
+  {
+   "id": "PLTNDxc7H9mEk",
+   "title": "AI Coding Workflows from Top Builders",
+   "items": 3
+  }
+ ],
+ "videos": [
+  {
+   "id": "thaRy7NHyN8",
+   "title": "How to Use Codex Effectively: Stop Briefing It Like ChatGPT",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-10-31T15:00:34Z",
+   "beijing": "2026-10-31 23:00",
+   "duration": "PT21M7S"
+  },
+  {
+   "id": "RDhpGoJcd9Q",
+   "title": "Opus 5.5 Effort Levels: Your Old Max Setting Is Burning Tokens",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-04T15:00:26Z",
+   "beijing": "2026-11-04 23:00",
+   "duration": "PT12M58S"
+  },
+  {
+   "id": "2tZWRjlNQNU",
+   "title": "Grok Bot AI Team: Your First Bot Should Be a Chief of Staff",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-07T15:00:13Z",
+   "beijing": "2026-11-07 23:00",
+   "duration": "PT35M20S"
+  },
+  {
+   "id": "kyUZAskMdPA",
+   "title": "CLAUDE.md Best Practices: Why Your /init Draft Is Too Complete",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-10T15:00:22Z",
+   "beijing": "2026-11-10 23:00",
+   "duration": "PT21M5S"
+  },
+  {
+   "id": "C_u0Q-n52lk",
+   "title": "Claude Code Concepts: A Plain-English Map for Non-Coders",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-11T15:00:30Z",
+   "beijing": "2026-11-11 23:00",
+   "duration": "PT38M49S"
+  },
+  {
+   "id": "yrp9mIYF1zM",
+   "title": "How to Use Matt Pocock Skills v1.3: What's New After /grill-me",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-12T15:00:36Z",
+   "beijing": "2026-11-12 23:00",
+   "duration": "PT15M33S"
+  },
+  {
+   "id": "ixc_QZZPF7U",
+   "title": "GitHub for Vibe Coding: What AI Means by Commit, Branch and PR",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-13T15:00:20Z",
+   "beijing": "2026-11-13 23:00",
+   "duration": "PT15M6S"
+  },
+  {
+   "id": "fe0qR0h5h7c",
+   "title": "GitHub how to use: never push your API key",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-14T12:00:09Z",
+   "beijing": "2026-11-14 20:00",
+   "duration": "PT39S"
+  },
+  {
+   "id": "DhFrajopzL4",
+   "title": "How to Ask AI Better Questions: Stop Treating It Like a Search Engine",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-14T15:00:38Z",
+   "beijing": "2026-11-14 23:00",
+   "duration": "PT18M38S"
+  },
+  {
+   "id": "7SmziwHJnDk",
+   "title": "GitHub how to use: clone vs Download ZIP",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-15T12:00:20Z",
+   "beijing": "2026-11-15 20:00",
+   "duration": "PT27S"
+  },
+  {
+   "id": "OvlGJXR9pw8",
+   "title": "GitHub how to use: why your local code is outdated",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-16T12:00:32Z",
+   "beijing": "2026-11-16 20:00",
+   "duration": "PT25S"
+  },
+  {
+   "id": "VF3tXDc4A1s",
+   "title": "pstack: How Lauren Tan Merged 2,500 AI PRs in a Month",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-17T15:00:33Z",
+   "beijing": "2026-11-17 23:00",
+   "duration": "PT25M20S"
+  },
+  {
+   "id": "HOCV6RHwg88",
+   "title": "Intro to Large Language Models: Karpathy Says It's Just Two Files",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-18T15:00:04Z",
+   "beijing": "2026-11-18 23:00",
+   "duration": "PT24M39S"
+  },
+  {
+   "id": "Pnu_hqNEVag",
+   "title": "pstack workflow: stop AI faking its tests",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-19T12:00:12Z",
+   "beijing": "2026-11-19 20:00",
+   "duration": "PT40S"
+  },
+  {
+   "id": "ijEiJGYZ0lk",
+   "title": "Claude Usage Limits Explained: Why It Runs Out Before ChatGPT",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-19T15:00:00Z",
+   "beijing": "2026-11-19 23:00",
+   "duration": "PT12M49S"
+  },
+  {
+   "id": "Yn8dHN6CIyw",
+   "title": "pstack workflow: catch AI bugs with two models",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-20T12:00:18Z",
+   "beijing": "2026-11-20 20:00",
+   "duration": "PT37S"
+  },
+  {
+   "id": "DfGziDm0jUc",
+   "title": "Brownfield AI Coding: Why Fixing One Page Breaks Another",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-20T15:00:16Z",
+   "beijing": "2026-11-20 23:00",
+   "duration": "PT15M15S"
+  },
+  {
+   "id": "PZ4srKYcd_c",
+   "title": "pstack workflow: why AGENTS.md rules fail",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-21T12:00:19Z",
+   "beijing": "2026-11-21 20:00",
+   "duration": "PT36S"
+  },
+  {
+   "id": "-4HO6ZOc1dg",
+   "title": "Vibe Coding CI/CD: What Your AI Is Waiting For Before It Merges",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-21T15:00:11Z",
+   "beijing": "2026-11-21 23:00",
+   "duration": "PT12M51S"
+  },
+  {
+   "id": "LRGjRU4k1F8",
+   "title": "How LLM Models Work: Why AI Makes Up Fake ISBNs",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-22T12:00:29Z",
+   "beijing": "2026-11-22 20:00",
+   "duration": "PT35S"
+  },
+  {
+   "id": "kilzQCAMOKg",
+   "title": "How LLM Models Work: Why AI Said 9.11 Beats 9.9",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-23T12:00:05Z",
+   "beijing": "2026-11-23 20:00",
+   "duration": "PT42S"
+  },
+  {
+   "id": "lTtG1bQ3gik",
+   "title": "How LLM Models Work: It's Just Two Files",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-24T12:00:31Z",
+   "beijing": "2026-11-24 20:00",
+   "duration": "PT44S"
+  },
+  {
+   "id": "X0ksthgMFbo",
+   "title": "Claude Code Dreaming: Why Its Memory Gets Worse Over Time",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-25T16:30:26Z",
+   "beijing": "2026-11-26 00:30",
+   "duration": "PT12M32S"
+  },
+  {
+   "id": "7rkX32OMJoQ",
+   "title": "Dreaming Claude Code: clean memory in minutes",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-26T12:00:07Z",
+   "beijing": "2026-11-26 20:00",
+   "duration": "PT41S"
+  },
+  {
+   "id": "pqhSxzHj05A",
+   "title": "Jev vs LLM: Stop Paying Big Models for Yes-or-No Calls",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-26T15:00:17Z",
+   "beijing": "2026-11-26 23:00",
+   "duration": "PT14M33S"
+  },
+  {
+   "id": "7g_1UGIp3r4",
+   "title": "Dreaming Claude Code: what memory should keep",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-27T12:00:22Z",
+   "beijing": "2026-11-27 20:00",
+   "duration": "PT42S"
+  },
+  {
+   "id": "ER5LC29AC-Y",
+   "title": "Claude Code Usage Limits: Every Enter Resends the Whole Chat",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-27T15:00:21Z",
+   "beijing": "2026-11-27 23:00",
+   "duration": "PT11M44S"
+  },
+  {
+   "id": "MlyNbHL2du0",
+   "title": "Jev AI vs LLMs: multiple choice, not essays",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-28T12:00:23Z",
+   "beijing": "2026-11-28 20:00",
+   "duration": "PT33S"
+  },
+  {
+   "id": "1DgmLTrP4oQ",
+   "title": "Claude Artifacts: Stop Digging Through Old Chats for Your Tools",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-28T15:00:07Z",
+   "beijing": "2026-11-28 23:00",
+   "duration": "PT10M54S"
+  },
+  {
+   "id": "rswg7UVzqA0",
+   "title": "Jev AI vs GPT-5.6 Luna: 1000-email test",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-29T12:00:02Z",
+   "beijing": "2026-11-29 20:00",
+   "duration": "PT27S"
+  },
+  {
+   "id": "xsY-lptrK6M",
+   "title": "Jev AI vs one big model: route tasks first",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-11-30T12:00:08Z",
+   "beijing": "2026-11-30 20:00",
+   "duration": "PT24S"
+  },
+  {
+   "id": "TohonX0e-lY",
+   "title": "Claude Code: how to save tokens after a bad prompt",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-04T12:00:04Z",
+   "beijing": "2026-12-04 20:00",
+   "duration": "PT41S"
+  },
+  {
+   "id": "p4xZP7Ysutk",
+   "title": "Claude Code: how to save tokens when you switch tasks",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-05T12:00:20Z",
+   "beijing": "2026-12-05 20:00",
+   "duration": "PT46S"
+  },
+  {
+   "id": "kmikrfpjPx0",
+   "title": "Claude Code: how to save tokens with a handoff file",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-06T12:00:12Z",
+   "beijing": "2026-12-06 20:00",
+   "duration": "PT45S"
+  },
+  {
+   "id": "vIL-XUJxLzc",
+   "title": "Claude Artifacts Use Cases: Check This Before Installing",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-07T12:00:30Z",
+   "beijing": "2026-12-07 20:00",
+   "duration": "PT39S"
+  },
+  {
+   "id": "hSCRiJhorjE",
+   "title": "How to Be More Ambitious With AI: Stop Asking It to Fill In Templates",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-07T19:00:21Z",
+   "beijing": "2026-12-08 03:00",
+   "duration": "PT10M37S"
+  },
+  {
+   "id": "Vrowo3hc_uU",
+   "title": "Claude Artifacts Use Cases: Desktop Apps Aren't New",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-08T12:00:24Z",
+   "beijing": "2026-12-08 20:00",
+   "duration": "PT31S"
+  },
+  {
+   "id": "u4932IW0yAU",
+   "title": "Your Boss Asks Why the Number Dropped: How to Use AI at Work",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-08T19:00:14Z",
+   "beijing": "2026-12-09 03:00",
+   "duration": "PT35S"
+  },
+  {
+   "id": "8RIpVd36cLY",
+   "title": "Claude Artifacts Use Cases: What Full Access Allows",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-09T12:00:28Z",
+   "beijing": "2026-12-09 20:00",
+   "duration": "PT30S"
+  },
+  {
+   "id": "Qr1FBkG8C1s",
+   "title": "Turn the Noun Into a Verb: AI Prompting Techniques",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-09T19:00:39Z",
+   "beijing": "2026-12-10 03:00",
+   "duration": "PT39S"
+  },
+  {
+   "id": "jLo7KDffv78",
+   "title": "Want 5 Seconds? Ask for 200 ms: AI Prompting Tips",
+   "privacy": "public",
+   "publishAt": null,
+   "publishedAt": "2026-12-10T19:00:29Z",
+   "beijing": "2026-12-11 03:00",
+   "duration": "PT33S"
+  }
+ ]
+}

@@ -24,984 +24,984 @@ And you can build one just by telling
 Claude two things.
 
 6
-00:00:17,330 --> 00:00:24,040
+00:00:17,610 --> 00:00:24,320
 By the end, you'll see one hook stop a
 secrets file before it gets committed, and
 another one that judges writing style.
 
 7
-00:00:24,270 --> 00:00:28,020
+00:00:24,550 --> 00:00:28,300
 And the script running that second hook
 doesn't judge anything at all.
 
 8
-00:00:28,520 --> 00:00:30,360
+00:00:29,340 --> 00:00:31,180
 Why does a written rule get skipped?
 
 9
-00:00:30,690 --> 00:00:32,560
+00:00:31,510 --> 00:00:33,380
 It comes down to who's in charge of it.
 
 10
-00:00:32,930 --> 00:00:36,690
+00:00:33,750 --> 00:00:37,510
 Claude Code reads CLAUDE.md at the start
 of every session.
 
 11
-00:00:37,020 --> 00:00:39,880
+00:00:37,840 --> 00:00:40,700
 It's a great place for project facts and
 your preferences.
 
 12
-00:00:40,110 --> 00:00:41,310
+00:00:40,930 --> 00:00:42,130
 So you add the rules too.
 
 13
-00:00:41,640 --> 00:00:43,330
+00:00:42,460 --> 00:00:44,150
 Run the tests after every edit.
 
 14
-00:00:43,610 --> 00:00:45,520
+00:00:44,430 --> 00:00:46,340
 Stop before any risky git command.
 
 15
-00:00:45,670 --> 00:00:47,300
+00:00:46,490 --> 00:00:48,120
 And still, Claude often forgets.
 
 16
-00:00:47,300 --> 00:00:49,830
+00:00:48,120 --> 00:00:50,650
 To the model, CLAUDE.md is a note.
 
 17
-00:00:50,050 --> 00:00:52,420
+00:00:50,870 --> 00:00:53,240
 It gives instructions, and Claude tries
 its best.
 
 18
-00:00:52,750 --> 00:00:54,720
+00:00:53,570 --> 00:00:55,540
 Nothing guarantees it follows them every
 time.
 
 19
-00:00:55,220 --> 00:00:58,260
+00:00:56,350 --> 00:00:59,390
 Now picture the automatic door at a
 convenience store.
 
 20
-00:00:58,410 --> 00:01:01,010
+00:00:59,540 --> 00:01:02,140
 Someone steps on the sensor, and the door
 opens.
 
 21
-00:01:01,010 --> 00:01:01,620
+00:01:02,140 --> 00:01:02,750
 Every time.
 
 22
-00:01:01,780 --> 00:01:02,850
+00:01:02,910 --> 00:01:03,980
 It doesn't think about it.
 
 23
-00:01:03,000 --> 00:01:04,370
+00:01:04,130 --> 00:01:05,500
 There's no negotiating with it.
 
 24
-00:01:04,570 --> 00:01:07,320
+00:01:05,700 --> 00:01:08,450
 You can't talk it into staying shut
 because it's tired.
 
 25
-00:01:07,820 --> 00:01:10,410
+00:01:09,280 --> 00:01:11,870
 A hook plays that role inside Claude Code.
 
 26
-00:01:10,610 --> 00:01:15,370
+00:01:12,070 --> 00:01:16,830
 Take this sentence: whenever Claude
 finishes editing code, run the tests
 automatically.
 
 27
-00:01:15,570 --> 00:01:17,050
+00:01:17,030 --> 00:01:18,510
 The first half is the moment.
 
 28
-00:01:17,290 --> 00:01:18,890
+00:01:18,750 --> 00:01:20,350
 In hook terms, that's the event.
 
 29
-00:01:19,010 --> 00:01:20,590
+00:01:20,470 --> 00:01:22,050
 The second half is the action.
 
 30
-00:01:20,710 --> 00:01:22,690
+00:01:22,170 --> 00:01:24,150
 A hook ties those two halves together.
 
 31
-00:01:23,190 --> 00:01:25,210
+00:01:24,880 --> 00:01:26,900
 The key difference is who starts it.
 
 32
-00:01:25,540 --> 00:01:29,730
+00:01:27,230 --> 00:01:31,420
 With CLAUDE.md, the model reads it and
 decides when to follow it.
 
 33
-00:01:29,900 --> 00:01:33,250
+00:01:31,590 --> 00:01:34,940
 A hook is deterministic, which just means
 it always runs.
 
 34
-00:01:33,400 --> 00:01:36,680
+00:01:35,090 --> 00:01:38,370
 Claude Code itself, the software, steps in
 at that moment.
 
 35
-00:01:36,880 --> 00:01:38,440
+00:01:38,570 --> 00:01:40,130
 The model doesn't get a vote.
 
 36
-00:01:38,940 --> 00:01:43,680
+00:01:40,890 --> 00:01:45,630
 If you saw our map of Claude Code terms,
 hooks got exactly one line there.
 
 37
-00:01:43,870 --> 00:01:45,370
+00:01:45,820 --> 00:01:47,320
 Today they get the whole video.
 
 38
-00:01:45,870 --> 00:01:50,130
+00:01:48,430 --> 00:01:52,690
 So when should something be a hook instead
 of a line in CLAUDE.md?
 
 39
-00:01:50,490 --> 00:01:52,210
+00:01:53,050 --> 00:01:54,770
 There's a simple three-way split.
 
 40
-00:01:52,570 --> 00:01:54,990
+00:01:55,130 --> 00:01:57,550
 If it's a one-off, just say it in the
 chat.
 
 41
-00:01:55,090 --> 00:02:01,430
+00:01:57,650 --> 00:02:03,990
 If it's a general project rule, write it
 in CLAUDE.md, so the model can use it as a
 reference.
 
 42
-00:02:01,810 --> 00:02:07,850
+00:02:04,370 --> 00:02:10,410
 And if it absolutely must happen at a
 specific moment, and you can't risk Claude
 forgetting, make it a hook.
 
 43
-00:02:08,350 --> 00:02:10,250
+00:02:11,190 --> 00:02:13,090
 And setting one up isn't scary.
 
 44
-00:02:10,490 --> 00:02:13,600
+00:02:13,330 --> 00:02:16,440
 A hook is a few lines of JSON in a
 settings file.
 
 45
-00:02:13,860 --> 00:02:18,640
+00:02:16,700 --> 00:02:21,480
 Usually that's settings dot JSON, inside a
 dot Claude folder in your project.
 
 46
-00:02:18,840 --> 00:02:20,260
+00:02:21,680 --> 00:02:23,100
 It looks like dense code.
 
 47
-00:02:20,420 --> 00:02:22,770
+00:02:23,260 --> 00:02:25,610
 You don't need to memorize it, or type it
 by hand.
 
 48
-00:02:23,030 --> 00:02:24,840
+00:02:25,870 --> 00:02:27,680
 You only need to read three layers.
 
 49
-00:02:25,340 --> 00:02:26,810
+00:02:28,840 --> 00:02:30,310
 What are those three layers?
 
 50
-00:02:26,970 --> 00:02:29,820
+00:02:30,470 --> 00:02:33,320
 Take a hook that checks code for syntax
 errors.
 
 51
-00:02:29,940 --> 00:02:32,300
+00:02:33,440 --> 00:02:35,800
 Layer one is the event: when does it fire?
 
 52
-00:02:32,440 --> 00:02:36,700
+00:02:35,940 --> 00:02:40,200
 Here it's PostToolUse, the moment right
 after Claude finishes using a tool.
 
 53
-00:02:36,860 --> 00:02:38,550
+00:02:40,360 --> 00:02:42,050
 Claude doesn't decide to run the check.
 
 54
-00:02:38,690 --> 00:02:39,510
+00:02:42,190 --> 00:02:43,010
 The moment does.
 
 55
-00:02:40,010 --> 00:02:42,830
+00:02:43,830 --> 00:02:46,650
 Layer two is the matcher: which actions
 count?
 
 56
-00:02:43,150 --> 00:02:44,830
+00:02:46,970 --> 00:02:48,650
 Claude uses lots of tools.
 
 57
-00:02:44,980 --> 00:02:47,860
+00:02:48,800 --> 00:02:51,680
 It reads files, searches, runs terminal
 commands.
 
 58
-00:02:48,190 --> 00:02:50,090
+00:02:52,010 --> 00:02:53,910
 You don't want the hook firing on every
 one.
 
 59
-00:02:50,390 --> 00:02:53,530
+00:02:54,210 --> 00:02:57,350
 So the matcher only lets code edits
 through, Edit and Write.
 
 60
-00:02:53,830 --> 00:02:55,150
+00:02:57,650 --> 00:02:58,970
 Everything else walks past.
 
 61
-00:02:55,650 --> 00:02:58,410
+00:02:59,720 --> 00:03:02,480
 Layer three is the handler: what happens?
 
 62
-00:02:58,600 --> 00:03:02,140
+00:03:02,670 --> 00:03:06,210
 Once both checks pass, the handler calls
 in someone to do the work.
 
 63
-00:03:02,300 --> 00:03:04,880
+00:03:06,370 --> 00:03:08,950
 Here, the command is npm run lint.
 
 64
-00:03:05,000 --> 00:03:07,960
+00:03:09,070 --> 00:03:12,030
 It runs your syntax checker, which catches
 the mistakes for you.
 
 65
-00:03:08,460 --> 00:03:10,670
+00:03:12,790 --> 00:03:15,000
 So every hook answers three questions.
 
 66
-00:03:10,870 --> 00:03:11,240
+00:03:15,200 --> 00:03:15,570
 When?
 
 67
-00:03:11,360 --> 00:03:11,730
+00:03:15,690 --> 00:03:16,060
 Which?
 
 68
-00:03:11,900 --> 00:03:12,130
+00:03:16,230 --> 00:03:16,460
 What?
 
 69
-00:03:12,390 --> 00:03:13,680
+00:03:16,720 --> 00:03:18,010
 Event, matcher, handler.
 
 70
-00:03:13,940 --> 00:03:14,870
+00:03:18,270 --> 00:03:19,200
 That's the whole engine.
 
 71
-00:03:15,040 --> 00:03:18,570
+00:03:19,370 --> 00:03:22,900
 Every hook in this video is these three
 cards, with different answers.
 
 72
-00:03:19,070 --> 00:03:21,260
+00:03:23,970 --> 00:03:26,160
 If this is saving you time, subscribe.
 
 73
-00:03:21,460 --> 00:03:24,380
+00:03:26,360 --> 00:03:29,280
 I break down one AI tool like this every
 week.
 
 74
-00:03:24,880 --> 00:03:26,300
+00:03:30,380 --> 00:03:31,800
 But when is "when", exactly?
 
 75
-00:03:26,410 --> 00:03:28,220
+00:03:31,910 --> 00:03:33,720
 Claude Code has a lot of events.
 
 76
-00:03:28,340 --> 00:03:30,920
+00:03:33,840 --> 00:03:36,420
 As of August 2026, it had thirty-one.
 
 77
-00:03:31,260 --> 00:03:32,410
+00:03:36,760 --> 00:03:37,910
 You don't need them all.
 
 78
-00:03:32,590 --> 00:03:34,730
+00:03:38,090 --> 00:03:40,230
 Start with four, on one timeline.
 
 79
-00:03:35,230 --> 00:03:38,790
+00:03:40,990 --> 00:03:44,550
 SessionStart fires when a session begins
 or resumes.
 
 80
-00:03:38,970 --> 00:03:42,950
+00:03:44,730 --> 00:03:48,710
 PreToolUse fires when Claude has picked a
 tool, but hasn't used it yet.
 
 81
-00:03:43,170 --> 00:03:45,030
+00:03:48,930 --> 00:03:50,790
 That gap is where safety checks go.
 
 82
-00:03:45,210 --> 00:03:47,370
+00:03:50,970 --> 00:03:53,130
 You can say no before anything happens.
 
 83
-00:03:47,530 --> 00:03:50,240
+00:03:53,290 --> 00:03:56,000
 PostToolUse fires right after the tool
 succeeds.
 
 84
-00:03:50,460 --> 00:03:52,920
+00:03:56,220 --> 00:03:58,680
 That's the spot for quick checks on what
 just changed.
 
 85
-00:03:53,080 --> 00:03:56,430
+00:03:58,840 --> 00:04:02,190
 And Stop fires when Claude finishes its
 turn and is about to stop.
 
 86
-00:03:56,590 --> 00:03:59,150
+00:04:02,350 --> 00:04:04,910
 It's the last checkpoint before Claude
 hands the work back.
 
 87
-00:03:59,650 --> 00:04:02,800
+00:04:05,990 --> 00:04:09,140
 Our syntax checker sits right here, after
 the tool.
 
 88
-00:04:02,960 --> 00:04:04,360
+00:04:09,300 --> 00:04:10,700
 Keep this timeline in mind.
 
 89
-00:04:04,550 --> 00:04:06,300
+00:04:10,890 --> 00:04:12,640
 Both hooks coming up live on it.
 
 90
-00:04:06,800 --> 00:04:08,280
+00:04:13,480 --> 00:04:14,960
 One more trick for the matcher.
 
 91
-00:04:08,410 --> 00:04:10,820
+00:04:15,090 --> 00:04:17,500
 You can add a second filter inside the
 script.
 
 92
-00:04:10,960 --> 00:04:14,280
+00:04:17,640 --> 00:04:20,960
 For example, only check files ending in
 dot T S.
 
 93
-00:04:14,390 --> 00:04:16,890
+00:04:21,070 --> 00:04:23,570
 Both gates pass, then the handler runs.
 
 94
-00:04:17,390 --> 00:04:24,270
+00:04:24,430 --> 00:04:31,310
 And at the time, the handler came in five
 types: command, HTTP, MCP tool, prompt,
 and agent.
 
 95
-00:04:24,420 --> 00:04:27,980
+00:04:31,460 --> 00:04:35,020
 The last four hand the job to an outside
 service or another AI.
 
 96
-00:04:28,100 --> 00:04:31,420
+00:04:35,140 --> 00:04:38,460
 The workhorse is command: run a script on
 your own machine.
 
 97
-00:04:31,520 --> 00:04:33,010
+00:04:38,560 --> 00:04:40,050
 Both hooks coming up use it.
 
 98
-00:04:33,510 --> 00:04:35,320
+00:04:41,090 --> 00:04:42,900
 So how do you actually build one?
 
 99
-00:04:35,480 --> 00:04:36,880
+00:04:43,060 --> 00:04:44,460
 You don't write JSON.
 
 100
-00:04:36,990 --> 00:04:41,110
+00:04:44,570 --> 00:04:48,690
 You tell Claude Code two things: when it
 should fire, and what it should do.
 
 101
-00:04:41,220 --> 00:04:42,780
+00:04:48,800 --> 00:04:50,360
 Same two halves as the door.
 
 102
-00:04:43,280 --> 00:04:46,070
+00:04:51,150 --> 00:04:53,940
 In one walkthrough, the request read like
 this.
 
 103
-00:04:46,550 --> 00:04:48,270
+00:04:54,420 --> 00:04:56,140
 Add a hook to my global settings.
 
 104
-00:04:48,660 --> 00:04:51,810
+00:04:56,530 --> 00:04:59,680
 Whenever you're about to run git commit,
 check what's being committed.
 
 105
-00:04:52,220 --> 00:04:58,160
+00:05:00,090 --> 00:05:06,030
 If there's a dot env file, or something
 that looks like an API key, block the
 commit and say which file.
 
 106
-00:04:58,460 --> 00:04:59,640
+00:05:06,330 --> 00:05:07,510
 If not, let it through.
 
 107
-00:05:00,010 --> 00:05:01,270
+00:05:07,880 --> 00:05:09,140
 Then test both cases.
 
 108
-00:05:01,770 --> 00:05:03,280
+00:05:11,270 --> 00:05:12,780
 That last line matters.
 
 109
-00:05:03,440 --> 00:05:07,340
+00:05:12,940 --> 00:05:16,840
 It makes Claude prove the hook works both
 ways, before you trust it.
 
 110
-00:05:07,840 --> 00:05:09,580
+00:05:17,590 --> 00:05:19,330
 Look at the shape of that request.
 
 111
-00:05:09,770 --> 00:05:11,040
+00:05:19,520 --> 00:05:20,790
 The moment: about to commit.
 
 112
-00:05:11,230 --> 00:05:13,980
+00:05:20,980 --> 00:05:23,730
 The action: check, then block or let
 through.
 
 113
-00:05:14,130 --> 00:05:19,690
+00:05:23,880 --> 00:05:29,440
 Claude Code built it in the global
 settings file, so it covers every project
 on that machine.
 
 114
-00:05:19,860 --> 00:05:23,340
+00:05:29,610 --> 00:05:33,090
 The event is PreToolUse: step in before
 the tool runs.
 
 115
-00:05:23,580 --> 00:05:26,910
+00:05:33,330 --> 00:05:36,660
 The matcher is Bash, so it only wakes up
 for terminal commands.
 
 116
-00:05:27,410 --> 00:05:32,000
+00:05:37,430 --> 00:05:42,020
 The handler is a command, a small script
 called git commit secret guard.
 
 117
-00:05:32,210 --> 00:05:34,070
+00:05:42,230 --> 00:05:44,090
 Every Bash command passes through it.
 
 118
-00:05:34,330 --> 00:05:36,770
+00:05:44,350 --> 00:05:46,790
 The script first asks: is this a git
 commit?
 
 119
-00:05:36,950 --> 00:05:38,620
+00:05:46,970 --> 00:05:48,640
 If not, it quietly exits.
 
 120
-00:05:38,830 --> 00:05:40,940
+00:05:48,850 --> 00:05:50,960
 If yes, it checks what's about to go in.
 
 121
-00:05:41,120 --> 00:05:45,760
+00:05:51,140 --> 00:05:55,780
 Env files, private keys, certificates,
 anything that looks like an API key.
 
 122
-00:05:46,260 --> 00:05:47,380
+00:05:56,550 --> 00:05:57,670
 Then came the test.
 
 123
-00:05:47,580 --> 00:05:51,420
+00:05:57,870 --> 00:06:01,710
 Claude was asked to commit a change that
 included a dot env file.
 
 124
-00:05:51,610 --> 00:05:52,700
+00:06:01,900 --> 00:06:02,990
 The commit never ran.
 
 125
-00:05:52,860 --> 00:05:55,190
+00:06:03,150 --> 00:06:05,480
 The hook blocked it and named the file.
 
 126
-00:05:55,690 --> 00:05:58,860
+00:06:06,480 --> 00:06:09,650
 With the secret removed, the second try
 went straight through.
 
 127
-00:05:59,360 --> 00:06:01,480
+00:06:10,460 --> 00:06:12,580
 Notice why a script was enough here.
 
 128
-00:06:01,640 --> 00:06:05,290
+00:06:12,740 --> 00:06:16,390
 A dot env file and an API key follow clear
 rules.
 
 129
-00:06:05,500 --> 00:06:07,600
+00:06:16,600 --> 00:06:18,700
 You can write the check down before you
 start.
 
 130
-00:06:07,790 --> 00:06:10,360
+00:06:18,890 --> 00:06:21,460
 But what about a problem nobody can write
 a rule for?
 
 131
-00:06:10,860 --> 00:06:12,960
+00:06:22,580 --> 00:06:24,680
 What do you do when the problem is taste?
 
 132
-00:06:13,260 --> 00:06:14,800
+00:06:24,980 --> 00:06:26,520
 Claude writes a blog post.
 
 133
-00:06:15,010 --> 00:06:16,220
+00:06:26,730 --> 00:06:27,940
 The facts are fine.
 
 134
-00:06:16,350 --> 00:06:18,220
+00:06:28,070 --> 00:06:29,940
 But it reads like AI wrote it.
 
 135
-00:06:18,500 --> 00:06:20,710
+00:06:30,220 --> 00:06:32,430
 Same sentence pattern, over and over.
 
 136
-00:06:20,940 --> 00:06:23,320
+00:06:32,660 --> 00:06:35,040
 You can't list every bad pattern in
 advance.
 
 137
-00:06:23,440 --> 00:06:25,320
+00:06:35,160 --> 00:06:37,040
 That takes judgment, not a rule.
 
 138
-00:06:25,820 --> 00:06:28,020
+00:06:37,830 --> 00:06:40,030
 So the second request read like this.
 
 139
-00:06:28,220 --> 00:06:28,830
+00:06:40,230 --> 00:06:40,840
 Add a hook.
 
 140
-00:06:29,020 --> 00:06:32,980
+00:06:41,030 --> 00:06:44,990
 Whenever you finish a blog post and are
 about to stop, start an agent.
 
 141
-00:06:33,150 --> 00:06:37,570
+00:06:45,160 --> 00:06:49,580
 It reads the post and uses a humanizer
 skill to check for AI-sounding writing.
 
 142
-00:06:37,780 --> 00:06:40,070
+00:06:49,790 --> 00:06:52,080
 Send back flagged paragraphs and reasons.
 
 143
-00:06:40,210 --> 00:06:41,810
+00:06:52,220 --> 00:06:53,820
 Keep revising until it passes.
 
 144
-00:06:42,310 --> 00:06:45,270
+00:06:54,660 --> 00:06:57,620
 Claude Code put this one in the project's
 settings.
 
 145
-00:06:45,480 --> 00:06:48,550
+00:06:57,830 --> 00:07:00,900
 The event is Stop: right before Claude
 ends its work.
 
 146
-00:06:48,710 --> 00:06:49,840
+00:07:01,060 --> 00:07:02,190
 And here's the twist.
 
 147
-00:06:50,030 --> 00:06:51,540
+00:07:02,380 --> 00:07:03,890
 The handler is still a command.
 
 148
-00:06:52,040 --> 00:06:54,330
+00:07:04,800 --> 00:07:07,090
 Remember the hook that judges writing
 style?
 
 149
-00:06:54,580 --> 00:06:56,800
+00:07:07,340 --> 00:07:09,560
 The script running it doesn't judge
 anything.
 
 150
-00:06:57,040 --> 00:06:58,270
+00:07:09,800 --> 00:07:11,030
 It doesn't read for tone.
 
 151
-00:06:58,460 --> 00:06:59,630
+00:07:11,220 --> 00:07:12,390
 It just takes attendance.
 
 152
-00:06:59,830 --> 00:07:02,590
+00:07:12,590 --> 00:07:15,350
 Which posts changed this session and
 haven't passed yet?
 
 153
-00:07:02,820 --> 00:07:07,620
+00:07:15,580 --> 00:07:20,380
 Then it tells Claude to start an agent, a
 separate AI helper, to do the real review.
 
 154
-00:07:07,790 --> 00:07:09,020
+00:07:20,550 --> 00:07:21,780
 The guard isn't the judge.
 
 155
-00:07:09,240 --> 00:07:10,360
+00:07:22,000 --> 00:07:23,120
 It just calls one in.
 
 156
-00:07:10,520 --> 00:07:12,190
+00:07:23,280 --> 00:07:24,950
 And that split is the whole idea.
 
 157
-00:07:12,350 --> 00:07:14,250
+00:07:25,110 --> 00:07:27,010
 Taste has no rule you can write down.
 
 158
-00:07:14,490 --> 00:07:16,610
+00:07:27,250 --> 00:07:29,370
 But which posts still need checking does.
 
 159
-00:07:16,800 --> 00:07:19,880
+00:07:29,560 --> 00:07:32,640
 So the script handles the rule, and the
 agent handles the taste.
 
 160
-00:07:20,380 --> 00:07:23,410
+00:07:33,370 --> 00:07:36,400
 In the run, Claude finished the post and
 tried to stop.
 
 161
-00:07:23,620 --> 00:07:24,690
+00:07:36,610 --> 00:07:37,680
 The hook said no.
 
 162
-00:07:24,820 --> 00:07:25,900
+00:07:37,810 --> 00:07:38,890
 Round one of three.
 
 163
-00:07:26,140 --> 00:07:31,730
+00:07:39,130 --> 00:07:44,720
 The agent read the post and flagged a
 pattern that showed up seven times: it's
 not A, it's B.
 
 164
-00:07:31,730 --> 00:07:32,790
+00:07:44,720 --> 00:07:45,780
 Verdict: fail.
 
 165
-00:07:33,290 --> 00:07:34,250
+00:07:46,570 --> 00:07:47,530
 Claude revised.
 
 166
-00:07:34,480 --> 00:07:37,030
+00:07:47,760 --> 00:07:50,310
 It tried to stop again, and the hook
 checked again.
 
 167
-00:07:37,180 --> 00:07:38,150
+00:07:50,460 --> 00:07:51,430
 Round two passed.
 
 168
-00:07:38,400 --> 00:07:40,990
+00:07:51,680 --> 00:07:54,270
 The hook stamped that version and let
 Claude stop.
 
 169
-00:07:41,210 --> 00:07:45,430
+00:07:54,490 --> 00:07:58,710
 If the post changes later, the stamp stops
 matching, and it gets checked again.
 
 170
-00:07:45,930 --> 00:07:51,750
+00:07:59,520 --> 00:08:05,340
 Using a Stop hook to send the work to a
 second model for review is a topic of its
 own.
 
 171
-00:07:51,930 --> 00:07:55,450
+00:08:05,520 --> 00:08:09,040
 We cover that in a separate video, if you
 want to go further.
 
 172
-00:07:55,950 --> 00:08:00,570
+00:08:10,130 --> 00:08:14,750
 Your first version only needs the when and
 the what, but will it hold up for months?
 
 173
-00:08:00,850 --> 00:08:01,720
+00:08:15,030 --> 00:08:15,900
 Check two things.
 
 174
-00:08:01,960 --> 00:08:03,570
+00:08:16,140 --> 00:08:17,750
 First, is the scope tight enough?
 
 175
-00:08:04,100 --> 00:08:07,720
+00:08:18,280 --> 00:08:21,900
 A hook with a wide scope wakes up for
 things that have nothing to do with it.
 
 176
-00:08:08,190 --> 00:08:10,230
+00:08:22,370 --> 00:08:24,410
 It wastes time and keeps interrupting.
 
 177
-00:08:10,600 --> 00:08:13,120
+00:08:24,780 --> 00:08:27,300
 Like a doorbell that rings every time a
 leaf falls.
 
 178
-00:08:13,620 --> 00:08:17,240
+00:08:28,090 --> 00:08:31,710
 So narrow it with the matcher, then check
 the details in the handler.
 
 179
-00:08:17,410 --> 00:08:19,860
+00:08:31,880 --> 00:08:34,330
 That's why the commit hook matched Bash
 first.
 
 180
-00:08:20,060 --> 00:08:24,100
+00:08:34,530 --> 00:08:38,570
 The script then checked for git commit,
 and everything else exited quietly.
 
 181
-00:08:24,600 --> 00:08:27,100
+00:08:39,320 --> 00:08:41,820
 Second, does your Stop hook know when to
 quit?
 
 182
-00:08:27,350 --> 00:08:30,880
+00:08:42,070 --> 00:08:45,600
 Each time it blocks Claude from stopping,
 Claude keeps working.
 
 183
-00:08:31,120 --> 00:08:34,000
+00:08:45,840 --> 00:08:48,720
 Then it tries to stop again, and the same
 hook fires.
 
 184
-00:08:34,220 --> 00:08:37,620
+00:08:48,940 --> 00:08:52,340
 Without a clear pass condition, that loop
 could go on forever.
 
 185
-00:08:38,120 --> 00:08:39,570
+00:08:53,100 --> 00:08:54,550
 That's what the stamp is for.
 
 186
-00:08:39,750 --> 00:08:43,580
+00:08:54,730 --> 00:08:58,560
 Once a version passes, an unchanged post
 goes straight through.
 
 187
-00:08:43,780 --> 00:08:48,170
+00:08:58,760 --> 00:09:03,150
 And after three failed rounds, the hook
 stops sending it back and hands it to a
 human.
 
 188
-00:08:48,390 --> 00:08:50,830
+00:09:03,370 --> 00:09:05,810
 Fire only when needed, and know when to
 stop.
 
 189
-00:08:51,330 --> 00:08:52,690
+00:09:06,950 --> 00:09:08,310
 Using Codex instead?
 
 190
-00:08:52,930 --> 00:08:56,710
+00:09:08,550 --> 00:09:12,330
 The same thinking carries over: say when
 it fires and what it does.
 
 191
-00:08:56,960 --> 00:08:59,910
+00:09:12,580 --> 00:09:15,530
 But the two tools don't support the same
 events and handlers.
 
 192
-00:09:00,080 --> 00:09:03,050
+00:09:15,700 --> 00:09:18,670
 So you can't copy a Claude Code setup
 straight across.
 
 193
-00:09:03,550 --> 00:09:05,080
+00:09:19,500 --> 00:09:21,030
 Difference one: events.
 
 194
-00:09:05,290 --> 00:09:10,580
+00:09:21,240 --> 00:09:26,530
 As of August 2026, Claude Code had
 thirty-one, and Codex had eleven.
 
 195
-00:09:11,080 --> 00:09:13,480
+00:09:27,530 --> 00:09:29,930
 But both have PreToolUse and Stop.
 
 196
-00:09:13,610 --> 00:09:15,960
+00:09:30,060 --> 00:09:32,410
 So both hooks from this video work there
 too.
 
 197
-00:09:16,120 --> 00:09:17,860
+00:09:32,570 --> 00:09:34,310
 And you don't need the event names.
 
 198
-00:09:18,010 --> 00:09:21,530
+00:09:34,460 --> 00:09:37,980
 Describe the moment, and Codex works out
 whether it can do it.
 
 199
-00:09:22,030 --> 00:09:23,550
+00:09:38,760 --> 00:09:40,280
 Difference two: handlers.
 
 200
-00:09:23,730 --> 00:09:26,120
+00:09:40,460 --> 00:09:42,850
 Back then, Claude Code had five types.
 
 201
-00:09:26,350 --> 00:09:28,850
+00:09:43,080 --> 00:09:45,580
 Codex only actually ran one: command.
 
 202
-00:09:29,120 --> 00:09:30,580
+00:09:45,850 --> 00:09:47,310
 That sounds like a dealbreaker.
 
 203
-00:09:30,920 --> 00:09:31,430
+00:09:47,650 --> 00:09:48,160
 It isn't.
 
 204
-00:09:31,660 --> 00:09:33,630
+00:09:48,390 --> 00:09:50,360
 The writing hook was already a command.
 
 205
-00:09:33,990 --> 00:09:37,240
+00:09:50,720 --> 00:09:53,970
 It ran a script, then asked the main agent
 to use a skill.
 
 206
-00:09:37,490 --> 00:09:39,060
+00:09:54,220 --> 00:09:55,790
 Same result, different wiring.
 
 207
-00:09:39,560 --> 00:09:45,690
+00:09:56,540 --> 00:10:02,670
 So the easy move is to tell Codex the
 problem, and ask it to rebuild the hook in
 the format it supports.
 
 208
-00:09:45,840 --> 00:09:48,260
+00:10:02,820 --> 00:10:05,240
 Don't paste in the Claude Code config.
 
 209
-00:09:48,760 --> 00:09:51,350
+00:10:06,300 --> 00:10:08,890
 So, back to the tests that got skipped.
 
 210
-00:09:51,540 --> 00:09:52,570
+00:10:09,080 --> 00:10:10,110
 A note asks.
 
 211
-00:09:52,800 --> 00:09:55,190
+00:10:10,340 --> 00:10:12,730
 A hook makes it happen at a fixed moment.
 
 212
-00:09:55,450 --> 00:09:58,800
+00:10:12,990 --> 00:10:16,340
 Event is when, matcher is which, handler
 is what.
 
 213
-00:09:58,980 --> 00:10:03,430
+00:10:16,520 --> 00:10:20,970
 Find one thing you keep reminding the AI
 about, at the same moment every time.
 
 214
-00:10:03,600 --> 00:10:09,120
+00:10:21,140 --> 00:10:26,660
 Say when and what, let the AI build
 version one, then check the scope and the
 stop condition.
 
 215
-00:10:09,370 --> 00:10:12,440
+00:10:26,910 --> 00:10:29,980
 Start small, like checking for keys before
 every commit.
 
 216
-00:10:12,940 --> 00:10:15,110
+00:10:30,800 --> 00:10:32,970
 Which reminder would you hand to a hook
 first?
 
 217
-00:10:15,360 --> 00:10:21,160
+00:10:33,220 --> 00:10:39,020
 Running the tests, catching keys before a
 commit, stopping risky git commands, or
 the AI-tone check?
 
 218
-00:10:21,550 --> 00:10:22,550
+00:10:39,410 --> 00:10:40,410
 Tell me in the comments.
 
 219
-00:10:27,150 --> 00:10:33,440
+00:10:44,150 --> 00:10:50,440
 If you enjoyed this video, please like, share,
 save, and subscribe — it’s what keeps me going.
 
 220
-00:10:33,440 --> 00:10:36,920
+00:10:50,440 --> 00:10:53,920
 If there’s something you’d like me
 to cover, leave it in the comments.
 
 221
-00:10:36,920 --> 00:10:37,986
+00:10:53,920 --> 00:10:54,986
 See you next time.
