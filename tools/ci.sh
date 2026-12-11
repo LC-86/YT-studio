@@ -35,7 +35,7 @@ run_groups() {
     "$register" 小炸动作库 zig_lib "zig test（读大文件库）"
     "$register" 纸面部件库 parts_lib "parts test 全部"
   else
-    "$register" "纸面部件库（不读大文件库的部分）" parts_quick "只跑 tests/test_plane.py；这里新增的测试默认只进全量" channels/raychui/parts/
+    "$register" "纸面部件库（不读大文件库的部分）" parts_quick "跑纸飞机与共享绘图测试；这里新增的测试默认只进全量" channels/raychui/parts/
   fi
 }
 
@@ -339,7 +339,7 @@ zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }
 parts_quick() {
   cd "$RAY/parts"
-  PYTHONPATH="$PWD" uv run --project . --locked --quiet python -B -m unittest tests.test_plane
+  PYTHONPATH="$PWD" uv run --project . --locked --quiet python -B -m unittest tests.test_plane tests.test_drawing
 }
 
 run_groups group
