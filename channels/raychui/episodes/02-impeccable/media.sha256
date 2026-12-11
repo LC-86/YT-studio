@@ -324,6 +324,12 @@ c493f3aec3638047d30271e9a185f479b49cac758430070a491e673667be4ffb  episodes/02-im
 f772fca92e18021093f45758f732b05e5bea50dbea699000837db6623c105f27  episodes/02-impeccable/full-v7/data/layout.json
 40753450e77bbbf83f3360c1a1e051edabd2b37fd539c2b08f92e948f4784c04  episodes/02-impeccable/full-v7/data/route.json
 a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v7/data/words.json
+2477066eb004c64b5ff5c0cd2e7caf21ff4cacd55b3e2e461530c0d8a49003f5  episodes/02-impeccable/full-v8/02-impeccable-full-p01-p65-v8.mp4
+f772fca92e18021093f45758f732b05e5bea50dbea699000837db6623c105f27  episodes/02-impeccable/full-v8/data/layout.json
+40753450e77bbbf83f3360c1a1e051edabd2b37fd539c2b08f92e948f4784c04  episodes/02-impeccable/full-v8/data/route.json
+a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v8/data/words.json
+bc2babdc6bb1e68055db38eba89210171fb34d1e7c123d4dc9bd781bd8c3574f  episodes/02-impeccable/full-v8/responses-v8.json
+8c47bb20b480fa130a9c22e75a0fe101102ac820caeea9069a57b9ec57ef54d1  episodes/02-impeccable/full-v8/review-context.json
 a913813e5e34f072dda8d2a44b652e990eab32a943a55bbb6b492cf211d8161a  episodes/02-impeccable/assets-v5/A-2min/paper-shadow.png
 b85537cde38867c1a5423815a1e7c7abbdf792c9a8dfa7cc84ed60b74c72c569  episodes/02-impeccable/assets-v5/A-2min/paper.png
 2c28507dd7f2b3ed7061185934b043df8ce9180605b526ceecb598e79531405c  episodes/02-impeccable/assets-v5/A-2min/text.png
@@ -1087,7 +1093,6 @@ ae30c8d1fed063bc503f5797d69de5b9f5d20764075e183f46a20befe915f9db  episodes/02-im
 485361c44541eef94c012f24c3a0f9fd6b6ea3c9709e6b35b27c1c26251ac339  episodes/02-impeccable/assets-v5/N-tomorrow/l2.png
 5a8b8a3706d7999fbf1ddb9e37bcd2db1228be205b6190bf697e70dc68fa75c1  episodes/02-impeccable/assets-v5/N-tomorrow/paper-shadow.png
 ed1d5b2b4a2dd4eb623c0827ad484e119831c73a5377ab7d9c860712f0402d20  episodes/02-impeccable/assets-v5/N-tomorrow/paper.png
-1fc182456eba96c26e8196f19caf2caef5b0aabe0a63ca24e730b06e2b38fbe5  episodes/02-impeccable/assets-v5/N-trail/trail.png
 9dff2364c6124cca3a7209dfdf8c89e6f3d0f3f1446d784aaba9051c968a4266  episodes/02-impeccable/assets-v5/N-trio/card-1-shadow.png
 c8403da9ec630c292172f156f5075eddf7bdc80fe8da3df9e99a992ee88cd044  episodes/02-impeccable/assets-v5/N-trio/card-1.png
 cce6768979721dbb215573bd8fe13dcbefbea40b08f3e3f49549ab3f62e95b99  episodes/02-impeccable/assets-v5/N-trio/card-2-shadow.png
@@ -1134,7 +1139,7 @@ d97a4aa0d618b0fe7f6eaf623d50d24b26397da2711889ba6af1e8a48b7f2fd1  episodes/02-im
 ad4981799c51cc09bcde1547593631a6f15bfe69df201bfcb440bf528678c9b1  episodes/02-impeccable/assets-v5/O-watch/ref.json
 2ae288229ddefe47489171e86e6f8f64b7e17cd5c4466fb27000d2573e5116a6  episodes/02-impeccable/assets-v5/O-zigq/ref.json
 a832a73901f90ea33be52924373fa6a61a608569b910df4e42e35c644d3c0df9  episodes/02-impeccable/assets-v5/eye-line/ref.json
-77da59ec38fee15a064e008a9d6b2eced1283ac96db50f393c13753fd823ca1f  episodes/02-impeccable/assets-v5/info.json
+ea3d437ee4e7afbd3d09e4f62128d089964cafad3a07ceca9ad353ad941c4ccb  episodes/02-impeccable/assets-v5/info.json
 58c383c76a1e9a67ae8042db4db4428dc6eeb1203b9bb53b2102efbe3af2bbd4  episodes/02-impeccable/assets-v5/news-headline/files/b2-news-head.png
 2b79fa24a1189a104047e6de3946b0e91dddc9a5302bfc9c090139ce7083f670  episodes/02-impeccable/assets-v5/news-headline/ref.json
 43ff7ea7f091de2e90b4dfbd7a33de9e652a7df5f8ec19ae099c649f4f43af76  episodes/02-impeccable/assets-v5/news-sheet/files/b2-fg-clip-shadow.png
@@ -1346,7 +1351,6 @@ f3368a19561b04de36b08b0247996fca1d171a75380af0cc00f9812d043b3633  episodes/02-im
 48fc0b39d9676a58b771d6b6b57936b9989ec1365c13dd98032b5915a457628f  episodes/02-impeccable/assets-check/08-v5/N-steal.png
 434b5d0538a27366f670d4da9b1682b4d7df352e6f495c6e496a2ad3b9322bdc  episodes/02-impeccable/assets-check/08-v5/N-title.png
 82a4e60d1a1be0fbe2257aab3b0dd710d57b7097060439a47d6159f1b311833b  episodes/02-impeccable/assets-check/08-v5/N-tomorrow.png
-c17073173c7a2c1f8f37d255e99249cfe9c4aee5f5dfdae2c3643537d66afcf8  episodes/02-impeccable/assets-check/08-v5/N-trail.png
 6b909ecd191f98c09758ecee743ee1eb9844ca85fd1834afff4182f4511a252d  episodes/02-impeccable/assets-check/08-v5/N-trio.png
 98822447b5e9649e80ed4cd53497c44f7ec133184e19fb8130b9fbced1308d45  episodes/02-impeccable/assets-check/08-v5/N-wall1.png
 62ea8fbd83788dc43c160015b7aa1812f27cf1fab4b6fd273ae03db4828d0edf  episodes/02-impeccable/assets-check/08-v5/N-wall2.png
@@ -1364,11 +1368,11 @@ c7555535cd8ca29c12aab169d089fec40d800db26889f7f96d358305e9122ae0  episodes/02-im
 a29dd24b71aafeb40ebecc9f72ee61ba66348a2715d4c2aac978e389c9bc81cb  episodes/02-impeccable/assets-check/08-v5-L.png
 98f78f6a4afcf6b829188af93c4a08264e5db56dfe60452e3e2198dbe8e07ee7  episodes/02-impeccable/assets-check/08-v5-M.png
 02740258d99f2d021572c53e008bde4fefb40c3ba54026f2eae3783f52147eaf  episodes/02-impeccable/assets-check/08-v5-N.png
-4807d1ff68a9b0d2c6037c725f0cc07ec5484fe0ee45652c0b3c82bfd123763e  episodes/02-impeccable/assets-check/08-v5-R.png
-7925bd00e2f4dce14c50b74ddaf439d3cd8cd4172a655a6c93604a4c42a81a50  episodes/02-impeccable/assets-check/08-v5-总览.html
-2477066eb004c64b5ff5c0cd2e7caf21ff4cacd55b3e2e461530c0d8a49003f5  episodes/02-impeccable/full-v8/02-impeccable-full-p01-p65-v8.mp4
-f772fca92e18021093f45758f732b05e5bea50dbea699000837db6623c105f27  episodes/02-impeccable/full-v8/data/layout.json
-40753450e77bbbf83f3360c1a1e051edabd2b37fd539c2b08f92e948f4784c04  episodes/02-impeccable/full-v8/data/route.json
-a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v8/data/words.json
-bc2babdc6bb1e68055db38eba89210171fb34d1e7c123d4dc9bd781bd8c3574f  episodes/02-impeccable/full-v8/responses-v8.json
-8c47bb20b480fa130a9c22e75a0fe101102ac820caeea9069a57b9ec57ef54d1  episodes/02-impeccable/full-v8/review-context.json
+3458dd0ff6559a0ef3677904cc00eeaa954508c5060b35f0fcb784203e97233a  episodes/02-impeccable/assets-check/08-v5-R.png
+cc8203c4f62ed04f5e30c80204448f0a62d4f31827ff8a951a871fc79dfd760c  episodes/02-impeccable/assets-check/08-v5-总览.html
+674ca15cb047ee84e12a124089d603368bfaca2bcf12f9f6904ac7ed32220e4f  episodes/02-impeccable/full-v9/02-impeccable-full-p01-p65-v9.mp4
+b4085a632598ee9b29c3c169f7b34ae1eeba41f2220f4f0538c9e59cf9dcace1  episodes/02-impeccable/full-v9/data/layout.json
+40753450e77bbbf83f3360c1a1e051edabd2b37fd539c2b08f92e948f4784c04  episodes/02-impeccable/full-v9/data/route.json
+a0c8f339dcdbcd97d9bb8db079d2c070bee3324d6732b5708b675391433fb0ce  episodes/02-impeccable/full-v9/data/words.json
+098ded64478d31fa4d66c8e36e18f69e717bdeb1cc141d8041388b07ef605c7b  episodes/02-impeccable/full-v9/responses-v9.json
+453888fceaa4197a06cf7bbc567f875bd458390557f770da118f8acb7a42c80a  episodes/02-impeccable/full-v9/review-context.json
