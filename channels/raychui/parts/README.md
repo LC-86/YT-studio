@@ -76,3 +76,21 @@ channels/raychui/parts/parts test              # 全部检查
 | `library.json`、`media.sha256` | 库贴图列表和清单 |
 
 加一件部件：在 `src/` 写定义（格式零件由底座注入，见 `../stage/src/contract/schema.ts` 的 `PartKit`，部件文件只 `import type`），登记进 `src/index.ts` 和 `src/preview.ts` 的 `CATALOG`，在 `samples/` 写两组数据，跑 `parts preview` 和 `parts test`，补部件目录。
+
+## 单期 Python 绘图与镜头脚本
+
+从仓库根目录用 `PYTHONPATH=channels/raychui/parts uv run --project channels/raychui/parts python 本期脚本.py`。下面的窗口可直接写成底座图片素材。文字使用频道大文件库里的字体。
+
+```python
+from paperkit.drawing import term_screen, shadow
+from paperkit.scene import zig, view, overflow
+
+card = term_screen(480, 260, "Terminal", seed=7)
+shadow(card).save("terminal.png")  # 四边各增加 24 个显示像素
+actor = zig([(0, 900, 690)], [(0, 2, "point", "right")])
+margin = -overflow((800, 390, 1000, 700), view((960, 540, 1)))
+```
+
+- `drawing` 取自第七期 make_v4_assets。Pic 用显示坐标画图，out 输出 2 倍 PNG 图像。paper_card、cut_edge、shadow 画米白纸面、撕边、投影。term_screen、traffic、illus 画窗口、红黄绿三点、Illustration 角标。Pic.ink、Pic.shape、bez、arc、rrect_pts 画开放笔触、填色图形、曲线、弧与圆角框。
+- `scene` 取自第七期 v4lib、check_zig_inframe 和第二期 camera08。hand_d、ell、arrow_d 返回底座 SVG 路径字符串，tape 返回胶带元素。zig 用本段秒数、脚底路径和动作返回底座的小炸配置，造型和姿势由[既有动作库](../zig/CATALOG.md)提供。view 把镜头中心和缩放换算成世界坐标取景框，overflow 用同坐标系检查道具或动作外框是否越界。
+- 字幕框随行数、字宽和路线配置变化。在 checks 环境调用 `checkkit.caption_geometry.tape_bounds(ep, cue, glyphs)` 得到旋转胶带的屏幕像素包围框。glyphs 读自 stage/src/caption-glyphs.json。世界坐标应先按镜头缩放投影再比较。
