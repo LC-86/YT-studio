@@ -14,7 +14,7 @@ AUTOMATED = ["one-take", "camera-follows-zig", "reveal-has-trigger", "zig-arrive
 @unittest.skipUnless(os.environ.get("CHECKS_VIDEO") == "1" and os.environ.get("RAYCHUI_MEDIA_ROOT"), "设 CHECKS_VIDEO=1 和 RAYCHUI_MEDIA_ROOT 才跑")
 class Films(unittest.TestCase):
     def test_v11_data_and_film_pass_every_rule(self):
-        report = run_checks(V11_DATA, video=fixtures.v11_film(), assets=fixtures.v11_assets())
+        report = run_checks(V11_DATA, video=fixtures.v11_film(), assets=fixtures.v11_assets(), full_compare=True)
         for rid in AUTOMATED:
             with self.subTest(rule=rid):
                 r = rule(report, rid)
@@ -28,7 +28,7 @@ class Films(unittest.TestCase):
             if fx.get("needs") != "video":
                 continue
             with self.subTest(violation=name):
-                report = run_checks(violation_dir(name), video=fixtures.film(name), assets=fixtures.v11_assets())
+                report = run_checks(violation_dir(name), video=fixtures.film(name), assets=fixtures.v11_assets(), full_compare=True)
                 target = rule(report, fx["rule"])
                 self.assertEqual(target.status, "fail")
                 for window in fx["expect"]:
@@ -77,8 +77,8 @@ class Film1080(unittest.TestCase):
         film = render_variant(docs, fixtures.v11_assets(), "film-1080")
         info = probe(film)
         self.assertEqual((info.width, info.height), (1920, 1080))
-        report = run_checks(data, video=film, assets=fixtures.v11_assets())
-        base = run_checks(V11_DATA, video=fixtures.v11_film(), assets=fixtures.v11_assets())
+        report = run_checks(data, video=film, assets=fixtures.v11_assets(), full_compare=True)
+        base = run_checks(V11_DATA, video=fixtures.v11_film(), assets=fixtures.v11_assets(), full_compare=True)
         for rid in AUTOMATED:
             with self.subTest(rule=rid):
                 r = rule(report, rid)

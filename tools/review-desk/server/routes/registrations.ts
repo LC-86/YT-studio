@@ -17,10 +17,18 @@ export const registrationRoutes: Route = async (ctx, req, res, url) => {
     }
     return false;
   }
+  const withdraw = /^\/api\/registrations\/(reg-\d+-[a-f0-9]{12})\/withdraw$/.exec(path);
+  if (withdraw && req.method === "POST") {
+    const id = withdraw[1];
+    if (ctx.submissions.hasRegistration(id)) throw new MediaError("review_exists", "该登记已有提交日志，不能撤销", 409);
+    sendJson(res, 200, ctx.registrations.withdraw(id));
+    return true;
+  }
   const m = /^\/api\/registrations\/([\w-]+)\/open$/.exec(path);
   if (m && req.method === "POST") {
     const reg = ctx.registrations.get(m[1]);
     if (!reg) throw new MediaError("registration_not_found", "没有这条登记", 404);
+    ctx.registrations.assertActive(reg.id);
     const video = await ctx.openRegistered(reg); // 含这次审片上下文标识 contextId
     sendJson(res, 200, { video, registration: ctx.registrations.view(reg) });
     return true;

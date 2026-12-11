@@ -1,0 +1,1330 @@
+{
+ "metrics": {
+  "words": 1861,
+  "transcriptWords": 1880,
+  "missing": 0,
+  "replaced": 10,
+  "extra": 4,
+  "missingRate": 0,
+  "replacedRate": 0.0053734551316496505,
+  "extraRate": 0.002127659574468085,
+  "longestInterpolationWords": 0,
+  "longestInterpolationSeconds": 0
+ },
+ "byParagraph": [
+  {
+   "id": "P01",
+   "words": 41,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P02",
+   "words": 50,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P03",
+   "words": 63,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.031746031746031744,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P04",
+   "words": 72,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 2,
+   "missingRate": 0,
+   "replacedRate": 0.013888888888888888,
+   "extraRate": 0.027777777777777776,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P05",
+   "words": 52,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P06",
+   "words": 49,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P07",
+   "words": 77,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.012987012987012988,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P08",
+   "words": 50,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P09",
+   "words": 33,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.06060606060606061,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P10",
+   "words": 50,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P11",
+   "words": 49,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P12",
+   "words": 17,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P13",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P14",
+   "words": 42,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P15",
+   "words": 47,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P16",
+   "words": 51,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P17",
+   "words": 45,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.044444444444444446,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P18",
+   "words": 52,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P19",
+   "words": 52,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P20",
+   "words": 53,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P21",
+   "words": 30,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P22",
+   "words": 65,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P23",
+   "words": 25,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P24",
+   "words": 44,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P25",
+   "words": 54,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 2,
+   "missingRate": 0,
+   "replacedRate": 0.018518518518518517,
+   "extraRate": 0.037037037037037035,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P26",
+   "words": 65,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P27",
+   "words": 86,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P28",
+   "words": 26,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P29",
+   "words": 57,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.017543859649122806,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P30",
+   "words": 46,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P31",
+   "words": 32,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P32",
+   "words": 72,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P33",
+   "words": 27,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P34",
+   "words": 70,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P35",
+   "words": 49,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P36",
+   "words": 69,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P37",
+   "words": 59,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  }
+ ],
+ "failures": [],
+ "interpolations": [],
+ "changes": [
+  {
+   "kind": "split",
+   "script": 1,
+   "spoken": 1,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P01",
+   "expected": [
+    "add-on"
+   ],
+   "heard": [
+    {
+     "text": "add",
+     "start": 0.6,
+     "end": 1.02
+    },
+    {
+     "text": "-on",
+     "start": 1.02,
+     "end": 1.14
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 32,
+   "spoken": 33,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P01",
+   "expected": [
+    "add-ons,"
+   ],
+   "heard": [
+    {
+     "text": "add",
+     "start": 11.58,
+     "end": 11.88
+    },
+    {
+     "text": "-ons,",
+     "start": 11.88,
+     "end": 12.16
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 48,
+   "spoken": 50,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P02",
+   "expected": [
+    "add-ons"
+   ],
+   "heard": [
+    {
+     "text": "add",
+     "start": 17.82,
+     "end": 18.08
+    },
+    {
+     "text": "-ons",
+     "start": 18.08,
+     "end": 18.28
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 107,
+   "spoken": 110,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P03",
+   "expected": [
+    "Claude",
+    "Code"
+   ],
+   "heard": [
+    {
+     "text": "ClaudeCode",
+     "start": 37.96,
+     "end": 38.74
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 120,
+   "spoken": 122,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P03",
+   "expected": [
+    "thousand"
+   ],
+   "heard": [
+    {
+     "text": ",000",
+     "start": 42.5,
+     "end": 43.08
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 125,
+   "spoken": 127,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P03",
+   "expected": [
+    "Anthropic's"
+   ],
+   "heard": [
+    {
+     "text": "Anthropics",
+     "start": 44.6,
+     "end": 45.3
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 199,
+   "spoken": 201,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P04",
+   "expected": [
+    "twenty-five"
+   ],
+   "heard": [
+    {
+     "text": "twenty",
+     "start": 71.46,
+     "end": 71.716
+    },
+    {
+     "text": "five",
+     "start": 71.716,
+     "end": 71.887
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 206,
+   "spoken": 209,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P04",
+   "expected": [
+    "twenty-six"
+   ],
+   "heard": [
+    {
+     "text": "twenty",
+     "start": 76.62,
+     "end": 76.744
+    },
+    {
+     "text": "six",
+     "start": 76.744,
+     "end": 76.806
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 213,
+   "spoken": 217,
+   "scriptCount": 1,
+   "spokenCount": 3,
+   "paragraph": "P04",
+   "expected": [
+    "one-million-token"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 78.12,
+     "end": 78.36
+    },
+    {
+     "text": "million",
+     "start": 78.36,
+     "end": 78.62
+    },
+    {
+     "text": "token",
+     "start": 78.62,
+     "end": 78.96
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 218,
+   "spoken": 224,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P04",
+   "expected": [],
+   "heard": [
+    {
+     "text": "one",
+     "start": 80.3,
+     "end": 80.363
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 218,
+   "spoken": 225,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P04",
+   "expected": [],
+   "heard": [
+    {
+     "text": "thousand",
+     "start": 80.363,
+     "end": 80.53
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 218,
+   "spoken": 226,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P04",
+   "expected": [
+    "fifteen"
+   ],
+   "heard": [
+    {
+     "text": "five",
+     "start": 80.53,
+     "end": 80.614
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 244,
+   "spoken": 252,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P05",
+   "expected": [
+    "one-line"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 89.58,
+     "end": 89.8
+    },
+    {
+     "text": "-line",
+     "start": 89.8,
+     "end": 90.06
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 288,
+   "spoken": 297,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P06",
+   "expected": [
+    "bill-splitting"
+   ],
+   "heard": [
+    {
+     "text": "bill",
+     "start": 104.66,
+     "end": 104.94
+    },
+    {
+     "text": "splitting",
+     "start": 104.94,
+     "end": 105.36
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 342,
+   "spoken": 352,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P07",
+   "expected": [
+    "Hallie"
+   ],
+   "heard": [
+    {
+     "text": "Halley",
+     "start": 123.72,
+     "end": 124.12
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 347,
+   "spoken": 357,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P07",
+   "expected": [
+    "all-caps"
+   ],
+   "heard": [
+    {
+     "text": "all",
+     "start": 125.62,
+     "end": 125.84
+    },
+    {
+     "text": "caps",
+     "start": 125.84,
+     "end": 126.16
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 403,
+   "spoken": 414,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P07",
+   "expected": [
+    "add-ons?"
+   ],
+   "heard": [
+    {
+     "text": "add",
+     "start": 142.76,
+     "end": 142.98
+    },
+    {
+     "text": "-ons?",
+     "start": 142.98,
+     "end": 143.22
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 477,
+   "spoken": 489,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P09",
+   "expected": [
+    "thousand"
+   ],
+   "heard": [
+    {
+     "text": ",000",
+     "start": 170.56,
+     "end": 171.08
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 486,
+   "spoken": 498,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P09",
+   "expected": [
+    "read."
+   ],
+   "heard": [
+    {
+     "text": "red.",
+     "start": 173.46,
+     "end": 173.68
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 684,
+   "spoken": 696,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P14",
+   "expected": [
+    "over-apply.\""
+   ],
+   "heard": [
+    {
+     "text": "over",
+     "start": 244.72,
+     "end": 245.06
+    },
+    {
+     "text": "apply,",
+     "start": 245.06,
+     "end": 245.44
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 804,
+   "spoken": 817,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P17",
+   "expected": [
+    "thousand."
+   ],
+   "heard": [
+    {
+     "text": ",000,",
+     "start": 289.3,
+     "end": 289.8
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 819,
+   "spoken": 832,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P17",
+   "expected": [
+    "too."
+   ],
+   "heard": [
+    {
+     "text": "two.",
+     "start": 294.16,
+     "end": 294.42
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 850,
+   "spoken": 863,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P18",
+   "expected": [
+    "CLAUDE.md,"
+   ],
+   "heard": [
+    {
+     "text": "claude",
+     "start": 305.8,
+     "end": 306.16
+    },
+    {
+     "text": ".md,",
+     "start": 306.16,
+     "end": 306.9
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 947,
+   "spoken": 961,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P20",
+   "expected": [
+    "twelve-rule"
+   ],
+   "heard": [
+    {
+     "text": "twelve",
+     "start": 339.2,
+     "end": 339.44
+    },
+    {
+     "text": "-rule",
+     "start": 339.44,
+     "end": 339.76
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 974,
+   "spoken": 989,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P20",
+   "expected": [
+    "side-scrolling"
+   ],
+   "heard": [
+    {
+     "text": "side",
+     "start": 348.46,
+     "end": 348.66
+    },
+    {
+     "text": "-scrolling",
+     "start": 348.66,
+     "end": 349
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1009,
+   "spoken": 1025,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P21",
+   "expected": [
+    "hard-won"
+   ],
+   "heard": [
+    {
+     "text": "hard",
+     "start": 362.22,
+     "end": 362.52
+    },
+    {
+     "text": "-won",
+     "start": 362.52,
+     "end": 362.7
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 1182,
+   "spoken": 1199,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P25",
+   "expected": [
+    "Every",
+    "one"
+   ],
+   "heard": [
+    {
+     "text": "Everyone",
+     "start": 422.48,
+     "end": 422.86
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1186,
+   "spoken": 1202,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P25",
+   "expected": [],
+   "heard": [
+    {
+     "text": "four",
+     "start": 423.32,
+     "end": 423.48
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1186,
+   "spoken": 1203,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P25",
+   "expected": [],
+   "heard": [
+    {
+     "text": "hundred",
+     "start": 423.48,
+     "end": 423.76
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1186,
+   "spoken": 1204,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P25",
+   "expected": [
+    "four-oh-four,"
+   ],
+   "heard": [
+    {
+     "text": "four",
+     "start": 423.76,
+     "end": 423.92
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1397,
+   "spoken": 1415,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P29",
+   "expected": [
+    "tester's"
+   ],
+   "heard": [
+    {
+     "text": "testers",
+     "start": 496.66,
+     "end": 497.1
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1764,
+   "spoken": 1782,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P36",
+   "expected": [
+    "CLAUDE.md."
+   ],
+   "heard": [
+    {
+     "text": "Claude",
+     "start": 622.44,
+     "end": 622.8
+    },
+    {
+     "text": ".md,",
+     "start": 622.8,
+     "end": 623.5
+    }
+   ]
+  }
+ ],
+ "reflowed": [
+  "Thirty-three add-on skills, seventy-six tools, and in twenty-eight runs, Claude Code used exactly zero of them.",
+  "That's from one public test of a fully loaded setup.",
+  "If your setup is packed with add-ons, this test shows which ones earn their keep.",
+  "So, do skills and MCP servers, the add-ons people pile onto Claude Code, make it dumber?",
+  "In this test, no.",
+  "They just made it more expensive.",
+  "And what actually helped fits on five short lines, plus one number.",
+  "That number goes against a habit most programmers have.",
+  "We'll get there.",
+  "Does a fully loaded setup really get dumber?",
+  "Here's how one tester checked.",
+  "The tester loaded Claude Code with Superpowers, a skill pack on GitHub with over three hundred thousand stars.",
+  "On top went Anthropic's official skill pack and eight popular MCP servers.",
+  "That's thirty-three skills and seventy-six tools in total.",
+  "The other copy got nothing.",
+  "Then both did the same everyday jobs.",
+  "The common warning goes like this.",
+  "Install too much, and you've adopted a monster that eats Claude's brain.",
+  "So the tester measured it with the slash context command.",
+  "It shows how many tokens, small chunks of text, are loaded before any work starts.",
+  "Empty setup: twenty-five thousand three hundred tokens.",
+  "Fully loaded: twenty-six thousand eight hundred.",
+  "Out of a one-million-token window, that's an extra fifteen hundred.",
+  "Some monster.",
+  "More like a hamster.",
+  "Why so small?",
+  "Claude Code only puts a table of contents on the desk.",
+  "Each skill gets a one-line summary.",
+  "Each tool gets just its name.",
+  "The full text only loads when it's actually needed.",
+  "Think of a restaurant menu.",
+  "The menu can be thick.",
+  "The kitchen only cooks what you order.",
+  "Next, the actual work.",
+  "The test app was a small bill-splitting tool.",
+  "There were three everyday jobs: fix a bug, add a feature, write docs.",
+  "Each job ran four times on each side.",
+  "Both setups got everything right.",
+  "So, dumber?",
+  "No.",
+  "So can you just install whatever you like?",
+  "But did it use any of it?",
+  "Here's where a recent talk comes in.",
+  "Lydia Hallie from Anthropic warned against all-caps IMPORTANT and NEVER lines in instruction files.",
+  "In her words: \"With today's models, you really don't need that, and it can actually make the model go off track.\"",
+  "\"So you end up with more tool calls and overall a worse result.\"",
+  "If a few shouted lines can do that, what about a whole shelf of add-ons?",
+  "Now look at what Superpowers says the moment a session starts.",
+  "It tells Claude that if there's even a one percent chance a skill applies, it absolutely must use it.",
+  "And then, in its own words: \"This is not negotiable.\"",
+  "That's exactly the kind of shouting the talk warned about.",
+  "So did the shouting work?",
+  "Across twenty-eight runs on the loaded side, skill calls: zero.",
+  "The seventy-six tools?",
+  "Also zero.",
+  "Over three hundred thousand stars of shouting, and Claude left it on read.",
+  "It's not that Claude can't be reached.",
+  "When the tester asked for a Word document, it opened the official Word skill on its own.",
+  "Two tries, two times.",
+  "In this test, when the job needed a skill, Claude went and got it.",
+  "When it didn't, all that shouting changed nothing.",
+  "So if they just sit there, it's harmless, right?",
+  "Not quite.",
+  "Same jobs, but going by the median, the loaded side cost forty to eighty-three percent more per job.",
+  "The bug fix alone jumped eighty-three percent.",
+  "It's like paying thirty-three consultants to sit in the meeting and drink tea.",
+  "If this is saving you time, subscribe.",
+  "I break down one AI tool like this every week.",
+  "Where does the money go?",
+  "The tester's explanation: the project had only twelve files.",
+  "The skill packs added four hundred forty more.",
+  "Claude looks around the project before it starts.",
+  "So that's a whole library dumped outside its office door.",
+  "The talk also recommended a command called slash doctor prompt audit.",
+  "It flags lines in your instructions that newer models don't need anymore.",
+  "Run on Anthropic's own skill pack, it raised fifty suggestions.",
+  "One of them reads: \"the shouting makes rules over-apply.\"",
+  "One design skill even puts words in the user's mouth.",
+  "The file claims the user already said, \"It isn't perfect enough.",
+  "It must be pristine.\"",
+  "Something fit for a museum.",
+  "Nobody said that.",
+  "So Anthropic tells people to stop shouting, while its own skill pack keeps shouting.",
+  "So, delete everything?",
+  "That was the plan, until a fourth job.",
+  "The request was one line: the exported spreadsheet isn't great, make it nicer.",
+  "But the test hid a trap.",
+  "The setup assumed a phone shortcut reads this file every month to log expenses.",
+  "And that shortcut lives outside the project.",
+  "Loaded or empty: eight runs, eight failures.",
+  "They all did the same helpful thing.",
+  "Amounts were stored in cents, like eighteen thousand.",
+  "Every run changed them to whole units, one hundred eighty, and renamed the column too.",
+  "The spreadsheet looked nicer.",
+  "The shortcut went blind.",
+  "That's not really Claude's fault.",
+  "It could read every line of code and never see that shortcut.",
+  "So one line went into CLAUDE.md, the project's instruction file.",
+  "It said an old phone shortcut reads this export, so leave the first five columns and the cents alone.",
+  "New columns go at the end.",
+  "Four more runs.",
+  "Four out of four correct.",
+  "The original columns stayed untouched, and readable amounts were added as a new last column.",
+  "Thirty-three skills couldn't fix it.",
+  "One line did.",
+  "That matches the talk's advice: in the instruction file, only write what Claude can't see in the code.",
+  "That's line one.",
+  "So are skills useless?",
+  "The tester didn't think so, and wrote one.",
+  "It was a twelve-rule handbook from building small web games for phones.",
+  "It covered touch controls, the address bar covering buttons, and why sound doesn't play.",
+  "Then Claude built a side-scrolling platform game.",
+  "Eight versions without the handbook, four with it.",
+  "First, the handbook took a hit.",
+  "Of the six worst phone pitfalls, Claude handled five almost every time without it.",
+  "So most of those hard-won lessons were already baked in.",
+  "Except one.",
+  "A landscape game, opened on a phone held upright, shrinks to a thin strip.",
+  "Without the handbook, even with a clear note that it must work on phones, none of the eight fixed it.",
+  "They just added a hint: rotate your phone for a better experience.",
+  "All four handbook versions added a button.",
+  "One tap, and the game turns and fills the screen.",
+  "Twelve rules, and only one really mattered.",
+  "The tester's takeaway: the one rule worth keeping covered a pitfall tutorials don't write down.",
+  "That's line two.",
+  "What does a plug add that a handbook can't?",
+  "That's the MCP test.",
+  "The tester built a fake online store backend and asked a question owners ask all the time.",
+  "\"Who were our top three refund customers in October?",
+  "I want to call them.\"",
+  "With nothing installed, Claude only found an old August report and honestly said it couldn't answer.",
+  "Given the backend's address and a key, but no docs, it knocked on more than ten doors.",
+  "Every one was a four-oh-four, page not found.",
+  "Then it said it wouldn't keep guessing.",
+  "Fair enough.",
+  "At least it's honest.",
+  "Then the store's own MCP server went in.",
+  "Thirty seconds later, a list appeared, with a note that the ranking was solid.",
+  "It was wrong in all three runs.",
+  "So much for honest.",
+  "A customer named Kevin had signed up again with a new email.",
+  "The backend counted accounts, so it split him in two.",
+  "Fifth and sixth place, but together he was actually third.",
+  "The backend won't warn you, and Claude can't guess it.",
+  "So the tester wrote a skill with just three lines.",
+  "Line one: only count refunds that are done.",
+  "Line two, the key one: the same customer often has two or three accounts, so merge by phone number before ranking.",
+  "Line three: mark merged accounts.",
+  "With the MCP plus those three lines, all three runs were right.",
+  "The list even added a reminder: two accounts merged, so don't treat him as a new customer when you call.",
+  "The MCP lets Claude reach the data.",
+  "The skill makes it get the answer right.",
+  "They work as a pair.",
+  "And that's lines three to five.",
+  "And the eight general MCP servers from the start?",
+  "Reading files, browsing, checking the time.",
+  "By the tester's count, six of them did things Claude Code can already do.",
+  "It already has hands.",
+  "Someone handed it six pairs of gloves.",
+  "The ones worth connecting reach what it truly can't, like your company's backend or your own database.",
+  "So what's the number?",
+  "First, a problem with those five lines.",
+  "Instruction files and skills are requests, not guarantees.",
+  "The Claude Code docs say so directly.",
+  "So for something that must happen every time, like logging every code change in the changelog, you need a hook.",
+  "A hook runs automatically, for example every time Claude says it's done.",
+  "It's a small check script you write yourself.",
+  "You register it in your settings file, and the guard starts work.",
+  "When the guard finds a problem, it raises a number.",
+  "That's the exit code, the number after exit at the end of the script.",
+  "The usual programmer habit is one.",
+  "Here's the catch.",
+  "In this test, exit one just flashed a small line of text.",
+  "Claude said it was fixed and clocked out anyway.",
+  "Three runs, and the changelog never got its entry.",
+  "The guard held the sign right in its face.",
+  "Switch the one to a two, and Claude actually gets stopped.",
+  "The guard's message reaches Claude.",
+  "All three runs, it went back and added the changelog entry.",
+  "And this isn't a lucky guess.",
+  "The same talk called it out.",
+  "In her words: \"Make sure that your scripts exit with a two exit code, because that's what actually sends Claude back to fix it.\"",
+  "The docs are even blunter: one is the usual failure code, but if your hook enforces a policy, use exit two.",
+  "One means, \"I warned you.\"",
+  "Two means, \"Get back here.\"",
+  "That's the number.",
+  "So, does a fully loaded Claude Code get dumber?",
+  "In this test, no.",
+  "It just got more expensive.",
+  "One caveat: these were small everyday jobs.",
+  "On big projects, workflow packs like Superpowers might help.",
+  "But \"install it and it gets smarter\" never showed up in more than ninety runs.",
+  "What helped was tiny: five lines and one number.",
+  "The Claude Code docs have a table for when to add what.",
+  "Claude gets the same thing wrong twice?",
+  "Put it in CLAUDE.md.",
+  "You paste the same playbook into chat a third time?",
+  "Make it a skill.",
+  "You keep copying data from somewhere Claude can't see?",
+  "Connect an MCP server.",
+  "It must happen every time?",
+  "Give it to a hook.",
+  "As for your own wall of plugins, don't rush to delete them.",
+  "Take roll call first.",
+  "See how many are actually working, and how many are just drinking tea.",
+  "So here's the question.",
+  "After your roll call, how many of your skills and MCP servers are working, and how many are drinking tea?",
+  "Drop your numbers in the comments."
+ ],
+ "anchors": []
+}

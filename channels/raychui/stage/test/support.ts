@@ -1,4 +1,5 @@
 // 测试共用：v11 的数据改成按动作库取用小炸。
+import {spawnSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import path from "node:path";
 import {type Route, routeSchema} from "../src/contract/schema";
@@ -14,3 +15,17 @@ export const v11LibraryRouteRaw = () => {
 };
 
 export const v11LibraryRoute = (): Route => routeSchema.parse(v11LibraryRouteRaw());
+
+/** 杀掉命令行里带这个临时目录的进程：渲染浏览器的用户目录在测试的工作目录下 */
+export const killRendersUnder = (dir: string) => {
+  for (const line of spawnSync("ps", ["-axww", "-o", "pid=,command="], {encoding: "utf8", maxBuffer: 1 << 24}).stdout.split("\n")) {
+    const m = /^\s*(\d+)\s+(.*)$/.exec(line);
+    if (m && m[2].includes(dir) && Number(m[1]) !== process.pid) {
+      try {
+        process.kill(Number(m[1]), "SIGKILL");
+      } catch {
+        // 已经退出
+      }
+    }
+  }
+};

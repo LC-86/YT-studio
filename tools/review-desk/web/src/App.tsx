@@ -134,6 +134,19 @@ export function App() {
         items={pending}
         error={pendingError}
         busy={busy}
+        onWithdraw={async (item) => {
+          if (!window.confirm(`撤销验收票 #${item.ticket} 的这个待审版本？\n${item.videoPath}`)) return;
+          setBusy(true);
+          try {
+            const res = await fetch(`/api/registrations/${item.id}/withdraw`, { method: "POST", headers: { "content-type": "application/json" } });
+            if (!res.ok) throw new Error((await res.json()).error.message);
+            refreshPending();
+          } catch (e) {
+            setPendingError((e as Error).message);
+          } finally {
+            setBusy(false);
+          }
+        }}
         onOpen={(item) =>
           load(async () => {
             const res = await openRegistration(item.id);

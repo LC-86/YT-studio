@@ -1,6 +1,6 @@
 # Shorts 封面工具
 
-第 12 步「封面」用（`prompts/12-Shorts竖版.md` 第 7 节）。每条 Shorts 一份参数文件 `<名字>.cover.json`，改参数就出新封面，不改代码。版式的固定数值在频道模板（RayChui 是 `channels/raychui/shorts-cover/template.json`），规则见频道的封面 README。
+可选 Shorts 步骤的「封面」用（`workflows/optional/shorts.md`）。每条 Shorts 一份参数文件 `<名字>.cover.json`，改参数就出新封面，不改代码。版式的固定数值在频道模板（RayChui 是 `channels/raychui/shorts-cover/template.json`），规则见频道的封面 README。
 
 需要 Node 24，和审片工作台装好的 Playwright：先在 `tools/review-desk` 跑一次 `npm ci`；浏览器在 `PLAYWRIGHT_BROWSERS_PATH`，没设时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`，缺了在 `tools/review-desk` 里 `npx playwright install --only-shell chromium`。浏览器一律无头运行。
 

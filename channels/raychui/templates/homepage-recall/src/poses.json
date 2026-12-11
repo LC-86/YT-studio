@@ -1,9 +1,0 @@
-{
-  "_source": "v11 ray-remotion-oneshot public/zig/frames (30 fps). Only these sprite frames are used; prepare.mjs copies them.",
-  "_why": "770-790 are pixel-identical to 604-640 (same 'present' drawing), so the hold joins the think run without a jump. 615-623 (a blink) are never shown.",
-  "point": 745,
-  "pointToPresent": [750, 762],
-  "present": 790,
-  "presentToThink": [604, 598],
-  "think": 598
-}

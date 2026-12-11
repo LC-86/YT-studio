@@ -1,7 +1,0 @@
-{
-  "channelHandle": "@raychuiai",
-  "exclude": ["hSCRiJhorjE"],
-  "minDurationSeconds": 181,
-  "forbiddenNames": ["Gary Chen"],
-  "forbiddenWords": {"patreon": "已去掉 Patreon 链接（主编 2026-12-07 定）"}
-}

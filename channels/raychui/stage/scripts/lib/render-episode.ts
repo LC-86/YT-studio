@@ -2,6 +2,7 @@
 // 步骤：校验数据与素材 → 核对大文件清单 → 小炸按动作库取用（kind library）→ 打包底座 → 渲染。
 // 任何一步不合法都不产出输出文件。
 // 超过 30 秒的整片在开渲前经 render-queue 排队（lib/render-queue.ts），所有渲染入口都走这里；静帧不排队。
+// 整片视频超过一段（1 分钟）的分段渲染、断点续渲（lib/segments.ts），RAYCHUI_RENDER_SEGMENTS=off 时一口气渲。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
 import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
@@ -12,7 +13,9 @@ import {PUBLIC} from "../../src/theme";
 import type {ZigPlan} from "../../src/zigPlan";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
-import {announcePreparing, queueToolProblem, type QueueSlot, requestSlot} from "./render-queue";
+import {probeProblem, probeRaf} from "./raf-probe";
+import {announcePreparing, queueToolProblem, recordStall, type QueueSlot, requestSlot} from "./render-queue";
+import {dropSegments, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
 import type {FrontPlan} from "../../src/front";
@@ -84,6 +87,15 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   if (mediaProblems.length) return {ok: false, message: `大文件库与清单不符，未渲染：\n${mediaProblems.join("\n")}`};
   timings.check = since(t0);
 
+  const chromeMode: ChromeMode = process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing" ? "chrome-for-testing" : "headless-shell";
+  // 打包、排队、开渲之前先看浏览器出不出帧；停帧时渲染只会干等超时
+  const probe = await probeRaf(chromeMode);
+  const stall = probeProblem(probe);
+  if (stall) {
+    recordStall({out: o.out, verdict: probe.verdict, frames: probe.frames}, log);
+    return {ok: false, message: stall};
+  }
+
   let zig: ZigPlan | undefined;
   let zigDir: string | undefined;
   if (loaded.data.route.zig.source.kind === "library") {
@@ -145,10 +157,10 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     });
     const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {}), ...(o.props ?? {})};
     const browserOptions: {chromeMode: ChromeMode; chromiumOptions?: ChromiumOptions} =
-      process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing"
+      chromeMode === "chrome-for-testing"
         // 测试用完整版 Chrome 时用软件绘制，稳定逐像素检查。
         ? {chromeMode: "chrome-for-testing", chromiumOptions: {flags: {"disable-gpu": true}}}
-        : {chromeMode: "headless-shell"};
+        : {chromeMode};
     const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
@@ -194,6 +206,27 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         onStart: () => {},
         onFrameUpdate: (n) => onProgress(n / nFrames),
       });
+    } else if (slot?.concurrency && segmentsEnabled() && nFrames > segmentFrames()) {
+      // 队列判为整片且超过一段：分段渲，中断后重跑只补没渲完的段
+      mkdirSync(path.dirname(o.out), {recursive: true});
+      await renderSegments({
+        composition,
+        serveUrl,
+        inputProps,
+        browserOptions,
+        frames: frameRange ?? [0, composition.durationInFrames - 1],
+        concurrency,
+        slot,
+        out: o.out,
+        tmpOut,
+        publicDir: work,
+        assetsDir: o.assetsDir,
+        manifest: o.manifest,
+        onProgress,
+        log,
+      });
+      renameSync(tmpOut, o.out);
+      dropSegments(o.out);
     } else {
       mkdirSync(path.dirname(o.out), {recursive: true});
       await renderMedia({

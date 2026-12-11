@@ -40,20 +40,28 @@ npm run cut      -- --data <全片数据目录> --end <截止秒> --out <新目�
 npm run compare  -- --ref <原片.mp4|PNG 帧目录> --test <重渲.mp4|PNG 帧目录> [--min 0.989] [--min-psnr 60] [--report <目录>]
 npm run check:v11 [-- [--local] [--only ssim|pixels]]            # 验收：与 v11 原片比 SSIM，与 v11 原代码逐像素比
 npm run outro    -- --data <本期数据目录> --outro <outro.json> --at <秒> --out <新目录> [--tail <秒>] [--audio-src <路径>]   # 把片尾结束语接到本期末尾
-npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（流程第 12 步），见下「竖版 Shorts」
+npm run short    -- list|sheet|data|stills|make …                 # 竖版 Shorts（可选 Shorts 步骤），见下「竖版 Shorts」
 npm run anchors  -- check|compile|lift|align|stretch …            # 见下「锚点编译器」
-npm run fasttrack -- build --spec <spec.json> --out <数据目录>     # 快轨：6 个场景模板 + 尺寸表，模板数据生成三份数据，见 ../fasttrack/README.md
-npm run fasttrack -- plan --minutes <分钟> [--stations <站数>] [--json]   # 快轨整片结构：章节、片中订阅句、片尾位、片尾画面、画布格子
 npm test                                                        # 数据校验与渲染命令的报错检查
 ```
 
 **渲染排队、并发、浏览器模式**（`render`、`previz`、`short -- make` 都适用）：
 
-- 超过 1800 帧（30 秒）的渲染自动进本机整片队列，同时只渲一条；短段和静帧不排。整片放后台跑，位置和进度用仓库根的 `tools/render-queue/render-queue status` 看。重渲要不要插队见仓库根 `AGENTS.md`「渲染排队」。
+- 超过 1800 帧（30 秒）的渲染自动进本机整片队列，同时只渲一条；短段和静帧不排。整片放后台跑，位置和进度用仓库根的 `tools/render-queue/render-queue status` 看。重渲要不要插队见仓库根 `skills/yt-render/SKILL.md`。
 - 整片的并发由队列定，传了 `--concurrency` 会被忽略；这个参数只对不排队的短渲染有效（默认 2，最高 4）。
 - 出成片不设 `RAYCHUI_RENDER_CHROME_MODE`：`chrome-for-testing` 是测试做逐像素比对用的软件绘制模式。
 
 临时文件放本机工作目录（环境变量 `RAYCHUI_TMP`，默认 `/Volumes/MySSD/80-Runtime/tmp`；所在的盘没挂载就报错，不写内置盘，见 `tools/workdir/README.md`）：`render`、`previz` 和 `short` 的打包和帧在 `raychui-render-*` 等目录，`npm test` 的测试数据在 `raychui-stage-test-*`，跑完删掉。
+
+超过 30 秒的整片自动排队（`tools/render-queue`），并发由队列定；出成片不要设 `RAYCHUI_RENDER_CHROME_MODE`（`chrome-for-testing` 的软件绘制会随机丢整条字幕，只给测试用）。
+
+**分段渲染和续渲。** 整片视频超过 3600 帧（60 帧/秒下 1 分钟）时分段渲：渲完一段存一段，中途停掉、崩溃或电脑重启后，**重跑同一条命令**（或 `render-queue rerun <编号>`）只补没渲完的段，日志写「已有 X/Y 段，补渲 Z 段」。
+
+- 段文件在 `/Volumes/MySSD/80-Runtime/render-segments/<数据指纹>/`，成片出来后删掉，7 天没用的自动清。
+- 数据、引用的素材、清单、打包出的代码或渲染设置有任何变化，旧段整体作废、全部重渲。
+- 画面各段直接拼、不重编码；声音每段另存无损文件，裁齐采样数后接起来，只压一次 AAC。拼完核对帧数、帧间隔和声画时长，不过就报错，不产出成片，段文件保留。
+- 要给别的渲染让路：`render-queue pause`（渲完当前段让出，进程原地等着）、`render-queue resume <编号>`；见 `tools/render-queue/README.md`「暂停」。
+- 退路：`RAYCHUI_RENDER_SEGMENTS=off` 整片一口气渲（这样渲的不能暂停）。
 
 例：重渲 v11（本机，约 30 秒）
 
@@ -81,7 +89,7 @@ npm run render -- --data <新目录> --assets $RAYCHUI_MEDIA_ROOT --manifest ../
 
 ### 竖版 Shorts
 
-流程第 12 步把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道规定用**分区版式**（设计里写 `zones`，见下）；版式、上区、字幕、片尾引导和声音的规定见频道档案「Shorts」，做法见 `prompts/12-Shorts竖版.md` 第 3 节。
+可选 Shorts 步骤（`workflows/optional/shorts.md`）把全片的一段做成 9:16 竖版短视频：按一份 **Shorts 设计**（`short.json`，放期目录 `shorts/`）从全片数据改排出一份 Shorts 数据、渲染、配上成片的音轨。全片数据不动。频道规定用**分区版式**（设计里写 `zones`，见下）；版式、上区、字幕、片尾引导和声音的规定见频道档案「Shorts」，做法见 `prompts/12-Shorts竖版.md` 第 3 节。
 
 ```bash
 npm run short -- list   --data <全片数据目录> --from <秒> --to <秒>          # 这一段里镜头看过的站点、顶层元素（画布坐标、出现和看得见的时刻、移入和移动的起止）、小炸位置和 to 时的位置朝向

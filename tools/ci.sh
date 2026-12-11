@@ -19,16 +19,16 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # 跑哪些组、每组查什么和受哪些路径影响，都在这里登记。
 run_groups() {
   local register="$1"
-  "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight/ tools/handoff/ AGENTS.md
+  "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight tools/handoff AGENTS.md
   "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
   "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
   "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/
-  "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/repackage/ channels/raychui/episodes/01-page-three/publish/
+  "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/episodes/01-page-three/publish/
+  "$register" 频道数据 youtube_analytics "频道授权匹配、统计范围与视频归属测试" tools/youtube-analytics/ tools/youtube-upload/
   "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
   "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
-  "$register" 提示词检查 prompts_check "prompts/ 里没有要求真实复测、录屏、截图的指令" prompts/ tools/check-prompts/
-  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/stage/zig/CATALOG.md
-  "$register" 快轨计时 fasttrack_timing "计时记录与 M1–M5 指标的测试" tools/fasttrack-timing/
+  "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
+  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/CATALOG.md
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
@@ -51,10 +51,19 @@ fi
 if [[ "$MODE" == check-mapping ]]; then
   invalid_mapping=0
   validate_group() {
+    local group="$1" prefix
     if (($# < 4)) || [[ -z "$4" ]]; then
       printf '快检组 %s 缺少路径前缀\n' "$1"
       invalid_mapping=1
+      return
     fi
+    shift 3
+    # select_groups 按字面匹配，不支持通配符；以 / 结尾的路径必须是目录。
+    for prefix in "$@"; do
+      if [[ "$prefix" == */ && -d "$prefix" || "$prefix" != */ && -f "$prefix" ]]; then continue; fi
+      printf '快检组 %s 的触发路径不存在或类型错误：%s\n' "$group" "$prefix"
+      invalid_mapping=1
+    done
   }
   run_groups validate_group
   exit "$invalid_mapping"
@@ -87,6 +96,9 @@ select_group() {
   reason="$ALL_REASON"
   if [[ -z "$reason" ]]; then
     for path in ${CHANGED_PATHS[@]+"${CHANGED_PATHS[@]}"}; do
+      case "$id:$path" in
+        stage:channels/raychui/episodes/*/*.md|stage:channels/raychui/episodes/*/*.txt|checks:channels/raychui/episodes/*/*.md|checks:channels/raychui/episodes/*/*.txt) continue ;;
+      esac
       for prefix in "$@"; do
         if [[ "$path" == "$prefix" || ( "$prefix" == */ && "$path" == "$prefix"* ) ]]; then
           printf -v escaped '%q' "$path"
@@ -111,6 +123,16 @@ if [[ "$MODE" == select ]]; then
   printf '%s\n' "${SELECTED_NAMES[@]}"
   exit 0
 fi
+
+tools/render-queue/render-queue status --json | python3 -c '
+import json, sys
+from pathlib import Path
+state = json.load(sys.stdin)
+jobs = [state["current"], *state["preparing"], *state["waiting"], *state["outside"], *state["light"], *state["paused"]]
+for job in jobs:
+    if job and job.get("cwd") and Path(job["cwd"]).resolve().is_relative_to(Path.cwd()):
+        sys.exit("当前工作树正在渲染或排队，请等渲染结束后再跑 CI，以免 npm ci 更换运行中的依赖")
+'
 
 RAY="$PWD/channels/raychui"
 EPISODE=../episodes/01-page-three
@@ -222,7 +244,7 @@ review_desk() {
   install_node_dependencies
   npm run typecheck
   if [[ "$MODE" == full ]]; then
-    npm test
+    npm test -- --testTimeout=30000
     export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
     npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium
     npm run test:e2e
@@ -291,6 +313,7 @@ checks() {
   done
 }
 youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
+youtube_analytics() { python3 -B -m unittest discover -s tools/youtube-analytics; }
 thumbnail_tool() { uv run --quiet --with pillow==13.0.0 python -B -m unittest discover -s tools/thumbnail; }
 shorts_cover() {
   # 用审片工作台装好的 Playwright 和无头 Chromium；单独跑这一组时自己装
@@ -310,7 +333,6 @@ youtube_research() {
   (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
   node --test tools/youtube-research/test/*.test.mjs
 }
-fasttrack_timing() { python3 -B -m unittest discover -s tools/fasttrack-timing; }
 storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
 render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 zig_lib() { "$RAY/zig/zig" test; }

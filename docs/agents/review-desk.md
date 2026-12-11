@@ -71,7 +71,7 @@ jq -s 'sort_by(.submittedAt) | map({id, submittedAt, verdict, annotations: (.ann
 | `fps`、`duration`、`frameCount` | 帧率、时长（秒）、总帧数 |
 | `verdict` | `approved`（通过）或 `needs-revision`（需返修）。收库判断以 `approved` 为依据 |
 | `submittedAt` | 提交时间，ISO 格式 |
-| `openedAt` | 主编这一轮第一次打开这个版本的时间，ISO 格式；同一版本补充提交时，从上次提交之后的第一次打开算。只有从待审列表进入的记录才有，旧记录没有。`submittedAt − openedAt` 是主编看这一版花的时间上限（中途离开也算在内），快轨计时用它算主编用时（`tools/fasttrack-timing`） |
+| `openedAt` | 主编这一轮第一次打开这个版本的时间，ISO 格式；同一版本补充提交时，从上次提交之后的第一次打开算。只有从待审列表进入的记录才有，旧记录没有。`submittedAt − openedAt` 是主编看这一版花的时间上限（中途离开也算在内） |
 | `ticket`、`registrationId` | 验收票号、登记标识 |
 | `annotations[]` | 全部标注，按起点帧排序（见下） |
 | `previousReviewId`、`previousReviewIds[]`、`recheck[]` | 复审才有，见第 3 节；首审为 `null`、`[]` 和 `[]` |

@@ -1,6 +1,6 @@
 # 用 YouTube Data API 上传一期
 
-按期目录 `publish/upload.json`（由流程第 13 步 `prompts/13-上传.md` 从《发布包.md》第 4、5、12 节和《Shorts.md》第 6、7 节生成）上传：一律**私享 + 定时公开**（`publishAt`）。只用 Python 标准库。
+按期目录 `publish/upload.json`（由 `workflows/04-publish-retro.md` 的上传一节从《发布包.md》和《Shorts.md》生成）上传：一律**私享 + 定时公开**（`publishAt`）。只用 Python 标准库。
 
 ```bash
 M=channels/raychui/episodes/01-page-three/publish/upload.json
@@ -30,8 +30,9 @@ python3 tools/youtube-upload/upload.py $M --unschedule --only s1                
 
 ```bash
 python3 tools/youtube-upload/upload.py --auth --channel-id UCcOq1sHODAc4UTiGGc8_5hw
-python3 tools/youtube-upload/analytics.py --video-ids=thaRy7NHyN8,HOCV6RHwg88
-python3 tools/youtube-upload/analytics.py --since 2025-12-08 --end-date 2026-12-07
+# 统计默认使用唯一授权频道，可用 --channel-id 或 YOUTUBE_CHANNEL_ID 指定并校验频道
+python3 tools/youtube-analytics/analytics.py --video-ids=thaRy7NHyN8,HOCV6RHwg88
+python3 tools/youtube-analytics/analytics.py --since 2025-12-08 --end-date 2026-12-07
 ```
 
 - 如果 Google 返回 `SERVICE_DISABLED`，在桌面客户端所属的 Google Cloud 项目启用 YouTube Analytics API。
@@ -41,10 +42,10 @@ python3 tools/youtube-upload/analytics.py --since 2025-12-08 --end-date 2026-12-
 
 ## 历史视频改版：`repackage.py`
 
-给已经发布的视频换标题、描述、标签和缩略图。一批一个目录（如 `channels/raychui/repackage/20261207/`），里面的 `config.json` 写目标频道和规则参数。授权、密钥目录和频道核对同上。
+给已经发布的视频换标题、描述、标签和缩略图。一批一个目录（如频道媒体目录下的 `repackage/<批次>/`），里面的 `config.json` 写目标频道和规则参数。授权、密钥目录和频道核对同上。
 
 ```bash
-B=channels/raychui/repackage/20261207
+B="$RAYCHUI_MEDIA_ROOT/repackage/<批次>"
 python3 tools/youtube-upload/repackage.py snapshot $B                  # 存档线上旧值和旧缩略图，只用只读接口
 python3 tools/youtube-upload/repackage.py snapshot $B --refresh-stats  # 只更新播放数和取数时间
 python3 tools/youtube-upload/repackage.py check $B [--only=ID,…] [--final]   # 不联网

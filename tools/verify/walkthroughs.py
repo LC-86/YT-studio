@@ -85,6 +85,9 @@ image.save(sys.argv[1])
                  "--zig", sticker, "--out", self.output / "shorts-cover.png",
                  "--check-dir", self.output)
 
+    def youtube_analytics(self):
+        self.run(sys.executable, "-B", "-m", "unittest", "discover", "-s", "tools/youtube-analytics", "-v")
+
     def youtube_upload(self):
         self.run(sys.executable, "-B", Path(__file__).resolve(), "upload", self.output,
                  log="requests.txt")
@@ -96,10 +99,6 @@ image.save(sys.argv[1])
 
     def check_prompts(self):
         self.run(sys.executable, "-B", "tools/check-prompts/check_prompts.py")
-
-    def fasttrack_timing(self):
-        self.run(sys.executable, "-B", "tools/fasttrack-timing/timing.py", "report",
-                 RAY / "fasttrack/samples/a05-90s")
 
     def words_to_srt(self):
         srt = self.scratch / "sample.srt"

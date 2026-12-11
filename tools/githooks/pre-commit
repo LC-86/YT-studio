@@ -1,6 +1,12 @@
 #!/bin/bash
 if [ ! -f tools/repo-rules/check ]; then
-    echo "tools/repo-rules/check 未找到，跳过"
-    exit 0
+    echo "tools/repo-rules/check 未找到，无法检查" >&2
+    exit 1
+fi
+if [ -x tools/preflight ]; then
+    tools/preflight --disk-only || exit 1
+else
+    echo "tools/preflight 未找到" >&2
+    exit 1
 fi
 exec tools/repo-rules/check

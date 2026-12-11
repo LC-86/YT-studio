@@ -47,6 +47,17 @@
       "notes": "使用本机假服务和示例清单验证上传。"
     },
     {
+      "id": "youtube-analytics",
+      "name": "YouTube 频道数据",
+      "where": "tools/youtube-analytics",
+      "verify": "tools/verify/verify youtube-analytics",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "模拟频道授权与统计接口，验证数据区间和归属。"
+    },
+    {
       "id": "storyboard",
       "name": "分镜工具",
       "where": "tools/storyboard",
@@ -66,18 +77,7 @@
         "text"
       ],
       "cost": "light",
-      "notes": "扫描 prompts/。"
-    },
-    {
-      "id": "fasttrack-timing",
-      "name": "快轨计时",
-      "where": "tools/fasttrack-timing",
-      "verify": "tools/verify/verify fasttrack-timing",
-      "evidence": [
-        "text"
-      ],
-      "cost": "light",
-      "notes": "使用 a05-90s 样例计时和验收记录。"
+      "notes": "扫描 workflows/（递归）。"
     },
     {
       "id": "words-to-srt",

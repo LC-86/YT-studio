@@ -43,11 +43,12 @@ export interface Registration {
 /** “已提交”状态另存（状态目录 registration-status/<id>.json），不写回记录。 */
 interface Status {
   submittedReviewIds: string[];
-  lastSubmittedAt: string;
+  lastSubmittedAt: string | null;
+  withdrawnAt?: string;
 }
 
 export interface RegistrationView extends Registration {
-  status: "pending" | "submitted";
+  status: "pending" | "submitted" | "withdrawn";
   submittedReviewIds: string[];
   videoMissing: boolean;
 }
@@ -168,6 +169,7 @@ export class RegistrationStore {
     }
 
     const id = `reg-${ticket}-${info.sha256.slice(0, 12)}`;
+    this.assertActive(id);
     const old = this.get(id);
     const now = new Date().toISOString();
     const registration: Registration = {
@@ -256,7 +258,7 @@ export class RegistrationStore {
     const st = this.status(r.id);
     return {
       ...r,
-      status: st ? "submitted" : "pending",
+      status: st?.withdrawnAt ? "withdrawn" : st ? "submitted" : "pending",
       submittedReviewIds: st?.submittedReviewIds ?? [],
       videoMissing: !existsSync(r.videoPath),
     };
@@ -277,12 +279,29 @@ export class RegistrationStore {
     return this.status(id)?.lastSubmittedAt ?? null;
   }
 
+  assertActive(id: string): void {
+    if (this.status(id)?.withdrawnAt) throw bad("registration_withdrawn", "这条登记已撤销", 409);
+  }
+
+  withdraw(id: string): RegistrationView {
+    const reg = this.get(id);
+    if (!reg) throw bad("registration_not_found", "没有这条登记", 404);
+    const view = this.view(reg);
+    if (view.status === "submitted") throw bad("already_submitted", "已有审片意见，不能撤销", 409);
+    if (view.status === "withdrawn") return view;
+    this.writeStatus(id, { submittedReviewIds: [], lastSubmittedAt: null, withdrawnAt: new Date().toISOString() });
+    return this.view(reg);
+  }
+
   markSubmitted(id: string, reviewId: string, at: string): void {
     const old = this.status(id);
     if (old?.submittedReviewIds.includes(reviewId)) return; // 幂等：补做时已经记过就不重复
+    this.writeStatus(id, { submittedReviewIds: [...(old?.submittedReviewIds ?? []), reviewId], lastSubmittedAt: at });
+  }
+
+  private writeStatus(id: string, next: Status): void {
     mkdirSync(this.statusDir, { recursive: true });
     const file = join(this.statusDir, `${id}.json`);
-    const next: Status = { submittedReviewIds: [...(old?.submittedReviewIds ?? []), reviewId], lastSubmittedAt: at };
     writeFileSync(`${file}.${process.pid}.tmp`, JSON.stringify(next, null, 2) + "\n");
     renameSync(`${file}.${process.pid}.tmp`, file);
   }

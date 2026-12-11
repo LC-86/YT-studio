@@ -156,6 +156,10 @@ export class Submissions {
   }
 
   /** 没做完的（首页“待补做”列表），按提交时间从新到旧。 */
+  hasRegistration(id: string): boolean {
+    return this.entries().some((entry) => entry.registrationId === id);
+  }
+
   incomplete(): FollowUpView[] {
     return this.entries()
       .filter((e) => existsSync(e.recordPath)) // 记录不在的日志是还没落盘（或没发生）的提交，不算待补做
