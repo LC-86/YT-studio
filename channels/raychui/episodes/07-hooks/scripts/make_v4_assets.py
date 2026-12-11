@@ -49,6 +49,8 @@ DIMTXT = (154, 147, 138, 255)  # #9A938A
 GREYLINE = (138, 131, 120, 255)  # #8a8378
 METAL = (231, 225, 211, 255)  # #E7E1D3
 CLEAR = (0, 0, 0, 0)
+# 窗口左上角红黄绿三键（macOS 标准色 #FF5F56 / #FFBD2E / #27C93F，描边用同色系深一档，深浅标题栏上都认得出）
+TRAFFIC = (((255, 95, 86, 255), (224, 68, 62, 255)), ((255, 189, 46, 255), (222, 161, 35, 255)), ((39, 201, 63, 255), (26, 171, 41, 255)))
 
 INFO: dict = {}
 
@@ -492,6 +494,15 @@ def ctx_a():
 SET_PARTS = ["base", "title"] + [f"code-{i:02d}" for i in range(1, 15)] + ["box-1", "box-2", "box-3"]
 
 
+def traffic(p, x0, y, r, gap):
+    """窗口 / 终端 / 浏览器标题栏左上角的红黄绿三键：圆心 (x0 + i·gap, y)、半径 r。
+    画完把手抖随机数退回原状态，后面各部件的笔触和改前一模一样。"""
+    st = p.rnd.getstate()
+    for i, (fill, rim) in enumerate(TRAFFIC):
+        p.circle(x0 + i * gap, y, r, fill, max(1.0, r * .22), rim, grain=0)
+    p.rnd.setstate(st)
+
+
 def settings_card(p, on=lambda k: True):
     """settings.json 文件卡 500×500。on(部件名) 决定哪几层真画（分层出图用，见 layered()）。"""
     w, h = 500, 500
@@ -499,8 +510,7 @@ def settings_card(p, on=lambda k: True):
         pts = cut_edge(w, h, 37, amp=1.0, step=40)
         p.fill(pts, CARD, grain=10)
         p.rect(0, 0, w, 46, DARK, 0)
-        for i, c in enumerate(((120, 112, 100, 255),) * 3):
-            p.dot(22 + i * 20, 23, 5.5, c)
+        traffic(p, 22, 23, 5.5, 20)
     with p.part(on("title")):
         p.text((88, 24), ".claude/settings.json", F("inter5", 17), LIGHT, anchor="lm")
     lines = ['{', '  "hooks": {', '    "PostToolUse": [', '      {', '        "matcher": "Edit|Write",', '        "hooks": [',
@@ -833,8 +843,7 @@ def c5_req():
     p.fill(rrect_pts(0, 0, w, h, 12, 4), DARK, grain=6)
     p.rect(0, 0, w, 40, (52, 48, 43, 255), 0)
     p.ink([(0, 40), (w, 40)], 1.5, (80, 74, 66, 255), amp=.2)
-    for i in range(3):
-        p.dot(24 + i * 22, 20, 6.5, (120, 112, 100, 255))
+    traffic(p, 24, 20, 6.5, 22)
     p.text((100, 20), "request to Claude Code", F("inter5", 18), (190, 182, 170, 255), anchor="lm")
     illus(p, w - 18, h - 16, dark=True)
     save_shadow("c5", "req-card", p, alpha=.45, blur=9)
@@ -1167,8 +1176,7 @@ def term_screen(area, name, w, h, title, seed):
     p.rect(2, 2, w - 2, 44, TBAR, 10)
     p.rect(2, 24, w - 2, 44, TBAR, 0)
     p.ink([(0, 44), (w, 44)], 1.5, (80, 74, 66, 255), amp=.2)
-    for i in range(3):
-        p.circle(24 + i * 22, 22, 6, (120, 112, 100, 255), 1.8, (70, 64, 58, 255), grain=0)
+    traffic(p, 24, 22, 6, 22)
     p.text((96, 22), title, F("mono", 22) if "claude" in title else F("inter5", 18), DIMTXT, anchor="lm")
     illus(p, w - 18, h - 16, dark=True)
     save_shadow(area, name, p, alpha=.45, blur=9)
@@ -1179,8 +1187,7 @@ def blog_page(p, w, h, title_fs, sub_fs, body_fs, lh, x0, y0, lines, draw_lines=
         pts = paper_card(p, w, h, CARD, 8, .8)
         p.rect(2, 2, w - 2, 22, (236, 231, 219, 255), 0)
         p.ink([(0, 22), (w, 22)], 1.2, (60, 52, 44, 90), amp=.2)
-        for i in range(3):
-            p.circle(14 + i * 14, 12, 4, (200, 192, 180, 255), 0, grain=0)
+        traffic(p, 14, 12, 4, 14)
         p.text((x0, y0 - 2.6 * title_fs), "Why hooks beat notes", F("inter7", title_fs), INK, anchor="ls")
         p.text((x0, y0 - 1.5 * title_fs), "draft · blog post", F("inter4", sub_fs), MUTED, anchor="ls")
         illus(p, w - 14, h - 12, size=13)

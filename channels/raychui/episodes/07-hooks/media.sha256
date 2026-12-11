@@ -42,7 +42,7 @@ e22c71cd53c6533eb7d175ba5911ebcd17dbf96b44f61d121f615ee97a81881c  episodes/07-ho
 3b50e7a779b373f8aeec0d59ecc2a05d392d56cdf71d931391513be18cf28231  episodes/07-hooks/v4/c2/keyboard-x.png
 e5ae5e556ad618cafd0ec8914f9b3b1996b2a7592dfcd5847ebd57c772e1e63a  episodes/07-hooks/v4/c2/mini-lines.png
 55140b807ef2fc0fd03ffd1e6813b7c08a4b8851b595576b53f6b1cff419e80a  episodes/07-hooks/v4/c2/mini-page.png
-b0bf91784a69e349484917a6f431b2d45bc53463964f837f4f5876e9475a4c52  episodes/07-hooks/v4/c2/settings-base.png
+ddc79049752df0ed874ca33af21bd5ae950c31f8704d40661a9904d1aa819075  episodes/07-hooks/v4/c2/settings-base.png
 3b9dcde3b78fa20c0e043670851fa4f6df3722465917e7f4ce710858b4506a54  episodes/07-hooks/v4/c2/settings-box-1.png
 1a1c280c95edbcaa1f87011ea45ee4b366279869ceff76d7f599f7d5a6684463  episodes/07-hooks/v4/c2/settings-box-2.png
 523d4bdd2b556881009ab7da1a5bb064d3e9ab799c0477d7447e1b2539284fab  episodes/07-hooks/v4/c2/settings-box-3.png
@@ -176,7 +176,7 @@ be5e1c393958640625ea70e67c537a15f76b0eabfb20f1acfffd464e0892a7c3  episodes/07-ho
 60034ba80e5af7501c78f247fd0b7e0d82ee2141d4f6ca3cdd8b74599e6f8385  episodes/07-hooks/v4/c5/plate-v3.png
 e101bd2decf9101edf59730130f3f63d59bb9f14ac19409e5accea69359d7222  episodes/07-hooks/v4/c5/plate-v3a.png
 8c079fea533b3cfa56399bf66cdd7de6abdd6af98e155b4145393c0912804aa0  episodes/07-hooks/v4/c5/plate.png
-b5a14de014f872357fa199621799590c548890c97077f9fe51a4202eca099215  episodes/07-hooks/v4/c5/req-card.png
+ea209f34409a6425b956a4a8890223debeac3028afad2b78c2877ee0df23f425  episodes/07-hooks/v4/c5/req-card.png
 3d8b71699f8b5fc3a20fa847581d36d3da6bf532d4799b0db39e0616c3d9a26c  episodes/07-hooks/v4/c5/req-l1.png
 0dbef83ceef8759cfabdc225c54149e3e53bddfe691117f51631b5fecc713499  episodes/07-hooks/v4/c5/req-l2.png
 d2f3082b338a6409430756fe9ef80da57269439266469c999b6de69072278a76  episodes/07-hooks/v4/c5/req-l3.png
@@ -191,9 +191,9 @@ b063c6ce5c87d07ae1ee68b02a1db99777ec56504ef485efd55c7fb91e5ebf32  episodes/07-ho
 47828cb699f4ff76b3f21fa1989c7a801b8dbf5307b213253d4278f70b92a84d  episodes/07-hooks/v4/c5/tunnel.png
 05a004e46c4abae9b21617b1d156b94d3064fc13c8c0cfab998bcd46a2058ba9  episodes/07-hooks/v4/c5/umbrella.png
 5d05fdbd45d9c1940f36d2e13803728cc0f4bb4495ff745e99ff165f3d1904a6  episodes/07-hooks/v4/c6/bench.png
-5d3534e552c9d502df544de470d32a07ef5b0bfeb40617430b24175e8213abc6  episodes/07-hooks/v4/c6/blog-base.png
-563c38fda404648aba5660046eb93776659a76ed82a9cedbee7b2dbcf5af03e7  episodes/07-hooks/v4/c6/blog-big-rev.png
-405698f495c7272db86745564fbb2fd289308e6ee9a8f048101c7440c18a0392  episodes/07-hooks/v4/c6/blog-big.png
+d09d990f3a68c93da90a1cdcdc8b941cfcb09b9dd69bd031ed495a7646d93da5  episodes/07-hooks/v4/c6/blog-base.png
+220e4e367e1bdd30f38670776107d155852c9335b905f81e222bdba952fbf942  episodes/07-hooks/v4/c6/blog-big-rev.png
+d1c9fd38373da0915c420c08d98b358c8dc376427b4f11996020b23d91169ab2  episodes/07-hooks/v4/c6/blog-big.png
 b747631bf729f7972056ff193736a2448702a43ead44aca6e4a4bd2eb1372295  episodes/07-hooks/v4/c6/blog-line-01.png
 5923607e5369dec709868fd86d0723ed03426579250e82d25ae169b6a87e2c28  episodes/07-hooks/v4/c6/blog-line-02.png
 842bd378d0ee532975d3db4b9d61bb94236f4bbec95af8e0f70c16e2111f0737  episodes/07-hooks/v4/c6/blog-line-03.png
@@ -216,7 +216,7 @@ a21744faf79932acd75198b77e32943613051923507ccea6d92d57db088b6dac  episodes/07-ho
 11f4da8f0ff07cab1ee03211256fc4dfd72b4b2240aca299772214a157099114  episodes/07-hooks/v4/c6/play.png
 d63840016f7046d306d344db2df8e22f9d275a27740cfd4a5904e57f8d4ab5f6  episodes/07-hooks/v4/c6/plug-cmd.png
 6f0c8617b9164b38b83d3c3ae45c9a3c340087de1645f7221783c9d23c9eeb69  episodes/07-hooks/v4/c6/polaroid-review.png
-d287ea023e7107b398531ff6a560ec2c7d7a9daeac3ea99978ee0e5c3bc06b1b  episodes/07-hooks/v4/c6/req-card.png
+1007c2c296a30899c8c401c7dfc65302261668accb4bee6dde442ba0b05f57ba  episodes/07-hooks/v4/c6/req-card.png
 001796ef69039b5c0a433f89efb823fac180383666014f24ee75ef2ab22e50fa  episodes/07-hooks/v4/c6/req-l1.png
 ba72ed45f93fa32d82bc1200317d741f3e59a3ef925a49861db7fa17e280652c  episodes/07-hooks/v4/c6/req-l2.png
 663047abf54f274ee945def45dfea8c7cde0583b6d1e2b936073567ab5efe041  episodes/07-hooks/v4/c6/req-l3.png
@@ -292,7 +292,7 @@ cc9229c1eb4e35b9e51e90594584cbef9d6ba3b18cd8aa5f57b9f1537a233c03  episodes/07-ho
 b5bcd851ce0169497024b7fb78cdac571033c4b757e820c7f5af133e8088eb85  episodes/07-hooks/v4/ctx/ctx-hook-strip.png
 dfee3af7edf20b8f9d2f056f8504b059c4adb156e9f5c50e876137d84da698a3  episodes/07-hooks/v4/ctx/ctx-hook.png
 eed8e4b93f529c44e4761343e1d637ec65eeca5b0bf1422d933306ab2ee28c8e  episodes/07-hooks/v4/ctx/ctx-laptop.png
-29ff4d108e180ddf50f9e91cc9f58af2c9523653787b847e79da6eee569b30e0  episodes/07-hooks/v4/ctx/ctx-settings.png
+173a2734b94355fcd6f190bfeaeebdd3df4332d1639b87d24d40dd8b59857f0d  episodes/07-hooks/v4/ctx/ctx-settings.png
 1860b69e6c167aa7b1e34b01bca94e40cde34a5a5d72faf8269e9bba54294f20  episodes/07-hooks/v4/ctx/ctx-step3.png
 12ac9ba4f967b1e70c13af7d0993c37fcdc799756e032c57c1deea06fdee10eb  episodes/07-hooks/v4/ctx/ctx-strip.png
 49000a500efb381724652b953e4b858a437113c956f7a0d0248a28ddd27ca565  episodes/07-hooks/v4/ctx/ctx-workhorse.png
@@ -321,6 +321,6 @@ c94130be2d501b8b744cc9e67ec3c6f92c8954fb2f35fe0d866d4f0a9c464e04  episodes/07-ho
 f8dc73ae5ec8aaaedac40546100b41b8bbecc92bad922f3189ec5af8ab69f328  episodes/07-hooks/v4/o/term-l4.png
 3a9b6e11db4298502db25bd3d20bbb3e8bf35731455ba06719587c447c3723df  episodes/07-hooks/v4/o/term-l6.png
 fb666359f57b1bc1d0362074316b084f0da0ec2ea02063c9a59a1465295c44fd  episodes/07-hooks/v4/o/term-lines.png
-aae30bf26c1eec778d8908c2b9fb6c4c95d7357b940060916267c760abf1eacd  episodes/07-hooks/v4/o/terminal.png
+6b4283d83df5ddaa3b3b5d08b0cbcd5e30e3fca064682246ceeaf7f2c776e3a0  episodes/07-hooks/v4/o/terminal.png
 1a78b7078102d0428b10bc30c5a35621f5a512f9144aa8f2144cf098801bd4b7  episodes/07-hooks/v4/plane/back.png
 ece556a243b2c3dfa3fe37c149a5e12eacd041082aa0cd8776600249c4b0a059  episodes/07-hooks/v4/plane/front.png
