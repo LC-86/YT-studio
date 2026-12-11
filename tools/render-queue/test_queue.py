@@ -9,9 +9,11 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 CLI = str(HERE / "render-queue")
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "workdir"))
 from workroot import work_root
 
@@ -27,9 +29,18 @@ class QueueTests(unittest.TestCase):
         self.env = {
             **os.environ, "RENDER_QUEUE_DIR": str(self.root),
             "RENDER_QUEUE_PS_FIXTURE": str(self.fixture), "RENDER_QUEUE_HEAVY_FRAMES": "1800",
-            "RAYCHUI_RENDER_CONCURRENCY": "8",
+            "RAYCHUI_RENDER_CONCURRENCY": "8", "RENDER_QUEUE_NO_CAFFEINATE": "1",
         }
         self.env.pop("RENDER_QUEUE_TICKET", None)
+
+    def test_caffeinate_command(self):
+        from queue_tool import render_command
+        command = ["render", "a b"]
+        with patch("queue_tool.sys.platform", "darwin"), patch.object(Path, "is_file", return_value=True):
+            with patch.dict(os.environ, RENDER_QUEUE_NO_CAFFEINATE="0"):
+                self.assertEqual(render_command(command), ["/usr/bin/caffeinate", "-dimsu", *command])
+            with patch.dict(os.environ, RENDER_QUEUE_NO_CAFFEINATE="1"):
+                self.assertEqual(render_command(command), command)
 
     def processes(self, rows):
         staging = self.fixture.with_suffix(".tmp")

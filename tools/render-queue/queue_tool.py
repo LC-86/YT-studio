@@ -434,6 +434,13 @@ def stop(signum, _frame):
     raise QueueSignal(signum)
 
 
+def render_command(command):
+    if (sys.platform == "darwin" and os.environ.get("RENDER_QUEUE_NO_CAFFEINATE") != "1"
+            and Path("/usr/bin/caffeinate").is_file()):
+        return ["/usr/bin/caffeinate", "-dimsu", *command]
+    return command
+
+
 def run_command(command, cwd, ticket_id):
     child = None
 
@@ -447,7 +454,7 @@ def run_command(command, cwd, ticket_id):
         signal.signal(signum, forward)
     try:
         try:
-            child = subprocess.Popen(command, cwd=cwd, env={**os.environ, "RENDER_QUEUE_TICKET": ticket_id})
+            child = subprocess.Popen(render_command(command), cwd=cwd, env={**os.environ, "RENDER_QUEUE_TICKET": ticket_id})
         except FileNotFoundError as error:
             print(f"命令无法启动：{error}", file=sys.stderr)
             return 127
