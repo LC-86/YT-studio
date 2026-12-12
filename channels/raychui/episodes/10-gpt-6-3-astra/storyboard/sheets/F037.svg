@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(92 123) rotate(4.0 328 248)">
+<rect x="18" y="18" width="620.0" height="461.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="248.5" font-size="32" text-anchor="middle">lining2</text>
+</g>
+<g transform="translate(114 113) rotate(0.0 328 252)">
+<rect x="18" y="18" width="620.0" height="467.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="251.5" font-size="32" text-anchor="middle">dial</text>
+</g>
+<g transform="translate(549 300) rotate(0.0 87 87)">
+<rect x="18" y="18" width="138.0" height="138.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="87.0" y="87.0" font-size="25.133333333333336" text-anchor="middle">infinity</text>
+</g>
+<g transform="translate(722 110) rotate(2.0 224 76)">
+<rect x="18" y="18" width="411.0" height="116.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="223.5" y="76.0" font-size="32" text-anchor="middle">Try again</text>
+</g>
+<g transform="translate(667 254) rotate(0.0 98 52)">
+<svg width="196.0" height="105.0" viewBox="539.0 254.0 196.0 105.0">
+<path d="M723.0 266.0 Q655.5 347.0 551.0 333.0 M571.0 326.5 L551.0 333.0 L568.5 344.6" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(753 335) rotate(-4.0 212 73)">
+<rect x="18" y="18" width="388.0" height="110.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="212.0" y="73.0" font-size="32" text-anchor="middle">Responses API</text>
+</g>
+<g transform="translate(554 292) rotate(0.0 92 95)">
+<svg width="184.60000000000002" height="189.8" viewBox="426.4 291.9 184.60000000000002 189.8">
+<path d="M504.6 305.6 L517.1 307.2 L530.0 307.2 L542.8 308.7 L553.6 317.2 L566.4 322.5 L576.0 332.7 L583.0 340.7 L588.4 351.9 L595.9 365.8 L594.3 378.2 L599.0 391.4 L593.8 404.4 L589.2 416.7 L585.3 429.0 L577.0 438.9 L567.9 448.9 L557.7 454.7 L547.2 462.7 L534.4 464.8 L521.5 469.7 L508.8 466.6 L495.6 465.7 L482.9 459.7 L471.8 454.0 L463.4 445.2 L452.8 435.9 L447.5 423.8 L444.8 411.0 L438.4 398.4 L440.6 385.2 L439.4 371.9 L444.3 359.4 L449.1 346.6 L456.3 336.6 L465.3 328.4 L476.7 317.9 L486.1 312.1 L499.3 309.9 L512.0 303.9 L525.0 306.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(182 475) rotate(-3.0 268 68)">
+<rect x="18" y="18" width="499.0" height="99.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="267.5" y="67.5" font-size="32" text-anchor="middle">Rollout varies</text>
+</g>
+<g transform="translate(1368 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F037 / Persistent / 176.20s</text></svg>

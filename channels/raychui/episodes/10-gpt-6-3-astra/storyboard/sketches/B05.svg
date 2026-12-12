@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica, sans-serif" text-anchor="middle">
+<rect x="1" y="1" width="958" height="538" fill="#fbf4df" stroke="#194348" stroke-width="2" transform="rotate(0 480.0 270.0)" rx="6" />
+<text x="130" y="41" font-size="17" font-weight="bold" fill="#194348">B05   /   SIGNAL + SIGHT</text>
+<text x="845" y="41" font-size="16" font-weight="bold" fill="#194348">Illustration</text>
+<rect x="-123" y="103" width="310" height="223" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(-4 32.0 214.5)" rx="6" />
+<rect x="767" y="98" width="282" height="235" fill="#208277" stroke="#194348" stroke-width="2" transform="rotate(3 908.0 215.5)" rx="6" />
+<path d="M0 355 Q256 400 507 384 T965 359" fill="none" stroke="#208277" stroke-width="6" stroke-linecap="round"/>
+<path d="M270 91 H677 l-18 -13 M677 91 l-18 14" fill="none" stroke="#cf4e35" stroke-width="5" stroke-linecap="round"/>
+<rect x="396" y="158" width="132" height="231" fill="#f8e9bd" stroke="#194348" stroke-width="2" transform="rotate(0 462.0 273.5)" rx="6" stroke-dasharray="8 7"/>
+<text x="462" y="262" font-size="25" font-weight="bold" fill="#194348">ZIG</text>
+<text x="462" y="291" font-size="17" font-weight="bold" fill="#194348">walk</text>
+<rect x="201" y="452" width="550" height="61" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(0 476.0 482.5)" rx="6" />
+<text x="477" y="490" font-size="17" font-weight="bold" fill="#194348">CAPTION SAFE AREA</text>
+</svg>

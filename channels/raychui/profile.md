@@ -131,8 +131,12 @@
 | CLAUDE.md、.claude | “Clawd dot M D”“dot Clawd”；屏显照原写法 | 07 |
 | PreToolUse、PostToolUse、SessionStart | 拆成三个词读：pre tool use、post tool use、session start；屏显照原写法 | 07 |
 | env（单独出现） | 逐字母 E-N-V；“dot env” 照常读 | 07 |
+| GPT-6.3 Astra、GPT-6.2 Astra | GPT six point three Astra、GPT six point two Astra，字幕还原连字符版本 | 10 |
+| Claude Fable 5.2 | Clawd Fable five point two，Claude 沿用第 01 期读法 | 10 |
+| API、LVBench、Edu | A P I、L V Bench、E D U；字幕合回标准写法 | 10 |
+| OpenAI、ChatGPT | Open AI、Chat GPT；所有格同样连写 | 10 |
 
-**实测语速**（第 01 步交付整轨时追加）：01-page-three 1,849 词 / 10:06 ≈ 183 词/分（含 3 处 1 秒留白）；02-impeccable 2,441 词 / 14:22 ≈ 170 词/分（不含留白约 175，段间停顿偏多）；07-hooks 1,878 词 / 10:41 ≈ 176 词/分（含 2 处读图留白，段内口播中位数约 186.5）。
+**实测语速**（第 01 步交付整轨时追加）：01-page-three 1,849 词 / 10:06 ≈ 183 词/分（含 3 处 1 秒留白）；02-impeccable 2,441 词 / 14:22 ≈ 170 词/分（不含留白约 175，段间停顿偏多）；07-hooks 1,878 词 / 10:41 ≈ 176 词/分（含 2 处读图留白，段内口播中位数约 186.5）；10-gpt-6-3-astra 1,810 词 / 10:14.171 ≈ 176.8 词/分（含 4 处约 1 秒读图，未计片尾）。含固定片尾实测 10:27.806，比预估 10:21 长 6.8 秒，在本期 9:45–10:45 和频道 9–15 分钟区间内。
 
 **认可样稿**（收库时追加，供写稿校准语气）：[认可样稿/01-page-three.txt](认可样稿/01-page-three.txt)（第一期 v8，1,849 词）。
 

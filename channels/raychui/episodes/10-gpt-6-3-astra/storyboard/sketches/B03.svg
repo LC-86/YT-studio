@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica, sans-serif" text-anchor="middle">
+<rect x="1" y="1" width="958" height="538" fill="#fbf4df" stroke="#194348" stroke-width="2" transform="rotate(0 480.0 270.0)" rx="6" />
+<text x="130" y="41" font-size="17" font-weight="bold" fill="#194348">B03   /   SIGNAL + SIGHT</text>
+<text x="845" y="41" font-size="16" font-weight="bold" fill="#194348">Illustration</text>
+<rect x="62" y="91" width="180" height="276" fill="#d8ac79" stroke="#194348" stroke-width="2" transform="rotate(-6 152.0 229.0)" rx="6" />
+<path d="M156 140 Q63 223 156 296" fill="none" stroke="#194348" stroke-width="43" stroke-linecap="round"/>
+<circle cx="161" cy="140" r="44" fill="#208277" stroke="#194348" stroke-width="3"/>
+<circle cx="161" cy="140" r="24" fill="#194348" stroke="#194348" stroke-width="3"/>
+<circle cx="161" cy="296" r="44" fill="#208277" stroke="#194348" stroke-width="3"/>
+<circle cx="161" cy="296" r="24" fill="#194348" stroke="#194348" stroke-width="3"/>
+<rect x="219" y="73" width="470" height="124" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(-4 454.0 135.0)" rx="6" />
+<text x="457" y="144" font-size="26" font-weight="bold" fill="#194348">“Working late at the office.”</text>
+<rect x="209" y="249" width="484" height="117" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(1 451.0 307.5)" rx="6" />
+<path d="M225 301 v12" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M234 294 v26" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M243 287 v40" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M252 280 v54" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M261 299 v16" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M270 292 v30" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M279 285 v44" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M288 278 v58" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M297 297 v20" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M306 290 v34" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M315 283 v48" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M324 276 v62" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M333 295 v24" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M342 288 v38" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M351 281 v52" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M360 300 v14" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M369 293 v28" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M378 286 v42" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M387 279 v56" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M396 298 v18" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M405 291 v32" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M414 284 v46" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M423 277 v60" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M432 296 v22" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M441 289 v36" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M450 282 v50" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<path d="M459 301 v12" fill="none" stroke="#194348" stroke-width="4" stroke-linecap="round"/>
+<rect x="115" y="201" width="184" height="44" fill="#ffd159" stroke="#194348" stroke-width="2" transform="rotate(-3 207.0 223.0)" rx="6" />
+<text x="207" y="231" font-size="19" font-weight="bold" fill="#194348">GPT-6.3 Astra</text>
+<path d="M179 340 Q189 412 342 402 H950" fill="none" stroke="#208277" stroke-width="4" stroke-linecap="round"/>
+<rect x="712" y="158" width="132" height="231" fill="#f8e9bd" stroke="#194348" stroke-width="2" transform="rotate(0 778.0 273.5)" rx="6" stroke-dasharray="8 7"/>
+<text x="778" y="262" font-size="25" font-weight="bold" fill="#194348">ZIG</text>
+<text x="778" y="291" font-size="17" font-weight="bold" fill="#194348">point</text>
+<rect x="201" y="452" width="550" height="61" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(0 476.0 482.5)" rx="6" />
+<text x="477" y="490" font-size="17" font-weight="bold" fill="#194348">CAPTION SAFE AREA</text>
+</svg>

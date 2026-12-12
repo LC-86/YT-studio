@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(0 0) rotate(0.0 700 360)">
+<g transform="translate(100 105) rotate(-6.0 260 280)">
+<rect x="18" y="18" width="485.0" height="524.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="260.5" y="280.0" font-size="32" text-anchor="middle">lining5</text>
+</g>
+<g transform="translate(643 105) rotate(5.0 264 280)">
+<rect x="18" y="18" width="492.0" height="524.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="264.0" y="280.0" font-size="32" text-anchor="middle">lining6</text>
+</g>
+<g transform="translate(124 98) rotate(-1.0 260 276)">
+<rect x="18" y="18" width="484.0" height="517.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="260.0" y="276.5" font-size="32" text-anchor="middle">bill0</text>
+</g>
+<g transform="translate(660 98) rotate(1.0 260 276)">
+<rect x="18" y="18" width="484.0" height="517.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="260.0" y="276.5" font-size="32" text-anchor="middle">bill1</text>
+</g>
+</g>
+<g transform="translate(358 76) rotate(1.0 280 58)">
+<rect x="18" y="18" width="524.0" height="79.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="280.0" y="57.5" font-size="32" text-anchor="middle">18 questions</text>
+</g>
+<g transform="translate(136 229) rotate(0.0 248 66)">
+<rect x="18" y="18" width="460.0" height="95.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="248.0" y="65.5" font-size="32" text-anchor="middle">3 people    89 / 90</text>
+</g>
+<g transform="translate(136 335) rotate(0.0 248 66)">
+<rect x="18" y="18" width="460.0" height="95.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="248.0" y="65.5" font-size="32" text-anchor="middle">5 people    44 / 75</text>
+</g>
+<g transform="translate(136 441) rotate(0.0 248 66)">
+<rect x="18" y="18" width="460.0" height="95.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="248.0" y="65.5" font-size="32" text-anchor="middle">-40 cents    0 / 3</text>
+</g>
+<g transform="translate(670 229) rotate(0.0 248 66)">
+<rect x="18" y="18" width="460.0" height="95.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="248.0" y="65.5" font-size="32" text-anchor="middle">9 of 10 credited</text>
+</g>
+<g transform="translate(670 335) rotate(0.0 248 66)">
+<rect x="18" y="18" width="460.0" height="95.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="248.0" y="65.5" font-size="32" text-anchor="middle">One timeout</text>
+</g>
+<g transform="translate(392 341) rotate(0.0 114 58)">
+<svg width="227.3" height="116.09999999999997" viewBox="264.2 340.8 227.3 116.09999999999997">
+<path d="M360.0 353.8 L375.9 354.7 L392.2 354.7 L408.4 355.5 L422.0 360.2 L438.2 363.1 L450.4 368.8 L459.3 373.3 L466.2 379.5 L475.6 387.2 L473.6 394.1 L479.5 401.4 L473.0 408.7 L467.2 415.5 L462.2 422.3 L451.7 427.8 L440.2 433.4 L427.3 436.6 L414.0 441.1 L397.8 442.2 L381.5 444.9 L365.3 443.2 L348.6 442.7 L332.6 439.4 L318.5 436.2 L307.9 431.3 L294.5 426.2 L287.8 419.5 L284.3 412.3 L276.2 405.3 L279.0 398.0 L277.5 390.6 L283.7 383.7 L289.8 376.6 L298.9 371.0 L310.3 366.4 L324.7 360.6 L336.6 357.4 L353.4 356.2 L369.4 352.8 L385.9 354.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(392 530) rotate(0.0 83 16)">
+<svg width="166.89999999999998" height="32.89999999999998" viewBox="264.1 530.0 166.89999999999998 32.89999999999998">
+<path d="M276.1 546.8 L306.0 547.9 L333.8 550.9 L362.6 548.7 L389.6 543.9 L419.0 542.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(0 0) rotate(0.0 675 365)">
+</g>
+<g transform="translate(1418 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F108 / Bills / 512.14s</text></svg>

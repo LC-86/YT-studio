@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica, sans-serif" text-anchor="middle">
+<rect x="1" y="1" width="958" height="538" fill="#fbf4df" stroke="#194348" stroke-width="2" transform="rotate(0 480.0 270.0)" rx="6" />
+<text x="130" y="41" font-size="17" font-weight="bold" fill="#194348">B16   /   SIGNAL + SIGHT</text>
+<text x="845" y="41" font-size="16" font-weight="bold" fill="#194348">Illustration</text>
+<rect x="218" y="101" width="654" height="303" fill="#748a80" stroke="#194348" stroke-width="2" transform="rotate(-2 545.0 252.5)" rx="6" />
+<rect x="305" y="113" width="482" height="77" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(-2 546.0 151.5)" rx="6" />
+<text x="548" y="158" font-size="25" font-weight="bold" fill="#194348">30 fps × 0.14 s ≈ 4 frames</text>
+<rect x="222" y="186" width="690" height="188" fill="#194348" stroke="#194348" stroke-width="2" transform="rotate(0 567.0 280.0)" rx="6" />
+<rect x="242" y="208" width="153" height="139" fill="#cae6db" stroke="#194348" stroke-width="2" transform="rotate(0 318.5 277.5)" rx="6" />
+<text x="263" y="235" font-size="15" font-weight="bold" fill="#194348">1</text>
+<path d="M252 315 l6.959999999999999 -48 h34.08 l6.959999999999999 48 Z" fill="#cf4e35" stroke="#194348" stroke-width="3"/>
+<path d="M257.28 281.88 h37.44" fill="none" stroke="#fffdf6" stroke-width="5.04" stroke-linecap="round"/>
+<rect x="408" y="208" width="153" height="139" fill="#cae6db" stroke="#194348" stroke-width="2" transform="rotate(0 484.5 277.5)" rx="6" />
+<text x="429" y="235" font-size="15" font-weight="bold" fill="#194348">2</text>
+<path d="M447 282 l6.959999999999999 -48 h34.08 l6.959999999999999 48 Z" fill="#cf4e35" stroke="#194348" stroke-width="3"/>
+<path d="M452.28 248.88 h37.44" fill="none" stroke="#fffdf6" stroke-width="5.04" stroke-linecap="round"/>
+<rect x="574" y="208" width="153" height="139" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(0 650.5 277.5)" rx="6" />
+<text x="595" y="235" font-size="15" font-weight="bold" fill="#194348">3</text>
+<path d="M642 282 l6.959999999999999 -48 h34.08 l6.959999999999999 48 Z" fill="#cf4e35" stroke="#194348" stroke-width="3"/>
+<path d="M647.28 248.88 h37.44" fill="none" stroke="#fffdf6" stroke-width="5.04" stroke-linecap="round"/>
+<rect x="740" y="208" width="153" height="139" fill="#cae6db" stroke="#194348" stroke-width="2" transform="rotate(0 816.5 277.5)" rx="6" />
+<text x="761" y="235" font-size="15" font-weight="bold" fill="#194348">4</text>
+<path d="M837 315 l6.959999999999999 -48 h34.08 l6.959999999999999 48 Z" fill="#cf4e35" stroke="#194348" stroke-width="3"/>
+<path d="M842.28 281.88 h37.44" fill="none" stroke="#fffdf6" stroke-width="5.04" stroke-linecap="round"/>
+<rect x="38" y="158" width="132" height="231" fill="#f8e9bd" stroke="#194348" stroke-width="2" transform="rotate(0 104.0 273.5)" rx="6" stroke-dasharray="8 7"/>
+<text x="104" y="262" font-size="25" font-weight="bold" fill="#194348">ZIG</text>
+<text x="104" y="291" font-size="17" font-weight="bold" fill="#194348">point</text>
+<rect x="201" y="452" width="550" height="61" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(0 476.0 482.5)" rx="6" />
+<text x="477" y="490" font-size="17" font-weight="bold" fill="#194348">CAPTION SAFE AREA</text>
+</svg>

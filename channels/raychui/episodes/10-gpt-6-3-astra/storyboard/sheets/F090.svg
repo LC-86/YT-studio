@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(100 100) rotate(-5.0 328 248)">
+<rect x="18" y="18" width="620.0" height="461.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="248.5" font-size="32" text-anchor="middle">lining2</text>
+</g>
+<g transform="translate(122 104) rotate(0.0 334 222)">
+<rect x="18" y="18" width="633.0" height="407.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="334.5" y="221.5" font-size="32" text-anchor="middle">tuner</text>
+</g>
+<g transform="translate(113 481) rotate(1.0 343 101)">
+<rect x="18" y="18" width="650.0" height="166.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="343.0" y="101.0" font-size="32" text-anchor="middle">keys</text>
+</g>
+<g transform="translate(269 291) rotate(-70.6 187 187)">
+<rect x="18" y="18" width="338.0" height="338.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="187.0" y="187.0" font-size="32" text-anchor="middle">needle</text>
+</g>
+<g transform="translate(760 109) rotate(3.0 218 74)">
+<rect x="18" y="18" width="400.0" height="113.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="218.0" y="74.5" font-size="32" text-anchor="middle">Note 11</text>
+</g>
+<g transform="translate(556 615) rotate(0.0 34 33)">
+<svg width="67.0" height="66.5" viewBox="428.0 615.0 67.0 66.5">
+<path d="M483.0 628.0 Q460.5 669.5 440.0 627.0 M451.7 636.3 L440.0 627.0 L440.0 642.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1510 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F090 / Tuner / 427.14s</text></svg>

@@ -1,0 +1,640 @@
+{
+ "version": 1,
+ "sentences": [
+  {
+   "start": 0.04,
+   "end": 1.49,
+   "lines": [
+    [
+     {
+      "text": "“I'm",
+      "start": 0.04,
+      "end": 0.2
+     },
+     {
+      "text": "working",
+      "start": 0.2,
+      "end": 0.5
+     },
+     {
+      "text": "late",
+      "start": 0.5,
+      "end": 0.72
+     },
+     {
+      "text": "at",
+      "start": 0.72,
+      "end": 0.88
+     },
+     {
+      "text": "the",
+      "start": 0.88,
+      "end": 0.98
+     },
+     {
+      "text": "office.”",
+      "start": 0.98,
+      "end": 1.49
+     }
+    ]
+   ]
+  },
+  {
+   "start": 1.94,
+   "end": 7.16,
+   "lines": [
+    [
+     {
+      "text": "In",
+      "start": 1.94,
+      "end": 2.06
+     },
+     {
+      "text": "an",
+      "start": 2.06,
+      "end": 2.18
+     },
+     {
+      "text": "independent",
+      "start": 2.18,
+      "end": 2.62
+     },
+     {
+      "text": "test,",
+      "start": 2.62,
+      "end": 3.18
+     },
+     {
+      "text": "GPT-6.3 Astra",
+      "start": 3.33,
+      "end": 5.12
+     }
+    ],
+    [
+     {
+      "text": "picked",
+      "start": 5.12,
+      "end": 5.42
+     },
+     {
+      "text": "up",
+      "start": 5.42,
+      "end": 5.64
+     },
+     {
+      "text": "mahjong",
+      "start": 5.64,
+      "end": 6.1
+     },
+     {
+      "text": "tiles",
+      "start": 6.1,
+      "end": 6.5
+     },
+     {
+      "text": "clacking",
+      "start": 6.5,
+      "end": 6.94
+     },
+     {
+      "text": "in",
+      "start": 6.94,
+      "end": 7.16
+     }
+    ]
+   ]
+  },
+  {
+   "start": 7.16,
+   "end": 8.39,
+   "lines": [
+    [
+     {
+      "text": "the",
+      "start": 7.16,
+      "end": 7.24
+     },
+     {
+      "text": "background",
+      "start": 7.24,
+      "end": 7.6
+     },
+     {
+      "text": "of",
+      "start": 7.6,
+      "end": 7.82
+     },
+     {
+      "text": "that",
+      "start": 7.82,
+      "end": 8.02
+     },
+     {
+      "text": "call.",
+      "start": 8.02,
+      "end": 8.39
+     }
+    ]
+   ]
+  },
+  {
+   "start": 8.88,
+   "end": 11.62,
+   "lines": [
+    [
+     {
+      "text": "Picture",
+      "start": 8.88,
+      "end": 9.2
+     },
+     {
+      "text": "thick",
+      "start": 9.2,
+      "end": 9.44
+     },
+     {
+      "text": "tiles",
+      "start": 9.44,
+      "end": 9.92
+     },
+     {
+      "text": "being",
+      "start": 9.92,
+      "end": 10.22
+     },
+     {
+      "text": "shuffled",
+      "start": 10.22,
+      "end": 10.72
+     }
+    ],
+    [
+     {
+      "text": "across",
+      "start": 10.72,
+      "end": 11.02
+     },
+     {
+      "text": "a",
+      "start": 11.02,
+      "end": 11.28
+     },
+     {
+      "text": "table.",
+      "start": 11.28,
+      "end": 11.62
+     }
+    ]
+   ]
+  },
+  {
+   "start": 11.78,
+   "end": 14.0,
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 11.78,
+      "end": 11.96
+     },
+     {
+      "text": "transcript",
+      "start": 11.96,
+      "end": 12.44
+     },
+     {
+      "text": "doesn't",
+      "start": 12.44,
+      "end": 13.06
+     },
+     {
+      "text": "mention",
+      "start": 13.06,
+      "end": 13.4
+     },
+     {
+      "text": "a",
+      "start": 13.4,
+      "end": 13.58
+     }
+    ],
+    [
+     {
+      "text": "game.",
+      "start": 13.58,
+      "end": 14.0
+     }
+    ]
+   ]
+  },
+  {
+   "start": 14.11,
+   "end": 16.12,
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 14.11,
+      "end": 14.24
+     },
+     {
+      "text": "recording",
+      "start": 14.24,
+      "end": 14.68
+     },
+     {
+      "text": "gives",
+      "start": 14.68,
+      "end": 14.96
+     },
+     {
+      "text": "you",
+      "start": 14.96,
+      "end": 15.1
+     },
+     {
+      "text": "a",
+      "start": 15.1,
+      "end": 15.22
+     },
+     {
+      "text": "reason",
+      "start": 15.22,
+      "end": 15.48
+     },
+     {
+      "text": "to",
+      "start": 15.48,
+      "end": 15.68
+     }
+    ],
+    [
+     {
+      "text": "ask.",
+      "start": 15.68,
+      "end": 16.12
+     }
+    ]
+   ]
+  },
+  {
+   "start": 16.38,
+   "end": 17.87,
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 16.38,
+      "end": 16.5
+     },
+     {
+      "text": "can't",
+      "start": 16.5,
+      "end": 16.82
+     },
+     {
+      "text": "prove",
+      "start": 16.82,
+      "end": 17.08
+     },
+     {
+      "text": "where",
+      "start": 17.08,
+      "end": 17.34
+     },
+     {
+      "text": "he",
+      "start": 17.34,
+      "end": 17.52
+     },
+     {
+      "text": "is.",
+      "start": 17.52,
+      "end": 17.87
+     }
+    ]
+   ]
+  },
+  {
+   "start": 18.833,
+   "end": 19.703,
+   "lines": [
+    [
+     {
+      "text": "Follow",
+      "start": 18.833,
+      "end": 19.153
+     },
+     {
+      "text": "the",
+      "start": 19.153,
+      "end": 19.313
+     },
+     {
+      "text": "ball.",
+      "start": 19.313,
+      "end": 19.703
+     }
+    ]
+   ]
+  },
+  {
+   "start": 19.853,
+   "end": 21.563,
+   "lines": [
+    [
+     {
+      "text": "Three",
+      "start": 19.853,
+      "end": 20.013
+     },
+     {
+      "text": "cups",
+      "start": 20.013,
+      "end": 20.553
+     },
+     {
+      "text": "trade",
+      "start": 20.703,
+      "end": 20.933
+     },
+     {
+      "text": "places.",
+      "start": 20.933,
+      "end": 21.563
+     }
+    ]
+   ]
+  },
+  {
+   "start": 21.683,
+   "end": 22.393,
+   "lines": [
+    [
+     {
+      "text": "Now",
+      "start": 21.683,
+      "end": 21.873
+     },
+     {
+      "text": "five.",
+      "start": 21.873,
+      "end": 22.393
+     }
+    ]
+   ]
+  },
+  {
+   "start": 22.643,
+   "end": 26.343,
+   "lines": [
+    [
+     {
+      "text": "At",
+      "start": 22.643,
+      "end": 22.753
+     },
+     {
+      "text": "the",
+      "start": 22.753,
+      "end": 22.893
+     },
+     {
+      "text": "fastest",
+      "start": 22.893,
+      "end": 23.253
+     },
+     {
+      "text": "speed,",
+      "start": 23.253,
+      "end": 23.783
+     },
+     {
+      "text": "they",
+      "start": 23.883,
+      "end": 23.993
+     },
+     {
+      "text": "swap",
+      "start": 23.993,
+      "end": 24.353
+     },
+     {
+      "text": "every",
+      "start": 24.353,
+      "end": 24.693
+     }
+    ],
+    [
+     {
+      "text": "0.14 seconds.",
+      "start": 24.693,
+      "end": 26.343
+     }
+    ]
+   ]
+  },
+  {
+   "start": 26.673,
+   "end": 28.553,
+   "lines": [
+    [
+     {
+      "text": "Sometimes",
+      "start": 26.673,
+      "end": 27.133
+     },
+     {
+      "text": "two",
+      "start": 27.133,
+      "end": 27.353
+     },
+     {
+      "text": "pairs",
+      "start": 27.353,
+      "end": 27.693
+     },
+     {
+      "text": "move",
+      "start": 27.693,
+      "end": 27.973
+     },
+     {
+      "text": "at",
+      "start": 27.973,
+      "end": 28.113
+     },
+     {
+      "text": "once.",
+      "start": 28.113,
+      "end": 28.553
+     }
+    ]
+   ]
+  },
+  {
+   "start": 29.063,
+   "end": 31.283,
+   "lines": [
+    [
+     {
+      "text": "Astra",
+      "start": 29.063,
+      "end": 29.413
+     },
+     {
+      "text": "chose",
+      "start": 29.413,
+      "end": 29.833
+     },
+     {
+      "text": "30 fps.",
+      "start": 29.833,
+      "end": 31.283
+     }
+    ]
+   ]
+  },
+  {
+   "start": 31.423,
+   "end": 34.163,
+   "lines": [
+    [
+     {
+      "text": "That",
+      "start": 31.423,
+      "end": 31.593
+     },
+     {
+      "text": "gives",
+      "start": 31.593,
+      "end": 31.813
+     },
+     {
+      "text": "it",
+      "start": 31.813,
+      "end": 31.973
+     },
+     {
+      "text": "about",
+      "start": 31.973,
+      "end": 32.213
+     },
+     {
+      "text": "four",
+      "start": 32.213,
+      "end": 32.533
+     },
+     {
+      "text": "frames",
+      "start": 32.533,
+      "end": 32.853
+     },
+     {
+      "text": "per",
+      "start": 32.853,
+      "end": 33.073
+     }
+    ],
+    [
+     {
+      "text": "swap",
+      "start": 33.073,
+      "end": 33.353
+     },
+     {
+      "text": "at",
+      "start": 33.353,
+      "end": 33.553
+     },
+     {
+      "text": "top",
+      "start": 33.553,
+      "end": 33.733
+     },
+     {
+      "text": "speed.",
+      "start": 33.733,
+      "end": 34.163
+     }
+    ]
+   ]
+  },
+  {
+   "start": 34.313,
+   "end": 35.953,
+   "lines": [
+    [
+     {
+      "text": "Ten",
+      "start": 34.313,
+      "end": 34.473
+     },
+     {
+      "text": "clips,",
+      "start": 34.473,
+      "end": 34.933
+     },
+     {
+      "text": "three",
+      "start": 35.033,
+      "end": 35.173
+     },
+     {
+      "text": "tries",
+      "start": 35.173,
+      "end": 35.533
+     },
+     {
+      "text": "each.",
+      "start": 35.533,
+      "end": 35.953
+     }
+    ]
+   ]
+  },
+  {
+   "start": 36.143,
+   "end": 38.083,
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 36.143,
+      "end": 36.253
+     },
+     {
+      "text": "found",
+      "start": 36.253,
+      "end": 36.513
+     },
+     {
+      "text": "the",
+      "start": 36.513,
+      "end": 36.673
+     },
+     {
+      "text": "ball",
+      "start": 36.673,
+      "end": 36.913
+     },
+     {
+      "text": "all",
+      "start": 36.913,
+      "end": 37.193
+     },
+     {
+      "text": "thirty",
+      "start": 37.193,
+      "end": 37.533
+     },
+     {
+      "text": "times.",
+      "start": 37.533,
+      "end": 38.083
+     }
+    ]
+   ]
+  }
+ ]
+}

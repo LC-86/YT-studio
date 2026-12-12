@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(409 118) rotate(3.0 328 248)">
+<rect x="18" y="18" width="620.0" height="461.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="248.5" font-size="32" text-anchor="middle">lining2</text>
+</g>
+<g transform="translate(440 116) rotate(1.0 372 76)">
+<rect x="18" y="18" width="707.0" height="115.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="371.5" y="75.5" font-size="32" text-anchor="middle">Ask the question first</text>
+</g>
+<g transform="translate(448 226) rotate(-2.0 358 71)">
+<rect x="18" y="18" width="679.0" height="106.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="357.5" y="71.0" font-size="32" text-anchor="middle">Background: listen directly</text>
+</g>
+<g transform="translate(620 346) rotate(2.0 199 70)">
+<rect x="18" y="18" width="362.0" height="103.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="199.0" y="69.5" font-size="32" text-anchor="middle">No code</text>
+</g>
+<g transform="translate(432 464) rotate(-3.0 328 75)">
+<rect x="18" y="18" width="621.0" height="114.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.5" y="75.0" font-size="32" text-anchor="middle">Heard   vs   guessed</text>
+</g>
+<g transform="translate(741 549) rotate(0.0 82 16)">
+<svg width="163.89999999999998" height="32.89999999999998" viewBox="299.1 549.0 163.89999999999998 32.89999999999998">
+<path d="M311.1 565.8 L340.4 566.9 L367.6 569.9 L395.8 567.7 L422.2 562.9 L451.0 561.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1034 330) rotate(1.0 240 70)">
+<rect x="18" y="18" width="444.0" height="105.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="240.0" y="70.5" font-size="32" text-anchor="middle">Pitch: measure Hz</text>
+</g>
+<g transform="translate(1069 413) rotate(-2.0 228 70)">
+<rect x="18" y="18" width="420.0" height="105.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="228.0" y="70.5" font-size="32" text-anchor="middle">Reference note</text>
+</g>
+<g transform="translate(923 528) rotate(2.0 291 70)">
+<rect x="18" y="18" width="546.0" height="104.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="291.0" y="70.0" font-size="32" text-anchor="middle">Location:  ______</text>
+</g>
+<g transform="translate(795 597) rotate(0.0 104 23)">
+<svg width="209.0" height="46.700000000000045" viewBox="353.0 596.8 209.0 46.700000000000045">
+<path d="M365.0 609.0 Q457.0 631.5 550.0 614.0 M533.9 625.9 L550.0 614.0 L530.7 608.8" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(475 327) rotate(-8.0 74 90)">
+<rect x="18" y="18" width="113.0" height="145.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="74.5" y="90.5" font-size="27.671428571428574" text-anchor="middle">ivory0</text>
+</g>
+<g transform="translate(1190 534) rotate(0.0 148 69)">
+<svg width="296.29999999999995" height="138.70000000000005" viewBox="748.0 533.5 296.29999999999995 138.70000000000005">
+<path d="M872.2 546.7 L893.5 547.8 L915.4 547.8 L937.1 548.9 L955.4 554.7 L977.0 558.4 L993.3 565.4 L1005.2 571.0 L1014.5 578.7 L1027.2 588.3 L1024.4 596.9 L1032.3 606.0 L1023.6 615.1 L1015.8 623.5 L1009.1 632.0 L995.1 638.9 L979.7 645.8 L962.4 649.8 L944.6 655.4 L922.8 656.8 L901.0 660.2 L879.3 658.0 L857.0 657.4 L835.5 653.3 L816.6 649.3 L802.4 643.2 L784.5 636.8 L775.4 628.4 L770.8 619.6 L760.0 610.9 L763.7 601.8 L761.7 592.6 L770.0 583.9 L778.2 575.1 L790.4 568.2 L805.6 562.5 L825.0 555.2 L840.8 551.2 L863.4 549.7 L884.8 545.5 L906.9 547.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(220 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F130 / Verdict / 612.38s</text></svg>
