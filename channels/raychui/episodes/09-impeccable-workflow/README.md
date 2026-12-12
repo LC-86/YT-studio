@@ -5,7 +5,7 @@
 - **定位**：第 02 期（Impeccable 入门）的续篇：第 02 期结尾说「the skill has more steps for polishing… we won't cover here」，本期讲这些后修步骤
 - **来源**：中文逐字稿（内部取材，不进 Git）`/Volumes/MySSD/80-Runtime/tmp/ep08-source/transcript.txt`，原片约 8:22；署名登记见 `source-creator.json`
 - **审片票号**：#166
-- **当前阶段**：04 发布包已做（`publish/发布包.md`、`publish/preview.html`），成片 v1 主编 2026-12-12 终审通过；等主编拍板标题和缩略图，确认前不上传
+- **当前阶段**：04 已上传：`pgy2nxr0nfc` 私享定时公开北京时间 2026-12-14 03:00（`publish/上传记录.md`）；Studio「测试和比较」、片尾画面、置顶评论待公开后补
 
 ## 文件
 
