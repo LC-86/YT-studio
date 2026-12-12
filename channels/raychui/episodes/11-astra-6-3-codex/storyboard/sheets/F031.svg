@@ -12,4 +12,13 @@
 <g transform="translate(185 216) rotate(0.0 244 56)">
 <rect x="18" y="18" width="452.0" height="75.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="244.0" y="55.5" font-size="22.657142857142855" text-anchor="middle">6.3    =    6.2 / underline</text>
 </g>
+<g transform="translate(707 122) rotate(0.0 299 206)">
+<rect x="18" y="18" width="562.0" height="376.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="299.0" y="206.0" font-size="24.29375" text-anchor="middle">same issues / $ compare --total</text>
+</g>
+<g transform="translate(729 200) rotate(0.0 276 48)">
+<rect x="18" y="18" width="517.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="276.5" y="47.5" font-size="32" text-anchor="middle">$ compare --total</text>
+</g>
+<g transform="translate(729 258) rotate(0.0 278 48)">
+<rect x="18" y="18" width="519.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="277.5" y="47.5" font-size="31.369565217391305" text-anchor="middle">  input rate  × tokens</text>
+</g>
 <g transform="translate(1444 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F031 / Rates / 155.98s</text></svg>

@@ -137,7 +137,10 @@ for (a,name,side),(b,_,_) in zip(acts,acts[1:]+[(OUTRO,None,None)]):
 Z=zig(path,actions)
 def cue(t,key):sounds.append(dict(src=A+'assets/'+key+'.wav',at=round(t,4),volume=1))
 cue(T(3,'up'),'clack');cue(13.99,'air');travel.insert(0,(3,13.665,14.975))
-for j,(n,a,b) in enumerate(travel[1:]):cue((a+b)/2-.32,['leaf','turn','air','fold'][j%4])
+for j,(n,a,b) in enumerate(travel[1:]):
+    key=['leaf','turn','air','fold'][j%4]
+    # 翻纸声主峰在起声约 0.48 秒后，提前 9 帧让它贴近跨站中点。
+    cue((a+b)/2-(.47 if key=='turn' else .32),key)
 for key,events in {'tick':[(9,'hour'),(18,'sixteen'),(27,'billion'),(30,'percent'),(34,'scan')],
         'seal':[(8,'fraction'),(17,'subscribe'),(22,'code'),(28,'license'),(37,'merge')],
         'pencil':[(4,'venturebeat'),(13,'two'),(15,'subway'),(20,'prompt'),(25,'arrows'),(32,'taipei'),(39,'conclusion')],
@@ -163,5 +166,6 @@ def publish(background):
     files=set(assets(lay))|set(assets(sample))|set(assets(sr))|set(assets(read(D/'route.json')))
     for folder,ext in [('sources','png'),('narration','wav')]:files.update((OUT.parent/folder).glob('*.'+ext))
     files.update(OUT.glob('*.wav'))
+    files.update((OUT.parent/'film').glob(EP.name+'-full-v*.mp4'))
     write(H/'travel.json',travel)
     (EP/'media.sha256').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+str(x.relative_to(root()))+'\n' for x in sorted(files)))

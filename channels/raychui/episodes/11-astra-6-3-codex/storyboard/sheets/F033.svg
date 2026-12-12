@@ -35,7 +35,7 @@
 <rect x="18" y="18" width="405.0" height="86.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="220.5" y="61.0" font-size="32" text-anchor="middle">~2× Opus 5.5</text>
 </g>
 <g transform="translate(707 122) rotate(0.0 299 206)">
-<rect x="18" y="18" width="562.0" height="376.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="299.0" y="206.0" font-size="24.29375" text-anchor="middle">same issues / $ compare --total</text>
+<rect x="18" y="18" width="562.0" height="376.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="299.0" y="206.0" font-size="24.29375" text-anchor="middle">same issues / $ compare --total</text>
 </g>
 <g transform="translate(729 200) rotate(0.0 276 48)">
 <rect x="18" y="18" width="517.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="276.5" y="47.5" font-size="32" text-anchor="middle">$ compare --total</text>

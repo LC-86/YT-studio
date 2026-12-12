@@ -12,7 +12,13 @@
 <g transform="translate(184 290) rotate(0.0 281 62)">
 <rect x="18" y="18" width="526.0" height="87.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="281.0" y="61.5" font-size="27.05925925925926" text-anchor="middle">Theo’s project / underline</text>
 </g>
+<g transform="translate(794 82) rotate(3.0 245 224)">
+<rect x="18" y="18" width="454.0" height="412.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="245.0" y="224.0" font-size="19.90625" text-anchor="middle">FIRST ROUND / openai / ~ ½ cost</text>
+</g>
 <g transform="translate(620 261) rotate(-4.0 70 70)">
 <rect x="18" y="18" width="104.0" height="104.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="70.0" y="70.0" font-size="14.0" text-anchor="middle">Illustration</text>
+</g>
+<g transform="translate(849 177) rotate(0.0 197 58)">
+<rect x="18" y="18" width="358.0" height="80.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="197.0" y="58.0" font-size="32" text-anchor="middle">Open issues</text>
 </g>
 <g transform="translate(1444 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F022 / Race / 112.10s</text></svg>

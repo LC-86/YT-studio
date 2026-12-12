@@ -149,6 +149,9 @@ d712feef79b792c37516f7913de67c49a8a0d2081d1a65f9c1766baa85ed37b6  episodes/11-as
 d8a8a846d63409e05c20c2b05f00e1a1f4ec63e18e96e129a0880e48055c13ba  episodes/11-astra-6-3-codex/assets/Race_13.png
 d9ab0ce9c72590b1b6aa4e9988bff772b40b4a2ff22f5058659be424b089557b  episodes/11-astra-6-3-codex/assets/Race_14.png
 6b18aa4e1992a61fc786347fafc878886ee497f1bfacaff9b96199c4d7ad2096  episodes/11-astra-6-3-codex/assets/Race_16.png
+93be7c9c8d18991b4d522449f173b657fadd4311a68747fce68682d81f4b7c25  episodes/11-astra-6-3-codex/assets/Race_17.png
+944a6eae506d5cd683ce5c6345ac189802c704f22af2d3eb38d25a5a424ae6ee  episodes/11-astra-6-3-codex/assets/Race_18.png
+caf43d3b44a23e3722d88ff1f1b7e8e522f76f673b57fc316cce6d5fb9eb32f3  episodes/11-astra-6-3-codex/assets/Race_19.png
 e2a9a71a2e7d956e743b47cf15564b9e67587e2a934d3a20d708ed785b269f0e  episodes/11-astra-6-3-codex/assets/Railroad_00.png
 57fb49109cd20d388dffa7d9534d11fa811975a114f5d3ccb333c75f2e5cd850  episodes/11-astra-6-3-codex/assets/Railroad_01.png
 91508e017b956669d371477c8a5461c8524229e140ff59bd36d80240165589e6  episodes/11-astra-6-3-codex/assets/Railroad_02.png
@@ -177,6 +180,9 @@ fa45345e889e0d39c2d4cbf4b7d11eddaa6c83e1fcb83d3b4bde068897a96835  episodes/11-as
 5a37045d681eb3ed49575dbf613ede05740302d6cfa00b497b1b13272b39e983  episodes/11-astra-6-3-codex/assets/Rates_13.png
 11b1ad5707508e53d51a67babfe82d5164f47b21f8a8983bef66a321249aaf66  episodes/11-astra-6-3-codex/assets/Rates_14.png
 0abd49450069707faab7d534b1055569e31d078b87eb30e33e0d512e96836156  episodes/11-astra-6-3-codex/assets/Rates_15.png
+e3c3da67aab556098c6b7c9ccfbe60d35078fedc203cc25613959a96f9915ff4  episodes/11-astra-6-3-codex/assets/Rates_18.png
+d23e70bc740df4f98785edfea14cfc21f377d7665682106599788495168f4dd0  episodes/11-astra-6-3-codex/assets/Rates_19.png
+b2e051dbb144fc9005d1343d16dc827b16885ae5eca7a043df13021eea5a6911  episodes/11-astra-6-3-codex/assets/Rates_20.png
 4cc017e048d2af5eb804119dc862377ae3cf51447499bbdd8f7602b5987000a8  episodes/11-astra-6-3-codex/assets/Receipts_08.png
 207887e92adad2b314c77f1551ae3374a2eb7047405ba7c0483dd8ec84616b59  episodes/11-astra-6-3-codex/assets/Receipts_09.png
 207887e92adad2b314c77f1551ae3374a2eb7047405ba7c0483dd8ec84616b59  episodes/11-astra-6-3-codex/assets/Receipts_10.png
@@ -281,6 +287,8 @@ f78cc3c5e8616ccfd1f0798ef38936655c94a846ac936c9b9124ae44f560415b  episodes/11-as
 74c398a3f292e39c43c07aea9c28c6041f53bb5be5d2becc6267afa59b20b978  episodes/11-astra-6-3-codex/assets/tick.wav
 d03db9b545eb08a8e7344797f90cc84aa3ae61dd944305683fd8e04c39088581  episodes/11-astra-6-3-codex/assets/turn.wav
 166a71928bccd47792783e901ee0a0015553de49aa728400e8bdfc72dd61eb02  episodes/11-astra-6-3-codex/assets/workbench.png
+fb2691b4c30dbbe25f76524e1960a94a37d3c0a5b446440f955ec74ab5916fc0  episodes/11-astra-6-3-codex/film/11-astra-6-3-codex-full-v1.mp4
+21185b44af89b4e20fbf99339233e212f389ea449c370d4370226e2b7c03a8a3  episodes/11-astra-6-3-codex/film/11-astra-6-3-codex-full-v2.mp4
 73d659ef21b361f366d04514d1a22913bcf3f20c6901a02261826bb648f88890  episodes/11-astra-6-3-codex/narration/full.wav
 0ce00049dbbddc4ddb44926a2c5ed71f5b0aa9575e9dd5e15b9962f8dcecfbce  episodes/11-astra-6-3-codex/narration/paced.wav
 e33e7d84aa2811ab4c549b895466e6033f2bf5914045297183db1bb402169d41  episodes/11-astra-6-3-codex/narration/voice-master.wav
