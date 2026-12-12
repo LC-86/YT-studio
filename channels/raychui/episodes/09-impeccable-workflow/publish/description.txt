@@ -1,0 +1,42 @@
+Your AI built the first version of your website with the Impeccable skill, and it still feels off. Here's the Impeccable workflow for Claude Code and Codex that fixes it.
+Rewriting the prompt makes it worse. Three stages fix it: critique, specialist commands, then DESIGN.md. If you're new to the skill, start with our first Impeccable video: https://youtu.be/ncXqhAv5azk
+
+• Stage 1, find what's wrong: run /impeccable critique. Two reviewers check the page at once, a design director using Jakob Nielsen's usability heuristics and a rule scanner, and you get one list ranked P0 to P3 with the fix command under every problem.
+• Critique vs audit: critique checks the experience, audit checks the code (mobile layout, speed, contrast). Start with critique.
+• Stage 2, fix it with specialists instead of one "fix everything" prompt: distill, typeset, layout, quieter, bolder, clarify and harden, plus the live command when you can't picture the right design.
+• Stage 3, lock the style in: run document so DESIGN.md matches the site as it is now, and your Claude Code design system stops bringing old bugs back on every new page.
+• The full loop for AI website design: principles, critique, specialists, document.
+
+Watch next
+• New to the skill? How Impeccable makes your AI design like a designer: https://youtu.be/ncXqhAv5azk
+• Make a Claude Code rule actually run every time with hooks: https://youtu.be/iRQZBdEWTuk
+• More breakdowns like this in the "Claude Code & Codex Tips" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 AI Page Feels Off? It's Not the Prompt
+0:29 Impeccable Skill: Fix It in 3 Stages
+0:48 Stage 1: Find What's Wrong With Critique
+1:25 2 Reviewers: Design Director + Scanner
+2:34 P0 to P3: One Ranked List of Fixes
+3:12 Critique vs Audit: Which Comes First?
+3:56 Stage 2: Don't Say Fix All of This
+4:28 Distill, Typeset and 5 More Specialists
+5:51 Tweak, Don't Rebuild
+6:09 Not Sure What You Want? Try Live
+6:55 Stage 3: Why Fixed Bugs Come Back
+7:47 Run Document to Update DESIGN.md
+8:39 The Loop: Principles to DESIGN.md
+9:47 Next Time a Page Feels Off
+
+Sources
+• Impeccable, the open-source front-end design skill: https://github.com/pbakaus/impeccable and https://impeccable.style
+• Jakob Nielsen's 10 usability heuristics (Nielsen Norman Group): https://www.nngroup.com/articles/ten-usability-heuristics/ Paraphrased.
+
+Notes
+The workflow is retold from a public walkthrough of the skill and the skill's own docs; it was not re-run for this video. The Nightwatch page, the critique list, the live options and every file on screen are illustrations recreated for this video, not screenshots or recordings. Command names can change as the skill is updated.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#ImpeccableSkill #ClaudeCode #AICoding #VibeCoding
