@@ -5,7 +5,7 @@
 - **定位**：第 02 期（Impeccable 入门）的续篇：第 02 期结尾说「the skill has more steps for polishing… we won't cover here」，本期讲这些后修步骤
 - **来源**：中文逐字稿（内部取材，不进 Git）`/Volumes/MySSD/80-Runtime/tmp/ep08-source/transcript.txt`，原片约 8:22；署名登记见 `source-creator.json`
 - **审片票号**：#166
-- **当前阶段**：03 整片完成：主编定调通过后整片精绘 + 全硬检 + 渲染，`09-impeccable-workflow-full-v1.mp4` 已登记审片工作台，等主编验收（见《整片制作记录.md》《成片检查记录.md》）
+- **当前阶段**：04 已上传：`pgy2nxr0nfc` 私享定时公开北京时间 2026-12-14 03:00（`publish/上传记录.md`）；Studio「测试和比较」、片尾画面、置顶评论待公开后补
 
 ## 文件
 
@@ -23,4 +23,5 @@
 | `scripts/mix.py`、`scripts/voice_master.py`、`scripts/render_film.sh` | 人声处理链 + 母带；整片渲染（排队 + caffeinate）→ 重混 → 成片 |
 | `scripts/make_animatic.py` | 草图预演 |
 | `data/` | 渲染用最终数据（含固定结束语） |
+| `scripts/make_publish.py`、`publish/` | 发布包：唯一来源脚本；《发布包.md》、预览页、描述、英文字幕 SRT（缩略图在大文件库 `episodes/09-impeccable-workflow/publish/`） |
 | 《整片制作记录.md》《成片检查记录.md》 | 整片做法与检查结果 |

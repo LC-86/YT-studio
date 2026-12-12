@@ -1,0 +1,57 @@
+{
+ "episode": "09-impeccable-workflow",
+ "channelHandle": "@raychuiai",
+ "checksums": [
+  "media.sha256"
+ ],
+ "settings": {
+  "categoryId": "28",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "license": "youtube",
+  "embeddable": true,
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": false,
+  "hasPaidProductPlacement": false,
+  "notifySubscribers": true
+ },
+ "videos": [
+  {
+   "key": "long",
+   "file": "episodes/09-impeccable-workflow/film/09-impeccable-workflow-full-v1.mp4",
+   "sha256": "d2f522351cd7b8abd7e6df013af3ccb73516e10bfb7e3ca836c64f2201ba041c",
+   "title": "Impeccable Skill Fixes AI Websites in 3 Stages",
+   "description": "Your AI built the first version of your website with the Impeccable skill, and it still feels off. Here's the Impeccable workflow for Claude Code and Codex that fixes it.\nRewriting the prompt makes it worse. Three stages fix it: critique, specialist commands, then DESIGN.md. If you're new to the skill, start with our first Impeccable video: https://youtu.be/ncXqhAv5azk\n\n• Stage 1, find what's wrong: run /impeccable critique. Two reviewers check the page at once, a design director using Jakob Nielsen's usability heuristics and a rule scanner, and you get one list ranked P0 to P3 with the fix command under every problem.\n• Critique vs audit: critique checks the experience, audit checks the code (mobile layout, speed, contrast). Start with critique.\n• Stage 2, fix it with specialists instead of one \"fix everything\" prompt: distill, typeset, layout, quieter, bolder, clarify and harden, plus the live command when you can't picture the right design.\n• Stage 3, lock the style in: run document so DESIGN.md matches the site as it is now, and your Claude Code design system stops bringing old bugs back on every new page.\n• The full loop for AI website design: principles, critique, specialists, document.\n\nWatch next\n• New to the skill? How Impeccable makes your AI design like a designer: https://youtu.be/ncXqhAv5azk\n• Make a Claude Code rule actually run every time with hooks: https://youtu.be/iRQZBdEWTuk\n• More breakdowns like this in the \"Claude Code & Codex Tips\" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ\n\nNew here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1\n\nChapters\n0:00 AI Page Feels Off? It's Not the Prompt\n0:29 Impeccable Skill: Fix It in 3 Stages\n0:48 Stage 1: Find What's Wrong With Critique\n1:25 2 Reviewers: Design Director + Scanner\n2:34 P0 to P3: One Ranked List of Fixes\n3:12 Critique vs Audit: Which Comes First?\n3:56 Stage 2: Don't Say Fix All of This\n4:28 Distill, Typeset and 5 More Specialists\n5:51 Tweak, Don't Rebuild\n6:09 Not Sure What You Want? Try Live\n6:55 Stage 3: Why Fixed Bugs Come Back\n7:47 Run Document to Update DESIGN.md\n8:39 The Loop: Principles to DESIGN.md\n9:47 Next Time a Page Feels Off\n\nSources\n• Impeccable, the open-source front-end design skill: https://github.com/pbakaus/impeccable and https://impeccable.style\n• Jakob Nielsen's 10 usability heuristics (Nielsen Norman Group): https://www.nngroup.com/articles/ten-usability-heuristics/ Paraphrased.\n\nNotes\nThe workflow is retold from a public walkthrough of the skill and the skill's own docs; it was not re-run for this video. The Nightwatch page, the critique list, the live options and every file on screen are illustrations recreated for this video, not screenshots or recordings. Command names can change as the skill is updated.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#ImpeccableSkill #ClaudeCode #AICoding #VibeCoding",
+   "tags": [
+    "impeccable skill",
+    "impeccable",
+    "impeccable skill claude",
+    "impeccable claude code",
+    "impeccable skill tutorial",
+    "impeccable skill guide",
+    "impeccable skillz live",
+    "impeccable critique",
+    "impeccable audit",
+    "claude code design",
+    "claude code design system",
+    "claude code design ui",
+    "design.md claude code",
+    "fix ai website design",
+    "ai website design",
+    "vibe coding website design",
+    "claude code",
+    "codex",
+    "ai coding",
+    "impeccable skillz",
+    "impecable skill"
+   ],
+   "publishAt": "2026-12-13T19:00:00Z",
+   "thumbnail": "episodes/09-impeccable-workflow/publish/thumb-a.png",
+   "captions": {
+    "file": "publish/09-impeccable-workflow.en.srt",
+    "language": "en",
+    "name": ""
+   }
+  }
+ ]
+}

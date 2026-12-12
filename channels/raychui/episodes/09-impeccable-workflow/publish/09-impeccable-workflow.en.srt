@@ -1,0 +1,849 @@
+1
+00:00:00,040 --> 00:00:03,000
+Your AI just built the first version of
+your website.
+
+2
+00:00:03,150 --> 00:00:03,740
+It works.
+
+3
+00:00:04,100 --> 00:00:05,050
+Nothing is broken.
+
+4
+00:00:05,470 --> 00:00:08,130
+But something feels off, and you can't say
+what.
+
+5
+00:00:08,410 --> 00:00:09,500
+So you tweak the prompt.
+
+6
+00:00:09,760 --> 00:00:10,620
+Make it cleaner.
+
+7
+00:00:10,810 --> 00:00:11,530
+Make it pop.
+
+8
+00:00:11,680 --> 00:00:13,400
+And every round, it gets a little worse.
+
+9
+00:00:14,031 --> 00:00:15,511
+That's not a prompt problem.
+
+10
+00:00:15,681 --> 00:00:16,821
+It's a process problem.
+
+11
+00:00:17,041 --> 00:00:19,901
+Fixing an AI-made page takes three stages.
+
+12
+00:00:20,081 --> 00:00:21,951
+First, find exactly what's wrong.
+
+13
+00:00:22,231 --> 00:00:24,721
+Second, fix each problem with the right
+tool.
+
+14
+00:00:25,101 --> 00:00:28,881
+Third, lock the style in, so the old
+mistakes don't creep back.
+
+15
+00:00:29,512 --> 00:00:35,492
+We'll walk through all three with
+Impeccable, a front-end design skill that
+works in Claude Code and Codex.
+
+16
+00:00:35,612 --> 00:00:41,252
+Say you've already used it to build a
+first version, like the Nightwatch alert
+page from our first Impeccable video.
+
+17
+00:00:41,432 --> 00:00:43,822
+It already avoids the generic AI look.
+
+18
+00:00:43,982 --> 00:00:46,692
+But look closer, and the interface still
+has problems.
+
+19
+00:00:47,022 --> 00:00:48,082
+So how do you polish it?
+
+20
+00:00:48,714 --> 00:00:51,154
+Stage one: find what's actually wrong.
+
+21
+00:00:51,394 --> 00:00:53,544
+"Feels off" isn't something you can fix.
+
+22
+00:00:53,784 --> 00:00:54,454
+You need a list.
+
+23
+00:00:55,097 --> 00:00:56,637
+That's what critique is for.
+
+24
+00:00:56,807 --> 00:00:59,417
+Every command in this video is called the
+same way.
+
+25
+00:00:59,557 --> 00:01:05,037
+In Claude Code or Codex, type slash
+impeccable, a space, the command name,
+then the target.
+
+26
+00:01:05,267 --> 00:01:11,357
+So: slash impeccable critique, then the
+page's file path, or just describe the
+page in plain words.
+
+27
+00:01:11,637 --> 00:01:12,147
+Hit enter.
+
+28
+00:01:12,773 --> 00:01:17,803
+If you built the site with Impeccable,
+critique already ran once, as the final
+review.
+
+29
+00:01:17,953 --> 00:01:19,343
+But it also works on its own.
+
+30
+00:01:19,473 --> 00:01:24,423
+Point it at any page, any time, and it
+hunts down the flaws and traps in the
+experience.
+
+31
+00:01:25,053 --> 00:01:26,173
+Here's how it works.
+
+32
+00:01:26,513 --> 00:01:30,623
+Critique sends out two reviewers at once,
+and each one has a different job.
+
+33
+00:01:31,257 --> 00:01:33,167
+The first plays a design director.
+
+34
+00:01:33,547 --> 00:01:38,027
+It opens the page in a browser,
+the way a real user would,
+and checks it against Jakob
+
+35
+00:01:38,027 --> 00:01:43,667
+Nielsen's ten usability heuristics,
+a classic checklist for how
+interfaces should behave.
+
+36
+00:01:44,307 --> 00:01:45,807
+Three of them do a lot of the work.
+
+37
+00:01:46,428 --> 00:01:48,098
+One: show what's happening.
+
+38
+00:01:48,418 --> 00:01:51,108
+When someone clicks a
+button or submits a form,
+
+39
+00:01:51,298 --> 00:01:56,368
+does the screen tell them right
+away where things stand, or are
+they left waiting and wondering?
+
+40
+00:01:56,888 --> 00:01:59,588
+Two: show it, don't make people remember
+it.
+
+41
+00:01:59,848 --> 00:02:04,408
+Is the key information right in front of
+them, or do they have to recall something
+from the last page?
+
+42
+00:02:04,948 --> 00:02:07,268
+Three: help people recover from mistakes.
+
+43
+00:02:07,538 --> 00:02:11,088
+If someone clicks the wrong thing, can
+they undo it easily, or are they stuck?
+
+44
+00:02:11,717 --> 00:02:14,947
+On top of those, the director checks
+cognitive load.
+
+45
+00:02:15,077 --> 00:02:19,417
+Are you throwing so many choices at people
+at once that their brain just stalls?
+
+46
+00:02:20,033 --> 00:02:23,033
+The second reviewer doesn't care about
+looks at all.
+
+47
+00:02:23,233 --> 00:02:24,313
+It's a rule scanner.
+
+48
+00:02:24,553 --> 00:02:30,153
+It reads the code line by line
+against a blacklist of bad design
+habits AI tends to fall into,
+
+49
+00:02:30,283 --> 00:02:33,873
+and flags every spot where the code
+cuts a corner or breaks a rule.
+
+50
+00:02:34,514 --> 00:02:38,354
+When both are done, you get one list of
+problems, ranked by severity.
+
+51
+00:02:38,354 --> 00:02:42,804
+​ P0 is the worst: the flow breaks, or
+a button doesn't work at all.
+
+52
+00:02:42,954 --> 00:02:47,294
+Further down, all the way to P3, ​
+it's small details that
+don't block anyone.
+
+53
+00:02:47,404 --> 00:02:50,614
+And under every problem, the list names
+the command to fix it.
+
+54
+00:02:50,774 --> 00:02:53,444
+So you know your next step before you've
+even started.
+
+55
+00:02:54,056 --> 00:02:57,576
+Here's an illustration of what that could
+look like for the Nightwatch page.
+
+56
+00:03:00,276 --> 00:03:03,886
+​ P1: the sign-up button gives no
+sign that it's working.
+
+57
+00:03:04,116 --> 00:03:07,976
+​ P2: the pricing section packs too
+many choices into one row.
+
+58
+00:03:08,246 --> 00:03:10,076
+Each with its fix right underneath.
+
+59
+00:03:12,776 --> 00:03:15,806
+Impeccable has a second checker, called
+audit.
+
+60
+00:03:16,016 --> 00:03:16,936
+Here's the difference.
+
+61
+00:03:17,156 --> 00:03:21,016
+Critique takes the user's side: is this
+site actually easy to use?
+
+62
+00:03:21,236 --> 00:03:24,436
+Audit takes the engineer's side: is the
+code built right?
+
+63
+00:03:24,576 --> 00:03:26,136
+Does the layout break on a phone?
+
+64
+00:03:26,336 --> 00:03:27,386
+Does it load slowly?
+
+65
+00:03:27,576 --> 00:03:29,606
+Is the color contrast strong enough to
+read?
+
+66
+00:03:29,786 --> 00:03:35,296
+Put simply, critique checks the
+experience, and holds your page up against
+a list of AI design habits.
+
+67
+00:03:35,506 --> 00:03:37,756
+Audit is closer to an accessibility check.
+
+68
+00:03:38,401 --> 00:03:40,111
+They split the work cleanly.
+
+69
+00:03:40,231 --> 00:03:42,781
+But when you actually use them, start with
+critique.
+
+70
+00:03:42,921 --> 00:03:46,591
+Fix what a user feels in the first few
+seconds before anything else.
+
+71
+00:03:46,701 --> 00:03:48,031
+That always comes first.
+
+72
+00:03:48,648 --> 00:03:51,288
+Most people watching this aren't
+subscribed yet.
+
+73
+00:03:51,508 --> 00:03:53,818
+If you want the next breakdown, it's one
+click.
+
+74
+00:03:56,518 --> 00:03:57,958
+Stage two: fix it.
+
+75
+00:03:58,168 --> 00:03:59,108
+You've got your list.
+
+76
+00:03:59,328 --> 00:04:03,568
+The tempting move is to paste the whole
+thing back and say, fix all of this.
+
+77
+00:04:03,568 --> 00:04:03,998
+Don't.
+
+78
+00:04:04,671 --> 00:04:05,791
+Think of a hospital.
+
+79
+00:04:05,941 --> 00:04:11,911
+You wouldn't ask one doctor to check your
+teeth, test your eyes, and set a broken
+arm in the same visit.
+
+80
+00:04:12,031 --> 00:04:16,461
+You go to the right department, and each
+specialist handles one kind of problem.
+
+81
+00:04:16,591 --> 00:04:22,351
+One prompt that says fix everything is the
+doctor who tries to treat it all at once,
+and treats none of it well.
+
+82
+00:04:22,351 --> 00:04:24,251
+Impeccable works the same way.
+
+83
+00:04:24,451 --> 00:04:27,941
+It splits the problems up and sends each
+one to a specialist command.
+
+84
+00:04:28,574 --> 00:04:33,364
+Say the list flags a screen that's too
+busy, with too much competing for
+attention.
+
+85
+00:04:33,574 --> 00:04:34,944
+That's a job for distill.
+
+86
+00:04:37,644 --> 00:04:42,684
+Distill pulls out what matters and strips
+away repeated information and extra
+decoration.
+
+87
+00:04:42,834 --> 00:04:44,384
+The point isn't to cut features.
+
+88
+00:04:44,604 --> 00:04:48,754
+It's to clear away anything that stands
+between the user and what they came to do.
+
+89
+00:04:49,395 --> 00:04:56,905
+If the problem is the text, say the
+hierarchy is flat, or the type is so small
+it's tiring to read, that goes to typeset.
+
+90
+00:04:57,175 --> 00:05:01,325
+Typeset adjusts type sizes, line spacing,
+and the rhythm of reading.
+
+91
+00:05:04,025 --> 00:05:05,155
+There are more specialists.
+
+92
+00:05:05,155 --> 00:05:10,555
+Layout fixes spacing when things feel
+cramped, or when the eye doesn't know
+where to go next.
+
+93
+00:05:10,845 --> 00:05:13,225
+Quieter tones down a page that's too loud.
+
+94
+00:05:13,455 --> 00:05:15,375
+Bolder adds punch to one that's too flat.
+
+95
+00:05:15,555 --> 00:05:18,945
+Clarify rewrites confusing button text
+into plain words.
+
+96
+00:05:19,085 --> 00:05:23,215
+And harden handles the edge cases:
+a username so long it breaks the layout,
+
+97
+00:05:23,385 --> 00:05:26,825
+a page with no data at all, or a
+connection that suddenly drops.
+
+98
+00:05:27,447 --> 00:05:29,137
+That's a lot of commands, I know.
+
+99
+00:05:29,257 --> 00:05:31,497
+But you don't need to memorize any of
+them.
+
+100
+00:05:31,847 --> 00:05:37,767
+The critique list already names the full
+command for each problem, like slash
+impeccable typeset.
+
+101
+00:05:37,987 --> 00:05:39,277
+Just copy and paste it.
+
+102
+00:05:39,527 --> 00:05:42,687
+And if you're fixing things on
+your own, with no list in hand,
+
+103
+00:05:42,687 --> 00:05:46,057
+type slash impeccable by itself,
+with nothing after it.
+
+104
+00:05:46,257 --> 00:05:50,817
+It looks at your project first, then
+suggests the two or three commands most
+worth running.
+
+105
+00:05:51,419 --> 00:05:55,229
+All these specialists share one rule:
+tweak, don't rebuild.
+
+106
+00:05:55,469 --> 00:05:57,779
+A fix keeps your existing style and
+structure.
+
+107
+00:05:58,029 --> 00:06:01,939
+Anything you didn't ask it to change, it
+doesn't touch, not a single line.
+
+108
+00:06:02,189 --> 00:06:04,369
+Each tool does its own
+job and nothing more,
+
+109
+00:06:04,519 --> 00:06:08,569
+so every fix lands exactly
+where it should, and fixing one
+thing doesn't break another.
+
+110
+00:06:09,201 --> 00:06:11,271
+But sometimes you don't know what you
+want.
+
+111
+00:06:11,501 --> 00:06:15,921
+You can tell a section is wrong, and you
+have no idea what right looks like.
+
+112
+00:06:16,171 --> 00:06:18,211
+That's where the live command comes in.
+
+113
+00:06:18,818 --> 00:06:25,448
+Before it touches your code, the live
+command builds several different design
+options, a lot like quick prototypes.
+
+114
+00:06:25,668 --> 00:06:27,118
+You don't have to picture anything.
+
+115
+00:06:27,388 --> 00:06:30,548
+You click between them on screen and pick
+the one you like best.
+
+116
+00:06:30,738 --> 00:06:33,978
+Choosing from what you can see beats
+searching for the perfect prompt.
+
+117
+00:06:34,158 --> 00:06:38,398
+Instead of describing a design in words
+for ages, build a few and react.
+
+118
+00:06:38,598 --> 00:06:39,588
+It's simply faster.
+
+119
+00:06:40,218 --> 00:06:43,978
+For example, say the Nightwatch pricing
+section still feels wrong.
+
+120
+00:06:44,168 --> 00:06:50,688
+The live command might offer three takes:
+one card per plan, a single comparison
+table, or a short quiz.
+
+121
+00:06:50,958 --> 00:06:54,428
+Click through them, keep one, and only
+then does the code change.
+
+122
+00:06:55,060 --> 00:06:56,680
+So now this page is fixed.
+
+123
+00:06:56,830 --> 00:06:57,210
+Done?
+
+124
+00:06:57,400 --> 00:06:57,980
+Not quite.
+
+125
+00:06:58,100 --> 00:07:03,770
+The next time you ask the AI for a new
+page, it might bring back the exact
+problems you just fixed.
+
+126
+00:07:04,384 --> 00:07:04,824
+Why?
+
+127
+00:07:05,094 --> 00:07:08,574
+It comes down to one file: DESIGN.md. ​ ​ ​
+
+128
+00:07:08,884 --> 00:07:12,354
+When Impeccable finishes building a site,
+it does one more thing.
+
+129
+00:07:12,674 --> 00:07:18,444
+It writes this file as the site's design
+rules: which colors, which type sizes,
+what a button looks like.
+
+130
+00:07:18,734 --> 00:07:25,144
+Whenever the AI makes a new page, it reads
+these rules first and follows them, so the
+new page matches the rest.
+
+131
+00:07:25,758 --> 00:07:27,898
+Now remember that typeset fix.
+
+132
+00:07:28,088 --> 00:07:30,058
+The type on the site is bigger now.
+
+133
+00:07:30,228 --> 00:07:36,538
+But if nobody updated the rules
+while fixing, DESIGN.md ​ ​ ​
+still lists the old, small sizes.
+
+134
+00:07:36,708 --> 00:07:39,088
+Say next month you add an
+​ ​ FAQ page.
+
+135
+00:07:39,278 --> 00:07:42,868
+The AI follows the old rules and puts that
+tiny text right back.
+
+136
+00:07:43,038 --> 00:07:46,408
+The problem you worked to fix shows up
+again, on the new page.
+
+137
+00:07:47,035 --> 00:07:50,165
+So after a round of fixes, always take one
+more step.
+
+138
+00:07:50,595 --> 00:07:51,415
+Run document.
+
+139
+00:07:51,665 --> 00:07:55,125
+It updates DESIGN.md ​ ​ ​
+to match the site as it is now.
+
+140
+00:07:55,738 --> 00:07:57,968
+The idea behind document is simple.
+
+141
+00:07:58,098 --> 00:08:02,548
+The rules should come from what's actually
+built, not from what you planned at the
+start.
+
+142
+00:08:02,808 --> 00:08:06,558
+It scans your current code,
+collects the colors, type sizes,
+
+143
+00:08:06,558 --> 00:08:11,068
+and component styles really in use,
+and writes them into a fresh set of rules.
+
+144
+00:08:11,278 --> 00:08:13,028
+It doesn't ask what you meant to build.
+
+145
+00:08:13,258 --> 00:08:14,728
+It reads what's actually there.
+
+146
+00:08:15,393 --> 00:08:17,023
+Think of an employee handbook.
+
+147
+00:08:17,223 --> 00:08:20,493
+You can't hand a new hire the process from
+three years ago.
+
+148
+00:08:20,743 --> 00:08:25,223
+The handbook has to match how the team
+works today, or the new hire does it
+wrong.
+
+149
+00:08:25,413 --> 00:08:29,263
+And your AI is that new hire, every single
+time it builds a page.
+
+150
+00:08:29,893 --> 00:08:36,313
+Once the rules are updated, every new page
+follows the fixed version, and the style
+stays consistent on its own.
+
+151
+00:08:39,913 --> 00:08:40,903
+Now step back.
+
+152
+00:08:41,123 --> 00:08:44,693
+The most valuable thing about Impeccable
+isn't any single command.
+
+153
+00:08:44,933 --> 00:08:48,053
+It's a workflow that can keep evolving,
+without falling apart.
+
+154
+00:08:48,712 --> 00:08:50,962
+Go back to how the first build started.
+
+155
+00:08:51,232 --> 00:08:55,662
+When you bring an idea, the AI first
+looks for references in the real world,
+
+156
+00:08:55,882 --> 00:08:59,972
+finds the core experience of the product,
+and sets down the design principles.
+
+157
+00:09:00,402 --> 00:09:04,972
+Once those principles are in place, every
+later step has something to measure
+against.
+
+158
+00:09:05,623 --> 00:09:09,453
+When you run critique, you check
+the page against those principles,
+
+159
+00:09:09,643 --> 00:09:12,863
+and see exactly where it drifted
+from what you set out to do.
+
+160
+00:09:13,103 --> 00:09:16,863
+Then the specialist commands fix
+the list, one item at a time,
+
+161
+00:09:17,073 --> 00:09:21,083
+and the live command lets your own
+taste make the call when you're unsure.
+
+162
+00:09:21,323 --> 00:09:25,813
+Finally, document writes everything
+you fixed back into DESIGN.md. ​ ​ ​
+
+163
+00:09:29,213 --> 00:09:32,023
+Principles, critique, specialists,
+document.
+
+164
+00:09:32,213 --> 00:09:33,433
+And that closes the loop.
+
+165
+00:09:36,833 --> 00:09:38,443
+It starts with clear principles.
+
+166
+00:09:38,623 --> 00:09:41,083
+In the middle is polish, shaped by your
+own taste.
+
+167
+00:09:41,333 --> 00:09:45,663
+It ends with the rules written down, so
+your taste doesn't leak away with every
+new build.
+
+168
+00:09:45,823 --> 00:09:46,843
+Instead, it adds up.
+
+169
+00:09:47,468 --> 00:09:51,678
+So next time an AI-made page feels off,
+don't rewrite the prompt.
+
+170
+00:09:51,868 --> 00:09:52,438
+Critique it.
+
+171
+00:09:52,658 --> 00:09:54,658
+Send each problem to the right specialist.
+
+172
+00:09:54,778 --> 00:09:55,868
+Then write the fix down.
+
+173
+00:09:56,500 --> 00:09:59,710
+How are you handling front-end design with
+AI right now?
+
+174
+00:09:59,830 --> 00:10:00,910
+Tell me in the comments.
+
+175
+00:10:05,615 --> 00:10:11,905
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+176
+00:10:11,905 --> 00:10:15,385
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+177
+00:10:15,385 --> 00:10:16,451
+See you next time.
