@@ -10,6 +10,7 @@ description: YT-studio 定调小样操作卡。分镜完成后出 5–8 张关�
 ## 小样数据
 
 - 小样就是整片数据的开头（或开头加一段最密的中段），放期目录 `data/`，用真实整轨、真实素材、真实小炸动作；`03` 在它上面接着做，不另起一套。
+- **两段不相邻时插分隔卡**：小样拼了两段不相邻的片段（如开场 A + 中段 B），两段之间插一张 0.8 秒手帐风格分隔卡，写明第二段在整片里的时间戳和站名（如 `Sample Part 2 · 2:56 Triage`），让主编一眼看出这是跳段、不是镜头硬切。
 - 截范围用底座 `npm run cut`（从全片数据截出开头，截止落在句中会报错，必要时用 `--speech-end`）；用法见 `channels/raychui/stage/README.md`。截出的数据放 `RAYCHUI_TMP`。
 - 先过数据检查：底座校验、`channels/raychui/checks/check rules --data <小样数据>`、`check look --data <小样数据>`。
 
@@ -40,7 +41,7 @@ description: YT-studio 定调小样操作卡。分镜完成后出 5–8 张关�
 
 10. **主编红线**：《主编红线清单》R1–R16 一条都没踩。
 
-再跑 `check look --data <小样数据> --pacing --video <小样.mp4>` 和 `storyboard verify`（小样范围），退出码 0。全过后交异模型审片 Agent（`orca orchestration worker-start --agent codex`），做法见 `channels/raychui/guide/异模型审片.md`；它判「需返修」就先改。
+再跑 `check look --data <小样数据> --pacing --video <小样.mp4>`（有编译型 `storyboard.json` 时加 `storyboard verify` 小样范围），退出码 0。全过后交异模型审片 Agent（`orca orchestration worker-start --agent codex`），做法见 `channels/raychui/guide/异模型审片.md`；它判「需返修」就先改。
 
 ## 交主编
 
