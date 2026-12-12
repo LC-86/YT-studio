@@ -1,0 +1,1829 @@
+{
+ "version": 1,
+ "decor": [
+  {
+   "id": "cord",
+   "z": 0,
+   "elements": [
+    {
+     "type": "path",
+     "id": "coils",
+     "x": 1400,
+     "y": 190,
+     "width": 1300,
+     "height": 490,
+     "viewBox": "1400 190 1300 490",
+     "paths": [
+      {
+       "d": "M 1410 450 C 1580 660 1670 210 1820 410 C 1920 530 1782 250 1862 410 C 1962 530 1824 250 1904 410 C 2004 530 1866 250 1946 410 C 2046 530 1908 250 1988 410 C 2088 530 1950 250 2030 410 C 2130 530 1992 250 2072 410 C 2172 530 2034 250 2114 410 C 2214 530 2076 250 2156 410 C 2256 530 2118 250 2198 410 C 2298 530 2160 250 2240 410 C 2350 560 2510 170 2650 350",
+       "stroke": "#237A71",
+       "strokeWidth": 6,
+       "linecap": "round"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "canvas": {
+  "width": 6720,
+  "height": 3780,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
+  }
+ },
+ "stations": [
+  {
+   "id": "call",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "width": 2180,
+    "height": 900
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "back-1-0",
+     "src": "episodes/10-gpt-6-3-astra/assets/back.png",
+     "x": 381,
+     "y": 59,
+     "width": 1118.0,
+     "height": 608.0,
+     "rotate": -2
+    },
+    {
+     "type": "image",
+     "id": "call-1-1",
+     "src": "episodes/10-gpt-6-3-astra/assets/call.png",
+     "x": 391,
+     "y": 49,
+     "width": 1098.0,
+     "height": 598.0,
+     "rotate": 0
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 383,
+     "y": 84,
+     "width": 108,
+     "rotate": -39,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 1328,
+     "y": 53,
+     "width": 108,
+     "rotate": 8,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "id": "quote-1-4",
+     "src": "episodes/10-gpt-6-3-astra/assets/quote.png",
+     "x": 732,
+     "y": 190,
+     "width": 688.0,
+     "height": 138.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 0.13999999999999999
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 0.15,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.63,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "model-1-5",
+     "src": "episodes/10-gpt-6-3-astra/assets/model.png",
+     "x": 759,
+     "y": 498,
+     "width": 343.0,
+     "height": 113.0,
+     "rotate": -2,
+     "show": [
+      {
+       "from": 3.22
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 3.23,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 3.51,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 3.65,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 3.23,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 3.45,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "wave-1-6",
+     "src": "episodes/10-gpt-6-3-astra/assets/wave.png",
+     "x": 744,
+     "y": 323,
+     "width": 673.0,
+     "height": 224.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 4.7700000000000005
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 4.78,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 5.26,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tiles-1-7",
+     "src": "episodes/10-gpt-6-3-astra/assets/tiles.png",
+     "x": 981,
+     "y": 332,
+     "width": 270.0,
+     "height": 206.0,
+     "rotate": -6,
+     "show": [
+      {
+       "from": 5.51
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 5.52,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 5.8,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 5.94,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 5.52,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 5.74,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "mahjong-1-8",
+     "src": "episodes/10-gpt-6-3-astra/assets/mahjong.png",
+     "x": 1116,
+     "y": 501,
+     "width": 301.0,
+     "height": 118.0,
+     "rotate": 3,
+     "show": [
+      {
+       "from": 6.49
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 6.5,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 6.81,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 6.96,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "impact",
+     "x": 1246,
+     "y": 352,
+     "width": 130,
+     "height": 166,
+     "viewBox": "0 0 130 166",
+     "paths": [
+      {
+       "d": "M56.1 5.6 L65.4 7.2 L74.8 7.1 L84.2 8.6 L92.1 16.8 L101.5 21.9 L108.6 31.7 L113.7 39.4 L117.7 50.2 L123.2 63.6 L122.0 75.5 L125.4 88.2 L121.7 100.8 L118.3 112.6 L115.4 124.5 L109.3 134.0 L102.7 143.6 L95.2 149.2 L87.4 156.9 L78.0 158.9 L68.6 163.6 L59.2 160.7 L49.6 159.8 L40.3 154.0 L32.1 148.5 L25.9 140.0 L18.2 131.1 L14.2 119.4 L12.2 107.1 L7.6 95.0 L9.2 82.3 L8.3 69.5 L11.9 57.4 L15.4 45.1 L20.7 35.5 L27.3 27.6 L35.7 17.4 L42.6 11.9 L52.3 9.7 L61.6 4.0 L71.1 6.1",
+       "stroke": "#CF5036",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 7.24,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 7.66,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 7.23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "region": {
+    "x": 2180,
+    "y": 0,
+    "width": 2180,
+    "height": 900
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "back-2-0",
+     "src": "episodes/10-gpt-6-3-astra/assets/back.png",
+     "x": 381,
+     "y": 59,
+     "width": 1118.0,
+     "height": 608.0,
+     "rotate": -2
+    },
+    {
+     "type": "image",
+     "id": "table-2-1",
+     "src": "episodes/10-gpt-6-3-astra/assets/table.png",
+     "x": 391,
+     "y": 49,
+     "width": 1098.0,
+     "height": 598.0,
+     "rotate": 0
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 383,
+     "y": 84,
+     "width": 108,
+     "rotate": -39,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 1328,
+     "y": 53,
+     "width": 108,
+     "rotate": 8,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "id": "pile-2-4",
+     "src": "episodes/10-gpt-6-3-astra/assets/pile.png",
+     "x": 496,
+     "y": 204,
+     "width": 376.0,
+     "height": 328.0,
+     "rotate": -3,
+     "translateX": {
+      "keys": [
+       {
+        "t": 9.48,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 10.18,
+        "v": 16,
+        "ease": "linear"
+       },
+       {
+        "t": 10.48,
+        "v": -6,
+        "ease": "linear"
+       },
+       {
+        "t": 10.88,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 8.870000000000001
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 8.88,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 9.16,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 9.3,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 8.88,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 9.1,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "short-2-5",
+     "src": "episodes/10-gpt-6-3-astra/assets/short.png",
+     "x": 918,
+     "y": 240,
+     "width": 493.0,
+     "height": 138.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 11.950000000000001
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 11.96,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 12.44,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "noise-2-6",
+     "src": "episodes/10-gpt-6-3-astra/assets/noise.png",
+     "x": 919,
+     "y": 415,
+     "width": 491.0,
+     "height": 158.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 14.23
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 14.24,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 14.72,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "place-2-7",
+     "src": "episodes/10-gpt-6-3-astra/assets/place.png",
+     "x": 581,
+     "y": 490,
+     "width": 340.0,
+     "height": 118.0,
+     "rotate": -3,
+     "show": [
+      {
+       "from": 16.709999999999997
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 16.72,
+        "v": 1.23,
+        "ease": "linear"
+       },
+       {
+        "t": 17.01,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 16.72,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 16.92,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "image",
+     "id": "divider-3-8",
+     "src": "episodes/10-gpt-6-3-astra/assets/divider.png",
+     "x": 374,
+     "y": 43,
+     "width": 1128.0,
+     "height": 614.0,
+     "rotate": 0,
+     "translateX": {
+      "keys": [
+       {
+        "t": 17.6467,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 17.6707,
+        "v": 0.0984,
+        "ease": "linear"
+       },
+       {
+        "t": 17.6947,
+        "v": 0.7676,
+        "ease": "linear"
+       },
+       {
+        "t": 17.7187,
+        "v": 2.5247,
+        "ease": "linear"
+       },
+       {
+        "t": 17.7427,
+        "v": 5.8306,
+        "ease": "linear"
+       },
+       {
+        "t": 17.7667,
+        "v": 11.0913,
+        "ease": "linear"
+       },
+       {
+        "t": 17.7907,
+        "v": 18.6608,
+        "ease": "linear"
+       },
+       {
+        "t": 17.8147,
+        "v": 28.8422,
+        "ease": "linear"
+       },
+       {
+        "t": 17.8387,
+        "v": 41.8904,
+        "ease": "linear"
+       },
+       {
+        "t": 17.8627,
+        "v": 58.0139,
+        "ease": "linear"
+       },
+       {
+        "t": 17.8867,
+        "v": 77.3765,
+        "ease": "linear"
+       },
+       {
+        "t": 17.9107,
+        "v": 100.1,
+        "ease": "linear"
+       },
+       {
+        "t": 17.9347,
+        "v": 126.2656,
+        "ease": "linear"
+       },
+       {
+        "t": 17.9587,
+        "v": 155.9161,
+        "ease": "linear"
+       },
+       {
+        "t": 17.9827,
+        "v": 189.0582,
+        "ease": "linear"
+       },
+       {
+        "t": 18.0067,
+        "v": 225.6641,
+        "ease": "linear"
+       },
+       {
+        "t": 18.0307,
+        "v": 265.6736,
+        "ease": "linear"
+       },
+       {
+        "t": 18.0547,
+        "v": 308.9966,
+        "ease": "linear"
+       },
+       {
+        "t": 18.0787,
+        "v": 355.5144,
+        "ease": "linear"
+       },
+       {
+        "t": 18.1027,
+        "v": 405.0822,
+        "ease": "linear"
+       },
+       {
+        "t": 18.1267,
+        "v": 457.5309,
+        "ease": "linear"
+       },
+       {
+        "t": 18.1507,
+        "v": 512.6692,
+        "ease": "linear"
+       },
+       {
+        "t": 18.1747,
+        "v": 570.2858,
+        "ease": "linear"
+       },
+       {
+        "t": 18.1987,
+        "v": 630.1511,
+        "ease": "linear"
+       },
+       {
+        "t": 18.2227,
+        "v": 692.0192,
+        "ease": "linear"
+       },
+       {
+        "t": 18.2467,
+        "v": 755.6303,
+        "ease": "linear"
+       },
+       {
+        "t": 18.2707,
+        "v": 820.7124,
+        "ease": "linear"
+       },
+       {
+        "t": 18.2947,
+        "v": 886.9834,
+        "ease": "linear"
+       },
+       {
+        "t": 18.3187,
+        "v": 954.1532,
+        "ease": "linear"
+       },
+       {
+        "t": 18.3427,
+        "v": 1021.9254,
+        "ease": "linear"
+       },
+       {
+        "t": 18.3667,
+        "v": 1090.0,
+        "ease": "linear"
+       },
+       {
+        "t": 18.3907,
+        "v": 1158.0746,
+        "ease": "linear"
+       },
+       {
+        "t": 18.4147,
+        "v": 1225.8468,
+        "ease": "linear"
+       },
+       {
+        "t": 18.4387,
+        "v": 1293.0166,
+        "ease": "linear"
+       },
+       {
+        "t": 18.4627,
+        "v": 1359.2876,
+        "ease": "linear"
+       },
+       {
+        "t": 18.4867,
+        "v": 1424.3697,
+        "ease": "linear"
+       },
+       {
+        "t": 18.5107,
+        "v": 1487.9808,
+        "ease": "linear"
+       },
+       {
+        "t": 18.5347,
+        "v": 1549.8489,
+        "ease": "linear"
+       },
+       {
+        "t": 18.5587,
+        "v": 1609.7142,
+        "ease": "linear"
+       },
+       {
+        "t": 18.5827,
+        "v": 1667.3308,
+        "ease": "linear"
+       },
+       {
+        "t": 18.6067,
+        "v": 1722.4691,
+        "ease": "linear"
+       },
+       {
+        "t": 18.6307,
+        "v": 1774.9178,
+        "ease": "linear"
+       },
+       {
+        "t": 18.6547,
+        "v": 1824.4856,
+        "ease": "linear"
+       },
+       {
+        "t": 18.6787,
+        "v": 1871.0034,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7027,
+        "v": 1914.3264,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7267,
+        "v": 1954.3359,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7507,
+        "v": 1990.9418,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7747,
+        "v": 2024.0839,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7987,
+        "v": 2053.7344,
+        "ease": "linear"
+       },
+       {
+        "t": 18.8227,
+        "v": 2079.9,
+        "ease": "linear"
+       },
+       {
+        "t": 18.8467,
+        "v": 2102.6235,
+        "ease": "linear"
+       },
+       {
+        "t": 18.8707,
+        "v": 2121.9861,
+        "ease": "linear"
+       },
+       {
+        "t": 18.8947,
+        "v": 2138.1096,
+        "ease": "linear"
+       },
+       {
+        "t": 18.9187,
+        "v": 2151.1578,
+        "ease": "linear"
+       },
+       {
+        "t": 18.9427,
+        "v": 2161.3392,
+        "ease": "linear"
+       },
+       {
+        "t": 18.9667,
+        "v": 2168.9087,
+        "ease": "linear"
+       },
+       {
+        "t": 18.9907,
+        "v": 2174.1694,
+        "ease": "linear"
+       },
+       {
+        "t": 19.0147,
+        "v": 2177.4753,
+        "ease": "linear"
+       },
+       {
+        "t": 19.0387,
+        "v": 2179.2324,
+        "ease": "linear"
+       },
+       {
+        "t": 19.0627,
+        "v": 2179.9016,
+        "ease": "linear"
+       },
+       {
+        "t": 19.0867,
+        "v": 2180.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 17.9667,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 18.0867,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 18.6467,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7667,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "z": 50,
+     "show": [
+      {
+       "from": 17.966666666666665,
+       "to": 18.766666666666666
+      }
+     ]
+    }
+   ],
+   "z": 40
+  },
+  {
+   "id": "arena",
+   "region": {
+    "x": 4360,
+    "y": 0,
+    "width": 2180,
+    "height": 900
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "back-3-0",
+     "src": "episodes/10-gpt-6-3-astra/assets/back.png",
+     "x": 381,
+     "y": 59,
+     "width": 1118.0,
+     "height": 608.0,
+     "rotate": -2
+    },
+    {
+     "type": "image",
+     "id": "arena-3-1",
+     "src": "episodes/10-gpt-6-3-astra/assets/arena.png",
+     "x": 391,
+     "y": 49,
+     "width": 1098.0,
+     "height": 598.0,
+     "rotate": 0
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 383,
+     "y": 84,
+     "width": 108,
+     "rotate": -39,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 1328,
+     "y": 53,
+     "width": 108,
+     "rotate": 8,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "id": "ball-3-4",
+     "src": "episodes/10-gpt-6-3-astra/assets/ball.png",
+     "x": 905,
+     "y": 338,
+     "width": 101.0,
+     "height": 101.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 18.846666666666664
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 18.8567,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 19.1667,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 19.3167,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 20.323,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.673,
+        "v": -82.5,
+        "ease": "linear"
+       },
+       {
+        "t": 21.023,
+        "v": -165,
+        "ease": "linear"
+       },
+       {
+        "t": 21.373,
+        "v": -82.5,
+        "ease": "linear"
+       },
+       {
+        "t": 21.723,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": -165,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": -165,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 20.323,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.673,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 21.023,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 21.373,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 21.723,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.423,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.563,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.703,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "cup-3-5",
+     "src": "episodes/10-gpt-6-3-astra/assets/cup.png",
+     "x": 531,
+     "y": 253,
+     "width": 189.0,
+     "height": 193.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 21.863
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 21.873,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 22.183,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 22.333,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "image",
+     "id": "cup-3-6",
+     "src": "episodes/10-gpt-6-3-astra/assets/cup.png",
+     "x": 696,
+     "y": 253,
+     "width": 189.0,
+     "height": 193.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 19.843
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 19.853,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 20.163,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 20.313,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 20.323,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.673,
+        "v": 82.5,
+        "ease": "linear"
+       },
+       {
+        "t": 21.023,
+        "v": 165,
+        "ease": "linear"
+       },
+       {
+        "t": 21.373,
+        "v": 82.5,
+        "ease": "linear"
+       },
+       {
+        "t": 21.723,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 165,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 165,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 20.323,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.673,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 21.023,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 21.373,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 21.723,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.423,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.563,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.703,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "cup-3-7",
+     "src": "episodes/10-gpt-6-3-astra/assets/cup.png",
+     "x": 861,
+     "y": 253,
+     "width": 189.0,
+     "height": 193.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 19.843
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 19.853,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 20.163,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 20.313,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 20.323,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.673,
+        "v": -82.5,
+        "ease": "linear"
+       },
+       {
+        "t": 21.023,
+        "v": -165,
+        "ease": "linear"
+       },
+       {
+        "t": 21.373,
+        "v": -82.5,
+        "ease": "linear"
+       },
+       {
+        "t": 21.723,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": -165,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": -165,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 20.323,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.673,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 21.023,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 21.373,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 21.723,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.423,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.563,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.703,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.253,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.623,
+        "v": -100,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "cup-3-8",
+     "src": "episodes/10-gpt-6-3-astra/assets/cup.png",
+     "x": 1026,
+     "y": 253,
+     "width": 189.0,
+     "height": 193.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 19.843
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 19.853,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 20.163,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 20.313,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 165,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 165,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.423,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.563,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.703,
+        "v": 76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "cup-3-9",
+     "src": "episodes/10-gpt-6-3-astra/assets/cup.png",
+     "x": 1191,
+     "y": 253,
+     "width": 189.0,
+     "height": 193.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 21.863
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 21.873,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 22.183,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 22.333,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": -165,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": -165,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 27.353,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.423,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.493,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.563,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.633,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.703,
+        "v": -76,
+        "ease": "linear"
+       },
+       {
+        "t": 27.773,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "speed-3-10",
+     "src": "episodes/10-gpt-6-3-astra/assets/speed.png",
+     "x": 1172,
+     "y": 133,
+     "width": 263.0,
+     "height": 114.0,
+     "rotate": 4,
+     "show": [
+      {
+       "from": 24.683
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 24.693,
+        "v": 1.23,
+        "ease": "linear"
+       },
+       {
+        "t": 24.983,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 24.693,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 24.893,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "image",
+     "id": "fps-3-11",
+     "src": "episodes/10-gpt-6-3-astra/assets/fps.png",
+     "x": 481,
+     "y": 480,
+     "width": 241.0,
+     "height": 110.0,
+     "rotate": -3,
+     "show": [
+      {
+       "from": 29.822999999999997
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 29.833,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 30.113,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 30.253,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 29.833,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 30.053,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "frames-3-12",
+     "src": "episodes/10-gpt-6-3-astra/assets/frames.png",
+     "x": 684,
+     "y": 462,
+     "width": 405.0,
+     "height": 134.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 32.203
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 32.213,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 32.693,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "punch-3-13",
+     "src": "episodes/10-gpt-6-3-astra/assets/punch.png",
+     "x": 1046,
+     "y": 461,
+     "width": 253.0,
+     "height": 132.0,
+     "rotate": 0,
+     "show": [
+      {
+       "from": 34.303000000000004
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 34.313,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 34.793,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "score-3-14",
+     "src": "episodes/10-gpt-6-3-astra/assets/score.png",
+     "x": 1249,
+     "y": 460,
+     "width": 219.0,
+     "height": 133.0,
+     "rotate": 4,
+     "show": [
+      {
+       "from": 36.493
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 36.503,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 36.813,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 36.963,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    }
+   ]
+  }
+ ]
+}

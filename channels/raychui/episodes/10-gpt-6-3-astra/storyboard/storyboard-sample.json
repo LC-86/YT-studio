@@ -1,748 +1,749 @@
 {
-  "version": 1,
-  "episode": "10-gpt-6-3-astra",
-  "window": {
-    "from": 0,
-    "to": 37.466667,
-    "paras": [
-      "P01",
-      "P02",
-      "P28",
-      "P29"
-    ]
-  },
-  "canvas": {
-    "note": "拼样预估时轴。耳廓入口横接牌桌，第二段为眼形杯阵。草图虚框只标动作库小炸占位。"
-  },
-  "separator": {
-    "after": "P02",
-    "duration": 0.8,
-    "frames": 48,
-    "label": "Sample Part 2 · 7:34 Cup Shuffle",
-    "sampleOnly": true
-  },
-  "units": [
-    {
-      "id": "U-sample",
-      "title": "声画考场 · 耳与眼",
-      "paras": [
-        "P01",
-        "P02",
-        "P28",
-        "P29"
-      ],
-      "takeaway": "声音给线索，帧率决定能跟到多少细节。",
-      "logic": "电话听牌，转写漏掉背景。跳段看双交换与四帧拆解。",
-      "beats": [
-        {
-          "id": "B01",
-          "para": "P01",
-          "at": "P01:^",
-          "role": "铺垫",
-          "says": "加班来电",
-          "viewer": "来电人自述在办公室",
-          "leaves": "接线槽留白待填",
-          "sketch": "sketches/B01.svg",
-          "frame": {
-            "station": "听筒",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "present",
-              "facing": "right",
-              "at": "P01:^"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "call",
-              "what": "听筒内写入 Working late",
-              "change": "出场",
-              "how": "画出",
-              "at": "P01:^",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：听筒内写入 Working late，底纸固定，图形和字分层",
-              "note": "接线槽留白待填"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B02",
-          "para": "P01",
-          "at": "P01:independent",
-          "role": "拆开",
-          "says": "独立测试",
-          "viewer": "是转述",
-          "leaves": "来电条移向上沿",
-          "sketch": "sketches/B02.svg",
-          "frame": {
-            "station": "听筒",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "push",
-              "facing": "right",
-              "at": "P01:independent"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "call",
-              "what": "纸条让出波形槽",
-              "change": "变化",
-              "how": "移位",
-              "at": "P01:independent",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：纸条让出波形槽，底纸固定，图形和字分层",
-              "note": "来电条移向上沿"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B03",
-          "para": "P01",
-          "at": "P01:GPT",
-          "role": "举例",
-          "says": "Astra 接收录音",
-          "viewer": "模型能听",
-          "leaves": "电话线留在波形下",
-          "sketch": "sketches/B03.svg",
-          "frame": {
-            "station": "听筒",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "point",
-              "facing": "right",
-              "at": "P01:GPT"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "wave",
-              "what": "模型名与波形",
-              "change": "出场",
-              "how": "擦出",
-              "at": "P01:GPT",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：模型名与波形，底纸固定，图形和字分层",
-              "note": "电话线留在波形下"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B04",
-          "para": "P01",
-          "at": "P01:mahjong",
-          "role": "结论",
-          "says": "像麻将牌碰撞",
-          "viewer": "线索来自背景",
-          "leaves": "厚牌压在声峰上",
-          "sketch": "sketches/B04.svg",
-          "frame": {
-            "station": "听筒",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "think",
-              "facing": "right",
-              "at": "P01:mahjong"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "tile",
-              "what": "两张厚牌相碰",
-              "change": "出场",
-              "how": "滑入",
-              "at": "P01:mahjong",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：两张厚牌相碰，底纸固定，图形和字分层",
-              "note": "厚牌压在声峰上"
-            }
-          ],
-          "sfx": [
-            {
-              "at": "P01:mahjong",
-              "tier": "重音",
-              "kind": "两块厚牌轻碰",
-              "src": "新做：两块厚牌轻碰",
-              "relDb": -16
-            }
-          ]
-        },
-        {
-          "id": "B05",
-          "para": "P01",
-          "at": "P01:$-0.5",
-          "role": "过渡",
-          "says": "这通电话",
-          "viewer": "跟线走到旁边桌面",
-          "leaves": "听筒随纸出，桌面冻结入",
-          "sketch": "sketches/B05.svg",
-          "frame": {
-            "station": "听筒到牌桌",
-            "camera": "跟走",
-            "zigHeightPx": 610,
-            "movedBy": "z"
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "walk",
-              "facing": "right",
-              "at": "P01:$-0.5"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "wire",
-              "what": "听筒页横接牌桌页",
-              "change": "变化",
-              "how": "移位",
-              "at": "P01:$-0.5",
-              "dur": 0.5,
-              "trigger": "z",
-              "asset": "新做：听筒页横接牌桌页，底纸固定，图形和字分层",
-              "note": "听筒随纸出，桌面冻结入"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B06",
-          "para": "P02",
-          "at": "P02:^",
-          "role": "举例",
-          "says": "想象搓牌",
-          "viewer": "厚牌在桌上撞击",
-          "leaves": "保留两张，其他退开",
-          "sketch": "sketches/B06.svg",
-          "frame": {
-            "station": "牌桌",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "push",
-              "facing": "right",
-              "at": "P02:^"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "tile",
-              "what": "桌面厚牌散开",
-              "change": "变化",
-              "how": "序列帧",
-              "at": "P02:^",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：桌面厚牌散开，底纸固定，图形和字分层",
-              "note": "保留两张，其他退开"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B07",
-          "para": "P02",
-          "at": "P02:transcript",
-          "role": "对比",
-          "says": "转写没提游戏",
-          "viewer": "转写只有话音",
-          "leaves": "牌退到纸条下",
-          "sketch": "sketches/B07.svg",
-          "frame": {
-            "station": "牌桌",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "present",
-              "facing": "right",
-              "at": "P02:transcript"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "text",
-              "what": "转写纸只显示加班",
-              "change": "出场",
-              "how": "滑入",
-              "at": "P02:transcript",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：转写纸只显示加班，底纸固定，图形和字分层",
-              "note": "牌退到纸条下"
-            }
-          ],
-          "sfx": [
-            {
-              "at": "P02:transcript",
-              "tier": "轻声",
-              "kind": "撕纸条滑过",
-              "src": "新做：撕纸条滑过",
-              "relDb": -22
-            }
-          ]
-        },
-        {
-          "id": "B08",
-          "para": "P02",
-          "at": "P02:recording",
-          "role": "拆开",
-          "says": "录音引人追问",
-          "viewer": "声音多给了线索",
-          "leaves": "圈住主峰",
-          "sketch": "sketches/B08.svg",
-          "frame": {
-            "station": "牌桌",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "point",
-              "facing": "right",
-              "at": "P02:recording"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "wave",
-              "what": "放大碰撞波形",
-              "change": "变化",
-              "how": "长大",
-              "at": "P02:recording",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：放大碰撞波形，底纸固定，图形和字分层",
-              "note": "圈住主峰"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B09",
-          "para": "P02",
-          "at": "P02:prove",
-          "role": "结论",
-          "says": "不能证明位置",
-          "viewer": "地点未定",
-          "leaves": "留下问号交给下站",
-          "sketch": "sketches/B09.svg",
-          "frame": {
-            "station": "牌桌",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "oops",
-              "facing": "right",
-              "at": "P02:prove"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "where",
-              "what": "地点问号",
-              "change": "出场",
-              "how": "画出",
-              "at": "P02:prove",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：地点问号，底纸固定，图形和字分层",
-              "note": "留下问号交给下站"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B10",
-          "para": "P28",
-          "at": "P28:^",
-          "role": "提问",
-          "says": "跟住球",
-          "viewer": "起点在中杯",
-          "leaves": "中杯遮球",
-          "sketch": "sketches/B10.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "point",
-              "facing": "right",
-              "at": "P28:^"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "ball",
-              "what": "球滑到中杯下",
-              "change": "出场",
-              "how": "滑入",
-              "at": "P28:^",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：球滑到中杯下，底纸固定，图形和字分层",
-              "note": "中杯遮球"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B11",
-          "para": "P28",
-          "at": "P28:three",
-          "role": "铺垫",
-          "says": "三杯换位",
-          "viewer": "看杯沿",
-          "leaves": "保留中杯位置",
-          "sketch": "sketches/B11.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "push",
-              "facing": "right",
-              "at": "P28:three"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "cups",
-              "what": "三杯沿弧交换",
-              "change": "变化",
-              "how": "序列帧",
-              "at": "P28:three",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：三杯沿弧交换，底纸固定，图形和字分层",
-              "note": "保留中杯位置"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B12",
-          "para": "P28",
-          "at": "P28:five",
-          "role": "拆开",
-          "says": "增加到五杯",
-          "viewer": "多了两个干扰",
-          "leaves": "五杯齐平",
-          "sketch": "sketches/B12.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "present",
-              "facing": "right",
-              "at": "P28:five"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "cups",
-              "what": "展开两只侧杯",
-              "change": "变化",
-              "how": "换图",
-              "at": "P28:five",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：展开两只侧杯，底纸固定，图形和字分层",
-              "note": "五杯齐平"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B13",
-          "para": "P28",
-          "at": "P28:zero",
-          "role": "举例",
-          "says": "每次零点一四秒",
-          "viewer": "速度按单次计",
-          "leaves": "时码留在上方",
-          "sketch": "sketches/B13.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "panic",
-              "facing": "right",
-              "at": "P28:zero"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "speed",
-              "what": "标出 0.14 s",
-              "change": "出场",
-              "how": "擦出",
-              "at": "P28:zero",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：标出 0.14 s，底纸固定，图形和字分层",
-              "note": "时码留在上方"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B14",
-          "para": "P28",
-          "at": "P28:pairs",
-          "role": "对比",
-          "says": "两对同时换",
-          "viewer": "两条弧分层",
-          "leaves": "保留落点",
-          "sketch": "sketches/B14.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "push",
-              "facing": "right",
-              "at": "P28:pairs"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "cups",
-              "what": "两对杯分前后轨交换",
-              "change": "变化",
-              "how": "序列帧",
-              "at": "P28:pairs",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：两对杯分前后轨交换，底纸固定，图形和字分层",
-              "note": "保留落点"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B15",
-          "para": "P29",
-          "at": "P29:chose",
-          "role": "拆开",
-          "says": "每秒三十帧",
-          "viewer": "模型自选帧率",
-          "leaves": "时码并入胶片",
-          "sketch": "sketches/B15.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "point",
-              "facing": "right",
-              "at": "P29:chose"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "film",
-              "what": "拉出 30 fps 胶片",
-              "change": "出场",
-              "how": "滑入",
-              "at": "P29:chose",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：拉出 30 fps 胶片，底纸固定，图形和字分层",
-              "note": "时码并入胶片"
-            }
-          ],
-          "sfx": [
-            {
-              "at": "P29:chose",
-              "tier": "轻声",
-              "kind": "胶片齿轮单响",
-              "src": "新做：胶片齿轮单响",
-              "relDb": -22
-            }
-          ]
-        },
-        {
-          "id": "B16",
-          "para": "P29",
-          "at": "P29:four",
-          "role": "举例",
-          "says": "每次约四帧",
-          "viewer": "单位换算",
-          "leaves": "保留四个孔",
-          "sketch": "sketches/B16.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "think",
-              "facing": "right",
-              "at": "P29:four"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "film",
-              "what": "展开四个相邻帧",
-              "change": "变化",
-              "how": "长大",
-              "at": "P29:four",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：展开四个相邻帧，底纸固定，图形和字分层",
-              "note": "保留四个孔"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B17",
-          "para": "P29",
-          "at": "P29:ten",
-          "role": "拆开",
-          "says": "十片各三次",
-          "viewer": "区分片与次",
-          "leaves": "孔排成三行",
-          "sketch": "sketches/B17.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "present",
-              "facing": "right",
-              "at": "P29:ten"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "holes",
-              "what": "十列三行计次",
-              "change": "出场",
-              "how": "擦出",
-              "at": "P29:ten",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：十列三行计次，底纸固定，图形和字分层",
-              "note": "孔排成三行"
-            }
-          ],
-          "sfx": []
-        },
-        {
-          "id": "B18",
-          "para": "P29",
-          "at": "P29:found",
-          "role": "结论",
-          "says": "全部找到",
-          "viewer": "三十次都对",
-          "leaves": "露球，白条接 Fable",
-          "sketch": "sketches/B18.svg",
-          "frame": {
-            "station": "眼形翻页器",
-            "camera": "停住",
-            "zigHeightPx": 610,
-            "movedBy": null
-          },
-          "zig": [
-            {
-              "id": "z",
-              "action": "cheer",
-              "facing": "right",
-              "at": "P29:found"
-            }
-          ],
-          "visuals": [
-            {
-              "id": "holes",
-              "what": "圈总分 30/30",
-              "change": "变化",
-              "how": "圈出",
-              "at": "P29:found",
-              "dur": 0.65,
-              "trigger": "z",
-              "asset": "新做：圈总分 30/30，底纸固定，图形和字分层",
-              "note": "露球，白条接 Fable"
-            }
-          ],
-          "sfx": []
-        }
-      ]
-    }
+ "version": 1,
+ "episode": "10-gpt-6-3-astra",
+ "window": {
+  "from": 0,
+  "to": 38.4,
+  "paras": [
+   "P01",
+   "P02",
+   "P28",
+   "P29"
   ]
+ },
+ "canvas": {
+  "note": "实配拼样时轴。按 ep10-gate/work/words-spoken.json 解算原段号。非样片段收拢至分隔卡起点，不参与小样。"
+ },
+ "separator": {
+  "after": "P02",
+  "duration": 0.8,
+  "frames": 48,
+  "label": "Sample Part 2 · 07:44 Cup Shuffle",
+  "sampleOnly": true,
+  "at": 17.966666666666665
+ },
+ "units": [
+  {
+   "id": "U-sample",
+   "title": "声画考场 · 耳与眼",
+   "paras": [
+    "P01",
+    "P02",
+    "P28",
+    "P29"
+   ],
+   "takeaway": "声音给线索，帧率决定能跟到多少细节。",
+   "logic": "电话听牌，转写漏掉背景。跳段看双交换与四帧拆解。",
+   "beats": [
+    {
+     "id": "B01",
+     "para": "P01",
+     "at": "P01:^",
+     "role": "铺垫",
+     "says": "加班来电",
+     "viewer": "来电人自述在办公室",
+     "leaves": "接线槽留白待填",
+     "sketch": "sketches/B01.svg",
+     "frame": {
+      "station": "听筒",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "present",
+       "facing": "right",
+       "at": "P01:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "call",
+       "what": "听筒内写入 Working late",
+       "change": "出场",
+       "how": "画出",
+       "at": "P01:^",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：听筒内写入 Working late，底纸固定，图形和字分层",
+       "note": "接线槽留白待填"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B02",
+     "para": "P01",
+     "at": "P01:independent",
+     "role": "拆开",
+     "says": "独立测试",
+     "viewer": "是转述",
+     "leaves": "来电条移向上沿",
+     "sketch": "sketches/B02.svg",
+     "frame": {
+      "station": "听筒",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "push",
+       "facing": "right",
+       "at": "P01:independent"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "call",
+       "what": "纸条让出波形槽",
+       "change": "变化",
+       "how": "移位",
+       "at": "P01:independent",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：纸条让出波形槽，底纸固定，图形和字分层",
+       "note": "来电条移向上沿"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B03",
+     "para": "P01",
+     "at": "P01:GPT",
+     "role": "举例",
+     "says": "Astra 接收录音",
+     "viewer": "模型能听",
+     "leaves": "电话线留在波形下",
+     "sketch": "sketches/B03.svg",
+     "frame": {
+      "station": "听筒",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P01:GPT"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wave",
+       "what": "模型名与波形",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:GPT",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：模型名与波形，底纸固定，图形和字分层",
+       "note": "电话线留在波形下"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B04",
+     "para": "P01",
+     "at": "P01:mahjong",
+     "role": "结论",
+     "says": "像麻将牌碰撞",
+     "viewer": "线索来自背景",
+     "leaves": "厚牌压在声峰上",
+     "sketch": "sketches/B04.svg",
+     "frame": {
+      "station": "听筒",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "think",
+       "facing": "right",
+       "at": "P01:mahjong"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "tile",
+       "what": "两张厚牌相碰",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P01:mahjong",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：两张厚牌相碰，底纸固定，图形和字分层",
+       "note": "厚牌压在声峰上"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P01:mahjong",
+       "tier": "重音",
+       "kind": "厚牌落桌",
+       "src": "sfx/kenney/card-place-4.wav",
+       "relDb": -16
+      }
+     ]
+    },
+    {
+     "id": "B05",
+     "para": "P01",
+     "at": "P01:$-0.5",
+     "role": "过渡",
+     "says": "这通电话",
+     "viewer": "跟线走到旁边桌面",
+     "leaves": "听筒随纸出，桌面冻结入",
+     "sketch": "sketches/B05.svg",
+     "frame": {
+      "station": "听筒到牌桌",
+      "camera": "跟走",
+      "zigHeightPx": 610,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "walk",
+       "facing": "right",
+       "at": "P01:$-0.5"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wire",
+       "what": "听筒页横接牌桌页",
+       "change": "变化",
+       "how": "移位",
+       "at": "P01:$-0.5",
+       "dur": 0.5,
+       "trigger": "z",
+       "asset": "新做：听筒页横接牌桌页，底纸固定，图形和字分层",
+       "note": "听筒随纸出，桌面冻结入"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B06",
+     "para": "P02",
+     "at": "P02:^",
+     "role": "举例",
+     "says": "想象搓牌",
+     "viewer": "厚牌在桌上撞击",
+     "leaves": "保留两张，其他退开",
+     "sketch": "sketches/B06.svg",
+     "frame": {
+      "station": "牌桌",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "push",
+       "facing": "right",
+       "at": "P02:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "tile",
+       "what": "桌面厚牌散开",
+       "change": "变化",
+       "how": "序列帧",
+       "at": "P02:^",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：桌面厚牌散开，底纸固定，图形和字分层",
+       "note": "保留两张，其他退开"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B07",
+     "para": "P02",
+     "at": "P02:transcript",
+     "role": "对比",
+     "says": "转写没提游戏",
+     "viewer": "转写只有话音",
+     "leaves": "牌退到纸条下",
+     "sketch": "sketches/B07.svg",
+     "frame": {
+      "station": "牌桌",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "present",
+       "facing": "right",
+       "at": "P02:transcript"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "text",
+       "what": "转写纸只显示加班",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P02:transcript",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：转写纸只显示加班，底纸固定，图形和字分层",
+       "note": "牌退到纸条下"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B08",
+     "para": "P02",
+     "at": "P02:recording",
+     "role": "拆开",
+     "says": "录音引人追问",
+     "viewer": "声音多给了线索",
+     "leaves": "圈住主峰",
+     "sketch": "sketches/B08.svg",
+     "frame": {
+      "station": "牌桌",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P02:recording"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wave",
+       "what": "放大碰撞波形",
+       "change": "变化",
+       "how": "长大",
+       "at": "P02:recording",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：放大碰撞波形，底纸固定，图形和字分层",
+       "note": "圈住主峰"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B09",
+     "para": "P02",
+     "at": "P02:prove",
+     "role": "结论",
+     "says": "不能证明位置",
+     "viewer": "地点未定",
+     "leaves": "留下问号交给下站",
+     "sketch": "sketches/B09.svg",
+     "frame": {
+      "station": "牌桌",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "oops",
+       "facing": "right",
+       "at": "P02:prove"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "where",
+       "what": "地点问号",
+       "change": "出场",
+       "how": "画出",
+       "at": "P02:prove",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：地点问号，底纸固定，图形和字分层",
+       "note": "留下问号交给下站"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P02:$+0.347",
+       "tier": "轻声",
+       "kind": "牛皮纸卡滑过",
+       "src": "sfx/kenney/card-shove-1.wav",
+       "relDb": -22
+      }
+     ]
+    },
+    {
+     "id": "B10",
+     "para": "P28",
+     "at": "P28:^",
+     "role": "提问",
+     "says": "跟住球",
+     "viewer": "起点在中杯",
+     "leaves": "中杯遮球",
+     "sketch": "sketches/B10.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P28:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "ball",
+       "what": "球滑到中杯下",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P28:^",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：球滑到中杯下，底纸固定，图形和字分层",
+       "note": "中杯遮球"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B11",
+     "para": "P28",
+     "at": "P28:three",
+     "role": "铺垫",
+     "says": "三杯换位",
+     "viewer": "看杯沿",
+     "leaves": "保留中杯位置",
+     "sketch": "sketches/B11.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "push",
+       "facing": "right",
+       "at": "P28:three"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "cups",
+       "what": "三杯沿弧交换",
+       "change": "变化",
+       "how": "序列帧",
+       "at": "P28:three",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：三杯沿弧交换，底纸固定，图形和字分层",
+       "note": "保留中杯位置"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B12",
+     "para": "P28",
+     "at": "P28:five",
+     "role": "拆开",
+     "says": "增加到五杯",
+     "viewer": "多了两个干扰",
+     "leaves": "五杯齐平",
+     "sketch": "sketches/B12.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "present",
+       "facing": "right",
+       "at": "P28:five"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "cups",
+       "what": "展开两只侧杯",
+       "change": "变化",
+       "how": "换图",
+       "at": "P28:five",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：展开两只侧杯，底纸固定，图形和字分层",
+       "note": "五杯齐平"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B13",
+     "para": "P28",
+     "at": "P28:zero",
+     "role": "举例",
+     "says": "每次零点一四秒",
+     "viewer": "速度按单次计",
+     "leaves": "时码留在上方",
+     "sketch": "sketches/B13.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "panic",
+       "facing": "right",
+       "at": "P28:zero"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "speed",
+       "what": "标出 0.14 s",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P28:zero",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：标出 0.14 s，底纸固定，图形和字分层",
+       "note": "时码留在上方"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B14",
+     "para": "P28",
+     "at": "P28:pairs",
+     "role": "对比",
+     "says": "两对同时换",
+     "viewer": "两条弧分层",
+     "leaves": "保留落点",
+     "sketch": "sketches/B14.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "push",
+       "facing": "right",
+       "at": "P28:pairs"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "cups",
+       "what": "两对杯分前后轨交换",
+       "change": "变化",
+       "how": "序列帧",
+       "at": "P28:pairs",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：两对杯分前后轨交换，底纸固定，图形和字分层",
+       "note": "保留落点"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B15",
+     "para": "P29",
+     "at": "P29:chose",
+     "role": "拆开",
+     "says": "每秒三十帧",
+     "viewer": "模型自选帧率",
+     "leaves": "时码并入胶片",
+     "sketch": "sketches/B15.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P29:chose"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "film",
+       "what": "拉出 30 fps 胶片",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P29:chose",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：拉出 30 fps 胶片，底纸固定，图形和字分层",
+       "note": "时码并入胶片"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B16",
+     "para": "P29",
+     "at": "P29:four",
+     "role": "举例",
+     "says": "每次约四帧",
+     "viewer": "单位换算",
+     "leaves": "保留四个孔",
+     "sketch": "sketches/B16.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "think",
+       "facing": "right",
+       "at": "P29:four"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "film",
+       "what": "展开四个相邻帧",
+       "change": "变化",
+       "how": "长大",
+       "at": "P29:four",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：展开四个相邻帧，底纸固定，图形和字分层",
+       "note": "保留四个孔"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P29:four",
+       "tier": "轻声",
+       "kind": "翻开四帧纸条",
+       "src": "sfx/kenney/book-flip-1.wav",
+       "relDb": -22
+      }
+     ]
+    },
+    {
+     "id": "B17",
+     "para": "P29",
+     "at": "P29:ten",
+     "role": "拆开",
+     "says": "十片各三次",
+     "viewer": "区分片与次",
+     "leaves": "孔排成三行",
+     "sketch": "sketches/B17.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "present",
+       "facing": "right",
+       "at": "P29:ten"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "holes",
+       "what": "十列三行计次",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P29:ten",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：十列三行计次，底纸固定，图形和字分层",
+       "note": "孔排成三行"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B18",
+     "para": "P29",
+     "at": "P29:found",
+     "role": "结论",
+     "says": "全部找到",
+     "viewer": "三十次都对",
+     "leaves": "露球，白条接 Fable",
+     "sketch": "sketches/B18.svg",
+     "frame": {
+      "station": "眼形翻页器",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "cheer",
+       "facing": "right",
+       "at": "P29:found"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "holes",
+       "what": "圈总分 30/30",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P29:found",
+       "dur": 0.65,
+       "trigger": "z",
+       "asset": "新做：圈总分 30/30，底纸固定，图形和字分层",
+       "note": "露球，白条接 Fable"
+      }
+     ],
+     "sfx": []
+    }
+   ]
+  }
+ ]
 }
