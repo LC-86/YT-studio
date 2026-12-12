@@ -1,0 +1,4347 @@
+{
+ "version": 1,
+ "duration": 617.95,
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2
+   },
+   {
+    "t": 5.53,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 6.38,
+    "x": 2440,
+    "y": 1310,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 8.41,
+    "x": 2440,
+    "y": 1310,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 9.31,
+    "x": 2470,
+    "y": 1310,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 17.041,
+    "x": 2470,
+    "y": 1310,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 17.941,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 31.212,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 32.112,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 43.992,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 45.492,
+    "x": 2480,
+    "y": 1310,
+    "scale": 1.28,
+    "ease": "cubic"
+   },
+   {
+    "t": 47.714,
+    "x": 2480,
+    "y": 1310,
+    "scale": 1.28,
+    "ease": "cubic"
+   },
+   {
+    "t": 49.014,
+    "x": 1800,
+    "y": 1250,
+    "scale": 1.25,
+    "ease": "cubic"
+   },
+   {
+    "t": 49.264,
+    "x": 1800,
+    "y": 1250,
+    "scale": 1.25,
+    "ease": "cubic"
+   },
+   {
+    "t": 51.114,
+    "x": 900,
+    "y": 640,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 139.517,
+    "x": 900,
+    "y": 640,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 140.933,
+    "x": 900,
+    "y": 960,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 153.973,
+    "x": 900,
+    "y": 960,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 155.214,
+    "x": 1480,
+    "y": 823,
+    "scale": 1.12,
+    "ease": "cubic"
+   },
+   {
+    "t": 177.726,
+    "x": 1480,
+    "y": 823,
+    "scale": 1.12,
+    "ease": "cubic"
+   },
+   {
+    "t": 180.026,
+    "x": 2150,
+    "y": 1170,
+    "scale": 0.95,
+    "ease": "cubic"
+   },
+   {
+    "t": 190.226,
+    "x": 2150,
+    "y": 1170,
+    "scale": 0.95,
+    "ease": "cubic"
+   },
+   {
+    "t": 192.526,
+    "x": 1250,
+    "y": 840,
+    "scale": 1.08,
+    "ease": "cubic"
+   },
+   {
+    "t": 233.968,
+    "x": 1250,
+    "y": 840,
+    "scale": 1.08,
+    "ease": "cubic"
+   },
+   {
+    "t": 236.268,
+    "x": 2700,
+    "y": 450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 275.094,
+    "x": 2700,
+    "y": 450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 277.394,
+    "x": 2680,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 296.015,
+    "x": 2680,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 297.615,
+    "x": 2700,
+    "y": 1290,
+    "scale": 1.25,
+    "ease": "cubic"
+   },
+   {
+    "t": 301.475,
+    "x": 2700,
+    "y": 1290,
+    "scale": 1.25,
+    "ease": "cubic"
+   },
+   {
+    "t": 303.775,
+    "x": 2700,
+    "y": 450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 351.219,
+    "x": 2700,
+    "y": 450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 354.419,
+    "x": 3900,
+    "y": 450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 368.701,
+    "x": 3900,
+    "y": 450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 372.001,
+    "x": 4000,
+    "y": 1450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 412.708,
+    "x": 4000,
+    "y": 1450,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 416.308,
+    "x": 2680,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 424.184,
+    "x": 2680,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 426.984,
+    "x": 2550,
+    "y": 2200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 516.463,
+    "x": 2550,
+    "y": 2200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 519.663,
+    "x": 950,
+    "y": 1880,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 565.963,
+    "x": 950,
+    "y": 1880,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 568.963,
+    "x": 2400,
+    "y": 1530,
+    "scale": 0.36,
+    "ease": "cubic"
+   },
+   {
+    "t": 573.583,
+    "x": 2400,
+    "y": 1530,
+    "scale": 0.36,
+    "ease": "cubic"
+   },
+   {
+    "t": 576.583,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 601.315,
+    "x": 2400,
+    "y": 1330,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 603.915,
+    "x": 2400,
+    "y": 1350,
+    "scale": 0.4,
+    "ease": "cubic"
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "t": 0,
+    "x": 1800,
+    "y": 1660
+   },
+   {
+    "t": 8.41,
+    "x": 1800,
+    "y": 1660
+   },
+   {
+    "t": 9.31,
+    "x": 2000,
+    "y": 1660,
+    "ease": "cubic"
+   },
+   {
+    "t": 17.041,
+    "x": 2000,
+    "y": 1660
+   },
+   {
+    "t": 17.941,
+    "x": 1800,
+    "y": 1660,
+    "ease": "cubic"
+   },
+   {
+    "t": 31.212,
+    "x": 1800,
+    "y": 1660
+   },
+   {
+    "t": 32.112,
+    "x": 2000,
+    "y": 1630,
+    "ease": "cubic"
+   },
+   {
+    "t": 47.714,
+    "x": 2000,
+    "y": 1630
+   },
+   {
+    "t": 49.014,
+    "x": 1752,
+    "y": 1510,
+    "ease": "cubic"
+   },
+   {
+    "t": 49.264,
+    "x": 1752,
+    "y": 1510
+   },
+   {
+    "t": 51.114,
+    "x": 1480,
+    "y": 920,
+    "ease": "cubic"
+   },
+   {
+    "t": 139.517,
+    "x": 1480,
+    "y": 920
+   },
+   {
+    "t": 140.933,
+    "x": 1470,
+    "y": 1310,
+    "ease": "cubic"
+   },
+   {
+    "t": 153.973,
+    "x": 1470,
+    "y": 1310
+   },
+   {
+    "t": 155.214,
+    "x": 1800,
+    "y": 1110,
+    "ease": "cubic"
+   },
+   {
+    "t": 177.726,
+    "x": 1800,
+    "y": 1110
+   },
+   {
+    "t": 180.026,
+    "x": 2050,
+    "y": 1540,
+    "ease": "cubic"
+   },
+   {
+    "t": 190.226,
+    "x": 2050,
+    "y": 1540
+   },
+   {
+    "t": 192.526,
+    "x": 1860,
+    "y": 1150,
+    "ease": "cubic"
+   },
+   {
+    "t": 233.968,
+    "x": 1860,
+    "y": 1150
+   },
+   {
+    "t": 236.268,
+    "x": 3330,
+    "y": 850,
+    "ease": "cubic"
+   },
+   {
+    "t": 275.094,
+    "x": 3330,
+    "y": 850
+   },
+   {
+    "t": 277.394,
+    "x": 3250,
+    "y": 1660,
+    "ease": "cubic"
+   },
+   {
+    "t": 301.475,
+    "x": 3250,
+    "y": 1660
+   },
+   {
+    "t": 303.775,
+    "x": 3330,
+    "y": 850,
+    "ease": "cubic"
+   },
+   {
+    "t": 351.219,
+    "x": 3330,
+    "y": 850
+   },
+   {
+    "t": 354.419,
+    "x": 4300,
+    "y": 860,
+    "ease": "cubic"
+   },
+   {
+    "t": 368.701,
+    "x": 4300,
+    "y": 860
+   },
+   {
+    "t": 372.001,
+    "x": 4450,
+    "y": 1870,
+    "ease": "cubic"
+   },
+   {
+    "t": 412.708,
+    "x": 4450,
+    "y": 1870
+   },
+   {
+    "t": 416.308,
+    "x": 3250,
+    "y": 1660,
+    "ease": "cubic"
+   },
+   {
+    "t": 424.184,
+    "x": 3250,
+    "y": 1660
+   },
+   {
+    "t": 426.984,
+    "x": 3020,
+    "y": 2590,
+    "ease": "cubic"
+   },
+   {
+    "t": 516.463,
+    "x": 3020,
+    "y": 2590
+   },
+   {
+    "t": 519.663,
+    "x": 1480,
+    "y": 2260,
+    "ease": "cubic"
+   },
+   {
+    "t": 565.963,
+    "x": 1480,
+    "y": 2260
+   },
+   {
+    "t": 568.963,
+    "x": 1800,
+    "y": 1660,
+    "ease": "cubic"
+   },
+   {
+    "t": 604.515,
+    "x": 1800,
+    "y": 1660
+   }
+  ],
+  "actions": [
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 0,
+    "end": 1
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 1,
+    "end": 2.2
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 2.2,
+    "end": 2.93
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 2.93,
+    "end": 4.13
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 4.13,
+    "end": 5.53
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 5.53,
+    "end": 6.78
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 6.78,
+    "end": 8.41
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 8.41,
+    "end": 9.31
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 9.31,
+    "end": 9.73
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 9.73,
+    "end": 10.93
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 10.93,
+    "end": 12.59
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 12.59,
+    "end": 13.79
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 13.79,
+    "end": 14.79
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 14.79,
+    "end": 15.99
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 15.99,
+    "end": 17.041
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 17.041,
+    "end": 17.941
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 17.941,
+    "end": 19.731
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 19.731,
+    "end": 20.931
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 20.931,
+    "end": 21.931
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 21.931,
+    "end": 23.131
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 23.131,
+    "end": 24.751
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 24.751,
+    "end": 25.951
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 25.951,
+    "end": 26.951
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 26.951,
+    "end": 28.151
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 28.151,
+    "end": 29.151
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 29.151,
+    "end": 30.351
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 30.351,
+    "end": 31.212
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 31.212,
+    "end": 32.112
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 32.112,
+    "end": 33.742
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 33.742,
+    "end": 34.942
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 34.942,
+    "end": 35.942
+   },
+   {
+    "action": "comment",
+    "facing": "right",
+    "start": 35.942,
+    "end": 37.142
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 37.142,
+    "end": 38.202
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 38.202,
+    "end": 39.402
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 39.402,
+    "end": 40.402
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 40.402,
+    "end": 41.602
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 41.602,
+    "end": 42.282
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 42.282,
+    "end": 43.482
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 43.482,
+    "end": 43.992
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 43.992,
+    "end": 45.242
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 45.242,
+    "end": 45.722
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 45.722,
+    "end": 46.922
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 46.922,
+    "end": 47.714
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 47.714,
+    "end": 49.014
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 49.014,
+    "end": 49.264
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 49.264,
+    "end": 51.114
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 51.114,
+    "end": 52.734
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 52.734,
+    "end": 53.934
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 53.934,
+    "end": 55.267
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 55.267,
+    "end": 56.467
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 56.467,
+    "end": 57.467
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 57.467,
+    "end": 58.667
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 58.667,
+    "end": 61.007
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 61.007,
+    "end": 62.207
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 62.207,
+    "end": 63.327
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 63.327,
+    "end": 64.527
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 64.527,
+    "end": 65.527
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 65.527,
+    "end": 66.727
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 66.727,
+    "end": 67.887
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 67.887,
+    "end": 69.087
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 69.087,
+    "end": 70.327
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 70.327,
+    "end": 71.527
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 71.527,
+    "end": 72.527
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 72.527,
+    "end": 73.727
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 73.727,
+    "end": 74.727
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 74.727,
+    "end": 75.927
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 75.927,
+    "end": 76.573
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 76.573,
+    "end": 77.773
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 77.773,
+    "end": 79.673
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 79.673,
+    "end": 80.873
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 80.873,
+    "end": 81.873
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 81.873,
+    "end": 83.073
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 83.073,
+    "end": 84.073
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 84.073,
+    "end": 85.273
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 85.273,
+    "end": 87.213
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 87.213,
+    "end": 88.413
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 88.413,
+    "end": 89.583
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 89.583,
+    "end": 90.783
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 90.783,
+    "end": 91.877
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 91.877,
+    "end": 93.077
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 93.077,
+    "end": 94.197
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 94.197,
+    "end": 95.397
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 95.397,
+    "end": 97.337
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 97.337,
+    "end": 98.537
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 98.537,
+    "end": 99.537
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 99.537,
+    "end": 100.737
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 100.737,
+    "end": 101.737
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 101.737,
+    "end": 102.937
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 102.937,
+    "end": 103.957
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 103.957,
+    "end": 105.157
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 105.157,
+    "end": 106.157
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 106.157,
+    "end": 107.357
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 107.357,
+    "end": 108.357
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 108.357,
+    "end": 109.557
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 109.557,
+    "end": 110.557
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 110.557,
+    "end": 111.757
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 111.757,
+    "end": 112.757
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 112.757,
+    "end": 113.957
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 113.957,
+    "end": 115.498
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 115.498,
+    "end": 116.698
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 116.698,
+    "end": 118.598
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 118.598,
+    "end": 119.798
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 119.798,
+    "end": 120.798
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 120.798,
+    "end": 121.998
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 121.998,
+    "end": 122.998
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 122.998,
+    "end": 124.198
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 124.198,
+    "end": 124.598
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 124.598,
+    "end": 125.798
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 125.798,
+    "end": 126.798
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 126.798,
+    "end": 127.998
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 127.998,
+    "end": 130.358
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 130.358,
+    "end": 131.558
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 131.558,
+    "end": 132.558
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 132.558,
+    "end": 133.758
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 133.758,
+    "end": 135.527
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 135.527,
+    "end": 136.727
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 136.727,
+    "end": 137.727
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 137.727,
+    "end": 138.927
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 138.927,
+    "end": 139.517
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 139.517,
+    "end": 140.933
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 140.933,
+    "end": 143.133
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 143.133,
+    "end": 144.333
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 144.333,
+    "end": 146.553
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 146.553,
+    "end": 147.753
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 147.753,
+    "end": 150.073
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 150.073,
+    "end": 151.273
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 151.273,
+    "end": 152.273
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 152.273,
+    "end": 153.473
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 153.473,
+    "end": 153.973
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 153.973,
+    "end": 155.214
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 155.214,
+    "end": 155.524
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 155.524,
+    "end": 156.724
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 156.724,
+    "end": 158.004
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 158.004,
+    "end": 159.204
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 159.204,
+    "end": 160.204
+   },
+   {
+    "action": "comment",
+    "facing": "right",
+    "start": 160.204,
+    "end": 161.404
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 161.404,
+    "end": 162.404
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 162.404,
+    "end": 163.604
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 163.604,
+    "end": 164.144
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 164.144,
+    "end": 165.344
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 165.344,
+    "end": 166.344
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 166.344,
+    "end": 167.544
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 167.544,
+    "end": 168.764
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 168.764,
+    "end": 169.964
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 169.964,
+    "end": 171.144
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 171.144,
+    "end": 172.344
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 172.344,
+    "end": 173.344
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 173.344,
+    "end": 174.544
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 174.544,
+    "end": 175.544
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 175.544,
+    "end": 176.744
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 176.744,
+    "end": 177.726
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 177.726,
+    "end": 180.026
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 180.026,
+    "end": 181.376
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 181.376,
+    "end": 182.376
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 182.376,
+    "end": 183.576
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 183.576,
+    "end": 184.016
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 184.016,
+    "end": 185.216
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 185.216,
+    "end": 186.216
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 186.216,
+    "end": 187.416
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 187.416,
+    "end": 187.896
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 187.896,
+    "end": 189.096
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 189.096,
+    "end": 190.226
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 190.226,
+    "end": 192.526
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 192.526,
+    "end": 193.526
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 193.526,
+    "end": 194.726
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 194.726,
+    "end": 194.936
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 194.936,
+    "end": 196.136
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 196.136,
+    "end": 197.656
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 197.656,
+    "end": 198.856
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 198.856,
+    "end": 199.856
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 199.856,
+    "end": 201.056
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 201.056,
+    "end": 201.656
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 201.656,
+    "end": 202.856
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 202.856,
+    "end": 203.856
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 203.856,
+    "end": 205.056
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 205.056,
+    "end": 205.356
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 205.356,
+    "end": 206.556
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 206.556,
+    "end": 207.736
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 207.736,
+    "end": 208.936
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 208.936,
+    "end": 209.936
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 209.936,
+    "end": 211.136
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 211.136,
+    "end": 212.136
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 212.136,
+    "end": 213.336
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 213.336,
+    "end": 213.756
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 213.756,
+    "end": 214.956
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 214.956,
+    "end": 216.336
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 216.336,
+    "end": 217.536
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 217.536,
+    "end": 218.536
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 218.536,
+    "end": 219.736
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 219.736,
+    "end": 221.441
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 221.441,
+    "end": 222.641
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 222.641,
+    "end": 224.181
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 224.181,
+    "end": 225.381
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 225.381,
+    "end": 226.901
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 226.901,
+    "end": 228.101
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 228.101,
+    "end": 228.648
+   },
+   {
+    "action": "press_subscribe",
+    "facing": "right",
+    "start": 228.648,
+    "end": 233.818
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 233.818,
+    "end": 236.268
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 236.268,
+    "end": 237.268
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 237.268,
+    "end": 238.468
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 238.468,
+    "end": 239.468
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 239.468,
+    "end": 240.668
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 240.668,
+    "end": 242.388
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 242.388,
+    "end": 243.588
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 243.588,
+    "end": 244.588
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 244.588,
+    "end": 245.788
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 245.788,
+    "end": 246.361
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 246.361,
+    "end": 247.561
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 247.561,
+    "end": 248.761
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 248.761,
+    "end": 249.961
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 249.961,
+    "end": 252.321
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 252.321,
+    "end": 253.521
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 253.521,
+    "end": 254.721
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 254.721,
+    "end": 255.921
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 255.921,
+    "end": 256.921
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 256.921,
+    "end": 258.121
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 258.121,
+    "end": 259.121
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 259.121,
+    "end": 260.321
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 260.321,
+    "end": 260.921
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 260.921,
+    "end": 262.121
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 262.121,
+    "end": 264.201
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 264.201,
+    "end": 265.401
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 265.401,
+    "end": 266.401
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 266.401,
+    "end": 267.601
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 267.601,
+    "end": 268.601
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 268.601,
+    "end": 269.801
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 269.801,
+    "end": 270.801
+   },
+   {
+    "action": "comment",
+    "facing": "right",
+    "start": 270.801,
+    "end": 272.001
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 272.001,
+    "end": 273.001
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 273.001,
+    "end": 274.201
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 274.201,
+    "end": 275.094
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 275.094,
+    "end": 277.394
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 277.394,
+    "end": 278.194
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 278.194,
+    "end": 279.394
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 279.394,
+    "end": 280.394
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 280.394,
+    "end": 281.594
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 281.594,
+    "end": 283.554
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 283.554,
+    "end": 284.754
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 284.754,
+    "end": 285.754
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 285.754,
+    "end": 286.954
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 286.954,
+    "end": 287.954
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 287.954,
+    "end": 289.154
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 289.154,
+    "end": 290.154
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 290.154,
+    "end": 291.354
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 291.354,
+    "end": 293.625
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 293.625,
+    "end": 294.825
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 294.825,
+    "end": 296.015
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 296.015,
+    "end": 297.265
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 297.265,
+    "end": 298.775
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 298.775,
+    "end": 299.975
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 299.975,
+    "end": 301.475
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 301.475,
+    "end": 303.775
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 303.775,
+    "end": 304.805
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 304.805,
+    "end": 306.005
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 306.005,
+    "end": 307.005
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 307.005,
+    "end": 308.205
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 308.205,
+    "end": 310.495
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 310.495,
+    "end": 311.695
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 311.695,
+    "end": 313.105
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 313.105,
+    "end": 314.305
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 314.305,
+    "end": 315.305
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 315.305,
+    "end": 316.505
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 316.505,
+    "end": 317.505
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 317.505,
+    "end": 318.705
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 318.705,
+    "end": 318.905
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 318.905,
+    "end": 320.105
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 320.105,
+    "end": 321.105
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 321.105,
+    "end": 322.305
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 322.305,
+    "end": 323.565
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 323.565,
+    "end": 324.765
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 324.765,
+    "end": 325.765
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 325.765,
+    "end": 326.965
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 326.965,
+    "end": 327.965
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 327.965,
+    "end": 329.165
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 329.165,
+    "end": 330.165
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 330.165,
+    "end": 331.365
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 331.365,
+    "end": 332.365
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 332.365,
+    "end": 333.565
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 333.565,
+    "end": 335.757
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 335.757,
+    "end": 336.957
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 336.957,
+    "end": 337.957
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 337.957,
+    "end": 339.157
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 339.157,
+    "end": 340.157
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 340.157,
+    "end": 341.357
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 341.357,
+    "end": 343.597
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 343.597,
+    "end": 344.797
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 344.797,
+    "end": 345.797
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 345.797,
+    "end": 346.997
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 346.997,
+    "end": 347.657
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 347.657,
+    "end": 348.857
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 348.857,
+    "end": 351.219
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 351.219,
+    "end": 354.419
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 354.419,
+    "end": 356.319
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 356.319,
+    "end": 357.519
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 357.519,
+    "end": 358.519
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 358.519,
+    "end": 359.719
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 359.719,
+    "end": 360.629
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 360.629,
+    "end": 361.829
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 361.829,
+    "end": 362.829
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 362.829,
+    "end": 364.029
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 364.029,
+    "end": 365.219
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 365.219,
+    "end": 366.419
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 366.419,
+    "end": 368.701
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 368.701,
+    "end": 372.001
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 372.001,
+    "end": 373.611
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 373.611,
+    "end": 374.811
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 374.811,
+    "end": 376.291
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 376.291,
+    "end": 377.491
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 377.491,
+    "end": 378.491
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 378.491,
+    "end": 379.691
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 379.691,
+    "end": 381.398
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 381.398,
+    "end": 382.598
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 382.598,
+    "end": 384.238
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 384.238,
+    "end": 385.438
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 385.438,
+    "end": 387.138
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 387.138,
+    "end": 388.338
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 388.338,
+    "end": 389.378
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 389.378,
+    "end": 390.578
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 390.578,
+    "end": 391.698
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 391.698,
+    "end": 392.898
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 392.898,
+    "end": 393.898
+   },
+   {
+    "action": "comment",
+    "facing": "right",
+    "start": 393.898,
+    "end": 395.098
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 395.098,
+    "end": 396.098
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 396.098,
+    "end": 397.298
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 397.298,
+    "end": 397.578
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 397.578,
+    "end": 398.778
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 398.778,
+    "end": 399.778
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 399.778,
+    "end": 400.978
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 400.978,
+    "end": 401.978
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 401.978,
+    "end": 403.178
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 403.178,
+    "end": 404.178
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 404.178,
+    "end": 405.378
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 405.378,
+    "end": 406.658
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 406.658,
+    "end": 407.858
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 407.858,
+    "end": 409.638
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 409.638,
+    "end": 410.838
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 410.838,
+    "end": 412.708
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 412.708,
+    "end": 416.308
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 416.308,
+    "end": 416.48
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 416.48,
+    "end": 417.68
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 417.68,
+    "end": 419.81
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 419.81,
+    "end": 421.01
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 421.01,
+    "end": 422.01
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 422.01,
+    "end": 423.21
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 423.21,
+    "end": 424.184
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 424.184,
+    "end": 426.984
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 426.984,
+    "end": 429.264
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 429.264,
+    "end": 430.464
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 430.464,
+    "end": 431.464
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 431.464,
+    "end": 432.664
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 432.664,
+    "end": 433.664
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 433.664,
+    "end": 434.864
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 434.864,
+    "end": 435.164
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 435.164,
+    "end": 436.364
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 436.364,
+    "end": 437.364
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 437.364,
+    "end": 438.564
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 438.564,
+    "end": 439.644
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 439.644,
+    "end": 440.844
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 440.844,
+    "end": 441.844
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 441.844,
+    "end": 443.044
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 443.044,
+    "end": 443.984
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 443.984,
+    "end": 445.184
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 445.184,
+    "end": 446.184
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 446.184,
+    "end": 447.384
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 447.384,
+    "end": 448.998
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 448.998,
+    "end": 450.198
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 450.198,
+    "end": 451.198
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 451.198,
+    "end": 452.398
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 452.398,
+    "end": 453.398
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 453.398,
+    "end": 454.598
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 454.598,
+    "end": 454.958
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 454.958,
+    "end": 456.158
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 456.158,
+    "end": 457.818
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 457.818,
+    "end": 459.018
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 459.018,
+    "end": 461.258
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 461.258,
+    "end": 462.458
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 462.458,
+    "end": 464.218
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 464.218,
+    "end": 465.418
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 465.418,
+    "end": 466.418
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 466.418,
+    "end": 467.618
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 467.618,
+    "end": 468.618
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 468.618,
+    "end": 469.818
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 469.818,
+    "end": 470.245
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 470.245,
+    "end": 471.445
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 471.445,
+    "end": 473.165
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 473.165,
+    "end": 474.365
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 474.365,
+    "end": 475.365
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 475.365,
+    "end": 476.565
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 476.565,
+    "end": 477.565
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 477.565,
+    "end": 478.765
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 478.765,
+    "end": 479.765
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 479.765,
+    "end": 480.965
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 480.965,
+    "end": 482.568
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 482.568,
+    "end": 483.768
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 483.768,
+    "end": 484.968
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 484.968,
+    "end": 486.168
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 486.168,
+    "end": 487.168
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 487.168,
+    "end": 488.368
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 488.368,
+    "end": 489.608
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 489.608,
+    "end": 490.808
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 490.808,
+    "end": 491.808
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 491.808,
+    "end": 493.008
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 493.008,
+    "end": 493.628
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 493.628,
+    "end": 494.828
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 494.828,
+    "end": 495.828
+   },
+   {
+    "action": "comment",
+    "facing": "right",
+    "start": 495.828,
+    "end": 497.028
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 497.028,
+    "end": 499.273
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 499.273,
+    "end": 500.473
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 500.473,
+    "end": 502.573
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 502.573,
+    "end": 503.773
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 503.773,
+    "end": 504.773
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 504.773,
+    "end": 505.973
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 505.973,
+    "end": 506.973
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 506.973,
+    "end": 508.173
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 508.173,
+    "end": 509.173
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 509.173,
+    "end": 510.373
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 510.373,
+    "end": 512.003
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 512.003,
+    "end": 513.203
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 513.203,
+    "end": 514.623
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 514.623,
+    "end": 515.823
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 515.823,
+    "end": 516.463
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 516.463,
+    "end": 519.663
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 519.663,
+    "end": 520.883
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 520.883,
+    "end": 522.083
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 522.083,
+    "end": 523.463
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 523.463,
+    "end": 524.663
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 524.663,
+    "end": 525.883
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 525.883,
+    "end": 527.083
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 527.083,
+    "end": 528.083
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 528.083,
+    "end": 529.283
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 529.283,
+    "end": 530.283
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 530.283,
+    "end": 531.483
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 531.483,
+    "end": 533.832
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 533.832,
+    "end": 535.032
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 535.032,
+    "end": 536.052
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 536.052,
+    "end": 537.252
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 537.252,
+    "end": 538.492
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 538.492,
+    "end": 539.692
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 539.692,
+    "end": 540.692
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 540.692,
+    "end": 541.892
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 541.892,
+    "end": 543.792
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 543.792,
+    "end": 544.992
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 544.992,
+    "end": 545.992
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 545.992,
+    "end": 547.192
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 547.192,
+    "end": 548.192
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 548.192,
+    "end": 549.392
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 549.392,
+    "end": 550.683
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 550.683,
+    "end": 551.883
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 551.883,
+    "end": 553.143
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 553.143,
+    "end": 554.343
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 554.343,
+    "end": 555.343
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 555.343,
+    "end": 556.543
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 556.543,
+    "end": 556.843
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 556.843,
+    "end": 558.043
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 558.043,
+    "end": 559.043
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 559.043,
+    "end": 560.243
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 560.243,
+    "end": 561.663
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 561.663,
+    "end": 562.863
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 562.863,
+    "end": 563.863
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 563.863,
+    "end": 565.063
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 565.063,
+    "end": 565.963
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 565.963,
+    "end": 568.963
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 568.963,
+    "end": 569.263
+   },
+   {
+    "action": "point",
+    "facing": "left",
+    "start": 569.263,
+    "end": 570.463
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 570.463,
+    "end": 571.463
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 571.463,
+    "end": 572.663
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 572.663,
+    "end": 573.583
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 573.583,
+    "end": 574.833
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 574.833,
+    "end": 575.833
+   },
+   {
+    "action": "cheer",
+    "facing": "right",
+    "start": 575.833,
+    "end": 577.033
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 577.033,
+    "end": 578.033
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 578.033,
+    "end": 579.233
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 579.233,
+    "end": 580.233
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 580.233,
+    "end": 581.433
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 581.433,
+    "end": 581.963
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 581.963,
+    "end": 583.163
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 583.163,
+    "end": 584.163
+   },
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 584.163,
+    "end": 585.363
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 585.363,
+    "end": 586.363
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 586.363,
+    "end": 587.563
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 587.563,
+    "end": 588.563
+   },
+   {
+    "action": "shrug",
+    "facing": "left",
+    "start": 588.563,
+    "end": 589.763
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 589.763,
+    "end": 591.518
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 591.518,
+    "end": 592.718
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 592.718,
+    "end": 594.598
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 594.598,
+    "end": 595.798
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 595.798,
+    "end": 596.798
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 596.798,
+    "end": 597.998
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 597.998,
+    "end": 598.998
+   },
+   {
+    "action": "comment",
+    "facing": "right",
+    "start": 598.998,
+    "end": 600.198
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 600.198,
+    "end": 601.315
+   },
+   {
+    "action": "wave",
+    "facing": "right",
+    "start": 601.315,
+    "end": 603.915
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 603.915,
+    "end": 604.515
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 0,
+   "end": 13.71
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 13.71,
+   "from": 13.878,
+   "end": 29.209
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 29.209,
+   "from": 29.517,
+   "end": 48.393
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 48.393,
+   "from": 49.209,
+   "end": 54.792
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 54.792,
+   "from": 55.815,
+   "end": 72.476
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 72.476,
+   "from": 73.713,
+   "end": 84.72
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 84.72,
+   "from": 86.106,
+   "end": 90.932
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 90.932,
+   "from": 92.426,
+   "end": 106.129
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 106.129,
+   "from": 107.781,
+   "end": 131.425
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 131.425,
+   "from": 133.548,
+   "end": 139.732
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 139.732,
+   "from": 142.369,
+   "end": 154.193
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 154.193,
+   "from": 156.999,
+   "end": 173.749
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 173.749,
+   "from": 176.723,
+   "end": 177.676
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 180.156,
+   "from": 180.65,
+   "end": 190.176
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 192.222,
+   "from": 190.67,
+   "end": 192.462
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 192.462,
+   "from": 191.396,
+   "end": 218.098
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 218.098,
+   "from": 217.508,
+   "end": 228.346
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 228.346,
+   "from": 228.218,
+   "end": 233.918
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 235.979,
+   "from": 233.79,
+   "end": 236.176
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 236.176,
+   "from": 234.388,
+   "end": 244.299
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 244.299,
+   "from": 242.669,
+   "end": 268.271
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 268.271,
+   "from": 266.807,
+   "end": 275.044
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 277.584,
+   "from": 273.58,
+   "end": 289.067
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 289.067,
+   "from": 285.233,
+   "end": 301.425
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 303.47,
+   "from": 297.59,
+   "end": 303.699
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 303.699,
+   "from": 297.944,
+   "end": 327.134
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 327.134,
+   "from": 321.567,
+   "end": 351.119
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 351.119,
+   "from": 345.75,
+   "end": 368.878
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 368.878,
+   "from": 363.657,
+   "end": 378.523
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 378.523,
+   "from": 373.455,
+   "end": 399.902
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 399.902,
+   "from": 395.014,
+   "end": 414.753
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 414.753,
+   "from": 410.352,
+   "end": 424.09
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 424.09,
+   "from": 419.876,
+   "end": 445.449
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 445.449,
+   "from": 441.421,
+   "end": 466.728
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 466.728,
+   "from": 463.213,
+   "end": 475.436
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 475.436,
+   "from": 472.078,
+   "end": 495.057
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 495.057,
+   "from": 491.874,
+   "end": 509.591
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 509.591,
+   "from": 506.618,
+   "end": 516.413
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 519.373,
+   "from": 513.44,
+   "end": 519.584
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 519.584,
+   "from": 514.071,
+   "end": 528.397
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 528.397,
+   "from": 523.076,
+   "end": 545.321
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 545.321,
+   "from": 540.147,
+   "end": 565.913
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 568.696,
+   "from": 560.74,
+   "end": 568.914
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 568.914,
+   "from": 561.131,
+   "end": 573.533
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 576.783,
+   "from": 565.75,
+   "end": 587.163
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 587.163,
+   "from": 576.315,
+   "end": 596.187
+  },
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav",
+   "at": 596.187,
+   "from": 585.447,
+   "end": 601.24
+  },
+  {
+   "src": "outro/outro.wav",
+   "at": 605.615
+  }
+ ],
+ "sfx": [
+  {
+   "src": "sfx/kenney/book-place-2.wav",
+   "at": 10.02,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 20.021,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/book-flip-1.wav",
+   "at": 44.232,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-2.wav",
+   "at": 54.084,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-3.wav",
+   "at": 71.577,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": 87.503,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": 97.627,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 106.368,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-4.wav",
+   "at": 124.888,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-4.wav",
+   "at": 135.817,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 144.663,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-2.wav",
+   "at": 155.814,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 177.676,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 179.176,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/maximize-2.wav",
+   "at": 181.566,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 190.176,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 191.676,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/ui-click-5.wav",
+   "at": 195.226,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/book-place-2.wav",
+   "at": 206.766,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 221.731,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 233.918,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 235.418,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/book-flip-1.wav",
+   "at": 242.678,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-2.wav",
+   "at": 252.611,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 275.044,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 276.544,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/ui-click-3.wav",
+   "at": 279.424,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": 297.575,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 301.425,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 302.925,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": 321.135,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 343.887,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-4.wav",
+   "at": 353.819,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-4.wav",
+   "at": 376.581,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 381.688,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-2.wav",
+   "at": 393.148,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/maximize-2.wav",
+   "at": 406.948,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-5.wav",
+   "at": 412.648,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/book-place-2.wav",
+   "at": 416.14,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 426.794,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/book-flip-1.wav",
+   "at": 439.934,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-2.wav",
+   "at": 458.108,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-3.wav",
+   "at": 470.535,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-place-3.wav",
+   "at": 482.858,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": 502.863,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 512.293,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 516.413,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 517.913,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 518.613,
+   "volume": 0.08
+  },
+  {
+   "src": "sfx/kenney/card-place-4.wav",
+   "at": 521.173,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-4.wav",
+   "at": 534.122,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 544.082,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/ui-click-2.wav",
+   "at": 557.133,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 565.913,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 567.413,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 567.913,
+   "volume": 0.08
+  },
+  {
+   "src": "sfx/kenney/maximize-2.wav",
+   "at": 569.553,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 573.533,
+   "volume": 0.12
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 575.033,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 575.533,
+   "volume": 0.08
+  },
+  {
+   "src": "sfx/kenney/book-place-2.wav",
+   "at": 582.253,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 600.3,
+   "volume": 0.065
+  },
+  {
+   "src": "sfx/made/zoom-air.wav",
+   "at": 601.315,
+   "volume": 0.06
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 602.315,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 603.615,
+   "volume": 0.09
+  },
+  {
+   "src": "sfx/kenney/maximize-2.wav",
+   "at": 604.345,
+   "volume": 0.0223
+  },
+  {
+   "src": "sfx/kenney/soft-thud-1.wav",
+   "at": 605.095,
+   "volume": 0.0589
+  },
+  {
+   "src": "sfx/kenney/ui-click-3.wav",
+   "at": 607.655,
+   "volume": 0.2769
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop.wav",
+   "at": 607.695,
+   "volume": 0.1098
+  },
+  {
+   "src": "sfx/kenney/ui-click-5.wav",
+   "at": 608.235,
+   "volume": 0.1182
+  },
+  {
+   "src": "sfx/kenney/drop-3.wav",
+   "at": 608.275,
+   "volume": 0.071
+  },
+  {
+   "src": "sfx/kenney/ui-click-4.wav",
+   "at": 608.795,
+   "volume": 0.1289
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "at": 608.835,
+   "volume": 0.1065
+  },
+  {
+   "src": "sfx/kenney/ui-click-2.wav",
+   "at": 609.435,
+   "volume": 0.1322
+  },
+  {
+   "src": "reference/v11/assets/sfx/pop-hi.wav",
+   "at": 609.475,
+   "volume": 0.1195
+  },
+  {
+   "src": "sfx/made/bell-ding.wav",
+   "at": 609.535,
+   "volume": 0.0501
+  }
+ ],
+ "front": {
+  "frame": {
+   "width": 1920,
+   "height": 1080
+  },
+  "resolution": 2,
+  "actions": [
+   {
+    "action": "jump_in",
+    "facing": "left",
+    "start": 604.315,
+    "end": 605.415
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 605.415,
+    "end": 605.615
+   },
+   {
+    "action": "nod",
+    "facing": "left",
+    "start": 605.615,
+    "end": 607.165
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 607.165,
+    "end": 607.405
+   },
+   {
+    "action": "point_buttons",
+    "facing": "left",
+    "start": 607.405,
+    "end": 609.135
+   },
+   {
+    "action": "press_subscribe",
+    "facing": "left",
+    "start": 609.135,
+    "end": 610.365
+   },
+   {
+    "action": "cheer",
+    "facing": "left",
+    "start": 610.365,
+    "end": 611.915
+   },
+   {
+    "action": "think",
+    "facing": "left",
+    "start": 611.915,
+    "end": 613.715
+   },
+   {
+    "action": "comment",
+    "facing": "left",
+    "start": 613.715,
+    "end": 615.215
+   },
+   {
+    "action": "wave_big",
+    "facing": "left",
+    "start": 615.215,
+    "end": 617.95
+   }
+  ],
+  "keys": [
+   {
+    "t": 604.555,
+    "from": "canvas"
+   },
+   {
+    "t": 605.095,
+    "x": 1409,
+    "y": 806,
+    "height": 898,
+    "hop": 260,
+    "ease": "linear"
+   }
+  ],
+  "backdrop": {
+   "blur": 7,
+   "from": 604.555,
+   "to": 605.415
+  },
+  "buttons": {
+   "from": 604.815,
+   "to": 605.415,
+   "items": [
+    {
+     "id": "like",
+     "off": "outro/buttons/v1-like-0.png",
+     "on": "outro/buttons/v1-like-1.png",
+     "x": 370.8,
+     "y": 395.2,
+     "width": 254,
+     "height": 106,
+     "burst": {
+      "src": "outro/buttons/burst.png",
+      "x": 538.9,
+      "y": 336.9,
+      "width": 157,
+      "height": 96
+     },
+     "at": 607.655
+    },
+    {
+     "id": "share",
+     "off": "outro/buttons/v1-share-0.png",
+     "on": "outro/buttons/v1-share-1.png",
+     "x": 644,
+     "y": 395.2,
+     "width": 254,
+     "height": 106,
+     "burst": {
+      "src": "outro/buttons/burst.png",
+      "x": 812.1,
+      "y": 336.9,
+      "width": 157,
+      "height": 96
+     },
+     "at": 608.235
+    },
+    {
+     "id": "save",
+     "off": "outro/buttons/v1-save-0.png",
+     "on": "outro/buttons/v1-save-1.png",
+     "x": 917.2,
+     "y": 395.2,
+     "width": 254,
+     "height": 106,
+     "burst": {
+      "src": "outro/buttons/burst.png",
+      "x": 1085.3,
+      "y": 336.9,
+      "width": 157,
+      "height": 96
+     },
+     "at": 608.795
+    },
+    {
+     "id": "sub",
+     "off": "outro/buttons/v1-sub-0.png",
+     "on": "outro/buttons/v1-sub-1.png",
+     "x": 563.5,
+     "y": 528.1,
+     "width": 415,
+     "height": 134,
+     "burst": {
+      "src": "outro/buttons/burst.png",
+      "x": 870.6,
+      "y": 461.1,
+      "width": 166,
+      "height": 102
+     },
+     "at": 609.435
+    }
+   ]
+  }
+ }
+}

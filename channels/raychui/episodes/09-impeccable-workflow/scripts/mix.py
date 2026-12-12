@@ -15,7 +15,7 @@ CHAIN = ("aresample=48000:filter_size=64,highpass=f=40,equalizer=f=70:t=o:w=1.2:
          "equalizer=f=2000:t=o:w=1:g=3.5,highshelf=f=4500:g=-4,equalizer=f=11000:t=o:w=1:g=-8,deesser=i=0.15,"
          "acompressor=threshold=-24dB:ratio=2:attack=15:release=200:makeup=2")  # 第 3 版，同第一期 sound/mix.py
 KW = "highshelf=f=1681:g=4:t=q:w=0.707,highpass=f=38:t=q:w=0.5"  # 近似 BS.1770 的 K 加权
-TARGET, TP_MAX = -14.0, -1.0
+TARGET, TP_MAX, LIMIT = -14.0, -1.2, -1.5  # 本期验收要求真峰值 ≤ −1.2 dBTP，限幅留 0.3 dB 余量
 
 
 def load(path, af=None, ch=1):
@@ -32,9 +32,10 @@ def voice(media, audio, dur, af):
     n = int(round(dur * SR)); v = np.zeros(n, np.float32); cache = {}
     for a in audio:
         if a["src"] not in cache:
-            cache[a["src"]] = load(media / a["src"], af)  # 整个文件过处理链，再裁片段（压缩器不在片段边界重启）
+            pre = a["src"].endswith("voice-master.wav")  # 本期整轨已过处理链和母带（voice_master.py），不重复处理
+            cache[a["src"]] = load(media / a["src"], None if pre else af)  # 整个文件过处理链，再裁片段（压缩器不在片段边界重启）
         x = cache[a["src"]][fr(a.get("from", 0)):] * a.get("volume", 1)
-        i = fr(a["at"])
+        i = fr(a.get("at", 0))
         j = min(n, i + len(x), fr(a["end"]) if a.get("end") is not None else n)
         seg = x[: j - i].copy()
         if a.get("end") is not None:
@@ -69,7 +70,7 @@ def master(pre, out):
     """整段固定增益到 −14 LUFS，4 倍采样率限幅，真峰值 ≤ −1 dBTP（同第二期 soundlib.master）"""
     I0, _, _ = measure(pre); gain = TARGET - I0
     for _ in range(4):
-        af = (f"volume={gain:.3f}dB,aresample=192000,alimiter=limit={10 ** (-1.2 / 20):.4f}:attack=1:release=50:level=false:latency=1,"
+        af = (f"volume={gain:.3f}dB,aresample=192000,alimiter=limit={10 ** (LIMIT / 20):.4f}:attack=1:release=50:level=false:latency=1,"
               f"aresample=48000")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af", af, "-c:a", "pcm_s24le", str(out)], check=True)
         I, tp, _ = measure(out)

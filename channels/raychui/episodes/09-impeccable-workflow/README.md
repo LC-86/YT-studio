@@ -4,8 +4,8 @@
 - **栏目**：Claude Code & Codex Tips
 - **定位**：第 02 期（Impeccable 入门）的续篇：第 02 期结尾说「the skill has more steps for polishing… we won't cover here」，本期讲这些后修步骤
 - **来源**：中文逐字稿（内部取材，不进 Git）`/Volumes/MySSD/80-Runtime/tmp/ep08-source/transcript.txt`，原片约 8:22；署名登记见 `source-creator.json`
-- **审片票号**：待开（进入 02 定调闸门前开本期 GitHub Issue 并填在这里）
-- **当前阶段**：01 写稿 D 阶段完成（英文定稿，自校）+ 02 定调前 1a 设计稿完成；下一步：TTS 整轨与逐词时间表 → 小样 A+B（约 42 秒）+ 关键帧 → 主编定调
+- **审片票号**：#166
+- **当前阶段**：03 整片完成：主编定调通过后整片精绘 + 全硬检 + 渲染，`09-impeccable-workflow-full-v1.mp4` 已登记审片工作台，等主编验收（见《整片制作记录.md》《成片检查记录.md》）
 
 ## 文件
 
@@ -18,3 +18,9 @@
 | `storyboard/单元大纲.md` | 单元级大纲、小样段逐拍、草图预演 8 块分块 |
 | `storyboard/sketches/canvas-map.svg` | 画布空间地图草图 |
 | `scripts/make_review.py` | 由配音稿生成审稿对照正文，校验段数与逐字一致 |
+| `scripts/film_assets.py` | 整片全部贴图（写到大文件库 `episodes/09-impeccable-workflow/assets/`） |
+| `scripts/build_film.py` | 整片数据生成：`data-pre/` + `storyboard/keyframes.json`；接结束语后得 `data/` |
+| `scripts/mix.py`、`scripts/voice_master.py`、`scripts/render_film.sh` | 人声处理链 + 母带；整片渲染（排队 + caffeinate）→ 重混 → 成片 |
+| `scripts/make_animatic.py` | 草图预演 |
+| `data/` | 渲染用最终数据（含固定结束语） |
+| 《整片制作记录.md》《成片检查记录.md》 | 整片做法与检查结果 |
