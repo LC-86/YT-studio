@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect x="1" y="1" width="958" height="538" rx="7" fill="#faf3dd" stroke="#344446" stroke-width="2"/><text x="28" y="42" fill="#233943" font-family="Helvetica, sans-serif" font-weight="bold" font-size="16">B05   /   SIGNAL + SIGHT</text><text x="797" y="42" fill="#233943" font-family="Helvetica, sans-serif" font-weight="bold" font-size="16">Illustration</text><rect x="-355" y="78" width="690" height="338" rx="7" fill="#c6dfd3" stroke="#344446" stroke-width="2"/><rect x="610" y="78" width="670" height="338" rx="7" fill="#f1ce99" stroke="#344446" stroke-width="2"/><text x="60" y="150" fill="#233943" font-family="Helvetica, sans-serif" font-weight="bold" font-size="32">CALL</text><text x="680" y="150" fill="#233943" font-family="Helvetica, sans-serif" font-weight="bold" font-size="32">TABLE</text><path d="M120 270 Q360 365 490 270 T890 270" stroke="#207A83" fill="none" stroke-width="7"/><rect x="118" y="458" width="724" height="54" rx="7" fill="#f4e9c8" stroke="#344446" stroke-width="2"/><text x="390" y="493" fill="#233943" font-family="Helvetica, sans-serif" font-weight="bold" font-size="17">SUBTITLE SAFE</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica, sans-serif" text-anchor="middle">
+<rect x="1" y="1" width="958" height="538" fill="#fbf4df" stroke="#194348" stroke-width="2" transform="rotate(0 480.0 270.0)" rx="6" />
+<text x="130" y="41" font-size="17" font-weight="bold" fill="#194348">B05   /   SIGNAL + SIGHT</text>
+<text x="845" y="41" font-size="16" font-weight="bold" fill="#194348">Illustration</text>
+<rect x="-123" y="103" width="310" height="223" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(-4 32.0 214.5)" rx="6" />
+<rect x="767" y="98" width="282" height="235" fill="#208277" stroke="#194348" stroke-width="2" transform="rotate(3 908.0 215.5)" rx="6" />
+<path d="M0 355 Q256 400 507 384 T965 359" fill="none" stroke="#208277" stroke-width="6" stroke-linecap="round"/>
+<path d="M270 91 H677 l-18 -13 M677 91 l-18 14" fill="none" stroke="#cf4e35" stroke-width="5" stroke-linecap="round"/>
+<rect x="396" y="158" width="132" height="231" fill="#f8e9bd" stroke="#194348" stroke-width="2" transform="rotate(0 462.0 273.5)" rx="6" stroke-dasharray="8 7"/>
+<text x="462" y="262" font-size="25" font-weight="bold" fill="#194348">ZIG</text>
+<text x="462" y="291" font-size="17" font-weight="bold" fill="#194348">walk</text>
+<rect x="201" y="452" width="550" height="61" fill="#fffdf6" stroke="#194348" stroke-width="2" transform="rotate(0 476.0 482.5)" rx="6" />
+<text x="477" y="490" font-size="17" font-weight="bold" fill="#194348">CAPTION SAFE AREA</text>
+</svg>
