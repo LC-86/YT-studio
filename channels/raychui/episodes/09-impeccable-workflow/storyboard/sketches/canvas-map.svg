@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Permanent Marker, Comic Sans MS, sans-serif">
+  <!-- 第 09 期画布地图：4800×2700 画布按 1/3 缩放。站号同《视觉设计稿.md》。草图，非成品。 -->
+  <rect width="1600" height="900" fill="#F6F1E4"/>
+  <g stroke="#E4DCC8" stroke-width="1">
+    <path d="M0 50H1600M0 100H1600M0 150H1600M0 200H1600M0 250H1600M0 300H1600M0 350H1600M0 400H1600M0 450H1600M0 500H1600M0 550H1600M0 600H1600M0 650H1600M0 700H1600M0 750H1600M0 800H1600M0 850H1600"/>
+  </g>
+  <!-- ② 分诊台 -->
+  <rect x="53" y="47" width="513" height="273" fill="#FBF8F0" stroke="#26231F" stroke-width="2" transform="rotate(-1 310 183)"/>
+  <rect x="75" y="70" width="220" height="120" fill="#1E1E1E" rx="6"/>
+  <circle cx="90" cy="82" r="5" fill="#FF5F57"/><circle cx="105" cy="82" r="5" fill="#FEBC2E"/><circle cx="120" cy="82" r="5" fill="#28C840"/>
+  <text x="85" y="120" fill="#7EE787" font-family="Menlo, monospace" font-size="13">/impeccable critique</text>
+  <rect x="320" y="70" width="90" height="60" fill="#CFE8DC" stroke="#26231F"/><text x="326" y="104" font-size="11" fill="#1F3A5F">Design Director</text>
+  <rect x="320" y="140" width="90" height="60" fill="#F4E6D4" stroke="#26231F"/><text x="330" y="174" font-size="11" fill="#1F3A5F">Rule Scanner</text>
+  <rect x="430" y="70" width="120" height="200" fill="#D3B68A" stroke="#26231F"/>
+  <rect x="440" y="90" width="100" height="30" fill="#D64545"/><rect x="440" y="130" width="100" height="30" fill="#E8893A"/>
+  <rect x="440" y="170" width="100" height="30" fill="#E9C46A"/><rect x="440" y="210" width="100" height="30" fill="#8AA6C1"/>
+  <text x="70" y="300" font-size="22" fill="#26231F">② TRIAGE · critique / audit</text>
+  <!-- ③ 专科走廊 -->
+  <rect x="633" y="47" width="913" height="240" fill="#FBF8F0" stroke="#26231F" stroke-width="2" transform="rotate(0.6 1090 167)"/>
+  <line x1="660" y1="90" x2="1520" y2="90" stroke="#8B5E3C" stroke-width="8"/>
+  <g font-size="14" fill="#1F3A5F">
+    <rect x="670" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="690" y="130">distill</text>
+    <rect x="790" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="805" y="130">typeset</text>
+    <rect x="910" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="930" y="130">layout</text>
+    <rect x="1030" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="1045" y="130">quieter</text>
+    <rect x="1150" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="1170" y="130">bolder</text>
+    <rect x="1270" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="1288" y="130">clarify</text>
+    <rect x="1390" y="100" width="105" height="50" fill="#CFE8DC" stroke="#26231F"/><text x="1410" y="130">harden</text>
+  </g>
+  <text x="1300" y="240" font-size="20" fill="#B23A2B" transform="rotate(-6 1300 240)">TWEAK, DON'T REBUILD</text>
+  <text x="660" y="275" font-size="22" fill="#26231F">③ SPECIALIST WING</text>
+  <!-- ① 病人 -->
+  <rect x="586" y="314" width="460" height="300" fill="#D3B68A" transform="rotate(-1.5 816 464)"/>
+  <rect x="600" y="327" width="430" height="270" fill="#14213D" stroke="#26231F" stroke-width="2"/>
+  <rect x="600" y="327" width="430" height="26" fill="#E9E4D8"/>
+  <circle cx="615" cy="340" r="5" fill="#FF5F57"/><circle cx="630" cy="340" r="5" fill="#FEBC2E"/><circle cx="645" cy="340" r="5" fill="#28C840"/>
+  <text x="625" y="400" font-size="26" fill="#F5F1E8">Nightwatch</text>
+  <rect x="625" y="420" width="140" height="10" fill="#8DA2C0"/><rect x="625" y="450" width="90" height="28" fill="#F2A541"/>
+  <rect x="625" y="500" width="120" height="70" fill="#22335A"/><rect x="755" y="500" width="120" height="70" fill="#22335A"/><rect x="885" y="500" width="120" height="70" fill="#22335A"/>
+  <text x="940" y="590" font-size="11" fill="#F5F1E8">Illustration</text>
+  <text x="640" y="630" font-size="22" fill="#26231F">① PATIENT · v1 page</text>
+  <!-- ④ 选样台 -->
+  <rect x="1100" y="333" width="447" height="333" fill="#3E7D5A" stroke="#26231F" stroke-width="2"/>
+  <g stroke="#6FA584" stroke-width="1"><path d="M1100 383H1547M1100 433H1547M1100 483H1547M1100 533H1547M1100 583H1547M1100 633H1547M1150 333V666M1200 333V666M1250 333V666M1300 333V666M1350 333V666M1400 333V666M1450 333V666M1500 333V666"/></g>
+  <rect x="1120" y="380" width="120" height="160" fill="#FFF7E6" stroke="#F2A541" stroke-width="4"/>
+  <rect x="1265" y="380" width="120" height="160" fill="#FFFFFF" stroke="#2F6B4F" stroke-width="4"/>
+  <rect x="1410" y="380" width="120" height="160" fill="#EDE7F6" stroke="#4B3B8F" stroke-width="4"/>
+  <text x="1120" y="640" font-size="22" fill="#F6F1E4">④ FITTING TABLE · live</text>
+  <!-- ⑤ 装订台 -->
+  <rect x="567" y="648" width="833" height="210" fill="#FBF8F0" stroke="#26231F" stroke-width="2" transform="rotate(0.8 983 746)"/>
+  <rect x="600" y="660" width="200" height="150" fill="#3B5BA5" stroke="#26231F"/><text x="615" y="740" font-size="20" fill="#F6F1E4">DESIGN.md</text>
+  <rect x="830" y="660" width="230" height="150" fill="#FFFFFF" stroke="#26231F"/>
+  <circle cx="845" cy="672" r="4" fill="#FF5F57"/><circle cx="857" cy="672" r="4" fill="#FEBC2E"/><circle cx="869" cy="672" r="4" fill="#28C840"/>
+  <text x="845" y="710" font-size="16" fill="#14213D">FAQ (new page)</text>
+  <text x="1090" y="720" font-size="18" fill="#26231F">16px → 18px</text>
+  <text x="600" y="845" font-size="22" fill="#26231F">⑤ BINDERY · document</text>
+  <!-- ⑥ 原则卡 -->
+  <rect x="60" y="380" width="430" height="300" fill="#FFFDF7" stroke="#26231F" stroke-width="2" transform="rotate(-2 275 530)"/>
+  <g stroke="#A9C6E8"><path d="M70 430H480M70 470H480M70 510H480M70 550H480M70 590H480M70 630H480"/></g>
+  <line x1="110" y1="385" x2="110" y2="675" stroke="#D97757"/>
+  <text x="130" y="425" font-size="26" fill="#26231F">Principles</text>
+  <text x="70" y="720" font-size="22" fill="#26231F">⑥ PRINCIPLES (loop start)</text>
+  <!-- U4 内容箭头（珊瑚，闭环） -->
+  <g fill="none" stroke="#D97757" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 0">
+    <path d="M250 370 C 260 340, 280 330, 300 325"/>
+    <path d="M570 180 C 600 175, 615 175, 630 178"/>
+    <path d="M1320 290 C 1330 310, 1330 320, 1325 330"/>
+    <path d="M1200 670 C 1180 690, 1150 700, 1110 700"/>
+    <path d="M565 760 C 520 750, 490 730, 470 700"/>
+  </g>
+  <!-- 小炸动线（制作辅助，不进成片） -->
+  <path d="M560 560 L 330 330 L 1090 300 L 1300 680 L 980 860 L 300 700 L 560 560" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="1150" y="885" font-size="14" fill="#777" font-family="sans-serif">灰虚线 = 小炸动线（制作用，不进画面）；珊瑚 = U4 闭环内容箭头</text>
+</svg>
