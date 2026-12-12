@@ -99,7 +99,21 @@
       {
        "from": 0
       }
-     ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 7.87,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.26,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
@@ -138,39 +152,21 @@
       {
        "from": 2.6100000000000003
       }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "underline",
-     "x": 502.0,
-     "y": 355.0,
-     "width": 487.0,
-     "height": 62.0,
-     "viewBox": "502.0 355.0 487.0 62.0",
-     "paths": [
-      {
-       "d": "M518 401 Q743 371 973 371",
-       "stroke": "#C74026",
-       "strokeWidth": 7,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 3.1,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 3.62,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 7.87,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.26,
+        "v": 0,
+        "ease": "linear"
        }
-      }
-     ]
+      ]
+     }
     },
     {
      "type": "image",
@@ -209,15 +205,29 @@
       {
        "from": 3.31
       }
-     ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 7.87,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.26,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
      "id": "back-1-7",
      "src": "episodes/11-astra-6-3-codex/assets/back.png",
-     "x": 356,
-     "y": 478,
-     "width": 758.0,
+     "x": 221,
+     "y": 483,
+     "width": 657.0,
      "height": 153.0,
      "rotate": -3,
      "wipe": {
@@ -248,19 +258,68 @@
       {
        "from": 4.48
       }
-     ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 7.87,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.26,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "path",
-     "id": "circle",
-     "x": 382.4,
-     "y": 470.2,
-     "width": 717.0000000000001,
-     "height": 175.2,
-     "viewBox": "382.4 470.2 717.0000000000001 175.2",
+     "id": "pen-underline",
+     "x": 227.7,
+     "y": 355.0,
+     "width": 761.3,
+     "height": 294.4,
+     "viewBox": "227.7 355.0 761.3 294.4",
      "paths": [
       {
-       "d": "M680.8 487.6 L734.3 489.0 L789.3 489.0 L843.8 490.3 L889.8 497.7 L944.3 502.2 L985.3 511.0 L1015.2 518.0 L1038.5 527.6 L1070.4 539.7 L1063.5 550.4 L1083.4 561.8 L1061.4 573.1 L1041.9 583.6 L1025.0 594.3 L989.7 602.8 L951.0 611.5 L907.5 616.5 L862.6 623.5 L807.9 625.2 L753.1 629.4 L698.6 626.8 L642.4 626.1 L588.4 620.8 L540.9 615.9 L505.1 608.3 L460.0 600.3 L437.3 589.8 L425.6 578.7 L398.4 567.8 L407.7 556.5 L402.7 545.0 L423.7 534.1 L444.2 523.1 L474.8 514.5 L513.2 507.3 L561.9 498.2 L601.8 493.3 L658.4 491.4 L712.3 486.2 L767.8 488.1",
+       "d": "M518 401 Q743 371 973 371",
+       "stroke": "#C74026",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 3.1,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 3.62,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 3.1,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 3.135,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M498.4 493.6 L546.6 495.0 L596.2 495.0 L645.4 496.3 L687.0 503.5 L736.1 508.0 L773.1 516.7 L800.1 523.5 L821.0 533.1 L849.8 544.9 L843.6 555.5 L861.5 566.7 L841.7 577.9 L824.1 588.3 L808.9 598.8 L777.0 607.2 L742.1 615.7 L702.9 620.7 L662.4 627.5 L613.1 629.3 L563.7 633.4 L514.4 630.8 L463.8 630.1 L415.1 624.9 L372.2 620.1 L339.9 612.6 L299.2 604.6 L278.7 594.4 L268.2 583.4 L243.7 572.7 L252.0 561.5 L247.6 550.1 L266.5 539.5 L285.0 528.6 L312.6 520.1 L347.2 513.1 L391.1 504.1 L427.1 499.2 L478.2 497.3 L526.8 492.2 L576.9 494.1",
        "stroke": "#C74026",
        "strokeWidth": 7,
        "linecap": "round",
@@ -278,33 +337,61 @@
           "ease": "linear"
          }
         ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 5.01,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 5.045,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
        }
       }
-     ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 7.87,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.26,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
      "id": "source-1-9",
      "src": "episodes/11-astra-6-3-codex/assets/source.png",
-     "x": 866,
-     "y": 467,
-     "width": 460.0,
-     "height": 180.0,
+     "x": 859,
+     "y": 484,
+     "width": 370,
+     "height": 145,
      "rotate": {
       "keys": [
        {
         "t": 5.41,
-        "v": 21,
+        "v": 19,
         "ease": "linear"
        },
        {
         "t": 5.73,
-        "v": 3,
+        "v": 1,
         "ease": "linear"
        },
        {
         "t": 5.96,
-        "v": 6,
+        "v": 4,
         "ease": "linear"
        }
       ]
@@ -335,46 +422,28 @@
      },
      "style": {
       "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 7.87,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.26,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
      }
     },
     {
-     "type": "path",
-     "id": "link",
-     "x": 1066.0,
-     "y": 479.0,
-     "width": 148.0,
-     "height": 94.0,
-     "viewBox": "1066.0 479.0 148.0 94.0",
-     "paths": [
-      {
-       "d": "M1082 557 Q1155 495 1198 541 L1170 536 M1198 541 L1190 509",
-       "stroke": "#236D80",
-       "strokeWidth": 5,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 5.84,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 6.69,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
      "type": "image",
-     "id": "worst-1-11",
+     "id": "worst-1-10",
      "src": "episodes/11-astra-6-3-codex/assets/worst.png",
      "x": 280,
-     "y": 171,
+     "y": 184,
      "width": 843.0,
      "height": 183.0,
      "rotate": {
@@ -386,12 +455,12 @@
        },
        {
         "t": 8.82,
-        "v": 7,
+        "v": 5,
         "ease": "linear"
        },
        {
         "t": 9.05,
-        "v": 6,
+        "v": 3,
         "ease": "linear"
        }
       ]
@@ -437,10 +506,10 @@
     },
     {
      "type": "image",
-     "id": "badge-1-12",
+     "id": "badge-1-11",
      "src": "episodes/11-astra-6-3-codex/assets/badge.png",
      "x": 382,
-     "y": 366,
+     "y": 337,
      "width": 623.0,
      "height": 217.0,
      "rotate": 2,
@@ -476,18 +545,18 @@
     },
     {
      "type": "image",
-     "id": "away-1-13",
+     "id": "away-1-12",
      "src": "episodes/11-astra-6-3-codex/assets/away.png",
-     "x": 586,
-     "y": 499,
+     "x": 526,
+     "y": 545,
      "width": 431.0,
      "height": 123.0,
      "rotate": {
-      "value": -8,
+      "value": -3,
       "wave": {
        "fn": "sin",
        "freq": 0.79,
-       "amp": 4,
+       "amp": 2,
        "from": 9.38,
        "to": 14.32
       }
@@ -522,15 +591,15 @@
     },
     {
      "type": "path",
-     "id": "worst-line",
+     "id": "pen-worst-line",
      "x": 368.0,
-     "y": 281.0,
+     "y": 293.0,
      "width": 675.0,
-     "height": 95.0,
-     "viewBox": "368.0 281.0 675.0 95.0",
+     "height": 267.0,
+     "viewBox": "368.0 293.0 675.0 267.0",
      "paths": [
       {
-       "d": "M384 297 Q686 315 1027 360",
+       "d": "M384 309 Q686 321 1027 332",
        "stroke": "#C74026",
        "strokeWidth": 7,
        "linecap": "round",
@@ -548,23 +617,26 @@
           "ease": "linear"
          }
         ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 10.14,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 10.175,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
        }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "ask",
-     "x": 385.8,
-     "y": 347.4,
-     "width": 623.4000000000001,
-     "height": 236.70000000000005,
-     "viewBox": "385.8 347.4 623.4000000000001 236.70000000000005",
-     "paths": [
+      },
       {
-       "d": "M645.6 365.5 L691.8 367.5 L739.3 367.5 L786.4 369.3 L826.1 379.8 L873.1 386.3 L908.5 398.9 L934.4 408.8 L954.4 422.6 L982.0 439.8 L976.0 455.1 L993.2 471.4 L974.3 487.5 L957.4 502.6 L942.9 517.9 L912.3 530.1 L878.9 542.4 L841.4 549.6 L802.6 559.5 L755.4 562.0 L708.1 568.1 L661.0 564.3 L612.5 563.2 L565.9 555.7 L524.8 548.8 L493.9 537.9 L454.9 526.4 L435.3 511.4 L425.2 495.6 L401.8 480.1 L409.8 463.8 L405.5 447.4 L423.6 431.9 L441.3 416.1 L467.8 403.8 L500.9 393.6 L542.9 380.6 L577.4 373.5 L626.3 370.8 L672.8 363.4 L720.8 366.1",
+       "d": "M643.4 347.5 L691.6 349.4 L741.2 349.4 L790.4 351.2 L832.0 361.4 L881.1 367.7 L918.1 379.9 L945.1 389.5 L966.0 402.9 L994.8 419.6 L988.6 434.4 L1006.5 450.3 L986.7 465.9 L969.1 480.5 L953.9 495.3 L922.0 507.1 L887.1 519.1 L847.9 526.1 L807.4 535.7 L758.1 538.1 L708.7 544.0 L659.4 540.3 L608.8 539.3 L560.1 532.1 L517.2 525.3 L484.9 514.7 L444.2 503.5 L423.7 489.1 L413.2 473.7 L388.7 458.6 L397.0 442.9 L392.6 426.9 L411.5 411.9 L430.0 396.6 L457.6 384.7 L492.2 374.8 L536.1 362.2 L572.1 355.3 L623.2 352.6 L671.8 345.5 L721.9 348.1",
        "stroke": "#15766D",
-       "strokeWidth": 9,
+       "strokeWidth": 8,
        "linecap": "round",
        "linejoin": "round",
        "draw": {
@@ -580,16 +652,30 @@
           "ease": "linear"
          }
         ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 11.47,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 11.505,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
        }
       }
      ]
     },
     {
      "type": "image",
-     "id": "roll-1-16",
+     "id": "roll-1-15",
      "src": "episodes/11-astra-6-3-codex/assets/roll.png",
-     "x": 964,
-     "y": 448,
+     "x": 1027,
+     "y": 438,
      "width": 1128.0,
      "height": 199.0,
      "rotate": -5,
@@ -647,10 +733,10 @@
     {
      "type": "image",
      "src": "@paper/tape/cream.png",
-     "x": 1033,
-     "y": 156,
+     "x": 975,
+     "y": 134,
      "width": 118,
-     "rotate": 23,
+     "rotate": 9,
      "opacity": 0.92
     },
     {
@@ -662,102 +748,6 @@
      "width": 398.0,
      "height": 275.0,
      "rotate": 5
-    },
-    {
-     "type": "path",
-     "id": "cord",
-     "x": 1176.0,
-     "y": 395.0,
-     "width": 331.0,
-     "height": 160.0,
-     "viewBox": "1176.0 395.0 331.0 160.0",
-     "paths": [
-      {
-       "d": "M1192 434 Q1193 486 1226 475 Q1231 460 1222 467 Q1219 508 1252 497 Q1257 482 1248 489 Q1245 526 1278 515 Q1283 500 1274 507 Q1271 537 1304 526 Q1309 511 1300 518 Q1297 539 1330 528 Q1335 513 1326 520 Q1323 531 1356 520 Q1361 505 1352 512 Q1349 514 1382 503 Q1387 488 1378 495 Q1375 493 1408 482 Q1413 467 1404 474 Q1401 471 1434 460 Q1439 445 1430 452 Q1427 451 1460 440 Q1465 425 1456 432 Q1453 437 1486 426 Q1491 411 1482 418 ",
-       "stroke": "#215266",
-       "strokeWidth": 5,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 14.76,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 16.1,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "score",
-     "x": 752.0,
-     "y": 247.0,
-     "width": 314.0,
-     "height": 143.0,
-     "viewBox": "752.0 247.0 314.0 143.0",
-     "paths": [
-      {
-       "d": "M768 374 L822 370 L887 319 L940 341 L1050 267 M1018 263 L1050 267 L1044 306",
-       "stroke": "#188075",
-       "strokeWidth": 9,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 15.97,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 16.97,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "bad-team",
-     "x": 766.0,
-     "y": 405.0,
-     "width": 307.0,
-     "height": 114.0,
-     "viewBox": "766.0 405.0 307.0 114.0",
-     "paths": [
-      {
-       "d": "M782 457 Q929 488 1057 454 M867 423 L929 498 M930 421 L865 503",
-       "stroke": "#C74026",
-       "strokeWidth": 7,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 17.35,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 18.45,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
     },
     {
      "type": "image",
@@ -830,70 +820,6 @@
        }
       ]
      }
-    },
-    {
-     "type": "path",
-     "id": "ring",
-     "x": 1107.0,
-     "y": 90.0,
-     "width": 202.0,
-     "height": 155.0,
-     "viewBox": "1107.0 90.0 202.0 155.0",
-     "paths": [
-      {
-       "d": "M1171 229 L1123 203 M1218 187 L1181 131 M1293 154 L1270 106",
-       "stroke": "#C74026",
-       "strokeWidth": 8,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 20.06,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 20.82,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "ring2",
-     "x": 1454.0,
-     "y": 118.0,
-     "width": 137.0,
-     "height": 143.0,
-     "viewBox": "1454.0 118.0 137.0 143.0",
-     "paths": [
-      {
-       "d": "M1470 163 L1508 134 M1505 195 L1563 173 M1513 243 L1575 245",
-       "stroke": "#C74026",
-       "strokeWidth": 8,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 20.83,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 21.54,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
     },
     {
      "type": "image",
@@ -1098,13 +1024,188 @@
     },
     {
      "type": "path",
-     "id": "false",
-     "x": 1272.0,
-     "y": 541.0,
-     "width": 208.0,
-     "height": 157.0,
-     "viewBox": "1272.0 541.0 208.0 157.0",
+     "id": "pen-cord",
+     "x": 752.0,
+     "y": 90.0,
+     "width": 839.0,
+     "height": 608.0,
+     "viewBox": "752.0 90.0 839.0 608.0",
      "paths": [
+      {
+       "d": "M1192 434 Q1193 486 1226 475 Q1231 460 1222 467 Q1219 508 1252 497 Q1257 482 1248 489 Q1245 526 1278 515 Q1283 500 1274 507 Q1271 537 1304 526 Q1309 511 1300 518 Q1297 539 1330 528 Q1335 513 1326 520 Q1323 531 1356 520 Q1361 505 1352 512 Q1349 514 1382 503 Q1387 488 1378 495 Q1375 493 1408 482 Q1413 467 1404 474 Q1401 471 1434 460 Q1439 445 1430 452 Q1427 451 1460 440 Q1465 425 1456 432 Q1453 437 1486 426 Q1491 411 1482 418 ",
+       "stroke": "#215266",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 14.76,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 16.1,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 14.76,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 14.795,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M768 391 L822 386 L887 354 L940 372 L1050 324 M1018 318 L1050 324 L1044 354",
+       "stroke": "#188075",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 15.97,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 16.97,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 15.97,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 16.005,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M782 457 Q929 488 1057 454 M867 423 L929 498 M930 421 L865 503",
+       "stroke": "#C74026",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 17.35,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 18.45,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 17.35,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 17.385,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1171 229 L1123 203 M1218 187 L1181 131 M1293 154 L1270 106",
+       "stroke": "#C74026",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.06,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.82,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 20.06,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.095,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1470 163 L1508 134 M1505 195 L1563 173 M1513 243 L1575 245",
+       "stroke": "#C74026",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.83,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 21.54,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 20.83,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.865,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
       {
        "d": "M1288 565 L1464 674 M1457 557 L1293 682",
        "stroke": "#C74026",
@@ -1124,6 +1225,20 @@
           "ease": "linear"
          }
         ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 25.86,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 25.895,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
        }
       }
      ]
@@ -1132,11 +1247,30 @@
      "type": "image",
      "id": "divider-3-13",
      "src": "episodes/11-astra-6-3-codex/assets/divider.png",
-     "x": 278,
-     "y": 189,
-     "width": 1278.0,
-     "height": 574.0,
-     "rotate": 0,
+     "x": -86,
+     "y": 0,
+     "width": 1872.0,
+     "height": 1108.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 26.4533,
+        "v": -3,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8833,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.6133,
+        "v": 3,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": -74,
      "translateX": {
       "keys": [
        {
@@ -1349,22 +1483,22 @@
      "opacity": {
       "keys": [
        {
-        "t": 26.6333,
+        "t": 26.4533,
         "v": 0,
         "ease": "linear"
        },
        {
-        "t": 26.7433,
-        "v": 1,
-        "ease": "linear"
-       },
-       {
-        "t": 27.3233,
+        "t": 26.6333,
         "v": 1,
         "ease": "linear"
        },
        {
         "t": 27.4333,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5083,
         "v": 0,
         "ease": "linear"
        }
@@ -1372,8 +1506,8 @@
      },
      "show": [
       {
-       "from": 26.63333,
-       "to": 27.43333
+       "from": 26.45333,
+       "to": 27.50833
       }
      ],
      "z": 50
@@ -1439,7 +1573,7 @@
      "rotate": {
       "keys": [
        {
-        "t": 27.7533,
+        "t": 28.2533,
         "v": -19,
         "ease": "linear"
        },
@@ -1458,7 +1592,7 @@
      "translateY": {
       "keys": [
        {
-        "t": 27.7533,
+        "t": 28.2533,
         "v": -386,
         "ease": "linear"
        },
@@ -1476,18 +1610,18 @@
      },
      "show": [
       {
-       "from": 27.743333333333332
+       "from": 28.243333333333332
       }
      ],
      "opacity": {
       "keys": [
        {
-        "t": 27.7533,
+        "t": 28.2533,
         "v": 0,
         "ease": "linear"
        },
        {
-        "t": 27.9733,
+        "t": 28.4733,
         "v": 1,
         "ease": "linear"
        }
@@ -1496,78 +1630,7 @@
     },
     {
      "type": "image",
-     "id": "price0-3-2",
-     "src": "episodes/11-astra-6-3-codex/assets/price0.png",
-     "x": 453,
-     "y": 357,
-     "width": 387.0,
-     "height": 187.0,
-     "rotate": -5,
-     "wipe": {
-      "keys": [
-       {
-        "t": 29.27,
-        "v": 0,
-        "ease": "linear"
-       },
-       {
-        "t": 29.5898,
-        "v": 0.44,
-        "ease": "linear"
-       },
-       {
-        "t": 29.6882,
-        "v": 0.46,
-        "ease": "linear"
-       },
-       {
-        "t": 30.09,
-        "v": 1,
-        "ease": "linear"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 29.259999999999998
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "bar0",
-     "x": 491.0,
-     "y": 525.0,
-     "width": 58.0,
-     "height": 32.0,
-     "viewBox": "491.0 525.0 58.0 32.0",
-     "paths": [
-      {
-       "d": "M507 541 L533 541",
-       "stroke": "#16877A",
-       "strokeWidth": 19,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 29.9,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 30.65,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "image",
-     "id": "bill1-3-4",
+     "id": "bill1-3-3",
      "src": "episodes/11-astra-6-3-codex/assets/bill1.png",
      "x": 787,
      "y": 188,
@@ -1576,7 +1639,7 @@
      "rotate": {
       "keys": [
        {
-        "t": 31.21,
+        "t": 31.3,
         "v": -13,
         "ease": "linear"
        },
@@ -1595,7 +1658,7 @@
      "translateY": {
       "keys": [
        {
-        "t": 31.21,
+        "t": 31.3,
         "v": -386,
         "ease": "linear"
        },
@@ -1613,18 +1676,18 @@
      },
      "show": [
       {
-       "from": 31.2
+       "from": 31.29
       }
      ],
      "opacity": {
       "keys": [
        {
-        "t": 31.21,
+        "t": 31.3,
         "v": 0,
         "ease": "linear"
        },
        {
-        "t": 31.43,
+        "t": 31.52,
         "v": 1,
         "ease": "linear"
        }
@@ -1633,121 +1696,7 @@
     },
     {
      "type": "image",
-     "id": "price1-3-5",
-     "src": "episodes/11-astra-6-3-codex/assets/price1.png",
-     "x": 801,
-     "y": 339,
-     "width": 387.0,
-     "height": 187.0,
-     "rotate": 1,
-     "wipe": {
-      "keys": [
-       {
-        "t": 31.71,
-        "v": 0,
-        "ease": "linear"
-       },
-       {
-        "t": 32.0298,
-        "v": 0.44,
-        "ease": "linear"
-       },
-       {
-        "t": 32.1282,
-        "v": 0.46,
-        "ease": "linear"
-       },
-       {
-        "t": 32.53,
-        "v": 1,
-        "ease": "linear"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 31.7
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "bar1",
-     "x": 839.0,
-     "y": 507.0,
-     "width": 113.0,
-     "height": 32.0,
-     "viewBox": "839.0 507.0 113.0 32.0",
-     "paths": [
-      {
-       "d": "M855 523 L936 523",
-       "stroke": "#DB9139",
-       "strokeWidth": 19,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 32.34,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 33.09,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "dim1",
-     "x": 803.0,
-     "y": 200.0,
-     "width": 382.0,
-     "height": 464.0,
-     "viewBox": "803.0 200.0 382.0 464.0",
-     "paths": [
-      {
-       "d": "M819 216 L1169 216 L1169 648 L819 648 Z",
-       "stroke": "#223A38",
-       "strokeWidth": 1,
-       "linecap": "round",
-       "linejoin": "round",
-       "fill": "#223A38"
-      }
-     ],
-     "opacity": {
-      "keys": [
-       {
-        "t": 36.47,
-        "v": 0,
-        "ease": "linear"
-       },
-       {
-        "t": 37.3,
-        "v": 0.27,
-        "ease": "linear"
-       },
-       {
-        "t": 38.62,
-        "v": 0.24,
-        "ease": "linear"
-       },
-       {
-        "t": 39.05,
-        "v": 0,
-        "ease": "linear"
-       }
-      ]
-     }
-    },
-    {
-     "type": "image",
-     "id": "bill2-3-8",
+     "id": "bill2-3-6",
      "src": "episodes/11-astra-6-3-codex/assets/bill2.png",
      "x": 1129,
      "y": 222,
@@ -1756,7 +1705,7 @@
      "rotate": {
       "keys": [
        {
-        "t": 34.15,
+        "t": 34.24,
         "v": -8,
         "ease": "linear"
        },
@@ -1775,7 +1724,7 @@
      "translateY": {
       "keys": [
        {
-        "t": 34.15,
+        "t": 34.24,
         "v": -386,
         "ease": "linear"
        },
@@ -1793,18 +1742,18 @@
      },
      "show": [
       {
-       "from": 34.14
+       "from": 34.230000000000004
       }
      ],
      "opacity": {
       "keys": [
        {
-        "t": 34.15,
+        "t": 34.24,
         "v": 0,
         "ease": "linear"
        },
        {
-        "t": 34.37,
+        "t": 34.46,
         "v": 1,
         "ease": "linear"
        }
@@ -1812,94 +1761,12 @@
      }
     },
     {
-     "type": "image",
-     "id": "price2-3-9",
-     "src": "episodes/11-astra-6-3-codex/assets/price2.png",
-     "x": 1143,
-     "y": 373,
-     "width": 387.0,
-     "height": 187.0,
-     "rotate": 6,
-     "wipe": {
-      "keys": [
-       {
-        "t": 34.65,
-        "v": 0,
-        "ease": "linear"
-       },
-       {
-        "t": 34.9698,
-        "v": 0.44,
-        "ease": "linear"
-       },
-       {
-        "t": 35.0682,
-        "v": 0.46,
-        "ease": "linear"
-       },
-       {
-        "t": 35.47,
-        "v": 1,
-        "ease": "linear"
-       }
-      ]
-     },
-     "show": [
-      {
-       "from": 34.64
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "bar2",
-     "x": 1181.0,
-     "y": 541.0,
-     "width": 316.0,
-     "height": 32.0,
-     "viewBox": "1181.0 541.0 316.0 32.0",
-     "paths": [
-      {
-       "d": "M1197 557 L1481 557",
-       "stroke": "#C64327",
-       "strokeWidth": 19,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 35.28,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 36.03,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "path",
-     "id": "dim2",
-     "x": 1145.0,
-     "y": 234.0,
-     "width": 382.0,
-     "height": 464.0,
-     "viewBox": "1145.0 234.0 382.0 464.0",
-     "paths": [
-      {
-       "d": "M1161 250 L1511 250 L1511 682 L1161 682 Z",
-       "stroke": "#223A38",
-       "strokeWidth": 1,
-       "linecap": "round",
-       "linejoin": "round",
-       "fill": "#223A38"
-      }
-     ],
+     "type": "group",
+     "id": "focus",
+     "x": 750,
+     "y": 130,
+     "width": 870,
+     "height": 589,
      "opacity": {
       "keys": [
        {
@@ -1909,94 +1776,57 @@
        },
        {
         "t": 37.3,
-        "v": 0.27,
+        "v": 0.29,
         "ease": "linear"
        },
        {
-        "t": 38.62,
-        "v": 0.24,
+        "t": 38.8,
+        "v": 0.29,
         "ease": "linear"
        },
        {
         "t": 39.05,
-        "v": 0,
-        "ease": "linear"
-       }
-      ]
-     }
-    },
-    {
-     "type": "image",
-     "id": "clip-3-12",
-     "src": "episodes/11-astra-6-3-codex/assets/clip.png",
-     "x": 440,
-     "y": 131,
-     "width": 168.0,
-     "height": 178.0,
-     "rotate": -13,
-     "show": [
-      {
-       "from": 28.273333333333333
-      }
-     ],
-     "scale": {
-      "keys": [
-       {
-        "t": 28.2833,
-        "v": 0.02,
-        "ease": "linear"
-       },
-       {
-        "t": 28.5933,
-        "v": 1.07,
-        "ease": "linear"
-       },
-       {
-        "t": 28.7433,
-        "v": 1,
+        "v": 0.2,
         "ease": "linear"
        }
       ]
      },
-     "style": {
-      "transformOrigin": "50% 50%"
-     }
-    },
-    {
-     "type": "path",
-     "id": "winner",
-     "x": 455.7,
-     "y": 340.6,
-     "width": 383.59999999999997,
-     "height": 222.29999999999995,
-     "viewBox": "455.7 340.6 383.59999999999997 222.29999999999995",
-     "paths": [
+     "children": [
       {
-       "d": "M616.6 358.5 L644.1 360.4 L672.3 360.4 L700.3 362.1 L723.9 371.8 L751.9 377.9 L772.9 389.6 L788.3 398.8 L800.2 411.6 L816.6 427.7 L813.1 441.9 L823.3 457.0 L812.0 472.0 L802.0 486.1 L793.3 500.2 L775.2 511.6 L755.3 523.1 L733.0 529.7 L710.0 539.0 L681.9 541.3 L653.8 546.9 L625.8 543.4 L596.9 542.4 L569.2 535.5 L544.8 529.0 L526.4 518.8 L503.3 508.1 L491.6 494.3 L485.6 479.5 L471.7 465.1 L476.4 450.0 L473.9 434.7 L484.7 420.3 L495.2 405.6 L510.9 394.2 L530.6 384.7 L555.6 372.6 L576.1 366.0 L605.1 363.5 L632.8 356.6 L661.3 359.1",
-       "stroke": "#C74026",
-       "strokeWidth": 9,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 36.3,
-          "v": 0,
-          "ease": "linear"
-         },
-         {
-          "t": 37.16,
-          "v": 1,
-          "ease": "linear"
-         }
-        ]
-       }
+       "type": "image",
+       "id": "shade1-3-5",
+       "src": "episodes/11-astra-6-3-codex/assets/shade1.png",
+       "x": 37,
+       "y": 58,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": 1
+      },
+      {
+       "type": "image",
+       "id": "shade2-3-8",
+       "src": "episodes/11-astra-6-3-codex/assets/shade2.png",
+       "x": 379,
+       "y": 92,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": 6
       }
      ]
     },
     {
      "type": "image",
-     "id": "stamp-3-14",
+     "id": "clip-3-8",
+     "src": "episodes/11-astra-6-3-codex/assets/clip.png",
+     "x": 440,
+     "y": 131,
+     "width": 168.0,
+     "height": 178.0,
+     "rotate": -13
+    },
+    {
+     "type": "image",
+     "id": "stamp-3-10",
      "src": "episodes/11-astra-6-3-codex/assets/stamp.png",
      "x": 477,
      "y": 524,
@@ -2051,15 +1881,155 @@
     },
     {
      "type": "path",
-     "id": "ok",
-     "x": 677.0,
-     "y": 491.0,
-     "width": 152.0,
-     "height": 140.0,
-     "viewBox": "677.0 491.0 152.0 140.0",
+     "id": "pen-bar0",
+     "x": 455.7,
+     "y": 282.0,
+     "width": 1041.3,
+     "height": 291.0,
+     "viewBox": "455.7 282.0 1041.3 291.0",
      "paths": [
       {
-       "d": "M693 571 L736 615 L813 507",
+       "d": "M507 541 L533 541",
+       "stroke": "#16877A",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 29.9,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 30.65,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 29.9,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 29.935,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M855 523 L936 523",
+       "stroke": "#DB9139",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 32.34,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 33.09,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 32.34,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 32.375,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1197 557 L1481 557",
+       "stroke": "#C64327",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 35.28,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 36.03,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 35.28,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 35.315,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M616.6 358.5 L644.1 360.4 L672.3 360.4 L700.3 362.1 L723.9 371.8 L751.9 377.9 L772.9 389.6 L788.3 398.8 L800.2 411.6 L816.6 427.7 L813.1 441.9 L823.3 457.0 L812.0 472.0 L802.0 486.1 L793.3 500.2 L775.2 511.6 L755.3 523.1 L733.0 529.7 L710.0 539.0 L681.9 541.3 L653.8 546.9 L625.8 543.4 L596.9 542.4 L569.2 535.5 L544.8 529.0 L526.4 518.8 L503.3 508.1 L491.6 494.3 L485.6 479.5 L471.7 465.1 L476.4 450.0 L473.9 434.7 L484.7 420.3 L495.2 405.6 L510.9 394.2 L530.6 384.7 L555.6 372.6 L576.1 366.0 L605.1 363.5 L632.8 356.6 L661.3 359.1",
+       "stroke": "#C74026",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 36.3,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 37.16,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 36.3,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 36.335,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M704 348 L732 377 L799 298",
        "stroke": "#087A68",
        "strokeWidth": 12,
        "linecap": "round",
@@ -2073,6 +2043,20 @@
          },
          {
           "t": 38.25,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 37.67,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 37.705,
           "v": 1,
           "ease": "linear"
          }

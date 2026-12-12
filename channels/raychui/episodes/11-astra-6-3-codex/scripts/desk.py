@@ -26,15 +26,20 @@ def divider(tc):
     text(p,615,147,'Sample Part 2  ·  '+tc,66,blue,'mono')
     p.ink([(95,216),(1132,211)],5,red)
     text(p,615,334,'Three Receipts',110,blue)
-    save(p,'divider')
+    from PIL import Image
+    # 分隔卡自带满幅衬纸，纸卡轻微旋转时也能盖住前站。
+    mat=Image.new('RGBA',(3744,2216),cream)
+    card=shadow(p,alpha=.31,off=(5,7),blur=6)
+    mat.alpha_composite(card,((mat.width-card.width)//2,(mat.height-card.height)//2))
+    mat.save(OUT/'divider.png')
 def make():
     p=sheet(1030,558,c('FFE8A0'))
     for y in range(118,540,91):p.ink([(26,y),(1000,y)],2,c('DEBC75'))
     p.ink([(62,15),(62,541)],2,red)
     text(p,101,67,'INBOX   /   01',30,red,'mono','lm')
-    text(p,961,66,'BACK TO WORK ?',32,blue,'marker','rm')
+    text(p,916,66,'BACK TO WORK ?',32,blue,'marker','rm')
     save(p,'memo')
-    for k,w,s,n,col in [('title',925,'GPT-6.3 Astra is here!',72,blue),('sorry',890,'Please forgive us',78,red),('last',870,'for the last model.',68,blue),('back',710,'We are so back.',76,blue)]:
+    for k,w,s,n,col in [('title',925,'GPT-6.3 Astra is here!',72,blue),('sorry',890,'Please forgive us',78,red),('last',870,'for the last model.',68,blue),('back',609,'We are so back.',68,blue)]:
         label(k,w,105,s,n,col)
     p=sheet(412,132,mint)
     p.circle(72,65,53,cream,3);p.circle(72,63,32,rose,3)
@@ -60,7 +65,7 @@ def make():
     save(p,'roll')
     p=sheet(616,379,mint)
     for j,col in enumerate((red,gold,sea)):p.dot(34+35*j,32,11,col)
-    text(p,575,36,'Illustration',24,slate,'hand','rm')
+    text(p,555,43,'Illustration',24,slate,'hand','rm')
     p.ink([(15,59),(596,59)],3,blue)
     text(p,308,124,'6.2   /   SUPPORT',47,blue)
     for i,l in enumerate(['Scores','Teamwork']):text(p,31,202+104*i,l,39,blue,'hand','lm')
@@ -83,7 +88,14 @@ def make():
         text(p,185,61,'RECEIPT  /  0'+str(i+1),26,slate,'mono')
         text(p,185,105,l,46,blue)
         for x in range(43,325,8):p.ink([(x,360),(x,399)],2+x%5,blue,amp=.15)
-        save(p,'bill'+str(i));label('price'+str(i),339,139,val,98,[sea,blue,red][i],'marker')
+        text(p,185,222,val,98,[sea,blue,red][i]);save(p,'bill'+str(i))
+        if i:
+            # 使用纸面逐像素轮廓，投影不参与压暗。
+            from PIL import Image
+            mask=p.out()
+            dim=Image.new('RGBA',(mask.width+96,mask.height+96),(0,0,0,0))
+            dim.paste((17,44,47,255),(48,48,48+mask.width,48+mask.height),mask.getchannel('A'))
+            dim.save(OUT/('shade'+str(i)+'.png'))
     p=Pic(335,112)
     p.shape(rrect_pts(9,9,326,103,8),cream,7,color=red)
     text(p,167,56,'SAME JOB',54,red);save(p,'stamp')

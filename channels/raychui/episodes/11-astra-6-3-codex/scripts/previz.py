@@ -18,7 +18,7 @@ colors=['#143f45','#d35237','#1b7c75','#f8c754','#fcf4dd','#c7e6d7','#d6ac77','#
 ink,red,sea,gold,paper,mint,kraft,white=colors
 units=[1,6,12,20,24,32,35]
 names=['The apology','Three receipts','Paper city','Sandbox','Tape & timer','One take','Back at work']
-centers=[(349,863),(310,530),(462,192),(1090,186),(1621,416),(1571,838),(932,610)]
+centers=[(349,863),(310,530),(462,220),(1090,186),(1621,416),(1571,838),(932,610)]
 labels="""Astra / Please forgive us
 6.2 → Codex?
 Support / hung up
@@ -81,9 +81,9 @@ def sheet():
         elif j==1:
             for i in range(3):
                 pic(im,'bill'+str(i),x-242+148*i,y-100+i*9,169)
-                pic(im,'price'+str(i),x-231+148*i,y-32+i*9,150)
+
         elif j==2:
-            for i,h in enumerate([93,125,83,151,99,131]):
+            for i,h in enumerate([93,118,83,124,99,119]):
                 a=i*75-220;box(a,30-h,71,h,[mint,white,gold][i%3])
                 for b in range(45-h,20,23):line([(a+11,b),(a+55,b)],sea,8)
             box(-230,33,470,76,ink);box(-180,44,316,47,red)
@@ -113,9 +113,9 @@ def sheet():
     return im
 def window(j):return (*centers[j],810 if j!=6 else 1030)
 def animatic():
-    (G/'keyframes').mkdir(parents=True,exist_ok=True)
+    (G/'keyframes-v2').mkdir(parents=True,exist_ok=True)
 
-    full=sheet();full.save(G/'keyframes/08-panorama-sketch.png')
+    full=sheet();full.save(G/'keyframes-v2/08-panorama-sketch.png')
     if '--still' in sys.argv:return
     # 逐段移动构图草图，另叠真实动作库姿势，不生成整片底座画面。
     zdir=EP.parents[1]/'stage/.work/zig'

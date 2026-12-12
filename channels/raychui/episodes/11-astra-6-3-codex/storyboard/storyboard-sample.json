@@ -497,7 +497,7 @@
        "tier": "轻声",
        "kind": "turn",
        "src": "episodes/11-astra-6-3-codex/assets/turn.wav",
-       "at": "P08:^",
+       "at": "P03:$+0.19",
        "relDb": -22
       }
      ]
@@ -528,39 +528,39 @@
      "visuals": [
       {
        "id": "inv1",
-       "what": "Astra $4.4 票面展开，数字擦出，成本条拉长",
+       "what": "Astra $4.4 金额随票面展开，成本条拉长",
        "change": "出场",
        "how": "擦出",
        "at": "P08:four#1",
        "dur": 0.9,
        "process": true,
        "trigger": "z",
-       "asset": "新做：Astra $4.4 票面展开，数字擦出，成本条拉长",
-       "note": "Astra $4.4 票面展开，数字擦出，成本条拉长"
+       "asset": "新做：Astra $4.4 金额随票面展开，成本条拉长",
+       "note": "Astra $4.4 金额随票面展开，成本条拉长"
       },
       {
        "id": "inv2",
-       "what": "Opus 5.5 ~$14 票面展开，数字擦出，成本条拉长",
+       "what": "Opus 5.5 ~$14 金额随票面展开，成本条拉长",
        "change": "出场",
        "how": "滑入",
        "at": "P08:fourteen",
        "dur": 0.9,
        "process": true,
        "trigger": "z",
-       "asset": "新做：Opus 5.5 ~$14 票面展开，数字擦出，成本条拉长",
-       "note": "Opus 5.5 ~$14 票面展开，数字擦出，成本条拉长"
+       "asset": "新做：Opus 5.5 ~$14 金额随票面展开，成本条拉长",
+       "note": "Opus 5.5 ~$14 金额随票面展开，成本条拉长"
       },
       {
        "id": "inv3",
-       "what": "Fable ~$50 票面展开，数字擦出，成本条拉长",
+       "what": "Fable ~$50 金额随票面展开，成本条拉长",
        "change": "出场",
        "how": "滑入",
        "at": "P08:fifty",
        "dur": 1.3,
        "process": true,
        "trigger": "z",
-       "asset": "新做：Fable ~$50 票面展开，数字擦出，成本条拉长",
-       "note": "Fable ~$50 票面展开，数字擦出，成本条拉长"
+       "asset": "新做：Fable ~$50 金额随票面展开，成本条拉长",
+       "note": "Fable ~$50 金额随票面展开，成本条拉长"
       }
      ],
      "sfx": []

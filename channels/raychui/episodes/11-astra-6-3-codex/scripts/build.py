@@ -122,7 +122,7 @@ def ink(name,lines,**kw):
         v=list(map(float,re.findall(r'-?[\d.]+',d)))
         xs+=v[::2];ys+=v[1::2]
         path=dict(d=d,stroke=col,strokeWidth=sw,linecap='round',linejoin='round')
-        if t is not None:path['draw']=keys((t,0),(t+seconds,1))
+        if t is not None:path.update(draw=keys((t,0),(t+seconds,1)),opacity=keys((t,0),(t+.035,1)))
         paths.append(path)
     x=min(xs)-16;y=min(ys)-16;w=max(xs)-x+16;h=max(ys)-y+16
     els.append(dict(type='path',id=name,x=x,y=y,width=w,height=h,viewBox=f'{x} {y} {w} {h}',paths=paths,**kw))
@@ -134,7 +134,7 @@ cam=[dict(t=0,x=875,y=480,scale=1.15,ease='linear')]
 def move(t,z,x,y,s):
     q=cam[-1]
     for j in range(41):
-        u=j/40;k=u**3*(10-15*u+6*u*u)
+        u=j/40;k=u**3*(10-15*u+6*u*u) if abs(x-q["x"])>500 else u*u*(3-2*u)
         cam.append(dict(t=round(t+(z-t)*u,5),ease='linear',**{f:round(q[f]+k*(a-q[f]),5) for f,a in zip(['x','y','scale'],[x,y,s])}))
 path=[(0,1500,689)]
 actions=[]
@@ -161,23 +161,26 @@ writeon('title',269,210,0,at(1,'please'))
 writeon('sorry',294,297,at(1,'please'),at(1,'us')+.25)
 trace('underline','M518 401 Q743 371 973 371',at(1,'us'),.52)
 writeon('last',310,398,at(1,'for'),we-.05)
-writeon('back',380,502,we,back+.13)
-trace('circle',ell(738,558,337,70),back+.13,.72)
-pop('source',890,491,sam,6)
-trace('link','M1082 557 Q1155 495 1198 541 L1170 536 M1198 541 L1190 509',sam+.43,.85,5,'#236D80')
-add('worst',304,195,bad,'slide',6,rotate=keys((bad,-10),(bad+.44,7),(bad+.67,6)))
-writeon('badge',406,390,bad+.63,why,2)
-add('away',610,523,bad+1,'grow',rotate=wiggle(-8,bad+1,seam,4,.79))
-trace('worst-line','M384 297 Q686 315 1027 360',at(2,'worst'),.81)
-trace('ask',ell(695,466,291,100),why,1.21,9,'#15766D')
-writeon('roll',988,472,why+.67,seam+.67,-5)
+writeon('back',245,507,we,back+.13)
+trace('circle',ell(550,563,304,69),back+.13,.72)
+pop('source',883,508,sam,4)
+els[-1].update(width=370,height=145)
+# 便签翻到空白面，前一页的笔迹与署名一起收起。
+for item in els[3:]:
+    item['opacity']=keys((bad-.51,1),(bad-.12,0))
+add('worst',304,208,bad,'slide',3,rotate=keys((bad,-10),(bad+.44,5),(bad+.67,3)))
+writeon('badge',406,361,bad+.63,why,2)
+add('away',550,569,bad+1,'grow',rotate=wiggle(-3,bad+1,seam,2,.79))
+trace('worst-line','M384 309 Q686 321 1027 332',at(2,'worst'),.81)
+trace('ask',ell(695,445,304,97),why,1.21,8,'#15766D')
+writeon('roll',1051,462,why+.67,seam+.67,-5)
 page('support')
 add('window',534,163,rot=-3)
-pin(1033,156,23)
+pin(975,134,9)
 add('base',1164,376,rot=5)
 cord='M1192 434 '+''.join(f'Q{x-20} {y+30} {x+13} {y+19} Q{x+18} {y+4} {x+9} {y+11} ' for x,y in [(1213+i*26,456+int(54*math.sin(i*.43))) for i in range(11)])
 trace('cord',cord,seam+.44,1.34,5,'#215266')
-trace('score','M768 374 L822 370 L887 319 L940 341 L1050 267 M1018 263 L1050 267 L1044 306',score-.33,1,9,'#188075')
+trace('score','M768 391 L822 386 L887 354 L940 372 L1050 324 M1018 318 L1050 324 L1044 354',score-.33,1,9,'#188075')
 trace('bad-team','M782 457 Q929 488 1057 454 M867 423 L929 498 M930 421 L865 503',job-.93,1.1)
 add('phone',1144,337,translateY=keys((job,0),(support,-154),(hang-.27,-180),(hang,2),(hang+.12,-21),(hang+.29,0)),
     rotate=keys((job,5),(support,-21),(hang-.27,-14),(hang,7),(hang+.25,4)))
@@ -189,53 +192,76 @@ trace('false','M1288 565 L1464 674 M1457 557 L1293 682',was,.43,11)
 page('receipts')
 writeon('head',515,102,b,b+1,0)
 for j,(x,t) in enumerate(zip([463,811,1153],prices)):
-    y=[230,212,246][j];rot=[-5,1,6][j];a=b+.32 if not j else t-.75
+    y=[230,212,246][j];rot=[-5,1,6][j];a=b+.82 if not j else t-.66
     add('bill'+str(j),x,y,a,'slide',rot,translateY=keys((a,-386),(t-.27,19),(t-.05,0)),rotate=keys((a,rot-14),(t-.15,rot+2),(t+.11,rot)))
-    writeon('price'+str(j),x+14,y+151,t-.25,t+.57,rot)
     trace('bar'+str(j),f'M{x+44} {y+311} L{x+44+[26,81,284][j]} {y+311}',t+.38,.75,19,['#16877A','#DB9139','#C64327'][j])
     if j:
-        ink('dim'+str(j),[(f'M{x+8} {y+4} L{x+358} {y+4} L{x+358} {y+436} L{x+8} {y+436} Z',None,0,1,'#223A38')],opacity=keys((stamp-.83,0),(stamp,.27),(dur-.43,.24),(dur,0)))
-        els[-1]['paths'][0]['fill']='#223A38'
-add('clip',464,155,b+.85,'grow',-13)
+        add('shade'+str(j),x,y,rot=rot,opacity=keys((stamp-.83,0),(stamp,.29),(dur-.25,.29),(dur,.20)))
+# 两张陪衬票共享一段压暗动画，轮廓和倾角仍按各自票面取。
+shades=[v for v in els if v.get('id','').startswith('shade')]
+for v in shades:
+    els.remove(v)
+    v['x']-=750;v['y']-=130
+    fade=v.pop('opacity')
+els.append(dict(type='group',id='focus',x=750,y=130,width=870,height=589,opacity=fade,children=shades))
+add('clip',464,155,rot=-13)
 trace('winner',ell(646,452,173,93),stamp-1,.86,9)
 pop('stamp',501,548,stamp,-9)
-trace('ok','M693 571 L736 615 L813 507',stamp+.37,.58,12,'#087A68')
+trace('ok','M704 348 L732 377 L799 298',stamp+.37,.58,12,'#087A68')
 if not short:
     pop('usage',876,565,at(8,'codex'),-4)
     trace('range','M877 670 L1439 637',at(8,'usage'),1.2,14,'#16877A')
-move(.12,2.5,882,475,1.21)
-move(we-.75,sam+.63,833,481,1.282)
-move(bad-.16,bad+1.6,897,474,1.157)
-move(why-.27,seam-1.02,860,478,1.22)
+move(.12,3.48,930,475,1.21)
+move(we-.9,6.27,818,479,1.288)
+move(6.31,10.54,1000,480,1.157)
+move(10.58,seam-1.02,860,478,1.22)
 move(seam-.92,seam+1.24,STEP+902,477,1.16)
-move(score+.12,job+.2,STEP+910,467,1.24)
-move(support,hang,STEP+933,463,1.285)
-move(skim,was,STEP+917,480,1.16)
-move(split-.18,b+.18,2*STEP+917,480,1.16)
-move(b+.3,prices[0]+.9,2*STEP+859,472,1.25)
-move(prices[1]-.52,prices[2]+.65,2*STEP+941,474,1.173)
+move(seam+1.3,support-.1,STEP+1000,467,1.24)
+move(support,hang,STEP+933,463,1.255)
+move(hang+.08,was,STEP+850,480,1.16)
+move(split-.18,b+.18,2*STEP+850,480,1.16)
+move(b+.2,prices[1]-.35,2*STEP+1000,472,1.27)
+move(prices[1]-.31,stamp-.86,2*STEP+840,474,1.173)
 move(stamp-.82,dur-.05,2*STEP+880,495,1.248)
 els=stations[1]['elements']
-follow=[(q['t'],q['x']-STEP-917) for q in cam if split-.19<=q['t']<=b+.19]
-add('divider',302,213,translateX=keys(*follow),opacity=keys((split,0),(split+.11,1),(b-.11,1),(b,0)),show=window(split,b),z=50)
+follow=[(q['t'],q['x']-STEP-850) for q in cam if split-.19<=q['t']<=b+.19]
+add('divider',-62,24,translateY=-74,translateX=keys(*follow),rotate=keys((split-.18,-3),(split+.25,0),(b+.18,3)),
+    opacity=keys((split-.18,0),(split,1),(b,1),(b+.075,0)),show=window(split-.18,b+.075),z=50)
 act(0,'flip','left');act(1.48,'present','left');act(2.65,'point','left')
 walk(we-.34,we+.65,1380);act(we+.65,'push','left');act(sam,'surprise','left')
 walk(bad,bad+1.34,1497);act(bad+1.34,'oops','left');act(why,'point','left')
 walk(seam-1.02,seam+1.24,STEP+283);act(seam+1.24,'point');act(job,'think')
 walk(support-.91,support,STEP+366);act(support,'present');act(hang,'surprise')
-walk(skim,half,STEP+263);act(half,'point');act(was,'oops')
-path.extend([(split,STEP+263,689),(b,2*STEP+263,689,'linear')])
-act(split,'walk');act(b,'flip');act(prices[0]-.32,'point')
+walk(skim,half,STEP+224);act(half,'point');act(was,'oops')
+path.extend([(split+.36,STEP+224,689),(split+.39,2*STEP+263,689,'linear')])
+act(split,'flip');act(b,'flip');act(prices[0]-.32,'point')
 walk(prices[1]-.58,prices[1]+.53,2*STEP+346);act(prices[1]+.53,'wave');act(prices[2],'surprise')
 walk(stamp-.81,stamp,2*STEP+227);act(stamp,'slap');act(stamp+.56,'cheer')
 if not short:act(at(8,'usage'),'nod')
+# 每件纸物的笔迹共用一层，保留笔划的独立 draw 时间。
+def pen_layer(station,ids):
+    global els
+    els=station['elements']
+    strokes=[v for v in els if v.get('id') in ids]
+    lines=[p for v in strokes for p in v['paths']]
+    index=els.index(strokes[-1])
+    ink('pen-'+ids[0],[(p['d'],None,0,p['strokeWidth'],p['stroke']) for p in lines])
+    merged=els.pop()
+    merged['paths']=lines
+    if 'opacity' in strokes[0]:merged['opacity']=strokes[0]['opacity']
+    els.insert(index,merged)
+    for v in strokes:els.remove(v)
+pen_layer(stations[0],['underline','circle'])
+pen_layer(stations[0],['worst-line','ask'])
+pen_layer(stations[1],['cord','score','bad-team','ring','ring2','false'])
+pen_layer(stations[2],['bar0','bar1','bar2','winner','ok'])
 decor=[]
 write(EP/'storyboard/keyframes.json',{'01-first':0,'02-apology':sam+.62,'03-codex':seam-1.1,'04-seam':seam+.16,'05-divider':split+.4,'06-bills':stamp+.44,'07-read':dur-.17})
 Z=zig(path,[(t,z,ac,face) for (t,ac,face),(z,_,_) in zip(actions,actions[1:]+[(dur,None,None)])])
 layout=dict(version=1,decor=decor,canvas=dict(width=6720,height=3780,color='paper',paper=dict(src='reference/v11/assets/paper/lab-notes-canvas.png',tile=dict(width=3192,height=1800))),stations=stations)
 audio=[dict(src=A+'narration/voice-master.wav',at=0,end=split),dict(src=A+'narration/voice-master.wav',at=b,end=speechEnd if short else dur,**{'from':cut})]
-sfx=[dict(src=A+'assets/'+k+'.wav',at=t,volume=1) for k,t in [('clack',hang),('turn',b),('seal',stamp)]]
+sfx=[dict(src=A+'assets/'+k+'.wav',at=t,volume=1) for k,t in [('clack',hang),('turn',split+.07),('seal',stamp)]]
 write(D/'layout.json',layout)
 write(D/'route.json',dict(version=1,duration=dur,frame=dict(width=1920,height=1080),camera=dict(keys=cam),zig=Z,audio=audio,sfx=sfx))
-files=sorted(OUT.glob('*.png'))+sorted(OUT.glob('*.wav'))+sorted((OUT.parent/'narration').glob('*.wav'))
+files=sorted(x for x in OUT.glob('*.png') if not x.name.startswith('price'))+sorted(OUT.glob('*.wav'))+sorted((OUT.parent/'narration').glob('*.wav'))
 (EP/'media.sha256').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+str(x.relative_to(root()))+'\n' for x in files))
