@@ -1,0 +1,743 @@
+{
+ "version": 1,
+ "episode": "11-astra-6-3-codex",
+ "window": {
+  "from": 0,
+  "to": 41.8,
+  "paras": [
+   "P01",
+   "P02",
+   "P03",
+   "P08"
+  ],
+  "estimate": "按 180 词/分估算；配音后按逐词时间表重锚"
+ },
+ "canvas": {
+  "note": "返岗工作台桌面画布。小样取开场 P01–P03 与对账区 P08，中间插 0.8 秒分隔卡。全片不复用第 9 期诊所、第 10 期考场复写卷。"
+ },
+ "motion": {
+  "processShareMin": 0.85,
+  "maxStillSec": 0.5,
+  "forbid": [
+   "死框套壳",
+   "小炸站桩",
+   "镜头零推拉",
+   "贴图硬平移",
+   "滑步"
+  ],
+  "windowsDots": "红黄绿",
+  "palette": "自然彩色手帐（R16）",
+  "illustrationTag": true,
+  "processShareActual": 1.0
+ },
+ "separator": {
+  "after": "P03",
+  "duration": 0.8,
+  "frames": 48,
+  "label": "Sample Part 2 · 2:00 Receipt Ledger",
+  "sampleOnly": true,
+  "at": 27.7
+ },
+ "units": [
+  {
+   "id": "U-sample",
+   "title": "回岗清单 · 道歉便签与对账小票",
+   "paras": [
+    "P01",
+    "P02",
+    "P03",
+    "P08"
+   ],
+   "takeaway": "老板道歉是因为 6.2 难合作；而 6.3 同一件活只要零头价钱。",
+   "logic": "道歉原话 → 最糟发布悬念 → 客服比喻与老毛病三签；跳段看三张发票的对账。",
+   "beats": [
+    {
+     "id": "B01",
+     "para": "P01",
+     "at": "P01:^",
+     "role": "铺垫",
+     "says": "道歉便签起手",
+     "viewer": "桌角已有骨架：空便签位、胶带、头像圆框空位、远处空工位牌",
+     "leaves": "—（首帧）",
+     "sketch": "sketches/B01.svg",
+     "frame": {
+      "station": "道歉便签",
+      "camera": "缓推 1.00→1.04",
+      "zigHeightPx": 575,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "tape-peel",
+       "facing": "right",
+       "at": "P01:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "note",
+       "what": "便签上逐字手写 Sam 原话第一句",
+       "change": "出场",
+       "how": "画出",
+       "at": "P01:^",
+       "dur": 2.2,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：便签上逐字手写 Sam 原话第一句",
+       "note": "首帧骨架已在，内容跟口播填入（V01）"
+      },
+      {
+       "id": "frame",
+       "what": "便签纸角微翘呼吸",
+       "change": "变化",
+       "how": "序列帧",
+       "at": "P01:^",
+       "dur": 8.0,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：便签纸角微翘呼吸",
+       "note": "保持画面不静止"
+      }
+     ],
+     "sfx": [
+      {
+       "layer": "轻声",
+       "what": "胶带撕拉",
+       "file": "新做：短胶带撕拉"
+      }
+     ]
+    },
+    {
+     "id": "B02",
+     "para": "P01",
+     "at": "P01:forgive",
+     "role": "举例",
+     "says": "Please forgive us",
+     "viewer": "这是老板在公开道歉",
+     "leaves": "第一句压暗 30%",
+     "sketch": "sketches/B02.svg",
+     "frame": {
+      "station": "道歉便签",
+      "camera": "停住微推 1.04→1.06",
+      "zigHeightPx": 590,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P01:forgive"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "q2",
+       "what": "引语第二句逐字写出，forgive 下划红线",
+       "change": "变化",
+       "how": "画出",
+       "at": "P01:forgive",
+       "dur": 1.6,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：引语第二句逐字写出，forgive 下划红线",
+       "note": ""
+      },
+      {
+       "id": "sam",
+       "what": "Sam Altman 手绘头像印章回弹盖下 + @sama 出处",
+       "change": "出场",
+       "how": "印章回弹",
+       "at": "P01:forgive",
+       "dur": 0.5,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：Sam Altman 手绘头像印章回弹盖下 + @sama 出处",
+       "note": "V16 头像"
+      }
+     ],
+     "sfx": [
+      {
+       "layer": "重音",
+       "what": "印章落下",
+       "file": "stamp-thud"
+      }
+     ]
+    },
+    {
+     "id": "B03",
+     "para": "P01",
+     "at": "P01:back",
+     "role": "结论",
+     "says": "We are so back",
+     "viewer": "反差：道歉 + 宣布回归",
+     "leaves": "头像留在便签角",
+     "sketch": "sketches/B03.svg",
+     "frame": {
+      "station": "道歉便签",
+      "camera": "推近 1.06→1.12（小炸指）",
+      "zigHeightPx": 610,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P01:back"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "circle",
+       "what": "红笔把 We are so back 打圈两圈",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P01:back",
+       "dur": 0.9,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：红笔把 We are so back 打圈两圈",
+       "note": ""
+      },
+      {
+       "id": "cap",
+       "what": "便签下方写出 Sam Altman, apologizing",
+       "change": "出场",
+       "how": "画出",
+       "at": "P01:Sam",
+       "dur": 1.4,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：便签下方写出 Sam Altman, apologizing",
+       "note": ""
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B04",
+     "para": "P02",
+     "at": "P02:^",
+     "role": "提问",
+     "says": "上个月被骂最糟发布",
+     "viewer": "6.2 被开发者骂成最糟发布",
+     "leaves": "便签退到画面左 1/3",
+     "sketch": "sketches/B04.svg",
+     "frame": {
+      "station": "道歉便签→桌面",
+      "camera": "后拉 1.12→0.95（小炸退两步）",
+      "zigHeightPx": 560,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "walk-back",
+       "facing": "left",
+       "at": "P02:^",
+       "walk": "2 步实走"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "worst",
+       "what": "WORST LAUNCH? 红笔逐笔写在便签旁撕边纸上",
+       "change": "出场",
+       "how": "画出",
+       "at": "P02:worst",
+       "dur": 1.2,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：WORST LAUNCH? 红笔逐笔写在便签旁撕边纸上",
+       "note": ""
+      },
+      {
+       "id": "desk",
+       "what": "后拉露出中央空工位牌 + OUT OF OFFICE 挂牌",
+       "change": "变化",
+       "how": "镜头揭示",
+       "at": "P02:^",
+       "dur": 1.5,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：后拉露出中央空工位牌 + OUT OF OFFICE 挂牌",
+       "note": "首次露出全片终点"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B05",
+     "para": "P02",
+     "at": "P02:switching",
+     "role": "过渡",
+     "says": "为什么转回 Codex",
+     "viewer": "全片悬念：为什么回 Codex",
+     "leaves": "WORST 便签压暗",
+     "sketch": "sketches/B05.svg",
+     "frame": {
+      "station": "桌面（接缝）",
+      "camera": "沿桌面右推 0.95→1.05，跟小炸走向工位牌",
+      "zigHeightPx": 565,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "walk",
+       "facing": "right",
+       "at": "P02:switching",
+       "walk": "4 步实走"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "seat",
+       "what": "Codex 工位牌被荧光黄笔划出问号；挂牌轻晃",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P02:switching",
+       "dur": 1.0,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：Codex 工位牌被荧光黄笔划出问号；挂牌轻晃",
+       "note": "标题锚点句同步落字"
+      },
+      {
+       "id": "hook",
+       "what": "收银小票纸头从工位牌底下探出一截",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P02:Codex",
+       "dur": 0.8,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：收银小票纸头从工位牌底下探出一截",
+       "note": "全片主线道具首见"
+      }
+     ],
+     "sfx": [
+      {
+       "layer": "轻声",
+       "what": "纸滑",
+       "file": "paper-slide"
+      }
+     ]
+    },
+    {
+     "id": "B06",
+     "para": "P03",
+     "at": "P03:^",
+     "role": "过渡",
+     "says": "6.2 并不笨",
+     "viewer": "一镜到底接缝：从工位牌沿桌面滑到听筒",
+     "leaves": "工位牌留在画外右侧",
+     "sketch": "sketches/B06.svg",
+     "frame": {
+      "station": "桌面→听筒",
+      "camera": "沿桌面左滑 + 缓推 1.05→1.10（J1 纸面滑移）",
+      "zigHeightPx": 590,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "walk",
+       "facing": "left",
+       "at": "P03:^",
+       "walk": "3 步实走"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "score",
+       "what": "便签上 high scores 小勾逐笔画出",
+       "change": "出场",
+       "how": "画出",
+       "at": "P03:scores",
+       "dur": 0.8,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：便签上 high scores 小勾逐笔画出",
+       "note": ""
+      },
+      {
+       "id": "phone",
+       "what": "老式听筒从便签下滑出，话筒线缠成问号",
+       "change": "出场",
+       "how": "滑入+序列帧",
+       "at": "P03:working",
+       "dur": 1.4,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：老式听筒从便签下滑出，话筒线缠成问号",
+       "note": "非整图平移：线逐段绕出"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B07",
+     "para": "P03",
+     "at": "P03:support",
+     "role": "举例",
+     "says": "像只想挂电话的客服",
+     "viewer": "合作像跟敷衍的客服打交道",
+     "leaves": "问号线收短",
+     "sketch": "sketches/B07.svg",
+     "frame": {
+      "station": "听筒",
+      "camera": "停住微推 1.10→1.12",
+      "zigHeightPx": 600,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "phone-ear",
+       "facing": "left",
+       "at": "P03:support"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "agent",
+       "what": "话筒里冒出客服气泡 Can I hang up now? 逐字写出",
+       "change": "出场",
+       "how": "画出",
+       "at": "P03:support",
+       "dur": 1.2,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：话筒里冒出客服气泡 Can I hang up now? 逐字写出",
+       "note": "Illustration 角标"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B08",
+     "para": "P03",
+     "at": "P03:skimmed",
+     "role": "拆开",
+     "says": "三毛病第一张：做一半就交差",
+     "viewer": "看到 6.2 的第一个老毛病",
+     "leaves": "气泡压暗",
+     "sketch": "sketches/B08.svg",
+     "frame": {
+      "station": "听筒",
+      "camera": "推近 1.12→1.18（小炸指），后接轻拉 1.15",
+      "zigHeightPx": 615,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "left",
+       "at": "P03:skimmed"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "t1",
+       "what": "撕条 skimmed files 从听筒里吐出贴到桌边",
+       "change": "出场",
+       "how": "撕出+胶带",
+       "at": "P03:skimmed",
+       "dur": 0.7,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：撕条 skimmed files 从听筒里吐出贴到桌边",
+       "note": "老毛病三签首见"
+      },
+      {
+       "id": "t2",
+       "what": "撕条 stopped halfway 叠压吐出",
+       "change": "出场",
+       "how": "撕出+胶带",
+       "at": "P03:halfway",
+       "dur": 0.7,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：撕条 stopped halfway 叠压吐出",
+       "note": ""
+      },
+      {
+       "id": "t3",
+       "what": "撕条 said it's done ✗ 叠压吐出，红叉逐笔",
+       "change": "出场",
+       "how": "撕出+画出",
+       "at": "P03:done",
+       "dur": 0.8,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：撕条 said it's done ✗ 叠压吐出，红叉逐笔",
+       "note": ""
+      }
+     ],
+     "sfx": [
+      {
+       "layer": "轻声",
+       "what": "贴上",
+       "file": "tape-stick"
+      }
+     ]
+    },
+    {
+     "id": "SEP",
+     "para": "—",
+     "at": "sep",
+     "role": "过渡",
+     "says": "分隔卡",
+     "viewer": "小样两段不相邻",
+     "leaves": "—",
+     "sketch": "sketches/SEP.svg",
+     "frame": {
+      "station": "分隔卡",
+      "camera": "—",
+      "zigHeightPx": 0,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "none",
+       "facing": "none",
+       "at": "sep"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "sep",
+       "what": "0.8 秒手帐分隔卡：牛皮纸条 + 手写 Sample Part 2 · 2:00 Receipt Ledger",
+       "change": "出场",
+       "how": "擦出",
+       "at": "sep",
+       "dur": 0.8,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：0.8 秒手帐分隔卡：牛皮纸条 + 手写 Sample Part 2 · 2:00 Receipt Ledger",
+       "note": "仅小样，防假跳切"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B09",
+     "para": "P08",
+     "at": "P08:^",
+     "role": "提问",
+     "says": "每解一题多少钱",
+     "viewer": "要看账单了",
+     "leaves": "—",
+     "sketch": "sketches/B09.svg",
+     "frame": {
+      "station": "小票对账区",
+      "camera": "缓推 1.00→1.06，跟小炸走到发票夹",
+      "zigHeightPx": 585,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "walk",
+       "facing": "right",
+       "at": "P08:^",
+       "walk": "3 步实走"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "clip",
+       "what": "长尾夹夹着三张空白发票，小炸拔出第一张",
+       "change": "出场",
+       "how": "抽出",
+       "at": "P08:^",
+       "dur": 1.0,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：长尾夹夹着三张空白发票，小炸拔出第一张",
+       "note": ""
+      },
+      {
+       "id": "q",
+       "what": "bill per solved task 手写在小票上",
+       "change": "出场",
+       "how": "画出",
+       "at": "P08:bill",
+       "dur": 1.2,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：bill per solved task 手写在小票上",
+       "note": ""
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B10",
+     "para": "P08",
+     "at": "P08:four",
+     "role": "对比",
+     "says": "$4.4 / ~$14 / ~$50",
+     "viewer": "三家价钱差多少",
+     "leaves": "前一张发票压暗 25%",
+     "sketch": "sketches/B10.svg",
+     "frame": {
+      "station": "小票对账区",
+      "camera": "推近 1.06→1.14（小炸指）",
+      "zigHeightPx": 610,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "point",
+       "facing": "right",
+       "at": "P08:four"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "inv1",
+       "what": "Astra 发票数字从 0 滚到 $4.4，短票",
+       "change": "出场",
+       "how": "数字滚动",
+       "at": "P08:four",
+       "dur": 0.9,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：Astra 发票数字从 0 滚到 $4.4，短票",
+       "note": "读图 1 秒"
+      },
+      {
+       "id": "inv2",
+       "what": "Opus 5.5 发票叠压抽出，滚到 ~$14，更长",
+       "change": "出场",
+       "how": "抽出+数字滚动",
+       "at": "P08:fourteen",
+       "dur": 0.9,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：Opus 5.5 发票叠压抽出，滚到 ~$14，更长",
+       "note": ""
+      },
+      {
+       "id": "inv3",
+       "what": "Fable 发票滚到 ~$50，一路垂到桌沿外",
+       "change": "出场",
+       "how": "抽出+拉长",
+       "at": "P08:fifty",
+       "dur": 1.3,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：Fable 发票滚到 ~$50，一路垂到桌沿外",
+       "note": "最长一张，镜头随之微下摇"
+      }
+     ],
+     "sfx": [
+      {
+       "layer": "重音",
+       "what": "收银机咔哒",
+       "file": "新做：收银机出票咔哒"
+      }
+     ]
+    },
+    {
+     "id": "B11",
+     "para": "P08",
+     "at": "P08:fraction",
+     "role": "结论",
+     "says": "同样的活，零头价钱",
+     "viewer": "Astra 的账最短",
+     "leaves": "三张发票并排，长票压暗",
+     "sketch": "sketches/B11.svg",
+     "frame": {
+      "station": "小票对账区",
+      "camera": "后拉 1.14→1.02（小炸退步）",
+      "zigHeightPx": 590,
+      "movedBy": "z"
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "walk-back",
+       "facing": "left",
+       "at": "P08:fraction",
+       "walk": "2 步实走"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "ruler",
+       "what": "小炸拿尺比齐三张发票，长度差用蓝荧光笔标出",
+       "change": "变化",
+       "how": "画出",
+       "at": "P08:fraction",
+       "dur": 1.2,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：小炸拿尺比齐三张发票，长度差用蓝荧光笔标出",
+       "note": ""
+      },
+      {
+       "id": "stamp",
+       "what": "Astra 发票盖 SAME JOB 印章回弹",
+       "change": "变化",
+       "how": "印章回弹",
+       "at": "P08:job",
+       "dur": 0.5,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：Astra 发票盖 SAME JOB 印章回弹",
+       "note": ""
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B12",
+     "para": "P08",
+     "at": "P08:Codex",
+     "role": "回扣",
+     "says": "额度更耐用",
+     "viewer": "对 Codex 用户的好处",
+     "leaves": "印章留着",
+     "sketch": "sketches/B12.svg",
+     "frame": {
+      "station": "小票对账区",
+      "camera": "缓推 1.02→1.05",
+      "zigHeightPx": 590,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z",
+       "action": "thumbs-up",
+       "facing": "right",
+       "at": "P08:Codex"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "gauge",
+       "what": "额度油表指针从 1/4 回升到 3/4",
+       "change": "变化",
+       "how": "指针转动",
+       "at": "P08:usage",
+       "dur": 1.2,
+       "process": true,
+       "trigger": "z",
+       "asset": "新做：额度油表指针从 1/4 回升到 3/4",
+       "note": "小样末拍，保持在动直至结束"
+      }
+     ],
+     "sfx": []
+    }
+   ]
+  }
+ ]
+}
