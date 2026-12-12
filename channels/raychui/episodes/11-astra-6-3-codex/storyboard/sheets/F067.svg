@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(145 124) rotate(-2.0 294 272)">
+<rect x="18" y="18" width="552.0" height="509.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="294.0" y="272.5" font-size="32" text-anchor="middle">x-persistent</text>
+</g>
+<g transform="translate(746 106) rotate(0.0 262 73)">
+<rect x="18" y="18" width="488.0" height="110.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="262.0" y="73.0" font-size="20.03529411764706" text-anchor="middle">03   /   Replay / Video  +  sound</text>
+</g>
+<g transform="translate(752 240) rotate(0.0 250 70)">
+<rect x="18" y="18" width="465.0" height="104.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="250.5" y="70.0" font-size="32" text-anchor="middle">Video  +  sound</text>
+</g>
+<g transform="translate(739 372) rotate(0.0 249 48)">
+<svg width="498.0" height="96.0" viewBox="579.0 284.0 498.0 96.0">
+<path d="M603 308 L603 356" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M613 315 L613 349" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M623 317 L623 347" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M633 328 L633 336" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M643 319 L643 345" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M653 324 L653 340" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M663 313 L663 351" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1444 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F067 / Replay / 341.25s</text></svg>

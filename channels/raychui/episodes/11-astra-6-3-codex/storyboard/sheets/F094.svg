@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(454 96) rotate(0.0 337 236)">
+<rect x="18" y="18" width="638.0" height="437.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="337.0" y="236.5" font-size="32" text-anchor="middle">orbit</text>
+</g>
+<g transform="translate(1113 76) rotate(3.0 238 264)">
+<rect x="18" y="18" width="439.0" height="491.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="237.5" y="263.5" font-size="32" text-anchor="middle">SHOT LIST</text>
+</g>
+<g transform="translate(1144 175) rotate(0.0 210 60)">
+<rect x="18" y="18" width="383.0" height="84.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="209.5" y="60.0" font-size="32" text-anchor="middle">Director’s brief</text>
+</g>
+<g transform="translate(1161 264) rotate(0.0 203 66)">
+<rect x="18" y="18" width="370.0" height="97.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="203.0" y="66.5" font-size="32" text-anchor="middle">30 seconds</text>
+</g>
+<g transform="translate(347 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F094 / Descent / 474.89s</text></svg>

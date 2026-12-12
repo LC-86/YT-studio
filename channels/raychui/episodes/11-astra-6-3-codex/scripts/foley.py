@@ -1,4 +1,4 @@
-"""三处拟音。每处是同一个物件的摩擦和碰撞，按 50ms K 加权峰值配平。"""
+"""工作台拟音。每处是同一个物件的摩擦和碰撞，按 50ms K 加权峰值配平。"""
 import wave, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -27,4 +27,12 @@ def make_sounds():
     make('turn',paper+.06*noise(t)*np.sin(np.pi*t/.59)**3,-22)
     t=timed(.51)
     make('seal',hit(t,127)+.39*hit(t,345)+.28*np.roll(hit(t,193),round(.095*SR)),-21)
+    make('pencil',pencil,-21)
+    make('leaf',.8*paper+.09*noise(timed(.59))*np.sin(np.pi*timed(.59)/.59)**2,-22)
+    make('fold',paper[::-1]+np.roll(paper,4100)*.58,-22)
+    t=timed(.71)
+    air=np.convolve(noise(t),np.ones(60)/60,'same')*np.sin(np.pi*t/.71)**4
+    make('air',air,-23)
+    make('tick',hit(t,1300)+.38*np.roll(hit(t,1780),3100),-16)
+    make('tap',hit(t,566)+np.roll(hit(t,410),6600)*.58,-16)
 if __name__=='__main__':make_sounds()

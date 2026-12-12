@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(161 101) rotate(0.0 548 256)">
+<rect x="18" y="18" width="1060.0" height="475.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="548.0" y="255.5" font-size="32" text-anchor="middle">REASONING   /   HARD MATH</text>
+</g>
+<g transform="translate(1093 63) rotate(-8.0 86 86)">
+<rect x="18" y="18" width="135.0" height="135.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="85.5" y="85.5" font-size="31.75714285714286" text-anchor="middle">openai</text>
+</g>
+<g transform="translate(210 176) rotate(0.0 450 64)">
+<rect x="18" y="18" width="865.0" height="92.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="450.5" y="64.0" font-size="26.620454545454546" text-anchor="middle">Set a budget. Check back later. / underline</text>
+</g>
+<g transform="translate(549 253) rotate(0.0 194 26)">
+<svg width="387.0" height="52.5" viewBox="389.0 165.0 387.0 52.5">
+<path d="M413 192 Q582.5 193.5 752 189" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(221 281) rotate(0.0 254 55)">
+<rect x="18" y="18" width="472.0" height="74.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="254.0" y="55.0" font-size="32" text-anchor="middle">Max reasoning</text>
+</g>
+<g transform="translate(221 396) rotate(0.0 269 55)">
+<rect x="18" y="18" width="502.0" height="74.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="269.0" y="55.0" font-size="32" text-anchor="middle">Persistent Mode</text>
+</g>
+<g transform="translate(599 279) rotate(0.0 150 56)">
+<rect x="18" y="18" width="265.0" height="77.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="150.5" y="56.5" font-size="15.652000000000001" text-anchor="middle">44 min / underline / 67%</text>
+</g>
+<g transform="translate(225 359) rotate(0.0 292 26)">
+<svg width="584.0" height="51.0" viewBox="65.0 271.0 584.0 51.0">
+<path d="M89 295 Q357.0 298.0 625 295" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(970 275) rotate(0.0 130 66)">
+<rect x="18" y="18" width="225.0" height="96.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="130.5" y="66.0" font-size="32" text-anchor="middle">67%</text>
+</g>
+<g transform="translate(836 98) rotate(4.0 144 56)">
+<rect x="18" y="18" width="253.0" height="77.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="144.5" y="56.5" font-size="32" text-anchor="middle">Up to 24h</text>
+</g>
+<g transform="translate(599 395) rotate(0.0 150 56)">
+<rect x="18" y="18" width="265.0" height="77.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="150.5" y="56.5" font-size="11.508823529411766" text-anchor="middle">13 h / underline / 78.5% / circle</text>
+</g>
+<g transform="translate(225 479) rotate(0.0 338 26)">
+<svg width="676.0" height="51.0" viewBox="65.0 391.0 676.0 51.0">
+<path d="M89 415 Q403.0 418.0 717 415" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(937 394) rotate(0.0 150 64)">
+<rect x="18" y="18" width="263.0" height="91.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="149.5" y="63.5" font-size="32" text-anchor="middle">78.5%</text>
+</g>
+<g transform="translate(899 381) rotate(0.0 147 77)">
+<svg width="293.9" height="154.40000000000003" viewBox="739.1 292.7 293.9 154.40000000000003">
+<path d="M864.4 317.7 L883.7 318.8 L903.4 318.8 L923.0 319.7 L939.5 325.2 L959.1 328.6 L973.8 335.1 L984.5 340.3 L992.9 347.4 L1004.3 356.4 L1001.9 364.3 L1009.0 372.8 L1001.1 381.2 L994.1 389.1 L988.1 397.0 L975.4 403.3 L961.5 409.7 L945.9 413.5 L929.7 418.6 L910.1 419.9 L890.4 423.1 L870.8 421.1 L850.7 420.6 L831.3 416.7 L814.2 413.0 L801.4 407.4 L785.2 401.4 L777.0 393.6 L772.8 385.4 L763.1 377.3 L766.4 368.9 L764.6 360.3 L772.2 352.3 L779.5 344.1 L790.5 337.7 L804.3 332.4 L821.8 325.6 L836.1 321.9 L856.4 320.5 L875.8 316.7 L895.7 318.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(188 563) rotate(-8.0 71 71)">
+<rect x="18" y="18" width="106.0" height="106.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="71.0" y="71.0" font-size="4.293023255813953" text-anchor="middle">codex / Token use adds up fast / underline</text>
+</g>
+<g transform="translate(313 574) rotate(-2.0 310 66)">
+<rect x="18" y="18" width="584.0" height="96.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="310.0" y="66.0" font-size="32" text-anchor="middle">Token use adds up fast</text>
+</g>
+<g transform="translate(344 633) rotate(0.0 237 30)">
+<svg width="474.0" height="61.0" viewBox="184.0 545.0 474.0 61.0">
+<path d="M208 582 Q421.0 578.5 634 569" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1444 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F092 / Maths / 466.00s</text></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(457 88) rotate(0.0 554 244)">
+<rect x="18" y="18" width="1073.0" height="453.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="554.5" y="244.5" font-size="32" text-anchor="middle">test runner   ·   src/auth</text>
+</g>
+<g transform="translate(491 174) rotate(0.0 390 48)">
+<rect x="18" y="18" width="743.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="389.5" y="47.5" font-size="24.700000000000003" text-anchor="middle">$ git diff --stat /   auth.ts     +3  -1</text>
+</g>
+<g transform="translate(491 238) rotate(0.0 386 48)">
+<rect x="18" y="18" width="736.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="386.0" y="47.5" font-size="32" text-anchor="middle">  auth.ts     +3  -1</text>
+</g>
+<g transform="translate(347 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F027 / Tests / 136.95s</text></svg>

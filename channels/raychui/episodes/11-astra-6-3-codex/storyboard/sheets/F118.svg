@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(451 77) rotate(0.0 566 242)">
+<rect x="18" y="18" width="1096.0" height="449.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="566.0" y="242.5" font-size="32" text-anchor="middle">codex   /   response quality</text>
+</g>
+<g transform="translate(494 156) rotate(0.0 434 48)">
+<rect x="18" y="18" width="833.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="434.5" y="47.5" font-size="32" text-anchor="middle">03   Explain the change</text>
+</g>
+<g transform="translate(493 232) rotate(0.0 430 48)">
+<rect x="18" y="18" width="825.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="430.5" y="47.5" font-size="21.525" text-anchor="middle">6.2  ▸ timeout refactor / What changed? / underline</text>
+</g>
+<g transform="translate(1103 216) rotate(-3.0 214 59)">
+<rect x="18" y="18" width="393.0" height="82.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="214.5" y="59.0" font-size="32" text-anchor="middle">What changed?</text>
+</g>
+<g transform="translate(631 277) rotate(0.0 185 26)">
+<svg width="370.0" height="52.5" viewBox="169.0 189.0 370.0 52.5">
+<path d="M193 216 Q354.0 217.5 515 213" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(493 322) rotate(0.0 519 48)">
+<rect x="18" y="18" width="1002.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="519.0" y="47.5" font-size="17.524675324675325" text-anchor="middle">6.3  ▸ Login now waits for the server. /        Slow connections can finish.</text>
+</g>
+<g transform="translate(493 383) rotate(0.0 512 48)">
+<rect x="18" y="18" width="988.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="512.0" y="47.5" font-size="32" text-anchor="middle">       Slow connections can finish.</text>
+</g>
+<g transform="translate(1387 403) rotate(-8.0 74 74)">
+<rect x="18" y="18" width="112.0" height="112.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="74.0" y="74.0" font-size="27.485714285714288" text-anchor="middle">openai</text>
+</g>
+<g transform="translate(484 553) rotate(1.0 518 71)">
+<rect x="18" y="18" width="1001.0" height="106.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="518.5" y="71.0" font-size="32" text-anchor="middle">Finish   /   Persist   /   Explain</text>
+</g>
+<g transform="translate(534 509) rotate(0.0 50 45)">
+<svg width="100.0" height="90.0" viewBox="72.0 421.0 100.0 90.0">
+<path d="M96 470 L110 487 L148 445" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(869 509) rotate(0.0 50 45)">
+<svg width="100.0" height="90.0" viewBox="407.0 421.0 100.0 90.0">
+<path d="M431 470 L445 487 L483 445" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1213 509) rotate(0.0 50 45)">
+<svg width="100.0" height="90.0" viewBox="751.0 421.0 100.0 90.0">
+<path d="M775 470 L789 487 L827 445" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(241 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F118 / Context / 594.60s</text></svg>

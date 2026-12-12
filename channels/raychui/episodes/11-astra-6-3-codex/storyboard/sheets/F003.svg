@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(1097 436) rotate(-5.0 564 100)">
+<rect x="18" y="18" width="1092.0" height="163.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="564.0" y="99.5" font-size="32" text-anchor="middle">roll</text>
+</g>
+<g transform="translate(132 169) rotate(-3.2 351 110)">
+<rect x="18" y="18" width="666.1600000000001" height="183.09" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="351.08000000000004" y="109.545" font-size="32" text-anchor="middle">newsVB</text>
+</g>
+<g transform="translate(754 94) rotate(2.5 339 290)">
+<rect x="18" y="18" width="642.0" height="543.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="339.0" y="289.5" font-size="32" text-anchor="middle">postMatt</text>
+</g>
+<g transform="translate(181 167) rotate(0.0 457 70)">
+<svg width="914.3700000000001" height="140.01999999999998" viewBox="180.52 167.44 914.3700000000001 140.01999999999998">
+<path d="M196.52 291.46 L234.57 287.99 L307.56 285.25 L403.19 279.24 L461.31 274.64" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M994.71 183.44 L1003.04 183.61 L1011.34 184.59 L1019.47 185.34 L1027.42 185.50 L1035.25 185.97 L1042.94 187.47 L1050.32 189.54 L1057.11 191.26 L1062.93 192.58 L1067.57 194.20 L1071.08 196.44 L1073.75 198.81 L1075.91 200.92 L1077.64 202.98 L1078.76 205.21 L1078.89 207.39 L1077.67 209.32 L1074.94 211.23 L1070.87 213.30 L1065.87 215.16 L1060.37 216.35 L1054.57 217.16 L1048.41 218.31 L1041.70 219.77 L1034.36 220.61 L1026.45 220.39 L1018.17 219.85 L1009.80 219.87 L1001.59 220.14 L993.62 219.59 L985.84 218.02 L978.17 216.35 L970.68 215.24 L963.70 214.20 L957.65 212.45 L952.79 210.12 L949.08 207.92 L946.28 206.06 L944.09 204.12 L942.35 201.86 L941.13 199.58 L940.77 197.47 L941.69 195.35 L944.10 193.17 L947.90 191.33 L952.74 190.02 L958.21 188.75 L964.04 187.08 L970.19 185.47 L976.76 184.73 L983.92 184.76 L991.72 184.61 L1000.00 183.92 L1008.40 183.53 L1016.62 184.25" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(272 402) rotate(-2.0 226 110)">
+<rect x="18" y="18" width="415.0" height="183.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="225.5" y="109.5" font-size="32" text-anchor="middle">deskTag</text>
+</g>
+<g transform="translate(1533 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F003 / Inbox / 13.63s</text></svg>

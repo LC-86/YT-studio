@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(141 82) rotate(-1.8 270 307)">
+<rect x="18" y="18" width="503.0" height="578.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="269.5" y="307.0" font-size="32" text-anchor="middle">x-linea-gt</text>
+</g>
+<g transform="translate(630 120) rotate(0.0 337 236)">
+<rect x="18" y="18" width="638.0" height="437.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="337.0" y="236.5" font-size="32" text-anchor="middle">circuit</text>
+</g>
+<g transform="translate(633 557) rotate(-4.0 158 70)">
+<rect x="18" y="18" width="279.0" height="104.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="157.5" y="70.0" font-size="32" text-anchor="middle">24 hours</text>
+</g>
+<g transform="translate(904 555) rotate(3.0 190 70)">
+<rect x="18" y="18" width="345.0" height="105.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="190.5" y="70.5" font-size="32" text-anchor="middle">~1B tokens</text>
+</g>
+<g transform="translate(696 183) rotate(0.0 274 155)">
+<svg width="548.0" height="310.0" viewBox="536.0 95.0 548.0 310.0">
+<path d="M560 308 L653 156 L782 156 L872 247 L1020 119 L1060 153 L968 345 L850 381 L815 315 L639 361 L560 308" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(664 300) rotate(0.0 56 61)">
+<rect x="18" y="18" width="77.0" height="86.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="56.5" y="61.0" font-size="29.380000000000003" text-anchor="middle">flag</text>
+</g>
+<g transform="translate(654 55) rotate(-2.0 118 54)">
+<rect x="18" y="18" width="201.0" height="72.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="118.5" y="54.0" font-size="10.624137931034484" text-anchor="middle">Career / License / Tire wear</text>
+</g>
+<g transform="translate(851 55) rotate(0.0 118 54)">
+<rect x="18" y="18" width="201.0" height="72.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="118.5" y="54.0" font-size="32" text-anchor="middle">License</text>
+</g>
+<g transform="translate(1048 55) rotate(2.0 118 54)">
+<rect x="18" y="18" width="201.0" height="72.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="118.5" y="54.0" font-size="30.810000000000002" text-anchor="middle">Tire wear</text>
+</g>
+<g transform="translate(634 554) rotate(0.0 161 76)">
+<svg width="322.4" height="152.40000000000003" viewBox="474.0 465.7 322.4 152.40000000000003">
+<path d="M611.1 490.7 L632.5 491.8 L654.5 491.7 L676.4 492.7 L694.8 498.0 L716.6 501.4 L733.1 507.8 L745.1 512.8 L754.4 519.9 L767.1 528.7 L764.4 536.4 L772.4 544.8 L763.6 553.0 L755.7 560.7 L749.0 568.5 L734.8 574.7 L719.3 581.0 L701.9 584.6 L683.9 589.7 L662.0 591.0 L640.1 594.1 L618.2 592.1 L595.7 591.6 L574.1 587.8 L555.0 584.2 L540.7 578.6 L522.6 572.8 L513.5 565.2 L508.8 557.1 L498.0 549.2 L501.7 540.9 L499.7 532.5 L508.1 524.6 L516.3 516.6 L528.6 510.3 L543.9 505.1 L563.5 498.5 L579.4 494.8 L602.1 493.4 L623.7 489.7 L646.0 491.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(254 472) rotate(4.0 162 63)">
+<rect x="18" y="18" width="288.0" height="90.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="162.0" y="63.0" font-size="32" text-anchor="middle">PS3 feel</text>
+</g>
+<g transform="translate(1494 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F084 / Linea / 423.01s</text></svg>
