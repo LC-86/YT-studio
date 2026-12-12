@@ -132,9 +132,9 @@ def publish():
         D.mkdir(exist_ok=True)
         for k in ['layout','route','words']:shutil.copy(p/'end'/(k+'.json'),D)
 def cue(t,key):sounds.append(dict(src=A+'assets/'+key+'.wav',at=round(t,4),volume=1))
-for j,(n,a,b) in enumerate(travel):cue((a+b)/2-.49,['pull','wind','fold','leaf'][j%4])
+for j,(n,a,b) in enumerate(travel):cue((a+b)/2-.49-(.25 if n==7 else 0),['pull','wind','fold','leaf'][j%4])
 for key,ts in dict(clack=[5.64,315,344,587],tap=[45,132,184,222,363,411,471,524,571],
         tick=[65,152,210,261,327,509,600],note=[78,238,449],
-        flap=[383],pen=[22,58,174,290,398],turn=[102,274,438,534],seal=[37.16+dt],pan=[612.49]).items():
+        flap=[383],pen=[22,58,174,290,398],turn=[102,274,438,533.48],seal=[37.16+dt],pan=[612.49]).items():
     for t in ts:cue(t,key)
 sounds.sort(key=lambda x:x['at'])

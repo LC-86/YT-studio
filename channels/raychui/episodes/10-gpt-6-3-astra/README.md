@@ -2,7 +2,7 @@
 
 - **审片票号**：#169
 - **栏目**：Claude Code & Codex Tips（PLWlAJQfJHHRQ）。从 Codex 的原生声画输入讲到代码用量、Persistent 和 Claude Fable 5.2 的工具路线。
-- 阶段 2 交接见 [定调设计](storyboard/design-plan.md)、[旁白时间表](旁白时间表.md)、[抽查](逐词抽查.md)和[对齐报告](对齐质量报告/align-report.md)。已通过 [v2 定调](定调记录.md)，尚未渲染整片。来源按 source-creator.json 的视频 ID 在仓库根 sources/ 下查找。
+- 阶段 2 交接见 [定调设计](storyboard/design-plan.md)、[旁白时间表](旁白时间表.md)、[抽查](逐词抽查.md)和[对齐报告](对齐质量报告/align-report.md)。已通过 [v2 定调](定调记录.md)，整片 v2 见 [制作记录](整片制作记录.md) 与 [逐版检查](成片检查记录.md)。来源按 source-creator.json 的视频 ID 在仓库根 sources/ 下查找。
 
 ## 声画交接
 

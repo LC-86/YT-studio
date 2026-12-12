@@ -49,4 +49,18 @@
 <g transform="translate(129 548) rotate(-2.0 213 61)">
 <rect x="18" y="18" width="390.0" height="86.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="213.0" y="61.0" font-size="32" text-anchor="middle">Astra    7 / 9</text>
 </g>
+<g transform="translate(574 209) rotate(-3.0 284 79)">
+<rect x="18" y="18" width="532.0" height="122.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="284.0" y="79.0" font-size="32" text-anchor="middle">Launch chart</text>
+</g>
+<g transform="translate(600 341) rotate(2.0 266 74)">
+<rect x="18" y="18" width="496.0" height="111.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="266.0" y="73.5" font-size="32" text-anchor="middle">Astra leads in 7</text>
+</g>
+<g transform="translate(502 349) rotate(0.0 70 42)">
+<svg width="140.0" height="83.19999999999999" viewBox="374.0 348.8 140.0 83.19999999999999">
+<path d="M502.0 420.0 Q450.9 378.0 386.0 365.0 M402.5 360.8 L386.0 365.0 L399.5 375.3" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(580 423) rotate(-8.6 292 72)">
+<rect x="18" y="18" width="547.0" height="109.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="291.5" y="72.5" font-size="32" text-anchor="middle">Fable leads in 2</text>
+</g>
 <g transform="translate(1510 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F043 / Rates / 204.20s</text></svg>

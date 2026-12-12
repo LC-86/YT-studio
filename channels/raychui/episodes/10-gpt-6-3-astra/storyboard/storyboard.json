@@ -1686,7 +1686,7 @@
      ],
      "sfx": [
       {
-       "at": "P06:^+18.215",
+       "at": "P06:^+17.965",
        "kind": "fold",
        "tier": "轻声",
        "src": "episodes/10-gpt-6-3-astra/assets/fold.wav",
@@ -3444,7 +3444,7 @@
      "role": "回扣",
      "says": "研究题二十四小时预算 · the test budget. Some jobs can run longer than a day.",
      "viewer": "24h 是数学预算",
-     "leaves": "研究题二十四小时预算的笔迹。跑不通→换路→额度警告",
+     "leaves": "研究题二十四小时预算的笔迹、Launch chart。跑不通→换路→额度警告",
      "sketch": "sheets/F042.svg",
      "frame": {
       "station": "加时旋钮",
@@ -3483,6 +3483,17 @@
        "trigger": "z1",
        "asset": "新做：研究题二十四小时预算的笔迹",
        "note": "24h 是数学预算"
+      },
+      {
+       "id": "leaf6_29-6-29",
+       "what": "Launch chart",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P12:^+18.86",
+       "dur": 0.66,
+       "trigger": "z2",
+       "asset": "新做：Launch chart",
+       "note": "24h 是数学预算"
       }
      ],
      "sfx": [
@@ -3502,7 +3513,7 @@
      "role": "提问",
      "says": "七胜与两笔单题费用 · Back to that meter. Astra led seven of nine tests on the launch chart. Claude",
      "viewer": "标价一样也能账单不同",
-     "leaves": "七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、Astra    7 / 9、七胜与两笔单题费用的笔迹。七个孔→每题钱→拨低反例",
+     "leaves": "七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、Astra leads in 7、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、七胜与两笔单题费用的笔迹、Astra    7 / 9、七胜与两笔单题费用的笔迹、Fable leads in 2。七个孔→每题钱→拨低反例",
      "sketch": "sheets/F043.svg",
      "frame": {
       "station": "打孔计费机",
@@ -3565,6 +3576,17 @@
        "note": "标价一样也能账单不同"
       },
       {
+       "id": "leaf6_30-6-30",
+       "what": "Astra leads in 7",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P13:^+1.61",
+       "dur": 0.82,
+       "trigger": "z1",
+       "asset": "新做：Astra leads in 7",
+       "note": "标价一样也能账单不同"
+      },
+      {
        "id": "ink6_5",
        "what": "七胜与两笔单题费用的笔迹",
        "change": "出场",
@@ -3594,6 +3616,17 @@
        "at": "P13:^+2.97",
        "dur": 0.44,
        "trigger": "z1",
+       "asset": "新做：七胜与两笔单题费用的笔迹",
+       "note": "标价一样也能账单不同"
+      },
+      {
+       "id": "ink6_31",
+       "what": "七胜与两笔单题费用的笔迹",
+       "change": "出场",
+       "how": "画出",
+       "at": "P13:^+3.04",
+       "dur": 0.79,
+       "trigger": "z2",
        "asset": "新做：七胜与两笔单题费用的笔迹",
        "note": "标价一样也能账单不同"
       },
@@ -3628,6 +3661,17 @@
        "dur": 0.82,
        "trigger": "z2",
        "asset": "新做：七胜与两笔单题费用的笔迹",
+       "note": "标价一样也能账单不同"
+      },
+      {
+       "id": "leaf6_32-6-32",
+       "what": "Fable leads in 2",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P13:^+4.44",
+       "dur": 0.66,
+       "trigger": "z2",
+       "asset": "新做：Fable leads in 2",
        "note": "标价一样也能账单不同"
       }
      ],
@@ -3681,6 +3725,39 @@
        "note": "标价一样也能账单不同"
       },
       {
+       "id": "ink6_31",
+       "what": "七胜与两笔单题费用的笔迹",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P13:^+5.66",
+       "dur": 0.42,
+       "trigger": "z0",
+       "asset": "新做：七胜与两笔单题费用的笔迹",
+       "note": "标价一样也能账单不同"
+      },
+      {
+       "id": "leaf6_29-6-29",
+       "what": "Launch chart",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P13:^+5.74",
+       "dur": 0.42,
+       "trigger": "z0",
+       "asset": "新做：Launch chart",
+       "note": "标价一样也能账单不同"
+      },
+      {
+       "id": "leaf6_30-6-30",
+       "what": "Astra leads in 7",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P13:^+5.74",
+       "dur": 0.42,
+       "trigger": "z0",
+       "asset": "新做：Astra leads in 7",
+       "note": "标价一样也能账单不同"
+      },
+      {
        "id": "leaf6_12-6-12",
        "what": "Command line  /  task",
        "change": "出场",
@@ -3689,6 +3766,17 @@
        "dur": 0.66,
        "trigger": "z0",
        "asset": "新做：Command line  /  task",
+       "note": "标价一样也能账单不同"
+      },
+      {
+       "id": "leaf6_32-6-32",
+       "what": "Fable leads in 2",
+       "change": "退场",
+       "how": "淡出",
+       "at": "P13:^+6.98",
+       "dur": 0.42,
+       "trigger": "z1",
+       "asset": "新做：Fable leads in 2",
        "note": "标价一样也能账单不同"
       },
       {
@@ -9824,7 +9912,7 @@
      ],
      "sfx": [
       {
-       "at": "P32:^+16.93",
+       "at": "P32:^+16.41",
        "kind": "turn",
        "tier": "轻声",
        "src": "episodes/10-gpt-6-3-astra/assets/turn.wav",
