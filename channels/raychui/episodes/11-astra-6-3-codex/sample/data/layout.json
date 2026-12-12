@@ -1,0 +1,2087 @@
+{
+ "version": 1,
+ "decor": [],
+ "canvas": {
+  "width": 6720,
+  "height": 3780,
+  "color": "paper",
+  "paper": {
+   "src": "reference/v11/assets/paper/lab-notes-canvas.png",
+   "tile": {
+    "width": 3192,
+    "height": 1800
+   }
+  }
+ },
+ "stations": [
+  {
+   "id": "inbox",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "width": 1810,
+    "height": 1200
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "memo-1-0",
+     "src": "episodes/11-astra-6-3-codex/assets/memo.png",
+     "x": 198,
+     "y": 99,
+     "width": 1078.0,
+     "height": 606.0,
+     "rotate": -3,
+     "translateY": {
+      "value": 0,
+      "wave": {
+       "fn": "sin",
+       "freq": 0.62,
+       "amp": 2,
+       "from": 0,
+       "to": 8.38
+      }
+     }
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 276,
+     "y": 133,
+     "width": 118,
+     "rotate": -24,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "id": "pin-1-2",
+     "src": "episodes/11-astra-6-3-codex/assets/pin.png",
+     "x": 1106,
+     "y": 48,
+     "width": 126.0,
+     "height": 222.0,
+     "rotate": 11
+    },
+    {
+     "type": "image",
+     "id": "title-1-3",
+     "src": "episodes/11-astra-6-3-codex/assets/title.png",
+     "x": 245,
+     "y": 186,
+     "width": 973.0,
+     "height": 153.0,
+     "rotate": -3,
+     "wipe": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 1.0218,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 1.3362,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 2.62,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 0
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "sorry-1-4",
+     "src": "episodes/11-astra-6-3-codex/assets/sorry.png",
+     "x": 270,
+     "y": 273,
+     "width": 938.0,
+     "height": 153.0,
+     "rotate": -3,
+     "wipe": {
+      "keys": [
+       {
+        "t": 2.62,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 2.9047,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 2.9923,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 3.35,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 2.6100000000000003
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "underline",
+     "x": 502.0,
+     "y": 355.0,
+     "width": 487.0,
+     "height": 62.0,
+     "viewBox": "502.0 355.0 487.0 62.0",
+     "paths": [
+      {
+       "d": "M518 401 Q743 371 973 371",
+       "stroke": "#C74026",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 3.1,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 3.62,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "last-1-6",
+     "src": "episodes/11-astra-6-3-codex/assets/last.png",
+     "x": 286,
+     "y": 374,
+     "width": 918.0,
+     "height": 153.0,
+     "rotate": -3,
+     "wipe": {
+      "keys": [
+       {
+        "t": 3.32,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 3.7568,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 3.8912,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 4.44,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 3.31
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "back-1-7",
+     "src": "episodes/11-astra-6-3-codex/assets/back.png",
+     "x": 356,
+     "y": 478,
+     "width": 758.0,
+     "height": 153.0,
+     "rotate": -3,
+     "wipe": {
+      "keys": [
+       {
+        "t": 4.49,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 4.6928,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 4.7552,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 5.01,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 4.48
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "circle",
+     "x": 382.4,
+     "y": 470.2,
+     "width": 717.0000000000001,
+     "height": 175.2,
+     "viewBox": "382.4 470.2 717.0000000000001 175.2",
+     "paths": [
+      {
+       "d": "M680.8 487.6 L734.3 489.0 L789.3 489.0 L843.8 490.3 L889.8 497.7 L944.3 502.2 L985.3 511.0 L1015.2 518.0 L1038.5 527.6 L1070.4 539.7 L1063.5 550.4 L1083.4 561.8 L1061.4 573.1 L1041.9 583.6 L1025.0 594.3 L989.7 602.8 L951.0 611.5 L907.5 616.5 L862.6 623.5 L807.9 625.2 L753.1 629.4 L698.6 626.8 L642.4 626.1 L588.4 620.8 L540.9 615.9 L505.1 608.3 L460.0 600.3 L437.3 589.8 L425.6 578.7 L398.4 567.8 L407.7 556.5 L402.7 545.0 L423.7 534.1 L444.2 523.1 L474.8 514.5 L513.2 507.3 L561.9 498.2 L601.8 493.3 L658.4 491.4 L712.3 486.2 L767.8 488.1",
+       "stroke": "#C74026",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 5.01,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 5.73,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "source-1-9",
+     "src": "episodes/11-astra-6-3-codex/assets/source.png",
+     "x": 866,
+     "y": 467,
+     "width": 460.0,
+     "height": 180.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 5.41,
+        "v": 21,
+        "ease": "linear"
+       },
+       {
+        "t": 5.73,
+        "v": 3,
+        "ease": "linear"
+       },
+       {
+        "t": 5.96,
+        "v": 6,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 5.4
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 5.41,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 5.72,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 5.87,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "link",
+     "x": 1066.0,
+     "y": 479.0,
+     "width": 148.0,
+     "height": 94.0,
+     "viewBox": "1066.0 479.0 148.0 94.0",
+     "paths": [
+      {
+       "d": "M1082 557 Q1155 495 1198 541 L1170 536 M1198 541 L1190 509",
+       "stroke": "#236D80",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 5.84,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 6.69,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "worst-1-11",
+     "src": "episodes/11-astra-6-3-codex/assets/worst.png",
+     "x": 280,
+     "y": 171,
+     "width": 843.0,
+     "height": 183.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 8.38,
+        "v": -10,
+        "ease": "linear"
+       },
+       {
+        "t": 8.82,
+        "v": 7,
+        "ease": "linear"
+       },
+       {
+        "t": 9.05,
+        "v": 6,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 8.370000000000001
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 8.38,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 8.66,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 8.8,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 8.38,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 8.6,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "badge-1-12",
+     "src": "episodes/11-astra-6-3-codex/assets/badge.png",
+     "x": 382,
+     "y": 366,
+     "width": 623.0,
+     "height": 217.0,
+     "rotate": 2,
+     "wipe": {
+      "keys": [
+       {
+        "t": 9.01,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 9.9694,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 10.2646,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 11.47,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 9.000000000000002
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "away-1-13",
+     "src": "episodes/11-astra-6-3-codex/assets/away.png",
+     "x": 586,
+     "y": 499,
+     "width": 431.0,
+     "height": 123.0,
+     "rotate": {
+      "value": -8,
+      "wave": {
+       "fn": "sin",
+       "freq": 0.79,
+       "amp": 4,
+       "from": 9.38,
+       "to": 14.32
+      }
+     },
+     "show": [
+      {
+       "from": 9.370000000000001
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 9.38,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 9.69,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 9.84,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "worst-line",
+     "x": 368.0,
+     "y": 281.0,
+     "width": 675.0,
+     "height": 95.0,
+     "viewBox": "368.0 281.0 675.0 95.0",
+     "paths": [
+      {
+       "d": "M384 297 Q686 315 1027 360",
+       "stroke": "#C74026",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 10.14,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 10.95,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "ask",
+     "x": 385.8,
+     "y": 347.4,
+     "width": 623.4000000000001,
+     "height": 236.70000000000005,
+     "viewBox": "385.8 347.4 623.4000000000001 236.70000000000005",
+     "paths": [
+      {
+       "d": "M645.6 365.5 L691.8 367.5 L739.3 367.5 L786.4 369.3 L826.1 379.8 L873.1 386.3 L908.5 398.9 L934.4 408.8 L954.4 422.6 L982.0 439.8 L976.0 455.1 L993.2 471.4 L974.3 487.5 L957.4 502.6 L942.9 517.9 L912.3 530.1 L878.9 542.4 L841.4 549.6 L802.6 559.5 L755.4 562.0 L708.1 568.1 L661.0 564.3 L612.5 563.2 L565.9 555.7 L524.8 548.8 L493.9 537.9 L454.9 526.4 L435.3 511.4 L425.2 495.6 L401.8 480.1 L409.8 463.8 L405.5 447.4 L423.6 431.9 L441.3 416.1 L467.8 403.8 L500.9 393.6 L542.9 380.6 L577.4 373.5 L626.3 370.8 L672.8 363.4 L720.8 366.1",
+       "stroke": "#15766D",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 11.47,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 12.68,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "roll-1-16",
+     "src": "episodes/11-astra-6-3-codex/assets/roll.png",
+     "x": 964,
+     "y": 448,
+     "width": 1128.0,
+     "height": 199.0,
+     "rotate": -5,
+     "wipe": {
+      "keys": [
+       {
+        "t": 12.14,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 13.2515,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 13.5935,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 14.99,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 12.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "region": {
+    "x": 1810,
+    "y": 0,
+    "width": 1810,
+    "height": 1200
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "window-2-0",
+     "src": "episodes/11-astra-6-3-codex/assets/window.png",
+     "x": 510,
+     "y": 139,
+     "width": 664.0,
+     "height": 427.0,
+     "rotate": -3
+    },
+    {
+     "type": "image",
+     "src": "@paper/tape/cream.png",
+     "x": 1033,
+     "y": 156,
+     "width": 118,
+     "rotate": 23,
+     "opacity": 0.92
+    },
+    {
+     "type": "image",
+     "id": "base-2-2",
+     "src": "episodes/11-astra-6-3-codex/assets/base.png",
+     "x": 1140,
+     "y": 352,
+     "width": 398.0,
+     "height": 275.0,
+     "rotate": 5
+    },
+    {
+     "type": "path",
+     "id": "cord",
+     "x": 1176.0,
+     "y": 395.0,
+     "width": 331.0,
+     "height": 160.0,
+     "viewBox": "1176.0 395.0 331.0 160.0",
+     "paths": [
+      {
+       "d": "M1192 434 Q1193 486 1226 475 Q1231 460 1222 467 Q1219 508 1252 497 Q1257 482 1248 489 Q1245 526 1278 515 Q1283 500 1274 507 Q1271 537 1304 526 Q1309 511 1300 518 Q1297 539 1330 528 Q1335 513 1326 520 Q1323 531 1356 520 Q1361 505 1352 512 Q1349 514 1382 503 Q1387 488 1378 495 Q1375 493 1408 482 Q1413 467 1404 474 Q1401 471 1434 460 Q1439 445 1430 452 Q1427 451 1460 440 Q1465 425 1456 432 Q1453 437 1486 426 Q1491 411 1482 418 ",
+       "stroke": "#215266",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 14.76,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 16.1,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "score",
+     "x": 752.0,
+     "y": 247.0,
+     "width": 314.0,
+     "height": 143.0,
+     "viewBox": "752.0 247.0 314.0 143.0",
+     "paths": [
+      {
+       "d": "M768 374 L822 370 L887 319 L940 341 L1050 267 M1018 263 L1050 267 L1044 306",
+       "stroke": "#188075",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 15.97,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 16.97,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "bad-team",
+     "x": 766.0,
+     "y": 405.0,
+     "width": 307.0,
+     "height": 114.0,
+     "viewBox": "766.0 405.0 307.0 114.0",
+     "paths": [
+      {
+       "d": "M782 457 Q929 488 1057 454 M867 423 L929 498 M930 421 L865 503",
+       "stroke": "#C74026",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 17.35,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 18.45,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "phone-2-6",
+     "src": "episodes/11-astra-6-3-codex/assets/phone.png",
+     "x": 1120,
+     "y": 313,
+     "width": 424.0,
+     "height": 195.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 18.28,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 20.06,
+        "v": -21,
+        "ease": "linear"
+       },
+       {
+        "t": 21.69,
+        "v": -14,
+        "ease": "linear"
+       },
+       {
+        "t": 21.96,
+        "v": 7,
+        "ease": "linear"
+       },
+       {
+        "t": 22.21,
+        "v": 4,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 18.28,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.06,
+        "v": -154,
+        "ease": "linear"
+       },
+       {
+        "t": 21.69,
+        "v": -180,
+        "ease": "linear"
+       },
+       {
+        "t": 21.96,
+        "v": 2,
+        "ease": "linear"
+       },
+       {
+        "t": 22.08,
+        "v": -21,
+        "ease": "linear"
+       },
+       {
+        "t": 22.25,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "ring",
+     "x": 1107.0,
+     "y": 90.0,
+     "width": 202.0,
+     "height": 155.0,
+     "viewBox": "1107.0 90.0 202.0 155.0",
+     "paths": [
+      {
+       "d": "M1171 229 L1123 203 M1218 187 L1181 131 M1293 154 L1270 106",
+       "stroke": "#C74026",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.06,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.82,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "ring2",
+     "x": 1454.0,
+     "y": 118.0,
+     "width": 137.0,
+     "height": 143.0,
+     "viewBox": "1454.0 118.0 137.0 143.0",
+     "paths": [
+      {
+       "d": "M1470 163 L1508 134 M1505 195 L1563 173 M1513 243 L1575 245",
+       "stroke": "#C74026",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.83,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 21.54,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "fault0-2-9",
+     "src": "episodes/11-astra-6-3-codex/assets/fault0.png",
+     "x": 502,
+     "y": 529,
+     "width": 392.0,
+     "height": 157.0,
+     "rotate": -5,
+     "translateX": {
+      "keys": [
+       {
+        "t": 22.41,
+        "v": 114,
+        "ease": "linear"
+       },
+       {
+        "t": 22.76,
+        "v": -13,
+        "ease": "linear"
+       },
+       {
+        "t": 22.95,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 22.4
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 22.41,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 22.69,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 22.83,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 22.41,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 22.63,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "fault1-2-10",
+     "src": "episodes/11-astra-6-3-codex/assets/fault1.png",
+     "x": 832,
+     "y": 539,
+     "width": 457.0,
+     "height": 157.0,
+     "rotate": 3,
+     "translateX": {
+      "keys": [
+       {
+        "t": 23.97,
+        "v": 114,
+        "ease": "linear"
+       },
+       {
+        "t": 24.32,
+        "v": -13,
+        "ease": "linear"
+       },
+       {
+        "t": 24.51,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 23.959999999999997
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 23.97,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 24.25,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 24.39,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 23.97,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 24.19,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "fault2-2-11",
+     "src": "episodes/11-astra-6-3-codex/assets/fault2.png",
+     "x": 1236,
+     "y": 549,
+     "width": 293.0,
+     "height": 157.0,
+     "rotate": -7,
+     "translateX": {
+      "keys": [
+       {
+        "t": 25.44,
+        "v": 114,
+        "ease": "linear"
+       },
+       {
+        "t": 25.79,
+        "v": -13,
+        "ease": "linear"
+       },
+       {
+        "t": 25.98,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 25.429999999999996
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 25.44,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 25.72,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 25.86,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 25.44,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 25.66,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "false",
+     "x": 1272.0,
+     "y": 541.0,
+     "width": 208.0,
+     "height": 157.0,
+     "viewBox": "1272.0 541.0 208.0 157.0",
+     "paths": [
+      {
+       "d": "M1288 565 L1464 674 M1457 557 L1293 682",
+       "stroke": "#C74026",
+       "strokeWidth": 11,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 25.86,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 26.29,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "divider-3-13",
+     "src": "episodes/11-astra-6-3-codex/assets/divider.png",
+     "x": 278,
+     "y": 189,
+     "width": 1278.0,
+     "height": 574.0,
+     "rotate": 0,
+     "translateX": {
+      "keys": [
+       {
+        "t": 26.4533,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 26.4823,
+        "v": 0.2723,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5113,
+        "v": 2.0962,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5403,
+        "v": 6.8027,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5693,
+        "v": 15.4936,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5983,
+        "v": 29.0546,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6273,
+        "v": 48.1675,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6563,
+        "v": 73.3234,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6853,
+        "v": 104.8352,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7143,
+        "v": 142.8503,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7433,
+        "v": 187.3633,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7723,
+        "v": 238.229,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8013,
+        "v": 295.1748,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8303,
+        "v": 357.8136,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8593,
+        "v": 425.6566,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8883,
+        "v": 498.1256,
+        "ease": "linear"
+       },
+       {
+        "t": 26.9173,
+        "v": 574.5664,
+        "ease": "linear"
+       },
+       {
+        "t": 26.9463,
+        "v": 654.2609,
+        "ease": "linear"
+       },
+       {
+        "t": 26.9753,
+        "v": 736.4404,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0043,
+        "v": 820.2975,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0333,
+        "v": 905.0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0623,
+        "v": 989.7025,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0913,
+        "v": 1073.5596,
+        "ease": "linear"
+       },
+       {
+        "t": 27.1203,
+        "v": 1155.7391,
+        "ease": "linear"
+       },
+       {
+        "t": 27.1493,
+        "v": 1235.4336,
+        "ease": "linear"
+       },
+       {
+        "t": 27.1783,
+        "v": 1311.8744,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2073,
+        "v": 1384.3434,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2363,
+        "v": 1452.1864,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2653,
+        "v": 1514.8252,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2943,
+        "v": 1571.771,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3233,
+        "v": 1622.6367,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3523,
+        "v": 1667.1497,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3813,
+        "v": 1705.1648,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4103,
+        "v": 1736.6766,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4393,
+        "v": 1761.8325,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4683,
+        "v": 1780.9454,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4973,
+        "v": 1794.5064,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5263,
+        "v": 1803.1973,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5553,
+        "v": 1807.9038,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5843,
+        "v": 1809.7277,
+        "ease": "linear"
+       },
+       {
+        "t": 27.6133,
+        "v": 1810.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 26.6333,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7433,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3233,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4333,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 26.63333,
+       "to": 27.43333
+      }
+     ],
+     "z": 50
+    }
+   ]
+  },
+  {
+   "id": "receipts",
+   "region": {
+    "x": 3620,
+    "y": 0,
+    "width": 2600,
+    "height": 1200
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "head-3-0",
+     "src": "episodes/11-astra-6-3-codex/assets/head.png",
+     "x": 491,
+     "y": 78,
+     "width": 1058.0,
+     "height": 139.0,
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 27.4333,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.8233,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 27.9433,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 28.4333,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 27.423333333333332
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "bill0-3-1",
+     "src": "episodes/11-astra-6-3-codex/assets/bill0.png",
+     "x": 439,
+     "y": 206,
+     "width": 418.0,
+     "height": 486.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 27.7533,
+        "v": -19,
+        "ease": "linear"
+       },
+       {
+        "t": 29.37,
+        "v": -3,
+        "ease": "linear"
+       },
+       {
+        "t": 29.63,
+        "v": -5,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 27.7533,
+        "v": -386,
+        "ease": "linear"
+       },
+       {
+        "t": 29.25,
+        "v": 19,
+        "ease": "linear"
+       },
+       {
+        "t": 29.47,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 27.743333333333332
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 27.7533,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.9733,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "price0-3-2",
+     "src": "episodes/11-astra-6-3-codex/assets/price0.png",
+     "x": 453,
+     "y": 357,
+     "width": 387.0,
+     "height": 187.0,
+     "rotate": -5,
+     "wipe": {
+      "keys": [
+       {
+        "t": 29.27,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 29.5898,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 29.6882,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 30.09,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 29.259999999999998
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "bar0",
+     "x": 491.0,
+     "y": 525.0,
+     "width": 58.0,
+     "height": 32.0,
+     "viewBox": "491.0 525.0 58.0 32.0",
+     "paths": [
+      {
+       "d": "M507 541 L533 541",
+       "stroke": "#16877A",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 29.9,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 30.65,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "bill1-3-4",
+     "src": "episodes/11-astra-6-3-codex/assets/bill1.png",
+     "x": 787,
+     "y": 188,
+     "width": 418.0,
+     "height": 486.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 31.21,
+        "v": -13,
+        "ease": "linear"
+       },
+       {
+        "t": 31.81,
+        "v": 3,
+        "ease": "linear"
+       },
+       {
+        "t": 32.07,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 31.21,
+        "v": -386,
+        "ease": "linear"
+       },
+       {
+        "t": 31.69,
+        "v": 19,
+        "ease": "linear"
+       },
+       {
+        "t": 31.91,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 31.2
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 31.21,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 31.43,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "price1-3-5",
+     "src": "episodes/11-astra-6-3-codex/assets/price1.png",
+     "x": 801,
+     "y": 339,
+     "width": 387.0,
+     "height": 187.0,
+     "rotate": 1,
+     "wipe": {
+      "keys": [
+       {
+        "t": 31.71,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 32.0298,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 32.1282,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 32.53,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 31.7
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "bar1",
+     "x": 839.0,
+     "y": 507.0,
+     "width": 113.0,
+     "height": 32.0,
+     "viewBox": "839.0 507.0 113.0 32.0",
+     "paths": [
+      {
+       "d": "M855 523 L936 523",
+       "stroke": "#DB9139",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 32.34,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 33.09,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "dim1",
+     "x": 803.0,
+     "y": 200.0,
+     "width": 382.0,
+     "height": 464.0,
+     "viewBox": "803.0 200.0 382.0 464.0",
+     "paths": [
+      {
+       "d": "M819 216 L1169 216 L1169 648 L819 648 Z",
+       "stroke": "#223A38",
+       "strokeWidth": 1,
+       "linecap": "round",
+       "linejoin": "round",
+       "fill": "#223A38"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 36.47,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 0.27,
+        "ease": "linear"
+       },
+       {
+        "t": 38.62,
+        "v": 0.24,
+        "ease": "linear"
+       },
+       {
+        "t": 39.05,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "bill2-3-8",
+     "src": "episodes/11-astra-6-3-codex/assets/bill2.png",
+     "x": 1129,
+     "y": 222,
+     "width": 418.0,
+     "height": 486.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 34.15,
+        "v": -8,
+        "ease": "linear"
+       },
+       {
+        "t": 34.75,
+        "v": 8,
+        "ease": "linear"
+       },
+       {
+        "t": 35.01,
+        "v": 6,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 34.15,
+        "v": -386,
+        "ease": "linear"
+       },
+       {
+        "t": 34.63,
+        "v": 19,
+        "ease": "linear"
+       },
+       {
+        "t": 34.85,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 34.14
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 34.15,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 34.37,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "price2-3-9",
+     "src": "episodes/11-astra-6-3-codex/assets/price2.png",
+     "x": 1143,
+     "y": 373,
+     "width": 387.0,
+     "height": 187.0,
+     "rotate": 6,
+     "wipe": {
+      "keys": [
+       {
+        "t": 34.65,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 34.9698,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 35.0682,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 35.47,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 34.64
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "bar2",
+     "x": 1181.0,
+     "y": 541.0,
+     "width": 316.0,
+     "height": 32.0,
+     "viewBox": "1181.0 541.0 316.0 32.0",
+     "paths": [
+      {
+       "d": "M1197 557 L1481 557",
+       "stroke": "#C64327",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 35.28,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 36.03,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "dim2",
+     "x": 1145.0,
+     "y": 234.0,
+     "width": 382.0,
+     "height": 464.0,
+     "viewBox": "1145.0 234.0 382.0 464.0",
+     "paths": [
+      {
+       "d": "M1161 250 L1511 250 L1511 682 L1161 682 Z",
+       "stroke": "#223A38",
+       "strokeWidth": 1,
+       "linecap": "round",
+       "linejoin": "round",
+       "fill": "#223A38"
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 36.47,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 0.27,
+        "ease": "linear"
+       },
+       {
+        "t": 38.62,
+        "v": 0.24,
+        "ease": "linear"
+       },
+       {
+        "t": 39.05,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "clip-3-12",
+     "src": "episodes/11-astra-6-3-codex/assets/clip.png",
+     "x": 440,
+     "y": 131,
+     "width": 168.0,
+     "height": 178.0,
+     "rotate": -13,
+     "show": [
+      {
+       "from": 28.273333333333333
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 28.2833,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 28.5933,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 28.7433,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "winner",
+     "x": 455.7,
+     "y": 340.6,
+     "width": 383.59999999999997,
+     "height": 222.29999999999995,
+     "viewBox": "455.7 340.6 383.59999999999997 222.29999999999995",
+     "paths": [
+      {
+       "d": "M616.6 358.5 L644.1 360.4 L672.3 360.4 L700.3 362.1 L723.9 371.8 L751.9 377.9 L772.9 389.6 L788.3 398.8 L800.2 411.6 L816.6 427.7 L813.1 441.9 L823.3 457.0 L812.0 472.0 L802.0 486.1 L793.3 500.2 L775.2 511.6 L755.3 523.1 L733.0 529.7 L710.0 539.0 L681.9 541.3 L653.8 546.9 L625.8 543.4 L596.9 542.4 L569.2 535.5 L544.8 529.0 L526.4 518.8 L503.3 508.1 L491.6 494.3 L485.6 479.5 L471.7 465.1 L476.4 450.0 L473.9 434.7 L484.7 420.3 L495.2 405.6 L510.9 394.2 L530.6 384.7 L555.6 372.6 L576.1 366.0 L605.1 363.5 L632.8 356.6 L661.3 359.1",
+       "stroke": "#C74026",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 36.3,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 37.16,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "stamp-3-14",
+     "src": "episodes/11-astra-6-3-codex/assets/stamp.png",
+     "x": 477,
+     "y": 524,
+     "width": 383.0,
+     "height": 160.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 37.3,
+        "v": 6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.62,
+        "v": -12,
+        "ease": "linear"
+       },
+       {
+        "t": 37.85,
+        "v": -9,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 37.29
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 37.3,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 37.61,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 37.76,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "ok",
+     "x": 677.0,
+     "y": 491.0,
+     "width": 152.0,
+     "height": 140.0,
+     "viewBox": "677.0 491.0 152.0 140.0",
+     "paths": [
+      {
+       "d": "M693 571 L736 615 L813 507",
+       "stroke": "#087A68",
+       "strokeWidth": 12,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 37.67,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 38.25,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1451 @@
+{
+ "metrics": {
+  "words": 1819,
+  "transcriptWords": 1840,
+  "missing": 0,
+  "replaced": 18,
+  "extra": 3,
+  "missingRate": 0,
+  "replacedRate": 0.009895547003848268,
+  "extraRate": 0.0016304347826086956,
+  "longestInterpolationWords": 0,
+  "longestInterpolationSeconds": 0
+ },
+ "byParagraph": [
+  {
+   "id": "P01",
+   "words": 25,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P02",
+   "words": 17,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P03",
+   "words": 39,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P04",
+   "words": 47,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P05",
+   "words": 33,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P06",
+   "words": 53,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.03773584905660377,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P07",
+   "words": 47,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P08",
+   "words": 40,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P09",
+   "words": 73,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P10",
+   "words": 57,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 1,
+   "missingRate": 0,
+   "replacedRate": 0.017543859649122806,
+   "extraRate": 0.017543859649122806,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P11",
+   "words": 70,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 1,
+   "missingRate": 0,
+   "replacedRate": 0.014285714285714285,
+   "extraRate": 0.014285714285714285,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P12",
+   "words": 19,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.05263157894736842,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P13",
+   "words": 57,
+   "missing": 0,
+   "replaced": 2,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.03508771929824561,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P14",
+   "words": 53,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P15",
+   "words": 55,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P16",
+   "words": 33,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P17",
+   "words": 17,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P18",
+   "words": 43,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.023255813953488372,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P19",
+   "words": 28,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P20",
+   "words": 47,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P21",
+   "words": 46,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.021739130434782608,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P22",
+   "words": 40,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.025,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P23",
+   "words": 43,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P24",
+   "words": 45,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.022222222222222223,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P25",
+   "words": 57,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P26",
+   "words": 66,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P27",
+   "words": 51,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.0196078431372549,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P28",
+   "words": 48,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P29",
+   "words": 42,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P30",
+   "words": 67,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P31",
+   "words": 26,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P32",
+   "words": 50,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.02,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P33",
+   "words": 42,
+   "missing": 0,
+   "replaced": 3,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.07142857142857142,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P34",
+   "words": 75,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 1,
+   "missingRate": 0,
+   "replacedRate": 0.013333333333333334,
+   "extraRate": 0.013333333333333334,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P35",
+   "words": 41,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P36",
+   "words": 44,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P37",
+   "words": 43,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P38",
+   "words": 35,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P39",
+   "words": 39,
+   "missing": 0,
+   "replaced": 1,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0.02564102564102564,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P40",
+   "words": 27,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  },
+  {
+   "id": "P41",
+   "words": 39,
+   "missing": 0,
+   "replaced": 0,
+   "extra": 0,
+   "missingRate": 0,
+   "replacedRate": 0,
+   "extraRate": 0,
+   "longestInterpolationWords": 0,
+   "longestInterpolationSeconds": 0
+  }
+ ],
+ "failures": [],
+ "interpolations": [],
+ "changes": [
+  {
+   "kind": "split",
+   "script": 179,
+   "spoken": 179,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P06",
+   "expected": [
+    "sixty-four."
+   ],
+   "heard": [
+    {
+     "text": "sixty",
+     "start": 60.62,
+     "end": 60.89
+    },
+    {
+     "text": "four",
+     "start": 60.89,
+     "end": 61.16
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 187,
+   "spoken": 188,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P06",
+   "expected": [
+    "sixty-four"
+   ],
+   "heard": [
+    {
+     "text": "sixty",
+     "start": 64.2,
+     "end": 64.47
+    },
+    {
+     "text": "four",
+     "start": 64.47,
+     "end": 64.74
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 204,
+   "spoken": 206,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P06",
+   "expected": [
+    "cost"
+   ],
+   "heard": [
+    {
+     "text": "costs",
+     "start": 69.94,
+     "end": 70.32
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 212,
+   "spoken": 214,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P06",
+   "expected": [
+    "cost"
+   ],
+   "heard": [
+    {
+     "text": "costs",
+     "start": 71.88,
+     "end": 72.16
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 359,
+   "spoken": 361,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P09",
+   "expected": [
+    "twenty-seven"
+   ],
+   "heard": [
+    {
+     "text": "twenty",
+     "start": 124.08,
+     "end": 124.28
+    },
+    {
+     "text": "seven",
+     "start": 124.28,
+     "end": 124.48
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 365,
+   "spoken": 368,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P09",
+   "expected": [
+    "runner-up,"
+   ],
+   "heard": [
+    {
+     "text": "runner",
+     "start": 126.36,
+     "end": 126.56
+    },
+    {
+     "text": "-up,",
+     "start": 126.56,
+     "end": 126.88
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 373,
+   "spoken": 377,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P09",
+   "expected": [
+    "fifty-nine."
+   ],
+   "heard": [
+    {
+     "text": "fifty",
+     "start": 129.06,
+     "end": 129.29
+    },
+    {
+     "text": "nine",
+     "start": 129.29,
+     "end": 129.52
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 393,
+   "spoken": 398,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P10",
+   "expected": [],
+   "heard": [
+    {
+     "text": "up,",
+     "start": 137.2,
+     "end": 137.24
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 421,
+   "spoken": 427,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P10",
+   "expected": [
+    "tests"
+   ],
+   "heard": [
+    {
+     "text": "test",
+     "start": 146.5,
+     "end": 146.74
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 471,
+   "spoken": 477,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P11",
+   "expected": [],
+   "heard": [
+    {
+     "text": "but",
+     "start": 163,
+     "end": 163.38
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 475,
+   "spoken": 482,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P11",
+   "expected": [
+    "wander,"
+   ],
+   "heard": [
+    {
+     "text": "wonder,",
+     "start": 164.12,
+     "end": 164.46
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 501,
+   "spoken": 508,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P12",
+   "expected": [
+    "Okay,"
+   ],
+   "heard": [
+    {
+     "text": "Ok,",
+     "start": 172.52,
+     "end": 173.08
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 547,
+   "spoken": 554,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P13",
+   "expected": [
+    "Shameem"
+   ],
+   "heard": [
+    {
+     "text": "Shamim",
+     "start": 190.56,
+     "end": 191
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 551,
+   "spoken": 558,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P13",
+   "expected": [
+    "asked"
+   ],
+   "heard": [
+    {
+     "text": "asks",
+     "start": 191.74,
+     "end": 192.32
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 636,
+   "spoken": 643,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P15",
+   "expected": [
+    "cross-section"
+   ],
+   "heard": [
+    {
+     "text": "cross",
+     "start": 219.14,
+     "end": 219.34
+    },
+    {
+     "text": "section",
+     "start": 219.34,
+     "end": 219.74
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 737,
+   "spoken": 745,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P18",
+   "expected": [
+    "Ricouard"
+   ],
+   "heard": [
+    {
+     "text": "Ricord",
+     "start": 251.36,
+     "end": 251.88
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 804,
+   "spoken": 812,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P19",
+   "expected": [
+    "one-prompt"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 274.98,
+     "end": 275.22
+    },
+    {
+     "text": "prompt",
+     "start": 275.22,
+     "end": 275.6
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 879,
+   "spoken": 888,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P21",
+   "expected": [
+    "roads"
+   ],
+   "heard": [
+    {
+     "text": "road",
+     "start": 301.1,
+     "end": 301.3
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 911,
+   "spoken": 920,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P22",
+   "expected": [
+    "Mossmere."
+   ],
+   "heard": [
+    {
+     "text": "Mosmer.",
+     "start": 311.94,
+     "end": 312.4
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1015,
+   "spoken": 1024,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P24",
+   "expected": [
+    "Messi"
+   ],
+   "heard": [
+    {
+     "text": "messy",
+     "start": 345.96,
+     "end": 346.24
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1160,
+   "spoken": 1169,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P27",
+   "expected": [
+    "Schirano."
+   ],
+   "heard": [
+    {
+     "text": "Chirano.",
+     "start": 395.3,
+     "end": 395.78
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1193,
+   "spoken": 1202,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P27",
+   "expected": [
+    "twenty-four"
+   ],
+   "heard": [
+    {
+     "text": "twenty",
+     "start": 404.22,
+     "end": 404.42
+    },
+    {
+     "text": "four",
+     "start": 404.42,
+     "end": 404.62
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1263,
+   "spoken": 1273,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P29",
+   "expected": [
+    "twenty-four"
+   ],
+   "heard": [
+    {
+     "text": "twenty",
+     "start": 429,
+     "end": 429.23
+    },
+    {
+     "text": "four",
+     "start": 429.23,
+     "end": 429.46
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1331,
+   "spoken": 1342,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P30",
+   "expected": [
+    "forty-four"
+   ],
+   "heard": [
+    {
+     "text": "forty",
+     "start": 451.66,
+     "end": 451.88
+    },
+    {
+     "text": "four",
+     "start": 451.88,
+     "end": 452.1
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1335,
+   "spoken": 1347,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P30",
+   "expected": [
+    "sixty-seven"
+   ],
+   "heard": [
+    {
+     "text": "sixty",
+     "start": 452.9,
+     "end": 453.18
+    },
+    {
+     "text": "seven",
+     "start": 453.18,
+     "end": 453.46
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1344,
+   "spoken": 1357,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P30",
+   "expected": [
+    "twenty-four"
+   ],
+   "heard": [
+    {
+     "text": "twenty",
+     "start": 456.38,
+     "end": 456.6
+    },
+    {
+     "text": "four",
+     "start": 456.6,
+     "end": 456.82
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1354,
+   "spoken": 1368,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P30",
+   "expected": [
+    "seventy-eight"
+   ],
+   "heard": [
+    {
+     "text": "seventy",
+     "start": 460.06,
+     "end": 460.344
+    },
+    {
+     "text": "eight",
+     "start": 460.344,
+     "end": 460.628
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1393,
+   "spoken": 1408,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P32",
+   "expected": [
+    "director-style"
+   ],
+   "heard": [
+    {
+     "text": "director",
+     "start": 473.74,
+     "end": 474.1
+    },
+    {
+     "text": "style",
+     "start": 474.1,
+     "end": 474.44
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1396,
+   "spoken": 1412,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P32",
+   "expected": [
+    "thirty-second,"
+   ],
+   "heard": [
+    {
+     "text": "thirty",
+     "start": 475.26,
+     "end": 475.54
+    },
+    {
+     "text": "second",
+     "start": 475.54,
+     "end": 475.94
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1397,
+   "spoken": 1414,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P32",
+   "expected": [
+    "one-take"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 475.94,
+     "end": 476.22
+    },
+    {
+     "text": "take",
+     "start": 476.22,
+     "end": 476.44
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1414,
+   "spoken": 1432,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P32",
+   "expected": [
+    "oh"
+   ],
+   "heard": [
+    {
+     "text": "hundred",
+     "start": 481.78,
+     "end": 481.9
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1442,
+   "spoken": 1460,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P33",
+   "expected": [
+    "a"
+   ],
+   "heard": [
+    {
+     "text": "one",
+     "start": 491.12,
+     "end": 491.32
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1444,
+   "spoken": 1462,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P33",
+   "expected": [
+    "thousand"
+   ],
+   "heard": [
+    {
+     "text": "zero",
+     "start": 491.52,
+     "end": 492.02
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1453,
+   "spoken": 1471,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P33",
+   "expected": [
+    "director's"
+   ],
+   "heard": [
+    {
+     "text": "director",
+     "start": 494.38,
+     "end": 494.74
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1515,
+   "spoken": 1533,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P34",
+   "expected": [
+    "self-check"
+   ],
+   "heard": [
+    {
+     "text": "self",
+     "start": 516.02,
+     "end": 516.3
+    },
+    {
+     "text": "-check",
+     "start": 516.3,
+     "end": 516.54
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1544,
+   "spoken": 1563,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P34",
+   "expected": [],
+   "heard": [
+    {
+     "text": "type",
+     "start": 525.9,
+     "end": 526.12
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1544,
+   "spoken": 1564,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P34",
+   "expected": [
+    "Taipei,"
+   ],
+   "heard": [
+    {
+     "text": "A,",
+     "start": 526.12,
+     "end": 526.38
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 1717,
+   "spoken": 1737,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P39",
+   "expected": [
+    "jargon-heavy"
+   ],
+   "heard": [
+    {
+     "text": "jargon",
+     "start": 582.56,
+     "end": 582.88
+    },
+    {
+     "text": "-heavy",
+     "start": 582.88,
+     "end": 583.1
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1735,
+   "spoken": 1756,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P39",
+   "expected": [
+    "the"
+   ],
+   "heard": [
+    {
+     "text": "a",
+     "start": 589.22,
+     "end": 589.32
+    }
+   ]
+  }
+ ],
+ "reflowed": [
+  "“GPT six point three Astra is here!",
+  "Please forgive us for the last model.",
+  "We are so back.”",
+  "Sam Altman, apologizing for his own model.",
+  "Developers called six point two the worst launch ever.",
+  "So why might they switch back to Codex?",
+  "Six point two wasn't dumb.",
+  "Its scores were high.",
+  "The problem was working with it.",
+  "It felt like a support agent who just wants to hang up: it skimmed your files, stopped halfway, and said the job was done.",
+  "Its replies were so clipped they skipped the context, cold and hard to follow, and it burned through your usage fast.",
+  "VentureBeat reported the backlash from power users, and Sam Altman himself admitted they still had work to do to make the model easier to work with.",
+  "So this time, the question isn't just “is it smarter?”",
+  "It's “can you stand working with it?”",
+  "Let's get the numbers out of the way first, because a couple of them are strange.",
+  "On Artificial Analysis, an independent leaderboard that blends many tests into one intelligence score, six point three gets sixty-four.",
+  "Anthropic's Claude Fable five point two gets sixty-four point eight.",
+  "So Astra actually loses, by a hair.",
+  "But running that same set of tests cost Astra about a quarter of what it cost Fable.",
+  "Then there's Terminal Bench, which is closer to real work.",
+  "The AI gets dropped into an actual computer, runs its own commands, chases down the problem, and has to fix the whole system.",
+  "Six point three passed more tasks than both Fable and Opus five point five.",
+  "And the bill per solved task?",
+  "About four point four dollars for Astra.",
+  "Around fourteen for Opus five point five.",
+  "Close to fifty for Fable.",
+  "Same job, a fraction of the cost.",
+  "For Codex users, your usage just lasts longer.",
+  "Still, benchmarks are exams.",
+  "What about a real codebase?",
+  "Developer Theo took a batch of real open issues from their own project and handed them to the top models at once.",
+  "In the first round, six point three cost about half as much as Fable or Opus five point five.",
+  "And it was twice as fast.",
+  "One hour twenty-seven minutes to fix everything.",
+  "The runner-up, Opus five point five, took two hours fifty-nine.",
+  "Here's the interesting part.",
+  "Astra isn't faster because it computes faster.",
+  "It's faster because it knows when to stop.",
+  "Long test runs wait until the code is actually ready.",
+  "Lots of agents rerun the entire test suite after every tiny edit.",
+  "A small change only needs the tests it touches, or one full run at the end.",
+  "Now the price tag, which looks backwards.",
+  "On the A P I, six point three costs the same as six point two: eight dollars per million input tokens, forty dollars per million output.",
+  "That's about double Opus five point five.",
+  "But because it doesn't wander, it spends far fewer tokens, so the finished job is cheaper.",
+  "Cheaper and faster on the same work.",
+  "That's the real headline of the numbers.",
+  "Okay, enough numbers.",
+  "Let's see what it builds, starting with three D, where people's tests looked the most impressive.",
+  "San Francisco once had a giant indoor saltwater bathhouse called Sutro Baths.",
+  "It burned down in nineteen sixty-six, and almost no footage survives.",
+  "Just old photos.",
+  "Sharif Shameem at Open AI asked six point three to rebuild it, with just two prompts.",
+  "First: rebuild Sutro Baths.",
+  "Second: keep going until it looks as real as the photos.",
+  "Astra went and gathered hundreds of old photos and original architectural drawings.",
+  "Then it built the whole place, piece by piece, in Blender, the free three D software, and rendered it out in four K.",
+  "This is not a video model guessing pixels.",
+  "Every wall you see is a real three D model.",
+  "Next, YouTuber Matthew Berman built a cross-section of a New York block, sliced open like a cake.",
+  "On top, a rainy street.",
+  "Below, a subway station.",
+  "Cars stop at red lights, then turn.",
+  "When a train pulls in, people on the platform board.",
+  "As the view rotates, reflections on the wet road move with it.",
+  "To be fair, it didn't land in one shot.",
+  "The first version took two minutes and was a static model that didn't move.",
+  "Matthew then asked for rotation, zoom, and more realistic detail.",
+  "If this is saving you time, subscribe.",
+  "I break down one AI tool like this every week.",
+  "Third, Thomas Ricouard built a Paris metro simulator with all sixteen lines: real tracks and stations, live train data, and you can ride along or drive.",
+  "Even the sound is close, because it listened to Paris metro recordings and watched videos for reference.",
+  "French commenters had one complaint: it's way too clean to be the Paris metro.",
+  "The creator agreed, and added, not enough people either.",
+  "But that's a one-prompt fix.",
+  "Second group: interactive sandboxes and simulated worlds, where the logic underneath matters as much as the visuals.",
+  "Matthew Berman again, with a model train simulator.",
+  "The prompt was three lines, on purpose: the shorter the prompt, the more you see what the AI decided on its own.",
+  "It set the scene on a garage workbench and blurred the clutter behind it for depth of field.",
+  "Drop a house onto the board, and the roads connect to it by themselves.",
+  "Switching camera angles still lags a little, but from three lines, that's a lot.",
+  "Then Ethan Mollick, a professor at Wharton, built a fantasy town called Mossmere.",
+  "Halfway through, Astra tried to cut a corner and hand in pictures from an image generator.",
+  "Mollick stopped it and told it to write everything in code.",
+  "So every house, and every whale floating across the sky, is drawn in code.",
+  "Townspeople have jobs, relationships, and quests, and the town slowly evolves.",
+  "The art hangs together, the music fits, and the rain sounds real.",
+  "It feels like a finished game.",
+  "Third group: video plus sound.",
+  "Six point three can now write its own sound effects and music, and it can listen to audio and watch video.",
+  "Someone gave it a clip of a Messi goal against Egypt and asked what went wrong in the defense.",
+  "It graded every defender, drew arrows on the frames, measured distances, narrated it, and even wrote a piano score.",
+  "Thirty minutes, start to finish.",
+  "That used to take an analysis tool, an editing app, and a music search.",
+  "Whether the tactics are right is for football fans to judge, but it plays like a real match breakdown.",
+  "Another one: a three D animation of a canoe caught in a storm at sea, made in one go in eighteen minutes.",
+  "Thunder, lightning, ambient sound, and at the end, the paddlers tip into the water.",
+  "It runs live in the browser, no video model.",
+  "The capsize and waves feel real.",
+  "The only unreal part: the lamp on the boat stays perfectly upright the whole time.",
+  "Then there's Linea G T, a racing game by Pietro Schirano.",
+  "The last line of the prompt: your job is not just to match the state of the art.",
+  "It's to surpass it.",
+  "Astra took that literally.",
+  "It ran on its own for twenty-four hours and burned about one billion tokens.",
+  "Nobody hit the brakes, and it didn't drift or break the project.",
+  "Out came a complete game: career mode, driving license tests, and tire wear in endurance races.",
+  "As Pietro put it, let it run, go to sleep, and wake up to a P S three level game.",
+  "That run used the new Persistent Mode.",
+  "You give Codex a time budget, say twenty-four hours.",
+  "It keeps questioning its own approach and carries each lesson into the next attempt.",
+  "Round after round it improves, and if it finishes early, it stops.",
+  "Open AI's goal is to unhook you from the screen: hand off a big task before you leave work, and check it in the morning.",
+  "On a set of very hard math problems, at maximum reasoning, the model thought for forty-four minutes and got sixty-seven percent right.",
+  "With Persistent Mode and up to twenty-four hours, it worked for thirteen hours, then stopped, at seventy-eight point five percent.",
+  "One warning from Open AI: this mode eats a lot of tokens, so your usage drains fast.",
+  "Save it for jobs that genuinely need the time.",
+  "In another test, a creator gave it a single director-style prompt: a thirty-second, one-take opening shot.",
+  "Start in space, dive through the clouds down to Taipei, sweep past Taipei one oh one, into rainy neon streets, and stop at the door of a convenience store.",
+  "Music and ambient sound included.",
+  "To keep it from coasting, the prompt said a hundred thousand people would watch: hold yourself to a film director's standard, check every section, and only hand it in when it's ready for the big screen.",
+  "Astra finished in about twenty minutes.",
+  "It's no Hollywood opener, but it's solid.",
+  "Again, no video model: it wrote a C plus plus program that computed the shot frame by frame, and synthesized the music and ambience in code.",
+  "The best part: it took the self-check seriously.",
+  "Its project folder still held a checking tool it wrote to scan the frames for problems.",
+  "It did cheat a little.",
+  "The streets are generic, not real Taipei, and the store is made up.",
+  "But cool demos were never the issue.",
+  "Six point two could build things, and it scored high.",
+  "What people couldn't stand was working with it every day.",
+  "So the real test is this: did six point three fix the old habits?",
+  "Ethan Mollick, who studies how AI changes work and education and wrote a book on working with AI, opened a post on six point three by saying it's far easier to steer than six point two, and much more pleasant.",
+  "Three changes stand out.",
+  "One: quitting halfway.",
+  "Six point two often said it was done when it wasn't.",
+  "When six point three says it's done, it's done.",
+  "One developer even said that if six point three says the code is ready to merge, they'll just merge it.",
+  "Two: giving up when stuck.",
+  "Six point two would hit a wall, throw up its hands, and toss the problem back at you.",
+  "Six point three is more likely to find its own way around.",
+  "Three: the terse, jargon-heavy replies.",
+  "Six point two couldn't even explain clearly what it had changed.",
+  "Six point three leads with the conclusion, stays clear without rambling, and has a bit of personality instead of that cold machine tone.",
+  "So yes, this upgrade feels sincere.",
+  "Smarter, and also cheaper and easier to talk to.",
+  "So far, there's no obvious trade-off.",
+  "Codex is out of the doghouse.",
+  "But the most accurate benchmark is still your own work.",
+  "After this video, give it one task you do every day, see if anything changes, and tell me in the comments what you think of Astra six point three."
+ ],
+ "anchors": []
+}

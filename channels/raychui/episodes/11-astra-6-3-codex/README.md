@@ -15,4 +15,13 @@
 | 01-D | [中英对照审稿](中英对照审稿.md)、[英文配音稿](英文配音稿.txt)、[口播拼写映射表](口播拼写映射表.md) |
 | 02-1a | [定调设计稿](storyboard/design-plan.md)、[小样逐拍](storyboard/storyboard-sample.json) |
 
-阶段 1 未跑 TTS、未渲染；小样逐拍的时刻为按 180 词/分的估算，配音后由阶段 2 按逐词时间表重锚。
+## 阶段 2 复现
+
+- 整轨用频道 Qwen 环境执行 `录音/make_narration.py --extra P11:3,P13:2 --force P11:2,P13:2`，再执行 `录音/finalize.py`。见 [旁白时间表](旁白时间表.md)、[抽查](逐词抽查.md)、[对齐质量](对齐质量报告/align-report.md)。
+- 配置频道媒体根与临时目录，使用带 numpy、Pillow 的频道环境按顺序执行 scripts 下的 voice_master.py、ending.py、desk.py、foley.py 和 build.py。保留 data/words.json 对齐原文，data/captions.json 只做显示词转换。
+- 小样数据在 sample/data。按 yt-render 传入本期 media.sha256 和频道媒体根，底座出片后执行 `scripts/mix.py sample/data 原始.mp4 小样.mp4`。逐拍 lint 的拼样词表在 `$RAYCHUI_TMP/ep11-gate/work/words-spoken.json`。草图用队列运行 scripts/previz.py，读取本期小样动作缓存。
+- P08 起点 89.910 秒，分隔卡按整秒显示 01:29。小样截到 cost，整轨保留 P08 末句，B12 点头预留给整片。当前只做定调，尚未批准整片。
+
+### 转写复核
+
+P11 第一条漏了一次 cheaper，改用第二条。P13 换用第二条后带稿转写为 asked，整轨仍听成 asks。P35 带稿转写只认出末句，无提示分段及整轨均识别完整。Mossmere 转写有 Mossmer、Mosmer 两种拼法，带稿一致。Opus 5.5 曾被分段识别成美元，整轨和带稿均识别为版本。GPT-6.3 Astra、Codex、Sam Altman、Artificial Analysis、Terminal-Bench、Claude Fable 5.2、Sutro Baths、Linea GT、Persistent Mode 的词序通过交叉核对。上述为自动转写证据，不能替代听审。

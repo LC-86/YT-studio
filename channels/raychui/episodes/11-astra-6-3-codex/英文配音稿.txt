@@ -1,6 +1,6 @@
 “GPT six point three Astra is here! Please forgive us for the last model. We are so back.” Sam Altman, apologizing for his own model.
 
-Last month, developers called six point two the worst launch ever. So why are they switching back to Codex?
+Developers called six point two the worst launch ever. So why might they switch back to Codex?
 
 Six point two wasn't dumb. Its scores were high. The problem was working with it. It felt like a support agent who just wants to hang up: it skimmed your files, stopped halfway, and said the job was done.
 
@@ -24,7 +24,7 @@ Okay, enough numbers. Let's see what it builds, starting with three D, where peo
 
 San Francisco once had a giant indoor saltwater bathhouse called Sutro Baths. It burned down in nineteen sixty-six, and almost no footage survives. Just old photos. Sharif Shameem at Open AI asked six point three to rebuild it, with just two prompts. First: rebuild Sutro Baths. Second: keep going until it looks as real as the photos.
 
-Astra went and gathered hundreds of old photos and original architectural drawings. Then it built the whole place, piece by piece, in Blender, the free three D software, and rendered it out in four K. This is not a video model guessing pixels. Every wall you see is a real three D model. Honestly, in places it looks sharper than G T A six.
+Astra went and gathered hundreds of old photos and original architectural drawings. Then it built the whole place, piece by piece, in Blender, the free three D software, and rendered it out in four K. This is not a video model guessing pixels. Every wall you see is a real three D model.
 
 Next, YouTuber Matthew Berman built a cross-section of a New York block, sliced open like a cake. On top, a rainy street. Below, a subway station. Cars stop at red lights, then turn. When a train pulls in, people on the platform board. As the view rotates, reflections on the wet road move with it.
 
