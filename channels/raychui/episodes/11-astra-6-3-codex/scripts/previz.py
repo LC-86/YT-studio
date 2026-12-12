@@ -77,10 +77,10 @@ def sheet():
         def box(a,b,w,h,c):d.rounded_rectangle((x+a,y+b,x+a+w,y+b+h),7,c,ink,4)
         def dot(a,b,r,c):d.ellipse((x+a-r,y+b-r,x+a+r,y+b+r),c,ink,5)
         if j==0:
-            pic(im,'memo',x-240,y-128,440);pic(im,'sorry',x-210,y-73,395);pic(im,'phone',x-8,y+8,251)
+            pic(im,'racePrint',x-110,y-87,295);pic(im,'samFull',x-212,y-120,178);pic(im,'phone',x+8,y+19,197)
         elif j==1:
             for i in range(3):
-                pic(im,'bill'+str(i),x-242+148*i,y-100+i*9,169)
+                pic(im,'receipt'+str(i),x-242+148*i,y-100+i*9,169)
 
         elif j==2:
             for i,h in enumerate([93,118,83,124,99,119]):
@@ -113,9 +113,9 @@ def sheet():
     return im
 def window(j):return (*centers[j],810 if j!=6 else 1030)
 def animatic():
-    (G/'keyframes-v2').mkdir(parents=True,exist_ok=True)
+    (G/'keyframes-v3').mkdir(parents=True,exist_ok=True)
 
-    full=sheet();full.save(G/'keyframes-v2/08-panorama-sketch.png')
+    full=sheet();full.save(G/'keyframes-v3/08-panorama-sketch.png')
     if '--still' in sys.argv:return
     # 逐段移动构图草图，另叠真实动作库姿势，不生成整片底座画面。
     zdir=EP.parents[1]/'stage/.work/zig'

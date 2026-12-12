@@ -40,12 +40,12 @@
      "para": "P01",
      "at": "P01:^",
      "role": "铺垫",
-     "says": "道歉便签起手",
-     "viewer": "桌角已有骨架：空便签位、胶带、头像圆框空位、远处空工位牌",
-     "leaves": "—（首帧）",
+     "says": "真实 X 道歉帖",
+     "viewer": "完整原帖、赛车视频封面与互动栏",
+     "leaves": "保留原帖",
      "sketch": "sketches/B01.svg",
      "frame": {
-      "station": "道歉便签",
+      "station": "道歉剪报",
       "camera": "停住",
       "zigHeightPx": 610,
       "movedBy": null
@@ -61,15 +61,15 @@
      "visuals": [
       {
        "id": "note",
-       "what": "便签上逐字手写 Sam 原话第一句",
+       "what": "完整 X 卡片与赛车封面错落叠放，推近正文",
        "change": "出场",
        "how": "擦出",
        "at": "P01:^",
        "dur": 2.2,
        "process": true,
        "trigger": "z",
-       "asset": "新做：便签上逐字手写 Sam 原话第一句",
-       "note": "便签上逐字手写 Sam 原话第一句"
+       "asset": "新做：完整 X 卡片与赛车封面错落叠放，推近正文",
+       "note": "完整 X 卡片与赛车封面错落叠放，推近正文"
       }
      ],
      "sfx": []
@@ -80,11 +80,11 @@
      "at": "P01:forgive",
      "role": "举例",
      "says": "Please forgive us",
-     "viewer": "这是老板在公开道歉",
-     "leaves": "第一句压暗 30%",
+     "viewer": "Sam 在公开道歉",
+     "leaves": "原文保留",
      "sketch": "sketches/B02.svg",
      "frame": {
-      "station": "道歉便签",
+      "station": "道歉剪报",
       "camera": "推近",
       "zigHeightPx": 610,
       "movedBy": "z"
@@ -100,15 +100,15 @@
      "visuals": [
       {
        "id": "q2",
-       "what": "引语第二句逐字写出，forgive 下划红线",
+       "what": "红线划过 Please forgive us",
        "change": "变化",
        "how": "序列帧",
        "at": "P01:forgive",
        "dur": 1.6,
        "process": true,
        "trigger": "z",
-       "asset": "新做：引语第二句逐字写出，forgive 下划红线",
-       "note": "引语第二句逐字写出，forgive 下划红线"
+       "asset": "新做：红线划过 Please forgive us",
+       "note": "红线划过 Please forgive us"
       }
      ],
      "sfx": []
@@ -119,11 +119,11 @@
      "at": "P01:We",
      "role": "结论",
      "says": "We are so back",
-     "viewer": "反差：道歉 + 宣布回归",
-     "leaves": "头像留在便签角",
+     "viewer": "原帖同时宣告回归",
+     "leaves": "原帖淡退",
      "sketch": "sketches/B03.svg",
      "frame": {
-      "station": "道歉便签",
+      "station": "道歉剪报",
       "camera": "推近",
       "zigHeightPx": 610,
       "movedBy": "z"
@@ -139,39 +139,39 @@
      "visuals": [
       {
        "id": "write",
-       "what": "手写 We are so back",
+       "what": "正文特写",
        "change": "出场",
        "how": "画出",
        "at": "P01:We",
        "dur": 0.65,
        "process": true,
        "trigger": "z",
-       "asset": "新做：手写 We are so back",
-       "note": "手写 We are so back"
+       "asset": "新做：正文特写",
+       "note": "正文特写"
       },
       {
        "id": "circle",
-       "what": "红笔把 We are so back 打圈两圈",
+       "what": "红圈圈住 We are so back",
        "change": "变化",
        "how": "圈出",
        "at": "P01:back",
        "dur": 0.9,
        "process": true,
        "trigger": "z",
-       "asset": "新做：红笔把 We are so back 打圈两圈",
-       "note": "红笔把 We are so back 打圈两圈"
+       "asset": "新做：红圈圈住 We are so back",
+       "note": "红圈圈住 We are so back"
       },
       {
        "id": "cap",
-       "what": "Sam Altman 署名配通用手绘头像",
+       "what": "小炸惊讶，强调原帖作者",
        "change": "出场",
        "how": "画出",
        "at": "P01:Sam",
        "dur": 1.4,
        "process": true,
        "trigger": "z",
-       "asset": "新做：Sam Altman 署名配通用手绘头像",
-       "note": "Sam Altman 署名配通用手绘头像"
+       "asset": "新做：小炸惊讶，强调原帖作者",
+       "note": "小炸惊讶，强调原帖作者"
       }
      ],
      "sfx": []
@@ -181,12 +181,12 @@
      "para": "P02",
      "at": "P02:^",
      "role": "提问",
-     "says": "被骂最糟发布",
-     "viewer": "6.2 被开发者骂成最糟发布",
-     "leaves": "便签退到画面左 1/3",
+     "says": "负面反馈",
+     "viewer": "两份真实出处",
+     "leaves": "叠压上张剪报",
      "sketch": "sketches/B04.svg",
      "frame": {
-      "station": "道歉便签→桌面",
+      "station": "道歉剪报→桌面",
       "camera": "跟走",
       "zigHeightPx": 610,
       "movedBy": "z"
@@ -203,27 +203,27 @@
      "visuals": [
       {
        "id": "worst",
-       "what": "WORST LAUNCH? 红笔逐笔写在便签旁撕边纸上",
+       "what": "Matt Shumer 原帖首句圈出 utterly unusable",
        "change": "出场",
        "how": "滑入",
        "at": "P02:worst",
        "dur": 1.2,
        "process": true,
        "trigger": "z",
-       "asset": "新做：WORST LAUNCH? 红笔逐笔写在便签旁撕边纸上",
-       "note": "WORST LAUNCH? 红笔逐笔写在便签旁撕边纸上"
+       "asset": "新做：Matt Shumer 原帖首句圈出 utterly unusable",
+       "note": "Matt Shumer 原帖首句圈出 utterly unusable"
       },
       {
        "id": "desk",
-       "what": "后拉露出中央空工位牌 + OUT OF OFFICE 挂牌",
+       "what": "VentureBeat 完整标题下划线",
        "change": "变化",
        "how": "序列帧",
        "at": "P02:^",
        "dur": 1.5,
        "process": true,
        "trigger": "z",
-       "asset": "新做：后拉露出中央空工位牌 + OUT OF OFFICE 挂牌",
-       "note": "后拉露出中央空工位牌 + OUT OF OFFICE 挂牌"
+       "asset": "新做：VentureBeat 完整标题下划线",
+       "note": "VentureBeat 完整标题下划线"
       }
      ],
      "sfx": []
@@ -233,9 +233,9 @@
      "para": "P02",
      "at": "P02:switch",
      "role": "过渡",
-     "says": "为什么转回 Codex",
-     "viewer": "全片悬念：为什么回 Codex",
-     "leaves": "WORST 便签压暗",
+     "says": "为什么可能回 Codex",
+     "viewer": "工位牌接小票",
+     "leaves": "红色印条",
      "sketch": "sketches/B05.svg",
      "frame": {
       "station": "桌面（接缝）",
@@ -255,27 +255,27 @@
      "visuals": [
       {
        "id": "seat",
-       "what": "Codex 工位牌被荧光黄笔划出问号；挂牌轻晃",
+       "what": "薄荷工位牌贴 OUT OF OFFICE",
        "change": "变化",
        "how": "序列帧",
        "at": "P02:switch",
        "dur": 1.0,
        "process": true,
        "trigger": "z",
-       "asset": "新做：Codex 工位牌被荧光黄笔划出问号；挂牌轻晃",
-       "note": "Codex 工位牌被荧光黄笔划出问号；挂牌轻晃"
+       "asset": "新做：薄荷工位牌贴 OUT OF OFFICE",
+       "note": "薄荷工位牌贴 OUT OF OFFICE"
       },
       {
        "id": "hook",
-       "what": "收银小票纸头从工位牌底下探出一截",
+       "what": "收银卷带出下一站",
        "change": "出场",
        "how": "画出",
        "at": "P02:Codex",
        "dur": 0.8,
        "process": true,
        "trigger": "z",
-       "asset": "新做：收银小票纸头从工位牌底下探出一截",
-       "note": "收银小票纸头从工位牌底下探出一截"
+       "asset": "新做：收银卷带出下一站",
+       "note": "收银卷带出下一站"
       }
      ],
      "sfx": []
@@ -285,9 +285,9 @@
      "para": "P03",
      "at": "P03:^",
      "role": "过渡",
-     "says": "6.2 并不笨",
-     "viewer": "一镜到底接缝：从工位牌沿桌面滑到听筒",
-     "leaves": "工位牌留在画外右侧",
+     "says": "6.2 的工作方式",
+     "viewer": "终端开始执行修复请求",
+     "leaves": "保留命令行",
      "sketch": "sketches/B06.svg",
      "frame": {
       "station": "桌面→听筒",
@@ -307,27 +307,27 @@
      "visuals": [
       {
        "id": "score",
-       "what": "便签上 high scores 小勾逐笔画出",
+       "what": "浅色 Codex CLI 敲出命令，显示文件与分支",
        "change": "出场",
        "how": "画出",
        "at": "P03:scores",
        "dur": 0.8,
        "process": true,
        "trigger": "z",
-       "asset": "新做：便签上 high scores 小勾逐笔画出",
-       "note": "便签上 high scores 小勾逐笔画出"
+       "asset": "新做：浅色 Codex CLI 敲出命令，显示文件与分支",
+       "note": "浅色 Codex CLI 敲出命令，显示文件与分支"
       },
       {
        "id": "phone",
-       "what": "老式听筒从便签下滑出，话筒线缠成问号",
+       "what": "显示已读文件数，听筒抬起",
        "change": "出场",
        "how": "画出",
        "at": "P03:working",
        "dur": 1.4,
        "process": true,
        "trigger": "z",
-       "asset": "新做：老式听筒从便签下滑出，话筒线缠成问号",
-       "note": "老式听筒从便签下滑出，话筒线缠成问号"
+       "asset": "新做：显示已读文件数，听筒抬起",
+       "note": "显示已读文件数，听筒抬起"
       }
      ],
      "sfx": []
@@ -337,9 +337,9 @@
      "para": "P03",
      "at": "P03:support",
      "role": "举例",
-     "says": "像只想挂电话的客服",
-     "viewer": "合作像跟敷衍的客服打交道",
-     "leaves": "问号线收短",
+     "says": "急于挂断",
+     "viewer": "客服在催结束",
+     "leaves": "光标闪烁",
      "sketch": "sketches/B07.svg",
      "frame": {
       "station": "听筒",
@@ -358,15 +358,15 @@
      "visuals": [
       {
        "id": "agent",
-       "what": "听筒抬高，红笔画出铃声后挂断",
+       "what": "听筒落下，终端等待下一行输出",
        "change": "出场",
        "how": "画出",
        "at": "P03:support",
        "dur": 1.2,
        "process": true,
        "trigger": "z",
-       "asset": "新做：听筒抬高，红笔画出铃声后挂断",
-       "note": "听筒抬高，红笔画出铃声后挂断"
+       "asset": "新做：听筒落下，终端等待下一行输出",
+       "note": "听筒落下，终端等待下一行输出"
       }
      ],
      "sfx": [
@@ -384,9 +384,9 @@
      "para": "P03",
      "at": "P03:skimmed",
      "role": "拆开",
-     "says": "三毛病第一张：做一半就交差",
-     "viewer": "看到 6.2 的第一个老毛病",
-     "leaves": "气泡压暗",
+     "says": "做一半就交差",
+     "viewer": "逐行把错误和红笔批注对上",
+     "leaves": "保留警告",
      "sketch": "sketches/B08.svg",
      "frame": {
       "station": "听筒",
@@ -405,39 +405,39 @@
      "visuals": [
       {
        "id": "t1",
-       "what": "撕条 skimmed files 从听筒里吐出贴到桌边",
+       "what": "文件读取统计引出 Skimmed files",
        "change": "出场",
        "how": "滑入",
        "at": "P03:skimmed",
        "dur": 0.7,
        "process": true,
        "trigger": "z",
-       "asset": "新做：撕条 skimmed files 从听筒里吐出贴到桌边",
-       "note": "撕条 skimmed files 从听筒里吐出贴到桌边"
+       "asset": "新做：文件读取统计引出 Skimmed files",
+       "note": "文件读取统计引出 Skimmed files"
       },
       {
        "id": "t2",
-       "what": "撕条 stopped halfway 叠压吐出",
+       "what": "diff 与测试警告引出 Stopped halfway",
        "change": "出场",
        "how": "滑入",
        "at": "P03:halfway",
        "dur": 0.7,
        "process": true,
        "trigger": "z",
-       "asset": "新做：撕条 stopped halfway 叠压吐出",
-       "note": "撕条 stopped halfway 叠压吐出"
+       "asset": "新做：diff 与测试警告引出 Stopped halfway",
+       "note": "diff 与测试警告引出 Stopped halfway"
       },
       {
        "id": "t3",
-       "what": "撕条 said it's done ✗ 叠压吐出，红叉逐笔",
+       "what": "直接在 Done 上画叉",
        "change": "出场",
        "how": "滑入",
        "at": "P03:was#2",
        "dur": 0.8,
        "process": true,
        "trigger": "z",
-       "asset": "新做：撕条 said it's done ✗ 叠压吐出，红叉逐笔",
-       "note": "撕条 said it's done ✗ 叠压吐出，红叉逐笔"
+       "asset": "新做：直接在 Done 上画叉",
+       "note": "直接在 Done 上画叉"
       }
      ],
      "sfx": []
@@ -448,8 +448,8 @@
      "at": "P08:^",
      "role": "提问",
      "says": "每解一题多少钱",
-     "viewer": "要看账单了",
-     "leaves": "—",
+     "viewer": "终端开始对账",
+     "leaves": "保留状态栏",
      "sketch": "sketches/B09.svg",
      "frame": {
       "station": "小票对账区",
@@ -469,27 +469,27 @@
      "visuals": [
       {
        "id": "clip",
-       "what": "长尾夹夹着三张空白发票，小炸拔出第一张",
+       "what": "Terminal-Bench 窗口与 PASS",
        "change": "出场",
        "how": "擦出",
        "at": "P08:^",
        "dur": 1.0,
        "process": true,
        "trigger": "z",
-       "asset": "新做：长尾夹夹着三张空白发票，小炸拔出第一张",
-       "note": "长尾夹夹着三张空白发票，小炸拔出第一张"
+       "asset": "新做：Terminal-Bench 窗口与 PASS",
+       "note": "Terminal-Bench 窗口与 PASS"
       },
       {
        "id": "q",
-       "what": "bill per solved task 手写在小票上",
+       "what": "命令进度条推进，带出三张小票",
        "change": "出场",
        "how": "擦出",
        "at": "P08:bill",
        "dur": 1.2,
        "process": true,
        "trigger": "z",
-       "asset": "新做：bill per solved task 手写在小票上",
-       "note": "bill per solved task 手写在小票上"
+       "asset": "新做：命令进度条推进，带出三张小票",
+       "note": "命令进度条推进，带出三张小票"
       }
      ],
      "sfx": [

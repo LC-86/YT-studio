@@ -155,66 +155,99 @@ was=next(w['start'] for w in reversed(P[3]) if norm(w['text'])=='was')
 prices=[at(8,k) for k in ['four','fourteen','fifty']]
 stamp=at(8,'fraction')
 page('inbox')
-add('memo',222,123,rot=-3,translateY=wiggle(0,0,bad,2,.62))
-pin(276,133,-24);add('pin',1130,72,rot=11)
-writeon('title',269,210,0,at(1,'please'))
-writeon('sorry',294,297,at(1,'please'),at(1,'us')+.25)
-trace('underline','M518 401 Q743 371 973 371',at(1,'us'),.52)
-writeon('last',310,398,at(1,'for'),we-.05)
-writeon('back',245,507,we,back+.13)
-trace('circle',ell(550,563,304,69),back+.13,.72)
-pop('source',883,508,sam,4)
-els[-1].update(width=370,height=145)
-# 便签翻到空白面，前一页的笔迹与署名一起收起。
-for item in els[3:]:
-    item['opacity']=keys((bad-.51,1),(bad-.12,0))
-add('worst',304,208,bad,'slide',3,rotate=keys((bad,-10),(bad+.44,5),(bad+.67,3)))
-writeon('badge',406,361,bad+.63,why,2)
-add('away',550,569,bad+1,'grow',rotate=wiggle(-3,bad+1,seam,2,.79))
-trace('worst-line','M384 309 Q686 321 1027 332',at(2,'worst'),.81)
-trace('ask',ell(695,445,304,97),why,1.21,8,'#15766D')
-writeon('roll',1051,462,why+.67,seam+.67,-5)
+# 原图坐标映射为纸面坐标。标注和旋转的剪报共用一个中心。
+def mounted(x,y,w,h,angle,u,v):
+    a=math.radians(angle)
+    return (x+w/2+(u-w/2)*math.cos(a)-(v-h/2)*math.sin(a),
+            y+h/2+(u-w/2)*math.sin(a)+(v-h/2)*math.cos(a))
+def on_card(card,pts):
+    return 'M'+' L'.join('%.2f %.2f'%mounted(*card,u,v) for u,v in pts)
+def around(card,x,y,rx,ry):
+    return on_card(card,[(x+rx*math.cos(i*.12)*(1+.016*math.sin(i*7)),
+                          y+ry*math.sin(i*.12)*(1+.034*math.cos(i*5))) for i in range(-15,41)])
+sam_card=(171,177,1094,438,-1.4)
+vb_card=(148,185,670,187,-3.2)
+matt_card=(778,118,630,531,2.5)
+retire=keys((1.42,0),(1.84,1),(bad-.52,1),(bad-.1,.23),(bad+.89,0))
+# 整帖和从同一帖放大的赛车视频封面，随后拉出原文特写。
+add('racePrint',668,166,rot=5)
+add('samFull',160,50,rot=-3)
+els[:]=[dict(type='group',id='press-kit',x=0,y=0,width=1300,height=688,children=els[:],
+    translateX=keys((0,27),(1.65,0),(2.58,-70)),opacity=keys((1.52,1),(2.37,0)))]
+add('postSam',171,177,rot=-1.4,opacity=retire,
+    translateX=keys((1.42,-300),(2.24,9),(2.55,0)),
+    translateY=keys((1.42,-186),(2.45,0),(bad-.52,0),(bad+.64,29)),
+    scale=keys((1.42,.428),(2.25,1.018),(2.52,1)))
+trace('underline',on_card(sam_card,[(47,255),(96,253),(167,256),(232,252),(280,254)]),at(1,'please'),.75,5,'#E33837')
+trace('circle',around(sam_card,645,233,111,30),we,.83,4,'#E33837')
+for item in els[2:]:item['opacity']=retire
+writeon('roll',1121,460,why+.59,seam+.61,-5)
+news=add('newsVB',156,193,bad-.32,'slide',rotate=keys((bad-.32,-8),(bad+.09,-1),(bad+.27,-3.2)),
+    translateX=keys((bad-.32,-126),(bad+.19,0)))
+news.update(width=1048*.67,height=327*.67)
+add('postMatt',778,118,bad+.65,'slide',rotate=keys((bad+.65,9),(bad+1.12,2.5)),
+    translateX=keys((bad+.65,133),(bad+1.16,0)))
+trace('worst-line',on_card(vb_card,[(x*.67,y*.67) for x,y in [(72,135),(129,133),(238,135),(381,134),(468,132)]]),bad+.34,.66,3.5)
+trace('ask',around(matt_card,224,88,69,18),at(2,'worst')-.16,.74,3.5)
+add('deskTag',296,426,why-.06,'grow',opacity=keys((why-.06,0),(why+.15,1)),rotate=keys((why-.06,12),(why+.28,-5),(why+.52,-2)))
 page('support')
-add('window',534,163,rot=-3)
-pin(975,134,9)
-add('base',1164,376,rot=5)
-cord='M1192 434 '+''.join(f'Q{x-20} {y+30} {x+13} {y+19} Q{x+18} {y+4} {x+9} {y+11} ' for x,y in [(1213+i*26,456+int(54*math.sin(i*.43))) for i in range(11)])
+add('shell',465,126)
+# 先打命令，再按读文件、动代码、交差三步回显。
+def print_line(i,t,z):
+    add('command'+str(i),495,[190,245,329,412][i],t,wipe=keys((t,0),(t+(z-t)*.28,.33),(t+(z-t)*.45,.37),(z,1)))
+print_line(0,seam+.63,score+.78)
+print_line(1,job-.62,job+.93)
+print_line(2,skim+.41,half+.04)
+print_line(3,was-.53,was+.01)
+add('base',1242,370,rot=5)
+cord='M1260 443 '+''.join(f'Q{x-20} {y+30} {x+13} {y+19} Q{x+18} {y+4} {x+9} {y+11} ' for x,y in [(1284+i*26,456+int(54*math.sin(i*.43))) for i in range(11)])
 trace('cord',cord,seam+.44,1.34,5,'#215266')
-trace('score','M768 391 L822 386 L887 354 L940 372 L1050 324 M1018 318 L1050 324 L1044 354',score-.33,1,9,'#188075')
-trace('bad-team','M782 457 Q929 488 1057 454 M867 423 L929 498 M930 421 L865 503',job-.93,1.1)
-add('phone',1144,337,translateY=keys((job,0),(support,-154),(hang-.27,-180),(hang,2),(hang+.12,-21),(hang+.29,0)),
+add('phone',1222,330,translateY=keys((job,0),(support,-154),(hang-.27,-180),(hang,2),(hang+.12,-21),(hang+.29,0)),
     rotate=keys((job,5),(support,-21),(hang-.27,-14),(hang,7),(hang+.25,4)))
-trace('ring','M1171 229 L1123 203 M1218 187 L1181 131 M1293 154 L1270 106',support,.76,8)
-trace('ring2','M1470 163 L1508 134 M1505 195 L1563 173 M1513 243 L1575 245',support+.77,.71,8)
-for j,(x,t) in enumerate(zip([526,856,1260],[skim,half,was-.19])):
-    add('fault'+str(j),x,553+j*10,t-.23,'slide',(-5,3,-7)[j],translateX=keys((t-.23,114),(t+.12,-13),(t+.31,0)))
-trace('false','M1288 565 L1464 674 M1457 557 L1293 682',was,.43,11)
+trace('ring','M1260 217 L1220 190 M1295 181 L1250 126 M1368 155 L1350 107',support,.76,8)
+trace('ring2','M1515 154 L1552 126 M1557 188 L1612 162 M1578 232 L1628 236',support+.77,.71,8)
+for j,(x,t) in enumerate(zip([507,918],[skim,half])):
+    add('fault'+str(j),x,560+j*8,t-.23,'slide',(-4,3)[j],translateX=keys((t-.23,95),(t+.12,-10),(t+.31,0)))
+trace('skip','M510 278 Q439 284 442 391 Q439 527 547 549 M529 520 L547 549 L508 560',skim-.23,.64,5)
+trace('tests','M814 406 Q960 407 1063 405 Q1200 402 1199 550 M1178 525 L1199 550 L1219 521',half-.17,.66,5)
+trace('false','M527 413 L632 459 M626 414 L531 465',was,.43,9)
+# 等待下一条输出时光标留在上一行末尾。
+for j,(x,y,t,z) in enumerate([(1150,215,score+.78,job-.62),(1048,271,job+.93,skim+.41),(1050,357,half+.04,was-.53),(643,438,was+.02,split)]):
+    trace('cursor'+str(j),f'M{x} {y-13} L{x} {y+13}',t,.05,8,'#24749A')
+    els[-1]['paths'][0]['opacity']=keys((t-.01,0),*[(t+i*.18,1 if i%3<2 else .1) for i in range(int((z-t)/.18)+1)],(z,0))
 page('receipts')
-writeon('head',515,102,b,b+1,0)
+# 出纸口裁住票顶，票面从终端底下推出，避免经过命令行。
+header=writeon('benchmark',445,65,b,b+.92,0)
+header['z']=4
+trace('progress','M671 192 L1154 192',b+.83,1.22,9,'#0D9974')
 for j,(x,t) in enumerate(zip([463,811,1153],prices)):
     y=[230,212,246][j];rot=[-5,1,6][j];a=b+.82 if not j else t-.66
-    add('bill'+str(j),x,y,a,'slide',rot,translateY=keys((a,-386),(t-.27,19),(t-.05,0)),rotate=keys((a,rot-14),(t-.15,rot+2),(t+.11,rot)))
+    add('receipt'+str(j),x,y,a,'slide',rot,translateY=keys((a,-503),(t-.27,19),(t-.05,0)),rotate=keys((a,rot-14),(t-.15,rot+2),(t+.11,rot)))
+    bill=els.pop()
+    bill['y']-=184
+    els.append(dict(type='group',id='print'+str(j),x=0,y=184,width=1640,height=541,
+                    style=dict(overflow='hidden'),children=[bill]))
     trace('bar'+str(j),f'M{x+44} {y+311} L{x+44+[26,81,284][j]} {y+311}',t+.38,.75,19,['#16877A','#DB9139','#C64327'][j])
     if j:
-        add('shade'+str(j),x,y,rot=rot,opacity=keys((stamp-.83,0),(stamp,.29),(dur-.25,.29),(dur,.20)))
+        add('dimReceipt'+str(j),x,y,rot=rot,opacity=keys((stamp-.83,0),(stamp,.29),(dur-.25,.29),(dur,.20)))
 # 两张陪衬票共享一段压暗动画，轮廓和倾角仍按各自票面取。
-shades=[v for v in els if v.get('id','').startswith('shade')]
+shades=[v for v in els if v.get('id','').startswith('dimReceipt')]
 for v in shades:
     els.remove(v)
     v['x']-=750;v['y']-=130
     fade=v.pop('opacity')
 els.append(dict(type='group',id='focus',x=750,y=130,width=870,height=589,opacity=fade,children=shades))
-add('clip',464,155,rot=-13)
+add('clip',389,178,rot=-13,z=5)
 trace('winner',ell(646,452,173,93),stamp-1,.86,9)
 pop('stamp',501,548,stamp,-9)
-trace('ok','M704 348 L732 377 L799 298',stamp+.37,.58,12,'#087A68')
+trace('ok','M731 337 L749 357 L799 298',stamp+.37,.58,12,'#087A68')
 if not short:
     pop('usage',876,565,at(8,'codex'),-4)
     trace('range','M877 670 L1439 637',at(8,'usage'),1.2,14,'#16877A')
-move(.12,3.48,930,475,1.21)
-move(we-.9,6.27,818,479,1.288)
-move(6.31,10.54,1000,480,1.157)
-move(10.58,seam-1.02,860,478,1.22)
+move(.12,3.48,897,454,1.23)
+move(we-.9,6.27,813,461,1.288)
+move(6.31,10.54,932,480,1.157)
+move(10.58,seam-1.02,817,478,1.22)
 move(seam-.92,seam+1.24,STEP+902,477,1.16)
 move(seam+1.3,support-.1,STEP+1000,467,1.24)
 move(support,hang,STEP+933,463,1.255)
@@ -253,15 +286,21 @@ def pen_layer(station,ids):
     for v in strokes:els.remove(v)
 pen_layer(stations[0],['underline','circle'])
 pen_layer(stations[0],['worst-line','ask'])
-pen_layer(stations[1],['cord','score','bad-team','ring','ring2','false'])
-pen_layer(stations[2],['bar0','bar1','bar2','winner','ok'])
+pen_layer(stations[1],['cord','skip','tests','ring','ring2','false','cursor0','cursor1','cursor2','cursor3'])
+pen_layer(stations[2],['progress','bar0','bar1','bar2','winner','ok'])
+els[-1]['z']=6
 decor=[]
 write(EP/'storyboard/keyframes.json',{'01-first':0,'02-apology':sam+.62,'03-codex':seam-1.1,'04-seam':seam+.16,'05-divider':split+.4,'06-bills':stamp+.44,'07-read':dur-.17})
 Z=zig(path,[(t,z,ac,face) for (t,ac,face),(z,_,_) in zip(actions,actions[1:]+[(dur,None,None)])])
-layout=dict(version=1,decor=decor,canvas=dict(width=6720,height=3780,color='paper',paper=dict(src='reference/v11/assets/paper/lab-notes-canvas.png',tile=dict(width=3192,height=1800))),stations=stations)
+layout=dict(version=1,decor=decor,canvas=dict(width=6720,height=3780,color='paper',paper=dict(src=A+'assets/graphPaper.png',tile=dict(width=1440,height=960))),stations=stations)
 audio=[dict(src=A+'narration/voice-master.wav',at=0,end=split),dict(src=A+'narration/voice-master.wav',at=b,end=speechEnd if short else dur,**{'from':cut})]
 sfx=[dict(src=A+'assets/'+k+'.wav',at=t,volume=1) for k,t in [('clack',hang),('turn',split+.07),('seal',stamp)]]
 write(D/'layout.json',layout)
 write(D/'route.json',dict(version=1,duration=dur,frame=dict(width=1920,height=1080),camera=dict(keys=cam),zig=Z,audio=audio,sfx=sfx))
-files=sorted(x for x in OUT.glob('*.png') if not x.name.startswith('price'))+sorted(OUT.glob('*.wav'))+sorted((OUT.parent/'narration').glob('*.wav'))
+def used_images(elements):
+    for el in elements:
+        if el.get('type')=='image' and el['src'].startswith(A):
+            yield OUT/Path(el['src']).name
+        yield from used_images(el.get('children',[]))
+files=sorted({OUT/'graphPaper.png',*(p for st in stations for p in used_images(st['elements']))})+sorted((OUT.parent/'sources').glob('*.png'))+sorted(OUT.glob('*.wav'))+sorted((OUT.parent/'narration').glob('*.wav'))
 (EP/'media.sha256').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+str(x.relative_to(root()))+'\n' for x in files))
