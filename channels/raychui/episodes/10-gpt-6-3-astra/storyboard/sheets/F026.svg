@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(752 106) rotate(5.0 238 275)">
+<rect x="18" y="18" width="441.0" height="514.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="238.5" y="275.0" font-size="32" text-anchor="middle">lining1</text>
+</g>
+<g transform="translate(767 120) rotate(2.0 226 253)">
+<rect x="18" y="18" width="415.0" height="470.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="225.5" y="253.0" font-size="32" text-anchor="middle">board</text>
+</g>
+<g transform="translate(811 145) rotate(41.8 187 187)">
+<rect x="18" y="18" width="338.0" height="338.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="187.0" y="187.0" font-size="32" text-anchor="middle">needle</text>
+</g>
+<g transform="translate(111 111) rotate(0.0 360 204)">
+<rect x="18" y="18" width="684.0" height="372.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="360.0" y="204.0" font-size="32" text-anchor="middle">codeWin</text>
+</g>
+<g transform="translate(263 259) rotate(0.0 201 16)">
+<svg width="402.9" height="32.5" viewBox="135.1 259.0 402.9 32.5">
+<path d="M147.1 275.8 L173.8 275.2 L198.4 276.5 L224.0 278.2 L247.8 277.2 L274.8 279.0 L299.8 278.8 L324.3 279.5 L348.9 279.1 L375.8 275.9 L398.9 276.1 L426.3 274.7 L449.7 273.8 L474.5 272.3 L500.7 272.0 L526.0 271.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(252 324) rotate(0.0 219 58)">
+<svg width="438.70000000000005" height="116.09999999999997" viewBox="124.4 323.8 438.70000000000005 116.09999999999997">
+<path d="M307.4 336.8 L339.7 337.7 L373.0 337.7 L406.0 338.5 L433.9 343.2 L466.9 346.1 L491.7 351.8 L509.8 356.3 L523.9 362.5 L543.2 370.2 L539.0 377.1 L551.1 384.4 L537.8 391.7 L526.0 398.5 L515.8 405.3 L494.4 410.8 L470.9 416.4 L444.6 419.6 L417.4 424.1 L384.3 425.2 L351.2 427.9 L318.1 426.2 L284.2 425.7 L251.5 422.4 L222.7 419.2 L201.0 414.3 L173.7 409.2 L160.0 402.5 L152.9 395.3 L136.4 388.3 L142.0 381.0 L139.1 373.6 L151.7 366.7 L164.1 359.6 L182.7 354.0 L205.9 349.4 L235.4 343.6 L259.6 340.4 L293.8 339.2 L326.4 335.8 L360.1 337.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1510 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F026 / Code / 126.82s</text></svg>

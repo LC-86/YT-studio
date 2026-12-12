@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(100 100) rotate(-5.0 328 248)">
+<rect x="18" y="18" width="620.0" height="461.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="248.5" font-size="32" text-anchor="middle">lining2</text>
+</g>
+<g transform="translate(122 104) rotate(0.0 334 222)">
+<rect x="18" y="18" width="633.0" height="407.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="334.5" y="221.5" font-size="32" text-anchor="middle">tuner</text>
+</g>
+<g transform="translate(113 481) rotate(1.0 343 101)">
+<rect x="18" y="18" width="650.0" height="166.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="343.0" y="101.0" font-size="32" text-anchor="middle">keys</text>
+</g>
+<g transform="translate(269 291) rotate(-0.1 187 187)">
+<rect x="18" y="18" width="338.0" height="338.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="187.0" y="187.0" font-size="32" text-anchor="middle">needle</text>
+</g>
+<g transform="translate(760 109) rotate(3.0 218 74)">
+<rect x="18" y="18" width="400.0" height="113.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="218.0" y="74.5" font-size="32" text-anchor="middle">Note 11</text>
+</g>
+<g transform="translate(556 615) rotate(0.0 34 33)">
+<svg width="67.0" height="66.5" viewBox="428.0 615.0 67.0 66.5">
+<path d="M483.0 628.0 Q460.5 669.5 440.0 627.0 M451.7 636.3 L440.0 627.0 L440.0 642.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(748 237) rotate(-2.0 230 69)">
+<rect x="18" y="18" width="424.0" height="102.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="230.0" y="69.0" font-size="32" text-anchor="middle">One key left</text>
+</g>
+<g transform="translate(520 522) rotate(0.0 49 75)">
+<svg width="97.19999999999999" height="150.89999999999998" viewBox="391.7 522.4 97.19999999999999 150.89999999999998">
+<path d="M433.9 535.7 L439.6 536.9 L445.5 536.9 L451.3 538.1 L456.2 544.6 L462.0 548.6 L466.4 556.4 L469.6 562.5 L472.1 571.1 L475.5 581.8 L474.8 591.2 L476.9 601.4 L474.5 611.4 L472.5 620.7 L470.7 630.2 L466.9 637.7 L462.7 645.4 L458.1 649.8 L453.3 656.0 L447.5 657.5 L441.6 661.3 L435.8 658.9 L429.8 658.3 L424.0 653.6 L418.9 649.3 L415.1 642.5 L410.3 635.4 L407.9 626.2 L406.6 616.4 L403.7 606.7 L404.7 596.6 L404.2 586.4 L406.4 576.9 L408.6 567.1 L411.9 559.4 L416.0 553.1 L421.2 545.1 L425.5 540.7 L431.5 539.0 L437.3 534.4 L443.2 536.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(766 341) rotate(3.0 210 67)">
+<rect x="18" y="18" width="384.0" height="98.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="210.0" y="67.0" font-size="32" text-anchor="middle">Astra   8 / 9</text>
+</g>
+<g transform="translate(746 443) rotate(0.0 226 67)">
+<rect x="18" y="18" width="417.0" height="98.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="226.5" y="67.0" font-size="32" text-anchor="middle">Fable   3 / 3</text>
+</g>
+<g transform="translate(1368 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F092 / Tuner / 436.37s</text></svg>

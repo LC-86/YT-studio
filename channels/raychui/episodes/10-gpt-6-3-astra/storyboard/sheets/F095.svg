@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(100 100) rotate(-5.0 328 248)">
+<rect x="18" y="18" width="620.0" height="461.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="248.5" font-size="32" text-anchor="middle">lining2</text>
+</g>
+<g transform="translate(122 104) rotate(0.0 334 222)">
+<rect x="18" y="18" width="633.0" height="407.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="334.5" y="221.5" font-size="32" text-anchor="middle">tuner</text>
+</g>
+<g transform="translate(113 481) rotate(1.0 343 101)">
+<rect x="18" y="18" width="650.0" height="166.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="343.0" y="101.0" font-size="32" text-anchor="middle">keys</text>
+</g>
+<g transform="translate(269 291) rotate(-29.0 187 187)">
+<rect x="18" y="18" width="338.0" height="338.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="187.0" y="187.0" font-size="32" text-anchor="middle">needle</text>
+</g>
+<g transform="translate(763 109) rotate(-3.0 219 68)">
+<rect x="18" y="18" width="402.0" height="99.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="219.0" y="67.5" font-size="32" text-anchor="middle">Right key</text>
+</g>
+<g transform="translate(755 211) rotate(2.0 218 79)">
+<rect x="18" y="18" width="401.0" height="122.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="218.5" y="79.0" font-size="32" text-anchor="middle">-40 cents</text>
+</g>
+<g transform="translate(724 348) rotate(-2.0 238 70)">
+<rect x="18" y="18" width="441.0" height="103.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="238.5" y="69.5" font-size="32" text-anchor="middle">100 = 1 semitone</text>
+</g>
+<g transform="translate(767 464) rotate(2.0 214 66)">
+<rect x="18" y="18" width="391.0" height="97.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="213.5" y="66.5" font-size="32" text-anchor="middle">Astra   0 / 3</text>
+</g>
+<g transform="translate(1368 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F095 / Tuner / 449.73s</text></svg>

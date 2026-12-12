@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(116 101) rotate(-3.0 338 269)">
+<rect x="18" y="18" width="639.0" height="502.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="337.5" y="269.0" font-size="32" text-anchor="middle">court</text>
+</g>
+<g transform="translate(770 121) rotate(3.0 218 68)">
+<rect x="18" y="18" width="401.0" height="101.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="218.5" y="68.5" font-size="32" text-anchor="middle">GPT-6.3 Astra</text>
+</g>
+<g transform="translate(763 318) rotate(1.2 212 86)">
+<rect x="18" y="18" width="387.0" height="137.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="211.5" y="86.5" font-size="32" text-anchor="middle">dan</text>
+</g>
+<g transform="translate(761 451) rotate(4.0 223 62)">
+<rect x="18" y="18" width="410.0" height="88.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="223.0" y="62.0" font-size="32" text-anchor="middle">Frames</text>
+</g>
+<g transform="translate(777 529) rotate(-2.0 203 62)">
+<rect x="18" y="18" width="370.0" height="87.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="203.0" y="61.5" font-size="32" text-anchor="middle">+ transcript</text>
+</g>
+<g transform="translate(1510 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F012 / Court / 57.05s</text></svg>

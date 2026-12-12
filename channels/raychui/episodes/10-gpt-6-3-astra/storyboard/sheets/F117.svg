@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(0 0) rotate(0.0 700 360)">
+<g transform="translate(100 105) rotate(-6.0 260 280)">
+<rect x="18" y="18" width="485.0" height="524.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="260.5" y="280.0" font-size="32" text-anchor="middle">lining5</text>
+</g>
+<g transform="translate(643 105) rotate(5.0 264 280)">
+<rect x="18" y="18" width="492.0" height="524.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="264.0" y="280.0" font-size="32" text-anchor="middle">lining6</text>
+</g>
+<g transform="translate(124 98) rotate(-1.0 260 276)">
+<rect x="18" y="18" width="484.0" height="517.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="260.0" y="276.5" font-size="32" text-anchor="middle">bill0</text>
+</g>
+<g transform="translate(660 98) rotate(1.0 260 276)">
+<rect x="18" y="18" width="484.0" height="517.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="260.0" y="276.5" font-size="32" text-anchor="middle">bill1</text>
+</g>
+</g>
+<g transform="translate(230 249) rotate(3.0 426 88)">
+<rect x="18" y="18" width="817.0" height="139.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="426.5" y="87.5" font-size="32" text-anchor="middle">Different mix of questions</text>
+</g>
+<g transform="translate(381 358) rotate(-4.0 270 70)">
+<rect x="18" y="18" width="505.0" height="104.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="270.5" y="70.0" font-size="32" text-anchor="middle">Different tools</text>
+</g>
+<g transform="translate(491 446) rotate(0.0 185 16)">
+<svg width="370.9" height="32.80000000000001" viewBox="363.1 446.0 370.9 32.80000000000001">
+<path d="M375.1 462.8 L404.3 462.4 L431.3 463.9 L459.4 465.7 L485.7 464.9 L515.2 466.8 L541.0 464.7 L566.2 465.3 L591.6 464.7 L619.2 461.4 L643.0 461.5 L671.2 460.0 L695.4 458.9 L722.0 458.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(353 495) rotate(-1.0 308 70)">
+<rect x="18" y="18" width="579.0" height="103.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="307.5" y="69.5" font-size="32" text-anchor="middle">Not a price forecast</text>
+</g>
+<g transform="translate(1510 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F117 / Bills / 551.17s</text></svg>

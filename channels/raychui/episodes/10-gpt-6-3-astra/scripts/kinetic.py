@@ -109,7 +109,7 @@ def pads():
             x=99+i*48
             p.shape(rrect_pts(x-18,y-17,x+18,y+17,5),mint,2)
     p.ink([(75,302),(565,302)],2,blue,dash=(9,6))
-    clip(p,144,4);save(p,'ledger')
+    clip(p,132,-8);save(p,'ledger')
     p=Pic(395,176)
     for k in (7,17):p.ink(rrect_pts(k,k,393-k,173-k,16),6 if k==7 else 2,red)
     text(p,197,92,'30/30',95,red);save(p,'won')

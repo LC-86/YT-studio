@@ -28,3 +28,18 @@ def make_sounds():
     t=timed(.51)
     make('seal',hit(t,127)+.39*hit(t,345)+.28*np.roll(hit(t,193),round(.095*SR)),-21)
 if __name__=='__main__':make_sounds()
+
+def page_sounds():
+    from timeline import wav,N
+    v=speech_db(load(N/'paced.wav'))
+    rng=np.random.default_rng(172)
+    for i,key in enumerate(('leaf','wind','fold','pull','pan','tick','note','pen','flap','tap')):
+        t=np.arange(int((1.49 if i==4 else .98 if i<5 else .51)*SR))/SR
+        u=t/t[-1];r=rng.normal(size=len(t))
+        airy=np.convolve(r,np.hanning(30+6*i),'same')
+        x=(airy+.25*r)*np.sin(np.pi*u)**2*(1+.3*np.sin((i+2)*7*u))
+        if i>4:
+            x=x*.045+np.sin(6.283*t*[430,349.2,217,165,729][i-5])*np.exp(-t*[43,10,35,41,40][i-5])
+        a=kweight(x);w=SR//20
+        db=10*np.log10(np.max(np.convolve(a*a,np.ones(w)/w,'valid')))
+        wav(OUT/(key+'.wav'),x*10**((v+(-16 if i in [5,6,9] else -21)-db)/20))

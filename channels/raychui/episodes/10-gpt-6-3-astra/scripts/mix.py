@@ -32,7 +32,7 @@ def voice(media, audio, dur, af):
     n = int(round(dur * SR)); v = np.zeros(n, np.float32); cache = {}
     for a in audio:
         if a["src"] not in cache:
-            pre = a["src"].endswith("voice-master.wav")  # 本期整轨已过处理链和母带（voice_master.py），不重复处理
+            pre = a["src"].endswith(('voice-master.wav','paced.wav'))  # 本期整轨已过处理链和母带（voice_master.py），不重复处理
             cache[a["src"]] = load(media / a["src"], None if pre else af)  # 整个文件过处理链，再裁片段（压缩器不在片段边界重启）
         x = cache[a["src"]][fr(a.get("from", 0)):] * a.get("volume", 1)
         i = fr(a.get("at", 0))
@@ -108,6 +108,12 @@ def main():
         gain = 0.0
         if a.raw: wav = pre
         else: gain = master(pre, wav)
+        if out.suffix==".wav":
+            I,tp,_=measure(wav)
+            print("WAV",I,tp,"gain",gain)
+            assert abs(I-TARGET)<=.1 and tp<=TP_MAX
+            wav.replace(out)
+            return
         part = out.with_name(out.stem + ".part.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
                         "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-shortest", str(part)], check=True)

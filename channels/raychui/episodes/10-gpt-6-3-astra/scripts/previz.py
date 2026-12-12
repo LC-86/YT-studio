@@ -121,7 +121,7 @@ def portrait(index):
     if index==3:p.ink([(63,51),(67,51)],2)
     else:p.ink([(36,62),(46,76),(61,83),(82,78),(94,61)],5,blue)
     p.ink(arc(65,58,12,25,155,24,ry=10),2)
-    for y,s,n in [(35,'Dan Shipper' if index==3 else 'Matt Lee',25),(66,'Every' if index==3 else 'Datadog',21),(95,'Illustration  /  OpenAI',15)]:
+    for y,s,n in [(35,'Dan Shipper' if index==3 else 'Matt Lee',25),(66,'Every' if index==3 else 'Datadog',21),(95,'Illustration',15)]:
         p.text((128,y),s,F('inter7' if y==35 else 'inter5',n),blue,anchor='lm')
     im=shadow(p);im.save(OUT/('dan.png' if index==3 else 'matt.png'))
     return im.resize((300,123),Image.Resampling.LANCZOS)

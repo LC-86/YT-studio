@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(409 118) rotate(3.0 328 248)">
+<rect x="18" y="18" width="620.0" height="461.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="328.0" y="248.5" font-size="32" text-anchor="middle">lining2</text>
+</g>
+<g transform="translate(432 113) rotate(0.0 360 204)">
+<rect x="18" y="18" width="684.0" height="372.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="360.0" y="204.0" font-size="32" text-anchor="middle">python</text>
+</g>
+<g transform="translate(1128 99) rotate(3.0 198 72)">
+<rect x="18" y="18" width="360.0" height="109.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="198.0" y="72.5" font-size="32" text-anchor="middle">Free choice</text>
+</g>
+<g transform="translate(1126 217) rotate(-4.0 198 68)">
+<rect x="18" y="18" width="361.0" height="99.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="198.5" y="67.5" font-size="32" text-anchor="middle">Code   3 / 3</text>
+</g>
+<g transform="translate(1172 296) rotate(0.0 155 16)">
+<svg width="310.9" height="32.39999999999998" viewBox="730.1 296.0 310.9 32.39999999999998">
+<path d="M742.1 312.8 L772.2 312.7 L800.2 314.4 L829.2 316.4 L856.4 315.9 L882.7 315.6 L907.1 313.2 L930.8 313.7 L954.8 312.9 L980.9 309.4 L1003.3 309.4 L1029.0 308.0" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(442 465) rotate(-3.0 343 101)">
+<rect x="18" y="18" width="650.0" height="166.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="343.0" y="101.0" font-size="32" text-anchor="middle">keys</text>
+</g>
+<g transform="translate(966 437) rotate(0.0 34 68)">
+<svg width="68.20000000000005" height="136.0" viewBox="524.0 437.0 68.20000000000005 136.0">
+<path d="M536.0 561.0 Q578.9 512.7 568.0 449.0 M580.2 466.1 L568.0 449.0 L562.2 469.2" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(805 392) rotate(0.0 127 58)">
+<svg width="253.69999999999993" height="116.09999999999997" viewBox="363.1 391.8 253.69999999999993 116.09999999999997">
+<path d="M469.8 404.8 L487.7 405.7 L506.2 405.7 L524.5 406.5 L539.9 411.2 L558.2 414.1 L571.9 419.8 L582.0 424.3 L589.7 430.5 L600.4 438.2 L598.1 445.1 L604.8 452.4 L597.4 459.7 L590.9 466.5 L585.2 473.3 L573.4 478.8 L560.4 484.4 L545.8 487.6 L530.8 492.1 L512.5 493.2 L494.1 495.9 L475.8 494.2 L457.0 493.7 L438.9 490.4 L422.9 487.2 L410.9 482.3 L395.8 477.2 L388.2 470.5 L384.2 463.3 L375.1 456.3 L378.2 449.0 L376.6 441.6 L383.6 434.7 L390.5 427.6 L400.8 422.0 L413.6 417.4 L429.9 411.6 L443.3 408.4 L462.3 407.2 L480.4 403.8 L499.0 405.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1133 333) rotate(3.0 192 67)">
+<rect x="18" y="18" width="349.0" height="98.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="192.5" y="67.0" font-size="32" text-anchor="middle">Cups   /   4</text>
+</g>
+<g transform="translate(1128 432) rotate(-2.0 197 62)">
+<rect x="18" y="18" width="358.0" height="88.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="197.0" y="62.0" font-size="32" text-anchor="middle">Watch   94s+</text>
+</g>
+<g transform="translate(1116 524) rotate(1.0 204 64)">
+<rect x="18" y="18" width="373.0" height="93.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="204.5" y="64.5" font-size="32" text-anchor="middle">Code   44 sec</text>
+</g>
+<g transform="translate(220 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F121 / Verdict / 571.33s</text></svg>
