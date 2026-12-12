@@ -1,0 +1,474 @@
+{
+ "version": 1,
+ "duration": 593.17,
+ "frame": {
+  "width": 1920,
+  "height": 1080
+ },
+ "camera": {
+  "keys": [
+   {
+    "t": 0,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2
+   },
+   {
+    "t": 5.53,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 6.38,
+    "x": 2440,
+    "y": 1180,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 8.31,
+    "x": 2440,
+    "y": 1180,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 9.21,
+    "x": 2470,
+    "y": 1180,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 17.21,
+    "x": 2470,
+    "y": 1180,
+    "scale": 1.22,
+    "ease": "cubic"
+   },
+   {
+    "t": 18.11,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 20.15,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 20.95,
+    "x": 2400,
+    "y": 1165,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 25.17,
+    "x": 2400,
+    "y": 1165,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 25.97,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 31.5,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 171.03,
+    "x": 2400,
+    "y": 1200,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 176.43,
+    "x": 1480,
+    "y": 780,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 176.83,
+    "x": 1480,
+    "y": 780,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 178.43,
+    "x": 1480,
+    "y": 780,
+    "scale": 1.32,
+    "ease": "cubic"
+   },
+   {
+    "t": 180.72,
+    "x": 1480,
+    "y": 780,
+    "scale": 1.32,
+    "ease": "cubic"
+   },
+   {
+    "t": 182.42,
+    "x": 1950,
+    "y": 920,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 184.56,
+    "x": 1950,
+    "y": 920,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 186.16,
+    "x": 2150,
+    "y": 1010,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 590.17,
+    "x": 2150,
+    "y": 1010,
+    "scale": 1.2,
+    "ease": "cubic"
+   },
+   {
+    "t": 592.17,
+    "x": 2400,
+    "y": 1350,
+    "scale": 0.4,
+    "ease": "cubic"
+   },
+   {
+    "t": 593.17,
+    "x": 2400,
+    "y": 1350,
+    "scale": 0.4,
+    "ease": "cubic"
+   }
+  ]
+ },
+ "zig": {
+  "height": 500,
+  "path": [
+   {
+    "t": 0,
+    "x": 1800,
+    "y": 1530
+   },
+   {
+    "t": 8.41,
+    "x": 1800,
+    "y": 1530
+   },
+   {
+    "t": 9.31,
+    "x": 1900,
+    "y": 1530,
+    "ease": "linear"
+   },
+   {
+    "t": 17.21,
+    "x": 1900,
+    "y": 1530
+   },
+   {
+    "t": 18.11,
+    "x": 1800,
+    "y": 1530,
+    "ease": "linear"
+   },
+   {
+    "t": 170.63,
+    "x": 1800,
+    "y": 1530
+   },
+   {
+    "t": 176.23,
+    "x": 1840,
+    "y": 1120,
+    "ease": "linear"
+   },
+   {
+    "t": 593.17,
+    "x": 1840,
+    "y": 1120
+   }
+  ],
+  "actions": [
+   {
+    "action": "think",
+    "facing": "right",
+    "start": 0.0,
+    "end": 1.25
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 1.25,
+    "end": 3.03
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 3.03,
+    "end": 4.28
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 4.28,
+    "end": 5.48
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 5.48,
+    "end": 6.73
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 6.73,
+    "end": 7.1
+   },
+   {
+    "action": "shrug",
+    "facing": "right",
+    "start": 7.1,
+    "end": 8.35
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 8.35,
+    "end": 9.31
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 9.31,
+    "end": 9.78
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 9.78,
+    "end": 10.86
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 10.86,
+    "end": 12.11
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 12.11,
+    "end": 12.54
+   },
+   {
+    "action": "oops",
+    "facing": "right",
+    "start": 12.54,
+    "end": 13.79
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 13.79,
+    "end": 14.3
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 14.3,
+    "end": 15.55
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 15.55,
+    "end": 15.87
+   },
+   {
+    "action": "slap",
+    "facing": "right",
+    "start": 15.87,
+    "end": 17.12
+   },
+   {
+    "action": "walk",
+    "facing": "left",
+    "start": 17.12,
+    "end": 18.11
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 18.11,
+    "end": 18.88
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 18.88,
+    "end": 20.13
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 20.13,
+    "end": 21.4
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 21.4,
+    "end": 22.3
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 22.3,
+    "end": 23.55
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 23.55,
+    "end": 25.17
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 25.17,
+    "end": 26.42
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 26.42,
+    "end": 28.06
+   },
+   {
+    "action": "nod",
+    "facing": "right",
+    "start": 28.06,
+    "end": 29.31
+   },
+   {
+    "action": "talk",
+    "facing": "right",
+    "start": 29.31,
+    "end": 170.63
+   },
+   {
+    "action": "walk",
+    "facing": "right",
+    "start": 170.63,
+    "end": 176.23
+   },
+   {
+    "action": "present",
+    "facing": "left",
+    "start": 176.23,
+    "end": 178.23
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 178.23,
+    "end": 180.72
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 180.72,
+    "end": 184.56
+   },
+   {
+    "action": "point",
+    "facing": "right",
+    "start": 184.56,
+    "end": 186.72
+   },
+   {
+    "action": "surprise",
+    "facing": "right",
+    "start": 186.72,
+    "end": 188.44
+   },
+   {
+    "action": "slap",
+    "facing": "left",
+    "start": 188.44,
+    "end": 189.64
+   },
+   {
+    "action": "talk",
+    "facing": "left",
+    "start": 189.64,
+    "end": 590.17
+   },
+   {
+    "action": "present",
+    "facing": "right",
+    "start": 590.17,
+    "end": 593.17
+   }
+  ],
+  "source": {
+   "kind": "library"
+  }
+ },
+ "audio": [
+  {
+   "src": "episodes/09-impeccable-workflow/narration/voice-master.wav"
+  }
+ ],
+ "sfx": [
+  {
+   "src": "sfx/kenney/book-place-2.wav",
+   "at": 0.218,
+   "volume": 0.075
+  },
+  {
+   "src": "sfx/kenney/card-shove-1.wav",
+   "at": 16.05,
+   "volume": 0.06
+  },
+  {
+   "src": "sfx/kenney/book-flip-1.wav",
+   "at": 19.732,
+   "volume": 0.06
+  },
+  {
+   "src": "sfx/kenney/book-place-1.wav",
+   "at": 182.053,
+   "volume": 0.075
+  }
+ ]
+}
