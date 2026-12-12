@@ -1,0 +1,44 @@
+GPT-6.3 Astra picked up mahjong tiles clacking behind a caller who said he was working late.
+In this audio test, what happened when Codex ran 33 commands?
+
+• Compare GPT-6.3 Astra and Claude Fable 5.2 on a phone call, overlapping bubble tea orders, a piano note and a five-cup shuffle.
+• See why a transcript can lose a clue and why a frequency measurement can beat listening by ear.
+• Follow a 0.14-second swap at 30 fps, one frame at a time.
+• Check the cost per try. The estimated averages were $0.44 for Astra and $2.41 for Fable, across different tasks and retry limits. The 5.4x ratio uses unrounded costs.
+• Try a Codex prompt that separates what the model heard from what it guessed.
+
+Watch next
+• Turn vague design feedback into three specific fixes with Impeccable: https://youtu.be/pgy2nxr0nfc
+• Make Claude Code run a check every time with hooks: https://youtu.be/iRQZBdEWTuk
+• Start with the Impeccable skill for better AI website design: https://youtu.be/ncXqhAv5azk
+• More breakdowns like this in the "Claude Code & Codex Tips" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Can Astra hear mahjong on a call?
+0:34 What changed in GPT-6.3 Astra?
+0:52 Tennis, piano and native audio
+1:26 How much does an hour of video cost?
+2:02 Coding with fewer tokens
+2:43 What Codex Persistent mode buys you
+3:19 Same token prices, different bills
+4:05 Access and file permissions
+4:44 4 tests, 2 different tool setups
+5:10 Mahjong or a pool hall?
+5:43 Who ordered the pudding?
+7:02 Can Astra hear a 40-cent pitch error?
+7:43 Tracking 5 cups at 30 fps
+8:18 What the scores leave out
+8:37 Why the cost per try differed by 5.4x
+9:12 When Python helps
+9:36 33 commands change the answer
+9:51 A prompt for listening first
+
+Sources and notes
+OpenAI launch demos, benchmarks and comments from Dan Shipper (Every) and Matt Lee (Datadog): https://openai.com/index/introducing-gpt-6-3-astra/
+The four tests are retold from an independent demonstration. Astra listened and watched directly in Codex. Fable used local tools in Claude Code on a subset of questions. The tester later let Astra choose its tools. The calls, screens and results are hand-drawn illustrations. A sound alone cannot establish where the caller was.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#GPT63Astra #Codex #AICoding #ClaudeFable

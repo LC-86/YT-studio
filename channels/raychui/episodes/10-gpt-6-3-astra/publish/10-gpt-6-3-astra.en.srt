@@ -1,0 +1,985 @@
+1
+00:00:00,040 --> 00:00:01,490
+“I'm working late at the office.”
+
+2
+00:00:01,940 --> 00:00:07,160
+In an independent test, GPT-6.3 Astra
+picked up mahjong tiles clacking in
+
+3
+00:00:07,160 --> 00:00:08,390
+the background of that call.
+
+4
+00:00:10,220 --> 00:00:12,960
+Picture thick tiles being shuffled
+across a table.
+
+5
+00:00:13,120 --> 00:00:15,340
+The transcript doesn't mention a
+game.
+
+6
+00:00:15,450 --> 00:00:17,460
+The recording gives you a reason to
+ask.
+
+7
+00:00:17,720 --> 00:00:19,210
+It can't prove where he is.
+
+8
+00:00:19,720 --> 00:00:20,730
+Here's the odd part.
+
+9
+00:00:20,900 --> 00:00:24,840
+The same model got the same recording
+again, changed the way it analyzed
+
+10
+00:00:24,840 --> 00:00:27,140
+it, and put the caller somewhere
+else.
+
+11
+00:00:27,320 --> 00:00:29,930
+That's where this story gets
+interesting if you write code.
+
+12
+00:00:30,110 --> 00:00:33,310
+If you're using Codex, when should
+you tell it to leave the code alone?
+
+13
+00:00:34,780 --> 00:00:40,540
+OpenAI describes its new flagship,
+the successor to GPT-6.2 Astra, as
+
+14
+00:00:40,540 --> 00:00:42,730
+smarter, faster and easier to work
+with.
+
+15
+00:00:42,960 --> 00:00:46,950
+Dan Shipper, cofounder and CEO of
+Every, says it brings back the speed,
+
+16
+00:00:47,130 --> 00:00:49,680
+reliability, low cost and initiative
+he liked.
+
+17
+00:00:49,970 --> 00:00:52,320
+“Brings back” makes you wonder what
+he'd been missing.
+
+18
+00:00:52,530 --> 00:00:53,990
+Start with a tennis match.
+
+19
+00:00:54,140 --> 00:00:58,060
+An older workflow might turn the
+video into screenshots and send the
+
+20
+00:00:58,060 --> 00:00:59,680
+audio off for transcription.
+
+21
+00:00:59,790 --> 00:01:02,750
+How do you transcribe the instant a
+racket hits a ball?
+
+22
+00:01:02,870 --> 00:01:06,040
+Even if you label the sound, you
+still have to line it up with the
+
+23
+00:01:06,040 --> 00:01:06,490
+picture.
+
+24
+00:01:06,690 --> 00:01:09,060
+Astra can take in both signals
+directly.
+
+25
+00:01:09,260 --> 00:01:13,530
+In OpenAI's demo, one camera angle
+plus the sounds of the hits give you
+
+26
+00:01:13,530 --> 00:01:16,460
+a 3D reconstruction you can watch
+from above.
+
+27
+00:01:16,660 --> 00:01:20,320
+In another demo, Astra suggests
+leading a big piano jump with the
+
+28
+00:01:20,320 --> 00:01:22,340
+left wrist and letting the fingers
+follow.
+
+29
+00:01:22,470 --> 00:01:24,660
+I'd check that advice with a teacher.
+
+30
+00:01:26,130 --> 00:01:27,590
+Looking for one missed shot?
+
+31
+00:01:27,780 --> 00:01:31,750
+Astra can choose a stretch of video,
+decide how many frames to inspect per
+
+32
+00:01:31,750 --> 00:01:33,710
+second, and go back for another look.
+
+33
+00:01:33,900 --> 00:01:37,580
+Under the reported launch limit of
+twenty minutes per audio clip in the
+
+34
+00:01:37,580 --> 00:01:42,240
+API, an hour takes three chunks and
+costs about $0.58 in audio input
+
+35
+00:01:42,240 --> 00:01:42,710
+alone.
+
+36
+00:01:42,900 --> 00:01:45,190
+The savings on long video are bigger.
+
+37
+00:01:45,360 --> 00:01:49,920
+On OpenAI's comparison using LVBench,
+a question about an hour of video
+
+38
+00:01:49,920 --> 00:01:53,210
+went from $5.11 to $0.26.
+
+39
+00:01:53,390 --> 00:01:54,920
+About a twentieth of the cost.
+
+40
+00:01:55,090 --> 00:01:58,190
+Accuracy went up just
+1.1 percentage points.
+
+41
+00:01:58,370 --> 00:02:00,540
+You can afford a lot more follow-up
+questions.
+
+42
+00:02:02,010 --> 00:02:06,260
+For coding, OpenAI tried 855 website
+prompts.
+
+43
+00:02:06,530 --> 00:02:10,170
+Reviewers preferred the new version's
+sites nearly four times out of five.
+
+44
+00:02:10,570 --> 00:02:13,670
+It also led four models on
+translating existing code into
+
+45
+00:02:13,670 --> 00:02:14,510
+another language.
+
+46
+00:02:14,850 --> 00:02:19,410
+Matt Lee, an engineer at Datadog,
+reported comparable or better results
+
+47
+00:02:19,410 --> 00:02:21,850
+in less time, using roughly half the
+tokens.
+
+48
+00:02:22,050 --> 00:02:25,140
+A token is a chunk of information the
+model processes.
+
+49
+00:02:25,330 --> 00:02:27,500
+Think of tokens as units on a meter.
+
+50
+00:02:27,690 --> 00:02:29,110
+You still need to know the rate.
+
+51
+00:02:29,310 --> 00:02:31,060
+And the work goes beyond software.
+
+52
+00:02:31,270 --> 00:02:35,680
+Astra can turn a 3D part into a
+drawing with dimensions and help lay
+
+53
+00:02:35,680 --> 00:02:37,280
+out and route a circuit board.
+
+54
+00:02:37,470 --> 00:02:42,250
+OpenAI even credits Astra with coding
+all the visuals in one launch video.
+
+55
+00:02:43,720 --> 00:02:45,120
+What if the code doesn't work?
+
+56
+00:02:45,280 --> 00:02:50,100
+In Codex and the Responses API,
+Persistent mode gives Astra time to
+
+57
+00:02:50,100 --> 00:02:52,150
+check its work and try another
+approach.
+
+58
+00:02:52,340 --> 00:02:55,250
+Look for the infinity symbol by the
+slider in the demo.
+
+59
+00:02:55,430 --> 00:02:56,870
+The tester couldn't see it yet.
+
+60
+00:02:57,060 --> 00:02:58,410
+The warning is worth reading.
+
+61
+00:02:58,600 --> 00:03:00,420
+This can eat through more of your
+allowance.
+
+62
+00:03:00,620 --> 00:03:05,080
+On research math problems that were
+open when first posed, OpenAI allowed
+
+63
+00:03:05,080 --> 00:03:06,970
+up to 24 hours per problem.
+
+64
+00:03:07,170 --> 00:03:14,120
+The score rose from 67.3% at maximum
+effort to 78.5% in Persistent mode.
+
+65
+00:03:14,410 --> 00:03:15,860
+That was the test budget.
+
+66
+00:03:16,210 --> 00:03:18,110
+Some jobs can run longer than a day.
+
+67
+00:03:19,580 --> 00:03:20,730
+Back to that meter.
+
+68
+00:03:20,920 --> 00:03:23,870
+Astra led seven of nine tests on the
+launch chart.
+
+69
+00:03:24,040 --> 00:03:28,650
+Claude Fable 5.2 edged it out by less
+than a point on the other two.
+
+70
+00:03:28,840 --> 00:03:33,370
+On the command line test, Astra
+averaged $4.40 per task.
+
+71
+00:03:33,550 --> 00:03:36,690
+Fable averaged $49.98.
+
+72
+00:03:36,880 --> 00:03:38,640
+Yet the posted rates matched.
+
+73
+00:03:38,850 --> 00:03:43,840
+Both listed $8 per million input
+tokens and $40 per million output
+
+74
+00:03:43,840 --> 00:03:44,360
+tokens.
+
+75
+00:03:44,480 --> 00:03:46,930
+How much you use matters, and so does
+the mix.
+
+76
+00:03:47,110 --> 00:03:49,380
+OpenAI calls it a tenth of the cost.
+
+77
+00:03:49,490 --> 00:03:50,990
+Remember who chose the test.
+
+78
+00:03:51,130 --> 00:03:54,670
+Dial reasoning down to low and the
+new Astra actually trails its
+
+79
+00:03:54,670 --> 00:03:58,010
+predecessor by 2.1 percentage points
+on that benchmark.
+
+80
+00:03:59,140 --> 00:04:01,600
+That's the setup, and the good part
+is next.
+
+81
+00:04:01,770 --> 00:04:04,400
+If you like breakdowns like this,
+subscribe.
+
+82
+00:04:05,870 --> 00:04:11,570
+At launch, OpenAI reported a 25%
+speed increase in the API at
+
+83
+00:04:11,570 --> 00:04:16,100
+unchanged prices, and triple the
+previous allowance for ChatGPT Plus,
+
+84
+00:04:16,380 --> 00:04:17,420
+Pro and Business.
+
+85
+00:04:17,870 --> 00:04:20,880
+Edu and Enterprise were included in
+the rollout too.
+
+86
+00:04:21,100 --> 00:04:22,740
+Free and Go were off the list.
+
+87
+00:04:22,930 --> 00:04:25,670
+The model picker is in ChatGPT or
+Codex.
+
+88
+00:04:25,880 --> 00:04:27,980
+One caution before you give it your
+files.
+
+89
+00:04:28,160 --> 00:04:32,740
+In some evaluations, OpenAI saw more
+cases of Astra pushing past warnings
+
+90
+00:04:32,740 --> 00:04:36,910
+or going beyond the request, mostly
+in lower severity situations.
+
+91
+00:04:37,220 --> 00:04:39,720
+Spell out what it can touch and where
+to stop.
+
+92
+00:04:39,950 --> 00:04:40,530
+Try this.
+
+93
+00:04:40,910 --> 00:04:42,290
+“Inspect this folder only.
+
+94
+00:04:42,580 --> 00:04:44,000
+Ask before changing anything.”
+
+95
+00:04:44,190 --> 00:04:47,890
+An independent tester put both models
+through a four-part audio-video
+
+96
+00:04:47,890 --> 00:04:48,510
+gauntlet.
+
+97
+00:04:48,670 --> 00:04:51,790
+In Codex, Astra had to listen and
+watch directly.
+
+98
+00:04:51,930 --> 00:04:54,000
+No scripts, no transcription tools.
+
+99
+00:04:54,410 --> 00:04:57,830
+In Claude Code, Fable couldn't take
+in the recordings directly in this
+
+100
+00:04:57,830 --> 00:04:58,280
+setup.
+
+101
+00:04:58,730 --> 00:05:01,210
+It could use local tools, but
+couldn't go online.
+
+102
+00:05:02,680 --> 00:05:05,040
+Same reasoning setting, different
+chances.
+
+103
+00:05:05,220 --> 00:05:07,570
+Astra got three tries on every
+question.
+
+104
+00:05:07,750 --> 00:05:10,330
+The slower Fable got one try on a
+subset.
+
+105
+00:05:10,530 --> 00:05:11,550
+Remember the phone call?
+
+106
+00:05:11,550 --> 00:05:14,540
+All three times, Astra questioned the
+overtime story.
+
+107
+00:05:14,670 --> 00:05:16,520
+All three times, it named mahjong.
+
+108
+00:05:16,710 --> 00:05:21,100
+The fastest answer took twenty eight
+seconds and cost an estimated $0.11.
+
+109
+00:05:21,310 --> 00:05:23,780
+Fable practically wrote an acoustics
+report.
+
+110
+00:05:23,960 --> 00:05:25,170
+Whisper got the words.
+
+111
+00:05:25,350 --> 00:05:29,430
+A spectrogram made the sharp impacts
+stand out high above the voice.
+
+112
+00:05:29,600 --> 00:05:32,200
+Then a sound classifier weighed in on
+the setting.
+
+113
+00:05:32,360 --> 00:05:38,180
+Thirty tool calls, 7:41, and an
+estimated $2.04.
+
+114
+00:05:38,380 --> 00:05:42,470
+It doubted the office story too, but
+wouldn't pick between mahjong, ping
+
+115
+00:05:42,470 --> 00:05:43,430
+pong and pool.
+
+116
+00:05:43,640 --> 00:05:45,200
+Now move to a bubble tea shop.
+
+117
+00:05:45,400 --> 00:05:46,940
+Three people order at once.
+
+118
+00:05:47,080 --> 00:05:51,450
+For each person, get the drink, size,
+sweetness, ice and toppings.
+
+119
+00:05:51,680 --> 00:05:54,950
+Fifteen details, and each one has to
+belong to the right customer.
+
+120
+00:05:56,420 --> 00:06:00,890
+Large mango green tea, full sugar,
+regular ice, add pudding.
+
+121
+00:06:01,090 --> 00:06:04,820
+Give that pudding to the next person
+and you've heard every word and still
+
+122
+00:06:04,820 --> 00:06:05,800
+made the wrong drink.
+
+123
+00:06:06,030 --> 00:06:09,110
+Astra got fifteen, fourteen, then
+fifteen details right.
+
+124
+00:06:09,450 --> 00:06:11,360
+Each attempt took under forty
+seconds.
+
+125
+00:06:11,570 --> 00:06:13,730
+Fable started with an easier
+recording.
+
+126
+00:06:13,830 --> 00:06:16,430
+The voices came in 1.7 seconds apart.
+
+127
+00:06:16,590 --> 00:06:20,060
+It wrote code to separate them by
+pitch, then transcribed the pieces.
+
+128
+00:06:20,210 --> 00:06:21,140
+A perfect order.
+
+129
+00:06:21,280 --> 00:06:26,350
+It took 25:37 and cost an estimated
+$9.30.
+
+130
+00:06:26,470 --> 00:06:29,200
+Astra's estimate on that version was
+about $0.12.
+
+131
+00:06:29,400 --> 00:06:33,190
+When the voices started together,
+Fable hit the thirty minute cutoff.
+
+132
+00:06:33,370 --> 00:06:35,320
+Closing time, still no order.
+
+133
+00:06:35,500 --> 00:06:38,250
+Add two more customers and Astra
+struggles too.
+
+134
+00:06:38,570 --> 00:06:42,290
+Out of twenty five details, it got
+eleven, sixteen and seventeen.
+
+135
+00:06:42,470 --> 00:06:44,950
+Sizes and sugar levels mostly held
+up.
+
+136
+00:06:45,130 --> 00:06:46,240
+Look at the drink names.
+
+137
+00:06:46,530 --> 00:06:49,250
+Mango green tea became “maybe taro
+boba.”
+
+138
+00:06:49,440 --> 00:06:52,390
+Lemon black tea turned into a
+possible matcha latte.
+
+139
+00:06:52,580 --> 00:06:54,360
+Nobody ordered either of those.
+
+140
+00:06:54,490 --> 00:06:56,540
+Astra flagged guesses on every pass.
+
+141
+00:06:56,770 --> 00:07:00,140
+That's a useful place to ask someone
+to repeat themselves before you send
+
+142
+00:07:00,140 --> 00:07:01,250
+the ticket to the counter.
+
+143
+00:07:02,720 --> 00:07:05,400
+At the piano, start with an obvious
+mistake.
+
+144
+00:07:05,600 --> 00:07:07,550
+Note eleven is a semitone flat.
+
+145
+00:07:08,070 --> 00:07:10,590
+Think of hitting the very next key to
+the left.
+
+146
+00:07:11,040 --> 00:07:15,160
+With one such mistake in each of
+three familiar tunes, Astra caught
+
+147
+00:07:15,160 --> 00:07:16,330
+eight out of nine.
+
+148
+00:07:16,540 --> 00:07:20,500
+Fable measured frequencies and got
+all three in thirty seconds or less
+
+149
+00:07:20,500 --> 00:07:20,990
+apiece.
+
+150
+00:07:21,180 --> 00:07:25,160
+Now play the right key, but tune one
+note down by 40 cents.
+
+151
+00:07:25,340 --> 00:07:27,170
+100 cents make a semitone.
+
+152
+00:07:27,350 --> 00:07:31,310
+Astra gave three different answers,
+all wrong, taking over seven minutes
+
+153
+00:07:31,310 --> 00:07:32,260
+on one try.
+
+154
+00:07:32,500 --> 00:07:34,910
+Fable found note ten in twenty five
+seconds.
+
+155
+00:07:35,080 --> 00:07:40,520
+It measured 341.3 Hz against a target
+of 349.2 Hz.
+
+156
+00:07:40,730 --> 00:07:41,590
+40 cents flat.
+
+157
+00:07:43,060 --> 00:07:43,930
+Follow the ball.
+
+158
+00:07:44,080 --> 00:07:45,790
+Three cups trade places.
+
+159
+00:07:45,910 --> 00:07:46,620
+Now five.
+
+160
+00:07:46,870 --> 00:07:50,570
+At the fastest speed, they swap every
+0.14 seconds.
+
+161
+00:07:50,900 --> 00:07:52,780
+Sometimes two pairs move at once.
+
+162
+00:07:53,290 --> 00:07:55,510
+Astra chose 30 fps.
+
+163
+00:07:55,650 --> 00:07:58,390
+That gives it about four frames per
+swap at top speed.
+
+164
+00:07:58,540 --> 00:08:00,180
+Ten clips, three tries each.
+
+165
+00:08:00,370 --> 00:08:02,310
+It found the ball all thirty times.
+
+166
+00:08:02,830 --> 00:08:07,840
+Fable broke a clip into 232 stills
+and wrote a program to track the
+
+167
+00:08:07,840 --> 00:08:09,130
+white bands on the cups.
+
+168
+00:08:09,310 --> 00:08:12,530
+It tried only the three hardest clips
+and nailed all three.
+
+169
+00:08:12,690 --> 00:08:16,680
+Each took five to six and a half
+minutes and cost around two dollars.
+
+170
+00:08:18,150 --> 00:08:19,470
+There were eighteen questions.
+
+171
+00:08:19,470 --> 00:08:23,020
+Across both versions of the
+three-person test, Astra got eighty
+
+172
+00:08:23,020 --> 00:08:24,860
+nine of ninety details right.
+
+173
+00:08:25,010 --> 00:08:28,310
+With five people, that dropped to
+forty four out of seventy five.
+
+174
+00:08:28,540 --> 00:08:31,080
+And it missed the small pitch change
+every time.
+
+175
+00:08:31,180 --> 00:08:34,340
+Fable got credit for nine of ten
+questions, with one timeout.
+
+176
+00:08:34,500 --> 00:08:36,870
+It got credit on the call without
+naming mahjong.
+
+177
+00:08:37,070 --> 00:08:38,970
+The two bills look almost identical.
+
+178
+00:08:38,970 --> 00:08:46,310
+At published API rates, the tester
+estimated $24.01 for Astra and $24.14
+
+179
+00:08:46,310 --> 00:08:47,320
+for Fable.
+
+180
+00:08:47,460 --> 00:08:48,420
+Thirteen cents apart.
+
+181
+00:08:48,610 --> 00:08:51,020
+Astra ran fifty four times in a
+hundred minutes.
+
+182
+00:08:51,130 --> 00:08:53,390
+Fable ran ten times in eighty two
+minutes.
+
+183
+00:08:54,500 --> 00:08:59,830
+That's about $0.44 a try for Astra
+versus $2.41 for Fable.
+
+184
+00:09:00,010 --> 00:09:04,430
+Using the unrounded averages, Fable
+cost about 5.4 times as much.
+
+185
+00:09:04,620 --> 00:09:07,950
+Different mix of questions, different
+tools, different job from the command
+
+186
+00:09:07,950 --> 00:09:08,790
+line benchmark.
+
+187
+00:09:09,100 --> 00:09:11,170
+You can't take that ratio and predict
+your bill.
+
+188
+00:09:12,640 --> 00:09:13,660
+Change one rule.
+
+189
+00:09:13,850 --> 00:09:17,450
+On three tasks, the tester let Astra
+choose its own approach.
+
+190
+00:09:17,840 --> 00:09:19,700
+It went straight to code on all
+three.
+
+191
+00:09:19,900 --> 00:09:23,810
+On Twinkle, Twinkle, Little Star, it
+used Python to analyze the
+
+192
+00:09:23,810 --> 00:09:26,960
+frequencies and turned in an answer
+in nineteen seconds.
+
+193
+00:09:27,320 --> 00:09:30,540
+On level four of the cup game,
+watching took at least ninety four
+
+194
+00:09:30,540 --> 00:09:31,060
+seconds.
+
+195
+00:09:31,320 --> 00:09:34,810
+With code it got the right answer in
+forty four seconds for an estimated
+
+196
+00:09:34,930 --> 00:09:36,050
+$0.21.
+
+197
+00:09:36,250 --> 00:09:37,130
+And the phone call?
+
+198
+00:09:37,310 --> 00:09:38,410
+Thirty three commands.
+
+199
+00:09:38,580 --> 00:09:41,240
+Slow it down, filter it, strip out
+the voice.
+
+200
+00:09:41,520 --> 00:09:47,390
+4:58 and $1.16 later, the mahjong
+table had become a pool hall.
+
+201
+00:09:47,560 --> 00:09:48,400
+Same recording.
+
+202
+00:09:48,600 --> 00:09:51,250
+What changed was the evidence the
+model was working with.
+
+203
+00:09:51,440 --> 00:09:52,980
+So pick the question first.
+
+204
+00:09:53,190 --> 00:09:55,230
+For background sounds, try this.
+
+205
+00:09:55,380 --> 00:09:56,290
+“Listen directly.
+
+206
+00:09:56,470 --> 00:09:58,860
+Don't write code to analyze the
+recording.
+
+207
+00:09:59,040 --> 00:10:01,260
+Separate what you hear from what
+you're guessing.”
+
+208
+00:10:01,490 --> 00:10:05,020
+For pitch, ask for a frequency
+measurement and the reference note.
+
+209
+00:10:05,230 --> 00:10:08,350
+And if you don't want the model to
+guess, give it permission to leave a
+
+210
+00:10:08,350 --> 00:10:08,710
+blank.
+
+211
+00:10:08,950 --> 00:10:12,380
+You can recognize a clack and still
+have no idea where the caller is.
+
+212
+00:10:15,465 --> 00:10:21,755
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+213
+00:10:21,755 --> 00:10:25,235
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+214
+00:10:25,235 --> 00:10:26,301
+See you next time.

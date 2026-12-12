@@ -1,0 +1,55 @@
+{
+  "episode": "10-gpt-6-3-astra",
+  "channelHandle": "@raychuiai",
+  "checksums": [
+    "media.sha256"
+  ],
+  "settings": {
+    "categoryId": "28",
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "en",
+    "license": "youtube",
+    "embeddable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": false,
+    "hasPaidProductPlacement": false,
+    "notifySubscribers": true
+  },
+  "videos": [
+    {
+      "key": "long",
+      "file": "episodes/10-gpt-6-3-astra/film/10-gpt-6-3-astra-full-v2.mp4",
+      "sha256": "d125b666b755f6c77ba209088658c2b73ebac5383041de6b71756b147ba79973",
+      "title": "GPT-6.3 Astra Heard Mahjong on a Call in 28 Seconds",
+      "description": "GPT-6.3 Astra picked up mahjong tiles clacking behind a caller who said he was working late.\nIn this audio test, what happened when Codex ran 33 commands?\n\n• Compare GPT-6.3 Astra and Claude Fable 5.2 on a phone call, overlapping bubble tea orders, a piano note and a five-cup shuffle.\n• See why a transcript can lose a clue and why a frequency measurement can beat listening by ear.\n• Follow a 0.14-second swap at 30 fps, one frame at a time.\n• Check the cost per try. The estimated averages were $0.44 for Astra and $2.41 for Fable, across different tasks and retry limits. The 5.4x ratio uses unrounded costs.\n• Try a Codex prompt that separates what the model heard from what it guessed.\n\nWatch next\n• Turn vague design feedback into three specific fixes with Impeccable: https://youtu.be/pgy2nxr0nfc\n• Make Claude Code run a check every time with hooks: https://youtu.be/iRQZBdEWTuk\n• Start with the Impeccable skill for better AI website design: https://youtu.be/ncXqhAv5azk\n• More breakdowns like this in the \"Claude Code & Codex Tips\" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ\n\nNew here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1\n\nChapters\n0:00 Can Astra hear mahjong on a call?\n0:34 What changed in GPT-6.3 Astra?\n0:52 Tennis, piano and native audio\n1:26 How much does an hour of video cost?\n2:02 Coding with fewer tokens\n2:43 What Codex Persistent mode buys you\n3:19 Same token prices, different bills\n4:05 Access and file permissions\n4:44 4 tests, 2 different tool setups\n5:10 Mahjong or a pool hall?\n5:43 Who ordered the pudding?\n7:02 Can Astra hear a 40-cent pitch error?\n7:43 Tracking 5 cups at 30 fps\n8:18 What the scores leave out\n8:37 Why the cost per try differed by 5.4x\n9:12 When Python helps\n9:36 33 commands change the answer\n9:51 A prompt for listening first\n\nSources and notes\nOpenAI launch demos, benchmarks and comments from Dan Shipper (Every) and Matt Lee (Datadog): https://openai.com/index/introducing-gpt-6-3-astra/\nThe four tests are retold from an independent demonstration. Astra listened and watched directly in Codex. Fable used local tools in Claude Code on a subset of questions. The tester later let Astra choose its tools. The calls, screens and results are hand-drawn illustrations. A sound alone cannot establish where the caller was.\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#GPT63Astra #Codex #AICoding #ClaudeFable",
+      "tags": [
+        "GPT-6.3 Astra",
+        "GPT 6.3 Astra",
+        "GPT63 Astra",
+        "OpenAI Codex",
+        "Claude Fable 5.2",
+        "audio test",
+        "Codex Persistent mode",
+        "GPT-6.3 Astra vs Claude Fable 5.2",
+        "GPT-6.3 Astra audio test",
+        "mahjong phone call",
+        "AI background sound recognition",
+        "AI video analysis",
+        "Codex audio prompt",
+        "Claude Code vs Codex",
+        "AI cost per try",
+        "AI cup shuffle",
+        "AI pitch detection",
+        "GPT 6.3 Astra API pricing",
+        "GPT 6.3 Asta"
+      ],
+      "publishAt": "2026-12-14T19:00:00Z",
+      "thumbnail": "episodes/10-gpt-6-3-astra/publish/thumb-a.png",
+      "captions": {
+        "file": "publish/10-gpt-6-3-astra.en.srt",
+        "language": "en",
+        "name": ""
+      }
+    }
+  ]
+}
