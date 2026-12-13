@@ -45,6 +45,8 @@ export const probeRaf = async (chromeMode: ChromeMode = "headless-shell"): Promi
     executable,
     [
       chromeMode === "headless-shell" ? "--headless=old" : "--headless=new",
+      "--disable-features=UseCVDisplayLink,UseDisplayLinkBeginFrameSource",
+      "--disable-gpu", "--disable-gpu-vsync", "--use-mock-keychain",
       "--no-first-run", "--no-default-browser-check", "--remote-debugging-pipe", `--user-data-dir=${profile}`,
     ],
     {detached: true, stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"]},

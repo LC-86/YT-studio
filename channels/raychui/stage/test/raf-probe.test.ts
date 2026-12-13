@@ -20,6 +20,7 @@ beforeEach(() => {
   writeFileSync(browser, `#!${process.execPath}
 const fs = require("node:fs");
 fs.appendFileSync(${JSON.stringify(log)}, process.pid + "\\n");
+fs.writeFileSync(__dirname + "/args", JSON.stringify(process.argv.slice(2)));
 let buffer = "";
 fs.createReadStream(null, {fd: 3, encoding: "utf8"}).on("data", (d) => {
   const parts = (buffer + d).split("\\0");
@@ -61,6 +62,10 @@ describe("停帧探针", {timeout: 60_000}, () => {
       expect(problem).toContain("请亮屏或配合 caffeinate 重试");
     }
     expect(launches()).toHaveLength(1);
+    expect(JSON.parse(readFileSync(path.join(tmp, "args"), "utf8"))).toEqual(expect.arrayContaining([
+      "--disable-features=UseCVDisplayLink,UseDisplayLinkBeginFrameSource",
+      "--disable-gpu", "--disable-gpu-vsync", "--use-mock-keychain",
+    ]));
     expect(alive(launches()[0]!)).toBe(false);
   });
 

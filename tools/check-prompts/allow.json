@@ -1,7 +1,7 @@
 [
   {
     "file": "04-publish-retro.md",
-    "text": "用无头浏览器打开预览页做自查，截图存临时位置",
+    "text": "preview-check.mjs <期目录>/publish/preview.html`，可追加临时目录保存双端截图",
     "why": "预览页自查用的无头浏览器截图，存临时位置，不是成片画面"
   },
   {

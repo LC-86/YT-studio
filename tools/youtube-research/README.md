@@ -11,6 +11,10 @@ npx playwright install --only-shell chromium
 
 浏览器装在 `PLAYWRIGHT_BROWSERS_PATH`，没设时用 `/Volumes/MySSD/80-Runtime/dev-cache/playwright`。设了 `YT_STUDIO_PLAYWRIGHT_CHANNEL=chromium`（本机检查在 macOS 上会设）时改用完整版 Chromium 的无头模式，安装命令换成 `npx playwright install --no-shell chromium`。
 
+## 发布包离线自检
+
+从仓库根目录运行 `node tools/youtube-research/preview-check.mjs <preview.html> [截图目录]`。桌面和 390 px 手机视口都要有图且全部加载成功，控制台和页面零报错，HTTP(S) 请求一律拦截并判失败，手机页面宽度不得超出视口。指定目录时保存 `desktop.png` 和 `mobile.png`。
+
 ## 三个子命令
 
 ```bash
