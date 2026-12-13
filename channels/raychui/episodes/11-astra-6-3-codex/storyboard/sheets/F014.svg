@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(442 74) rotate(-2.0 224 322)">
+<rect x="18" y="18" width="413.0" height="609.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="224.5" y="322.5" font-size="32" text-anchor="middle">x-aa-bench</text>
+</g>
+<g transform="translate(883 73) rotate(0.0 346 223)">
+<rect x="18" y="18" width="655.0" height="410.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="345.5" y="223.0" font-size="17.966" text-anchor="middle">ARTIFICIAL ANALYSIS / Composite score / underline</text>
+</g>
+<g transform="translate(919 152) rotate(0.0 272 56)">
+<rect x="18" y="18" width="509.0" height="75.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="272.5" y="55.5" font-size="32" text-anchor="middle">Composite score</text>
+</g>
+<g transform="translate(915 211) rotate(0.0 196 26)">
+<svg width="392.0" height="51.5" viewBox="453.0 123.0 392.0 51.5">
+<path d="M477 148 Q649.0 150.5 821 147" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(905 229) rotate(-8.0 62 62)">
+<rect x="18" y="18" width="87.0" height="87.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="61.5" y="61.5" font-size="6.15" text-anchor="middle">openai / Astra         64</text>
+</g>
+<g transform="translate(990 234) rotate(0.0 276 60)">
+<rect x="18" y="18" width="516.0" height="83.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="276.0" y="59.5" font-size="32" text-anchor="middle">Astra         64</text>
+</g>
+<g transform="translate(905 318) rotate(-8.0 62 62)">
+<rect x="18" y="18" width="87.0" height="87.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="61.5" y="61.5" font-size="3.3312500000000003" text-anchor="middle">claude / Fable 5.2    64.8 / underline / circle</text>
+</g>
+<g transform="translate(990 319) rotate(0.0 276 59)">
+<rect x="18" y="18" width="516.0" height="82.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="276.0" y="59.0" font-size="32" text-anchor="middle">Fable 5.2    64.8</text>
+</g>
+<g transform="translate(988 388) rotate(0.0 127 26)">
+<svg width="254.0" height="51.0" viewBox="526.0 300.0 254.0 51.0">
+<path d="M550 324 Q653.0 327.0 756 324" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1168 311) rotate(0.0 93 68)">
+<svg width="186.20000000000005" height="135.99999999999997" viewBox="705.5 222.9 186.20000000000005 135.99999999999997">
+<path d="M786.5 247.8 L797.2 248.6 L808.3 248.6 L819.3 249.4 L828.6 253.9 L839.6 256.7 L847.9 262.2 L853.9 266.4 L858.6 272.3 L865.1 279.7 L863.7 286.3 L867.7 293.3 L863.3 300.3 L859.3 306.8 L855.9 313.3 L848.8 318.5 L841.0 323.9 L832.2 326.9 L823.1 331.2 L812.1 332.3 L801.1 334.9 L790.0 333.3 L778.7 332.8 L767.8 329.6 L758.2 326.6 L751.0 321.9 L741.9 317.0 L737.3 310.5 L735.0 303.7 L729.5 297.0 L731.3 290.1 L730.4 283.0 L734.6 276.3 L738.7 269.6 L744.9 264.3 L752.6 259.9 L762.5 254.3 L770.5 251.2 L781.9 250.1 L792.8 246.9 L804.0 248.1" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(896 508) rotate(2.0 295 58)">
+<rect x="18" y="18" width="554.0" height="81.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="295.0" y="58.5" font-size="12.573770491803279" text-anchor="middle">Cost on the same tests / underline / underline / Astra  ≈  ¼</text>
+</g>
+<g transform="translate(241 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F014 / Index / 69.50s</text></svg>

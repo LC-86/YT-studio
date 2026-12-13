@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(451 77) rotate(0.0 566 242)">
+<rect x="18" y="18" width="1096.0" height="449.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="566.0" y="242.5" font-size="32" text-anchor="middle">codex   /   response quality</text>
+</g>
+<g transform="translate(494 156) rotate(0.0 434 48)">
+<rect x="18" y="18" width="833.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="434.5" y="47.5" font-size="32" text-anchor="middle">03   Explain the change</text>
+</g>
+<g transform="translate(493 232) rotate(0.0 430 48)">
+<rect x="18" y="18" width="825.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="430.5" y="47.5" font-size="21.525" text-anchor="middle">6.2  ▸ timeout refactor / What changed? / underline</text>
+</g>
+<g transform="translate(1103 216) rotate(-3.0 214 59)">
+<rect x="18" y="18" width="393.0" height="82.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="214.5" y="59.0" font-size="32" text-anchor="middle">What changed?</text>
+</g>
+<g transform="translate(347 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F116 / Context / 585.66s</text></svg>

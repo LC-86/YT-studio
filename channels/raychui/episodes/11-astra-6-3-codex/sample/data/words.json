@@ -1,0 +1,613 @@
+{
+ "version": 1,
+ "sentences": [
+  {
+   "start": 0.05,
+   "end": 2.39,
+   "lines": [
+    [
+     {
+      "text": "“GPT-6.3 Astra",
+      "start": 0.05,
+      "end": 1.78
+     },
+     {
+      "text": "is",
+      "start": 1.78,
+      "end": 2.04
+     },
+     {
+      "text": "here!",
+      "start": 2.04,
+      "end": 2.39
+     }
+    ]
+   ]
+  },
+  {
+   "start": 2.62,
+   "end": 4.24,
+   "lines": [
+    [
+     {
+      "text": "Please",
+      "start": 2.62,
+      "end": 2.8
+     },
+     {
+      "text": "forgive",
+      "start": 2.8,
+      "end": 3.1
+     },
+     {
+      "text": "us",
+      "start": 3.1,
+      "end": 3.32
+     },
+     {
+      "text": "for",
+      "start": 3.32,
+      "end": 3.48
+     },
+     {
+      "text": "the",
+      "start": 3.48,
+      "end": 3.6
+     },
+     {
+      "text": "last",
+      "start": 3.6,
+      "end": 3.82
+     },
+     {
+      "text": "model.",
+      "start": 3.82,
+      "end": 4.24
+     }
+    ]
+   ]
+  },
+  {
+   "start": 4.49,
+   "end": 5.23,
+   "lines": [
+    [
+     {
+      "text": "We",
+      "start": 4.49,
+      "end": 4.58
+     },
+     {
+      "text": "are",
+      "start": 4.58,
+      "end": 4.68
+     },
+     {
+      "text": "so",
+      "start": 4.68,
+      "end": 4.88
+     },
+     {
+      "text": "back.”",
+      "start": 4.88,
+      "end": 5.23
+     }
+    ]
+   ]
+  },
+  {
+   "start": 5.41,
+   "end": 7.93,
+   "lines": [
+    [
+     {
+      "text": "Sam",
+      "start": 5.41,
+      "end": 5.68
+     },
+     {
+      "text": "Altman,",
+      "start": 5.68,
+      "end": 6.21
+     },
+     {
+      "text": "apologizing",
+      "start": 6.37,
+      "end": 6.98
+     },
+     {
+      "text": "for",
+      "start": 6.98,
+      "end": 7.18
+     },
+     {
+      "text": "his",
+      "start": 7.18,
+      "end": 7.38
+     },
+     {
+      "text": "own",
+      "start": 7.38,
+      "end": 7.54
+     }
+    ],
+    [
+     {
+      "text": "model.",
+      "start": 7.54,
+      "end": 7.93
+     }
+    ]
+   ]
+  },
+  {
+   "start": 8.38,
+   "end": 11.33,
+   "lines": [
+    [
+     {
+      "text": "Developers",
+      "start": 8.38,
+      "end": 8.88
+     },
+     {
+      "text": "called",
+      "start": 8.88,
+      "end": 9.12
+     },
+     {
+      "text": "6.2",
+      "start": 9.12,
+      "end": 9.9
+     },
+     {
+      "text": "the",
+      "start": 9.9,
+      "end": 10.14
+     },
+     {
+      "text": "worst",
+      "start": 10.14,
+      "end": 10.46
+     }
+    ],
+    [
+     {
+      "text": "launch",
+      "start": 10.46,
+      "end": 10.86
+     },
+     {
+      "text": "ever.",
+      "start": 10.86,
+      "end": 11.33
+     }
+    ]
+   ]
+  },
+  {
+   "start": 11.47,
+   "end": 13.63,
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 11.47,
+      "end": 11.64
+     },
+     {
+      "text": "why",
+      "start": 11.64,
+      "end": 11.88
+     },
+     {
+      "text": "might",
+      "start": 11.88,
+      "end": 12.1
+     },
+     {
+      "text": "they",
+      "start": 12.1,
+      "end": 12.26
+     },
+     {
+      "text": "switch",
+      "start": 12.26,
+      "end": 12.58
+     },
+     {
+      "text": "back",
+      "start": 12.58,
+      "end": 12.82
+     },
+     {
+      "text": "to",
+      "start": 12.82,
+      "end": 13.02
+     }
+    ],
+    [
+     {
+      "text": "Codex?",
+      "start": 13.02,
+      "end": 13.63
+     }
+    ]
+   ]
+  },
+  {
+   "start": 14.32,
+   "end": 15.95,
+   "lines": [
+    [
+     {
+      "text": "6.2",
+      "start": 14.32,
+      "end": 15.06
+     },
+     {
+      "text": "wasn't",
+      "start": 15.06,
+      "end": 15.5
+     },
+     {
+      "text": "dumb.",
+      "start": 15.5,
+      "end": 15.95
+     }
+    ]
+   ]
+  },
+  {
+   "start": 16.13,
+   "end": 17.32,
+   "lines": [
+    [
+     {
+      "text": "Its",
+      "start": 16.13,
+      "end": 16.3
+     },
+     {
+      "text": "scores",
+      "start": 16.3,
+      "end": 16.64
+     },
+     {
+      "text": "were",
+      "start": 16.64,
+      "end": 16.88
+     },
+     {
+      "text": "high.",
+      "start": 16.88,
+      "end": 17.32
+     }
+    ]
+   ]
+  },
+  {
+   "start": 17.46,
+   "end": 19.11,
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 17.46,
+      "end": 17.6
+     },
+     {
+      "text": "problem",
+      "start": 17.6,
+      "end": 17.94
+     },
+     {
+      "text": "was",
+      "start": 17.94,
+      "end": 18.28
+     },
+     {
+      "text": "working",
+      "start": 18.28,
+      "end": 18.64
+     },
+     {
+      "text": "with",
+      "start": 18.64,
+      "end": 18.88
+     },
+     {
+      "text": "it.",
+      "start": 18.88,
+      "end": 19.11
+     }
+    ]
+   ]
+  },
+  {
+   "start": 19.34,
+   "end": 23.12,
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 19.34,
+      "end": 19.46
+     },
+     {
+      "text": "felt",
+      "start": 19.46,
+      "end": 19.7
+     },
+     {
+      "text": "like",
+      "start": 19.7,
+      "end": 19.92
+     },
+     {
+      "text": "a",
+      "start": 19.92,
+      "end": 20.06
+     },
+     {
+      "text": "support",
+      "start": 20.06,
+      "end": 20.4
+     },
+     {
+      "text": "agent",
+      "start": 20.4,
+      "end": 20.82
+     },
+     {
+      "text": "who",
+      "start": 20.82,
+      "end": 21.06
+     },
+     {
+      "text": "just",
+      "start": 21.06,
+      "end": 21.34
+     }
+    ],
+    [
+     {
+      "text": "wants",
+      "start": 21.34,
+      "end": 21.62
+     },
+     {
+      "text": "to",
+      "start": 21.62,
+      "end": 21.76
+     },
+     {
+      "text": "hang",
+      "start": 21.76,
+      "end": 21.96
+     },
+     {
+      "text": "up:",
+      "start": 21.96,
+      "end": 22.27
+     },
+     {
+      "text": "it",
+      "start": 22.51,
+      "end": 22.64
+     },
+     {
+      "text": "skimmed",
+      "start": 22.64,
+      "end": 23
+     },
+     {
+      "text": "your",
+      "start": 23,
+      "end": 23.12
+     }
+    ]
+   ]
+  },
+  {
+   "start": 23.12,
+   "end": 26.51,
+   "lines": [
+    [
+     {
+      "text": "files,",
+      "start": 23.12,
+      "end": 23.71
+     },
+     {
+      "text": "stopped",
+      "start": 23.84,
+      "end": 24.2
+     },
+     {
+      "text": "halfway,",
+      "start": 24.2,
+      "end": 24.84
+     },
+     {
+      "text": "and",
+      "start": 25.03,
+      "end": 25.16
+     },
+     {
+      "text": "said",
+      "start": 25.16,
+      "end": 25.4
+     },
+     {
+      "text": "the",
+      "start": 25.4,
+      "end": 25.58
+     }
+    ],
+    [
+     {
+      "text": "job",
+      "start": 25.58,
+      "end": 25.86
+     },
+     {
+      "text": "was",
+      "start": 25.86,
+      "end": 26.12
+     },
+     {
+      "text": "done.",
+      "start": 26.12,
+      "end": 26.51
+     }
+    ]
+   ]
+  },
+  {
+   "start": 27.51,
+   "end": 29.14,
+   "lines": [
+    [
+     {
+      "text": "And",
+      "start": 27.51,
+      "end": 27.66
+     },
+     {
+      "text": "the",
+      "start": 27.66,
+      "end": 27.8
+     },
+     {
+      "text": "bill",
+      "start": 27.8,
+      "end": 28.06
+     },
+     {
+      "text": "per",
+      "start": 28.06,
+      "end": 28.3
+     },
+     {
+      "text": "solved",
+      "start": 28.3,
+      "end": 28.64
+     },
+     {
+      "text": "task?",
+      "start": 28.74,
+      "end": 29.14
+     }
+    ]
+   ]
+  },
+  {
+   "start": 29.33,
+   "end": 31.31,
+   "lines": [
+    [
+     {
+      "text": "About",
+      "start": 29.33,
+      "end": 29.52
+     },
+     {
+      "text": "$4.4",
+      "start": 29.52,
+      "end": 30.32
+     },
+     {
+      "text": "for",
+      "start": 30.32,
+      "end": 30.84
+     },
+     {
+      "text": "Astra.",
+      "start": 30.84,
+      "end": 31.31
+     }
+    ]
+   ]
+  },
+  {
+   "start": 31.7,
+   "end": 34.06,
+   "lines": [
+    [
+     {
+      "text": "Around $14",
+      "start": 31.7,
+      "end": 32.4
+     },
+     {
+      "text": "for",
+      "start": 32.4,
+      "end": 32.64
+     },
+     {
+      "text": "Opus 5.5.",
+      "start": 32.64,
+      "end": 34.06
+     }
+    ]
+   ]
+  },
+  {
+   "start": 34.49,
+   "end": 35.92,
+   "lines": [
+    [
+     {
+      "text": "Close to $50 for Fable.",
+      "start": 34.49,
+      "end": 35.92
+     }
+    ]
+   ]
+  },
+  {
+   "start": 36.16,
+   "end": 38.43,
+   "lines": [
+    [
+     {
+      "text": "Same",
+      "start": 36.16,
+      "end": 36.4
+     },
+     {
+      "text": "job,",
+      "start": 36.4,
+      "end": 36.79
+     },
+     {
+      "text": "a",
+      "start": 37.23,
+      "end": 37.3
+     },
+     {
+      "text": "fraction",
+      "start": 37.3,
+      "end": 37.66
+     },
+     {
+      "text": "of",
+      "start": 37.66,
+      "end": 37.9
+     },
+     {
+      "text": "the",
+      "start": 37.9,
+      "end": 38.0
+     },
+     {
+      "text": "cost.",
+      "start": 38.0,
+      "end": 38.43
+     }
+    ]
+   ]
+  }
+ ]
+}

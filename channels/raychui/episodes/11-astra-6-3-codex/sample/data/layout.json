@@ -1,0 +1,2490 @@
+{
+ "version": 1,
+ "decor": [],
+ "canvas": {
+  "width": 6720,
+  "height": 3780,
+  "color": "paper",
+  "paper": {
+   "src": "episodes/11-astra-6-3-codex/assets/graphPaper.png",
+   "tile": {
+    "width": 1440,
+    "height": 960
+   }
+  }
+ },
+ "stations": [
+  {
+   "id": "inbox",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "width": 1810,
+    "height": 1200
+   },
+   "elements": [
+    {
+     "type": "group",
+     "id": "press-kit",
+     "x": 0,
+     "y": 0,
+     "width": 1300,
+     "height": 688,
+     "children": [
+      {
+       "type": "image",
+       "id": "racePrint-1-0",
+       "src": "episodes/11-astra-6-3-codex/assets/racePrint.png",
+       "x": 644,
+       "y": 142,
+       "width": 725.0,
+       "height": 480.0,
+       "rotate": 5
+      },
+      {
+       "type": "image",
+       "id": "samFull-1-1",
+       "src": "episodes/11-astra-6-3-codex/assets/samFull.png",
+       "x": 136,
+       "y": 26,
+       "width": 526.0,
+       "height": 658.0,
+       "rotate": -3
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 0,
+        "v": 27,
+        "ease": "linear"
+       },
+       {
+        "t": 1.65,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 2.58,
+        "v": -70,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 1.52,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 2.37,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "postSam-1-1",
+     "src": "episodes/11-astra-6-3-codex/assets/postSam.png",
+     "x": 147,
+     "y": 153,
+     "width": 1142.0,
+     "height": 486.0,
+     "rotate": -1.4,
+     "opacity": {
+      "keys": [
+       {
+        "t": 1.42,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 1.84,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 7.86,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.28,
+        "v": 0.23,
+        "ease": "linear"
+       },
+       {
+        "t": 9.27,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 1.42,
+        "v": -300,
+        "ease": "linear"
+       },
+       {
+        "t": 2.24,
+        "v": 9,
+        "ease": "linear"
+       },
+       {
+        "t": 2.55,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 1.42,
+        "v": -186,
+        "ease": "linear"
+       },
+       {
+        "t": 2.45,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 7.86,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 9.02,
+        "v": 29,
+        "ease": "linear"
+       }
+      ]
+     },
+     "scale": {
+      "keys": [
+       {
+        "t": 1.42,
+        "v": 0.428,
+        "ease": "linear"
+       },
+       {
+        "t": 2.25,
+        "v": 1.018,
+        "ease": "linear"
+       },
+       {
+        "t": 2.52,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-underline",
+     "x": 203.03,
+     "y": 360.72,
+     "width": 740.7,
+     "height": 99.48999999999995,
+     "viewBox": "203.03 360.72 740.7 99.48999999999995",
+     "paths": [
+      {
+       "d": "M219.03 444.21 L267.97 441.01 L339.02 442.27 L403.90 436.69 L451.93 437.51",
+       "stroke": "#E33837",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 2.62,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 3.37,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 2.62,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 2.655,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M789.97 378.11 L803.36 377.45 L816.79 378.16 L829.91 378.48 L842.70 377.86 L855.32 377.76 L867.82 379.40 L879.90 382.02 L890.98 384.12 L900.48 385.65 L908.10 387.84 L913.97 391.16 L918.52 394.81 L922.22 398.08 L925.23 401.31 L927.28 404.89 L927.73 408.51 L925.98 411.85 L921.81 415.32 L915.51 419.23 L907.70 422.88 L899.00 425.47 L889.78 427.47 L880.01 430.07 L869.41 433.24 L857.73 435.48 L845.00 435.99 L831.66 436.02 L818.23 436.99 L805.07 438.35 L792.23 438.33 L779.57 436.59 L767.07 434.68 L754.92 433.67 L743.61 432.72 L733.71 430.48 L725.65 427.15 L719.45 423.91 L714.75 421.14 L711.03 418.15 L707.97 414.60 L705.76 410.94 L704.96 407.47 L706.20 403.83 L709.83 399.94 L715.73 396.46 L723.34 393.74 L731.97 391.01 L741.15 387.58 L750.84 384.22 L761.30 382.26 L772.79 381.50 L785.31 380.38 L798.51 378.31 L811.94 376.72 L825.22 376.99",
+       "stroke": "#E33837",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 4.49,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 5.32,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 4.49,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 4.525,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 1.42,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 1.84,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 7.86,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.28,
+        "v": 0.23,
+        "ease": "linear"
+       },
+       {
+        "t": 9.27,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "roll-1-4",
+     "src": "episodes/11-astra-6-3-codex/assets/roll.png",
+     "x": 1097,
+     "y": 436,
+     "width": 1128.0,
+     "height": 199.0,
+     "rotate": -5,
+     "wipe": {
+      "keys": [
+       {
+        "t": 12.06,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 13.1793,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 13.5237,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 14.93,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 12.05
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "newsVB-1-5",
+     "src": "episodes/11-astra-6-3-codex/assets/newsVB.png",
+     "x": 132,
+     "y": 169,
+     "width": 702.1600000000001,
+     "height": 219.09,
+     "rotate": {
+      "keys": [
+       {
+        "t": 8.06,
+        "v": -8,
+        "ease": "linear"
+       },
+       {
+        "t": 8.47,
+        "v": -1,
+        "ease": "linear"
+       },
+       {
+        "t": 8.65,
+        "v": -3.2,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 8.06,
+        "v": -126,
+        "ease": "linear"
+       },
+       {
+        "t": 8.57,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 8.05
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 8.06,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 8.34,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 8.48,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 8.06,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 8.28,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "postMatt-1-6",
+     "src": "episodes/11-astra-6-3-codex/assets/postMatt.png",
+     "x": 754,
+     "y": 94,
+     "width": 678.0,
+     "height": 579.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 9.03,
+        "v": 9,
+        "ease": "linear"
+       },
+       {
+        "t": 9.5,
+        "v": 2.5,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateX": {
+      "keys": [
+       {
+        "t": 9.03,
+        "v": 133,
+        "ease": "linear"
+       },
+       {
+        "t": 9.54,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 9.020000000000001
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 9.03,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 9.31,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 9.45,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 9.03,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 9.25,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-worst-line",
+     "x": 180.52,
+     "y": 167.44,
+     "width": 914.3700000000001,
+     "height": 140.01999999999998,
+     "viewBox": "180.52 167.44 914.3700000000001 140.01999999999998",
+     "paths": [
+      {
+       "d": "M196.52 291.46 L234.57 287.99 L307.56 285.25 L403.19 279.24 L461.31 274.64",
+       "stroke": "#C74026",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 8.72,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 9.38,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 8.72,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 8.755,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M994.71 183.44 L1003.04 183.61 L1011.34 184.59 L1019.47 185.34 L1027.42 185.50 L1035.25 185.97 L1042.94 187.47 L1050.32 189.54 L1057.11 191.26 L1062.93 192.58 L1067.57 194.20 L1071.08 196.44 L1073.75 198.81 L1075.91 200.92 L1077.64 202.98 L1078.76 205.21 L1078.89 207.39 L1077.67 209.32 L1074.94 211.23 L1070.87 213.30 L1065.87 215.16 L1060.37 216.35 L1054.57 217.16 L1048.41 218.31 L1041.70 219.77 L1034.36 220.61 L1026.45 220.39 L1018.17 219.85 L1009.80 219.87 L1001.59 220.14 L993.62 219.59 L985.84 218.02 L978.17 216.35 L970.68 215.24 L963.70 214.20 L957.65 212.45 L952.79 210.12 L949.08 207.92 L946.28 206.06 L944.09 204.12 L942.35 201.86 L941.13 199.58 L940.77 197.47 L941.69 195.35 L944.10 193.17 L947.90 191.33 L952.74 190.02 L958.21 188.75 L964.04 187.08 L970.19 185.47 L976.76 184.73 L983.92 184.76 L991.72 184.61 L1000.00 183.92 L1008.40 183.53 L1016.62 184.25",
+       "stroke": "#C74026",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 9.98,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 10.72,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 9.98,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 10.015,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "deskTag-1-9",
+     "src": "episodes/11-astra-6-3-codex/assets/deskTag.png",
+     "x": 272,
+     "y": 402,
+     "width": 451.0,
+     "height": 219.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 11.41,
+        "v": 12,
+        "ease": "linear"
+       },
+       {
+        "t": 11.75,
+        "v": -5,
+        "ease": "linear"
+       },
+       {
+        "t": 11.99,
+        "v": -2,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 11.41,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 11.62,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 11.4
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 11.41,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 11.72,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 11.87,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "region": {
+    "x": 1810,
+    "y": 0,
+    "width": 1810,
+    "height": 1200
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "shell-2-0",
+     "src": "episodes/11-astra-6-3-codex/assets/shell.png",
+     "x": 441,
+     "y": 102,
+     "width": 792.0,
+     "height": 473.0,
+     "rotate": 0
+    },
+    {
+     "type": "image",
+     "id": "command0-2-1",
+     "src": "episodes/11-astra-6-3-codex/assets/command0.png",
+     "x": 471,
+     "y": 166,
+     "width": 733.0,
+     "height": 99.0,
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 14.95,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 15.5464,
+        "v": 0.33,
+        "ease": "linear"
+       },
+       {
+        "t": 15.9085,
+        "v": 0.37,
+        "ease": "linear"
+       },
+       {
+        "t": 17.08,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 14.940000000000001
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "command1-2-2",
+     "src": "episodes/11-astra-6-3-codex/assets/command1.png",
+     "x": 471,
+     "y": 221,
+     "width": 599.0,
+     "height": 126.0,
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 17.66,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 18.094,
+        "v": 0.33,
+        "ease": "linear"
+       },
+       {
+        "t": 18.3575,
+        "v": 0.37,
+        "ease": "linear"
+       },
+       {
+        "t": 19.21,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 17.65
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "command2-2-3",
+     "src": "episodes/11-astra-6-3-codex/assets/command2.png",
+     "x": 471,
+     "y": 305,
+     "width": 630.0,
+     "height": 126.0,
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 23.05,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 23.3832,
+        "v": 0.33,
+        "ease": "linear"
+       },
+       {
+        "t": 23.5855,
+        "v": 0.37,
+        "ease": "linear"
+       },
+       {
+        "t": 24.24,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 23.04
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "command3-2-4",
+     "src": "episodes/11-astra-6-3-codex/assets/command3.png",
+     "x": 471,
+     "y": 388,
+     "width": 203.0,
+     "height": 99.0,
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 25.33,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 25.4812,
+        "v": 0.33,
+        "ease": "linear"
+       },
+       {
+        "t": 25.573,
+        "v": 0.37,
+        "ease": "linear"
+       },
+       {
+        "t": 25.87,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 25.319999999999997
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "base-2-5",
+     "src": "episodes/11-astra-6-3-codex/assets/base.png",
+     "x": 1218,
+     "y": 346,
+     "width": 398.0,
+     "height": 275.0,
+     "rotate": 5
+    },
+    {
+     "type": "image",
+     "id": "phone-2-7",
+     "src": "episodes/11-astra-6-3-codex/assets/phone.png",
+     "x": 1198,
+     "y": 306,
+     "width": 424.0,
+     "height": 195.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 18.28,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 20.06,
+        "v": -21,
+        "ease": "linear"
+       },
+       {
+        "t": 21.69,
+        "v": -14,
+        "ease": "linear"
+       },
+       {
+        "t": 21.96,
+        "v": 7,
+        "ease": "linear"
+       },
+       {
+        "t": 22.21,
+        "v": 4,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": {
+      "keys": [
+       {
+        "t": 18.28,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 20.06,
+        "v": -154,
+        "ease": "linear"
+       },
+       {
+        "t": 21.69,
+        "v": -180,
+        "ease": "linear"
+       },
+       {
+        "t": 21.96,
+        "v": 2,
+        "ease": "linear"
+       },
+       {
+        "t": 22.08,
+        "v": -21,
+        "ease": "linear"
+       },
+       {
+        "t": 22.25,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "fault0-2-10",
+     "src": "episodes/11-astra-6-3-codex/assets/fault0.png",
+     "x": 483,
+     "y": 536,
+     "width": 392.0,
+     "height": 157.0,
+     "rotate": -4,
+     "translateX": {
+      "keys": [
+       {
+        "t": 22.41,
+        "v": 95,
+        "ease": "linear"
+       },
+       {
+        "t": 22.76,
+        "v": -10,
+        "ease": "linear"
+       },
+       {
+        "t": 22.95,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 22.4
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 22.41,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 22.69,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 22.83,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 22.41,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 22.63,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "fault1-2-11",
+     "src": "episodes/11-astra-6-3-codex/assets/fault1.png",
+     "x": 894,
+     "y": 544,
+     "width": 457.0,
+     "height": 157.0,
+     "rotate": 3,
+     "translateX": {
+      "keys": [
+       {
+        "t": 23.97,
+        "v": 95,
+        "ease": "linear"
+       },
+       {
+        "t": 24.32,
+        "v": -10,
+        "ease": "linear"
+       },
+       {
+        "t": 24.51,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 23.959999999999997
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 23.97,
+        "v": -52,
+        "ease": "linear"
+       },
+       {
+        "t": 24.25,
+        "v": 5,
+        "ease": "linear"
+       },
+       {
+        "t": 24.39,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 23.97,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 24.19,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-cord",
+     "x": 383.0,
+     "y": 91.0,
+     "width": 1261.0,
+     "height": 484.0,
+     "viewBox": "383.0 91.0 1261.0 484.0",
+     "paths": [
+      {
+       "d": "M1260 443 Q1264 486 1297 475 Q1302 460 1293 467 Q1290 508 1323 497 Q1328 482 1319 489 Q1316 526 1349 515 Q1354 500 1345 507 Q1342 537 1375 526 Q1380 511 1371 518 Q1368 539 1401 528 Q1406 513 1397 520 Q1394 531 1427 520 Q1432 505 1423 512 Q1420 514 1453 503 Q1458 488 1449 495 Q1446 493 1479 482 Q1484 467 1475 474 Q1472 471 1505 460 Q1510 445 1501 452 Q1498 451 1531 440 Q1536 425 1527 432 Q1524 437 1557 426 Q1562 411 1553 418 ",
+       "stroke": "#215266",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 14.76,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 16.1,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 14.76,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 14.795,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1260 217 L1220 190 M1295 181 L1250 126 M1368 155 L1350 107",
+       "stroke": "#C74026",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.06,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.82,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 20.06,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.095,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1515 154 L1552 126 M1557 188 L1612 162 M1578 232 L1628 236",
+       "stroke": "#C74026",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.83,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 21.54,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 20.83,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.865,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M510 278 Q415 284 414 391 Q399 535 518 553 M488 532 L518 553 L477 559",
+       "stroke": "#C74026",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 22.41,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 23.05,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 22.41,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 22.445,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M814 406 Q960 407 1063 405 Q1200 402 1199 550 M1178 525 L1199 550 L1219 521",
+       "stroke": "#C74026",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 24.03,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 24.69,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 24.03,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 24.065,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M527 413 L632 459 M626 414 L531 465",
+       "stroke": "#C74026",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 25.86,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 26.29,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 25.86,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 25.895,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1150 202 L1150 228",
+       "stroke": "#24749A",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 17.08,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 17.13,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 17.07,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 17.08,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 17.26,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 17.44,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 17.62,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 17.66,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1048 258 L1048 284",
+       "stroke": "#24749A",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 19.21,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 19.26,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 19.2,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 19.21,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 19.39,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 19.57,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 19.75,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 19.93,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 20.11,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 20.29,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 20.47,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 20.65,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 20.83,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 21.01,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 21.19,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 21.37,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 21.55,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 21.73,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 21.91,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 22.09,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 22.27,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 22.45,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 22.63,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 22.81,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 22.99,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 23.05,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1050 344 L1050 370",
+       "stroke": "#24749A",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 24.24,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 24.29,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 24.23,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 24.24,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 24.42,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 24.6,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 24.78,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 24.96,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 25.14,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 25.32,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 25.33,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M643 425 L643 451",
+       "stroke": "#24749A",
+       "strokeWidth": 8,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 25.88,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 25.93,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 25.87,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 25.88,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 26.06,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 26.24,
+          "v": 0.1,
+          "ease": "linear"
+         },
+         {
+          "t": 26.42,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 26.6,
+          "v": 1,
+          "ease": "linear"
+         },
+         {
+          "t": 26.6333,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "divider-3-19",
+     "src": "episodes/11-astra-6-3-codex/assets/divider.png",
+     "x": -86,
+     "y": 0,
+     "width": 1872.0,
+     "height": 1108.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 26.4533,
+        "v": -3,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8833,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.6133,
+        "v": 3,
+        "ease": "linear"
+       }
+      ]
+     },
+     "translateY": -74,
+     "translateX": {
+      "keys": [
+       {
+        "t": 26.4533,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 26.4823,
+        "v": 0.2723,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5113,
+        "v": 2.0962,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5403,
+        "v": 6.8027,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5693,
+        "v": 15.4936,
+        "ease": "linear"
+       },
+       {
+        "t": 26.5983,
+        "v": 29.0546,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6273,
+        "v": 48.1675,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6563,
+        "v": 73.3234,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6853,
+        "v": 104.8352,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7143,
+        "v": 142.8503,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7433,
+        "v": 187.3633,
+        "ease": "linear"
+       },
+       {
+        "t": 26.7723,
+        "v": 238.229,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8013,
+        "v": 295.1748,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8303,
+        "v": 357.8136,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8593,
+        "v": 425.6566,
+        "ease": "linear"
+       },
+       {
+        "t": 26.8883,
+        "v": 498.1256,
+        "ease": "linear"
+       },
+       {
+        "t": 26.9173,
+        "v": 574.5664,
+        "ease": "linear"
+       },
+       {
+        "t": 26.9463,
+        "v": 654.2609,
+        "ease": "linear"
+       },
+       {
+        "t": 26.9753,
+        "v": 736.4404,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0043,
+        "v": 820.2975,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0333,
+        "v": 905.0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0623,
+        "v": 989.7025,
+        "ease": "linear"
+       },
+       {
+        "t": 27.0913,
+        "v": 1073.5596,
+        "ease": "linear"
+       },
+       {
+        "t": 27.1203,
+        "v": 1155.7391,
+        "ease": "linear"
+       },
+       {
+        "t": 27.1493,
+        "v": 1235.4336,
+        "ease": "linear"
+       },
+       {
+        "t": 27.1783,
+        "v": 1311.8744,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2073,
+        "v": 1384.3434,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2363,
+        "v": 1452.1864,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2653,
+        "v": 1514.8252,
+        "ease": "linear"
+       },
+       {
+        "t": 27.2943,
+        "v": 1571.771,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3233,
+        "v": 1622.6367,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3523,
+        "v": 1667.1497,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3813,
+        "v": 1705.1648,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4103,
+        "v": 1736.6766,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4393,
+        "v": 1761.8325,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4683,
+        "v": 1780.9454,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4973,
+        "v": 1794.5064,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5263,
+        "v": 1803.1973,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5553,
+        "v": 1807.9038,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5843,
+        "v": 1809.7277,
+        "ease": "linear"
+       },
+       {
+        "t": 27.6133,
+        "v": 1810.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 26.4533,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 26.6333,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 27.4333,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 27.5083,
+        "v": 0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 26.45333,
+       "to": 27.50833
+      }
+     ],
+     "z": 50
+    }
+   ]
+  },
+  {
+   "id": "receipts",
+   "region": {
+    "x": 3620,
+    "y": 0,
+    "width": 2600,
+    "height": 1200
+   },
+   "elements": [
+    {
+     "type": "image",
+     "id": "benchmark-3-0",
+     "src": "episodes/11-astra-6-3-codex/assets/benchmark.png",
+     "x": 421,
+     "y": 41,
+     "width": 1146.0,
+     "height": 201.0,
+     "rotate": 0,
+     "wipe": {
+      "keys": [
+       {
+        "t": 27.4333,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.7921,
+        "v": 0.44,
+        "ease": "linear"
+       },
+       {
+        "t": 27.9025,
+        "v": 0.46,
+        "ease": "linear"
+       },
+       {
+        "t": 28.3533,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 27.423333333333332
+      }
+     ],
+     "z": 4
+    },
+    {
+     "type": "group",
+     "id": "print0",
+     "x": 0,
+     "y": 184,
+     "width": 1640,
+     "height": 541,
+     "style": {
+      "overflow": "hidden"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "receipt0-3-2",
+       "src": "episodes/11-astra-6-3-codex/assets/receipt0.png",
+       "x": 439,
+       "y": 22,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": {
+        "keys": [
+         {
+          "t": 28.2533,
+          "v": -19,
+          "ease": "linear"
+         },
+         {
+          "t": 29.37,
+          "v": -3,
+          "ease": "linear"
+         },
+         {
+          "t": 29.63,
+          "v": -5,
+          "ease": "linear"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 28.2533,
+          "v": -503,
+          "ease": "linear"
+         },
+         {
+          "t": 29.25,
+          "v": 19,
+          "ease": "linear"
+         },
+         {
+          "t": 29.47,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 28.243333333333332
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 28.2533,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 28.4733,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "print1",
+     "x": 0,
+     "y": 184,
+     "width": 1640,
+     "height": 541,
+     "style": {
+      "overflow": "hidden"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "receipt1-3-4",
+       "src": "episodes/11-astra-6-3-codex/assets/receipt1.png",
+       "x": 787,
+       "y": 4,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": {
+        "keys": [
+         {
+          "t": 31.3,
+          "v": -13,
+          "ease": "linear"
+         },
+         {
+          "t": 31.81,
+          "v": 3,
+          "ease": "linear"
+         },
+         {
+          "t": 32.07,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 31.3,
+          "v": -503,
+          "ease": "linear"
+         },
+         {
+          "t": 31.69,
+          "v": 19,
+          "ease": "linear"
+         },
+         {
+          "t": 31.91,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 31.29
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 31.3,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 31.52,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "print2",
+     "x": 0,
+     "y": 184,
+     "width": 1640,
+     "height": 541,
+     "style": {
+      "overflow": "hidden"
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "receipt2-3-7",
+       "src": "episodes/11-astra-6-3-codex/assets/receipt2.png",
+       "x": 1129,
+       "y": 38,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": {
+        "keys": [
+         {
+          "t": 34.24,
+          "v": -8,
+          "ease": "linear"
+         },
+         {
+          "t": 34.75,
+          "v": 8,
+          "ease": "linear"
+         },
+         {
+          "t": 35.01,
+          "v": 6,
+          "ease": "linear"
+         }
+        ]
+       },
+       "translateY": {
+        "keys": [
+         {
+          "t": 34.24,
+          "v": -503,
+          "ease": "linear"
+         },
+         {
+          "t": 34.63,
+          "v": 19,
+          "ease": "linear"
+         },
+         {
+          "t": 34.85,
+          "v": 0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "show": [
+        {
+         "from": 34.230000000000004
+        }
+       ],
+       "opacity": {
+        "keys": [
+         {
+          "t": 34.24,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 34.46,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "focus",
+     "x": 750,
+     "y": 130,
+     "width": 870,
+     "height": 589,
+     "opacity": {
+      "keys": [
+       {
+        "t": 36.47,
+        "v": 0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 0.29,
+        "ease": "linear"
+       },
+       {
+        "t": 38.8,
+        "v": 0.29,
+        "ease": "linear"
+       },
+       {
+        "t": 39.05,
+        "v": 0.2,
+        "ease": "linear"
+       }
+      ]
+     },
+     "children": [
+      {
+       "type": "image",
+       "id": "dimReceipt1-3-6",
+       "src": "episodes/11-astra-6-3-codex/assets/dimReceipt1.png",
+       "x": 37,
+       "y": 58,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": 1
+      },
+      {
+       "type": "image",
+       "id": "dimReceipt2-3-9",
+       "src": "episodes/11-astra-6-3-codex/assets/dimReceipt2.png",
+       "x": 379,
+       "y": 92,
+       "width": 418.0,
+       "height": 486.0,
+       "rotate": 6
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "clip-3-9",
+     "src": "episodes/11-astra-6-3-codex/assets/clip.png",
+     "x": 365,
+     "y": 154,
+     "width": 168.0,
+     "height": 178.0,
+     "rotate": -13,
+     "z": 5
+    },
+    {
+     "type": "image",
+     "id": "stamp-3-11",
+     "src": "episodes/11-astra-6-3-codex/assets/stamp.png",
+     "x": 477,
+     "y": 524,
+     "width": 383.0,
+     "height": 160.0,
+     "rotate": {
+      "keys": [
+       {
+        "t": 37.3,
+        "v": 6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.62,
+        "v": -12,
+        "ease": "linear"
+       },
+       {
+        "t": 37.85,
+        "v": -9,
+        "ease": "linear"
+       }
+      ]
+     },
+     "show": [
+      {
+       "from": 37.29
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 37.3,
+        "v": 0.02,
+        "ease": "linear"
+       },
+       {
+        "t": 37.61,
+        "v": 1.07,
+        "ease": "linear"
+       },
+       {
+        "t": 37.76,
+        "v": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-progress",
+     "x": 455.7,
+     "y": 176.0,
+     "width": 1041.3,
+     "height": 397.0,
+     "viewBox": "455.7 176.0 1041.3 397.0",
+     "paths": [
+      {
+       "d": "M671 192 L1154 192",
+       "stroke": "#0D9974",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 28.2633,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 29.4833,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 28.2633,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 28.2983,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M507 541 L533 541",
+       "stroke": "#16877A",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 29.9,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 30.65,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 29.9,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 29.935,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M855 523 L936 523",
+       "stroke": "#DB9139",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 32.34,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 33.09,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 32.34,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 32.375,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M1197 557 L1481 557",
+       "stroke": "#C64327",
+       "strokeWidth": 19,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 35.28,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 36.03,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 35.28,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 35.315,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M616.6 358.5 L644.1 360.4 L672.3 360.4 L700.3 362.1 L723.9 371.8 L751.9 377.9 L772.9 389.6 L788.3 398.8 L800.2 411.6 L816.6 427.7 L813.1 441.9 L823.3 457.0 L812.0 472.0 L802.0 486.1 L793.3 500.2 L775.2 511.6 L755.3 523.1 L733.0 529.7 L710.0 539.0 L681.9 541.3 L653.8 546.9 L625.8 543.4 L596.9 542.4 L569.2 535.5 L544.8 529.0 L526.4 518.8 L503.3 508.1 L491.6 494.3 L485.6 479.5 L471.7 465.1 L476.4 450.0 L473.9 434.7 L484.7 420.3 L495.2 405.6 L510.9 394.2 L530.6 384.7 L555.6 372.6 L576.1 366.0 L605.1 363.5 L632.8 356.6 L661.3 359.1",
+       "stroke": "#C74026",
+       "strokeWidth": 9,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 36.3,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 37.16,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 36.3,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 36.335,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      },
+      {
+       "d": "M731 337 L749 357 L799 298",
+       "stroke": "#087A68",
+       "strokeWidth": 12,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 37.67,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 38.25,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 37.67,
+          "v": 0,
+          "ease": "linear"
+         },
+         {
+          "t": 37.705,
+          "v": 1,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "z": 6
+    }
+   ]
+  }
+ ]
+}

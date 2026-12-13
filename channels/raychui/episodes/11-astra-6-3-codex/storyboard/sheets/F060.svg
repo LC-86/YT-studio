@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(140 93) rotate(0.0 256 248)">
+<rect x="18" y="18" width="477.0" height="459.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="256.5" y="247.5" font-size="32" text-anchor="middle">railway.md</text>
+</g>
+<g transform="translate(168 173) rotate(0.0 192 62)">
+<rect x="18" y="18" width="348.0" height="89.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="192.0" y="62.5" font-size="32" text-anchor="middle">Matthew Berman</text>
+</g>
+<g transform="translate(505 157) rotate(-8.0 67 67)">
+<rect x="18" y="18" width="98.0" height="98.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="67.0" y="67.0" font-size="29.033333333333335" text-anchor="middle">codex</text>
+</g>
+<g transform="translate(170 280) rotate(0.0 226 48)">
+<rect x="18" y="18" width="417.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="226.5" y="47.5" font-size="32" text-anchor="middle">01   model train</text>
+</g>
+<g transform="translate(170 350) rotate(0.0 228 48)">
+<rect x="18" y="18" width="419.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="227.5" y="47.5" font-size="29.575" text-anchor="middle">02   editable scene</text>
+</g>
+<g transform="translate(170 418) rotate(0.0 228 48)">
+<rect x="18" y="18" width="421.0" height="59.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="228.5" y="47.5" font-size="32" text-anchor="middle">03   switch views</text>
+</g>
+<g transform="translate(165 561) rotate(-3.0 244 62)">
+<rect x="18" y="18" width="453.0" height="87.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="244.5" y="61.5" font-size="25.428" text-anchor="middle">3 lines   /   paraphrase</text>
+</g>
+<g transform="translate(630 98) rotate(0.0 337 236)">
+<rect x="18" y="18" width="638.0" height="437.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="337.0" y="236.5" font-size="32" text-anchor="middle">rail</text>
+</g>
+<g transform="translate(987 361) rotate(0.0 126 50)">
+<rect x="18" y="18" width="217.0" height="64.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="126.5" y="50.0" font-size="32" text-anchor="middle">train</text>
+</g>
+<g transform="translate(962 226) rotate(0.0 72 76)">
+<rect x="18" y="18" width="107.0" height="117.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="71.5" y="76.5" font-size="32" text-anchor="middle">home</text>
+</g>
+<g transform="translate(845 301) rotate(0.0 100 40)">
+<svg width="200.0" height="81.0" viewBox="685.0 213.0 200.0 81.0">
+<path d="M861 255 L845 270 L792 270 L759 237 L709 237" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(679 565) rotate(3.0 288 63)">
+<rect x="18" y="18" width="539.0" height="90.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="287.5" y="63.0" font-size="32" text-anchor="middle">View change still lags</text>
+</g>
+<g transform="translate(1003 642) rotate(0.0 102 28)">
+<svg width="204.0" height="55.0" viewBox="843.0 554.0 204.0 55.0">
+<path d="M867 578 Q945.0 584.5 1023 585" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(480 402) rotate(-4.0 63 63)">
+<rect x="18" y="18" width="90.0" height="90.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="63.0" y="63.0" font-size="12.600000000000001" text-anchor="middle">Illustration</text>
+</g>
+<g transform="translate(1444 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F060 / Railroad / 307.01s</text></svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(441 102) rotate(0.0 396 236)">
+<rect x="18" y="18" width="756.0" height="437.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="396.0" y="236.5" font-size="32" text-anchor="middle">shell</text>
+</g>
+<g transform="translate(471 166) rotate(0.0 366 50)">
+<rect x="18" y="18" width="697.0" height="63.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="366.5" y="49.5" font-size="32" text-anchor="middle">command0</text>
+</g>
+<g transform="translate(471 221) rotate(0.0 300 63)">
+<rect x="18" y="18" width="563.0" height="90.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="299.5" y="63.0" font-size="32" text-anchor="middle">command1</text>
+</g>
+<g transform="translate(471 305) rotate(0.0 315 63)">
+<rect x="18" y="18" width="594.0" height="90.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="315.0" y="63.0" font-size="32" text-anchor="middle">command2</text>
+</g>
+<g transform="translate(1218 346) rotate(5.0 199 138)">
+<rect x="18" y="18" width="362.0" height="239.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="199.0" y="137.5" font-size="32" text-anchor="middle">base</text>
+</g>
+<g transform="translate(1198 306) rotate(4.0 212 98)">
+<rect x="18" y="18" width="388.0" height="159.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="212.0" y="97.5" font-size="32" text-anchor="middle">phone</text>
+</g>
+<g transform="translate(483 536) rotate(-4.0 196 78)">
+<rect x="18" y="18" width="356.0" height="121.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="196.0" y="78.5" font-size="32" text-anchor="middle">fault0</text>
+</g>
+<g transform="translate(383 91) rotate(0.0 630 242)">
+<svg width="1261.0" height="484.0" viewBox="383.0 91.0 1261.0 484.0">
+<path d="M1260 443 Q1264 486 1297 475 Q1302 460 1293 467 Q1290 508 1323 497 Q1328 482 1319 489 Q1316 526 1349 515 Q1354 500 1345 507 Q1342 537 1375 526 Q1380 511 1371 518 Q1368 539 1401 528 Q1406 513 1397 520 Q1394 531 1427 520 Q1432 505 1423 512 Q1420 514 1453 503 Q1458 488 1449 495 Q1446 493 1479 482 Q1484 467 1475 474 Q1472 471 1505 460 Q1510 445 1501 452 Q1498 451 1531 440 Q1536 425 1527 432 Q1524 437 1557 426 Q1562 411 1553 418 " fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M1260 217 L1220 190 M1295 181 L1250 126 M1368 155 L1350 107" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M1515 154 L1552 126 M1557 188 L1612 162 M1578 232 L1628 236" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M510 278 Q415 284 414 391 Q399 535 518 553 M488 532 L518 553 L477 559" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M1150 202 L1150 228" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M1048 258 L1048 284" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(361 48) rotate(-8.0 66 66)">
+<rect x="18" y="18" width="97.0" height="97.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="66.5" y="66.5" font-size="28.816666666666666" text-anchor="middle">codex</text>
+</g>
+<g transform="translate(318 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F005 / Support / 23.86s</text></svg>

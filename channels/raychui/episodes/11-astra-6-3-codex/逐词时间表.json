@@ -1,0 +1,10706 @@
+{
+ "version": 1,
+ "sentences": [
+  {
+   "lines": [
+    [
+     {
+      "text": "“GPT",
+      "start": 0.05,
+      "end": 0.58
+     },
+     {
+      "text": "six",
+      "start": 0.58,
+      "end": 0.853
+     },
+     {
+      "text": "point",
+      "start": 0.853,
+      "end": 1.127
+     },
+     {
+      "text": "three",
+      "start": 1.127,
+      "end": 1.4
+     },
+     {
+      "text": "Astra",
+      "start": 1.4,
+      "end": 1.78
+     },
+     {
+      "text": "is",
+      "start": 1.78,
+      "end": 2.04
+     },
+     {
+      "text": "here!",
+      "start": 2.04,
+      "end": 2.39
+     }
+    ]
+   ],
+   "start": 0.05,
+   "end": 2.39
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Please",
+      "start": 2.62,
+      "end": 2.8
+     },
+     {
+      "text": "forgive",
+      "start": 2.8,
+      "end": 3.1
+     },
+     {
+      "text": "us",
+      "start": 3.1,
+      "end": 3.32
+     },
+     {
+      "text": "for",
+      "start": 3.32,
+      "end": 3.48
+     },
+     {
+      "text": "the",
+      "start": 3.48,
+      "end": 3.6
+     },
+     {
+      "text": "last",
+      "start": 3.6,
+      "end": 3.82
+     },
+     {
+      "text": "model.",
+      "start": 3.82,
+      "end": 4.24
+     }
+    ]
+   ],
+   "start": 2.62,
+   "end": 4.24
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "We",
+      "start": 4.49,
+      "end": 4.58
+     },
+     {
+      "text": "are",
+      "start": 4.58,
+      "end": 4.68
+     },
+     {
+      "text": "so",
+      "start": 4.68,
+      "end": 4.88
+     },
+     {
+      "text": "back.”",
+      "start": 4.88,
+      "end": 5.23
+     }
+    ]
+   ],
+   "start": 4.49,
+   "end": 5.23
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Sam",
+      "start": 5.41,
+      "end": 5.68
+     },
+     {
+      "text": "Altman,",
+      "start": 5.68,
+      "end": 6.21
+     },
+     {
+      "text": "apologizing",
+      "start": 6.37,
+      "end": 6.98
+     },
+     {
+      "text": "for",
+      "start": 6.98,
+      "end": 7.18
+     },
+     {
+      "text": "his",
+      "start": 7.18,
+      "end": 7.38
+     },
+     {
+      "text": "own",
+      "start": 7.38,
+      "end": 7.54
+     },
+     {
+      "text": "model.",
+      "start": 7.54,
+      "end": 7.93
+     }
+    ]
+   ],
+   "start": 5.41,
+   "end": 7.93
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Developers",
+      "start": 8.38,
+      "end": 8.88
+     },
+     {
+      "text": "called",
+      "start": 8.88,
+      "end": 9.12
+     },
+     {
+      "text": "six",
+      "start": 9.12,
+      "end": 9.38
+     },
+     {
+      "text": "point",
+      "start": 9.38,
+      "end": 9.64
+     },
+     {
+      "text": "two",
+      "start": 9.64,
+      "end": 9.9
+     },
+     {
+      "text": "the",
+      "start": 9.9,
+      "end": 10.14
+     },
+     {
+      "text": "worst",
+      "start": 10.14,
+      "end": 10.46
+     }
+    ],
+    [
+     {
+      "text": "launch",
+      "start": 10.46,
+      "end": 10.86
+     },
+     {
+      "text": "ever.",
+      "start": 10.86,
+      "end": 11.33
+     }
+    ]
+   ],
+   "start": 8.38,
+   "end": 11.33
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 11.47,
+      "end": 11.64
+     },
+     {
+      "text": "why",
+      "start": 11.64,
+      "end": 11.88
+     },
+     {
+      "text": "might",
+      "start": 11.88,
+      "end": 12.1
+     },
+     {
+      "text": "they",
+      "start": 12.1,
+      "end": 12.26
+     },
+     {
+      "text": "switch",
+      "start": 12.26,
+      "end": 12.58
+     },
+     {
+      "text": "back",
+      "start": 12.58,
+      "end": 12.82
+     },
+     {
+      "text": "to",
+      "start": 12.82,
+      "end": 13.02
+     },
+     {
+      "text": "Codex?",
+      "start": 13.02,
+      "end": 13.63
+     }
+    ]
+   ],
+   "start": 11.47,
+   "end": 13.63
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 14.32,
+      "end": 14.393
+     },
+     {
+      "text": "point",
+      "start": 14.393,
+      "end": 14.727
+     },
+     {
+      "text": "two",
+      "start": 14.727,
+      "end": 15.06
+     },
+     {
+      "text": "wasn't",
+      "start": 15.06,
+      "end": 15.5
+     },
+     {
+      "text": "dumb.",
+      "start": 15.5,
+      "end": 15.95
+     }
+    ]
+   ],
+   "start": 14.32,
+   "end": 15.95
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Its",
+      "start": 16.13,
+      "end": 16.3
+     },
+     {
+      "text": "scores",
+      "start": 16.3,
+      "end": 16.64
+     },
+     {
+      "text": "were",
+      "start": 16.64,
+      "end": 16.88
+     },
+     {
+      "text": "high.",
+      "start": 16.88,
+      "end": 17.32
+     }
+    ]
+   ],
+   "start": 16.13,
+   "end": 17.32
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 17.46,
+      "end": 17.6
+     },
+     {
+      "text": "problem",
+      "start": 17.6,
+      "end": 17.94
+     },
+     {
+      "text": "was",
+      "start": 17.94,
+      "end": 18.28
+     },
+     {
+      "text": "working",
+      "start": 18.28,
+      "end": 18.64
+     },
+     {
+      "text": "with",
+      "start": 18.64,
+      "end": 18.88
+     },
+     {
+      "text": "it.",
+      "start": 18.88,
+      "end": 19.11
+     }
+    ]
+   ],
+   "start": 17.46,
+   "end": 19.11
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 19.34,
+      "end": 19.46
+     },
+     {
+      "text": "felt",
+      "start": 19.46,
+      "end": 19.7
+     },
+     {
+      "text": "like",
+      "start": 19.7,
+      "end": 19.92
+     },
+     {
+      "text": "a",
+      "start": 19.92,
+      "end": 20.06
+     },
+     {
+      "text": "support",
+      "start": 20.06,
+      "end": 20.4
+     },
+     {
+      "text": "agent",
+      "start": 20.4,
+      "end": 20.82
+     }
+    ],
+    [
+     {
+      "text": "who",
+      "start": 20.82,
+      "end": 21.06
+     },
+     {
+      "text": "just",
+      "start": 21.06,
+      "end": 21.34
+     },
+     {
+      "text": "wants",
+      "start": 21.34,
+      "end": 21.62
+     },
+     {
+      "text": "to",
+      "start": 21.62,
+      "end": 21.76
+     },
+     {
+      "text": "hang",
+      "start": 21.76,
+      "end": 21.96
+     },
+     {
+      "text": "up:",
+      "start": 21.96,
+      "end": 22.27
+     }
+    ]
+   ],
+   "start": 19.34,
+   "end": 22.27
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "it",
+      "start": 22.51,
+      "end": 22.64
+     },
+     {
+      "text": "skimmed",
+      "start": 22.64,
+      "end": 23
+     },
+     {
+      "text": "your",
+      "start": 23,
+      "end": 23.12
+     },
+     {
+      "text": "files,",
+      "start": 23.12,
+      "end": 23.71
+     },
+     {
+      "text": "stopped",
+      "start": 23.84,
+      "end": 24.2
+     }
+    ],
+    [
+     {
+      "text": "halfway,",
+      "start": 24.2,
+      "end": 24.84
+     },
+     {
+      "text": "and",
+      "start": 25.03,
+      "end": 25.16
+     },
+     {
+      "text": "said",
+      "start": 25.16,
+      "end": 25.4
+     },
+     {
+      "text": "the",
+      "start": 25.4,
+      "end": 25.58
+     },
+     {
+      "text": "job",
+      "start": 25.58,
+      "end": 25.86
+     },
+     {
+      "text": "was",
+      "start": 25.86,
+      "end": 26.12
+     },
+     {
+      "text": "done.",
+      "start": 26.12,
+      "end": 26.51
+     }
+    ]
+   ],
+   "start": 22.51,
+   "end": 26.51
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Its",
+      "start": 26.98,
+      "end": 27.12
+     },
+     {
+      "text": "replies",
+      "start": 27.12,
+      "end": 27.56
+     },
+     {
+      "text": "were",
+      "start": 27.56,
+      "end": 27.8
+     },
+     {
+      "text": "so",
+      "start": 27.8,
+      "end": 28.06
+     },
+     {
+      "text": "clipped",
+      "start": 28.06,
+      "end": 28.44
+     },
+     {
+      "text": "they",
+      "start": 28.44,
+      "end": 28.74
+     },
+     {
+      "text": "skipped",
+      "start": 28.74,
+      "end": 29.1
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 29.1,
+      "end": 29.28
+     },
+     {
+      "text": "context,",
+      "start": 29.28,
+      "end": 29.93
+     },
+     {
+      "text": "cold",
+      "start": 30.08,
+      "end": 30.36
+     },
+     {
+      "text": "and",
+      "start": 30.36,
+      "end": 30.52
+     },
+     {
+      "text": "hard",
+      "start": 30.52,
+      "end": 30.76
+     },
+     {
+      "text": "to",
+      "start": 30.76,
+      "end": 30.94
+     },
+     {
+      "text": "follow,",
+      "start": 30.94,
+      "end": 31.45
+     },
+     {
+      "text": "and",
+      "start": 31.61,
+      "end": 31.72
+     }
+    ],
+    [
+     {
+      "text": "it",
+      "start": 31.72,
+      "end": 31.84
+     },
+     {
+      "text": "burned",
+      "start": 31.84,
+      "end": 32.12
+     },
+     {
+      "text": "through",
+      "start": 32.12,
+      "end": 32.34
+     },
+     {
+      "text": "your",
+      "start": 32.34,
+      "end": 32.56
+     },
+     {
+      "text": "usage",
+      "start": 32.56,
+      "end": 32.92
+     },
+     {
+      "text": "fast.",
+      "start": 32.92,
+      "end": 33.42
+     }
+    ]
+   ],
+   "start": 26.98,
+   "end": 33.42
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "VentureBeat",
+      "start": 34.06,
+      "end": 34.68
+     },
+     {
+      "text": "reported",
+      "start": 34.68,
+      "end": 35.12
+     },
+     {
+      "text": "the",
+      "start": 35.12,
+      "end": 35.3
+     }
+    ],
+    [
+     {
+      "text": "backlash",
+      "start": 35.3,
+      "end": 35.68
+     },
+     {
+      "text": "from",
+      "start": 35.68,
+      "end": 36
+     },
+     {
+      "text": "power",
+      "start": 36,
+      "end": 36.3
+     },
+     {
+      "text": "users,",
+      "start": 36.3,
+      "end": 36.87
+     }
+    ]
+   ],
+   "start": 34.06,
+   "end": 36.87
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "and",
+      "start": 37.29,
+      "end": 37.4
+     },
+     {
+      "text": "Sam",
+      "start": 37.4,
+      "end": 37.68
+     },
+     {
+      "text": "Altman",
+      "start": 37.68,
+      "end": 38.12
+     },
+     {
+      "text": "himself",
+      "start": 38.12,
+      "end": 38.48
+     },
+     {
+      "text": "admitted",
+      "start": 38.48,
+      "end": 38.98
+     }
+    ],
+    [
+     {
+      "text": "they",
+      "start": 38.98,
+      "end": 39.34
+     },
+     {
+      "text": "still",
+      "start": 39.34,
+      "end": 39.58
+     },
+     {
+      "text": "had",
+      "start": 39.58,
+      "end": 39.82
+     },
+     {
+      "text": "work",
+      "start": 39.82,
+      "end": 40.06
+     },
+     {
+      "text": "to",
+      "start": 40.06,
+      "end": 40.26
+     },
+     {
+      "text": "do",
+      "start": 40.26,
+      "end": 40.51
+     },
+     {
+      "text": "to",
+      "start": 40.78,
+      "end": 40.84
+     },
+     {
+      "text": "make",
+      "start": 40.84,
+      "end": 41.04
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 41.04,
+      "end": 41.2
+     },
+     {
+      "text": "model",
+      "start": 41.2,
+      "end": 41.5
+     },
+     {
+      "text": "easier",
+      "start": 41.5,
+      "end": 41.88
+     },
+     {
+      "text": "to",
+      "start": 41.88,
+      "end": 42.08
+     },
+     {
+      "text": "work",
+      "start": 42.08,
+      "end": 42.28
+     },
+     {
+      "text": "with.",
+      "start": 42.28,
+      "end": 42.61
+     }
+    ]
+   ],
+   "start": 37.29,
+   "end": 42.61
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 43.1,
+      "end": 43.28
+     },
+     {
+      "text": "this",
+      "start": 43.28,
+      "end": 43.58
+     },
+     {
+      "text": "time,",
+      "start": 43.58,
+      "end": 44.05
+     },
+     {
+      "text": "the",
+      "start": 44.16,
+      "end": 44.28
+     },
+     {
+      "text": "question",
+      "start": 44.28,
+      "end": 44.64
+     },
+     {
+      "text": "isn't",
+      "start": 44.64,
+      "end": 45.04
+     },
+     {
+      "text": "just",
+      "start": 45.04,
+      "end": 45.49
+     },
+     {
+      "text": "“is",
+      "start": 45.66,
+      "end": 45.76
+     }
+    ],
+    [
+     {
+      "text": "it",
+      "start": 45.76,
+      "end": 45.9
+     },
+     {
+      "text": "smarter?”",
+      "start": 45.9,
+      "end": 46.45
+     }
+    ]
+   ],
+   "start": 43.1,
+   "end": 46.45
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It's",
+      "start": 46.75,
+      "end": 47.07
+     },
+     {
+      "text": "“can",
+      "start": 47.32,
+      "end": 47.44
+     },
+     {
+      "text": "you",
+      "start": 47.44,
+      "end": 47.56
+     },
+     {
+      "text": "stand",
+      "start": 47.56,
+      "end": 47.84
+     },
+     {
+      "text": "working",
+      "start": 47.84,
+      "end": 48.24
+     },
+     {
+      "text": "with",
+      "start": 48.24,
+      "end": 48.5
+     },
+     {
+      "text": "it?”",
+      "start": 48.5,
+      "end": 48.73
+     }
+    ]
+   ],
+   "start": 46.75,
+   "end": 48.73
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Let's",
+      "start": 48.95,
+      "end": 49.2
+     },
+     {
+      "text": "get",
+      "start": 49.2,
+      "end": 49.34
+     },
+     {
+      "text": "the",
+      "start": 49.34,
+      "end": 49.5
+     },
+     {
+      "text": "numbers",
+      "start": 49.5,
+      "end": 49.82
+     },
+     {
+      "text": "out",
+      "start": 49.82,
+      "end": 50.06
+     },
+     {
+      "text": "of",
+      "start": 50.06,
+      "end": 50.2
+     },
+     {
+      "text": "the",
+      "start": 50.2,
+      "end": 50.32
+     },
+     {
+      "text": "way",
+      "start": 50.32,
+      "end": 50.46
+     }
+    ],
+    [
+     {
+      "text": "first,",
+      "start": 50.46,
+      "end": 50.97
+     },
+     {
+      "text": "because",
+      "start": 51.12,
+      "end": 51.36
+     },
+     {
+      "text": "a",
+      "start": 51.36,
+      "end": 51.54
+     },
+     {
+      "text": "couple",
+      "start": 51.54,
+      "end": 51.76
+     },
+     {
+      "text": "of",
+      "start": 51.76,
+      "end": 51.94
+     },
+     {
+      "text": "them",
+      "start": 51.94,
+      "end": 52.1
+     },
+     {
+      "text": "are",
+      "start": 52.1,
+      "end": 52.26
+     }
+    ],
+    [
+     {
+      "text": "strange.",
+      "start": 52.26,
+      "end": 52.84
+     }
+    ]
+   ],
+   "start": 48.95,
+   "end": 52.84
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "On",
+      "start": 53.5,
+      "end": 53.64
+     },
+     {
+      "text": "Artificial",
+      "start": 53.64,
+      "end": 54.06
+     },
+     {
+      "text": "Analysis,",
+      "start": 54.06,
+      "end": 54.68
+     },
+     {
+      "text": "an",
+      "start": 54.68,
+      "end": 55.16
+     },
+     {
+      "text": "independent",
+      "start": 55.16,
+      "end": 55.64
+     }
+    ],
+    [
+     {
+      "text": "leaderboard",
+      "start": 55.64,
+      "end": 56.28
+     },
+     {
+      "text": "that",
+      "start": 56.28,
+      "end": 56.48
+     },
+     {
+      "text": "blends",
+      "start": 56.48,
+      "end": 56.84
+     },
+     {
+      "text": "many",
+      "start": 56.84,
+      "end": 57.12
+     }
+    ]
+   ],
+   "start": 53.5,
+   "end": 57.12
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "tests",
+      "start": 57.12,
+      "end": 57.56
+     },
+     {
+      "text": "into",
+      "start": 57.56,
+      "end": 57.82
+     },
+     {
+      "text": "one",
+      "start": 57.82,
+      "end": 58.08
+     },
+     {
+      "text": "intelligence",
+      "start": 58.08,
+      "end": 58.46
+     },
+     {
+      "text": "score,",
+      "start": 58.46,
+      "end": 59.04
+     }
+    ],
+    [
+     {
+      "text": "six",
+      "start": 59.61,
+      "end": 59.853
+     },
+     {
+      "text": "point",
+      "start": 59.853,
+      "end": 60.087
+     },
+     {
+      "text": "three",
+      "start": 60.087,
+      "end": 60.32
+     },
+     {
+      "text": "gets",
+      "start": 60.32,
+      "end": 60.62
+     },
+     {
+      "text": "sixty-four.",
+      "start": 60.62,
+      "end": 61.42
+     }
+    ]
+   ],
+   "start": 57.12,
+   "end": 61.42
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Anthropic's",
+      "start": 61.86,
+      "end": 62.52
+     },
+     {
+      "text": "Claude",
+      "start": 62.52,
+      "end": 62.86
+     },
+     {
+      "text": "Fable",
+      "start": 62.86,
+      "end": 63.2
+     },
+     {
+      "text": "five",
+      "start": 63.2,
+      "end": 63.44
+     },
+     {
+      "text": "point",
+      "start": 63.44,
+      "end": 63.68
+     },
+     {
+      "text": "two",
+      "start": 63.68,
+      "end": 63.92
+     }
+    ],
+    [
+     {
+      "text": "gets",
+      "start": 63.92,
+      "end": 64.2
+     },
+     {
+      "text": "sixty-four",
+      "start": 64.2,
+      "end": 64.74
+     },
+     {
+      "text": "point",
+      "start": 64.74,
+      "end": 65.01
+     },
+     {
+      "text": "eight.",
+      "start": 65.01,
+      "end": 65.35
+     }
+    ]
+   ],
+   "start": 61.86,
+   "end": 65.35
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 65.68,
+      "end": 65.9
+     },
+     {
+      "text": "Astra",
+      "start": 65.9,
+      "end": 66.3
+     },
+     {
+      "text": "actually",
+      "start": 66.3,
+      "end": 66.76
+     },
+     {
+      "text": "loses,",
+      "start": 66.76,
+      "end": 67.14
+     },
+     {
+      "text": "by",
+      "start": 67.14,
+      "end": 67.44
+     },
+     {
+      "text": "a",
+      "start": 67.44,
+      "end": 67.6
+     },
+     {
+      "text": "hair.",
+      "start": 67.6,
+      "end": 67.92
+     }
+    ]
+   ],
+   "start": 65.68,
+   "end": 67.92
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "But",
+      "start": 68.27,
+      "end": 68.46
+     },
+     {
+      "text": "running",
+      "start": 68.46,
+      "end": 68.78
+     },
+     {
+      "text": "that",
+      "start": 68.78,
+      "end": 69
+     },
+     {
+      "text": "same",
+      "start": 69,
+      "end": 69.22
+     },
+     {
+      "text": "set",
+      "start": 69.22,
+      "end": 69.48
+     },
+     {
+      "text": "of",
+      "start": 69.48,
+      "end": 69.6
+     },
+     {
+      "text": "tests",
+      "start": 69.6,
+      "end": 69.94
+     },
+     {
+      "text": "cost",
+      "start": 69.94,
+      "end": 70.32
+     }
+    ],
+    [
+     {
+      "text": "Astra",
+      "start": 70.32,
+      "end": 70.7
+     },
+     {
+      "text": "about",
+      "start": 70.7,
+      "end": 70.96
+     },
+     {
+      "text": "a",
+      "start": 70.96,
+      "end": 71.08
+     },
+     {
+      "text": "quarter",
+      "start": 71.08,
+      "end": 71.38
+     },
+     {
+      "text": "of",
+      "start": 71.38,
+      "end": 71.6
+     },
+     {
+      "text": "what",
+      "start": 71.6,
+      "end": 71.76
+     },
+     {
+      "text": "it",
+      "start": 71.76,
+      "end": 71.88
+     },
+     {
+      "text": "cost",
+      "start": 71.88,
+      "end": 72.16
+     }
+    ],
+    [
+     {
+      "text": "Fable.",
+      "start": 72.16,
+      "end": 72.63
+     }
+    ]
+   ],
+   "start": 68.27,
+   "end": 72.63
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Then",
+      "start": 73.78,
+      "end": 73.98
+     },
+     {
+      "text": "there's",
+      "start": 73.98,
+      "end": 74.28
+     },
+     {
+      "text": "Terminal",
+      "start": 74.28,
+      "end": 74.7
+     },
+     {
+      "text": "Bench,",
+      "start": 74.7,
+      "end": 75.19
+     },
+     {
+      "text": "which",
+      "start": 75.33,
+      "end": 75.48
+     },
+     {
+      "text": "is",
+      "start": 75.48,
+      "end": 75.64
+     }
+    ],
+    [
+     {
+      "text": "closer",
+      "start": 75.64,
+      "end": 76
+     },
+     {
+      "text": "to",
+      "start": 76,
+      "end": 76.22
+     },
+     {
+      "text": "real",
+      "start": 76.22,
+      "end": 76.46
+     },
+     {
+      "text": "work.",
+      "start": 76.46,
+      "end": 76.88
+     }
+    ]
+   ],
+   "start": 73.78,
+   "end": 76.88
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 77.05,
+      "end": 77.18
+     },
+     {
+      "text": "AI",
+      "start": 77.18,
+      "end": 77.5
+     },
+     {
+      "text": "gets",
+      "start": 77.5,
+      "end": 77.88
+     },
+     {
+      "text": "dropped",
+      "start": 77.88,
+      "end": 78.22
+     },
+     {
+      "text": "into",
+      "start": 78.22,
+      "end": 78.48
+     },
+     {
+      "text": "an",
+      "start": 78.48,
+      "end": 78.66
+     },
+     {
+      "text": "actual",
+      "start": 78.66,
+      "end": 79.04
+     }
+    ],
+    [
+     {
+      "text": "computer,",
+      "start": 79.04,
+      "end": 79.74
+     },
+     {
+      "text": "runs",
+      "start": 80.0,
+      "end": 80.28
+     },
+     {
+      "text": "its",
+      "start": 80.28,
+      "end": 80.46
+     },
+     {
+      "text": "own",
+      "start": 80.46,
+      "end": 80.68
+     },
+     {
+      "text": "commands,",
+      "start": 80.68,
+      "end": 81.32
+     }
+    ]
+   ],
+   "start": 77.05,
+   "end": 81.32
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "chases",
+      "start": 81.53,
+      "end": 81.88
+     },
+     {
+      "text": "down",
+      "start": 81.88,
+      "end": 82.1
+     },
+     {
+      "text": "the",
+      "start": 82.1,
+      "end": 82.28
+     },
+     {
+      "text": "problem,",
+      "start": 82.28,
+      "end": 82.82
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 82.98,
+      "end": 83.1
+     },
+     {
+      "text": "has",
+      "start": 83.1,
+      "end": 83.3
+     },
+     {
+      "text": "to",
+      "start": 83.3,
+      "end": 83.46
+     },
+     {
+      "text": "fix",
+      "start": 83.46,
+      "end": 83.68
+     },
+     {
+      "text": "the",
+      "start": 83.68,
+      "end": 83.82
+     },
+     {
+      "text": "whole",
+      "start": 83.82,
+      "end": 84.02
+     },
+     {
+      "text": "system.",
+      "start": 84.02,
+      "end": 84.58
+     }
+    ]
+   ],
+   "start": 81.53,
+   "end": 84.58
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 84.73,
+      "end": 84.96
+     },
+     {
+      "text": "point",
+      "start": 84.96,
+      "end": 85.24
+     },
+     {
+      "text": "three",
+      "start": 85.24,
+      "end": 85.52
+     },
+     {
+      "text": "passed",
+      "start": 85.52,
+      "end": 85.96
+     },
+     {
+      "text": "more",
+      "start": 85.96,
+      "end": 86.22
+     },
+     {
+      "text": "tasks",
+      "start": 86.22,
+      "end": 86.72
+     },
+     {
+      "text": "than",
+      "start": 86.72,
+      "end": 86.98
+     }
+    ],
+    [
+     {
+      "text": "both",
+      "start": 86.98,
+      "end": 87.26
+     },
+     {
+      "text": "Fable",
+      "start": 87.26,
+      "end": 87.7
+     },
+     {
+      "text": "and",
+      "start": 87.7,
+      "end": 87.92
+     },
+     {
+      "text": "Opus",
+      "start": 87.92,
+      "end": 88.38
+     },
+     {
+      "text": "five",
+      "start": 88.38,
+      "end": 88.68
+     },
+     {
+      "text": "point",
+      "start": 88.68,
+      "end": 88.98
+     },
+     {
+      "text": "five.",
+      "start": 88.98,
+      "end": 89.37
+     }
+    ]
+   ],
+   "start": 84.73,
+   "end": 89.37
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "And",
+      "start": 89.91,
+      "end": 90.06
+     },
+     {
+      "text": "the",
+      "start": 90.06,
+      "end": 90.2
+     },
+     {
+      "text": "bill",
+      "start": 90.2,
+      "end": 90.46
+     },
+     {
+      "text": "per",
+      "start": 90.46,
+      "end": 90.7
+     },
+     {
+      "text": "solved",
+      "start": 90.7,
+      "end": 91.04
+     },
+     {
+      "text": "task?",
+      "start": 91.14,
+      "end": 91.54
+     }
+    ]
+   ],
+   "start": 89.91,
+   "end": 91.54
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "About",
+      "start": 91.73,
+      "end": 91.92
+     },
+     {
+      "text": "four",
+      "start": 91.92,
+      "end": 92.12
+     },
+     {
+      "text": "point",
+      "start": 92.12,
+      "end": 92.32
+     },
+     {
+      "text": "four",
+      "start": 92.32,
+      "end": 92.52
+     },
+     {
+      "text": "dollars",
+      "start": 92.52,
+      "end": 92.72
+     },
+     {
+      "text": "for",
+      "start": 92.72,
+      "end": 93.24
+     },
+     {
+      "text": "Astra.",
+      "start": 93.24,
+      "end": 93.71
+     }
+    ]
+   ],
+   "start": 91.73,
+   "end": 93.71
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Around",
+      "start": 94.1,
+      "end": 94.36
+     },
+     {
+      "text": "fourteen",
+      "start": 94.36,
+      "end": 94.8
+     },
+     {
+      "text": "for",
+      "start": 94.8,
+      "end": 95.04
+     },
+     {
+      "text": "Opus",
+      "start": 95.04,
+      "end": 95.5
+     },
+     {
+      "text": "five",
+      "start": 95.64,
+      "end": 95.793
+     },
+     {
+      "text": "point",
+      "start": 95.793,
+      "end": 96.127
+     },
+     {
+      "text": "five.",
+      "start": 96.127,
+      "end": 96.46
+     }
+    ]
+   ],
+   "start": 94.1,
+   "end": 96.46
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Close",
+      "start": 96.89,
+      "end": 97.12
+     },
+     {
+      "text": "to",
+      "start": 97.12,
+      "end": 97.3
+     },
+     {
+      "text": "fifty",
+      "start": 97.3,
+      "end": 97.6
+     },
+     {
+      "text": "for",
+      "start": 97.6,
+      "end": 97.88
+     },
+     {
+      "text": "Fable.",
+      "start": 97.88,
+      "end": 98.32
+     }
+    ]
+   ],
+   "start": 96.89,
+   "end": 98.32
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Same",
+      "start": 98.56,
+      "end": 98.8
+     },
+     {
+      "text": "job,",
+      "start": 98.8,
+      "end": 99.19
+     },
+     {
+      "text": "a",
+      "start": 99.63,
+      "end": 99.7
+     },
+     {
+      "text": "fraction",
+      "start": 99.7,
+      "end": 100.06
+     },
+     {
+      "text": "of",
+      "start": 100.06,
+      "end": 100.3
+     },
+     {
+      "text": "the",
+      "start": 100.3,
+      "end": 100.4
+     },
+     {
+      "text": "cost.",
+      "start": 100.4,
+      "end": 100.83
+     }
+    ]
+   ],
+   "start": 98.56,
+   "end": 100.83
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "For",
+      "start": 101.17,
+      "end": 101.32
+     },
+     {
+      "text": "Codex",
+      "start": 101.32,
+      "end": 101.76
+     },
+     {
+      "text": "users,",
+      "start": 101.76,
+      "end": 102.26
+     },
+     {
+      "text": "your",
+      "start": 102.59,
+      "end": 102.76
+     },
+     {
+      "text": "usage",
+      "start": 102.76,
+      "end": 103.16
+     },
+     {
+      "text": "just",
+      "start": 103.16,
+      "end": 103.5
+     },
+     {
+      "text": "lasts",
+      "start": 103.5,
+      "end": 103.86
+     }
+    ],
+    [
+     {
+      "text": "longer.",
+      "start": 103.86,
+      "end": 104.32
+     }
+    ]
+   ],
+   "start": 101.17,
+   "end": 104.32
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Still,",
+      "start": 105.47,
+      "end": 105.98
+     },
+     {
+      "text": "benchmarks",
+      "start": 106.15,
+      "end": 106.7
+     },
+     {
+      "text": "are",
+      "start": 106.7,
+      "end": 107
+     },
+     {
+      "text": "exams.",
+      "start": 107,
+      "end": 107.63
+     }
+    ]
+   ],
+   "start": 105.47,
+   "end": 107.63
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "What",
+      "start": 107.87,
+      "end": 108.02
+     },
+     {
+      "text": "about",
+      "start": 108.02,
+      "end": 108.24
+     },
+     {
+      "text": "a",
+      "start": 108.24,
+      "end": 108.42
+     },
+     {
+      "text": "real",
+      "start": 108.42,
+      "end": 108.62
+     },
+     {
+      "text": "codebase?",
+      "start": 108.62,
+      "end": 109.37
+     }
+    ]
+   ],
+   "start": 107.87,
+   "end": 109.37
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Developer",
+      "start": 109.56,
+      "end": 109.96
+     },
+     {
+      "text": "Theo",
+      "start": 109.96,
+      "end": 110.32
+     },
+     {
+      "text": "took",
+      "start": 110.32,
+      "end": 110.66
+     },
+     {
+      "text": "a",
+      "start": 110.66,
+      "end": 110.8
+     },
+     {
+      "text": "batch",
+      "start": 110.8,
+      "end": 111.04
+     },
+     {
+      "text": "of",
+      "start": 111.04,
+      "end": 111.28
+     },
+     {
+      "text": "real",
+      "start": 111.28,
+      "end": 111.54
+     },
+     {
+      "text": "open",
+      "start": 111.54,
+      "end": 111.88
+     }
+    ],
+    [
+     {
+      "text": "issues",
+      "start": 111.88,
+      "end": 112.3
+     },
+     {
+      "text": "from",
+      "start": 112.3,
+      "end": 112.66
+     },
+     {
+      "text": "their",
+      "start": 112.66,
+      "end": 112.86
+     },
+     {
+      "text": "own",
+      "start": 112.86,
+      "end": 113.04
+     },
+     {
+      "text": "project",
+      "start": 113.04,
+      "end": 113.67
+     },
+     {
+      "text": "and",
+      "start": 114.04,
+      "end": 114.16
+     },
+     {
+      "text": "handed",
+      "start": 114.16,
+      "end": 114.52
+     }
+    ],
+    [
+     {
+      "text": "them",
+      "start": 114.52,
+      "end": 114.74
+     },
+     {
+      "text": "to",
+      "start": 114.74,
+      "end": 114.94
+     },
+     {
+      "text": "the",
+      "start": 114.94,
+      "end": 115.06
+     },
+     {
+      "text": "top",
+      "start": 115.06,
+      "end": 115.28
+     },
+     {
+      "text": "models",
+      "start": 115.28,
+      "end": 115.66
+     },
+     {
+      "text": "at",
+      "start": 115.66,
+      "end": 115.86
+     },
+     {
+      "text": "once.",
+      "start": 115.86,
+      "end": 116.3
+     }
+    ]
+   ],
+   "start": 109.56,
+   "end": 116.3
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "In",
+      "start": 116.63,
+      "end": 116.72
+     },
+     {
+      "text": "the",
+      "start": 116.72,
+      "end": 116.84
+     },
+     {
+      "text": "first",
+      "start": 116.84,
+      "end": 117.08
+     },
+     {
+      "text": "round,",
+      "start": 117.08,
+      "end": 117.42
+     },
+     {
+      "text": "six",
+      "start": 117.62,
+      "end": 117.833
+     },
+     {
+      "text": "point",
+      "start": 117.833,
+      "end": 118.047
+     },
+     {
+      "text": "three",
+      "start": 118.047,
+      "end": 118.26
+     },
+     {
+      "text": "cost",
+      "start": 118.26,
+      "end": 118.64
+     }
+    ],
+    [
+     {
+      "text": "about",
+      "start": 118.64,
+      "end": 118.94
+     },
+     {
+      "text": "half",
+      "start": 118.94,
+      "end": 119.22
+     },
+     {
+      "text": "as",
+      "start": 119.22,
+      "end": 119.46
+     },
+     {
+      "text": "much",
+      "start": 119.46,
+      "end": 119.6
+     },
+     {
+      "text": "as",
+      "start": 119.6,
+      "end": 119.8
+     },
+     {
+      "text": "Fable",
+      "start": 119.8,
+      "end": 120.2
+     },
+     {
+      "text": "or",
+      "start": 120.2,
+      "end": 120.42
+     },
+     {
+      "text": "Opus",
+      "start": 120.42,
+      "end": 120.95
+     },
+     {
+      "text": "five",
+      "start": 121.06,
+      "end": 121.173
+     }
+    ],
+    [
+     {
+      "text": "point",
+      "start": 121.173,
+      "end": 121.487
+     },
+     {
+      "text": "five.",
+      "start": 121.487,
+      "end": 121.89
+     }
+    ]
+   ],
+   "start": 116.63,
+   "end": 121.89
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "And",
+      "start": 122.11,
+      "end": 122.34
+     },
+     {
+      "text": "it",
+      "start": 122.34,
+      "end": 122.46
+     },
+     {
+      "text": "was",
+      "start": 122.46,
+      "end": 122.62
+     },
+     {
+      "text": "twice",
+      "start": 122.62,
+      "end": 122.86
+     },
+     {
+      "text": "as",
+      "start": 122.86,
+      "end": 123.1
+     },
+     {
+      "text": "fast.",
+      "start": 123.1,
+      "end": 123.5
+     }
+    ]
+   ],
+   "start": 122.11,
+   "end": 123.5
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "One",
+      "start": 123.5,
+      "end": 123.8
+     },
+     {
+      "text": "hour",
+      "start": 123.8,
+      "end": 124.08
+     },
+     {
+      "text": "twenty-seven",
+      "start": 124.08,
+      "end": 124.48
+     },
+     {
+      "text": "minutes",
+      "start": 124.48,
+      "end": 125.06
+     },
+     {
+      "text": "to",
+      "start": 125.06,
+      "end": 125.22
+     },
+     {
+      "text": "fix",
+      "start": 125.22,
+      "end": 125.42
+     }
+    ],
+    [
+     {
+      "text": "everything.",
+      "start": 125.42,
+      "end": 125.97
+     }
+    ]
+   ],
+   "start": 123.5,
+   "end": 125.97
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 126.21,
+      "end": 126.36
+     },
+     {
+      "text": "runner-up,",
+      "start": 126.36,
+      "end": 126.9
+     },
+     {
+      "text": "Opus",
+      "start": 127.06,
+      "end": 127.44
+     },
+     {
+      "text": "five",
+      "start": 127.44,
+      "end": 127.707
+     },
+     {
+      "text": "point",
+      "start": 127.707,
+      "end": 127.973
+     },
+     {
+      "text": "five,",
+      "start": 127.973,
+      "end": 128.24
+     },
+     {
+      "text": "took",
+      "start": 128.36,
+      "end": 128.56
+     }
+    ],
+    [
+     {
+      "text": "two",
+      "start": 128.56,
+      "end": 128.74
+     },
+     {
+      "text": "hours",
+      "start": 128.74,
+      "end": 129.06
+     },
+     {
+      "text": "fifty-nine.",
+      "start": 129.06,
+      "end": 129.79
+     }
+    ]
+   ],
+   "start": 126.21,
+   "end": 129.79
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Here's",
+      "start": 130.85,
+      "end": 131.12
+     },
+     {
+      "text": "the",
+      "start": 131.12,
+      "end": 131.22
+     },
+     {
+      "text": "interesting",
+      "start": 131.22,
+      "end": 131.56
+     },
+     {
+      "text": "part.",
+      "start": 131.56,
+      "end": 132.05
+     }
+    ]
+   ],
+   "start": 130.85,
+   "end": 132.05
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Astra",
+      "start": 132.29,
+      "end": 132.62
+     },
+     {
+      "text": "isn't",
+      "start": 132.62,
+      "end": 132.98
+     },
+     {
+      "text": "faster",
+      "start": 132.98,
+      "end": 133.36
+     },
+     {
+      "text": "because",
+      "start": 133.36,
+      "end": 133.64
+     },
+     {
+      "text": "it",
+      "start": 133.64,
+      "end": 133.84
+     },
+     {
+      "text": "computes",
+      "start": 133.84,
+      "end": 134.3
+     }
+    ],
+    [
+     {
+      "text": "faster.",
+      "start": 134.3,
+      "end": 134.85
+     }
+    ]
+   ],
+   "start": 132.29,
+   "end": 134.85
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It's",
+      "start": 135.04,
+      "end": 135.22
+     },
+     {
+      "text": "faster",
+      "start": 135.22,
+      "end": 135.62
+     },
+     {
+      "text": "because",
+      "start": 135.62,
+      "end": 135.94
+     },
+     {
+      "text": "it",
+      "start": 135.94,
+      "end": 136.28
+     },
+     {
+      "text": "knows",
+      "start": 136.28,
+      "end": 136.5
+     },
+     {
+      "text": "when",
+      "start": 136.5,
+      "end": 136.74
+     },
+     {
+      "text": "to",
+      "start": 136.74,
+      "end": 136.9
+     },
+     {
+      "text": "stop.",
+      "start": 136.9,
+      "end": 137.29
+     }
+    ]
+   ],
+   "start": 135.04,
+   "end": 137.29
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Long",
+      "start": 137.5,
+      "end": 137.72
+     },
+     {
+      "text": "test",
+      "start": 137.72,
+      "end": 138.04
+     },
+     {
+      "text": "runs",
+      "start": 138.04,
+      "end": 138.4
+     },
+     {
+      "text": "wait",
+      "start": 138.4,
+      "end": 138.74
+     },
+     {
+      "text": "until",
+      "start": 138.74,
+      "end": 139.14
+     },
+     {
+      "text": "the",
+      "start": 139.14,
+      "end": 139.32
+     },
+     {
+      "text": "code",
+      "start": 139.32,
+      "end": 139.52
+     },
+     {
+      "text": "is",
+      "start": 139.52,
+      "end": 139.7
+     }
+    ],
+    [
+     {
+      "text": "actually",
+      "start": 139.7,
+      "end": 140.02
+     },
+     {
+      "text": "ready.",
+      "start": 140.02,
+      "end": 140.51
+     }
+    ]
+   ],
+   "start": 137.5,
+   "end": 140.51
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Lots",
+      "start": 140.74,
+      "end": 141.02
+     },
+     {
+      "text": "of",
+      "start": 141.02,
+      "end": 141.16
+     },
+     {
+      "text": "agents",
+      "start": 141.16,
+      "end": 141.52
+     },
+     {
+      "text": "rerun",
+      "start": 141.52,
+      "end": 142.08
+     },
+     {
+      "text": "the",
+      "start": 142.08,
+      "end": 142.22
+     },
+     {
+      "text": "entire",
+      "start": 142.22,
+      "end": 142.54
+     },
+     {
+      "text": "test",
+      "start": 142.54,
+      "end": 142.86
+     },
+     {
+      "text": "suite",
+      "start": 142.86,
+      "end": 143.22
+     }
+    ],
+    [
+     {
+      "text": "after",
+      "start": 143.5,
+      "end": 143.76
+     },
+     {
+      "text": "every",
+      "start": 143.76,
+      "end": 144.04
+     },
+     {
+      "text": "tiny",
+      "start": 144.04,
+      "end": 144.28
+     },
+     {
+      "text": "edit.",
+      "start": 144.28,
+      "end": 144.73
+     }
+    ]
+   ],
+   "start": 140.74,
+   "end": 144.73
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "A",
+      "start": 145.0,
+      "end": 145.1
+     },
+     {
+      "text": "small",
+      "start": 145.1,
+      "end": 145.36
+     },
+     {
+      "text": "change",
+      "start": 145.36,
+      "end": 145.68
+     },
+     {
+      "text": "only",
+      "start": 145.68,
+      "end": 146.04
+     },
+     {
+      "text": "needs",
+      "start": 146.04,
+      "end": 146.34
+     },
+     {
+      "text": "the",
+      "start": 146.34,
+      "end": 146.5
+     },
+     {
+      "text": "tests",
+      "start": 146.5,
+      "end": 146.74
+     },
+     {
+      "text": "it",
+      "start": 146.74,
+      "end": 146.9
+     }
+    ],
+    [
+     {
+      "text": "touches,",
+      "start": 146.9,
+      "end": 147.37
+     },
+     {
+      "text": "or",
+      "start": 147.62,
+      "end": 147.7
+     },
+     {
+      "text": "one",
+      "start": 147.7,
+      "end": 147.96
+     },
+     {
+      "text": "full",
+      "start": 147.96,
+      "end": 148.24
+     },
+     {
+      "text": "run",
+      "start": 148.24,
+      "end": 148.5
+     },
+     {
+      "text": "at",
+      "start": 148.5,
+      "end": 148.66
+     },
+     {
+      "text": "the",
+      "start": 148.66,
+      "end": 148.76
+     },
+     {
+      "text": "end.",
+      "start": 148.76,
+      "end": 149.0
+     }
+    ]
+   ],
+   "start": 145.0,
+   "end": 149.0
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Now",
+      "start": 149.43,
+      "end": 149.64
+     },
+     {
+      "text": "the",
+      "start": 149.64,
+      "end": 149.94
+     },
+     {
+      "text": "price",
+      "start": 149.94,
+      "end": 150.22
+     },
+     {
+      "text": "tag,",
+      "start": 150.22,
+      "end": 150.67
+     },
+     {
+      "text": "which",
+      "start": 150.86,
+      "end": 151.04
+     },
+     {
+      "text": "looks",
+      "start": 151.04,
+      "end": 151.32
+     },
+     {
+      "text": "backwards.",
+      "start": 151.32,
+      "end": 151.97
+     }
+    ]
+   ],
+   "start": 149.43,
+   "end": 151.97
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "On",
+      "start": 152.22,
+      "end": 152.34
+     },
+     {
+      "text": "the",
+      "start": 152.34,
+      "end": 152.48
+     },
+     {
+      "text": "A",
+      "start": 152.48,
+      "end": 152.627
+     },
+     {
+      "text": "P",
+      "start": 152.627,
+      "end": 152.773
+     },
+     {
+      "text": "I,",
+      "start": 152.773,
+      "end": 152.92
+     },
+     {
+      "text": "six",
+      "start": 152.92,
+      "end": 153.233
+     },
+     {
+      "text": "point",
+      "start": 153.233,
+      "end": 153.547
+     },
+     {
+      "text": "three",
+      "start": 153.547,
+      "end": 153.86
+     }
+    ],
+    [
+     {
+      "text": "costs",
+      "start": 153.86,
+      "end": 154.43
+     },
+     {
+      "text": "the",
+      "start": 154.55,
+      "end": 154.66
+     },
+     {
+      "text": "same",
+      "start": 154.66,
+      "end": 154.88
+     },
+     {
+      "text": "as",
+      "start": 154.88,
+      "end": 155.12
+     },
+     {
+      "text": "six",
+      "start": 155.12,
+      "end": 155.38
+     },
+     {
+      "text": "point",
+      "start": 155.38,
+      "end": 155.64
+     },
+     {
+      "text": "two:",
+      "start": 155.64,
+      "end": 156.0
+     }
+    ]
+   ],
+   "start": 152.22,
+   "end": 156.0
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "eight",
+      "start": 156.18,
+      "end": 156.36
+     },
+     {
+      "text": "dollars",
+      "start": 156.36,
+      "end": 156.66
+     },
+     {
+      "text": "per",
+      "start": 156.66,
+      "end": 157.06
+     },
+     {
+      "text": "million",
+      "start": 157.06,
+      "end": 157.38
+     },
+     {
+      "text": "input",
+      "start": 157.38,
+      "end": 157.76
+     },
+     {
+      "text": "tokens,",
+      "start": 157.76,
+      "end": 158.35
+     }
+    ],
+    [
+     {
+      "text": "forty",
+      "start": 158.59,
+      "end": 158.86
+     },
+     {
+      "text": "dollars",
+      "start": 158.86,
+      "end": 159.22
+     },
+     {
+      "text": "per",
+      "start": 159.22,
+      "end": 159.46
+     },
+     {
+      "text": "million",
+      "start": 159.46,
+      "end": 159.68
+     },
+     {
+      "text": "output.",
+      "start": 159.68,
+      "end": 160.27
+     }
+    ]
+   ],
+   "start": 156.18,
+   "end": 160.27
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "That's",
+      "start": 160.67,
+      "end": 160.9
+     },
+     {
+      "text": "about",
+      "start": 160.9,
+      "end": 161.14
+     },
+     {
+      "text": "double",
+      "start": 161.14,
+      "end": 161.54
+     },
+     {
+      "text": "Opus",
+      "start": 161.54,
+      "end": 161.98
+     },
+     {
+      "text": "five",
+      "start": 161.98,
+      "end": 162.253
+     },
+     {
+      "text": "point",
+      "start": 162.253,
+      "end": 162.527
+     },
+     {
+      "text": "five.",
+      "start": 162.527,
+      "end": 162.83
+     }
+    ]
+   ],
+   "start": 160.67,
+   "end": 162.83
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "But",
+      "start": 163.27,
+      "end": 163.4
+     },
+     {
+      "text": "because",
+      "start": 163.4,
+      "end": 163.68
+     },
+     {
+      "text": "it",
+      "start": 163.68,
+      "end": 163.82
+     },
+     {
+      "text": "doesn't",
+      "start": 163.82,
+      "end": 164.12
+     },
+     {
+      "text": "wander,",
+      "start": 164.12,
+      "end": 164.58
+     },
+     {
+      "text": "it",
+      "start": 164.76,
+      "end": 164.88
+     },
+     {
+      "text": "spends",
+      "start": 164.88,
+      "end": 165.16
+     }
+    ],
+    [
+     {
+      "text": "far",
+      "start": 165.16,
+      "end": 165.5
+     },
+     {
+      "text": "fewer",
+      "start": 165.5,
+      "end": 165.8
+     },
+     {
+      "text": "tokens,",
+      "start": 165.8,
+      "end": 166.42
+     },
+     {
+      "text": "so",
+      "start": 166.65,
+      "end": 166.78
+     },
+     {
+      "text": "the",
+      "start": 166.78,
+      "end": 166.92
+     },
+     {
+      "text": "finished",
+      "start": 166.92,
+      "end": 167.18
+     },
+     {
+      "text": "job",
+      "start": 167.18,
+      "end": 167.42
+     },
+     {
+      "text": "is",
+      "start": 167.42,
+      "end": 167.6
+     }
+    ],
+    [
+     {
+      "text": "cheaper.",
+      "start": 167.6,
+      "end": 168.09
+     }
+    ]
+   ],
+   "start": 163.27,
+   "end": 168.09
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Cheaper",
+      "start": 168.25,
+      "end": 168.56
+     },
+     {
+      "text": "and",
+      "start": 168.56,
+      "end": 168.78
+     },
+     {
+      "text": "faster",
+      "start": 168.78,
+      "end": 169.16
+     },
+     {
+      "text": "on",
+      "start": 169.16,
+      "end": 169.34
+     },
+     {
+      "text": "the",
+      "start": 169.34,
+      "end": 169.44
+     },
+     {
+      "text": "same",
+      "start": 169.44,
+      "end": 169.62
+     },
+     {
+      "text": "work.",
+      "start": 169.62,
+      "end": 170.0
+     }
+    ]
+   ],
+   "start": 168.25,
+   "end": 170.0
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "That's",
+      "start": 170.19,
+      "end": 170.52
+     },
+     {
+      "text": "the",
+      "start": 170.52,
+      "end": 170.68
+     },
+     {
+      "text": "real",
+      "start": 170.68,
+      "end": 170.92
+     },
+     {
+      "text": "headline",
+      "start": 170.92,
+      "end": 171.32
+     },
+     {
+      "text": "of",
+      "start": 171.32,
+      "end": 171.52
+     },
+     {
+      "text": "the",
+      "start": 171.52,
+      "end": 171.62
+     },
+     {
+      "text": "numbers.",
+      "start": 171.62,
+      "end": 172.13
+     }
+    ]
+   ],
+   "start": 170.19,
+   "end": 172.13
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Okay,",
+      "start": 172.88,
+      "end": 173.25
+     },
+     {
+      "text": "enough",
+      "start": 173.43,
+      "end": 173.7
+     },
+     {
+      "text": "numbers.",
+      "start": 173.7,
+      "end": 174.2
+     }
+    ]
+   ],
+   "start": 172.88,
+   "end": 174.2
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Let's",
+      "start": 174.37,
+      "end": 174.64
+     },
+     {
+      "text": "see",
+      "start": 174.64,
+      "end": 174.74
+     },
+     {
+      "text": "what",
+      "start": 174.74,
+      "end": 174.92
+     },
+     {
+      "text": "it",
+      "start": 174.92,
+      "end": 175.06
+     },
+     {
+      "text": "builds,",
+      "start": 175.06,
+      "end": 175.52
+     },
+     {
+      "text": "starting",
+      "start": 175.69,
+      "end": 176.04
+     },
+     {
+      "text": "with",
+      "start": 176.04,
+      "end": 176.24
+     }
+    ],
+    [
+     {
+      "text": "three",
+      "start": 176.24,
+      "end": 176.46
+     },
+     {
+      "text": "D,",
+      "start": 176.46,
+      "end": 176.85
+     },
+     {
+      "text": "where",
+      "start": 176.95,
+      "end": 177.08
+     },
+     {
+      "text": "people's",
+      "start": 177.08,
+      "end": 177.54
+     },
+     {
+      "text": "tests",
+      "start": 177.54,
+      "end": 177.84
+     },
+     {
+      "text": "looked",
+      "start": 177.84,
+      "end": 178.18
+     },
+     {
+      "text": "the",
+      "start": 178.18,
+      "end": 178.44
+     }
+    ],
+    [
+     {
+      "text": "most",
+      "start": 178.44,
+      "end": 178.7
+     },
+     {
+      "text": "impressive.",
+      "start": 178.7,
+      "end": 179.2
+     }
+    ]
+   ],
+   "start": 174.37,
+   "end": 179.2
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "San",
+      "start": 179.65,
+      "end": 179.86
+     },
+     {
+      "text": "Francisco",
+      "start": 179.86,
+      "end": 180.44
+     },
+     {
+      "text": "once",
+      "start": 180.44,
+      "end": 180.88
+     },
+     {
+      "text": "had",
+      "start": 180.88,
+      "end": 181.12
+     },
+     {
+      "text": "a",
+      "start": 181.12,
+      "end": 181.26
+     },
+     {
+      "text": "giant",
+      "start": 181.26,
+      "end": 181.64
+     },
+     {
+      "text": "indoor",
+      "start": 181.64,
+      "end": 182.06
+     }
+    ],
+    [
+     {
+      "text": "saltwater",
+      "start": 182.06,
+      "end": 182.74
+     },
+     {
+      "text": "bathhouse",
+      "start": 182.74,
+      "end": 183.36
+     },
+     {
+      "text": "called",
+      "start": 183.36,
+      "end": 183.72
+     },
+     {
+      "text": "Sutro",
+      "start": 183.72,
+      "end": 184.24
+     },
+     {
+      "text": "Baths.",
+      "start": 184.24,
+      "end": 184.71
+     }
+    ]
+   ],
+   "start": 179.65,
+   "end": 184.71
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 184.87,
+      "end": 184.98
+     },
+     {
+      "text": "burned",
+      "start": 184.98,
+      "end": 185.24
+     },
+     {
+      "text": "down",
+      "start": 185.24,
+      "end": 185.5
+     },
+     {
+      "text": "in",
+      "start": 185.5,
+      "end": 185.76
+     },
+     {
+      "text": "nineteen",
+      "start": 185.76,
+      "end": 186.15
+     },
+     {
+      "text": "sixty-six,",
+      "start": 186.15,
+      "end": 186.95
+     },
+     {
+      "text": "and",
+      "start": 187.14,
+      "end": 187.26
+     }
+    ],
+    [
+     {
+      "text": "almost",
+      "start": 187.26,
+      "end": 187.6
+     },
+     {
+      "text": "no",
+      "start": 187.6,
+      "end": 187.84
+     },
+     {
+      "text": "footage",
+      "start": 187.84,
+      "end": 188.22
+     },
+     {
+      "text": "survives.",
+      "start": 188.22,
+      "end": 188.94
+     }
+    ]
+   ],
+   "start": 184.87,
+   "end": 188.94
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Just",
+      "start": 189.05,
+      "end": 189.28
+     },
+     {
+      "text": "old",
+      "start": 189.28,
+      "end": 189.44
+     },
+     {
+      "text": "photos.",
+      "start": 189.44,
+      "end": 190.01
+     }
+    ]
+   ],
+   "start": 189.05,
+   "end": 190.01
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Sharif",
+      "start": 190.13,
+      "end": 190.56
+     },
+     {
+      "text": "Shameem",
+      "start": 190.56,
+      "end": 191
+     },
+     {
+      "text": "at",
+      "start": 191,
+      "end": 191.2
+     },
+     {
+      "text": "Open",
+      "start": 191.2,
+      "end": 191.47
+     },
+     {
+      "text": "AI",
+      "start": 191.47,
+      "end": 191.92
+     },
+     {
+      "text": "asked",
+      "start": 192.07,
+      "end": 192.32
+     },
+     {
+      "text": "six",
+      "start": 192.32,
+      "end": 192.553
+     },
+     {
+      "text": "point",
+      "start": 192.553,
+      "end": 192.787
+     }
+    ],
+    [
+     {
+      "text": "three",
+      "start": 192.787,
+      "end": 193.02
+     },
+     {
+      "text": "to",
+      "start": 193.02,
+      "end": 193.22
+     },
+     {
+      "text": "rebuild",
+      "start": 193.22,
+      "end": 193.56
+     },
+     {
+      "text": "it,",
+      "start": 193.56,
+      "end": 193.85
+     },
+     {
+      "text": "with",
+      "start": 194.08,
+      "end": 194.2
+     },
+     {
+      "text": "just",
+      "start": 194.2,
+      "end": 194.44
+     },
+     {
+      "text": "two",
+      "start": 194.44,
+      "end": 194.62
+     }
+    ],
+    [
+     {
+      "text": "prompts.",
+      "start": 194.62,
+      "end": 195.1
+     }
+    ]
+   ],
+   "start": 190.13,
+   "end": 195.1
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "First:",
+      "start": 195.31,
+      "end": 195.52
+     },
+     {
+      "text": "rebuild",
+      "start": 195.68,
+      "end": 196
+     },
+     {
+      "text": "Sutro",
+      "start": 196,
+      "end": 196.42
+     },
+     {
+      "text": "Baths.",
+      "start": 196.42,
+      "end": 196.85
+     }
+    ]
+   ],
+   "start": 195.31,
+   "end": 196.85
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Second:",
+      "start": 197.03,
+      "end": 197.48
+     },
+     {
+      "text": "keep",
+      "start": 197.7,
+      "end": 197.84
+     },
+     {
+      "text": "going",
+      "start": 197.84,
+      "end": 198.14
+     },
+     {
+      "text": "until",
+      "start": 198.14,
+      "end": 198.42
+     },
+     {
+      "text": "it",
+      "start": 198.42,
+      "end": 198.62
+     },
+     {
+      "text": "looks",
+      "start": 198.62,
+      "end": 198.82
+     },
+     {
+      "text": "as",
+      "start": 198.82,
+      "end": 199.02
+     },
+     {
+      "text": "real",
+      "start": 199.02,
+      "end": 199.24
+     }
+    ],
+    [
+     {
+      "text": "as",
+      "start": 199.24,
+      "end": 199.46
+     },
+     {
+      "text": "the",
+      "start": 199.46,
+      "end": 199.58
+     },
+     {
+      "text": "photos.",
+      "start": 199.58,
+      "end": 200.04
+     }
+    ]
+   ],
+   "start": 197.03,
+   "end": 200.04
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Astra",
+      "start": 200.56,
+      "end": 200.92
+     },
+     {
+      "text": "went",
+      "start": 200.92,
+      "end": 201.2
+     },
+     {
+      "text": "and",
+      "start": 201.2,
+      "end": 201.42
+     },
+     {
+      "text": "gathered",
+      "start": 201.42,
+      "end": 201.8
+     },
+     {
+      "text": "hundreds",
+      "start": 201.8,
+      "end": 202.18
+     },
+     {
+      "text": "of",
+      "start": 202.18,
+      "end": 202.44
+     },
+     {
+      "text": "old",
+      "start": 202.44,
+      "end": 202.62
+     }
+    ],
+    [
+     {
+      "text": "photos",
+      "start": 202.62,
+      "end": 203.12
+     },
+     {
+      "text": "and",
+      "start": 203.12,
+      "end": 203.48
+     },
+     {
+      "text": "original",
+      "start": 203.48,
+      "end": 203.98
+     },
+     {
+      "text": "architectural",
+      "start": 203.98,
+      "end": 204.58
+     }
+    ],
+    [
+     {
+      "text": "drawings.",
+      "start": 204.58,
+      "end": 205.25
+     }
+    ]
+   ],
+   "start": 200.56,
+   "end": 205.25
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Then",
+      "start": 205.54,
+      "end": 205.66
+     },
+     {
+      "text": "it",
+      "start": 205.66,
+      "end": 205.78
+     },
+     {
+      "text": "built",
+      "start": 205.78,
+      "end": 206.02
+     },
+     {
+      "text": "the",
+      "start": 206.02,
+      "end": 206.18
+     },
+     {
+      "text": "whole",
+      "start": 206.18,
+      "end": 206.38
+     },
+     {
+      "text": "place,",
+      "start": 206.38,
+      "end": 206.83
+     },
+     {
+      "text": "piece",
+      "start": 207.01,
+      "end": 207.16
+     },
+     {
+      "text": "by",
+      "start": 207.16,
+      "end": 207.3
+     }
+    ],
+    [
+     {
+      "text": "piece,",
+      "start": 207.3,
+      "end": 207.6
+     },
+     {
+      "text": "in",
+      "start": 207.6,
+      "end": 207.74
+     },
+     {
+      "text": "Blender,",
+      "start": 207.74,
+      "end": 208.19
+     },
+     {
+      "text": "the",
+      "start": 208.37,
+      "end": 208.48
+     },
+     {
+      "text": "free",
+      "start": 208.48,
+      "end": 208.7
+     },
+     {
+      "text": "three",
+      "start": 208.7,
+      "end": 208.89
+     },
+     {
+      "text": "D",
+      "start": 208.89,
+      "end": 209.08
+     }
+    ],
+    [
+     {
+      "text": "software,",
+      "start": 209.08,
+      "end": 209.48
+     },
+     {
+      "text": "and",
+      "start": 209.76,
+      "end": 209.98
+     },
+     {
+      "text": "rendered",
+      "start": 209.98,
+      "end": 210.28
+     },
+     {
+      "text": "it",
+      "start": 210.28,
+      "end": 210.42
+     },
+     {
+      "text": "out",
+      "start": 210.42,
+      "end": 210.6
+     },
+     {
+      "text": "in",
+      "start": 210.6,
+      "end": 210.8
+     },
+     {
+      "text": "four",
+      "start": 210.8,
+      "end": 211.01
+     },
+     {
+      "text": "K.",
+      "start": 211.01,
+      "end": 211.42
+     }
+    ]
+   ],
+   "start": 205.54,
+   "end": 211.42
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "This",
+      "start": 211.58,
+      "end": 211.78
+     },
+     {
+      "text": "is",
+      "start": 211.78,
+      "end": 211.96
+     },
+     {
+      "text": "not",
+      "start": 211.96,
+      "end": 212.18
+     },
+     {
+      "text": "a",
+      "start": 212.18,
+      "end": 212.36
+     },
+     {
+      "text": "video",
+      "start": 212.36,
+      "end": 212.58
+     },
+     {
+      "text": "model",
+      "start": 212.58,
+      "end": 212.9
+     },
+     {
+      "text": "guessing",
+      "start": 212.9,
+      "end": 213.2
+     },
+     {
+      "text": "pixels.",
+      "start": 213.2,
+      "end": 213.79
+     }
+    ]
+   ],
+   "start": 211.58,
+   "end": 213.79
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Every",
+      "start": 214.1,
+      "end": 214.3
+     },
+     {
+      "text": "wall",
+      "start": 214.3,
+      "end": 214.5
+     },
+     {
+      "text": "you",
+      "start": 214.5,
+      "end": 214.64
+     },
+     {
+      "text": "see",
+      "start": 214.64,
+      "end": 214.84
+     },
+     {
+      "text": "is",
+      "start": 214.84,
+      "end": 215.06
+     },
+     {
+      "text": "a",
+      "start": 215.06,
+      "end": 215.18
+     },
+     {
+      "text": "real",
+      "start": 215.18,
+      "end": 215.4
+     },
+     {
+      "text": "three",
+      "start": 215.4,
+      "end": 215.61
+     },
+     {
+      "text": "D",
+      "start": 215.61,
+      "end": 215.82
+     }
+    ],
+    [
+     {
+      "text": "model.",
+      "start": 215.82,
+      "end": 216.22
+     }
+    ]
+   ],
+   "start": 214.1,
+   "end": 216.22
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Next,",
+      "start": 216.72,
+      "end": 217
+     },
+     {
+      "text": "YouTuber",
+      "start": 217.34,
+      "end": 217.68
+     },
+     {
+      "text": "Matthew",
+      "start": 217.68,
+      "end": 218.06
+     },
+     {
+      "text": "Berman",
+      "start": 218.06,
+      "end": 218.5
+     },
+     {
+      "text": "built",
+      "start": 218.5,
+      "end": 218.96
+     },
+     {
+      "text": "a",
+      "start": 218.96,
+      "end": 219.14
+     }
+    ],
+    [
+     {
+      "text": "cross-section",
+      "start": 219.14,
+      "end": 219.74
+     },
+     {
+      "text": "of",
+      "start": 219.74,
+      "end": 219.96
+     },
+     {
+      "text": "a",
+      "start": 219.96,
+      "end": 220.06
+     },
+     {
+      "text": "New",
+      "start": 220.06,
+      "end": 220.18
+     },
+     {
+      "text": "York",
+      "start": 220.18,
+      "end": 220.36
+     },
+     {
+      "text": "block,",
+      "start": 220.36,
+      "end": 220.78
+     },
+     {
+      "text": "sliced",
+      "start": 220.95,
+      "end": 221.3
+     }
+    ],
+    [
+     {
+      "text": "open",
+      "start": 221.3,
+      "end": 221.62
+     },
+     {
+      "text": "like",
+      "start": 221.62,
+      "end": 221.84
+     },
+     {
+      "text": "a",
+      "start": 221.84,
+      "end": 221.96
+     },
+     {
+      "text": "cake.",
+      "start": 221.96,
+      "end": 222.22
+     }
+    ]
+   ],
+   "start": 216.72,
+   "end": 222.22
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "On",
+      "start": 222.22,
+      "end": 222.44
+     },
+     {
+      "text": "top,",
+      "start": 222.44,
+      "end": 222.79
+     },
+     {
+      "text": "a",
+      "start": 223.01,
+      "end": 223.12
+     },
+     {
+      "text": "rainy",
+      "start": 223.12,
+      "end": 223.36
+     },
+     {
+      "text": "street.",
+      "start": 223.36,
+      "end": 223.66
+     }
+    ]
+   ],
+   "start": 222.22,
+   "end": 223.66
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Below,",
+      "start": 223.66,
+      "end": 223.96
+     },
+     {
+      "text": "a",
+      "start": 223.96,
+      "end": 224.22
+     },
+     {
+      "text": "subway",
+      "start": 224.22,
+      "end": 224.52
+     },
+     {
+      "text": "station.",
+      "start": 224.52,
+      "end": 225.07
+     }
+    ]
+   ],
+   "start": 223.66,
+   "end": 225.07
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Cars",
+      "start": 225.25,
+      "end": 225.5
+     },
+     {
+      "text": "stop",
+      "start": 225.5,
+      "end": 225.82
+     },
+     {
+      "text": "at",
+      "start": 225.82,
+      "end": 226
+     },
+     {
+      "text": "red",
+      "start": 226,
+      "end": 226.22
+     },
+     {
+      "text": "lights,",
+      "start": 226.22,
+      "end": 226.62
+     },
+     {
+      "text": "then",
+      "start": 226.62,
+      "end": 226.84
+     },
+     {
+      "text": "turn.",
+      "start": 226.84,
+      "end": 227.35
+     }
+    ]
+   ],
+   "start": 225.25,
+   "end": 227.35
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "When",
+      "start": 227.52,
+      "end": 227.64
+     },
+     {
+      "text": "a",
+      "start": 227.64,
+      "end": 227.74
+     },
+     {
+      "text": "train",
+      "start": 227.74,
+      "end": 227.96
+     },
+     {
+      "text": "pulls",
+      "start": 227.96,
+      "end": 228.26
+     },
+     {
+      "text": "in,",
+      "start": 228.26,
+      "end": 228.64
+     },
+     {
+      "text": "people",
+      "start": 228.77,
+      "end": 229.02
+     },
+     {
+      "text": "on",
+      "start": 229.02,
+      "end": 229.2
+     },
+     {
+      "text": "the",
+      "start": 229.2,
+      "end": 229.3
+     }
+    ],
+    [
+     {
+      "text": "platform",
+      "start": 229.3,
+      "end": 229.7
+     },
+     {
+      "text": "board.",
+      "start": 229.7,
+      "end": 230.15
+     }
+    ]
+   ],
+   "start": 227.52,
+   "end": 230.15
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "As",
+      "start": 230.41,
+      "end": 230.52
+     },
+     {
+      "text": "the",
+      "start": 230.52,
+      "end": 230.64
+     },
+     {
+      "text": "view",
+      "start": 230.64,
+      "end": 230.84
+     },
+     {
+      "text": "rotates,",
+      "start": 230.84,
+      "end": 231.34
+     },
+     {
+      "text": "reflections",
+      "start": 231.34,
+      "end": 231.9
+     },
+     {
+      "text": "on",
+      "start": 231.9,
+      "end": 232.22
+     },
+     {
+      "text": "the",
+      "start": 232.22,
+      "end": 232.34
+     }
+    ],
+    [
+     {
+      "text": "wet",
+      "start": 232.34,
+      "end": 232.52
+     },
+     {
+      "text": "road",
+      "start": 232.52,
+      "end": 232.82
+     },
+     {
+      "text": "move",
+      "start": 232.82,
+      "end": 233.1
+     },
+     {
+      "text": "with",
+      "start": 233.1,
+      "end": 233.32
+     },
+     {
+      "text": "it.",
+      "start": 233.32,
+      "end": 233.54
+     }
+    ]
+   ],
+   "start": 230.41,
+   "end": 233.54
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "To",
+      "start": 234.02,
+      "end": 234.1
+     },
+     {
+      "text": "be",
+      "start": 234.1,
+      "end": 234.24
+     },
+     {
+      "text": "fair,",
+      "start": 234.24,
+      "end": 234.46
+     },
+     {
+      "text": "it",
+      "start": 234.46,
+      "end": 234.66
+     },
+     {
+      "text": "didn't",
+      "start": 234.66,
+      "end": 234.98
+     },
+     {
+      "text": "land",
+      "start": 234.98,
+      "end": 235.24
+     },
+     {
+      "text": "in",
+      "start": 235.24,
+      "end": 235.4
+     },
+     {
+      "text": "one",
+      "start": 235.4,
+      "end": 235.6
+     },
+     {
+      "text": "shot.",
+      "start": 235.6,
+      "end": 236.02
+     }
+    ]
+   ],
+   "start": 234.02,
+   "end": 236.02
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 236.34,
+      "end": 236.44
+     },
+     {
+      "text": "first",
+      "start": 236.44,
+      "end": 236.7
+     },
+     {
+      "text": "version",
+      "start": 236.7,
+      "end": 237.06
+     },
+     {
+      "text": "took",
+      "start": 237.06,
+      "end": 237.3
+     },
+     {
+      "text": "two",
+      "start": 237.3,
+      "end": 237.5
+     },
+     {
+      "text": "minutes",
+      "start": 237.5,
+      "end": 237.86
+     },
+     {
+      "text": "and",
+      "start": 237.86,
+      "end": 238.16
+     },
+     {
+      "text": "was",
+      "start": 238.16,
+      "end": 238.32
+     }
+    ],
+    [
+     {
+      "text": "a",
+      "start": 238.32,
+      "end": 238.44
+     },
+     {
+      "text": "static",
+      "start": 238.44,
+      "end": 238.8
+     },
+     {
+      "text": "model",
+      "start": 238.8,
+      "end": 239.12
+     },
+     {
+      "text": "that",
+      "start": 239.12,
+      "end": 239.4
+     },
+     {
+      "text": "didn't",
+      "start": 239.4,
+      "end": 239.72
+     },
+     {
+      "text": "move.",
+      "start": 239.72,
+      "end": 240.09
+     }
+    ]
+   ],
+   "start": 236.34,
+   "end": 240.09
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Matthew",
+      "start": 240.35,
+      "end": 240.68
+     },
+     {
+      "text": "then",
+      "start": 240.68,
+      "end": 240.9
+     },
+     {
+      "text": "asked",
+      "start": 240.9,
+      "end": 241.26
+     },
+     {
+      "text": "for",
+      "start": 241.26,
+      "end": 241.42
+     },
+     {
+      "text": "rotation,",
+      "start": 241.42,
+      "end": 241.9
+     },
+     {
+      "text": "zoom,",
+      "start": 242.16,
+      "end": 242.44
+     },
+     {
+      "text": "and",
+      "start": 242.44,
+      "end": 242.68
+     }
+    ],
+    [
+     {
+      "text": "more",
+      "start": 242.68,
+      "end": 242.9
+     },
+     {
+      "text": "realistic",
+      "start": 242.9,
+      "end": 243.3
+     },
+     {
+      "text": "detail.",
+      "start": 243.3,
+      "end": 243.84
+     }
+    ]
+   ],
+   "start": 240.35,
+   "end": 243.84
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "If",
+      "start": 244.5,
+      "end": 244.62
+     },
+     {
+      "text": "this",
+      "start": 244.62,
+      "end": 244.88
+     },
+     {
+      "text": "is",
+      "start": 244.88,
+      "end": 245.04
+     },
+     {
+      "text": "saving",
+      "start": 245.04,
+      "end": 245.38
+     },
+     {
+      "text": "you",
+      "start": 245.38,
+      "end": 245.58
+     },
+     {
+      "text": "time,",
+      "start": 245.58,
+      "end": 246.03
+     },
+     {
+      "text": "subscribe.",
+      "start": 246.18,
+      "end": 246.91
+     }
+    ]
+   ],
+   "start": 244.5,
+   "end": 246.91
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "I",
+      "start": 247.1,
+      "end": 247.2
+     },
+     {
+      "text": "break",
+      "start": 247.2,
+      "end": 247.48
+     },
+     {
+      "text": "down",
+      "start": 247.48,
+      "end": 247.68
+     },
+     {
+      "text": "one",
+      "start": 247.68,
+      "end": 247.98
+     },
+     {
+      "text": "AI",
+      "start": 247.98,
+      "end": 248.26
+     },
+     {
+      "text": "tool",
+      "start": 248.26,
+      "end": 248.56
+     },
+     {
+      "text": "like",
+      "start": 248.56,
+      "end": 248.8
+     },
+     {
+      "text": "this",
+      "start": 248.8,
+      "end": 249.08
+     },
+     {
+      "text": "every",
+      "start": 249.08,
+      "end": 249.42
+     }
+    ],
+    [
+     {
+      "text": "week.",
+      "start": 249.42,
+      "end": 249.79
+     }
+    ]
+   ],
+   "start": 247.1,
+   "end": 249.79
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Third,",
+      "start": 250.51,
+      "end": 251.01
+     },
+     {
+      "text": "Thomas",
+      "start": 251.14,
+      "end": 251.36
+     },
+     {
+      "text": "Ricouard",
+      "start": 251.36,
+      "end": 251.88
+     },
+     {
+      "text": "built",
+      "start": 251.88,
+      "end": 252.26
+     },
+     {
+      "text": "a",
+      "start": 252.26,
+      "end": 252.48
+     },
+     {
+      "text": "Paris",
+      "start": 252.48,
+      "end": 252.82
+     }
+    ],
+    [
+     {
+      "text": "metro",
+      "start": 252.82,
+      "end": 253.24
+     },
+     {
+      "text": "simulator",
+      "start": 253.24,
+      "end": 253.8
+     },
+     {
+      "text": "with",
+      "start": 253.8,
+      "end": 254.14
+     },
+     {
+      "text": "all",
+      "start": 254.14,
+      "end": 254.38
+     },
+     {
+      "text": "sixteen",
+      "start": 254.38,
+      "end": 254.76
+     },
+     {
+      "text": "lines:",
+      "start": 254.76,
+      "end": 255.34
+     }
+    ]
+   ],
+   "start": 250.51,
+   "end": 255.34
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "real",
+      "start": 255.49,
+      "end": 255.74
+     },
+     {
+      "text": "tracks",
+      "start": 255.74,
+      "end": 256.1
+     },
+     {
+      "text": "and",
+      "start": 256.1,
+      "end": 256.34
+     },
+     {
+      "text": "stations,",
+      "start": 256.34,
+      "end": 256.97
+     },
+     {
+      "text": "live",
+      "start": 257.14,
+      "end": 257.4
+     },
+     {
+      "text": "train",
+      "start": 257.4,
+      "end": 257.66
+     },
+     {
+      "text": "data,",
+      "start": 257.66,
+      "end": 258.18
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 258.34,
+      "end": 258.46
+     },
+     {
+      "text": "you",
+      "start": 258.46,
+      "end": 258.56
+     },
+     {
+      "text": "can",
+      "start": 258.56,
+      "end": 258.72
+     },
+     {
+      "text": "ride",
+      "start": 258.72,
+      "end": 258.98
+     },
+     {
+      "text": "along",
+      "start": 258.98,
+      "end": 259.3
+     },
+     {
+      "text": "or",
+      "start": 259.3,
+      "end": 259.6
+     },
+     {
+      "text": "drive.",
+      "start": 259.6,
+      "end": 260.11
+     }
+    ]
+   ],
+   "start": 255.49,
+   "end": 260.11
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Even",
+      "start": 260.39,
+      "end": 260.6
+     },
+     {
+      "text": "the",
+      "start": 260.6,
+      "end": 260.74
+     },
+     {
+      "text": "sound",
+      "start": 260.74,
+      "end": 261
+     },
+     {
+      "text": "is",
+      "start": 261,
+      "end": 261.18
+     },
+     {
+      "text": "close,",
+      "start": 261.18,
+      "end": 261.5
+     },
+     {
+      "text": "because",
+      "start": 261.5,
+      "end": 261.94
+     },
+     {
+      "text": "it",
+      "start": 261.94,
+      "end": 262.22
+     }
+    ],
+    [
+     {
+      "text": "listened",
+      "start": 262.22,
+      "end": 262.56
+     },
+     {
+      "text": "to",
+      "start": 262.56,
+      "end": 262.82
+     },
+     {
+      "text": "Paris",
+      "start": 262.82,
+      "end": 263.12
+     },
+     {
+      "text": "metro",
+      "start": 263.12,
+      "end": 263.5
+     },
+     {
+      "text": "recordings",
+      "start": 263.5,
+      "end": 264.04
+     },
+     {
+      "text": "and",
+      "start": 264.04,
+      "end": 264.32
+     }
+    ],
+    [
+     {
+      "text": "watched",
+      "start": 264.32,
+      "end": 264.62
+     },
+     {
+      "text": "videos",
+      "start": 264.62,
+      "end": 265.06
+     },
+     {
+      "text": "for",
+      "start": 265.06,
+      "end": 265.26
+     },
+     {
+      "text": "reference.",
+      "start": 265.26,
+      "end": 265.85
+     }
+    ]
+   ],
+   "start": 260.39,
+   "end": 265.85
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "French",
+      "start": 266.41,
+      "end": 266.7
+     },
+     {
+      "text": "commenters",
+      "start": 266.7,
+      "end": 267.28
+     },
+     {
+      "text": "had",
+      "start": 267.28,
+      "end": 267.5
+     },
+     {
+      "text": "one",
+      "start": 267.5,
+      "end": 267.72
+     },
+     {
+      "text": "complaint:",
+      "start": 267.72,
+      "end": 268.34
+     },
+     {
+      "text": "it's",
+      "start": 268.54,
+      "end": 268.72
+     }
+    ],
+    [
+     {
+      "text": "way",
+      "start": 268.72,
+      "end": 268.92
+     },
+     {
+      "text": "too",
+      "start": 268.92,
+      "end": 269.12
+     },
+     {
+      "text": "clean",
+      "start": 269.12,
+      "end": 269.44
+     },
+     {
+      "text": "to",
+      "start": 269.44,
+      "end": 269.62
+     },
+     {
+      "text": "be",
+      "start": 269.62,
+      "end": 269.74
+     },
+     {
+      "text": "the",
+      "start": 269.74,
+      "end": 269.88
+     },
+     {
+      "text": "Paris",
+      "start": 269.88,
+      "end": 270.22
+     },
+     {
+      "text": "metro.",
+      "start": 270.22,
+      "end": 270.77
+     }
+    ]
+   ],
+   "start": 266.41,
+   "end": 270.77
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 270.97,
+      "end": 271.08
+     },
+     {
+      "text": "creator",
+      "start": 271.08,
+      "end": 271.44
+     },
+     {
+      "text": "agreed,",
+      "start": 271.44,
+      "end": 272.03
+     },
+     {
+      "text": "and",
+      "start": 272.16,
+      "end": 272.28
+     },
+     {
+      "text": "added,",
+      "start": 272.28,
+      "end": 272.8
+     },
+     {
+      "text": "not",
+      "start": 272.92,
+      "end": 273.12
+     },
+     {
+      "text": "enough",
+      "start": 273.12,
+      "end": 273.42
+     }
+    ],
+    [
+     {
+      "text": "people",
+      "start": 273.42,
+      "end": 273.78
+     },
+     {
+      "text": "either.",
+      "start": 273.78,
+      "end": 274.33
+     }
+    ]
+   ],
+   "start": 270.97,
+   "end": 274.33
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "But",
+      "start": 274.44,
+      "end": 274.58
+     },
+     {
+      "text": "that's",
+      "start": 274.58,
+      "end": 274.88
+     },
+     {
+      "text": "a",
+      "start": 274.88,
+      "end": 274.98
+     },
+     {
+      "text": "one-prompt",
+      "start": 274.98,
+      "end": 275.6
+     },
+     {
+      "text": "fix.",
+      "start": 275.6,
+      "end": 276.1
+     }
+    ]
+   ],
+   "start": 274.44,
+   "end": 276.1
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Second",
+      "start": 276.81,
+      "end": 277.14
+     },
+     {
+      "text": "group:",
+      "start": 277.14,
+      "end": 277.55
+     },
+     {
+      "text": "interactive",
+      "start": 277.77,
+      "end": 278.22
+     },
+     {
+      "text": "sandboxes",
+      "start": 278.22,
+      "end": 279.2
+     },
+     {
+      "text": "and",
+      "start": 279.2,
+      "end": 279.46
+     }
+    ],
+    [
+     {
+      "text": "simulated",
+      "start": 279.46,
+      "end": 280.02
+     },
+     {
+      "text": "worlds,",
+      "start": 280.02,
+      "end": 280.64
+     },
+     {
+      "text": "where",
+      "start": 280.81,
+      "end": 280.88
+     },
+     {
+      "text": "the",
+      "start": 280.88,
+      "end": 281.06
+     },
+     {
+      "text": "logic",
+      "start": 281.06,
+      "end": 281.42
+     }
+    ],
+    [
+     {
+      "text": "underneath",
+      "start": 281.42,
+      "end": 281.8
+     },
+     {
+      "text": "matters",
+      "start": 281.8,
+      "end": 282.36
+     },
+     {
+      "text": "as",
+      "start": 282.36,
+      "end": 282.6
+     },
+     {
+      "text": "much",
+      "start": 282.6,
+      "end": 282.8
+     },
+     {
+      "text": "as",
+      "start": 282.8,
+      "end": 282.98
+     },
+     {
+      "text": "the",
+      "start": 282.98,
+      "end": 283.1
+     },
+     {
+      "text": "visuals.",
+      "start": 283.1,
+      "end": 283.64
+     }
+    ]
+   ],
+   "start": 276.81,
+   "end": 283.64
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Matthew",
+      "start": 283.82,
+      "end": 284.16
+     },
+     {
+      "text": "Berman",
+      "start": 284.16,
+      "end": 284.56
+     },
+     {
+      "text": "again,",
+      "start": 284.56,
+      "end": 285.14
+     },
+     {
+      "text": "with",
+      "start": 285.25,
+      "end": 285.34
+     },
+     {
+      "text": "a",
+      "start": 285.34,
+      "end": 285.48
+     },
+     {
+      "text": "model",
+      "start": 285.48,
+      "end": 285.74
+     },
+     {
+      "text": "train",
+      "start": 285.74,
+      "end": 286.04
+     }
+    ],
+    [
+     {
+      "text": "simulator.",
+      "start": 286.04,
+      "end": 286.73
+     }
+    ]
+   ],
+   "start": 283.82,
+   "end": 286.73
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 286.9,
+      "end": 287.02
+     },
+     {
+      "text": "prompt",
+      "start": 287.02,
+      "end": 287.34
+     },
+     {
+      "text": "was",
+      "start": 287.34,
+      "end": 287.62
+     },
+     {
+      "text": "three",
+      "start": 287.62,
+      "end": 287.86
+     },
+     {
+      "text": "lines,",
+      "start": 287.86,
+      "end": 288.39
+     },
+     {
+      "text": "on",
+      "start": 288.59,
+      "end": 288.72
+     },
+     {
+      "text": "purpose:",
+      "start": 288.72,
+      "end": 289.25
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 289.42,
+      "end": 289.5
+     },
+     {
+      "text": "shorter",
+      "start": 289.5,
+      "end": 289.8
+     },
+     {
+      "text": "the",
+      "start": 289.8,
+      "end": 290.02
+     },
+     {
+      "text": "prompt,",
+      "start": 290.02,
+      "end": 290.43
+     },
+     {
+      "text": "the",
+      "start": 290.68,
+      "end": 290.84
+     },
+     {
+      "text": "more",
+      "start": 290.84,
+      "end": 291.02
+     },
+     {
+      "text": "you",
+      "start": 291.02,
+      "end": 291.24
+     },
+     {
+      "text": "see",
+      "start": 291.24,
+      "end": 291.48
+     }
+    ],
+    [
+     {
+      "text": "what",
+      "start": 291.48,
+      "end": 291.72
+     },
+     {
+      "text": "the",
+      "start": 291.72,
+      "end": 291.88
+     },
+     {
+      "text": "AI",
+      "start": 291.88,
+      "end": 292.16
+     },
+     {
+      "text": "decided",
+      "start": 292.16,
+      "end": 292.7
+     },
+     {
+      "text": "on",
+      "start": 292.7,
+      "end": 293.02
+     },
+     {
+      "text": "its",
+      "start": 293.02,
+      "end": 293.18
+     },
+     {
+      "text": "own.",
+      "start": 293.18,
+      "end": 293.52
+     }
+    ]
+   ],
+   "start": 286.9,
+   "end": 293.52
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 293.97,
+      "end": 294.08
+     },
+     {
+      "text": "set",
+      "start": 294.08,
+      "end": 294.3
+     },
+     {
+      "text": "the",
+      "start": 294.3,
+      "end": 294.46
+     },
+     {
+      "text": "scene",
+      "start": 294.46,
+      "end": 294.76
+     },
+     {
+      "text": "on",
+      "start": 294.76,
+      "end": 294.98
+     },
+     {
+      "text": "a",
+      "start": 294.98,
+      "end": 295.1
+     },
+     {
+      "text": "garage",
+      "start": 295.1,
+      "end": 295.46
+     },
+     {
+      "text": "workbench",
+      "start": 295.46,
+      "end": 296.1
+     },
+     {
+      "text": "and",
+      "start": 296.1,
+      "end": 296.4
+     }
+    ],
+    [
+     {
+      "text": "blurred",
+      "start": 296.4,
+      "end": 296.68
+     },
+     {
+      "text": "the",
+      "start": 296.68,
+      "end": 296.88
+     },
+     {
+      "text": "clutter",
+      "start": 296.88,
+      "end": 297.18
+     },
+     {
+      "text": "behind",
+      "start": 297.18,
+      "end": 297.54
+     },
+     {
+      "text": "it",
+      "start": 297.54,
+      "end": 297.84
+     },
+     {
+      "text": "for",
+      "start": 297.84,
+      "end": 298.02
+     },
+     {
+      "text": "depth",
+      "start": 298.02,
+      "end": 298.3
+     },
+     {
+      "text": "of",
+      "start": 298.3,
+      "end": 298.5
+     }
+    ],
+    [
+     {
+      "text": "field.",
+      "start": 298.5,
+      "end": 298.95
+     }
+    ]
+   ],
+   "start": 293.97,
+   "end": 298.95
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Drop",
+      "start": 299.17,
+      "end": 299.4
+     },
+     {
+      "text": "a",
+      "start": 299.4,
+      "end": 299.56
+     },
+     {
+      "text": "house",
+      "start": 299.56,
+      "end": 299.84
+     },
+     {
+      "text": "onto",
+      "start": 299.84,
+      "end": 300.16
+     },
+     {
+      "text": "the",
+      "start": 300.16,
+      "end": 300.34
+     },
+     {
+      "text": "board,",
+      "start": 300.34,
+      "end": 300.77
+     },
+     {
+      "text": "and",
+      "start": 300.87,
+      "end": 300.96
+     },
+     {
+      "text": "the",
+      "start": 300.96,
+      "end": 301.1
+     },
+     {
+      "text": "roads",
+      "start": 301.1,
+      "end": 301.3
+     }
+    ],
+    [
+     {
+      "text": "connect",
+      "start": 301.3,
+      "end": 301.7
+     },
+     {
+      "text": "to",
+      "start": 301.7,
+      "end": 301.9
+     },
+     {
+      "text": "it",
+      "start": 301.9,
+      "end": 302
+     },
+     {
+      "text": "by",
+      "start": 302,
+      "end": 302.16
+     },
+     {
+      "text": "themselves.",
+      "start": 302.16,
+      "end": 302.86
+     }
+    ]
+   ],
+   "start": 299.17,
+   "end": 302.86
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Switching",
+      "start": 303.02,
+      "end": 303.42
+     },
+     {
+      "text": "camera",
+      "start": 303.42,
+      "end": 303.72
+     },
+     {
+      "text": "angles",
+      "start": 303.72,
+      "end": 304.2
+     },
+     {
+      "text": "still",
+      "start": 304.2,
+      "end": 304.58
+     },
+     {
+      "text": "lags",
+      "start": 304.58,
+      "end": 305
+     },
+     {
+      "text": "a",
+      "start": 305,
+      "end": 305.1
+     }
+    ],
+    [
+     {
+      "text": "little,",
+      "start": 305.1,
+      "end": 305.28
+     },
+     {
+      "text": "but",
+      "start": 305.28,
+      "end": 305.6
+     },
+     {
+      "text": "from",
+      "start": 305.6,
+      "end": 305.84
+     },
+     {
+      "text": "three",
+      "start": 305.84,
+      "end": 306.08
+     },
+     {
+      "text": "lines,",
+      "start": 306.08,
+      "end": 306.61
+     },
+     {
+      "text": "that's",
+      "start": 306.75,
+      "end": 307
+     },
+     {
+      "text": "a",
+      "start": 307,
+      "end": 307.1
+     }
+    ],
+    [
+     {
+      "text": "lot.",
+      "start": 307.1,
+      "end": 307.37
+     }
+    ]
+   ],
+   "start": 303.02,
+   "end": 307.37
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Then",
+      "start": 307.82,
+      "end": 308.1
+     },
+     {
+      "text": "Ethan",
+      "start": 308.1,
+      "end": 308.46
+     },
+     {
+      "text": "Mollick,",
+      "start": 308.46,
+      "end": 308.98
+     },
+     {
+      "text": "a",
+      "start": 309.13,
+      "end": 309.22
+     },
+     {
+      "text": "professor",
+      "start": 309.22,
+      "end": 309.64
+     },
+     {
+      "text": "at",
+      "start": 309.64,
+      "end": 309.86
+     }
+    ],
+    [
+     {
+      "text": "Wharton,",
+      "start": 309.86,
+      "end": 310.32
+     },
+     {
+      "text": "built",
+      "start": 310.46,
+      "end": 310.72
+     },
+     {
+      "text": "a",
+      "start": 310.72,
+      "end": 310.88
+     },
+     {
+      "text": "fantasy",
+      "start": 310.88,
+      "end": 311.26
+     },
+     {
+      "text": "town",
+      "start": 311.26,
+      "end": 311.6
+     },
+     {
+      "text": "called",
+      "start": 311.6,
+      "end": 311.94
+     }
+    ],
+    [
+     {
+      "text": "Mossmere.",
+      "start": 311.94,
+      "end": 312.51
+     }
+    ]
+   ],
+   "start": 307.82,
+   "end": 312.51
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Halfway",
+      "start": 312.73,
+      "end": 313.12
+     },
+     {
+      "text": "through,",
+      "start": 313.12,
+      "end": 313.59
+     },
+     {
+      "text": "Astra",
+      "start": 313.71,
+      "end": 314.04
+     },
+     {
+      "text": "tried",
+      "start": 314.04,
+      "end": 314.3
+     },
+     {
+      "text": "to",
+      "start": 314.3,
+      "end": 314.44
+     },
+     {
+      "text": "cut",
+      "start": 314.44,
+      "end": 314.6
+     },
+     {
+      "text": "a",
+      "start": 314.6,
+      "end": 314.76
+     }
+    ],
+    [
+     {
+      "text": "corner",
+      "start": 314.76,
+      "end": 315.08
+     },
+     {
+      "text": "and",
+      "start": 315.08,
+      "end": 315.38
+     },
+     {
+      "text": "hand",
+      "start": 315.38,
+      "end": 315.64
+     },
+     {
+      "text": "in",
+      "start": 315.64,
+      "end": 315.82
+     },
+     {
+      "text": "pictures",
+      "start": 315.82,
+      "end": 316.16
+     },
+     {
+      "text": "from",
+      "start": 316.16,
+      "end": 316.4
+     },
+     {
+      "text": "an",
+      "start": 316.4,
+      "end": 316.54
+     },
+     {
+      "text": "image",
+      "start": 316.54,
+      "end": 316.78
+     }
+    ],
+    [
+     {
+      "text": "generator.",
+      "start": 316.78,
+      "end": 317.45
+     }
+    ]
+   ],
+   "start": 312.73,
+   "end": 317.45
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Mollick",
+      "start": 317.57,
+      "end": 317.88
+     },
+     {
+      "text": "stopped",
+      "start": 317.88,
+      "end": 318.12
+     },
+     {
+      "text": "it",
+      "start": 318.12,
+      "end": 318.38
+     },
+     {
+      "text": "and",
+      "start": 318.38,
+      "end": 318.62
+     },
+     {
+      "text": "told",
+      "start": 318.62,
+      "end": 318.84
+     },
+     {
+      "text": "it",
+      "start": 318.84,
+      "end": 319.02
+     },
+     {
+      "text": "to",
+      "start": 319.02,
+      "end": 319.14
+     },
+     {
+      "text": "write",
+      "start": 319.14,
+      "end": 319.34
+     }
+    ],
+    [
+     {
+      "text": "everything",
+      "start": 319.34,
+      "end": 319.78
+     },
+     {
+      "text": "in",
+      "start": 319.78,
+      "end": 319.98
+     },
+     {
+      "text": "code.",
+      "start": 319.98,
+      "end": 320.35
+     }
+    ]
+   ],
+   "start": 317.57,
+   "end": 320.35
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 320.83,
+      "end": 320.98
+     },
+     {
+      "text": "every",
+      "start": 320.98,
+      "end": 321.3
+     },
+     {
+      "text": "house,",
+      "start": 321.3,
+      "end": 321.66
+     },
+     {
+      "text": "and",
+      "start": 321.66,
+      "end": 321.96
+     },
+     {
+      "text": "every",
+      "start": 321.96,
+      "end": 322.2
+     },
+     {
+      "text": "whale",
+      "start": 322.2,
+      "end": 322.58
+     },
+     {
+      "text": "floating",
+      "start": 322.58,
+      "end": 323.06
+     }
+    ],
+    [
+     {
+      "text": "across",
+      "start": 323.06,
+      "end": 323.38
+     },
+     {
+      "text": "the",
+      "start": 323.38,
+      "end": 323.66
+     },
+     {
+      "text": "sky,",
+      "start": 323.66,
+      "end": 324.18
+     },
+     {
+      "text": "is",
+      "start": 324.34,
+      "end": 324.46
+     },
+     {
+      "text": "drawn",
+      "start": 324.46,
+      "end": 324.78
+     },
+     {
+      "text": "in",
+      "start": 324.78,
+      "end": 325.02
+     },
+     {
+      "text": "code.",
+      "start": 325.02,
+      "end": 325.41
+     }
+    ]
+   ],
+   "start": 320.83,
+   "end": 325.41
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Townspeople",
+      "start": 325.76,
+      "end": 326.34
+     },
+     {
+      "text": "have",
+      "start": 326.34,
+      "end": 326.52
+     },
+     {
+      "text": "jobs,",
+      "start": 326.52,
+      "end": 326.94
+     },
+     {
+      "text": "relationships,",
+      "start": 327.08,
+      "end": 327.68
+     },
+     {
+      "text": "and",
+      "start": 327.68,
+      "end": 327.96
+     }
+    ],
+    [
+     {
+      "text": "quests,",
+      "start": 327.96,
+      "end": 328.45
+     },
+     {
+      "text": "and",
+      "start": 328.8,
+      "end": 328.92
+     },
+     {
+      "text": "the",
+      "start": 328.92,
+      "end": 329.04
+     },
+     {
+      "text": "town",
+      "start": 329.04,
+      "end": 329.26
+     },
+     {
+      "text": "slowly",
+      "start": 329.26,
+      "end": 329.7
+     },
+     {
+      "text": "evolves.",
+      "start": 329.7,
+      "end": 330.35
+     }
+    ]
+   ],
+   "start": 325.76,
+   "end": 330.35
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 330.53,
+      "end": 330.64
+     },
+     {
+      "text": "art",
+      "start": 330.64,
+      "end": 330.86
+     },
+     {
+      "text": "hangs",
+      "start": 330.86,
+      "end": 331.16
+     },
+     {
+      "text": "together,",
+      "start": 331.16,
+      "end": 331.54
+     },
+     {
+      "text": "the",
+      "start": 331.9,
+      "end": 332
+     },
+     {
+      "text": "music",
+      "start": 332,
+      "end": 332.32
+     },
+     {
+      "text": "fits,",
+      "start": 332.32,
+      "end": 332.68
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 332.68,
+      "end": 332.86
+     },
+     {
+      "text": "the",
+      "start": 332.86,
+      "end": 332.98
+     },
+     {
+      "text": "rain",
+      "start": 332.98,
+      "end": 333.2
+     },
+     {
+      "text": "sounds",
+      "start": 333.2,
+      "end": 333.58
+     },
+     {
+      "text": "real.",
+      "start": 333.58,
+      "end": 333.98
+     }
+    ]
+   ],
+   "start": 330.53,
+   "end": 333.98
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 334.41,
+      "end": 334.5
+     },
+     {
+      "text": "feels",
+      "start": 334.5,
+      "end": 334.78
+     },
+     {
+      "text": "like",
+      "start": 334.78,
+      "end": 335
+     },
+     {
+      "text": "a",
+      "start": 335,
+      "end": 335.12
+     },
+     {
+      "text": "finished",
+      "start": 335.12,
+      "end": 335.38
+     },
+     {
+      "text": "game.",
+      "start": 335.38,
+      "end": 335.77
+     }
+    ]
+   ],
+   "start": 334.41,
+   "end": 335.77
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Third",
+      "start": 336.47,
+      "end": 336.62
+     },
+     {
+      "text": "group:",
+      "start": 336.62,
+      "end": 337.09
+     },
+     {
+      "text": "video",
+      "start": 337.24,
+      "end": 337.54
+     },
+     {
+      "text": "plus",
+      "start": 337.54,
+      "end": 337.9
+     },
+     {
+      "text": "sound.",
+      "start": 337.9,
+      "end": 338.52
+     }
+    ]
+   ],
+   "start": 336.47,
+   "end": 338.52
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 338.75,
+      "end": 338.947
+     },
+     {
+      "text": "point",
+      "start": 338.947,
+      "end": 339.233
+     },
+     {
+      "text": "three",
+      "start": 339.233,
+      "end": 339.52
+     },
+     {
+      "text": "can",
+      "start": 339.52,
+      "end": 339.78
+     },
+     {
+      "text": "now",
+      "start": 339.78,
+      "end": 340
+     },
+     {
+      "text": "write",
+      "start": 340,
+      "end": 340.26
+     },
+     {
+      "text": "its",
+      "start": 340.26,
+      "end": 340.48
+     },
+     {
+      "text": "own",
+      "start": 340.48,
+      "end": 340.68
+     }
+    ],
+    [
+     {
+      "text": "sound",
+      "start": 340.68,
+      "end": 341.02
+     },
+     {
+      "text": "effects",
+      "start": 341.02,
+      "end": 341.34
+     },
+     {
+      "text": "and",
+      "start": 341.34,
+      "end": 341.56
+     },
+     {
+      "text": "music,",
+      "start": 341.56,
+      "end": 342.01
+     },
+     {
+      "text": "and",
+      "start": 342.23,
+      "end": 342.32
+     },
+     {
+      "text": "it",
+      "start": 342.32,
+      "end": 342.46
+     },
+     {
+      "text": "can",
+      "start": 342.46,
+      "end": 342.62
+     },
+     {
+      "text": "listen",
+      "start": 342.62,
+      "end": 342.86
+     }
+    ],
+    [
+     {
+      "text": "to",
+      "start": 342.86,
+      "end": 343.06
+     },
+     {
+      "text": "audio",
+      "start": 343.06,
+      "end": 343.4
+     },
+     {
+      "text": "and",
+      "start": 343.4,
+      "end": 343.66
+     },
+     {
+      "text": "watch",
+      "start": 343.66,
+      "end": 343.88
+     },
+     {
+      "text": "video.",
+      "start": 343.88,
+      "end": 344.44
+     }
+    ]
+   ],
+   "start": 338.75,
+   "end": 344.44
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Someone",
+      "start": 344.63,
+      "end": 344.94
+     },
+     {
+      "text": "gave",
+      "start": 344.94,
+      "end": 345.16
+     },
+     {
+      "text": "it",
+      "start": 345.16,
+      "end": 345.32
+     },
+     {
+      "text": "a",
+      "start": 345.32,
+      "end": 345.44
+     },
+     {
+      "text": "clip",
+      "start": 345.44,
+      "end": 345.64
+     },
+     {
+      "text": "of",
+      "start": 345.64,
+      "end": 345.84
+     },
+     {
+      "text": "a",
+      "start": 345.84,
+      "end": 345.96
+     },
+     {
+      "text": "Messi",
+      "start": 345.96,
+      "end": 346.24
+     },
+     {
+      "text": "goal",
+      "start": 346.24,
+      "end": 346.52
+     }
+    ],
+    [
+     {
+      "text": "against",
+      "start": 346.52,
+      "end": 346.84
+     },
+     {
+      "text": "Egypt",
+      "start": 346.84,
+      "end": 347.37
+     },
+     {
+      "text": "and",
+      "start": 347.51,
+      "end": 347.62
+     },
+     {
+      "text": "asked",
+      "start": 347.62,
+      "end": 347.96
+     },
+     {
+      "text": "what",
+      "start": 347.96,
+      "end": 348.18
+     },
+     {
+      "text": "went",
+      "start": 348.18,
+      "end": 348.4
+     },
+     {
+      "text": "wrong",
+      "start": 348.4,
+      "end": 348.64
+     },
+     {
+      "text": "in",
+      "start": 348.64,
+      "end": 348.82
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 348.82,
+      "end": 348.92
+     },
+     {
+      "text": "defense.",
+      "start": 348.92,
+      "end": 349.45
+     }
+    ]
+   ],
+   "start": 344.63,
+   "end": 349.45
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 349.99,
+      "end": 350.12
+     },
+     {
+      "text": "graded",
+      "start": 350.12,
+      "end": 350.54
+     },
+     {
+      "text": "every",
+      "start": 350.54,
+      "end": 350.82
+     },
+     {
+      "text": "defender,",
+      "start": 350.82,
+      "end": 351.46
+     },
+     {
+      "text": "drew",
+      "start": 351.67,
+      "end": 351.9
+     },
+     {
+      "text": "arrows",
+      "start": 351.9,
+      "end": 352.38
+     },
+     {
+      "text": "on",
+      "start": 352.38,
+      "end": 352.56
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 352.56,
+      "end": 352.68
+     },
+     {
+      "text": "frames,",
+      "start": 352.68,
+      "end": 353.22
+     },
+     {
+      "text": "measured",
+      "start": 353.37,
+      "end": 353.68
+     },
+     {
+      "text": "distances,",
+      "start": 353.68,
+      "end": 354.47
+     },
+     {
+      "text": "narrated",
+      "start": 354.63,
+      "end": 355.16
+     }
+    ],
+    [
+     {
+      "text": "it,",
+      "start": 355.16,
+      "end": 355.4
+     },
+     {
+      "text": "and",
+      "start": 355.6,
+      "end": 355.74
+     },
+     {
+      "text": "even",
+      "start": 355.74,
+      "end": 356.04
+     },
+     {
+      "text": "wrote",
+      "start": 356.04,
+      "end": 356.34
+     },
+     {
+      "text": "a",
+      "start": 356.34,
+      "end": 356.52
+     },
+     {
+      "text": "piano",
+      "start": 356.52,
+      "end": 356.84
+     },
+     {
+      "text": "score.",
+      "start": 356.84,
+      "end": 357.34
+     }
+    ]
+   ],
+   "start": 349.99,
+   "end": 357.34
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Thirty",
+      "start": 357.64,
+      "end": 357.92
+     },
+     {
+      "text": "minutes,",
+      "start": 357.92,
+      "end": 358.43
+     },
+     {
+      "text": "start",
+      "start": 358.57,
+      "end": 358.82
+     },
+     {
+      "text": "to",
+      "start": 358.82,
+      "end": 359.02
+     },
+     {
+      "text": "finish.",
+      "start": 359.02,
+      "end": 359.47
+     }
+    ]
+   ],
+   "start": 357.64,
+   "end": 359.47
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "That",
+      "start": 359.63,
+      "end": 359.88
+     },
+     {
+      "text": "used",
+      "start": 359.88,
+      "end": 360.2
+     },
+     {
+      "text": "to",
+      "start": 360.2,
+      "end": 360.4
+     },
+     {
+      "text": "take",
+      "start": 360.4,
+      "end": 360.64
+     },
+     {
+      "text": "an",
+      "start": 360.64,
+      "end": 360.82
+     },
+     {
+      "text": "analysis",
+      "start": 360.82,
+      "end": 361.24
+     },
+     {
+      "text": "tool,",
+      "start": 361.24,
+      "end": 361.64
+     },
+     {
+      "text": "an",
+      "start": 362.02,
+      "end": 362.12
+     }
+    ],
+    [
+     {
+      "text": "editing",
+      "start": 362.12,
+      "end": 362.44
+     },
+     {
+      "text": "app,",
+      "start": 362.44,
+      "end": 362.88
+     },
+     {
+      "text": "and",
+      "start": 363.13,
+      "end": 363.26
+     },
+     {
+      "text": "a",
+      "start": 363.26,
+      "end": 363.36
+     },
+     {
+      "text": "music",
+      "start": 363.36,
+      "end": 363.64
+     },
+     {
+      "text": "search.",
+      "start": 363.64,
+      "end": 364.15
+     }
+    ]
+   ],
+   "start": 359.63,
+   "end": 364.15
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Whether",
+      "start": 364.25,
+      "end": 364.46
+     },
+     {
+      "text": "the",
+      "start": 364.46,
+      "end": 364.66
+     },
+     {
+      "text": "tactics",
+      "start": 364.66,
+      "end": 365
+     },
+     {
+      "text": "are",
+      "start": 365,
+      "end": 365.22
+     },
+     {
+      "text": "right",
+      "start": 365.22,
+      "end": 365.46
+     },
+     {
+      "text": "is",
+      "start": 365.46,
+      "end": 365.66
+     },
+     {
+      "text": "for",
+      "start": 365.66,
+      "end": 365.8
+     }
+    ],
+    [
+     {
+      "text": "football",
+      "start": 365.8,
+      "end": 366.18
+     },
+     {
+      "text": "fans",
+      "start": 366.18,
+      "end": 366.48
+     },
+     {
+      "text": "to",
+      "start": 366.48,
+      "end": 366.64
+     },
+     {
+      "text": "judge,",
+      "start": 366.64,
+      "end": 367.04
+     },
+     {
+      "text": "but",
+      "start": 367.35,
+      "end": 367.44
+     },
+     {
+      "text": "it",
+      "start": 367.44,
+      "end": 367.58
+     },
+     {
+      "text": "plays",
+      "start": 367.58,
+      "end": 367.92
+     },
+     {
+      "text": "like",
+      "start": 367.92,
+      "end": 368.18
+     }
+    ],
+    [
+     {
+      "text": "a",
+      "start": 368.18,
+      "end": 368.3
+     },
+     {
+      "text": "real",
+      "start": 368.3,
+      "end": 368.52
+     },
+     {
+      "text": "match",
+      "start": 368.52,
+      "end": 368.8
+     },
+     {
+      "text": "breakdown.",
+      "start": 368.8,
+      "end": 369.39
+     }
+    ]
+   ],
+   "start": 364.25,
+   "end": 369.39
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Another",
+      "start": 369.89,
+      "end": 370.2
+     },
+     {
+      "text": "one:",
+      "start": 370.2,
+      "end": 370.6
+     },
+     {
+      "text": "a",
+      "start": 370.83,
+      "end": 370.92
+     },
+     {
+      "text": "three",
+      "start": 370.92,
+      "end": 371.09
+     },
+     {
+      "text": "D",
+      "start": 371.09,
+      "end": 371.26
+     },
+     {
+      "text": "animation",
+      "start": 371.26,
+      "end": 371.68
+     },
+     {
+      "text": "of",
+      "start": 371.68,
+      "end": 372
+     },
+     {
+      "text": "a",
+      "start": 372,
+      "end": 372.1
+     }
+    ],
+    [
+     {
+      "text": "canoe",
+      "start": 372.1,
+      "end": 372.4
+     },
+     {
+      "text": "caught",
+      "start": 372.4,
+      "end": 372.74
+     },
+     {
+      "text": "in",
+      "start": 372.74,
+      "end": 372.9
+     },
+     {
+      "text": "a",
+      "start": 372.9,
+      "end": 373.02
+     },
+     {
+      "text": "storm",
+      "start": 373.02,
+      "end": 373.32
+     },
+     {
+      "text": "at",
+      "start": 373.32,
+      "end": 373.52
+     },
+     {
+      "text": "sea,",
+      "start": 373.52,
+      "end": 373.94
+     },
+     {
+      "text": "made",
+      "start": 374.33,
+      "end": 374.54
+     },
+     {
+      "text": "in",
+      "start": 374.54,
+      "end": 374.7
+     }
+    ],
+    [
+     {
+      "text": "one",
+      "start": 374.7,
+      "end": 374.9
+     },
+     {
+      "text": "go",
+      "start": 374.9,
+      "end": 375.16
+     },
+     {
+      "text": "in",
+      "start": 375.16,
+      "end": 375.44
+     },
+     {
+      "text": "eighteen",
+      "start": 375.44,
+      "end": 375.76
+     },
+     {
+      "text": "minutes.",
+      "start": 375.76,
+      "end": 376.31
+     }
+    ]
+   ],
+   "start": 369.89,
+   "end": 376.31
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Thunder,",
+      "start": 376.63,
+      "end": 377.18
+     },
+     {
+      "text": "lightning,",
+      "start": 377.32,
+      "end": 377.98
+     },
+     {
+      "text": "ambient",
+      "start": 378.31,
+      "end": 378.68
+     },
+     {
+      "text": "sound,",
+      "start": 378.68,
+      "end": 379.06
+     },
+     {
+      "text": "and",
+      "start": 379.06,
+      "end": 379.26
+     },
+     {
+      "text": "at",
+      "start": 379.26,
+      "end": 379.4
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 379.4,
+      "end": 379.52
+     },
+     {
+      "text": "end,",
+      "start": 379.52,
+      "end": 379.76
+     },
+     {
+      "text": "the",
+      "start": 379.76,
+      "end": 379.96
+     },
+     {
+      "text": "paddlers",
+      "start": 379.96,
+      "end": 380.38
+     },
+     {
+      "text": "tip",
+      "start": 380.38,
+      "end": 380.66
+     },
+     {
+      "text": "into",
+      "start": 380.66,
+      "end": 380.9
+     },
+     {
+      "text": "the",
+      "start": 380.9,
+      "end": 381.02
+     },
+     {
+      "text": "water.",
+      "start": 381.02,
+      "end": 381.41
+     }
+    ]
+   ],
+   "start": 376.63,
+   "end": 381.41
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 381.75,
+      "end": 381.86
+     },
+     {
+      "text": "runs",
+      "start": 381.86,
+      "end": 382.18
+     },
+     {
+      "text": "live",
+      "start": 382.18,
+      "end": 382.5
+     },
+     {
+      "text": "in",
+      "start": 382.5,
+      "end": 382.68
+     },
+     {
+      "text": "the",
+      "start": 382.68,
+      "end": 382.76
+     },
+     {
+      "text": "browser,",
+      "start": 382.76,
+      "end": 383.14
+     },
+     {
+      "text": "no",
+      "start": 383.3,
+      "end": 383.44
+     },
+     {
+      "text": "video",
+      "start": 383.44,
+      "end": 383.7
+     }
+    ],
+    [
+     {
+      "text": "model.",
+      "start": 383.7,
+      "end": 384.23
+     }
+    ]
+   ],
+   "start": 381.75,
+   "end": 384.23
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 384.66,
+      "end": 384.78
+     },
+     {
+      "text": "capsize",
+      "start": 384.78,
+      "end": 385.4
+     },
+     {
+      "text": "and",
+      "start": 385.4,
+      "end": 385.58
+     },
+     {
+      "text": "waves",
+      "start": 385.58,
+      "end": 385.92
+     },
+     {
+      "text": "feel",
+      "start": 385.92,
+      "end": 386.22
+     },
+     {
+      "text": "real.",
+      "start": 386.22,
+      "end": 386.6
+     }
+    ]
+   ],
+   "start": 384.66,
+   "end": 386.6
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 386.86,
+      "end": 387
+     },
+     {
+      "text": "only",
+      "start": 387,
+      "end": 387.34
+     },
+     {
+      "text": "unreal",
+      "start": 387.34,
+      "end": 387.72
+     },
+     {
+      "text": "part:",
+      "start": 387.72,
+      "end": 388.2
+     },
+     {
+      "text": "the",
+      "start": 388.57,
+      "end": 388.64
+     },
+     {
+      "text": "lamp",
+      "start": 388.64,
+      "end": 388.96
+     },
+     {
+      "text": "on",
+      "start": 388.96,
+      "end": 389.12
+     },
+     {
+      "text": "the",
+      "start": 389.12,
+      "end": 389.22
+     },
+     {
+      "text": "boat",
+      "start": 389.22,
+      "end": 389.48
+     }
+    ],
+    [
+     {
+      "text": "stays",
+      "start": 389.48,
+      "end": 389.78
+     },
+     {
+      "text": "perfectly",
+      "start": 389.78,
+      "end": 390.34
+     },
+     {
+      "text": "upright",
+      "start": 390.34,
+      "end": 390.8
+     },
+     {
+      "text": "the",
+      "start": 390.8,
+      "end": 390.98
+     },
+     {
+      "text": "whole",
+      "start": 390.98,
+      "end": 391.16
+     },
+     {
+      "text": "time.",
+      "start": 391.16,
+      "end": 391.56
+     }
+    ]
+   ],
+   "start": 386.86,
+   "end": 391.56
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Then",
+      "start": 392.17,
+      "end": 392.4
+     },
+     {
+      "text": "there's",
+      "start": 392.4,
+      "end": 392.68
+     },
+     {
+      "text": "Linea",
+      "start": 392.68,
+      "end": 393.08
+     },
+     {
+      "text": "G",
+      "start": 393.08,
+      "end": 393.26
+     },
+     {
+      "text": "T,",
+      "start": 393.26,
+      "end": 393.78
+     },
+     {
+      "text": "a",
+      "start": 393.89,
+      "end": 394.02
+     },
+     {
+      "text": "racing",
+      "start": 394.02,
+      "end": 394.32
+     },
+     {
+      "text": "game",
+      "start": 394.32,
+      "end": 394.64
+     },
+     {
+      "text": "by",
+      "start": 394.64,
+      "end": 394.84
+     }
+    ],
+    [
+     {
+      "text": "Pietro",
+      "start": 394.84,
+      "end": 395.3
+     },
+     {
+      "text": "Schirano.",
+      "start": 395.3,
+      "end": 395.96
+     }
+    ]
+   ],
+   "start": 392.17,
+   "end": 395.96
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 396.06,
+      "end": 396.2
+     },
+     {
+      "text": "last",
+      "start": 396.2,
+      "end": 396.46
+     },
+     {
+      "text": "line",
+      "start": 396.46,
+      "end": 396.74
+     },
+     {
+      "text": "of",
+      "start": 396.74,
+      "end": 396.9
+     },
+     {
+      "text": "the",
+      "start": 396.9,
+      "end": 397.04
+     },
+     {
+      "text": "prompt:",
+      "start": 397.04,
+      "end": 397.45
+     },
+     {
+      "text": "your",
+      "start": 397.69,
+      "end": 397.88
+     },
+     {
+      "text": "job",
+      "start": 397.88,
+      "end": 398.2
+     },
+     {
+      "text": "is",
+      "start": 398.2,
+      "end": 398.34
+     }
+    ],
+    [
+     {
+      "text": "not",
+      "start": 398.34,
+      "end": 398.5
+     },
+     {
+      "text": "just",
+      "start": 398.5,
+      "end": 398.76
+     },
+     {
+      "text": "to",
+      "start": 398.76,
+      "end": 398.92
+     },
+     {
+      "text": "match",
+      "start": 398.92,
+      "end": 399.14
+     },
+     {
+      "text": "the",
+      "start": 399.14,
+      "end": 399.36
+     },
+     {
+      "text": "state",
+      "start": 399.36,
+      "end": 399.58
+     },
+     {
+      "text": "of",
+      "start": 399.58,
+      "end": 399.76
+     },
+     {
+      "text": "the",
+      "start": 399.76,
+      "end": 399.88
+     },
+     {
+      "text": "art.",
+      "start": 399.88,
+      "end": 400.19
+     }
+    ]
+   ],
+   "start": 396.06,
+   "end": 400.19
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It's",
+      "start": 400.42,
+      "end": 400.62
+     },
+     {
+      "text": "to",
+      "start": 400.62,
+      "end": 400.76
+     },
+     {
+      "text": "surpass",
+      "start": 400.76,
+      "end": 401.12
+     },
+     {
+      "text": "it.",
+      "start": 401.12,
+      "end": 401.42
+     }
+    ]
+   ],
+   "start": 400.42,
+   "end": 401.42
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Astra",
+      "start": 401.56,
+      "end": 401.88
+     },
+     {
+      "text": "took",
+      "start": 401.88,
+      "end": 402.12
+     },
+     {
+      "text": "that",
+      "start": 402.12,
+      "end": 402.38
+     },
+     {
+      "text": "literally.",
+      "start": 402.38,
+      "end": 402.97
+     }
+    ]
+   ],
+   "start": 401.56,
+   "end": 402.97
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 403.17,
+      "end": 403.32
+     },
+     {
+      "text": "ran",
+      "start": 403.32,
+      "end": 403.54
+     },
+     {
+      "text": "on",
+      "start": 403.54,
+      "end": 403.72
+     },
+     {
+      "text": "its",
+      "start": 403.72,
+      "end": 403.88
+     },
+     {
+      "text": "own",
+      "start": 403.88,
+      "end": 404.08
+     },
+     {
+      "text": "for",
+      "start": 404.08,
+      "end": 404.22
+     },
+     {
+      "text": "twenty-four",
+      "start": 404.22,
+      "end": 404.62
+     },
+     {
+      "text": "hours",
+      "start": 404.62,
+      "end": 404.98
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 404.98,
+      "end": 405.2
+     },
+     {
+      "text": "burned",
+      "start": 405.2,
+      "end": 405.46
+     },
+     {
+      "text": "about",
+      "start": 405.46,
+      "end": 405.72
+     },
+     {
+      "text": "one",
+      "start": 405.72,
+      "end": 406.02
+     },
+     {
+      "text": "billion",
+      "start": 406.02,
+      "end": 406.32
+     },
+     {
+      "text": "tokens.",
+      "start": 406.32,
+      "end": 406.98
+     }
+    ]
+   ],
+   "start": 403.17,
+   "end": 406.98
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Nobody",
+      "start": 407.49,
+      "end": 407.9
+     },
+     {
+      "text": "hit",
+      "start": 407.9,
+      "end": 408.12
+     },
+     {
+      "text": "the",
+      "start": 408.12,
+      "end": 408.26
+     },
+     {
+      "text": "brakes,",
+      "start": 408.26,
+      "end": 408.77
+     },
+     {
+      "text": "and",
+      "start": 408.93,
+      "end": 409.04
+     },
+     {
+      "text": "it",
+      "start": 409.04,
+      "end": 409.18
+     },
+     {
+      "text": "didn't",
+      "start": 409.18,
+      "end": 409.5
+     },
+     {
+      "text": "drift",
+      "start": 409.5,
+      "end": 409.78
+     }
+    ],
+    [
+     {
+      "text": "or",
+      "start": 409.78,
+      "end": 410.06
+     },
+     {
+      "text": "break",
+      "start": 410.06,
+      "end": 410.36
+     },
+     {
+      "text": "the",
+      "start": 410.36,
+      "end": 410.52
+     },
+     {
+      "text": "project.",
+      "start": 410.52,
+      "end": 411.05
+     }
+    ]
+   ],
+   "start": 407.49,
+   "end": 411.05
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Out",
+      "start": 411.24,
+      "end": 411.44
+     },
+     {
+      "text": "came",
+      "start": 411.44,
+      "end": 411.7
+     },
+     {
+      "text": "a",
+      "start": 411.7,
+      "end": 411.84
+     },
+     {
+      "text": "complete",
+      "start": 411.84,
+      "end": 412.16
+     },
+     {
+      "text": "game:",
+      "start": 412.16,
+      "end": 412.73
+     },
+     {
+      "text": "career",
+      "start": 412.94,
+      "end": 413.22
+     },
+     {
+      "text": "mode,",
+      "start": 413.22,
+      "end": 413.72
+     }
+    ],
+    [
+     {
+      "text": "driving",
+      "start": 413.94,
+      "end": 414.3
+     },
+     {
+      "text": "license",
+      "start": 414.3,
+      "end": 414.72
+     },
+     {
+      "text": "tests,",
+      "start": 414.72,
+      "end": 415.35
+     },
+     {
+      "text": "and",
+      "start": 415.53,
+      "end": 415.72
+     },
+     {
+      "text": "tire",
+      "start": 415.72,
+      "end": 415.96
+     },
+     {
+      "text": "wear",
+      "start": 415.96,
+      "end": 416.28
+     },
+     {
+      "text": "in",
+      "start": 416.28,
+      "end": 416.56
+     }
+    ],
+    [
+     {
+      "text": "endurance",
+      "start": 416.56,
+      "end": 417
+     },
+     {
+      "text": "races.",
+      "start": 417,
+      "end": 417.66
+     }
+    ]
+   ],
+   "start": 411.24,
+   "end": 417.66
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "As",
+      "start": 417.83,
+      "end": 418
+     },
+     {
+      "text": "Pietro",
+      "start": 418,
+      "end": 418.38
+     },
+     {
+      "text": "put",
+      "start": 418.38,
+      "end": 418.6
+     },
+     {
+      "text": "it,",
+      "start": 418.6,
+      "end": 418.84
+     },
+     {
+      "text": "let",
+      "start": 419.1,
+      "end": 419.24
+     },
+     {
+      "text": "it",
+      "start": 419.24,
+      "end": 419.4
+     },
+     {
+      "text": "run,",
+      "start": 419.4,
+      "end": 419.86
+     },
+     {
+      "text": "go",
+      "start": 420.09,
+      "end": 420.22
+     },
+     {
+      "text": "to",
+      "start": 420.22,
+      "end": 420.36
+     },
+     {
+      "text": "sleep,",
+      "start": 420.36,
+      "end": 420.76
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 420.98,
+      "end": 421.12
+     },
+     {
+      "text": "wake",
+      "start": 421.12,
+      "end": 421.4
+     },
+     {
+      "text": "up",
+      "start": 421.4,
+      "end": 421.62
+     },
+     {
+      "text": "to",
+      "start": 421.62,
+      "end": 421.78
+     },
+     {
+      "text": "a",
+      "start": 421.78,
+      "end": 421.9
+     },
+     {
+      "text": "P",
+      "start": 422.02,
+      "end": 422.247
+     },
+     {
+      "text": "S",
+      "start": 422.247,
+      "end": 422.553
+     },
+     {
+      "text": "three",
+      "start": 422.553,
+      "end": 422.86
+     },
+     {
+      "text": "level",
+      "start": 422.86,
+      "end": 423.16
+     },
+     {
+      "text": "game.",
+      "start": 423.16,
+      "end": 423.65
+     }
+    ]
+   ],
+   "start": 417.83,
+   "end": 423.65
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "That",
+      "start": 424.28,
+      "end": 424.54
+     },
+     {
+      "text": "run",
+      "start": 424.54,
+      "end": 424.8
+     },
+     {
+      "text": "used",
+      "start": 424.8,
+      "end": 425.22
+     },
+     {
+      "text": "the",
+      "start": 425.22,
+      "end": 425.4
+     },
+     {
+      "text": "new",
+      "start": 425.4,
+      "end": 425.62
+     },
+     {
+      "text": "Persistent",
+      "start": 425.62,
+      "end": 426.16
+     },
+     {
+      "text": "Mode.",
+      "start": 426.16,
+      "end": 426.73
+     }
+    ]
+   ],
+   "start": 424.28,
+   "end": 426.73
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "You",
+      "start": 426.95,
+      "end": 427.08
+     },
+     {
+      "text": "give",
+      "start": 427.08,
+      "end": 427.32
+     },
+     {
+      "text": "Codex",
+      "start": 427.32,
+      "end": 427.8
+     },
+     {
+      "text": "a",
+      "start": 427.8,
+      "end": 427.96
+     },
+     {
+      "text": "time",
+      "start": 427.96,
+      "end": 428.16
+     },
+     {
+      "text": "budget,",
+      "start": 428.16,
+      "end": 428.65
+     },
+     {
+      "text": "say",
+      "start": 428.8,
+      "end": 429
+     }
+    ],
+    [
+     {
+      "text": "twenty-four",
+      "start": 429,
+      "end": 429.46
+     },
+     {
+      "text": "hours.",
+      "start": 429.46,
+      "end": 430.04
+     }
+    ]
+   ],
+   "start": 426.95,
+   "end": 430.04
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 430.25,
+      "end": 430.38
+     },
+     {
+      "text": "keeps",
+      "start": 430.38,
+      "end": 430.66
+     },
+     {
+      "text": "questioning",
+      "start": 430.66,
+      "end": 431.18
+     },
+     {
+      "text": "its",
+      "start": 431.18,
+      "end": 431.46
+     },
+     {
+      "text": "own",
+      "start": 431.46,
+      "end": 431.68
+     },
+     {
+      "text": "approach",
+      "start": 431.68,
+      "end": 432.25
+     },
+     {
+      "text": "and",
+      "start": 432.35,
+      "end": 432.46
+     }
+    ],
+    [
+     {
+      "text": "carries",
+      "start": 432.46,
+      "end": 432.84
+     },
+     {
+      "text": "each",
+      "start": 432.84,
+      "end": 433.14
+     },
+     {
+      "text": "lesson",
+      "start": 433.14,
+      "end": 433.54
+     },
+     {
+      "text": "into",
+      "start": 433.54,
+      "end": 433.82
+     },
+     {
+      "text": "the",
+      "start": 433.82,
+      "end": 434
+     },
+     {
+      "text": "next",
+      "start": 434,
+      "end": 434.22
+     },
+     {
+      "text": "attempt.",
+      "start": 434.22,
+      "end": 434.73
+     }
+    ]
+   ],
+   "start": 430.25,
+   "end": 434.73
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Round",
+      "start": 435.06,
+      "end": 435.38
+     },
+     {
+      "text": "after",
+      "start": 435.38,
+      "end": 435.6
+     },
+     {
+      "text": "round",
+      "start": 435.6,
+      "end": 435.98
+     },
+     {
+      "text": "it",
+      "start": 435.98,
+      "end": 436.26
+     },
+     {
+      "text": "improves,",
+      "start": 436.26,
+      "end": 436.83
+     },
+     {
+      "text": "and",
+      "start": 437.05,
+      "end": 437.22
+     },
+     {
+      "text": "if",
+      "start": 437.22,
+      "end": 437.46
+     },
+     {
+      "text": "it",
+      "start": 437.46,
+      "end": 437.6
+     }
+    ],
+    [
+     {
+      "text": "finishes",
+      "start": 437.6,
+      "end": 437.94
+     },
+     {
+      "text": "early,",
+      "start": 437.94,
+      "end": 438.5
+     },
+     {
+      "text": "it",
+      "start": 438.7,
+      "end": 438.8
+     },
+     {
+      "text": "stops.",
+      "start": 438.8,
+      "end": 439.28
+     }
+    ]
+   ],
+   "start": 435.06,
+   "end": 439.28
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Open",
+      "start": 439.83,
+      "end": 440.24
+     },
+     {
+      "text": "AI's",
+      "start": 440.24,
+      "end": 440.56
+     },
+     {
+      "text": "goal",
+      "start": 440.56,
+      "end": 440.86
+     },
+     {
+      "text": "is",
+      "start": 440.86,
+      "end": 441.22
+     },
+     {
+      "text": "to",
+      "start": 441.22,
+      "end": 441.36
+     },
+     {
+      "text": "unhook",
+      "start": 441.36,
+      "end": 441.82
+     },
+     {
+      "text": "you",
+      "start": 441.82,
+      "end": 441.96
+     },
+     {
+      "text": "from",
+      "start": 441.96,
+      "end": 442.18
+     },
+     {
+      "text": "the",
+      "start": 442.18,
+      "end": 442.34
+     }
+    ],
+    [
+     {
+      "text": "screen:",
+      "start": 442.34,
+      "end": 442.74
+     },
+     {
+      "text": "hand",
+      "start": 442.94,
+      "end": 443.16
+     },
+     {
+      "text": "off",
+      "start": 443.16,
+      "end": 443.34
+     },
+     {
+      "text": "a",
+      "start": 443.34,
+      "end": 443.48
+     },
+     {
+      "text": "big",
+      "start": 443.48,
+      "end": 443.66
+     },
+     {
+      "text": "task",
+      "start": 443.66,
+      "end": 444.1
+     },
+     {
+      "text": "before",
+      "start": 444.1,
+      "end": 444.4
+     },
+     {
+      "text": "you",
+      "start": 444.4,
+      "end": 444.62
+     }
+    ],
+    [
+     {
+      "text": "leave",
+      "start": 444.62,
+      "end": 444.82
+     },
+     {
+      "text": "work,",
+      "start": 444.82,
+      "end": 445.23
+     },
+     {
+      "text": "and",
+      "start": 445.54,
+      "end": 445.64
+     },
+     {
+      "text": "check",
+      "start": 445.64,
+      "end": 445.86
+     },
+     {
+      "text": "it",
+      "start": 445.86,
+      "end": 446.02
+     },
+     {
+      "text": "in",
+      "start": 446.02,
+      "end": 446.14
+     },
+     {
+      "text": "the",
+      "start": 446.14,
+      "end": 446.26
+     },
+     {
+      "text": "morning.",
+      "start": 446.26,
+      "end": 446.62
+     }
+    ]
+   ],
+   "start": 439.83,
+   "end": 446.62
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "On",
+      "start": 446.62,
+      "end": 446.94
+     },
+     {
+      "text": "a",
+      "start": 446.94,
+      "end": 447.06
+     },
+     {
+      "text": "set",
+      "start": 447.06,
+      "end": 447.28
+     },
+     {
+      "text": "of",
+      "start": 447.28,
+      "end": 447.42
+     },
+     {
+      "text": "very",
+      "start": 447.42,
+      "end": 447.74
+     },
+     {
+      "text": "hard",
+      "start": 447.74,
+      "end": 448.08
+     },
+     {
+      "text": "math",
+      "start": 448.08,
+      "end": 448.32
+     }
+    ],
+    [
+     {
+      "text": "problems,",
+      "start": 448.32,
+      "end": 449.0
+     },
+     {
+      "text": "at",
+      "start": 449.3,
+      "end": 449.42
+     },
+     {
+      "text": "maximum",
+      "start": 449.42,
+      "end": 449.84
+     },
+     {
+      "text": "reasoning,",
+      "start": 449.84,
+      "end": 450.49
+     }
+    ]
+   ],
+   "start": 446.62,
+   "end": 450.49
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "the",
+      "start": 450.84,
+      "end": 450.92
+     },
+     {
+      "text": "model",
+      "start": 450.92,
+      "end": 451.18
+     },
+     {
+      "text": "thought",
+      "start": 451.18,
+      "end": 451.4
+     },
+     {
+      "text": "for",
+      "start": 451.4,
+      "end": 451.66
+     },
+     {
+      "text": "forty-four",
+      "start": 451.66,
+      "end": 452.1
+     },
+     {
+      "text": "minutes",
+      "start": 452.1,
+      "end": 452.44
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 452.44,
+      "end": 452.72
+     },
+     {
+      "text": "got",
+      "start": 452.72,
+      "end": 452.9
+     },
+     {
+      "text": "sixty-seven",
+      "start": 452.9,
+      "end": 453.46
+     },
+     {
+      "text": "percent",
+      "start": 453.46,
+      "end": 453.78
+     },
+     {
+      "text": "right.",
+      "start": 453.78,
+      "end": 454.28
+     }
+    ]
+   ],
+   "start": 450.84,
+   "end": 454.28
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "With",
+      "start": 454.97,
+      "end": 455.12
+     },
+     {
+      "text": "Persistent",
+      "start": 455.12,
+      "end": 455.54
+     },
+     {
+      "text": "Mode",
+      "start": 455.54,
+      "end": 455.92
+     },
+     {
+      "text": "and",
+      "start": 455.92,
+      "end": 456.14
+     },
+     {
+      "text": "up",
+      "start": 456.14,
+      "end": 456.26
+     },
+     {
+      "text": "to",
+      "start": 456.26,
+      "end": 456.38
+     },
+     {
+      "text": "twenty-four",
+      "start": 456.38,
+      "end": 456.82
+     }
+    ],
+    [
+     {
+      "text": "hours,",
+      "start": 456.82,
+      "end": 457.33
+     },
+     {
+      "text": "it",
+      "start": 457.55,
+      "end": 457.66
+     },
+     {
+      "text": "worked",
+      "start": 457.66,
+      "end": 457.92
+     },
+     {
+      "text": "for",
+      "start": 457.92,
+      "end": 458.06
+     },
+     {
+      "text": "thirteen",
+      "start": 458.06,
+      "end": 458.38
+     },
+     {
+      "text": "hours,",
+      "start": 458.38,
+      "end": 458.8
+     }
+    ]
+   ],
+   "start": 454.97,
+   "end": 458.8
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "then",
+      "start": 458.8,
+      "end": 459.1
+     },
+     {
+      "text": "stopped,",
+      "start": 459.1,
+      "end": 459.58
+     },
+     {
+      "text": "at",
+      "start": 459.94,
+      "end": 460.06
+     },
+     {
+      "text": "seventy-eight",
+      "start": 460.06,
+      "end": 460.628
+     }
+    ],
+    [
+     {
+      "text": "point",
+      "start": 460.628,
+      "end": 460.912
+     },
+     {
+      "text": "five",
+      "start": 460.912,
+      "end": 461.196
+     },
+     {
+      "text": "percent.",
+      "start": 461.196,
+      "end": 461.45
+     }
+    ]
+   ],
+   "start": 458.8,
+   "end": 461.45
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "One",
+      "start": 462.52,
+      "end": 462.74
+     },
+     {
+      "text": "warning",
+      "start": 462.74,
+      "end": 463.14
+     },
+     {
+      "text": "from",
+      "start": 463.14,
+      "end": 463.4
+     },
+     {
+      "text": "Open",
+      "start": 463.4,
+      "end": 463.72
+     },
+     {
+      "text": "AI:",
+      "start": 463.72,
+      "end": 464.31
+     },
+     {
+      "text": "this",
+      "start": 464.53,
+      "end": 464.72
+     },
+     {
+      "text": "mode",
+      "start": 464.72,
+      "end": 465
+     },
+     {
+      "text": "eats",
+      "start": 465,
+      "end": 465.3
+     },
+     {
+      "text": "a",
+      "start": 465.3,
+      "end": 465.46
+     }
+    ],
+    [
+     {
+      "text": "lot",
+      "start": 465.46,
+      "end": 465.56
+     },
+     {
+      "text": "of",
+      "start": 465.56,
+      "end": 465.72
+     },
+     {
+      "text": "tokens,",
+      "start": 465.72,
+      "end": 466.14
+     },
+     {
+      "text": "so",
+      "start": 466.46,
+      "end": 466.54
+     },
+     {
+      "text": "your",
+      "start": 466.54,
+      "end": 466.74
+     },
+     {
+      "text": "usage",
+      "start": 466.74,
+      "end": 467.12
+     },
+     {
+      "text": "drains",
+      "start": 467.12,
+      "end": 467.52
+     },
+     {
+      "text": "fast.",
+      "start": 467.52,
+      "end": 468.03
+     }
+    ]
+   ],
+   "start": 462.52,
+   "end": 468.03
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Save",
+      "start": 468.21,
+      "end": 468.48
+     },
+     {
+      "text": "it",
+      "start": 468.48,
+      "end": 468.58
+     },
+     {
+      "text": "for",
+      "start": 468.58,
+      "end": 468.74
+     },
+     {
+      "text": "jobs",
+      "start": 468.74,
+      "end": 469.08
+     },
+     {
+      "text": "that",
+      "start": 469.08,
+      "end": 469.32
+     },
+     {
+      "text": "genuinely",
+      "start": 469.32,
+      "end": 469.76
+     },
+     {
+      "text": "need",
+      "start": 469.76,
+      "end": 470.12
+     },
+     {
+      "text": "the",
+      "start": 470.12,
+      "end": 470.3
+     }
+    ],
+    [
+     {
+      "text": "time.",
+      "start": 470.3,
+      "end": 470.59
+     }
+    ]
+   ],
+   "start": 468.21,
+   "end": 470.59
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "In",
+      "start": 471.28,
+      "end": 471.4
+     },
+     {
+      "text": "another",
+      "start": 471.4,
+      "end": 471.68
+     },
+     {
+      "text": "test,",
+      "start": 471.68,
+      "end": 472.22
+     },
+     {
+      "text": "a",
+      "start": 472.32,
+      "end": 472.42
+     },
+     {
+      "text": "creator",
+      "start": 472.42,
+      "end": 472.84
+     },
+     {
+      "text": "gave",
+      "start": 472.84,
+      "end": 473.14
+     },
+     {
+      "text": "it",
+      "start": 473.14,
+      "end": 473.3
+     },
+     {
+      "text": "a",
+      "start": 473.3,
+      "end": 473.42
+     }
+    ],
+    [
+     {
+      "text": "single",
+      "start": 473.42,
+      "end": 473.74
+     },
+     {
+      "text": "director-style",
+      "start": 473.74,
+      "end": 474.44
+     },
+     {
+      "text": "prompt:",
+      "start": 474.44,
+      "end": 474.96
+     },
+     {
+      "text": "a",
+      "start": 475.17,
+      "end": 475.26
+     }
+    ],
+    [
+     {
+      "text": "thirty-second,",
+      "start": 475.26,
+      "end": 475.94
+     },
+     {
+      "text": "one-take",
+      "start": 475.94,
+      "end": 476.44
+     },
+     {
+      "text": "opening",
+      "start": 476.44,
+      "end": 476.8
+     },
+     {
+      "text": "shot.",
+      "start": 476.8,
+      "end": 477.26
+     }
+    ]
+   ],
+   "start": 471.28,
+   "end": 477.26
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Start",
+      "start": 477.43,
+      "end": 477.74
+     },
+     {
+      "text": "in",
+      "start": 477.74,
+      "end": 477.9
+     },
+     {
+      "text": "space,",
+      "start": 477.9,
+      "end": 478.37
+     },
+     {
+      "text": "dive",
+      "start": 478.5,
+      "end": 478.78
+     },
+     {
+      "text": "through",
+      "start": 478.78,
+      "end": 478.98
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 478.98,
+      "end": 479.1
+     },
+     {
+      "text": "clouds",
+      "start": 479.1,
+      "end": 479.59
+     },
+     {
+      "text": "down",
+      "start": 479.71,
+      "end": 479.92
+     },
+     {
+      "text": "to",
+      "start": 479.92,
+      "end": 480.08
+     },
+     {
+      "text": "Taipei,",
+      "start": 480.08,
+      "end": 480.7
+     }
+    ],
+    [
+     {
+      "text": "sweep",
+      "start": 480.83,
+      "end": 481.06
+     },
+     {
+      "text": "past",
+      "start": 481.06,
+      "end": 481.32
+     },
+     {
+      "text": "Taipei",
+      "start": 481.32,
+      "end": 481.66
+     },
+     {
+      "text": "one",
+      "start": 481.66,
+      "end": 481.78
+     },
+     {
+      "text": "oh",
+      "start": 481.78,
+      "end": 481.9
+     },
+     {
+      "text": "one,",
+      "start": 481.9,
+      "end": 482.34
+     }
+    ]
+   ],
+   "start": 477.43,
+   "end": 482.34
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "into",
+      "start": 482.59,
+      "end": 482.8
+     },
+     {
+      "text": "rainy",
+      "start": 482.8,
+      "end": 483.12
+     },
+     {
+      "text": "neon",
+      "start": 483.12,
+      "end": 483.42
+     },
+     {
+      "text": "streets,",
+      "start": 483.42,
+      "end": 483.94
+     },
+     {
+      "text": "and",
+      "start": 484.13,
+      "end": 484.24
+     },
+     {
+      "text": "stop",
+      "start": 484.24,
+      "end": 484.52
+     }
+    ],
+    [
+     {
+      "text": "at",
+      "start": 484.52,
+      "end": 484.68
+     },
+     {
+      "text": "the",
+      "start": 484.68,
+      "end": 484.8
+     },
+     {
+      "text": "door",
+      "start": 484.8,
+      "end": 485.04
+     },
+     {
+      "text": "of",
+      "start": 485.04,
+      "end": 485.24
+     },
+     {
+      "text": "a",
+      "start": 485.24,
+      "end": 485.34
+     },
+     {
+      "text": "convenience",
+      "start": 485.34,
+      "end": 485.72
+     },
+     {
+      "text": "store.",
+      "start": 485.72,
+      "end": 486.25
+     }
+    ]
+   ],
+   "start": 482.59,
+   "end": 486.25
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Music",
+      "start": 486.51,
+      "end": 486.92
+     },
+     {
+      "text": "and",
+      "start": 486.92,
+      "end": 487.14
+     },
+     {
+      "text": "ambient",
+      "start": 487.14,
+      "end": 487.5
+     },
+     {
+      "text": "sound",
+      "start": 487.5,
+      "end": 487.82
+     },
+     {
+      "text": "included.",
+      "start": 487.82,
+      "end": 488.43
+     }
+    ]
+   ],
+   "start": 486.51,
+   "end": 488.43
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "To",
+      "start": 488.96,
+      "end": 489.04
+     },
+     {
+      "text": "keep",
+      "start": 489.04,
+      "end": 489.28
+     },
+     {
+      "text": "it",
+      "start": 489.28,
+      "end": 489.42
+     },
+     {
+      "text": "from",
+      "start": 489.42,
+      "end": 489.62
+     },
+     {
+      "text": "coasting,",
+      "start": 489.62,
+      "end": 490.25
+     },
+     {
+      "text": "the",
+      "start": 490.4,
+      "end": 490.54
+     },
+     {
+      "text": "prompt",
+      "start": 490.54,
+      "end": 490.82
+     }
+    ],
+    [
+     {
+      "text": "said",
+      "start": 490.82,
+      "end": 491.12
+     },
+     {
+      "text": "a",
+      "start": 491.12,
+      "end": 491.32
+     },
+     {
+      "text": "hundred",
+      "start": 491.32,
+      "end": 491.52
+     },
+     {
+      "text": "thousand",
+      "start": 491.52,
+      "end": 492.02
+     },
+     {
+      "text": "people",
+      "start": 492.02,
+      "end": 492.38
+     }
+    ],
+    [
+     {
+      "text": "would",
+      "start": 492.38,
+      "end": 492.66
+     },
+     {
+      "text": "watch:",
+      "start": 492.66,
+      "end": 493.1
+     },
+     {
+      "text": "hold",
+      "start": 493.3,
+      "end": 493.5
+     },
+     {
+      "text": "yourself",
+      "start": 493.5,
+      "end": 493.84
+     },
+     {
+      "text": "to",
+      "start": 493.84,
+      "end": 494.06
+     },
+     {
+      "text": "a",
+      "start": 494.06,
+      "end": 494.18
+     }
+    ]
+   ],
+   "start": 488.96,
+   "end": 494.18
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "film",
+      "start": 494.18,
+      "end": 494.38
+     },
+     {
+      "text": "director's",
+      "start": 494.38,
+      "end": 494.74
+     },
+     {
+      "text": "standard,",
+      "start": 494.74,
+      "end": 495.45
+     },
+     {
+      "text": "check",
+      "start": 495.57,
+      "end": 495.76
+     }
+    ],
+    [
+     {
+      "text": "every",
+      "start": 495.76,
+      "end": 496.02
+     },
+     {
+      "text": "section,",
+      "start": 496.02,
+      "end": 496.62
+     },
+     {
+      "text": "and",
+      "start": 496.72,
+      "end": 496.82
+     },
+     {
+      "text": "only",
+      "start": 496.82,
+      "end": 497.12
+     },
+     {
+      "text": "hand",
+      "start": 497.12,
+      "end": 497.36
+     },
+     {
+      "text": "it",
+      "start": 497.36,
+      "end": 497.54
+     },
+     {
+      "text": "in",
+      "start": 497.54,
+      "end": 497.76
+     }
+    ],
+    [
+     {
+      "text": "when",
+      "start": 497.76,
+      "end": 497.96
+     },
+     {
+      "text": "it's",
+      "start": 497.96,
+      "end": 498.16
+     },
+     {
+      "text": "ready",
+      "start": 498.16,
+      "end": 498.38
+     },
+     {
+      "text": "for",
+      "start": 498.38,
+      "end": 498.6
+     },
+     {
+      "text": "the",
+      "start": 498.6,
+      "end": 498.72
+     },
+     {
+      "text": "big",
+      "start": 498.72,
+      "end": 498.9
+     },
+     {
+      "text": "screen.",
+      "start": 498.9,
+      "end": 499.35
+     }
+    ]
+   ],
+   "start": 494.18,
+   "end": 499.35
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Astra",
+      "start": 499.62,
+      "end": 499.96
+     },
+     {
+      "text": "finished",
+      "start": 499.96,
+      "end": 500.38
+     },
+     {
+      "text": "in",
+      "start": 500.38,
+      "end": 500.6
+     },
+     {
+      "text": "about",
+      "start": 500.6,
+      "end": 500.82
+     },
+     {
+      "text": "twenty",
+      "start": 500.82,
+      "end": 501.2
+     },
+     {
+      "text": "minutes.",
+      "start": 501.2,
+      "end": 501.72
+     }
+    ]
+   ],
+   "start": 499.62,
+   "end": 501.72
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It's",
+      "start": 502.23,
+      "end": 502.42
+     },
+     {
+      "text": "no",
+      "start": 502.42,
+      "end": 502.6
+     },
+     {
+      "text": "Hollywood",
+      "start": 502.6,
+      "end": 502.94
+     },
+     {
+      "text": "opener,",
+      "start": 502.94,
+      "end": 503.66
+     },
+     {
+      "text": "but",
+      "start": 503.89,
+      "end": 504.04
+     },
+     {
+      "text": "it's",
+      "start": 504.04,
+      "end": 504.32
+     },
+     {
+      "text": "solid.",
+      "start": 504.32,
+      "end": 504.71
+     }
+    ]
+   ],
+   "start": 502.23,
+   "end": 504.71
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Again,",
+      "start": 505.1,
+      "end": 505.59
+     },
+     {
+      "text": "no",
+      "start": 505.86,
+      "end": 506.12
+     },
+     {
+      "text": "video",
+      "start": 506.12,
+      "end": 506.42
+     },
+     {
+      "text": "model:",
+      "start": 506.42,
+      "end": 507.05
+     },
+     {
+      "text": "it",
+      "start": 507.37,
+      "end": 507.5
+     },
+     {
+      "text": "wrote",
+      "start": 507.5,
+      "end": 507.74
+     }
+    ],
+    [
+     {
+      "text": "a",
+      "start": 507.74,
+      "end": 507.92
+     },
+     {
+      "text": "C",
+      "start": 507.92,
+      "end": 508.093
+     },
+     {
+      "text": "plus",
+      "start": 508.093,
+      "end": 508.267
+     },
+     {
+      "text": "plus",
+      "start": 508.267,
+      "end": 508.44
+     },
+     {
+      "text": "program",
+      "start": 508.44,
+      "end": 508.96
+     },
+     {
+      "text": "that",
+      "start": 508.96,
+      "end": 509.3
+     }
+    ],
+    [
+     {
+      "text": "computed",
+      "start": 509.3,
+      "end": 509.76
+     },
+     {
+      "text": "the",
+      "start": 509.76,
+      "end": 510
+     },
+     {
+      "text": "shot",
+      "start": 510,
+      "end": 510.26
+     },
+     {
+      "text": "frame",
+      "start": 510.26,
+      "end": 510.62
+     },
+     {
+      "text": "by",
+      "start": 510.62,
+      "end": 510.78
+     },
+     {
+      "text": "frame,",
+      "start": 510.78,
+      "end": 511.29
+     }
+    ]
+   ],
+   "start": 505.1,
+   "end": 511.29
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "and",
+      "start": 511.58,
+      "end": 511.72
+     },
+     {
+      "text": "synthesized",
+      "start": 511.72,
+      "end": 512.4
+     },
+     {
+      "text": "the",
+      "start": 512.4,
+      "end": 512.52
+     },
+     {
+      "text": "music",
+      "start": 512.52,
+      "end": 512.82
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 512.82,
+      "end": 513.14
+     },
+     {
+      "text": "ambience",
+      "start": 513.14,
+      "end": 513.58
+     },
+     {
+      "text": "in",
+      "start": 513.58,
+      "end": 513.74
+     },
+     {
+      "text": "code.",
+      "start": 513.74,
+      "end": 514.1
+     }
+    ]
+   ],
+   "start": 511.58,
+   "end": 514.1
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 514.6,
+      "end": 514.7
+     },
+     {
+      "text": "best",
+      "start": 514.7,
+      "end": 514.92
+     },
+     {
+      "text": "part:",
+      "start": 514.92,
+      "end": 515.26
+     },
+     {
+      "text": "it",
+      "start": 515.4,
+      "end": 515.59
+     },
+     {
+      "text": "took",
+      "start": 515.69,
+      "end": 515.8
+     },
+     {
+      "text": "the",
+      "start": 515.8,
+      "end": 516.02
+     },
+     {
+      "text": "self-check",
+      "start": 516.02,
+      "end": 516.54
+     }
+    ],
+    [
+     {
+      "text": "seriously.",
+      "start": 516.54,
+      "end": 517.27
+     }
+    ]
+   ],
+   "start": 514.6,
+   "end": 517.27
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Its",
+      "start": 517.56,
+      "end": 517.88
+     },
+     {
+      "text": "project",
+      "start": 517.88,
+      "end": 518.22
+     },
+     {
+      "text": "folder",
+      "start": 518.22,
+      "end": 518.64
+     },
+     {
+      "text": "still",
+      "start": 518.64,
+      "end": 518.96
+     },
+     {
+      "text": "held",
+      "start": 518.96,
+      "end": 519.3
+     },
+     {
+      "text": "a",
+      "start": 519.3,
+      "end": 519.48
+     },
+     {
+      "text": "checking",
+      "start": 519.48,
+      "end": 519.72
+     }
+    ],
+    [
+     {
+      "text": "tool",
+      "start": 519.72,
+      "end": 520.02
+     },
+     {
+      "text": "it",
+      "start": 520.02,
+      "end": 520.24
+     },
+     {
+      "text": "wrote",
+      "start": 520.24,
+      "end": 520.65
+     },
+     {
+      "text": "to",
+      "start": 520.9,
+      "end": 520.96
+     },
+     {
+      "text": "scan",
+      "start": 520.96,
+      "end": 521.24
+     },
+     {
+      "text": "the",
+      "start": 521.24,
+      "end": 521.38
+     },
+     {
+      "text": "frames",
+      "start": 521.38,
+      "end": 521.62
+     },
+     {
+      "text": "for",
+      "start": 521.62,
+      "end": 521.82
+     }
+    ],
+    [
+     {
+      "text": "problems.",
+      "start": 521.82,
+      "end": 522.43
+     }
+    ]
+   ],
+   "start": 517.56,
+   "end": 522.43
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 522.72,
+      "end": 522.84
+     },
+     {
+      "text": "did",
+      "start": 522.84,
+      "end": 523.02
+     },
+     {
+      "text": "cheat",
+      "start": 523.02,
+      "end": 523.3
+     },
+     {
+      "text": "a",
+      "start": 523.3,
+      "end": 523.46
+     },
+     {
+      "text": "little.",
+      "start": 523.46,
+      "end": 523.8
+     }
+    ]
+   ],
+   "start": 522.72,
+   "end": 523.8
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 524.15,
+      "end": 524.28
+     },
+     {
+      "text": "streets",
+      "start": 524.28,
+      "end": 524.54
+     },
+     {
+      "text": "are",
+      "start": 524.54,
+      "end": 524.7
+     },
+     {
+      "text": "generic,",
+      "start": 524.7,
+      "end": 525.27
+     },
+     {
+      "text": "not",
+      "start": 525.45,
+      "end": 525.66
+     },
+     {
+      "text": "real",
+      "start": 525.66,
+      "end": 525.9
+     },
+     {
+      "text": "Taipei,",
+      "start": 526.12,
+      "end": 526.47
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 526.74,
+      "end": 526.86
+     },
+     {
+      "text": "the",
+      "start": 526.86,
+      "end": 526.96
+     },
+     {
+      "text": "store",
+      "start": 526.96,
+      "end": 527.16
+     },
+     {
+      "text": "is",
+      "start": 527.16,
+      "end": 527.3
+     },
+     {
+      "text": "made",
+      "start": 527.3,
+      "end": 527.48
+     },
+     {
+      "text": "up.",
+      "start": 527.48,
+      "end": 527.76
+     }
+    ]
+   ],
+   "start": 524.15,
+   "end": 527.76
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "But",
+      "start": 528.45,
+      "end": 528.6
+     },
+     {
+      "text": "cool",
+      "start": 528.6,
+      "end": 528.9
+     },
+     {
+      "text": "demos",
+      "start": 528.9,
+      "end": 529.28
+     },
+     {
+      "text": "were",
+      "start": 529.28,
+      "end": 529.76
+     },
+     {
+      "text": "never",
+      "start": 529.76,
+      "end": 530.04
+     },
+     {
+      "text": "the",
+      "start": 530.04,
+      "end": 530.26
+     },
+     {
+      "text": "issue.",
+      "start": 530.26,
+      "end": 530.7
+     }
+    ]
+   ],
+   "start": 528.45,
+   "end": 530.7
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 530.86,
+      "end": 531.147
+     },
+     {
+      "text": "point",
+      "start": 531.147,
+      "end": 531.373
+     },
+     {
+      "text": "two",
+      "start": 531.373,
+      "end": 531.6
+     },
+     {
+      "text": "could",
+      "start": 531.6,
+      "end": 531.8
+     },
+     {
+      "text": "build",
+      "start": 531.8,
+      "end": 532.08
+     },
+     {
+      "text": "things,",
+      "start": 532.08,
+      "end": 532.42
+     },
+     {
+      "text": "and",
+      "start": 532.42,
+      "end": 532.7
+     },
+     {
+      "text": "it",
+      "start": 532.7,
+      "end": 532.82
+     }
+    ],
+    [
+     {
+      "text": "scored",
+      "start": 532.82,
+      "end": 533.1
+     },
+     {
+      "text": "high.",
+      "start": 533.1,
+      "end": 533.6
+     }
+    ]
+   ],
+   "start": 530.86,
+   "end": 533.6
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "What",
+      "start": 533.71,
+      "end": 533.88
+     },
+     {
+      "text": "people",
+      "start": 533.88,
+      "end": 534.18
+     },
+     {
+      "text": "couldn't",
+      "start": 534.18,
+      "end": 534.56
+     },
+     {
+      "text": "stand",
+      "start": 534.56,
+      "end": 534.8
+     },
+     {
+      "text": "was",
+      "start": 534.8,
+      "end": 535.04
+     },
+     {
+      "text": "working",
+      "start": 535.04,
+      "end": 535.38
+     }
+    ],
+    [
+     {
+      "text": "with",
+      "start": 535.38,
+      "end": 535.62
+     },
+     {
+      "text": "it",
+      "start": 535.62,
+      "end": 535.76
+     },
+     {
+      "text": "every",
+      "start": 535.76,
+      "end": 535.98
+     },
+     {
+      "text": "day.",
+      "start": 535.98,
+      "end": 536.34
+     }
+    ]
+   ],
+   "start": 533.71,
+   "end": 536.34
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 536.46,
+      "end": 536.64
+     },
+     {
+      "text": "the",
+      "start": 536.64,
+      "end": 536.8
+     },
+     {
+      "text": "real",
+      "start": 536.8,
+      "end": 537.06
+     },
+     {
+      "text": "test",
+      "start": 537.06,
+      "end": 537.36
+     },
+     {
+      "text": "is",
+      "start": 537.36,
+      "end": 537.54
+     },
+     {
+      "text": "this:",
+      "start": 537.54,
+      "end": 537.9
+     },
+     {
+      "text": "did",
+      "start": 538.04,
+      "end": 538.2
+     },
+     {
+      "text": "six",
+      "start": 538.2,
+      "end": 538.473
+     },
+     {
+      "text": "point",
+      "start": 538.473,
+      "end": 538.747
+     }
+    ],
+    [
+     {
+      "text": "three",
+      "start": 538.747,
+      "end": 539.02
+     },
+     {
+      "text": "fix",
+      "start": 539.02,
+      "end": 539.44
+     },
+     {
+      "text": "the",
+      "start": 539.44,
+      "end": 539.58
+     },
+     {
+      "text": "old",
+      "start": 539.58,
+      "end": 539.76
+     },
+     {
+      "text": "habits?",
+      "start": 539.76,
+      "end": 540.32
+     }
+    ]
+   ],
+   "start": 536.46,
+   "end": 540.32
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Ethan",
+      "start": 541.03,
+      "end": 541.24
+     },
+     {
+      "text": "Mollick,",
+      "start": 541.24,
+      "end": 541.68
+     },
+     {
+      "text": "who",
+      "start": 541.84,
+      "end": 542
+     },
+     {
+      "text": "studies",
+      "start": 542,
+      "end": 542.42
+     },
+     {
+      "text": "how",
+      "start": 542.42,
+      "end": 542.7
+     },
+     {
+      "text": "AI",
+      "start": 542.7,
+      "end": 543.08
+     }
+    ],
+    [
+     {
+      "text": "changes",
+      "start": 543.08,
+      "end": 543.5
+     },
+     {
+      "text": "work",
+      "start": 543.5,
+      "end": 543.9
+     },
+     {
+      "text": "and",
+      "start": 543.9,
+      "end": 544.08
+     },
+     {
+      "text": "education",
+      "start": 544.08,
+      "end": 544.83
+     },
+     {
+      "text": "and",
+      "start": 545.14,
+      "end": 545.22
+     }
+    ],
+    [
+     {
+      "text": "wrote",
+      "start": 545.22,
+      "end": 545.46
+     },
+     {
+      "text": "a",
+      "start": 545.46,
+      "end": 545.62
+     },
+     {
+      "text": "book",
+      "start": 545.62,
+      "end": 545.78
+     },
+     {
+      "text": "on",
+      "start": 545.78,
+      "end": 545.96
+     },
+     {
+      "text": "working",
+      "start": 545.96,
+      "end": 546.28
+     },
+     {
+      "text": "with",
+      "start": 546.28,
+      "end": 546.54
+     },
+     {
+      "text": "AI,",
+      "start": 546.54,
+      "end": 547.09
+     }
+    ]
+   ],
+   "start": 541.03,
+   "end": 547.09
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "opened",
+      "start": 547.39,
+      "end": 547.64
+     },
+     {
+      "text": "a",
+      "start": 547.64,
+      "end": 547.8
+     },
+     {
+      "text": "post",
+      "start": 547.8,
+      "end": 548.1
+     },
+     {
+      "text": "on",
+      "start": 548.1,
+      "end": 548.3
+     },
+     {
+      "text": "six",
+      "start": 548.3,
+      "end": 548.533
+     },
+     {
+      "text": "point",
+      "start": 548.533,
+      "end": 548.767
+     },
+     {
+      "text": "three",
+      "start": 548.767,
+      "end": 549.18
+     },
+     {
+      "text": "by",
+      "start": 549.5,
+      "end": 549.56
+     }
+    ],
+    [
+     {
+      "text": "saying",
+      "start": 549.56,
+      "end": 549.88
+     },
+     {
+      "text": "it's",
+      "start": 549.88,
+      "end": 550.12
+     },
+     {
+      "text": "far",
+      "start": 550.12,
+      "end": 550.34
+     },
+     {
+      "text": "easier",
+      "start": 550.34,
+      "end": 550.7
+     },
+     {
+      "text": "to",
+      "start": 550.7,
+      "end": 550.92
+     },
+     {
+      "text": "steer",
+      "start": 550.92,
+      "end": 551.2
+     },
+     {
+      "text": "than",
+      "start": 551.2,
+      "end": 551.4
+     }
+    ],
+    [
+     {
+      "text": "six",
+      "start": 551.4,
+      "end": 551.62
+     },
+     {
+      "text": "point",
+      "start": 551.62,
+      "end": 551.84
+     },
+     {
+      "text": "two,",
+      "start": 551.84,
+      "end": 552.16
+     },
+     {
+      "text": "and",
+      "start": 552.5,
+      "end": 552.6
+     },
+     {
+      "text": "much",
+      "start": 552.6,
+      "end": 552.8
+     },
+     {
+      "text": "more",
+      "start": 552.8,
+      "end": 552.98
+     },
+     {
+      "text": "pleasant.",
+      "start": 552.98,
+      "end": 553.46
+     }
+    ]
+   ],
+   "start": 547.39,
+   "end": 553.46
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Three",
+      "start": 554.05,
+      "end": 554.2
+     },
+     {
+      "text": "changes",
+      "start": 554.2,
+      "end": 554.62
+     },
+     {
+      "text": "stand",
+      "start": 554.62,
+      "end": 554.88
+     },
+     {
+      "text": "out.",
+      "start": 554.88,
+      "end": 555.24
+     }
+    ]
+   ],
+   "start": 554.05,
+   "end": 555.24
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "One:",
+      "start": 555.73,
+      "end": 556.17
+     },
+     {
+      "text": "quitting",
+      "start": 556.41,
+      "end": 556.7
+     },
+     {
+      "text": "halfway.",
+      "start": 556.7,
+      "end": 557.43
+     }
+    ]
+   ],
+   "start": 555.73,
+   "end": 557.43
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 557.67,
+      "end": 557.853
+     },
+     {
+      "text": "point",
+      "start": 557.853,
+      "end": 558.187
+     },
+     {
+      "text": "two",
+      "start": 558.187,
+      "end": 558.52
+     },
+     {
+      "text": "often",
+      "start": 558.52,
+      "end": 558.92
+     },
+     {
+      "text": "said",
+      "start": 558.92,
+      "end": 559.24
+     },
+     {
+      "text": "it",
+      "start": 559.24,
+      "end": 559.4
+     },
+     {
+      "text": "was",
+      "start": 559.4,
+      "end": 559.62
+     },
+     {
+      "text": "done",
+      "start": 559.62,
+      "end": 559.9
+     },
+     {
+      "text": "when",
+      "start": 559.9,
+      "end": 560.22
+     }
+    ],
+    [
+     {
+      "text": "it",
+      "start": 560.22,
+      "end": 560.4
+     },
+     {
+      "text": "wasn't.",
+      "start": 560.4,
+      "end": 560.94
+     }
+    ]
+   ],
+   "start": 557.67,
+   "end": 560.94
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "When",
+      "start": 561.38,
+      "end": 561.58
+     },
+     {
+      "text": "six",
+      "start": 561.58,
+      "end": 561.853
+     },
+     {
+      "text": "point",
+      "start": 561.853,
+      "end": 562.127
+     },
+     {
+      "text": "three",
+      "start": 562.127,
+      "end": 562.4
+     },
+     {
+      "text": "says",
+      "start": 562.4,
+      "end": 562.76
+     },
+     {
+      "text": "it's",
+      "start": 562.76,
+      "end": 563.06
+     },
+     {
+      "text": "done,",
+      "start": 563.06,
+      "end": 563.58
+     },
+     {
+      "text": "it's",
+      "start": 563.73,
+      "end": 563.92
+     }
+    ],
+    [
+     {
+      "text": "done.",
+      "start": 563.92,
+      "end": 564.3
+     }
+    ]
+   ],
+   "start": 561.38,
+   "end": 564.3
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "One",
+      "start": 564.63,
+      "end": 564.84
+     },
+     {
+      "text": "developer",
+      "start": 564.84,
+      "end": 565.26
+     },
+     {
+      "text": "even",
+      "start": 565.26,
+      "end": 565.58
+     },
+     {
+      "text": "said",
+      "start": 565.58,
+      "end": 565.84
+     },
+     {
+      "text": "that",
+      "start": 565.84,
+      "end": 566
+     },
+     {
+      "text": "if",
+      "start": 566,
+      "end": 566.16
+     },
+     {
+      "text": "six",
+      "start": 566.16,
+      "end": 566.433
+     },
+     {
+      "text": "point",
+      "start": 566.433,
+      "end": 566.707
+     }
+    ],
+    [
+     {
+      "text": "three",
+      "start": 566.707,
+      "end": 566.98
+     },
+     {
+      "text": "says",
+      "start": 566.98,
+      "end": 567.34
+     },
+     {
+      "text": "the",
+      "start": 567.34,
+      "end": 567.52
+     },
+     {
+      "text": "code",
+      "start": 567.52,
+      "end": 567.76
+     },
+     {
+      "text": "is",
+      "start": 567.76,
+      "end": 567.92
+     },
+     {
+      "text": "ready",
+      "start": 567.92,
+      "end": 568.16
+     },
+     {
+      "text": "to",
+      "start": 568.16,
+      "end": 568.34
+     },
+     {
+      "text": "merge,",
+      "start": 568.34,
+      "end": 568.74
+     }
+    ],
+    [
+     {
+      "text": "they'll",
+      "start": 569.09,
+      "end": 569.32
+     },
+     {
+      "text": "just",
+      "start": 569.32,
+      "end": 569.58
+     },
+     {
+      "text": "merge",
+      "start": 569.58,
+      "end": 569.88
+     },
+     {
+      "text": "it.",
+      "start": 569.88,
+      "end": 570.1
+     }
+    ]
+   ],
+   "start": 564.63,
+   "end": 570.1
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Two:",
+      "start": 570.61,
+      "end": 571.01
+     },
+     {
+      "text": "giving",
+      "start": 571.18,
+      "end": 571.46
+     },
+     {
+      "text": "up",
+      "start": 571.46,
+      "end": 571.76
+     },
+     {
+      "text": "when",
+      "start": 571.76,
+      "end": 571.96
+     },
+     {
+      "text": "stuck.",
+      "start": 571.96,
+      "end": 572.43
+     }
+    ]
+   ],
+   "start": 570.61,
+   "end": 572.43
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 572.59,
+      "end": 572.887
+     },
+     {
+      "text": "point",
+      "start": 572.887,
+      "end": 573.153
+     },
+     {
+      "text": "two",
+      "start": 573.153,
+      "end": 573.42
+     },
+     {
+      "text": "would",
+      "start": 573.42,
+      "end": 573.74
+     },
+     {
+      "text": "hit",
+      "start": 573.74,
+      "end": 573.88
+     },
+     {
+      "text": "a",
+      "start": 573.88,
+      "end": 574.04
+     },
+     {
+      "text": "wall,",
+      "start": 574.04,
+      "end": 574.53
+     },
+     {
+      "text": "throw",
+      "start": 574.64,
+      "end": 574.88
+     },
+     {
+      "text": "up",
+      "start": 574.88,
+      "end": 575.06
+     }
+    ],
+    [
+     {
+      "text": "its",
+      "start": 575.06,
+      "end": 575.22
+     },
+     {
+      "text": "hands,",
+      "start": 575.22,
+      "end": 575.62
+     },
+     {
+      "text": "and",
+      "start": 575.62,
+      "end": 575.88
+     },
+     {
+      "text": "toss",
+      "start": 575.88,
+      "end": 576.16
+     },
+     {
+      "text": "the",
+      "start": 576.16,
+      "end": 576.4
+     },
+     {
+      "text": "problem",
+      "start": 576.4,
+      "end": 576.74
+     },
+     {
+      "text": "back",
+      "start": 576.74,
+      "end": 576.96
+     },
+     {
+      "text": "at",
+      "start": 576.96,
+      "end": 577.16
+     }
+    ],
+    [
+     {
+      "text": "you.",
+      "start": 577.16,
+      "end": 577.38
+     }
+    ]
+   ],
+   "start": 572.59,
+   "end": 577.38
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 577.58,
+      "end": 577.793
+     },
+     {
+      "text": "point",
+      "start": 577.793,
+      "end": 578.087
+     },
+     {
+      "text": "three",
+      "start": 578.087,
+      "end": 578.38
+     },
+     {
+      "text": "is",
+      "start": 578.38,
+      "end": 578.64
+     },
+     {
+      "text": "more",
+      "start": 578.64,
+      "end": 578.86
+     },
+     {
+      "text": "likely",
+      "start": 578.86,
+      "end": 579.24
+     },
+     {
+      "text": "to",
+      "start": 579.24,
+      "end": 579.46
+     },
+     {
+      "text": "find",
+      "start": 579.46,
+      "end": 579.72
+     },
+     {
+      "text": "its",
+      "start": 579.72,
+      "end": 579.94
+     }
+    ],
+    [
+     {
+      "text": "own",
+      "start": 579.94,
+      "end": 580.16
+     },
+     {
+      "text": "way",
+      "start": 580.16,
+      "end": 580.38
+     },
+     {
+      "text": "around.",
+      "start": 580.38,
+      "end": 580.76
+     }
+    ]
+   ],
+   "start": 577.58,
+   "end": 580.76
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Three:",
+      "start": 581.26,
+      "end": 581.73
+     },
+     {
+      "text": "the",
+      "start": 581.86,
+      "end": 582.02
+     },
+     {
+      "text": "terse,",
+      "start": 582.02,
+      "end": 582.42
+     },
+     {
+      "text": "jargon-heavy",
+      "start": 582.56,
+      "end": 583.1
+     },
+     {
+      "text": "replies.",
+      "start": 583.1,
+      "end": 583.8
+     }
+    ]
+   ],
+   "start": 581.26,
+   "end": 583.8
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 584.01,
+      "end": 584.22
+     },
+     {
+      "text": "point",
+      "start": 584.22,
+      "end": 584.5
+     },
+     {
+      "text": "two",
+      "start": 584.5,
+      "end": 584.78
+     },
+     {
+      "text": "couldn't",
+      "start": 584.78,
+      "end": 585.18
+     },
+     {
+      "text": "even",
+      "start": 585.18,
+      "end": 585.42
+     },
+     {
+      "text": "explain",
+      "start": 585.42,
+      "end": 585.88
+     }
+    ],
+    [
+     {
+      "text": "clearly",
+      "start": 585.88,
+      "end": 586.34
+     },
+     {
+      "text": "what",
+      "start": 586.34,
+      "end": 586.62
+     },
+     {
+      "text": "it",
+      "start": 586.62,
+      "end": 586.78
+     },
+     {
+      "text": "had",
+      "start": 586.78,
+      "end": 586.94
+     },
+     {
+      "text": "changed.",
+      "start": 586.94,
+      "end": 587.51
+     }
+    ]
+   ],
+   "start": 584.01,
+   "end": 587.51
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Six",
+      "start": 587.81,
+      "end": 587.973
+     },
+     {
+      "text": "point",
+      "start": 587.973,
+      "end": 588.287
+     },
+     {
+      "text": "three",
+      "start": 588.287,
+      "end": 588.6
+     },
+     {
+      "text": "leads",
+      "start": 588.6,
+      "end": 588.98
+     },
+     {
+      "text": "with",
+      "start": 588.98,
+      "end": 589.22
+     },
+     {
+      "text": "the",
+      "start": 589.22,
+      "end": 589.32
+     },
+     {
+      "text": "conclusion,",
+      "start": 589.32,
+      "end": 590.01
+     }
+    ],
+    [
+     {
+      "text": "stays",
+      "start": 590.25,
+      "end": 590.58
+     },
+     {
+      "text": "clear",
+      "start": 590.58,
+      "end": 590.98
+     },
+     {
+      "text": "without",
+      "start": 590.98,
+      "end": 591.28
+     },
+     {
+      "text": "rambling,",
+      "start": 591.28,
+      "end": 591.98
+     }
+    ]
+   ],
+   "start": 587.81,
+   "end": 591.98
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "and",
+      "start": 592.22,
+      "end": 592.3
+     },
+     {
+      "text": "has",
+      "start": 592.3,
+      "end": 592.48
+     },
+     {
+      "text": "a",
+      "start": 592.48,
+      "end": 592.58
+     },
+     {
+      "text": "bit",
+      "start": 592.58,
+      "end": 592.7
+     },
+     {
+      "text": "of",
+      "start": 592.7,
+      "end": 592.84
+     },
+     {
+      "text": "personality",
+      "start": 592.84,
+      "end": 593.4
+     }
+    ],
+    [
+     {
+      "text": "instead",
+      "start": 593.4,
+      "end": 593.82
+     },
+     {
+      "text": "of",
+      "start": 593.82,
+      "end": 594.04
+     },
+     {
+      "text": "that",
+      "start": 594.04,
+      "end": 594.22
+     },
+     {
+      "text": "cold",
+      "start": 594.22,
+      "end": 594.5
+     },
+     {
+      "text": "machine",
+      "start": 594.5,
+      "end": 594.82
+     },
+     {
+      "text": "tone.",
+      "start": 594.82,
+      "end": 595.32
+     }
+    ]
+   ],
+   "start": 592.22,
+   "end": 595.32
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 595.99,
+      "end": 596.16
+     },
+     {
+      "text": "yes,",
+      "start": 596.16,
+      "end": 596.64
+     },
+     {
+      "text": "this",
+      "start": 596.77,
+      "end": 597
+     },
+     {
+      "text": "upgrade",
+      "start": 597,
+      "end": 597.38
+     },
+     {
+      "text": "feels",
+      "start": 597.38,
+      "end": 597.8
+     },
+     {
+      "text": "sincere.",
+      "start": 597.8,
+      "end": 598.44
+     }
+    ]
+   ],
+   "start": 595.99,
+   "end": 598.44
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Smarter,",
+      "start": 598.64,
+      "end": 599.08
+     },
+     {
+      "text": "and",
+      "start": 599.08,
+      "end": 599.38
+     },
+     {
+      "text": "also",
+      "start": 599.38,
+      "end": 599.7
+     },
+     {
+      "text": "cheaper",
+      "start": 599.7,
+      "end": 600.08
+     },
+     {
+      "text": "and",
+      "start": 600.08,
+      "end": 600.34
+     },
+     {
+      "text": "easier",
+      "start": 600.34,
+      "end": 600.64
+     },
+     {
+      "text": "to",
+      "start": 600.64,
+      "end": 600.8
+     }
+    ],
+    [
+     {
+      "text": "talk",
+      "start": 600.8,
+      "end": 601.02
+     },
+     {
+      "text": "to.",
+      "start": 601.02,
+      "end": 601.31
+     }
+    ]
+   ],
+   "start": 598.64,
+   "end": 601.31
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "So",
+      "start": 601.45,
+      "end": 601.62
+     },
+     {
+      "text": "far,",
+      "start": 601.62,
+      "end": 602.05
+     },
+     {
+      "text": "there's",
+      "start": 602.19,
+      "end": 602.44
+     },
+     {
+      "text": "no",
+      "start": 602.44,
+      "end": 602.6
+     },
+     {
+      "text": "obvious",
+      "start": 602.6,
+      "end": 602.98
+     },
+     {
+      "text": "trade-off.",
+      "start": 602.98,
+      "end": 603.49
+     }
+    ]
+   ],
+   "start": 601.45,
+   "end": 603.49
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "Codex",
+      "start": 603.76,
+      "end": 604.2
+     },
+     {
+      "text": "is",
+      "start": 604.2,
+      "end": 604.34
+     },
+     {
+      "text": "out",
+      "start": 604.34,
+      "end": 604.52
+     },
+     {
+      "text": "of",
+      "start": 604.52,
+      "end": 604.68
+     },
+     {
+      "text": "the",
+      "start": 604.68,
+      "end": 604.8
+     },
+     {
+      "text": "doghouse.",
+      "start": 604.8,
+      "end": 605.43
+     }
+    ]
+   ],
+   "start": 603.76,
+   "end": 605.43
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "But",
+      "start": 605.9,
+      "end": 606.08
+     },
+     {
+      "text": "the",
+      "start": 606.08,
+      "end": 606.24
+     },
+     {
+      "text": "most",
+      "start": 606.24,
+      "end": 606.48
+     },
+     {
+      "text": "accurate",
+      "start": 606.48,
+      "end": 606.94
+     },
+     {
+      "text": "benchmark",
+      "start": 606.94,
+      "end": 607.44
+     },
+     {
+      "text": "is",
+      "start": 607.44,
+      "end": 607.82
+     },
+     {
+      "text": "still",
+      "start": 607.82,
+      "end": 608.02
+     }
+    ],
+    [
+     {
+      "text": "your",
+      "start": 608.02,
+      "end": 608.26
+     },
+     {
+      "text": "own",
+      "start": 608.26,
+      "end": 608.46
+     },
+     {
+      "text": "work.",
+      "start": 608.46,
+      "end": 608.89
+     }
+    ]
+   ],
+   "start": 605.9,
+   "end": 608.89
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "After",
+      "start": 609.51,
+      "end": 609.8
+     },
+     {
+      "text": "this",
+      "start": 609.8,
+      "end": 610.02
+     },
+     {
+      "text": "video,",
+      "start": 610.02,
+      "end": 610.36
+     },
+     {
+      "text": "give",
+      "start": 610.36,
+      "end": 610.72
+     },
+     {
+      "text": "it",
+      "start": 610.72,
+      "end": 610.88
+     },
+     {
+      "text": "one",
+      "start": 610.88,
+      "end": 611.08
+     },
+     {
+      "text": "task",
+      "start": 611.08,
+      "end": 611.44
+     },
+     {
+      "text": "you",
+      "start": 611.44,
+      "end": 611.64
+     }
+    ],
+    [
+     {
+      "text": "do",
+      "start": 611.64,
+      "end": 611.82
+     },
+     {
+      "text": "every",
+      "start": 611.82,
+      "end": 612.08
+     },
+     {
+      "text": "day,",
+      "start": 612.08,
+      "end": 612.46
+     },
+     {
+      "text": "see",
+      "start": 612.68,
+      "end": 612.84
+     },
+     {
+      "text": "if",
+      "start": 612.84,
+      "end": 613.02
+     },
+     {
+      "text": "anything",
+      "start": 613.02,
+      "end": 613.24
+     },
+     {
+      "text": "changes,",
+      "start": 613.24,
+      "end": 613.95
+     }
+    ]
+   ],
+   "start": 609.51,
+   "end": 613.95
+  },
+  {
+   "lines": [
+    [
+     {
+      "text": "and",
+      "start": 614.11,
+      "end": 614.22
+     },
+     {
+      "text": "tell",
+      "start": 614.22,
+      "end": 614.42
+     },
+     {
+      "text": "me",
+      "start": 614.42,
+      "end": 614.58
+     },
+     {
+      "text": "in",
+      "start": 614.58,
+      "end": 614.74
+     },
+     {
+      "text": "the",
+      "start": 614.74,
+      "end": 614.82
+     },
+     {
+      "text": "comments",
+      "start": 614.82,
+      "end": 615.18
+     },
+     {
+      "text": "what",
+      "start": 615.18,
+      "end": 615.44
+     }
+    ],
+    [
+     {
+      "text": "you",
+      "start": 615.44,
+      "end": 615.58
+     },
+     {
+      "text": "think",
+      "start": 615.58,
+      "end": 615.8
+     },
+     {
+      "text": "of",
+      "start": 615.8,
+      "end": 616
+     },
+     {
+      "text": "Astra",
+      "start": 616,
+      "end": 616.32
+     },
+     {
+      "text": "six",
+      "start": 616.32,
+      "end": 616.593
+     },
+     {
+      "text": "point",
+      "start": 616.593,
+      "end": 616.867
+     },
+     {
+      "text": "three.",
+      "start": 616.867,
+      "end": 617.22
+     }
+    ]
+   ],
+   "start": 614.11,
+   "end": 617.22
+  }
+ ]
+}

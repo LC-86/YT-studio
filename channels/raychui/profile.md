@@ -135,8 +135,12 @@
 | Claude Fable 5.2 | Clawd Fable five point two，Claude 沿用第 01 期读法 | 10 |
 | API、LVBench、Edu | A P I、L V Bench、E D U；字幕合回标准写法 | 10 |
 | OpenAI、ChatGPT | Open AI、Chat GPT；所有格同样连写 | 10 |
+| Terminal-Bench、Opus 5.5、Linea GT | Terminal Bench、Opus five point five、Linea G T | 11 |
+| Codex、Sutro Baths、Mossmere、Persistent Mode | 直接按英文拼写合成。Mossmere 无提示转写也会写成 Mosmer，字幕用原名 | 11 |
 
 **实测语速**（第 01 步交付整轨时追加）：01-page-three 1,849 词 / 10:06 ≈ 183 词/分（含 3 处 1 秒留白）；02-impeccable 2,441 词 / 14:22 ≈ 170 词/分（不含留白约 175，段间停顿偏多）；07-hooks 1,878 词 / 10:41 ≈ 176 词/分（含 2 处读图留白，段内口播中位数约 186.5）；10-gpt-6-3-astra 1,810 词 / 10:14.171 ≈ 176.8 词/分（含 4 处约 1 秒读图，未计片尾）。含固定片尾实测 10:27.806，比预估 10:21 长 6.8 秒，在本期 9:45–10:45 和频道 9–15 分钟区间内。
+
+11-astra-6-3-codex 正文 1,819 词 / 10:17.573 ≈ 176.7 词/分（含 4 处读图留白），加固定片尾 10:31.208。
 
 **认可样稿**（收库时追加，供写稿校准语气）：[认可样稿/01-page-three.txt](认可样稿/01-page-three.txt)（第一期 v8，1,849 词）。
 

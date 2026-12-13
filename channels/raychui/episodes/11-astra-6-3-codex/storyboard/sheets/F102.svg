@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 830">
+<rect width="1810" height="830" fill="#f5ebdb"/>
+<g transform="translate(144 120) rotate(0.0 337 236)">
+<rect x="18" y="18" width="638.0" height="437.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="337.0" y="236.5" font-size="32" text-anchor="middle">neon</text>
+</g>
+<g transform="translate(164 555) rotate(0.0 323 64)">
+<rect x="18" y="18" width="610.0" height="92.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="323.0" y="64.0" font-size="31.103703703703705" text-anchor="middle">One take   /   code review</text>
+</g>
+<g transform="translate(686 76) rotate(0.0 314 227)">
+<rect x="18" y="18" width="591.0" height="418.0" fill="#c5e4d9" stroke="#245653" stroke-width="3"/><text x="313.5" y="227.0" font-size="32" text-anchor="middle">render.cpp / cpp</text>
+</g>
+<g transform="translate(607 102) rotate(-8.0 80 80)">
+<rect x="18" y="18" width="124.0" height="124.0" fill="#fffdf9" stroke="#245653" stroke-width="3"/><text x="80.0" y="80.0" font-size="32" text-anchor="middle">cpp</text>
+</g>
+<g transform="translate(722 166) rotate(0.0 285 48)">
+<rect x="18" y="18" width="534.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="285.0" y="47.5" font-size="32" text-anchor="middle">$ ./scene --frames</text>
+</g>
+<g transform="translate(722 229) rotate(0.0 284 48)">
+<rect x="18" y="18" width="532.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="284.0" y="47.5" font-size="32" text-anchor="middle">▸ for each frame</text>
+</g>
+<g transform="translate(722 294) rotate(0.0 284 48)">
+<rect x="18" y="18" width="531.0" height="59.0" fill="#ffd477" stroke="#245653" stroke-width="3"/><text x="283.5" y="47.5" font-size="32" text-anchor="middle">▸ synth audio + music</text>
+</g>
+<g transform="translate(736 377) rotate(0.0 239 48)">
+<svg width="478.0" height="96.0" viewBox="576.0 289.0 478.0 96.0">
+<path d="M600 317 L600 357" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M610 330 L610 344" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M620 314 L620 360" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M630 332 L630 342" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M640 315 L640 359" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M650 321 L650 353" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M660 316 L660 358" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M670 327 L670 347" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M680 317 L680 357" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M690 321 L690 353" fill="none" stroke="#cf4933" stroke-width="6"/>
+<path d="M700 318 L700 356" fill="none" stroke="#cf4933" stroke-width="6"/>
+</svg>
+</g>
+<g transform="translate(1444 420)" stroke="#213d43" stroke-width="13" fill="#fff"><circle cy="-117" r="109"/><path d="M0 0 V154 L-80 257 M0 154 L80 257 M-100 84 L0 27 L100 84" fill="none"/></g><text x="60" y="792" font-size="35">F102 / Frames / 512.01s</text></svg>
