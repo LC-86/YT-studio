@@ -116,12 +116,13 @@ def draw_grok_bot(shape: str, color: str, size: int = 128, gift: bool = False, o
             d.ellipse((fx - pr, fy - pr, fx + pr, fy + pr), fill=color)
         d.ellipse((cx - int(r * 0.62), cy - int(r * 0.62), cx + int(r * 0.62), cy + int(r * 0.62)), fill=color)
     elif shape == "app":
-        # 官方黑底圆角方形 Grok Bot App 图标（参考原片 11-grok-logo）
-        d.rounded_rectangle((cx - r, cy - r, cx + r, cy + r), int(r * 0.48), fill="#232326", outline="#44444A", width=3)
-        d.ellipse((cx - int(r * 0.78), cy - int(r * 0.52), cx + int(r * 0.78), cy + int(r * 0.98)), fill="#F8FAFC")
-        ew, eh = int(r * 0.11), int(r * 0.22)
-        d.ellipse((cx - int(r * 0.22) - ew, cy + int(r * 0.04) - eh, cx - int(r * 0.22) + ew, cy + int(r * 0.04) + eh), fill="#18181B")
-        d.ellipse((cx + int(r * 0.18) - ew, cy - int(r * 0.02) - eh, cx + int(r * 0.18) + ew, cy - int(r * 0.02) + eh), fill="#18181B")
+        # 官方黑底圆角方形 Grok Bot App 图标（参考原片 11-grok-logo，铺满画布确保小尺寸下清晰）
+        ra = int(S * 0.44)
+        d.rounded_rectangle((cx - ra, cy - ra, cx + ra, cy + ra), int(ra * 0.46), fill="#232326", outline="#44444A", width=4)
+        d.ellipse((cx - int(ra * 0.78), cy - int(ra * 0.50), cx + int(ra * 0.78), cy + int(ra * 0.96)), fill="#F8FAFC")
+        ew, eh = int(ra * 0.12), int(ra * 0.24)
+        d.ellipse((cx - int(ra * 0.22) - ew, cy + int(ra * 0.04) - eh, cx - int(ra * 0.22) + ew, cy + int(ra * 0.04) + eh), fill="#18181B")
+        d.ellipse((cx + int(ra * 0.18) - ew, cy - int(ra * 0.02) - eh, cx + int(ra * 0.18) + ew, cy - int(ra * 0.02) + eh), fill="#18181B")
         return im.resize((size, size), Image.Resampling.LANCZOS)
 
     # 经典竖椭圆双眼
@@ -183,11 +184,11 @@ def make_expert_medallion(filename: str, top_bias: float, ring_hex: str, bot_sha
     face = load_portrait_circle(filename, face_d, top_bias)
     ring.alpha_composite(face, (13, 13))
     out.alpha_composite(ring, (ox, oy))
-    # 右下角官方 Grok Bot 小徽章（带白边，防白底融色）
-    mini_sz = int(size * 0.36)
+    # 右下角官方 Grok Bot 小徽章（放大更醒目，带白边防融色）
+    mini_sz = int(size * 0.45)
     mini = draw_grok_bot(bot_shape, bot_color, size=mini_sz, outline="#D4C9B8" if bot_color.upper() == "#FFFFFF" else None)
     mini_wrap = sticker_wrap(mini, rim_px=4, shadow_alpha=72)
-    out.alpha_composite(mini_wrap, (size - mini_wrap.width - 2, size - mini_wrap.height - 2))
+    out.alpha_composite(mini_wrap, (size - mini_wrap.width, size - mini_wrap.height))
     # 整体柔和投影
     sh = Image.new("RGBA", (size + 16, size + 16), (0, 0, 0, 0))
     sh.paste((44, 34, 22, 86), (10, 12), out.getchannel("A").filter(ImageFilter.GaussianBlur(5)))
@@ -263,8 +264,8 @@ def make_station1_entrance():
     for cx, nm, tag, tc in labels:
         p.text((cx, 240), nm, F("marker", 18), INK_C, anchor="mm")
         p.text((cx, 265), tag, F("mono", 15), tc, anchor="mm")
-    p.ink([(34, 290), (458, 290)], 2.0, col("D4C5AE"))
-    p.text((266, 317), "GROK BOT · WORLD-CLASS FRAMEWORKS", F("mono", 16), TEAL, anchor="mm")
+    p.ink([(34, 286), (458, 286)], 2.0, col("D4C5AE"))
+    p.text((274, 317), "GROK BOT · WORLD-CLASS FRAMEWORKS", F("mono", 16), TEAL, anchor="mm")
 
     img = save(p, "cardBoard", alpha=0.40, off=(6, 9), blur=7)
     # 2x 坐标叠加 3 枚真人肖像 + 官方 Grok Bot 小徽章（含 shadow pad +48px 偏移）
@@ -276,11 +277,11 @@ def make_station1_entrance():
     for cx, fn, bias, ring_h, b_shape, b_col in medallions:
         med = make_expert_medallion(fn, bias, ring_h, b_shape, b_col, size=244)
         mx = int((cx + 24) * 2 - med.width / 2)
-        my = int((154 + 24) * 2 - med.height / 2)
+        my = int((152 + 24) * 2 - med.height / 2)
         img.alpha_composite(med, (mx, my))
-    # 底部左侧放一枚官方 Grok Bot App 小徽标
-    app_ic = draw_grok_bot("app", "#232326", size=54)
-    img.alpha_composite(app_ic, (int((58 + 24) * 2 - app_ic.width / 2), int((316 + 24) * 2 - app_ic.height / 2)))
+    # 底部左侧放一枚放大清晰的官方 Grok Bot App 图标（带柔和白边与投影）
+    app_ic = sticker_wrap(draw_grok_bot("app", "#232326", size=96), rim_px=3, shadow_alpha=64)
+    img.alpha_composite(app_ic, (int((66 + 24) * 2 - app_ic.width / 2), int((317 + 24) * 2 - app_ic.height / 2)))
     add_tape_patch(img, 108, 30, -14, 104, 28, (130, 188, 168, 172))
     add_tape_patch(img, 430, 30, 13, 104, 28, (232, 194, 122, 172))
     img.save(OUT / "cardBoard.png")
@@ -322,22 +323,22 @@ def make_station2_roadmap():
         ("2-Expert Debate Room", "Expose hidden blind spots", col("DCE9F5")),
     ]
     for i, (title, sub, bg) in enumerate(rows):
-        y0 = 104 + i * 86
-        p.shape(rrect_pts(24, y0, 500, y0 + 72, 9), bg, 2.0, color=col("B2A796"))
-        p.text((110, y0 + 25), title, F("hand", 26), INK_C, anchor="lm")
-        p.text((110, y0 + 53), sub, F("mono", 15), MUTED_C, anchor="lm")
-    p.shape(rrect_pts(24, 368, 500, 414, 7), NEWS, 2.0, color=STAMP_RED)
+        y0 = 100 + i * 87
+        p.shape(rrect_pts(22, y0, 502, y0 + 75, 9), bg, 2.0, color=col("B2A796"))
+        p.text((138, y0 + 26), title, F("hand", 25), INK_C, anchor="lm")
+        p.text((138, y0 + 55), sub, F("mono", 14), MUTED_C, anchor="lm")
+    p.shape(rrect_pts(22, 368, 502, 414, 7), NEWS, 2.0, color=STAMP_RED)
     p.text((262, 391), "+ 3 PICK RULES  ·  WHEN TO SKIP CELEBRITIES", F("mono", 15), STAMP_RED, anchor="mm")
     img = save(p, "wf1Card", alpha=0.38, off=(6, 8), blur=6)
-    # 贴上对应 3 枚官方 Grok Bot 迷你头像（橙圆 / 绿心 / 橙圆+白花辩论双头像）
-    ic1 = sticker_wrap(draw_grok_bot("circle", "#F97316", size=92), rim_px=4, shadow_alpha=60)
-    ic2 = sticker_wrap(draw_grok_bot("heart", "#14B8A6", size=92), rim_px=4, shadow_alpha=60)
-    ic3a = sticker_wrap(draw_grok_bot("circle", "#F97316", size=68), rim_px=3, shadow_alpha=52)
-    ic3b = sticker_wrap(draw_grok_bot("blob4", "#FFFFFF", size=68, outline="#CBD5E1"), rim_px=3, shadow_alpha=52)
-    img.alpha_composite(ic1, (int((66 + 24) * 2 - ic1.width / 2), int((140 + 24) * 2 - ic1.height / 2)))
-    img.alpha_composite(ic2, (int((66 + 24) * 2 - ic2.width / 2), int((226 + 24) * 2 - ic2.height / 2)))
-    img.alpha_composite(ic3a, (int((54 + 24) * 2 - ic3a.width / 2), int((308 + 24) * 2 - ic3a.height / 2)))
-    img.alpha_composite(ic3b, (int((78 + 24) * 2 - ic3b.width / 2), int((318 + 24) * 2 - ic3b.height / 2)))
+    # 贴上放大的官方 Grok Bot 头像（橙圆 / 绿心 / 橙圆+白花辩论双头像，铺满左侧图标列）
+    ic1 = sticker_wrap(draw_grok_bot("circle", "#F97316", size=148), rim_px=4, shadow_alpha=64)
+    ic2 = sticker_wrap(draw_grok_bot("heart", "#14B8A6", size=148), rim_px=4, shadow_alpha=64)
+    ic3a = sticker_wrap(draw_grok_bot("circle", "#F97316", size=112), rim_px=3, shadow_alpha=56)
+    ic3b = sticker_wrap(draw_grok_bot("blob4", "#FFFFFF", size=112, outline="#CBD5E1"), rim_px=3, shadow_alpha=56)
+    img.alpha_composite(ic1, (int((76 + 24) * 2 - ic1.width / 2), int((138 + 24) * 2 - ic1.height / 2)))
+    img.alpha_composite(ic2, (int((76 + 24) * 2 - ic2.width / 2), int((225 + 24) * 2 - ic2.height / 2)))
+    img.alpha_composite(ic3a, (int((56 + 24) * 2 - ic3a.width / 2), int((307 + 24) * 2 - ic3a.height / 2)))
+    img.alpha_composite(ic3b, (int((96 + 24) * 2 - ic3b.width / 2), int((319 + 24) * 2 - ic3b.height / 2)))
     add_tape_patch(img, 126, 28, -11, 110, 28, (130, 188, 168, 168))
     img.save(OUT / "wf1Card.png")
     make_dim_mask(p, "dimWf1")
@@ -359,8 +360,8 @@ def make_station2_roadmap():
     p.text((226, 360), "Top of a tiny category,", F("hand", 23), INK_C, anchor="mm")
     p.text((226, 392), "not bottom of a big one.", F("hand", 23), NAVY_UI, anchor="mm")
     img = save(p, "wf2Card", alpha=0.38, off=(6, 8), blur=6)
-    gift_bot = sticker_wrap(draw_grok_bot("blob4", "#EC4899", size=228, gift=True), rim_px=7, shadow_alpha=76)
-    img.alpha_composite(gift_bot, (int((130 + 24) * 2 - gift_bot.width / 2), int((202 + 24) * 2 - gift_bot.height / 2)))
+    gift_bot = sticker_wrap(draw_grok_bot("blob4", "#EC4899", size=264, gift=True), rim_px=7, shadow_alpha=76)
+    img.alpha_composite(gift_bot, (int((126 + 24) * 2 - gift_bot.width / 2), int((202 + 24) * 2 - gift_bot.height / 2)))
     add_tape_patch(img, 360, 28, 12, 108, 28, (232, 194, 122, 172))
     img.save(OUT / "wf2Card.png")
 
@@ -378,12 +379,12 @@ def make_station3_comparison():
     for j, c_hex in enumerate(["#FF5F57", "#FFBD2E", "#28C840"]):
         cx = 28 + j * 26
         d.ellipse(px(cx - 8, 20, cx + 8, 36), c_hex, "#A5A09A", 2)
-    # 标题栏放官方默认白圆脸小图标 + 标题（垂直居中对齐）
-    bot_sm = draw_grok_bot("circle", "#FFFFFF", size=44, outline="#94A3B8")
-    im.alpha_composite(bot_sm, (px(184, 18)))
+    # 标题栏放放大的官方默认白圆脸小图标 + 标题（垂直居中对齐）
+    bot_sm = draw_grok_bot("circle", "#FFFFFF", size=72, outline="#94A3B8")
+    im.alpha_composite(bot_sm, (px(186, 10)))
     f_title = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 30, index=1)
     f_illus = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 24, index=0)
-    d.text(px(302, 29), "Generic AI Chat", font=f_title, fill="#26231F", anchor="mm")
+    d.text(px(306, 29), "Generic AI Chat", font=f_title, fill="#26231F", anchor="mm")
     d.text(px(w - 22, 29), "Illustration", font=f_illus, fill="#607080", anchor="rm")
     # 用户提问气泡
     d.rounded_rectangle(px(140, 78, w - 26, 134), 22, "#DBEAFE", "#93C5FD", 2)
@@ -412,15 +413,15 @@ def make_station3_comparison():
         ("internMsg1", "Pros: Flexible, friendly, low friction.", "#ECFDF5", "#A7F3D0", "#065F46"),
         ("internMsg2", "Cons: Could go either way — depends!", "#FFFBEB", "#FDE68A", "#92400E"),
     ]
-    bot_msg = draw_grok_bot("circle", "#FFFFFF", size=64, outline="#94A3B8")
+    bot_msg = draw_grok_bot("circle", "#FFFFFF", size=102, outline="#94A3B8")
     for name, text_s, bg_h, bd_h, fg_h in msgs:
         mw, mh = 524, 60
         m = Image.new("RGBA", (mw * 2, mh * 2), (0, 0, 0, 0))
         md = ImageDraw.Draw(m)
-        m.alpha_composite(bot_msg, (6, (mh * 2 - bot_msg.height) // 2))
-        md.rounded_rectangle((78, 4, mw * 2 - 4, mh * 2 - 4), 20, bg_h, bd_h, 2)
-        f_m = ImageFont.truetype(str(root() / "reference/v11/assets/fonts/Inter-500.ttf"), 32)
-        md.text((102, mh), text_s, font=f_m, fill=fg_h, anchor="lm")
+        m.alpha_composite(bot_msg, (2, (mh * 2 - bot_msg.height) // 2))
+        md.rounded_rectangle((102, 4, mw * 2 - 4, mh * 2 - 4), 20, bg_h, bd_h, 2)
+        f_m = ImageFont.truetype(str(root() / "reference/v11/assets/fonts/Inter-500.ttf"), 30)
+        md.text((124, mh), text_s, font=f_m, fill=fg_h, anchor="lm")
         pad = Image.new("RGBA", (mw * 2 + 96, mh * 2 + 96), (0, 0, 0, 0))
         pad.alpha_composite(m, (48, 48))
         pad.save(OUT / f"{name}.png")
