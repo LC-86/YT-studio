@@ -27,9 +27,9 @@ run_groups() {
   "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/episodes/01-page-three/publish/
   "$register" 频道数据 youtube_analytics "频道授权匹配、统计范围与视频归属测试" tools/youtube-analytics/ tools/youtube-upload/
   "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
-  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ channels/raychui/thumbnail/expressions.json tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
-  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json
+  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
@@ -44,7 +44,7 @@ if [[ "$MODE" == list ]]; then
   list_group() { printf '  %s：%s\n' "$1" "$3"; }
   echo "quick（快检，每次改动后跑；不用频道大文件库、不渲染成片）"
   MODE=quick; run_groups list_group
-  echo; echo "full（全量，每晚后台、发布或对外之前跑；读大文件库、看成片）"
+  echo; echo "full（全量，每晚后台、正式对外发布成片之前跑；读大文件库、看成片）"
   MODE=full; run_groups list_group
   exit 0
 fi
@@ -336,7 +336,10 @@ youtube_research() {
   (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
   node --test tools/youtube-research/test/*.test.mjs
 }
-storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
+storyboard_tool() {
+  python3 -B -m unittest discover -s tools/storyboard
+  (cd "$RAY/zig" && python3 -B -m unittest discover -s tests -p test_actions_json.py)
+}
 render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }

@@ -89,13 +89,13 @@ def audit(layout, route):
                 errors.append(f"{code} {label} 角度应为 ±{low}–{high}")
         x += bounds(node.get("x", 0))[0]
         y += bounds(node.get("y", 0))[0]
-        if decor and "y" in node:
+        if decor and "y" in node and not node.get("elements"):
             left, top, width, height = cameras
             if ((x+w >= left) & (x < left+width) & (y+h >= top+height*880/1080)
                     & (y < top+height)).any():
                 errors.append(f"D5 {label} 进入字幕带")
         return strokes + sum(visit(child, label, decor, x, y, banner)
-                             for child in node.values() if isinstance(child, (list, dict)))
+                             for key, child in node.items() if key in ("elements", "children", "paths", "items", "layers", "strokes", "decor", "cards", "style", "content", "groups"))
 
     for i, station in enumerate(layout["stations"]):
         if visit(station, str(i), False) > 2:

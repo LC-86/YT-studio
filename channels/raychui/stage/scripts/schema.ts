@@ -14,8 +14,8 @@ const schemas = {
 const {values: {only}} = parseArgs({options: {only: {type: "string"}}});
 const output = Object.fromEntries(Object.entries(schemas)
   .filter(([name]) => only === undefined || name === only)
-  .map(([name, schema]) => [name, z.toJSONSchema(schema, {io: "input"})]));
+  .map(([name, schema]) => [name, z.toJSONSchema(schema, {io: "input", reused: "ref"})]));
 if (only !== undefined && !Object.hasOwn(output, only)) {
   throw new Error("可选 " + Object.keys(schemas).join(", "));
 }
-console.log(JSON.stringify(only === undefined ? output : output[only], null, 2));
+console.log(JSON.stringify(only === undefined ? output : output[only]));

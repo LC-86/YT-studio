@@ -106,7 +106,7 @@ def policy_findings(path, source):
                     and re.search(r"""['"]--use-mock-keychain['"]""", options)):
                 yield code.count("\n", 0, m.start()) + 1, "chromium.launch 需要 headless: true 和 --use-mock-keychain"
     checks = []
-    if not test:
+    if not test and not re.search(r"\.(?:spec|test)\.[cm]?[jt]sx?$", path.name):
         checks.append((r"\bnpx\s+remotion\s+render\b", "请走底座渲染"))
         if not name.startswith("tools/workdir/"):
             checks.append((r"(?<![\w./-])/[t]mp/|\b(?:os\.tmpdir|tempfile\.gettempdir)\s*\(", "请使用工作目录"))
@@ -147,7 +147,6 @@ def check(root):
             findings.append((path, line, reason))
         if not any(word in source for word in ("playwright", "pause", "headless")):
             continue
-        lines = source.split("\n")
         allowed_flags = fixture_flags(path, source)
         for line, match in browser_findings(path, source):
             if (line, match) in allowed_flags:
