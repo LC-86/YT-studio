@@ -44,7 +44,7 @@ tools/storyboard/storyboard page <期>/storyboard/storyboard.json --words <期>/
 
 ## 4. 自审与异模型审片（交主编前）
 
-对照活基准（profile）的成片同类时刻，逐条过 skill 里的自审清单和《主编红线清单》；再跑小样范围的客观项：`storyboard verify`、`channels/<频道>/checks/check look --data <小样数据> --pacing --video <小样.mp4>`、画面底线里能自动查的几条。全过后交**异模型审片 Agent**（`orca orchestration worker-start --agent codex`）按 `channels/<频道>/guide/异模型审片.md` 对照红线清单、画面底线和活基准看一遍。有一条不过（含审片 Agent 判「需返修」）就先改，不交主编。
+对照活基准（profile）的成片同类时刻，逐条过 skill 里的自审清单和《主编红线清单》；再跑小样范围的客观项：`storyboard verify`、`channels/<频道>/checks/check look --data <小样数据> --pacing --video <小样.mp4>`、画面底线里能自动查的几条。小样交审前，`look --pacing` 的事件密度和分隔静音必须合格，滑步计数必须为 0。全部绿灯后交**异模型审片 Agent**（`orca orchestration worker-start --agent codex`）按 `channels/<频道>/guide/异模型审片.md` 对照红线清单、画面底线和活基准看一遍。有一条不过（含审片 Agent 判「需返修」）就先改，不交主编。
 
 ## 5. 主编定调
 
