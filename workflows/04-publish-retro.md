@@ -6,6 +6,8 @@
 **分工**（4+1）：发布编辑由主会话做（写文案的 Agent，模型和思考强度用 Orca 默认）；生图员派 Codex 加载 imagegen 技能，只画无字底图、只写 `publish/work/`，不提交。派发发布包任务的 spec 已书面预授权「派 1 个 Codex 生图员」时，发布编辑直接 `orca orchestration worker-start --agent codex --worktree current` 派出，无需再发 question 审批；spec 没写授权才先问协调者。派不出就报告调度，发布编辑不代画。
 **边界**：做发布包时不登录 YouTube、不上传、不付费；上传必须等确认点 2 通过，授权由主编本人点。
 
+**发布自检硬规则**：离线检查 `preview.html`、渲染封面贴纸等脚本（含临时脚本）必须显式使用 `chromium.launch({ headless: true, args: ['--use-mock-keychain'] })`，禁止裸调用。其他启动参数追加到同一个 `args` 数组，避免触发 macOS 钥匙串弹窗抢焦点。
+
 ## 1. 发布包（期目录 `publish/`）
 
 开工确认《成片检查记录.md》结论为通过，并按校验值核对成片。所有时刻从逐词时间表取；某时刻画面在哪用底座 `npm run where`。英文材料都附中文释义。工作目录 `publish/work/`（Git 忽略，确认后整个删掉）。

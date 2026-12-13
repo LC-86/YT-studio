@@ -83,7 +83,10 @@ async function cmdRender(pos, opt) {
     headless: true,
     channel,
     // 本机检查切到完整版 Chromium 后，保持封面 Canvas 走软件绘制，避免 GPU 舍入造成逐字节测试偶发失败。
-    args: channel === 'chromium' ? ['--disable-accelerated-2d-canvas'] : undefined,
+    args: [
+      '--use-mock-keychain',
+      ...(channel === 'chromium' ? ['--disable-accelerated-2d-canvas'] : []),
+    ],
   });
   let result;
   try {
