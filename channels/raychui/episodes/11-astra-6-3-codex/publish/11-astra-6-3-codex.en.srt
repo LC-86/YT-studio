@@ -1,0 +1,970 @@
+1
+00:00:00,050 --> 00:00:02,390
+“GPT-6.3 Astra is here!
+
+2
+00:00:02,620 --> 00:00:04,240
+Please forgive us for the last model.
+
+3
+00:00:04,490 --> 00:00:05,230
+We are so back.”
+
+4
+00:00:05,410 --> 00:00:07,930
+Sam Altman, apologizing for his own
+model.
+
+5
+00:00:08,380 --> 00:00:11,330
+Developers called 6.2 the worst
+launch ever.
+
+6
+00:00:11,470 --> 00:00:13,630
+So why might they switch back to
+Codex?
+
+7
+00:00:15,010 --> 00:00:16,640
+6.2 wasn't dumb.
+
+8
+00:00:16,820 --> 00:00:18,010
+Its scores were high.
+
+9
+00:00:18,150 --> 00:00:19,800
+The problem was working with it.
+
+10
+00:00:20,030 --> 00:00:23,810
+It felt like a support agent who just
+wants to hang up: it skimmed your
+
+11
+00:00:23,810 --> 00:00:27,200
+files, stopped halfway, and said the
+job was done.
+
+12
+00:00:28,580 --> 00:00:32,520
+Its replies were so clipped they
+skipped the context, cold and hard to
+
+13
+00:00:32,520 --> 00:00:34,950
+follow, and it burned through your
+usage fast.
+
+14
+00:00:35,180 --> 00:00:39,180
+VentureBeat reported the backlash
+from power users, and Sam Altman
+
+15
+00:00:39,180 --> 00:00:43,120
+himself admitted they still had work
+to do to make the model easier to
+
+16
+00:00:43,120 --> 00:00:43,650
+work with.
+
+17
+00:00:43,780 --> 00:00:47,080
+So this time, the question isn't just
+“is it smarter?”
+
+18
+00:00:47,180 --> 00:00:49,010
+It's “can you stand working with it?”
+
+19
+00:00:49,150 --> 00:00:52,440
+Let's get the numbers out of the way
+first, because a couple of them are
+
+20
+00:00:52,440 --> 00:00:53,020
+strange.
+
+21
+00:00:54,400 --> 00:00:57,740
+On Artificial Analysis, an
+independent leaderboard that blends
+
+22
+00:00:57,740 --> 00:01:02,240
+many tests into one intelligence
+score, 6.3 gets 64.
+
+23
+00:01:02,680 --> 00:01:06,170
+Anthropic's Claude Fable 5.2 gets
+64.8.
+
+24
+00:01:06,480 --> 00:01:08,720
+So Astra actually loses, by a hair.
+
+25
+00:01:09,060 --> 00:01:12,670
+But running that same set of tests
+cost Astra about a quarter of what it
+
+26
+00:01:12,670 --> 00:01:13,420
+cost Fable.
+
+27
+00:01:14,800 --> 00:01:17,900
+Then there's Terminal-Bench, which is
+closer to real work.
+
+28
+00:01:18,040 --> 00:01:22,170
+The AI gets dropped into an actual
+computer, runs its own commands,
+
+29
+00:01:22,270 --> 00:01:25,320
+chases down the problem, and has to
+fix the whole system.
+
+30
+00:01:25,470 --> 00:01:30,110
+6.3 passed more tasks than both Fable
+and Opus 5.5.
+
+31
+00:01:31,490 --> 00:01:33,120
+And the bill per solved task?
+
+32
+00:01:33,310 --> 00:01:35,290
+About $4.4 for Astra.
+
+33
+00:01:35,680 --> 00:01:38,040
+Around $14 for Opus 5.5.
+
+34
+00:01:38,470 --> 00:01:39,900
+Close to $50 for Fable.
+
+35
+00:01:40,140 --> 00:01:42,410
+Same job, a fraction of the cost.
+
+36
+00:01:42,750 --> 00:01:45,900
+For Codex users, your usage just
+lasts longer.
+
+37
+00:01:47,280 --> 00:01:49,380
+Still, benchmarks are exams.
+
+38
+00:01:49,490 --> 00:01:50,990
+What about a real codebase?
+
+39
+00:01:51,110 --> 00:01:55,220
+Developer Theo took a batch of real
+open issues from their own project
+
+40
+00:01:55,560 --> 00:01:57,820
+and handed them to the top models at
+once.
+
+41
+00:01:58,020 --> 00:02:03,280
+In the first round, 6.3 cost about
+half as much as Fable or Opus 5.5.
+
+42
+00:02:03,500 --> 00:02:04,890
+And it was twice as fast.
+
+43
+00:02:04,890 --> 00:02:07,360
+1h 27m to fix everything.
+
+44
+00:02:07,480 --> 00:02:11,000
+The runner-up, Opus 5.5, took 2h 59m.
+
+45
+00:02:12,380 --> 00:02:13,580
+Here's the interesting part.
+
+46
+00:02:13,760 --> 00:02:16,320
+Astra isn't faster because it
+computes faster.
+
+47
+00:02:16,440 --> 00:02:18,690
+It's faster because it knows when to
+stop.
+
+48
+00:02:18,870 --> 00:02:21,880
+Long test runs wait until the code is
+actually ready.
+
+49
+00:02:21,980 --> 00:02:25,970
+Lots of agents rerun the entire test
+suite after every tiny edit.
+
+50
+00:02:26,090 --> 00:02:29,850
+A small change only needs the tests
+it touches, or one full run at the
+
+51
+00:02:29,850 --> 00:02:30,090
+end.
+
+52
+00:02:31,470 --> 00:02:33,950
+Now the price tag, which looks
+backwards.
+
+53
+00:02:34,200 --> 00:02:40,250
+On the API, 6.3 costs the same as
+6.2: $8 per 1M input tokens,
+
+54
+00:02:40,490 --> 00:02:42,170
+$40 per 1M output.
+
+55
+00:02:42,510 --> 00:02:44,670
+That's about double Opus 5.5.
+
+56
+00:02:45,090 --> 00:02:48,550
+But because it doesn't wander, it
+spends far fewer tokens, so the
+
+57
+00:02:48,550 --> 00:02:49,720
+finished job is cheaper.
+
+58
+00:02:49,820 --> 00:02:51,570
+Cheaper and faster on the same work.
+
+59
+00:02:51,710 --> 00:02:53,650
+That's the real headline of the
+numbers.
+
+60
+00:02:55,030 --> 00:02:56,320
+Okay, enough numbers.
+
+61
+00:02:56,470 --> 00:03:00,230
+Let's see what it builds, starting
+with 3D, where people's tests looked
+
+62
+00:03:00,230 --> 00:03:01,250
+the most impressive.
+
+63
+00:03:01,370 --> 00:03:05,440
+San Francisco once had a giant indoor
+saltwater bathhouse called
+
+64
+00:03:05,440 --> 00:03:06,430
+Sutro Baths.
+
+65
+00:03:06,560 --> 00:03:10,560
+It burned down in 1966, and almost no
+footage survives.
+
+66
+00:03:10,670 --> 00:03:11,630
+Just old photos.
+
+67
+00:03:11,740 --> 00:03:16,660
+Sharif Shameem at OpenAI asked 6.3 to
+rebuild it, with just two prompts.
+
+68
+00:03:16,790 --> 00:03:18,330
+First: rebuild Sutro Baths.
+
+69
+00:03:18,430 --> 00:03:21,340
+Second: keep going until it looks as
+real as the photos.
+
+70
+00:03:21,470 --> 00:03:25,490
+Astra went and gathered hundreds of
+old photos and original architectural
+
+71
+00:03:25,490 --> 00:03:26,160
+drawings.
+
+72
+00:03:26,350 --> 00:03:29,750
+Then it built the whole place, piece
+by piece, in Blender, the free 3D
+
+73
+00:03:29,750 --> 00:03:32,090
+software, and rendered it out in 4K.
+
+74
+00:03:32,230 --> 00:03:34,440
+This is not a video model guessing
+pixels.
+
+75
+00:03:34,560 --> 00:03:36,680
+Every wall you see is a real 3D
+model.
+
+76
+00:03:38,060 --> 00:03:42,120
+Next, YouTuber Matthew Berman built a
+cross-section of a New York block,
+
+77
+00:03:42,260 --> 00:03:43,530
+sliced open like a cake.
+
+78
+00:03:43,530 --> 00:03:44,910
+On top, a rainy street.
+
+79
+00:03:44,910 --> 00:03:46,320
+Below, a subway station.
+
+80
+00:03:46,430 --> 00:03:48,530
+Cars stop at red lights, then turn.
+
+81
+00:03:48,630 --> 00:03:51,240
+When a train pulls in, people on the
+platform board.
+
+82
+00:03:51,470 --> 00:03:54,600
+As the view rotates, reflections on
+the wet road move with it.
+
+83
+00:03:54,720 --> 00:03:56,720
+To be fair, it didn't land in one
+shot.
+
+84
+00:03:56,990 --> 00:04:00,370
+The first version took two minutes
+and was a static model that didn't
+
+85
+00:04:00,370 --> 00:04:00,740
+move.
+
+86
+00:04:01,000 --> 00:04:04,490
+Matthew then asked for rotation,
+zoom, and more realistic detail.
+
+87
+00:04:04,620 --> 00:04:06,990
+If this is saving you time,
+subscribe.
+
+88
+00:04:07,120 --> 00:04:09,810
+I break down one AI tool like this
+every week.
+
+89
+00:04:11,190 --> 00:04:16,020
+Third, Thomas Ricouard built a Paris
+metro simulator with all 16 lines:
+
+90
+00:04:16,170 --> 00:04:20,230
+real tracks and stations, live train
+data, and you can ride along or
+
+91
+00:04:20,230 --> 00:04:20,740
+drive.
+
+92
+00:04:20,890 --> 00:04:24,540
+Even the sound is close, because it
+listened to Paris metro recordings
+
+93
+00:04:24,540 --> 00:04:26,350
+and watched videos for reference.
+
+94
+00:04:26,520 --> 00:04:30,230
+French commenters had one complaint:
+it's way too clean to be the Paris
+
+95
+00:04:30,230 --> 00:04:30,780
+metro.
+
+96
+00:04:30,900 --> 00:04:34,220
+The creator agreed, and added, not
+enough people either.
+
+97
+00:04:34,330 --> 00:04:35,990
+But that's a one-prompt fix.
+
+98
+00:04:37,370 --> 00:04:41,840
+Second group: interactive sandboxes
+and simulated worlds, where the logic
+
+99
+00:04:41,840 --> 00:04:44,060
+underneath matters as much as the
+visuals.
+
+100
+00:04:44,180 --> 00:04:47,090
+Matthew Berman again, with a model
+train simulator.
+
+101
+00:04:47,210 --> 00:04:50,990
+The prompt was three lines, on
+purpose: the shorter the prompt, the
+
+102
+00:04:50,990 --> 00:04:53,670
+more you see what the AI decided on
+its own.
+
+103
+00:04:53,780 --> 00:04:56,990
+It set the scene on a garage
+workbench and blurred the clutter
+
+104
+00:04:56,990 --> 00:04:58,760
+behind it for depth of field.
+
+105
+00:04:58,900 --> 00:05:02,590
+Drop a house onto the board, and the
+roads connect to it by themselves.
+
+106
+00:05:02,690 --> 00:05:06,640
+Switching camera angles still lags a
+little, but from three lines, that's
+
+107
+00:05:06,640 --> 00:05:07,010
+a lot.
+
+108
+00:05:08,390 --> 00:05:12,500
+Then Ethan Mollick, a professor at
+Wharton, built a fantasy town called
+
+109
+00:05:12,500 --> 00:05:13,070
+Mossmere.
+
+110
+00:05:13,200 --> 00:05:17,010
+Halfway through, Astra tried to cut a
+corner and hand in pictures from an
+
+111
+00:05:17,010 --> 00:05:17,920
+image generator.
+
+112
+00:05:18,040 --> 00:05:20,820
+Mollick stopped it and told it to
+write everything in code.
+
+113
+00:05:20,930 --> 00:05:25,060
+So every house, and every whale
+floating across the sky, is drawn in
+
+114
+00:05:25,060 --> 00:05:25,450
+code.
+
+115
+00:05:25,760 --> 00:05:29,700
+Townspeople have jobs, relationships,
+and quests, and the town slowly
+
+116
+00:05:29,700 --> 00:05:30,350
+evolves.
+
+117
+00:05:30,500 --> 00:05:33,950
+The art hangs together, the music
+fits, and the rain sounds real.
+
+118
+00:05:34,360 --> 00:05:35,720
+It feels like a finished game.
+
+119
+00:05:37,100 --> 00:05:39,150
+Third group: video plus sound.
+
+120
+00:05:39,340 --> 00:05:43,450
+6.3 can now write its own sound
+effects and music, and it can listen
+
+121
+00:05:43,450 --> 00:05:45,030
+to audio and watch video.
+
+122
+00:05:45,190 --> 00:05:48,740
+Someone gave it a clip of a Messi
+goal against Egypt and asked what
+
+123
+00:05:48,740 --> 00:05:50,010
+went wrong in the defense.
+
+124
+00:05:50,160 --> 00:05:54,540
+It graded every defender, drew arrows
+on the frames, measured distances,
+
+125
+00:05:54,680 --> 00:05:57,320
+narrated it, and even wrote a piano
+score.
+
+126
+00:05:57,590 --> 00:05:59,390
+30 minutes, start to finish.
+
+127
+00:05:59,550 --> 00:06:04,050
+That used to take an analysis tool,
+an editing app, and a music search.
+
+128
+00:06:04,150 --> 00:06:07,780
+Whether the tactics are right is for
+football fans to judge, but it plays
+
+129
+00:06:07,780 --> 00:06:09,250
+like a real match breakdown.
+
+130
+00:06:10,630 --> 00:06:15,240
+Another one: a 3D animation of a
+canoe caught in a storm at sea, made
+
+131
+00:06:15,240 --> 00:06:17,010
+in one go in 18 minutes.
+
+132
+00:06:17,190 --> 00:06:21,420
+Thunder, lightning, ambient sound,
+and at the end, the paddlers tip into
+
+133
+00:06:21,420 --> 00:06:21,930
+the water.
+
+134
+00:06:22,050 --> 00:06:24,530
+It runs live in the browser, no video
+model.
+
+135
+00:06:24,640 --> 00:06:26,580
+The capsize and waves feel real.
+
+136
+00:06:26,840 --> 00:06:30,930
+The only unreal part: the lamp on the
+boat stays perfectly upright the
+
+137
+00:06:30,930 --> 00:06:31,510
+whole time.
+
+138
+00:06:32,890 --> 00:06:36,680
+Then there's Linea GT, a racing game
+by Pietro Schirano.
+
+139
+00:06:36,780 --> 00:06:40,490
+The last line of the prompt: your job
+is not just to match the state of the
+
+140
+00:06:40,490 --> 00:06:40,800
+art.
+
+141
+00:06:41,010 --> 00:06:42,010
+It's to surpass it.
+
+142
+00:06:42,150 --> 00:06:43,560
+Astra took that literally.
+
+143
+00:06:43,760 --> 00:06:47,570
+It ran on its own for 24 hours and
+burned about 1 billion tokens.
+
+144
+00:06:47,680 --> 00:06:51,200
+Nobody hit the brakes, and it didn't
+drift or break the project.
+
+145
+00:06:51,320 --> 00:06:55,730
+Out came a complete game: career
+mode, driving license tests, and tire
+
+146
+00:06:55,730 --> 00:06:57,430
+wear in endurance races.
+
+147
+00:06:57,540 --> 00:07:02,520
+As Pietro put it, let it run, go to
+sleep, and wake up to a PS3 level
+
+148
+00:07:02,520 --> 00:07:03,010
+game.
+
+149
+00:07:04,390 --> 00:07:06,840
+That run used the new
+Persistent Mode.
+
+150
+00:07:06,950 --> 00:07:10,010
+You give Codex a time budget, say
+24 hours.
+
+151
+00:07:10,120 --> 00:07:14,090
+It keeps questioning its own approach
+and carries each lesson into the next
+
+152
+00:07:14,090 --> 00:07:14,600
+attempt.
+
+153
+00:07:14,720 --> 00:07:18,720
+Round after round it improves, and if
+it finishes early, it stops.
+
+154
+00:07:20,100 --> 00:07:24,370
+OpenAI's goal is to unhook you from
+the screen: hand off a big task
+
+155
+00:07:24,370 --> 00:07:26,850
+before you leave work, and check it
+in the morning.
+
+156
+00:07:26,850 --> 00:07:31,400
+On a set of very hard math problems,
+at maximum reasoning, the model
+
+157
+00:07:31,400 --> 00:07:34,500
+thought for 44 minutes and got 67%
+right.
+
+158
+00:07:34,960 --> 00:07:38,790
+With Persistent Mode and up to
+24 hours, it worked for 13 hours,
+
+159
+00:07:38,790 --> 00:07:41,420
+then stopped, at 78.5%.
+
+160
+00:07:41,560 --> 00:07:46,050
+One warning from OpenAI: this mode
+eats a lot of tokens, so your usage
+
+161
+00:07:46,050 --> 00:07:46,960
+drains fast.
+
+162
+00:07:47,080 --> 00:07:49,460
+Save it for jobs that genuinely need
+the time.
+
+163
+00:07:50,840 --> 00:07:54,710
+In another test, a creator gave it a
+single director-style prompt: a
+
+164
+00:07:54,710 --> 00:07:56,710
+30-second, one-take opening shot.
+
+165
+00:07:56,820 --> 00:08:00,660
+Start in space, dive through the
+clouds down to Taipei, sweep past
+
+166
+00:08:00,660 --> 00:08:05,060
+Taipei 101, into rainy neon streets,
+and stop at the door of a convenience
+
+167
+00:08:05,060 --> 00:08:05,590
+store.
+
+168
+00:08:05,780 --> 00:08:07,700
+Music and ambient sound included.
+
+169
+00:08:07,840 --> 00:08:12,290
+To keep it from coasting, the prompt
+said 100,000 people would watch: hold
+
+170
+00:08:12,290 --> 00:08:15,610
+yourself to a film director's
+standard, check every section, and
+
+171
+00:08:15,610 --> 00:08:18,140
+only hand it in when it's ready for
+the big screen.
+
+172
+00:08:18,250 --> 00:08:20,350
+Astra finished in about 20 minutes.
+
+173
+00:08:21,730 --> 00:08:24,170
+It's no Hollywood opener, but it's
+solid.
+
+174
+00:08:24,280 --> 00:08:29,790
+Again, no video model: it wrote a C++
+program that computed the shot frame
+
+175
+00:08:29,790 --> 00:08:33,270
+by frame, and synthesized the music
+and ambience in code.
+
+176
+00:08:33,650 --> 00:08:36,320
+The best part: it took the self-check
+seriously.
+
+177
+00:08:36,430 --> 00:08:40,230
+Its project folder still held a
+checking tool it wrote to scan the
+
+178
+00:08:40,230 --> 00:08:41,280
+frames for problems.
+
+179
+00:08:41,570 --> 00:08:42,650
+It did cheat a little.
+
+180
+00:08:42,960 --> 00:08:46,540
+The streets are generic, not real
+Taipei, and the store is made up.
+
+181
+00:08:47,920 --> 00:08:50,170
+But cool demos were never the issue.
+
+182
+00:08:50,270 --> 00:08:53,010
+6.2 could build things, and it scored
+high.
+
+183
+00:08:53,100 --> 00:08:55,730
+What people couldn't stand was
+working with it every day.
+
+184
+00:08:55,850 --> 00:08:59,670
+So the real test is this: did 6.3 fix
+the old habits?
+
+185
+00:08:59,800 --> 00:09:04,230
+Ethan Mollick, who studies how AI
+changes work and education and wrote
+
+186
+00:09:04,230 --> 00:09:09,470
+a book on working with AI, opened a
+post on 6.3 by saying it's far easier
+
+187
+00:09:09,470 --> 00:09:12,230
+to steer than 6.2, and much more
+pleasant.
+
+188
+00:09:12,660 --> 00:09:13,850
+Three changes stand out.
+
+189
+00:09:15,230 --> 00:09:16,820
+One: quitting halfway.
+
+190
+00:09:17,060 --> 00:09:20,330
+6.2 often said it was done when it
+wasn't.
+
+191
+00:09:20,660 --> 00:09:23,530
+When 6.3 says it's done, it's done.
+
+192
+00:09:23,850 --> 00:09:27,960
+One developer even said that if 6.3
+says the code is ready to merge,
+
+193
+00:09:28,310 --> 00:09:29,320
+they'll just merge it.
+
+194
+00:09:29,430 --> 00:09:31,190
+Two: giving up when stuck.
+
+195
+00:09:31,320 --> 00:09:35,890
+6.2 would hit a wall, throw up its
+hands, and toss the problem back at
+
+196
+00:09:35,890 --> 00:09:36,110
+you.
+
+197
+00:09:36,240 --> 00:09:39,420
+6.3 is more likely to find its own
+way around.
+
+198
+00:09:40,800 --> 00:09:43,320
+Three: the terse, jargon-heavy
+replies.
+
+199
+00:09:43,420 --> 00:09:46,920
+6.2 couldn't even explain clearly
+what it had changed.
+
+200
+00:09:47,190 --> 00:09:51,980
+6.3 leads with the conclusion, stays
+clear without rambling, and has a bit
+
+201
+00:09:51,980 --> 00:09:54,600
+of personality instead of that cold
+machine tone.
+
+202
+00:09:55,980 --> 00:09:58,430
+So yes, this upgrade feels sincere.
+
+203
+00:09:58,550 --> 00:10:01,220
+Smarter, and also cheaper and easier
+to talk to.
+
+204
+00:10:01,330 --> 00:10:03,350
+So far, there's no obvious trade-off.
+
+205
+00:10:03,570 --> 00:10:05,240
+Codex is out of the doghouse.
+
+206
+00:10:05,360 --> 00:10:08,350
+But the most accurate benchmark is
+still your own work.
+
+207
+00:10:08,520 --> 00:10:12,240
+After this video, give it one task
+you do every day, see if anything
+
+208
+00:10:12,240 --> 00:10:16,160
+changes, and tell me in the comments
+what you think of Astra 6.3.
+
+209
+00:10:18,873 --> 00:10:25,163
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+210
+00:10:25,163 --> 00:10:28,643
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+211
+00:10:28,643 --> 00:10:29,709
+See you next time.

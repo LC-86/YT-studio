@@ -1,0 +1,57 @@
+{
+  "episode": "11-astra-6-3-codex",
+  "channelName": "Ray Chui",
+  "channelHandle": "@raychuiai",
+  "checksums": [
+    "media.sha256"
+  ],
+  "settings": {
+    "categoryId": "28",
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "en",
+    "license": "youtube",
+    "embeddable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": false,
+    "hasPaidProductPlacement": false,
+    "notifySubscribers": true
+  },
+  "videos": [
+    {
+      "key": "long",
+      "file": "episodes/11-astra-6-3-codex/film/11-astra-6-3-codex-full-v2.mp4",
+      "sha256": "21185b44af89b4e20fbf99339233e212f389ea449c370d4370226e2b7c03a8a3",
+      "title": "GPT-6.3 Astra Review: 3 Reasons to Try Codex Again",
+      "description": "Sam Altman asked for forgiveness. Does GPT-6.3 Astra give developers a reason to go back to Codex?\nThis review starts with a puzzle. How can higher token prices lead to a smaller bill?\n\n• Compare reported Terminal-Bench costs per solved task, about $4.40 for Astra, $14 for Opus 5.5 and nearly $50 for Fable 5.2.\n• Follow Theo’s separate race to fix real issues. Astra finished in 1h 27m and Opus in 2h 59m.\n• Ride a simulated Paris Metro train, then see how a town called Mossmere was drawn in code.\n• See what a 24-hour budget buys in Codex Persistent Mode and how fast it can burn through your allowance.\n• Check three old complaints. Does the agent finish the job, work around a roadblock and explain what changed?\n\nWatch next\n• Can Astra hear mahjong tiles in the background of a phone call? https://youtu.be/6p_uQrRhAF8\n• Make Claude Code run a check every time with hooks. https://youtu.be/iRQZBdEWTuk\n• More breakdowns in the \"Claude Code & Codex Tips\" playlist. https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ\n\nNew here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1\n\nChapters\n0:00 Why try Codex again?\n0:15 What went wrong with GPT-6.2?\n0:54 A close score, a different bill\n1:14 Terminal-Bench cost per solved task\n1:47 Theo’s race to fix real issues\n2:31 Why higher token rates can cost less\n2:56 Sutro Baths in two Blender prompts\n3:38 Inside a New York city block\n4:11 Ride the Paris Metro simulator\n4:37 A model railway in three lines\n5:08 Mossmere, a town drawn in code\n5:37 Messi’s goal with a piano score\n6:10 A canoe in a storm\n6:32 How Linea GT used a billion tokens\n7:04 Codex Persistent Mode and its limits\n7:50 A C++ flyover checks its own frames\n8:47 Did Astra fix three old habits?\n9:55 One task to try in Codex\n\nSources and notes\nThese are third-party reports and creator demos. Results depend on the tasks and settings. Screens marked “Illustration” recreate the workflow. The benchmark costs, API rates and project times come from separate comparisons.\n\nOpenAI launch, pricing and math results — https://openai.com/index/introducing-gpt-6-3-astra/\nSam Altman’s apology — https://x.com/sama/status/2131470192236515461\nOpenAI launch video — https://x.com/OpenAI/status/2131466959531442389\nOpenAI Developers on Persistent Mode — https://x.com/OpenAIDevs/status/2131467829304320247\nVentureBeat on the 6.2 launch — https://venturebeat.com/technology/essentially-unusable-openai-launches-gpt-6-2-astra-and-sol-to-negative-reception-from-ai-power-users\nMatt Shumer — https://x.com/mattshumer_/status/2131467225362215024\nSam Altman on 6.2 — https://x.com/sama/status/2122798042734633452\nArtificial Analysis — https://x.com/ArtificialAnlys/status/2131467789378683090\nTheo’s issue comparison — https://youtu.be/yvVo3eq0UKE\nAnthropic pricing — https://platform.claude.com/docs/en/about-claude/pricing\nSharif Shameem · Sutro Baths — https://x.com/sharifshameem/status/2131470229683548483\nMatthew Berman · New York and model trains — https://youtu.be/TcFllBLc8F0\nThomas Ricouard · Paris Metro — https://x.com/Dimillian/status/2131480908460957867\nEthan Mollick · Mossmere — https://x.com/emollick/status/2131471744556802165\n@TheMoustafa_ · match analysis — https://x.com/TheMoustafa_/status/2131471102853722370\n@TokenGremlin · canoe — https://x.com/TokenGremlin/status/2131479284850335892\nPietro Schirano · Linea GT — https://x.com/skirano/status/2131468244158726622\nParis Metro demo — https://metro-paris-simulator.openai.chatgpt.site/\nMossmere demo — https://mossmere.netlify.app/\nNew York demo — https://spring-street-after-dark.matthewberman.chatgpt.site/\nModel railway demo — https://holy-finch-5hep.here.now/\n\nIf you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.\n\n#GPT63Astra #Codex #AICoding #OpenAI",
+      "tags": [
+        "GPT-6.3 Astra",
+        "GPT-6.3 Astra review",
+        "GPT-6.3 Astra Codex",
+        "OpenAI Codex",
+        "Sam Altman",
+        "Terminal-Bench",
+        "Claude Fable 5.2",
+        "Claude Opus 5.5",
+        "GPT-6.3 Astra vs Claude Fable 5.2",
+        "GPT 6.3 API pricing",
+        "Codex Persistent Mode",
+        "AI coding agents",
+        "cost per solved task",
+        "Artificial Analysis",
+        "GPT 6.3 Astra making games",
+        "Codex vs Claude Code",
+        "GPT 6.2 vs 6.3",
+        "GPT63 Astra",
+        "GPT 6.3 Asta"
+      ],
+      "publishAt": "2026-12-15T19:00:00Z",
+      "playlistId": "PLWlAJQfJHHRQ",
+      "thumbnail": "episodes/11-astra-6-3-codex/publish/thumb-a.png",
+      "captions": {
+        "file": "publish/11-astra-6-3-codex.en.srt",
+        "language": "en",
+        "name": ""
+      }
+    }
+  ]
+}
