@@ -4,7 +4,7 @@
 
 **开期前**：确认 WIP 有空位（profile「制作纪律」：`02`/`03` 同时最多 1 期）；本期 GitHub Issue 已开、票号写在期目录 README 的「审片票号」一行（见第 5 节）。
 
-**先读**：`channels/<频道>/profile.md`（固定基因、硬规则、画面底线与风格参考、活基准、制作纪律）；`channels/<频道>/guide/主编红线清单.md`（主编退回过的做法，分镜时先防 R1–R3）；分镜格式和三条命令在 `tools/storyboard/README.md`；出样操作在 `skills/yt-sample-cut/SKILL.md`。
+**先读**：`channels/<频道>/profile.md`（固定基因、硬规则、画面底线与风格参考、活基准、制作纪律）；`channels/<频道>/guide/主编红线清单.md`（主编退回过的做法，分镜时先防 R1–R3）；`channels/<频道>/guide/视觉编导与素材选型规范.md`（按口播语义选素材、同屏留旧比新、人声卡点，若该频道有此文件）；分镜格式和三条命令在 `tools/storyboard/README.md`；出样操作在 `skills/yt-sample-cut/SKILL.md`。
 **输入**（期目录）：《改编提纲》《中英对照审稿》（短段号、读到、读图时间、回访）、逐词时间表和旁白时间表、《改稿选材清单》的「要示意的画面内容」。
 
 ## 1. 分镜（期目录 `storyboard/`）

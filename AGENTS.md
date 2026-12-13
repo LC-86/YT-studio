@@ -14,7 +14,7 @@ AI Agent 协作制作 YouTube 解说视频：把 AI 概念、工具和用法改�
 
 | 你在做 | 读 |
 |---|---|
-| 选题、写稿、配音 | `workflows/00-discover.md`、`workflows/01-script-voice.md`、`channels/raychui/profile.md` |
+| 选题、写稿、配音 | `workflows/00-discover.md`、`workflows/01-script-voice.md`、`channels/raychui/profile.md`、`skills/yt-voiceover-script/SKILL.md` |
 | 分镜、画面、制作、检查 | `workflows/02-preview-gate.md`、`workflows/03-produce-check.md`、`channels/raychui/profile.md`、`skills/yt-sample-cut/SKILL.md`、`skills/yt-render/SKILL.md` |
 | 发布、上传、收库、复盘 | `workflows/04-publish-retro.md`、`channels/raychui/publish.md`、`skills/yt-retro/SKILL.md` |
 | 登记成片、读主编意见 | `skills/yt-review-desk/SKILL.md` |
