@@ -1,0 +1,522 @@
+{
+ "version": 1,
+ "episode": "12-grok-bot-advisors",
+ "window": {
+  "from": 0.0,
+  "to": 31.5,
+  "paras": [
+   "P01",
+   "P02",
+   "P03"
+  ]
+ },
+ "canvas": {
+  "note": "第 12 期连续开场定调小样（P01–P03，0:00–0:31.50）。U 形私人智囊团会议桌前两站：席位入口 → 一镜到底红线滑移 → 两套工作流路线图。"
+ },
+ "units": [
+  {
+   "id": "U-sample",
+   "title": "私人智囊团会议桌 · 开场破题与双工作流路线图",
+   "paras": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "takeaway": "AI 模型人人一样，装进有立场的思考原则才真正会反驳；全片拆解专家智囊团与 Evian 品味 bot 两套玩法。",
+   "logic": "反差钩子 → 敷衍回复实证 → 压暗旧卡亮出专家智囊团与原则底座 → 红章落拍 → 一镜到底滑入路线图 → 先拆专家团再比 Evian 品味。",
+   "beats": [
+    {
+     "id": "B01",
+     "para": "P01",
+     "at": "P01:^",
+     "role": "铺垫",
+     "says": "今天每个人手里的 AI 模型都完全一样。",
+     "viewer": "第0帧先见会议桌双空槽骨架，0.4s 左槽滑入写实 Generic AI 聊天窗",
+     "leaves": "左窗落位，右槽仍虚线待填",
+     "sketch": "sketches/B01.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "left",
+       "at": "P01:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-intern",
+       "what": "写实 macOS Generic AI 聊天窗（红黄绿三点 + Illustration）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P01:has+0.06",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：internWin.png",
+       "note": "留出清晰红黄绿三点与角标"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B02",
+     "para": "P01",
+     "at": "P01:Yet",
+     "role": "举例",
+     "says": "但大多数人得到的依然是客气、折中、只会随声附和的建议。",
+     "viewer": "聊天窗里三条敷衍回复随口播依次擦出",
+     "leaves": "左侧敷衍回复填满，为翻转蓄力",
+     "sketch": "sketches/B02.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P01:Yet"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-msg0",
+       "what": "客气夸赞回复行",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:Yet+0.12",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：internMsg0.png",
+       "note": "对准 Yet"
+      },
+      {
+       "id": "S1-msg1",
+       "what": "礼貌列优点回复行",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:polite",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：internMsg1.png",
+       "note": "对准 polite"
+      },
+      {
+       "id": "S1-msg2",
+       "what": "折中敷衍回复行",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:nods-0.35",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：internMsg2.png",
+       "note": "对准 nods along"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B03",
+     "para": "P02",
+     "at": "P02:Here",
+     "role": "对比",
+     "says": "教你把世界级专家做成你的私人 Grok Bot 顾问团。",
+     "viewer": "左侧普通 AI 微缩压暗，右侧亮出含 Hormozi/Naval/Clear 肖像的专家智囊团卡",
+     "leaves": "左暗右亮，视线锁死右侧主角卡",
+     "sketch": "sketches/B03.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P02:Here"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-intern",
+       "what": "普通 AI 窗口微缩压暗退位",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P02:Here",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：dimIntern.png",
+       "note": "留旧比新"
+      },
+      {
+       "id": "S1-board",
+       "what": "Private Advisory Board 专家卡（带三肖像、回形针与胶带）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P02:Here+0.30",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：cardBoard.png",
+       "note": "带回形针点缀"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B04",
+     "para": "P02",
+     "at": "P02:private",
+     "role": "拆开",
+     "says": "变成你的私人 Grok Bot 顾问团，底部思考原则底座亮起。",
+     "viewer": "底部绿色原则卡槽擦出，红笔圈出 Private Advisory Board",
+     "leaves": "原则底座与核心标题同时点亮",
+     "sketch": "sketches/B04.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P02:private"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-rail",
+       "what": "底部 THINKING PRINCIPLES LOADED 原则槽",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P02:private+0.15",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：principleRail.png",
+       "note": "点亮空槽"
+      },
+      {
+       "id": "S1-board",
+       "what": "红笔圈出专家智囊团卡头",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P02:advisory-0.08",
+       "dur": 0.65,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "对准 advisory board"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B05",
+     "para": "P02",
+     "at": "P02:actually",
+     "role": "结论",
+     "says": "做出真正会反驳你的机器人。",
+     "viewer": "红章 PUSH BACK 随口播重音回弹拍下",
+     "leaves": "开场钩子收口，准备跨站",
+     "sketch": "sketches/B05.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "surprise",
+       "facing": "left",
+       "at": "P02:actually"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-stamp",
+       "what": "PUSH BACK 红印章回弹盖下",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P02:push-0.08",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：stampPushBack.png",
+       "note": "卡点落章"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P02:push-0.02",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B06",
+     "para": "P02",
+     "at": "P02:$+0.04",
+     "role": "过渡",
+     "says": "句间短停，沿红线原则脉络滑入工作流路线图。",
+     "viewer": "小炸实走向右0滑步，镜头沿手绘红线一镜到底滑入第二站",
+     "leaves": "无缝交接至 Station 2 路线图",
+     "sketch": "sketches/B06.svg",
+     "frame": {
+      "station": "跨站接缝",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P02:$+0.04"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-seam",
+       "what": "手绘珊瑚红线跨站脉络",
+       "change": "出场",
+       "how": "画出",
+       "at": "P02:$+0.04",
+       "dur": 1.38,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘折线",
+       "note": "J1 纸面滑移"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P03:Today+0.03",
+       "tier": "轻声",
+       "kind": "翻页纸滑",
+       "src": "episodes/12-grok-bot-advisors/assets/page_turn.wav",
+       "relDb": -21.5
+      }
+     ]
+    },
+    {
+     "id": "B07",
+     "para": "P03",
+     "at": "P03:two",
+     "role": "铺垫",
+     "says": "今天带你看两套实用工作流。",
+     "viewer": "新闻纸主标题条 TWO PRACTICAL WORKFLOWS 擦出",
+     "leaves": "立住两套工作流总纲",
+     "sketch": "sketches/B07.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P03:two-0.11"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-header",
+       "what": "TWO PRACTICAL WORKFLOWS 新闻纸标题条",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P03:two",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：mapHeader.png",
+       "note": "T8 新闻纸"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B08",
+     "para": "P03",
+     "at": "P03:First,",
+     "role": "拆开",
+     "says": "第一，把专家变成顾问、每日教练和双专家辩论室，外加挑人规则和禁用边界。",
+     "viewer": "牛皮垫纸与工作流 01 档案卡滑入，青绿大括号圈定三项玩法，红笔圈出选人边界",
+     "leaves": "工作流 01 信息完备，待切换到工作流 02",
+     "sketch": "sketches/B08.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "right",
+       "at": "P03:First,"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "right",
+       "at": "P03:advisors-0.15"
+      },
+      {
+       "id": "z3",
+       "action": "think",
+       "facing": "right",
+       "at": "P03:skip-0.20"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-wf1",
+       "what": "工作流 01 专家智囊团档案卡（垫牛皮纸）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P03:First,+0.12",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：wf1Kraft.png + wf1Card.png",
+       "note": "T7 牛皮垫纸"
+      },
+      {
+       "id": "S2-wf1-ticks",
+       "what": "手绘青绿括号与打勾标出三项玩法",
+       "change": "出场",
+       "how": "画出",
+       "at": "P03:advisors-0.06",
+       "dur": 0.95,
+       "trigger": "z2",
+       "asset": "新做：青绿手绘括号勾",
+       "note": "紧贴人声卡点"
+      },
+      {
+       "id": "S2-wf1",
+       "what": "红笔圈出底部 3 Pick Rules & When to Skip",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P03:skip-0.15",
+       "dur": 0.6,
+       "trigger": "z3",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "对准 skip celebrity"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B09",
+     "para": "P03",
+     "at": "P03:Second,",
+     "role": "对比",
+     "says": "第二，把你自己的品味做成机器人。",
+     "viewer": "小炸微退一步拉回镜头，工作流 01 轻移压暗，工作流 02 Personal Taste Bot 带 Evian 水瓶滑入",
+     "leaves": "左暗右亮，聚焦 Evian 选礼工作流",
+     "sketch": "sketches/B09.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "拉远",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "left",
+       "at": "P03:Second,"
+      },
+      {
+       "id": "z2",
+       "action": "flip",
+       "facing": "right",
+       "at": "P03:Second,+1.10"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-wf1",
+       "what": "工作流 01 卡左移压暗让位",
+       "change": "变化",
+       "how": "移位",
+       "at": "P03:Second,",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：dimWf1.png",
+       "note": "留旧比新"
+      },
+      {
+       "id": "S2-wf2",
+       "what": "工作流 02 Personal Taste Bot（Evian 瓶与长尾夹）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P03:Second,+0.18",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：wf2Card.png + binderClip.png",
+       "note": "保留自然粉蓝配色"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B10",
+     "para": "P03",
+     "at": "P03:Evian-0.15",
+     "role": "回扣",
+     "says": "用 Evian 哲学把个人品味写进 bot。",
+     "viewer": "红笔圈出 THE EVIAN PHILOSOPHY，小炸点头稳住收尾",
+     "leaves": "双工作流路线图清晰定格，准备进入正片实战",
+     "sketch": "sketches/B10.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "right",
+       "at": "P03:Evian-0.15"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-wf2",
+       "what": "红笔圈出 THE EVIAN PHILOSOPHY",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P03:Evian-0.12",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "卡点 Evian"
+      }
+     ],
+     "sfx": []
+    }
+   ]
+  }
+ ]
+}
