@@ -23,12 +23,13 @@ run_groups() {
   "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
   "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
   "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/
+  "$register" 字幕 words_to_srt "字幕转换与原子写入" tools/words-to-srt/
   "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/episodes/01-page-three/publish/
   "$register" 频道数据 youtube_analytics "频道授权匹配、统计范围与视频归属测试" tools/youtube-analytics/ tools/youtube-upload/
   "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
-  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ channels/raychui/thumbnail/expressions.json tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
-  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/CATALOG.md
+  "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
@@ -43,7 +44,7 @@ if [[ "$MODE" == list ]]; then
   list_group() { printf '  %s：%s\n' "$1" "$3"; }
   echo "quick（快检，每次改动后跑；不用频道大文件库、不渲染成片）"
   MODE=quick; run_groups list_group
-  echo; echo "full（全量，每晚后台、发布或对外之前跑；读大文件库、看成片）"
+  echo; echo "full（全量，每晚后台、正式对外发布成片之前跑；读大文件库、看成片）"
   MODE=full; run_groups list_group
   exit 0
 fi
@@ -60,6 +61,7 @@ if [[ "$MODE" == check-mapping ]]; then
     shift 3
     # select_groups 按字面匹配，不支持通配符；以 / 结尾的路径必须是目录。
     for prefix in "$@"; do
+      if [[ "$prefix" == workflows/ && ! -e workflows ]]; then continue; fi
       if [[ "$prefix" == */ && -d "$prefix" || "$prefix" != */ && -f "$prefix" ]]; then continue; fi
       printf '快检组 %s 的触发路径不存在或类型错误：%s\n' "$group" "$prefix"
       invalid_mapping=1
@@ -291,6 +293,7 @@ stage() {
 repo_rules() {
   tools/githooks/install
   tools/repo-rules/check
+  python3 -B tools/repo-rules/check_docs.py
   python3 -B -m unittest discover -s tools/repo-rules
   tools/verify/verify check-map
   python3 -B -m unittest discover -s tools/verify
@@ -312,6 +315,7 @@ checks() {
     fi
   done
 }
+words_to_srt() { python3 -B -m unittest discover -s tools/words-to-srt; }
 youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
 youtube_analytics() { python3 -B -m unittest discover -s tools/youtube-analytics; }
 thumbnail_tool() { uv run --quiet --with pillow==13.0.0 python -B -m unittest discover -s tools/thumbnail; }
@@ -333,7 +337,10 @@ youtube_research() {
   (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
   node --test tools/youtube-research/test/*.test.mjs
 }
-storyboard_tool() { python3 -B -m unittest discover -s tools/storyboard; }
+storyboard_tool() {
+  python3 -B -m unittest discover -s tools/storyboard
+  (cd "$RAY/zig" && python3 -B -m unittest discover -s tests -p test_actions_json.py)
+}
 render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }

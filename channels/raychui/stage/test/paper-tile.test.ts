@@ -1,6 +1,6 @@
 // 验收：画布比纸张贴图大时，纸张按原始比例平铺（canvas.paper.tile），不拉伸；不写 tile 的数据照旧铺满（v11 不受影响）。
-import {spawnSync} from "node:child_process";
-import {mkdtempSync, readFileSync, writeFileSync} from "node:fs";
+import {execFileSync, spawnSync} from "node:child_process";
+import {mkdtempSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {describe, expect, it} from "vitest";
@@ -118,8 +118,13 @@ describe.skipIf(!MEDIA)("纸张平铺：渲染", () => {
   }, 300_000);
 });
 
-// 文档里写的数字要和测试一致
-it("数据格式说明写了 tile", () => {
-  const doc = readFileSync(path.join(ROOT, "docs/data-format.md"), "utf8");
-  expect(doc).toMatch(/paper\.tile/);
+it("导出的布局契约包含可选的正整数纸张平铺尺寸", () => {
+  const layout = JSON.parse(execFileSync("npm", ["run", "--silent", "schema", "--", "--only", "layout"],
+    {cwd: ROOT, encoding: "utf8"}));
+  const paper = layout.properties.canvas.properties.paper;
+  expect(paper.required).not.toContain("tile");
+  expect(paper.properties.tile.required).toEqual(["width", "height"]);
+  for (const dimension of ["width", "height"]) {
+    expect(paper.properties.tile.properties[dimension]).toMatchObject({type: "integer", exclusiveMinimum: 0});
+  }
 });

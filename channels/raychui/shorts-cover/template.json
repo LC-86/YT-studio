@@ -3,8 +3,8 @@
   "canvas": { "w": 1080, "h": 1920 },
   "fonts": { "headline": "../thumbnail/Anton-Regular.ttf", "antonCap": 0.859375 },
   "prompt": {
-    "template": "生图提示词模板.md",
-    "expressions": "../thumbnail/生图提示词模板.md",
+    "template": "prompt-template.txt",
+    "expressions": "../thumbnail/expressions.json",
     "reference": "../thumbnail/zig-bold-base.png"
   },
   "colors": {

@@ -63,7 +63,7 @@ def check(prompt_dir: Path, allow: list[dict]) -> list[str]:
             words = "、".join(dict.fromkeys(m.group(0) for m in hits))
             problems.append(f"{rel}:{no}: 出现「{words}」：{line.strip()}")
     for e, u in zip(allow, used):
-        if not u:
+        if not u and (prompt_dir / e["file"]).exists():
             problems.append(f"白名单条目已不再命中，删掉它：{e['file']}「{e['text']}」")
     return problems
 

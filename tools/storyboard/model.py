@@ -132,9 +132,8 @@ def load_board(path, words):
     end = field(window, "to", "window", float)
     require(0 <= start < end, "window", "起止秒数无效")
     window_paras = paras(window, "window", words.segments)
-    catalog = (STAGE / "zig/CATALOG.md").read_text(encoding="utf-8")
-    mark = chr(96)
-    actions = dict(re.findall(rf"^\| {mark}(\w+){mark} ([^|]+?) *\|", catalog, re.M))
+    catalog = json.loads((STAGE / "zig/actions.json").read_text(encoding="utf-8"))
+    actions = {name: spec["gloss"] for name, spec in catalog.items()}
     units = field(board, "units", "分镜", list)
     require(units, "分镜.units", "至少需要一个讲述单元")
     seen_units, seen_beats = set(), set()

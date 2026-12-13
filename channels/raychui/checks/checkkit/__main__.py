@@ -26,6 +26,11 @@ def main(argv=None) -> None:
     names = sub.add_parser("names", help="检查本期对外文字和数据是否含源视频作者信息")
     names.add_argument("--episode", required=True, type=Path, help="期目录")
 
+    material = sub.add_parser("material", help="纸张、用色、字幕带与窗口三色灯")
+    material.add_argument("--data", required=True, type=Path)
+    images = material.add_mutually_exclusive_group()
+    images.add_argument("--images", type=Path)
+    images.add_argument("--no-images", action="store_true")
     ru = sub.add_parser("rules", help="逐条判定硬规则，打印报告")
     ru.add_argument("--data", required=True, type=Path, help="放 layout.json、route.json、words.json 的目录")
     ru.add_argument("--video", type=Path, help="渲染出的成片（不给就只查数据）")
@@ -55,6 +60,14 @@ def main(argv=None) -> None:
 
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "material":
+            from .material import inspect
+            try:
+                errors = inspect(a.data, a.images, no_images=a.no_images)
+            except (ValueError, KeyError, TypeError, OSError) as err:
+                ap.error(str(err))
+            print("\n".join(errors) or "材质检查通过")
+            sys.exit(int(bool(errors)))
         if a.cmd == "rules":
             if a.full_compare and not a.video:
                 ap.error("--full-compare 需要 --video")

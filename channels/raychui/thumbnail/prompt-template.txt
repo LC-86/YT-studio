@@ -1,0 +1,41 @@
+Create a YouTube thumbnail BACKGROUND, 16:9 landscape, final size 1280x720 pixels.
+ABSOLUTELY NO TEXT: no letters, no numbers, no words anywhere, including on objects, cards, screens and books. Headlines, a red badge, small labels and official logos will be added later in software into the empty areas described below, so those areas must stay plain paper.
+
+REFERENCE: Image 1 shows the channel character ZIG. Copy the character design and the drawing style exactly: same face, hair, glasses, teeth, shirt, line weight, white sticker border with black hard shadow, flat fills. Do NOT copy its layout, pose, size or position: this thumbnail has its own layout, described under LAYOUT.
+
+CHARACTER - ZIG (must not change):
+- a deliberately scrappy, slightly satirical doodle of a person, in the spirit of a "draw yourself badly" portrait: big round head, no nose;
+- a huge tangle of scribbled curly hair made of loose loops, with sharp zigzag spikes on top and one long straight stray line sticking out to the upper right;
+- big perfectly round black-framed glasses with small solid black dot eyes;
+- a wide mouth that ALWAYS shows two big square white buck teeth, whatever the expression;
+- big C-shaped ears on both sides;
+- a collared shirt with a pointed collar and THREE round white buttons down the front;
+- white glove-like cartoon hands; when legs show, simple black trousers and chunky black shoes in the same doodle style.
+
+LINE STYLE - BOLD STICKER LOOK (Zig AND every drawn object):
+- Bold, even black outlines, exactly as thick as in Image 1. Everything must still read clearly when the whole image is shrunk to 168 px wide.
+- HAIR: fill the gaps between the hair loops with solid black, so the hair reads as one big heavy black mass.
+- SHIRT: saturated coral (#FE8059), flat fill.
+- Flat color fills only. No crayon or pencil grain, no halftone, no gradients, no soft shadows, no 3D rendering, no photos.
+- STICKERS: Zig and each drawn object are die-cut stickers: a thick white outline (about 14-18 px) around the outer silhouette plus a solid black hard drop shadow (no blur) offset down and to the right. Things Zig holds share his sticker; separate objects are separate stickers.
+
+PAPER: warm off-white paper (#FEF8EF) as the whole background. {{PAPER}}
+
+RED BLOB: {{RED_BLOB}}
+
+LAYOUT:
+{{SKELETON}}
+
+ZIG'S ACTION AND POSE: {{ACTION}}
+
+EXPRESSION: {{EXPRESSION}}
+
+SYMBOLS (story objects, hand-drawn in the same sticker style): {{SYMBOLS}}
+
+EMPTY AREAS FOR LOGOS AND LABELS: {{LOGO_SLOTS}}
+
+ALWAYS: the bottom-right corner (x 1130-1280, y 650-720) is covered by a video-length label on YouTube, so only shirt, paper, white border or red blob may be there: no face, no hands, no symbol. Keep every important thing at least 16 px from the image edges.
+
+COLORS: only off-white paper, near-black #141414, white, saturated coral #FE8059 and YouTube red #FF0000, plus the faint grid lines and pale tan tape that belong to the paper. Screens and dark objects use near-black #141414.
+
+DO NOT INCLUDE: any text, letters or numbers (the only allowed marks are question marks, exclamation marks, check marks, crosses, arrows and motion lines when SYMBOLS asks for them); official logos or brand marks of any kind (they are added later); a nose on Zig; people other than Zig; a background scene or room; frames, borders or YouTube interface elements.
