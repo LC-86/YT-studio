@@ -377,7 +377,7 @@
        "id": "z2",
        "action": "slap",
        "facing": "right",
-       "at": "P03:advisors-0.15"
+       "at": "P03:debate-0.25"
       },
       {
        "id": "z3",
@@ -389,7 +389,7 @@
      "visuals": [
       {
        "id": "S2-wf1",
-       "what": "工作流 01 专家智囊团档案卡（垫牛皮纸）",
+       "what": "工作流 01 专家智囊团档案卡（垫牛皮纸 + 官方 Grok Bot 彩色图标）",
        "change": "出场",
        "how": "滑入",
        "at": "P03:First,+0.12",
@@ -400,11 +400,11 @@
       },
       {
        "id": "S2-wf1-ticks",
-       "what": "手绘青绿括号与打勾标出三项玩法",
+       "what": "手绘青绿括号与打勾（念完 debate room 落勾）",
        "change": "出场",
        "how": "画出",
-       "at": "P03:advisors-0.06",
-       "dur": 0.95,
+       "at": "P03:debate-0.15",
+       "dur": 1.05,
        "trigger": "z2",
        "asset": "新做：青绿手绘括号勾",
        "note": "紧贴人声卡点"

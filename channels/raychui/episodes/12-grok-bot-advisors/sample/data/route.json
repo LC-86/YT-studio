@@ -1107,12 +1107,12 @@
     "action": "point",
     "facing": "right",
     "start": 17.38,
-    "end": 19.31
+    "end": 21.77
    },
    {
     "action": "slap",
     "facing": "right",
-    "start": 19.31,
+    "start": 21.77,
     "end": 24.8
    },
    {

@@ -112,10 +112,10 @@
      "type": "image",
      "id": "S1-msg0",
      "src": "episodes/12-grok-bot-advisors/assets/internMsg0.png",
-     "x": 323,
+     "x": 312,
      "y": 291,
-     "width": 388.0,
-     "height": 75.4,
+     "width": 402.0,
+     "height": 75.9,
      "rotate": -1.5,
      "show": [
       {
@@ -146,10 +146,10 @@
      "type": "image",
      "id": "S1-msg1",
      "src": "episodes/12-grok-bot-advisors/assets/internMsg1.png",
-     "x": 323,
+     "x": 312,
      "y": 338,
-     "width": 388.0,
-     "height": 75.4,
+     "width": 402.0,
+     "height": 75.9,
      "rotate": -1.5,
      "show": [
       {
@@ -180,10 +180,10 @@
      "type": "image",
      "id": "S1-msg2",
      "src": "episodes/12-grok-bot-advisors/assets/internMsg2.png",
-     "x": 323,
+     "x": 312,
      "y": 385,
-     "width": 388.0,
-     "height": 75.4,
+     "width": 402.0,
+     "height": 75.9,
      "rotate": -1.5,
      "show": [
       {
@@ -263,7 +263,7 @@
      "x": 791,
      "y": 182,
      "width": 465.0,
-     "height": 334.4,
+     "height": 341.0,
      "rotate": 1.7,
      "show": [
       {
@@ -752,12 +752,12 @@
        "draw": {
         "keys": [
          {
-          "t": 19.4,
+          "t": 21.87,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 20.35,
+          "t": 22.92,
           "v": 1.0,
           "ease": "linear"
          }
@@ -766,12 +766,12 @@
        "opacity": {
         "keys": [
          {
-          "t": 19.4,
+          "t": 21.87,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 19.44,
+          "t": 21.91,
           "v": 1.0,
           "ease": "linear"
          }

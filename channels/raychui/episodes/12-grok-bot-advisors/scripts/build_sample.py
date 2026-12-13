@@ -151,6 +151,7 @@ t_seam = round(p2_e + 0.04, 3)
 t_two = w_start(3, "two")
 t_first = w_start(3, "first")
 t_advisors = w_start(3, "advisors")
+t_debate = w_start(3, "debate")
 t_skip = w_start(3, "skip")
 t_second = w_start(3, "second")
 t_evian = w_start(3, "evian")
@@ -227,11 +228,11 @@ win_w = 444.0
 add("internWin", 322, 214, "S1-intern", t=0.40, how="slide", dur_a=0.55, rot=-1.5, scale_w=win_w,
     scale=keys((t_p2, 1.0), (t_p2 + 0.50, 0.95)), style={"transformOrigin": "50% 50%"})
 
-# B02: 聊天窗内 3 条礼貌敷衍回复依次擦出
-msg_w = 388.0
-add("internMsg0", 347, 315, "S1-msg0", t=round(t_yet + 0.12, 3), how="wipe", dur_a=0.45, rot=-1.5, scale_w=msg_w)
-add("internMsg1", 347, 362, "S1-msg1", t=round(t_polite, 3), how="wipe", dur_a=0.45, rot=-1.5, scale_w=msg_w)
-add("internMsg2", 347, 409, "S1-msg2", t=round(t_nods - 0.35, 3), how="wipe", dur_a=0.45, rot=-1.5, scale_w=msg_w)
+# B02: 聊天窗内 3 条礼貌敷衍回复依次擦出（含左侧官方默认白圆脸 Bot 头像）
+msg_w = 402.0
+add("internMsg0", 336, 315, "S1-msg0", t=round(t_yet + 0.12, 3), how="wipe", dur_a=0.45, rot=-1.5, scale_w=msg_w)
+add("internMsg1", 336, 362, "S1-msg1", t=round(t_polite, 3), how="wipe", dur_a=0.45, rot=-1.5, scale_w=msg_w)
+add("internMsg2", 336, 409, "S1-msg2", t=round(t_nods - 0.35, 3), how="wipe", dur_a=0.45, rot=-1.5, scale_w=msg_w)
 
 # B03 (6.80s): 留旧比新——左侧压暗退位 + 右侧 Private Advisory Board 拍落
 add("dimIntern", 322, 214, "S1-intern-dim", rot=-1.5, scale_w=win_w,
@@ -266,9 +267,9 @@ add("dimWf1", 476, 188, "S2-wf1-dim", rot=-1.3, scale_w=506.0,
     opacity=keys((0.0, 0.001), (t_second, 0.001), (t_second + 0.50, 0.34)),
     translateX=keys((t_second, 0.0), (t_second + 0.50, -14.0)))
 
-# 一笔连贯青绿括号+打勾标出三条玩法（严格 1:1 对齐 storyboard verify）
+# 一笔连贯青绿括号+打勾标出三条玩法（延后至念到 debate room 才落勾，吸收审片编导建议）
 bracket_d = "M930 284 Q950 284 950 308 L950 472 Q950 494 930 494 M956 388 L976 406 L1006 370"
-add_path("S2-wf1-ticks", [(bracket_d, round(t_advisors - 0.06, 3), 0.95, 6.0, "#1B6E68")])
+add_path("S2-wf1-ticks", [(bracket_d, round(t_debate - 0.15, 3), 1.05, 6.0, "#1B6E68")])
 
 # 红笔圈出底部 + 3 PICK RULES · WHEN TO SKIP CELEBRITIES（精确居中不压字）
 add_path("S2-wf1-rules", [(ell(706, 526, 214, 25, seed=28), round(t_skip - 0.15, 3), 0.60, 4.8, "#D97757")])
@@ -325,7 +326,7 @@ zig_acts_raw = [
     (t_seam, "walk", "right"),
     (round(t_seam + 1.85, 3), "present", "right"),
     (t_first, "point", "right"),
-    (round(t_advisors - 0.15, 3), "slap", "right"),
+    (round(t_debate - 0.25, 3), "slap", "right"),
     (round(t_skip - 0.20, 3), "think", "right"),
     (t_second, "walk", "left"),
     (round(t_second + 1.10, 3), "flip", "right"),
@@ -494,12 +495,12 @@ sb = {
                     "frame": {"station": "工作流路线图", "camera": "推近", "zigHeightPx": 620, "movedBy": "z1"},
                     "zig": [
                         {"id": "z1", "action": "point", "facing": "right", "at": "P03:First,"},
-                        {"id": "z2", "action": "slap", "facing": "right", "at": "P03:advisors-0.15"},
+                        {"id": "z2", "action": "slap", "facing": "right", "at": "P03:debate-0.25"},
                         {"id": "z3", "action": "think", "facing": "right", "at": "P03:skip-0.20"},
                     ],
                     "visuals": [
-                        {"id": "S2-wf1", "what": "工作流 01 专家智囊团档案卡（垫牛皮纸）", "change": "出场", "how": "滑入", "at": "P03:First,+0.12", "dur": 0.55, "trigger": "z1", "asset": "新做：wf1Kraft.png + wf1Card.png", "note": "T7 牛皮垫纸"},
-                        {"id": "S2-wf1-ticks", "what": "手绘青绿括号与打勾标出三项玩法", "change": "出场", "how": "画出", "at": "P03:advisors-0.06", "dur": 0.95, "trigger": "z2", "asset": "新做：青绿手绘括号勾", "note": "紧贴人声卡点"},
+                        {"id": "S2-wf1", "what": "工作流 01 专家智囊团档案卡（垫牛皮纸 + 官方 Grok Bot 彩色图标）", "change": "出场", "how": "滑入", "at": "P03:First,+0.12", "dur": 0.55, "trigger": "z1", "asset": "新做：wf1Kraft.png + wf1Card.png", "note": "T7 牛皮垫纸"},
+                        {"id": "S2-wf1-ticks", "what": "手绘青绿括号与打勾（念完 debate room 落勾）", "change": "出场", "how": "画出", "at": "P03:debate-0.15", "dur": 1.05, "trigger": "z2", "asset": "新做：青绿手绘括号勾", "note": "紧贴人声卡点"},
                         {"id": "S2-wf1", "what": "红笔圈出底部 3 Pick Rules & When to Skip", "change": "变化", "how": "圈出", "at": "P03:skip-0.15", "dur": 0.60, "trigger": "z3", "asset": "新做：珊瑚手绘圈", "note": "对准 skip celebrity"},
                     ],
                     "sfx": [],
@@ -549,6 +550,7 @@ def used_images(elements):
 
 
 files = sorted({OUT / "graphPaper.png", *(p for st in stations for p in used_images(st["elements"]))})
+files += sorted((OUT.parent / "sources").glob("*.jpg"))
 files += sorted(OUT.glob("*.wav"))
 files += sorted((OUT.parent / "narration").glob("*.wav"))
 (EP / "media.sha256").write_text(
