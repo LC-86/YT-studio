@@ -158,7 +158,7 @@ try {
   browser = await chromium.launch({
     headless: true,
     channel: process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL || (process.platform === "darwin" ? "chromium" : undefined),
-    args: ["--autoplay-policy=no-user-gesture-required"],
+    args: ["--use-mock-keychain", "--autoplay-policy=no-user-gesture-required"],
     slowMo: 120,
   });
   context = await browser.newContext({ viewport, recordVideo: { dir: work } });

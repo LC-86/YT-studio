@@ -10,6 +10,6 @@ export default defineConfig({
   use: {
     headless: true,
     channel: process.env.YT_STUDIO_PLAYWRIGHT_CHANNEL,
-    launchOptions: { args: ["--autoplay-policy=no-user-gesture-required"] },
+    launchOptions: { args: ["--use-mock-keychain", "--autoplay-policy=no-user-gesture-required"] },
   },
 });

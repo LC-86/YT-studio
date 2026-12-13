@@ -24,7 +24,7 @@ export async function cmdMock(pos, opt, { loadChromium }) {
   const channel = opt.channel || '@raychuiai';
 
   const { chromium, devices } = await loadChromium();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, args: ['--use-mock-keychain'] });
   try {
     for (const theme of themes) {
       const open = async (url) => {
