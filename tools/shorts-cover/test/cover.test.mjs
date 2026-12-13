@@ -58,6 +58,12 @@ after(() => done && done());
 
 test('prompt：模板固定段原样照抄，4 个空填上，表情按大写词从表情表取整行', () => {
   const out = execFileSync(process.execPath, [CLI, 'prompt', writeSpec('p1')], { encoding: 'utf8' });
+  assert.equal(crypto.createHash('sha256').update(out).digest('hex'), '399a297351641206e20effe9bc9d2f275a40dac9ecba81851b7361fc269ebf09');
+  for (const expression of ['', 'UNKNOWN']) {
+    const bad = run('prompt', writeSpec('bad', {prompt: {headSide:'left', action:'a', expression, symbol:'s'}}));
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /prompt.expression|UNKNOWN/);
+  }
   assert.match(out, /^Create ONE die-cut STICKER illustration/);
   assert.match(out, /sits toward the left side of the image/);
   assert.match(out, /ACTION: Both hands on cheeks\./);

@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import math
+import tempfile
 import re
 import sys
 import unicodedata
@@ -30,6 +33,8 @@ def load_sentences(path: Path) -> list[dict]:
         raise InputError(f"{path}: 读不出 JSON：{e}") from e
     if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("sentences"), list):
         raise InputError(f"{path}: 不是逐词时间表（要有 \"version\": 1 和 sentences 数组）")
+    if not data["sentences"]:
+        raise InputError("sentences 不能为空")
     problems: list[str] = []
     prev_end = None
     for i, s in enumerate(data["sentences"]):
@@ -39,24 +44,26 @@ def load_sentences(path: Path) -> list[dict]:
         except (KeyError, TypeError, ValueError):
             problems.append(f"{where}：缺 start、end 或 lines")
             continue
-        if end <= start:
+        if not (math.isfinite(end) and 0 <= start < end):
             problems.append(f"{where}：end {end} 不晚于 start {start}")
         if prev_end is not None and start < prev_end - EPS:
             problems.append(f"{where}：start {start} 早于上一句的 end {prev_end}（句子重叠或倒序）")
         prev_end = end
+        if not isinstance(lines, list) or not all(isinstance(line, list) for line in lines):
+            raise InputError(f"{where}：lines 格式错误")
         words = [w for line in lines for w in line]
         if not lines or any(not line for line in lines) or not words:
             problems.append(f"{where}：有空行或没有词")
         last_ws = None
         for j, w in enumerate(words):
             try:
-                ws, we, text = float(w["start"]), float(w["end"]), str(w["text"])
+                ws, we, text = float(w["start"]), float(w["end"]), w["text"]
             except (KeyError, TypeError, ValueError):
                 problems.append(f"{where} 第 {j + 1} 个词：缺 text、start 或 end")
                 continue
-            if not text.strip():
+            if not isinstance(text, str) or not text.strip() or "\n" in text or "\r" in text:
                 problems.append(f"{where} 第 {j + 1} 个词：text 为空")
-            if ws < start - EPS or we > end + EPS:
+            if not math.isfinite(ws) or not math.isfinite(we) or ws < start - EPS or we > end + EPS:
                 problems.append(f"{where} 第 {j + 1} 个词 “{text}”：{ws}–{we} 超出句子 {start}–{end}")
             if we < ws - EPS or (last_ws is not None and ws < last_ws - EPS):
                 problems.append(f"{where} 第 {j + 1} 个词 “{text}”：时间倒序")
@@ -75,7 +82,7 @@ def fmt_time(t: float) -> str:
 
 
 def cue_lines(sentence: dict) -> list[str]:
-    return [" ".join(str(w["text"]).strip() for w in line) for line in sentence["lines"]]
+    return [" ".join(w["text"].strip() for w in line) for line in sentence["lines"]]
 
 
 def to_srt(sentences: list[dict]) -> str:
@@ -141,19 +148,35 @@ def main(argv: list[str] | None = None) -> int:
     try:
         sentences = load_sentences(args.words)
         srt = to_srt(sentences)
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(srt, encoding="utf-8")
-
         # 回读核对：条数、起止时间与输入逐条相同（误差不超过取整的 0.5 毫秒）
-        cues = parse_srt(args.out.read_text(encoding="utf-8"))
+        cues = parse_srt(srt)
         if len(cues) != len(sentences):
             raise InputError(f"回读条数 {len(cues)} ≠ 句数 {len(sentences)}")
         for i, ((a, b, text), s) in enumerate(zip(cues, sentences)):
             if abs(a - float(s["start"])) > 0.0005 + EPS or abs(b - float(s["end"])) > 0.0005 + EPS:
                 raise InputError(f"第 {i + 1} 条回读时间与输入不符")
+            if b <= a:
+                raise InputError("毫秒取整后字幕时长为零")
             if text != "\n".join(cue_lines(s)):
                 raise InputError(f"第 {i + 1} 条回读文字与输入不符")
-    except InputError as e:
+        if args.duration is not None and not (
+            math.isfinite(args.duration) and float(sentences[-1]["end"]) <= args.duration + EPS
+        ):
+            raise InputError("字幕超出成片时长")
+        if args.check_text:
+            same, msg = check_text(sentences, args.check_text)
+            if not same:
+                raise InputError(msg)
+            print(msg)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=args.out.parent, delete=False) as tmp:
+            try:
+                tmp.write(srt.encode("utf-8"))
+                tmp.close()
+                os.replace(tmp.name, args.out)
+            finally:
+                Path(tmp.name).unlink(missing_ok=True)
+    except (InputError, OSError, UnicodeError, OverflowError) as e:
         print(f"错误：{e}", file=sys.stderr)
         return 1
 
@@ -167,19 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  最长一条 {float(longest['end']) - float(longest['start']):.2f} 秒（从 {fmt_time(float(longest['start']))} 起）；"
           f"每条最多 {max_lines} 行，最长一行 {widest} 个字符")
 
-    ok = True
-    if args.duration is not None:
-        last = float(sentences[-1]["end"])
-        if last > args.duration + EPS:
-            print(f"  不通过：最后一条字幕结束于 {last} 秒，超出成片 {args.duration} 秒")
-            ok = False
-        else:
-            print(f"  时长核对：最后一条结束于 {last} 秒，不超出成片 {args.duration} 秒")
-    if args.check_text:
-        same, msg = check_text(sentences, args.check_text)
-        print(f"  文稿核对：{msg}" if same else f"  不通过：{msg}")
-        ok = ok and same
-    return 0 if ok else 1
+    return 0
 
 
 if __name__ == "__main__":

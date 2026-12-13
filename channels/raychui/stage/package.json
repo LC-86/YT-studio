@@ -25,6 +25,7 @@
     "vitest": "5.1.2"
   },
   "scripts": {
+    "schema": "tsx scripts/schema.ts",
     "typecheck": "tsc",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",

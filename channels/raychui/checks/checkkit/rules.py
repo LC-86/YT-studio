@@ -265,7 +265,16 @@ def caption_safe_area(ep: Episode) -> RuleResult:
     return r
 
 
-DATA_RULES = [one_take, camera_follows_zig, reveal_has_trigger, zig_arrives_first, zig_in_frame_reading, paper_layers, caption_safe_area]
+def canvas_aspect_16_9(ep: Episode) -> RuleResult:
+    result = RuleResult("canvas-aspect-16-9", 8, "画布比例 16:9")
+    canvas = ep.layout["canvas"]
+    w, h = canvas["width"], canvas["height"]
+    if h <= 0 or abs(w / h - 16 / 9) >= .01:
+        result.fail(0, ep.duration, f"画布 {w}×{h} 不符合 16:9")
+    return result
+
+
+DATA_RULES = [one_take, camera_follows_zig, reveal_has_trigger, zig_arrives_first, zig_in_frame_reading, paper_layers, caption_safe_area, canvas_aspect_16_9]
 
 
 def check_data(ep: Episode) -> list[RuleResult]:

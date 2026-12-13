@@ -7,6 +7,20 @@ from model import TIERS
 
 PROCESS = {"画出", "擦出", "滑入", "移位", "长大", "序列帧"}
 EPS = 1e-9
+LOOK_HEIGHT_MEDIAN = (570, 660)
+LOOK_EVENTS_PER_MINUTE = (20, 36)
+LOOK_MIN_MODES = 4
+LOOK_MAX_MODE_SHARE = 0.5
+LOOK_MIN_PROCESS_SHARE = 0.5
+LOOK_MIN_TRIGGER_KINDS = 4
+LOOK_MAX_POINT_PRESENT_SHARE = 0.65
+LOOK_SFX_PER_MINUTE = (3, 5)
+LOOK_MIN_SFX_GAP = 1.0
+LOOK_MAX_SFX_GAP = 25.0
+LOOK_MAX_SAME_SFX_PER_MINUTE = 2
+LOOK_SFX_EVENT_RADIUS = 0.3
+LOOK_MAX_SFX_EVENT_SHARE = 0.35
+
 
 
 @dataclass
@@ -94,15 +108,15 @@ def evaluate(board):
         unattributed = [b["id"] for b in moves if b["frame"]["movedBy"] is None]
         values = [
             (f"开头 {stages[0]} 拍，展开 {stages[1]} 拍，收束 {stages[2]} 拍", [] if all(stages) else ids),
-            (f"{density:.2f} 个/分钟（共 {len(visuals)} 个）", [] if 20 <= density <= 36 else ids),
+            (f"{density:.2f} 个/分钟（共 {len(visuals)} 个）", [] if LOOK_EVENTS_PER_MINUTE[0] <= density <= LOOK_EVENTS_PER_MINUTE[1] else ids),
             (f"最少 {variety} 种/分钟，最多 {dominant:.1%}",
-             [] if variety >= 4 and dominant <= 0.5 else ids),
-            (f"{process:.1%}", [] if process >= 0.5 else ids),
+             [] if variety >= LOOK_MIN_MODES and dominant <= LOOK_MAX_MODE_SHARE else ids),
+            (f"{process:.1%}", [] if process >= LOOK_MIN_PROCESS_SHARE else ids),
             (f"{changes} 处", [] if changes >= 3 else ids),
-            (f"{len(counts)} 种，指与展示 {pointing:.1%}", [] if len(counts) >= 4 and pointing <= 0.65 else ids),
+            (f"{len(counts)} 种，指与展示 {pointing:.1%}", [] if len(counts) >= LOOK_MIN_TRIGGER_KINDS and pointing <= LOOK_MAX_POINT_PRESENT_SHARE else ids),
             sound_result(entries(beats, "sfx"), visuals, start, end, ids),
             (("、".join(f"{bid} {height:g} 像素" for height, bid in heights) or "0 处停住"),
-             [bid for height, bid in heights if not 570 <= height <= 660]),
+             [bid for height, bid in heights if not LOOK_HEIGHT_MEDIAN[0] <= height <= LOOK_HEIGHT_MEDIAN[1]]),
             (f"{len(moves)} 次移动，{len(unattributed)} 次缺引出动作", unattributed),
         ]
         for result, (value, failures) in zip(results, values):
@@ -122,14 +136,14 @@ def sound_result(sounds, visuals, start, end, ids):
     gaps = [b - a for a, b in zip(times, times[1:])]
     longest = max([times[0] - start, end - times[-1], *gaps]) if times else end - start
     repeated = 0
-    voiced = fraction(sum(any(abs(v["time"] - t) <= 0.3 + EPS for t in times)
+    voiced = fraction(sum(any(abs(v["time"] - t) <= LOOK_SFX_EVENT_RADIUS + EPS for t in times)
                           for v, _ in visuals), len(visuals))
     failures = []
-    if not (len(tiers) == 2 and 3 <= rate <= 5 and heavy <= 2.5 and longest <= 25 + EPS
-            and voiced <= 0.35):
+    if not (len(tiers) == 2 and LOOK_SFX_PER_MINUTE[0] <= rate <= LOOK_SFX_PER_MINUTE[1] and heavy <= 2.5 and longest <= LOOK_MAX_SFX_GAP + EPS
+            and voiced <= LOOK_MAX_SFX_EVENT_SHARE):
         failures.extend(ids)
     for (a, aid), (b, bid) in pairs:
-        if b["time"] - a["time"] < 1 - EPS or a["src"] == b["src"]:
+        if b["time"] - a["time"] < LOOK_MIN_SFX_GAP - EPS or a["src"] == b["src"]:
             failures.extend([aid, bid])
     for sound, bid in sounds:
         low, high = TIERS[sound["tier"]]
@@ -140,7 +154,7 @@ def sound_result(sounds, visuals, start, end, ids):
         for i, at in enumerate(file_times):
             stop = bisect_left(file_times, at + 60)
             repeated = max(repeated, stop - i)
-            if stop - i > 2:
+            if stop - i > LOOK_MAX_SAME_SFX_PER_MINUTE:
                 failures.extend(bid for _, bid in marks[i:stop])
     levels = "、".join(f"{s['tier']} {s['relDb']:g} dB" for s, _ in sounds) or "无"
     minimum = f"{min(gaps):.2f} 秒" if gaps else "无相邻音效"

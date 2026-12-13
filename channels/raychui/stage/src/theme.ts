@@ -13,6 +13,9 @@ export const frameScale = (route: {frame?: {width: number; height: number}}): nu
 export const PALETTE = {
   paper: "#FAF6EC",
   ink: "#1A1A1A",
+  inkWarm: "#26231F",
+  highlight: "#FFD23F",
+  bannerRed: "#B23A2B",
   navy: "#1B2A4A",
   navySoft: "#24345A",
   coral: "#D97757",

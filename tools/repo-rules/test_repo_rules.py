@@ -138,3 +138,34 @@ class RepoRulesTest(unittest.TestCase):
             'python3 -m unittest discover -s tools/newtool\n',
         )
         self.run_check(0)
+
+class PolicyTest(unittest.TestCase):
+    def test_policy(self):
+        import runpy
+        scan = runpy.run_path(str(HERE / "check"))["policy_findings"]
+        for file, code in [
+            ("tools/a.js", "chromium.launch({headless:true})"),
+            ("tools/a.ts", "chromium.launch({args:['--use-mock-keychain']})"),
+            ("run.sh", "npx remotion render X"),
+            ("a.js", "os.tmpdir()"),
+            ("a.py", "tempfile.gettempdir()"),
+            ("x.sh", "echo /tmp/secret"),
+            ("tools/a.mjs", "import x from '../../chan" "nels/foo'"),
+            ("tools/a.py", "from chan" "nels.foo import x"),
+            ("channels/raychui/checks/a.py", "import stage.src.x"),
+        ]:
+            with self.subTest(code=code):
+                self.assertTrue(list(scan(Path(file), code)))
+        self.assertFalse(list(scan(Path("a.js"), "chromium.launch({headless:true,args:['--use-mock-keychain']})")))
+        self.assertFalse(list(scan(Path("tools/workdir/a.js"), "os.tmpdir()")))
+
+    def test_thresholds(self):
+        import ast
+        def constants(path):
+            tree = ast.parse(path.read_text())
+            return {node.targets[0].id: ast.literal_eval(node.value) for node in tree.body
+                    if isinstance(node, ast.Assign) and node.targets[0].id.startswith("LOOK_")}
+        storyboard = constants(HERE.parent / "storyboard/criteria.py")
+        checks = constants(HERE.parents[1] / "channels/raychui/checks/checkkit/criteria.py")
+        self.assertGreaterEqual(len(storyboard), 13)
+        self.assertEqual(storyboard, {key: checks[key] for key in storyboard})

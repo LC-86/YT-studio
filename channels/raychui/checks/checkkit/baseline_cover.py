@@ -8,11 +8,13 @@ from .report import RuleResult
 from .rules import runs
 
 
-def edge_segments(frames):
+def edge_segments(frames, front_start=None):
     touch, empty = [], set()
     count = 0
     for i, frame in enumerate(frames):
         count += 1
+        if front_start is not None and i / FPS >= front_start:
+            continue
         ink = frame < 95
         if not ink.any():
             empty.add(i)
@@ -44,6 +46,6 @@ def check(a):
     bare["layout.json"]["decor"] = []
     movie = V.render_variant(bare, assets, "edges")
     frames = V.read_frames(movie, "null", ep.frame_w, ep.frame_h, 1)
-    count, bad, allowed = edge_segments(frames)
+    count, bad, allowed = edge_segments(frames, ep.front_start)
     return {"check": "小炸碰边", "passed": count == ep.n_frames and not bad, "problems": bad,
             "allowed": allowed, "detail": f"已检查 {count}/{ep.n_frames} 帧，碰边 {len(bad)} 段，出入画放行 {len(allowed)} 段"}

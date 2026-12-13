@@ -24,6 +24,7 @@ const fail = (msg: string): never => {
 const main = async () => {
   const {values: a} = parseArgs({
     options: {
+      "allow-software-chrome": {type: "boolean"},
       data: {type: "string"},
       assets: {type: "string"},
       out: {type: "string"},
@@ -34,6 +35,10 @@ const main = async () => {
       "zig-cache": {type: "string"},
     },
   });
+  if (process.env.RAYCHUI_RENDER_CHROME_MODE === "chrome-for-testing" &&
+      !process.env.VITEST && !a["allow-software-chrome"]) {
+    fail("软件 Chrome 需显式指定 --allow-software-chrome");
+  }
   if (!a.data || !a.out) fail("用法：npm run render -- --data <数据目录> --out <输出.mp4> [--assets <素材根>]");
   const dataDir = path.resolve(a.data as string);
   const out = path.resolve(a.out as string);

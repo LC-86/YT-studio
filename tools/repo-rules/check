@@ -89,6 +89,36 @@ def fixture_flags(path, source):
     return allowed
 
 
+def policy_findings(path, source):
+    js = path.suffix in {".ts", ".tsx", ".mjs", ".js"}
+    code = strip_comments(source, JS_COMMENTS if js else HASH_COMMENTS)
+    name = path.as_posix()
+    test = bool(TEST_NAME.fullmatch(path.name) or {"test", "tests", "fixtures", "e2e"} & set(path.parts))
+    if js:
+        for m in re.finditer(r"\bchromium\s*\.\s*launch\s*\(", code):
+            depth = 1
+            for token in re.finditer(QUOTED + r"|[()]", code[m.end():]):
+                depth += (token[0] == "(") - (token[0] == ")")
+                if not depth:
+                    break
+            options = code[m.end():m.end()+token.start()] if not depth else ""
+            if not (re.search(r"""\bheadless['"]?\s*:\s*true\b""", options)
+                    and re.search(r"""['"]--use-mock-keychain['"]""", options)):
+                yield code.count("\n", 0, m.start()) + 1, "chromium.launch 需要 headless: true 和 --use-mock-keychain"
+    checks = []
+    if not test:
+        checks.append((r"\bnpx\s+remotion\s+render\b", "请走底座渲染"))
+        if not name.startswith("tools/workdir/"):
+            checks.append((r"(?<![\w./-])/[t]mp/|\b(?:os\.tmpdir|tempfile\.gettempdir)\s*\(", "请使用工作目录"))
+    if name.startswith("tools/"):
+        checks.append((r"\b(?:from|import|require)\s*\(?\s*[\"'`]?[^\s\"'`]*?\bchannels[./]", "工具禁止导入 channels"))
+    if name.startswith("channels/raychui/checks/"):
+        checks.append((r"\b(?:from|import|require)\s*\(?\s*[\"'`]?[^\s\"'`]*?\bstage[./]src\b", "检查器禁止导入 stage/src"))
+    for pattern, reason in checks:
+        for match in re.finditer(pattern, code):
+            yield code.count("\n", 0, match.start()) + 1, f"{reason}（{match[0]}）"
+
+
 def check(root):
     allow = json.loads((HERE / "allow.json").read_text(encoding="utf-8"))
     tests = {}
@@ -110,6 +140,11 @@ def check(root):
             source = full_path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        lines = source.split("\n")
+        for line, reason in policy_findings(path, source):
+            if any(entry["file"] == path.as_posix() and entry["text"] in lines[line - 1] for entry in allow):
+                continue
+            findings.append((path, line, reason))
         if not any(word in source for word in ("playwright", "pause", "headless")):
             continue
         lines = source.split("\n")

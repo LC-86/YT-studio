@@ -41,10 +41,15 @@ class CheckPrompts(unittest.TestCase):
         self.assertEqual(rc, 1, out)
         self.assertIn("optional/样例.md:4: 出现「录屏」", out)
 
+    def test_pruned(self):
+        for folder in ("missing", "ok"):
+            self.assertEqual(run(FIX / folder, "--allow", FIX / "allowed" / "allow.json")[0], 0)
+
     def test_stale_allow_entry_fails(self):
-        rc, out = run(FIX / "ok", "--allow", FIX / "allowed" / "allow.json")
-        self.assertEqual(rc, 1, out)
-        self.assertIn("白名单条目已不再命中", out)
+        import check_prompts
+        problems = check_prompts.check(FIX / "ok", [{"file": "07-样例.md", "text": "stale"}])
+        self.assertIn("白名单条目已不再命中", problems[0])
+
 
 
 if __name__ == "__main__":
