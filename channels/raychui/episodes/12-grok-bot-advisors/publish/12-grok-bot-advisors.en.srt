@@ -1,0 +1,1142 @@
+1
+00:00:00,030 --> 00:00:02,390
+Everyone has the exact same AI models
+today.
+
+2
+00:00:02,570 --> 00:00:05,740
+Yet most people still get polite,
+middle-of-the-road advice that just
+
+3
+00:00:05,740 --> 00:00:06,300
+nods along.
+
+4
+00:00:06,790 --> 00:00:10,460
+Here is how to turn world-class
+experts into your private Grok Bot
+
+5
+00:00:10,460 --> 00:00:13,660
+advisory board — and build bots that
+actually push back.
+
+6
+00:00:14,120 --> 00:00:17,200
+Today we are walking through two
+practical workflows.
+
+7
+00:00:17,380 --> 00:00:21,400
+First, turning proven experts into
+advisors, daily coaches, and a
+
+8
+00:00:21,400 --> 00:00:24,860
+two-expert debate room — along with
+how to pick the right ones and when
+
+9
+00:00:24,860 --> 00:00:26,620
+to skip celebrity bots altogether.
+
+10
+00:00:26,870 --> 00:00:30,680
+Second, turning your own taste into a
+bot using the Evian philosophy.
+
+11
+00:00:31,180 --> 00:00:33,960
+Why does normal AI advice feel so
+mushy?
+
+12
+00:00:34,140 --> 00:00:37,040
+Think of it like hiring a polite
+generalist intern.
+
+13
+00:00:37,300 --> 00:00:41,940
+Ask for feedback, and they smile,
+nod, and list pros and cons for both
+
+14
+00:00:41,940 --> 00:00:42,500
+sides.
+
+15
+00:00:42,830 --> 00:00:46,140
+A real specialist walks in with
+written standards and tells you
+
+16
+00:00:46,140 --> 00:00:47,620
+straight where your plan breaks.
+
+17
+00:00:48,330 --> 00:00:50,990
+That gap shows up fast in real
+business work.
+
+18
+00:00:51,160 --> 00:00:55,260
+Once a team drops AI into a company,
+the real question is not how cool the
+
+19
+00:00:55,260 --> 00:00:55,740
+tools look.
+
+20
+00:00:55,850 --> 00:00:59,440
+It is business impact: how does this
+actually grow revenue, shape a
+
+21
+00:00:59,440 --> 00:01:02,280
+business model, or hold up in a
+client negotiation?
+
+22
+00:01:02,420 --> 00:01:04,950
+Without that, AI tools are just shiny
+toys.
+
+23
+00:01:05,520 --> 00:01:09,020
+For business offers and client
+acquisition, one of the sharpest
+
+24
+00:01:09,020 --> 00:01:11,660
+public playbooks belongs to Alex
+Hormozi.
+
+25
+00:01:11,820 --> 00:01:16,060
+He started by building gyms, cracked
+a repeatable system for pricing and
+
+26
+00:01:16,060 --> 00:01:19,520
+getting customers, grew his companies
+past a hundred million dollars a
+
+27
+00:01:19,520 --> 00:01:23,250
+year, and runs a YouTube channel with
+over four million subscribers
+
+28
+00:01:23,410 --> 00:01:24,820
+teaching founders how to scale.
+
+29
+00:01:25,350 --> 00:01:28,920
+What if you could put that exact
+playbook on call inside Grok Bot?
+
+30
+00:01:29,670 --> 00:01:34,300
+You can start with a bot-building
+MetaBot called dr eggbot v2, created
+
+31
+00:01:34,300 --> 00:01:35,340
+by Lauren Tan.
+
+32
+00:01:35,590 --> 00:01:39,280
+Tell it you want an Alex Hormozi
+business advisor bot, and it will not
+
+33
+00:01:39,280 --> 00:01:40,870
+blindly spit out a prompt.
+
+34
+00:01:40,980 --> 00:01:44,060
+First, it asks clarifying questions
+about your goals, your boundaries,
+
+35
+00:01:44,300 --> 00:01:47,440
+and which parts of Hormozi's thinking
+framework the bot should enforce.
+
+36
+00:01:47,980 --> 00:01:51,320
+Now watch what happens when that bot
+hits a real negotiation.
+
+37
+00:01:51,580 --> 00:01:55,480
+In one reported case, a consultant
+had just wrapped up a meeting with a
+
+38
+00:01:55,480 --> 00:01:57,830
+client team over a new revenue-share
+deal.
+
+39
+00:01:58,330 --> 00:02:00,150
+Neither side could agree on the
+split.
+
+40
+00:02:00,540 --> 00:02:02,790
+Push too hard and you scare the
+client off.
+
+41
+00:02:03,060 --> 00:02:05,360
+Give too much and your own team gets
+burned.
+
+42
+00:02:05,840 --> 00:02:09,820
+So the consultant fed the meeting
+notes into the Hormozi bot and asked
+
+43
+00:02:09,820 --> 00:02:11,870
+how to structure the next
+counteroffer.
+
+44
+00:02:12,410 --> 00:02:16,120
+Instead of giving vague pep-talk
+tips, the bot pulled straight from
+
+45
+00:02:16,120 --> 00:02:19,370
+Hormozi's classic book, $100M Offers.
+
+46
+00:02:19,610 --> 00:02:23,440
+The core rule is blunt: if you are
+selling standardized labor — just
+
+47
+00:02:23,440 --> 00:02:26,700
+writing code or doing basic
+implementation — you are stuck at the
+
+48
+00:02:26,700 --> 00:02:27,580
+going market rate.
+
+49
+00:02:28,170 --> 00:02:31,400
+Anyone can replace you, so your cut
+always hits a ceiling.
+
+50
+00:02:31,880 --> 00:02:35,660
+To break past market rates, you have
+to repackage the deal around two
+
+51
+00:02:35,660 --> 00:02:36,170
+things.
+
+52
+00:02:36,340 --> 00:02:40,160
+First, take away the client's biggest
+operational headaches and their risk
+
+53
+00:02:40,160 --> 00:02:41,030
+of losing money.
+
+54
+00:02:41,160 --> 00:02:44,780
+Second, let them get the business
+result they actually want without
+
+55
+00:02:44,780 --> 00:02:47,130
+having to manage every moving piece
+themselves.
+
+56
+00:02:47,620 --> 00:02:51,720
+Looking at the meeting notes, the bot
+spotted the bottleneck immediately.
+
+57
+00:02:52,170 --> 00:02:55,690
+Under the old terms, the consultant
+looked like a replaceable tech
+
+58
+00:02:55,800 --> 00:02:56,400
+contractor.
+
+59
+00:02:56,580 --> 00:02:58,660
+So it rewrote the offer in two moves.
+
+60
+00:02:58,870 --> 00:03:02,520
+Move one: keep the fixed fee flat,
+and tie the higher revenue share
+
+61
+00:03:02,520 --> 00:03:06,790
+strictly to crossing a sales
+threshold — say 30% up to a baseline,
+
+62
+00:03:07,060 --> 00:03:09,220
+and 40% only on revenue above it.
+
+63
+00:03:09,620 --> 00:03:13,560
+Until the client actually makes
+money, they pay nothing extra — zero
+
+64
+00:03:13,560 --> 00:03:14,300
+added risk.
+
+65
+00:03:15,390 --> 00:03:19,000
+Move two: take over the painful
+growth work the client dreaded —
+
+66
+00:03:19,110 --> 00:03:23,200
+running marketing tests, reactivating
+dormant leads, and tracking monthly
+
+67
+00:03:23,200 --> 00:03:23,710
+revenue.
+
+68
+00:03:23,910 --> 00:03:26,960
+With those two changes, the role
+flips from "person who writes your
+
+69
+00:03:26,960 --> 00:03:31,230
+code" to "person who brings in your
+revenue" — making a higher split look
+
+70
+00:03:31,330 --> 00:03:33,240
+completely fair, even like a bargain.
+
+71
+00:03:33,420 --> 00:03:37,080
+And the bot even added a sanity
+check: know your backup option, and
+
+72
+00:03:37,080 --> 00:03:39,940
+do not blow up a strong partnership
+over 10%.
+
+73
+00:03:40,440 --> 00:03:44,360
+Notice what makes an expert bot
+different from everyday AI chat.
+
+74
+00:03:44,520 --> 00:03:48,640
+Because it is anchored to a real
+person's operating principles, it has
+
+75
+00:03:48,640 --> 00:03:49,650
+an actual stance.
+
+76
+00:03:49,920 --> 00:03:51,110
+It does not flatter you.
+
+77
+00:03:51,410 --> 00:03:55,460
+It flags blind spots against a strict
+bar, and even if you do not take
+
+78
+00:03:55,460 --> 00:03:58,880
+every suggestion, walking into a
+tough decision with a sharp second
+
+79
+00:03:58,880 --> 00:04:01,320
+opinion changes your confidence
+completely.
+
+80
+00:04:02,000 --> 00:04:04,630
+Most people watching this aren't
+subscribed yet.
+
+81
+00:04:04,850 --> 00:04:07,160
+If you want the next breakdown, it's
+one click.
+
+82
+00:04:07,780 --> 00:04:11,230
+Now, chatting with one expert bot is
+only step one.
+
+83
+00:04:11,400 --> 00:04:15,080
+Pair it with two built-in Grok Bot
+features, and two much stronger
+
+84
+00:04:15,080 --> 00:04:16,890
+workflows unlock right away.
+
+85
+00:04:17,380 --> 00:04:20,400
+The first extension is turning an
+expert into a scheduled
+
+86
+00:04:20,400 --> 00:04:21,620
+accountability coach.
+
+87
+00:04:21,800 --> 00:04:25,340
+Say you want to build a new daily
+habit, so you build a bot around
+
+88
+00:04:25,340 --> 00:04:27,930
+James Clear, the author of Atomic
+Habits.
+
+89
+00:04:28,480 --> 00:04:32,650
+Think about what happens when you ask
+ordinary AI how to build a habit.
+
+90
+00:04:32,910 --> 00:04:37,280
+It hands you five neat bullet points,
+you close the tab, and two days later
+
+91
+00:04:37,280 --> 00:04:38,420
+you forget the whole thing.
+
+92
+00:04:38,840 --> 00:04:42,840
+Inside Grok Bot, you can tell that
+James Clear bot to set a daily
+
+93
+00:04:42,840 --> 00:04:43,460
+routine.
+
+94
+00:04:43,750 --> 00:04:47,400
+Every morning at eight, it messages
+you first: "Morning — did you read
+
+95
+00:04:47,400 --> 00:04:47,790
+today?"
+
+96
+00:04:48,220 --> 00:04:51,620
+Then it uses the Atomic Habits
+playbook to help you tweak your
+
+97
+00:04:51,620 --> 00:04:53,860
+environment or shrink the next step.
+
+98
+00:04:54,250 --> 00:04:58,180
+It stops acting like a passive search
+box and starts working like a coach
+
+99
+00:04:58,180 --> 00:04:59,110
+checking your reps.
+
+100
+00:04:59,810 --> 00:05:03,100
+The second extension uses Grok Bot's
+group chat feature.
+
+101
+00:05:03,310 --> 00:05:06,580
+Put two experts with completely
+different worldviews into the same
+
+102
+00:05:06,580 --> 00:05:09,190
+room, and throw your toughest dilemma
+in the middle.
+
+103
+00:05:09,730 --> 00:05:13,470
+Take a classic fork in the road that
+builders run into all the time.
+
+104
+00:05:13,800 --> 00:05:17,730
+Option A: accept a custom software
+project for one client.
+
+105
+00:05:17,970 --> 00:05:22,200
+You get a solid upfront deposit and
+quick cash flow, but it eats up your
+
+106
+00:05:22,200 --> 00:05:22,760
+calendar.
+
+107
+00:05:22,950 --> 00:05:27,120
+Option B: turn it down and pour all
+that time into your own independent
+
+108
+00:05:27,120 --> 00:05:28,170
+AI product.
+
+109
+00:05:28,540 --> 00:05:31,670
+No instant money, but way more upside
+if it takes off.
+
+110
+00:05:32,190 --> 00:05:36,040
+In a real test of this setup, a
+builder dropped that exact choice
+
+111
+00:05:36,040 --> 00:05:40,780
+into a group chat with two bots: an
+Alex Hormozi bot on one side, and a
+
+112
+00:05:40,780 --> 00:05:43,960
+Naval Ravikant bot on the other —
+modeled on the Silicon Valley
+
+113
+00:05:43,960 --> 00:05:47,610
+investor famous for warning people
+not to just rent out their time.
+
+114
+00:05:48,090 --> 00:05:49,840
+The sparks started immediately.
+
+115
+00:05:49,950 --> 00:05:53,170
+The Hormozi bot backed Option A —
+with guardrails.
+
+116
+00:05:53,310 --> 00:05:56,840
+Someone willing to pay you right now
+is the cheapest, cleanest market
+
+117
+00:05:56,840 --> 00:05:58,170
+validation you can get.
+
+118
+00:05:58,390 --> 00:06:01,480
+Take the cash to fund your own
+product, keep your weekly hours
+
+119
+00:06:01,480 --> 00:06:04,670
+capped, and make sure the custom
+pieces can be reused later.
+
+120
+00:06:05,060 --> 00:06:09,020
+Building alone in a vacuum for
+nobody, it argued, costs way more
+
+121
+00:06:09,020 --> 00:06:10,200
+than dealing with a client.
+
+122
+00:06:10,660 --> 00:06:12,630
+The Naval bot pushed right back.
+
+123
+00:06:13,040 --> 00:06:17,820
+Doing custom work for a single client
+is still trading your own labor — you
+
+124
+00:06:17,820 --> 00:06:19,290
+are renting out your hours.
+
+125
+00:06:19,790 --> 00:06:22,240
+Even a revenue share only looks like
+ownership.
+
+126
+00:06:22,700 --> 00:06:26,050
+Once the project ends, it stops
+paying you while you sleep.
+
+127
+00:06:26,710 --> 00:06:30,940
+Unless you truly own the code and can
+resell it to everyone else, its rule
+
+128
+00:06:30,940 --> 00:06:35,340
+was simple: say no, and build code or
+media that scales without permission.
+
+129
+00:06:35,820 --> 00:06:39,800
+Then the Hormozi bot fired back at
+the Naval bot: turning away paying
+
+130
+00:06:39,800 --> 00:06:43,700
+customers before you even have
+traffic or distribution is way too
+
+131
+00:06:43,700 --> 00:06:44,410
+idealistic.
+
+132
+00:06:44,910 --> 00:06:48,780
+After watching those two bots tear
+into each other's blind spots, the
+
+133
+00:06:48,780 --> 00:06:51,710
+real breakthrough was not choosing A
+or B at all.
+
+134
+00:06:51,910 --> 00:06:55,520
+It was a third question: if you take
+the client deal, what stays yours
+
+135
+00:06:55,520 --> 00:06:56,670
+when the work is done?
+
+136
+00:06:56,830 --> 00:07:00,480
+Does it leave behind real reputation
+or reusable building blocks that turn
+
+137
+00:07:00,480 --> 00:07:01,510
+into your own asset?
+
+138
+00:07:02,580 --> 00:07:06,240
+Whenever you feel stuck going in
+circles inside your own head, putting
+
+139
+00:07:06,240 --> 00:07:10,300
+two opposing thinkers in one room
+exposes the blind spot fast.
+
+140
+00:07:10,490 --> 00:07:14,660
+Just watch one real catch: in a group
+chat, every bot re-reads the entire
+
+141
+00:07:14,660 --> 00:07:18,800
+conversation before replying, so your
+usage limits burn down fast.
+
+142
+00:07:18,980 --> 00:07:22,560
+Keep debates tight — two sharp rounds
+and a summary — if you are watching
+
+143
+00:07:22,560 --> 00:07:23,090
+your budget.
+
+144
+00:07:24,240 --> 00:07:27,520
+So how do you choose the right
+experts without building a noisy
+
+145
+00:07:27,520 --> 00:07:28,170
+cartoon?
+
+146
+00:07:28,510 --> 00:07:31,140
+Three rules filter out almost every
+bad pick.
+
+147
+00:07:31,640 --> 00:07:34,540
+Rule one: the AI actually has to know
+them.
+
+148
+00:07:34,730 --> 00:07:38,400
+Your expert needs a deep public
+footprint — books, long interviews,
+
+149
+00:07:38,400 --> 00:07:41,740
+and videos — so the model really
+absorbed how they reason during
+
+150
+00:07:41,740 --> 00:07:44,120
+training, not just a few viral
+quotes.
+
+151
+00:07:44,430 --> 00:07:47,570
+Rule two: they need an explicit,
+teachable system.
+
+152
+00:07:47,830 --> 00:07:51,740
+Vague inspiration produces vague
+bots; clear frameworks produce clear
+
+153
+00:07:51,740 --> 00:07:52,250
+advice.
+
+154
+00:07:52,800 --> 00:07:56,680
+Rule three is the one people skip:
+chat with the bot for a few rounds —
+
+155
+00:07:57,130 --> 00:08:00,740
+or study the expert's worldview
+first — and make sure you genuinely
+
+156
+00:08:00,740 --> 00:08:02,350
+respect how they see the world.
+
+157
+00:08:02,880 --> 00:08:05,910
+Otherwise, their advice will just
+feel like static you keep ignoring.
+
+158
+00:08:06,360 --> 00:08:10,120
+If you want a quick starting bench,
+three names pass all three tests
+
+159
+00:08:10,120 --> 00:08:11,400
+right out of the box.
+
+160
+00:08:11,960 --> 00:08:17,200
+For tough negotiations, try former
+FBI negotiator Chris Voss, author of
+
+161
+00:08:17,200 --> 00:08:18,500
+Never Split the Difference.
+
+162
+00:08:18,910 --> 00:08:22,330
+Instead of fighting head-on, he looks
+for the other side's hidden fear,
+
+163
+00:08:22,680 --> 00:08:26,680
+names it out loud first, and uses
+calm questions to guide them toward a
+
+164
+00:08:26,680 --> 00:08:26,960
+deal.
+
+165
+00:08:27,480 --> 00:08:30,230
+For high-stakes decisions, build a
+Charlie Munger bot.
+
+166
+00:08:30,420 --> 00:08:34,120
+His inversion habit forces you to
+list every realistic way a plan could
+
+167
+00:08:34,120 --> 00:08:37,410
+fail before you commit, so you dodge
+avoidable disasters early.
+
+168
+00:08:37,900 --> 00:08:42,120
+And for project post-mortems or
+sharpening your own playbook, try Ray
+
+169
+00:08:42,120 --> 00:08:46,440
+Dalio, author of Principles — great
+for turning messy lessons into clear
+
+170
+00:08:46,440 --> 00:08:48,790
+operating rules you actually follow
+next time.
+
+171
+00:08:49,230 --> 00:08:53,430
+That brings us to the single most
+important boundary of celebrity bots.
+
+172
+00:08:53,840 --> 00:08:58,160
+Remember, an expert bot is still only
+an approximation built from public
+
+173
+00:08:58,160 --> 00:09:02,540
+material — never the real person, and
+never a substitute for licensed
+
+174
+00:09:02,540 --> 00:09:04,790
+legal, medical, or financial advice.
+
+175
+00:09:05,190 --> 00:09:09,120
+Its real job is giving you a fast,
+high-grade second opinion when you
+
+176
+00:09:09,120 --> 00:09:12,630
+step outside your comfort zone or
+want to challenge your own bias.
+
+177
+00:09:13,180 --> 00:09:16,820
+Flip that around, though: if a task
+requires the AI to follow your own
+
+178
+00:09:16,820 --> 00:09:21,000
+rules and standards to the letter, do
+not force a celebrity persona onto
+
+179
+00:09:21,000 --> 00:09:21,270
+it.
+
+180
+00:09:21,470 --> 00:09:25,000
+A strong borrowed personality will
+grab the steering wheel and drift off
+
+181
+00:09:25,000 --> 00:09:25,670
+your rules.
+
+182
+00:09:25,830 --> 00:09:29,780
+For strict execution, design a
+dedicated custom bot and write your
+
+183
+00:09:29,780 --> 00:09:31,190
+own principles line by line.
+
+184
+00:09:31,860 --> 00:09:35,440
+Which brings us to workflow number
+two: turning your own personal taste
+
+185
+00:09:35,440 --> 00:09:36,540
+into a custom bot.
+
+186
+00:09:36,760 --> 00:09:39,880
+Take a problem almost everyone
+dreads — picking a genuinely
+
+187
+00:09:39,880 --> 00:09:42,930
+thoughtful gift for a birthday, a
+holiday, or a client.
+
+188
+00:09:43,450 --> 00:09:46,250
+Start with a quick story called the
+Evian philosophy.
+
+189
+00:09:46,490 --> 00:09:49,960
+Suppose you are hosting an important
+client in your office, and your
+
+190
+00:09:49,960 --> 00:09:51,940
+budget is only a couple of dollars.
+
+191
+00:09:52,140 --> 00:09:55,620
+Spend that on a convenience-store
+coffee, and the client will say a
+
+192
+00:09:55,620 --> 00:09:58,220
+polite thank you and forget it five
+minutes later.
+
+193
+00:09:58,480 --> 00:10:02,200
+Spend the exact same two dollars on a
+chilled bottle of Evian mineral
+
+194
+00:10:02,200 --> 00:10:04,300
+water, and the whole impression
+flips.
+
+195
+00:10:04,490 --> 00:10:07,310
+Suddenly, you look attentive and
+remarkably thoughtful.
+
+196
+00:10:07,850 --> 00:10:10,790
+Why did the exact same budget land so
+much better?
+
+197
+00:10:11,000 --> 00:10:12,890
+Look at the two ladders side by side.
+
+198
+00:10:13,100 --> 00:10:16,490
+Two dollars puts you at the rock
+bottom of the coffee category —
+
+199
+00:10:16,680 --> 00:10:18,160
+generic entry-level stuff.
+
+200
+00:10:18,630 --> 00:10:22,580
+Slide that exact same price line over
+to bottled water, and you just hit
+
+201
+00:10:22,580 --> 00:10:24,650
+the absolute ceiling of the category.
+
+202
+00:10:24,810 --> 00:10:28,620
+That is the rule: on a limited
+budget, never buy an average version
+
+203
+00:10:28,620 --> 00:10:29,820
+of a big category.
+
+204
+00:10:30,080 --> 00:10:34,210
+Drop down into a tiny sub-category
+and buy the undisputed best.
+
+205
+00:10:35,260 --> 00:10:38,880
+Now watch what happens when you
+encode that Evian rule into a gift
+
+206
+00:10:38,880 --> 00:10:39,830
+curator bot.
+
+207
+00:10:39,960 --> 00:10:44,240
+Take a real scenario: a departing
+coworker who keeps a low profile and
+
+208
+00:10:44,240 --> 00:10:47,510
+loves playing pickleball, with a
+budget of about fifteen to thirty
+
+209
+00:10:47,510 --> 00:10:48,170
+dollars.
+
+210
+00:10:48,660 --> 00:10:52,300
+Most people reach straight for the
+obvious picks: a paddle, court shoes,
+
+211
+00:10:52,300 --> 00:10:53,280
+or a gym towel.
+
+212
+00:10:53,430 --> 00:10:56,700
+At twenty or thirty dollars, every
+one of those is cheap entry-level
+
+213
+00:10:56,700 --> 00:11:00,020
+gear — and serious hobbyists are
+picky about their main equipment
+
+214
+00:11:00,020 --> 00:11:00,560
+anyway.
+
+215
+00:11:01,080 --> 00:11:04,780
+Instead, the gift bot followed the
+Evian ladder and sliced one level
+
+216
+00:11:04,780 --> 00:11:08,780
+deeper into a tiny niche most people
+never even think of: a carbon fiber
+
+217
+00:11:08,780 --> 00:11:10,070
+pickleball paddle eraser.
+
+218
+00:11:10,220 --> 00:11:13,600
+Then it picked the flagship top-tier
+brand in that micro-category.
+
+219
+00:11:13,820 --> 00:11:17,520
+Same modest budget, completely
+unexpected, genuinely useful, and
+
+220
+00:11:17,520 --> 00:11:18,810
+unmistakably thoughtful.
+
+221
+00:11:19,490 --> 00:11:23,800
+Every workflow in this video runs on
+Grok Bot, yet the tool itself is not
+
+222
+00:11:23,800 --> 00:11:24,570
+the real edge.
+
+223
+00:11:24,940 --> 00:11:28,560
+Almost everyone has access to the
+exact same models and features.
+
+224
+00:11:29,030 --> 00:11:32,800
+What actually separates your setup
+from everyone else's is the set of
+
+225
+00:11:32,800 --> 00:11:34,680
+thinking principles you put inside.
+
+226
+00:11:35,170 --> 00:11:39,180
+Think about how many great books you
+have read or sharp mental models you
+
+227
+00:11:39,180 --> 00:11:40,600
+have studied over the years.
+
+228
+00:11:40,800 --> 00:11:44,880
+You feel inspired for a weekend, and
+two weeks later, under real pressure,
+
+229
+00:11:45,120 --> 00:11:47,140
+you fall straight back into your old
+habits.
+
+230
+00:11:47,330 --> 00:11:50,460
+Now, you can lock those expert
+frameworks — and your own personal
+
+231
+00:11:50,460 --> 00:11:54,260
+standards — into working bots that
+stay on duty every time a decision
+
+232
+00:11:54,260 --> 00:11:55,190
+lands on your desk.
+
+233
+00:11:55,730 --> 00:11:58,480
+Clever prompt tricks go stale in a
+few months.
+
+234
+00:11:58,950 --> 00:12:02,900
+Clear principles compound into your
+own private AI team across work and
+
+235
+00:12:02,900 --> 00:12:03,590
+daily life.
+
+236
+00:12:04,130 --> 00:12:07,750
+So if you only have five minutes
+today, do not try to build ten bots.
+
+237
+00:12:08,240 --> 00:12:11,580
+Pick one book framework you keep
+forgetting to use — or one personal
+
+238
+00:12:11,580 --> 00:12:15,500
+rule you swear by — put it into a
+single bot, and test it on one real
+
+239
+00:12:15,500 --> 00:12:16,420
+decision this week.
+
+240
+00:12:19,200 --> 00:12:25,490
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+241
+00:12:25,490 --> 00:12:28,970
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+242
+00:12:28,970 --> 00:12:30,036
+See you next time.
