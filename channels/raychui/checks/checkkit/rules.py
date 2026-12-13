@@ -274,7 +274,21 @@ def canvas_aspect_16_9(ep: Episode) -> RuleResult:
     return result
 
 
-DATA_RULES = [one_take, camera_follows_zig, reveal_has_trigger, zig_arrives_first, zig_in_frame_reading, paper_layers, caption_safe_area, canvas_aspect_16_9]
+def opening_frame_v01(ep: Episode) -> RuleResult:
+    from .baseline import FIRST_FRAME_ITEMS_MAX, FIRST_FRAME_FOCUS_MIN, STRUCT_FOCUS_R, opening_metrics
+
+    result = RuleResult("opening-frame-v01", 9, "V01 开场内容与主焦点")
+    count, names, width, _, radius, _, _ = opening_metrics(ep, 0)
+    if count > FIRST_FRAME_ITEMS_MAX:
+        result.fail(0, 0, f"首帧 {count} 件超过 {FIRST_FRAME_ITEMS_MAX} 件：{names}")
+    if width < FIRST_FRAME_FOCUS_MIN * ep.frame_w:
+        result.fail(0, 0, f"首帧最大内容宽 {width:g}px，低于 {FIRST_FRAME_FOCUS_MIN:.1%}")
+    if radius is not None and radius > STRUCT_FOCUS_R:
+        result.fail(0, 0, f"首帧主焦点偏离中心 {radius:.2f}，超过 {STRUCT_FOCUS_R}")
+    return result
+
+
+DATA_RULES = [one_take, camera_follows_zig, reveal_has_trigger, zig_arrives_first, zig_in_frame_reading, paper_layers, caption_safe_area, canvas_aspect_16_9, opening_frame_v01]
 
 
 def check_data(ep: Episode) -> list[RuleResult]:

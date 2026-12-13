@@ -38,3 +38,25 @@ class Publish(unittest.TestCase):
             words.write_text(json.dumps({"sentences": [{"lines": [[{"text": "Open"}, {"text": "AI"}]]}]}))
             srt.write_text("1\n00:00:00,000 --> 00:00:01,000\nopen\nAI")
             self.assertEqual(len(list(residuals(mapping, words, srt))), 2)
+
+
+class Schema(unittest.TestCase):
+    def test_cli(self):
+        import subprocess
+        import sys
+        schema = json.loads(subprocess.check_output(
+            [sys.executable, Path(__file__).with_name("check_publish.py"), "--schema"]))
+        self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+        self.assertEqual(schema["type"], "object")
+        self.assertEqual(set(schema["required"]), {"titles", "description", "tags"})
+        p = schema["properties"]
+        self.assertEqual(set(p), set("titles mainKeyword properNoun description chapters hashtags tags shorts".split()))
+        titles, mapping = p["titles"]["oneOf"]
+        self.assertEqual(mapping["required"], list("ABC"))
+        self.assertEqual((titles["minItems"], titles["maxItems"]), (3, 3))
+        self.assertEqual(titles["items"]["oneOf"][0]["maxLength"], 55)
+        self.assertEqual(p["description"]["maxLength"], 5000)
+        self.assertEqual(p["chapters"]["minItems"], 3)
+        self.assertEqual((p["hashtags"]["minItems"], p["hashtags"]["maxItems"]), (3, 5))
+        self.assertEqual(p["tags"]["items"]["maxLength"], 500)
+        self.assertEqual(p["shorts"]["oneOf"][0]["oneOf"][0]["maxLength"], 70)

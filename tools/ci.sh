@@ -293,6 +293,7 @@ stage() {
 repo_rules() {
   tools/githooks/install
   tools/repo-rules/check
+  python3 -B tools/repo-rules/check_docs.py
   python3 -B -m unittest discover -s tools/repo-rules
   tools/verify/verify check-map
   python3 -B -m unittest discover -s tools/verify

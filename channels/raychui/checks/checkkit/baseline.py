@@ -128,7 +128,7 @@ def layout_structure(img: np.ndarray, zig: tuple | None) -> dict:
     items = [{"box": [int(v) for v in b], "zig": is_zig(b), "cx": (b[0] + b[2]) / 2, "cy": (b[1] + b[3]) / 2} for b in big]
     content = [i for i in items if not i["zig"]]
     focus = max(content, key=lambda i: _area(i["box"])) if content else None
-    focus_r = None if focus is None else float(np.hypot((focus["cx"] - W / 2) / (W / 2), (focus["cy"] - H / 2) / (H / 2)))
+    focus_r = None if focus is None else focus_radius(focus["cx"], focus["cy"], W, H)
     parent = list(range(len(items)))
 
     def root(i):
@@ -175,25 +175,14 @@ def layout_structure(img: np.ndarray, zig: tuple | None) -> dict:
             "detail": "；".join(bits)}
 
 
-def cmd_first_frame(a) -> dict:
-    """三头都管：第 0 帧不堆（上限）；整期开场也不空（下限），还要有布局结构。
+def focus_radius(x, y, width, height):
+    return float(np.hypot((x - width / 2) / (width / 2), (y - height / 2) / (height / 2)))
 
-    上限：第 0 帧镜头取景里已经摆着多少件东西（按展开后的最底层元素数：一行字、一根柱、一张图各算 1 件）。
-    页边装饰（layout.decor）不算；站点元素只要外框和第 0 帧取景有重叠就算进来，再数它下面第 0 帧看得见的最底层元素。
-    超过 FIRST_FRAME_ITEMS_MAX 件就是「一上来堆满」。
 
-    下限：这些看得见的内容里，最大的一件在画面上的宽度（画布宽 × 镜头缩放）要 ≥ 画面宽 × FIRST_FRAME_FOCUS_MIN，
-    小炸不算。只有小炸和零星小件（印章、咖啡渍）就是「视觉上空着」。--segment（样片，从片中截一段，第 0 帧不是开场）不查下限。
-    布局结构（只管整期开场，要 --video）：按第 0 帧画面像素分块，见 layout_structure()。
-    给 --video 时另算像素版（第 0 帧有东西的格子占比）作参考，不判。
-    """
-    from checkkit.episode import Episode, eval_track
+def opening_metrics(ep, t0):
+    from checkkit.episode import eval_track
     from checkkit.reveals import _own_visible
-    from checkkit.stage import validated_layout
 
-    data = Path(a.data)
-    ep = Episode.load(data, validated_layout(data))
-    t0 = a.t
     cam = ep.camera_at(t0)
     v0 = ep.view_of(*cam)
     zoom = cam[2]
@@ -224,6 +213,7 @@ def cmd_first_frame(a) -> dict:
                 w = 200.0
         return w * num(el.get("scale"), 1.0)
 
+    area, radius = 0, None
     count = 0
     names = []
     focus_px, focus_id = 0.0, None
@@ -240,8 +230,39 @@ def cmd_first_frame(a) -> dict:
                 count += n
                 names.append(f"{el.get('id', '?')}×{n}")
                 px = span(el) * zoom
+                height = h * zoom * num(el.get("scale"), 1.0)
+                if px * height > area:
+                    area = px * height
+                    radius = focus_radius((x0 - v0[0]) * zoom + px / 2,
+                                          (y0 - v0[1]) * zoom + height / 2,
+                                          ep.frame_w, ep.frame_h)
+                    # Intrinsic group height is only known after rendering.
+                    if el.get("children") and el.get("height") is None:
+                        radius = None
                 if px > focus_px:
                     focus_px, focus_id = px, el.get("id", "?")
+    return count, names, focus_px, focus_id, radius, v0, zoom
+
+
+def cmd_first_frame(a) -> dict:
+    """三头都管：第 0 帧不堆（上限）；整期开场也不空（下限），还要有布局结构。
+
+    上限：第 0 帧镜头取景里已经摆着多少件东西（按展开后的最底层元素数：一行字、一根柱、一张图各算 1 件）。
+    页边装饰（layout.decor）不算；站点元素只要外框和第 0 帧取景有重叠就算进来，再数它下面第 0 帧看得见的最底层元素。
+    超过 FIRST_FRAME_ITEMS_MAX 件就是「一上来堆满」。
+
+    下限：这些看得见的内容里，最大的一件在画面上的宽度（画布宽 × 镜头缩放）要 ≥ 画面宽 × FIRST_FRAME_FOCUS_MIN，
+    小炸不算。只有小炸和零星小件（印章、咖啡渍）就是「视觉上空着」。--segment（样片，从片中截一段，第 0 帧不是开场）不查下限。
+    布局结构（只管整期开场，要 --video）：按第 0 帧画面像素分块，见 layout_structure()。
+    给 --video 时另算像素版（第 0 帧有东西的格子占比）作参考，不判。
+    """
+    from checkkit.episode import Episode
+    from checkkit.stage import validated_layout
+
+    data = Path(a.data)
+    ep = Episode.load(data, validated_layout(data))
+    t0 = a.t
+    count, names, focus_px, focus_id, _, v0, zoom = opening_metrics(ep, t0)
     not_crowded = count <= FIRST_FRAME_ITEMS_MAX
     fw = ep.frame_w
     focus_frac = focus_px / fw

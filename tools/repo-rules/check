@@ -113,7 +113,16 @@ def policy_findings(path, source):
     if name.startswith("tools/"):
         checks.append((r"\b(?:from|import|require)\s*\(?\s*[\"'`]?[^\s\"'`]*?\bchannels[./]", "工具禁止导入 channels"))
     if name.startswith("channels/raychui/checks/"):
-        checks.append((r"\b(?:from|import|require)\s*\(?\s*[\"'`]?[^\s\"'`]*?\bstage[./]src\b", "检查器禁止导入 stage/src"))
+        # Normalize literal pathlib and join components, including STAGE / "src/...".
+        normalized = re.sub(r"""["']?\)?[ \t]*(?:/|,)[ \t]*["']?""", "/", code)
+        checks.append((r"(?i)\bfrom\s+stage\s+import\s+src\b", "检查器禁止导入 stage/src"))
+        for match in re.finditer(r"(?i)\bstage[./]src\b", normalized):
+            tail = normalized[match.end():]
+            prefix = normalized[:match.start()].rsplit("\n", 1)[-1]
+            data = re.match(r"""/caption-glyphs\.json["']""", tail)
+            if data and not re.search(r"\b(?:import|require|from)\b", prefix):
+                continue
+            yield normalized.count("\n", 0, match.start()) + 1, "检查器禁止读取 stage/src 代码"
     for pattern, reason in checks:
         for match in re.finditer(pattern, code):
             yield code.count("\n", 0, match.start()) + 1, f"{reason}（{match[0]}）"

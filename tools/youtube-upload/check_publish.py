@@ -117,12 +117,51 @@ def residuals(mapping, words, srt):
                 yield f"{file} 口播拼写残留 {spoken}"
 
 
+def publish_schema():
+    text = {"type": "string"}
+    config = {"mainKeyword": text, "properNoun": text}
+    title = {**text, "minLength": 1, "maxLength": 55, "pattern": "^[^#<>]+$"}
+    entry = {"oneOf": [title, {"type": "object", "required": ["title"],
+                               "properties": {"title": title, **config}}]}
+    stamp = {"oneOf": [{"type": "number", "minimum": 0},
+                       {**text, "pattern": r"^(?:\d+:)?\d+:[0-5]\d$"}]}
+    chapter = {"type": "object", "required": ["title"],
+               "anyOf": [{"required": ["time"]}, {"required": ["start"]}],
+               "properties": {"time": stamp, "start": stamp,
+                              "title": {**text, "minLength": 1, "maxLength": 40}}}
+    short = {**text, "maxLength": 70, "not": {"pattern": "#[Ss][Hh][Oo][Rr][Tt][Ss]"}}
+    clip = {"oneOf": [short, {"type": "object", "required": ["title"],
+                              "properties": {"title": short}}]}
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object", "required": ["titles", "description", "tags"],
+        "properties": {
+            **config,
+            "titles": {"oneOf": [
+                {"type": "array", "minItems": 3, "maxItems": 3, "items": entry},
+                {"type": "object", "required": list("ABC"),
+                 "properties": {k: entry for k in "ABC"}}]},
+            "description": {**text, "maxLength": 5000, "pattern": "^[^<>]*$"},
+            "chapters": {"type": "array", "minItems": 3, "items": {"oneOf": [
+                {**text, "pattern": r"^(?:\d+:)?\d+:[0-5]\d .{1,40}$"}, chapter]}},
+            "hashtags": {"type": "array", "minItems": 3, "maxItems": 5, "items": text},
+            "tags": {"type": "array", "items": {**text, "maxLength": 500}},
+            "shorts": {"oneOf": [clip, {"type": "array", "items": clip}]},
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publish", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--publish", type=Path)
+    mode.add_argument("--schema", action="store_true")
     for name in ("source-creator", "words", "srt", "spelling-map"):
         parser.add_argument("--"+name, type=Path)
     args = parser.parse_args()
+    if args.schema:
+        print(json.dumps(publish_schema(), indent=2))
+        return 0
     try:
         errors = list(validate(read(args.publish), read(args.source_creator) if args.source_creator else {}))
         if args.words or args.srt:

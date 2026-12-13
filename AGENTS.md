@@ -7,8 +7,8 @@
 频道 → 流程 → 工具。通用命令在 `tools/`，制作判断在 [production](workflows/production.md)，频道规则与资产在 `channels/raychui/`，每期成果进对应的 `episodes/` 子目录。
 
 - 内容任务先看[频道档案](channels/raychui/profile.md)，再读流程对应小节。只有选题时翻内容源。
-- 写稿另看[口播卡](skills/yt-voiceover-script/SKILL.md)，分镜与验片看[视觉判断](channels/raychui/guide/visual-craft.md)，包装看[发布约定](channels/raychui/publish.md)。
-- 工程任务从目标代码和测试入手。底座目录 `channels/raychui/stage` 内用 `npm run schema` 看契约，检查入口为 `channels/raychui/checks/check --help`。检查器的设计理由见 [ADR 1](docs/adr/0001-checks-recompute-stage-semantics.md)。
+- 分镜与验片看[视觉判断](channels/raychui/guide/visual-craft.md)，发布包契约用 `tools/youtube-upload/check_publish.py --schema` 查看。
+- 工程任务从目标代码和测试入手。底座目录 `channels/raychui/stage` 内用 `npm run schema` 看契约，检查入口为 `channels/raychui/checks/check --help`。
 
 ## 工作区安全
 

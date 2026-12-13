@@ -104,13 +104,19 @@ def audit(layout, route):
     return errors
 
 
-def inspect(data, images=None):
+def inspect(data, images=None, *, no_images=False):
     layout = json.loads((data / "layout.json").read_text())
     route = data / "route.json"
     errors = audit(layout, json.loads(route.read_text()) if route.exists() else {})
+    if no_images:
+        return errors
     if images is not None:
         files = sorted(images.rglob("*.png"))
         if not files:
             raise ValueError("没有 UI PNG")
-        errors.extend(f"M1/R15 {p} 缺红黄绿灯" for p in files if not traffic(p))
+    else:
+        window = re.compile("browser|terminal|chrome|macos|终端|浏览器", re.I)
+        files = sorted(p for root in (data, data.parent) for p in (root / "assets").rglob("*")
+                       if p.suffix.lower() == ".png" and window.search(p.stem) and p.is_file())
+    errors.extend(f"M1/R15 {p} 缺红黄绿灯" for p in files if not traffic(p))
     return errors

@@ -48,3 +48,49 @@ class Material(unittest.TestCase):
         frames = np.zeros((3, 8, 8))
         self.assertEqual(edge_segments(frames, 1/60), (3, [[0, 0]], []))
         self.assertEqual(edge_segments(frames)[1], [[0, 2]])
+
+
+class PreRender(unittest.TestCase):
+    def test_opening(self):
+        from checkkit.rules import opening_frame_v01
+        card = dict(type="image", x=790, y=440, width=340, height=200)
+        station = dict(region=dict(x=0, y=0), elements=[])
+        ep = SimpleNamespace(frame_w=1920, frame_h=1080, layout=dict(stations=[station], decor=[card]*5),
+                             camera_at=lambda t: (960, 540, 1), view_of=lambda *args: (0, 0, 1920, 1080))
+
+        def problems(*items):
+            station["elements"] = list(items)
+            return opening_frame_v01(ep).problems
+
+        self.assertFalse(problems(*([card]*4), dict(card, show=[{"from": 1}])))
+        self.assertTrue(problems(*([card]*5)))
+        self.assertTrue(problems(dict(card, x=20)))
+        self.assertTrue(problems(dict(card, width=339)))
+        self.assertTrue(problems())
+        self.assertFalse(problems(dict(card, x=1270)))
+
+    def test_sweep_contract(self):
+        from checkkit.criteria import format_element_id, SWEEP_PAN_SPEED_720
+        self.assertEqual(SWEEP_PAN_SPEED_720, 135.0)
+        self.assertEqual(format_element_id("s", "tip"), "tip")
+
+    def test_auto_images(self):
+        from checkkit.material import inspect
+        with tempfile.TemporaryDirectory() as root:
+            data = Path(root) / "data"
+            data.mkdir()
+            (data / "layout.json").write_text('{"stations":[]}')
+            assets = data.parent / "assets" / "nested"
+            assets.mkdir(parents=True)
+            image = Image.new("RGB", (3, 1))
+            image.save(assets / "paper.png")
+            self.assertFalse(inspect(data))
+            image.save(assets / "Terminal.PNG")
+            self.assertIn("M1/R15", inspect(data)[0])
+            self.assertFalse(inspect(data, no_images=True))
+            image.putdata(LIGHTS)
+            image.save(assets / "Terminal.PNG")
+            self.assertFalse(inspect(data))
+            (data / "assets").mkdir()
+            Image.new("RGB", (3, 1)).save(data / "assets/浏览器.png")
+            self.assertTrue(inspect(data))

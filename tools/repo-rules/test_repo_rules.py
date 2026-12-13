@@ -169,3 +169,16 @@ class PolicyTest(unittest.TestCase):
         checks = constants(HERE.parents[1] / "channels/raychui/checks/checkkit/criteria.py")
         self.assertGreaterEqual(len(storyboard), 13)
         self.assertEqual(storyboard, {key: checks[key] for key in storyboard})
+
+    def test_stage_reads(self):
+        import runpy
+        scan = runpy.run_path(str(HERE / "check"))["policy_findings"]
+        path = Path("channels/raychui/checks/a.py")
+        for code in ['(STAGE / "src/caption-glyphs.json").read_text()',
+                     'open("stage/src/caption-glyphs.json")']:
+            self.assertFalse(list(scan(path, code)))
+        for code in ['require("../stage/src/caption-glyphs.json")',
+                     '(STAGE / "src/camera.ts").read_text()', 'from stage import src',
+                     'open("stage/src/caption-glyphs.json.ts")', 'require("../stage/src/x")',
+                     'Path("stage") / "src" / "code.ts"', 'os.path.join(STAGE, "src", "x.ts")']:
+            self.assertTrue(list(scan(path, code)), code)
