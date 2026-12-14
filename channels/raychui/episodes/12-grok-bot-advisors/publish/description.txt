@@ -1,0 +1,47 @@
+Everyone has the same AI models, yet most people still get polite advice. Here is how Grok Bot turns 6 world-class experts into your private AI advisory board.
+See two principle-driven Grok Bot workflows — from an Alex Hormozi pricing rewrite and an 8 AM James Clear coach to a two-expert debate room and the Evian gift philosophy.
+
+• Build a specialist advisor with Lauren Tan's dr eggbot v2 MetaBot instead of typing a blind one-line prompt.
+• Watch an Alex Hormozi bot rewrite a stalled revenue-share deal using $100M Offers — shifting from standardized code to a 30%–40% sales threshold split.
+• Turn James Clear's Atomic Habits into a proactive 8:00 AM daily routine coach inside Grok Bot, then put Hormozi and Naval Ravikant in a group chat debate room.
+• Use three filter rules to build your own AI advisory board (including Chris Voss, Charlie Munger, and Ray Dalio) — and know when to skip celebrities for strict custom rules.
+• Encode personal taste into a custom AI agent using the Evian philosophy: top of a tiny sub-category beats average of a big one.
+
+Watch next
+• Can GPT-6.3 Astra hear mahjong tiles in the background of a phone call? https://youtu.be/6p_uQrRhAF8
+• Make Claude Code run a check every time with hooks: https://youtu.be/iRQZBdEWTuk
+• More breakdowns like this in the "AI Coding Workflows from Top Builders" playlist: https://www.youtube.com/playlist?list=PLWlAJQfJHHRQ
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 Same AI models, different results
+0:34 Generalist intern vs. real specialist
+0:51 Why Alex Hormozi for business impact
+1:29 Building a bot with dr eggbot v2
+1:47 Live case: stalled revenue-share deal
+2:16 $100M Offers pricing rewrite
+4:11 Daily routine coach (James Clear)
+4:59 Two-expert debate: Hormozi vs. Naval
+7:10 The real catch: group chat limits
+7:28 Three rules to pick the right experts
+8:06 Starting bench: Voss, Munger, Dalio
+8:53 Boundary: when to skip celebrities
+9:43 Workflow 2: the Evian gift philosophy
+11:19 Why clear principles compound
+
+Sources and notes
+Screens marked "Illustration" recreate the Grok Bot workflow and conversations for explanation. Expert bots are approximations built from publicly available books, interviews, and frameworks — not endorsements or substitutes for licensed legal, medical, or financial advice.
+
+Referenced books, tools, and public frameworks:
+• dr eggbot v2 MetaBot — created by Lauren Tan
+• Alex Hormozi — $100M Offers
+• James Clear — Atomic Habits
+• Naval Ravikant — public interviews and writing on leverage
+• Chris Voss — Never Split the Difference
+• Charlie Munger — public talks and writing on inversion
+• Ray Dalio — Principles
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#GrokBot #AIAdvisoryBoard #AIWorkflows #CustomAIAgents

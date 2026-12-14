@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<rect width="1920" height="1080" fill="#F7F2E7"/>
+<rect x="60" y="60" width="1800" height="960" rx="26" fill="#E6D2B2" fill-opacity="0.45" stroke="#8C6D46" stroke-width="5"/>
+<text x="960" y="128" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="bold" fill="#26231F">片尾全景示意草图（单元级大纲 · U1–U7 马蹄形私人智囊团会议桌）</text>
+<rect x="140" y="680" width="380" height="230" rx="14" fill="#FAF5E8" stroke="#26231F" stroke-width="4"/><text x="330" y="800" text-anchor="middle" font-size="26" fill="#26231F">U1 席位入口</text>
+<rect x="140" y="380" width="380" height="230" rx="14" fill="#FAF5E8" stroke="#26231F" stroke-width="4"/><text x="330" y="500" text-anchor="middle" font-size="26" fill="#26231F">U2 Hormozi 谈判沙盘</text>
+<rect x="580" y="180" width="360" height="200" rx="14" fill="#CFE3D5" stroke="#26231F" stroke-width="4"/><text x="760" y="290" text-anchor="middle" font-size="26" fill="#26231F">U3 James Clear 08:00 排程</text>
+<rect x="990" y="180" width="380" height="200" rx="14" fill="#D7E6F2" stroke="#26231F" stroke-width="4"/><text x="1180" y="290" text-anchor="middle" font-size="26" fill="#26231F">U4 Hormozi vs Naval 辩论</text>
+<rect x="1420" y="380" width="360" height="230" rx="14" fill="#EFE9D8" stroke="#26231F" stroke-width="4"/><text x="1600" y="500" text-anchor="middle" font-size="26" fill="#26231F">U5 挑人三关 &amp; 红章边界</text>
+<rect x="1420" y="680" width="360" height="230" rx="14" fill="#F5DFD6" stroke="#26231F" stroke-width="4"/><text x="1600" y="800" text-anchor="middle" font-size="26" fill="#26231F">U6 Evian 双阶梯标尺</text>
+<rect x="650" y="490" width="620" height="340" rx="20" fill="#F2C85B" fill-opacity="0.55" stroke="#B83A2D" stroke-width="5"/><text x="960" y="650" text-anchor="middle" font-size="32" font-weight="bold" fill="#26231F">U7 中央原则档案盒 · Private AI Team</text>
+<text x="960" y="705" text-anchor="middle" font-size="24" fill="#6B645C">无辅助线全景 → 小炸跳出接频道固定结束语</text>
+</svg>
