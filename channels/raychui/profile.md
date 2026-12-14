@@ -15,6 +15,7 @@
 
 - 质感、叠层看 `episodes/02-impeccable/sample-p18-p22/02-impeccable-sample-p18-p22-v9.mp4`，`6c05085ad5c76cb9b30f0ff1f10f6a51fb9e731264357de3c4b80458230d0ce9`。这是中段，不能当开场。
 - 结构、节奏、胶带与片尾看 `episodes/01-page-three/full-v8/01-page-three-full-p01-p42-v8.mp4`，`5edaabfe596d43af358ae61e28cd02324e5a6f29b1eaaa1e13bfbc6f6d08a138`。第零帧太空，不照搬。v11 仅留工程回归。
+- 多人辩论与同图换例看 `episodes/12-grok-bot-advisors/film/12-grok-bot-advisors-full-v3.mp4`，`f2b67dc6f68320c2bb9cff5be8f4c15780e10215e3183bd393b4ae2c2e9e8e74`。正文 2,177 词，12:16.761，约 177 词/分。专名与数字见[本期口播拼写映射表](episodes/12-grok-bot-advisors/口播拼写映射表.md)。
 
 ## 产能与归属
 

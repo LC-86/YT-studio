@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<rect width="1920" height="1080" fill="#F7F2E7"/>
+<rect x="36" y="36" width="1848" height="1008" fill="none" stroke="#C8BFA8" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="64" y="88" font-family="sans-serif" font-size="34" font-weight="bold" fill="#26231F">B06 · 一镜到底接缝：沿红线跨站</text>
+<text x="1856" y="88" text-anchor="end" font-family="monospace" font-size="26" fill="#6B645C">J1 跨站滑移 · Zig≈610px</text>
+<rect x="100" y="620" width="1720" height="40" rx="14" fill="#FCEAE4" stroke="#26231F" stroke-width="4"/>
+<text x="960" y="650" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#26231F">Red Principle Thread — Camera Glides Right</text>
+<circle cx="220" cy="410" r="64" fill="#FAF5E8" stroke="#26231F" stroke-width="5"/>
+<rect x="174" y="476" width="92" height="170" rx="18" fill="#D97757" stroke="#26231F" stroke-width="5"/>
+<line x1="198" y1="646" x2="192" y2="795" stroke="#26231F" stroke-width="6"/>
+<line x1="242" y1="646" x2="248" y2="795" stroke="#26231F" stroke-width="6"/>
+<text x="220" y="840" text-anchor="middle" font-family="monospace" font-size="24" fill="#26231F">Zig</text>
+<rect x="260" y="885" width="1400" height="115" rx="10" fill="#EFE9D8" fill-opacity="0.88" stroke="#B8AC96" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="960" y="952" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#6B645C">字幕安全区 · 小炸实走向右0滑步 + page_turn 轻声</text>
+</svg>

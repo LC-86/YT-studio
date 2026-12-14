@@ -1,0 +1,5887 @@
+{
+ "version": 1,
+ "episode": "12-grok-bot-advisors",
+ "window": {
+  "from": 0.0,
+  "to": 736.76,
+  "paras": [
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P09",
+   "P10",
+   "P11",
+   "P12",
+   "P13",
+   "P14",
+   "P15",
+   "P16",
+   "P17",
+   "P18",
+   "P19",
+   "P20",
+   "P21",
+   "P22",
+   "P23",
+   "P24",
+   "P25",
+   "P26",
+   "P27",
+   "P28",
+   "P29",
+   "P30",
+   "P31",
+   "P32",
+   "P33",
+   "P34",
+   "P35",
+   "P36",
+   "P37",
+   "P38",
+   "P39",
+   "P40",
+   "P41",
+   "P42",
+   "P43",
+   "P44"
+  ]
+ },
+ "canvas": {
+  "note": "第 12 期《私人智囊团会议桌》全片 7 站马蹄形大画布（0:00–12:16.76，44 段、74 拍）：从左下 U1 席位入口与对比桌起笔，顺马蹄桌左翼进入 U2 谈判改价沙盘，经右翼 U3 晨间 08:00 打卡席，跨入顶部弧区 U4 双专家辩论圆桌，向左穿过 U5 挑人三闸门与大师名片展台，滑入左下翼 U6 Evian 双阶梯物理标尺，最终折返桌面正中央 U7 原则档案盒并拉远至零辅助线七站全景，衔接频道固定结束语。"
+ },
+ "units": [
+  {
+   "id": "U1-entrance",
+   "title": "U1 · 席位入口与破题（模型相同，原则定胜负）",
+   "paras": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+   ],
+   "takeaway": "AI 模型人人一样，普通用法像客气点头的通才实习生，装进白纸黑字的思考原则才会像真专家直指破绽。",
+   "logic": "反差钩子 → 敷衍回复实证 → 压暗旧卡亮出专家智囊团 → 一镜到底滑入双工作流路线图 → 实习生 vs. 专家对比桌收口。",
+   "beats": [
+    {
+     "id": "B01",
+     "para": "P01",
+     "at": "P01:^",
+     "role": "铺垫",
+     "says": "今天每个人手里的 AI 模型都完全一样。",
+     "viewer": "第0帧先见会议桌双空槽骨架，0.4s 左槽滑入写实 Generic AI 聊天窗",
+     "leaves": "左窗落位，右槽仍虚线待填",
+     "sketch": "sketches/B01.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "left",
+       "at": "P01:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-intern",
+       "what": "写实 macOS Generic AI 聊天窗（红黄绿三点 + Illustration）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P01:has+0.06",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：internWin.png",
+       "note": "留出清晰红黄绿三点与角标"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B02",
+     "para": "P01",
+     "at": "P01:Yet",
+     "role": "举例",
+     "says": "但大多数人得到的依然是客气、折中、只会随声附和的建议。",
+     "viewer": "聊天窗里三条敷衍回复随口播依次擦出",
+     "leaves": "左侧敷衍回复填满，为翻转蓄力",
+     "sketch": "sketches/B02.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P01:Yet"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-msg0",
+       "what": "客气夸赞回复行",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:Yet+0.12",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：internMsg0.png",
+       "note": "对准 Yet"
+      },
+      {
+       "id": "S1-msg1",
+       "what": "礼貌列优点回复行",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:polite",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：internMsg1.png",
+       "note": "对准 polite"
+      },
+      {
+       "id": "S1-msg2",
+       "what": "折中敷衍回复行",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P01:nods-0.35",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：internMsg2.png",
+       "note": "对准 nods along"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B03",
+     "para": "P02",
+     "at": "P02:Here",
+     "role": "对比",
+     "says": "教你把世界级专家做成你的私人 Grok Bot 顾问团。",
+     "viewer": "左侧普通 AI 微缩压暗，右侧亮出含 Hormozi/Naval/Clear 肖像的专家智囊团卡",
+     "leaves": "左暗右亮，视线锁死右侧主角卡",
+     "sketch": "sketches/B03.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P02:Here"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-intern",
+       "what": "普通 AI 窗口微缩压暗退位",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P02:Here",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：dimIntern.png",
+       "note": "留旧比新"
+      },
+      {
+       "id": "S1-board",
+       "what": "Private Advisory Board 专家卡（带三肖像、回形针与胶带）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P02:Here+0.30",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：cardBoard.png",
+       "note": "带回形针点缀"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B04",
+     "para": "P02",
+     "at": "P02:private",
+     "role": "拆开",
+     "says": "变成你的私人 Grok Bot 顾问团，底部思考原则底座亮起。",
+     "viewer": "底部绿色原则卡槽擦出，红笔圈出 Private Advisory Board",
+     "leaves": "原则底座与核心标题同时点亮",
+     "sketch": "sketches/B04.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P02:private"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-rail",
+       "what": "底部 THINKING PRINCIPLES LOADED 原则槽",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P02:private+0.15",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：principleRail.png",
+       "note": "点亮空槽"
+      },
+      {
+       "id": "S1-board",
+       "what": "红笔圈出专家智囊团卡头",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P02:advisory-0.08",
+       "dur": 0.65,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "对准 advisory board"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B05",
+     "para": "P02",
+     "at": "P02:actually",
+     "role": "结论",
+     "says": "做出真正会反驳你的机器人。",
+     "viewer": "红章 PUSH BACK 随口播重音回弹拍下",
+     "leaves": "开场钩子收口，准备跨站",
+     "sketch": "sketches/B05.svg",
+     "frame": {
+      "station": "席位入口",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "surprise",
+       "facing": "left",
+       "at": "P02:actually"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-stamp",
+       "what": "PUSH BACK 红印章回弹盖下",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P02:push-0.08",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：stampPushBack.png",
+       "note": "卡点落章"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P02:push-0.02",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B06",
+     "para": "P02",
+     "at": "P02:$+0.04",
+     "role": "过渡",
+     "says": "句间短停，沿红线原则脉络滑入工作流路线图。",
+     "viewer": "小炸实走向右0滑步，镜头沿手绘红线一镜到底滑入第二站",
+     "leaves": "无缝交接至 Station 2 路线图",
+     "sketch": "sketches/B06.svg",
+     "frame": {
+      "station": "跨站接缝",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P02:$+0.04"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S1-seam",
+       "what": "手绘珊瑚红线跨站脉络",
+       "change": "出场",
+       "how": "画出",
+       "at": "P02:$+0.04",
+       "dur": 1.38,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘折线",
+       "note": "J1 纸面滑移"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P03:Today+0.03",
+       "tier": "轻声",
+       "kind": "翻页纸滑",
+       "src": "episodes/12-grok-bot-advisors/assets/page_turn.wav",
+       "relDb": -21.5
+      }
+     ]
+    },
+    {
+     "id": "B07",
+     "para": "P03",
+     "at": "P03:two",
+     "role": "铺垫",
+     "says": "今天带你看两套实用工作流。",
+     "viewer": "新闻纸主标题条 TWO PRACTICAL WORKFLOWS 擦出",
+     "leaves": "立住两套工作流总纲",
+     "sketch": "sketches/B07.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P03:two-0.11"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-header",
+       "what": "TWO PRACTICAL WORKFLOWS 新闻纸标题条",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P03:two",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：mapHeader.png",
+       "note": "T8 新闻纸"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B08",
+     "para": "P03",
+     "at": "P03:First,",
+     "role": "拆开",
+     "says": "第一，把专家变成顾问、每日教练和双专家辩论室，外加挑人规则和禁用边界。",
+     "viewer": "牛皮垫纸与工作流 01 档案卡滑入，青绿大括号圈定三项玩法，红笔圈出选人边界",
+     "leaves": "工作流 01 信息完备，待切换到工作流 02",
+     "sketch": "sketches/B08.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "right",
+       "at": "P03:First,"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "right",
+       "at": "P03:debate-0.25"
+      },
+      {
+       "id": "z3",
+       "action": "think",
+       "facing": "right",
+       "at": "P03:skip-0.20"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-wf1",
+       "what": "工作流 01 专家智囊团档案卡（垫牛皮纸 + 官方 Grok Bot 彩色图标）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P03:First,+0.12",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：wf1Kraft.png + wf1Card.png",
+       "note": "T7 牛皮垫纸"
+      },
+      {
+       "id": "S2-wf1-ticks",
+       "what": "手绘青绿括号与打勾（念完 debate room 落勾）",
+       "change": "出场",
+       "how": "画出",
+       "at": "P03:debate-0.15",
+       "dur": 1.05,
+       "trigger": "z2",
+       "asset": "新做：青绿手绘括号勾",
+       "note": "紧贴人声卡点"
+      },
+      {
+       "id": "S2-wf1",
+       "what": "红笔圈出底部 3 Pick Rules & When to Skip",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P03:skip-0.15",
+       "dur": 0.6,
+       "trigger": "z3",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "对准 skip celebrity"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B09",
+     "para": "P03",
+     "at": "P03:Second,",
+     "role": "对比",
+     "says": "第二，把你自己的品味做成机器人。",
+     "viewer": "小炸微退一步拉回镜头，工作流 01 轻移压暗，工作流 02 Personal Taste Bot 带 Evian 水瓶滑入",
+     "leaves": "左暗右亮，聚焦 Evian 选礼工作流",
+     "sketch": "sketches/B09.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "拉远",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "left",
+       "at": "P03:Second,"
+      },
+      {
+       "id": "z2",
+       "action": "flip",
+       "facing": "right",
+       "at": "P03:Second,+1.10"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-wf1",
+       "what": "工作流 01 卡左移压暗让位",
+       "change": "变化",
+       "how": "移位",
+       "at": "P03:Second,",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：dimWf1.png",
+       "note": "留旧比新"
+      },
+      {
+       "id": "S2-wf2",
+       "what": "工作流 02 Personal Taste Bot（Evian 瓶与长尾夹）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P03:Second,+0.18",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：wf2Card.png + binderClip.png",
+       "note": "保留自然粉蓝配色"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B10",
+     "para": "P03",
+     "at": "P03:Evian-0.15",
+     "role": "回扣",
+     "says": "用 Evian 哲学把个人品味写进 bot。",
+     "viewer": "红笔圈出 THE EVIAN PHILOSOPHY，小炸点头稳住收尾",
+     "leaves": "双工作流路线图清晰定格，准备进入正片实战",
+     "sketch": "sketches/B10.svg",
+     "frame": {
+      "station": "工作流路线图",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "right",
+       "at": "P03:Evian-0.15"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S2-wf2",
+       "what": "红笔圈出 THE EVIAN PHILOSOPHY",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P03:Evian-0.12",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "卡点 Evian"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B11",
+     "para": "P04",
+     "at": "P04:^",
+     "role": "提问",
+     "says": "为什么普通 AI 的建议总像和事佬？就像雇了一名客气的通才实习生。",
+     "viewer": "镜头顺桌沿右移到对比桌，左贴 Generalist Intern 点头便签与利弊清单",
+     "leaves": "实习生应声虫形象立住，右侧虚位留给真专家",
+     "sketch": "sketches/B11.svg",
+     "frame": {
+      "station": "对比桌",
+      "camera": "跟走",
+      "zigHeightPx": 610,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P04:^"
+      },
+      {
+       "id": "z2",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P04:intern"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S3-internCard",
+       "what": "Generalist Intern 应声虫便利贴与微笑点头图示",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P04:generalist",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：internSticky.png",
+       "note": "Generalist Intern 应声虫便利贴与微笑点头图示"
+      },
+      {
+       "id": "S3-prosCons",
+       "what": "Pros / Cons 两边和稀泥清单",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P04:pros",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：prosConsList.png",
+       "note": "Pros / Cons 两边和稀泥清单"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P04:Why+0.80",
+       "tier": "轻声",
+       "kind": "纸卡滑入",
+       "src": "episodes/12-grok-bot-advisors/assets/card_slide.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B12",
+     "para": "P04",
+     "at": "P04:specialist-0.2",
+     "role": "对比",
+     "says": "真正的专家会带着白纸黑字的标准走进来，直指你的方案哪里会断。",
+     "viewer": "左侧实习生压暗退位，右侧滑入 Written Standards 原则卡，红笔圈出计划破绽",
+     "leaves": "对比桌左暗右亮，专家标准直指痛点",
+     "sketch": "sketches/B12.svg",
+     "frame": {
+      "station": "对比桌",
+      "camera": "推近",
+      "zigHeightPx": 625,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P04:specialist-0.2"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "left",
+       "at": "P04:standards"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S3-internCard",
+       "what": "左侧实习生便签压暗退位",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P04:specialist",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "现有：S3-internCard 压暗层",
+       "note": "左侧实习生便签压暗退位"
+      },
+      {
+       "id": "S3-stdCard",
+       "what": "Written Standards 白纸黑字原则标准卡",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P04:written",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：writtenStandards.png",
+       "note": "Written Standards 白纸黑字原则标准卡"
+      },
+      {
+       "id": "S3-stdCard",
+       "what": "红笔直接圈出 plan breaks 破绽位",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P04:straight",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：珊瑚手绘红圈",
+       "note": "红笔直接圈出 plan breaks 破绽位"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B13",
+     "para": "P04",
+     "at": "P04:breaks-0.1",
+     "role": "过渡",
+     "says": "直指破绽后，小炸盖章收束开场并沿红线走向谈判改价沙盘。",
+     "viewer": "盖下红章 TELLS YOU STRAIGHT，小炸右行沿红线跨入 U2 谈判沙盘",
+     "leaves": "U1 破题完成，平滑交接至 U2 谈判沙盘",
+     "sketch": "sketches/B13.svg",
+     "frame": {
+      "station": "跨站接缝 U1→U2",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z2"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "left",
+       "at": "P04:breaks-0.1"
+      },
+      {
+       "id": "z2",
+       "action": "walk",
+       "facing": "right",
+       "at": "P04:$"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "S3-stamp",
+       "what": "TELLS YOU STRAIGHT 红章落定",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P04:breaks",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：stampStraight.png",
+       "note": "TELLS YOU STRAIGHT 红章落定"
+      },
+      {
+       "id": "S3-seam",
+       "what": "桌沿珊瑚红线延伸至谈判沙盘",
+       "change": "出场",
+       "how": "画出",
+       "at": "P04:$+0.05",
+       "dur": 0.65,
+       "trigger": "z2",
+       "asset": "新做：跨站红线 U1→U2",
+       "note": "桌沿珊瑚红线延伸至谈判沙盘"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P04:breaks+0.35",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U2-hormozi",
+   "title": "U2 · Hormozi 分润谈判沙盘（把外包改成营收合伙）",
+   "paras": [
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16"
+   ],
+   "takeaway": "卖标准代码只能拿行情天花板；用《$100M Offers》重打包风险与增长结果（过门槛高分润 + 扛营销执行），才能翻身谈高分润。",
+   "logic": "商业影响三柱划掉玩具 → Hormozi 真人战绩与 dr eggbot v2 反问建机 → 分润僵局喂入会议记录 → 《$100M Offers》两步改案（门槛阶梯 + 增长接管 + BATNA）→ 原则卡 #01 归槽与片中订阅。",
+   "beats": [
+    {
+     "id": "B14",
+     "para": "P05",
+     "at": "P05:^",
+     "role": "铺垫",
+     "says": "落到真实商业场景，关键不是 AI 看起来多炫酷，而是实打实的商业影响。",
+     "viewer": "铺开商业影响三柱标尺：营收增长、商业模式、客户谈判",
+     "leaves": "三柱业务标尺立在沙盘左上",
+     "sketch": "sketches/B14.svg",
+     "frame": {
+      "station": "商业影响台",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P05:^"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "right",
+       "at": "P05:impact"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-title",
+       "what": "REAL BUSINESS IMPACT 新闻纸标题条",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P05:real",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：u2Header.png",
+       "note": "REAL BUSINESS IMPACT 新闻纸标题条"
+      },
+      {
+       "id": "U2-notCool",
+       "what": "划掉 Cool Tools 表象便签",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P05:cool",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：coolToolsSlip.png",
+       "note": "划掉 Cool Tools 表象便签"
+      },
+      {
+       "id": "U2-p1",
+       "what": "商业影响柱 1：Grow Revenue",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P05:revenue",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：impactPillar1.png",
+       "note": "商业影响柱 1：Grow Revenue"
+      },
+      {
+       "id": "U2-p2",
+       "what": "商业影响柱 2：Shape Business Model",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P05:model",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：impactPillar2.png",
+       "note": "商业影响柱 2：Shape Business Model"
+      },
+      {
+       "id": "U2-p3",
+       "what": "商业影响柱 3：Client Negotiation",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P05:negotiation",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：impactPillar3.png",
+       "note": "商业影响柱 3：Client Negotiation"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P05:company",
+       "tier": "轻声",
+       "kind": "便签轻贴",
+       "src": "episodes/12-grok-bot-advisors/assets/card_place.wav",
+       "relDb": -21.8
+      }
+     ]
+    },
+    {
+     "id": "B15",
+     "para": "P05",
+     "at": "P05:Without",
+     "role": "对比",
+     "says": "脱离商业结果，再炫的 AI 工具也只是华而不实的小玩具。",
+     "viewer": "右侧弹出 Shiny Toys 玩具盒并被红笔狠狠划掉大叉",
+     "leaves": "排除玩具思路，引出实战商业大师",
+     "sketch": "sketches/B15.svg",
+     "frame": {
+      "station": "商业影响台",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "oops",
+       "facing": "right",
+       "at": "P05:Without"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-toys",
+       "what": "Shiny Toys 炫酷玩具盒贴纸",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P05:shiny",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：shinyToysBox.png",
+       "note": "Shiny Toys 炫酷玩具盒贴纸"
+      },
+      {
+       "id": "U2-toys",
+       "what": "红笔大叉划掉 Shiny Toys",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P05:toys-0.1",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红叉",
+       "note": "红笔大叉划掉 Shiny Toys"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P05:toys",
+       "tier": "重音",
+       "kind": "厚卡拍桌",
+       "src": "sfx/kenney/book-place-1.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B16",
+     "para": "P06",
+     "at": "P06:^",
+     "role": "举例",
+     "says": "在报价与获客上，公开体系最锋利的大师之一就是 Alex Hormozi。",
+     "viewer": "小炸推近亮出 Alex Hormozi 真人高清圆形彩照 + 官方橙圆 Grok Bot 角标",
+     "leaves": "人物主角徽章立于中央，准备挂履历标签",
+     "sketch": "sketches/B16.svg",
+     "frame": {
+      "station": "Hormozi 档案卡",
+      "camera": "推近",
+      "zigHeightPx": 625,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "right",
+       "at": "P06:^"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "right",
+       "at": "P06:gyms"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-hTag",
+       "what": "领域胶带签：Offers & Client Acquisition",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P06:offers",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：hormoziTopicTape.png",
+       "note": "领域胶带签：Offers & Client Acquisition"
+      },
+      {
+       "id": "U2-hormozi",
+       "what": "Alex Hormozi 真人彩照 + 橙圆 Grok Bot 徽章",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P06:Alex",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "现有：portrait-hormozi.jpg 合成大卡",
+       "note": "Alex Hormozi 真人彩照 + 橙圆 Grok Bot 徽章"
+      },
+      {
+       "id": "U2-gyms",
+       "what": "起点贴签：Started Building Gyms",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P06:gyms",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：hormoziTag1.png",
+       "note": "起点贴签：Started Building Gyms"
+      },
+      {
+       "id": "U2-sys",
+       "what": "方法论条：Repeatable Pricing & Acquisition System",
+       "change": "出场",
+       "how": "画出",
+       "at": "P06:repeatable",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：hormoziSystemLine.png",
+       "note": "方法论条：Repeatable Pricing & Acquisition System"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B17",
+     "para": "P06",
+     "at": "P06:hundred",
+     "role": "拆开",
+     "says": "把公司做到年收破亿美金，并在 YouTube 上用四百万订阅教创业者规模化。",
+     "viewer": "两枚亮眼数字战绩条依次贴上：$100M+ / yr 与 4M+ YouTube",
+     "leaves": "专家硬核信用背书完成",
+     "sketch": "sketches/B17.svg",
+     "frame": {
+      "station": "Hormozi 档案卡",
+      "camera": "停住",
+      "zigHeightPx": 625,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P06:hundred"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "right",
+       "at": "P06:four"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-100m",
+       "what": "$100M+ / Year 暖金战绩徽章",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P06:hundred+0.1",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：stat100M.png",
+       "note": "$100M+ / Year 暖金战绩徽章"
+      },
+      {
+       "id": "U2-4m",
+       "what": "4M+ Subscribers YouTube 战绩贴签",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P06:four",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：stat4M.png",
+       "note": "4M+ Subscribers YouTube 战绩贴签"
+      },
+      {
+       "id": "U2-scaleTag",
+       "what": "副标贴条：Teaching Founders How to Scale",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P06:founders",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：foundersScaleTag.png",
+       "note": "副标贴条：Teaching Founders How to Scale"
+      },
+      {
+       "id": "U2-hormozi",
+       "what": "红笔圈出 $100M+ & 4M+ 关键数据",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P06:scale",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "红笔圈出 $100M+ & 4M+ 关键数据"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P06:million#2",
+       "tier": "轻声",
+       "kind": "黄铜轻咔",
+       "src": "episodes/12-grok-bot-advisors/assets/brass_click.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B18",
+     "para": "P07",
+     "at": "P07:^",
+     "role": "提问",
+     "says": "如果能把这套完整打法装进 Grok Bot 随时待命呢？",
+     "viewer": "Hormozi 徽章移位缩小贴上官方黑底 Grok Bot 外壳，打出装机连线",
+     "leaves": "引出建 bot 实操步骤",
+     "sketch": "sketches/B18.svg",
+     "frame": {
+      "station": "Hormozi 档案卡",
+      "camera": "拉远",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "think",
+       "facing": "right",
+       "at": "P07:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-hormozi",
+       "what": "Hormozi 卡片移位并装入 Grok Bot 随叫随到卡槽",
+       "change": "变化",
+       "how": "移位",
+       "at": "P07:playbook",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：onCallSlot.png",
+       "note": "Hormozi 卡片移位并装入 Grok Bot 随叫随到卡槽"
+      },
+      {
+       "id": "U2-grokLink",
+       "what": "连接弧线指向 Grok Bot 建机台",
+       "change": "出场",
+       "how": "画出",
+       "at": "P07:Grok",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：珊瑚引导弧线",
+       "note": "连接弧线指向 Grok Bot 建机台"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B19",
+     "para": "P08",
+     "at": "P08:^",
+     "role": "拆开",
+     "says": "先用 Lauren Tan 做的建机器人元工具 dr eggbot v2，发一句想要 Hormozi 商业顾问。",
+     "viewer": "小炸右行带出写实 macOS 窗 dr eggbot v2（红黄绿三点 + Illustration）",
+     "leaves": "MetaBot 聊天窗到位，准备弹出反问清单",
+     "sketch": "sketches/B19.svg",
+     "frame": {
+      "station": "dr eggbot v2 建机台",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P08:^"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "left",
+       "at": "P08:Doctor"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-eggWin",
+       "what": "写实 macOS 窗 dr eggbot v2（红黄绿三点 + Illustration）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P08:Doctor",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：eggbotWin.png",
+       "note": "写实 macOS 窗 dr eggbot v2（红黄绿三点 + Illustration）"
+      },
+      {
+       "id": "U2-lauren",
+       "what": "作者署名标签：Created by Lauren Tan",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P08:Lauren",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：laurenCreditTag.png",
+       "note": "作者署名标签：Created by Lauren Tan"
+      },
+      {
+       "id": "U2-eggReq",
+       "what": "用户请求气泡：Build Alex Hormozi Business Advisor",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P08:Tell",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：eggbotPrompt.png",
+       "note": "用户请求气泡：Build Alex Hormozi Business Advisor"
+      },
+      {
+       "id": "U2-noBlind",
+       "what": "划掉 Blind Prompt 警告标",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P08:blindly",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：noBlindBadge.png",
+       "note": "划掉 Blind Prompt 警告标"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P08:Lauren",
+       "tier": "轻声",
+       "kind": "红笔划过",
+       "src": "episodes/12-grok-bot-advisors/assets/pencil.wav",
+       "relDb": -22.5
+      }
+     ]
+    },
+    {
+     "id": "B20",
+     "para": "P08",
+     "at": "P08:First,",
+     "role": "拆开",
+     "says": "它不会盲目吐提示词，而是先反问你的目标、边界以及要锁死哪几块思维框架。",
+     "viewer": "窗内依次勾选弹出三条反问卡：Goals / Boundaries / Hormozi Framework",
+     "leaves": "建机逻辑交代完毕，切入真实客户谈判案例",
+     "sketch": "sketches/B20.svg",
+     "frame": {
+      "station": "dr eggbot v2 建机台",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P08:First,"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P08:enforce"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-qHead",
+       "what": "反问引导条：Clarifying Questions First",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P08:clarifying",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：eggQHead.png",
+       "note": "反问引导条：Clarifying Questions First"
+      },
+      {
+       "id": "U2-q1",
+       "what": "反问卡 1：Goals（目标）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P08:goals",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：eggQ1.png",
+       "note": "反问卡 1：Goals（目标）"
+      },
+      {
+       "id": "U2-q2",
+       "what": "反问卡 2：Boundaries（边界）",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P08:boundaries",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：eggQ2.png",
+       "note": "反问卡 2：Boundaries（边界）"
+      },
+      {
+       "id": "U2-q3",
+       "what": "反问卡 3：Framework（强制执行框架）",
+       "change": "出场",
+       "how": "画出",
+       "at": "P08:framework",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：eggQ3.png",
+       "note": "反问卡 3：Framework（强制执行框架）"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P08:enforce",
+       "tier": "重音",
+       "kind": "原则卡入槽",
+       "src": "sfx/kenney/card-place-4.wav",
+       "relDb": -15.8
+      }
+     ]
+    },
+    {
+     "id": "B21",
+     "para": "P09",
+     "at": "P09:^",
+     "role": "举例",
+     "says": "看它打一场真实谈判：一名顾问刚和客户谈完分润，双方僵持不下——要太狠吓跑客户，让太多自己白干。",
+     "viewer": "镜头滑入谈判改价沙盘，铺开撕边分润合同与失衡天平（吓跑客户 vs. 自己吃亏）",
+     "leaves": "分润僵局画面定格，待喂给 Hormozi bot",
+     "sketch": "sketches/B21.svg",
+     "frame": {
+      "station": "谈判改价沙盘",
+      "camera": "跟走",
+      "zigHeightPx": 610,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P09:^"
+      },
+      {
+       "id": "z2",
+       "action": "panic",
+       "facing": "right",
+       "at": "P09:Push"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-contract",
+       "what": "撕边牛皮纸分润合同底板",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P09:meeting",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：revShareContract.png",
+       "note": "撕边牛皮纸分润合同底板"
+      },
+      {
+       "id": "U2-deadlock",
+       "what": "僵局红签：Stalled Revenue-Share Split",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P09:agree",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：splitDeadlockTag.png",
+       "note": "僵局红签：Stalled Revenue-Share Split"
+      },
+      {
+       "id": "U2-seesawL",
+       "what": "天平左端：Push Too Hard → Scare Client Off",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P09:Push",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：seesawLeft.png",
+       "note": "天平左端：Push Too Hard → Scare Client Off"
+      },
+      {
+       "id": "U2-seesawR",
+       "what": "天平右端：Give Too Much → Team Gets Burned",
+       "change": "出场",
+       "how": "画出",
+       "at": "P09:Give",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：seesawRight.png",
+       "note": "天平右端：Give Too Much → Team Gets Burned"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P09:split",
+       "tier": "轻声",
+       "kind": "翻书页",
+       "src": "sfx/kenney/book-flip-1.wav",
+       "relDb": -21.6
+      }
+     ]
+    },
+    {
+     "id": "B22",
+     "para": "P10",
+     "at": "P10:^",
+     "role": "拆开",
+     "says": "于是顾问把整份会议记录直接喂进 Hormozi bot，问下一轮反提案怎么写。",
+     "viewer": "会议记录便签滑入 Hormozi Bot 窗口，触发分析指示线",
+     "leaves": "会议记录输入完毕，bot 准备调书拆解",
+     "sketch": "sketches/B22.svg",
+     "frame": {
+      "station": "谈判改价沙盘",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P10:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-notes",
+       "what": "Meeting Notes 纸条滑进 Hormozi Bot 对话窗",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P10:notes",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：meetingNotesSlip.png",
+       "note": "Meeting Notes 纸条滑进 Hormozi Bot 对话窗"
+      },
+      {
+       "id": "U2-botFeed",
+       "what": "箭头连线：Feed Into Hormozi Bot",
+       "change": "出场",
+       "how": "画出",
+       "at": "P10:Hormozi",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：feedArrow.png",
+       "note": "箭头连线：Feed Into Hormozi Bot"
+      },
+      {
+       "id": "U2-contract",
+       "what": "合同卡左移让出右侧分析区",
+       "change": "变化",
+       "how": "移位",
+       "at": "P10:counteroffer",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "现有：U2-contract 左移",
+       "note": "合同卡左移让出右侧分析区"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P10:Hormozi+0.40",
+       "tier": "轻声",
+       "kind": "纸牌轻落",
+       "src": "sfx/kenney/card-place-2.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B23",
+     "para": "P11",
+     "at": "P11:^",
+     "role": "拆开",
+     "says": "它没讲空洞鸡汤，直接调出《$100M Offers》核心铁律：卖标准化代码劳务，报价永远撞市场行情天花板。",
+     "viewer": "滑出《$100M Offers》手帐剪贴封面与 Market Rate Ceiling 压顶横线",
+     "leaves": "直指卖标准代码的天花板死结",
+     "sketch": "sketches/B23.svg",
+     "frame": {
+      "station": "价值公式黑板",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "right",
+       "at": "P11:^"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "right",
+       "at": "P11:ceiling"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-noPep",
+       "what": "划掉 Vague Pep-Talk Tips 鸡汤签",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P11:vague",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：noPepTalk.png",
+       "note": "划掉 Vague Pep-Talk Tips 鸡汤签"
+      },
+      {
+       "id": "U2-book",
+       "what": "《$100M Offers》手帐剪贴书封",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P11:Offers",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：book100M.png",
+       "note": "《$100M Offers》手帐剪贴书封"
+      },
+      {
+       "id": "U2-laborRow",
+       "what": "标准化劳务卡：Writing Code / Basic Implementation",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P11:standardized",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：stdLaborCard.png",
+       "note": "标准化劳务卡：Writing Code / Basic Implementation"
+      },
+      {
+       "id": "U2-ceiling",
+       "what": "Market Rate Ceiling 红色虚线压顶横杠",
+       "change": "出场",
+       "how": "画出",
+       "at": "P11:going",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：marketCeiling.png",
+       "note": "Market Rate Ceiling 红色虚线压顶横杠"
+      },
+      {
+       "id": "U2-ceiling",
+       "what": "红笔加粗天花板并标出 Replaceable 警告",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P11:ceiling",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔加粗天花板并标出 Replaceable 警告"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P11:ceiling",
+       "tier": "重音",
+       "kind": "档案落位",
+       "src": "sfx/kenney/book-place-2.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B24",
+     "para": "P12",
+     "at": "P12:^",
+     "role": "拆开",
+     "says": "想突破行情上限，必须围绕两件事重新打包：第一，拿走客户的运营痛点与亏钱风险。",
+     "viewer": "压暗天花板卡，亮出破局拼图 01：拿走痛点 + 消除亏钱风险",
+     "leaves": "拼图 01 就位，留空接拼图 02",
+     "sketch": "sketches/B24.svg",
+     "frame": {
+      "station": "价值公式黑板",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "right",
+       "at": "P12:First,"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-ceiling",
+       "what": "旧天花板卡片缩小退居左角",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P12:break",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "现有：U2-ceiling 缩小",
+       "note": "旧天花板卡片缩小退居左角"
+      },
+      {
+       "id": "U2-repackHead",
+       "what": "标题条：REPACKAGE THE DEAL AROUND TWO THINGS",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P12:repackage",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：repackHeader.png",
+       "note": "标题条：REPACKAGE THE DEAL AROUND TWO THINGS"
+      },
+      {
+       "id": "U2-repack1",
+       "what": "破局拼图 01：Remove Operational Headaches",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P12:First,",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：repackCard1.png",
+       "note": "破局拼图 01：Remove Operational Headaches"
+      },
+      {
+       "id": "U2-riskSub",
+       "what": "副标高亮：& Risk of Losing Money",
+       "change": "出场",
+       "how": "画出",
+       "at": "P12:risk",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：riskUnderline.png",
+       "note": "副标高亮：& Risk of Losing Money"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P12:First,",
+       "tier": "轻声",
+       "kind": "推卡移位",
+       "src": "sfx/kenney/card-shove-1.wav",
+       "relDb": -21.8
+      }
+     ]
+    },
+    {
+     "id": "B25",
+     "para": "P12",
+     "at": "P12:Second,",
+     "role": "拆开",
+     "says": "第二，让客户不用亲自盯每个零碎环节，直接拿到他真正要的商业结果。",
+     "viewer": "拼图 02 滑入扣合：Deliver Business Result without Micromanaging",
+     "leaves": "两块价值拼图扣合完毕，准备落到改写合同",
+     "sketch": "sketches/B25.svg",
+     "frame": {
+      "station": "价值公式黑板",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P12:Second,"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-repack2",
+       "what": "破局拼图 02：Deliver Real Business Result",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P12:Second,",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：repackCard2.png",
+       "note": "破局拼图 02：Deliver Real Business Result"
+      },
+      {
+       "id": "U2-noMicro",
+       "what": "划掉 Manage Every Moving Piece 碎活清单",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P12:moving",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：noMicromanageTag.png",
+       "note": "划掉 Manage Every Moving Piece 碎活清单"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B26",
+     "para": "P13",
+     "at": "P13:^",
+     "role": "举例",
+     "says": "看完会议记录，bot 一眼揪出瓶颈：按旧条款你看起来就是个随时能换掉的技术外包。",
+     "viewer": "镜头移回分润合同，红笔在旧条款上标出 Replaceable Tech Contractor 瓶颈",
+     "leaves": "旧合同定性清楚，马上亮出两步改案",
+     "sketch": "sketches/B26.svg",
+     "frame": {
+      "station": "改价阶梯图",
+      "camera": "跟走",
+      "zigHeightPx": 615,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P13:^"
+      },
+      {
+       "id": "z2",
+       "action": "surprise",
+       "facing": "left",
+       "at": "P13:replaceable"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-oldTerms",
+       "what": "旧合同条款纸条与瓶颈高亮",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P13:bottleneck",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：oldTermsSlip.png",
+       "note": "旧合同条款纸条与瓶颈高亮"
+      },
+      {
+       "id": "U2-oldTerms",
+       "what": "红笔划掉 Replaceable Tech Contractor",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P13:replaceable",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚划除线",
+       "note": "红笔划掉 Replaceable Tech Contractor"
+      },
+      {
+       "id": "U2-twoMoves",
+       "what": "预告条：REWRITE IN TWO MOVES",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P13:rewrote",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：twoMovesBanner.png",
+       "note": "预告条：REWRITE IN TWO MOVES"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P13:bottleneck",
+       "tier": "轻声",
+       "kind": "按键微响",
+       "src": "sfx/kenney/ui-click-3.wav",
+       "relDb": -22.5
+      }
+     ]
+    },
+    {
+     "id": "B27",
+     "para": "P13",
+     "at": "P13:Move",
+     "role": "拆开",
+     "says": "第一招：固定费不动，高比例分润严卡销售门槛——基线内 30%，超过门槛才拿 40%。",
+     "viewer": "画出 30% → 40% 分润门槛阶梯折线图，标出 Baseline 门槛线",
+     "leaves": "门槛折线清晰展开，准备高光零风险区",
+     "sketch": "sketches/B27.svg",
+     "frame": {
+      "station": "改价阶梯图",
+      "camera": "推近",
+      "zigHeightPx": 630,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P13:Move"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-fixedFee",
+       "what": "固定费锁定标签：Fixed Fee = Flat",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P13:fixed",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：fixedFeePill.png",
+       "note": "固定费锁定标签：Fixed Fee = Flat"
+      },
+      {
+       "id": "U2-ladderChart",
+       "what": "30% → 40% 分润门槛阶梯折线图",
+       "change": "出场",
+       "how": "画出",
+       "at": "P13:threshold",
+       "dur": 0.85,
+       "trigger": "z1",
+       "asset": "新做：thresholdStepChart.png",
+       "note": "30% → 40% 分润门槛阶梯折线图"
+      },
+      {
+       "id": "U2-30",
+       "what": "左阶数字标签：30% up to Baseline",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P13:thirty",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：stepLabel30.png",
+       "note": "左阶数字标签：30% up to Baseline"
+      },
+      {
+       "id": "U2-40",
+       "what": "右阶数字标签：40% Above Threshold",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P13:forty",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：stepLabel40.png",
+       "note": "右阶数字标签：40% Above Threshold"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P13:forty+0.40",
+       "tier": "重音",
+       "kind": "低沉落定",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B28",
+     "para": "P13",
+     "at": "P13:Until",
+     "role": "结论",
+     "says": "客户真正赚到钱之前，一分额外费用都不用付——零新增下行风险。（段末留 1 秒读图）",
+     "viewer": "绿色高光铺满门槛左侧 $0 Extra Risk Zone，定格留白 1 秒供读图",
+     "leaves": "Move 1 零风险结构清晰定格",
+     "sketch": "sketches/B28.svg",
+     "frame": {
+      "station": "改价阶梯图",
+      "camera": "停住",
+      "zigHeightPx": 630,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "left",
+       "at": "P13:Until"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-zeroRisk",
+       "what": "绿色高光带：$0 ADDED RISK UNTIL CLIENT MAKES MONEY",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P13:nothing",
+       "dur": 0.65,
+       "trigger": "z1",
+       "asset": "新做：zeroRiskBand.png",
+       "note": "绿色高光带：$0 ADDED RISK UNTIL CLIENT MAKES MONEY"
+      },
+      {
+       "id": "U2-ladderChart",
+       "what": "红笔圈出 ZERO ADDED RISK 结论区",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P13:zero",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 ZERO ADDED RISK 结论区"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B29",
+     "para": "P14",
+     "at": "P14:^",
+     "role": "拆开",
+     "says": "第二招：接下客户最头疼的增长脏活——跑营销测试、召回沉睡老名单、盯月度营收。",
+     "viewer": "三枚彩色增长胶带拍上合同：Marketing Tests / Dormant Leads / Monthly Revenue",
+     "leaves": "三块增长筹码贴齐，准备翻转角色印章",
+     "sketch": "sketches/B29.svg",
+     "frame": {
+      "station": "改价阶梯图",
+      "camera": "拉远",
+      "zigHeightPx": 610,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P14:^"
+      },
+      {
+       "id": "z2",
+       "action": "present",
+       "facing": "left",
+       "at": "P14:reactivating"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-m2Head",
+       "what": "MOVE 02 标题胶带：Own the Painful Growth Work",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P14:painful",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：move2Header.png",
+       "note": "MOVE 02 标题胶带：Own the Painful Growth Work"
+      },
+      {
+       "id": "U2-grow1",
+       "what": "增长标签 1：Run Marketing Tests",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P14:marketing",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：growTape1.png",
+       "note": "增长标签 1：Run Marketing Tests"
+      },
+      {
+       "id": "U2-grow2",
+       "what": "增长标签 2：Reactivate Dormant Leads",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P14:reactivating",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：growTape2.png",
+       "note": "增长标签 2：Reactivate Dormant Leads"
+      },
+      {
+       "id": "U2-grow3",
+       "what": "增长标签 3：Track Monthly Revenue",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P14:monthly",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：growTape3.png",
+       "note": "增长标签 3：Track Monthly Revenue"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P14:marketing+0.50",
+       "tier": "轻声",
+       "kind": "镜头滑风",
+       "src": "sfx/made/zoom-air.wav",
+       "relDb": -22.2
+      }
+     ]
+    },
+    {
+     "id": "B30",
+     "para": "P14",
+     "at": "P14:flips",
+     "role": "对比",
+     "says": "这两招一改，你的身份就从写代码的翻成造营收的，再补一条 BATNA 冷静提醒：别为 10% 谈崩好合作。",
+     "viewer": "旧章 CODER 被红章 REVENUE BUILDER 霸气翻盖，右下角贴出黄色 BATNA 冷静便签",
+     "leaves": "角色翻转 + BATNA 理性底线同时定格",
+     "sketch": "sketches/B30.svg",
+     "frame": {
+      "station": "改价阶梯图",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cover",
+       "facing": "left",
+       "at": "P14:flips"
+      },
+      {
+       "id": "z2",
+       "action": "think",
+       "facing": "left",
+       "at": "P14:backup"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-oldCoder",
+       "what": "划掉旧身份章：Person Who Writes Your Code",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P14:writes",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：coderCrossOut.png",
+       "note": "划掉旧身份章：Person Who Writes Your Code"
+      },
+      {
+       "id": "U2-roleStamp",
+       "what": "旧章 CODER 换图为红章 REVENUE BUILDER",
+       "change": "变化",
+       "how": "换图",
+       "at": "P14:brings",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：stampRevBuilder.png",
+       "note": "旧章 CODER 换图为红章 REVENUE BUILDER"
+      },
+      {
+       "id": "U2-bargain",
+       "what": "评价贴纸：Higher Split Looks Like a Bargain",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P14:bargain",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：bargainNote.png",
+       "note": "评价贴纸：Higher Split Looks Like a Bargain"
+      },
+      {
+       "id": "U2-batna",
+       "what": "黄色冷静便签：Know Your BATNA · Don't Blow Up Over 10%",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P14:backup",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：batnaSticky.png",
+       "note": "黄色冷静便签：Know Your BATNA · Don't Blow Up Over 10%"
+      },
+      {
+       "id": "U2-batna",
+       "what": "红笔圈出 10% 理性提醒",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P14:ten",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 10% 理性提醒"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P14:brings",
+       "tier": "重音",
+       "kind": "提示铃轻敲",
+       "src": "sfx/made/bell-ding.wav",
+       "relDb": -15.8
+      },
+      {
+       "at": "P14:ten+0.45",
+       "tier": "轻声",
+       "kind": "翻页纸滑",
+       "src": "episodes/12-grok-bot-advisors/assets/page_turn.wav",
+       "relDb": -21.5
+      }
+     ]
+    },
+    {
+     "id": "B31",
+     "para": "P15",
+     "at": "P15:^",
+     "role": "结论",
+     "says": "这就是专家 bot 和普通 AI 的根本区别：锚定真实原则所以有立场、不奉承，给你硬核第二意见。",
+     "viewer": "收束前半场，黄铜原则卡 #01「Stance > Flattery」滑入底座卡槽",
+     "leaves": "第一张黄铜原则卡归档，完成 U2 核心闭环",
+     "sketch": "sketches/B31.svg",
+     "frame": {
+      "station": "原则槽归档 #01",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cheer",
+       "facing": "left",
+       "at": "P15:stance"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P15:confidence"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-anchor",
+       "what": "对比头：Anchored to Real Operating Principles",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P15:anchored",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：anchoredBar.png",
+       "note": "对比头：Anchored to Real Operating Principles"
+      },
+      {
+       "id": "U2-summary",
+       "what": "亮点 1：Has an Actual Stance · Does Not Flatter",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P15:stance",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：u2Takeaway1.png",
+       "note": "亮点 1：Has an Actual Stance · Does Not Flatter"
+      },
+      {
+       "id": "U2-blind",
+       "what": "亮点 2：Flags Blind Spots Against a Strict Bar",
+       "change": "出场",
+       "how": "画出",
+       "at": "P15:blind",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：u2Takeaway2.png",
+       "note": "亮点 2：Flags Blind Spots Against a Strict Bar"
+      },
+      {
+       "id": "U2-pCard1",
+       "what": "黄铜原则卡 #01：Stance > Flattery 插入原则底座",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P15:second",
+       "dur": 0.65,
+       "trigger": "z2",
+       "asset": "新做：principleCard01.png",
+       "note": "黄铜原则卡 #01：Stance > Flattery 插入原则底座"
+      },
+      {
+       "id": "U2-pCard1",
+       "what": "自信加分星标：Changes Your Confidence",
+       "change": "变化",
+       "how": "长大",
+       "at": "P15:confidence",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：confidenceStar.png",
+       "note": "自信加分星标：Changes Your Confidence"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P15:second+0.40",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B32",
+     "para": "P16",
+     "at": "P16:^",
+     "role": "过渡",
+     "says": "片中自然订阅提示，随后小炸迈步沿马蹄桌右翼滑向排程教练席。",
+     "viewer": "右下角弹出轻巧 S2 订阅便签，小炸向右实走跨入 U3 晨间打卡席",
+     "leaves": "S2 订阅自然过场，镜头滑进 U3",
+     "sketch": "sketches/B32.svg",
+     "frame": {
+      "station": "跨站接缝 U2→U3",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z2"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "wave",
+       "facing": "left",
+       "at": "P16:^"
+      },
+      {
+       "id": "z2",
+       "action": "walk",
+       "facing": "right",
+       "at": "P16:click"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U2-subPill",
+       "what": "轻巧手帐订阅贴纸（One Click · 不喊口号）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P16:subscribed",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：midSubscribeSticker.png",
+       "note": "轻巧手帐订阅贴纸（One Click · 不喊口号）"
+      },
+      {
+       "id": "U2-seam3",
+       "what": "马蹄桌右翼红线延伸至 08:00 排程席",
+       "change": "出场",
+       "how": "画出",
+       "at": "P16:click",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：跨站红线 U2→U3",
+       "note": "马蹄桌右翼红线延伸至 08:00 排程席"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P16:subscribed+0.45",
+       "tier": "轻声",
+       "kind": "纸卡滑入",
+       "src": "episodes/12-grok-bot-advisors/assets/card_slide.wav",
+       "relDb": -22.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U3-routine",
+   "title": "U3 · James Clear 晨间 08:00 排程教练席",
+   "paras": [
+    "P17",
+    "P18",
+    "P19"
+   ],
+   "takeaway": "把《原子习惯》专家接上 Grok Bot 每日 08:00 排程，AI 才会从两天就忘的问答框变成主动盯进度的教练。",
+   "logic": "解锁两项原生功能 → James Clear 真人名片入场 → 对比普通 AI 两天覆尘遗忘 vs. 每日 08:00 主动弹窗打卡与微调环境 → 原则卡 #02 归槽。",
+   "beats": [
+    {
+     "id": "B33",
+     "para": "P17",
+     "at": "P17:^",
+     "role": "铺垫",
+     "says": "单聊一位专家只是第一步，配合 Grok Bot 两项内置能力立刻解锁更强玩法。",
+     "viewer": "亮出两枚 Grok Bot 原生功能开关：01 Scheduled Routine 点亮，02 Group Chat 预告",
+     "leaves": "双功能总开关就位，聚焦第一项排程",
+     "sketch": "sketches/B33.svg",
+     "frame": {
+      "station": "晨间打卡席",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P17:^"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U3-step1",
+       "what": "步骤条：Step 1 = Chatting With One Expert",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P17:one",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：step1Pill.png",
+       "note": "步骤条：Step 1 = Chatting With One Expert"
+      },
+      {
+       "id": "U3-feat1",
+       "what": "原生功能开关 01：Scheduled Routine（高亮）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P17:two",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：featRoutine.png",
+       "note": "原生功能开关 01：Scheduled Routine（高亮）"
+      },
+      {
+       "id": "U3-feat2",
+       "what": "原生功能开关 02：Group Chat（预告）",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P17:stronger",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：featGroup.png",
+       "note": "原生功能开关 02：Group Chat（预告）"
+      },
+      {
+       "id": "U3-unlock",
+       "what": "解锁弧线箭头指亮功能 01",
+       "change": "出场",
+       "how": "画出",
+       "at": "P17:unlock",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：unlockArrow.png",
+       "note": "解锁弧线箭头指亮功能 01"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P17:features+0.40",
+       "tier": "轻声",
+       "kind": "便签轻贴",
+       "src": "episodes/12-grok-bot-advisors/assets/card_place.wav",
+       "relDb": -21.8
+      }
+     ]
+    },
+    {
+     "id": "B34",
+     "para": "P18",
+     "at": "P18:^",
+     "role": "举例",
+     "says": "第一个延伸是把专家做成定时打卡教练，比如围绕《原子习惯》作者 James Clear 建 bot。",
+     "viewer": "James Clear 真人彩照 + 官方青心 Grok Bot 角标与《Atomic Habits》手帐卡滑入",
+     "leaves": "James Clear 教练卡落位，准备和普通 AI 对比",
+     "sketch": "sketches/B34.svg",
+     "frame": {
+      "station": "晨间打卡席",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "right",
+       "at": "P18:scheduled"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "right",
+       "at": "P18:Clear"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U3-extTag",
+       "what": "角标：Extension 01 · Accountability Coach",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P18:scheduled",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：ext1Tag.png",
+       "note": "角标：Extension 01 · Accountability Coach"
+      },
+      {
+       "id": "U3-habitTag",
+       "what": "目标便签：Build a New Daily Habit",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P18:habit",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：dailyHabitSticky.png",
+       "note": "目标便签：Build a New Daily Habit"
+      },
+      {
+       "id": "U3-clear",
+       "what": "James Clear 真人彩照 + 青心 Grok Bot 徽章",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P18:James",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "现有：portrait-clear.jpg 合成大卡",
+       "note": "James Clear 真人彩照 + 青心 Grok Bot 徽章"
+      },
+      {
+       "id": "U3-habits",
+       "what": "《Atomic Habits》书封与习惯打卡签",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P18:Atomic",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：bookAtomicHabits.png",
+       "note": "《Atomic Habits》书封与习惯打卡签"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P18:James+0.45",
+       "tier": "轻声",
+       "kind": "黄铜轻咔",
+       "src": "episodes/12-grok-bot-advisors/assets/brass_click.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B35",
+     "para": "P19",
+     "at": "P19:^",
+     "role": "对比",
+     "says": "普通 AI 给你五条漂亮建议，关掉标签页两天后就忘得一干二净。",
+     "viewer": "左栏普通 AI 列出 5 条建议，翻页 Day 1 → Day 2 覆尘压暗变灰",
+     "leaves": "左栏遗忘痛点定格，为右侧 08:00 主动弹窗蓄力",
+     "sketch": "sketches/B35.svg",
+     "frame": {
+      "station": "晨间打卡席",
+      "camera": "拉远",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "shrug",
+       "facing": "right",
+       "at": "P19:ordinary"
+      },
+      {
+       "id": "z2",
+       "action": "oops",
+       "facing": "right",
+       "at": "P19:forget"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U3-ordAI",
+       "what": "左栏普通 AI 5 条习惯清单卡片",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P19:five",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：fiveBulletsCard.png",
+       "note": "左栏普通 AI 5 条习惯清单卡片"
+      },
+      {
+       "id": "U3-closeTab",
+       "what": "关闭标签页图标 Close Tab ×",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P19:close",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：closeTabIcon.png",
+       "note": "关闭标签页图标 Close Tab ×"
+      },
+      {
+       "id": "U3-ordAI",
+       "what": "翻页到 Day 2 整卡覆尘缩小压暗",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P19:two",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：day2DustyOverlay.png",
+       "note": "翻页到 Day 2 整卡覆尘缩小压暗"
+      },
+      {
+       "id": "U3-ordAI",
+       "what": "红笔划掉 Forgotten in 2 Days",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P19:forget",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：珊瑚划除线",
+       "note": "红笔划掉 Forgotten in 2 Days"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B36",
+     "para": "P19",
+     "at": "P19:Inside",
+     "role": "拆开",
+     "says": "在 Grok Bot 里设好每日排程，每天早上八点它主动发消息问你今天读书了没，再帮你调环境、缩下一步。",
+     "viewer": "右侧撕页日历 + 写实 James Clear Bot 窗点亮 08:00 闹钟，弹出早安打卡气泡与环境微调勾",
+     "leaves": "主动教练机制完整演示",
+     "sketch": "sketches/B36.svg",
+     "frame": {
+      "station": "晨间打卡席",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "surprise",
+       "facing": "right",
+       "at": "P19:eight"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "right",
+       "at": "P19:tweak"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U3-alarm",
+       "what": "手帐日历 + 08:00 Daily Routine 闹钟徽章",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P19:routine",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：alarm0800.png",
+       "note": "手帐日历 + 08:00 Daily Routine 闹钟徽章"
+      },
+      {
+       "id": "U3-ping",
+       "what": "主动推送提示角标：Messages You First",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P19:messages",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：activePingBadge.png",
+       "note": "主动推送提示角标：Messages You First"
+      },
+      {
+       "id": "U3-chat",
+       "what": "写实 James Clear Bot 窗：Morning — did you read today?",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P19:Morning",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：clearMorningWin.png",
+       "note": "写实 James Clear Bot 窗：Morning — did you read today?"
+      },
+      {
+       "id": "U3-envRow",
+       "what": "打卡步 1：Tweak Your Environment",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P19:environment",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：tweakEnvRow.png",
+       "note": "打卡步 1：Tweak Your Environment"
+      },
+      {
+       "id": "U3-shrinkRow",
+       "what": "打卡步 2：Shrink the Next Step",
+       "change": "出场",
+       "how": "画出",
+       "at": "P19:shrink",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：shrinkStepRow.png",
+       "note": "打卡步 2：Shrink the Next Step"
+      },
+      {
+       "id": "U3-chat",
+       "what": "青绿笔圈出两项主动微调动作",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P19:step",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：青绿手绘圈",
+       "note": "青绿笔圈出两项主动微调动作"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P19:Morning-0.35",
+       "tier": "重音",
+       "kind": "厚卡拍桌",
+       "src": "sfx/kenney/book-place-1.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B37",
+     "para": "P19",
+     "at": "P19:passive",
+     "role": "结论",
+     "says": "它不再是被动的搜索框，而是盯你练动作的教练；收进原则卡 #02 并走向圆桌辩论席。",
+     "viewer": "划掉 Passive Search Box，黄铜原则卡 #02 归槽，小炸沿红线跨入 U4 辩论圆桌",
+     "leaves": "U3 收束完成，无缝跨进 U4 圆桌辩论席",
+     "sketch": "sketches/B37.svg",
+     "frame": {
+      "station": "跨站接缝 U3→U4",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z2"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cheer",
+       "facing": "right",
+       "at": "P19:coach"
+      },
+      {
+       "id": "z2",
+       "action": "walk",
+       "facing": "right",
+       "at": "P19:reps"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U3-noSearch",
+       "what": "划掉 Passive Search Box 标签",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P19:search",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：noSearchBox.png",
+       "note": "划掉 Passive Search Box 标签"
+      },
+      {
+       "id": "U3-pCard2",
+       "what": "黄铜原则卡 #02：Active Coach > Search Box",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P19:coach",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：principleCard02.png",
+       "note": "黄铜原则卡 #02：Active Coach > Search Box"
+      },
+      {
+       "id": "U3-seam4",
+       "what": "闹钟指针化作珊瑚红线引向双专家圆桌",
+       "change": "出场",
+       "how": "画出",
+       "at": "P19:reps",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：跨站红线 U3→U4",
+       "note": "闹钟指针化作珊瑚红线引向双专家圆桌"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P19:coach+0.40",
+       "tier": "重音",
+       "kind": "原则卡入槽",
+       "src": "sfx/kenney/card-place-4.wav",
+       "relDb": -15.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U4-debate",
+   "title": "U4 · Hormozi vs. Naval 圆桌辩论席与额度警报",
+   "paras": [
+    "P20",
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P25",
+    "P26",
+    "P27"
+   ],
+   "takeaway": "把世界观相反的两位专家拉进群聊互撕，能逼出跳出 A/B 二选一的第三问（留下什么可复用资产），但须限两轮控额度。",
+   "logic": "摊开外包 A vs. 独立产品 B 岔路口 → Hormozi 与 Naval 对坐群聊两轮交锋 → 划掉二选一抽出原则卡 #03（名声与复用模块）→ 红色额度油表警报与两轮上限红章。",
+   "beats": [
+    {
+     "id": "B38",
+     "para": "P20",
+     "at": "P20:^",
+     "role": "铺垫",
+     "says": "第二个延伸玩法用 Grok Bot 群聊：把两位世界观截然相反的专家关进同一个房间，把难题丢在正中间。",
+     "viewer": "铺开马蹄桌顶部弧区对坐辩论圆桌，中央贴出 Group Chat Debate Room 标题",
+     "leaves": "双席圆桌骨架就位，待放中央两难选题",
+     "sketch": "sketches/B38.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "left",
+       "at": "P20:^"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "left",
+       "at": "P20:middle"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-table",
+       "what": "圆桌辩论席牛皮纸底板 + Group Chat 标题条",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P20:group",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：debateTableMat.png",
+       "note": "圆桌辩论席牛皮纸底板 + Group Chat 标题条"
+      },
+      {
+       "id": "U4-ext2Tag",
+       "what": "角标：Extension 02 · Group Chat Feature",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P20:second",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：ext2Tag.png",
+       "note": "角标：Extension 02 · Group Chat Feature"
+      },
+      {
+       "id": "U4-twoChairs",
+       "what": "圆桌左右对坐双席位图标（Opposite Worldviews）",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P20:different",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：oppositeSeats.png",
+       "note": "圆桌左右对坐双席位图标（Opposite Worldviews）"
+      },
+      {
+       "id": "U4-dilemmaBox",
+       "what": "中央红色虚线难题区：Drop Your Toughest Dilemma",
+       "change": "出场",
+       "how": "画出",
+       "at": "P20:dilemma",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：dilemmaZone.png",
+       "note": "中央红色虚线难题区：Drop Your Toughest Dilemma"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P20:group+0.40",
+       "tier": "轻声",
+       "kind": "红笔划过",
+       "src": "episodes/12-grok-bot-advisors/assets/pencil.wav",
+       "relDb": -22.5
+      }
+     ]
+    },
+    {
+     "id": "B39",
+     "para": "P21",
+     "at": "P21:^",
+     "role": "提问",
+     "says": "拿一个创业者最常撞上的岔路口：方案 A 接客户定制外包，头期现金流很香但吃光日程。",
+     "viewer": "圆桌中央摊开左分支卡片 Option A：Custom Client Project（现金流 vs. 吃光日程）",
+     "leaves": "Option A 摆在圆桌左半，等待 Option B 对立",
+     "sketch": "sketches/B39.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "left",
+       "at": "P21:Option"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-forkSign",
+       "what": "岔路口手绘路牌：Classic Fork in the Road",
+       "change": "出场",
+       "how": "画出",
+       "at": "P21:fork",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：forkSign.png",
+       "note": "岔路口手绘路牌：Classic Fork in the Road"
+      },
+      {
+       "id": "U4-optA",
+       "what": "Option A 卡片：Custom Software Project",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P21:Option",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：optionACard.png",
+       "note": "Option A 卡片：Custom Software Project"
+      },
+      {
+       "id": "U4-optACash",
+       "what": "绿标签：+ Upfront Deposit & Quick Cash Flow",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P21:deposit",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：optACashTag.png",
+       "note": "绿标签：+ Upfront Deposit & Quick Cash Flow"
+      },
+      {
+       "id": "U4-optA",
+       "what": "红笔标出 Eats Up Calendar 痛点",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P21:calendar",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚手绘圈",
+       "note": "红笔标出 Eats Up Calendar 痛点"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P21:deposit+0.45",
+       "tier": "轻声",
+       "kind": "翻书页",
+       "src": "sfx/kenney/book-flip-1.wav",
+       "relDb": -21.6
+      }
+     ]
+    },
+    {
+     "id": "B40",
+     "para": "P21",
+     "at": "P21:Option#2",
+     "role": "对比",
+     "says": "方案 B 拒掉外包，把全部时间砸进自己的独立 AI 产品：没即期现金，但做起来上限高得多。",
+     "viewer": "圆桌右半滑入 Option B 卡片：Independent AI Product（$0 即期现金 vs. 高上限）",
+     "leaves": "A/B 二选一僵局在桌面正中形成对峙",
+     "sketch": "sketches/B40.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P21:Option#2"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-optB",
+       "what": "Option B 卡片：Independent AI Product",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P21:Option#2",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：optionBCard.png",
+       "note": "Option B 卡片：Independent AI Product"
+      },
+      {
+       "id": "U4-optBZero",
+       "what": "灰标签：- $0 Instant Money",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P21:instant",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：optBZeroTag.png",
+       "note": "灰标签：- $0 Instant Money"
+      },
+      {
+       "id": "U4-optBUp",
+       "what": "蓝绿上升箭头：+ Way More Upside",
+       "change": "出场",
+       "how": "画出",
+       "at": "P21:upside",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：optBUpsideArrow.png",
+       "note": "蓝绿上升箭头：+ Way More Upside"
+      },
+      {
+       "id": "U4-vs",
+       "what": "中央弹出 A vs. B 闪电对峙徽章",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P21:takes",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：vsBadge.png",
+       "note": "中央弹出 A vs. B 闪电对峙徽章"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P21:takes+0.35",
+       "tier": "重音",
+       "kind": "档案落位",
+       "src": "sfx/kenney/book-place-2.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B41",
+     "para": "P22",
+     "at": "P22:^",
+     "role": "举例",
+     "says": "把这道难题丢进双专家群聊：一边坐着 Alex Hormozi bot，另一边是告诫别只出租时间的 Naval Ravikant bot。",
+     "viewer": "A/B 卡缩小居中，左右两席滑入 Hormozi（回访橙圆标）与 Naval（真人彩照 + 白四瓣云标）与写实群聊窗",
+     "leaves": "两位立场相反的大师正式落座对峙",
+     "sketch": "sketches/B41.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "推近",
+      "zigHeightPx": 625,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P22:two"
+      },
+      {
+       "id": "z2",
+       "action": "present",
+       "facing": "left",
+       "at": "P22:Naval"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-optA",
+       "what": "A/B 卡片缩小移至群聊窗顶部作为议题条",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P22:choice",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "现有：A/B 缩顶条",
+       "note": "A/B 卡片缩小移至群聊窗顶部作为议题条"
+      },
+      {
+       "id": "U4-gcWin",
+       "what": "写实 Grok Bot Group Chat 窗体（红黄绿三点 + Illustration）",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P22:group",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：groupChatWin.png",
+       "note": "写实 Grok Bot Group Chat 窗体（红黄绿三点 + Illustration）"
+      },
+      {
+       "id": "U4-hormoziSeat",
+       "what": "左席：Alex Hormozi 真人贴纸（回访橙圆标）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P22:Hormozi",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "现有：portrait-hormozi.jpg",
+       "note": "左席：Alex Hormozi 真人贴纸（回访橙圆标）"
+      },
+      {
+       "id": "U4-navalSeat",
+       "what": "右席：Naval Ravikant 真人贴纸（白四瓣云标）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P22:Naval",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "现有：portrait-naval.jpg",
+       "note": "右席：Naval Ravikant 真人贴纸（白四瓣云标）"
+      },
+      {
+       "id": "U4-navalSub",
+       "what": "Naval 铭言签：Don't Just Rent Out Your Time",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P22:rent",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：navalTagline.png",
+       "note": "Naval 铭言签：Don't Just Rent Out Your Time"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B42",
+     "para": "P23",
+     "at": "P23:^",
+     "role": "拆开",
+     "says": "火药味立刻起来了：Hormozi bot 站队 Option A 但要加护栏——有人掏钱就是最便宜最干净的市场验证。",
+     "viewer": "左侧 Hormozi 亮起橙色发言泡：Back Option A with Guardrails + Market Validation",
+     "leaves": "Hormozi 核心论点铺开，准备亮三条护栏",
+     "sketch": "sketches/B42.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 625,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P23:Hormozi"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-sparks",
+       "what": "桌面火花手绘线条：Sparks Immediately",
+       "change": "出场",
+       "how": "画出",
+       "at": "P23:sparks",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：sparksLines.png",
+       "note": "桌面火花手绘线条：Sparks Immediately"
+      },
+      {
+       "id": "U4-hArg1",
+       "what": "Hormozi 发言气泡：Option A — With Guardrails",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P23:guardrails",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：hormoziBubble1.png",
+       "note": "Hormozi 发言气泡：Option A — With Guardrails"
+      },
+      {
+       "id": "U4-hPay",
+       "what": "付费客户徽章：Paying Client Right Now",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P23:pay",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：payingClientPill.png",
+       "note": "付费客户徽章：Paying Client Right Now"
+      },
+      {
+       "id": "U4-hVal",
+       "what": "高亮标签：Cheapest, Cleanest Market Validation",
+       "change": "出场",
+       "how": "画出",
+       "at": "P23:validation",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：validationTag.png",
+       "note": "高亮标签：Cheapest, Cleanest Market Validation"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P23:guardrails+0.40",
+       "tier": "重音",
+       "kind": "低沉落定",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B43",
+     "para": "P23",
+     "at": "P23:fund",
+     "role": "拆开",
+     "says": "拿客户现金养产品、锁死每周工时上限、确保定制组件以后能复用；关门空造没人要的东西成本高得多。",
+     "viewer": "三条护栏勾选依次点亮，红笔划掉 Building in a Vacuum",
+     "leaves": "Hormozi 第一轮立论收完，轮到 Naval 反击",
+     "sketch": "sketches/B43.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 625,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P23:capped"
+      },
+      {
+       "id": "z2",
+       "action": "shrug",
+       "facing": "left",
+       "at": "P23:vacuum"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-hRail1",
+       "what": "护栏 1：Take Cash to Fund Your Own Product",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P23:fund",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：guardrail1.png",
+       "note": "护栏 1：Take Cash to Fund Your Own Product"
+      },
+      {
+       "id": "U4-hRail2",
+       "what": "护栏 2：Keep Weekly Hours Capped",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P23:capped",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：guardrail2.png",
+       "note": "护栏 2：Keep Weekly Hours Capped"
+      },
+      {
+       "id": "U4-hRail3",
+       "what": "护栏 3：Custom Pieces Reused Later",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P23:reused",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：guardrail3.png",
+       "note": "护栏 3：Custom Pieces Reused Later"
+      },
+      {
+       "id": "U4-vacuum",
+       "what": "红笔划掉 Building Alone in a Vacuum",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P23:vacuum",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚划除线",
+       "note": "红笔划掉 Building Alone in a Vacuum"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P23:reused+0.45",
+       "tier": "轻声",
+       "kind": "纸牌轻落",
+       "src": "sfx/kenney/card-place-2.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B44",
+     "para": "P24",
+     "at": "P24:^",
+     "role": "对比",
+     "says": "Naval bot 立刻顶回去：给单一客户做定制本质上还是出租时间，连分润也只是看起来像所有权。",
+     "viewer": "左席 Hormozi 压暗，右席 Naval 亮起冷蓝气泡 + 时钟锁链图标「Renting Your Hours」",
+     "leaves": "Naval 反驳视角接管桌面",
+     "sketch": "sketches/B44.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 625,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "left",
+       "at": "P24:pushed"
+      },
+      {
+       "id": "z2",
+       "action": "oops",
+       "facing": "left",
+       "at": "P24:renting"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-hArg1",
+       "what": "左席 Hormozi 气泡压暗",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P24:Naval",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "现有：Hormozi 气泡压暗",
+       "note": "左席 Hormozi 气泡压暗"
+      },
+      {
+       "id": "U4-nArg1",
+       "what": "Naval 反击气泡：Trading Your Own Labor",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P24:labor",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：navalBubble1.png",
+       "note": "Naval 反击气泡：Trading Your Own Labor"
+      },
+      {
+       "id": "U4-clockChain",
+       "what": "时钟锁链图示：Renting Out Your Hours",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P24:renting",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：clockChain.png",
+       "note": "时钟锁链图示：Renting Out Your Hours"
+      },
+      {
+       "id": "U4-revTrap",
+       "what": "划掉虚线签：Rev-Share Only Looks Like Ownership",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P24:ownership",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：revShareTrap.png",
+       "note": "划掉虚线签：Rev-Share Only Looks Like Ownership"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P24:renting+0.40",
+       "tier": "重音",
+       "kind": "提示铃轻敲",
+       "src": "sfx/made/bell-ding.wav",
+       "relDb": -15.8
+      }
+     ]
+    },
+    {
+     "id": "B45",
+     "para": "P24",
+     "at": "P24:sleep",
+     "role": "拆开",
+     "says": "项目一停收入就停；除非真正拥有代码并能卖给所有人，否则就该拒绝，去做无须许可就能规模化的代码与媒体。",
+     "viewer": "画出蓝绿上升杠杆弧线：Code & Media That Scales While You Sleep",
+     "leaves": "Naval 杠杆法则完整呈现",
+     "sketch": "sketches/B45.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 625,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "point",
+       "facing": "left",
+       "at": "P24:sleep"
+      },
+      {
+       "id": "z2",
+       "action": "present",
+       "facing": "left",
+       "at": "P24:scales"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-sleepStop",
+       "what": "断电图标：Stops Paying You While You Sleep",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P24:sleep",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：sleepStopIcon.png",
+       "note": "断电图标：Stops Paying You While You Sleep"
+      },
+      {
+       "id": "U4-ownResell",
+       "what": "前提条：Own the Code & Resell to Everyone",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P24:resell",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：ownResellCard.png",
+       "note": "前提条：Own the Code & Resell to Everyone"
+      },
+      {
+       "id": "U4-sayNo",
+       "what": "红笔便签：Naval's Simple Rule → Say No",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P24:simple",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：navalSayNoTag.png",
+       "note": "红笔便签：Naval's Simple Rule → Say No"
+      },
+      {
+       "id": "U4-nCurve",
+       "what": "无许可杠杆曲线：Code or Media That Scales",
+       "change": "出场",
+       "how": "画出",
+       "at": "P24:code#2",
+       "dur": 0.65,
+       "trigger": "z2",
+       "asset": "新做：leverageCurve.png",
+       "note": "无许可杠杆曲线：Code or Media That Scales"
+      },
+      {
+       "id": "U4-nCurve",
+       "what": "青绿高亮圈出 Scales Without Permission",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P24:permission",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：青绿手绘圈",
+       "note": "青绿高亮圈出 Scales Without Permission"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P24:code#2+0.45",
+       "tier": "轻声",
+       "kind": "推卡移位",
+       "src": "sfx/kenney/card-shove-1.wav",
+       "relDb": -21.8
+      }
+     ]
+    },
+    {
+     "id": "B46",
+     "para": "P25",
+     "at": "P25:^",
+     "role": "对比",
+     "says": "Hormozi bot 马上回怼 Naval：连流量和渠道都没有就拒掉付费客户，太理想化了。",
+     "viewer": "一道红色交锋弧线从左射向右席，弹出气泡 Too Idealistic Without Distribution",
+     "leaves": "双大师针锋相对推到最高潮，准备破出第三问",
+     "sketch": "sketches/B46.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 625,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "surprise",
+       "facing": "left",
+       "at": "P25:fired"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-clashArrow",
+       "what": "红色闪电交锋弧线（Hormozi → Naval）",
+       "change": "出场",
+       "how": "画出",
+       "at": "P25:fired",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：clashArrow.png",
+       "note": "红色闪电交锋弧线（Hormozi → Naval）"
+      },
+      {
+       "id": "U4-noDist",
+       "what": "标签：No Traffic or Distribution Yet",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P25:traffic",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：noDistTag.png",
+       "note": "标签：No Traffic or Distribution Yet"
+      },
+      {
+       "id": "U4-clash",
+       "what": "Hormozi 回怼气泡：Way Too Idealistic!",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P25:idealistic",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：clashBubble.png",
+       "note": "Hormozi 回怼气泡：Way Too Idealistic!"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P25:idealistic+0.35",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B47",
+     "para": "P26",
+     "at": "P26:^",
+     "role": "结论",
+     "says": "看着两只 bot 互相拆穿盲点，真正的突破根本不是选 A 还是选 B，而是第三个问题。",
+     "viewer": "红笔横划掉顶部的 Option A or Option B?，镜头拉回露出桌面下方抽出的新卡位",
+     "leaves": "二选一伪命题被破除，引出第三问",
+     "sketch": "sketches/B47.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "拉远",
+      "zigHeightPx": 605,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cover",
+       "facing": "left",
+       "at": "P26:breakthrough"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-blindSpots",
+       "what": "标出两方互撕出的 Blind Spots 高亮圈",
+       "change": "出场",
+       "how": "画出",
+       "at": "P26:blind",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：blindSpotsRing.png",
+       "note": "标出两方互撕出的 Blind Spots 高亮圈"
+      },
+      {
+       "id": "U4-optA",
+       "what": "红笔大力横划掉 A or B? 二选一标题",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P26:choosing",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：大红划除线",
+       "note": "红笔大力横划掉 A or B? 二选一标题"
+      },
+      {
+       "id": "U4-q3Banner",
+       "what": "抽出第三问标题卡：THE THIRD QUESTION",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P26:third",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：thirdQuestionBanner.png",
+       "note": "抽出第三问标题卡：THE THIRD QUESTION"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P26:third+0.40",
+       "tier": "轻声",
+       "kind": "按键微响",
+       "src": "sfx/kenney/ui-click-3.wav",
+       "relDb": -22.5
+      }
+     ]
+    },
+    {
+     "id": "B48",
+     "para": "P26",
+     "at": "P26:stays",
+     "role": "结论",
+     "says": "如果接了这单，项目做完后什么能留下来归你？名声或可复用模块，才能沉淀成自己的资产。（段末留 1 秒读图）",
+     "viewer": "黄铜原则卡 #03「What Reusable Asset Stays Yours?」完全展开并标出 Reputation + Building Blocks，定格 1 秒",
+     "leaves": "辩论第三问与原则卡 #03 清晰定格",
+     "sketch": "sketches/B48.svg",
+     "frame": {
+      "station": "圆桌辩论席",
+      "camera": "停住",
+      "zigHeightPx": 605,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cheer",
+       "facing": "left",
+       "at": "P26:asset"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-pCard3",
+       "what": "黄铜原则卡 #03：What Stays Yours When Work Is Done?",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P26:stays",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：principleCard03.png",
+       "note": "黄铜原则卡 #03：What Stays Yours When Work Is Done?"
+      },
+      {
+       "id": "U4-repBlock",
+       "what": "资产块 1：Real Reputation（真实口碑背书）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P26:reputation",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：reputationBlock.png",
+       "note": "资产块 1：Real Reputation（真实口碑背书）"
+      },
+      {
+       "id": "U4-reuseBlock",
+       "what": "资产块 2：Reusable Building Blocks（可复用产品模块）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P26:building",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：reusableBlock.png",
+       "note": "资产块 2：Reusable Building Blocks（可复用产品模块）"
+      },
+      {
+       "id": "U4-pCard3",
+       "what": "红笔圈出 Turn Into Your Own Asset",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P26:asset",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 Turn Into Your Own Asset"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P26:asset+0.40",
+       "tier": "重音",
+       "kind": "厚卡拍桌",
+       "src": "sfx/kenney/book-place-1.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B49",
+     "para": "P27",
+     "at": "P27:^",
+     "role": "对比",
+     "says": "卡在脑子里打转时拉两位对立大师最管用，但有个真实坑：群聊里每只 bot 发言都会重读全对话，额度烧得飞快。",
+     "viewer": "桌角弹出写实 Token Burn Gauge 红色掉格油表与堆叠重读纸栈",
+     "leaves": "额度消耗警报醒目立住",
+     "sketch": "sketches/B49.svg",
+     "frame": {
+      "station": "额度警示角",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "panic",
+       "facing": "left",
+       "at": "P27:catch"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-circles",
+       "what": "手绘打转虚线圈：Stuck Going in Circles",
+       "change": "出场",
+       "how": "画出",
+       "at": "P27:circles",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：circlesDoodle.png",
+       "note": "手绘打转虚线圈：Stuck Going in Circles"
+      },
+      {
+       "id": "U4-twoRoom",
+       "what": "复盘标：Two Opposing Thinkers Expose Blind Spots Fast",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P27:opposing",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：opposingRoomTag.png",
+       "note": "复盘标：Two Opposing Thinkers Expose Blind Spots Fast"
+      },
+      {
+       "id": "U4-catchTag",
+       "what": "黄红警示签：WATCH ONE REAL CATCH",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P27:catch",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：realCatchTag.png",
+       "note": "黄红警示签：WATCH ONE REAL CATCH"
+      },
+      {
+       "id": "U4-gauge",
+       "what": "Token Burn Gauge 红色掉格油表（每轮全量重读）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P27:re-reads",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：tokenGauge.png",
+       "note": "Token Burn Gauge 红色掉格油表（每轮全量重读）"
+      },
+      {
+       "id": "U4-gauge",
+       "what": "油表指针快速滑落红区",
+       "change": "变化",
+       "how": "长大",
+       "at": "P27:burn",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：红区警示条",
+       "note": "油表指针快速滑落红区"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B50",
+     "para": "P27",
+     "at": "P27:Keep",
+     "role": "过渡",
+     "says": "省额度法则：把辩论压在两轮犀利交锋加一份总结，随后小炸携资产卡沿桌弧左移进入选人三关。（段末留 1 秒读图）",
+     "viewer": "盖下红章 CAP: 2 ROUNDS + SUMMARY，留白 1 秒后沿红线左移至 U5 检票闸门",
+     "leaves": "U4 完美收束，无缝交接至 U5 选人三关",
+     "sketch": "sketches/B50.svg",
+     "frame": {
+      "station": "跨站接缝 U4→U5",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z2"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P27:Keep"
+      },
+      {
+       "id": "z2",
+       "action": "walk",
+       "facing": "left",
+       "at": "P27:budget"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U4-tight",
+       "what": "行动条：Keep Debates Tight",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P27:Keep",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：keepTightBar.png",
+       "note": "行动条：Keep Debates Tight"
+      },
+      {
+       "id": "U4-capStamp",
+       "what": "红章 CAP: 2 ROUNDS + SUMMARY 拍落",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P27:two",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：stampCap2Rounds.png",
+       "note": "红章 CAP: 2 ROUNDS + SUMMARY 拍落"
+      },
+      {
+       "id": "U4-budgetNote",
+       "what": "省预算提示标：Save Your Usage Budget",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P27:budget",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：saveBudgetTag.png",
+       "note": "省预算提示标：Save Your Usage Budget"
+      },
+      {
+       "id": "U4-seam5",
+       "what": "桌弧红线向左延伸至三道检票闸门",
+       "change": "出场",
+       "how": "画出",
+       "at": "P27:budget+0.2",
+       "dur": 0.65,
+       "trigger": "z2",
+       "asset": "新做：跨站红线 U4→U5",
+       "note": "桌弧红线向左延伸至三道检票闸门"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P27:summary+0.35",
+       "tier": "重音",
+       "kind": "原则卡入槽",
+       "src": "sfx/kenney/card-place-4.wav",
+       "relDb": -15.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U5-selection",
+   "title": "U5 · 挑人三闸门、三大师名片与红章警戒墙",
+   "paras": [
+    "P28",
+    "P29",
+    "P30",
+    "P31",
+    "P32",
+    "P33",
+    "P34",
+    "P35"
+   ],
+   "takeaway": "挑专家要过深资料、清晰体系、认同世界观三关；要第二意见用名人，严守自订规则绝不硬套名人。",
+   "logic": "划掉吵闹卡通竖三道检票闸门 → 亮出 Chris Voss / Charlie Munger / Ray Dalio 三张真人名片 → 明确模拟近似边界 → 红蓝警戒墙划清 Expert Bot 与 Custom Bot。",
+   "beats": [
+    {
+     "id": "B51",
+     "para": "P28",
+     "at": "P28:^",
+     "role": "提问",
+     "says": "怎么挑对专家，才不会做出一只吵闹的卡通玩偶？三条硬标准筛掉几乎所有烂选项。",
+     "viewer": "划掉滑稽的 Noisy Cartoon 涂鸦，立起三道手绘检票闸门总框",
+     "leaves": "三道选人检票门就位，逐一开闸",
+     "sketch": "sketches/B51.svg",
+     "frame": {
+      "station": "选人三闸门",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "shrug",
+       "facing": "right",
+       "at": "P28:noisy"
+      },
+      {
+       "id": "z2",
+       "action": "present",
+       "facing": "right",
+       "at": "P28:Three"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-cartoon",
+       "what": "Noisy Cartoon 滑稽涂鸦贴纸",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P28:noisy",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：noisyCartoon.png",
+       "note": "Noisy Cartoon 滑稽涂鸦贴纸"
+      },
+      {
+       "id": "U5-cartoon",
+       "what": "红叉划掉 Noisy Cartoon",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P28:cartoon",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红叉",
+       "note": "红叉划掉 Noisy Cartoon"
+      },
+      {
+       "id": "U5-gatesFrame",
+       "what": "三道手绘检票闸门骨架（Rule 1 / 2 / 3）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P28:Three",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：threeGatesFrame.png",
+       "note": "三道手绘检票闸门骨架（Rule 1 / 2 / 3）"
+      },
+      {
+       "id": "U5-filterBar",
+       "what": "过滤漏斗条：Filter Out Every Bad Pick",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P28:filter",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：filterFunnelBar.png",
+       "note": "过滤漏斗条：Filter Out Every Bad Pick"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P28:Three+0.45",
+       "tier": "轻声",
+       "kind": "镜头滑风",
+       "src": "sfx/made/zoom-air.wav",
+       "relDb": -22.2
+      }
+     ]
+    },
+    {
+     "id": "B52",
+     "para": "P29",
+     "at": "P29:^",
+     "role": "拆开",
+     "says": "第一关：AI 真认识他（书、长访谈、视频公开资料够深）；第二关：必须有清晰可教的方法论，不要空洞鸡汤。",
+     "viewer": "Gate 1 公开资料栈与 Gate 2 清晰框架蓝图依次亮绿灯落锁放行",
+     "leaves": "前两道硬件筛选闸门点亮",
+     "sketch": "sketches/B52.svg",
+     "frame": {
+      "station": "选人三闸门",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P29:Rule"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "right",
+       "at": "P29:Rule#2"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-gate1",
+       "what": "Gate 1：Deep Public Footprint（AI 真正学过其推理）",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P29:footprint",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：gate1Footprint.png",
+       "note": "Gate 1：Deep Public Footprint（AI 真正学过其推理）"
+      },
+      {
+       "id": "U5-g1Stack",
+       "what": "资料栈贴纸：Books · Long Interviews · Videos",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P29:books",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：footprintStack.png",
+       "note": "资料栈贴纸：Books · Long Interviews · Videos"
+      },
+      {
+       "id": "U5-g1Train",
+       "what": "模型吸收标记：Absorbed How They Reason in Training",
+       "change": "出场",
+       "how": "画出",
+       "at": "P29:absorbed",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：trainingAbsorbLine.png",
+       "note": "模型吸收标记：Absorbed How They Reason in Training"
+      },
+      {
+       "id": "U5-noQuotes",
+       "what": "划掉 Viral Quotes 零碎金句",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P29:viral",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：noViralQuotes.png",
+       "note": "划掉 Viral Quotes 零碎金句"
+      },
+      {
+       "id": "U5-gate2",
+       "what": "Gate 2：Explicit Teachable System（清晰可教体系）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P29:teachable",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：gate2System.png",
+       "note": "Gate 2：Explicit Teachable System（清晰可教体系）"
+      },
+      {
+       "id": "U5-gate2",
+       "what": "划掉 Vague Inspiration 空洞鸡汤",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P29:Vague",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：珊瑚划除线",
+       "note": "划掉 Vague Inspiration 空洞鸡汤"
+      },
+      {
+       "id": "U5-clearAdv",
+       "what": "绿底亮签：Clear Frameworks → Clear Advice",
+       "change": "出场",
+       "how": "画出",
+       "at": "P29:clear",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：clearAdviceBar.png",
+       "note": "绿底亮签：Clear Frameworks → Clear Advice"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P29:footprint+0.40",
+       "tier": "重音",
+       "kind": "档案落位",
+       "src": "sfx/kenney/book-place-2.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B53",
+     "para": "P30",
+     "at": "P30:^",
+     "role": "拆开",
+     "says": "第三关最容易被跳过：先和 bot 聊几轮，确认你打心底认同对方的世界观，否则他的建议只会被你当成噪音。",
+     "viewer": "Gate 3 点亮「Genuinely Respect Worldview」三轮试聊勾选，划掉 Static Noise",
+     "leaves": "三道检票闸门全部绿灯通过，引出三位现成大师",
+     "sketch": "sketches/B53.svg",
+     "frame": {
+      "station": "选人三闸门",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "think",
+       "facing": "right",
+       "at": "P30:skip"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "right",
+       "at": "P30:respect"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-g3Skip",
+       "what": "橙标提示：Rule 3 — The One People Skip",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P30:skip",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：rule3SkipTag.png",
+       "note": "橙标提示：Rule 3 — The One People Skip"
+      },
+      {
+       "id": "U5-g3Chat",
+       "what": "试聊图标：Chat a Few Rounds First",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P30:chat",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：chatTestIcon.png",
+       "note": "试聊图标：Chat a Few Rounds First"
+      },
+      {
+       "id": "U5-g3Study",
+       "what": "副标：Study the Expert's Worldview",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P30:worldview",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：studyWorldviewTag.png",
+       "note": "副标：Study the Expert's Worldview"
+      },
+      {
+       "id": "U5-gate3",
+       "what": "Gate 3：Genuinely Respect Their Worldview",
+       "change": "出场",
+       "how": "画出",
+       "at": "P30:respect",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：gate3Worldview.png",
+       "note": "Gate 3：Genuinely Respect Their Worldview"
+      },
+      {
+       "id": "U5-gate3",
+       "what": "划掉 Static Noise 干扰杂音",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P30:static",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：staticCrossOut.png",
+       "note": "划掉 Static Noise 干扰杂音"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P30:worldview+0.40",
+       "tier": "轻声",
+       "kind": "翻页纸滑",
+       "src": "episodes/12-grok-bot-advisors/assets/page_turn.wav",
+       "relDb": -21.5
+      }
+     ]
+    },
+    {
+     "id": "B54",
+     "para": "P31",
+     "at": "P31:^",
+     "role": "举例",
+     "says": "想直接抄一套开箱即用首发阵容：硬骨头谈判找前 FBI 谈判专家 Chris Voss，先听并点出顾虑再用校准式提问。",
+     "viewer": "镜头滑入大师名片展台，亮出 Chris Voss 真人彩照贴纸 + 蓝色 Grok Bot 徽章与倾听标签卡片",
+     "leaves": "大师名片 1（Chris Voss）挂板就位",
+     "sketch": "sketches/B54.svg",
+     "frame": {
+      "station": "大师名片展台",
+      "camera": "跟走",
+      "zigHeightPx": 615,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P31:^"
+      },
+      {
+       "id": "z2",
+       "action": "flip",
+       "facing": "left",
+       "at": "P31:Chris"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-benchHead",
+       "what": "首发阵容标题条：QUICK STARTING BENCH (3/3 PASS)",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P31:bench",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：benchHeader.png",
+       "note": "首发阵容标题条：QUICK STARTING BENCH (3/3 PASS)"
+      },
+      {
+       "id": "U5-voss",
+       "what": "Chris Voss 真人彩照 + 蓝标 Grok Bot + 《Never Split the Difference》名片",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P31:Chris",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "现有：portrait-voss.jpg 合成名片",
+       "note": "Chris Voss 真人彩照 + 蓝标 Grok Bot + 《Never Split the Difference》名片"
+      },
+      {
+       "id": "U5-vossNoFight",
+       "what": "划掉 Fighting Head-On 硬刚箭头",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P31:head-on",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：vossNoFight.png",
+       "note": "划掉 Fighting Head-On 硬刚箭头"
+      },
+      {
+       "id": "U5-vossMech",
+       "what": "机制 1：Name the Hidden Fear Out Loud",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P31:hidden",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：vossFearTag.png",
+       "note": "机制 1：Name the Hidden Fear Out Loud"
+      },
+      {
+       "id": "U5-vossQ",
+       "what": "机制 2：Calm Calibrated Questions → Deal",
+       "change": "出场",
+       "how": "画出",
+       "at": "P31:calm",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：vossCalmQuestions.png",
+       "note": "机制 2：Calm Calibrated Questions → Deal"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P31:Chris+0.40",
+       "tier": "重音",
+       "kind": "低沉落定",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B55",
+     "para": "P32",
+     "at": "P32:^",
+     "role": "举例",
+     "says": "高风险决策找 Charlie Munger：用反向思考（Inversion）在下注前列清所有致命失败点。",
+     "viewer": "名片展台中位滑入 Charlie Munger 真人彩照贴纸 + 暖棕/绿 Grok Bot 徽章与反向排雷清单",
+     "leaves": "大师名片 2（Charlie Munger）落位",
+     "sketch": "sketches/B55.svg",
+     "frame": {
+      "station": "大师名片展台",
+      "camera": "停住",
+      "zigHeightPx": 615,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P32:Munger"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-mungerRole",
+       "what": "领域胶带：High-Stakes Decisions",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P32:high-stakes",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：mungerRoleTag.png",
+       "note": "领域胶带：High-Stakes Decisions"
+      },
+      {
+       "id": "U5-munger",
+       "what": "Charlie Munger 真人彩照 + Grok Bot 徽章 + Inversion 卡片",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P32:Munger",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "现有：portrait-munger.jpg 合成名片",
+       "note": "Charlie Munger 真人彩照 + Grok Bot 徽章 + Inversion 卡片"
+      },
+      {
+       "id": "U5-mungerInv",
+       "what": "反向排雷清单：List Every Realistic Way to Fail",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P32:fail",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：inversionChecklist.png",
+       "note": "反向排雷清单：List Every Realistic Way to Fail"
+      },
+      {
+       "id": "U5-munger",
+       "what": "红笔圈出 Dodge Avoidable Disasters Early",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P32:disasters",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 Dodge Avoidable Disasters Early"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P32:inversion+0.40",
+       "tier": "轻声",
+       "kind": "纸卡滑入",
+       "src": "episodes/12-grok-bot-advisors/assets/card_slide.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B56",
+     "para": "P33",
+     "at": "P33:^",
+     "role": "举例",
+     "says": "项目复盘或打磨自己的操作手册，找《原则》作者 Ray Dalio，把混乱教训沉淀成下次真执行的规则。",
+     "viewer": "名片展台右位滑入 Ray Dalio 真人彩照贴纸 + 青色 Grok Bot 徽章与 Principles 闭环图",
+     "leaves": "三位现成高能大师名片同框齐全",
+     "sketch": "sketches/B56.svg",
+     "frame": {
+      "station": "大师名片展台",
+      "camera": "停住",
+      "zigHeightPx": 615,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "left",
+       "at": "P33:Ray"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-dalioRole",
+       "what": "领域胶带：Post-Mortems & Playbook",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P33:post-mortems",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：dalioRoleTag.png",
+       "note": "领域胶带：Post-Mortems & Playbook"
+      },
+      {
+       "id": "U5-dalio",
+       "what": "Ray Dalio 真人彩照 + Grok Bot 徽章 + 《Principles》复盘卡",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P33:Ray",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "现有：portrait-dalio.jpg 合成名片",
+       "note": "Ray Dalio 真人彩照 + Grok Bot 徽章 + 《Principles》复盘卡"
+      },
+      {
+       "id": "U5-dalioBook",
+       "what": "《Principles》手帐书封便签",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P33:Principles",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：dalioPrinciplesTag.png",
+       "note": "《Principles》手帐书封便签"
+      },
+      {
+       "id": "U5-dalioLoop",
+       "what": "复盘闭环箭头：Messy Lessons → Clear Operating Rules",
+       "change": "出场",
+       "how": "画出",
+       "at": "P33:operating",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：dalioLoop.png",
+       "note": "复盘闭环箭头：Messy Lessons → Clear Operating Rules"
+      },
+      {
+       "id": "U5-dalioCheck",
+       "what": "勾选印记：Actually Follow Next Time",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P33:next",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：dalioFollowCheck.png",
+       "note": "勾选印记：Actually Follow Next Time"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P33:Principles+0.40",
+       "tier": "轻声",
+       "kind": "便签轻贴",
+       "src": "episodes/12-grok-bot-advisors/assets/card_place.wav",
+       "relDb": -21.8
+      }
+     ]
+    },
+    {
+     "id": "B57",
+     "para": "P34",
+     "at": "P34:^",
+     "role": "对比",
+     "says": "最重要的边界先说透：专家 bot 只是基于公开资料的模拟近似，绝不是本人，也不能替代专业法律医疗财务意见。",
+     "viewer": "展台缩小压暗，展开红框清醒边界卡「Approximation ≠ Real Person」，定位 High-Grade Second Opinion",
+     "leaves": "名人 bot 的安全边界与真实定位立稳",
+     "sketch": "sketches/B57.svg",
+     "frame": {
+      "station": "红章边界墙",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "think",
+       "facing": "left",
+       "at": "P34:boundary"
+      },
+      {
+       "id": "z2",
+       "action": "nod",
+       "facing": "left",
+       "at": "P34:second"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-benchDim",
+       "what": "三大师展台缩小退位",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P34:boundary",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "现有：展台缩角",
+       "note": "三大师展台缩小退位"
+      },
+      {
+       "id": "U5-approx",
+       "what": "清醒边界卡：Approximation Built From Public Material",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P34:approximation",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：approxBoundary.png",
+       "note": "清醒边界卡：Approximation Built From Public Material"
+      },
+      {
+       "id": "U5-notReal",
+       "what": "划掉 Real Person 警告线",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P34:never",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：notRealLine.png",
+       "note": "划掉 Real Person 警告线"
+      },
+      {
+       "id": "U5-noPro",
+       "what": "三枚免责小章：Not Legal / Medical / Financial Advice",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P34:licensed",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：noLicensedStrip.png",
+       "note": "三枚免责小章：Not Legal / Medical / Financial Advice"
+      },
+      {
+       "id": "U5-secondOp",
+       "what": "蓝章落位：REAL JOB = HIGH-GRADE SECOND OPINION",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P34:second",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：stampSecondOpinion.png",
+       "note": "蓝章落位：REAL JOB = HIGH-GRADE SECOND OPINION"
+      },
+      {
+       "id": "U5-comfort",
+       "what": "场景标：Outside Your Comfort Zone",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P34:comfort",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：comfortZoneTag.png",
+       "note": "场景标：Outside Your Comfort Zone"
+      },
+      {
+       "id": "U5-bias",
+       "what": "辅助标：Challenge Your Own Bias",
+       "change": "出场",
+       "how": "画出",
+       "at": "P34:bias",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：biasUnderline.png",
+       "note": "辅助标：Challenge Your Own Bias"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P34:approximation+0.40",
+       "tier": "重音",
+       "kind": "提示铃轻敲",
+       "src": "sfx/made/bell-ding.wav",
+       "relDb": -15.8
+      },
+      {
+       "at": "P34:comfort",
+       "tier": "轻声",
+       "kind": "黄铜轻咔",
+       "src": "episodes/12-grok-bot-advisors/assets/brass_click.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B58",
+     "para": "P35",
+     "at": "P35:^",
+     "role": "结论",
+     "says": "反过来，如果任务需要 AI 严守你自己的规则和标准，绝不要硬套名人——强势人设会抢方向盘带偏节奏。",
+     "viewer": "撕纸警戒分界墙展开：左栏蓝章 Second Opinion → Expert Bot；右栏把名人牌移开方向盘，盖大红章 Strict Rules → Custom Bot",
+     "leaves": "名人 bot 与自建规则 bot 边界彻底划清",
+     "sketch": "sketches/B58.svg",
+     "frame": {
+      "station": "红章边界墙",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "push",
+       "facing": "left",
+       "at": "P35:steering"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "left",
+       "at": "P35:custom"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-wall",
+       "what": "双栏撕纸警戒墙：Expert Bot vs. Custom Bot",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P35:Flip",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：boundaryWall.png",
+       "note": "双栏撕纸警戒墙：Expert Bot vs. Custom Bot"
+      },
+      {
+       "id": "U5-toLetter",
+       "what": "规则条：Follow Your Own Rules to the Letter",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P35:letter",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：toLetterPill.png",
+       "note": "规则条：Follow Your Own Rules to the Letter"
+      },
+      {
+       "id": "U5-noCeleb",
+       "what": "警示牌：DO NOT FORCE A CELEBRITY PERSONA",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P35:force",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：noCelebritySign.png",
+       "note": "警示牌：DO NOT FORCE A CELEBRITY PERSONA"
+      },
+      {
+       "id": "U5-personaOff",
+       "what": "小炸推开名人徽章防抢方向盘（移位退让）",
+       "change": "变化",
+       "how": "移位",
+       "at": "P35:steering",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：steeringWheelProp.png",
+       "note": "小炸推开名人徽章防抢方向盘（移位退让）"
+      },
+      {
+       "id": "U5-drift",
+       "what": "红笔标出 Drift Off Your Rules 偏航线",
+       "change": "出场",
+       "how": "画出",
+       "at": "P35:drift",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：driftLine.png",
+       "note": "红笔标出 Drift Off Your Rules 偏航线"
+      },
+      {
+       "id": "U5-customStamp",
+       "what": "右栏大红章：STRICT RULES → CUSTOM BOT",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P35:custom",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：stampCustomBot.png",
+       "note": "右栏大红章：STRICT RULES → CUSTOM BOT"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P35:steering+0.40",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B59",
+     "para": "P35",
+     "at": "P35:line",
+     "role": "过渡",
+     "says": "逐条写下自己的原则；收进原则卡 #04，小炸推开右栏 Custom Bot 门扉滑向 U6 品味选礼区。",
+     "viewer": "黄铜原则卡 #04「Rules First, Persona Second」归槽，小炸左行跨入 U6 Evian 标尺页",
+     "leaves": "U5 完美闭环，自然衔接工作流二 Custom Bot",
+     "sketch": "sketches/B59.svg",
+     "frame": {
+      "station": "跨站接缝 U5→U6",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z2"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "left",
+       "at": "P35:line"
+      },
+      {
+       "id": "z2",
+       "action": "walk",
+       "facing": "left",
+       "at": "P35:$"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U5-pCard4",
+       "what": "黄铜原则卡 #04：Strict Rules → Custom Bot",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P35:line",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：principleCard04.png",
+       "note": "黄铜原则卡 #04：Strict Rules → Custom Bot"
+      },
+      {
+       "id": "U5-seam6",
+       "what": "红线从 Custom Bot 门扉延展到 Evian 标尺区",
+       "change": "出场",
+       "how": "画出",
+       "at": "P35:$+0.05",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：跨站红线 U5→U6",
+       "note": "红线从 Custom Bot 门扉延展到 Evian 标尺区"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P35:principles",
+       "tier": "轻声",
+       "kind": "红笔划过",
+       "src": "episodes/12-grok-bot-advisors/assets/pencil.wav",
+       "relDb": -22.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U6-evian",
+   "title": "U6 · Evian 哲学双阶梯品类标尺（同图换变量）",
+   "paras": [
+    "P36",
+    "P37",
+    "P38",
+    "P39",
+    "P40",
+    "P41"
+   ],
+   "takeaway": "预算有限时，宁可下沉到小品类买公认天花板，绝不买大品类的入门款——这就是能写进 bot 的个人品味。",
+   "logic": "粉色选礼 Bot 切入痛点 → $2 咖啡 vs. 冰镇 Evian 印象翻转 → 双阶梯物理标尺揭秘 → 原标尺同图换变量（$15–$30 划掉主装备，右梯直选碳纤维匹克球拍面清洁擦）→ 原则卡 #05。",
+   "beats": [
+    {
+     "id": "B60",
+     "para": "P36",
+     "at": "P36:^",
+     "role": "铺垫",
+     "says": "这就带出工作流二：把个人品味做成专属 bot，先拿人人头疼的挑礼物难题开刀。",
+     "viewer": "粉色四瓣礼物 Grok Bot 亮相，滑出三个送礼痛点标签：Birthday / Holiday / Client",
+     "leaves": "工作流二生活化痛点铺开，准备讲 Evian 故事",
+     "sketch": "sketches/B60.svg",
+     "frame": {
+      "station": "品味选礼台",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P36:^"
+      },
+      {
+       "id": "z2",
+       "action": "shrug",
+       "facing": "right",
+       "at": "P36:dreads"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-wf2Head",
+       "what": "WORKFLOW 02 · PERSONAL TASTE BOT 标题条 + 粉色礼物 Bot",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P36:workflow",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "现有：wf2Card 粉色礼物 Bot 放大",
+       "note": "WORKFLOW 02 · PERSONAL TASTE BOT 标题条 + 粉色礼物 Bot"
+      },
+      {
+       "id": "U6-tag1",
+       "what": "送礼痛点签 1：Birthday Gift",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P36:birthday",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：giftTag1.png",
+       "note": "送礼痛点签 1：Birthday Gift"
+      },
+      {
+       "id": "U6-tag2",
+       "what": "送礼痛点签 2：Holiday Gift",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P36:holiday",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：giftTag2.png",
+       "note": "送礼痛点签 2：Holiday Gift"
+      },
+      {
+       "id": "U6-tag3",
+       "what": "送礼痛点签 3：Client Gift",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P36:client",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：giftTag3.png",
+       "note": "送礼痛点签 3：Client Gift"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P36:thoughtful",
+       "tier": "轻声",
+       "kind": "翻书页",
+       "src": "sfx/kenney/book-flip-1.wav",
+       "relDb": -21.6
+      }
+     ]
+    },
+    {
+     "id": "B61",
+     "para": "P37",
+     "at": "P37:^",
+     "role": "举例",
+     "says": "先讲个小故事叫 Evian 哲学：招待重要客户预算只有两美元，买超商咖啡五分钟就被忘掉。",
+     "viewer": "左侧滑出 $2 Convenience-Store Coffee 纸杯，贴上 5 Mins Later: Forgotten 灰签压暗",
+     "leaves": "左侧两美元咖啡平平无奇，留右侧反转",
+     "sketch": "sketches/B61.svg",
+     "frame": {
+      "station": "Evian 故事卡",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "right",
+       "at": "P37:Evian"
+      },
+      {
+       "id": "z2",
+       "action": "oops",
+       "facing": "right",
+       "at": "P37:forget"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-storyTag",
+       "what": "故事标：THE EVIAN PHILOSOPHY",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P37:Evian",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：evianStoryBanner.png",
+       "note": "故事标：THE EVIAN PHILOSOPHY"
+      },
+      {
+       "id": "U6-office",
+       "what": "场景小贴：Hosting an Important Client",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P37:hosting",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：officeClientTag.png",
+       "note": "场景小贴：Hosting an Important Client"
+      },
+      {
+       "id": "U6-budget2",
+       "what": "硬币贴纸：Budget = $2",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P37:couple",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：coin2Dollar.png",
+       "note": "硬币贴纸：Budget = $2"
+      },
+      {
+       "id": "U6-coffeeCup",
+       "what": "左卡：$2 Convenience-Store Coffee 纸杯",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P37:coffee",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：coffeeCard.png",
+       "note": "左卡：$2 Convenience-Store Coffee 纸杯"
+      },
+      {
+       "id": "U6-coffeeCup",
+       "what": "贴上 5 Mins Forgotten 灰签并压暗",
+       "change": "变化",
+       "how": "缩小",
+       "at": "P37:forget",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：forgottenTag.png",
+       "note": "贴上 5 Mins Forgotten 灰签并压暗"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B62",
+     "para": "P37",
+     "at": "P37:Spend#2",
+     "role": "对比",
+     "says": "同样花两美元买一瓶冰镇 Evian 矿泉水，整个印象瞬间翻转——显得极其讲究周到。",
+     "viewer": "右侧滑入冰霜水滴 $2 Chilled Evian 矿泉水卡，亮起 Attentive & Thoughtful 金星印",
+     "leaves": "同样 $2 的两极观感反差定格",
+     "sketch": "sketches/B62.svg",
+     "frame": {
+      "station": "Evian 故事卡",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cheer",
+       "facing": "right",
+       "at": "P37:Evian#2"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-sameTwo",
+       "what": "对比箭头：Exact Same $2",
+       "change": "出场",
+       "how": "画出",
+       "at": "P37:same",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：same2Arrow.png",
+       "note": "对比箭头：Exact Same $2"
+      },
+      {
+       "id": "U6-evianBtl",
+       "what": "右卡：$2 Chilled Evian 矿泉水（带冰霜水滴）",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P37:Evian#2",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：chilledEvianCard.png",
+       "note": "右卡：$2 Chilled Evian 矿泉水（带冰霜水滴）"
+      },
+      {
+       "id": "U6-flipArrow",
+       "what": "翻转箭头：Whole Impression Flips",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P37:flips",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：impressionFlipArrow.png",
+       "note": "翻转箭头：Whole Impression Flips"
+      },
+      {
+       "id": "U6-flipTag",
+       "what": "金星徽章：ATTENTIVE & THOUGHTFUL",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P37:thoughtful",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：thoughtfulGold.png",
+       "note": "金星徽章：ATTENTIVE & THOUGHTFUL"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P37:flips",
+       "tier": "重音",
+       "kind": "厚卡拍桌",
+       "src": "sfx/kenney/book-place-1.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B63",
+     "para": "P38",
+     "at": "P38:^",
+     "role": "拆开",
+     "says": "为什么同样的预算效果差这么远？把两把品类阶梯并排看：两美元在咖啡梯踩最底格，滑到瓶装水梯却直顶天花板。",
+     "viewer": "全片核心物理标尺展开：左梯 COFFEE（底格）、右梯 BOTTLED WATER（顶格 Evian），同一条亮橙色 $2 水平虚线横贯两梯",
+     "leaves": "双阶梯物理标尺与水平预算线建立，准备落规则",
+     "sketch": "sketches/B63.svg",
+     "frame": {
+      "station": "双阶梯标尺页",
+      "camera": "跟走",
+      "zigHeightPx": 615,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "right",
+       "at": "P38:^"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "left",
+       "at": "P38:Slide"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-ladders",
+       "what": "核心物理标尺底图：左梯 Coffee / 右梯 Bottled Water",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P38:ladders",
+       "dur": 0.65,
+       "trigger": "z1",
+       "asset": "现有：evianPreviewCard 分层重做",
+       "note": "核心物理标尺底图：左梯 Coffee / 右梯 Bottled Water"
+      },
+      {
+       "id": "U6-coffeeBot",
+       "what": "左梯底格标红：Rock Bottom of Coffee",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P38:rock",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：coffeeBottomMark.png",
+       "note": "左梯底格标红：Rock Bottom of Coffee"
+      },
+      {
+       "id": "U6-entryTag",
+       "what": "标签：Generic Entry-Level Stuff",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P38:entry-level",
+       "dur": 0.4,
+       "trigger": "z1",
+       "asset": "新做：entryLevelTag.png",
+       "note": "标签：Generic Entry-Level Stuff"
+      },
+      {
+       "id": "U6-budgetLine",
+       "what": "亮橙色水平预算虚线 $2 横穿两梯",
+       "change": "出场",
+       "how": "画出",
+       "at": "P38:Slide",
+       "dur": 0.7,
+       "trigger": "z2",
+       "asset": "新做：budgetLine2.png",
+       "note": "亮橙色水平预算虚线 $2 横穿两梯"
+      },
+      {
+       "id": "U6-waterTop",
+       "what": "右梯顶格闪亮：Absolute Ceiling (Evian)",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P38:ceiling",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：waterCeilingMark.png",
+       "note": "右梯顶格闪亮：Absolute Ceiling (Evian)"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P38:Slide+0.40",
+       "tier": "轻声",
+       "kind": "纸牌轻落",
+       "src": "sfx/kenney/card-place-2.wav",
+       "relDb": -22.0
+      }
+     ]
+    },
+    {
+     "id": "B64",
+     "para": "P38",
+     "at": "P38:rule:",
+     "role": "结论",
+     "says": "核心铁律：预算有限时，宁可下沉到细分小品类买公认天花板，绝不买大品类的入门款。（段末留 1 秒读图）",
+     "viewer": "红笔圈出 Evian · TOP CEILING，标尺顶部贴出金句条，定格留白 1 秒",
+     "leaves": "Evian 双阶梯法则彻底吃透，准备同图换变量实战",
+     "sketch": "sketches/B64.svg",
+     "frame": {
+      "station": "双阶梯标尺页",
+      "camera": "停住",
+      "zigHeightPx": 615,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "left",
+       "at": "P38:rule:"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-limitTag",
+       "what": "前提标：On a Limited Budget",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P38:limited",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：limitedBudgetTag.png",
+       "note": "前提标：On a Limited Budget"
+      },
+      {
+       "id": "U6-noAvg",
+       "what": "划掉 Average Version of a Big Category",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P38:average",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：noAvgLine.png",
+       "note": "划掉 Average Version of a Big Category"
+      },
+      {
+       "id": "U6-evianRule",
+       "what": "底部原则金句条：Drop Into a Tiny Sub-Category",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P38:Drop",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：evianRuleStrip.png",
+       "note": "底部原则金句条：Drop Into a Tiny Sub-Category"
+      },
+      {
+       "id": "U6-ladders",
+       "what": "红笔圈出 Undisputed Best 顶格天花板",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P38:best",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 Undisputed Best 顶格天花板"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P38:best+0.40",
+       "tier": "重音",
+       "kind": "原则卡入槽",
+       "src": "sfx/kenney/card-place-4.wav",
+       "relDb": -15.8
+      }
+     ]
+    },
+    {
+     "id": "B65",
+     "para": "P39",
+     "at": "P39:^",
+     "role": "举例",
+     "says": "把这条规则写进选礼 bot，实测一个真实场景：离职同事、低调、爱打匹克球、预算 15 到 30 美元。",
+     "viewer": "标尺上方贴出 4 枚场景约束便利贴：Departing Coworker / Low Profile / Pickleball / $15–$30",
+     "leaves": "4 项送礼约束齐备，准备在原标尺上直接换变量",
+     "sketch": "sketches/B65.svg",
+     "frame": {
+      "station": "双阶梯标尺页",
+      "camera": "停住",
+      "zigHeightPx": 615,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "left",
+       "at": "P39:real"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "left",
+       "at": "P39:fifteen"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-encode",
+       "what": "规则写入箭头：Encode Evian Rule → Gift Curator Bot",
+       "change": "出场",
+       "how": "画出",
+       "at": "P39:encode",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：encodeArrow.png",
+       "note": "规则写入箭头：Encode Evian Rule → Gift Curator Bot"
+      },
+      {
+       "id": "U6-brief1",
+       "what": "约束 1：Departing Coworker · Low Profile",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P39:coworker",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：briefTag1.png",
+       "note": "约束 1：Departing Coworker · Low Profile"
+      },
+      {
+       "id": "U6-brief2",
+       "what": "约束 2：Loves Playing Pickleball",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P39:pickleball",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：briefTag2.png",
+       "note": "约束 2：Loves Playing Pickleball"
+      },
+      {
+       "id": "U6-budgetLine",
+       "what": "预算线数字原地换图为 $15–$30（同图换变量！）",
+       "change": "变化",
+       "how": "换图",
+       "at": "P39:fifteen",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：budgetLine1530.png",
+       "note": "预算线数字原地换图为 $15–$30（同图换变量！）"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P39:pickleball+0.40",
+       "tier": "轻声",
+       "kind": "推卡移位",
+       "src": "sfx/kenney/card-shove-1.wav",
+       "relDb": -21.8
+      }
+     ]
+    },
+    {
+     "id": "B66",
+     "para": "P40",
+     "at": "P40:^",
+     "role": "对比",
+     "says": "大多数人直觉就买球拍、球鞋或运动毛巾——但在这个预算下全是廉价入门货，而且资深玩家对主装备极其挑剔。",
+     "viewer": "同图左梯换上 Paddles / Court Shoes / Gym Towel，逐一划红叉并盖红章 NO MAIN GEAR",
+     "leaves": "左梯大品类主装备全部枪毙，右梯等待惊喜揭晓",
+     "sketch": "sketches/B66.svg",
+     "frame": {
+      "station": "双阶梯标尺页",
+      "camera": "停住",
+      "zigHeightPx": 615,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "oops",
+       "facing": "left",
+       "at": "P40:obvious"
+      },
+      {
+       "id": "z2",
+       "action": "slap",
+       "facing": "left",
+       "at": "P40:picky"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-obviousHead",
+       "what": "直觉清单头：Most People Reach Straight For...",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P40:obvious",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：obviousHeader.png",
+       "note": "直觉清单头：Most People Reach Straight For..."
+      },
+      {
+       "id": "U6-mainGear",
+       "what": "左梯换图：Paddles / Court Shoes / Gym Towel",
+       "change": "变化",
+       "how": "换图",
+       "at": "P40:paddle",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：leftLadderPickleball.png",
+       "note": "左梯换图：Paddles / Court Shoes / Gym Towel"
+      },
+      {
+       "id": "U6-towelItem",
+       "what": "第三项标签：Court Shoes & Gym Towel",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P40:towel",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：towelItemTag.png",
+       "note": "第三项标签：Court Shoes & Gym Towel"
+      },
+      {
+       "id": "U6-mainGear",
+       "what": "红笔连划三叉：Cheap Entry-Level Gear",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P40:cheap",
+       "dur": 0.55,
+       "trigger": "z2",
+       "asset": "新做：tripleCrossOut.png",
+       "note": "红笔连划三叉：Cheap Entry-Level Gear"
+      },
+      {
+       "id": "U6-noMainStamp",
+       "what": "拍下红章：NO MAIN GEAR（资深玩家挑主装备）",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P40:picky",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：stampNoMainGear.png",
+       "note": "拍下红章：NO MAIN GEAR（资深玩家挑主装备）"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P40:picky+0.40",
+       "tier": "重音",
+       "kind": "档案落位",
+       "src": "sfx/kenney/book-place-2.wav",
+       "relDb": -15.5
+      }
+     ]
+    },
+    {
+     "id": "B67",
+     "para": "P41",
+     "at": "P41:^",
+     "role": "结论",
+     "says": "选礼 bot 顺着 Evian 阶梯往下深切一层，挑出多数人根本想不到的细分小品类：顶级碳纤维匹克球拍面清洁擦！",
+     "viewer": "同图右梯顶格亮起金牌 Carbon Fiber Pickleball Paddle Eraser + 选礼大师写实窗输出推荐",
+     "leaves": "同预算反差惊喜落地，完成全片高光实操",
+     "sketch": "sketches/B67.svg",
+     "frame": {
+      "station": "双阶梯标尺页",
+      "camera": "推近",
+      "zigHeightPx": 630,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "cheer",
+       "facing": "left",
+       "at": "P41:carbon"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-sliceArrow",
+       "what": "下切小品类箭头：Slice One Level Deeper",
+       "change": "出场",
+       "how": "画出",
+       "at": "P41:sliced",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：sliceDeeperArrow.png",
+       "note": "下切小品类箭头：Slice One Level Deeper"
+      },
+      {
+       "id": "U6-eraser",
+       "what": "右梯顶格金牌：Carbon Fiber Pickleball Paddle Eraser",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P41:carbon",
+       "dur": 0.6,
+       "trigger": "z1",
+       "asset": "新做：paddleEraserGold.png",
+       "note": "右梯顶格金牌：Carbon Fiber Pickleball Paddle Eraser"
+      },
+      {
+       "id": "U6-giftWin",
+       "what": "写实 Gift Curator Bot 窗（Illustration）输出旗舰款推荐",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P41:flagship",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：giftBotResultWin.png",
+       "note": "写实 Gift Curator Bot 窗（Illustration）输出旗舰款推荐"
+      },
+      {
+       "id": "U6-eraser",
+       "what": "红笔圈出 Flagship Top-Tier Brand",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P41:micro-category",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 Flagship Top-Tier Brand"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P41:carbon+0.40",
+       "tier": "重音",
+       "kind": "低沉落定",
+       "src": "sfx/kenney/soft-thud-1.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B68",
+     "para": "P41",
+     "at": "P41:unexpected",
+     "role": "过渡",
+     "says": "同样克制的预算却意想不到又真好用；抽下原则卡 #05，小炸折返马蹄桌中央档案盒。",
+     "viewer": "黄铜原则卡 #05「Top of a Tiny Category」入槽，小炸携卡折返桌面中央 U7",
+     "leaves": "U6 高光圆满收官，折返马蹄桌中央",
+     "sketch": "sketches/B68.svg",
+     "frame": {
+      "station": "跨站接缝 U6→U7",
+      "camera": "跟走",
+      "zigHeightPx": 605,
+      "movedBy": "z2"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "nod",
+       "facing": "left",
+       "at": "P41:unexpected"
+      },
+      {
+       "id": "z2",
+       "action": "walk",
+       "facing": "right",
+       "at": "P41:thoughtful"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U6-modest",
+       "what": "对比标：Same Modest Budget ($22)",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P41:modest",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：sameModestTag.png",
+       "note": "对比标：Same Modest Budget ($22)"
+      },
+      {
+       "id": "U6-pCard5",
+       "what": "黄铜原则卡 #05：Top of a Tiny Category",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P41:unexpected",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：principleCard05.png",
+       "note": "黄铜原则卡 #05：Top of a Tiny Category"
+      },
+      {
+       "id": "U6-useful",
+       "what": "好评双勾：Genuinely Useful & Unmistakably Thoughtful",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P41:useful",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：usefulCheckTag.png",
+       "note": "好评双勾：Genuinely Useful & Unmistakably Thoughtful"
+      },
+      {
+       "id": "U6-seam7",
+       "what": "红线从左下翼折返马蹄桌正中档案盒",
+       "change": "出场",
+       "how": "画出",
+       "at": "P41:thoughtful",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：折返红线 U6→U7",
+       "note": "红线从左下翼折返马蹄桌正中档案盒"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P41:thoughtful+0.35",
+       "tier": "轻声",
+       "kind": "按键微响",
+       "src": "sfx/kenney/ui-click-3.wav",
+       "relDb": -22.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U7-archive",
+   "title": "U7 · 中央原则档案盒与马蹄桌全景收束",
+   "paras": [
+    "P42",
+    "P43",
+    "P44"
+   ],
+   "takeaway": "提示词技巧很快过时，沉淀进 bot 的思考原则会复利成私人 AI 团队；今天花 5 分钟把一条原则放进一只 bot。",
+   "logic": "回扣开场同模型 → 好书两周遗忘 vs. 五张原则卡归档全天候值守 → 划掉提示词技巧画出原则复利曲线 → 5 分钟第一步 → 零辅助线马蹄桌七站全景接片尾。",
+   "beats": [
+    {
+     "id": "B69",
+     "para": "P42",
+     "at": "P42:^",
+     "role": "铺垫",
+     "says": "整支影片都跑在 Grok Bot 上，但工具本身不是护城河——真正拉开差距的是你装进去的思考原则。",
+     "viewer": "回访开场 Same AI Models 灰槽压暗，桌面正中滑出黄铜原则档案盒 Principle Dossier",
+     "leaves": "呼应开场首句，引出原则长期值守",
+     "sketch": "sketches/B69.svg",
+     "frame": {
+      "station": "中央原则档案盒",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "present",
+       "facing": "right",
+       "at": "P42:^"
+      },
+      {
+       "id": "z2",
+       "action": "point",
+       "facing": "right",
+       "at": "P42:principles"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U7-toolStrip",
+       "what": "顶部标条：Tool Itself ≠ The Real Edge",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P42:tool",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：toolNotEdge.png",
+       "note": "顶部标条：Tool Itself ≠ The Real Edge"
+      },
+      {
+       "id": "U7-sameMod",
+       "what": "回访开场：Same AI Models & Features（灰色压暗）",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P42:same",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "现有：开场标题微缩回访",
+       "note": "回访开场：Same AI Models & Features（灰色压暗）"
+      },
+      {
+       "id": "U7-separate",
+       "what": "分隔箭头：What Actually Separates Your Setup",
+       "change": "出场",
+       "how": "画出",
+       "at": "P42:separates",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：separateArrow.png",
+       "note": "分隔箭头：What Actually Separates Your Setup"
+      },
+      {
+       "id": "U7-box",
+       "what": "中央黄铜原则档案盒：THINKING PRINCIPLES INSIDE",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P42:principles",
+       "dur": 0.6,
+       "trigger": "z2",
+       "asset": "新做：principleArchiveBox.png",
+       "note": "中央黄铜原则档案盒：THINKING PRINCIPLES INSIDE"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P42:real",
+       "tier": "轻声",
+       "kind": "镜头滑风",
+       "src": "sfx/made/zoom-air.wav",
+       "relDb": -22.2
+      }
+     ]
+    },
+    {
+     "id": "B70",
+     "para": "P43",
+     "at": "P43:^",
+     "role": "对比",
+     "says": "想想你读过多少好书与思维模型，周末热血沸腾，两周后遇到真实压力又打回原形。",
+     "viewer": "左侧撕出泛黄书签 Weekend Inspiration → Forgotten in 2 Weeks 并划红线",
+     "leaves": "好书遗忘痛点立住，右侧待归档原则卡",
+     "sketch": "sketches/B70.svg",
+     "frame": {
+      "station": "中央原则档案盒",
+      "camera": "停住",
+      "zigHeightPx": 610,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "oops",
+       "facing": "right",
+       "at": "P43:inspired"
+      },
+      {
+       "id": "z2",
+       "action": "shrug",
+       "facing": "right",
+       "at": "P43:habits"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U7-books",
+       "what": "书本堆叠贴纸：Great Books & Sharp Mental Models",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P43:books",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：booksStack.png",
+       "note": "书本堆叠贴纸：Great Books & Sharp Mental Models"
+      },
+      {
+       "id": "U7-bookForget",
+       "what": "泛黄书签：Inspired for a Weekend → 2 Weeks Later",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P43:weekend",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：weekendBookmark.png",
+       "note": "泛黄书签：Inspired for a Weekend → 2 Weeks Later"
+      },
+      {
+       "id": "U7-pressure",
+       "what": "压力警示签：Under Real Pressure",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P43:pressure",
+       "dur": 0.4,
+       "trigger": "z2",
+       "asset": "新做：pressureTag.png",
+       "note": "压力警示签：Under Real Pressure"
+      },
+      {
+       "id": "U7-bookForget",
+       "what": "红笔划掉 Fall Back into Old Habits",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P43:old",
+       "dur": 0.5,
+       "trigger": "z2",
+       "asset": "新做：珊瑚划除线",
+       "note": "红笔划掉 Fall Back into Old Habits"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P43:weekend+0.40",
+       "tier": "轻声",
+       "kind": "翻页纸滑",
+       "src": "episodes/12-grok-bot-advisors/assets/page_turn.wav",
+       "relDb": -21.5
+      }
+     ]
+    },
+    {
+     "id": "B71",
+     "para": "P43",
+     "at": "P43:Now,",
+     "role": "拆开",
+     "says": "现在你能把专家框架和个人标准锁进会干活的 bot，每次做决策都在桌上全天候值守。",
+     "viewer": "全片收集的 #01–#05 五张彩色原则卡依次滑入档案盒，点亮 Stay On Duty 24/7",
+     "leaves": "全片原则卡在档案盒全部归位",
+     "sketch": "sketches/B71.svg",
+     "frame": {
+      "station": "中央原则档案盒",
+      "camera": "推近",
+      "zigHeightPx": 620,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P43:lock"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U7-cardsIn",
+       "what": "全片 #01–#05 五张原则卡依次滑入档案盒归位",
+       "change": "变化",
+       "how": "移位",
+       "at": "P43:lock",
+       "dur": 0.7,
+       "trigger": "z1",
+       "asset": "现有：5 张原则卡归位入盒",
+       "note": "全片 #01–#05 五张原则卡依次滑入档案盒归位"
+      },
+      {
+       "id": "U7-ownStd",
+       "what": "补入个人标准签：+ Your Own Personal Standards",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P43:personal",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：personalStdTag.png",
+       "note": "补入个人标准签：+ Your Own Personal Standards"
+      },
+      {
+       "id": "U7-onDuty",
+       "what": "绿底值守印记：STAY ON DUTY EVERY DECISION",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P43:duty",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：stayOnDutyBadge.png",
+       "note": "绿底值守印记：STAY ON DUTY EVERY DECISION"
+      },
+      {
+       "id": "U7-deskMark",
+       "what": "画出桌案锚点：Every Time a Decision Lands",
+       "change": "出场",
+       "how": "画出",
+       "at": "P43:desk",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：deskAnchorLine.png",
+       "note": "画出桌案锚点：Every Time a Decision Lands"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P43:duty+0.40",
+       "tier": "重音",
+       "kind": "提示铃轻敲",
+       "src": "sfx/made/bell-ding.wav",
+       "relDb": -15.8
+      }
+     ]
+    },
+    {
+     "id": "B72",
+     "para": "P44",
+     "at": "P44:^",
+     "role": "对比",
+     "says": "花哨的提示词技巧几个月就过时，清晰的思考原则会复利成你的私人 AI 团队。",
+     "viewer": "左侧划掉泛黄的 Clever Prompt Tricks，右侧画出复利上升曲线长出 Your Private AI Team",
+     "leaves": "核心金句视觉升华定格",
+     "sketch": "sketches/B72.svg",
+     "frame": {
+      "station": "中央原则档案盒",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "flip",
+       "facing": "right",
+       "at": "P44:Clever"
+      },
+      {
+       "id": "z2",
+       "action": "cheer",
+       "facing": "right",
+       "at": "P44:compound"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U7-tricks",
+       "what": "左侧泛黄便签：Clever Prompt Tricks",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P44:tricks",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：promptTricksNote.png",
+       "note": "左侧泛黄便签：Clever Prompt Tricks"
+      },
+      {
+       "id": "U7-tricks",
+       "what": "红笔划掉 Prompt Tricks（Go Stale in Months）",
+       "change": "变化",
+       "how": "划掉",
+       "at": "P44:stale",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：珊瑚划除线",
+       "note": "红笔划掉 Prompt Tricks（Go Stale in Months）"
+      },
+      {
+       "id": "U7-compound",
+       "what": "右侧复利折线：Clear Principles Compound",
+       "change": "出场",
+       "how": "画出",
+       "at": "P44:compound",
+       "dur": 0.65,
+       "trigger": "z2",
+       "asset": "新做：compoundCurve.png",
+       "note": "右侧复利折线：Clear Principles Compound"
+      },
+      {
+       "id": "U7-teamTag",
+       "what": "顶格金标：YOUR OWN PRIVATE AI TEAM",
+       "change": "出场",
+       "how": "弹出",
+       "at": "P44:team",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：privateAITeamTag.png",
+       "note": "顶格金标：YOUR OWN PRIVATE AI TEAM"
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "id": "B73",
+     "para": "P44",
+     "at": "P44:five",
+     "role": "结论",
+     "says": "今天哪怕只有五分钟，别贪多做十只：挑一条你老忘的书本框架或个人原则，塞进一只 bot，本周拿一个真实决策试跑。",
+     "viewer": "拍下黄铜行动便利贴：5-Min First Step（1 Rule → 1 Bot → 1 Real Decision This Week）",
+     "leaves": "最小行动第一步清楚落地",
+     "sketch": "sketches/B73.svg",
+     "frame": {
+      "station": "中央原则档案盒",
+      "camera": "停住",
+      "zigHeightPx": 620,
+      "movedBy": null
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "slap",
+       "facing": "right",
+       "at": "P44:Pick"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U7-noTen",
+       "what": "划掉 Don't Build 10 Bots",
+       "change": "出场",
+       "how": "擦出",
+       "at": "P44:ten",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：noTenBots.png",
+       "note": "划掉 Don't Build 10 Bots"
+      },
+      {
+       "id": "U7-fiveMin",
+       "what": "黄铜行动便签：5-MIN FIRST STEP · 1 Rule → 1 Bot",
+       "change": "出场",
+       "how": "滑入",
+       "at": "P44:Pick",
+       "dur": 0.55,
+       "trigger": "z1",
+       "asset": "新做：fiveMinStepCard.png",
+       "note": "黄铜行动便签：5-MIN FIRST STEP · 1 Rule → 1 Bot"
+      },
+      {
+       "id": "U7-singleBot",
+       "what": "步骤箭头：Put Into a Single Bot",
+       "change": "出场",
+       "how": "画出",
+       "at": "P44:single",
+       "dur": 0.45,
+       "trigger": "z1",
+       "asset": "新做：singleBotArrow.png",
+       "note": "步骤箭头：Put Into a Single Bot"
+      },
+      {
+       "id": "U7-fiveMin",
+       "what": "红笔圈出 One Real Decision This Week",
+       "change": "变化",
+       "how": "圈出",
+       "at": "P44:decision",
+       "dur": 0.5,
+       "trigger": "z1",
+       "asset": "新做：珊瑚红圈",
+       "note": "红笔圈出 One Real Decision This Week"
+      }
+     ],
+     "sfx": [
+      {
+       "at": "P44:single+0.40",
+       "tier": "重音",
+       "kind": "木质印章拍落",
+       "src": "episodes/12-grok-bot-advisors/assets/stamp_hit.wav",
+       "relDb": -15.6
+      }
+     ]
+    },
+    {
+     "id": "B74",
+     "para": "P44",
+     "at": "P44:week-0.2",
+     "role": "回扣",
+     "says": "小炸退后一步，镜头平滑拉远至整张 U 形私人智囊团马蹄会议桌全景（零辅助线），准备无缝衔接频道固定结束语。",
+     "viewer": "镜头平滑拉远至马蹄会议桌七站全景（无任何辅助虚线，守 R7/V02），收尾接 outro",
+     "leaves": "整片马蹄会议桌全景干净呈现，接频道固定结束语",
+     "sketch": "sketches/B74.svg",
+     "frame": {
+      "station": "马蹄桌全景",
+      "camera": "拉远",
+      "zigHeightPx": 580,
+      "movedBy": "z1"
+     },
+     "zig": [
+      {
+       "id": "z1",
+       "action": "walk",
+       "facing": "left",
+       "at": "P44:week-0.2"
+      },
+      {
+       "id": "z2",
+       "action": "wave",
+       "facing": "right",
+       "at": "P44:$"
+      }
+     ],
+     "visuals": [
+      {
+       "id": "U7-panorama",
+       "what": "U 形私人智囊团马蹄会议桌七站全景（零辅助线，接片尾 outro）",
+       "change": "变化",
+       "how": "移位",
+       "at": "P44:week",
+       "dur": 0.8,
+       "trigger": "z1",
+       "asset": "现有：全片 7 站画布拉远全景",
+       "note": "U 形私人智囊团马蹄会议桌七站全景（零辅助线，接片尾 outro）"
+      },
+      {
+       "id": "U7-panTitle",
+       "what": "全景顶部收尾签：YOUR PRIVATE ADVISORY BOARD",
+       "change": "出场",
+       "how": "淡入",
+       "at": "P44:$",
+       "dur": 0.45,
+       "trigger": "z2",
+       "asset": "新做：panoramaTitleTag.png",
+       "note": "全景顶部收尾签：YOUR PRIVATE ADVISORY BOARD"
+      }
+     ],
+     "sfx": []
+    }
+   ]
+  }
+ ]
+}

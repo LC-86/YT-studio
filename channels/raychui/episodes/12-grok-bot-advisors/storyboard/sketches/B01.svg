@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<rect width="1920" height="1080" fill="#F7F2E7"/>
+<rect x="36" y="36" width="1848" height="1008" fill="none" stroke="#C8BFA8" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="64" y="88" font-family="sans-serif" font-size="34" font-weight="bold" fill="#26231F">B01 · 首帧骨架 + Generic AI 滑入</text>
+<text x="1856" y="88" text-anchor="end" font-family="monospace" font-size="26" fill="#6B645C">Station 1 席位入口 · Zig≈610px</text>
+<rect x="220" y="140" width="1120" height="90" rx="14" fill="#EFE9D8" stroke="#26231F" stroke-width="4"/>
+<text x="780" y="195" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#26231F">SAME AI MODELS · DIFFERENT RESULTS</text>
+<rect x="220" y="260" width="520" height="420" rx="14" fill="#EDF2F7" stroke="#26231F" stroke-width="4"/>
+<text x="480" y="480" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#26231F">macOS Generic AI Chat (Illustration)</text>
+<rect x="780" y="260" width="540" height="420" rx="14" fill="#E6D2B2" stroke="#26231F" stroke-width="4"/>
+<text x="1050" y="480" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#26231F">Seat 02 · Dashed Empty Slot</text>
+<circle cx="1520" cy="410" r="64" fill="#FAF5E8" stroke="#26231F" stroke-width="5"/>
+<rect x="1474" y="476" width="92" height="170" rx="18" fill="#D97757" stroke="#26231F" stroke-width="5"/>
+<line x1="1498" y1="646" x2="1492" y2="795" stroke="#26231F" stroke-width="6"/>
+<line x1="1542" y1="646" x2="1548" y2="795" stroke="#26231F" stroke-width="6"/>
+<text x="1520" y="840" text-anchor="middle" font-family="monospace" font-size="24" fill="#26231F">Zig</text>
+<rect x="260" y="885" width="1400" height="115" rx="10" fill="#EFE9D8" fill-opacity="0.88" stroke="#B8AC96" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="960" y="952" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#6B645C">字幕安全区 · 第0帧仅骨架，0.4s 滑入写实聊天窗</text>
+</svg>
