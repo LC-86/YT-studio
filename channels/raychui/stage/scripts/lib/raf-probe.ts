@@ -8,6 +8,7 @@ import path from "node:path";
 import type {Readable, Writable} from "node:stream";
 import {setTimeout as sleep} from "node:timers/promises";
 import type {ChromeMode} from "@remotion/renderer";
+import {remotionBrowserOptions} from "./browser-options";
 
 export const PROBE_COMMAND = "(cd channels/raychui/stage && npm run raf-probe)";
 
@@ -19,10 +20,10 @@ const CDP_TIMEOUT_MS = 30_000;
 export type ProbeResult = {verdict: "PASS" | "STALLED" | "ERROR"; frames: number; seconds: number; error?: string};
 
 /** RAYCHUI_RAF_BROWSER 换掉浏览器（测试用）；否则取 Remotion 渲染要用的那个 */
-const browserPath = async (chromeMode: ChromeMode): Promise<string> => {
+export const browserPath = async (chromeMode: ChromeMode): Promise<string> => {
   if (process.env.RAYCHUI_RAF_BROWSER) return process.env.RAYCHUI_RAF_BROWSER;
   const {ensureBrowser} = await import("@remotion/renderer");
-  const got = await ensureBrowser({chromeMode});
+  const got = await ensureBrowser(remotionBrowserOptions(chromeMode));
   if (!("path" in got)) throw new Error(`找不到渲染用的浏览器（${got.type}）`);
   return got.path;
 };

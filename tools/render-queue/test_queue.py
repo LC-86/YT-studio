@@ -16,6 +16,7 @@ CLI = str(HERE / "render-queue")
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "workdir"))
 from workroot import work_root
+from processes import browser_main
 
 
 class QueueTests(unittest.TestCase):
@@ -32,6 +33,32 @@ class QueueTests(unittest.TestCase):
             "RAYCHUI_RENDER_CONCURRENCY": "8", "RENDER_QUEUE_NO_CAFFEINATE": "1",
         }
         self.env.pop("RENDER_QUEUE_TICKET", None)
+
+    def test_渲染浏览器只认主进程(self):
+        old = "/project/node_modules/.remotion/chrome-headless-shell/mac/chrome-headless-shell"
+        fixed = "/Volumes/MySSD/80-Runtime/dev-cache/remotion-browser/chrome-headless-shell/v3/mac-arm64/chrome-headless-shell"
+        with patch.dict(os.environ):
+            os.environ.pop("REMOTION_BROWSER_EXECUTABLE", None)
+            self.assertTrue(browser_main([old]))
+            self.assertTrue(browser_main([fixed]))
+            os.environ["REMOTION_BROWSER_EXECUTABLE"] = str(self.path / "other")
+            self.assertTrue(browser_main([fixed]))
+            self.assertFalse(browser_main([fixed, "--type=renderer"]))
+            self.assertFalse(browser_main(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]))
+            self.assertFalse(browser_main(["/other/chrome-headless-shell", fixed]))
+            self.assertFalse(browser_main(["/cache/remotion-browser/chrome_crashpad_handler"]))
+            self.assertFalse(browser_main([]))
+
+    def test_自定义浏览器路径和软链接(self):
+        binary = self.path / "custom-browser"
+        binary.touch()
+        link = self.path / "alias"
+        link.symlink_to(binary)
+        with patch.dict(os.environ, REMOTION_BROWSER_EXECUTABLE=f"  {link}  "):
+            self.assertTrue(browser_main([str(link)]))
+            self.assertTrue(browser_main([str(binary)]))
+            self.assertFalse(browser_main([str(binary), "--type=gpu-process"]))
+            self.assertFalse(browser_main([str(binary) + "-copy"]))
 
     def test_caffeinate_command(self):
         from queue_tool import render_command
