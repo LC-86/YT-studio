@@ -1,5 +1,6 @@
 """用进程树识别有队列托管、短渲染和队列外渲染。"""
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -36,12 +37,16 @@ def render_kind(args, threshold):
 
 
 def browser_main(args):
-    return (
-        bool(args)
-        and "/node_modules/.remotion/" in args[0]
-        and any(name in Path(args[0]).name.lower() for name in ("chrome", "chromium"))
-        and not any(arg.startswith("--type=") for arg in args)
-    )
+    if not args or any(arg.startswith("--type=") for arg in args):
+        return False
+    executable = args[0]
+    name = Path(executable).name.lower()
+    if "/node_modules/.remotion/" in executable and ("chrome" in name or "chromium" in name):
+        return True
+    if "/remotion-browser/" in executable and name in ("chrome-headless-shell", "chrome-headless-shell.exe"):
+        return True
+    configured = os.environ.get("REMOTION_BROWSER_EXECUTABLE", "").strip()
+    return bool(configured) and os.path.realpath(executable) == os.path.realpath(configured)
 
 
 def workspace(cwd, fallback=""):

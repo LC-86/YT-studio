@@ -27,7 +27,7 @@ const BYTES_PER_SAMPLE = 4; // 16 位立体声
 /** libfdk_aac 在开头多出的采样数；和 Remotion 一口气渲时一样往回拨（见 @remotion/renderer aac-priming） */
 const AAC_PRIMING = 2048;
 
-export type BrowserOptions = {chromeMode: ChromeMode; chromiumOptions?: ChromiumOptions};
+export type BrowserOptions = {chromeMode: ChromeMode; browserExecutable?: string; chromiumOptions?: ChromiumOptions};
 
 export type SegmentJob = {
   composition: VideoConfig;

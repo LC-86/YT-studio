@@ -5,17 +5,18 @@
 // 整片视频超过一段（1 分钟）的分段渲染、断点续渲（lib/segments.ts），RAYCHUI_RENDER_SEGMENTS=off 时一口气渲。
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, symlinkSync} from "node:fs";
 import path from "node:path";
-import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
+import type {ChromeMode} from "@remotion/renderer";
 import {useWorkTmp} from "../../../../../tools/workdir/work-root";
 import {formatProblems} from "../../src/contract/validate";
 import type {EpisodeData} from "../../src/contract/schema";
 import {PUBLIC} from "../../src/theme";
 import type {ZigPlan} from "../../src/zigPlan";
+import {remotionBrowserOptions} from "./browser-options";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
 import {probeProblem, probeRaf} from "./raf-probe";
 import {announcePreparing, queueToolProblem, recordStall, type QueueSlot, requestSlot} from "./render-queue";
-import {dropSegments, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
+import {type BrowserOptions, dropSegments, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
 import type {FrontPlan} from "../../src/front";
@@ -156,11 +157,11 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
       onSymlinkDetected: () => {},
     });
     const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {}), ...(o.props ?? {})};
-    const browserOptions: {chromeMode: ChromeMode; chromiumOptions?: ChromiumOptions} =
+    const browserOptions: BrowserOptions =
       chromeMode === "chrome-for-testing"
         // 测试用完整版 Chrome 时用软件绘制，稳定逐像素检查。
         ? {chromeMode: "chrome-for-testing", chromiumOptions: {flags: {"disable-gpu": true}}}
-        : {chromeMode};
+        : remotionBrowserOptions(chromeMode);
     const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
