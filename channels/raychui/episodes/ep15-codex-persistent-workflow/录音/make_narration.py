@@ -61,10 +61,14 @@ SECTIONS = {1: "B1 钩子", 4: "B2 全家共用储值卡", 11: "B3 主案例上�
 # 前后词用正则整词匹配转写词（只留小写字母和数字；转写把 242.7% 写成 "242" ".7%"，54% 写成 "54%"）
 # 段内气口：(段号, 前一词, 后一词, 目标静音秒)。相邻两组数字之间、限定语之前补足 0.25–0.35 秒，不挤数字。
 # 转写把 78.5% 写成 "78" ".5%"（去标点后为 78、5），$0.40 写成 "40 cents"。
-BREATHS: list[tuple[int, str, str, float]] = [
-    (2, r"5", r"up", 0.30), (2, r"3", r"at", 0.25),
-    (37, r"tokens", r"0|40|040|forty", 0.30), (37, r"input", r"and", 0.30),
-    (46, r"times", r"compared", 0.30),
+# manual-fix-1（副审 Attempt #1 抓出断词）：原规则在 prev 词尾前 0.25 秒到 next 词头后 0.25 秒里找「最长静段」补零，
+# 这五处原条都没有自然停顿（natural 0.03），最长静段于是落在词内塞音闭塞上：to|kens、in|put、five|percent、com|pared。
+# 现改为每处给出原条（take 文件）里人工核过的真实词界切点（秒）：5 ms 电平谷 ≤ -38 dBFS，谷前为上一词尾音
+#（percent 的 t 除阻、tokens 的 s、input 的 t 除阻已结束），谷后紧接下一词元音。P46 times→compared 词界没有任何
+# 低于 -32 dB 的谷（连读），唯一深谷是 compared 的 p 闭塞，故取消该处气口，保留原条自然读法。
+BREATHS: list[tuple[int, str, str, float, float]] = [
+    (2, r"5", r"up", 0.30, 13.672), (2, r"3", r"at", 0.25, 15.812),
+    (37, r"tokens", r"0|40|040|forty", 0.30, 9.122), (37, r"input", r"and", 0.30, 10.367),
 ]
 HOLDS: list = []  # 母带不插读图停顿；停顿版另存 paced.wav
 # 只改读法（读音表见 profile「读音与语速数据」与《口播拼写映射表.md》），稿面与字幕不变。按顺序替换，长词在前。
@@ -273,8 +277,10 @@ def band_miss(wpm: float) -> float:
     return max(0.0, WPM_BAND[0] - w, w - WPM_BAND[1])
 
 
-def add_breaths(seg: np.ndarray, words: list[dict], offset: float, rules: list[tuple[str, str, float]]) -> tuple[np.ndarray, list]:
-    """在 prev→next 两词之间找最静的一段，补零到目标气口长度。words 为该条转写（秒，相对整条），offset 为裁切起点秒。"""
+def add_breaths(seg: np.ndarray, words: list[dict], offset: float, rules: list[tuple[str, str, float, float]]) -> tuple[np.ndarray, list]:
+    """在 prev→next 两词的真实词界切点补零到目标气口长度。cut_at 为原条里的秒数（人工核过的电平谷），
+    这里做两道防呆：切点必须落在 prev 词头之后、next 词头后 0.12 秒之内；切点 5 ms 电平 ≤ -38 dBFS。
+    成品另由 verify_breaks（finalize 之后）按新逐词表核对静段不落在词内。"""
     toks = []
     for w in words:
         t = re.sub(r"[^a-z0-9]", "", w["word"].lower())
@@ -283,7 +289,7 @@ def add_breaths(seg: np.ndarray, words: list[dict], offset: float, rules: list[t
         elif toks:  # 单独的 "%" 之类并进前一词
             toks[-1] = (toks[-1][0], toks[-1][1], w["end"] - offset)
     inserts, report = [], []
-    for prev, nxt, target in rules:
+    for prev, nxt, target, cut_at in rules:
         hit = None
         for i in range(len(toks) - 1):
             if re.fullmatch(prev, toks[i][0]) and re.fullmatch(nxt, toks[i + 1][0]) and not any(r[0] == i for r in inserts):
@@ -291,24 +297,28 @@ def add_breaths(seg: np.ndarray, words: list[dict], offset: float, rules: list[t
                 break
         if hit is None:
             sys.exit(f"气口规则 {prev}→{nxt} 在转写里找不到")
-        a = max(0, int((toks[hit][2] - 0.25) * RATE))
-        b = min(len(seg), int((toks[hit + 1][1] + 0.25) * RATE))
-        win = int(0.01 * RATE)
-        lv = levels(seg[a:b], 0.01)
-        quiet = lv < -45
-        best, run, best_end = 0, 0, None
-        for j, q in enumerate(quiet):
-            run = run + 1 if q else 0
-            if run > best:
-                best, best_end = run, j + 1
-        have = best * 0.01
-        if best_end is None:
-            cut = a + int(np.argmin(lv)) * win + win // 2
-        else:
-            cut = a + (best_end - best // 2) * win
+        c = cut_at - offset
+        if not (toks[hit][1] < c <= toks[hit + 1][1] + 0.12):
+            sys.exit(f"气口 {prev}→{nxt} 切点 {cut_at} 不在两词词界附近（{toks[hit][1] + offset:.3f}–{toks[hit + 1][1] + offset:.3f}）")
+        cut = int(round(c * RATE))
+        n5 = int(0.005 * RATE)
+        lv5 = 20 * np.log10(np.sqrt(np.mean(seg[cut - n5 // 2: cut + n5 // 2] ** 2)) + 1e-12)
+        if lv5 > -38:
+            sys.exit(f"气口 {prev}→{nxt} 切点电平 {lv5:.1f} dBFS，不是静谷")
+        # 自然静段：切点两侧连续低于 -45 dBFS 的 5 ms 格
+        have = 0.0
+        for d in (-1, 1):
+            k = 1
+            while k < 40:
+                a0 = cut + d * k * n5
+                if 20 * np.log10(np.sqrt(np.mean(seg[min(a0, a0 + d * n5): max(a0, a0 + d * n5)] ** 2)) + 1e-12) > -45:
+                    break
+                k += 1
+            have += (k - 1) * 0.005
         need = max(0.0, target - have)
         inserts.append((hit, cut, need))
-        report.append(dict(between=f"{prev}→{nxt}", natural=round(have, 2), added=round(need, 2), total=round(have + need, 2)))
+        report.append(dict(between=f"{prev}→{nxt}", cut_take_sec=cut_at, cut_level_db=round(lv5, 1), natural=round(have, 3),
+                           added=round(need, 3), total=round(have + need, 3)))
     for _, cut, need in sorted(inserts, key=lambda r: -r[1]):
         if need > 0:
             seg = np.concatenate([seg[:cut], np.zeros(int(round(need * RATE))), seg[cut:]])
@@ -450,7 +460,7 @@ def main() -> None:
         factor = tempo_for(c["wpm"])
         assert TEMPO_LIMIT[0] <= factor <= TEMPO_LIMIT[1], (key, factor)
         breaths = []
-        rules = [(pv, nx, t) for m, pv, nx, t in BREATHS if m == n]
+        rules = [(pv, nx, t, c) for m, pv, nx, t, c in BREATHS if m == n]
         if rules:
             seg, breaths = add_breaths(seg, json.loads(Path(c["transcript"]).read_text())["words"], a / RATE, rules)
         if factor != 1.0:

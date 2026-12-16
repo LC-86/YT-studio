@@ -1153,7 +1153,7 @@ sterm = Term(SE, "se_term", 1120, 300, 560, 230, "codex &middot; ~/project", t=W
 sterm.line(W(18, "starts"), "<span style='color:#4ade80'>$</span> start thread in ~/project", 18, "thread starts in the project folder")
 sterm.line(W(18, "read"), "<span style='color:#7dd3fc'>&gt;</span> read .env", 18, "a read of .env is requested", "#e6e9f2")
 sterm.line(W(18, "denied", off=-0.1), "<span style='color:#f87171'>  denied by config</span>", 18, "it comes back denied in red", "#f87171")
-pen(SE, tick(90 + 300, 72, 1.5, seed=46), W(18, "check"), 0.4, color=MOSS, sw=7)
+pen(SE, tick(90 + 300 + 12, 26, 1.5, seed=46), W(18, "check"), 0.4, color=MOSS, sw=7)   # manual-fix-1：右移并抬到标题字顶之上，不擦 FENCE 的 F
 beat(W(18, "check"), "A_state", 18, "SECURITY stop sign", "lit", "a big green hand tick on the sign", zact="cheer", sfx="pencil")
 pen(SE, hand_d([(80, 150), (1060, 148), (1080, 690), (70, 690), (80, 150)], seed=47, amp=2.0, step=26), W(19, "fenced"), 1.2, color=MOSS, sw=5)
 beat(W(19, "fenced"), "B_spatial", 19, "the config cards", "loose on the desk", "a green fence line is drawn round them: a fenced yard", zact="point")
@@ -1318,7 +1318,8 @@ bt = put(TR, BT, 140, 570, t=plus(_pf, -0.1), how="slidex", d=0.4)
 bt["translateX"] = keys((float(_pf) - 0.1, 90.0), (float(_pf) + 0.3, 0.0), (float(W(34, "pulls")), 0.0), (float(W(34, "pulls")) + 1.2, 560.0))
 beat(plus(_pf, -0.3), "D_swap", 34, "lower band (clipping cleared)", "README clipping", "two trains at the platform: diagnose waits, build is lined up", zact="point")
 beat(W(34, "pulls"), "B_spatial", 34, "BUILD train", "at the platform", "it pulls out to the right with the same thread ID while diagnose stays", zact="point", sfx="card_slide")
-ZPLAN[TR] = dict(entry=(ZR, 705, "right"), moves=[(float(W(30, "spells")) - 0.9, ZC, 705, "left"), (float(W(31, "illustration")) - 0.9, ZR - 60, 705, "left"),
+# manual-fix-1：第二步（让给终端）改到 CL04 淡出完再走（原 469.4–470.0 从剪报后穿过，剪报前景复制盖过脸）
+ZPLAN[TR] = dict(entry=(ZR, 705, "right"), moves=[(float(W(30, "spells")) - 0.9, ZC, 705, "left"), (float(W(31, "illustration")) + 0.25, ZR - 60, 705, "left"),
                                                   (float(_pl2) - 0.9, ZR - 20, 705, "right"), (float(_pf) - 0.9, ZR + 30, 705, "left")])
 
 # ================================================================ 15. 站 FREIGHT：第 5 站 Freight（P35–P40）
@@ -1418,7 +1419,7 @@ ring(SI, row(o3, OS3, 1), W(46, "three"), 46, "Astra usage x3 line", "ringed in 
 put(SI, ht("si_only", "Astra usage only, not the whole allowance", "kalam", 24, VERM), 110, 170 + OS3["ch"] + 20, t=W(46, "whole", off=-0.4), how="wipe", d=0.7)
 beat(W(46, "whole", off=-0.4), "D_swap", 46, "under the card", "bare paper", "red note: Astra usage only, not the whole allowance", zact="point")
 check(SI, row(o3, OS3, 3), W(46, "chatting"), 46, "Instant after the limit line", "a green tick")
-cl8, _ = tclip(SI, "CL08", 90, 470, 950, W(47, "alarm", off=-0.2), 47, "lower band of the side station", W(47, "welcome", off=-0.3),
+cl8, _ = tclip(SI, "CL08", 90, 470, 950, W(47, "alarm", off=-0.2), 47, "lower band of the side station", W(47, "instant", off=-0.3),
                "the subscriber's line is circled: would welcome a shared allowance if it preserves capacity", out=W(48, "honest", off=-0.2))
 put(SI, ht("si_narrow", "Instant chat is useful,<br>not a substitute for advanced reasoning", "kalam", 23, INKHEX), 1150, 200, t=W(47, "narrower", off=-0.2), how="wipe", d=0.8,
     out=W(48, "honest", off=-0.2))
@@ -1526,8 +1527,9 @@ underline(DO_, row(td, TODO, 0), W(49, "usage"), 49, "step 1 Settings > Usage", 
 
 # ---------------------------------------------------------------- 19. 小炸走位与镜头
 SAMPLE_SECONDS = 41.0
-PANO_T0, PANO_T1 = round(SPEECH_END + 0.3, 3), round(SPEECH_END + 2.3, 3)
-OUTRO_AT = round(PANO_T1 + 0.2, 3)
+# manual-fix-1：拉远提前 0.5 s 起步、2.0 s 收为 1.4 s（片尾接入时刻不变），片尾虚化前留约 1.4 s 清晰全景
+PANO_T0, PANO_T1 = round(SPEECH_END - 0.2, 3), round(SPEECH_END + 1.2, 3)
+OUTRO_AT = round(SPEECH_END + 2.5, 3)
 BODY_DUR = OUTRO_AT
 cam = []
 
@@ -1742,6 +1744,8 @@ def _vis_iv(e):
 
 
 _walk_front = []
+_exit_fades, _exit_log = {}, []
+EXIT_FADE = {GA, TR, SI}          # 只改复审点名的三次离站（444.5 / 524 / 751 s），其余已验收的穿行保持原样
 for _sk, _st in STATIONS.items():
     if _sk == OP:
         continue
@@ -1754,6 +1758,9 @@ for _sk, _st in STATIONS.items():
         x1, y1 = x0 + e["width"] - 20, y0 + e["height"] - 20
         f, to = _vis_iv(e)
         hits = [tt for tt, zx_, zy_ in _ZS if f <= tt <= to and min(zx_ + 85, x1) - max(zx_ - 85, x0) > 20 and min(zy_, y1) - max(zy_ - 330, y0) > 20]
+        if _sk in EXIT_FADE:     # 离站淡出用宽判定：细长的代码条（如 run(prompt…)）只擦过脸也算
+            hits = sorted(set(hits) | {tt for tt, zx_, zy_ in _ZS if f <= tt <= to and min(zx_ + 95, x1 + 10) - max(zx_ - 95, x0 - 10) > 0
+                                       and min(zy_, y1 + 10) - max(zy_ - 345, y0 - 10) > 0 and any(a0 - 0.2 <= tt <= a1 for a0, a1, sa, _ in walks if sa == _sk)})
         if not hits:
             continue
         wins, g0, g1 = [], hits[0], hits[0]
@@ -1764,6 +1771,19 @@ for _sk, _st in STATIONS.items():
         wins.append((g0, g1))
         lx0, ly0, lx1, ly1 = e["x"], e["y"], e["x"] + e["width"], e["y"] + e["height"]
         group = [e] + [o for o in els_[i_ + 1:] if o["x"] < lx1 and o["x"] + o.get("width", 0) > lx0 and o["y"] < ly1 and o["y"] + o.get("height", 0) > ly0]
+        # manual-fix-1：离站行走不再把旧站卡片复制到小炸前面（卡切头顶、脸挡字、红线绿条穿身）——
+        # 小炸走到之前旧站被经过的卡片连同批注先淡出，镜头到新站后（旧站已出画）再恢复，收尾全景仍是整桌
+        keep = []
+        for w0, w1 in wins:
+            dep = [(a0, a1) for a0, a1, sa, sb in walks if sa == _sk and sa in EXIT_FADE and a0 - 0.2 <= w0 <= a1]
+            if not dep:
+                keep.append((w0, w1))
+                continue
+            a0, a1 = dep[0]
+            f0 = max(a0 - 0.6, w0 - 0.6)
+            for o in group:
+                _exit_fades.setdefault(id(o), (o, []))[1].append((round(f0, 3), round(f0 + 0.4, 3), round(a1 + 0.3, 3), round(a1 + 0.6, 3)))
+        wins = keep
         for w0, w1 in wins:
             for o in group:
                 c_ = copy.deepcopy(o)
@@ -1780,7 +1800,41 @@ for _sk, _st in STATIONS.items():
                 c_["id"] = f"{o['id']}-wf{len(_walk_front)}"
                 _walk_front.append(c_)
 print(f"换站行走前景复制 {len(_walk_front)} 个元素", file=sys.stderr)
-DECOR = [dict(id="open_card_front", z=40, elements=_front), dict(id="walk_front", z=40, elements=_walk_front)]
+
+
+def _op_at(o, t):
+    op = o.get("opacity")
+    if not isinstance(op, dict):
+        return 1.0
+    ks = op["keys"]
+    if t <= ks[0]["t"]:
+        return ks[0]["v"]
+    for k0, k1 in zip(ks, ks[1:]):
+        if k0["t"] <= t <= k1["t"]:
+            return k0["v"] + (t - k0["t"]) / max(1e-9, k1["t"] - k0["t"]) * (k1["v"] - k0["v"])
+    return ks[-1]["v"]
+
+
+# 淡出后原件保持隐藏；收尾全景起拉（小炸行走中）时由一份放在小炸下层（z1）的复制件恢复，全景仍是整桌。
+# 不在中途「无人触发地」淡回（规则 3：内容由小炸动作触发显现）
+_restore = []
+for o, fades in _exit_fades.values():
+    f0, f1, _b0, _b1 = min(fades)
+    v = _op_at(o, f0)
+    if v <= 0.0:
+        continue
+    c_ = copy.deepcopy(o)
+    c_.pop("_box", None)
+    old = o["opacity"]["keys"] if isinstance(o.get("opacity"), dict) else [dict(t=0.0, v=1.0, ease="linear")]
+    o["opacity"] = dict(keys=[k for k in old if k["t"] < f0] + [dict(t=f0, v=round(v, 4), ease="linear"), dict(t=f1, v=0.0, ease="linear")])
+    _exit_log.append((o["id"], f0))
+    rx, ry = next((st_["region"]["x"], st_["region"]["y"]) for st_ in STATIONS.values() if any(e_ is o for e_ in st_["elements"]))
+    c_["x"], c_["y"] = round(rx + o["x"], 1), round(ry + o["y"], 1)
+    c_["show"] = [{"from": round(PANO_T0 + 0.05, 3)}]
+    c_["id"] = f"{o['id']}-pano"
+    _restore.append(c_)
+print(f"离站淡出 {len(_exit_log)} 个元素（全景恢复 {len(_restore)} 个）：" + "，".join(f"{i}@{a:.2f}" for i, a in _exit_log), file=sys.stderr)
+DECOR = [dict(id="pano_restore", z=1, elements=_restore), dict(id="open_card_front", z=40, elements=_front), dict(id="walk_front", z=40, elements=_walk_front)]
 CW = 10680 + 200 + 2 * MARGIN
 CHh = math.ceil(CW * 9 / 16)
 PX_ = (CW / 2, CHh / 2, round(1920 / CW * 1.002, 5))   # 略大于整桌，全景也不露画布外底色
@@ -1831,10 +1885,11 @@ for t, nm, pr in sorted(SFX, key=lambda x: (-x[2], x[0])):
         continue
     sfx.append(dict(src=A + f"{nm}.wav", at=round(t, 3), volume=1.0))
 sfx.sort(key=lambda s: s["at"])
+# manual-fix-1：runs/voiceover.wav 随 Attempt #1 锁定；断词修复后的母带由 录音/finalize.py（FINALIZE_KEEP_RUN=1）
+# 直接写在 NARR，整片以它为准，不再用锁定副本回盖。NARR 里没有母带时才从 runs 取。
 voice_src = RUN / "voiceover.wav"
 voice_dst = NARR / "voice-master.wav"
-_h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-if not voice_dst.exists() or _h(voice_dst) != _h(voice_src):
+if not voice_dst.exists():
     shutil.copyfile(voice_src, voice_dst)
 audio = [dict(src=f"episodes/{SLUG}/narration/voice-master.wav", at=0.0, end=BODY_DUR, **{"from": 0.0})]
 

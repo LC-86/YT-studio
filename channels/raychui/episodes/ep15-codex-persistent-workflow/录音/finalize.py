@@ -390,6 +390,9 @@ def build_captions(words_json: Path) -> dict:
 
 RUN = Path("/Volumes/MySSD/80-Runtime/studio-b/runs/ep15-codex-persistent-workflow")
 MASTER = mn.OUT_DIR / "voice-master.wav"
+# 送审后定向修复（manual-fix-1）：studio-b runs 里的 voiceover.wav / captions.json 已随 Attempt #1 锁定，
+# 设 FINALIZE_KEEP_RUN=1 时只更新本工作区（母带、data/、逐词表），不回写 runs。
+KEEP_RUN = os.environ.get("FINALIZE_KEEP_RUN") == "1"
 CHAIN = ("aresample=48000:filter_size=64,highpass=f=40,equalizer=f=70:t=o:w=1.2:g=9,equalizer=f=500:t=o:w=1:g=-4,"
          "equalizer=f=2000:t=o:w=1:g=3.5,highshelf=f=4500:g=-4,equalizer=f=11000:t=o:w=1:g=-8,deesser=i=0.15,"
          "acompressor=threshold=-24dB:ratio=2:attack=15:release=200:makeup=2")  # 同第一期 sound/mix.py
@@ -411,8 +414,9 @@ def master() -> dict:
             lim -= 0.2
         gain += -14.0 - lufs2
     shutil.move(str(out), MASTER)
-    shutil.copyfile(MASTER, RUN / "voiceover.part.wav")
-    (RUN / "voiceover.part.wav").rename(RUN / "voiceover.wav")
+    if not KEEP_RUN:
+        shutil.copyfile(MASTER, RUN / "voiceover.part.wav")
+        (RUN / "voiceover.part.wav").rename(RUN / "voiceover.wav")
     lufs2, tp2 = mn.loudness(MASTER)
     return dict(lufs=lufs2, true_peak=tp2, gain_db=round(gain, 2), limiter_db=round(lim, 2))
 
@@ -486,7 +490,8 @@ def main() -> None:
     caps = build_captions(words_out)
     payload = json.dumps(caps, ensure_ascii=False, indent=1) + "\n"
     (SRC / "data/captions.json").write_text(payload)
-    (RUN / "captions.json").write_text(payload)
+    if not KEEP_RUN:
+        (RUN / "captions.json").write_text(payload)
     m = master()
     print(json.dumps(dict(duration=dur, words=len(words), spot_worst=worst, master=m), ensure_ascii=False))
 
