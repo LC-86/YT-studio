@@ -1,0 +1,230 @@
+{
+  "formatVersion": 1,
+  "id": "57688970-d395-48a4-8fa5-ba5af88b087d",
+  "sha256": "f94355de2eea89b506dd93131579b507c4815f513297b92f380a3141c995a472",
+  "fps": 60,
+  "duration": 41.003,
+  "frameCount": 2460,
+  "verdict": "needs-revision",
+  "submittedAt": "2026-12-16T08:20:45.992Z",
+  "openedAt": "2026-12-16T08:17:14.000Z",
+  "annotations": [
+    {
+      "id": "7de7d6d0-74df-4ffa-91cc-1661d54c1af6",
+      "startFrame": 375,
+      "startSeconds": 6.25,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": {
+        "x": 0.4907743711249521,
+        "y": 0.3542557350585802,
+        "w": 0.13721393811273647,
+        "h": 0.16148966491367456
+      },
+      "text": "这个是什么，位置有点奇怪，要表达终端？还是 Codex 的图标？如果是 Codex 的图标也不是正确的图标，这个图标的颜色也很奇怪",
+      "destination": "this-episode",
+      "spokenSentence": "And on Plus, Pro, and Business plans, your Codex work and your ChatGPT activity now",
+      "carriedFrom": null,
+      "context": {
+        "station": "open",
+        "camera": {
+          "index": 0,
+          "kind": "hold",
+          "from": 0,
+          "to": 13.483
+        },
+        "zigAction": {
+          "action": "point",
+          "facing": "right",
+          "from": 5.7,
+          "to": 9.74
+        },
+        "visible": [
+          "pen-018",
+          "pen-019",
+          "op_chatgpt-017",
+          "pen-016",
+          "op_codex_badge-015",
+          "op_term_l4-006",
+          "op_meter_spent-013",
+          "op_term_l3-005",
+          "op_term_l2-004",
+          "op_term_l1-003",
+          "op_term_l0-002",
+          "op_term-001",
+          "op_card-011",
+          "rail-014"
+        ],
+        "recent": [
+          {
+            "id": "pen-018",
+            "appearedAt": 6.22,
+            "secondsAgo": 0.038
+          },
+          {
+            "id": "pen-019",
+            "appearedAt": 6.085,
+            "secondsAgo": 0.173
+          },
+          {
+            "id": "op_chatgpt-017",
+            "appearedAt": 6.07,
+            "secondsAgo": 0.188
+          },
+          {
+            "id": "pen-016",
+            "appearedAt": 5.92,
+            "secondsAgo": 0.338
+          },
+          {
+            "id": "op_codex_badge-015",
+            "appearedAt": 5.82,
+            "secondsAgo": 0.438
+          },
+          {
+            "id": "op_term_l4-006",
+            "appearedAt": 5.115,
+            "secondsAgo": 1.143
+          },
+          {
+            "id": "op_meter_spent-013",
+            "appearedAt": 5,
+            "secondsAgo": 1.258
+          },
+          {
+            "id": "op_term_l3-005",
+            "appearedAt": 3.02,
+            "secondsAgo": 3.238
+          }
+        ],
+        "inRect": [
+          "pen-016",
+          "op_codex_badge-015",
+          "op_term-001"
+        ],
+        "elementPaths": {
+          "pen-018": "layout.json › stations[0].elements[17]",
+          "pen-019": "layout.json › stations[0].elements[18]",
+          "op_chatgpt-017": "layout.json › stations[0].elements[16]",
+          "pen-016": "layout.json › stations[0].elements[15]",
+          "op_codex_badge-015": "layout.json › stations[0].elements[14]",
+          "op_term_l4-006": "layout.json › stations[0].elements[5]",
+          "op_meter_spent-013": "layout.json › stations[0].elements[12]",
+          "op_term_l3-005": "layout.json › stations[0].elements[4]",
+          "op_term-001": "layout.json › stations[0].elements[0]"
+        }
+      },
+      "screenshot": "review-f94355de2eea-57688970-d395-48a4-8fa5-ba5af88b087d-01.png"
+    },
+    {
+      "id": "016937eb-c18c-4e2e-bd81-0b997b26cca4",
+      "startFrame": 403,
+      "startSeconds": 6.716667,
+      "endFrame": null,
+      "endSeconds": null,
+      "rect": {
+        "x": 0.7690471461203411,
+        "y": 0.12255180154616423,
+        "w": 0.1394236908190627,
+        "h": 0.1514509477507472
+      },
+      "text": "这里 ChatGPT 出现的时候，在左边明显可以加一个 ChatGPT 的经典的 白色 ICON",
+      "destination": "this-episode",
+      "spokenSentence": "And on Plus, Pro, and Business plans, your Codex work and your ChatGPT activity now",
+      "carriedFrom": null,
+      "context": {
+        "station": "open",
+        "camera": {
+          "index": 0,
+          "kind": "hold",
+          "from": 0,
+          "to": 13.483
+        },
+        "zigAction": {
+          "action": "point",
+          "facing": "right",
+          "from": 5.7,
+          "to": 9.74
+        },
+        "visible": [
+          "pen-018",
+          "pen-019",
+          "op_chatgpt-017",
+          "pen-016",
+          "op_codex_badge-015",
+          "op_term_l4-006",
+          "op_meter_spent-013",
+          "op_term_l3-005",
+          "op_term_l2-004",
+          "op_term_l1-003",
+          "op_term_l0-002",
+          "op_term-001",
+          "op_card-011",
+          "rail-014"
+        ],
+        "recent": [
+          {
+            "id": "pen-018",
+            "appearedAt": 6.22,
+            "secondsAgo": 0.505
+          },
+          {
+            "id": "pen-019",
+            "appearedAt": 6.085,
+            "secondsAgo": 0.64
+          },
+          {
+            "id": "op_chatgpt-017",
+            "appearedAt": 6.07,
+            "secondsAgo": 0.655
+          },
+          {
+            "id": "pen-016",
+            "appearedAt": 5.92,
+            "secondsAgo": 0.805
+          },
+          {
+            "id": "op_codex_badge-015",
+            "appearedAt": 5.82,
+            "secondsAgo": 0.905
+          },
+          {
+            "id": "op_term_l4-006",
+            "appearedAt": 5.115,
+            "secondsAgo": 1.61
+          },
+          {
+            "id": "op_meter_spent-013",
+            "appearedAt": 5,
+            "secondsAgo": 1.725
+          },
+          {
+            "id": "op_term_l3-005",
+            "appearedAt": 3.02,
+            "secondsAgo": 3.705
+          }
+        ],
+        "inRect": [
+          "pen-018",
+          "op_chatgpt-017"
+        ],
+        "elementPaths": {
+          "pen-018": "layout.json › stations[0].elements[17]",
+          "pen-019": "layout.json › stations[0].elements[18]",
+          "op_chatgpt-017": "layout.json › stations[0].elements[16]",
+          "pen-016": "layout.json › stations[0].elements[15]",
+          "op_codex_badge-015": "layout.json › stations[0].elements[14]",
+          "op_term_l4-006": "layout.json › stations[0].elements[5]",
+          "op_meter_spent-013": "layout.json › stations[0].elements[12]",
+          "op_term_l3-005": "layout.json › stations[0].elements[4]"
+        }
+      },
+      "screenshot": "review-f94355de2eea-57688970-d395-48a4-8fa5-ba5af88b087d-02.png"
+    }
+  ],
+  "previousReviewId": null,
+  "previousReviewIds": [],
+  "recheck": [],
+  "ticket": 201,
+  "registrationId": "reg-201-f94355de2eea"
+}
