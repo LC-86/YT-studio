@@ -7,17 +7,33 @@
    "elements": [
     {
      "type": "image",
-     "id": "op_card-011-front",
-     "src": "episodes/ep15-codex-persistent-workflow/assets/op_card.png",
-     "x": 1519,
-     "y": 464,
-     "width": 382,
-     "height": 342,
+     "id": "op_card_floor-mask",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_card_floor.png",
+     "x": 1562,
+     "y": 2292,
+     "width": 310,
+     "height": 110,
      "rotate": 0.0,
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_card-011-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_card.png",
+     "x": 1505,
+     "y": 1970,
+     "width": 410,
+     "height": 370,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 17.59,
+       "to": 19.34
       }
      ]
     },
@@ -26,14 +42,14 @@
      "id": "op_meter_red-012-front",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_meter_red.png",
      "x": 1563.0,
-     "y": 666.0,
+     "y": 2186.0,
      "width": 294,
      "height": 34,
      "rotate": 0.0,
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
       }
      ],
      "wipe": {
@@ -61,14 +77,14 @@
      "id": "op_meter_spent-013-front",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_meter_spent.png",
      "x": 1563.0,
-     "y": 666.0,
+     "y": 2186.0,
      "width": 294,
      "height": 34,
      "rotate": 180,
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
       }
      ],
      "wipe": {
@@ -133,17 +149,17 @@
     },
     {
      "type": "image",
-     "id": "op_pool_hl-020-front",
+     "id": "op_pool_hl-021-front",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_pool_hl.png",
      "x": 1561.0,
-     "y": 562.0,
+     "y": 2082.0,
      "width": 316,
      "height": 56,
      "rotate": 0.0,
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
       }
      ],
      "wipe": {
@@ -168,9 +184,9 @@
     },
     {
      "type": "path",
-     "id": "pen-019-front",
+     "id": "pen-020-front",
      "x": 1530.6,
-     "y": 494.0,
+     "y": 2014.0,
      "width": 264.0,
      "height": 56.1,
      "viewBox": "1370.6 334.0 264.0 56.1",
@@ -213,24 +229,24 @@
      ],
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
       }
      ]
     },
     {
      "type": "image",
-     "id": "op_moon-021-front",
+     "id": "op_moon-022-front",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_moon.png",
      "x": 1713,
-     "y": 378,
+     "y": 1898,
      "width": 190,
      "height": 112,
      "rotate": 0.0,
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
       }
      ],
      "scale": {
@@ -272,9 +288,9 @@
     },
     {
      "type": "path",
-     "id": "pen-022-front",
+     "id": "pen-023-front",
      "x": 1535.0,
-     "y": 641.8,
+     "y": 2161.8,
      "width": 126.7,
      "height": 82.3,
      "viewBox": "1375.0 481.8 126.7 82.3",
@@ -317,8 +333,3368 @@
      ],
      "show": [
       {
-       "from": 17.3,
-       "to": 19.75
+       "from": 17.59,
+       "to": 19.34
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_data_floor-mask",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_data_floor.png",
+     "x": 2398,
+     "y": 2322,
+     "width": 772,
+     "height": 80,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-025-front",
+     "x": 1857.9,
+     "y": 2266.4,
+     "width": 1326.1,
+     "height": 120.0,
+     "viewBox": "1697.9 586.4 1326.1 120.0",
+     "paths": [
+      {
+       "d": "M1711.9 600.4 L1728.4 615.7 L1742.7 633.0 L1759.4 650.8 L1783.8 660.3 L1806.8 670.4 L1829.1 679.8 L1851.5 681.0 L1873.6 680.6 L1896.0 680.2 L1919.1 679.4 L1942.8 678.3 L1963.1 680.5 L1986.7 678.3 L2010.3 680.4 L2030.4 678.9 L2052.9 678.6 L2076.5 678.1 L2099.1 677.7 L2120.1 679.6 L2143.1 678.5 L2166.0 678.5 L2187.8 677.3 L2211.1 679.6 L2234.1 678.7 L2254.9 677.8 L2278.1 678.5 L2299.0 677.3 L2321.9 678.2 L2345.3 678.3 L2365.4 679.3 L2388.7 678.7 L2410.4 678.6 L2433.0 679.7 L2454.5 679.3 L2476.9 679.8 L2498.8 678.9 L2521.8 680.0 L2543.3 679.7 L2565.9 679.4 L2588.8 681.4 L2611.1 681.5 L2632.5 681.6 L2655.2 679.9 L2678.4 681.9 L2698.7 680.4 L2722.8 680.5 L2743.6 679.6 L2765.2 681.1 L2789.8 682.0 L2810.7 679.4 L2832.4 681.3 L2855.9 680.9 L2876.4 680.5 L2899.2 680.7 L2920.8 681.4 L2944.6 679.3 L2965.2 681.1 L2987.3 681.2 L3010.0 680.0 M1744.7 617.4 L1728.1 633.4 M1800.5 654.9 L1790.7 676.2 M1867.1 668.8 L1866.2 691.9 M1901.4 668.7 L1902.4 689.8 M1938.6 668.5 L1938.5 690.7 M1975.5 668.4 L1974.7 691.3 M2010.5 668.2 L2010.8 690.0 M2046.6 668.1 L2047.0 689.8 M2082.3 667.9 L2083.1 689.2 M2119.5 667.8 L2119.3 690.1 M2156.2 667.6 L2155.4 690.5 M2191.3 667.5 L2191.6 689.2 M2226.8 667.3 L2227.7 688.5 M2263.9 667.2 L2263.9 689.2 M2336.5 667.3 L2336.3 689.3 M2371.8 667.5 L2372.6 688.5 M2409.2 667.8 L2409.0 689.8 M2445.5 668.1 L2445.4 690.1 M2480.8 668.4 L2481.7 689.3 M2519.0 668.6 L2518.1 691.3 M2554.7 668.9 L2554.5 691.0 M2590.2 669.2 L2590.8 690.4 M2628.1 669.5 L2627.2 692.2 M2664.3 669.7 L2663.6 692.3 M2733.6 669.9 L2734.5 691.1 M2768.0 669.8 L2768.9 690.9 M2802.8 669.7 L2803.4 691.1 M2837.8 669.6 L2837.8 691.6 M2871.1 669.4 L2872.3 690.4 M2907.7 669.3 L2906.7 692.4 M2940.1 669.2 L2941.1 690.3 M2974.6 669.1 L2975.6 690.2",
+       "stroke": "#29241F",
+       "strokeWidth": 8.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 17.45,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 19.05,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 17.45,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 17.49,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_data-026-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_data.png",
+     "x": 2350,
+     "y": 1790,
+     "width": 820,
+     "height": 580,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_src1-027-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_src1.png",
+     "x": 2800.0,
+     "y": 1916.0,
+     "width": 286,
+     "height": 40,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-028-front",
+     "x": 2411.5,
+     "y": 1865.0,
+     "width": 245.7,
+     "height": 30.9,
+     "viewBox": "2251.5 185.0 245.7 30.9",
+     "paths": [
+      {
+       "d": "M2265.5 200.0 L2283.4 201.0 L2301.7 200.8 L2321.2 200.8 L2339.4 201.8 L2356.6 201.9 L2374.8 201.7 L2393.7 201.3 L2411.8 201.7 L2428.0 200.0 L2447.0 200.6 L2464.5 199.7 L2483.2 199.0",
+       "stroke": "#C93A2E",
+       "strokeWidth": 4,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 20.89,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 21.39,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 20.89,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 20.93,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_fill-029-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_fill.png",
+     "x": 2426.0,
+     "y": 2180.0,
+     "width": 416,
+     "height": 34,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 23.09,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 23.89,
+        "v": 0.857,
+        "ease": "linear"
+       },
+       {
+        "t": 31.235,
+        "v": 0.857,
+        "ease": "linear"
+       },
+       {
+        "t": 32.335,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "op_673-030-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_673.png",
+     "x": 2661.3,
+     "y": 2232,
+     "width": 122,
+     "height": 66,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 23.84,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 24.02,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 24.24,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "op_me-031-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_me.png",
+     "x": 2646.4,
+     "y": 2278,
+     "width": 144,
+     "height": 52,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 23.89,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 24.07,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 24.29,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-032-front",
+     "x": 2768.3,
+     "y": 2159.5,
+     "width": 29.0,
+     "height": 90.5,
+     "viewBox": "2608.3 479.5 29.0 90.5",
+     "paths": [
+      {
+       "d": "M2623.3 493.5 L2623.0 502.8 L2623.2 511.6 L2623.2 520.2 L2623.3 529.3 L2622.3 538.1 L2622.8 546.6 L2622.7 556.0",
+       "stroke": "#29241F",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 23.59,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 23.89,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 23.59,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 23.63,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_pm_chip-033-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_pm_chip.png",
+     "x": 2816,
+     "y": 1986,
+     "width": 150,
+     "height": 39,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 25.47,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 25.68,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 25.82,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 25.47,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 25.55,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "op_24_sw-034-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_24_sw.png",
+     "x": 2498.0,
+     "y": 1980.0,
+     "width": 163,
+     "height": 70,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 27.16,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 27.3175,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 27.51,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "op_24h-035-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_24h.png",
+     "x": 2496,
+     "y": 1952,
+     "width": 165,
+     "height": 112,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 26.91,
+        "v": 1.6,
+        "ease": "linear"
+       },
+       {
+        "t": 27.155,
+        "v": 0.96,
+        "ease": "linear"
+       },
+       {
+        "t": 27.26,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 26.91,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 26.97,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "op_785_sw-036-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_785_sw.png",
+     "x": 2704.7,
+     "y": 2118.0,
+     "width": 154,
+     "height": 50,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 32.035,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 32.1925,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 32.385,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "op_785-037-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_785.png",
+     "x": 2692.7,
+     "y": 2100,
+     "width": 162,
+     "height": 84,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 31.885,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 32.065,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 32.285,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-038-front",
+     "x": 2669.9,
+     "y": 2089.9,
+     "width": 207.5,
+     "height": 104.1,
+     "viewBox": "2509.9 409.9 207.5 104.1",
+     "paths": [
+      {
+       "d": "M2569.3 424.1 L2585.5 424.4 L2642.5 423.9 L2658.4 423.9 L2668.3 424.4 L2675.3 425.3 L2681.5 426.0 L2686.0 427.4 L2690.4 428.6 L2693.1 430.5 L2697.0 432.1 L2699.1 434.5 L2700.1 437.6 L2701.5 441.2 L2703.0 446.3 L2702.6 467.4 L2703.4 478.7 L2702.6 483.7 L2701.1 487.2 L2697.8 489.5 L2695.4 491.8 L2693.0 493.8 L2689.6 495.5 L2686.0 497.1 L2681.1 498.3 L2674.5 498.9 L2666.9 499.5 L2656.5 499.9 L2638.8 499.6 L2582.4 500.0 L2568.3 499.5 L2558.7 499.2 L2552.0 498.2 L2545.2 497.9 L2539.9 496.9 L2537.4 494.9 L2533.0 493.6 L2531.4 491.2 L2528.6 489.0 L2527.3 486.0 L2524.7 482.5 L2524.4 476.9 L2523.9 453.7 L2525.6 444.9 L2525.4 440.0 L2526.8 436.5 L2529.0 433.9 L2530.6 431.4 L2534.1 429.7 L2538.4 428.4 L2541.9 426.8 L2547.5 425.9 L2554.2 425.4 L2561.6 424.4 L2572.9 424.6 L2591.9 424.1 L2647.3 424.0",
+       "stroke": "#C93A2E",
+       "strokeWidth": 4.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 33.16,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 33.76,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 33.16,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 33.2,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_upfrom-039-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_upfrom.png",
+     "x": 2424,
+     "y": 2060,
+     "width": 245,
+     "height": 59,
+     "rotate": -2,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 33.51,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 33.78,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 34.11,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-040-front",
+     "x": 2638.2,
+     "y": 2074.7,
+     "width": 66.8,
+     "height": 75.3,
+     "viewBox": "2478.2 394.7 66.8 75.3",
+     "paths": [
+      {
+       "d": "M2492.2 408.7 L2510.9 416.4 L2530.8 424.0 L2527.8 440.4 L2524.7 456.0 M2521.6 445.4 L2524.7 456.0 L2531.0 447.0",
+       "stroke": "#B6422D",
+       "strokeWidth": 3.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 34.06,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 34.41,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 34.06,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 34.1,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-041-front",
+     "x": 2649.2,
+     "y": 2225.8,
+     "width": 139.9,
+     "height": 76.3,
+     "viewBox": "2489.2 545.8 139.9 76.3",
+     "paths": [
+      {
+       "d": "M2531.4 560.2 L2541.1 559.8 L2576.8 560.3 L2586.6 560.3 L2593.3 560.2 L2597.7 560.7 L2600.9 561.6 L2604.2 562.1 L2607.4 562.7 L2609.1 564.0 L2610.3 565.4 L2612.8 566.5 L2612.9 568.6 L2614.3 570.8 L2614.7 574.1 L2614.6 587.4 L2615.1 594.5 L2613.6 597.4 L2613.4 599.8 L2611.6 601.4 L2611.3 603.2 L2608.5 604.0 L2606.7 605.2 L2604.4 606.2 L2601.2 606.9 L2596.6 607.0 L2592.5 607.8 L2586.0 608.1 L2574.9 607.9 L2539.3 608.1 L2530.6 607.7 L2524.8 607.3 L2520.3 606.9 L2516.5 606.5 L2512.9 606.0 L2510.8 605.0 L2508.1 604.2 L2506.5 602.8 L2506.0 601.0 L2504.6 599.2 L2504.4 596.7 L2503.3 593.4 L2503.2 578.8 L2503.5 573.1 L2504.6 570.3 L2504.8 567.9 L2506.6 566.4 L2507.1 564.7 L2509.5 563.7 L2512.1 562.9 L2513.9 561.6 L2517.2 561.0 L2521.7 560.8 L2526.2 560.1 L2533.4 560.2 L2545.4 560.0 L2580.0 560.0",
+       "stroke": "#1F2A44",
+       "strokeWidth": 3.2,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 35.31,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 35.91,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 35.31,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 35.35,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "op_extra-042-front",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_extra.png",
+     "x": 2954,
+     "y": 2164,
+     "width": 262,
+     "height": 235,
+     "rotate": 2.5,
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 37.04,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3325,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.49,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 37.04,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.22,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-043-front",
+     "x": 3140.0,
+     "y": 2249.2,
+     "width": 71.2,
+     "height": 66.0,
+     "viewBox": "2980.0 569.2 71.2 66.0",
+     "paths": [
+      {
+       "d": "M2994.0 604.2 L2999.7 609.4 L3003.1 616.3 L3008.4 621.2 L3012.2 615.6 L3015.7 611.0 L3021.9 605.7 L3025.2 599.2 L3028.8 593.1 L3033.7 588.1 L3037.2 583.2",
+       "stroke": "#2F7D4F",
+       "strokeWidth": 7,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 37.97,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 38.37,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 37.97,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 38.01,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-045-front",
+     "x": 3155.4,
+     "y": 2344.3,
+     "width": 118.6,
+     "height": 30.2,
+     "viewBox": "2995.4 664.3 118.6 30.2",
+     "paths": [
+      {
+       "d": "M3009.4 680.5 L3035.5 680.4 L3059.2 678.3 L3100.0 680.0",
+       "stroke": "#29241F",
+       "strokeWidth": 8.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 40.05,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 40.55,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 40.05,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 40.09,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 40.82,
+       "to": 43.39
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walk_front",
+   "z": 40,
+   "elements": [
+    {
+     "type": "image",
+     "id": "mp_settings-068-wf0",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/mp_settings.png",
+     "x": 4510,
+     "y": 2060,
+     "width": 470,
+     "height": 230,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 62.83,
+       "to": 63.17
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 54.56,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 54.8525,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 55.01,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 54.56,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 54.74,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "mp_toggle_on-069-wf1",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/mp_toggle_on.png",
+     "x": 4874,
+     "y": 2172,
+     "width": 54,
+     "height": 34,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 62.83,
+       "to": 63.17
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 55.98,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 56.13,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "mp_src_sdk-072-wf2",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/mp_src_sdk.png",
+     "x": 4560.0,
+     "y": 2280.0,
+     "width": 325,
+     "height": 40,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 62.83,
+       "to": 63.17
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 61.085,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 61.265,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 61.385,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 61.085,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 61.165,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "mp_settings-068-wf3",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/mp_settings.png",
+     "x": 4510,
+     "y": 2060,
+     "width": 470,
+     "height": 230,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 68.24,
+       "to": 70.18
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 54.56,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 54.8525,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 55.01,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 54.56,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 54.74,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "mp_toggle_on-069-wf4",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/mp_toggle_on.png",
+     "x": 4874,
+     "y": 2172,
+     "width": 54,
+     "height": 34,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 68.24,
+       "to": 70.18
+      }
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 55.98,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 56.13,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "mp_src_sdk-072-wf5",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/mp_src_sdk.png",
+     "x": 4560.0,
+     "y": 2280.0,
+     "width": 325,
+     "height": 40,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 68.24,
+       "to": 70.18
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 61.085,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 61.265,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 61.385,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 61.085,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 61.165,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "ca_t2-109-wf6",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/ca_t2.png",
+     "x": 6100,
+     "y": 2040,
+     "width": 640,
+     "height": 223,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 132.17,
+       "to": 134.51
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 122.56,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 122.8525,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 123.01,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 122.56,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 122.74,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "ni_catch_card-127-wf7",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/ni_catch_card.png",
+     "x": 7880,
+     "y": 1870,
+     "width": 640,
+     "height": 289,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 175.95,
+       "to": 178.29
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 150.535,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 150.8275,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 150.985,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 150.535,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 150.715,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-128-wf8",
+     "x": 8270.5,
+     "y": 1945.0,
+     "width": 54.1,
+     "height": 52.4,
+     "viewBox": "1450.5 265.0 54.1 52.4",
+     "paths": [
+      {
+       "d": "M1464.5 292.7 L1468.6 297.0 L1472.3 303.4 L1476.8 297.3 L1479.2 294.1 L1482.7 288.9 L1486.7 284.1 L1490.6 279.0",
+       "stroke": "#2F7D4F",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 154.435,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 154.785,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 154.435,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 154.475,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 175.95,
+       "to": 178.29
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-129-wf9",
+     "x": 7930.9,
+     "y": 2008.5,
+     "width": 374.0,
+     "height": 31.4,
+     "viewBox": "1110.9 328.5 374.0 31.4",
+     "paths": [
+      {
+       "d": "M1124.9 343.0 L1143.3 343.0 L1161.6 343.3 L1182.1 343.7 L1201.4 344.8 L1220.5 343.7 L1238.9 344.4 L1258.7 345.9 L1278.6 345.2 L1296.8 345.3 L1317.6 345.8 L1335.7 344.5 L1355.0 344.9 L1375.2 343.6 L1394.0 342.8 L1413.2 342.6 L1432.5 342.7 L1452.2 342.6 L1470.9 342.5",
+       "stroke": "#C93A2E",
+       "strokeWidth": 6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 158.8,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 159.2,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 158.8,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 158.84,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 175.95,
+       "to": 178.29
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-130-wf10",
+     "x": 7930.2,
+     "y": 2044.2,
+     "width": 351.7,
+     "height": 31.6,
+     "viewBox": "1110.2 364.2 351.7 31.6",
+     "paths": [
+      {
+       "d": "M1124.2 379.8 L1143.8 380.3 L1165.3 380.7 L1185.0 379.7 L1205.6 379.5 L1225.3 379.8 L1246.1 380.9 L1266.3 380.3 L1286.4 381.8 L1305.5 380.1 L1325.6 380.0 L1347.2 379.3 L1367.8 379.6 L1386.7 378.7 L1406.6 379.0 L1426.8 378.9 L1447.9 378.2",
+       "stroke": "#C93A2E",
+       "strokeWidth": 5.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 160.415,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 160.815,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 160.415,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 160.455,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 175.95,
+       "to": 178.29
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-131-wf11",
+     "x": 7919.3,
+     "y": 2049.2,
+     "width": 297.0,
+     "height": 56.1,
+     "viewBox": "1099.3 369.2 297.0 56.1",
+     "paths": [
+      {
+       "d": "M1181.5 383.3 L1205.5 383.3 L1291.6 383.2 L1315.3 383.2 L1329.9 383.4 L1339.8 383.9 L1349.2 384.1 L1356.9 384.5 L1364.9 384.8 L1369.2 385.5 L1373.1 386.3 L1376.9 387.1 L1377.7 388.3 L1381.3 389.5 L1382.3 391.5 L1381.2 399.2 L1381.2 403.3 L1380.3 405.1 L1380.1 406.6 L1375.6 407.5 L1371.1 408.2 L1369.0 409.1 L1363.8 409.7 L1356.0 410.1 L1349.3 410.6 L1340.5 411.0 L1327.7 411.0 L1312.7 411.2 L1286.4 411.3 L1200.9 411.3 L1179.2 411.2 L1164.3 411.1 L1153.1 410.9 L1144.2 410.6 L1138.9 409.9 L1130.9 409.6 L1127.9 408.8 L1123.7 408.0 L1120.5 407.2 L1118.2 406.1 L1115.4 404.7 L1115.5 402.7 L1114.2 394.2 L1113.3 390.8 L1116.0 389.2 L1119.1 388.0 L1119.7 386.8 L1124.1 386.1 L1129.5 385.5 L1134.5 384.9 L1141.2 384.4 L1148.2 383.9 L1157.0 383.5 L1170.4 383.5 L1186.1 383.3 L1215.4 383.3 L1298.7 383.2",
+       "stroke": "#1F2A44",
+       "strokeWidth": 3.2,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 164.265,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 164.865,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 164.265,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 164.305,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 175.95,
+       "to": 178.29
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "ni_eng-135-wf12",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/ni_eng.png",
+     "x": 7914,
+     "y": 2234,
+     "width": 422,
+     "height": 65,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 176.03,
+       "to": 177.77
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 175.075,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 175.3,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 175.575,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "se_flow-171-wf13",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/se_flow.png",
+     "x": 9110,
+     "y": 2790,
+     "width": 700,
+     "height": 283,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 306.15,
+       "to": 308.45
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 248.34,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 248.6325,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 248.79,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 248.34,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 248.52,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-172-wf14",
+     "x": 9160.6,
+     "y": 2956.4,
+     "width": 377.5,
+     "height": 31.6,
+     "viewBox": "100.6 296.4 377.5 31.6",
+     "paths": [
+      {
+       "d": "M114.6 311.9 L134.4 311.2 L153.1 313.0 L173.2 311.8 L192.8 312.3 L210.6 312.1 L231.5 313.8 L251.1 314.0 L270.1 313.8 L288.4 313.0 L307.6 313.5 L328.8 312.7 L347.5 313.4 L367.4 312.8 L386.2 312.4 L405.8 312.6 L425.0 311.5 L444.5 310.4 L464.1 310.8",
+       "stroke": "#29241F",
+       "strokeWidth": 5.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 256.87,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 257.27,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 256.87,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 256.91,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 306.15,
+       "to": 308.45
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-173-wf15",
+     "x": 9149.7,
+     "y": 2961.6,
+     "width": 357.7,
+     "height": 57.3,
+     "viewBox": "89.7 301.6 357.7 57.3",
+     "paths": [
+      {
+       "d": "M186.8 315.9 L215.9 315.9 L321.1 315.6 L349.9 315.8 L368.5 315.9 L381.1 316.3 L392.1 316.6 L402.8 316.9 L409.2 317.5 L416.0 318.1 L418.8 319.0 L426.1 319.7 L428.0 320.9 L428.4 322.4 L431.0 324.4 L433.4 332.5 L429.7 336.7 L428.6 338.6 L427.2 340.0 L423.5 341.0 L418.5 341.9 L415.5 342.8 L408.7 343.4 L400.6 343.9 L392.3 344.4 L379.3 344.5 L365.3 344.8 L346.4 344.9 L314.4 344.9 L210.9 344.8 L183.9 344.9 L167.5 344.6 L153.3 344.4 L141.5 344.2 L133.5 343.7 L126.0 343.2 L118.1 342.6 L116.4 341.6 L111.2 340.8 L109.0 339.6 L105.7 338.2 L104.8 336.1 L104.3 327.2 L103.7 323.7 L104.5 321.9 L107.4 320.5 L110.4 319.5 L117.3 318.8 L122.0 318.0 L127.5 317.3 L137.4 317.0 L146.7 316.6 L158.6 316.3 L171.8 315.9 L191.9 315.8 L227.3 315.6 L330.3 315.6",
+       "stroke": "#2F7D4F",
+       "strokeWidth": 4.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 261.28,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 261.88,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 261.28,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 261.32,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 306.15,
+       "to": 308.45
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-177-wf16",
+     "x": 9806.0,
+     "y": 2971.2,
+     "width": 467.6,
+     "height": 63.6,
+     "viewBox": "746.0 311.2 467.6 63.6",
+     "paths": [
+      {
+       "d": "M1199.6 330.0 L1182.6 332.2 L1165.9 334.1 L1149.6 336.8 L1133.0 340.4 L1115.8 342.7 L1099.3 345.5 L1083.8 347.0 L1067.3 350.4 L1049.2 352.3 L1033.7 355.8 L1016.1 357.1 L1000.5 360.8 L983.3 357.3 L968.5 355.7 L951.8 354.7 L936.4 352.3 L920.7 350.4 L904.6 348.3 L888.2 345.2 L872.7 344.7 L855.7 342.2 L839.1 340.0 L824.2 337.6 L807.8 336.6 L791.4 333.9 L775.3 331.8 L760.0 330.0 M774.2 325.2 L760.0 330.0 L772.6 338.1",
+       "stroke": "#C93A2E",
+       "strokeWidth": 4.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 275.45,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 276.05,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 275.45,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 275.49,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 284.27,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 284.72,
+          "v": 0.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 306.15,
+       "to": 308.45
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-187-wf17",
+     "x": 9116.4,
+     "y": 2792.1,
+     "width": 1037.9,
+     "height": 573.9,
+     "viewBox": "56.4 132.1 1037.9 573.9",
+     "paths": [
+      {
+       "d": "M79.4 149.7 L106.3 149.3 L133.0 149.5 L157.6 149.5 L184.0 148.2 L211.5 151.6 L238.8 149.9 L267.1 151.2 L292.2 148.5 L318.5 148.9 L346.7 147.6 L370.8 150.2 L398.2 149.6 L425.4 148.3 L452.2 150.9 L475.4 148.5 L503.2 148.7 L530.4 148.1 L557.4 150.6 L585.0 150.4 L608.6 149.9 L637.3 149.3 L663.4 148.0 L690.3 147.7 L715.9 147.7 L742.3 146.8 L767.9 149.7 L794.2 149.5 L822.8 148.9 L848.6 147.3 L874.5 150.2 L903.0 148.6 L927.3 150.2 L954.2 149.4 L978.9 147.2 L1008.3 148.3 L1034.6 147.8 L1061.7 146.1 L1060.1 175.7 L1062.1 202.9 L1062.9 230.1 L1065.2 255.7 L1063.1 282.5 L1065.4 312.6 L1068.8 338.5 L1066.7 366.5 L1067.5 390.4 L1071.1 418.4 L1070.6 445.2 L1070.0 471.7 L1071.3 498.4 L1072.2 526.1 L1075.0 554.5 L1077.1 582.8 L1077.1 609.0 L1076.0 634.1 L1080.3 664.6 L1079.4 691.5 L1054.9 688.9 L1025.1 688.5 L998.6 688.2 L973.9 689.0 L948.7 690.1 L920.7 691.0 L894.4 692.0 L865.7 690.0 L841.0 691.8 L813.9 689.4 L786.8 691.4 L761.0 688.6 L736.4 688.5 L707.7 691.1 L682.6 689.7 L655.0 691.1 L626.4 691.2 L602.7 690.0 L573.5 689.0 L549.6 688.7 L519.9 688.4 L495.1 689.8 L467.8 690.2 L442.9 691.7 L417.4 688.8 L389.7 688.2 L361.4 689.9 L334.1 691.1 L310.7 690.8 L283.0 690.1 L257.2 690.3 L229.1 690.7 L204.5 690.9 L174.7 691.8 L149.8 689.2 L125.0 690.2 L96.0 688.4 L71.7 691.4 L71.5 662.4 L70.4 637.5 L73.2 609.5 L71.1 580.8 L71.3 556.4 L74.3 529.8 L73.3 502.1 L73.3 474.7 L73.1 446.9 L73.1 421.5 L75.6 393.5 L77.4 365.2 L75.7 340.7 L76.7 312.0 L79.3 285.0 L78.1 257.3 L76.6 231.4 L80.5 205.4 L81.2 177.4 L80.0 150.0",
+       "stroke": "#2F7D4F",
+       "strokeWidth": 5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 296.36,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 297.56,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 296.36,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 296.4,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 306.15,
+       "to": 308.45
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "me_usage-219-wf18",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/me_usage.png",
+     "x": 7350,
+     "y": 2800,
+     "width": 640,
+     "height": 272,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 385.23,
+       "to": 387.49
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 368.655,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 368.9475,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 369.105,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 368.655,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 368.835,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-220-wf19",
+     "x": 7391.2,
+     "y": 2911.3,
+     "width": 340.2,
+     "height": 58.8,
+     "viewBox": "111.2 251.3 340.2 58.8",
+     "paths": [
+      {
+       "d": "M203.8 265.5 L231.8 265.6 L330.7 265.7 L358.8 265.5 L374.7 265.9 L388.0 266.1 L398.5 266.4 L409.1 266.6 L413.4 267.5 L419.3 268.1 L426.7 268.7 L429.2 269.8 L431.3 271.0 L433.4 272.4 L434.2 274.5 L435.7 282.9 L437.4 287.4 L435.6 289.4 L433.9 290.9 L427.7 291.8 L425.2 292.8 L418.8 293.5 L413.4 294.2 L407.2 294.8 L398.4 295.3 L386.6 295.5 L373.2 295.7 L356.2 296.0 L325.0 295.8 L226.3 296.1 L201.4 295.9 L184.7 295.8 L171.4 295.6 L163.3 295.0 L154.2 294.6 L147.1 294.0 L142.2 293.3 L134.5 292.7 L133.8 291.5 L129.6 290.4 L127.0 288.9 L125.7 286.7 L125.2 277.4 L127.1 273.9 L129.3 272.0 L131.7 270.7 L133.0 269.4 L136.1 268.4 L141.9 267.7 L148.3 267.1 L158.1 266.8 L164.8 266.1 L176.4 265.9 L190.3 265.7 L208.6 265.4 L242.8 265.3 L339.3 265.6",
+       "stroke": "#C93A2E",
+       "strokeWidth": 4.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 371.205,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 371.805,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 371.205,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 371.245,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 385.23,
+       "to": 387.49
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-221-wf20",
+     "x": 7400.5,
+     "y": 2975.5,
+     "width": 103.2,
+     "height": 31.0,
+     "viewBox": "120.5 315.5 103.2 31.0",
+     "paths": [
+      {
+       "d": "M134.5 330.0 L152.4 331.1 L171.7 332.5 L191.2 330.5 L209.7 329.5",
+       "stroke": "#29241F",
+       "strokeWidth": 5.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 372.365,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 372.765,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 372.365,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 372.405,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 385.23,
+       "to": 387.49
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "ga_schema-235-wf21",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/ga_schema.png",
+     "x": 5550,
+     "y": 2790,
+     "width": 640,
+     "height": 316,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 443.78,
+       "to": 446.08
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 404.07,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 404.3625,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 404.52,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 404.07,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 404.25,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-236-wf22",
+     "x": 5599.7,
+     "y": 2923.5,
+     "width": 219.2,
+     "height": 31.6,
+     "viewBox": "99.7 263.5 219.2 31.6",
+     "paths": [
+      {
+       "d": "M113.7 278.5 L132.2 278.1 L151.2 280.1 L170.4 278.8 L191.0 279.4 L208.8 281.1 L228.1 280.5 L248.1 279.8 L267.2 277.9 L286.5 278.0 L304.9 277.5",
+       "stroke": "#29241F",
+       "strokeWidth": 5.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 406.19,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 406.59,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 406.19,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 406.23,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 443.78,
+       "to": 446.08
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-237-wf23",
+     "x": 5591.3,
+     "y": 2928.4,
+     "width": 417.4,
+     "height": 57.4,
+     "viewBox": "91.3 268.4 417.4 57.4",
+     "paths": [
+      {
+       "d": "M203.1 282.5 L237.8 282.5 L362.5 282.4 L395.1 282.7 L418.1 282.7 L434.5 282.9 L446.0 283.4 L456.2 283.9 L467.3 284.2 L475.2 284.8 L481.1 285.6 L486.0 286.5 L488.0 287.7 L489.6 289.2 L491.5 291.1 L491.6 299.2 L494.7 303.5 L490.5 305.4 L486.2 306.6 L482.6 307.7 L480.6 308.8 L471.3 309.3 L466.2 310.1 L455.9 310.5 L446.4 311.1 L431.3 311.2 L414.5 311.5 L392.1 311.6 L355.3 311.8 L232.1 311.6 L199.8 311.7 L178.3 311.6 L162.5 311.4 L151.8 310.8 L140.7 310.4 L130.6 310.0 L123.6 309.3 L116.9 308.6 L112.8 307.6 L111.9 306.3 L109.8 304.9 L105.9 302.8 L105.3 293.9 L105.8 290.5 L109.6 288.7 L109.2 287.3 L114.1 286.2 L119.2 285.4 L126.1 284.7 L135.3 284.2 L143.3 283.5 L154.2 283.1 L169.9 283.0 L187.1 282.8 L210.6 282.7 L252.7 282.6 L372.7 282.5",
+       "stroke": "#C93A2E",
+       "strokeWidth": 4.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 407.445,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 408.045,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 407.445,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 407.485,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 443.78,
+       "to": 446.08
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "id": "pen-238-wf24",
+     "x": 5600.2,
+     "y": 2990.0,
+     "width": 335.4,
+     "height": 31.0,
+     "viewBox": "100.2 330.0 335.4 31.0",
+     "paths": [
+      {
+       "d": "M114.2 345.8 L134.2 345.8 L151.6 344.9 L172.1 346.6 L190.8 346.1 L209.2 346.5 L230.4 346.7 L248.3 346.7 L267.1 347.0 L287.9 345.8 L306.7 347.0 L325.9 345.6 L344.0 345.0 L364.6 345.0 L382.7 345.3 L401.9 345.0 L421.6 344.0",
+       "stroke": "#1F2A44",
+       "strokeWidth": 5.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 411.36,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 411.76,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 411.36,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 411.4,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 443.78,
+       "to": 446.08
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "ga_proof-248-wf25",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/ga_proof.png",
+     "x": 5604,
+     "y": 3214,
+     "width": 401,
+     "height": 55,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 444.3,
+       "to": 445.96
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 438.21,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 438.48,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 438.81,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-249-wf26",
+     "x": 5592.7,
+     "y": 3228.5,
+     "width": 424.3,
+     "height": 31.2,
+     "viewBox": "92.7 568.5 424.3 31.2",
+     "paths": [
+      {
+       "d": "M106.7 583.9 L124.6 584.1 L142.5 584.2 L159.8 584.7 L178.6 584.2 L195.4 584.6 L213.5 584.9 L233.2 584.9 L251.3 585.3 L267.9 584.7 L286.6 585.6 L304.6 585.7 L322.5 585.1 L340.7 584.8 L357.9 584.6 L375.8 585.2 L393.8 583.7 L412.0 584.1 L431.1 583.2 L448.0 582.8 L467.5 582.9 L484.3 583.5 L503.0 582.5",
+       "stroke": "#C93A2E",
+       "strokeWidth": 5.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 439.73,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 440.13,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 439.73,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 439.77,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 444.3,
+       "to": 445.96
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "ga_tests-250-wf27",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/ga_tests.png",
+     "x": 5604,
+     "y": 3274,
+     "width": 437,
+     "height": 54,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 444.18,
+       "to": 445.96
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 441.92,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 442.1,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 442.22,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 441.92,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 442.0,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "clip_cl04_transfer-261-wf28",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/clip_cl04_transfer.png",
+     "x": 3794,
+     "y": 3114,
+     "width": 982,
+     "height": 150,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 469.38,
+       "to": 470.12
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 462.94,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 463.265,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 463.44,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 462.94,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 463.14,
+        "v": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 469.97,
+        "v": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.42,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-263-wf29",
+     "x": 3807.1,
+     "y": 3172.1,
+     "width": 927.3,
+     "height": 73.0,
+     "viewBox": "87.1 512.1 927.3 73.0",
+     "paths": [
+      {
+       "d": "M555.7 526.4 L608.0 526.4 L796.8 526.3 L847.7 526.4 L879.7 526.6 L905.8 526.7 L928.5 526.9 L944.4 527.3 L958.1 527.7 L966.1 528.4 L977.4 529.0 L983.1 529.9 L988.1 530.9 L991.5 532.1 L994.6 533.9 L1000.4 541.1 L998.7 544.8 L996.0 546.5 L991.7 547.7 L981.7 548.6 L974.8 549.4 L967.3 550.1 L956.1 550.7 L942.7 551.2 L925.8 551.5 L901.3 551.6 L878.2 551.9 L844.2 552.1 L786.1 552.1 L598.5 552.0 L549.8 552.0 L520.1 551.7 L492.1 551.8 L472.8 551.4 L458.4 551.0 L446.5 550.4 L431.5 550.0 L424.5 549.3 L415.1 548.5 L409.9 547.5 L408.4 546.1 L407.0 544.2 L405.2 536.4 L407.5 533.3 L412.1 531.8 L415.5 530.6 L418.1 529.5 L431.2 529.0 L440.9 528.3 L449.2 527.7 L465.6 527.3 L481.5 526.9 L502.8 526.6 L529.6 526.5 L563.0 526.1 L629.8 526.3 L812.8 526.3 M114.9 548.4 L119.8 548.3 L137.6 548.3 L142.5 548.3 L145.5 548.5 L147.9 548.6 L149.3 549.1 L151.0 549.3 L152.6 549.6 L153.5 550.2 L154.5 550.7 L154.7 551.6 L155.5 552.4 L155.7 553.5 L156.1 555.0 L156.2 561.4 L155.7 564.6 L155.6 566.1 L155.3 567.2 L155.1 568.1 L154.3 568.8 L153.1 569.2 L152.4 569.8 L150.7 570.1 L149.4 570.5 L147.2 570.6 L144.8 570.8 L142.0 571.1 L136.4 571.0 L119.0 571.0 L114.3 571.1 L111.4 571.0 L109.4 570.6 L107.3 570.5 L106.0 570.1 L104.6 569.7 L103.9 569.1 L102.6 568.6 L102.0 567.9 L101.4 567.0 L101.1 565.9 L101.2 564.1 L101.2 557.3 L101.4 554.6 L101.7 553.2 L102.1 552.2 L102.5 551.4 L103.1 550.6 L104.4 550.2 L105.1 549.6 L106.6 549.3 L108.2 549.0 L109.9 548.6 L112.5 548.5 L115.9 548.5 L121.9 548.4 L139.0 548.3",
+       "stroke": "#D0352B",
+       "strokeWidth": 3.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 464.56,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 465.36,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 464.56,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 464.6,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 469.97,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 470.42,
+          "v": 0.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 469.38,
+       "to": 470.12
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "tr_term-264-wf30",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term.png",
+     "x": 3764,
+     "y": 2784,
+     "width": 792,
+     "height": 362,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 470.05,
+       "to": 470.12
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 470.07,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.395,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.57,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 470.07,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.27,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_term-264-wf31",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term.png",
+     "x": 3764,
+     "y": 2784,
+     "width": 792,
+     "height": 362,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 470.07,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.395,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.57,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 470.07,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 470.27,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_term_l0-265-wf32",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term_l0.png",
+     "x": 3826.0,
+     "y": 2872.0,
+     "width": 301,
+     "height": 24,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 471.875,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 472.1549,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 472.497,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_term_l1-266-wf33",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term_l1.png",
+     "x": 3826.0,
+     "y": 2898.0,
+     "width": 255,
+     "height": 24,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 475.36,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 475.6129,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 475.922,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_term_l2-267-wf34",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term_l2.png",
+     "x": 3826.0,
+     "y": 2924.0,
+     "width": 246,
+     "height": 24,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 479.58,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 479.8275,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 480.13,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_term_l3-268-wf35",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term_l3.png",
+     "x": 3826.0,
+     "y": 2950.0,
+     "width": 236,
+     "height": 24,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 482.05,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 482.2921,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 482.588,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_term_l4-269-wf36",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term_l4.png",
+     "x": 3826.0,
+     "y": 2976.0,
+     "width": 255,
+     "height": 24,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 488.31,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 488.5629,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 488.872,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "tr_diag-277-wf37",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_diag.png",
+     "x": 3852,
+     "y": 3122,
+     "width": 250,
+     "height": 96,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 516.441,
+        "v": 90.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.721,
+        "v": -4.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.841,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 516.441,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.601,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-374-wf38",
+     "x": 3835.7,
+     "y": 3107.6,
+     "width": 283.5,
+     "height": 124.8,
+     "viewBox": "115.7 447.6 283.5 124.8",
+     "paths": [
+      {
+       "d": "M194.7 462.8 L216.1 461.6 L298.2 461.8 L319.7 462.7 L333.7 463.2 L345.1 463.5 L353.1 464.9 L360.3 466.2 L367.1 467.5 L372.7 469.4 L375.2 472.4 L379.9 474.9 L379.7 479.3 L384.1 483.3 L383.3 490.3 L385.2 516.9 L382.9 530.7 L382.9 537.2 L379.3 541.2 L377.1 544.8 L375.3 548.1 L371.6 550.8 L364.8 552.1 L359.3 554.0 L352.7 555.6 L343.3 556.3 L333.5 557.8 L318.7 558.3 L293.6 558.4 L212.2 558.1 L191.2 558.1 L178.4 557.0 L167.0 556.7 L159.4 555.2 L152.6 553.7 L145.7 552.4 L141.6 550.0 L137.0 547.7 L135.4 544.2 L133.2 540.4 L130.5 535.9 L129.7 528.8 L130.0 499.6 L131.7 488.5 L131.5 482.3 L132.6 477.7 L135.9 474.4 L140.4 471.9 L142.6 468.9 L150.2 467.8 L155.0 465.6 L161.7 464.0 L171.6 463.4 L183.4 463.0 L198.7 462.6 L226.2 462.4 L304.8 462.1",
+       "stroke": "#1F2A44",
+       "strokeWidth": 3.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 518.781,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 519.381,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 518.781,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 518.821,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 522.75,
+       "to": 525.25
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "tr_diag-277-wf39",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_diag.png",
+     "x": 3852,
+     "y": 3122,
+     "width": 250,
+     "height": 96,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 523.87,
+       "to": 525.05
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 516.441,
+        "v": 90.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.721,
+        "v": -4.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.841,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 516.441,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.601,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-374-wf40",
+     "x": 3835.7,
+     "y": 3107.6,
+     "width": 283.5,
+     "height": 124.8,
+     "viewBox": "115.7 447.6 283.5 124.8",
+     "paths": [
+      {
+       "d": "M194.7 462.8 L216.1 461.6 L298.2 461.8 L319.7 462.7 L333.7 463.2 L345.1 463.5 L353.1 464.9 L360.3 466.2 L367.1 467.5 L372.7 469.4 L375.2 472.4 L379.9 474.9 L379.7 479.3 L384.1 483.3 L383.3 490.3 L385.2 516.9 L382.9 530.7 L382.9 537.2 L379.3 541.2 L377.1 544.8 L375.3 548.1 L371.6 550.8 L364.8 552.1 L359.3 554.0 L352.7 555.6 L343.3 556.3 L333.5 557.8 L318.7 558.3 L293.6 558.4 L212.2 558.1 L191.2 558.1 L178.4 557.0 L167.0 556.7 L159.4 555.2 L152.6 553.7 L145.7 552.4 L141.6 550.0 L137.0 547.7 L135.4 544.2 L133.2 540.4 L130.5 535.9 L129.7 528.8 L130.0 499.6 L131.7 488.5 L131.5 482.3 L132.6 477.7 L135.9 474.4 L140.4 471.9 L142.6 468.9 L150.2 467.8 L155.0 465.6 L161.7 464.0 L171.6 463.4 L183.4 463.0 L198.7 462.6 L226.2 462.4 L304.8 462.1",
+       "stroke": "#1F2A44",
+       "strokeWidth": 3.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 518.781,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 519.381,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 518.781,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 518.821,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 523.87,
+       "to": 525.05
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "tr_build-278-wf41",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/tr_build.png",
+     "x": 3852,
+     "y": 3222,
+     "width": 290,
+     "height": 96,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 523.79,
+       "to": 525.05
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 516.641,
+        "v": 90.0,
+        "ease": "linear"
+       },
+       {
+        "t": 517.041,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 520.201,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 521.401,
+        "v": 560.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 516.641,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 516.801,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-374-wf42",
+     "x": 3835.7,
+     "y": 3107.6,
+     "width": 283.5,
+     "height": 124.8,
+     "viewBox": "115.7 447.6 283.5 124.8",
+     "paths": [
+      {
+       "d": "M194.7 462.8 L216.1 461.6 L298.2 461.8 L319.7 462.7 L333.7 463.2 L345.1 463.5 L353.1 464.9 L360.3 466.2 L367.1 467.5 L372.7 469.4 L375.2 472.4 L379.9 474.9 L379.7 479.3 L384.1 483.3 L383.3 490.3 L385.2 516.9 L382.9 530.7 L382.9 537.2 L379.3 541.2 L377.1 544.8 L375.3 548.1 L371.6 550.8 L364.8 552.1 L359.3 554.0 L352.7 555.6 L343.3 556.3 L333.5 557.8 L318.7 558.3 L293.6 558.4 L212.2 558.1 L191.2 558.1 L178.4 557.0 L167.0 556.7 L159.4 555.2 L152.6 553.7 L145.7 552.4 L141.6 550.0 L137.0 547.7 L135.4 544.2 L133.2 540.4 L130.5 535.9 L129.7 528.8 L130.0 499.6 L131.7 488.5 L131.5 482.3 L132.6 477.7 L135.9 474.4 L140.4 471.9 L142.6 468.9 L150.2 467.8 L155.0 465.6 L161.7 464.0 L171.6 463.4 L183.4 463.0 L198.7 462.6 L226.2 462.4 L304.8 462.1",
+       "stroke": "#1F2A44",
+       "strokeWidth": 3.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 518.781,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 519.381,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 518.781,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 518.821,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 523.79,
+       "to": 525.05
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "fr_train-302-wf43",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/fr_train.png",
+     "x": 2042,
+     "y": 3132,
+     "width": 280,
+     "height": 96,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 606.93,
+       "to": 608.07
+      }
+     ],
+     "translateX": {
+      "keys": [
+       {
+        "t": 594.051,
+        "v": 90.0,
+        "ease": "linear"
+       },
+       {
+        "t": 594.451,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 595.411,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 596.411,
+        "v": 420.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 594.051,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 594.211,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "fr_ng-304-wf44",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/fr_ng.png",
+     "x": 2044,
+     "y": 3264,
+     "width": 397,
+     "height": 54,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 606.69,
+       "to": 608.07
+      }
+     ],
+     "wipe": {
+      "keys": [
+       {
+        "t": 599.685,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 599.955,
+        "v": 0.5,
+        "ease": "linear"
+       },
+       {
+        "t": 600.285,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "image",
+     "id": "clip_cl08_side-332-wf45",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/clip_cl08_side.png",
+     "x": 234,
+     "y": 4094,
+     "width": 982,
+     "height": 161,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 736.625,
+       "to": 737.285
+      }
+     ],
+     "translateY": {
+      "keys": [
+       {
+        "t": 716.61,
+        "v": -60.0,
+        "ease": "linear"
+       },
+       {
+        "t": 716.935,
+        "v": 5.0,
+        "ease": "linear"
+       },
+       {
+        "t": 717.11,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 716.61,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 716.81,
+        "v": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 736.995,
+        "v": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 737.445,
+        "v": 0.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-334-wf46",
+     "x": 249.6,
+     "y": 4160.1,
+     "width": 934.8,
+     "height": 74.0,
+     "viewBox": "89.6 520.1 934.8 74.0",
+     "paths": [
+      {
+       "d": "M833.0 534.4 L853.9 534.4 L929.2 534.3 L949.5 534.4 L962.3 534.6 L972.7 534.7 L981.7 534.8 L988.1 535.2 L993.6 535.6 L996.8 536.3 L1001.3 536.8 L1003.6 537.6 L1005.5 538.6 L1006.9 539.7 L1008.1 541.4 L1010.4 548.0 L1009.8 551.6 L1008.7 553.1 L1007.0 554.3 L1003.0 555.0 L1000.2 555.8 L997.2 556.5 L992.8 557.0 L987.4 557.5 L980.7 557.8 L970.9 557.8 L961.7 558.2 L948.1 558.3 L925.0 558.3 L850.1 558.2 L830.7 558.2 L818.9 558.0 L807.7 558.0 L800.0 557.7 L794.2 557.3 L789.5 556.8 L783.5 556.4 L780.7 555.7 L777.0 555.0 L774.9 554.0 L774.3 552.7 L773.7 551.0 L773.0 543.7 L773.9 540.8 L775.7 539.4 L777.1 538.3 L778.2 537.3 L783.4 536.8 L787.2 536.2 L790.6 535.5 L797.1 535.2 L803.4 534.8 L811.9 534.6 L822.6 534.4 L835.9 534.1 L862.6 534.3 L935.6 534.3 M225.9 556.0 L269.0 555.9 L426.3 555.9 L469.7 555.9 L496.2 556.1 L517.4 556.3 L530.0 556.8 L545.5 557.0 L559.2 557.3 L567.1 557.9 L576.2 558.5 L578.0 559.4 L584.7 560.2 L586.7 561.4 L590.3 563.0 L591.1 569.8 L587.0 573.2 L586.1 574.8 L583.1 575.9 L581.8 576.9 L574.6 577.6 L563.4 578.1 L557.0 578.8 L542.3 579.0 L530.6 579.5 L511.7 579.6 L490.5 579.7 L465.1 580.1 L416.2 580.0 L262.2 580.0 L220.7 580.1 L195.0 580.0 L177.4 579.6 L158.4 579.5 L147.0 579.0 L135.2 578.6 L128.5 578.0 L117.1 577.5 L112.4 576.7 L106.3 575.8 L103.6 574.5 L105.3 572.7 L104.5 565.4 L106.6 562.6 L108.9 561.1 L113.0 560.1 L116.7 559.1 L121.5 558.4 L132.8 557.9 L139.2 557.3 L152.6 556.9 L166.9 556.6 L182.1 556.2 L205.1 556.1 L234.9 556.1 L287.6 556.0 L439.4 555.9",
+       "stroke": "#D0352B",
+       "strokeWidth": 3.6,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 719.295,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 720.095,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 719.295,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 719.335,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 736.995,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 737.445,
+          "v": 0.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 736.625,
+       "to": 737.285
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "si_short-339-wf47",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/si_short.png",
+     "x": 1184,
+     "y": 4084,
+     "width": 401,
+     "height": 54,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 750.16,
+       "to": 751.7
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 740.215,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 740.395,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 740.515,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 740.215,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 740.295,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-340-wf48",
+     "x": 1574.4,
+     "y": 4084.0,
+     "width": 55.6,
+     "height": 52.4,
+     "viewBox": "1414.4 444.0 55.6 52.4",
+     "paths": [
+      {
+       "d": "M1428.4 471.9 L1433.8 476.4 L1438.0 482.4 L1440.8 477.4 L1445.1 471.6 L1449.5 468.2 L1453.1 463.5 L1456.0 458.0",
+       "stroke": "#2F7D4F",
+       "strokeWidth": 5.5,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 743.19,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 743.54,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 743.19,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 743.23,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 750.16,
+       "to": 751.7
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "id": "si_long-341-wf49",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/si_long.png",
+     "x": 1184,
+     "y": 4264,
+     "width": 488,
+     "height": 54,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 750.16,
+       "to": 751.94
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 744.71,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 744.89,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 745.01,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 744.71,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 744.79,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "id": "pen-342-wf50",
+     "x": 1165.9,
+     "y": 4250.0,
+     "width": 523.8,
+     "height": 82.0,
+     "viewBox": "1005.9 610.0 523.8 82.0",
+     "paths": [
+      {
+       "d": "M1145.6 624.1 L1189.3 624.0 L1346.7 624.2 L1389.3 624.5 L1418.9 624.2 L1437.3 625.1 L1452.9 625.8 L1469.6 626.2 L1479.7 627.3 L1491.8 628.2 L1495.7 630.0 L1501.1 631.7 L1510.5 633.4 L1510.8 636.2 L1515.2 639.8 L1515.7 654.9 L1514.2 662.8 L1511.9 666.3 L1508.5 668.8 L1501.5 670.6 L1494.0 672.2 L1489.8 673.9 L1476.5 674.6 L1468.7 676.0 L1454.6 676.8 L1434.9 677.0 L1416.2 677.9 L1386.9 678.0 L1338.2 678.0 L1181.5 678.0 L1143.1 677.5 L1114.8 677.6 L1093.9 677.3 L1077.8 676.6 L1066.0 675.6 L1052.3 674.9 L1043.4 673.6 L1037.7 672.0 L1030.4 670.4 L1024.7 668.4 L1026.2 665.4 L1019.9 661.6 L1023.8 645.2 L1024.0 638.8 L1026.0 635.5 L1026.7 632.8 L1031.9 630.9 L1042.7 629.6 L1046.8 627.9 L1056.3 626.7 L1068.5 625.8 L1084.6 625.3 L1102.9 624.8 L1123.0 624.1 L1154.7 624.3 L1207.9 624.0 L1360.0 624.2",
+       "stroke": "#C93A2E",
+       "strokeWidth": 4.0,
+       "linecap": "round",
+       "linejoin": "round",
+       "draw": {
+        "keys": [
+         {
+          "t": 749.435,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 750.035,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       },
+       "opacity": {
+        "keys": [
+         {
+          "t": 749.435,
+          "v": 0.0,
+          "ease": "linear"
+         },
+         {
+          "t": 749.475,
+          "v": 1.0,
+          "ease": "linear"
+         }
+        ]
+       }
+      }
+     ],
+     "show": [
+      {
+       "from": 750.16,
+       "to": 751.94
       }
      ]
     }
@@ -342,7 +3718,7 @@
    "id": "open",
    "region": {
     "x": 160,
-    "y": 160,
+    "y": 1680,
     "width": 3100,
     "height": 980
    },
@@ -351,10 +3727,10 @@
      "type": "image",
      "id": "op_term-001",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_term.png",
-     "x": 170,
-     "y": 130,
-     "width": 920,
-     "height": 440,
+     "x": 154,
+     "y": 114,
+     "width": 952,
+     "height": 472,
      "rotate": 0.0
     },
     {
@@ -667,10 +4043,10 @@
      "type": "image",
      "id": "op_card-011",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_card.png",
-     "x": 1359,
-     "y": 304,
-     "width": 382,
-     "height": 342,
+     "x": 1345,
+     "y": 290,
+     "width": 410,
+     "height": 370,
      "rotate": 0.0
     },
     {
@@ -801,13 +4177,13 @@
     },
     {
      "type": "image",
-     "id": "op_codex_badge-015",
-     "src": "episodes/ep15-codex-persistent-workflow/assets/op_codex_badge.png",
-     "x": 1012,
-     "y": 360,
-     "width": 56,
-     "height": 56,
-     "rotate": 0.0,
+     "id": "op_codex_lbl-015",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_codex_lbl.png",
+     "x": 1124,
+     "y": 310,
+     "width": 124,
+     "height": 66,
+     "rotate": -2,
      "show": [
       {
        "from": 5.82
@@ -953,8 +4329,59 @@
      }
     },
     {
+     "type": "image",
+     "id": "op_gpt_icon-018",
+     "src": "episodes/ep15-codex-persistent-workflow/assets/op_gpt_icon.png",
+     "x": 1378,
+     "y": 144,
+     "width": 58,
+     "height": 58,
+     "rotate": 0.0,
+     "show": [
+      {
+       "from": 6.02
+      }
+     ],
+     "scale": {
+      "keys": [
+       {
+        "t": 6.04,
+        "v": 0.05,
+        "ease": "linear"
+       },
+       {
+        "t": 6.25,
+        "v": 1.1,
+        "ease": "linear"
+       },
+       {
+        "t": 6.39,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "style": {
+      "transformOrigin": "50% 50%"
+     },
+     "opacity": {
+      "keys": [
+       {
+        "t": 6.04,
+        "v": 0.0,
+        "ease": "linear"
+       },
+       {
+        "t": 6.12,
+        "v": 1.0,
+        "ease": "linear"
+       }
+      ]
+     }
+    },
+    {
      "type": "path",
-     "id": "pen-018",
+     "id": "pen-019",
      "x": 1486.9,
      "y": 199.3,
      "width": 87.1,
@@ -1005,7 +4432,7 @@
     },
     {
      "type": "path",
-     "id": "pen-019",
+     "id": "pen-020",
      "x": 1370.6,
      "y": 334.0,
      "width": 264.0,
@@ -1056,7 +4483,7 @@
     },
     {
      "type": "image",
-     "id": "op_pool_hl-020",
+     "id": "op_pool_hl-021",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_pool_hl.png",
      "x": 1401.0,
      "y": 402.0,
@@ -1090,7 +4517,7 @@
     },
     {
      "type": "image",
-     "id": "op_moon-021",
+     "id": "op_moon-022",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_moon.png",
      "x": 1553,
      "y": 218,
@@ -1141,7 +4568,7 @@
     },
     {
      "type": "path",
-     "id": "pen-022",
+     "id": "pen-023",
      "x": 1375.0,
      "y": 481.8,
      "width": 126.7,
@@ -1192,7 +4619,7 @@
     },
     {
      "type": "image",
-     "id": "op_tomorrow-023",
+     "id": "op_tomorrow-024",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_tomorrow.png",
      "x": 594,
      "y": 590,
@@ -1226,7 +4653,7 @@
     },
     {
      "type": "path",
-     "id": "pen-024",
+     "id": "pen-025",
      "x": 1697.9,
      "y": 586.4,
      "width": 1326.1,
@@ -1277,17 +4704,17 @@
     },
     {
      "type": "image",
-     "id": "op_data-025",
+     "id": "op_data-026",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_data.png",
-     "x": 2204,
-     "y": 124,
-     "width": 792,
-     "height": 552,
+     "x": 2190,
+     "y": 110,
+     "width": 820,
+     "height": 580,
      "rotate": 0.0
     },
     {
      "type": "image",
-     "id": "op_src1-026",
+     "id": "op_src1-027",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_src1.png",
      "x": 2640.0,
      "y": 236.0,
@@ -1297,7 +4724,7 @@
     },
     {
      "type": "path",
-     "id": "pen-027",
+     "id": "pen-028",
      "x": 2251.5,
      "y": 185.0,
      "width": 245.7,
@@ -1348,7 +4775,7 @@
     },
     {
      "type": "image",
-     "id": "op_fill-028",
+     "id": "op_fill-029",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_fill.png",
      "x": 2266.0,
      "y": 500.0,
@@ -1387,7 +4814,7 @@
     },
     {
      "type": "image",
-     "id": "op_673-029",
+     "id": "op_673-030",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_673.png",
      "x": 2501.3,
      "y": 552,
@@ -1421,7 +4848,7 @@
     },
     {
      "type": "image",
-     "id": "op_me-030",
+     "id": "op_me-031",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_me.png",
      "x": 2486.4,
      "y": 598,
@@ -1455,7 +4882,7 @@
     },
     {
      "type": "path",
-     "id": "pen-031",
+     "id": "pen-032",
      "x": 2608.3,
      "y": 479.5,
      "width": 29.0,
@@ -1506,7 +4933,7 @@
     },
     {
      "type": "image",
-     "id": "op_pm_chip-032",
+     "id": "op_pm_chip-033",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_pm_chip.png",
      "x": 2656,
      "y": 306,
@@ -1557,7 +4984,7 @@
     },
     {
      "type": "image",
-     "id": "op_24_sw-033",
+     "id": "op_24_sw-034",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_24_sw.png",
      "x": 2338.0,
      "y": 300.0,
@@ -1591,7 +5018,7 @@
     },
     {
      "type": "image",
-     "id": "op_24h-034",
+     "id": "op_24h-035",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_24h.png",
      "x": 2336,
      "y": 272,
@@ -1642,7 +5069,7 @@
     },
     {
      "type": "image",
-     "id": "op_785_sw-035",
+     "id": "op_785_sw-036",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_785_sw.png",
      "x": 2544.7,
      "y": 438.0,
@@ -1676,7 +5103,7 @@
     },
     {
      "type": "image",
-     "id": "op_785-036",
+     "id": "op_785-037",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_785.png",
      "x": 2532.7,
      "y": 420,
@@ -1710,15 +5137,15 @@
     },
     {
      "type": "path",
-     "id": "pen-037",
-     "x": 2510.6,
-     "y": 409.6,
-     "width": 207.1,
-     "height": 104.6,
-     "viewBox": "2510.6 409.6 207.1 104.6",
+     "id": "pen-038",
+     "x": 2509.9,
+     "y": 409.9,
+     "width": 207.5,
+     "height": 104.1,
+     "viewBox": "2509.9 409.9 207.5 104.1",
      "paths": [
       {
-       "d": "M2569.7 424.4 L2584.9 423.6 L2642.7 423.6 L2658.5 423.9 L2668.2 424.4 L2675.8 425.0 L2680.5 426.6 L2686.5 427.1 L2689.9 428.8 L2694.3 430.1 L2696.5 432.2 L2699.0 434.5 L2700.7 437.4 L2701.9 441.1 L2703.2 446.2 L2703.7 467.5 L2702.1 478.4 L2702.3 483.6 L2701.2 487.2 L2698.4 489.7 L2695.5 491.8 L2693.4 494.0 L2690.4 495.8 L2685.7 496.9 L2680.0 497.7 L2674.7 499.0 L2666.5 499.3 L2656.8 500.2 L2638.9 499.7 L2582.3 500.0 L2568.1 499.6 L2557.9 499.7 L2551.9 498.3 L2544.8 498.1 L2540.7 496.5 L2536.8 495.1 L2533.8 493.3 L2530.5 491.5 L2527.4 489.4 L2525.6 486.5 L2524.6 482.6 L2524.6 476.9 L2525.3 453.8 L2525.0 444.8 L2525.5 440.0 L2527.6 436.8 L2528.0 433.6 L2532.2 432.0 L2534.9 430.0 L2538.5 428.5 L2542.9 427.2 L2548.2 426.3 L2554.2 425.3 L2561.9 424.6 L2572.0 423.8 L2591.9 424.0 L2647.3 423.9",
+       "d": "M2569.3 424.1 L2585.5 424.4 L2642.5 423.9 L2658.4 423.9 L2668.3 424.4 L2675.3 425.3 L2681.5 426.0 L2686.0 427.4 L2690.4 428.6 L2693.1 430.5 L2697.0 432.1 L2699.1 434.5 L2700.1 437.6 L2701.5 441.2 L2703.0 446.3 L2702.6 467.4 L2703.4 478.7 L2702.6 483.7 L2701.1 487.2 L2697.8 489.5 L2695.4 491.8 L2693.0 493.8 L2689.6 495.5 L2686.0 497.1 L2681.1 498.3 L2674.5 498.9 L2666.9 499.5 L2656.5 499.9 L2638.8 499.6 L2582.4 500.0 L2568.3 499.5 L2558.7 499.2 L2552.0 498.2 L2545.2 497.9 L2539.9 496.9 L2537.4 494.9 L2533.0 493.6 L2531.4 491.2 L2528.6 489.0 L2527.3 486.0 L2524.7 482.5 L2524.4 476.9 L2523.9 453.7 L2525.6 444.9 L2525.4 440.0 L2526.8 436.5 L2529.0 433.9 L2530.6 431.4 L2534.1 429.7 L2538.4 428.4 L2541.9 426.8 L2547.5 425.9 L2554.2 425.4 L2561.6 424.4 L2572.9 424.6 L2591.9 424.1 L2647.3 424.0",
        "stroke": "#C93A2E",
        "strokeWidth": 4.5,
        "linecap": "round",
@@ -1761,7 +5188,7 @@
     },
     {
      "type": "image",
-     "id": "op_upfrom-038",
+     "id": "op_upfrom-039",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_upfrom.png",
      "x": 2264,
      "y": 380,
@@ -1795,7 +5222,7 @@
     },
     {
      "type": "path",
-     "id": "pen-039",
+     "id": "pen-040",
      "x": 2478.2,
      "y": 394.7,
      "width": 66.8,
@@ -1846,15 +5273,15 @@
     },
     {
      "type": "path",
-     "id": "pen-040",
-     "x": 2489.1,
-     "y": 545.9,
-     "width": 139.8,
-     "height": 76.2,
-     "viewBox": "2489.1 545.9 139.8 76.2",
+     "id": "pen-041",
+     "x": 2489.2,
+     "y": 545.8,
+     "width": 139.9,
+     "height": 76.3,
+     "viewBox": "2489.2 545.8 139.9 76.3",
      "paths": [
       {
-       "d": "M2531.6 560.3 L2541.3 560.1 L2576.9 560.2 L2586.7 560.2 L2592.9 560.4 L2597.7 560.7 L2601.1 561.5 L2604.2 562.1 L2606.6 563.1 L2609.5 563.8 L2610.6 565.3 L2612.8 566.5 L2612.8 568.6 L2613.5 571.0 L2614.5 574.1 L2614.6 587.4 L2614.9 594.5 L2614.5 597.7 L2613.3 599.8 L2611.9 601.5 L2611.0 603.1 L2608.8 604.2 L2606.4 605.1 L2603.8 606.0 L2600.3 606.5 L2597.2 607.4 L2591.8 607.4 L2585.6 607.7 L2575.0 608.1 L2539.4 608.0 L2530.4 607.9 L2524.4 607.6 L2519.7 607.3 L2515.9 606.8 L2512.8 606.1 L2510.9 604.9 L2508.9 603.9 L2507.4 602.5 L2505.7 601.1 L2505.0 599.2 L2503.3 597.0 L2503.1 593.4 L2503.7 578.8 L2503.3 573.1 L2503.8 570.1 L2505.4 568.1 L2505.7 566.1 L2507.3 564.7 L2509.4 563.7 L2511.2 562.4 L2514.8 562.1 L2518.1 561.5 L2521.4 560.6 L2526.4 560.2 L2533.5 560.4 L2545.4 559.9 L2580.0 560.0",
+       "d": "M2531.4 560.2 L2541.1 559.8 L2576.8 560.3 L2586.6 560.3 L2593.3 560.2 L2597.7 560.7 L2600.9 561.6 L2604.2 562.1 L2607.4 562.7 L2609.1 564.0 L2610.3 565.4 L2612.8 566.5 L2612.9 568.6 L2614.3 570.8 L2614.7 574.1 L2614.6 587.4 L2615.1 594.5 L2613.6 597.4 L2613.4 599.8 L2611.6 601.4 L2611.3 603.2 L2608.5 604.0 L2606.7 605.2 L2604.4 606.2 L2601.2 606.9 L2596.6 607.0 L2592.5 607.8 L2586.0 608.1 L2574.9 607.9 L2539.3 608.1 L2530.6 607.7 L2524.8 607.3 L2520.3 606.9 L2516.5 606.5 L2512.9 606.0 L2510.8 605.0 L2508.1 604.2 L2506.5 602.8 L2506.0 601.0 L2504.6 599.2 L2504.4 596.7 L2503.3 593.4 L2503.2 578.8 L2503.5 573.1 L2504.6 570.3 L2504.8 567.9 L2506.6 566.4 L2507.1 564.7 L2509.5 563.7 L2512.1 562.9 L2513.9 561.6 L2517.2 561.0 L2521.7 560.8 L2526.2 560.1 L2533.4 560.2 L2545.4 560.0 L2580.0 560.0",
        "stroke": "#1F2A44",
        "strokeWidth": 3.2,
        "linecap": "round",
@@ -1897,7 +5324,7 @@
     },
     {
      "type": "image",
-     "id": "op_extra-041",
+     "id": "op_extra-042",
      "src": "episodes/ep15-codex-persistent-workflow/assets/op_extra.png",
      "x": 2794,
      "y": 484,
@@ -1945,7 +5372,7 @@
     },
     {
      "type": "path",
-     "id": "pen-042",
+     "id": "pen-043",
      "x": 2980.0,
      "y": 569.2,
      "width": 71.2,
@@ -1996,7 +5423,7 @@
     },
     {
      "type": "path",
-     "id": "pen-043",
+     "id": "pen-044",
      "x": 1369.4,
      "y": 479.7,
      "width": 96.5,
@@ -2047,7 +5474,7 @@
     },
     {
      "type": "path",
-     "id": "pen-044",
+     "id": "pen-045",
      "x": 2995.4,
      "y": 664.3,
      "width": 118.6,
@@ -2102,14 +5529,14 @@
    "id": "map",
    "region": {
     "x": 3260,
-    "y": 160,
+    "y": 1680,
     "width": 1780,
     "height": 980
    },
    "elements": [
     {
      "type": "path",
-     "id": "pen-045",
+     "id": "pen-046",
      "x": -15.0,
      "y": 662.0,
      "width": 179.0,
@@ -2125,12 +5552,12 @@
        "draw": {
         "keys": [
          {
-          "t": 40.3,
+          "t": 40.6,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 40.7,
+          "t": 41.0,
           "v": 1.0,
           "ease": "linear"
          }
@@ -2139,12 +5566,12 @@
        "opacity": {
         "keys": [
          {
-          "t": 40.3,
+          "t": 40.6,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 40.34,
+          "t": 40.64,
           "v": 1.0,
           "ease": "linear"
          }
@@ -2154,13 +5581,13 @@
      ],
      "show": [
       {
-       "from": 40.28
+       "from": 40.58
       }
      ]
     },
     {
      "type": "image",
-     "id": "mp_title_sw-046",
+     "id": "mp_title_sw-047",
      "src": "episodes/ep15-codex-persistent-workflow/assets/mp_title_sw.png",
      "x": 302.8,
      "y": 67.0,
@@ -2169,23 +5596,23 @@
      "rotate": 0.0,
      "show": [
       {
-       "from": 44.921
+       "from": 45.421
       }
      ],
      "wipe": {
       "keys": [
        {
-        "t": 44.941,
+        "t": 45.441,
         "v": 0.0,
         "ease": "linear"
        },
        {
-        "t": 45.121,
+        "t": 45.621,
         "v": 0.5,
         "ease": "linear"
        },
        {
-        "t": 45.341,
+        "t": 45.841,
         "v": 1.0,
         "ease": "linear"
        }
@@ -2194,7 +5621,7 @@
     },
     {
      "type": "image",
-     "id": "mp_title-047",
+     "id": "mp_title-048",
      "src": "episodes/ep15-codex-persistent-workflow/assets/mp_title.png",
      "x": 84,
      "y": 46,
@@ -2203,23 +5630,23 @@
      "rotate": 0.0,
      "show": [
       {
-       "from": 44.621
+       "from": 45.121
       }
      ],
      "wipe": {
       "keys": [
        {
-        "t": 44.641,
+        "t": 45.141,
         "v": 0.0,
         "ease": "linear"
        },
        {
-        "t": 44.866,
+        "t": 45.366,
         "v": 0.5,
         "ease": "linear"
        },
        {
-        "t": 45.141,
+        "t": 45.641,
         "v": 1.0,
         "ease": "linear"
        }
@@ -2228,7 +5655,7 @@
     },
     {
      "type": "image",
-     "id": "node_security_dim-048",
+     "id": "node_security_dim-049",
      "src": "episodes/ep15-codex-persistent-workflow/assets/node_security_dim.png",
      "x": 250,
      "y": 169,
@@ -2238,7 +5665,7 @@
     },
     {
      "type": "image",
-     "id": "node_meter_dim-049",
+     "id": "node_meter_dim-050",
      "src": "episodes/ep15-codex-persistent-workflow/assets/node_meter_dim.png",
      "x": 510,
      "y": 169,
@@ -2248,7 +5675,7 @@
     },
     {
      "type": "image",
-     "id": "node_gate_dim-050",
+     "id": "node_gate_dim-051",
      "src": "episodes/ep15-codex-persistent-workflow/assets/node_gate_dim.png",
      "x": 930,
      "y": 169,
@@ -2258,7 +5685,7 @@
     },
     {
      "type": "image",
-     "id": "node_transfer_dim-051",
+     "id": "node_transfer_dim-052",
      "src": "episodes/ep15-codex-persistent-workflow/assets/node_transfer_dim.png",
      "x": 1290,
      "y": 169,
@@ -2268,7 +5695,7 @@
     },
     {
      "type": "image",
-     "id": "node_freight_dim-052",
+     "id": "node_freight_dim-053",
      "src": "episodes/ep15-codex-persistent-workflow/assets/node_freight_dim.png",
      "x": 1530,
      "y": 169,
@@ -2278,7 +5705,7 @@
     },
     {
      "type": "path",
-     "id": "pen-053",
+     "id": "pen-054",
      "x": 107.2,
      "y": 174.4,
      "width": 1606.8,
@@ -2294,12 +5721,12 @@
        "draw": {
         "keys": [
          {
-          "t": 45.041,
+          "t": 45.541,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 46.341,
+          "t": 46.841,
           "v": 1.0,
           "ease": "linear"
          }
@@ -2308,12 +5735,12 @@
        "opacity": {
         "keys": [
          {
-          "t": 45.041,
+          "t": 45.541,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 45.081,
+          "t": 45.581,
           "v": 1.0,
           "ease": "linear"
          }
@@ -2323,18 +5750,18 @@
      ],
      "show": [
       {
-       "from": 45.021
+       "from": 45.521
       }
      ]
     },
     {
      "type": "image",
-     "id": "mp_term-054",
+     "id": "mp_term-055",
      "src": "episodes/ep15-codex-persistent-workflow/assets/mp_term.png",
-     "x": 60,
-     "y": 346,
-     "width": 680,
-     "height": 344,
+     "x": 44,
+     "y": 330,
+     "width": 712,
+     "height": 376,
      "rotate": 0.0,
      "show": [
       {
@@ -2377,7 +5804,7 @@
     },
     {
      "type": "image",
-     "id": "mp_term_l0-055",
+     "id": "mp_term_l0-056",
      "src": "episodes/ep15-codex-persistent-workflow/assets/mp_term_l0.png",
      "x": 106.0,
      "y": 418.0,
@@ -2411,7 +5838,7 @@
     },
     {
      "type": "image",
-     "id": "mp_term_l1-056",
+     "id": "mp_term_l1-057",
      "src": "episodes/ep15-codex-persistent-workflow/assets/mp_term_l1.png",
      "x": 106.0,
      "y": 443.0,
@@ -2442,57 +5869,6 @@
        }
       ]
      }
-    },
-    {
-     "type": "path",
-     "id": "pen-057",
-     "x": 585.9,
-     "y": 361.9,
-     "width": 138.7,
-     "height": 62.1,
-     "viewBox": "585.9 361.9 138.7 62.1",
-     "paths": [
-      {
-       "d": "M627.4 375.9 L637.4 376.0 L672.7 376.0 L682.4 376.1 L688.7 376.2 L693.5 376.4 L696.7 377.0 L699.5 377.6 L702.3 378.1 L704.0 378.9 L706.4 379.6 L708.3 380.6 L708.3 382.1 L709.8 383.6 L709.5 386.0 L710.6 395.5 L709.9 400.4 L709.2 402.6 L708.0 404.1 L707.0 405.3 L706.5 406.6 L703.9 407.2 L702.2 408.1 L699.5 408.6 L696.3 409.1 L692.7 409.6 L687.5 409.6 L681.5 410.0 L670.5 409.8 L635.8 409.9 L626.6 409.9 L621.2 409.6 L616.8 409.2 L612.8 409.0 L609.7 408.5 L607.9 407.7 L605.0 407.2 L603.5 406.2 L602.8 405.0 L601.1 403.8 L601.1 402.0 L600.0 399.6 L599.9 389.3 L600.4 385.3 L600.9 383.2 L601.2 381.6 L603.1 380.5 L604.2 379.4 L606.0 378.6 L608.7 378.1 L610.5 377.2 L614.4 377.0 L617.7 376.4 L622.9 376.2 L629.8 376.3 L641.6 376.1 L675.8 376.0",
-       "stroke": "#C93A2E",
-       "strokeWidth": 3.6,
-       "linecap": "round",
-       "linejoin": "round",
-       "draw": {
-        "keys": [
-         {
-          "t": 49.935,
-          "v": 0.0,
-          "ease": "linear"
-         },
-         {
-          "t": 50.535,
-          "v": 1.0,
-          "ease": "linear"
-         }
-        ]
-       },
-       "opacity": {
-        "keys": [
-         {
-          "t": 49.935,
-          "v": 0.0,
-          "ease": "linear"
-         },
-         {
-          "t": 49.975,
-          "v": 1.0,
-          "ease": "linear"
-         }
-        ]
-       }
-      }
-     ],
-     "show": [
-      {
-       "from": 49.915
-      }
-     ]
     },
     {
      "type": "image",
@@ -2923,10 +6299,10 @@
      "type": "image",
      "id": "mp_settings-068",
      "src": "episodes/ep15-codex-persistent-workflow/assets/mp_settings.png",
-     "x": 1264,
-     "y": 394,
-     "width": 442,
-     "height": 202,
+     "x": 1250,
+     "y": 380,
+     "width": 470,
+     "height": 230,
      "rotate": 0.0,
      "show": [
       {
@@ -3254,7 +6630,7 @@
    "id": "card",
    "region": {
     "x": 5040,
-    "y": 160,
+    "y": 1680,
     "width": 1780,
     "height": 980
    },
@@ -3331,10 +6707,10 @@
      "type": "image",
      "id": "ca_family-078",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ca_family.png",
-     "x": 84,
-     "y": 134,
-     "width": 612,
-     "height": 272,
+     "x": 70,
+     "y": 120,
+     "width": 640,
+     "height": 300,
      "rotate": 0.0,
      "show": [
       {
@@ -4439,10 +7815,10 @@
      "type": "image",
      "id": "ca_help-096",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ca_help.png",
-     "x": 84,
-     "y": 124,
-     "width": 652,
-     "height": 285,
+     "x": 70,
+     "y": 110,
+     "width": 680,
+     "height": 313,
      "rotate": 0.0,
      "show": [
       {
@@ -4539,12 +7915,12 @@
      "id": "pen-098",
      "x": 119.4,
      "y": 261.0,
-     "width": 308.4,
-     "height": 31.1,
-     "viewBox": "119.4 261.0 308.4 31.1",
+     "width": 327.3,
+     "height": 30.8,
+     "viewBox": "119.4 261.0 327.3 30.8",
      "paths": [
       {
-       "d": "M133.4 276.6 L153.7 277.0 L174.6 276.7 L194.1 275.9 L214.7 277.8 L233.7 276.6 L253.8 278.1 L274.6 277.5 L293.5 277.1 L313.7 276.5 L334.6 276.2 L354.0 275.4 L374.3 275.1 L393.0 275.5 L413.8 275.0",
+       "d": "M133.4 276.6 L152.4 276.9 L171.9 276.6 L190.1 275.8 L209.4 277.6 L227.1 276.4 L245.9 277.8 L265.3 277.2 L282.9 277.5 L301.8 277.0 L321.4 276.7 L339.4 276.0 L358.5 275.7 L375.8 276.2 L396.1 276.0 L414.5 275.3 L432.7 275.0",
        "stroke": "#C93A2E",
        "strokeWidth": 5.0,
        "linecap": "round",
@@ -4588,14 +7964,14 @@
     {
      "type": "path",
      "id": "pen-099",
-     "x": 110.7,
+     "x": 110.8,
      "y": 305.3,
-     "width": 320.6,
+     "width": 338.9,
      "height": 63.7,
-     "viewBox": "110.7 305.3 320.6 63.7",
+     "viewBox": "110.8 305.3 338.9 63.7",
      "paths": [
       {
-       "d": "M197.8 319.7 L223.1 319.4 L317.1 319.6 L342.2 319.8 L359.0 319.8 L371.8 320.0 L381.6 320.4 L388.0 321.2 L396.1 321.6 L400.7 322.5 L404.8 323.5 L411.6 324.3 L413.5 325.7 L414.3 327.5 L416.9 329.9 L417.3 339.8 L414.1 344.9 L414.2 347.2 L411.8 348.9 L408.0 350.1 L406.6 351.4 L402.2 352.3 L395.2 352.9 L389.2 353.7 L380.0 354.1 L369.6 354.4 L357.3 354.8 L340.8 355.0 L311.7 354.9 L218.8 355.0 L195.8 354.7 L179.5 354.7 L167.2 354.4 L158.3 353.9 L151.3 353.3 L142.3 352.9 L137.1 352.1 L132.4 351.2 L131.0 349.8 L125.5 348.7 L125.3 346.8 L125.4 344.1 L124.7 333.4 L126.0 329.3 L124.9 326.9 L126.6 325.3 L129.7 324.0 L134.3 323.0 L139.8 322.2 L146.2 321.5 L152.5 320.8 L162.7 320.6 L172.9 320.2 L184.8 319.7 L202.7 319.6 L234.0 319.3 L325.4 319.4",
+       "d": "M202.5 319.7 L229.3 319.4 L329.2 319.6 L355.8 319.8 L373.7 319.8 L387.4 320.0 L397.8 320.4 L404.6 321.2 L413.1 321.6 L418.1 322.5 L422.4 323.5 L429.6 324.3 L431.7 325.7 L432.5 327.5 L435.3 329.9 L435.7 339.8 L432.3 344.9 L432.3 347.2 L429.9 348.9 L425.9 350.1 L424.3 351.4 L419.6 352.3 L412.2 352.9 L405.8 353.7 L396.1 354.1 L385.0 354.4 L372.0 354.8 L354.4 355.0 L323.4 354.9 L224.7 355.0 L200.3 354.7 L183.0 354.7 L170.0 354.4 L160.5 353.9 L153.0 353.3 L143.5 352.9 L137.9 352.1 L132.9 351.2 L131.5 349.8 L125.6 348.7 L125.4 346.8 L125.5 344.1 L124.8 333.4 L126.2 329.3 L124.9 326.9 L126.7 325.3 L130.1 324.0 L135.0 323.0 L140.8 322.2 L147.6 321.5 L154.2 320.8 L165.2 320.6 L175.9 320.2 L188.6 319.7 L207.7 319.6 L240.9 319.3 L338.1 319.4",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -4945,10 +8321,10 @@
      "type": "image",
      "id": "ca_t1-105",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ca_t1.png",
-     "x": 1074,
-     "y": 114,
-     "width": 612,
-     "height": 229,
+     "x": 1060,
+     "y": 100,
+     "width": 640,
+     "height": 257,
      "rotate": 0.0,
      "show": [
       {
@@ -5129,10 +8505,10 @@
      "type": "image",
      "id": "ca_t2-109",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ca_t2.png",
-     "x": 1074,
-     "y": 374,
-     "width": 612,
-     "height": 195,
+     "x": 1060,
+     "y": 360,
+     "width": 640,
+     "height": 223,
      "rotate": 0.0,
      "show": [
       {
@@ -5315,7 +8691,7 @@
    "id": "night",
    "region": {
     "x": 6820,
-    "y": 160,
+    "y": 1680,
     "width": 1780,
     "height": 980
    },
@@ -5491,10 +8867,10 @@
      "type": "image",
      "id": "ni_time-117",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ni_time.png",
-     "x": 84,
-     "y": 294,
-     "width": 652,
-     "height": 235,
+     "x": 70,
+     "y": 280,
+     "width": 680,
+     "height": 263,
      "rotate": 0.0,
      "show": [
       {
@@ -5980,10 +9356,10 @@
      "type": "image",
      "id": "ni_catch_card-127",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ni_catch_card.png",
-     "x": 1074,
-     "y": 204,
-     "width": 612,
-     "height": 261,
+     "x": 1060,
+     "y": 190,
+     "width": 640,
+     "height": 289,
      "rotate": 0.0,
      "show": [
       {
@@ -6027,14 +9403,14 @@
     {
      "type": "path",
      "id": "pen-128",
-     "x": 1429.7,
+     "x": 1450.5,
      "y": 265.0,
      "width": 54.1,
      "height": 52.4,
-     "viewBox": "1429.7 265.0 54.1 52.4",
+     "viewBox": "1450.5 265.0 54.1 52.4",
      "paths": [
       {
-       "d": "M1443.7 292.7 L1447.8 297.0 L1451.5 303.4 L1456.0 297.3 L1458.4 294.1 L1462.0 288.9 L1465.9 284.1 L1469.8 279.0",
+       "d": "M1464.5 292.7 L1468.6 297.0 L1472.3 303.4 L1476.8 297.3 L1479.2 294.1 L1482.7 288.9 L1486.7 284.1 L1490.6 279.0",
        "stroke": "#2F7D4F",
        "strokeWidth": 5,
        "linecap": "round",
@@ -6080,12 +9456,12 @@
      "id": "pen-129",
      "x": 1110.9,
      "y": 328.5,
-     "width": 352.2,
+     "width": 374.0,
      "height": 31.4,
-     "viewBox": "1110.9 328.5 352.2 31.4",
+     "viewBox": "1110.9 328.5 374.0 31.4",
      "paths": [
       {
-       "d": "M1124.9 343.0 L1142.1 343.0 L1159.2 343.3 L1178.5 343.7 L1196.6 344.8 L1214.4 343.7 L1231.6 344.4 L1250.2 345.9 L1268.9 345.2 L1285.9 345.3 L1305.4 345.8 L1322.3 344.5 L1340.4 344.9 L1359.4 343.6 L1377.0 342.8 L1395.0 342.6 L1413.1 342.7 L1431.5 342.6 L1449.1 342.5",
+       "d": "M1124.9 343.0 L1143.3 343.0 L1161.6 343.3 L1182.1 343.7 L1201.4 344.8 L1220.5 343.7 L1238.9 344.4 L1258.7 345.9 L1278.6 345.2 L1296.8 345.3 L1317.6 345.8 L1335.7 344.5 L1355.0 344.9 L1375.2 343.6 L1394.0 342.8 L1413.2 342.6 L1432.5 342.7 L1452.2 342.6 L1470.9 342.5",
        "stroke": "#C93A2E",
        "strokeWidth": 6,
        "linecap": "round",
@@ -6131,12 +9507,12 @@
      "id": "pen-130",
      "x": 1110.2,
      "y": 364.2,
-     "width": 331.3,
+     "width": 351.7,
      "height": 31.6,
-     "viewBox": "1110.2 364.2 331.3 31.6",
+     "viewBox": "1110.2 364.2 351.7 31.6",
      "paths": [
       {
-       "d": "M1124.2 379.8 L1142.5 380.3 L1162.7 380.7 L1181.2 379.7 L1200.5 379.5 L1218.9 379.8 L1238.4 380.9 L1257.4 380.3 L1276.2 381.8 L1294.0 380.1 L1312.9 380.0 L1333.1 379.3 L1352.5 379.6 L1370.1 378.7 L1388.8 379.0 L1407.6 378.9 L1427.5 378.2",
+       "d": "M1124.2 379.8 L1143.8 380.3 L1165.3 380.7 L1185.0 379.7 L1205.6 379.5 L1225.3 379.8 L1246.1 380.9 L1266.3 380.3 L1286.4 381.8 L1305.5 380.1 L1325.6 380.0 L1347.2 379.3 L1367.8 379.6 L1386.7 378.7 L1406.6 379.0 L1426.8 378.9 L1447.9 378.2",
        "stroke": "#C93A2E",
        "strokeWidth": 5.0,
        "linecap": "round",
@@ -6182,12 +9558,12 @@
      "id": "pen-131",
      "x": 1099.3,
      "y": 369.2,
-     "width": 281.3,
+     "width": 297.0,
      "height": 56.1,
-     "viewBox": "1099.3 369.2 281.3 56.1",
+     "viewBox": "1099.3 369.2 297.0 56.1",
      "paths": [
       {
-       "d": "M1177.5 383.3 L1200.1 383.3 L1281.2 383.2 L1303.6 383.2 L1317.3 383.4 L1326.6 383.9 L1335.5 384.1 L1342.7 384.5 L1350.2 384.8 L1354.3 385.5 L1357.9 386.3 L1361.5 387.1 L1362.3 388.3 L1365.7 389.5 L1366.6 391.5 L1365.6 399.2 L1365.6 403.3 L1364.7 405.1 L1364.5 406.6 L1360.3 407.5 L1356.1 408.2 L1354.1 409.1 L1349.2 409.7 L1341.9 410.1 L1335.6 410.6 L1327.3 411.0 L1315.2 411.0 L1301.1 411.2 L1276.3 411.3 L1195.8 411.3 L1175.3 411.2 L1161.4 411.1 L1150.9 410.9 L1142.4 410.6 L1137.5 409.9 L1129.9 409.6 L1127.1 408.8 L1123.2 408.0 L1120.1 407.2 L1118.0 406.1 L1115.3 404.7 L1115.4 402.7 L1114.2 394.2 L1113.3 390.8 L1115.9 389.2 L1118.8 388.0 L1119.4 386.8 L1123.5 386.1 L1128.6 385.5 L1133.3 384.9 L1139.6 384.4 L1146.2 383.9 L1154.5 383.5 L1167.1 383.5 L1181.9 383.3 L1209.5 383.3 L1287.9 383.2",
+       "d": "M1181.5 383.3 L1205.5 383.3 L1291.6 383.2 L1315.3 383.2 L1329.9 383.4 L1339.8 383.9 L1349.2 384.1 L1356.9 384.5 L1364.9 384.8 L1369.2 385.5 L1373.1 386.3 L1376.9 387.1 L1377.7 388.3 L1381.3 389.5 L1382.3 391.5 L1381.2 399.2 L1381.2 403.3 L1380.3 405.1 L1380.1 406.6 L1375.6 407.5 L1371.1 408.2 L1369.0 409.1 L1363.8 409.7 L1356.0 410.1 L1349.3 410.6 L1340.5 411.0 L1327.7 411.0 L1312.7 411.2 L1286.4 411.3 L1200.9 411.3 L1179.2 411.2 L1164.3 411.1 L1153.1 410.9 L1144.2 410.6 L1138.9 409.9 L1130.9 409.6 L1127.9 408.8 L1123.7 408.0 L1120.5 407.2 L1118.2 406.1 L1115.4 404.7 L1115.5 402.7 L1114.2 394.2 L1113.3 390.8 L1116.0 389.2 L1119.1 388.0 L1119.7 386.8 L1124.1 386.1 L1129.5 385.5 L1134.5 384.9 L1141.2 384.4 L1148.2 383.9 L1157.0 383.5 L1170.4 383.5 L1186.1 383.3 L1215.4 383.3 L1298.7 383.2",
        "stroke": "#1F2A44",
        "strokeWidth": 3.2,
        "linecap": "round",
@@ -6401,7 +9777,7 @@
    "id": "case",
    "region": {
     "x": 8600,
-    "y": 160,
+    "y": 1680,
     "width": 1780,
     "height": 980
    },
@@ -6831,8 +10207,8 @@
      "type": "image",
      "id": "cs_ver_n-148",
      "src": "episodes/ep15-codex-persistent-workflow/assets/cs_ver_n.png",
-     "x": 1194,
-     "y": 374,
+     "x": 1199,
+     "y": 190,
      "width": 224,
      "height": 50,
      "rotate": 0.0,
@@ -7124,10 +10500,10 @@
      "type": "image",
      "id": "cs_term-154",
      "src": "episodes/ep15-codex-persistent-workflow/assets/cs_term.png",
-     "x": 60,
-     "y": 410,
-     "width": 860,
-     "height": 290,
+     "x": 44,
+     "y": 378,
+     "width": 892,
+     "height": 322,
      "rotate": 0.0,
      "show": [
       {
@@ -7173,7 +10549,7 @@
      "id": "cs_term_l0-155",
      "src": "episodes/ep15-codex-persistent-workflow/assets/cs_term_l0.png",
      "x": 106.0,
-     "y": 482.0,
+     "y": 466.0,
      "width": 459,
      "height": 26,
      "rotate": 0.0,
@@ -7207,7 +10583,7 @@
      "id": "cs_term_l1-156",
      "src": "episodes/ep15-codex-persistent-workflow/assets/cs_term_l1.png",
      "x": 106.0,
-     "y": 509.0,
+     "y": 493.0,
      "width": 202,
      "height": 26,
      "rotate": 0.0,
@@ -7241,7 +10617,7 @@
      "id": "cs_term_l2-157",
      "src": "episodes/ep15-codex-persistent-workflow/assets/cs_term_l2.png",
      "x": 106.0,
-     "y": 536.0,
+     "y": 520.0,
      "width": 518,
      "height": 26,
      "rotate": 0.0,
@@ -7327,7 +10703,7 @@
    "id": "sec",
    "region": {
     "x": 9060,
-    "y": 1140,
+    "y": 2660,
     "width": 1780,
     "height": 980
    },
@@ -7641,10 +11017,10 @@
      "type": "image",
      "id": "se_code-166",
      "src": "episodes/ep15-codex-persistent-workflow/assets/se_code.png",
-     "x": 64,
-     "y": 374,
-     "width": 652,
-     "height": 250,
+     "x": 50,
+     "y": 360,
+     "width": 680,
+     "height": 278,
      "rotate": 0.0,
      "show": [
       {
@@ -7943,10 +11319,10 @@
      "type": "image",
      "id": "se_flow-171",
      "src": "episodes/ep15-codex-persistent-workflow/assets/se_flow.png",
-     "x": 64,
-     "y": 144,
-     "width": 672,
-     "height": 255,
+     "x": 50,
+     "y": 130,
+     "width": 700,
+     "height": 283,
      "rotate": 0.0,
      "show": [
       {
@@ -8093,10 +11469,10 @@
      "type": "image",
      "id": "se_toml-174",
      "src": "episodes/ep15-codex-persistent-workflow/assets/se_toml.png",
-     "x": 1184,
-     "y": 134,
-     "width": 522,
-     "height": 224,
+     "x": 1170,
+     "y": 120,
+     "width": 550,
+     "height": 252,
      "rotate": 0.0,
      "show": [
       {
@@ -8334,8 +11710,8 @@
      "type": "image",
      "id": "se_wins-178",
      "src": "episodes/ep15-codex-persistent-workflow/assets/se_wins.png",
-     "x": 854,
-     "y": 374,
+     "x": 794,
+     "y": 256,
      "width": 244,
      "height": 54,
      "rotate": 0.0,
@@ -8554,10 +11930,10 @@
      "type": "image",
      "id": "se_term-182",
      "src": "episodes/ep15-codex-persistent-workflow/assets/se_term.png",
-     "x": 1090,
-     "y": 270,
-     "width": 620,
-     "height": 290,
+     "x": 1074,
+     "y": 254,
+     "width": 652,
+     "height": 322,
      "rotate": 0.0,
      "show": [
       {
@@ -8974,7 +12350,7 @@
    "id": "meter",
    "region": {
     "x": 7280,
-    "y": 1140,
+    "y": 2660,
     "width": 1780,
     "height": 980
    },
@@ -9321,14 +12697,14 @@
     {
      "type": "path",
      "id": "pen-198",
-     "x": 1026.0,
-     "y": 175.3,
-     "width": 188.1,
-     "height": 82.4,
-     "viewBox": "1026.0 175.3 188.1 82.4",
+     "x": 1171.0,
+     "y": 200.3,
+     "width": 143.1,
+     "height": 81.4,
+     "viewBox": "1171.0 200.3 143.1 81.4",
      "paths": [
       {
-       "d": "M1200.1 189.3 L1183.7 196.3 L1167.5 202.8 L1150.5 209.4 L1134.2 217.3 L1116.0 223.6 L1099.5 230.0 L1080.6 232.7 L1059.5 235.9 L1040.0 240.0 M1050.6 232.5 L1040.0 240.0 L1052.5 243.7",
+       "d": "M1300.1 214.3 L1296.4 230.3 L1292.8 245.8 L1288.5 261.4 L1271.7 262.7 L1253.0 262.3 L1236.0 262.0 L1220.0 261.4 L1201.7 261.2 L1185.0 262.0 M1196.7 256.3 L1185.0 262.0 L1196.7 267.7",
        "stroke": "#B6422D",
        "strokeWidth": 4,
        "linecap": "round",
@@ -9336,12 +12712,12 @@
        "draw": {
         "keys": [
          {
-          "t": 308.2,
+          "t": 321.82,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 308.6,
+          "t": 322.22,
           "v": 1.0,
           "ease": "linear"
          }
@@ -9350,13 +12726,23 @@
        "opacity": {
         "keys": [
          {
-          "t": 308.2,
+          "t": 321.82,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 308.24,
+          "t": 321.86,
           "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 337.26,
+          "v": 1.0,
+          "ease": "linear"
+         },
+         {
+          "t": 337.71,
+          "v": 0.0,
           "ease": "linear"
          }
         ]
@@ -9365,7 +12751,7 @@
      ],
      "show": [
       {
-       "from": 308.18
+       "from": 321.8
       }
      ]
     },
@@ -9950,8 +13336,8 @@
      "src": "episodes/ep15-codex-persistent-workflow/assets/me_tok.png",
      "x": 1194,
      "y": 254,
-     "width": 615,
-     "height": 55,
+     "width": 363,
+     "height": 86,
      "rotate": 0.0,
      "show": [
       {
@@ -10001,10 +13387,10 @@
      "type": "image",
      "id": "me_term-210",
      "src": "episodes/ep15-codex-persistent-workflow/assets/me_term.png",
-     "x": 60,
-     "y": 140,
-     "width": 700,
-     "height": 310,
+     "x": 44,
+     "y": 124,
+     "width": 732,
+     "height": 342,
      "rotate": 0.0,
      "show": [
       {
@@ -10516,10 +13902,10 @@
      "type": "image",
      "id": "me_usage-219",
      "src": "episodes/ep15-codex-persistent-workflow/assets/me_usage.png",
-     "x": 84,
-     "y": 154,
-     "width": 612,
-     "height": 244,
+     "x": 70,
+     "y": 140,
+     "width": 640,
+     "height": 272,
      "rotate": 0.0,
      "show": [
       {
@@ -10565,12 +13951,12 @@
      "id": "pen-220",
      "x": 111.2,
      "y": 251.3,
-     "width": 321.6,
+     "width": 340.2,
      "height": 58.8,
-     "viewBox": "111.2 251.3 321.6 58.8",
+     "viewBox": "111.2 251.3 340.2 58.8",
      "paths": [
       {
-       "d": "M199.1 265.5 L225.5 265.6 L318.4 265.7 L344.9 265.5 L359.8 265.9 L372.3 266.1 L382.2 266.4 L392.2 266.6 L396.2 267.5 L401.8 268.1 L408.7 268.7 L411.0 269.8 L413.0 271.0 L415.0 272.4 L415.8 274.5 L417.1 282.9 L418.8 287.4 L417.1 289.4 L415.5 290.9 L409.6 291.8 L407.3 292.8 L401.3 293.5 L396.2 294.2 L390.4 294.8 L382.1 295.3 L371.0 295.5 L358.4 295.7 L342.4 296.0 L313.1 295.8 L220.3 296.1 L196.9 295.9 L181.2 295.8 L168.7 295.6 L161.1 295.0 L152.5 294.6 L145.9 294.0 L141.2 293.3 L134.0 292.7 L133.3 291.5 L129.3 290.4 L126.9 288.9 L125.8 286.7 L125.2 277.4 L127.1 273.9 L129.1 272.0 L131.4 270.7 L132.6 269.4 L135.5 268.4 L140.9 267.7 L147.0 267.1 L156.2 266.8 L162.4 266.1 L173.4 265.9 L186.4 265.7 L203.7 265.4 L235.8 265.3 L326.6 265.6",
+       "d": "M203.8 265.5 L231.8 265.6 L330.7 265.7 L358.8 265.5 L374.7 265.9 L388.0 266.1 L398.5 266.4 L409.1 266.6 L413.4 267.5 L419.3 268.1 L426.7 268.7 L429.2 269.8 L431.3 271.0 L433.4 272.4 L434.2 274.5 L435.7 282.9 L437.4 287.4 L435.6 289.4 L433.9 290.9 L427.7 291.8 L425.2 292.8 L418.8 293.5 L413.4 294.2 L407.2 294.8 L398.4 295.3 L386.6 295.5 L373.2 295.7 L356.2 296.0 L325.0 295.8 L226.3 296.1 L201.4 295.9 L184.7 295.8 L171.4 295.6 L163.3 295.0 L154.2 294.6 L147.1 294.0 L142.2 293.3 L134.5 292.7 L133.8 291.5 L129.6 290.4 L127.0 288.9 L125.7 286.7 L125.2 277.4 L127.1 273.9 L129.3 272.0 L131.7 270.7 L133.0 269.4 L136.1 268.4 L141.9 267.7 L148.3 267.1 L158.1 266.8 L164.8 266.1 L176.4 265.9 L190.3 265.7 L208.6 265.4 L242.8 265.3 L339.3 265.6",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -10616,12 +14002,12 @@
      "id": "pen-221",
      "x": 120.5,
      "y": 315.5,
-     "width": 98.4,
-     "height": 30.6,
-     "viewBox": "120.5 315.5 98.4 30.6",
+     "width": 103.2,
+     "height": 31.0,
+     "viewBox": "120.5 315.5 103.2 31.0",
      "paths": [
       {
-       "d": "M134.5 330.0 L169.0 332.1 L204.9 329.5",
+       "d": "M134.5 330.0 L152.4 331.1 L171.7 332.5 L191.2 330.5 L209.7 329.5",
        "stroke": "#29241F",
        "strokeWidth": 5.0,
        "linecap": "round",
@@ -10867,12 +14253,12 @@
        "draw": {
         "keys": [
          {
-          "t": 341.69,
+          "t": 348.205,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 342.14,
+          "t": 348.655,
           "v": 1.0,
           "ease": "linear"
          }
@@ -10881,12 +14267,12 @@
        "opacity": {
         "keys": [
          {
-          "t": 341.69,
+          "t": 348.205,
           "v": 0.0,
           "ease": "linear"
          },
          {
-          "t": 341.73,
+          "t": 348.245,
           "v": 1.0,
           "ease": "linear"
          },
@@ -10906,21 +14292,21 @@
      ],
      "show": [
       {
-       "from": 341.67
+       "from": 348.185
       }
      ]
     },
     {
      "type": "path",
      "id": "pen-372",
-     "x": 1178.4,
-     "y": 239.8,
-     "width": 645.7,
-     "height": 83.3,
-     "viewBox": "1178.4 239.8 645.7 83.3",
+     "x": 1178.3,
+     "y": 239.6,
+     "width": 394.2,
+     "height": 114.5,
+     "viewBox": "1178.3 239.6 394.2 114.5",
      "paths": [
       {
-       "d": "M1348.5 254.3 L1402.9 254.1 L1601.7 253.9 L1657.4 253.9 L1692.0 254.2 L1714.8 255.1 L1739.4 255.2 L1755.7 256.2 L1765.3 257.6 L1780.9 258.4 L1790.4 259.9 L1799.5 261.5 L1805.4 263.6 L1807.0 266.4 L1806.6 270.3 L1808.2 285.4 L1807.8 293.4 L1810.1 297.2 L1802.9 299.6 L1793.6 301.4 L1788.8 303.3 L1776.9 304.5 L1768.6 306.0 L1753.1 306.9 L1736.7 307.8 L1713.6 308.3 L1686.5 308.7 L1651.2 309.1 L1589.6 308.9 L1393.7 308.7 L1343.1 308.7 L1309.9 308.5 L1283.7 308.1 L1264.5 307.3 L1248.6 306.4 L1231.2 305.7 L1220.4 304.4 L1211.9 302.9 L1205.7 301.1 L1200.0 298.9 L1197.9 296.1 L1192.4 292.2 L1193.3 275.6 L1193.5 269.1 L1197.2 265.7 L1198.8 263.0 L1209.0 261.3 L1217.2 259.7 L1228.5 258.4 L1241.0 257.3 L1253.3 256.1 L1270.6 255.3 L1291.5 254.6 L1320.5 254.3 L1356.8 253.9 L1426.3 254.2 L1619.3 253.8",
+       "d": "M1284.8 254.5 L1317.0 254.1 L1434.9 253.9 L1467.9 253.8 L1488.4 254.3 L1501.9 255.6 L1516.5 256.0 L1526.2 257.4 L1531.9 259.6 L1541.1 261.0 L1546.8 263.2 L1552.2 265.7 L1555.7 269.0 L1556.7 273.4 L1556.4 279.5 L1557.4 303.1 L1557.1 315.5 L1558.5 321.5 L1554.2 325.3 L1548.7 328.1 L1545.8 331.1 L1538.8 333.0 L1533.8 335.3 L1524.7 336.7 L1514.9 338.2 L1501.2 338.8 L1485.2 339.5 L1464.2 340.1 L1427.8 339.8 L1311.6 339.6 L1281.6 339.5 L1261.9 339.1 L1246.4 338.6 L1235.0 337.4 L1225.6 336.0 L1215.3 334.9 L1208.8 332.9 L1203.8 330.5 L1200.1 327.6 L1196.8 324.2 L1195.5 319.8 L1192.3 313.8 L1192.8 287.7 L1192.9 277.5 L1195.1 272.3 L1196.0 268.1 L1202.1 265.4 L1206.9 262.9 L1213.7 260.9 L1221.0 259.2 L1228.4 257.3 L1238.6 256.0 L1251.0 254.9 L1268.2 254.5 L1289.7 253.8 L1330.9 254.3 L1445.3 253.6",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -10977,7 +14363,7 @@
    "id": "gate",
    "region": {
     "x": 5500,
-    "y": 1140,
+    "y": 2660,
     "width": 1780,
     "height": 980
    },
@@ -11135,9 +14521,9 @@
      "id": "ga_log-230",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ga_log.png",
      "x": 1144,
-     "y": 120,
-     "width": 840,
-     "height": 55,
+     "y": 94,
+     "width": 461,
+     "height": 86,
      "rotate": 0.0,
      "show": [
       {
@@ -11405,10 +14791,10 @@
      "type": "image",
      "id": "ga_schema-235",
      "src": "episodes/ep15-codex-persistent-workflow/assets/ga_schema.png",
-     "x": 64,
-     "y": 144,
-     "width": 612,
-     "height": 288,
+     "x": 50,
+     "y": 130,
+     "width": 640,
+     "height": 316,
      "rotate": 0.0,
      "show": [
       {
@@ -12235,7 +15621,7 @@
    "id": "transfer",
    "region": {
     "x": 3720,
-    "y": 1140,
+    "y": 2660,
     "width": 1780,
     "height": 980
    },
@@ -12915,10 +16301,10 @@
      "type": "image",
      "id": "tr_term-264",
      "src": "episodes/ep15-codex-persistent-workflow/assets/tr_term.png",
-     "x": 60,
-     "y": 140,
-     "width": 760,
-     "height": 330,
+     "x": 44,
+     "y": 124,
+     "width": 792,
+     "height": 362,
      "rotate": 0.0,
      "show": [
       {
@@ -13133,10 +16519,10 @@
      "type": "image",
      "id": "tr_plat-270",
      "src": "episodes/ep15-codex-persistent-workflow/assets/tr_plat.png",
-     "x": 1134,
-     "y": 274,
-     "width": 572,
-     "height": 240,
+     "x": 1120,
+     "y": 260,
+     "width": 600,
+     "height": 268,
      "rotate": 0.0,
      "show": [
       {
@@ -13180,14 +16566,14 @@
     {
      "type": "path",
      "id": "pen-271",
-     "x": 1262.5,
+     "x": 1268.0,
      "y": 336.8,
      "width": 54.4,
      "height": 52.1,
-     "viewBox": "1262.5 336.8 54.4 52.1",
+     "viewBox": "1268.0 336.8 54.4 52.1",
      "paths": [
       {
-       "d": "M1276.5 363.5 L1279.7 369.4 L1284.5 374.9 L1288.8 369.3 L1292.7 365.1 L1295.3 360.6 L1300.0 355.6 L1302.9 350.8",
+       "d": "M1282.0 363.5 L1285.2 369.4 L1290.1 374.9 L1294.3 369.3 L1298.2 365.1 L1300.8 360.6 L1305.5 355.6 L1308.4 350.8",
        "stroke": "#2F7D4F",
        "strokeWidth": 5.5,
        "linecap": "round",
@@ -13231,14 +16617,14 @@
     {
      "type": "path",
      "id": "pen-272",
-     "x": 1318.2,
+     "x": 1327.5,
      "y": 376.2,
      "width": 55.0,
      "height": 52.4,
-     "viewBox": "1318.2 376.2 55.0 52.4",
+     "viewBox": "1327.5 376.2 55.0 52.4",
      "paths": [
       {
-       "d": "M1332.2 403.0 L1337.0 408.5 L1341.3 414.6 L1345.4 408.7 L1349.0 403.9 L1351.9 400.3 L1354.9 395.7 L1359.2 390.2",
+       "d": "M1341.5 403.0 L1346.3 408.5 L1350.6 414.6 L1354.7 408.7 L1358.3 403.9 L1361.2 400.3 L1364.2 395.7 L1368.5 390.2",
        "stroke": "#2F7D4F",
        "strokeWidth": 5.5,
        "linecap": "round",
@@ -13284,12 +16670,12 @@
      "id": "pen-273",
      "x": 1161.6,
      "y": 410.9,
-     "width": 198.0,
+     "width": 208.4,
      "height": 63.6,
-     "viewBox": "1161.6 410.9 198.0 63.6",
+     "viewBox": "1161.6 410.9 208.4 63.6",
      "paths": [
       {
-       "d": "M1218.1 424.9 L1233.7 425.1 L1288.1 424.9 L1302.8 425.1 L1312.0 425.4 L1319.5 425.5 L1324.6 426.1 L1329.8 426.5 L1334.4 427.0 L1337.7 427.7 L1340.1 428.7 L1341.0 430.0 L1343.8 431.2 L1343.5 433.1 L1344.5 435.5 L1344.6 445.3 L1345.6 450.5 L1344.3 452.8 L1344.0 454.6 L1341.7 455.8 L1339.3 456.8 L1336.9 457.8 L1333.6 458.5 L1328.5 458.9 L1323.6 459.4 L1318.3 459.9 L1311.6 460.4 L1301.0 460.3 L1284.9 460.5 L1230.9 460.5 L1216.8 460.5 L1208.0 460.2 L1201.8 459.7 L1195.4 459.5 L1191.2 458.9 L1186.8 458.4 L1184.2 457.5 L1181.6 456.5 L1179.7 455.4 L1177.5 454.1 L1176.0 452.3 L1176.7 449.6 L1175.6 438.9 L1177.1 434.8 L1176.9 432.5 L1178.5 430.9 L1180.5 429.7 L1182.3 428.6 L1184.9 427.6 L1189.0 427.0 L1193.4 426.5 L1198.2 426.0 L1203.9 425.6 L1211.3 425.3 L1221.6 425.1 L1240.2 425.2 L1292.8 424.9",
+       "d": "M1220.7 424.9 L1237.2 425.1 L1294.9 424.9 L1310.5 425.1 L1320.3 425.4 L1328.2 425.5 L1333.6 426.1 L1339.2 426.5 L1344.0 427.0 L1347.6 427.7 L1350.1 428.7 L1351.1 430.0 L1354.1 431.2 L1353.7 433.1 L1354.7 435.5 L1354.8 445.3 L1356.0 450.5 L1354.6 452.8 L1354.3 454.6 L1351.8 455.8 L1349.3 456.8 L1346.7 457.8 L1343.2 458.5 L1337.8 458.9 L1332.6 459.4 L1327.0 459.9 L1319.9 460.4 L1308.6 460.3 L1291.5 460.5 L1234.2 460.5 L1219.3 460.5 L1209.9 460.2 L1203.3 459.7 L1196.5 459.5 L1192.1 458.9 L1187.5 458.4 L1184.7 457.5 L1181.9 456.5 L1179.9 455.4 L1177.6 454.1 L1176.0 452.3 L1176.8 449.6 L1175.6 438.9 L1177.2 434.8 L1176.9 432.5 L1178.6 430.9 L1180.8 429.7 L1182.7 428.6 L1185.4 427.6 L1189.7 427.0 L1194.4 426.5 L1199.6 426.0 L1205.6 425.6 L1213.5 425.3 L1224.4 425.1 L1244.1 425.2 L1300.0 424.9",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -13658,7 +17044,7 @@
    "id": "freight",
    "region": {
     "x": 1940,
-    "y": 1140,
+    "y": 2660,
     "width": 1780,
     "height": 980
    },
@@ -13868,10 +17254,10 @@
      "type": "image",
      "id": "fr_env-284",
      "src": "episodes/ep15-codex-persistent-workflow/assets/fr_env.png",
-     "x": 84,
-     "y": 214,
-     "width": 612,
-     "height": 222,
+     "x": 70,
+     "y": 200,
+     "width": 640,
+     "height": 250,
      "rotate": 0.0,
      "show": [
       {
@@ -14048,10 +17434,10 @@
      "type": "image",
      "id": "fr_card-287",
      "src": "episodes/ep15-codex-persistent-workflow/assets/fr_card.png",
-     "x": 1154,
-     "y": 144,
-     "width": 522,
-     "height": 208,
+     "x": 1140,
+     "y": 130,
+     "width": 550,
+     "height": 236,
      "rotate": 0.0,
      "show": [
       {
@@ -14220,10 +17606,10 @@
      "type": "image",
      "id": "fr_price-290",
      "src": "episodes/ep15-codex-persistent-workflow/assets/fr_price.png",
-     "x": 64,
-     "y": 144,
-     "width": 652,
-     "height": 268,
+     "x": 50,
+     "y": 130,
+     "width": 680,
+     "height": 296,
      "rotate": 0.0,
      "show": [
       {
@@ -15027,10 +18413,10 @@
      "type": "image",
      "id": "fr_verbs-305",
      "src": "episodes/ep15-codex-persistent-workflow/assets/fr_verbs.png",
-     "x": 1174,
-     "y": 144,
-     "width": 522,
-     "height": 329,
+     "x": 1160,
+     "y": 130,
+     "width": 550,
+     "height": 357,
      "rotate": 0.0,
      "show": [
       {
@@ -15515,7 +18901,7 @@
    "id": "skip",
    "region": {
     "x": 160,
-    "y": 1140,
+    "y": 2660,
     "width": 1780,
     "height": 980
    },
@@ -15626,10 +19012,10 @@
      "type": "image",
      "id": "sk_c0-314",
      "src": "episodes/ep15-codex-persistent-workflow/assets/sk_c0.png",
-     "x": 64,
-     "y": 144,
-     "width": 592,
-     "height": 206,
+     "x": 50,
+     "y": 130,
+     "width": 620,
+     "height": 234,
      "rotate": 0.0,
      "show": [
       {
@@ -15725,10 +19111,10 @@
      "type": "image",
      "id": "sk_c1-316",
      "src": "episodes/ep15-codex-persistent-workflow/assets/sk_c1.png",
-     "x": 64,
-     "y": 404,
-     "width": 592,
-     "height": 206,
+     "x": 50,
+     "y": 390,
+     "width": 620,
+     "height": 234,
      "rotate": 0.0,
      "show": [
       {
@@ -15824,10 +19210,10 @@
      "type": "image",
      "id": "sk_c2-318",
      "src": "episodes/ep15-codex-persistent-workflow/assets/sk_c2.png",
-     "x": 1124,
-     "y": 144,
-     "width": 592,
-     "height": 206,
+     "x": 1110,
+     "y": 130,
+     "width": 620,
+     "height": 234,
      "rotate": 0.0,
      "show": [
       {
@@ -15923,10 +19309,10 @@
      "type": "image",
      "id": "sk_c3-320",
      "src": "episodes/ep15-codex-persistent-workflow/assets/sk_c3.png",
-     "x": 1124,
-     "y": 404,
-     "width": 592,
-     "height": 206,
+     "x": 1110,
+     "y": 390,
+     "width": 620,
+     "height": 234,
      "rotate": 0.0,
      "show": [
       {
@@ -16159,12 +19545,12 @@
      "id": "pen-378",
      "x": 91.0,
      "y": 251.3,
-     "width": 294.1,
+     "width": 310.9,
      "height": 58.7,
-     "viewBox": "91.0 251.3 294.1 58.7",
+     "viewBox": "91.0 251.3 310.9 58.7",
      "paths": [
       {
-       "d": "M172.8 265.7 L196.2 265.7 L281.0 265.3 L303.0 265.7 L318.8 265.6 L329.8 265.9 L338.1 266.4 L345.1 266.9 L352.5 267.2 L355.8 268.1 L361.0 268.8 L362.8 269.9 L366.1 270.9 L370.1 272.3 L371.1 274.4 L368.7 282.9 L369.7 287.4 L368.2 289.3 L365.9 290.7 L362.8 291.8 L360.4 292.8 L357.3 293.7 L351.7 294.3 L344.4 294.7 L336.9 295.2 L328.9 295.7 L316.0 295.7 L301.6 296.0 L275.2 295.8 L191.6 296.0 L169.5 296.0 L155.9 295.8 L145.6 295.4 L136.1 295.2 L128.7 294.8 L123.7 294.1 L119.6 293.3 L113.7 292.7 L112.7 291.5 L108.1 290.5 L108.7 288.8 L105.1 286.7 L105.5 277.4 L105.0 273.8 L106.6 271.9 L111.0 270.7 L111.8 269.4 L115.7 268.5 L121.6 268.0 L126.2 267.3 L132.3 266.7 L139.8 266.3 L149.8 266.1 L161.1 265.7 L177.2 265.7 L206.0 265.6 L288.1 265.4",
+       "d": "M177.1 265.7 L201.9 265.7 L292.0 265.3 L315.4 265.7 L332.3 265.6 L343.9 265.9 L352.7 266.4 L360.2 266.9 L368.1 267.2 L371.6 268.1 L377.1 268.8 L379.0 269.9 L382.5 270.9 L386.7 272.3 L387.9 274.4 L385.4 282.9 L386.3 287.4 L384.8 289.3 L382.3 290.7 L379.1 291.8 L376.5 292.8 L373.1 293.7 L367.3 294.3 L359.5 294.7 L351.5 295.2 L343.0 295.7 L329.3 295.7 L314.0 296.0 L286.0 295.8 L197.1 296.0 L173.5 296.0 L159.1 295.8 L148.2 295.4 L138.0 295.2 L130.1 294.8 L124.8 294.1 L120.4 293.3 L114.2 292.7 L113.1 291.5 L108.2 290.5 L108.8 288.8 L105.1 286.7 L105.5 277.4 L105.0 273.8 L106.6 271.9 L111.3 270.7 L112.2 269.4 L116.3 268.5 L122.6 268.0 L127.5 267.3 L133.9 266.7 L141.9 266.3 L152.6 266.1 L164.6 265.7 L181.7 265.7 L212.3 265.6 L299.6 265.4",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -16346,12 +19732,12 @@
      "id": "pen-382",
      "x": 100.0,
      "y": 541.0,
-     "width": 223.5,
+     "width": 236.6,
      "height": 31.3,
-     "viewBox": "100.0 541.0 223.5 31.3",
+     "viewBox": "100.0 541.0 236.6 31.3",
      "paths": [
       {
-       "d": "M114.0 556.9 L132.6 557.2 L152.7 556.2 L172.7 557.4 L193.1 557.1 L211.2 558.3 L231.9 558.3 L250.7 557.6 L269.4 556.4 L290.3 555.8 L309.5 555.0",
+       "d": "M114.0 556.9 L133.9 557.2 L155.3 556.2 L176.6 557.4 L198.3 557.1 L217.8 558.3 L239.8 558.3 L260.0 557.6 L279.9 556.4 L302.2 555.8 L322.6 555.0",
        "stroke": "#2F7D4F",
        "strokeWidth": 5.0,
        "linecap": "round",
@@ -16395,14 +19781,14 @@
     {
      "type": "path",
      "id": "pen-383",
-     "x": 294.6,
+     "x": 307.7,
      "y": 547.0,
-     "width": 148.6,
+     "width": 156.8,
      "height": 31.8,
-     "viewBox": "294.6 547.0 148.6 31.8",
+     "viewBox": "307.7 547.0 156.8 31.8",
      "paths": [
       {
-       "d": "M308.6 561.3 L328.9 563.2 L349.1 563.9 L369.3 564.8 L388.6 562.7 L410.0 562.4 L429.2 561.0",
+       "d": "M321.7 561.3 L343.4 563.2 L364.9 563.9 L386.5 564.8 L407.2 562.7 L429.9 562.4 L450.5 561.0",
        "stroke": "#2F7D4F",
        "strokeWidth": 5.0,
        "linecap": "round",
@@ -16446,14 +19832,14 @@
     {
      "type": "path",
      "id": "pen-384",
-     "x": 1151.4,
+     "x": 1151.3,
      "y": 511.5,
-     "width": 262.2,
+     "width": 277.0,
      "height": 58.5,
-     "viewBox": "1151.4 511.5 262.2 58.5",
+     "viewBox": "1151.3 511.5 277.0 58.5",
      "paths": [
       {
-       "d": "M1224.7 525.6 L1245.4 525.5 L1320.0 525.6 L1340.8 525.6 L1354.1 525.7 L1364.4 525.8 L1370.9 526.4 L1377.1 526.9 L1384.0 527.2 L1388.2 527.9 L1392.7 528.6 L1393.7 529.8 L1397.7 530.8 L1399.0 532.3 L1398.0 534.5 L1398.0 542.9 L1399.6 547.4 L1398.3 549.4 L1396.5 550.8 L1393.6 551.9 L1391.1 552.9 L1386.7 553.5 L1381.5 554.1 L1377.1 554.8 L1370.3 555.2 L1361.6 555.4 L1351.6 555.7 L1339.1 556.0 L1315.8 555.9 L1242.1 555.8 L1223.4 555.7 L1210.6 555.7 L1201.0 555.4 L1193.9 555.0 L1186.7 554.7 L1182.2 554.0 L1177.1 553.4 L1173.4 552.6 L1170.7 551.6 L1168.2 550.5 L1167.9 548.9 L1165.4 546.7 L1166.4 537.5 L1167.8 533.9 L1166.9 531.9 L1168.7 530.5 L1172.7 529.6 L1175.0 528.6 L1177.9 527.7 L1183.7 527.2 L1188.1 526.5 L1195.7 526.2 L1203.8 525.9 L1214.0 525.6 L1229.1 525.7 L1254.2 525.5 L1326.8 525.5",
+       "d": "M1228.4 525.6 L1250.4 525.5 L1329.7 525.6 L1351.7 525.6 L1365.9 525.7 L1376.8 525.8 L1383.7 526.4 L1390.3 526.9 L1397.6 527.2 L1402.1 527.9 L1406.9 528.6 L1408.0 529.8 L1412.3 530.8 L1413.6 532.3 L1412.5 534.5 L1412.5 542.9 L1414.3 547.4 L1412.8 549.4 L1411.0 550.8 L1407.9 551.9 L1405.3 552.9 L1400.6 553.5 L1395.1 554.1 L1390.4 554.8 L1383.1 555.2 L1373.9 555.4 L1363.3 555.7 L1349.9 556.0 L1325.2 555.9 L1246.9 555.8 L1227.0 555.7 L1213.4 555.7 L1203.1 555.4 L1195.7 555.0 L1188.0 554.7 L1183.2 554.0 L1177.8 553.4 L1173.9 552.6 L1171.0 551.6 L1168.3 550.5 L1168.0 548.9 L1165.3 546.7 L1166.5 537.5 L1167.9 533.9 L1167.0 531.9 L1168.8 530.5 L1173.2 529.6 L1175.6 528.6 L1178.7 527.7 L1184.8 527.2 L1189.5 526.5 L1197.6 526.2 L1206.2 525.9 L1217.0 525.6 L1233.1 525.7 L1259.7 525.5 L1336.9 525.5",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -16602,7 +19988,7 @@
    "id": "side",
    "region": {
     "x": 160,
-    "y": 2120,
+    "y": 3640,
     "width": 1780,
     "height": 980
    },
@@ -16679,10 +20065,10 @@
      "type": "image",
      "id": "si_3x-328",
      "src": "episodes/ep15-codex-persistent-workflow/assets/si_3x.png",
-     "x": 64,
-     "y": 144,
-     "width": 652,
-     "height": 265,
+     "x": 50,
+     "y": 130,
+     "width": 680,
+     "height": 293,
      "rotate": 0.0,
      "show": [
       {
@@ -16728,12 +20114,12 @@
      "id": "pen-329",
      "x": 92.1,
      "y": 237.7,
-     "width": 466.6,
+     "width": 495.1,
      "height": 62.4,
-     "viewBox": "92.1 237.7 466.6 62.4",
+     "viewBox": "92.1 237.7 495.1 62.4",
      "paths": [
       {
-       "d": "M215.8 251.8 L254.5 251.7 L395.3 251.8 L434.4 251.8 L458.7 251.9 L476.6 252.3 L492.2 252.6 L504.4 253.1 L511.9 253.9 L521.0 254.6 L530.9 255.3 L536.2 256.4 L540.1 257.7 L542.4 259.4 L541.8 261.9 L542.0 271.3 L544.7 276.4 L539.3 278.5 L535.9 280.0 L533.5 281.4 L528.7 282.5 L519.2 283.2 L513.3 284.1 L499.9 284.5 L487.5 284.9 L474.5 285.5 L453.6 285.5 L431.0 286.1 L387.0 285.9 L247.2 286.1 L211.9 285.9 L189.7 285.6 L170.7 285.5 L155.7 285.1 L144.7 284.5 L136.3 283.8 L128.0 283.0 L120.5 282.2 L116.6 281.0 L110.2 279.8 L107.9 278.1 L108.7 275.5 L106.1 265.2 L108.4 261.2 L110.9 259.1 L111.9 257.4 L118.1 256.3 L122.3 255.2 L128.0 254.2 L139.9 253.8 L147.9 253.0 L161.2 252.5 L176.7 252.2 L198.1 252.1 L222.5 251.7 L271.6 251.9 L407.6 251.7",
+       "d": "M222.9 251.8 L264.1 251.7 L414.1 251.8 L455.7 251.8 L481.5 251.9 L500.6 252.3 L517.2 252.6 L530.3 253.1 L538.2 253.9 L547.9 254.6 L558.5 255.3 L564.1 256.4 L568.2 257.7 L570.7 259.4 L570.1 261.9 L570.2 271.3 L573.2 276.4 L567.4 278.5 L563.8 280.0 L561.2 281.4 L556.1 282.5 L546.0 283.2 L539.7 284.1 L525.5 284.5 L512.2 284.9 L498.4 285.5 L476.1 285.5 L452.1 286.1 L405.2 285.9 L256.4 286.1 L218.8 285.9 L195.2 285.6 L174.9 285.5 L159.0 285.1 L147.2 284.5 L138.2 283.8 L129.5 283.0 L121.5 282.2 L117.3 281.0 L110.5 279.8 L108.0 278.1 L108.9 275.5 L106.1 265.2 L108.6 261.2 L111.2 259.1 L112.3 257.4 L118.9 256.3 L123.4 255.2 L129.4 254.2 L142.1 253.8 L150.6 253.0 L164.7 252.5 L181.3 252.2 L204.1 252.1 L230.1 251.7 L282.3 251.9 L427.2 251.7",
        "stroke": "#C93A2E",
        "strokeWidth": 4.0,
        "linecap": "round",
@@ -16811,14 +20197,14 @@
     {
      "type": "path",
      "id": "pen-331",
-     "x": 440.8,
+     "x": 463.0,
      "y": 312.1,
      "width": 54.2,
      "height": 52.2,
-     "viewBox": "440.8 312.1 54.2 52.2",
+     "viewBox": "463.0 312.1 54.2 52.2",
      "paths": [
       {
-       "d": "M454.8 339.3 L459.3 344.4 L462.1 350.3 L466.3 346.0 L470.4 341.1 L473.1 335.0 L477.9 330.5 L481.0 326.1",
+       "d": "M477.0 339.3 L481.5 344.4 L484.3 350.3 L488.5 346.0 L492.6 341.1 L495.3 335.0 L500.2 330.5 L503.2 326.1",
        "stroke": "#2F7D4F",
        "strokeWidth": 5.5,
        "linecap": "round",
@@ -17022,8 +20408,8 @@
      "src": "episodes/ep15-codex-persistent-workflow/assets/si_narrow.png",
      "x": 1144,
      "y": 194,
-     "width": 710,
-     "height": 53,
+     "width": 465,
+     "height": 82,
      "rotate": 0.0,
      "show": [
       {
@@ -17073,13 +20459,13 @@
      "type": "path",
      "id": "pen-336",
      "x": 146.0,
-     "y": 575.1,
-     "width": 468.0,
-     "height": 51.6,
-     "viewBox": "146.0 575.1 468.0 51.6",
+     "y": 575.2,
+     "width": 348.0,
+     "height": 51.4,
+     "viewBox": "146.0 575.2 348.0 51.4",
      "paths": [
       {
-       "d": "M160.0 599.9 L183.8 599.8 L208.1 599.3 L230.8 601.0 L254.8 601.4 L277.6 600.1 L301.3 599.6 L324.4 600.7 L348.6 600.9 L373.9 602.1 L397.1 600.5 L419.7 602.0 L441.8 601.7 L464.3 600.6 L487.6 601.8 L510.6 601.4 L532.1 600.0 L556.0 600.5 L578.1 599.1 L600.0 600.0 M196.1 589.1 L197.1 610.1 M234.5 589.3 L234.2 611.4 M270.6 589.4 L271.4 610.6 M307.8 589.6 L308.5 610.8 M344.9 589.7 L345.7 610.9 M381.9 589.9 L382.8 610.8 M456.5 589.8 L456.1 612.4 M493.1 589.6 L492.1 612.7 M526.8 589.4 L528.1 610.2 M564.1 589.2 L564.1 611.3",
+       "d": "M160.0 599.9 L184.4 599.8 L209.4 599.4 L232.7 601.1 L257.4 601.6 L280.9 600.3 L305.2 599.9 L328.9 601.0 L354.5 601.0 L381.2 602.0 L405.7 600.1 L429.7 601.4 L454.3 601.0 L480.0 600.0 M193.0 589.2 L193.9 610.1 M228.2 589.4 L227.9 611.5 M261.2 589.6 L261.9 610.7 M295.3 589.8 L295.9 611.0 M367.9 589.8 L367.6 612.2 M406.0 589.5 L405.1 612.6 M442.3 589.3 L442.6 611.2",
        "stroke": "#29241F",
        "strokeWidth": 8.0,
        "linecap": "round",
@@ -17123,14 +20509,14 @@
     {
      "type": "path",
      "id": "pen-337",
-     "x": 585.1,
-     "y": 463.2,
-     "width": 428.9,
-     "height": 150.8,
-     "viewBox": "585.1 463.2 428.9 150.8",
+     "x": 465.1,
+     "y": 473.3,
+     "width": 318.9,
+     "height": 140.7,
+     "viewBox": "465.1 473.3 318.9 140.7",
      "paths": [
       {
-       "d": "M599.1 600.0 L622.2 592.3 L645.3 583.0 L667.1 572.4 L690.0 564.3 L711.3 554.5 L732.8 547.6 L754.6 536.7 L777.3 528.5 L800.0 520.0 L821.4 514.3 L844.1 510.6 L866.8 506.8 L889.4 502.1 L910.8 498.2 L934.4 493.8 L954.3 488.4 L979.0 485.6 L1000.0 480.0 M629.5 576.5 L637.4 597.1 M662.8 563.1 L670.8 583.7 M695.4 549.8 L704.1 569.7 M729.3 536.5 L737.4 556.9 M761.8 523.1 L770.8 542.7 M837.8 501.2 L842.2 522.7 M879.0 493.2 L882.2 515.9 M918.1 485.2 L922.2 507.1 M956.8 477.2 L962.2 497.8",
+       "d": "M479.1 600.0 L501.4 590.1 L523.7 578.5 L544.8 565.7 L566.8 555.3 L587.4 543.2 L608.1 534.0 L629.0 520.9 L652.9 516.3 L676.6 511.3 L699.2 504.7 L723.0 500.2 L746.8 495.5 L770.0 490.0 M512.7 570.7 L522.6 590.5 M550.1 551.2 L560.1 570.9 M586.9 531.7 L597.6 550.8 M663.2 503.3 L667.5 525.4 M698.0 495.3 L702.5 517.2 M733.6 487.3 L737.5 509.8",
        "stroke": "#29241F",
        "strokeWidth": 8.0,
        "linecap": "round",
@@ -17174,14 +20560,14 @@
     {
      "type": "path",
      "id": "pen-338",
-     "x": 586.0,
-     "y": 583.7,
-     "width": 428.0,
-     "height": 99.6,
-     "viewBox": "586.0 583.7 428.0 99.6",
+     "x": 466.0,
+     "y": 586.9,
+     "width": 318.0,
+     "height": 97.4,
+     "viewBox": "466.0 586.9 318.0 97.4",
      "paths": [
       {
-       "d": "M600.0 600.9 L621.2 605.2 L643.3 611.5 L665.9 616.2 L689.7 621.1 L710.2 627.3 L734.1 633.3 L755.9 639.9 L777.1 644.3 L799.1 650.7 L821.0 651.8 L844.1 652.4 L865.9 654.5 L888.4 654.3 L912.3 655.8 L932.9 656.0 L956.6 658.3 L978.1 659.0 L1000.0 660.0 M635.3 597.7 L630.7 618.3 M669.9 606.0 L664.0 627.9 M703.7 614.3 L697.3 636.7 M735.5 622.7 L730.7 643.5 M769.5 631.0 L764.0 652.5 M839.8 641.0 L839.5 662.2 M881.5 643.0 L879.5 666.0 M920.7 645.0 L919.5 667.1 M960.8 647.0 L959.5 669.3",
+       "d": "M480.0 600.9 L500.4 606.8 L521.7 614.7 L543.5 620.9 L566.5 627.4 L586.2 635.2 L609.4 642.8 L630.3 651.0 L652.6 651.9 L675.8 654.7 L698.8 656.7 L722.9 658.2 L745.9 661.1 L770.0 662.0 M520.3 602.1 L514.0 622.2 M559.1 614.6 L551.5 636.0 M597.0 627.1 L589.0 648.9 M665.6 642.0 L664.1 663.6 M700.1 645.0 L699.1 666.1 M736.3 648.0 L734.1 670.3",
        "stroke": "#C98F12",
        "strokeWidth": 8.0,
        "linecap": "round",
@@ -17430,13 +20816,13 @@
      "type": "path",
      "id": "pen-387",
      "x": 100.2,
-     "y": 232.5,
-     "width": 375.0,
-     "height": 31.8,
-     "viewBox": "100.2 232.5 375.0 31.8",
+     "y": 232.8,
+     "width": 398.4,
+     "height": 31.3,
+     "viewBox": "100.2 232.8 398.4 31.3",
      "paths": [
       {
-       "d": "M114.2 248.1 L133.4 247.8 L153.5 247.2 L172.7 247.9 L191.7 249.0 L209.9 249.5 L229.3 250.1 L248.7 250.3 L267.7 249.9 L288.4 248.8 L306.0 248.7 L325.6 249.6 L345.3 248.0 L364.7 247.9 L384.8 247.2 L402.8 248.4 L422.3 246.5 L441.8 247.1 L461.2 246.8",
+       "d": "M114.2 248.1 L132.6 247.8 L152.0 247.2 L170.4 247.8 L188.7 248.9 L206.1 249.4 L224.8 249.9 L243.4 250.1 L261.6 249.8 L281.6 248.6 L298.4 249.0 L317.2 250.0 L336.2 248.4 L354.8 248.3 L374.2 247.7 L391.4 248.9 L410.1 247.0 L428.9 247.7 L447.2 247.9 L466.1 247.9 L484.6 246.8",
        "stroke": "#2F7D4F",
        "strokeWidth": 5.0,
        "linecap": "round",
@@ -17597,7 +20983,7 @@
    "id": "do",
    "region": {
     "x": 1940,
-    "y": 2120,
+    "y": 3640,
     "width": 1780,
     "height": 980
    },
@@ -17674,10 +21060,10 @@
      "type": "image",
      "id": "do_list-345",
      "src": "episodes/ep15-codex-persistent-workflow/assets/do_list.png",
-     "x": 64,
-     "y": 134,
-     "width": 672,
-     "height": 260,
+     "x": 50,
+     "y": 120,
+     "width": 700,
+     "height": 288,
      "rotate": 0.0,
      "show": [
       {
@@ -17976,10 +21362,10 @@
      "type": "image",
      "id": "do_qs-350",
      "src": "episodes/ep15-codex-persistent-workflow/assets/do_qs.png",
-     "x": 1054,
-     "y": 134,
-     "width": 652,
-     "height": 295,
+     "x": 1040,
+     "y": 120,
+     "width": 680,
+     "height": 323,
      "rotate": 0.0,
      "show": [
       {

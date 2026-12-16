@@ -363,7 +363,7 @@ def tapes_html(P, tapes):
 
 def hpaper(name, w, h, inner="", bg="#fffdf8", kraft=False, tapes=(), torn=True, css="", ill=False, radius=3):
     """白纸撕边卡（可选牛皮纸垫层、官方胶带、ILLUSTRATION 角标）。put(x, y) 即纸面左上。"""
-    P = 26
+    P = 40   # 透明边容得下上移的胶带（3A：胶带不压小标题）
     under = (f"<div class='sh' style='left:{P - 12}px;top:{P + 10}px;width:{w + 14}px;height:{h}px;transform:rotate(-1.3deg)'>"
              f"<div class='kr torn'></div></div>") if kraft else ""
     paper = (f"<div class='sh' style='left:{P}px;top:{P}px;width:{w}px;height:{h}px'>"
@@ -391,7 +391,7 @@ def hsticky(name, inner, kind="yellow", w=None, tape="creams"):
 
 def ht(name, text, cls="kalam", size=24, color=INKHEX, extra="", lh=1.25, pad=6):
     """演示层 / 界面层文字（可多行，按真字体量宽）。"""
-    lines = text.split("\n")
+    lines = text.replace("<br>", "\n").split("\n")   # 3A：调用处多写 <br>，原先只算一行高，第二行被裁掉一半
     w = max(fw(cls, size, _plain(s)) for s in lines) * 1.05 + 2 * pad + 8
     h = size * lh * len(lines) + 2 * pad
     return hasset(name, w + 2 * pad, h + 2 * pad,
@@ -445,6 +445,16 @@ def hchip(name, text, fg="#2b2f38", bg="#fff", border="#e3ded4", size=14.0, cls=
                                          f"white-space:nowrap;box-shadow:2px 3px 7px rgba(40,30,20,.18);{extra}'>{text}</div>", pad=4)
 
 
+def gpt_icon(name, s=46):
+    """经典 ChatGPT 白底圆角徽章：深墨六瓣花结（六段 U 形环绕成六边形）+ 柔和纸面阴影，HTML/SVG 2x。"""
+    pet = "".join(f"<path d='M -2.6 -2.6 L -2.6 -10 A 5 5 0 0 1 7.4 -10 L 7.4 -4.6' transform='rotate({k * 60})'/>" for k in range(6))
+    return hasset(name, s + 12, s + 12,
+                  f"<div style='position:absolute;left:6px;top:6px;width:{s}px;height:{s}px;border-radius:{s * 0.26:.0f}px;background:#fff;"
+                  "border:1px solid #e6e1d8;box-shadow:2px 4px 8px rgba(40,30,20,.22)'>"
+                  f"<svg viewBox='-18 -18 36 36' style='position:absolute;left:{s * 0.16:.1f}px;top:{s * 0.16:.1f}px;width:{s * 0.68:.1f}px;height:{s * 0.68:.1f}px'>"
+                  f"<g fill='none' stroke='#141414' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'>{pet}</g></svg></div>", pad=6)
+
+
 def hline(name, text, color="#d6dbe7", size=15.0):
     """终端 / 代码里的一行（等宽原生字体，透明底，wipe 出来像逐字打出）。"""
     w = fw("mono", size, _plain(text)) * 1.03 + 14
@@ -460,9 +470,9 @@ TM_CSS = """
 _tdots = "".join(f"<div class='tdot' style='left:{13 + i * 18}px;background:{c}'></div>" for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]))
 
 
-def hterm(name, w, h, title, kraft=True, tapes=(("sage", -30, -16, 118, -14), ("kraft", None, "B", 112, -9))):
+def hterm(name, w, h, title, kraft=True, tapes=(("sage", -30, -38, 118, -14), ("kraft", None, "B", 112, -9))):
     """暗色 macOS 终端窗（Illustration 角标在标题栏右侧），垫牛皮纸、跨边官方胶带、右下接触影。正文逐行由 hline 叠加。"""
-    P = 30
+    P = 46   # 胶带上移到三色圆点之外（Leo 3A），透明边加大到正好不裁胶带
     tp = tuple((k, (w - 86 if x is None else x), (h - 16 if y == "B" else y), tw_, r) for k, x, y, tw_, r in tapes)
     under = (f"<div class='sh' style='left:{P - 16}px;top:{P + 12}px;width:{w + 26}px;height:{h + 4}px;transform:rotate(-1.4deg)'>"
              f"<div class='kr torn'></div></div>") if kraft else ""
@@ -476,9 +486,9 @@ def hterm(name, w, h, title, kraft=True, tapes=(("sage", -30, -16, 118, -14), ("
 class Term:
     """一台终端：put 好的窗口 + 逐行擦出的输出（每行一拍 A_state）。"""
 
-    def __init__(self, st, name, x, y, w, h, title, t=None, how="slide", para=None, target=None, size=15.0, lh=25.0, out=None):
+    def __init__(self, st, name, x, y, w, h, title, t=None, how="slide", para=None, target=None, size=15.0, lh=25.0, out=None, tapes=None):
         self.st, self.name, self.x, self.y, self.size, self.lh, self.out = st, name, x, y, size, lh, out
-        self.a = hterm(name, w, h, title)
+        self.a = hterm(name, w, h, title, **({"tapes": tapes} if tapes else {}))
         self.el = put(st, self.a, x, y, t=t, how=how if t is not None else None, d=0.5, out=out)
         self.n = 0
         if t is not None and para:
@@ -596,7 +606,7 @@ _VIS = [("CARD", 4), ("NIGHT", 8), ("CASE", 11), ("SEC", 14), ("METER", 21), ("G
         ("SKIP", 41), ("SIDE", 46), ("DO", 49)]
 SPEED = 392.0
 OPEN_CAM2 = (2210.0, 440.0, 1.10)
-MAP_T0 = 39.95
+MAP_T0 = 40.45   # 末帧前不蹭 UP FROM（Leo 3A：起步延后 0.5 s）
 
 
 def cam_of(st):
@@ -655,6 +665,7 @@ term1.line(plus(t_tomorrow, -0.3), f"  turn 6 &middot; <span style='color:{AMBER
 
 # ---- 共享储值交通卡（杂志风，第 0 帧在纸上）
 SCX, SCY, SCW, SCH = 1385, 330, 330, 290
+SC_BOT = SCY + SCH
 MX, MY, MW, MH = 18, 176, 294, 34
 _segs = lambda col, edge: "".join(
     f"<div style='position:absolute;left:{i * (MW / 10):.1f}px;top:0;width:{MW / 10 - 4:.1f}px;height:{MH}px;border-radius:4px;background:{col};"
@@ -692,13 +703,12 @@ RAIL_Y = 680
 rail(OP, [(1046, 536), (1090, 620), (1150, RAIL_Y), (1300, RAIL_Y + 2), (1360, 655), (1400, 622)], seed=11)
 
 # ---- 5.84 s 两根彩色管线（Codex 青 + ChatGPT 芥黄）接上同一张卡，余额肉眼可见往下扣
-CDX = sticker("codex", 112)
-CDX.save(OUT / "op_codex_badge.png")
-ASSETS["op_codex_badge"] = dict(name="op_codex_badge", src=A + "op_codex_badge.png", w=56, h=56, pad=0)
-put(OP, ASSETS["op_codex_badge"], 1012, 360, t=plus(t_and, 0.0), how="pop", d=0.35)
+# 管线标识：手写 Kalam「Codex」（与上方「ChatGPT」对称），不用蓝底 >_ 贴纸（Leo 3A）
+kal(OP, "op_codex_lbl", "Codex", plus(t_and, 0.0), 1130, 316, size=34, color=TEAL, how="pop", d=0.35, rot=-2)
 pen(OP, hand_d([(1066, 392), (1160, 404), (1270, 440), (1386, 470)], seed=21, amp=1.0, step=18), plus(t_and, 0.1), 0.7, color=TEAL, sw=9)
 beat(plus(t_and, 0.1), "B_spatial", 1, "terminal and SHARED POOL card", "only the rail links them", "a thick teal Codex pipe is drawn from the terminal into the shared card", zact="point", sfx="card_slide", prio=2)
 GPT_L = kal(OP, "op_chatgpt", "ChatGPT", plus(t_and, 0.25), 1440, 150, size=34, color="#7a5a12", how="pop", d=0.35)
+put(OP, gpt_icon("op_gpt_icon", 46), 1384, 150, t=plus(t_and, 0.2), how="pop", d=0.35)
 pen(OP, hand_d([(1500, 214), (1520, 262), (1560, 330)], seed=22, amp=1.0, step=14), plus(t_and, 0.4), 0.55, color=MUSTARD, sw=9)
 beat(plus(t_and, 0.4), "B_spatial", 1, "SHARED POOL card", "one pipe in", "a mustard ChatGPT pipe drops into the same card from above", zact="point")
 beat(T(6.6, "P01:and+0.76"), "A_state", 1, "ALLOWANCE meter on the shared card", "10 of 10 segments full", "two segments go pale as both pipes draw from it", zact="point")
@@ -815,7 +825,7 @@ def node(name, color, lit):
     return hasset(f"node_{name.lower()}_{'lit' if lit else 'dim'}", 160, 104, circ + lab, pad=0)
 
 
-rail(MP, [(0, RAIL_Y), (60, RAIL_Y - 1), (120, RAIL_Y + 1), (150, RAIL_Y - 4)], t=T(40.3, "P02:allowance+0.23"), dur=0.4, seed=14, ties=False)
+rail(MP, [(0, RAIL_Y), (60, RAIL_Y - 1), (120, RAIL_Y + 1), (150, RAIL_Y - 4)], t=T(40.6, "P02:allowance+0.53"), dur=0.4, seed=14, ties=False)
 t_m0 = after(W(3, "subway"), MP, 0.15)
 headline(MP, "mp_title", "5-STOP SUBWAY", t_m0, 90, 52, size=50, hl="SUBWAY")
 beat(t_m0, "D_swap", 3, "top-left of the map station", "bare paper", "title 5-STOP SUBWAY lands with a yellow swipe", zact="point", sfx="page_turn", prio=2)
@@ -830,8 +840,6 @@ mterm = Term(MP, "mp_term", 90, 376, 620, 284, "node route.mjs &middot; overnigh
              target="lower-left of the map", size=15, lh=25)
 mterm.line(plus(t_term, 0.6), "<span style='color:#4ade80'>$</span> node route.mjs", 3, "the route script is started")
 mterm.line(W(3, "every"), "<span style='color:#7dd3fc'>&gt;</span> route: 5 stops", 3, "route: 5 stops is printed", "#e6e9f2")
-_ill = dict(_box=(90 + 620 - 100, 376 + 6, 90 + 620 - 10, 376 + 28))
-ring(MP, _ill, W(3, "illustration", 2), 3, "ILLUSTRATION badge on the terminal", "a red pen ring marks the terminal as an Illustration", pad=(10, 6), sw=3.6)
 for k, (nm, col, x) in enumerate(STOPS):
     tk = W(3, nm.lower())
     put(MP, node(nm, col, True), x - 80, LINE_Y - 31, t=plus(tk, -0.1), how="pop", d=0.3)
@@ -900,9 +908,12 @@ def hcard(name, w, rows, cap=None, ill=False, kraft=False, tapes=(("cream", 40, 
         style = {"ui": "font-family:-apple-system,sans-serif;font-weight:600", "mono": "", "kalam": "", "marker": ""}[cls]
         parts.append(f"<div class='{cls if cls != 'ui' else ''}{' mono' if cls == 'mono' else ''}' style='position:absolute;left:24px;top:{y:.0f}px;font-size:{size}px;"
                      f"line-height:1.25;color:{color};white-space:pre;{style}'>{html_}</div>")
-        boxes.append((24, y, 24 + fw(cls, size, _plain(html_)) * 1.04, y + size * 1.25))
+        boxes.append((24, y, 24 + fw(cls, size, _plain(html_)) * (1.11 if cls == "ui" else 1.04), y + size * 1.25))   # ui 字实测比估宽 5–6%，圈/勾不再切末字
         y += size * 1.25 + 12
     h = y + pad_b + (14 if ill else 0)
+    if cap:   # 3A 静帧验收：胶带压住 PREPAID / OPENAI 等小标题——横向落在标题范围内的胶带一律上移出标题行
+        cap_w = 24 + fw("ui", 11.5, _plain(cap)) * 1.25 + 30
+        tapes = tuple((k, x, (-30 if (x < cap_w and y > -30) else y), tw_, r) for k, x, y, tw_, r in tapes)
     a = hpaper(name, w, h, "".join(parts), kraft=kraft, tapes=tapes, ill=ill, bg=bg)
     a["rows"] = boxes
     a["ch"] = h
@@ -928,7 +939,7 @@ def train(name, label, color=NAVY, w=250):
     wh = "".join(f"<div style='position:absolute;left:{24 + i * (w - 60) / 3:.0f}px;top:58px;width:18px;height:18px;border-radius:50%;background:#29241F;border:3px solid #8a8073'></div>"
                  for i in range(4))
     return hasset(name, w + 20, 96, f"<div style='position:absolute;left:8px;top:8px;width:{w}px;height:58px;border-radius:12px 26px 8px 8px;background:{color};"
-                                    f"box-shadow:4px 7px 10px rgba(40,30,20,.28)'>{win}<div style='position:absolute;left:12px;top:38px;font:700 12px -apple-system,sans-serif;"
+                                    f"box-shadow:4px 7px 10px rgba(40,30,20,.28)'>{win}<div style='position:absolute;left:12px;top:35px;font:700 12px -apple-system,sans-serif;"
                                     f"letter-spacing:.12em;color:#f5efe2;white-space:nowrap'>{label}</div></div>{wh}", pad=8)
 
 
@@ -1082,15 +1093,16 @@ for nm, tk, x in LEGS:
     beat(plus(tk, -0.1), "A_state", 11, f"{nm.title()} leg marker", "faint outline", f"{nm.title()} lights up", zact="point")
 put(CS_, ht("cs_think_n", "advanced reasoning", "kalam", 21, NAVY), 100, 380, t=W(11, "reasoning"), how="wipe", d=0.5)
 put(CS_, ht("cs_build_n", "long implementation + tests", "kalam", 21, "#7a5a12"), 360, 380, t=W(11, "implementation"), how="wipe", d=0.5)
-put(CS_, ht("cs_ver_n", "assess, decide next", "kalam", 21, MOSS), 1200, 380, t=W(11, "assess"), how="wipe", d=0.5)
-beat(W(11, "assess"), "A_state", 11, "Verify leg", "label only", "note under it: assess, decide next", zact="point")
+put(CS_, ht("cs_ver_n", "assess, decide next", "kalam", 21, MOSS), 1205, 196, t=W(11, "assess"), how="wipe", d=0.5)
+beat(W(11, "assess"), "A_state", 11, "Verify leg", "label only", "note above it: assess, decide next", zact="point")
 cl5, cl5a = tclip(CS_, "CL05", 90, 470, 950, W(12, "warning", off=-0.2), 12, "lower band of the case station", W(12, "implementation", off=-0.1),
                   "the quoted warning is circled: the final stage may become unavailable", out=W(13, "our", off=-0.1))
 pen(CS_, hand_d([(560, 300), (800, 300), (1100, 300), (1250, 300)], seed=42, amp=1.4, step=18), W(12, "eat"), 0.7, color=REDPEN, sw=14)
 beat(W(12, "eat"), "B_spatial", 12, "build leg and verify leg", "separate legs", "a thick red build line grows across and swallows the way to verify", zact="oops")
 pen(CS_, xmark(1290, 300, 22, seed=43), W(12, "verify"), 0.4, color=REDPEN, sw=6)
 beat(W(12, "verify"), "A_state", 12, "Verify leg marker", "lit", "crossed out in red: unavailable", zact="oops", sfx="pencil")
-cterm = Term(CS_, "cs_term", 90, 440, 800, 230, "codex &middot; SDK README sample", t=W(13, "readme", off=-0.3), para=13, target="lower band (clipping cleared)", size=16, lh=27)
+cterm = Term(CS_, "cs_term", 90, 424, 800, 230, "codex &middot; SDK README sample", t=W(13, "readme", off=-0.3), para=13, target="lower band (clipping cleared)", size=16, lh=27,
+             tapes=(("sage", 556, -38, 118, -2), ("kraft", None, "B", 112, -9)))   # 左上方有 advanced reasoning 手写注，胶带改贴右上空处
 cterm.line(W(13, "sample"), "<span style='color:#7dd3fc'>&gt;</span> Diagnose the test failure and propose a fix", 13, "prompt 1 is typed: diagnose and propose a fix", "#e6e9f2")
 cterm.line(W(13, "implement", off=-0.1), "<span style='color:#7dd3fc'>&gt;</span> Implement the fix", 13, "prompt 2 on the same thread: implement the fix", "#e6e9f2")
 cterm.line(W(13, "failing"), "  same thread &middot; failing test &middot; think, build, verify", 13, "a summary line ties it to think, build, verify", "#8b93a7")
@@ -1130,7 +1142,7 @@ beat(W(16, "raw", off=-0.2), "D_swap", 16, "upper right", "bare paper", "a raw T
 underline(SE, row(to_el, TO, 1), W(16, "read"), 16, ":root = read", "underlined", color=WARM, out=_clr)
 ring(SE, row(to_el, TO, 2), W(16, "deny"), 16, ".env = deny", "ringed in red", pad=(10, 4), out=_clr)
 pen(SE, arrow_pts([(1200, 330), (1000, 360), (760, 330)], head=15, seed=45), W(17, "precedence", off=-0.2), 0.6, color=REDPEN, sw=4.5, out=_clr)
-put(SE, ht("se_wins", "applied after, wins", "kalam", 24, VERM), 860, 380, t=W(17, "precedence"), how="wipe", d=0.5, out=_clr)
+put(SE, ht("se_wins", "applied after, wins", "kalam", 24, VERM), 800, 262, t=W(17, "precedence"), how="wipe", d=0.5, out=_clr)
 beat(W(17, "precedence", off=-0.2), "B_spatial", 17, "TOML override and config card", "side by side", "a red arrow presses the override onto the config: applied after, wins", zact="push")
 PR = put(SE, ht("se_polite", "a polite request in the prompt", "kalam", 26, INKHEX), 1220, 420, t=W(17, "boundary", off=-0.3), how="wipe", d=0.5, out=_clr)
 cross_out(SE, PR, W(17, "polite"), 17, "'a polite request in the prompt'", "struck out in red", out=_clr)
@@ -1160,7 +1172,9 @@ stop_head(ME, 2, "METER", MUSTARD, t_e0, 21, "READ THE FARE", hl="FARE")
 cl2, _ = tclip(ME, "CL02", 90, 170, 950, W(21, "readme", off=-0.2), 21, "upper band of the meter station", W(21, "spawns", off=-0.2),
                "the README line is circled: spawns the CLI and exchanges JSONL events", out=W(23, "watch", off=-0.2))
 put(ME, ht("me_meter", "those events = your meter", "kalam", 27, VERM), 1268, 150, t=W(21, "those", off=-0.1), how="wipe", d=0.6)
-pen(ME, arrow_pts([(1200, 190), (1100, 230), (1040, 240)], head=13, seed=48), W(21, "meter", 2), 0.4, color=VERM, sw=4)
+# 3A 静帧验收：箭头原先比红字早 13 s 出现、且尾巴横穿 github.com——改为红字写完再画，从卡右外侧绕进圈住的那句
+pen(ME, arrow_pts([(1300, 215), (1288, 262), (1185, 262)], head=13, seed=48), plus(W(21, "those", off=-0.1), 0.7), 0.4, color=VERM, sw=4,
+    out=W(23, "watch", off=-0.2))
 beat(W(21, "those", off=-0.1), "B_spatial", 21, "JSONL clipping", "plain", "a red note and arrow tie the events to: your meter", zact="point")
 RUNB = put(ME, hchip("me_run", "run()  &middot; buffers until the turn ends", size=16), 110, 330, t=W(22, "plain", off=-0.1), how="pop", d=0.3, out=W(23, "watch", off=-0.2))
 beat(W(22, "plain", off=-0.1), "D_swap", 22, "below the clipping", "bare paper", "chip: run() buffers until the turn ends", zact="point")
@@ -1216,7 +1230,7 @@ ZPLAN[ME] = dict(entry=(ZC, 705, "left"), moves=[(float(W(21, "those")) - 0.9, Z
 GA = "GATE"
 t_g0 = after(W(26, "gate"), GA)
 stop_head(GA, 3, "GATE", NAVY, t_g0, 26, "CHECK THE TRACK", hl="TRACK")
-put(GA, ht("ga_log", "log = what finished turns spent<br>not: is the train on the right track?", "kalam", 25, INKHEX), 1150, 126, t=W(26, "log"), how="wipe", d=0.8,
+put(GA, ht("ga_log", "log = what finished turns spent<br>not: is the train on the right track?", "kalam", 25, INKHEX), 1150, 100, t=W(26, "log"), how="wipe", d=0.8,
     out=W(27, "readmes", off=-0.2))
 beat(W(26, "log"), "D_swap", 26, "upper right", "bare paper", "note: the log says what turns spent, not whether the train is on track", zact="think")
 cl3, _ = tclip(GA, "CL03", 90, 180, 950, W(26, "readme", off=-0.2), 26, "upper band of the gate station", W(26, "json", off=-0.3),
@@ -1305,7 +1319,7 @@ bt["translateX"] = keys((float(_pf) - 0.1, 90.0), (float(_pf) + 0.3, 0.0), (floa
 beat(plus(_pf, -0.3), "D_swap", 34, "lower band (clipping cleared)", "README clipping", "two trains at the platform: diagnose waits, build is lined up", zact="point")
 beat(W(34, "pulls"), "B_spatial", 34, "BUILD train", "at the platform", "it pulls out to the right with the same thread ID while diagnose stays", zact="point", sfx="card_slide")
 ZPLAN[TR] = dict(entry=(ZR, 705, "right"), moves=[(float(W(30, "spells")) - 0.9, ZC, 705, "left"), (float(W(31, "illustration")) - 0.9, ZR - 60, 705, "left"),
-                                                  (float(_pl2) - 0.9, ZR - 20, 705, "right"), (float(_pf) - 0.9, ZC + 80, 705, "left")])
+                                                  (float(_pl2) - 0.9, ZR - 20, 705, "right"), (float(_pf) - 0.9, ZR + 30, 705, "left")])
 
 # ================================================================ 15. 站 FREIGHT：第 5 站 Freight（P35–P40）
 FR = "FREIGHT"
@@ -1358,7 +1372,7 @@ beat(W(40, "fence", off=-0.3), "D_swap", 40, "right side", "bare paper", "a five
 for k, wd in enumerate(["fence", "meter", "gate", "split", "pays"]):
     check(FR, row(vb_el, VERBS, k), W(40, wd), 40, f"checklist line {k + 1}", "a green hand tick")
 ZPLAN[FR] = dict(entry=(ZR, 705, "right"), moves=[(float(W(37, "api")) - 0.9, ZR - 50, 705, "left"), (float(W(37, "alone")) - 0.9, ZR - 30, 705, "right"),
-                                                  (float(W(38, "github")) - 0.9, ZC, 705, "left"), (float(W(40, "fence")) - 0.9, ZC - 40, 705, "right")])
+                                                  (float(W(38, "github")) - 0.9, ZC, 705, "left"), (float(W(40, "fence")) - 0.9, ZC - 90, 705, "right")])
 
 # ================================================================ 16. 站 SKIP：何时别用（P41–P45）
 SK = "SKIP"
@@ -1410,9 +1424,10 @@ put(SI, ht("si_narrow", "Instant chat is useful,<br>not a substitute for advance
     out=W(48, "honest", off=-0.2))
 beat(W(47, "narrower", off=-0.2), "D_swap", 47, "right side", "bare paper", "note: Instant is useful, not a substitute for advanced reasoning", zact="think")
 _fk = W(48, "split")
-rail(SI, [(160, 600), (420, 601), (600, 600)], t=plus(_fk, -0.1), dur=0.4, seed=81)
-rail(SI, [(600, 600), (800, 520), (1000, 480)], t=plus(_fk, 0.2), dur=0.4, seed=82)
-rail(SI, [(600, 600), (800, 650), (1000, 660)], t=plus(_fk, 0.3), dur=0.4, seed=83, color=MUSTARD)
+# 3A 静帧验收：岔道原伸到 x1000 戳进小炸（站位 960±85）——收短到 770，小炸站在岔口与两张标签之间
+rail(SI, [(160, 600), (330, 601), (480, 600)], t=plus(_fk, -0.1), dur=0.4, seed=81)
+rail(SI, [(480, 600), (630, 522), (770, 490)], t=plus(_fk, 0.2), dur=0.4, seed=82)
+rail(SI, [(480, 600), (630, 650), (770, 662)], t=plus(_fk, 0.3), dur=0.4, seed=83, color=MUSTARD)
 beat(plus(_fk, -0.1), "B_spatial", 48, "lower band (clipping cleared)", "single track", "a fork splits the track in two", zact="point")
 S1 = put(SI, ktag("si_short", "short + occasional: card is fine", 24, bg="#e3f0e6", color="#1f5a3a"), 1030, 450, t=W(48, "short", off=-0.2), how="pop", d=0.3)
 check(SI, S1, W(48, "fine"), 48, "short + occasional branch", "a green tick")
@@ -1475,8 +1490,8 @@ def find(st, prefix):
 
 
 _tok = find(ME, "me_tok")
-pen(ME, arrow_pts([(1196, 300), (1080, 330), (1046, 340)], head=13, seed=131), W(23, "turn.completed"), 0.45, color=TEAL, sw=4, out=W(24, "illustration", off=-0.3))
-beat(W(23, "turn.completed"), "B_spatial", 23, "code clipping and the red tokens note", "apart", "a teal arrow ties turn.completed in the code to the note", zact="point")
+pen(ME, arrow_pts([(1196, 300), (1080, 330), (1046, 340)], head=13, seed=131), plus(W(23, "tokens", off=-0.1), 0.75), 0.45, color=TEAL, sw=4, out=W(24, "illustration", off=-0.3))
+beat(plus(W(23, "tokens", off=-0.1), 0.75), "B_spatial", 23, "code clipping and the red tokens note", "apart", "a teal arrow ties turn.completed in the code to the note", zact="point")
 ring(ME, _tok, W(23, "log"), 23, "'log usage per turn' note", "ringed in red", pad=(8, 6), out=W(24, "illustration", off=-0.3))
 _stp = find(TR, "tr_stop")
 check(TR, _stp, W(33, "stop"), 33, "'a place to stop'", "a green hand tick")
@@ -1565,7 +1580,10 @@ ZEXTRA = [(float(W(9, "catch")) - 0.1, float(W(9, "catch")) + 0.9, "surprise", "
           (float(W(19, "fenced")) + 1.3, float(W(19, "fenced")) + 2.4, "cheer", "left"),
           (float(W(28, "red")) + 0.2, float(W(28, "red")) + 1.2, "oops", "right"),
           (float(W(41, "skip")) - 0.1, float(W(41, "skip")) + 1.2, "shrug", "left"),
-          (float(W(51, "verify", 2)) + 0.3, float(W(51, "verify", 2)) + 1.6, "cheer", "left")]
+          (float(W(51, "verify", 2)) + 0.3, float(W(51, "verify", 2)) + 1.6, "cheer", "left"),
+          # 3A：超过 8 s 没有新拍点的段落，小炸补一个小动作，不让画面死停
+          (252.0, 253.3, "think", "left"), (507.4, 508.8, "talk", "right"), (661.2, 662.6, "talk", "right"),
+          (777.0, 778.3, "nod", "right"), (822.4, 823.8, "talk", "left"), (342.4, 343.7, "point", "left")]
 ZWALK = 390.0
 FACE = []
 
@@ -1607,25 +1625,162 @@ def face_at(t):
 
 # 纸面外扩：整张桌子四周多铺 MARGIN 像素纸纹，任何推拉都不露画布外的底色
 MARGIN = 160
+# 纵向：画布按 16:9 取高（6300），三行站点只有 2940 高——整桌纵向居中，收尾全景和片尾虚化背景不再头重脚轻（3A 静帧验收）
+_CH_ALL = math.ceil((10680 + 200 + 2 * MARGIN) * 9 / 16)
+MARGIN_Y = (_CH_ALL - 2940) // 2
 for _st in STATIONS.values():
     _st["region"]["x"] += MARGIN
-    _st["region"]["y"] += MARGIN
+    _st["region"]["y"] += MARGIN_Y
 for _k in cam:
     _k["x"] = round(_k["x"] + MARGIN, 2)
-    _k["y"] = round(_k["y"] + MARGIN, 2)
-zpath = [(p[0], p[1] + MARGIN, p[2] + MARGIN, *p[3:]) for p in zpath]
-# 18.0–19.2 s 小炸沿轨从共享卡后面走过：卡和卡上的批注复制一份到高于小炸的前景层，只在穿行窗口显示
-FRONT_WIN = (17.3, 19.75)
-_front = []
-for _e in (card_el, red_el, spent_el, pool_el, plans_pen, moon_el, mring_pen):
-    _c = copy.deepcopy(_e)
-    _c.pop("_box", None)
-    _c["id"] = _c["id"] + "-front"
-    _c["x"] = round(_c["x"] + MARGIN, 1)
-    _c["y"] = round(_c["y"] + MARGIN, 1)
-    _c["show"] = [{"from": max(w.get("from", 0.0), FRONT_WIN[0]), "to": FRONT_WIN[1]} for w in _c.get("show", [{}])]
-    _front.append(_c)
-DECOR = [dict(id="open_card_front", z=40, elements=_front)]
+    _k["y"] = round(_k["y"] + MARGIN_Y, 2)
+zpath = [(p[0], p[1] + MARGIN, p[2] + MARGIN_Y, *p[3:]) for p in zpath]
+# 小炸沿轨从卡后面走过（Leo 3A）：卡与卡面批注复制到高于小炸（z30）的前景层，只在穿行窗口显示；
+# 卡下沿到脚底之间再垫一块与桌面纸纹逐像素对齐的纸片，过卡时不露「只剩两只脚」。
+def zig_x(t):
+    for p0, p1 in zip(zpath, zpath[1:]):
+        if p0[0] <= t <= p1[0]:
+            u = (t - p0[0]) / max(1e-9, p1[0] - p0[0]) if len(p1) > 3 else 0.0
+            return p0[1] + u * (p1[1] - p0[1])
+    return zpath[-1][1]
+
+
+def zig_window(x0, x1, t0, t1, half=105.0, lead=0.15):
+    """小炸身体（脚位 ±half）与世界 x 区间 [x0, x1] 有交集的时段，前后各留 lead 秒。"""
+    ts = [round(t0 + k * 0.01, 2) for k in range(int((t1 - t0) / 0.01) + 1)]
+    hit = [t for t in ts if zig_x(t) + half > x0 and zig_x(t) - half < x1]
+    return (round(hit[0] - lead, 2), round(hit[-1] + lead, 2))
+
+
+_PAPER_IMG = None
+
+
+def paper_patch(name, wx, wy, w, h):
+    """从桌面纸纹 graphPaper（1440x960 平铺）按世界坐标裁一块，贴上去与桌面严丝合缝。"""
+    global _PAPER_IMG
+    from PIL import Image
+    if _PAPER_IMG is None:
+        _PAPER_IMG = Image.open(OUT / "graphPaper.png" if (OUT / "graphPaper.png").exists() else EP12_ASSETS / "graphPaper.png").convert("RGB")
+    tw, th = _PAPER_IMG.size
+    out = Image.new("RGB", (int(w), int(h)))
+    for yy in range(int(h)):
+        sy = int(wy + yy) % th
+        row = _PAPER_IMG.crop((0, sy, tw, sy + 1))
+        x = 0
+        while x < w:
+            sx = int(wx + x) % tw
+            seg = min(int(w) - x, tw - sx)
+            out.paste(row.crop((sx, 0, sx + seg, 1)), (x, yy))
+            x += seg
+    out.save(OUT / f"{name}.png")
+    return dict(type="image", id=f"{name}-mask", src=A + f"{name}.png", x=round(wx, 1), y=round(wy, 1), width=int(w), height=int(h), rotate=0.0)
+
+
+def front_copies(els, win):
+    res = []
+    for _e in els:
+        _c = copy.deepcopy(_e)
+        _c.pop("_box", None)
+        wins = []
+        for w in _c.get("show", [{}]):
+            f, to = max(w.get("from", 0.0), win[0]), min(w.get("to", 1e9), win[1])
+            if f < to:
+                wins.append({"from": f, "to": to})
+        if not wins:
+            continue
+        _c["id"] = _c["id"] + "-front"
+        _c["x"] = round(_c["x"] + MARGIN, 1)
+        _c["y"] = round(_c["y"] + MARGIN_Y, 1)
+        _c["show"] = wins
+        res.append(_c)
+    return res
+
+
+_M, _MY = MARGIN, MARGIN_Y
+# 共享卡：17–20 s 过卡
+FRONT_WIN = zig_window(SCX + _M - 10, SCX + SCW + _M + 10, _back[1] + 0.01, 21.0)
+_m1 = paper_patch("op_card_floor", SCX + 17 + _M, SC_BOT - 8 + _MY, SCW - 20, 722 - (SC_BOT - 8))
+_m1["show"] = [{"from": FRONT_WIN[0], "to": FRONT_WIN[1]}]
+_front = [_m1] + front_copies((card_el, red_el, spent_el, pool_el, plans_pen, moon_el, mring_pen), FRONT_WIN)
+# 评测卡：40.5 s 后离场沿轨走向 5 站线路，从评测卡后面过
+DATA_WIN = zig_window(DCX + _M - 10, DCX + DCW + _M + 70, float(MAP_T0), float(MAP_T0) + 8.0)
+_m2 = paper_patch("op_data_floor", DCX + 8 + _M, DCY + DCH - 8 + _MY, DCW + 32, 722 - (DCY + DCH - 8))
+_m2["show"] = [{"from": DATA_WIN[0], "to": DATA_WIN[1]}]
+_dbox = (DCX - 10, DCY - 60, DCX + DCW + 80, DCY + DCH + 90)
+_dels = [e for e in STATIONS[OP]["elements"]
+         if e["x"] < _dbox[2] and e["x"] + e.get("width", 0) > _dbox[0] and e["y"] < _dbox[3] and e["y"] + e.get("height", 0) > _dbox[1]]
+_front += [_m2] + front_copies(_dels, DATA_WIN)
+print(f"前景层：共享卡 {FRONT_WIN}，评测卡 {DATA_WIN}，复制 {len(_front)} 个元素", file=sys.stderr)
+
+
+# 其余各站：小炸换站行走时从卡片/文字前经过的片刻，把被经过的元素（连同叠在它上面的批注）临时提到小炸前面，0 挡字
+def zig_xy(t):
+    for p0, p1 in zip(zpath, zpath[1:]):
+        if p0[0] <= t <= p1[0]:
+            u = (t - p0[0]) / max(1e-9, p1[0] - p0[0]) if len(p1) > 3 else 0.0
+            return p0[1] + u * (p1[1] - p0[1]), p0[2] + u * (p1[2] - p0[2])
+    return zpath[-1][1], zpath[-1][2]
+
+
+_WALKS = sorted((w0, w1) for w0, w1, a_, *_ in zacts if a_ == "walk")
+_ZS = []
+for w0, w1 in _WALKS:
+    k = 0
+    while w0 + k * 0.04 <= w1:
+        tt = round(w0 + k * 0.04, 3)
+        _ZS.append((tt, *zig_xy(tt)))
+        k += 1
+
+
+def _vis_iv(e):
+    f = min((w.get("from", 0.0) for w in e.get("show", [{}])), default=0.0)
+    to = 1e9
+    op = e.get("opacity")
+    if isinstance(op, dict) and op["keys"][-1]["v"] == 0:
+        to = op["keys"][-1]["t"]
+    return f, to
+
+
+_walk_front = []
+for _sk, _st in STATIONS.items():
+    if _sk == OP:
+        continue
+    rx, ry = _st["region"]["x"], _st["region"]["y"]
+    els_ = _st["elements"]
+    for i_, e in enumerate(els_):
+        if e["type"] != "image" or "tape" in e["id"]:
+            continue
+        x0, y0 = rx + e["x"] + 10, ry + e["y"] + 10
+        x1, y1 = x0 + e["width"] - 20, y0 + e["height"] - 20
+        f, to = _vis_iv(e)
+        hits = [tt for tt, zx_, zy_ in _ZS if f <= tt <= to and min(zx_ + 85, x1) - max(zx_ - 85, x0) > 20 and min(zy_, y1) - max(zy_ - 330, y0) > 20]
+        if not hits:
+            continue
+        wins, g0, g1 = [], hits[0], hits[0]
+        for tt in hits[1:]:
+            if tt - g1 > 0.2:
+                wins.append((g0, g1)); g0 = tt
+            g1 = tt
+        wins.append((g0, g1))
+        lx0, ly0, lx1, ly1 = e["x"], e["y"], e["x"] + e["width"], e["y"] + e["height"]
+        group = [e] + [o for o in els_[i_ + 1:] if o["x"] < lx1 and o["x"] + o.get("width", 0) > lx0 and o["y"] < ly1 and o["y"] + o.get("height", 0) > ly0]
+        for w0, w1 in wins:
+            for o in group:
+                c_ = copy.deepcopy(o)
+                c_.pop("_box", None)
+                c_["x"], c_["y"] = round(rx + o["x"], 1), round(ry + o["y"], 1)
+                ws = []
+                for w in c_.get("show", [{}]):
+                    ff, tt2 = max(w.get("from", 0.0), w0 - 0.15), min(w.get("to", 1e9), w1 + 0.15)
+                    if ff < tt2:
+                        ws.append({"from": round(ff, 3), "to": round(tt2, 3)})
+                if not ws:
+                    continue
+                c_["show"] = ws
+                c_["id"] = f"{o['id']}-wf{len(_walk_front)}"
+                _walk_front.append(c_)
+print(f"换站行走前景复制 {len(_walk_front)} 个元素", file=sys.stderr)
+DECOR = [dict(id="open_card_front", z=40, elements=_front), dict(id="walk_front", z=40, elements=_walk_front)]
 CW = 10680 + 200 + 2 * MARGIN
 CHh = math.ceil(CW * 9 / 16)
 PX_ = (CW / 2, CHh / 2, round(1920 / CW * 1.002, 5))   # 略大于整桌，全景也不露画布外底色
@@ -1771,7 +1926,7 @@ for i, b in enumerate(BEATS, 1):
     b["id"] = f"B{i:03d}"
     b["end_sec"] = round(min(b["end_sec"], DUR), 3)
 board = dict(
-    schema="studio_b.storyboard.v1", episode_slug=SLUG, revision=REV,
+    schema="studio_b.storyboard.v1", episode_slug=SLUG, revision=REV, ticket=201,
     visual_device=dict(category="tool", device="workflow_map_terminal", variant="subway_map",
                        opening_layout="modern terminal x magazine data card x journal collage on one rail: a dark macOS Codex terminal (HTML/CSS, Illustration, persistent mode running) on kraft with official tape is linked by a thick hand-drawn rail to a SHARED POOL transit card (Plus / Pro / Business, ChatGPT + Codex); Codex and ChatGPT pipes drain one allowance meter, a NIGHT RUN moon stamp drops it into red; Zig walks the rail to an OpenAI evaluation card where 24h lands and the bar grows from 67.3% to 78.5%, EXTRA TIME: REAL is ticked and the rail runs on to the 5-stop line",
                        art_rules="terminals, settings panels, data and transit cards, stickies, stop signs and display type are HTML/CSS rendered at 2x by headless Chrome (no PIL-drawn UI or colour blocks); web evidence only as the 8 B5 clippings CL01-CL08; white torn paper, kraft underlays, official paper/tape and lower-right contact shadows; two font layers: native -apple-system / SF Mono inside terminals, UI cards and clippings, Permanent Marker + #FFD23F swipe for display titles and impact numbers, Kalam 700 for notes, stickies and source tags, Caveat captions from the stage; rings, strikes, ticks, crosses, arrows and the subway rail are paperkit hand-drawn paths; zero dashed placeholders",

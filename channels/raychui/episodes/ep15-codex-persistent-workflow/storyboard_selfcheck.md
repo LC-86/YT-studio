@@ -190,3 +190,44 @@
 6. **CL01 剪报**：上带剪报 CL01/CL02/CL03/CL06 统一放大 1.22x（950→1159 px），填实右侧空白；代码卡下移 40 px，SEC 站相关三拍改 `point_buttons`，手尖与 skipGitRepoCheck 红圈同高。顺查其余剪报：下带 CL04/CL05/CL08 与高代码剪报 CL07 若放大会与小炸 ZC 车道（x≈1170）重叠，维持原宽；METER 的 me_meter 右移 58、GATE 的 ga_log 上移 24，避开放大后的剪报。剪报 PNG 本身未改，CL01 关键句末词折行属原截图版式。
 
 精修后实测：validate 合法；check names rc=0；check rules 第 1–5、8、9 条通过，第 7 条数据预检 0 遮挡（8 处剪报胶带列人工复核，同前）；motion_gate pass，max_consecutive_cd_sec=0，cd_runs=[]，dash=0。
+
+## 12. 阶段 3A：Leo 两处图标 + 开场三处微调 + 全片 Zig 走位与静帧验收
+
+不动口播、配音、字幕、剪报清单与锁定文件；拍表 308 拍（去掉 MAP 终端 ILLUSTRATION 红圈一拍）。
+
+**Leo 两处图标**
+1. 全片删除蓝色 `>_` codex 贴纸；青色管线上方改为 Kalam Bold 手写 "Codex"，与 "ChatGPT" 对称。
+2. "ChatGPT" 左侧加白底圆角徽章，内画六瓣花结图标（HTML/CSS 2x）。全片其余 ChatGPT 字样都在卡片正文里，没有独立品牌标签。
+
+**开场三处**
+- 18.5 s：共享卡下沿到脚底垫一块与桌面纸纹逐像素对齐的纸片，从卡下沿内 8 px 起铺，过卡时不露脚。
+- 40.7–41.0 s：MAP_T0 推迟 0.5 s，线路延展改为 40.6 s 起，Zig 不再擦到 UP FROM 67.3%。
+- 开场终端绿胶带上移 22 px，落在三色圆点之外。
+- P03 线路图去掉终端 ILLUSTRATION 角标外的多余红圈。
+
+**全片 Zig 走位**
+- 13 站右侧占比全部 0.0%。
+- 零挡字：cs_ver_n、se_wins 移位；TRANSFER、FREIGHT 末段站位调整；换站行走时被 Zig 身体压到的 51 个元素复制到 z=40 前景层，只在穿行窗口显示。
+- 最长无动作空档 7.73 s：5 段超过 8 s 的空档补小动作，另有 1 段补指读。
+
+**静帧验收**
+26 张 1080p 静帧逐张看完。新发现并修好 9 类问题：
+1. 收尾全景和片尾虚化背景头重脚轻。三行站点只占画布上半部，加 MARGIN_Y=1680，整桌纵向居中。
+2. 卡片小标题被左上胶带压住（PREPAID、OPENAI ×3、README）。hpaper 透明边 26→40，凡横向落在小标题范围内的胶带一律上移到 y=-30。
+3. 案例站终端胶带压住 "advanced reasoning"，后来又压到 ILLUSTRATION 角标。改贴到两段手写注之间的空隙。
+4. METER 红箭头比红字早 13 s 出现，且尾巴横穿 github.com。改为红字写完 0.7 s 后再画，从卡右外侧绕进圈住的句子，剪报撤走时一起撤。青色箭头同理，挪到 tokens 红字之后。
+5. ht() 只按 \n 拆行，调用处写 `<br>`，导致两行批注只算一行高、第二行被裁一半。受影响的是 ga_log、me_tok、si_narrow。
+6. hcard 里 ui 字行宽少估 5–6%，导致红圈切掉末字、打勾压住末字母。系数 1.04→1.11。
+7. 列车车身字贴着车轮，上移 3 px。
+8. SIDE 岔道伸进 Zig 身体，从 x1000 收短到 770。
+9. GATE 批注和剪报上沿挤在一起，上移 26 px。
+
+**实测**
+- validate 合法。
+- check names rc=0。
+- check rules 第 1–5、8、9 条通过；第 7 条数据预检 0 遮挡（8 处剪报胶带列人工复核，同前）。
+- motion_gate pass，max_consecutive_cd_sec=0，cd_runs=[]，ticket 201。
+- 全文无破折号。
+- route 片尾音轨挂 outro-matched.wav，实测 -14.0 LUFS。
+
+Zig 审计的 op_data 重叠 7.7 s 是误报：透明边加大后，按整框算的容差变小了。实渲 32 s 帧确认 Zig 与评测卡纸面不重叠。
