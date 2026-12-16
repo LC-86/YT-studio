@@ -4,10 +4,10 @@
 
 | 指标 | 实测 |
 |---|---:|
-| 配音稿 / 转写词数 | 2330 / 2386 |
+| 配音稿 / 转写词数 | 2330 / 2357 |
 | 漏词率 | 0.09% |
-| 替换率 | 0.73% |
-| 多词率 | 1.34% |
+| 替换率 | 0.77% |
+| 多词率 | 0.17% |
 | 最长连续插值 | 1 词 / 0.650 秒 |
 
 ## 各段指标
@@ -15,7 +15,7 @@
 | 段 | 词数 | 漏词 | 替换 | 多词 | 最长连续插值 |
 |---|---:|---:|---:|---:|---:|
 | P01 | 55 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P02 | 51 | 0（0.00%）| 0 | 1 | 0 词 / 0.000 秒 |
+| P02 | 52 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P03 | 85 | 0（0.00%）| 2 | 0 | 0 词 / 0.000 秒 |
 | P04 | 41 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P05 | 44 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
@@ -44,7 +44,7 @@
 | P28 | 63 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P29 | 38 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P30 | 35 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P31 | 50 | 0（0.00%）| 1 | 27 | 0 词 / 0.000 秒 |
+| P31 | 52 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P32 | 35 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P33 | 39 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P34 | 21 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
@@ -62,7 +62,7 @@
 | P46 | 71 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P47 | 61 | 0（0.00%）| 1 | 0 | 0 词 / 0.000 秒 |
 | P48 | 43 | 0（0.00%）| 1 | 0 | 0 词 / 0.000 秒 |
-| P49 | 85 | 1（1.18%）| 1 | 0 | 1 词 / 0.000 秒 |
+| P49 | 82 | 1（1.22%）| 3 | 0 | 1 词 / 0.000 秒 |
 | P50 | 64 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P51 | 95 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 
@@ -70,7 +70,6 @@
 
 - P01 · 一稿词对多转写词 · 稿 ChatGPT / 转写 chat GPT
 - P02 · 一稿词对多转写词 · 稿 twenty-four / 转写 twenty four
-- P02 · 多词 · 稿 — / 转写 percent
 - P03 · 替换 · 稿 Codex / 转写 codec
 - P03 · 替换 · 稿 a / 转写 or
 - P06 · 一稿词对多转写词 · 稿 ChatGPT / 转写 chat, GPT
@@ -98,34 +97,6 @@
 - P27 · 一稿词对多转写词 · 稿 outputSchema / 转写 output schema
 - P30 · 一稿词对多转写词 · 稿 in-memory / 转写 in -memory
 - P30 · 一稿词对多转写词 · 稿 resumeThread() / 转写 resume thread
-- P31 · 多词 · 稿 — / 转写 So
-- P31 · 多词 · 稿 — / 转写 that
-- P31 · 多词 · 稿 — / 转写 the
-- P31 · 多词 · 稿 — / 转写 resume
-- P31 · 多词 · 稿 — / 转写 thread
-- P31 · 多词 · 稿 — / 转写 is
-- P31 · 多词 · 稿 — / 转写 a
-- P31 · 多词 · 稿 — / 转写 little
-- P31 · 多词 · 稿 — / 转写 bit
-- P31 · 多词 · 稿 — / 转写 more
-- P31 · 多词 · 稿 — / 转写 than
-- P31 · 多词 · 稿 — / 转写 the
-- P31 · 多词 · 稿 — / 转写 resume
-- P31 · 多词 · 稿 — / 转写 thread.
-- P31 · 多词 · 稿 — / 转写 that
-- P31 · 多词 · 稿 — / 转写 the
-- P31 · 多词 · 稿 — / 转写 resume
-- P31 · 多词 · 稿 — / 转写 thread
-- P31 · 多词 · 稿 — / 转写 is
-- P31 · 多词 · 稿 — / 转写 a
-- P31 · 多词 · 稿 — / 转写 little
-- P31 · 多词 · 稿 — / 转写 bit
-- P31 · 多词 · 稿 — / 转写 more
-- P31 · 多词 · 稿 — / 转写 than
-- P31 · 多词 · 稿 — / 转写 the
-- P31 · 多词 · 稿 — / 转写 resume
-- P31 · 多词 · 稿 — / 转写 thread.
-- P31 · 替换 · 稿 diagnose / 转写 diagnosed
 - P31 · 一稿词对多转写词 · 稿 codex.resumeThread() / 转写 codex .resumeThread
 - P35 · 替换 · 稿 Codex / 转写 codec's
 - P35 · 一稿词对多转写词 · 稿 Node.js / 转写 Node .js
@@ -135,15 +106,16 @@
 - P37 · 多词 · 稿 — / 转写 token.
 - P37 · 替换 · 稿 cached / 转写 cash
 - P38 · 一稿词对多转写词 · 稿 "Compute-intensive / 转写 Compute -intensive
-- P43 · 一稿词对多转写词 · 稿 day-to-day / 转写 day to day
+- P43 · 一稿词对多转写词 · 稿 day-to-day / 转写 day -to -day
 - P45 · 替换 · 稿 At / 转写 Add
 - P45 · 一稿词对多转写词 · 稿 add-on / 转写 add -on
 - P47 · 替换 · 稿 recognized / 转写 recognize
 - P47 · 一稿词对多转写词 · 稿 long-running / 转写 long -running
 - P48 · 替换 · 稿 route / 转写 root
-- P49 · 一稿词对多转写词 · 稿 runStreamed(), / 转写 run streamed
-- P49 · 漏词 · 稿 night / 转写 —
-- P49 · 替换 · 稿 train / 转写 nitrane
+- P49 · 漏词 · 稿 README's / 转写 —
+- P49 · 替换 · 稿 diagnose / 转写 readmisdiagnose
+- P49 · 替换 · 稿 log / 转写 logevent
+- P49 · 替换 · 稿 event.usage / 转写 .usage
 - P49 · 一稿词对多转写词 · 稿 outputSchema / 转写 output schema
 - P49 · 一稿词对多转写词 · 稿 resumeThread / 转写 resume thread
 
@@ -156,7 +128,7 @@
 - In OpenAI's own evaluation, GPT-6.3 Astra in persistent mode was given up to twenty-four hours per problem.
 - On a set of difficult math research problems, it scored 78.5%, up from 67.3% at max effort.
 - That extra time is real.
-- So is the bill it can run up.
+- A long run can eat into your shared allowance.
 - So let's draw that overnight run as an Illustration: a subway line, with a terminal running beside it.
 - Every terminal you'll see in this video is part of that Illustration.
 - The stops are Security, Meter, Gate, Transfer, and Freight.
@@ -255,7 +227,7 @@
 - Instead, you split it at a transfer station.
 - The README says threads are persisted in the .codex sessions folder in your home directory.
 - And it spells out the recovery: "If you lose the in-memory Thread object, reconstruct it with resumeThread() and keep going."
-- So the diagnose turn runs, passes the gate, and stops.
+- In this Illustration, our script pauses after the diagnosis passes the gate.
 - You save the thread ID, and the README's example reads a saved ID from CODEX_THREAD_ID.
 - Later, you call codex.resumeThread() with that ID to get the thread back.
 - Then you call run on it with the next prompt: implement the fix.
@@ -317,7 +289,7 @@
 - If you only remember a single thing, or you've got a few minutes before work, do this.
 - Open Settings, then Usage, and check what's left in each window, along with the reset time.
 - Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes.
-- That reading tells you more about your own night train than any average.
+- That log shows usage for the turn you just finished.
 - The gate and the transfer come next.
 - They borrow the README's outputSchema and resumeThread examples, inside a route that is this video's own design.
 - And before you press Enter on a long persistent run, ask yourself this.

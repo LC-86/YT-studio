@@ -1,13 +1,13 @@
 {
  "metrics": {
   "words": 2330,
-  "transcriptWords": 2386,
+  "transcriptWords": 2357,
   "missing": 2,
-  "replaced": 17,
-  "extra": 32,
+  "replaced": 18,
+  "extra": 4,
   "missingRate": 0.0008583690987124463,
-  "replacedRate": 0.007296137339055794,
-  "extraRate": 0.013411567476948869,
+  "replacedRate": 0.007725321888412017,
+  "extraRate": 0.0016970725498515061,
   "longestInterpolationWords": 1,
   "longestInterpolationSeconds": 0.6500000000000057
  },
@@ -26,13 +26,13 @@
   },
   {
    "id": "P02",
-   "words": 51,
+   "words": 52,
    "missing": 0,
    "replaced": 0,
-   "extra": 1,
+   "extra": 0,
    "missingRate": 0,
    "replacedRate": 0,
-   "extraRate": 0.0196078431372549,
+   "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
@@ -374,13 +374,13 @@
   },
   {
    "id": "P31",
-   "words": 50,
+   "words": 52,
    "missing": 0,
-   "replaced": 1,
-   "extra": 27,
+   "replaced": 0,
+   "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0.02,
-   "extraRate": 0.54,
+   "replacedRate": 0,
+   "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
@@ -590,12 +590,12 @@
   },
   {
    "id": "P49",
-   "words": 85,
+   "words": 82,
    "missing": 1,
-   "replaced": 1,
+   "replaced": 3,
    "extra": 0,
-   "missingRate": 0.011764705882352941,
-   "replacedRate": 0.011764705882352941,
+   "missingRate": 0.012195121951219513,
+   "replacedRate": 0.036585365853658534,
    "extraRate": 0,
    "longestInterpolationWords": 1,
    "longestInterpolationSeconds": 0
@@ -628,16 +628,16 @@
  "failures": [],
  "interpolations": [
   {
-   "startIndex": 518,
+   "startIndex": 519,
    "count": 1,
-   "start": 183.015,
-   "end": 183.665
+   "start": 183.515,
+   "end": 184.165
   },
   {
-   "startIndex": 2142,
+   "startIndex": 2125,
    "count": 1,
-   "start": 767.55,
-   "end": 767.55
+   "start": 762.115,
+   "end": 762.115
   }
  ],
  "changes": [
@@ -677,35 +677,19 @@
    "heard": [
     {
      "text": "twenty",
-     "start": 27.155,
-     "end": 27.365
+     "start": 27.21,
+     "end": 27.41
     },
     {
      "text": "four",
-     "start": 27.365,
-     "end": 27.575
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 90,
-   "spoken": 92,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P02",
-   "expected": [],
-   "heard": [
-    {
-     "text": "percent",
-     "start": 35.625,
-     "end": 35.945
+     "start": 27.41,
+     "end": 27.61
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 152,
+   "script": 153,
    "spoken": 155,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -716,14 +700,14 @@
    "heard": [
     {
      "text": "codec",
-     "start": 56.12,
-     "end": 56.52
+     "start": 56.62,
+     "end": 57.02
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 173,
+   "script": 174,
    "spoken": 176,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -734,14 +718,14 @@
    "heard": [
     {
      "text": "or",
-     "start": 63.54,
-     "end": 63.72
+     "start": 64.04,
+     "end": 64.22
     }
    ]
   },
   {
    "kind": "split",
-   "script": 295,
+   "script": 296,
    "spoken": 298,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -752,19 +736,19 @@
    "heard": [
     {
      "text": "chat,",
-     "start": 103.19,
-     "end": 103.63
+     "start": 103.69,
+     "end": 104.13
     },
     {
      "text": "GPT",
-     "start": 103.77,
-     "end": 104.27
+     "start": 104.27,
+     "end": 104.77
     }
    ]
   },
   {
    "kind": "split",
-   "script": 330,
+   "script": 331,
    "spoken": 334,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -775,19 +759,19 @@
    "heard": [
     {
      "text": "five",
-     "start": 116.585,
-     "end": 116.825
+     "start": 117.085,
+     "end": 117.325
     },
     {
      "text": "-hour",
-     "start": 116.825,
-     "end": 117.065
+     "start": 117.325,
+     "end": 117.565
     }
    ]
   },
   {
    "kind": "split",
-   "script": 338,
+   "script": 339,
    "spoken": 343,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -798,19 +782,19 @@
    "heard": [
     {
      "text": "five",
-     "start": 119.245,
-     "end": 119.485
+     "start": 119.745,
+     "end": 119.985
     },
     {
      "text": "hour",
-     "start": 119.485,
-     "end": 119.665
+     "start": 119.985,
+     "end": 120.165
     }
    ]
   },
   {
    "kind": "extra",
-   "script": 361,
+   "script": 362,
    "spoken": 367,
    "scriptCount": 0,
    "spokenCount": 1,
@@ -819,14 +803,14 @@
    "heard": [
     {
      "text": "They",
-     "start": 127.175,
-     "end": 127.415
+     "start": 127.675,
+     "end": 127.915
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 361,
+   "script": 362,
    "spoken": 368,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -837,14 +821,14 @@
    "heard": [
     {
      "text": "are",
-     "start": 127.415,
-     "end": 127.515
+     "start": 127.915,
+     "end": 128.015
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 382,
+   "script": 383,
    "spoken": 389,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -855,14 +839,14 @@
    "heard": [
     {
      "text": "Astro",
-     "start": 135.97,
-     "end": 136.45
+     "start": 136.47,
+     "end": 136.95
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 389,
+   "script": 390,
    "spoken": 396,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -873,14 +857,14 @@
    "heard": [
     {
      "text": "then",
-     "start": 138.475,
-     "end": 138.655
+     "start": 138.975,
+     "end": 139.155
     }
    ]
   },
   {
    "kind": "split",
-   "script": 465,
+   "script": 466,
    "spoken": 472,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -891,19 +875,19 @@
    "heard": [
     {
      "text": "lower",
-     "start": 163.765,
-     "end": 164.045
+     "start": 164.265,
+     "end": 164.545
     },
     {
      "text": "severity",
-     "start": 164.045,
-     "end": 164.505
+     "start": 164.545,
+     "end": 165.005
     }
    ]
   },
   {
    "kind": "missing",
-   "script": 518,
+   "script": 519,
    "spoken": 526,
    "scriptCount": 1,
    "spokenCount": 0,
@@ -915,7 +899,7 @@
   },
   {
    "kind": "split",
-   "script": 662,
+   "script": 663,
    "spoken": 669,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -926,19 +910,19 @@
    "heard": [
     {
      "text": "working",
-     "start": 236.075,
-     "end": 236.295
+     "start": 236.575,
+     "end": 236.795
     },
     {
      "text": "directory",
-     "start": 236.295,
-     "end": 236.775
+     "start": 236.795,
+     "end": 237.275
     }
    ]
   },
   {
    "kind": "split",
-   "script": 670,
+   "script": 671,
    "spoken": 678,
    "scriptCount": 1,
    "spokenCount": 4,
@@ -949,29 +933,29 @@
    "heard": [
     {
      "text": "skip",
-     "start": 238.555,
-     "end": 238.795
+     "start": 239.055,
+     "end": 239.295
     },
     {
      "text": "git",
-     "start": 238.795,
-     "end": 239.035
+     "start": 239.295,
+     "end": 239.535
     },
     {
      "text": "repo",
-     "start": 239.035,
-     "end": 239.395
+     "start": 239.535,
+     "end": 239.895
     },
     {
      "text": "check",
-     "start": 239.395,
-     "end": 239.635
+     "start": 239.895,
+     "end": 240.135
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 692,
+   "script": 693,
    "spoken": 703,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -982,14 +966,14 @@
    "heard": [
     {
      "text": "afterwards.",
-     "start": 246.335,
-     "end": 246.715
+     "start": 246.835,
+     "end": 247.215
     }
    ]
   },
   {
    "kind": "split",
-   "script": 725,
+   "script": 726,
    "spoken": 736,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1000,19 +984,19 @@
    "heard": [
     {
      "text": "default",
-     "start": 259.54,
-     "end": 259.98
+     "start": 260.04,
+     "end": 260.48
     },
     {
      "text": "permissions",
-     "start": 259.98,
-     "end": 260.46
+     "start": 260.48,
+     "end": 260.96
     }
    ]
   },
   {
    "kind": "merge",
-   "script": 732,
+   "script": 733,
    "spoken": 744,
    "scriptCount": 2,
    "spokenCount": 1,
@@ -1024,14 +1008,14 @@
    "heard": [
     {
      "text": "rawtoml",
-     "start": 262.46,
-     "end": 263.12
+     "start": 262.96,
+     "end": 263.62
     }
    ]
   },
   {
    "kind": "merge",
-   "script": 815,
+   "script": 816,
    "spoken": 826,
    "scriptCount": 2,
    "spokenCount": 1,
@@ -1043,14 +1027,14 @@
    "heard": [
     {
      "text": "checkmark.",
-     "start": 293.4,
-     "end": 293.88
+     "start": 293.9,
+     "end": 294.38
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 891,
+   "script": 892,
    "spoken": 901,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -1061,14 +1045,14 @@
    "heard": [
     {
      "text": "plane",
-     "start": 322.73,
-     "end": 323.07
+     "start": 323.23,
+     "end": 323.57
     }
    ]
   },
   {
    "kind": "split",
-   "script": 905,
+   "script": 906,
    "spoken": 915,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1079,19 +1063,19 @@
    "heard": [
     {
      "text": "run",
-     "start": 327.485,
-     "end": 327.805
+     "start": 327.985,
+     "end": 328.305
     },
     {
      "text": "streamed",
-     "start": 327.805,
-     "end": 328.445
+     "start": 328.305,
+     "end": 328.945
     }
    ]
   },
   {
    "kind": "split",
-   "script": 931,
+   "script": 932,
    "spoken": 942,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1102,19 +1086,19 @@
    "heard": [
     {
      "text": "item",
-     "start": 337.415,
-     "end": 337.755
+     "start": 337.915,
+     "end": 338.255
     },
     {
      "text": ".completed",
-     "start": 337.755,
-     "end": 338.695
+     "start": 338.255,
+     "end": 339.195
     }
    ]
   },
   {
    "kind": "split",
-   "script": 939,
+   "script": 940,
    "spoken": 951,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1125,19 +1109,19 @@
    "heard": [
     {
      "text": "turn",
-     "start": 341.19,
-     "end": 341.45
+     "start": 341.69,
+     "end": 341.95
     },
     {
      "text": ".completed",
-     "start": 341.45,
-     "end": 342.33
+     "start": 341.95,
+     "end": 342.83
     }
    ]
   },
   {
    "kind": "split",
-   "script": 943,
+   "script": 944,
    "spoken": 956,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1148,19 +1132,19 @@
    "heard": [
     {
      "text": "event",
-     "start": 343.19,
-     "end": 343.63
+     "start": 343.69,
+     "end": 344.13
     },
     {
      "text": ".usage",
-     "start": 343.63,
-     "end": 344.33
+     "start": 344.13,
+     "end": 344.83
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1068,
+   "script": 1069,
    "spoken": 1082,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -1171,14 +1155,14 @@
    "heard": [
     {
      "text": "turn",
-     "start": 387.155,
-     "end": 387.435
+     "start": 387.655,
+     "end": 387.935
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1126,
+   "script": 1127,
    "spoken": 1140,
    "scriptCount": 1,
    "spokenCount": 1,
@@ -1189,14 +1173,14 @@
    "heard": [
     {
      "text": "the",
-     "start": 406.805,
-     "end": 406.945
+     "start": 407.305,
+     "end": 407.445
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1144,
+   "script": 1145,
    "spoken": 1158,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1207,19 +1191,19 @@
    "heard": [
     {
      "text": "output",
-     "start": 413.43,
-     "end": 413.83
+     "start": 413.93,
+     "end": 414.33
     },
     {
      "text": "schema",
-     "start": 413.83,
-     "end": 414.23
+     "start": 414.33,
+     "end": 414.73
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1299,
+   "script": 1300,
    "spoken": 1314,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1230,19 +1214,19 @@
    "heard": [
     {
      "text": "in",
-     "start": 464.8,
-     "end": 464.96
+     "start": 465.3,
+     "end": 465.46
     },
     {
      "text": "-memory",
-     "start": 464.96,
-     "end": 465.34
+     "start": 465.46,
+     "end": 465.84
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1305,
+   "script": 1306,
    "spoken": 1321,
    "scriptCount": 1,
    "spokenCount": 2,
@@ -1253,470 +1237,20 @@
    "heard": [
     {
      "text": "resume",
-     "start": 467.35,
-     "end": 467.73
+     "start": 467.85,
+     "end": 468.19
     },
     {
      "text": "thread",
-     "start": 467.73,
-     "end": 468.13
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1326,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "So",
-     "start": 469.51,
-     "end": 469.61
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1327,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "that",
-     "start": 469.61,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1328,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "the",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1329,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "resume",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1330,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "thread",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1331,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "is",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1332,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "a",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1333,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "little",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1334,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "bit",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1335,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "more",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1336,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "than",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1337,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "the",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1338,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "resume",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1309,
-   "spoken": 1339,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "thread.",
-     "start": 469.67,
-     "end": 469.67
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1341,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "that",
-     "start": 469.67,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1342,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "the",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1343,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "resume",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1344,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "thread",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1345,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "is",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1346,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "a",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1347,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "little",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1348,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "bit",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1349,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "more",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1350,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "than",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1351,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "the",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1352,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "resume",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "extra",
-   "script": 1310,
-   "spoken": 1353,
-   "scriptCount": 0,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [],
-   "heard": [
-    {
-     "text": "thread.",
-     "start": 469.69,
-     "end": 469.69
-    }
-   ]
-  },
-  {
-   "kind": "replace",
-   "script": 1311,
-   "spoken": 1355,
-   "scriptCount": 1,
-   "spokenCount": 1,
-   "paragraph": "P31",
-   "expected": [
-    "diagnose"
-   ],
-   "heard": [
-    {
-     "text": "diagnosed",
-     "start": 469.821,
-     "end": 470.201
+     "start": 468.19,
+     "end": 468.59
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1337,
-   "spoken": 1381,
+   "script": 1340,
+   "spoken": 1356,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P31",
@@ -1726,20 +1260,20 @@
    "heard": [
     {
      "text": "codex",
-     "start": 480.395,
-     "end": 480.995
+     "start": 482.15,
+     "end": 482.63
     },
     {
      "text": ".resumeThread",
-     "start": 480.995,
-     "end": 481.975
+     "start": 482.63,
+     "end": 483.55
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1468,
-   "spoken": 1513,
+   "script": 1471,
+   "spoken": 1488,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P35",
@@ -1749,15 +1283,15 @@
    "heard": [
     {
      "text": "codec's",
-     "start": 525.935,
-     "end": 526.575
+     "start": 527.695,
+     "end": 528.335
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1472,
-   "spoken": 1517,
+   "script": 1475,
+   "spoken": 1492,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P35",
@@ -1767,20 +1301,20 @@
    "heard": [
     {
      "text": "Node",
-     "start": 528.035,
-     "end": 528.315
+     "start": 529.795,
+     "end": 530.075
     },
     {
      "text": ".js",
-     "start": 528.315,
-     "end": 528.775
+     "start": 530.075,
+     "end": 530.535
     }
    ]
   },
   {
    "kind": "extra",
-   "script": 1555,
-   "spoken": 1601,
+   "script": 1558,
+   "spoken": 1576,
    "scriptCount": 0,
    "spokenCount": 1,
    "paragraph": "P37",
@@ -1788,15 +1322,15 @@
    "heard": [
     {
      "text": "The",
-     "start": 560.585,
-     "end": 560.645
+     "start": 562.345,
+     "end": 562.405
     }
    ]
   },
   {
    "kind": "extra",
-   "script": 1556,
-   "spoken": 1603,
+   "script": 1559,
+   "spoken": 1578,
    "scriptCount": 0,
    "spokenCount": 1,
    "paragraph": "P37",
@@ -1804,15 +1338,15 @@
    "heard": [
     {
      "text": "price",
-     "start": 561.105,
-     "end": 561.505
+     "start": 562.865,
+     "end": 563.265
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1556,
-   "spoken": 1604,
+   "script": 1559,
+   "spoken": 1579,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P37",
@@ -1822,15 +1356,15 @@
    "heard": [
     {
      "text": "is",
-     "start": 561.505,
-     "end": 561.625
+     "start": 563.265,
+     "end": 563.385
     }
    ]
   },
   {
    "kind": "extra",
-   "script": 1564,
-   "spoken": 1612,
+   "script": 1567,
+   "spoken": 1587,
    "scriptCount": 0,
    "spokenCount": 1,
    "paragraph": "P37",
@@ -1838,15 +1372,15 @@
    "heard": [
     {
      "text": "token.",
-     "start": 564.965,
-     "end": 565.225
+     "start": 566.725,
+     "end": 566.985
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1567,
-   "spoken": 1616,
+   "script": 1570,
+   "spoken": 1591,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P37",
@@ -1856,15 +1390,15 @@
    "heard": [
     {
      "text": "cash",
-     "start": 566.515,
-     "end": 566.715
+     "start": 568.275,
+     "end": 568.475
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1605,
-   "spoken": 1654,
+   "script": 1608,
+   "spoken": 1629,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P38",
@@ -1874,20 +1408,20 @@
    "heard": [
     {
      "text": "Compute",
-     "start": 580.555,
-     "end": 581.075
+     "start": 582.315,
+     "end": 582.835
     },
     {
      "text": "-intensive",
-     "start": 581.075,
-     "end": 581.535
+     "start": 582.835,
+     "end": 583.295
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1773,
-   "spoken": 1823,
+   "script": 1776,
+   "spoken": 1798,
    "scriptCount": 1,
    "spokenCount": 3,
    "paragraph": "P43",
@@ -1897,25 +1431,25 @@
    "heard": [
     {
      "text": "day",
-     "start": 639.99,
-     "end": 640.19
+     "start": 641.75,
+     "end": 641.97
     },
     {
-     "text": "to",
-     "start": 640.19,
-     "end": 640.35
+     "text": "-to",
+     "start": 641.97,
+     "end": 642.13
     },
     {
-     "text": "day",
-     "start": 640.35,
-     "end": 640.51
+     "text": "-day",
+     "start": 642.13,
+     "end": 642.25
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1863,
-   "spoken": 1915,
+   "script": 1866,
+   "spoken": 1890,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P45",
@@ -1925,15 +1459,15 @@
    "heard": [
     {
      "text": "Add",
-     "start": 669.44,
-     "end": 669.86
+     "start": 671.2,
+     "end": 671.62
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1890,
-   "spoken": 1942,
+   "script": 1893,
+   "spoken": 1917,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P45",
@@ -1943,20 +1477,20 @@
    "heard": [
     {
      "text": "add",
-     "start": 680.63,
-     "end": 680.91
+     "start": 682.39,
+     "end": 682.67
     },
     {
      "text": "-on",
-     "start": 680.91,
-     "end": 681.13
+     "start": 682.67,
+     "end": 682.89
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 2013,
-   "spoken": 2066,
+   "script": 2016,
+   "spoken": 2041,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P47",
@@ -1966,15 +1500,15 @@
    "heard": [
     {
      "text": "recognize",
-     "start": 723.405,
-     "end": 723.885
+     "start": 725.165,
+     "end": 725.645
     }
    ]
   },
   {
    "kind": "split",
-   "script": 2018,
-   "spoken": 2071,
+   "script": 2021,
+   "spoken": 2046,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P47",
@@ -1984,20 +1518,20 @@
    "heard": [
     {
      "text": "long",
-     "start": 725.445,
-     "end": 725.705
+     "start": 727.205,
+     "end": 727.465
     },
     {
      "text": "-running",
-     "start": 725.705,
-     "end": 725.945
+     "start": 727.465,
+     "end": 727.705
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 2084,
-   "spoken": 2138,
+   "script": 2087,
+   "spoken": 2113,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P48",
@@ -2007,68 +1541,81 @@
    "heard": [
     {
      "text": "root",
-     "start": 747.675,
-     "end": 747.855
-    }
-   ]
-  },
-  {
-   "kind": "split",
-   "script": 2126,
-   "spoken": 2180,
-   "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P49",
-   "expected": [
-    "runStreamed(),"
-   ],
-   "heard": [
-    {
-     "text": "run",
-     "start": 761.69,
-     "end": 761.97
-    },
-    {
-     "text": "streamed",
-     "start": 761.97,
-     "end": 762.51
+     "start": 749.435,
+     "end": 749.615
     }
    ]
   },
   {
    "kind": "missing",
-   "script": 2142,
-   "spoken": 2197,
+   "script": 2125,
+   "spoken": 2151,
    "scriptCount": 1,
    "spokenCount": 0,
    "paragraph": "P49",
    "expected": [
-    "night"
+    "README's"
    ],
    "heard": []
   },
   {
    "kind": "replace",
-   "script": 2143,
-   "spoken": 2197,
+   "script": 2126,
+   "spoken": 2151,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P49",
    "expected": [
-    "train"
+    "diagnose"
    ],
    "heard": [
     {
-     "text": "nitrane",
-     "start": 767.55,
-     "end": 768.07
+     "text": "readmisdiagnose",
+     "start": 762.115,
+     "end": 763.055
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 2131,
+   "spoken": 2156,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P49",
+   "expected": [
+    "log"
+   ],
+   "heard": [
+    {
+     "text": "logevent",
+     "start": 764.975,
+     "end": 765.515
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 2132,
+   "spoken": 2157,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P49",
+   "expected": [
+    "event.usage"
+   ],
+   "heard": [
+    {
+     "text": ".usage",
+     "start": 765.515,
+     "end": 766.255
     }
    ]
   },
   {
    "kind": "split",
    "script": 2158,
-   "spoken": 2212,
+   "spoken": 2183,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P49",
@@ -2078,20 +1625,20 @@
    "heard": [
     {
      "text": "output",
-     "start": 772.48,
-     "end": 772.76
+     "start": 773.87,
+     "end": 774.19
     },
     {
      "text": "schema",
-     "start": 772.76,
-     "end": 773.22
+     "start": 774.19,
+     "end": 774.61
     }
    ]
   },
   {
    "kind": "split",
    "script": 2160,
-   "spoken": 2215,
+   "spoken": 2186,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P49",
@@ -2101,13 +1648,13 @@
    "heard": [
     {
      "text": "resume",
-     "start": 773.48,
-     "end": 773.82
+     "start": 775.095,
+     "end": 775.455
     },
     {
      "text": "thread",
-     "start": 773.82,
-     "end": 774.1
+     "start": 775.455,
+     "end": 775.715
     }
    ]
   }
@@ -2120,7 +1667,7 @@
   "In OpenAI's own evaluation, GPT-6.3 Astra in persistent mode was given up to twenty-four hours per problem.",
   "On a set of difficult math research problems, it scored 78.5%, up from 67.3% at max effort.",
   "That extra time is real.",
-  "So is the bill it can run up.",
+  "A long run can eat into your shared allowance.",
   "So let's draw that overnight run as an Illustration: a subway line, with a terminal running beside it.",
   "Every terminal you'll see in this video is part of that Illustration.",
   "The stops are Security, Meter, Gate, Transfer, and Freight.",
@@ -2219,7 +1766,7 @@
   "Instead, you split it at a transfer station.",
   "The README says threads are persisted in the .codex sessions folder in your home directory.",
   "And it spells out the recovery: \"If you lose the in-memory Thread object, reconstruct it with resumeThread() and keep going.\"",
-  "So the diagnose turn runs, passes the gate, and stops.",
+  "In this Illustration, our script pauses after the diagnosis passes the gate.",
   "You save the thread ID, and the README's example reads a saved ID from CODEX_THREAD_ID.",
   "Later, you call codex.resumeThread() with that ID to get the thread back.",
   "Then you call run on it with the next prompt: implement the fix.",
@@ -2281,7 +1828,7 @@
   "If you only remember a single thing, or you've got a few minutes before work, do this.",
   "Open Settings, then Usage, and check what's left in each window, along with the reset time.",
   "Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes.",
-  "That reading tells you more about your own night train than any average.",
+  "That log shows usage for the turn you just finished.",
   "The gate and the transfer come next.",
   "They borrow the README's outputSchema and resumeThread examples, inside a route that is this video's own design.",
   "And before you press Enter on a long persistent run, ask yourself this.",

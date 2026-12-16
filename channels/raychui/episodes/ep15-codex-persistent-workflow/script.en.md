@@ -1,4 +1,4 @@
-# script.en.md｜第 15 期 Codex Persistent Mode Without Draining Your Shared Limit（v2 返修稿）
+# script.en.md｜第 15 期 Codex Persistent Mode Without Draining Your Shared Limit（v3 终版）
 
 口播全文与 `runs/ep15-codex-persistent-workflow/voiceover.txt` 逐段一致（段间空一行，第 N 段 = PN）。每段先写中文朗读意图，`text` 块只放要念的英文，画面提示写在块外，只写内容不写位置与颜色。所有终端、设置页与线路图演示都是示意（Illustration）。S01/S02 只做无引号转述、不做剪报（无头浏览器 403），直接引语只取 S03/S05。片尾不写结束语，交固定 outro。
 
@@ -16,13 +16,13 @@ Codex persistent mode lets a single request run for hours, sometimes for more th
 
 ## P02
 
-朗读意图：官方数字逐个落地：24 小时、78.5% 对 67.3% 一字一顿，两数之间换气；末两句短促对称。
+朗读意图：官方数字逐个落地：24 小时、78.5% 对 67.3% 一字一顿，两数之间换气；末两句短促对称，末句落在共享额度（不说账单）。
 
 ```text
-Here's the official picture. In OpenAI's own evaluation, GPT-6.3 Astra in persistent mode was given up to twenty-four hours per problem. On a set of difficult math research problems, it scored 78.5%, up from 67.3% at max effort. That extra time is real. So is the bill it can run up.
+Here's the official picture. In OpenAI's own evaluation, GPT-6.3 Astra in persistent mode was given up to twenty-four hours per problem. On a set of difficult math research problems, it scored 78.5%, up from 67.3% at max effort. That extra time is real. A long run can eat into your shared allowance.
 ```
 
-画面：手写记分卡：up to 24 hours / 78.5% vs 67.3% (max effort)，钉来源名牌 openai.com · Introducing GPT-6.3 Astra（S01 无头浏览器 403，不做剪报，改手写 + 名牌）。
+画面：手写记分卡：up to 24 hours / 78.5% vs 67.3% (max effort)，钉来源名牌 openai.com · Introducing GPT-6.3 Astra（S01 无头浏览器 403，不做剪报，改手写 + 名牌）；末句配储值卡表盘下降。
 
 ## P03
 
@@ -318,13 +318,13 @@ The README says threads are persisted in the .codex sessions folder in your home
 
 ## P31
 
-朗读意图：三步动作：诊断停车；读出存好的 CODEX_THREAD_ID；resumeThread 取回 thread，再单独 run 下一句。
+朗读意图：首句念出 In this Illustration（自写脚本在诊断过闸后暂停，不是 SDK 自动停）；再三步：读出存好的 CODEX_THREAD_ID；resumeThread 取回 thread，再单独 run 下一句。
 
 ```text
-So the diagnose turn runs, passes the gate, and stops. You save the thread ID, and the README's example reads a saved ID from CODEX_THREAD_ID. Later, you call codex.resumeThread() with that ID to get the thread back. Then you call run on it with the next prompt: implement the fix.
+In this Illustration, our script pauses after the diagnosis passes the gate. You save the thread ID, and the README's example reads a saved ID from CODEX_THREAD_ID. Later, you call codex.resumeThread() with that ID to get the thread back. Then you call run on it with the next prompt: implement the fix.
 ```
 
-画面：终端（Illustration）：const savedThreadId = process.env.CODEX_THREAD_ID → codex.resumeThread(savedThreadId) → thread.run("Implement the fix")。
+画面：终端（角标 Illustration）：脚本打印 diagnosis passed gate → paused；随后 const savedThreadId = process.env.CODEX_THREAD_ID → codex.resumeThread(savedThreadId) → thread.run("Implement the fix")。
 
 ## P32
 
@@ -504,13 +504,13 @@ So the honest split looks like this. If your Codex work is short and occasional,
 
 ## P49
 
-朗读意图：减法兜底：两个动作，口吻像清单；末句说明借用 README 的 outputSchema / resumeThread 示例，整条路线是本片示意设计。
+朗读意图：减法兜底：两个动作，口吻像清单；第三句只说这条日志记的是刚跑完那一回合的用量；末句说明借用 README 的 outputSchema / resumeThread 示例，整条路线是本片示意设计。
 
 ```text
-If you only remember a single thing, or you've got a few minutes before work, do this. Open Settings, then Usage, and check what's left in each window, along with the reset time. Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes. That reading tells you more about your own night train than any average. The gate and the transfer come next. They borrow the README's outputSchema and resumeThread examples, inside a route that is this video's own design.
+If you only remember a single thing, or you've got a few minutes before work, do this. Open Settings, then Usage, and check what's left in each window, along with the reset time. Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes. That log shows usage for the turn you just finished. The gate and the transfer come next. They borrow the README's outputSchema and resumeThread examples, inside a route that is this video's own design.
 ```
 
-画面：手帐便签：① Settings → Usage ② runStreamed + log event.usage，小炸逐条打勾；底注 route = our Illustration。
+画面：手帐便签：① Settings → Usage ② runStreamed + log event.usage，小炸逐条打勾；usage 行旁注 this turn only；底注 route = our Illustration。
 
 ## P50
 

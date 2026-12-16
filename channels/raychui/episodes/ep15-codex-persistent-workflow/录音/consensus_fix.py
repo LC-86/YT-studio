@@ -1,4 +1,4 @@
-"""第 15 期 v2 逐词时间表第三步：两遍对齐后，个别连读词界仍漂 0.1 秒以上。
+"""第 15 期逐词时间表第三步（v2 起用，v3 改为锚点相对偏移）：两遍对齐后，个别连读词界仍漂 0.1 秒以上。
 对这些词界在原轨上用 6 种不同切窗（前 1.0–3.0 秒、后 1.0–2.5 秒，前垫 0.6 秒静音）各独立转写一次，取中位数写回
 $RAYCHUI_TMP/ep15-narration/final/transcript.json，再重跑 finalize.py。只改下表登记的词界，可重复执行。
 
@@ -17,22 +17,37 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import finalize as fz  # noqa: E402
 
-# (词, 大致时刻, 字段, 新值)；词界两侧一起改，保持相邻词首尾相接
+# v3 起改为「按词序列定位锚点 + 相对锚点起点的偏移」，整轨因前面段落重配而平移时仍然适用（音频本身未变）。
+# (词序列, 锚点下标, 目标下标, 字段, 相对锚点起点的秒数)。锚点起点取 data/words.json（停顿处已按电平校准的声学起点，
+# 两个锚点前面都有 ≥0.1 秒停顿），不取转写里的 Whisper 起点。偏移由 v2 实测值换算：
+#   decide 起 825.66、词界 826.07 → +0.41；Overnight 起 630.08、with 起 630.54 → +0.46
 FIXES = [
-    ("decide", 825.8, "end", 826.07), ("where", 826.0, "start", 826.07),
-    ("with", 630.5, "start", 630.54),
+    (("decide", "where", "it", "stops"), 0, 0, "end", 0.41),
+    (("decide", "where", "it", "stops"), 0, 1, "start", 0.41),
+    (("overnight", "with", "nobody"), 0, 0, "end", 0.46),
+    (("overnight", "with", "nobody"), 0, 1, "start", 0.46),
 ]
+
+
+def norm(s):
+    return s.strip(".,!?:;\"”").lower()
 
 
 def main():
     path = fz.WORK / "transcript.json"
     d = json.loads(path.read_text())
     ws = d["words"]
-    for text, near, field, value in FIXES:
-        hits = [w for w in ws if w["text"].strip(".,!?\"”").lower() == text and abs(w["start"] - near) < 0.6]
-        assert len(hits) == 1, (text, near, hits)
-        w = hits[0]
-        print(text, field, w[field], "→", value)
+    toks = [norm(w["text"]) for w in ws]
+    cal = fz.flat(fz.SRC / "data/words.json")
+    ctoks = [norm(w["text"]) for w in cal]
+    for seq, a, b, field, off in FIXES:
+        hits = [i for i in range(len(toks) - len(seq) + 1) if tuple(toks[i:i + len(seq)]) == seq]
+        assert len(hits) == 1, (seq, hits)
+        chits = [i for i in range(len(ctoks) - len(seq) + 1) if tuple(ctoks[i:i + len(seq)]) == seq]
+        assert len(chits) == 1, (seq, chits)
+        anchor, w = cal[chits[0] + a], ws[hits[0] + b]
+        value = round(anchor["start"] + off, 3)
+        print(seq[b], field, w[field], "→", value)
         w[field] = value
         assert w["start"] < w["end"], w
     path.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")

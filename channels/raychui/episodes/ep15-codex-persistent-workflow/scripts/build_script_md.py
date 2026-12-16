@@ -17,8 +17,8 @@ B = {1: 'B1 前 60 秒', 4: 'B2 念头先行：全家共用一张储值卡', 11:
 I = {
     1: ('第一句直接念出 Codex persistent mode，第二句落套餐范围（Plus、Pro、Business）与 shared usage limits，第三句点痛：通宵跑完可能把明天的思考额度刷空。',
         '第 0 帧：米白手帐纸左侧手绘地铁线路图轮廓（5 站未点亮），起点站牌 Codex persistent mode；底部一张储值卡写 Plus / Pro / Business，两个表盘 5h / Weekly。右侧写实 macOS 黑框终端（角标 Illustration）空闲光标。'),
-    2: ('官方数字逐个落地：24 小时、78.5% 对 67.3% 一字一顿，两数之间换气；末两句短促对称。',
-        '手写记分卡：up to 24 hours / 78.5% vs 67.3% (max effort)，钉来源名牌 openai.com · Introducing GPT-6.3 Astra（S01 无头浏览器 403，不做剪报，改手写 + 名牌）。'),
+    2: ('官方数字逐个落地：24 小时、78.5% 对 67.3% 一字一顿，两数之间换气；末两句短促对称，末句落在共享额度（不说账单）。',
+        '手写记分卡：up to 24 hours / 78.5% vs 67.3% (max effort)，钉来源名牌 openai.com · Introducing GPT-6.3 Astra（S01 无头浏览器 403，不做剪报，改手写 + 名牌）；末句配储值卡表盘下降。'),
     3: ('先声明线路图与终端都是 Illustration；报站名像报站；交代持久模式在 Codex 设置里打开，五站是我们自己设计的检查点，不会替你按预算停车。',
         '线路图（角标 Illustration）5 个站牌依次写出 Security / Meter / Gate / Transfer / Freight；旁边手绘开关 Settings → Persistent mode；站牌旁小字 checkpoints we designed。'),
     4: ('讲故事口吻，比喻开场：全家共用一张储值卡。', '一家人轮流刷同一张卡；夜里一列无人驾驶列车刷卡出站，绕圈。'),
@@ -59,8 +59,8 @@ I = {
     29: ('报站 Transfer；给一次花钱前检查的机会，不承诺保住座位；末句给做法。',
         'Transfer 站亮起；长车拆成两段，中间画换乘站台。'),
     30: ('先转述 sessions 位置，再逐字念 resumeThread 引语。', 'S03 剪报红框圈出 If you lose the in-memory Thread object, reconstruct it with resumeThread() and keep going.；旁注 ~/.codex/sessions。'),
-    31: ('三步动作：诊断停车；读出存好的 CODEX_THREAD_ID；resumeThread 取回 thread，再单独 run 下一句。',
-        '终端（Illustration）：const savedThreadId = process.env.CODEX_THREAD_ID → codex.resumeThread(savedThreadId) → thread.run("Implement the fix")。'),
+    31: ('首句念出 In this Illustration（自写脚本在诊断过闸后暂停，不是 SDK 自动停）；再三步：读出存好的 CODEX_THREAD_ID；resumeThread 取回 thread，再单独 run 下一句。',
+        '终端（角标 Illustration）：脚本打印 diagnosis passed gate → paused；随后 const savedThreadId = process.env.CODEX_THREAD_ID → codex.resumeThread(savedThreadId) → thread.run("Implement the fix")。'),
     32: ('先问后答；换乘就是检查点；末句落在「值不值这张票」。', '站台长椅上小炸翻看计划卡和 usage 日志。'),
     33: ('回扣主案例：拆开后 verify 前多一个检查点，不保证预留额度。',
         'verify 车厢前画检查站台：测试结果 + Settings → Usage 两张卡，旁注 go on?'),
@@ -88,14 +88,14 @@ I = {
         '储值卡另一面翻过来：most people: no extra waits / 3x Astra usage / Instant still open；钉 openai.com、help.openai.com 名牌。'),
     47: ('发起者也不是反对共享：转述（无引号）他的条件与认可成本，末句点出他真正担心的。', 'S05 剪报相应段落（只圈 C788 一句作画面参考，不念成引语）。'),
     48: ('诚实分流：轻用户 vs 长会话重度用户。', 'Y 形分叉两边分别写 Short & occasional → shared card fine / Long agent sessions → use the route。'),
-    49: ('减法兜底：两个动作，口吻像清单；末句说明借用 README 的 outputSchema / resumeThread 示例，整条路线是本片示意设计。',
-        '手帐便签：① Settings → Usage ② runStreamed + log event.usage，小炸逐条打勾；底注 route = our Illustration。'),
+    49: ('减法兜底：两个动作，口吻像清单；第三句只说这条日志记的是刚跑完那一回合的用量；末句说明借用 README 的 outputSchema / resumeThread 示例，整条路线是本片示意设计。',
+        '手帐便签：① Settings → Usage ② runStreamed + log event.usage，小炸逐条打勾；usage 行旁注 this turn only；底注 route = our Illustration。'),
     50: ('按回车前问两问；末句给动作：加闸、拆段、提前定好检查点。',
         '回车键上方两张问题卡；答 no → 指向 Gate 与 Transfer 站。'),
     51: ('回到储值卡和夜车，整条线跑一遍（Illustration）；末句：长跑之前先定停车点和验证方式，放慢收住。之后交固定 outro。',
         '镜头拉回整张手帐：五站全亮，夜车按站运行，储值卡表盘仍有余量；小炸跳到前景交接固定结束语。'),
 }
-out = ['# script.en.md｜第 15 期 Codex Persistent Mode Without Draining Your Shared Limit（v2 返修稿）', '',
+out = ['# script.en.md｜第 15 期 Codex Persistent Mode Without Draining Your Shared Limit（v3 终版）', '',
        '口播全文与 `runs/ep15-codex-persistent-workflow/voiceover.txt` 逐段一致（段间空一行，第 N 段 = PN）。每段先写中文朗读意图，`text` 块只放要念的英文，画面提示写在块外，只写内容不写位置与颜色。所有终端、设置页与线路图演示都是示意（Illustration）。S01/S02 只做无引号转述、不做剪报（无头浏览器 403），直接引语只取 S03/S05。片尾不写结束语，交固定 outro。', '']
 for n, p in enumerate(paras, 1):
     if n in B:
