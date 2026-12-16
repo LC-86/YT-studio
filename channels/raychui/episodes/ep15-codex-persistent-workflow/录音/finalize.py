@@ -178,6 +178,10 @@ SPECIALS = [
     ("SDK", ["s d k"]),
     ("ID", ["i d"]),
     ("ok", ["okay"]),
+    (":root", ["colon root"]),
+    ("TOML", ["tommel", "tom l", "toml"]),
+    ("configOverrides", ["config overrides"]),
+    ("action_required", ["action required"]),
 ]
 
 
@@ -286,6 +290,16 @@ def acoustic_edges(lv: np.ndarray, w: dict, prev: dict | None, nxt: dict | None)
 def spot(words: list[dict], i0: int, label: str, lv: np.ndarray) -> tuple[str, float]:
     seg = words[i0:i0 + 10]
     a, b = max(0.0, seg[0]["start"] - 1.0), seg[-1]["end"] + 1.0
+    # v2：切点挪到窗口外最近的真实停顿（相邻词间隔 ≥0.12 秒，与 refine_transcript.py 同一原则），
+    # 避免从前一个词中间切开把首词起点带偏（v2 实测：从 Overnight 中间切，with 起点被写早 0.24 秒）。
+    for g in range(i0, max(0, i0 - 12), -1):
+        if g == 0 or words[g]["start"] - words[g - 1]["end"] >= 0.12:
+            a = (words[g - 1]["end"] + words[g]["start"]) / 2 if g else 0.0
+            break
+    for g in range(i0 + 9, min(len(words) - 1, i0 + 21)):
+        if words[g + 1]["start"] - words[g]["end"] >= 0.12:
+            b = (words[g]["end"] + words[g + 1]["start"]) / 2
+            break
     heard = clip_transcribe(a, b, f"spot-{label}")
     raw = WORK / f"spot-{label}-raw.json"
     raw.write_text(json.dumps(dict(words=[dict(text=x["word"].strip(), start=x["start"], end=x["end"]) for x in heard])))

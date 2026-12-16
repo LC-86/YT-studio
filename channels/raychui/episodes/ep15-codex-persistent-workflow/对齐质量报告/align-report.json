@@ -1,25 +1,25 @@
 {
  "metrics": {
-  "words": 2178,
-  "transcriptWords": 2206,
-  "missing": 0,
-  "replaced": 10,
-  "extra": 1,
-  "missingRate": 0,
-  "replacedRate": 0.004591368227731864,
-  "extraRate": 0.00045330915684496827,
-  "longestInterpolationWords": 0,
-  "longestInterpolationSeconds": 0
+  "words": 2330,
+  "transcriptWords": 2386,
+  "missing": 2,
+  "replaced": 17,
+  "extra": 32,
+  "missingRate": 0.0008583690987124463,
+  "replacedRate": 0.007296137339055794,
+  "extraRate": 0.013411567476948869,
+  "longestInterpolationWords": 1,
+  "longestInterpolationSeconds": 0.6500000000000057
  },
  "byParagraph": [
   {
    "id": "P01",
-   "words": 51,
+   "words": 55,
    "missing": 0,
-   "replaced": 1,
+   "replaced": 0,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0.0196078431372549,
+   "replacedRate": 0,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
@@ -38,12 +38,12 @@
   },
   {
    "id": "P03",
-   "words": 52,
+   "words": 85,
    "missing": 0,
-   "replaced": 0,
+   "replaced": 2,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0,
+   "replacedRate": 0.023529411764705882,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
@@ -74,7 +74,7 @@
   },
   {
    "id": "P06",
-   "words": 44,
+   "words": 40,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -86,13 +86,13 @@
   },
   {
    "id": "P07",
-   "words": 53,
+   "words": 57,
    "missing": 0,
-   "replaced": 0,
-   "extra": 0,
+   "replaced": 1,
+   "extra": 1,
    "missingRate": 0,
-   "replacedRate": 0,
-   "extraRate": 0,
+   "replacedRate": 0.017543859649122806,
+   "extraRate": 0.017543859649122806,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
@@ -135,14 +135,14 @@
   {
    "id": "P11",
    "words": 48,
-   "missing": 0,
+   "missing": 1,
    "replaced": 0,
    "extra": 0,
-   "missingRate": 0,
+   "missingRate": 0.020833333333333332,
    "replacedRate": 0,
    "extraRate": 0,
-   "longestInterpolationWords": 0,
-   "longestInterpolationSeconds": 0
+   "longestInterpolationWords": 1,
+   "longestInterpolationSeconds": 0.6500000000000057
   },
   {
    "id": "P12",
@@ -182,19 +182,19 @@
   },
   {
    "id": "P15",
-   "words": 22,
+   "words": 20,
    "missing": 0,
-   "replaced": 0,
+   "replaced": 1,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0,
+   "replacedRate": 0.05,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
   {
    "id": "P16",
-   "words": 53,
+   "words": 61,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -278,19 +278,19 @@
   },
   {
    "id": "P23",
-   "words": 40,
+   "words": 38,
    "missing": 0,
-   "replaced": 1,
+   "replaced": 0,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0.025,
+   "replacedRate": 0,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
   {
    "id": "P24",
-   "words": 35,
+   "words": 36,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -302,7 +302,7 @@
   },
   {
    "id": "P25",
-   "words": 53,
+   "words": 57,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -326,19 +326,19 @@
   },
   {
    "id": "P27",
-   "words": 48,
+   "words": 56,
    "missing": 0,
-   "replaced": 0,
+   "replaced": 1,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0,
+   "replacedRate": 0.017857142857142856,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
   {
    "id": "P28",
-   "words": 45,
+   "words": 63,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -350,7 +350,7 @@
   },
   {
    "id": "P29",
-   "words": 32,
+   "words": 38,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -374,13 +374,13 @@
   },
   {
    "id": "P31",
-   "words": 39,
+   "words": 50,
    "missing": 0,
-   "replaced": 0,
-   "extra": 0,
+   "replaced": 1,
+   "extra": 27,
    "missingRate": 0,
-   "replacedRate": 0,
-   "extraRate": 0,
+   "replacedRate": 0.02,
+   "extraRate": 0.54,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
@@ -398,7 +398,7 @@
   },
   {
    "id": "P33",
-   "words": 35,
+   "words": 39,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -434,7 +434,7 @@
   },
   {
    "id": "P36",
-   "words": 41,
+   "words": 51,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -446,19 +446,19 @@
   },
   {
    "id": "P37",
-   "words": 46,
+   "words": 43,
    "missing": 0,
-   "replaced": 0,
-   "extra": 0,
+   "replaced": 2,
+   "extra": 3,
    "missingRate": 0,
-   "replacedRate": 0,
-   "extraRate": 0,
+   "replacedRate": 0.046511627906976744,
+   "extraRate": 0.06976744186046512,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
   {
    "id": "P38",
-   "words": 25,
+   "words": 43,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -470,7 +470,7 @@
   },
   {
    "id": "P39",
-   "words": 28,
+   "words": 23,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -506,7 +506,7 @@
   },
   {
    "id": "P42",
-   "words": 69,
+   "words": 71,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -530,7 +530,7 @@
   },
   {
    "id": "P44",
-   "words": 42,
+   "words": 49,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -542,19 +542,19 @@
   },
   {
    "id": "P45",
-   "words": 52,
+   "words": 59,
    "missing": 0,
-   "replaced": 0,
+   "replaced": 1,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0,
+   "replacedRate": 0.01694915254237288,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   },
   {
    "id": "P46",
-   "words": 63,
+   "words": 71,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -590,19 +590,19 @@
   },
   {
    "id": "P49",
-   "words": 77,
-   "missing": 0,
-   "replaced": 0,
+   "words": 85,
+   "missing": 1,
+   "replaced": 1,
    "extra": 0,
-   "missingRate": 0,
-   "replacedRate": 0,
+   "missingRate": 0.011764705882352941,
+   "replacedRate": 0.011764705882352941,
    "extraRate": 0,
-   "longestInterpolationWords": 0,
+   "longestInterpolationWords": 1,
    "longestInterpolationSeconds": 0
   },
   {
    "id": "P50",
-   "words": 63,
+   "words": 64,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -614,42 +614,60 @@
   },
   {
    "id": "P51",
-   "words": 89,
+   "words": 95,
    "missing": 0,
-   "replaced": 1,
+   "replaced": 0,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0.011235955056179775,
+   "replacedRate": 0,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
   }
  ],
  "failures": [],
- "interpolations": [],
+ "interpolations": [
+  {
+   "startIndex": 518,
+   "count": 1,
+   "start": 183.015,
+   "end": 183.665
+  },
+  {
+   "startIndex": 2142,
+   "count": 1,
+   "start": 767.55,
+   "end": 767.55
+  }
+ ],
  "changes": [
   {
-   "kind": "replace",
-   "script": 21,
-   "spoken": 21,
+   "kind": "split",
+   "script": 28,
+   "spoken": 28,
    "scriptCount": 1,
-   "spokenCount": 1,
+   "spokenCount": 2,
    "paragraph": "P01",
    "expected": [
-    "Codex"
+    "ChatGPT"
    ],
    "heard": [
     {
-     "text": "codecs",
-     "start": 7.48,
-     "end": 7.94
+     "text": "chat",
+     "start": 9.94,
+     "end": 10.18
+    },
+    {
+     "text": "GPT",
+     "start": 10.18,
+     "end": 10.68
     }
    ]
   },
   {
    "kind": "split",
-   "script": 68,
-   "spoken": 68,
+   "script": 72,
+   "spoken": 73,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P02",
@@ -659,20 +677,20 @@
    "heard": [
     {
      "text": "twenty",
-     "start": 26.415,
-     "end": 26.625
+     "start": 27.155,
+     "end": 27.365
     },
     {
      "text": "four",
-     "start": 26.625,
-     "end": 26.835
+     "start": 27.365,
+     "end": 27.575
     }
    ]
   },
   {
    "kind": "extra",
-   "script": 86,
-   "spoken": 87,
+   "script": 90,
+   "spoken": 92,
    "scriptCount": 0,
    "spokenCount": 1,
    "paragraph": "P02",
@@ -680,61 +698,154 @@
    "heard": [
     {
      "text": "percent",
-     "start": 34.885,
-     "end": 35.205
-    }
-   ]
-  },
-  {
-   "kind": "split",
-   "script": 297,
-   "spoken": 299,
-   "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P07",
-   "expected": [
-    "five-hour"
-   ],
-   "heard": [
-    {
-     "text": "five",
-     "start": 107.63,
-     "end": 107.87
-    },
-    {
-     "text": "-hour",
-     "start": 107.87,
-     "end": 108.09
-    }
-   ]
-  },
-  {
-   "kind": "split",
-   "script": 305,
-   "spoken": 308,
-   "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P07",
-   "expected": [
-    "five-hour"
-   ],
-   "heard": [
-    {
-     "text": "five",
-     "start": 110.61,
-     "end": 110.83
-    },
-    {
-     "text": "hour",
-     "start": 110.83,
-     "end": 111.01
+     "start": 35.625,
+     "end": 35.945
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 345,
-   "spoken": 349,
+   "script": 152,
+   "spoken": 155,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P03",
+   "expected": [
+    "Codex"
+   ],
+   "heard": [
+    {
+     "text": "codec",
+     "start": 56.12,
+     "end": 56.52
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 173,
+   "spoken": 176,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P03",
+   "expected": [
+    "a"
+   ],
+   "heard": [
+    {
+     "text": "or",
+     "start": 63.54,
+     "end": 63.72
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 295,
+   "spoken": 298,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P06",
+   "expected": [
+    "ChatGPT"
+   ],
+   "heard": [
+    {
+     "text": "chat,",
+     "start": 103.19,
+     "end": 103.63
+    },
+    {
+     "text": "GPT",
+     "start": 103.77,
+     "end": 104.27
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 330,
+   "spoken": 334,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P07",
+   "expected": [
+    "five-hour"
+   ],
+   "heard": [
+    {
+     "text": "five",
+     "start": 116.585,
+     "end": 116.825
+    },
+    {
+     "text": "-hour",
+     "start": 116.825,
+     "end": 117.065
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 338,
+   "spoken": 343,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P07",
+   "expected": [
+    "five-hour"
+   ],
+   "heard": [
+    {
+     "text": "five",
+     "start": 119.245,
+     "end": 119.485
+    },
+    {
+     "text": "hour",
+     "start": 119.485,
+     "end": 119.665
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 361,
+   "spoken": 367,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P07",
+   "expected": [],
+   "heard": [
+    {
+     "text": "They",
+     "start": 127.175,
+     "end": 127.415
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 361,
+   "spoken": 368,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P07",
+   "expected": [
+    "They're"
+   ],
+   "heard": [
+    {
+     "text": "are",
+     "start": 127.415,
+     "end": 127.515
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 382,
+   "spoken": 389,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P08",
@@ -744,15 +855,15 @@
    "heard": [
     {
      "text": "Astro",
-     "start": 125.645,
-     "end": 126.125
+     "start": 135.97,
+     "end": 136.45
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 352,
-   "spoken": 356,
+   "script": 389,
+   "spoken": 396,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P08",
@@ -762,15 +873,15 @@
    "heard": [
     {
      "text": "then",
-     "start": 128.155,
-     "end": 128.315
+     "start": 138.475,
+     "end": 138.655
     }
    ]
   },
   {
    "kind": "split",
-   "script": 428,
-   "spoken": 432,
+   "script": 465,
+   "spoken": 472,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P09",
@@ -780,20 +891,32 @@
    "heard": [
     {
      "text": "lower",
-     "start": 153.445,
-     "end": 153.725
+     "start": 163.765,
+     "end": 164.045
     },
     {
      "text": "severity",
-     "start": 153.725,
-     "end": 154.205
+     "start": 164.045,
+     "end": 164.505
     }
    ]
   },
   {
+   "kind": "missing",
+   "script": 518,
+   "spoken": 526,
+   "scriptCount": 1,
+   "spokenCount": 0,
+   "paragraph": "P11",
+   "expected": [
+    "verify."
+   ],
+   "heard": []
+  },
+  {
    "kind": "split",
-   "script": 625,
-   "spoken": 630,
+   "script": 662,
+   "spoken": 669,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P14",
@@ -803,20 +926,20 @@
    "heard": [
     {
      "text": "working",
-     "start": 225.755,
-     "end": 225.995
+     "start": 236.075,
+     "end": 236.295
     },
     {
      "text": "directory",
-     "start": 225.995,
-     "end": 226.455
+     "start": 236.295,
+     "end": 236.775
     }
    ]
   },
   {
    "kind": "split",
-   "script": 633,
-   "spoken": 639,
+   "script": 670,
+   "spoken": 678,
    "scriptCount": 1,
    "spokenCount": 4,
    "paragraph": "P14",
@@ -826,30 +949,48 @@
    "heard": [
     {
      "text": "skip",
-     "start": 228.215,
-     "end": 228.455
+     "start": 238.555,
+     "end": 238.795
     },
     {
      "text": "git",
-     "start": 228.455,
-     "end": 228.715
+     "start": 238.795,
+     "end": 239.035
     },
     {
      "text": "repo",
-     "start": 228.715,
-     "end": 229.075
+     "start": 239.035,
+     "end": 239.395
     },
     {
      "text": "check",
-     "start": 229.075,
-     "end": 229.315
+     "start": 239.395,
+     "end": 239.635
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 692,
+   "spoken": 703,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P15",
+   "expected": [
+    "afterward."
+   ],
+   "heard": [
+    {
+     "text": "afterwards.",
+     "start": 246.335,
+     "end": 246.715
     }
    ]
   },
   {
    "kind": "split",
-   "script": 690,
-   "spoken": 699,
+   "script": 725,
+   "spoken": 736,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P16",
@@ -859,20 +1000,39 @@
    "heard": [
     {
      "text": "default",
-     "start": 249.98,
-     "end": 250.38
+     "start": 259.54,
+     "end": 259.98
     },
     {
      "text": "permissions",
-     "start": 250.38,
-     "end": 250.88
+     "start": 259.98,
+     "end": 260.46
     }
    ]
   },
   {
    "kind": "merge",
-   "script": 772,
-   "spoken": 782,
+   "script": 732,
+   "spoken": 744,
+   "scriptCount": 2,
+   "spokenCount": 1,
+   "paragraph": "P16",
+   "expected": [
+    "raw",
+    "TOML"
+   ],
+   "heard": [
+    {
+     "text": "rawtoml",
+     "start": 262.46,
+     "end": 263.12
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "script": 815,
+   "spoken": 826,
    "scriptCount": 2,
    "spokenCount": 1,
    "paragraph": "P18",
@@ -883,15 +1043,15 @@
    "heard": [
     {
      "text": "checkmark.",
-     "start": 280.16,
-     "end": 280.64
+     "start": 293.4,
+     "end": 293.88
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 848,
-   "spoken": 857,
+   "script": 891,
+   "spoken": 901,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P22",
@@ -901,15 +1061,15 @@
    "heard": [
     {
      "text": "plane",
-     "start": 309.495,
-     "end": 309.815
+     "start": 322.73,
+     "end": 323.07
     }
    ]
   },
   {
    "kind": "split",
-   "script": 862,
-   "spoken": 871,
+   "script": 905,
+   "spoken": 915,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P22",
@@ -919,20 +1079,20 @@
    "heard": [
     {
      "text": "run",
-     "start": 314.245,
-     "end": 314.565
+     "start": 327.485,
+     "end": 327.805
     },
     {
      "text": "streamed",
-     "start": 314.565,
-     "end": 315.205
+     "start": 327.805,
+     "end": 328.445
     }
    ]
   },
   {
    "kind": "split",
-   "script": 888,
-   "spoken": 898,
+   "script": 931,
+   "spoken": 942,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P23",
@@ -942,20 +1102,20 @@
    "heard": [
     {
      "text": "item",
-     "start": 324.155,
-     "end": 324.495
+     "start": 337.415,
+     "end": 337.755
     },
     {
      "text": ".completed",
-     "start": 324.495,
-     "end": 325.435
+     "start": 337.755,
+     "end": 338.695
     }
    ]
   },
   {
    "kind": "split",
-   "script": 896,
-   "spoken": 907,
+   "script": 939,
+   "spoken": 951,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P23",
@@ -965,20 +1125,20 @@
    "heard": [
     {
      "text": "turn",
-     "start": 327.945,
-     "end": 328.205
+     "start": 341.19,
+     "end": 341.45
     },
     {
      "text": ".completed",
-     "start": 328.205,
-     "end": 329.045
+     "start": 341.45,
+     "end": 342.33
     }
    ]
   },
   {
    "kind": "split",
-   "script": 900,
-   "spoken": 912,
+   "script": 943,
+   "spoken": 956,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P23",
@@ -988,102 +1148,56 @@
    "heard": [
     {
      "text": "event",
-     "start": 329.925,
-     "end": 330.245
+     "start": 343.19,
+     "end": 343.63
     },
     {
      "text": ".usage",
-     "start": 330.245,
-     "end": 330.905
+     "start": 343.63,
+     "end": 344.33
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 924,
-   "spoken": 937,
-   "scriptCount": 1,
-   "spokenCount": 1,
-   "paragraph": "P23",
-   "expected": [
-    "fare"
-   ],
-   "heard": [
-    {
-     "text": "fair",
-     "start": 337.42,
-     "end": 337.6
-    }
-   ]
-  },
-  {
-   "kind": "split",
-   "script": 1006,
-   "spoken": 1019,
-   "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P25",
-   "expected": [
-    "per-turn"
-   ],
-   "heard": [
-    {
-     "text": "per",
-     "start": 365.525,
-     "end": 365.745
-    },
-    {
-     "text": "turn",
-     "start": 365.745,
-     "end": 365.945
-    }
-   ]
-  },
-  {
-   "kind": "replace",
-   "script": 1058,
-   "spoken": 1072,
+   "script": 1068,
+   "spoken": 1082,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P26",
    "expected": [
-    "the"
+    "turns"
    ],
    "heard": [
     {
-     "text": "a",
-     "start": 382.985,
-     "end": 383.125
+     "text": "turn",
+     "start": 387.155,
+     "end": 387.435
     }
    ]
   },
   {
-   "kind": "split",
-   "script": 1089,
-   "spoken": 1103,
+   "kind": "replace",
+   "script": 1126,
+   "spoken": 1140,
    "scriptCount": 1,
-   "spokenCount": 2,
+   "spokenCount": 1,
    "paragraph": "P27",
    "expected": [
-    "action_required."
+    "a"
    ],
    "heard": [
     {
-     "text": "action",
-     "start": 393.16,
-     "end": 393.5
-    },
-    {
-     "text": "required.",
-     "start": 393.5,
-     "end": 393.94
+     "text": "the",
+     "start": 406.805,
+     "end": 406.945
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1098,
-   "spoken": 1113,
+   "script": 1144,
+   "spoken": 1158,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P27",
@@ -1093,43 +1207,20 @@
    "heard": [
     {
      "text": "output",
-     "start": 396.97,
-     "end": 397.31
+     "start": 413.43,
+     "end": 413.83
     },
     {
      "text": "schema",
-     "start": 397.31,
-     "end": 397.67
+     "start": 413.83,
+     "end": 414.23
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1141,
-   "spoken": 1157,
-   "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P28",
-   "expected": [
-    "action_required,"
-   ],
-   "heard": [
-    {
-     "text": "action",
-     "start": 412.18,
-     "end": 412.46
-    },
-    {
-     "text": "required,",
-     "start": 412.46,
-     "end": 413
-    }
-   ]
-  },
-  {
-   "kind": "split",
-   "script": 1221,
-   "spoken": 1238,
+   "script": 1299,
+   "spoken": 1314,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P30",
@@ -1139,20 +1230,20 @@
    "heard": [
     {
      "text": "in",
-     "start": 439.955,
-     "end": 440.115
+     "start": 464.8,
+     "end": 464.96
     },
     {
      "text": "-memory",
-     "start": 440.115,
-     "end": 440.495
+     "start": 464.96,
+     "end": 465.34
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1227,
-   "spoken": 1245,
+   "script": 1305,
+   "spoken": 1321,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P30",
@@ -1162,20 +1253,470 @@
    "heard": [
     {
      "text": "resume",
-     "start": 442.51,
-     "end": 442.87
+     "start": 467.35,
+     "end": 467.73
     },
     {
      "text": "thread",
-     "start": 442.87,
-     "end": 443.25
+     "start": 467.73,
+     "end": 468.13
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1326,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "So",
+     "start": 469.51,
+     "end": 469.61
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1327,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "that",
+     "start": 469.61,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1328,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "the",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1329,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "resume",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1330,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "thread",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1331,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "is",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1332,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "a",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1333,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "little",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1334,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "bit",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1335,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "more",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1336,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "than",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1337,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "the",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1338,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "resume",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1309,
+   "spoken": 1339,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "thread.",
+     "start": 469.67,
+     "end": 469.67
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1341,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "that",
+     "start": 469.67,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1342,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "the",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1343,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "resume",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1344,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "thread",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1345,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "is",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1346,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "a",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1347,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "little",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1348,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "bit",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1349,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "more",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1350,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "than",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1351,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "the",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1352,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "resume",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1310,
+   "spoken": 1353,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [],
+   "heard": [
+    {
+     "text": "thread.",
+     "start": 469.69,
+     "end": 469.69
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1311,
+   "spoken": 1355,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P31",
+   "expected": [
+    "diagnose"
+   ],
+   "heard": [
+    {
+     "text": "diagnosed",
+     "start": 469.821,
+     "end": 470.201
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1256,
-   "spoken": 1275,
+   "script": 1337,
+   "spoken": 1381,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P31",
@@ -1185,20 +1726,20 @@
    "heard": [
     {
      "text": "codex",
-     "start": 454.08,
-     "end": 454.52
+     "start": 480.395,
+     "end": 480.995
     },
     {
      "text": ".resumeThread",
-     "start": 454.52,
-     "end": 455.5
+     "start": 480.995,
+     "end": 481.975
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1375,
-   "spoken": 1395,
+   "script": 1468,
+   "spoken": 1513,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P35",
@@ -1208,15 +1749,15 @@
    "heard": [
     {
      "text": "codec's",
-     "start": 496.575,
-     "end": 497.215
+     "start": 525.935,
+     "end": 526.575
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1379,
-   "spoken": 1399,
+   "script": 1472,
+   "spoken": 1517,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P35",
@@ -1226,43 +1767,104 @@
    "heard": [
     {
      "text": "Node",
-     "start": 498.675,
-     "end": 498.955
+     "start": 528.035,
+     "end": 528.315
     },
     {
      "text": ".js",
-     "start": 498.955,
-     "end": 499.435
+     "start": 528.315,
+     "end": 528.775
     }
    ]
   },
   {
-   "kind": "split",
-   "script": 1432,
-   "spoken": 1453,
+   "kind": "extra",
+   "script": 1555,
+   "spoken": 1601,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P37",
+   "expected": [],
+   "heard": [
+    {
+     "text": "The",
+     "start": 560.585,
+     "end": 560.645
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1556,
+   "spoken": 1603,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P37",
+   "expected": [],
+   "heard": [
+    {
+     "text": "price",
+     "start": 561.105,
+     "end": 561.505
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1556,
+   "spoken": 1604,
    "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P36",
+   "spokenCount": 1,
+   "paragraph": "P37",
    "expected": [
-    "per-token"
+    "prices"
    ],
    "heard": [
     {
-     "text": "per",
-     "start": 519.77,
-     "end": 519.97
-    },
+     "text": "is",
+     "start": 561.505,
+     "end": 561.625
+    }
+   ]
+  },
+  {
+   "kind": "extra",
+   "script": 1564,
+   "spoken": 1612,
+   "scriptCount": 0,
+   "spokenCount": 1,
+   "paragraph": "P37",
+   "expected": [],
+   "heard": [
     {
-     "text": "token",
-     "start": 519.97,
-     "end": 520.25
+     "text": "token.",
+     "start": 564.965,
+     "end": 565.225
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1567,
+   "spoken": 1616,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P37",
+   "expected": [
+    "cached"
+   ],
+   "heard": [
+    {
+     "text": "cash",
+     "start": 566.515,
+     "end": 566.715
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1498,
-   "spoken": 1520,
+   "script": 1605,
+   "spoken": 1654,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P38",
@@ -1272,20 +1874,20 @@
    "heard": [
     {
      "text": "Compute",
-     "start": 547.03,
-     "end": 547.59
+     "start": 580.555,
+     "end": 581.075
     },
     {
      "text": "-intensive",
-     "start": 547.59,
-     "end": 548.05
+     "start": 581.075,
+     "end": 581.535
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1658,
-   "spoken": 1681,
+   "script": 1773,
+   "spoken": 1823,
    "scriptCount": 1,
    "spokenCount": 3,
    "paragraph": "P43",
@@ -1295,25 +1897,43 @@
    "heard": [
     {
      "text": "day",
-     "start": 603.57,
-     "end": 603.77
+     "start": 639.99,
+     "end": 640.19
     },
     {
      "text": "to",
-     "start": 603.77,
-     "end": 603.93
+     "start": 640.19,
+     "end": 640.35
     },
     {
      "text": "day",
-     "start": 603.93,
-     "end": 604.07
+     "start": 640.35,
+     "end": 640.51
+    }
+   ]
+  },
+  {
+   "kind": "replace",
+   "script": 1863,
+   "spoken": 1915,
+   "scriptCount": 1,
+   "spokenCount": 1,
+   "paragraph": "P45",
+   "expected": [
+    "At"
+   ],
+   "heard": [
+    {
+     "text": "Add",
+     "start": 669.44,
+     "end": 669.86
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1761,
-   "spoken": 1786,
+   "script": 1890,
+   "spoken": 1942,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P45",
@@ -1323,20 +1943,20 @@
    "heard": [
     {
      "text": "add",
-     "start": 638.455,
-     "end": 638.775
+     "start": 680.63,
+     "end": 680.91
     },
     {
      "text": "-on",
-     "start": 638.775,
-     "end": 639.015
+     "start": 680.91,
+     "end": 681.13
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1876,
-   "spoken": 1902,
+   "script": 2013,
+   "spoken": 2066,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P47",
@@ -1346,15 +1966,15 @@
    "heard": [
     {
      "text": "recognize",
-     "start": 679.075,
-     "end": 679.515
+     "start": 723.405,
+     "end": 723.885
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1881,
-   "spoken": 1907,
+   "script": 2018,
+   "spoken": 2071,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P47",
@@ -1364,20 +1984,20 @@
    "heard": [
     {
      "text": "long",
-     "start": 681.095,
-     "end": 681.375
+     "start": 725.445,
+     "end": 725.705
     },
     {
-     "text": "running",
-     "start": 681.375,
-     "end": 681.615
+     "text": "-running",
+     "start": 725.705,
+     "end": 725.945
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1947,
-   "spoken": 1974,
+   "script": 2084,
+   "spoken": 2138,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P48",
@@ -1387,15 +2007,15 @@
    "heard": [
     {
      "text": "root",
-     "start": 703.34,
-     "end": 703.52
+     "start": 747.675,
+     "end": 747.855
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1989,
-   "spoken": 2016,
+   "script": 2126,
+   "spoken": 2180,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P49",
@@ -1405,47 +2025,108 @@
    "heard": [
     {
      "text": "run",
-     "start": 717.66,
-     "end": 717.92
+     "start": 761.69,
+     "end": 761.97
     },
     {
      "text": "streamed",
-     "start": 717.92,
-     "end": 718.46
+     "start": 761.97,
+     "end": 762.51
     }
    ]
   },
   {
+   "kind": "missing",
+   "script": 2142,
+   "spoken": 2197,
+   "scriptCount": 1,
+   "spokenCount": 0,
+   "paragraph": "P49",
+   "expected": [
+    "night"
+   ],
+   "heard": []
+  },
+  {
    "kind": "replace",
-   "script": 2146,
-   "spoken": 2174,
+   "script": 2143,
+   "spoken": 2197,
    "scriptCount": 1,
    "spokenCount": 1,
-   "paragraph": "P51",
+   "paragraph": "P49",
    "expected": [
-    "fare"
+    "train"
    ],
    "heard": [
     {
-     "text": "fair",
-     "start": 768.4,
-     "end": 768.62
+     "text": "nitrane",
+     "start": 767.55,
+     "end": 768.07
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 2158,
+   "spoken": 2212,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P49",
+   "expected": [
+    "outputSchema"
+   ],
+   "heard": [
+    {
+     "text": "output",
+     "start": 772.48,
+     "end": 772.76
+    },
+    {
+     "text": "schema",
+     "start": 772.76,
+     "end": 773.22
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "script": 2160,
+   "spoken": 2215,
+   "scriptCount": 1,
+   "spokenCount": 2,
+   "paragraph": "P49",
+   "expected": [
+    "resumeThread"
+   ],
+   "heard": [
+    {
+     "text": "resume",
+     "start": 773.48,
+     "end": 773.82
+    },
+    {
+     "text": "thread",
+     "start": 773.82,
+     "end": 774.1
     }
    ]
   }
  ],
  "reflowed": [
   "Codex persistent mode lets a single request run for hours, sometimes for more than a day.",
-  "And starting in December, your Codex work and your ChatGPT chats draw from the same shared usage limits.",
+  "And on Plus, Pro, and Business plans, your Codex work and your ChatGPT activity now draw from the same shared usage limits.",
   "Put those together, and an overnight run can drain the allowance you were saving for tomorrow's thinking.",
   "Here's the official picture.",
   "In OpenAI's own evaluation, GPT-6.3 Astra in persistent mode was given up to twenty-four hours per problem.",
   "On a set of difficult math research problems, it scored 78.5%, up from 67.3% at max effort.",
   "That extra time is real.",
   "So is the bill it can run up.",
-  "So let's draw that overnight run as a subway line, with a terminal running beside it.",
+  "So let's draw that overnight run as an Illustration: a subway line, with a terminal running beside it.",
+  "Every terminal you'll see in this video is part of that Illustration.",
   "The stops are Security, Meter, Gate, Transfer, and Freight.",
-  "Each stop uses an option from the official Codex TypeScript SDK, and by the end of the line, a long run stays on a budget you chose.",
+  "You switch persistent mode on in your Codex settings.",
+  "The stops are checkpoints we designed around it, using options from the official Codex TypeScript SDK.",
+  "They won't stop a run at a budget for you, but they give you places to look before you go further.",
   "Picture a family that shares a single prepaid transit card.",
   "Everyone taps the same card: the commute, the weekend trip, the ride home.",
   "Nobody minds, until someone sends a driverless night train on that card and lets it loop until morning.",
@@ -1453,7 +2134,7 @@
   "And the trip that mattered, the ride to the meeting where decisions get made, can't get through the turnstile.",
   "Wouldn't it be nice if the night train had a meter, a brake, and a card of its own?",
   "That card is real now.",
-  "OpenAI's help center says that starting in December, Plus, Pro, and Business plans share a usage allowance across ChatGPT and Codex.",
+  "OpenAI's help center says Plus, Pro, and Business plans share a usage allowance across ChatGPT and Codex.",
   "Your usage is counted in tokens.",
   "Higher reasoning, advanced models, Voice, and image generation all draw from it.",
   "There are turnstiles, too.",
@@ -1461,7 +2142,7 @@
   "And the five-hour reset doesn't refill the weekly allowance.",
   "Pro and Business Premium have a weekly limit only.",
   "Text chats on Instant are the exception.",
-  "They're unlimited and don't count toward your allowance.",
+  "They're unlimited, subject to abuse safeguards, and don't count toward your allowance.",
   "Now the night train.",
   "OpenAI says persistent mode gives Astra more time on a single request than it would typically spend, even at max effort.",
   "It can work independently for hours, questioning its assumptions and using what it learns from each attempt to improve the next.",
@@ -1489,11 +2170,11 @@
   "The README puts it plainly: \"To avoid unrecoverable errors, Codex requires the working directory to be a Git repository.\"",
   "So you point the thread's workingDirectory at your project, and you leave the skipGitRepoCheck option off.",
   "Why does that matter overnight?",
-  "With Git underneath, every change the train makes can be reviewed and rolled back in the morning.",
+  "If you start from a clean Git baseline, you can review the tracked changes afterward.",
   "Next, narrow the permissions.",
   "The SDK takes a config option, flattens it into dotted paths, and passes each value to the CLI as a repeated --config flag.",
   "The README's own example sets default_permissions to audit.",
-  "Then it adds a raw override that gives the project root read access, and denies the .env file.",
+  "Then it passes a raw TOML override through configOverrides, which sets :root to read, and sets the example path to the project's .env file to deny.",
   "Raw overrides are applied after the structured config, and they take precedence.",
   "Remember that warning about continuing past warnings?",
   "This stop answers it with a boundary in the configuration, not a polite request in the prompt.",
@@ -1511,60 +2192,67 @@
   "For a night train, use runStreamed() instead.",
   "It returns an async generator of structured events, so you see tool calls, streaming responses, and file change notifications as they happen.",
   "Watch for item.completed, which hands you each finished item, and turn.completed, where you read event.usage for that turn.",
-  "Your shared allowance is counted in tokens, so a usage log on every turn is the closest thing to a fare meter.",
+  "Your shared allowance is counted in tokens, so a usage log for each completed turn shows where those turns went.",
   "Illustration only: after each turn, the terminal prints a usage line, and the map draws a fare meter filling up beside the train.",
-  "If it keeps climbing while the test still fails, stop the run.",
+  "If it keeps climbing while the test still fails, don't start another turn.",
   "Here's where it gets stuck in practice, though.",
   "OpenAI tells you to open Settings, then Usage, to see your remaining allowance and reset time.",
   "But the help center also says the percentage left doesn't translate to a fixed number of messages or reports.",
-  "Your own per-turn log is the meter you can trust.",
+  "So log each completed turn.",
+  "Check Settings, then Usage, for what you have left.",
   "Stop: Gate.",
-  "A meter tells you what the train spent.",
+  "Your log tells you what finished turns spent.",
   "It doesn't tell you whether the train is on the right track.",
   "For that, the README offers structured output: \"The Codex agent can produce a JSON response that conforms to a specified schema.\"",
   "And the schema can be provided for each turn, as a plain JSON object.",
   "The README's example schema has a summary string, and a status field that can only be ok or action_required.",
   "Extra properties aren't allowed.",
   "You pass it as outputSchema on the run call.",
-  "Now every turn ends with a verdict your script can read, not a paragraph to interpret.",
+  "When you ask for structured output and the turn returns it, your script gets a status it can read, not a paragraph to interpret.",
   "Illustration only: the diagnose turn returns status ok with a summary, and the train rolls through the gate.",
-  "If a turn returns action_required, the switch flips to a red siding, and your script stops the trip instead of feeding a shaky plan into the build.",
+  "In the same Illustration, a turn that returns action_required sends the train to a red siding, because your own script checks the status and stops.",
+  "A valid status still isn't proof the plan is right, so you still need real tests or your own review.",
   "Stop: Transfer.",
-  "This stop protects the shared card.",
+  "This stop gives you a chance to check before you spend more.",
   "Remember think, build, verify?",
   "The danger is running all of it as a single endless trip.",
   "Instead, you split it at a transfer station.",
   "The README says threads are persisted in the .codex sessions folder in your home directory.",
   "And it spells out the recovery: \"If you lose the in-memory Thread object, reconstruct it with resumeThread() and keep going.\"",
   "So the diagnose turn runs, passes the gate, and stops.",
-  "You save the thread ID, the way the README's example reads it from CODEX_THREAD_ID.",
-  "Later, codex.resumeThread() picks up that same conversation, and runs the next prompt: implement the fix.",
+  "You save the thread ID, and the README's example reads a saved ID from CODEX_THREAD_ID.",
+  "Later, you call codex.resumeThread() with that ID to get the thread back.",
+  "Then you call run on it with the next prompt: implement the fix.",
   "Why stop on purpose?",
   "The platform is a checkpoint.",
   "You read the plan and the usage log before you commit to the expensive leg.",
   "The build only starts when you decide it's worth the fare.",
-  "And the verify leg gets protected too.",
-  "When build is its own resumable leg, you can end it while there's still allowance left for that last decision, instead of finding an empty card at breakfast.",
+  "Splitting helps the verify leg, too.",
+  "Before the build starts, you can check the tests and Settings, then Usage, and decide whether to go on.",
+  "It doesn't reserve allowance for verify, but it gives you a place to stop.",
   "Illustration only: at the transfer platform, the diagnose train waits while the build train pulls out with the same thread ID.",
   "Stop: Freight.",
   "Some jobs are just heavy.",
   "The README says that by default, the Codex CLI inherits the Node.js process environment.",
   "Pass the env option when you create the Codex client, and you fully control which variables the CLI receives.",
   "The SDK still injects its required variables on top of the environment you provide, such as CODEX_API_KEY.",
-  "That's the freight card.",
-  "Heavy work runs on an API key with its own per-token price, instead of quietly riding on the family card.",
-  "What does that freight card cost?",
+  "In our Illustration, that key is a separate freight card.",
+  "But the README only shows how the key gets passed in.",
+  "It doesn't say which account pays, or whether your shared allowance is touched.",
+  "What would freight cost at API prices?",
   "In the API, OpenAI prices GPT-6.3 Astra at $8 per million input tokens, $0.40 for cached input, and $40 per million output tokens.",
-  "So if a heavy overnight job writes a million output tokens, that's $40 on the freight bill.",
-  "The subscriber on GitHub argued for this kind of split: \"Compute-intensive work can reasonably have separate budgets, while Pro can offer greater capacity and concurrency.\"",
-  "Illustration only: the freight train leaves on its own track with an API key badge, while the family card stays parked at the platform for the verify leg.",
-  "Fence it, meter it, gate it, split it, and give freight its own card.",
+  "So for Astra, a million output tokens alone is $40, before any input.",
+  "On GitHub, in a section about dots on Plus, the subscriber suggested separate budgets for heavy work: \"Compute-intensive work can reasonably have separate budgets, while Pro can offer greater capacity and concurrency.\"",
+  "That's a suggestion about Plus, not an endorsement of API keys.",
+  "Illustration only: the freight train gets its own track and an API key badge.",
+  "The map shows the idea, not a billing guarantee.",
+  "Fence it, meter it, gate it, split it, and know who pays for freight.",
   "Quick reality check.",
   "This doesn't work everywhere.",
   "There are cases where I'd skip persistent mode entirely.",
   "Skip it when there's no automatic check.",
   "Persistent mode improves by using what it learns from each attempt.",
-  "If no test can tell a good attempt from a bad attempt, the extra hours have nothing to learn from.",
+  "If no test can tell a good attempt from a bad attempt, it's hard to confirm the extra hours are making progress.",
   "OpenAI also says that when a test won't run, Astra is more likely to investigate and resolve the issue on its own.",
   "Overnight, with nobody watching, that initiative is a risk.",
   "Skip it for small, clear tasks.",
@@ -1572,14 +2260,16 @@
   "A quick fix doesn't need a train that runs for hours.",
   "Skip it when the request is vague.",
   "According to the help center, more advanced models and more complex tasks generally use more of your allowance.",
-  "A vague goal plus endless persistence is the most expensive way to find out what you meant.",
+  "A vague goal plus a long run can waste allowance before you find out what you meant.",
+  "Write down where it should stop first.",
   "And remember, the freight card has a cost of its own.",
-  "Every API token is billed.",
+  "At the Astra API prices listed here, usage is paid per token.",
   "The same subscriber said predictable subscription costs matter to individual creators, and that a fixed add-on would be preferable to unpredictable credit purchases.",
   "A surprise API bill is not a fix for a surprise empty card.",
   "Now the other side, because the shared card isn't all bad news.",
   "OpenAI says it expects the vast majority of people won't need to wait for a reset more often than before.",
   "It's increasing GPT-6.3 Astra usage by three times compared to GPT-6.2 Astra for Plus, Pro, and Business users.",
+  "That's Astra usage, not the whole shared allowance.",
   "And you can keep chatting on Instant even after you reach your limit.",
   "Even the subscriber who raised the alarm wasn't against sharing.",
   "They wrote that they would welcome a shared allowance if it preserves or improves the practical capacity available today.",
@@ -1592,19 +2282,19 @@
   "Open Settings, then Usage, and check what's left in each window, along with the reset time.",
   "Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes.",
   "That reading tells you more about your own night train than any average.",
-  "The gate and the transfer come next, and both are copied from the README's own examples.",
+  "The gate and the transfer come next.",
+  "They borrow the README's outputSchema and resumeThread examples, inside a route that is this video's own design.",
   "And before you press Enter on a long persistent run, ask yourself this.",
   "Is there a check that can tell a good attempt from a bad attempt?",
   "And if this run emptied the card tonight, could you still verify tomorrow?",
   "If either answer is no, don't switch on persistent mode yet.",
-  "Add the gate, split the trip, and then let the train run.",
+  "Add the gate, split the trip, and decide in advance where you'll check.",
   "Back to the family card, and that overnight run we started with.",
-  "The night train still runs all night.",
-  "But now it leaves from a fenced yard, carries a meter, stops at a gate, changes trains at a transfer, and sends heavy freight on its own card.",
-  "So when you wake up, you know exactly where the fare went, and what's left for tomorrow's thinking.",
-  "Think, build, verify, and the verify leg still gets a seat.",
-  "Long runs were never the problem.",
-  "Blind runs, on a shared card, are."
+  "The night train can still run all night.",
+  "In our Illustration, it now leaves from a fenced yard, carries a meter, stops at a gate, changes trains at a transfer, and asks who pays for heavy freight.",
+  "When you wake up, you can read back the logged turns, then check Settings, then Usage, for what's left.",
+  "Between legs, you get a chance to stop and check before verify.",
+  "So before a long run starts, decide where it stops, and how you'll verify it."
  ],
  "anchors": []
 }

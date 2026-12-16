@@ -63,7 +63,7 @@ SECTIONS = {1: "B1 钩子", 4: "B2 全家共用储值卡", 11: "B3 主案例上�
 # 转写把 78.5% 写成 "78" ".5%"（去标点后为 78、5），$0.40 写成 "40 cents"。
 BREATHS: list[tuple[int, str, str, float]] = [
     (2, r"5", r"up", 0.30), (2, r"3", r"at", 0.25),
-    (37, r"tokens", r"40|040|forty", 0.30), (37, r"input", r"and", 0.30), (37, r"tokens", r"thats", 0.30),
+    (37, r"tokens", r"0|40|040|forty", 0.30), (37, r"input", r"and", 0.30),
     (46, r"times", r"compared", 0.30),
 ]
 HOLDS: list = []  # 母带不插读图停顿；停顿版另存 paced.wav
@@ -80,7 +80,7 @@ SYNTH_REPLACE: list[tuple[str, str]] = [
     (r"CODEX_THREAD_ID", "codex thread I D"), (r"CODEX_API_KEY", "codex A P I key"), (r"\bthread ID\b", "thread I D"),
     (r"default_permissions", "default permissions"), (r"action_required", "action required"),
     (r"workingDirectory", "working directory"), (r"skipGitRepoCheck", "skip Git repo check"), (r"outputSchema", "output schema"),
-    (r"\bok\b", "okay"), (r"\bJSONL\b", "J S O N L"), (r"\bJSON\b", "Jason"),
+    (r"\bok\b", "okay"), (r":root\b", "colon root"), (r"\bTOML\b", "tommel"), (r"configOverrides", "config overrides"), (r"\bJSONL\b", "J S O N L"), (r"\bJSON\b", "Jason"),
     (r"\bAPI\b", "A P I"), (r"\bCLI\b", "C L I"), (r"\bSDK\b", "S D K"), (r"\bREADME", "read me"),
 ]
 

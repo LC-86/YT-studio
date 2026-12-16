@@ -1,4 +1,4 @@
-# script.en.md｜第 15 期 Codex Persistent Mode Without Draining Your Shared Limit（v1 定稿）
+# script.en.md｜第 15 期 Codex Persistent Mode Without Draining Your Shared Limit（v2 返修稿）
 
 口播全文与 `runs/ep15-codex-persistent-workflow/voiceover.txt` 逐段一致（段间空一行，第 N 段 = PN）。每段先写中文朗读意图，`text` 块只放要念的英文，画面提示写在块外，只写内容不写位置与颜色。所有终端、设置页与线路图演示都是示意（Illustration）。S01/S02 只做无引号转述、不做剪报（无头浏览器 403），直接引语只取 S03/S05。片尾不写结束语，交固定 outro。
 
@@ -6,13 +6,13 @@
 
 ## P01
 
-朗读意图：第一句直接念出 Codex persistent mode，第二句落 shared usage limits（15 秒内两个标题词都到），第三句点痛：通宵跑完把明天的思考额度刷空。
+朗读意图：第一句直接念出 Codex persistent mode，第二句落套餐范围（Plus、Pro、Business）与 shared usage limits，第三句点痛：通宵跑完可能把明天的思考额度刷空。
 
 ```text
-Codex persistent mode lets a single request run for hours, sometimes for more than a day. And starting in December, your Codex work and your ChatGPT chats draw from the same shared usage limits. Put those together, and an overnight run can drain the allowance you were saving for tomorrow's thinking.
+Codex persistent mode lets a single request run for hours, sometimes for more than a day. And on Plus, Pro, and Business plans, your Codex work and your ChatGPT activity now draw from the same shared usage limits. Put those together, and an overnight run can drain the allowance you were saving for tomorrow's thinking.
 ```
 
-画面：第 0 帧：米白手帐纸左侧手绘地铁线路图轮廓（5 站未点亮），起点站牌 Codex persistent mode；底部一张储值卡，两个表盘 5h / Weekly。右侧写实 macOS 黑框终端（角标 Illustration）空闲光标。
+画面：第 0 帧：米白手帐纸左侧手绘地铁线路图轮廓（5 站未点亮），起点站牌 Codex persistent mode；底部一张储值卡写 Plus / Pro / Business，两个表盘 5h / Weekly。右侧写实 macOS 黑框终端（角标 Illustration）空闲光标。
 
 ## P02
 
@@ -26,13 +26,13 @@ Here's the official picture. In OpenAI's own evaluation, GPT-6.3 Astra in persis
 
 ## P03
 
-朗读意图：给路线图：念站名时逐个点名，语气像报站。
+朗读意图：先声明线路图与终端都是 Illustration；报站名像报站；交代持久模式在 Codex 设置里打开，五站是我们自己设计的检查点，不会替你按预算停车。
 
 ```text
-So let's draw that overnight run as a subway line, with a terminal running beside it. The stops are Security, Meter, Gate, Transfer, and Freight. Each stop uses an option from the official Codex TypeScript SDK, and by the end of the line, a long run stays on a budget you chose.
+So let's draw that overnight run as an Illustration: a subway line, with a terminal running beside it. Every terminal you'll see in this video is part of that Illustration. The stops are Security, Meter, Gate, Transfer, and Freight. You switch persistent mode on in your Codex settings. The stops are checkpoints we designed around it, using options from the official Codex TypeScript SDK. They won't stop a run at a budget for you, but they give you places to look before you go further.
 ```
 
-画面：线路图 5 个站牌依次写出 Security / Meter / Gate / Transfer / Freight，终点站牌 Budget you chose。
+画面：线路图（角标 Illustration）5 个站牌依次写出 Security / Meter / Gate / Transfer / Freight；旁边手绘开关 Settings → Persistent mode；站牌旁小字 checkpoints we designed。
 
 # B2 念头先行：全家共用一张储值卡
 
@@ -58,23 +58,23 @@ By breakfast, the card is empty. And the trip that mattered, the ride to the mee
 
 ## P06
 
-朗读意图：揭牌：比喻就是现实，帮助中心原话转述（无引号）。
+朗读意图：揭牌：比喻就是现实，帮助中心原话转述（无引号），点明 Plus / Pro / Business 三档。
 
 ```text
-That card is real now. OpenAI's help center says that starting in December, Plus, Pro, and Business plans share a usage allowance across ChatGPT and Codex. Your usage is counted in tokens. Higher reasoning, advanced models, Voice, and image generation all draw from it.
+That card is real now. OpenAI's help center says Plus, Pro, and Business plans share a usage allowance across ChatGPT and Codex. Your usage is counted in tokens. Higher reasoning, advanced models, Voice, and image generation all draw from it.
 ```
 
-画面：储值卡上写 ChatGPT + Codex；卡面列 Higher reasoning / Voice / Images / Codex；钉来源名牌 help.openai.com（S02 不做剪报）。
+画面：储值卡上写 ChatGPT + Codex、Plus / Pro / Business；卡面列 Higher reasoning / Voice / Images / Codex；钉来源名牌 help.openai.com（S02 不做剪报）。
 
 ## P07
 
-朗读意图：闸机两道：五小时 + 每周；Instant 是例外，语气放轻。
+朗读意图：闸机两道：五小时 + 每周；Instant 是例外，语气放轻，念出 subject to abuse safeguards。
 
 ```text
-There are turnstiles, too. Plus and Business Standard need usage left in both the five-hour period and the weekly period. And the five-hour reset doesn't refill the weekly allowance. Pro and Business Premium have a weekly limit only. Text chats on Instant are the exception. They're unlimited and don't count toward your allowance.
+There are turnstiles, too. Plus and Business Standard need usage left in both the five-hour period and the weekly period. And the five-hour reset doesn't refill the weekly allowance. Pro and Business Premium have a weekly limit only. Text chats on Instant are the exception. They're unlimited, subject to abuse safeguards, and don't count toward your allowance.
 ```
 
-画面：闸机两道表盘：5-hour / Weekly，旁注 5h reset ≠ weekly refill；Pro / Business Premium 只有 Weekly；侧门 Instant 不刷卡。
+画面：闸机两道表盘：5-hour / Weekly，旁注 5h reset ≠ weekly refill；Pro / Business Premium 只有 Weekly；侧门 Instant 不刷卡，小字 abuse safeguards。
 
 ## P08
 
@@ -152,23 +152,23 @@ Stop: Security. Before it leaves, decide what the train may touch. The README pu
 
 ## P15
 
-朗读意图：先问后答，短。
+朗读意图：先问后答，短；只说干净 Git 基线 + 事后审阅已跟踪改动，不承诺回滚。
 
 ```text
-Why does that matter overnight? With Git underneath, every change the train makes can be reviewed and rolled back in the morning.
+Why does that matter overnight? If you start from a clean Git baseline, you can review the tracked changes afterward.
 ```
 
-画面：站台围栏标 Git；早晨小炸翻看变更清单。
+画面：站台围栏标 Git clean baseline；早晨小炸翻看 tracked changes 清单。
 
 ## P16
 
-朗读意图：权限收窄：config → dotted paths → --config；README 例子 audit + 拒读 .env。
+朗读意图：权限收窄：config → dotted paths → --config；README 例子 audit；configOverrides 是原始 TOML 覆写，:root 设 read、示例 .env 路径设 deny。
 
 ```text
-Next, narrow the permissions. The SDK takes a config option, flattens it into dotted paths, and passes each value to the CLI as a repeated --config flag. The README's own example sets default_permissions to audit. Then it adds a raw override that gives the project root read access, and denies the .env file.
+Next, narrow the permissions. The SDK takes a config option, flattens it into dotted paths, and passes each value to the CLI as a repeated --config flag. The README's own example sets default_permissions to audit. Then it passes a raw TOML override through configOverrides, which sets :root to read, and sets the example path to the project's .env file to deny.
 ```
 
-画面：S03 剪报圈出 default_permissions: "audit" 与 configOverrides 那行；终端（Illustration）显示同款配置。
+画面：S03 剪报圈出 default_permissions: "audit" 与 configOverrides 那行（":root"="read", "/path/to/project/.env"="deny"）；终端（Illustration）显示同款配置。
 
 ## P17
 
@@ -234,74 +234,74 @@ The plain run() call buffers events until the turn finishes. For a night train, 
 
 ## P23
 
-朗读意图：事件名念清：item.completed / turn.completed / event.usage；末句把 usage 和 token 计费挂钩。
+朗读意图：事件名念清：item.completed / turn.completed / event.usage；末句区分：共享额度按 token 计，回合日志只看已完成回合花在哪。
 
 ```text
-Watch for item.completed, which hands you each finished item, and turn.completed, where you read event.usage for that turn. Your shared allowance is counted in tokens, so a usage log on every turn is the closest thing to a fare meter.
+Watch for item.completed, which hands you each finished item, and turn.completed, where you read event.usage for that turn. Your shared allowance is counted in tokens, so a usage log for each completed turn shows where those turns went.
 ```
 
-画面：S03 剪报圈出 case "turn.completed": console.log("usage", event.usage)；车厢上装电表。
+画面：S03 剪报圈出 case "turn.completed": console.log("usage", event.usage)；车厢上装电表，表盘标 completed turns。
 
 ## P24
 
-朗读意图：示意演示；最后一句给动作。
+朗读意图：示意演示；最后一句给动作：用量涨、测试仍红就别开下一回合。
 
 ```text
-Illustration only: after each turn, the terminal prints a usage line, and the map draws a fare meter filling up beside the train. If it keeps climbing while the test still fails, stop the run.
+Illustration only: after each turn, the terminal prints a usage line, and the map draws a fare meter filling up beside the train. If it keeps climbing while the test still fails, don't start another turn.
 ```
 
 画面：终端（Illustration）每回合打印 usage 行；电表指针上升，测试仍红 → 手绘停车牌。
 
 ## P25
 
-朗读意图：第一处反例：设置页只给百分比，换不成能跑几趟；末句收在自己的日志。
+朗读意图：第一处反例：剩余额度看 Settings → Usage，百分比换不成固定条数；收在两件事分开看：日志记回合、设置页看余额。
 
 ```text
-Here's where it gets stuck in practice, though. OpenAI tells you to open Settings, then Usage, to see your remaining allowance and reset time. But the help center also says the percentage left doesn't translate to a fixed number of messages or reports. Your own per-turn log is the meter you can trust.
+Here's where it gets stuck in practice, though. OpenAI tells you to open Settings, then Usage, to see your remaining allowance and reset time. But the help center also says the percentage left doesn't translate to a fixed number of messages or reports. So log each completed turn. Check Settings, then Usage, for what you have left.
 ```
 
-画面：Settings → Usage 手绘界面（Illustration）只显示百分比；旁注 % ≠ messages left；钉 help.openai.com 名牌。
+画面：Settings → Usage 手绘界面（Illustration）只显示百分比与重置时间；旁注 % ≠ messages left；左侧回合日志、右侧余额两栏；钉 help.openai.com 名牌。
 
 # B3 主干：Gate 站（outputSchema 结构化验收）
 
 ## P26
 
-朗读意图：报站 Gate；先拆开「花了多少」和「走没走对」，引语逐字念。
+朗读意图：报站 Gate；先拆开「已完成回合花了多少」和「走没走对」，引语逐字念。
 
 ```text
-Stop: Gate. A meter tells you what the train spent. It doesn't tell you whether the train is on the right track. For that, the README offers structured output: "The Codex agent can produce a JSON response that conforms to a specified schema." And the schema can be provided for each turn, as a plain JSON object.
+Stop: Gate. Your log tells you what finished turns spent. It doesn't tell you whether the train is on the right track. For that, the README offers structured output: "The Codex agent can produce a JSON response that conforms to a specified schema." And the schema can be provided for each turn, as a plain JSON object.
 ```
 
 画面：Gate 站亮起；S03 剪报红框圈出 The Codex agent can produce a JSON response that conforms to a specified schema.
 
 ## P27
 
-朗读意图：schema 字段念清：summary、status 只许 ok / action_required、不许多余字段。
+朗读意图：schema 字段念清：summary、status 只许 ok / action_required、不许多余字段；末句限定「请求了结构化输出并返回时」。
 
 ```text
-The README's example schema has a summary string, and a status field that can only be ok or action_required. Extra properties aren't allowed. You pass it as outputSchema on the run call. Now every turn ends with a verdict your script can read, not a paragraph to interpret.
+The README's example schema has a summary string, and a status field that can only be ok or action_required. Extra properties aren't allowed. You pass it as outputSchema on the run call. When you ask for structured output and the turn returns it, your script gets a status it can read, not a paragraph to interpret.
 ```
 
 画面：S03 剪报圈出 status: enum ["ok", "action_required"] 与 additionalProperties: false；终端（Illustration）outputSchema 一行。
 
 ## P28
 
-朗读意图：示意演示：ok 过闸，action_required 进红叉道岔。
+朗读意图：示意演示：ok 过闸，action_required 由你自己的脚本停车；末句提醒仍要真测试或人工复核。
 
 ```text
-Illustration only: the diagnose turn returns status ok with a summary, and the train rolls through the gate. If a turn returns action_required, the switch flips to a red siding, and your script stops the trip instead of feeding a shaky plan into the build.
+Illustration only: the diagnose turn returns status ok with a summary, and the train rolls through the gate. In the same Illustration, a turn that returns action_required sends the train to a red siding, because your own script checks the status and stops. A valid status still isn't proof the plan is right, so you still need real tests or your own review.
 ```
 
-画面：道岔：绿灯直行 / 红叉侧线；终端（Illustration）打印 {"status":"ok"}。
+画面：道岔：绿灯直行 / 红叉侧线（旁注 your script stops）；终端（Illustration）打印 {"status":"ok"}；角落小字 still run real tests。
 
 # B3 主干：Transfer 站（sessions + resumeThread）
 
 ## P29
 
-朗读意图：报站 Transfer；先问后答；末句给做法。
+朗读意图：报站 Transfer；给一次花钱前检查的机会，不承诺保住座位；末句给做法。
 
 ```text
-Stop: Transfer. This stop protects the shared card. Remember think, build, verify? The danger is running all of it as a single endless trip. Instead, you split it at a transfer station.
+Stop: Transfer. This stop gives you a chance to check before you spend more. Remember think, build, verify? The danger is running all of it as a single endless trip. Instead, you split it at a transfer station.
 ```
 
 画面：Transfer 站亮起；长车拆成两段，中间画换乘站台。
@@ -318,13 +318,13 @@ The README says threads are persisted in the .codex sessions folder in your home
 
 ## P31
 
-朗读意图：三步动作：诊断停车、存 thread ID、resumeThread 续跑实现。
+朗读意图：三步动作：诊断停车；读出存好的 CODEX_THREAD_ID；resumeThread 取回 thread，再单独 run 下一句。
 
 ```text
-So the diagnose turn runs, passes the gate, and stops. You save the thread ID, the way the README's example reads it from CODEX_THREAD_ID. Later, codex.resumeThread() picks up that same conversation, and runs the next prompt: implement the fix.
+So the diagnose turn runs, passes the gate, and stops. You save the thread ID, and the README's example reads a saved ID from CODEX_THREAD_ID. Later, you call codex.resumeThread() with that ID to get the thread back. Then you call run on it with the next prompt: implement the fix.
 ```
 
-画面：终端（Illustration）：export CODEX_THREAD_ID=… → codex.resumeThread(savedThreadId) → run("Implement the fix")。
+画面：终端（Illustration）：const savedThreadId = process.env.CODEX_THREAD_ID → codex.resumeThread(savedThreadId) → thread.run("Implement the fix")。
 
 ## P32
 
@@ -338,13 +338,13 @@ Why stop on purpose? The platform is a checkpoint. You read the plan and the usa
 
 ## P33
 
-朗读意图：回扣主案例：verify 也被保住。
+朗读意图：回扣主案例：拆开后 verify 前多一个检查点，不保证预留额度。
 
 ```text
-And the verify leg gets protected too. When build is its own resumable leg, you can end it while there's still allowance left for that last decision, instead of finding an empty card at breakfast.
+Splitting helps the verify leg, too. Before the build starts, you can check the tests and Settings, then Usage, and decide whether to go on. It doesn't reserve allowance for verify, but it gives you a place to stop.
 ```
 
-画面：verify 车厢座位亮绿灯，储值卡表盘仍有余量。
+画面：verify 车厢前画检查站台：测试结果 + Settings → Usage 两张卡，旁注 go on?
 
 ## P34
 
@@ -370,50 +370,50 @@ Stop: Freight. Some jobs are just heavy. The README says that by default, the Co
 
 ## P36
 
-朗读意图：CODEX_API_KEY 就是货运卡；末句对比家庭卡。
+朗读意图：CODEX_API_KEY 注入；货运卡是本片示意概念；README 只展示注入，不说明谁付钱、是否动共享额度。
 
 ```text
-The SDK still injects its required variables on top of the environment you provide, such as CODEX_API_KEY. That's the freight card. Heavy work runs on an API key with its own per-token price, instead of quietly riding on the family card.
+The SDK still injects its required variables on top of the environment you provide, such as CODEX_API_KEY. In our Illustration, that key is a separate freight card. But the README only shows how the key gets passed in. It doesn't say which account pays, or whether your shared allowance is touched.
 ```
 
-画面：货运卡卡面写 CODEX_API_KEY；终端（Illustration）new Codex({ env: { PATH, CODEX_API_KEY } })。
+画面：货运卡（角标 Illustration）卡面写 CODEX_API_KEY；终端（Illustration）new Codex({ env: { PATH, CODEX_API_KEY } })；旁注 README: injection only。
 
 ## P37
 
-朗读意图：价格三个数逐个念，数字之间换气；再算一笔心算账：一百万输出 token 就是 40 美元。
+朗读意图：价格三个数逐个念，数字之间换气；只说 Astra：一百万输出 token 光输出就 40 美元，不含输入。
 
 ```text
-What does that freight card cost? In the API, OpenAI prices GPT-6.3 Astra at $8 per million input tokens, $0.40 for cached input, and $40 per million output tokens. So if a heavy overnight job writes a million output tokens, that's $40 on the freight bill.
+What would freight cost at API prices? In the API, OpenAI prices GPT-6.3 Astra at $8 per million input tokens, $0.40 for cached input, and $40 per million output tokens. So for Astra, a million output tokens alone is $40, before any input.
 ```
 
-画面：手写价目牌 $8 / $0.40 cached / $40 per 1M tokens，钉 openai.com 名牌；货运账单 1M output tokens = $40。
+画面：手写价目牌 GPT-6.3 Astra：$8 / $0.40 cached / $40 per 1M tokens，钉 openai.com 名牌；货运账单 1M output tokens (Astra) = $40。
 
 ## P38
 
-朗读意图：引 S05 原话，语气认同。
+朗读意图：引 S05 原话，先交代语境（Plus 的 dots 段落），再说明这是对 Plus 的建议，不是为 API key 背书。
 
 ```text
-The subscriber on GitHub argued for this kind of split: "Compute-intensive work can reasonably have separate budgets, while Pro can offer greater capacity and concurrency."
+On GitHub, in a section about dots on Plus, the subscriber suggested separate budgets for heavy work: "Compute-intensive work can reasonably have separate budgets, while Pro can offer greater capacity and concurrency." That's a suggestion about Plus, not an endorsement of API keys.
 ```
 
-画面：S05 剪报红框圈出 Compute-intensive work can reasonably have separate budgets, while Pro can offer greater capacity and concurrency.
+画面：S05 剪报红框圈出 Compute-intensive work can reasonably have separate budgets, while Pro can offer greater capacity and concurrency.；旁注 about Plus dots。
 
 ## P39
 
-朗读意图：示意演示：货车走自己的轨道。
+朗读意图：示意演示：货车走自己的轨道；末句强调示意不等于计费保证。
 
 ```text
-Illustration only: the freight train leaves on its own track with an API key badge, while the family card stays parked at the platform for the verify leg.
+Illustration only: the freight train gets its own track and an API key badge. The map shows the idea, not a billing guarantee.
 ```
 
-画面：货车（Illustration）带 API key 徽章驶上独立轨道；家庭卡停在 verify 站台。
+画面：货车（Illustration）带 API key 徽章驶上独立轨道；家庭卡停在 verify 站台；小字 not a billing guarantee。
 
 ## P40
 
 朗读意图：B3 对称锚点句，五个动作一拍一个。
 
 ```text
-Fence it, meter it, gate it, split it, and give freight its own card.
+Fence it, meter it, gate it, split it, and know who pays for freight.
 ```
 
 画面：五站全亮，站牌依次闪一下。
@@ -432,10 +432,10 @@ Quick reality check. This doesn't work everywhere. There are cases where I'd ski
 
 ## P42
 
-朗读意图：不该开 ①：没有自动检查；先讲机制再讲官方原话；末句定性风险。
+朗读意图：不该开 ①：没有自动检查；先讲机制再讲官方原话；末句「难以确认额外时长有没有进展」，定性风险。
 
 ```text
-Skip it when there's no automatic check. Persistent mode improves by using what it learns from each attempt. If no test can tell a good attempt from a bad attempt, the extra hours have nothing to learn from. OpenAI also says that when a test won't run, Astra is more likely to investigate and resolve the issue on its own. Overnight, with nobody watching, that initiative is a risk.
+Skip it when there's no automatic check. Persistent mode improves by using what it learns from each attempt. If no test can tell a good attempt from a bad attempt, it's hard to confirm the extra hours are making progress. OpenAI also says that when a test won't run, Astra is more likely to investigate and resolve the issue on its own. Overnight, with nobody watching, that initiative is a risk.
 ```
 
 画面：分叉支线 ①：No automatic check，空白测试框；夜里无人看守的列车。
@@ -452,33 +452,33 @@ Skip it for small, clear tasks. OpenAI says medium effort is the setting people 
 
 ## P44
 
-朗读意图：不该开 ③：需求模糊；末句冷幽默。
+朗读意图：不该开 ③：需求模糊；可能浪费额度，语气平实不夸张。
 
 ```text
-Skip it when the request is vague. According to the help center, more advanced models and more complex tasks generally use more of your allowance. A vague goal plus endless persistence is the most expensive way to find out what you meant.
+Skip it when the request is vague. According to the help center, more advanced models and more complex tasks generally use more of your allowance. A vague goal plus a long run can waste allowance before you find out what you meant. Write down where it should stop first.
 ```
 
 画面：分叉支线 ③：Vague goal，问号云团把列车绕晕。
 
 ## P45
 
-朗读意图：货运卡也有代价：引 S05 订阅者对可预期成本的态度；末句对称。
+朗读意图：货运卡也有代价：只按这里列出的 Astra API 价格；引 S05 订阅者对可预期成本的态度；末句对称。
 
 ```text
-And remember, the freight card has a cost of its own. Every API token is billed. The same subscriber said predictable subscription costs matter to individual creators, and that a fixed add-on would be preferable to unpredictable credit purchases. A surprise API bill is not a fix for a surprise empty card.
+And remember, the freight card has a cost of its own. At the Astra API prices listed here, usage is paid per token. The same subscriber said predictable subscription costs matter to individual creators, and that a fixed add-on would be preferable to unpredictable credit purchases. A surprise API bill is not a fix for a surprise empty card.
 ```
 
 画面：账单雪片飞出；旁注 predictable > surprise。
 
 ## P46
 
-朗读意图：另一面：共享池不全是坏事；三个事实逐个落地（多数人不会更常等重置、3 倍额度、Instant 用完额度还能聊）。
+朗读意图：另一面：共享池不全是坏事；事实逐个落地（多数人不会更常等重置、Astra 用量 3 倍——不是整个共享额度、Instant 用完额度还能聊）。
 
 ```text
-Now the other side, because the shared card isn't all bad news. OpenAI says it expects the vast majority of people won't need to wait for a reset more often than before. It's increasing GPT-6.3 Astra usage by three times compared to GPT-6.2 Astra for Plus, Pro, and Business users. And you can keep chatting on Instant even after you reach your limit.
+Now the other side, because the shared card isn't all bad news. OpenAI says it expects the vast majority of people won't need to wait for a reset more often than before. It's increasing GPT-6.3 Astra usage by three times compared to GPT-6.2 Astra for Plus, Pro, and Business users. That's Astra usage, not the whole shared allowance. And you can keep chatting on Instant even after you reach your limit.
 ```
 
-画面：储值卡另一面翻过来：most people: no extra waits / 3x usage / Instant still open；钉 openai.com、help.openai.com 名牌。
+画面：储值卡另一面翻过来：most people: no extra waits / 3x Astra usage / Instant still open；钉 openai.com、help.openai.com 名牌。
 
 ## P47
 
@@ -504,20 +504,20 @@ So the honest split looks like this. If your Codex work is short and occasional,
 
 ## P49
 
-朗读意图：减法兜底：两个动作，口吻像清单。
+朗读意图：减法兜底：两个动作，口吻像清单；末句说明借用 README 的 outputSchema / resumeThread 示例，整条路线是本片示意设计。
 
 ```text
-If you only remember a single thing, or you've got a few minutes before work, do this. Open Settings, then Usage, and check what's left in each window, along with the reset time. Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes. That reading tells you more about your own night train than any average. The gate and the transfer come next, and both are copied from the README's own examples.
+If you only remember a single thing, or you've got a few minutes before work, do this. Open Settings, then Usage, and check what's left in each window, along with the reset time. Then run the README's diagnose prompt with runStreamed(), and log event.usage when the turn completes. That reading tells you more about your own night train than any average. The gate and the transfer come next. They borrow the README's outputSchema and resumeThread examples, inside a route that is this video's own design.
 ```
 
-画面：手帐便签：① Settings → Usage ② runStreamed + log event.usage，小炸逐条打勾。
+画面：手帐便签：① Settings → Usage ② runStreamed + log event.usage，小炸逐条打勾；底注 route = our Illustration。
 
 ## P50
 
-朗读意图：按回车前问两问；末句给动作。
+朗读意图：按回车前问两问；末句给动作：加闸、拆段、提前定好检查点。
 
 ```text
-And before you press Enter on a long persistent run, ask yourself this. Is there a check that can tell a good attempt from a bad attempt? And if this run emptied the card tonight, could you still verify tomorrow? If either answer is no, don't switch on persistent mode yet. Add the gate, split the trip, and then let the train run.
+And before you press Enter on a long persistent run, ask yourself this. Is there a check that can tell a good attempt from a bad attempt? And if this run emptied the card tonight, could you still verify tomorrow? If either answer is no, don't switch on persistent mode yet. Add the gate, split the trip, and decide in advance where you'll check.
 ```
 
 画面：回车键上方两张问题卡；答 no → 指向 Gate 与 Transfer 站。
@@ -526,10 +526,10 @@ And before you press Enter on a long persistent run, ask yourself this. Is there
 
 ## P51
 
-朗读意图：回到储值卡和夜车，整条线跑一遍；末三句放慢，最后一句收住。之后交固定 outro。
+朗读意图：回到储值卡和夜车，整条线跑一遍（Illustration）；末句：长跑之前先定停车点和验证方式，放慢收住。之后交固定 outro。
 
 ```text
-Back to the family card, and that overnight run we started with. The night train still runs all night. But now it leaves from a fenced yard, carries a meter, stops at a gate, changes trains at a transfer, and sends heavy freight on its own card. So when you wake up, you know exactly where the fare went, and what's left for tomorrow's thinking. Think, build, verify, and the verify leg still gets a seat. Long runs were never the problem. Blind runs, on a shared card, are.
+Back to the family card, and that overnight run we started with. The night train can still run all night. In our Illustration, it now leaves from a fenced yard, carries a meter, stops at a gate, changes trains at a transfer, and asks who pays for heavy freight. When you wake up, you can read back the logged turns, then check Settings, then Usage, for what's left. Between legs, you get a chance to stop and check before verify. So before a long run starts, decide where it stops, and how you'll verify it.
 ```
 
 画面：镜头拉回整张手帐：五站全亮，夜车按站运行，储值卡表盘仍有余量；小炸跳到前景交接固定结束语。
