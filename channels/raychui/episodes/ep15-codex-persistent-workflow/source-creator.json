@@ -1,0 +1,8 @@
+{
+  "names": ["hoshizoraarchive"],
+  "channels": [],
+  "titles": [],
+  "links": ["github.com/hoshizoraarchive"],
+  "allow": [],
+  "reason": "工具期：没有改编任何创作者的视频。素材来自 OpenAI 官方页面（帮助中心、GPT-6.3 Astra 发布页、API 定价，手写转述 + 来源名牌）、openai/codex 仓库 SDK README（B5 剪报）与 openai/codex 公开 issue #58530（B5 剪报，账号已打码）。口播只称 issue 作者为 a Plus subscriber，这里登记其 GitHub 账号，确保对外文字不出现。"
+}
