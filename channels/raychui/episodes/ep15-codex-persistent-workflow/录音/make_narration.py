@@ -66,10 +66,13 @@ SECTIONS = {1: "B1 钩子", 4: "B2 全家共用储值卡", 11: "B3 主案例上�
 # 现改为每处给出原条（take 文件）里人工核过的真实词界切点（秒）：5 ms 电平谷 ≤ -38 dBFS，谷前为上一词尾音
 #（percent 的 t 除阻、tokens 的 s、input 的 t 除阻已结束），谷后紧接下一词元音。P46 times→compared 词界没有任何
 # 低于 -32 dB 的谷（连读），唯一深谷是 compared 的 p 闭塞，故取消该处气口，保留原条自然读法。
-BREATHS: list[tuple[int, str, str, float, float]] = [
-    (2, r"5", r"up", 0.30, 13.672), (2, r"3", r"at", 0.25, 15.812),
-    (37, r"tokens", r"0|40|040|forty", 0.30, 9.122), (37, r"input", r"and", 0.30, 10.367),
-]
+# manual-fix-1 热修（Codex 实听复验）：句内补零哪怕落在词界，听感上仍把 percent、forty、input 的辅音切开，
+# 故 P02、P37 彻底取消句内气口，让原条自然连读；原先插进去的静音总长原样挪到同段的句末真实静谷里
+# （见 SENT_PADS），两段成品长度与 manual-fix-1 逐样本一致，其后全片时间轴、画面、字幕、音效零漂移。
+BREATHS: list[tuple[int, str, str, float, float]] = []
+# 句末补静音：(段号, 原条里句间静谷的切点秒, 该段成品锁定样本数)。在变速之后、切点处补零到锁定长度。
+# P02 切在 "effort." 与 "That" 之间（原条 17.04–17.12 秒低于 -70 dBFS）；P37 切在 "tokens." 与 "So" 之间（12.32–12.65 秒为底噪 -60 dBFS 静谷）。
+SENT_PADS: list[tuple[int, float, int]] = [(2, 17.08, 513120), (37, 12.45, 426669)]
 HOLDS: list = []  # 母带不插读图停顿；停顿版另存 paced.wav
 # 只改读法（读音表见 profile「读音与语速数据」与《口播拼写映射表.md》），稿面与字幕不变。按顺序替换，长词在前。
 SYNTH_REPLACE: list[tuple[str, str]] = [
@@ -465,6 +468,17 @@ def main() -> None:
             seg, breaths = add_breaths(seg, json.loads(Path(c["transcript"]).read_text())["words"], a / RATE, rules)
         if factor != 1.0:
             seg = tempo(seg, factor, seg_dir, key)
+        for m, cut_at, lock in SENT_PADS:
+            if m != n:
+                continue
+            cut = int(round((cut_at - a / RATE) / factor * RATE))
+            n5 = int(0.005 * RATE)
+            lv5 = 20 * np.log10(np.sqrt(np.mean(seg[cut - n5 // 2: cut + n5 // 2] ** 2)) + 1e-12)
+            pad = lock - len(seg)
+            if lv5 > -50 or not 0 <= pad < int(0.8 * RATE):
+                sys.exit(f"{key} 句末补静音不成立：切点电平 {lv5:.1f} dBFS，需补 {pad} 样本")
+            seg = np.concatenate([seg[:cut], np.zeros(pad), seg[cut:]])
+            breaths.append(dict(sentence_pad_at_take_sec=cut_at, cut_level_db=round(lv5, 1), added=round(pad / RATE, 4), locked_samples=lock))
         tmpf = seg_dir / f"{key}.wav"
         write_wav(tmpf, seg)
         lufs, _ = loudness(tmpf)
