@@ -1,0 +1,702 @@
+{
+ "version": 1,
+ "sentences": [
+  {
+   "start": 0.05,
+   "end": 2.95,
+   "lines": [
+    [
+     {
+      "text": "A",
+      "start": 0.05,
+      "end": 0.16
+     },
+     {
+      "text": "practice",
+      "start": 0.16,
+      "end": 0.5
+     },
+     {
+      "text": "sheet",
+      "start": 0.5,
+      "end": 0.86
+     },
+     {
+      "text": "slides",
+      "start": 0.86,
+      "end": 1.26
+     },
+     {
+      "text": "into",
+      "start": 1.26,
+      "end": 1.52
+     },
+     {
+      "text": "an",
+      "start": 1.52,
+      "end": 1.72
+     }
+    ],
+    [
+     {
+      "text": "auto-grading",
+      "start": 1.72,
+      "end": 2.36
+     },
+     {
+      "text": "machine.",
+      "start": 2.36,
+      "end": 2.95
+     }
+    ]
+   ]
+  },
+  {
+   "start": 3.23,
+   "end": 3.84,
+   "lines": [
+    [
+     {
+      "text": "Red",
+      "start": 3.23,
+      "end": 3.44
+     },
+     {
+      "text": "X.",
+      "start": 3.44,
+      "end": 3.84
+     }
+    ]
+   ]
+  },
+  {
+   "start": 3.98,
+   "end": 5.06,
+   "lines": [
+    [
+     {
+      "text": "It",
+      "start": 3.98,
+      "end": 4.1
+     },
+     {
+      "text": "pops",
+      "start": 4.1,
+      "end": 4.4
+     },
+     {
+      "text": "back",
+      "start": 4.4,
+      "end": 4.64
+     },
+     {
+      "text": "out.",
+      "start": 4.64,
+      "end": 5.06
+     }
+    ]
+   ]
+  },
+  {
+   "start": 5.28,
+   "end": 7.6,
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 5.28,
+      "end": 5.4
+     },
+     {
+      "text": "student",
+      "start": 5.4,
+      "end": 5.7
+     },
+     {
+      "text": "fixes",
+      "start": 5.7,
+      "end": 6.12
+     },
+     {
+      "text": "the",
+      "start": 6.12,
+      "end": 6.36
+     },
+     {
+      "text": "mistake,",
+      "start": 6.36,
+      "end": 6.76
+     }
+    ],
+    [
+     {
+      "text": "tries",
+      "start": 6.96,
+      "end": 7.14
+     },
+     {
+      "text": "again,",
+      "start": 7.14,
+      "end": 7.6
+     }
+    ]
+   ]
+  },
+  {
+   "start": 7.9,
+   "end": 9.74,
+   "lines": [
+    [
+     {
+      "text": "and",
+      "start": 7.9,
+      "end": 8.04
+     },
+     {
+      "text": "this",
+      "start": 8.04,
+      "end": 8.26
+     },
+     {
+      "text": "time",
+      "start": 8.26,
+      "end": 8.52
+     }
+    ],
+    [
+     {
+      "text": "the",
+      "start": 8.68,
+      "end": 8.74
+     },
+     {
+      "text": "light",
+      "start": 8.74,
+      "end": 8.98
+     },
+     {
+      "text": "turns",
+      "start": 8.98,
+      "end": 9.36
+     },
+     {
+      "text": "green.",
+      "start": 9.36,
+      "end": 9.74
+     }
+    ]
+   ]
+  },
+  {
+   "start": 10.2,
+   "end": 14.496,
+   "lines": [
+    [
+     {
+      "text": "Why",
+      "start": 10.2,
+      "end": 10.416
+     },
+     {
+      "text": "is",
+      "start": 10.416,
+      "end": 10.676
+     },
+     {
+      "text": "GPT-6.3",
+      "start": 10.676,
+      "end": 12.016
+     },
+     {
+      "text": "Astra",
+      "start": 12.016,
+      "end": 12.356
+     },
+     {
+      "text": "so",
+      "start": 12.356,
+      "end": 12.696
+     },
+     {
+      "text": "good",
+      "start": 12.696,
+      "end": 12.936
+     },
+     {
+      "text": "at",
+      "start": 12.936,
+      "end": 13.096
+     }
+    ],
+    [
+     {
+      "text": "3D",
+      "start": 13.096,
+      "end": 13.556
+     },
+     {
+      "text": "and",
+      "start": 13.556,
+      "end": 14.196
+     },
+     {
+      "text": "code?",
+      "start": 14.296,
+      "end": 14.496
+     }
+    ]
+   ]
+  },
+  {
+   "start": 14.496,
+   "end": 18.62,
+   "lines": [
+    [
+     {
+      "text": "There's",
+      "start": 14.496,
+      "end": 14.616
+     },
+     {
+      "text": "a",
+      "start": 14.616,
+      "end": 14.716
+     },
+     {
+      "text": "simple",
+      "start": 14.716,
+      "end": 15.056
+     },
+     {
+      "text": "theory",
+      "start": 15.056,
+      "end": 15.416
+     },
+     {
+      "text": "linking",
+      "start": 15.416,
+      "end": 15.816
+     },
+     {
+      "text": "both",
+      "start": 15.816,
+      "end": 16.156
+     },
+     {
+      "text": "tasks",
+      "start": 16.156,
+      "end": 16.676
+     }
+    ],
+    [
+     {
+      "text": "to",
+      "start": 16.676,
+      "end": 16.896
+     },
+     {
+      "text": "that",
+      "start": 16.896,
+      "end": 17.116
+     },
+     {
+      "text": "kind",
+      "start": 17.116,
+      "end": 17.396
+     },
+     {
+      "text": "of",
+      "start": 17.396,
+      "end": 17.576
+     },
+     {
+      "text": "auto-grading",
+      "start": 17.576,
+      "end": 18.176
+     },
+     {
+      "text": "loop.",
+      "start": 18.176,
+      "end": 18.62
+     }
+    ]
+   ]
+  },
+  {
+   "start": 18.77,
+   "end": 23.86,
+   "lines": [
+    [
+     {
+      "text": "OpenAI",
+      "start": 18.77,
+      "end": 19.716
+     },
+     {
+      "text": "hasn't",
+      "start": 19.716,
+      "end": 20.056
+     },
+     {
+      "text": "said",
+      "start": 20.056,
+      "end": 20.276
+     },
+     {
+      "text": "this",
+      "start": 20.276,
+      "end": 20.496
+     },
+     {
+      "text": "is",
+      "start": 20.496,
+      "end": 20.656
+     },
+     {
+      "text": "why,",
+      "start": 20.656,
+      "end": 21.03
+     },
+     {
+      "text": "so",
+      "start": 21.14,
+      "end": 21.336
+     },
+     {
+      "text": "treat",
+      "start": 21.336,
+      "end": 21.656
+     }
+    ],
+    [
+     {
+      "text": "it",
+      "start": 21.656,
+      "end": 21.816
+     },
+     {
+      "text": "as",
+      "start": 21.816,
+      "end": 21.996
+     },
+     {
+      "text": "a",
+      "start": 21.996,
+      "end": 22.096
+     },
+     {
+      "text": "theory,",
+      "start": 22.096,
+      "end": 22.416
+     },
+     {
+      "text": "not",
+      "start": 22.576,
+      "end": 22.736
+     },
+     {
+      "text": "a",
+      "start": 22.736,
+      "end": 22.876
+     },
+     {
+      "text": "confirmed",
+      "start": 22.876,
+      "end": 23.296
+     },
+     {
+      "text": "recipe.",
+      "start": 23.296,
+      "end": 23.86
+     }
+    ]
+   ]
+  },
+  {
+   "start": 24.33,
+   "end": 26.08,
+   "lines": [
+    [
+     {
+      "text": "Can",
+      "start": 24.33,
+      "end": 24.484
+     },
+     {
+      "text": "a",
+      "start": 24.484,
+      "end": 24.624
+     },
+     {
+      "text": "machine",
+      "start": 24.624,
+      "end": 24.964
+     },
+     {
+      "text": "grade",
+      "start": 24.964,
+      "end": 25.344
+     },
+     {
+      "text": "the",
+      "start": 25.344,
+      "end": 25.504
+     },
+     {
+      "text": "answer?",
+      "start": 25.504,
+      "end": 26.08
+     }
+    ]
+   ]
+  },
+  {
+   "start": 26.3,
+   "end": 31.28,
+   "lines": [
+    [
+     {
+      "text": "Let's",
+      "start": 26.3,
+      "end": 26.604
+     },
+     {
+      "text": "see",
+      "start": 26.604,
+      "end": 26.724
+     },
+     {
+      "text": "how",
+      "start": 26.724,
+      "end": 26.924
+     },
+     {
+      "text": "that",
+      "start": 26.924,
+      "end": 27.144
+     },
+     {
+      "text": "works,",
+      "start": 27.144,
+      "end": 27.68
+     },
+     {
+      "text": "how",
+      "start": 28.03,
+      "end": 28.204
+     },
+     {
+      "text": "to",
+      "start": 28.204,
+      "end": 28.364
+     },
+     {
+      "text": "try",
+      "start": 28.364,
+      "end": 28.624
+     },
+     {
+      "text": "it",
+      "start": 28.624,
+      "end": 28.824
+     },
+     {
+      "text": "on",
+      "start": 28.824,
+      "end": 28.964
+     }
+    ],
+    [
+     {
+      "text": "your",
+      "start": 28.964,
+      "end": 29.124
+     },
+     {
+      "text": "own",
+      "start": 29.124,
+      "end": 29.404
+     },
+     {
+      "text": "agent,",
+      "start": 29.404,
+      "end": 29.91
+     },
+     {
+      "text": "and",
+      "start": 30.19,
+      "end": 30.324
+     },
+     {
+      "text": "where",
+      "start": 30.324,
+      "end": 30.584
+     },
+     {
+      "text": "it",
+      "start": 30.584,
+      "end": 30.724
+     },
+     {
+      "text": "fails.",
+      "start": 30.724,
+      "end": 31.28
+     }
+    ]
+   ]
+  },
+  {
+   "start": 31.96,
+   "end": 34.95,
+   "lines": [
+    [
+     {
+      "text": "Picture",
+      "start": 31.96,
+      "end": 32.31
+     },
+     {
+      "text": "our",
+      "start": 32.31,
+      "end": 32.61
+     },
+     {
+      "text": "auto-grading",
+      "start": 32.61,
+      "end": 33.25
+     },
+     {
+      "text": "machine",
+      "start": 33.25,
+      "end": 33.67
+     }
+    ],
+    [
+     {
+      "text": "with",
+      "start": 33.67,
+      "end": 34.01
+     },
+     {
+      "text": "clear",
+      "start": 34.01,
+      "end": 34.27
+     },
+     {
+      "text": "questions:",
+      "start": 34.27,
+      "end": 34.95
+     }
+    ]
+   ]
+  },
+  {
+   "start": 35.09,
+   "end": 38.4,
+   "lines": [
+    [
+     {
+      "text": "does",
+      "start": 35.09,
+      "end": 35.27
+     },
+     {
+      "text": "it",
+      "start": 35.27,
+      "end": 35.43
+     },
+     {
+      "text": "run,",
+      "start": 35.43,
+      "end": 35.82
+     },
+     {
+      "text": "does",
+      "start": 36.05,
+      "end": 36.19
+     },
+     {
+      "text": "it",
+      "start": 36.19,
+      "end": 36.37
+     },
+     {
+      "text": "match",
+      "start": 36.37,
+      "end": 36.65
+     },
+     {
+      "text": "the",
+      "start": 36.65,
+      "end": 36.83
+     },
+     {
+      "text": "target,",
+      "start": 36.83,
+      "end": 37.3
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "start": 37.6,
+      "end": 37.73
+     },
+     {
+      "text": "did",
+      "start": 37.73,
+      "end": 37.91
+     },
+     {
+      "text": "it",
+      "start": 37.91,
+      "end": 38.05
+     },
+     {
+      "text": "cheat?",
+      "start": 38.05,
+      "end": 38.4
+     }
+    ]
+   ]
+  },
+  {
+   "start": 38.66,
+   "end": 40.22,
+   "lines": [
+    [
+     {
+      "text": "The",
+      "start": 38.66,
+      "end": 38.79
+     },
+     {
+      "text": "cheat",
+      "start": 38.79,
+      "end": 39.01
+     },
+     {
+      "text": "check",
+      "start": 39.01,
+      "end": 39.29
+     },
+     {
+      "text": "is",
+      "start": 39.29,
+      "end": 39.55
+     },
+     {
+      "text": "our",
+      "start": 39.55,
+      "end": 39.73
+     },
+     {
+      "text": "addition.",
+      "start": 39.73,
+      "end": 40.22
+     }
+    ]
+   ]
+  }
+ ]
+}

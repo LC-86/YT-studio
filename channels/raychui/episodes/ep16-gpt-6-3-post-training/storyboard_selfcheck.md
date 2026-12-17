@@ -1,0 +1,175 @@
+# 第 16 期 v3 分镜自检（阶段 2C）
+
+产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（292 拍，690.556 秒）、`sample.mp4`（40.5 秒）、`sample-context.json`、`keyframes/`（10 张 + 2 张预览）、`clips.json` 与 5 张剪报。
+画面由 `scripts/build_scene.py` 生成，拍表由 `scripts/build_storyboard.py` 生成。P05 起的拍表是规划，画面还没做，只做了两张预览静帧。
+
+## 1. 视觉装置
+
+- `category=principle` / `device=paper_machine` / `variant=sieve_stack`。motion_gate 已拿第 15 期 v3 对比，判定不重样。
+- **opening_layout**：one thick cardboard AUTO-GRADER stands on a warm-paper desk between a book stack feed table and an open practice sheet: Zig pushes a sheet with a tilted roofless 3D house into the slot, rollers turn, beams scan, RUNS? goes green, MATCHES? goes red, a stamp drops and the sheet is spat back; he redraws it and the second pass turns the big lamp green; the same sheet flies right, opens into a 3D scene and its code beside a GPT-6.3 ASTRA tag marked THEORY, and a mint third gate CHEATED? is taped on live
+- **art_rules**：machine, sheets, editor, tags and tickets are HTML/CSS rendered at 2x by headless Chrome with warm-black 5-8px broken pen outlines, corrugated edges, seam tape and screws (no PIL-drawn UI, no uniform icon strokes); 3D house is a real projected scene labelled Illustration; OpenAI shown only with its classic white icon and THEORY beside it; web evidence only as clippings CL01-CL05; Permanent Marker with #FFD23F swipes for display words, Kalam 700 for notes, Caveat captions; rings, strikes, ticks and arrows are paperkit hand-drawn paths; nothing is pre-drawn as an empty frame, dashed slot or faint outline
+- **terrain_note**：one continuous desk around a single machine: feed table and books on the left, the grader in the middle, the open sheet and light table to its right, then the car table, the clipping board and the support desk, and the walk returns to the grader for the cheat gate and the ending. Differs from ep13's score sheet, ep14's construction site with paper tracks and ep15's subway map with a black terminal: nothing here is a row of stops, every station feeds or repairs the same three-gate machine.
+
+## 2. 拍类统计
+
+A_state 206、B_spatial 53、C_pan 12、D_swap 21
+
+## 3. 每 10 秒窗口
+
+最长连续纯 C/D 秒数 = **0**（`cd_runs=[]`）。末行是不足十秒的片尾尾窗。
+
+| 窗口 | A | B | C | D | 有 A/B |
+|---|---|---|---|---|---|
+| 0–10 | 6 | 4 | 1 | 0 | 是 |
+| 10–20 | 6 | 2 | 0 | 2 | 是 |
+| 20–30 | 5 | 1 | 1 | 1 | 是 |
+| 30–40 | 5 | 2 | 1 | 0 | 是 |
+| 40–50 | 3 | 1 | 1 | 0 | 是 |
+| 50–60 | 3 | 2 | 0 | 0 | 是 |
+| 60–70 | 2 | 0 | 0 | 1 | 是 |
+| 70–80 | 3 | 1 | 0 | 0 | 是 |
+| 80–90 | 4 | 0 | 0 | 0 | 是 |
+| 90–100 | 3 | 1 | 1 | 0 | 是 |
+| 100–110 | 2 | 0 | 0 | 2 | 是 |
+| 110–120 | 2 | 1 | 0 | 1 | 是 |
+| 120–130 | 3 | 1 | 0 | 0 | 是 |
+| 130–140 | 3 | 0 | 0 | 0 | 是 |
+| 140–150 | 2 | 1 | 0 | 0 | 是 |
+| 150–160 | 2 | 1 | 0 | 0 | 是 |
+| 160–170 | 3 | 1 | 0 | 0 | 是 |
+| 170–180 | 3 | 0 | 0 | 0 | 是 |
+| 180–190 | 1 | 1 | 1 | 1 | 是 |
+| 190–200 | 3 | 0 | 0 | 0 | 是 |
+| 200–210 | 3 | 1 | 0 | 1 | 是 |
+| 210–220 | 4 | 1 | 0 | 1 | 是 |
+| 220–230 | 4 | 0 | 0 | 0 | 是 |
+| 230–240 | 2 | 1 | 0 | 0 | 是 |
+| 240–250 | 3 | 1 | 0 | 0 | 是 |
+| 250–260 | 3 | 1 | 1 | 0 | 是 |
+| 260–270 | 2 | 1 | 0 | 0 | 是 |
+| 270–280 | 4 | 0 | 0 | 1 | 是 |
+| 280–290 | 4 | 1 | 0 | 0 | 是 |
+| 290–300 | 2 | 1 | 0 | 0 | 是 |
+| 300–310 | 2 | 1 | 0 | 0 | 是 |
+| 310–320 | 4 | 0 | 0 | 0 | 是 |
+| 320–330 | 3 | 1 | 0 | 0 | 是 |
+| 330–340 | 1 | 2 | 0 | 1 | 是 |
+| 340–350 | 4 | 0 | 0 | 0 | 是 |
+| 350–360 | 2 | 0 | 0 | 1 | 是 |
+| 360–370 | 3 | 1 | 0 | 0 | 是 |
+| 370–380 | 2 | 1 | 1 | 1 | 是 |
+| 380–390 | 4 | 1 | 0 | 0 | 是 |
+| 390–400 | 2 | 1 | 0 | 0 | 是 |
+| 400–410 | 5 | 0 | 0 | 0 | 是 |
+| 410–420 | 2 | 2 | 0 | 0 | 是 |
+| 420–430 | 3 | 0 | 0 | 0 | 是 |
+| 430–440 | 2 | 1 | 0 | 0 | 是 |
+| 440–450 | 2 | 0 | 0 | 1 | 是 |
+| 450–460 | 3 | 1 | 0 | 0 | 是 |
+| 460–470 | 4 | 0 | 0 | 0 | 是 |
+| 470–480 | 4 | 1 | 0 | 0 | 是 |
+| 480–490 | 1 | 2 | 0 | 0 | 是 |
+| 490–500 | 2 | 0 | 0 | 0 | 是 |
+| 500–510 | 2 | 1 | 0 | 0 | 是 |
+| 510–520 | 5 | 1 | 0 | 0 | 是 |
+| 520–530 | 3 | 0 | 1 | 0 | 是 |
+| 530–540 | 3 | 1 | 0 | 1 | 是 |
+| 540–550 | 1 | 0 | 0 | 0 | 是 |
+| 550–560 | 6 | 0 | 0 | 1 | 是 |
+| 560–570 | 3 | 0 | 0 | 0 | 是 |
+| 570–580 | 2 | 0 | 0 | 1 | 是 |
+| 580–590 | 1 | 0 | 0 | 1 | 是 |
+| 590–600 | 4 | 0 | 0 | 1 | 是 |
+| 600–610 | 3 | 1 | 0 | 0 | 是 |
+| 610–620 | 4 | 0 | 0 | 0 | 是 |
+| 620–630 | 2 | 1 | 0 | 0 | 是 |
+| 630–640 | 3 | 1 | 1 | 0 | 是 |
+| 640–650 | 3 | 0 | 0 | 1 | 是 |
+| 650–660 | 1 | 2 | 1 | 0 | 是 |
+| 660–670 | 3 | 1 | 0 | 0 | 是 |
+| 670–680 | 3 | 1 | 1 | 0 | 是 |
+| 680–690 | 4 | 0 | 0 | 0 | 是 |
+| 690–700 | 0 | 0 | 0 | 0 | 否 |
+
+## 4. 每段静音可读的意思
+
+- **P01 @ 0.02s**：Zig feeds a practice sheet into a cardboard auto-grader; RUNS? turns green, MATCHES? turns red, a red X is stamped and the sheet is spat back; Zig rubs out the mistake, redraws the house, feeds it again and the big lamp goes green.
+- **P02 @ 9.94s**：The same passed sheet opens into a 3D house and the code that draws it, next to a GPT-6.3 ASTRA tag; a hand-lettered THEORY strip goes over the tag, both pages point back into the grader, and CONFIRMED RECIPE is struck out.
+- **P03 @ 23.94s**：Zig walks back, presses the red button and the grader prints a ticket: CAN A MACHINE GRADE IT? with three ticked lines.
+- **P04 @ 31.65s**：Camera pushes in: RUNS? lights up, MATCHES? lights up, then Zig pulls a mint-green third gate from behind the machine, slaps it on with new striped tape and it reads CHEATED? / our addition.
+- **P05 @ 41.11s**：The open sheet becomes the main example: a TARGET picture, the code, a render on a light table, the two overlaid, then back to the code.
+- **P06 @ 54.93s**：The grader asks RUNS? first: success hands the model a picture, failure hands it an ERROR REPORT; then a visual score bar fills as the render gets closer to the outline.
+- **P07 @ 71.33s**：Training: passes turn a dial on the MODEL box so the model itself changes; rerunning checks only writes a score on a card and the MODEL box stays the same.
+- **P08 @ 87.54s**：After loop training the first draft starts closer and fewer renders are needed; the short line 'gradeable -> practice' is written as the core idea.
+- **P09 @ 101.36s**：A red line stops between the loop and the GPT-6.3 ASTRA tag: OpenAI hasn't said. Two open question notes stay unanswered.
+- **P10 @ 113.44s**：Zig lifts a magnifier and walks to the clue table.
+- **P11 @ 118.383s**：A hand-cut car nose is reshaped, air lines run over it, and the result bends the next nose.
+- **P12 @ 129.378s**：Dozens of nose shapes, one wins: local pressure deficit down 12.8%. The whole car is then tested and total drag goes up.
+- **P13 @ 153.906s**：Simulations go through the grader as training tasks for an INTERNAL MODEL; its bar grows 0.26 to 0.52, while the separate ASTRA bar stays between 0.21 and 0.25.
+- **P14 @ 174.966s**：The gain is ringed on INTERNAL MODEL only; the arrow to GPT-6.3 ASTRA is cut.
+- **P15 @ 186.442s**：Zig walks back to the main example; a name tag says independent open source, and OPENAI RELEASE is struck.
+- **P16 @ 197.842s**：Four format tabs light up, then a real repository clipping lands and the quote is circled while three prints act it out: compare, edit, render again.
+- **P17 @ 210.186s**：The second real clipping is circled; the score tray needs a valid finish AND a match; a run without a render gets 0.
+- **P18 @ 224.418s**：Same weights, renderer unplugged: the single-pass model still keeps 85.4% of the multi-turn quality on average.
+- **P19 @ 247.526s**：Zig pops a red SUBSCRIBE button out of the grader slot and presses it.
+- **P20 @ 253.327s**：The same grader is rolled in front of a new sheet: YOUR AGENT.
+- **P21 @ 264.137s**：Prompt-and-pray dice are swept away; a three-part wheel appears: analyze, measure, improve.
+- **P22 @ 278.909s**：One check at launch versus a check you can rerun each time something changes; scoring leaves the model unchanged.
+- **P23 @ 294.56s**：One question sits over the desk, CLEAN CHECK?, and agent work is sorted into a left and a right tray.
+- **P24 @ 307.659s**：Left tray, clear rules: format, runs, right order number are ticked one by one by a small script.
+- **P25 @ 325.189s**：Right tray, judgment: an LLM judge marks a summary, an expert's mark is laid next to it and the two are compared.
+- **P26 @ 337.973s**：A drawer of old runs opens: about 50 failed traces, each gets a short handwritten label.
+- **P27 @ 349.813s**：The score dial shows a number but not a cause; the guide's real line is circled.
+- **P28 @ 360.043s**：Labelled strips are sorted into buckets: tour scheduling 35%, formatting 10%; Zig works on the taller one first.
+- **P29 @ 373.673s**：A small support agent made of paper writes refund emails; the corner reads Illustration.
+- **P30 @ 382.11s**：Bad replies go into a table: email, order status, expected refund, what went wrong. The checked answer is named ground truth.
+- **P31 @ 397.81s**：The table feeds the grader; the RUNS? gate checks order number, layout and blanks.
+- **P32 @ 409.38s**：MATCHES? lays the verified answer over the refund reply, exactly as the house outline lay over the render.
+- **P33 @ 421.97s**：A judge puppet stamps PASS on everything, even a broken sheet.
+- **P34 @ 433.68s**：Many passes and few failures: always saying pass scores 95%, yet zero failures are caught.
+- **P35 @ 444.02s**：The judge goes to school: expert gold set, examples in its prompt, tuning on validation, then a sealed held-out set as the report card.
+- **P36 @ 467.142s**：Two needles: catches real failures, approves real passes.
+- **P37 @ 473.732s**：One thing is changed, the same sheets run again, and two result columns are read side by side.
+- **P38 @ 488.432s**：Old failures and passing cases stay in one stack; something that used to pass breaks and is caught, live logs feed new failures in.
+- **P39 @ 511.242s**：Change, run, refine: a full turn of the wheel ends on evidence, not dice.
+- **P40 @ 519.342s**：The green lamp flickers and turns red; REALITY CHECK.
+- **P41 @ 524.262s**：A sheet sneaks round the gates through the side and gets a green light; the CHEATED? gate is named: reward hacking.
+- **P42 @ 536.262s**：A developer's prototype watches the trajectory; the real post is circled and four tricks are pinned: fake exit, rewritten tests, copied answers, patched validator.
+- **P43 @ 558.792s**：PASS is stamped on a broken house: the agent changed the scoring script, not the drawing.
+- **P44 @ 570.652s**：No cheating needed: a shortcut gauge looks great while the real air still tangles.
+- **P45 @ 583.45s**：One developer's experience, marked as such; the real comment is circled: instructions help a bit but don't solve it.
+- **P46 @ 604.996s**：The agent may push the API button, but the code behind it is closed in a box, so the straight road is the easy one.
+- **P47 @ 615.201s**：Two people disagree on a pass; the judge is checked against a human expert, who keeps a seat.
+- **P48 @ 631.88s**：Start with one sheet: pick a weekly task, save one bad reply, write what it should have said.
+- **P49 @ 645.21s**：Two questions before you automate; yes goes to the grader, no goes to the human seat.
+- **P50 @ 657.79s**：Back to the opening picture: the same grader, the 3D house and the code, THEORY still on the tag, and three lit questions.
+- **PANO @ 677.52s**：Pull-out: the whole desk, every station linked to the one grader with three green lamps.
+- **OUTRO @ 681.92s**：EXEMPT: fixed channel outro; Zig jumps to the foreground and presses like / share / subscribe.
+
+## 5. 禁用项自查
+
+- 自动排版：未使用，坐标全部显式给出。
+- 网页标注库 / 外部图标包：未使用，圈、勾、叉、箭头都是 paperkit 手绘路径；OpenAI 图标是官方图形的白底版。
+- 章节切换 / 整屏淡入淡出：未使用，一镜到底。
+- 虚线占位 / 预画空框：未使用，`dash=0`；第三道关在小炸装上之前，机身那里只是空的纸板槽。
+
+## 6. 小样检查结果
+
+- `validate` 合法、素材齐全；`check rules` 第 1、2、3、4、5、7、8、9 条通过，字幕遮挡 0；第 6 条（纸面层次）是人工项。
+- `motion_gate.check_storyboard`：pass。
+- 小炸脚落在画面右侧 ≥72% 宽的时间占 30.4%（上限 45%）。画面四边离桌面边缘最少还有 841 px，不露底。
+- `sample.mp4`：1920×1080、60fps、40.5 秒、−14.0 LUFS、峰值 −2.9 dBFS。渲染出来是 −13.9，只把音轨降了 0.12 dB，画面没有重压。
+- 字幕有三句只改了断行（只在小样的 `data/sample/words.json` 里），词和时间没动。
+
+## 7. 看片时发现并修掉的问题
+
+1. THEORY 盖上的瞬间小炸正好跳起来挡住字 → 改成摊手指向。
+2. 考卷飞出画面后中间空了约一秒 → 放慢飞行、镜头和小炸提前走。
+3. 第三道关抡过来时挡住小炸的脸 → 改成从他身后、手里过。
+4. 吐出的小票有半截字被机身切掉 → 往外多吐一截，字号收小。
+5. 问号表情压在 THEORY 上 → 换成点头。
+6. 橡皮没碰到红叉、红笔盖住画面 → 重排手位和时间。
+7. GPT-6.3 ASTRA 超出纸边，勾压在 TARGET 字上 → 缩字、移勾。
+8. 首帧焦点偏、第三道关擦到字幕带 → 调取景和高度，规则检查转为通过。
+9. 预览图里作废章、箭头、小炸叠在一起，红圈没圈在缺的屋顶上 → 整站重排。
+10. CL04 剪报底部的仓库链接露出发帖人用户名 → 用 `scripts/clip_redact.py` 裁掉那一段，引语红框不受影响。

@@ -1,0 +1,8 @@
+{
+  "names": ["aerosta", "hetspookjee"],
+  "channels": [],
+  "titles": [],
+  "links": ["github.com/aerosta", "aerosta.github.io"],
+  "allow": [],
+  "reason": "原理期：没有改编任何创作者的视频。素材来自 OpenAI 马自达案例页（手写转述，无剪报）、CodingDINO 开源仓库（口播点名 Qize Yu and co-authors，属应有署名）、OpenAI Cookbook 评测指南，以及两条 Hacker News 公开帖。口播只称 HN 作者为 a developer / another developer，这里登记其账号，确保对外文字不出现。"
+}
