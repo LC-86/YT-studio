@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "3cf1de51-9b0a-4f46-9703-070dfcc8ca53",
+  "sha256": "f393e75c3052239ec71658aa4ac33ecc2433478133f0bbabe8a845c50d0332e5",
+  "fps": 60,
+  "duration": 40.512,
+  "frameCount": 2430,
+  "verdict": "approved",
+  "submittedAt": "2026-12-17T13:20:04.235Z",
+  "openedAt": "2026-12-17T12:38:30.310Z",
+  "annotations": [],
+  "previousReviewId": null,
+  "previousReviewIds": [],
+  "recheck": [],
+  "ticket": 201,
+  "registrationId": "reg-201-f393e75c3052"
+}
