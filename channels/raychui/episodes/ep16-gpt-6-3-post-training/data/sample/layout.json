@@ -28,7 +28,7 @@
      "children": [
       {
        "type": "image",
-       "id": "m_body-039-f",
+       "id": "m_body-036-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/m_body.png",
        "x": 0,
        "y": 0,
@@ -46,7 +46,7 @@
        "children": [
         {
          "type": "image",
-         "id": "roller-040",
+         "id": "roller-037",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/roller.png",
          "x": 0,
          "y": -2,
@@ -295,123 +295,123 @@
             "ease": "linear"
            },
            {
-            "t": 32.5,
+            "t": 32.55,
             "v": -10.9,
             "ease": "linear"
            },
            {
-            "t": 32.5005,
+            "t": 32.5505,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 32.8153,
+            "t": 32.8653,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 32.8163,
+            "t": 32.8663,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.1311,
+            "t": 33.1811,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.1321,
+            "t": 33.1821,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.4469,
+            "t": 33.4969,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.4479,
+            "t": 33.4979,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 33.4995,
-            "v": -10.0,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9,
-            "v": -10.0,
+            "t": 34.91,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9005,
+            "t": 34.9105,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.2153,
+            "t": 35.2253,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.2163,
+            "t": 35.2263,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.5311,
+            "t": 35.5411,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.5321,
+            "t": 35.5421,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.8469,
+            "t": 35.8569,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.8479,
+            "t": 35.8579,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.1627,
+            "t": 36.1727,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.1637,
+            "t": 36.1737,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.4784,
+            "t": 36.4884,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.4794,
+            "t": 36.4894,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.7942,
+            "t": 36.8042,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.7952,
+            "t": 36.8052,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 36.8995,
-            "v": -20.0,
+            "v": -18.1,
             "ease": "linear"
            }
           ]
@@ -424,7 +424,7 @@
       },
       {
        "type": "image",
-       "id": "roller_shade-041-f",
+       "id": "roller_shade-038-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/roller_shade.png",
        "x": 108,
        "y": 236,
@@ -442,7 +442,7 @@
        "children": [
         {
          "type": "image",
-         "id": "roller-042",
+         "id": "roller-039",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/roller.png",
          "x": 0,
          "y": -2,
@@ -691,123 +691,123 @@
             "ease": "linear"
            },
            {
-            "t": 32.5,
+            "t": 32.55,
             "v": -10.9,
             "ease": "linear"
            },
            {
-            "t": 32.5005,
+            "t": 32.5505,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 32.8153,
+            "t": 32.8653,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 32.8163,
+            "t": 32.8663,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.1311,
+            "t": 33.1811,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.1321,
+            "t": 33.1821,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.4469,
+            "t": 33.4969,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.4479,
+            "t": 33.4979,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 33.4995,
-            "v": -10.0,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9,
-            "v": -10.0,
+            "t": 34.91,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9005,
+            "t": 34.9105,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.2153,
+            "t": 35.2253,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.2163,
+            "t": 35.2263,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.5311,
+            "t": 35.5411,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.5321,
+            "t": 35.5421,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.8469,
+            "t": 35.8569,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.8479,
+            "t": 35.8579,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.1627,
+            "t": 36.1727,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.1637,
+            "t": 36.1737,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.4784,
+            "t": 36.4884,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.4794,
+            "t": 36.4894,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.7942,
+            "t": 36.8042,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.7952,
+            "t": 36.8052,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 36.8995,
-            "v": -20.0,
+            "v": -18.1,
             "ease": "linear"
            }
           ]
@@ -820,7 +820,7 @@
       },
       {
        "type": "image",
-       "id": "roller_shade-043-f",
+       "id": "roller_shade-040-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/roller_shade.png",
        "x": 108,
        "y": 608,
@@ -920,7 +920,7 @@
          "children": [
           {
            "type": "image",
-           "id": "sheet-044",
+           "id": "sheet-041",
            "src": "episodes/ep16-gpt-6-3-post-training/assets/sheet.png",
            "x": 0,
            "y": 0,
@@ -929,7 +929,7 @@
           },
           {
            "type": "frames",
-           "id": "mine-045",
+           "id": "mine-042",
            "src": "episodes/ep16-gpt-6-3-post-training/assets/mine/f-%03d.png",
            "x": 25.5,
            "y": 58.5,
@@ -944,7 +944,7 @@
           },
           {
            "type": "image",
-           "id": "redx-046",
+           "id": "redx-043",
            "src": "episodes/ep16-gpt-6-3-post-training/assets/redx.png",
            "x": 7,
            "y": 40,
@@ -1047,7 +1047,7 @@
          "children": [
           {
            "type": "image",
-           "id": "sheet-047",
+           "id": "sheet-044",
            "src": "episodes/ep16-gpt-6-3-post-training/assets/sheet.png",
            "x": 0,
            "y": 0,
@@ -1056,7 +1056,7 @@
           },
           {
            "type": "image",
-           "id": "mine-048",
+           "id": "mine-045",
            "src": "episodes/ep16-gpt-6-3-post-training/assets/mine/f-039.png",
            "x": 25.5,
            "y": 58.5,
@@ -1072,7 +1072,7 @@
         },
         {
          "type": "image",
-         "id": "beam_amber-049",
+         "id": "beam_amber-046",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 136,
@@ -1130,7 +1130,7 @@
         },
         {
          "type": "image",
-         "id": "beam_green-050",
+         "id": "beam_green-047",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_green.png",
          "x": 6,
          "y": 136,
@@ -1188,7 +1188,7 @@
         },
         {
          "type": "image",
-         "id": "beam_amber-051",
+         "id": "beam_amber-048",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 259,
@@ -1261,7 +1261,7 @@
         },
         {
          "type": "image",
-         "id": "beam_red-052",
+         "id": "beam_red-049",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_red.png",
          "x": 6,
          "y": 259,
@@ -1329,7 +1329,7 @@
         },
         {
          "type": "image",
-         "id": "beam_amber-053",
+         "id": "beam_amber-050",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 136,
@@ -1382,7 +1382,7 @@
         },
         {
          "type": "image",
-         "id": "beam_green-054",
+         "id": "beam_green-051",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_green.png",
          "x": 6,
          "y": 136,
@@ -1440,7 +1440,7 @@
         },
         {
          "type": "image",
-         "id": "beam_amber-055",
+         "id": "beam_amber-052",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 259,
@@ -1493,7 +1493,7 @@
         },
         {
          "type": "image",
-         "id": "beam_green-056",
+         "id": "beam_green-053",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_green.png",
          "x": 6,
          "y": 259,
@@ -1561,7 +1561,7 @@
       },
       {
        "type": "image",
-       "id": "stamp-057-f",
+       "id": "stamp-054-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/stamp.png",
        "x": 132,
        "y": {
@@ -1593,7 +1593,7 @@
       },
       {
        "type": "image",
-       "id": "gate1-058-f",
+       "id": "gate1-055-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/gate1.png",
        "x": 37,
        "y": 244,
@@ -1602,7 +1602,7 @@
       },
       {
        "type": "image",
-       "id": "gate2-059-f",
+       "id": "gate2-056-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/gate2.png",
        "x": 37,
        "y": 368,
@@ -1611,7 +1611,7 @@
       },
       {
        "type": "image",
-       "id": "lamp_off-060-f",
+       "id": "lamp_off-057-f",
        "src": {
         "steps": [
          {
@@ -1643,14 +1643,6 @@
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
          },
          {
-          "t": 34.2,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
-         },
-         {
-          "t": 34.4,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
-         },
-         {
           "t": 35.06,
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
          },
@@ -1667,7 +1659,7 @@
       },
       {
        "type": "image",
-       "id": "lamp_off-061-f",
+       "id": "lamp_off-058-f",
        "src": {
         "steps": [
          {
@@ -1699,14 +1691,6 @@
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
          },
          {
-          "t": 34.4,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
-         },
-         {
-          "t": 34.6,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
-         },
-         {
           "t": 36.03,
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
          },
@@ -1723,7 +1707,7 @@
       },
       {
        "type": "image",
-       "id": "dome_off-062-f",
+       "id": "dome_off-059-f",
        "src": {
         "steps": [
          {
@@ -1779,7 +1763,7 @@
       },
       {
        "type": "image",
-       "id": "m_hood-063-f",
+       "id": "m_hood-060-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/m_hood.png",
        "x": 10,
        "y": 76,
@@ -1788,7 +1772,7 @@
       },
       {
        "type": "image",
-       "id": "m_needle-064-f",
+       "id": "m_needle-061-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/m_needle.png",
        "x": 414,
        "y": 119,
@@ -2339,7 +2323,7 @@
       },
       {
        "type": "image",
-       "id": "button_up-065-f",
+       "id": "button_up-062-f",
        "src": {
         "steps": [
          {
@@ -2351,7 +2335,23 @@
           "v": "episodes/ep16-gpt-6-3-post-training/assets/button_down.png"
          },
          {
-          "t": 25.61,
+          "t": 25.64,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_up.png"
+         },
+         {
+          "t": 32.5,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_down.png"
+         },
+         {
+          "t": 32.78,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_up.png"
+         },
+         {
+          "t": 34.86,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_down.png"
+         },
+         {
+          "t": 35.14,
           "v": "episodes/ep16-gpt-6-3-post-training/assets/button_up.png"
          }
         ]
@@ -2363,76 +2363,13 @@
       },
       {
        "type": "image",
-       "id": "crank-066-f",
+       "id": "crank-063-f",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/crank.png",
        "x": 446,
        "y": 340,
        "width": 180,
        "height": 180,
-       "rotate": {
-        "keys": [
-         {
-          "t": 0.0,
-          "v": 0.0,
-          "ease": "linear"
-         },
-         {
-          "t": 3.0,
-          "v": 1038.0,
-          "ease": "linear"
-         },
-         {
-          "t": 4.0,
-          "v": 1038.0,
-          "ease": "linear"
-         },
-         {
-          "t": 4.5,
-          "v": 865.0,
-          "ease": "linear"
-         },
-         {
-          "t": 7.5,
-          "v": 865.0,
-          "ease": "linear"
-         },
-         {
-          "t": 9.6,
-          "v": 1591.6,
-          "ease": "linear"
-         },
-         {
-          "t": 25.41,
-          "v": 1591.6,
-          "ease": "linear"
-         },
-         {
-          "t": 26.3,
-          "v": 1283.66,
-          "ease": "linear"
-         },
-         {
-          "t": 32.5,
-          "v": 1283.66,
-          "ease": "linear"
-         },
-         {
-          "t": 33.5,
-          "v": 1629.66,
-          "ease": "linear"
-         },
-         {
-          "t": 34.9,
-          "v": 1629.66,
-          "ease": "linear"
-         },
-         {
-          "t": 36.9,
-          "v": 2321.66,
-          "ease": "linear"
-         }
-        ]
-       },
+       "rotate": 88,
        "style": {
         "transformOrigin": "50% 50%"
        }
@@ -3481,47 +3418,37 @@
         "ease": "linear"
        },
        {
-        "t": 37.72,
+        "t": 37.66,
         "v": 0.0,
         "ease": "linear"
        },
        {
-        "t": 37.7575,
-        "v": 5.881,
+        "t": 37.6967,
+        "v": 2.4,
         "ease": "linear"
        },
        {
-        "t": 37.795,
-        "v": -4.915,
+        "t": 37.7333,
+        "v": -1.872,
         "ease": "linear"
        },
        {
-        "t": 37.8325,
-        "v": 3.464,
+        "t": 37.77,
+        "v": 1.188,
         "ease": "linear"
        },
        {
-        "t": 37.87,
-        "v": -3.014,
+        "t": 37.8067,
+        "v": -0.861,
         "ease": "linear"
        },
        {
-        "t": 37.9075,
-        "v": 2.415,
+        "t": 37.8433,
+        "v": 0.46,
         "ease": "linear"
        },
        {
-        "t": 37.945,
-        "v": -1.109,
-        "ease": "linear"
-       },
-       {
-        "t": 37.9825,
-        "v": 0.756,
-        "ease": "linear"
-       },
-       {
-        "t": 38.02,
+        "t": 37.88,
         "v": 0.0,
         "ease": "linear"
        }
@@ -4570,47 +4497,37 @@
         "ease": "linear"
        },
        {
-        "t": 37.732,
+        "t": 37.672,
         "v": 0.0,
         "ease": "linear"
        },
        {
-        "t": 37.7695,
-        "v": 3.528,
+        "t": 37.7087,
+        "v": 1.44,
         "ease": "linear"
        },
        {
-        "t": 37.807,
-        "v": -2.949,
+        "t": 37.7453,
+        "v": -1.123,
         "ease": "linear"
        },
        {
-        "t": 37.8445,
-        "v": 2.078,
+        "t": 37.782,
+        "v": 0.713,
         "ease": "linear"
        },
        {
-        "t": 37.882,
-        "v": -1.809,
+        "t": 37.8187,
+        "v": -0.517,
         "ease": "linear"
        },
        {
-        "t": 37.9195,
-        "v": 1.449,
+        "t": 37.8553,
+        "v": 0.276,
         "ease": "linear"
        },
        {
-        "t": 37.957,
-        "v": -0.666,
-        "ease": "linear"
-       },
-       {
-        "t": 37.9945,
-        "v": 0.454,
-        "ease": "linear"
-       },
-       {
-        "t": 38.032,
+        "t": 37.892,
         "v": 0.0,
         "ease": "linear"
        }
@@ -4618,7 +4535,7 @@
      },
      "show": [
       {
-       "to": 11.1
+       "to": 10.95
       }
      ]
     }
@@ -4639,7 +4556,7 @@
      "children": [
       {
        "type": "image",
-       "id": "m_body-067-b",
+       "id": "m_body-064-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/m_body.png",
        "x": 0,
        "y": 0,
@@ -4657,7 +4574,7 @@
        "children": [
         {
          "type": "image",
-         "id": "roller-068",
+         "id": "roller-065",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/roller.png",
          "x": 0,
          "y": -2,
@@ -4906,123 +4823,123 @@
             "ease": "linear"
            },
            {
-            "t": 32.5,
+            "t": 32.55,
             "v": -10.9,
             "ease": "linear"
            },
            {
-            "t": 32.5005,
+            "t": 32.5505,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 32.8153,
+            "t": 32.8653,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 32.8163,
+            "t": 32.8663,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.1311,
+            "t": 33.1811,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.1321,
+            "t": 33.1821,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.4469,
+            "t": 33.4969,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.4479,
+            "t": 33.4979,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 33.4995,
-            "v": -10.0,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9,
-            "v": -10.0,
+            "t": 34.91,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9005,
+            "t": 34.9105,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.2153,
+            "t": 35.2253,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.2163,
+            "t": 35.2263,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.5311,
+            "t": 35.5411,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.5321,
+            "t": 35.5421,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.8469,
+            "t": 35.8569,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.8479,
+            "t": 35.8579,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.1627,
+            "t": 36.1727,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.1637,
+            "t": 36.1737,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.4784,
+            "t": 36.4884,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.4794,
+            "t": 36.4894,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.7942,
+            "t": 36.8042,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.7952,
+            "t": 36.8052,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 36.8995,
-            "v": -20.0,
+            "v": -18.1,
             "ease": "linear"
            }
           ]
@@ -5035,7 +4952,7 @@
       },
       {
        "type": "image",
-       "id": "roller_shade-069-b",
+       "id": "roller_shade-066-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/roller_shade.png",
        "x": 108,
        "y": 236,
@@ -5053,7 +4970,7 @@
        "children": [
         {
          "type": "image",
-         "id": "roller-070",
+         "id": "roller-067",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/roller.png",
          "x": 0,
          "y": -2,
@@ -5302,123 +5219,123 @@
             "ease": "linear"
            },
            {
-            "t": 32.5,
+            "t": 32.55,
             "v": -10.9,
             "ease": "linear"
            },
            {
-            "t": 32.5005,
+            "t": 32.5505,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 32.8153,
+            "t": 32.8653,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 32.8163,
+            "t": 32.8663,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.1311,
+            "t": 33.1811,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.1321,
+            "t": 33.1821,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 33.4469,
+            "t": 33.4969,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 33.4479,
+            "t": 33.4979,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 33.4995,
-            "v": -10.0,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9,
-            "v": -10.0,
+            "t": 34.91,
+            "v": -0.5,
             "ease": "linear"
            },
            {
-            "t": 34.9005,
+            "t": 34.9105,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.2153,
+            "t": 35.2253,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.2163,
+            "t": 35.2263,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.5311,
+            "t": 35.5411,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.5321,
+            "t": 35.5421,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 35.8469,
+            "t": 35.8569,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 35.8479,
+            "t": 35.8579,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.1627,
+            "t": 36.1727,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.1637,
+            "t": 36.1737,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.4784,
+            "t": 36.4884,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.4794,
+            "t": 36.4894,
             "v": 0,
             "ease": "linear"
            },
            {
-            "t": 36.7942,
+            "t": 36.8042,
             "v": -60.0,
             "ease": "linear"
            },
            {
-            "t": 36.7952,
+            "t": 36.8052,
             "v": 0,
             "ease": "linear"
            },
            {
             "t": 36.8995,
-            "v": -20.0,
+            "v": -18.1,
             "ease": "linear"
            }
           ]
@@ -5431,7 +5348,7 @@
       },
       {
        "type": "image",
-       "id": "roller_shade-071-b",
+       "id": "roller_shade-068-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/roller_shade.png",
        "x": 108,
        "y": 608,
@@ -5449,7 +5366,7 @@
        "children": [
         {
          "type": "image",
-         "id": "beam_amber-072",
+         "id": "beam_amber-069",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 136,
@@ -5522,7 +5439,7 @@
         },
         {
          "type": "image",
-         "id": "beam_amber-073",
+         "id": "beam_amber-070",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 259,
@@ -5605,7 +5522,7 @@
         },
         {
          "type": "image",
-         "id": "beam_amber-074",
+         "id": "beam_amber-071",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/beam_amber.png",
          "x": 6,
          "y": 401,
@@ -5713,7 +5630,7 @@
       },
       {
        "type": "image",
-       "id": "gate1-075-b",
+       "id": "gate1-072-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/gate1.png",
        "x": 37,
        "y": 244,
@@ -5722,7 +5639,7 @@
       },
       {
        "type": "image",
-       "id": "gate2-076-b",
+       "id": "gate2-073-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/gate2.png",
        "x": 37,
        "y": 368,
@@ -5731,7 +5648,7 @@
       },
       {
        "type": "image",
-       "id": "gate1_lit-077-b",
+       "id": "gate1_lit-074-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/gate1_lit.png",
        "x": 37,
        "y": 244,
@@ -5759,7 +5676,7 @@
       },
       {
        "type": "image",
-       "id": "gate2_lit-078-b",
+       "id": "gate2_lit-075-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/gate2_lit.png",
        "x": 37,
        "y": 368,
@@ -5790,26 +5707,26 @@
        "id": "gate3g-b",
        "x": 37,
        "y": 510,
-       "width": 446,
+       "width": 500,
        "height": 120,
        "position": "absolute",
        "children": [
         {
          "type": "image",
-         "id": "gate3-079",
+         "id": "gate3-076",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3.png",
          "x": 0,
          "y": 0,
-         "width": 446,
+         "width": 497,
          "height": 120
         },
         {
          "type": "image",
-         "id": "gate3_hl-080",
+         "id": "gate3_hl-077",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3_hl.png",
-         "x": 40,
+         "x": 38,
          "y": 42,
-         "width": 300,
+         "width": 310,
          "height": 40,
          "show": [
           {
@@ -5833,26 +5750,26 @@
         },
         {
          "type": "image",
-         "id": "gate3_text-081",
+         "id": "gate3_text-078",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3_text.png",
-         "x": 43,
+         "x": 40,
          "y": 22,
-         "width": 300,
+         "width": 330,
          "height": 72,
          "show": [
           {
-           "from": 38.0
+           "from": 37.98
           }
          ],
          "wipe": {
           "keys": [
            {
-            "t": 38.0,
+            "t": 37.98,
             "v": 0.02,
             "ease": "linear"
            },
            {
-            "t": 38.36,
+            "t": 38.34,
             "v": 1,
             "ease": "linear"
            }
@@ -5861,7 +5778,7 @@
         },
         {
          "type": "image",
-         "id": "tape_new-082",
+         "id": "tape_new-079",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/tape_new.png",
          "x": -34,
          "y": 4,
@@ -5912,31 +5829,31 @@
         },
         {
          "type": "image",
-         "id": "tape_new-083",
+         "id": "tape_new-080",
          "src": "episodes/ep16-gpt-6-3-post-training/assets/tape_new.png",
-         "x": 362,
-         "y": 2,
+         "x": 372,
+         "y": -8,
          "width": 120,
          "height": 46,
          "show": [
           {
-           "from": 38.62
+           "from": 38.5
           }
          ],
          "scale": {
           "keys": [
            {
-            "t": 38.62,
+            "t": 38.5,
             "v": 1.45,
             "ease": "linear"
            },
            {
-            "t": 38.71,
+            "t": 38.59,
             "v": 0.95,
             "ease": "linear"
            },
            {
-            "t": 38.82,
+            "t": 38.7,
             "v": 1,
             "ease": "linear"
            }
@@ -5945,12 +5862,12 @@
          "opacity": {
           "keys": [
            {
-            "t": 38.62,
+            "t": 38.5,
             "v": 0.2,
             "ease": "linear"
            },
            {
-            "t": 38.67,
+            "t": 38.55,
             "v": 1,
             "ease": "linear"
            }
@@ -5964,13 +5881,13 @@
        ],
        "show": [
         {
-         "from": 37.72
+         "from": 37.66
         }
        ]
       },
       {
        "type": "image",
-       "id": "lamp_off-084-b",
+       "id": "lamp_off-081-b",
        "src": {
         "steps": [
          {
@@ -6002,14 +5919,6 @@
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
          },
          {
-          "t": 34.2,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
-         },
-         {
-          "t": 34.4,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
-         },
-         {
           "t": 35.06,
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
          },
@@ -6026,7 +5935,7 @@
       },
       {
        "type": "image",
-       "id": "lamp_off-085-b",
+       "id": "lamp_off-082-b",
        "src": {
         "steps": [
          {
@@ -6058,14 +5967,6 @@
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
          },
          {
-          "t": 34.4,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
-         },
-         {
-          "t": 34.6,
-          "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_off.png"
-         },
-         {
           "t": 36.03,
           "v": "episodes/ep16-gpt-6-3-post-training/assets/lamp_amber.png"
          },
@@ -6082,7 +5983,7 @@
       },
       {
        "type": "image",
-       "id": "lamp_off-086-b",
+       "id": "lamp_off-083-b",
        "src": {
         "steps": [
          {
@@ -6105,13 +6006,13 @@
        "height": 160,
        "show": [
         {
-         "from": 37.72
+         "from": 37.66
         }
        ]
       },
       {
        "type": "image",
-       "id": "dome_off-087-b",
+       "id": "dome_off-084-b",
        "src": {
         "steps": [
          {
@@ -6167,7 +6068,7 @@
       },
       {
        "type": "image",
-       "id": "m_hood-088-b",
+       "id": "m_hood-085-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/m_hood.png",
        "x": 10,
        "y": 76,
@@ -6176,7 +6077,7 @@
       },
       {
        "type": "image",
-       "id": "m_needle-089-b",
+       "id": "m_needle-086-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/m_needle.png",
        "x": 414,
        "y": 119,
@@ -6727,7 +6628,7 @@
       },
       {
        "type": "image",
-       "id": "button_up-090-b",
+       "id": "button_up-087-b",
        "src": {
         "steps": [
          {
@@ -6739,7 +6640,23 @@
           "v": "episodes/ep16-gpt-6-3-post-training/assets/button_down.png"
          },
          {
-          "t": 25.61,
+          "t": 25.64,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_up.png"
+         },
+         {
+          "t": 32.5,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_down.png"
+         },
+         {
+          "t": 32.78,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_up.png"
+         },
+         {
+          "t": 34.86,
+          "v": "episodes/ep16-gpt-6-3-post-training/assets/button_down.png"
+         },
+         {
+          "t": 35.14,
           "v": "episodes/ep16-gpt-6-3-post-training/assets/button_up.png"
          }
         ]
@@ -6751,83 +6668,20 @@
       },
       {
        "type": "image",
-       "id": "crank-091-b",
+       "id": "crank-088-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/crank.png",
        "x": 446,
        "y": 340,
        "width": 180,
        "height": 180,
-       "rotate": {
-        "keys": [
-         {
-          "t": 0.0,
-          "v": 0.0,
-          "ease": "linear"
-         },
-         {
-          "t": 3.0,
-          "v": 1038.0,
-          "ease": "linear"
-         },
-         {
-          "t": 4.0,
-          "v": 1038.0,
-          "ease": "linear"
-         },
-         {
-          "t": 4.5,
-          "v": 865.0,
-          "ease": "linear"
-         },
-         {
-          "t": 7.5,
-          "v": 865.0,
-          "ease": "linear"
-         },
-         {
-          "t": 9.6,
-          "v": 1591.6,
-          "ease": "linear"
-         },
-         {
-          "t": 25.41,
-          "v": 1591.6,
-          "ease": "linear"
-         },
-         {
-          "t": 26.3,
-          "v": 1283.66,
-          "ease": "linear"
-         },
-         {
-          "t": 32.5,
-          "v": 1283.66,
-          "ease": "linear"
-         },
-         {
-          "t": 33.5,
-          "v": 1629.66,
-          "ease": "linear"
-         },
-         {
-          "t": 34.9,
-          "v": 1629.66,
-          "ease": "linear"
-         },
-         {
-          "t": 36.9,
-          "v": 2321.66,
-          "ease": "linear"
-         }
-        ]
-       },
+       "rotate": 88,
        "style": {
         "transformOrigin": "50% 50%"
        }
       },
       {
        "type": "image",
-       "id": "ours-092-b",
+       "id": "ours-089-b",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/ours.png",
        "x": 116,
        "y": 606,
@@ -7920,47 +7774,37 @@
         "ease": "linear"
        },
        {
-        "t": 37.72,
+        "t": 37.66,
         "v": 0.0,
         "ease": "linear"
        },
        {
-        "t": 37.7575,
-        "v": 5.881,
+        "t": 37.6967,
+        "v": 2.4,
         "ease": "linear"
        },
        {
-        "t": 37.795,
-        "v": -4.915,
+        "t": 37.7333,
+        "v": -1.872,
         "ease": "linear"
        },
        {
-        "t": 37.8325,
-        "v": 3.464,
+        "t": 37.77,
+        "v": 1.188,
         "ease": "linear"
        },
        {
-        "t": 37.87,
-        "v": -3.014,
+        "t": 37.8067,
+        "v": -0.861,
         "ease": "linear"
        },
        {
-        "t": 37.9075,
-        "v": 2.415,
+        "t": 37.8433,
+        "v": 0.46,
         "ease": "linear"
        },
        {
-        "t": 37.945,
-        "v": -1.109,
-        "ease": "linear"
-       },
-       {
-        "t": 37.9825,
-        "v": 0.756,
-        "ease": "linear"
-       },
-       {
-        "t": 38.02,
+        "t": 37.88,
         "v": 0.0,
         "ease": "linear"
        }
@@ -9009,47 +8853,37 @@
         "ease": "linear"
        },
        {
-        "t": 37.732,
+        "t": 37.672,
         "v": 0.0,
         "ease": "linear"
        },
        {
-        "t": 37.7695,
-        "v": 3.528,
+        "t": 37.7087,
+        "v": 1.44,
         "ease": "linear"
        },
        {
-        "t": 37.807,
-        "v": -2.949,
+        "t": 37.7453,
+        "v": -1.123,
         "ease": "linear"
        },
        {
-        "t": 37.8445,
-        "v": 2.078,
+        "t": 37.782,
+        "v": 0.713,
         "ease": "linear"
        },
        {
-        "t": 37.882,
-        "v": -1.809,
+        "t": 37.8187,
+        "v": -0.517,
         "ease": "linear"
        },
        {
-        "t": 37.9195,
-        "v": 1.449,
+        "t": 37.8553,
+        "v": 0.276,
         "ease": "linear"
        },
        {
-        "t": 37.957,
-        "v": -0.666,
-        "ease": "linear"
-       },
-       {
-        "t": 37.9945,
-        "v": 0.454,
-        "ease": "linear"
-       },
-       {
-        "t": 38.032,
+        "t": 37.892,
         "v": 0.0,
         "ease": "linear"
        }
@@ -9057,7 +8891,7 @@
      },
      "show": [
       {
-       "from": 11.1
+       "from": 10.95
       }
      ]
     }
@@ -9068,83 +8902,801 @@
    "z": 20,
    "elements": [
     {
-     "type": "image",
-     "id": "gate3-038",
-     "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3.png",
+     "type": "frames",
+     "id": "plank-front",
+     "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3_swing/f-%03d.png",
      "x": {
       "keys": [
        {
-        "t": 37.22,
-        "v": 2035,
+        "t": 36.4,
+        "v": 1521.9,
         "ease": "linear"
        },
        {
-        "t": 37.72,
-        "v": 1677,
-        "ease": "cubic"
+        "t": 36.4167,
+        "v": 1523.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4333,
+        "v": 1532.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.45,
+        "v": 1535.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4667,
+        "v": 1535.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4833,
+        "v": 1540.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5,
+        "v": 1544.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5167,
+        "v": 1551.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5333,
+        "v": 1557.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.55,
+        "v": 1565.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5667,
+        "v": 1573.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5833,
+        "v": 1582.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6,
+        "v": 1591.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6167,
+        "v": 1600.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6333,
+        "v": 1610.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.65,
+        "v": 1618.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6667,
+        "v": 1627.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6833,
+        "v": 1634.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7,
+        "v": 1640.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7167,
+        "v": 1647.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7333,
+        "v": 1651.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.75,
+        "v": 1655.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7667,
+        "v": 1658.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7833,
+        "v": 1660.0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8,
+        "v": 1662.1,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8167,
+        "v": 1662.1,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8333,
+        "v": 1663.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.85,
+        "v": 1663.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8667,
+        "v": 1664.0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8833,
+        "v": 1664.0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9,
+        "v": 1663.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9167,
+        "v": 1663.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9333,
+        "v": 1662.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.95,
+        "v": 1662.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9667,
+        "v": 1661.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9833,
+        "v": 1661.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0,
+        "v": 1661.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0167,
+        "v": 1661.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0333,
+        "v": 1662.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.05,
+        "v": 1662.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0667,
+        "v": 1663.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0833,
+        "v": 1663.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1,
+        "v": 1663.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1167,
+        "v": 1663.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1333,
+        "v": 1663.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.15,
+        "v": 1662.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1667,
+        "v": 1659.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1833,
+        "v": 1657.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2,
+        "v": 1654.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2167,
+        "v": 1650.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2333,
+        "v": 1647.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.25,
+        "v": 1642.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2667,
+        "v": 1637.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2833,
+        "v": 1631.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 1624.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3167,
+        "v": 1617.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3333,
+        "v": 1609.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.35,
+        "v": 1601.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3667,
+        "v": 1592.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3833,
+        "v": 1583.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4,
+        "v": 1575.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4167,
+        "v": 1567.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4333,
+        "v": 1559.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.45,
+        "v": 1551.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4667,
+        "v": 1544.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4833,
+        "v": 1537.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5,
+        "v": 1530.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5167,
+        "v": 1523.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5333,
+        "v": 1517.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.55,
+        "v": 1510.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5667,
+        "v": 1504.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5833,
+        "v": 1500.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6,
+        "v": 1495.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6167,
+        "v": 1492.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6333,
+        "v": 1491.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.65,
+        "v": 1489.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6667,
+        "v": 1490.0,
+        "ease": "linear"
        }
       ]
      },
      "y": {
       "keys": [
        {
-        "t": 37.22,
-        "v": 1304,
+        "t": 36.4,
+        "v": 1374.7,
         "ease": "linear"
        },
        {
-        "t": 37.44,
-        "v": 1320,
+        "t": 36.4167,
+        "v": 1374.7,
         "ease": "linear"
        },
        {
-        "t": 37.72,
-        "v": 1420,
-        "ease": "cubic"
+        "t": 36.4333,
+        "v": 1384.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.45,
+        "v": 1384.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4667,
+        "v": 1386.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4833,
+        "v": 1386.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5167,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5333,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.55,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5667,
+        "v": 1388.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5833,
+        "v": 1388.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6167,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6333,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.65,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6667,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6833,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7167,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7333,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.75,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7667,
+        "v": 1388.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7833,
+        "v": 1388.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8167,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8333,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.85,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8667,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8833,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9,
+        "v": 1387.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9167,
+        "v": 1387.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9333,
+        "v": 1388.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.95,
+        "v": 1388.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9667,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9833,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0167,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0333,
+        "v": 1388.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.05,
+        "v": 1388.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0667,
+        "v": 1387.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0833,
+        "v": 1387.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1,
+        "v": 1387.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1167,
+        "v": 1387.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1333,
+        "v": 1388.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.15,
+        "v": 1388.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1667,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1833,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2167,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2333,
+        "v": 1388.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.25,
+        "v": 1388.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2667,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2833,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3167,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3333,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.35,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3667,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3833,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4,
+        "v": 1388.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4167,
+        "v": 1388.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4333,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.45,
+        "v": 1388.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4667,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4833,
+        "v": 1387.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5167,
+        "v": 1387.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5333,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.55,
+        "v": 1387.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5667,
+        "v": 1388.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5833,
+        "v": 1388.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6167,
+        "v": 1388.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6333,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.65,
+        "v": 1388.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6667,
+        "v": 1388.0,
+        "ease": "linear"
        }
       ]
      },
-     "width": 446,
-     "height": 120,
+     "width": 700,
+     "height": 170,
+     "fps": 60,
+     "count": 24,
+     "clock": {
+      "start": 36.72,
+      "end": 37.14
+     },
      "show": [
       {
-       "from": 37.22,
-       "to": 37.72
+       "from": 36.72,
+       "to": 37.66
       }
-     ],
-     "rotate": {
-      "keys": [
-       {
-        "t": 37.22,
-        "v": 84,
-        "ease": "linear"
-       },
-       {
-        "t": 37.72,
-        "v": 0,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "scale": {
-      "keys": [
-       {
-        "t": 37.22,
-        "v": 1,
-        "ease": "linear"
-       },
-       {
-        "t": 37.47,
-        "v": 1.07,
-        "ease": "linear"
-       },
-       {
-        "t": 37.72,
-        "v": 1,
-        "ease": "linear"
-       }
-      ]
-     }
+     ]
     }
    ]
   }
@@ -9159,6 +9711,803 @@
     "height": 900
    },
    "elements": [
+    {
+     "type": "frames",
+     "id": "plank-behind",
+     "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3_swing/f-%03d.png",
+     "x": {
+      "keys": [
+       {
+        "t": 36.4,
+        "v": 621.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4167,
+        "v": 623.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4333,
+        "v": 632.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.45,
+        "v": 635.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4667,
+        "v": 635.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4833,
+        "v": 640.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5,
+        "v": 644.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5167,
+        "v": 651.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5333,
+        "v": 657.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.55,
+        "v": 665.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5667,
+        "v": 673.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5833,
+        "v": 682.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6,
+        "v": 691.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6167,
+        "v": 700.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6333,
+        "v": 710.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.65,
+        "v": 718.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6667,
+        "v": 727.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6833,
+        "v": 734.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7,
+        "v": 740.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7167,
+        "v": 747.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7333,
+        "v": 751.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.75,
+        "v": 755.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7667,
+        "v": 758.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7833,
+        "v": 760.0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8,
+        "v": 762.1,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8167,
+        "v": 762.1,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8333,
+        "v": 763.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.85,
+        "v": 763.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8667,
+        "v": 764.0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8833,
+        "v": 764.0,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9,
+        "v": 763.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9167,
+        "v": 763.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9333,
+        "v": 762.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.95,
+        "v": 762.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9667,
+        "v": 761.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9833,
+        "v": 761.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0,
+        "v": 761.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0167,
+        "v": 761.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0333,
+        "v": 762.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.05,
+        "v": 762.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0667,
+        "v": 763.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0833,
+        "v": 763.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1,
+        "v": 763.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1167,
+        "v": 763.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1333,
+        "v": 763.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.15,
+        "v": 762.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1667,
+        "v": 759.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1833,
+        "v": 757.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2,
+        "v": 754.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2167,
+        "v": 750.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2333,
+        "v": 747.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.25,
+        "v": 742.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2667,
+        "v": 737.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2833,
+        "v": 731.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 724.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3167,
+        "v": 717.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3333,
+        "v": 709.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.35,
+        "v": 701.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3667,
+        "v": 692.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3833,
+        "v": 683.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4,
+        "v": 675.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4167,
+        "v": 667.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4333,
+        "v": 659.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.45,
+        "v": 651.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4667,
+        "v": 644.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4833,
+        "v": 637.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5,
+        "v": 630.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5167,
+        "v": 623.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5333,
+        "v": 617.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.55,
+        "v": 610.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5667,
+        "v": 604.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5833,
+        "v": 600.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6,
+        "v": 595.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6167,
+        "v": 592.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6333,
+        "v": 591.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.65,
+        "v": 589.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6667,
+        "v": 590.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "y": {
+      "keys": [
+       {
+        "t": 36.4,
+        "v": 474.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4167,
+        "v": 474.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4333,
+        "v": 484.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.45,
+        "v": 484.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4667,
+        "v": 486.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.4833,
+        "v": 486.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5167,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5333,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.55,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5667,
+        "v": 488.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.5833,
+        "v": 488.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6167,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6333,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.65,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6667,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.6833,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7167,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7333,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.75,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7667,
+        "v": 488.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.7833,
+        "v": 488.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8167,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8333,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.85,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8667,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.8833,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9,
+        "v": 487.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9167,
+        "v": 487.7,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9333,
+        "v": 488.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.95,
+        "v": 488.2,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9667,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 36.9833,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0167,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0333,
+        "v": 488.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.05,
+        "v": 488.1,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0667,
+        "v": 487.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.0833,
+        "v": 487.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1,
+        "v": 487.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1167,
+        "v": 487.7,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1333,
+        "v": 488.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.15,
+        "v": 488.0,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1667,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.1833,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2167,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2333,
+        "v": 488.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.25,
+        "v": 488.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2667,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.2833,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3167,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3333,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.35,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3667,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.3833,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4,
+        "v": 488.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4167,
+        "v": 488.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4333,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.45,
+        "v": 488.3,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4667,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.4833,
+        "v": 487.9,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5167,
+        "v": 487.6,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5333,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.55,
+        "v": 487.8,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5667,
+        "v": 488.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.5833,
+        "v": 488.2,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6167,
+        "v": 488.5,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6333,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.65,
+        "v": 488.4,
+        "ease": "linear"
+       },
+       {
+        "t": 37.6667,
+        "v": 488.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "width": 700,
+     "height": 170,
+     "fps": 60,
+     "count": 24,
+     "clock": {
+      "start": 36.72,
+      "end": 37.14
+     },
+     "show": [
+      {
+       "from": 36.4,
+       "to": 36.72
+      }
+     ]
+    },
     {
      "type": "image",
      "id": "books-001",
@@ -9581,48 +10930,6 @@
      ]
     },
     {
-     "type": "image",
-     "id": "gate3-011",
-     "src": "episodes/ep16-gpt-6-3-post-training/assets/gate3.png",
-     "x": {
-      "keys": [
-       {
-        "t": 36.86,
-        "v": 990,
-        "ease": "linear"
-       },
-       {
-        "t": 37.22,
-        "v": 1135,
-        "ease": "cubic"
-       }
-      ]
-     },
-     "y": 404,
-     "width": 446,
-     "height": 120,
-     "show": [
-      {
-       "from": 36.86,
-       "to": 37.22
-      }
-     ],
-     "rotate": {
-      "keys": [
-       {
-        "t": 36.86,
-        "v": 90,
-        "ease": "linear"
-       },
-       {
-        "t": 37.22,
-        "v": 84,
-        "ease": "linear"
-       }
-      ]
-     }
-    },
-    {
      "type": "frames",
      "id": "opensheet-010",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/opensheet/f-%03d.png",
@@ -9634,122 +10941,122 @@
         "ease": "linear"
        },
        {
-        "t": 9.4825,
-        "v": 873.178,
+        "t": 9.4783,
+        "v": 866.11,
         "ease": "linear"
        },
        {
-        "t": 9.545,
-        "v": 917.867,
+        "t": 9.5367,
+        "v": 904.137,
         "ease": "linear"
        },
        {
-        "t": 9.6075,
-        "v": 962.051,
+        "t": 9.595,
+        "v": 942.077,
         "ease": "linear"
        },
        {
-        "t": 9.67,
-        "v": 1005.712,
+        "t": 9.6533,
+        "v": 979.928,
         "ease": "linear"
        },
        {
-        "t": 9.7325,
-        "v": 1048.83,
+        "t": 9.7117,
+        "v": 1017.683,
         "ease": "linear"
        },
        {
-        "t": 9.795,
-        "v": 1091.384,
+        "t": 9.77,
+        "v": 1055.34,
         "ease": "linear"
        },
        {
-        "t": 9.8575,
-        "v": 1133.352,
+        "t": 9.8283,
+        "v": 1092.892,
         "ease": "linear"
        },
        {
-        "t": 9.92,
-        "v": 1174.706,
+        "t": 9.8867,
+        "v": 1130.334,
         "ease": "linear"
        },
        {
-        "t": 9.9825,
-        "v": 1215.419,
+        "t": 9.945,
+        "v": 1167.658,
         "ease": "linear"
        },
        {
-        "t": 10.045,
-        "v": 1255.458,
+        "t": 10.0033,
+        "v": 1204.859,
         "ease": "linear"
        },
        {
-        "t": 10.1075,
-        "v": 1294.789,
+        "t": 10.0617,
+        "v": 1241.926,
         "ease": "linear"
        },
        {
-        "t": 10.17,
-        "v": 1333.369,
+        "t": 10.12,
+        "v": 1278.852,
         "ease": "linear"
        },
        {
-        "t": 10.2325,
-        "v": 1371.153,
+        "t": 10.1783,
+        "v": 1315.623,
+        "ease": "linear"
+       },
+       {
+        "t": 10.2367,
+        "v": 1352.228,
         "ease": "linear"
        },
        {
         "t": 10.295,
-        "v": 1408.088,
+        "v": 1388.65,
         "ease": "linear"
        },
        {
-        "t": 10.3575,
-        "v": 1444.109,
+        "t": 10.3533,
+        "v": 1424.869,
         "ease": "linear"
        },
        {
-        "t": 10.42,
-        "v": 1479.141,
+        "t": 10.4117,
+        "v": 1460.863,
         "ease": "linear"
        },
        {
-        "t": 10.4825,
-        "v": 1513.093,
+        "t": 10.47,
+        "v": 1496.599,
         "ease": "linear"
        },
        {
-        "t": 10.545,
-        "v": 1545.851,
+        "t": 10.5283,
+        "v": 1532.037,
         "ease": "linear"
        },
        {
-        "t": 10.6075,
-        "v": 1577.266,
+        "t": 10.5867,
+        "v": 1567.121,
         "ease": "linear"
        },
        {
-        "t": 10.67,
-        "v": 1607.14,
+        "t": 10.645,
+        "v": 1601.764,
         "ease": "linear"
        },
        {
-        "t": 10.7325,
-        "v": 1635.188,
+        "t": 10.7033,
+        "v": 1635.823,
         "ease": "linear"
        },
        {
-        "t": 10.795,
-        "v": 1660.957,
+        "t": 10.7617,
+        "v": 1669.005,
         "ease": "linear"
        },
        {
-        "t": 10.8575,
-        "v": 1683.585,
-        "ease": "linear"
-       },
-       {
-        "t": 10.92,
+        "t": 10.82,
         "v": 1700.0,
         "ease": "linear"
        }
@@ -9763,132 +11070,132 @@
         "ease": "linear"
        },
        {
-        "t": 9.4825,
+        "t": 9.4783,
         "v": 286.653,
         "ease": "linear"
        },
        {
-        "t": 9.545,
+        "t": 9.5367,
         "v": 244.278,
         "ease": "linear"
        },
        {
-        "t": 9.6075,
+        "t": 9.595,
         "v": 205.375,
         "ease": "linear"
        },
        {
-        "t": 9.67,
+        "t": 9.6533,
         "v": 169.944,
         "ease": "linear"
        },
        {
-        "t": 9.7325,
+        "t": 9.7117,
         "v": 137.986,
         "ease": "linear"
        },
        {
-        "t": 9.795,
+        "t": 9.77,
         "v": 109.5,
         "ease": "linear"
        },
        {
-        "t": 9.8575,
+        "t": 9.8283,
         "v": 84.486,
         "ease": "linear"
        },
        {
-        "t": 9.92,
+        "t": 9.8867,
         "v": 62.944,
         "ease": "linear"
        },
        {
-        "t": 9.9825,
+        "t": 9.945,
         "v": 44.875,
         "ease": "linear"
        },
        {
-        "t": 10.045,
+        "t": 10.0033,
         "v": 30.278,
         "ease": "linear"
        },
        {
-        "t": 10.1075,
+        "t": 10.0617,
         "v": 19.153,
         "ease": "linear"
        },
        {
-        "t": 10.17,
+        "t": 10.12,
         "v": 11.5,
         "ease": "linear"
        },
        {
-        "t": 10.2325,
+        "t": 10.1783,
         "v": 7.319,
         "ease": "linear"
        },
        {
-        "t": 10.295,
+        "t": 10.2367,
         "v": 6.611,
         "ease": "linear"
        },
        {
-        "t": 10.3575,
+        "t": 10.295,
         "v": 9.375,
         "ease": "linear"
        },
        {
-        "t": 10.42,
+        "t": 10.3533,
         "v": 15.611,
         "ease": "linear"
        },
        {
-        "t": 10.4825,
+        "t": 10.4117,
         "v": 25.319,
         "ease": "linear"
        },
        {
-        "t": 10.545,
+        "t": 10.47,
         "v": 38.5,
         "ease": "linear"
        },
        {
-        "t": 10.6075,
+        "t": 10.5283,
         "v": 55.153,
         "ease": "linear"
        },
        {
-        "t": 10.67,
+        "t": 10.5867,
         "v": 75.278,
         "ease": "linear"
        },
        {
-        "t": 10.7325,
+        "t": 10.645,
         "v": 98.875,
         "ease": "linear"
        },
        {
-        "t": 10.795,
+        "t": 10.7033,
         "v": 125.944,
         "ease": "linear"
        },
        {
-        "t": 10.8575,
+        "t": 10.7617,
         "v": 156.486,
         "ease": "linear"
        },
        {
-        "t": 10.92,
+        "t": 10.82,
         "v": 190.5,
         "ease": "linear"
        },
        {
-        "t": 11.04,
+        "t": 10.94,
         "v": 178.5,
         "ease": "linear"
        },
        {
-        "t": 11.16,
+        "t": 11.06,
         "v": 190.5,
         "ease": "linear"
        }
@@ -9897,16 +11204,30 @@
      "width": 898,
      "height": 461,
      "fps": 60,
-     "count": 40,
+     "count": 66,
      "clock": {
-      "start": 12.86,
-      "end": 13.547
+      "start": 12.42,
+      "end": 13.54
      },
      "show": [
       {
        "from": 9.42
       }
      ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     },
      "scale": {
       "keys": [
        {
@@ -9915,122 +11236,122 @@
         "ease": "linear"
        },
        {
-        "t": 9.4825,
-        "v": 0.718,
+        "t": 9.4783,
+        "v": 0.716,
         "ease": "linear"
        },
        {
-        "t": 9.545,
-        "v": 0.734,
+        "t": 9.5367,
+        "v": 0.729,
         "ease": "linear"
        },
        {
-        "t": 9.6075,
-        "v": 0.749,
+        "t": 9.595,
+        "v": 0.742,
         "ease": "linear"
        },
        {
-        "t": 9.67,
-        "v": 0.764,
+        "t": 9.6533,
+        "v": 0.755,
         "ease": "linear"
        },
        {
-        "t": 9.7325,
-        "v": 0.778,
+        "t": 9.7117,
+        "v": 0.768,
         "ease": "linear"
        },
        {
-        "t": 9.795,
+        "t": 9.77,
+        "v": 0.78,
+        "ease": "linear"
+       },
+       {
+        "t": 9.8283,
         "v": 0.793,
         "ease": "linear"
        },
        {
-        "t": 9.8575,
-        "v": 0.807,
+        "t": 9.8867,
+        "v": 0.806,
         "ease": "linear"
        },
        {
-        "t": 9.92,
-        "v": 0.821,
+        "t": 9.945,
+        "v": 0.819,
         "ease": "linear"
        },
        {
-        "t": 9.9825,
-        "v": 0.835,
+        "t": 10.0033,
+        "v": 0.831,
         "ease": "linear"
        },
        {
-        "t": 10.045,
-        "v": 0.849,
+        "t": 10.0617,
+        "v": 0.844,
         "ease": "linear"
        },
        {
-        "t": 10.1075,
-        "v": 0.862,
+        "t": 10.12,
+        "v": 0.857,
         "ease": "linear"
        },
        {
-        "t": 10.17,
-        "v": 0.875,
+        "t": 10.1783,
+        "v": 0.869,
         "ease": "linear"
        },
        {
-        "t": 10.2325,
-        "v": 0.888,
+        "t": 10.2367,
+        "v": 0.882,
         "ease": "linear"
        },
        {
         "t": 10.295,
-        "v": 0.901,
+        "v": 0.894,
         "ease": "linear"
        },
        {
-        "t": 10.3575,
-        "v": 0.913,
+        "t": 10.3533,
+        "v": 0.906,
         "ease": "linear"
        },
        {
-        "t": 10.42,
-        "v": 0.925,
+        "t": 10.4117,
+        "v": 0.919,
         "ease": "linear"
        },
        {
-        "t": 10.4825,
-        "v": 0.936,
+        "t": 10.47,
+        "v": 0.931,
         "ease": "linear"
        },
        {
-        "t": 10.545,
-        "v": 0.947,
+        "t": 10.5283,
+        "v": 0.943,
         "ease": "linear"
        },
        {
-        "t": 10.6075,
-        "v": 0.958,
+        "t": 10.5867,
+        "v": 0.955,
         "ease": "linear"
        },
        {
-        "t": 10.67,
-        "v": 0.968,
+        "t": 10.645,
+        "v": 0.967,
         "ease": "linear"
        },
        {
-        "t": 10.7325,
+        "t": 10.7033,
         "v": 0.978,
         "ease": "linear"
        },
        {
-        "t": 10.795,
-        "v": 0.987,
+        "t": 10.7617,
+        "v": 0.989,
         "ease": "linear"
        },
        {
-        "t": 10.8575,
-        "v": 0.994,
-        "ease": "linear"
-       },
-       {
-        "t": 10.92,
+        "t": 10.82,
         "v": 1.0,
         "ease": "linear"
        }
@@ -10044,122 +11365,122 @@
         "ease": "linear"
        },
        {
-        "t": 9.4825,
+        "t": 9.4783,
         "v": -2.363,
         "ease": "linear"
        },
        {
-        "t": 9.545,
+        "t": 9.5367,
         "v": -4.765,
         "ease": "linear"
        },
        {
-        "t": 9.6075,
+        "t": 9.595,
         "v": -7.238,
         "ease": "linear"
        },
        {
-        "t": 9.67,
+        "t": 9.6533,
         "v": -9.804,
         "ease": "linear"
        },
        {
-        "t": 9.7325,
+        "t": 9.7117,
         "v": -12.467,
         "ease": "linear"
        },
        {
-        "t": 9.795,
+        "t": 9.77,
         "v": -15.213,
         "ease": "linear"
        },
        {
-        "t": 9.8575,
+        "t": 9.8283,
         "v": -18.005,
         "ease": "linear"
        },
        {
-        "t": 9.92,
+        "t": 9.8867,
         "v": -20.785,
         "ease": "linear"
        },
        {
-        "t": 9.9825,
+        "t": 9.945,
         "v": -23.474,
         "ease": "linear"
        },
        {
-        "t": 10.045,
+        "t": 10.0033,
         "v": -25.978,
         "ease": "linear"
        },
        {
-        "t": 10.1075,
+        "t": 10.0617,
         "v": -28.19,
         "ease": "linear"
        },
        {
-        "t": 10.17,
+        "t": 10.12,
         "v": -30.0,
         "ease": "linear"
        },
        {
-        "t": 10.2325,
+        "t": 10.1783,
         "v": -31.296,
         "ease": "linear"
        },
        {
-        "t": 10.295,
+        "t": 10.2367,
         "v": -31.978,
         "ease": "linear"
        },
        {
-        "t": 10.3575,
+        "t": 10.295,
         "v": -31.959,
         "ease": "linear"
        },
        {
-        "t": 10.42,
+        "t": 10.3533,
         "v": -31.177,
         "ease": "linear"
        },
        {
-        "t": 10.4825,
+        "t": 10.4117,
         "v": -29.596,
         "ease": "linear"
        },
        {
-        "t": 10.545,
+        "t": 10.47,
         "v": -27.213,
         "ease": "linear"
        },
        {
-        "t": 10.6075,
+        "t": 10.5283,
         "v": -24.058,
         "ease": "linear"
        },
        {
-        "t": 10.67,
+        "t": 10.5867,
         "v": -20.196,
         "ease": "linear"
        },
        {
-        "t": 10.7325,
+        "t": 10.645,
         "v": -15.723,
         "ease": "linear"
        },
        {
-        "t": 10.795,
+        "t": 10.7033,
         "v": -10.765,
         "ease": "linear"
        },
        {
-        "t": 10.8575,
+        "t": 10.7617,
         "v": -5.469,
         "ease": "linear"
        },
        {
-        "t": 10.92,
+        "t": 10.82,
         "v": -0.0,
         "ease": "linear"
        }
@@ -10171,7 +11492,7 @@
     },
     {
      "type": "image",
-     "id": "tag-012",
+     "id": "tag-011",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/tag.png",
      "x": 1341,
      "y": 26,
@@ -10179,23 +11500,23 @@
      "height": 290,
      "show": [
       {
-       "from": 10.6
+       "from": 10.86
       }
      ],
      "translateY": {
       "keys": [
        {
-        "t": 10.6,
+        "t": 10.86,
         "v": -70,
         "ease": "linear"
        },
        {
-        "t": 10.84,
+        "t": 11.1,
         "v": 7,
         "ease": "linear"
        },
        {
-        "t": 11.0,
+        "t": 11.26,
         "v": 0,
         "ease": "linear"
        }
@@ -10204,12 +11525,12 @@
      "rotate": {
       "keys": [
        {
-        "t": 10.6,
+        "t": 10.86,
         "v": -5.0,
         "ease": "linear"
        },
        {
-        "t": 11.0,
+        "t": 11.26,
         "v": 0.0,
         "ease": "linear"
        }
@@ -10218,13 +11539,23 @@
      "opacity": {
       "keys": [
        {
-        "t": 10.6,
+        "t": 10.86,
         "v": 0,
         "ease": "linear"
        },
        {
-        "t": 10.7,
+        "t": 10.96,
         "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
         "ease": "linear"
        }
       ]
@@ -10232,7 +11563,7 @@
     },
     {
      "type": "image",
-     "id": "tag_astra-013",
+     "id": "tag_astra-012",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/tag_astra.png",
      "x": 1479,
      "y": 130,
@@ -10257,11 +11588,25 @@
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "t3d-014",
+     "id": "t3d-013",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/t3d.png",
      "x": 1768,
      "y": 184,
@@ -10269,28 +11614,42 @@
      "height": 66,
      "show": [
       {
-       "from": 13.12
+       "from": 13.2
       }
      ],
      "wipe": {
       "keys": [
        {
-        "t": 13.12,
+        "t": 13.2,
         "v": 0.02,
         "ease": "linear"
        },
        {
-        "t": 13.37,
+        "t": 13.45,
         "v": 1,
         "ease": "linear"
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "tcode-015",
+     "id": "tcode-014",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/tcode.png",
      "x": 2152,
      "y": 184,
@@ -10298,33 +11657,47 @@
      "height": 66,
      "show": [
       {
-       "from": 14.2
+       "from": 13.9
       }
      ],
      "wipe": {
       "keys": [
        {
-        "t": 14.2,
+        "t": 13.9,
         "v": 0.02,
         "ease": "linear"
        },
        {
-        "t": 14.48,
+        "t": 14.18,
         "v": 1,
         "ease": "linear"
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "code0-016",
+     "id": "code0-015",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/code0.png",
-     "x": 2190,
-     "y": 315,
-     "width": 330,
-     "height": 30,
+     "x": 2200,
+     "y": 325,
+     "width": 310,
+     "height": 60,
      "show": [
       {
        "from": 13.62
@@ -10338,118 +11711,88 @@
         "ease": "linear"
        },
        {
-        "t": 13.82,
+        "t": 13.9,
         "v": 1,
         "ease": "linear"
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "code1-017",
+     "id": "code1-016",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/code1.png",
-     "x": 2190,
-     "y": 355,
-     "width": 330,
-     "height": 30,
-     "show": [
-      {
-       "from": 13.79
-      }
-     ],
-     "wipe": {
-      "keys": [
-       {
-        "t": 13.79,
-        "v": 0.02,
-        "ease": "linear"
-       },
-       {
-        "t": 13.99,
-        "v": 1,
-        "ease": "linear"
-       }
-      ]
-     },
-     "rotate": 0.0
-    },
-    {
-     "type": "image",
-     "id": "code2-018",
-     "src": "episodes/ep16-gpt-6-3-post-training/assets/code2.png",
-     "x": 2190,
+     "x": 2200,
      "y": 395,
-     "width": 330,
-     "height": 30,
+     "width": 310,
+     "height": 60,
      "show": [
       {
-       "from": 13.96
+       "from": 13.92
       }
      ],
      "wipe": {
       "keys": [
        {
-        "t": 13.96,
+        "t": 13.92,
         "v": 0.02,
         "ease": "linear"
        },
        {
-        "t": 14.16,
+        "t": 14.2,
         "v": 1,
         "ease": "linear"
        }
       ]
      },
-     "rotate": 0.0
-    },
-    {
-     "type": "image",
-     "id": "code3-019",
-     "src": "episodes/ep16-gpt-6-3-post-training/assets/code3.png",
-     "x": 2190,
-     "y": 435,
-     "width": 330,
-     "height": 30,
-     "show": [
-      {
-       "from": 14.13
-      }
-     ],
-     "wipe": {
+     "rotate": 0.0,
+     "opacity": {
       "keys": [
        {
-        "t": 14.13,
-        "v": 0.02,
+        "t": 18.7,
+        "v": 1,
         "ease": "linear"
        },
        {
-        "t": 14.33,
-        "v": 1,
+        "t": 19.2,
+        "v": 0.42,
         "ease": "linear"
        }
       ]
-     },
-     "rotate": 0.0
+     }
     },
     {
      "type": "image",
-     "id": "code4-020",
-     "src": "episodes/ep16-gpt-6-3-post-training/assets/code4.png",
-     "x": 2190,
-     "y": 475,
-     "width": 330,
-     "height": 30,
+     "id": "code2-017",
+     "src": "episodes/ep16-gpt-6-3-post-training/assets/code2.png",
+     "x": 2200,
+     "y": 465,
+     "width": 310,
+     "height": 60,
      "show": [
       {
-       "from": 14.3
+       "from": 14.22
       }
      ],
      "wipe": {
       "keys": [
        {
-        "t": 14.3,
+        "t": 14.22,
         "v": 0.02,
         "ease": "linear"
        },
@@ -10460,11 +11803,25 @@
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "theory-021",
+     "id": "theory-018",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/theory.png",
      "x": 1373,
      "y": 252,
@@ -10505,6 +11862,16 @@
         "t": 15.13,
         "v": 1,
         "ease": "linear"
+       },
+       {
+        "t": 24.0,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 24.9,
+        "v": 0.45,
+        "ease": "linear"
        }
       ]
      },
@@ -10515,7 +11882,7 @@
     },
     {
      "type": "image",
-     "id": "t3d_q-022",
+     "id": "t3d_q-019",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/t3d_q.png",
      "x": 1872,
      "y": 200,
@@ -10540,11 +11907,25 @@
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "tcode_q-023",
+     "id": "tcode_q-020",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/tcode_q.png",
      "x": 2326,
      "y": 200,
@@ -10569,19 +11950,33 @@
        }
       ]
      },
-     "rotate": 0.0
+     "rotate": 0.0,
+     "opacity": {
+      "keys": [
+       {
+        "t": 18.7,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 19.2,
+        "v": 0.42,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "path",
-     "id": "pen-024",
+     "id": "pen-021",
      "x": 1340.0,
-     "y": 568.0,
+     "y": 576.4,
      "width": 1007.9,
-     "height": 73.5,
-     "viewBox": "1340.0 568.0 1007.9 73.5",
+     "height": 147.3,
+     "viewBox": "1340.0 576.4 1007.9 147.3",
      "paths": [
       {
-       "d": "M2335.9 588.5 L2322.5 610.9 L2278.4 623.6 L2251.3 625.8 L2224.6 625.9 L2196.2 626.9 L2166.9 627.0 L2138.9 629.3 L2111.4 628.2 L2084.4 626.9 L2058.0 625.1 L2032.5 623.0 L2002.9 625.0 L1977.2 621.5 L1951.6 623.4 L1921.0 622.4 L1893.3 622.7 L1867.1 622.9 L1839.5 623.2 L1810.1 626.3 L1783.0 625.7 L1755.9 626.6 L1727.4 625.8 L1700.7 629.5 L1674.0 627.3 L1644.5 625.1 L1618.1 624.8 L1588.8 622.2 L1562.1 621.8 L1536.0 620.5 L1506.0 620.3 L1479.8 618.1 L1452.4 613.1 L1426.3 609.5 L1398.7 604.2 L1375.0 592.6 L1352.0 580.0",
+       "d": "M2335.9 588.4 L2333.4 613.1 L2328.8 639.7 L2314.5 665.7 L2300.5 690.2 L2270.1 699.4 L2239.1 707.9 L2212.0 709.4 L2184.7 709.6 L2157.6 709.7 L2131.0 709.5 L2105.1 709.0 L2076.1 711.6 L2050.0 710.0 L2023.4 711.7 L1993.5 710.1 L1965.8 709.6 L1939.2 708.9 L1911.6 708.3 L1882.5 709.8 L1855.3 708.5 L1828.0 708.3 L1799.7 706.9 L1773.9 709.5 L1747.8 709.1 L1719.7 708.7 L1693.8 709.8 L1665.7 709.0 L1639.7 710.0 L1614.1 710.3 L1585.5 711.4 L1559.8 711.0 L1531.3 709.8 L1503.7 709.7 L1475.0 708.1 L1447.2 707.5 L1418.9 705.5 L1385.6 698.3 L1352.0 690.0",
        "stroke": "#29241F",
        "strokeWidth": 8,
        "linecap": "round",
@@ -10624,15 +12019,15 @@
     },
     {
      "type": "path",
-     "id": "pen-025",
+     "id": "pen-022",
      "x": 1338.0,
-     "y": 560.0,
-     "width": 64.0,
-     "height": 64.0,
-     "viewBox": "1338.0 560.0 64.0 64.0",
+     "y": 664.0,
+     "width": 62.0,
+     "height": 61.0,
+     "viewBox": "1338.0 664.0 62.0 61.0",
      "paths": [
       {
-       "d": "M1390.0 572.0 L1350.0 578.0 L1372.0 612.0",
+       "d": "M1388.0 676.0 L1350.0 689.0 L1380.0 713.0",
        "stroke": "#29241F",
        "strokeWidth": 8,
        "linecap": "round",
@@ -10675,15 +12070,15 @@
     },
     {
      "type": "path",
-     "id": "pen-026",
-     "x": 1904.0,
+     "id": "pen-023",
+     "x": 1888.0,
      "y": 576.4,
-     "width": 59.4,
-     "height": 57.6,
-     "viewBox": "1904.0 576.4 59.4 57.6",
+     "width": 75.4,
+     "height": 141.6,
+     "viewBox": "1888.0 576.4 75.4 141.6",
      "paths": [
       {
-       "d": "M1951.4 588.4 L1944.4 608.8 L1929.2 614.4 L1916.0 622.0",
+       "d": "M1951.4 588.4 L1950.4 604.3 L1947.2 618.4 L1945.2 633.8 L1944.6 649.1 L1935.3 660.5 L1925.9 672.2 L1918.4 683.9 L1907.6 694.3 L1900.0 706.0",
        "stroke": "#29241F",
        "strokeWidth": 8,
        "linecap": "round",
@@ -10696,7 +12091,7 @@
           "ease": "linear"
          },
          {
-          "t": 17.45,
+          "t": 17.5,
           "v": 1,
           "ease": "linear"
          }
@@ -10726,7 +12121,7 @@
     },
     {
      "type": "path",
-     "id": "pen-027",
+     "id": "pen-024",
      "x": 2091.6,
      "y": 186.0,
      "width": 58.4,
@@ -10777,7 +12172,7 @@
     },
     {
      "type": "path",
-     "id": "pen-028",
+     "id": "pen-025",
      "x": 2481.9,
      "y": 186.0,
      "width": 60.1,
@@ -10828,12 +12223,12 @@
     },
     {
      "type": "image",
-     "id": "nosay-029",
+     "id": "nosay-026",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/nosay.png",
      "x": 1786,
-     "y": 42,
-     "width": 590,
-     "height": 130,
+     "y": 12,
+     "width": 740,
+     "height": 164,
      "show": [
       {
        "from": 18.72
@@ -10889,17 +12284,17 @@
     },
     {
      "type": "path",
-     "id": "pen-030",
-     "x": 2006.1,
-     "y": 108.0,
-     "width": 111.9,
-     "height": 28.3,
-     "viewBox": "2006.1 108.0 111.9 28.3",
+     "id": "pen-027",
+     "x": 2066.1,
+     "y": 98.0,
+     "width": 133.9,
+     "height": 29.3,
+     "viewBox": "2066.1 98.0 133.9 29.3",
      "paths": [
       {
-       "d": "M2018.1 120.9 L2032.2 121.7 L2046.6 124.3 L2060.3 124.3 L2075.4 123.0 L2090.2 122.6 L2106.0 120.0",
+       "d": "M2078.1 110.9 L2095.5 112.1 L2113.3 115.0 L2130.3 115.3 L2144.5 114.2 L2158.5 113.9 L2174.5 110.6 L2188.0 110.0",
        "stroke": "#C93A2E",
-       "strokeWidth": 7,
+       "strokeWidth": 9,
        "linecap": "round",
        "linejoin": "round",
        "draw": {
@@ -10940,7 +12335,7 @@
     },
     {
      "type": "path",
-     "id": "pen-031",
+     "id": "pen-028",
      "x": 1370.2,
      "y": 242.6,
      "width": 379.3,
@@ -10987,16 +12382,30 @@
       {
        "from": 22.05
       }
-     ]
+     ],
+     "opacity": {
+      "keys": [
+       {
+        "t": 24.0,
+        "v": 1,
+        "ease": "linear"
+       },
+       {
+        "t": 24.9,
+        "v": 0.45,
+        "ease": "linear"
+       }
+      ]
+     }
     },
     {
      "type": "image",
-     "id": "recipe-032",
+     "id": "recipe-029",
      "src": "episodes/ep16-gpt-6-3-post-training/assets/recipe.png",
-     "x": 2362,
-     "y": 66,
-     "width": 290,
-     "height": 76,
+     "x": 2118,
+     "y": 300,
+     "width": 440,
+     "height": 236,
      "show": [
       {
        "from": 22.82
@@ -11039,22 +12448,22 @@
       "keys": [
        {
         "t": 22.82,
-        "v": 2,
+        "v": -5,
         "ease": "linear"
        },
        {
         "t": 23.62,
-        "v": 2,
+        "v": -5,
         "ease": "linear"
        },
        {
         "t": 23.8,
-        "v": 11,
+        "v": 5,
         "ease": "linear"
        },
        {
         "t": 23.9,
-        "v": 8,
+        "v": 2,
         "ease": "linear"
        }
       ]
@@ -11065,17 +12474,17 @@
     },
     {
      "type": "path",
-     "id": "pen-033",
-     "x": 2355.3,
-     "y": 74.0,
-     "width": 280.7,
-     "height": 54.6,
-     "viewBox": "2355.3 74.0 280.7 54.6",
+     "id": "pen-030",
+     "x": 2119.5,
+     "y": 354.0,
+     "width": 438.5,
+     "height": 118.4,
+     "viewBox": "2119.5 354.0 438.5 118.4",
      "paths": [
       {
-       "d": "M2367.3 116.6 L2389.5 114.0 L2413.0 110.6 L2435.5 109.5 L2458.2 107.4 L2479.3 102.5 L2504.6 99.6 L2527.3 96.6 L2553.0 95.5 L2576.8 90.9 L2601.2 88.9 L2624.0 86.0",
+       "d": "M2131.5 460.4 L2159.3 454.9 L2188.7 448.5 L2216.9 444.6 L2245.4 439.6 L2272.0 431.5 L2302.1 425.3 L2329.2 419.1 L2358.1 414.4 L2385.0 405.6 L2412.4 399.8 L2437.1 392.9 L2464.7 384.9 L2492.2 379.1 L2519.2 374.1 L2546.0 366.0",
        "stroke": "#C93A2E",
-       "strokeWidth": 8,
+       "strokeWidth": 13,
        "linecap": "round",
        "linejoin": "round",
        "draw": {
@@ -11126,43 +12535,43 @@
        },
        {
         "t": 25.98,
-        "v": 428,
+        "v": 324,
         "ease": "linear"
        },
        {
         "t": 26.12,
-        "v": 441,
+        "v": 338,
         "ease": "linear"
        },
        {
         "t": 26.22,
-        "v": 437,
+        "v": 333,
         "ease": "linear"
        }
       ]
      },
-     "y": 246,
-     "width": 310,
-     "height": 256,
+     "y": 172,
+     "width": 416,
+     "height": 336,
      "position": "absolute",
      "children": [
       {
        "type": "image",
-       "id": "ticket-034",
+       "id": "ticket-031",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/ticket.png",
        "x": 0,
        "y": 0,
-       "width": 310,
-       "height": 256
+       "width": 416,
+       "height": 336
       },
       {
        "type": "image",
-       "id": "tk0-035",
+       "id": "tk0-032",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/tk0.png",
-       "x": 22,
-       "y": 112,
-       "width": 270,
-       "height": 40,
+       "x": 30,
+       "y": 144,
+       "width": 372,
+       "height": 58,
        "show": [
         {
          "from": 26.95
@@ -11186,12 +12595,12 @@
       },
       {
        "type": "image",
-       "id": "tk1-036",
+       "id": "tk1-033",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/tk1.png",
-       "x": 22,
-       "y": 152,
-       "width": 270,
-       "height": 40,
+       "x": 30,
+       "y": 198,
+       "width": 372,
+       "height": 58,
        "show": [
         {
          "from": 28.3
@@ -11215,12 +12624,12 @@
       },
       {
        "type": "image",
-       "id": "tk2-037",
+       "id": "tk2-034",
        "src": "episodes/ep16-gpt-6-3-post-training/assets/tk2.png",
-       "x": 22,
-       "y": 192,
-       "width": 270,
-       "height": 40,
+       "x": 30,
+       "y": 252,
+       "width": 372,
+       "height": 58,
        "show": [
         {
          "from": 30.3

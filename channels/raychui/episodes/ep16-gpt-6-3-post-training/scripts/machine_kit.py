@@ -111,7 +111,7 @@ def _rot(p, roll, pivot):
     return (x * math.cos(a) - y * math.sin(a) + pivot[0], x * math.sin(a) + y * math.cos(a) + pivot[1], z + pivot[2])
 
 
-def scene3d(w, h, u=1.0, scale=None, line=2.2, ghost=None, bg=True, yaw=38, sky=("#cfe6ee", "#f4efe0")):
+def scene3d(w, h, u=1.0, scale=None, line=2.2, ghost=None, bg=True, yaw=38, sky=("#cfe6ee", "#f4efe0"), tree_dx=0.0):
     """u=0：房子歪、没屋顶、树飘着；u=1：摆正、屋顶落下、树落地。ghost 给颜色时只画轮廓（叠图比对用）。"""
     k = scale or w / 5.6
     ya, pi = math.radians(yaw), math.radians(27)
@@ -155,7 +155,7 @@ def scene3d(w, h, u=1.0, scale=None, line=2.2, ghost=None, bg=True, yaw=38, sky=
         solid(v, f, [top, front, side, front, side], **kw)
 
     roll, hx = (1 - seg(.15, .6)) * 17, (1 - seg(.15, .6)) * .25
-    tr, tup, tdx = (1 - seg(.45, .85)) * -52, (1 - seg(.45, .85)) * .75, (1 - seg(.45, .85)) * .2
+    tr, tup, tdx = (1 - seg(.45, .85)) * -52, (1 - seg(.45, .85)) * .75, (1 - seg(.45, .85)) * .2 + tree_dx
     rk, rup = seg(.5, .8), (1 - seg(.55, 1.0)) * 1.1
     box(-2.1, 2.1, -.45, 0, -1.6, 1.6, "#8fbf6b", "#a97a4a", "#8a5f36")
     piv = (-1.5, 0, 0)
@@ -165,6 +165,7 @@ def scene3d(w, h, u=1.0, scale=None, line=2.2, ghost=None, bg=True, yaw=38, sky=
         c = (1.35, -.7)
         v = [(c[0] - r, y0, c[1] - r), (c[0] + r, y0, c[1] - r), (c[0] + r, y0, c[1] + r), (c[0] - r, y0, c[1] + r), (c[0], y1, c[1])]
         solid(v, [(3, 2, 4), (2, 1, 4), (1, 0, 4), (0, 3, 4)], ["#4f9a5f", "#3b7d4c", "#4f9a5f", "#3b7d4c"], **trunk)
+    n_tree = len(faces)
     H = dict(roll=roll, pivot=piv, dx=-hx)
     box(-1.45, .55, 0, 1.15, -.75, .95, "#e9d7b4", "#fbeecf", "#dcc59b", **H)
     z = .96
@@ -175,13 +176,17 @@ def scene3d(w, h, u=1.0, scale=None, line=2.2, ghost=None, bg=True, yaw=38, sky=
         a, b, c0, c1, y, t = -1.65, .75, -.95, 1.15, 1.15, 1.15 + .95 * rk
         v = [(a, y, c0), (b, y, c0), (b, y, c1), (a, y, c1), (a, t, .1), (b, t, .1)]
         solid(v, [(3, 2, 5, 4), (1, 0, 4, 5), (2, 1, 5), (0, 3, 4)], ["#d0512f", "#b5401f", "#e7c998", "#e7c998"], roll=roll, pivot=piv, up=rup * (1 if rk < 1 or rup > 0 else 0), dx=-hx)
-    out = []
-    for _, P, col in faces:
+    out, hide = [], []
+    for i, (_, P, col) in enumerate(faces):
         pts = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in P)
+        if ghost and i >= n_tree:
+            hide.append(f"<polygon points='{pts}' fill='#000' stroke='#000' stroke-width='{line * 3}'/>")
         if ghost:
             out.append(f"<polygon points='{pts}' fill='none' stroke='{ghost}' stroke-width='{line}' stroke-linejoin='round'/>")
         else:
             out.append(f"<polygon points='{pts}' fill='{col}' stroke='{WARM}' stroke-width='{line}' stroke-linejoin='round'/>")
+    if ghost:
+        out = [f"<mask id='hd'><rect width='{w}' height='{h}' fill='#fff'/>{''.join(hide)}</mask><g mask='url(#hd)'>"] + out[:n_tree] + ["</g>"] + out[n_tree:]
     sky_ = (f"<defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='{sky[0]}'/><stop offset='1' stop-color='{sky[1]}'/></linearGradient></defs>"
             f"<rect width='{w}' height='{h}' fill='url(#sk)'/><ellipse cx='{cx:.0f}' cy='{h * .86:.0f}' rx='{w * .4:.0f}' ry='{h * .07:.0f}' fill='rgba(60,50,30,.18)'/>") if bg and not ghost else ""
     return f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}' style='display:block'>{sky_}{''.join(out)}</svg>"

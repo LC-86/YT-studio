@@ -14,6 +14,7 @@ import json
 import math
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -38,7 +39,6 @@ DUR = 219.0 if PREVIEW else 40.5
 OX, OY = 900, 900          # 世界原点在画布里的位置：四周留足桌面，任何取景都不露底
 CW, CHH = 6400, 3600
 REDPEN, WARM, MOSS = "#C93A2E", "#29241F", "#2F7D4F"
-A = lib.build(OUT, PRE)
 ELS: list[dict] = []
 N = [0]
 
@@ -46,6 +46,11 @@ N = [0]
 def K(*p, ease="linear"):
     """关键帧轨道；每项 (t, v[, ease])。"""
     return dict(keys=[dict(t=round(k[0], 4), v=round(k[1], 3), ease=(k[2] if len(k) > 2 else ease)) for k in p])
+
+
+def dim(t=18.7, v=.42, t0=None):
+    """讲到“OpenAI 没说过”以后，旧标题和代码页退下去，把主位让给否认条和作废章。"""
+    return K((t, 1), (t + .5, v))
 
 
 def steps(*p):
@@ -134,8 +139,74 @@ def spin(wins, speed, period=None):
 
 # ================================================================ 时刻表（逐词时间）
 T = dict(hit=3.42, whirr=3.98, pop=4.38, rub=5.46, fix=5.78, again=6.98, g1a=1.92, g1b=8.16, g2b=8.72, green=8.98, out=9.42,
-         gpt=10.60, astra=11.95, flip=12.86, code=13.62, theory=15.08, both=15.80, loop=17.05, nosay=18.72, recipe=22.82,
-         press=25.36, q1=35.06, q2=36.03, grab=36.86, slap=37.72, name=38.0, ours=39.5)
+         gpt=10.86, astra=11.95, flip=12.42, code=13.62, theory=15.08, both=15.80, loop=17.05, nosay=18.72, recipe=22.82,
+         press=25.36, press2=32.5, press3=34.86, q1=35.06, q2=36.03, grab=36.4, slap=37.66, name=37.98, ours=39.5)
+
+# ================================================================ 小炸：先定走位和动作，再量出每一帧的手，零件贴着手走
+F, B_ = 705, 520
+SEAT = 37.66               # 第三关木条推到底的时刻
+
+
+def glide(t0, x0, t1, x1, y, n=10):
+    """起步和收步都放缓的一段（不含起点）。"""
+    return [(round(t0 + (t1 - t0) * i / n, 4), x0 + (x1 - x0) * (lambda u: u * u * (3 - 2 * u))(i / n), y, "linear") for i in range(1, n + 1)]
+
+
+zpath = [(0, 510, B_), (.65, 660, B_, "linear"), (T["pop"] + .06, 660, B_), (T["pop"] + .34, 392, B_, "linear"), (6.86, 400, B_), (T["again"], 404, B_, "linear"), (7.6, 660, B_, "linear"),
+         (9.72, 660, B_), (9.98, 772, B_, "linear"), (10.46, 1290, F, "linear"), (11.6, 1669, F, "linear"), (T["flip"], 1680, F, "linear"), *glide(T["flip"], 1680, T["flip"] + .72, 2030, F), (13.36, 2030, F), (14.5, 1574, F, "linear"),
+         (20.6, 1574, F), (21.05, 1669, F, "linear"), (23.92, 1669, F), (24.98, 1394, F, "linear"), (36.4, 1394, F), *glide(36.4, 1394, 36.8, 1535, F), (37.14, 1535, F), *glide(37.14, 1535, SEAT, 1362, F), (DUR, 1362, F)]
+acts = [(0, .7, "push", "right"), (.7, 1.5, "point", "right"), (1.5, 2.3, "talk", "right"), (2.3, 3.3, "point", "right"), (3.3, T["pop"] + .04, "oops", "right"), (T["pop"] + .04, 5.08, "surprise", "right"),
+        (5.08, 5.8, "slap", "right"), (5.8, 6.86, "point", "right"), (6.86, 7.66, "push", "right"), (7.66, 8.94, "point", "right"), (8.94, 9.72, "cheer", "right"), (9.72, 11.6, "walk", "right"),
+        (11.6, T["flip"] - .12, "present", "right"), (T["flip"] - .12, 13.36, "push", "right"), (13.36, 14.5, "walk", "left"), (14.5, 15.75, "present", "left"), (15.75, 17.0, "point", "right"),
+        (17.0, 18.72, "present", "left"), (18.72, 20.6, "shrug", "right"), (20.6, 21.05, "walk", "right"), (21.05, 21.95, "talk", "right"), (21.95, 22.75, "point", "left"), (22.75, 23.92, "point", "right"),
+        (23.92, 24.98, "walk", "left"), (24.98, 26.3, "point", "left"), (26.3, 27.9, "present", "left"), (27.9, 29.3, "talk", "left"), (29.3, 30.2, "nod", "left"), (30.2, 31.6, "shrug", "left"),
+        (31.6, 33.6, "point", "left"), (33.6, 34.5, "talk", "left"), (34.5, 36.3, "point", "left"), (36.3, 38.75, "push", "left"), (38.75, 39.4, "nod", "left"), (39.4, DUR, "point", "left")]
+if PREVIEW:
+    zpath = zpath[:-1] + [(44, 1362, F), (46, 2654, F, "linear"), (190, 2654, F), (193, 4700, F, "linear"), (DUR, 4700, F)]
+    acts = acts[:-1] + [(39.4, 44, "point", "left"), (44, 46, "walk", "right"), (46, 190, "point", "right"), (190, 193, "walk", "right"), (193, DUR, "point", "left")]
+assert all(abs(a[1] - b[0]) < 1e-6 for a, b in zip(acts, acts[1:])), "动作必须首尾相接"
+
+
+def measure():
+    """让动作库先取用一遍，拿到每 1/60 秒两只手的世界坐标。"""
+    z = zig(zpath, acts)
+    f = hk.WORK / "hands-route.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(dict(duration=DUR, zig=dict(z, holds=[]))))
+    r = subprocess.run(["npx", "tsx", str(Path(__file__).with_name("hands.mts")), str(f)], cwd=CH / "stage", check=True, capture_output=True, text=True)
+    return json.loads(r.stdout)["at"]
+
+
+HANDS = measure()
+
+
+def hand(t, side):
+    h = HANDS[min(len(HANDS) - 1, max(0, round(t * 60)))]
+    return (h[2], h[3]) if side == "L" else (h[4], h[5])
+
+
+# 翻页：封面的活动边在画面上的 x 由角度决定；手推到哪，页就翻到哪，过半后松手自己落下
+def page_edge(deg):
+    th = math.radians(deg)
+    return 2144 - 384 * math.cos(th) * 1500 / (1500 - 384 * math.sin(th))
+
+
+flip, deg = [], 0.0
+for i in range(66):
+    t = T["flip"] + i / 60
+    if t <= T["flip"] + .72:
+        x = hand(t, "R")[0] - 4
+        top = min(97, deg + 4.5) if i else 0      # 刚掀起时透视会让活动边先略往左，限速免得一下翘起
+        while deg < top and (deg < 17 or page_edge(deg) < x):
+            deg += .1
+        d0, t0_ = deg, t
+    else:
+        u = min(1, (t - t0_) / .36)
+        deg = d0 + (180 - d0) * (1 - (1 - u) ** 2)
+    flip.append(deg)
+HALF = d0
+A = lib.build(OUT, PRE, flip)
+
 
 # ================================================================ 考卷（同一张：歪 → 红叉 → 擦掉重画 → 摆正）
 def sheet(id_, x, y, hit=None, rub=None, fix=None, **kw):
@@ -151,7 +222,7 @@ def sheet(id_, x, y, hit=None, rub=None, fix=None, **kw):
 
 
 # 机器的运转段：第 1 遍、退卷、第 2 遍、吐小票、推近时摇一下
-RUNS = [(0.0, 3.0, 1), (4.0, 4.5, -1), (7.5, 9.6, 1), (T["press"] + .05, 26.3, -1), (32.5, 33.5, 1), (34.9, 36.9, 1)]
+RUNS = [(0.0, 3.0, 1), (4.0, 4.5, -1), (7.5, 9.6, 1), (T["press"] + .05, 26.3, -1), (T["press2"] + .05, 33.5, 1), (T["press3"] + .05, 36.9, 1)]
 
 
 def machine(tag, full):
@@ -185,14 +256,14 @@ def machine(tag, full):
         g.append(im("gate1_lit", 37, 244, frm=T["q1"], opacity=K((T["q1"], 0.2), (T["q1"] + .12, 1))))
         g.append(im("gate2_lit", 37, 368, frm=T["q2"], opacity=K((T["q2"], 0.2), (T["q2"] + .12, 1))))
         s = T["slap"]
-        g3 = [im("gate3", 0, 0), im("gate3_hl", 40, 42, frm=38.95, wipe=K((38.95, 0.02), (39.25, 1))), im("gate3_text", 43, 22, frm=T["name"], wipe=K((T["name"], 0.02), (T["name"] + .36, 1))),
-              come("tape_new", -34, 4, 38.34, "stamp", .2, rot=-52), come("tape_new", 362, 2, 38.62, "stamp", .2, rot=58)]
-        g.append(group("gate3g", 37, 510, 446, 120, g3, show=[{"from": s}]))
+        g3 = [im("gate3", 0, 0), im("gate3_hl", 38, 42, frm=38.95, wipe=K((38.95, 0.02), (39.25, 1))), im("gate3_text", 40, 22, frm=T["name"], wipe=K((T["name"], 0.02), (T["name"] + .36, 1))),
+              come("tape_new", -34, 4, 38.34, "stamp", .2, rot=-52), come("tape_new", 372, -8, 38.5, "stamp", .2, rot=58)]
+        g.append(group("gate3g", 37, 510, 500, 120, g3, show=[{"from": s}]))
     # 指示灯与机头大灯
     S = lambda n, *p: steps(*[(t, A[f"{n}_{c}"]["src"]) for t, c in p])
     p = T["press"]
-    g.append(im("lamp_off", 345, 217, src=S("lamp", (0, "off"), (1.45, "amber"), (T["g1a"], "green"), (T["again"], "off"), (7.95, "amber"), (T["g1b"], "green"), (p, "off"), (34.2, "amber"), (34.4, "off"), (T["q1"], "amber"), (T["q1"] + .42, "green"))))
-    g.append(im("lamp_off", 345, 341, src=S("lamp", (0, "off"), (2.35, "amber"), (3.2, "red"), (T["again"], "off"), (8.45, "amber"), (T["g2b"], "green"), (p, "off"), (34.4, "amber"), (34.6, "off"), (T["q2"], "amber"), (T["q2"] + .5, "green"))))
+    g.append(im("lamp_off", 345, 217, src=S("lamp", (0, "off"), (1.45, "amber"), (T["g1a"], "green"), (T["again"], "off"), (7.95, "amber"), (T["g1b"], "green"), (p, "off"), (T["q1"], "amber"), (T["q1"] + .42, "green"))))
+    g.append(im("lamp_off", 345, 341, src=S("lamp", (0, "off"), (2.35, "amber"), (3.2, "red"), (T["again"], "off"), (8.45, "amber"), (T["g2b"], "green"), (p, "off"), (T["q2"], "amber"), (T["q2"] + .5, "green"))))
     if not full:
         g.append(im("lamp_off", 345, 483, frm=T["slap"], src=S("lamp", (0, "off"), (38.64, "amber"), (39.1, "green"))))
     g.append(im("dome_off", 105, -98, src=S("dome", (0, "off"), (.5, "amber"), (T["hit"], "red"), (T["again"], "amber"), (T["green"], "green"), (17.75, "amber"), (18.1, "green"), (p, "amber"), (26.3, "off"), (32.5, "amber"), (39.1, "green"))))
@@ -201,13 +272,13 @@ def machine(tag, full):
     nd += [(7.6 + i * .18, (12 if i % 2 else -10)) for i in range(7)] + [(T["green"], 4), (T["green"] + .12, 74), (T["green"] + .26, 56), (T["green"] + .36, 64), (17.75, 64), (17.9, 30), (18.1, 64), (p, 64), (p + .15, 0)]
     nd += [(p + .3 + i * .18, (20 if i % 2 else -22)) for i in range(32)] + [(31.6, 0), (32.5, 0)] + [(32.6 + i * .2, (16 if i % 2 else -16)) for i in range(32)] + [(39.1, 0), (39.2, 72), (39.34, 58), (39.44, 64)]
     g.append(im("m_needle", 414, 119, rotate=K(*nd), style=dict(transformOrigin="50% 87%")))
-    g.append(im("button_up", 486, 504, src=steps((0, A["button_up"]["src"]), (p, A["button_down"]["src"]), (p + .25, A["button_up"]["src"]))))
-    g.append(im("crank", 446, 340, rotate=spin(RUNS, 346), style=dict(transformOrigin="50% 50%")))
+    g.append(im("button_up", 486, 504, src=steps((0, A["button_up"]["src"]), *[(t + dt, A[n]["src"]) for t in (p, T["press2"], T["press3"]) for dt, n in ((0, "button_down"), (.28, "button_up"))])))
+    g.append(im("crank", 446, 340, rotate=88, style=dict(transformOrigin="50% 50%")))
     if not full:
         g.append(come("ours", 116, 606, T["ours"], "stamp", .3, rot=0))
     for e in g:
         e["id"] = f"{e['id']}{tag}"
-    sh = [(.5, 3.0, 1.1, False), (T["hit"], T["hit"] + .3, 7, True), (T["whirr"], 4.45, 4, False), (7.6, 9.4, 1.1, False), (p, p + .9, 2, False), (32.5, 33.5, 1.3, False), (T["slap"], T["slap"] + .3, 7, True)]
+    sh = [(.5, 3.0, 1.1, False), (T["hit"], T["hit"] + .3, 7, True), (T["whirr"], 4.45, 4, False), (7.6, 9.4, 1.1, False), (p, p + .9, 2, False), (32.5, 33.5, 1.3, False), (T["slap"], T["slap"] + .22, 3, True)]
     return group(f"machine{tag}", OX + 740, OY + 10, 590, 720, g, translateX=shake(*sh), translateY=shake(*[(a + .012, b + .012, amp * .6, d) for a, b, amp, d in sh]))
 
 
@@ -231,66 +302,61 @@ ELS.append(come("try2", 314, 100, T["again"], "wipe", .35))
 ELS.append(pen(hand_d([(506, 128), (519, 143), (548, 108)], seed=6, amp=.8, step=9), T["green"] + .32, .25, color="#2f9a55", sw=9))
 
 # 出卷：从机身右侧飞出，落到右边桌面，翻开
-t0, t1 = T["out"], T["out"] + 1.5
+t0, t1 = T["out"], T["out"] + 1.4
 fx, fy, fs, fr = [], [], [], []
 for i in range(25):
     u = i / 24
-    k = 1 - (1 - u) ** 1.25
+    k = 1 - (1 - u) ** 1.05
     cx = 1080 + (1952 - 1080) * k
     cy = 560 + (418 - 560) * u - 4 * 250 * u * (1 - u)
     t = t0 + (t1 - t0) * u
     fx.append((t, cx - 252)); fy.append((t, cy - 227.5)); fs.append((t, .703 + .297 * k)); fr.append((t, -30 * math.sin(math.pi * u) + (6 * math.sin(u * math.pi * 2) if u < 1 else 0)))
 bump = [(t1 + .12, 418 - 227.5 - 12), (t1 + .24, 418 - 227.5)]
-sheet_big = im("opensheet", K(*fx), K(*fy, *bump), clock=T["flip"], frm=t0, scale=K(*fs), rotate=K(*fr), style=dict(transformOrigin="252px 227.5px"))
-G3 = dict(A["gate3"])
-ELS.append(im("gate3", K((T["grab"], 990), (T["grab"] + .36, 1135, "cubic")), 404, frm=T["grab"], to=T["grab"] + .36, rotate=K((T["grab"], 90), (T["grab"] + .36, 84))))
+sheet_big = im("opensheet", K(*fx), K(*fy, *bump), clock=T["flip"], frm=t0, opacity=dim(), scale=K(*fs), rotate=K(*fr), style=dict(transformOrigin="252px 227.5px"))
 ELS.append(sheet_big)
-ELS.append(come("tag", 1341, 26, T["gpt"], "slide", .4))
-ELS.append(come("tag_astra", 1341 + 138, 26 + 104, T["astra"], "wipe", .35))
-ELS.append(come("t3d", 1768, 184, T["flip"] + .26, "wipe", .25))
-ELS.append(come("tcode", 2152, 184, 14.2, "wipe", .28))
-for i in range(5):
-    ELS.append(come(f"code{i}", 2144 + 16 + 30, 255 + 16 + 44 + i * 40, T["code"] + i * .17, "wipe", .2))
-ELS.append(come("theory", 1373, 252, T["theory"], "stamp", .26, rot=-3))
-ELS.append(come("t3d_q", 1872, 200, T["both"], "wipe", .4))
-ELS.append(come("tcode_q", 2326, 200, T["both"] + .35, "wipe", .4))
-ELS.append(pen(hand_d([(2336, 588), (2322, 612), (2280, 624), (2140, 628), (1950, 622), (1700, 628), (1480, 618), (1400, 604), (1352, 580)], seed=12, amp=1.6, step=26), T["loop"], .65, color=WARM, sw=8))
-ELS.append(pen("M1390.0 572.0 L1350.0 578.0 L1372.0 612.0", T["loop"] + .6, .2, color=WARM, sw=8))
-ELS.append(pen(hand_d([(1952, 588), (1944, 608), (1916, 622)], seed=13, amp=1.2, step=12), T["loop"] + .2, .2, color=WARM, sw=8))
+ELS.append(come("tag", 1341, 26, T["gpt"], "slide", .4, opacity=K((T["gpt"], 0), (T["gpt"] + .1, 1), (18.7, 1), (19.2, .42))))
+ELS.append(come("tag_astra", 1341 + 138, 26 + 104, T["astra"], "wipe", .35, opacity=dim()))
+ELS.append(come("t3d", 1768, 184, 13.2, "wipe", .25, opacity=dim()))
+ELS.append(come("tcode", 2152, 184, 13.9, "wipe", .28, opacity=dim()))
+for i in range(3):
+    ELS.append(come(f"code{i}", 2144 + 16 + 40, 255 + 16 + 54 + i * 70, T["code"] + i * .3, "wipe", .28, opacity=dim()))
+ELS.append(come("theory", 1373, 252, T["theory"], "stamp", .26, rot=-3, opacity=K((T["theory"], .2), (T["theory"] + .05, 1), (24.0, 1), (24.9, .45))))
+ELS.append(come("t3d_q", 1872, 200, T["both"], "wipe", .4, opacity=dim()))
+ELS.append(come("tcode_q", 2326, 200, T["both"] + .35, "wipe", .4, opacity=dim()))
+# 回指线走在鞋底和字幕之间，不穿腿
+ELS.append(pen(hand_d([(2336, 588), (2330, 640), (2300, 690), (2240, 708), (2050, 711), (1800, 708), (1560, 711), (1420, 706), (1352, 690)], seed=12, amp=1.2, step=26), T["loop"], .65, color=WARM, sw=8))
+ELS.append(pen("M1388.0 676.0 L1350.0 689.0 L1380.0 713.0", T["loop"] + .6, .2, color=WARM, sw=8))
+ELS.append(pen(hand_d([(1952, 588), (1944, 650), (1900, 706)], seed=13, amp=1.2, step=14), T["loop"] + .2, .25, color=WARM, sw=8))
 ELS.append(pen(hand_d([(2104, 214), (2116, 228), (2138, 198)], seed=8, amp=.8, step=9), 18.12, .2, color="#2f9a55", sw=8))
 ELS.append(pen(hand_d([(2494, 214), (2506, 228), (2530, 198)], seed=9, amp=.8, step=9), 18.3, .2, color="#2f9a55", sw=8))
-ELS.append(come("nosay", 1786, 42, T["nosay"], "slide", .4, rot=-.6))
-ELS.append(pen(hand_d([(2018, 121), (2060, 125), (2106, 120)], seed=10, amp=1, step=14), 19.74, .3, sw=7))
+ELS.append(come("nosay", 1786, 12, T["nosay"], "slide", .4, rot=-.6))
+ELS.append(pen(hand_d([(2078, 111), (2130, 116), (2188, 110)], seed=10, amp=1, step=14), 19.74, .3, sw=9))
 ELS.append(pen(ell(1560, 310, 178, 54, seed=14), 22.05, .5, sw=7))
-ELS.append(come("recipe", 2362, 66, T["recipe"], "stamp", .26, rot=2))
-ELS[-1]["rotate"] = K((T["recipe"], 2), (23.62, 2), (23.8, 11), (23.9, 8))
-ELS.append(pen(hand_d([(2366, 118), (2480, 103), (2624, 86)], seed=15, amp=1.4, step=22), 23.3, .3, sw=8))
+ELS[-1]["opacity"] = K((24.0, 1), (24.9, .45))
+ELS.append(come("recipe", 2118, 300, T["recipe"], "stamp", .26, rot=-5))
+ELS[-1]["rotate"] = K((T["recipe"], -5), (23.62, -5), (23.8, 5), (23.9, 2))
+ELS.append(pen(hand_d([(2130, 462), (2330, 420), (2546, 366)], seed=15, amp=1.6, step=26), 23.3, .3, sw=13))
 
 # 小票：从进卷口吐出来
 p = T["press"]
 tk = [im("ticket", 0, 0)]
 for i, t in enumerate((26.95, 28.3, 30.3)):
-    tk.append(come(f"tk{i}", 22, 112 + i * 40, t, "wipe", .4))
-ELS.append(group("ticket-out", K((p + .2, 790), (p + .62, 428), (p + .76, 441), (p + .86, 437)), 246, 310, 256, tk, rotate=K((p + .2, 0), (p + .62, -4), (p + .86, -1.5)), show=[{"from": p + .2}]))
+    tk.append(come(f"tk{i}", 30, 144 + i * 54, t, "wipe", .4))
+ELS.append(group("ticket-out", K((p + .2, 790), (p + .62, 324), (p + .76, 338), (p + .86, 333)), 172, 416, 336, tk, rotate=K((p + .2, 0), (p + .62, -4), (p + .86, -1.5)), show=[{"from": p + .2}]))
 
-# 第三关：小炸从机器背后抽出来，抡到正面拍上
-g = T["grab"] + .36
-fly = im("gate3", K((g, OX + 1135), (T["slap"], OX + 777, "cubic")), K((g, OY + 404), (g + .22, OY + 420), (T["slap"], OY + 520, "cubic")), frm=g, to=T["slap"], rotate=K((g, 84), (T["slap"], 0, "cubic")), scale=K((g, 1), (g + .25, 1.07), (T["slap"], 1)))
+# 第三关：小炸握着木条右端，从机器背后抽出来（端头朝外），在机器右下方抡平，再水平推进空档。右端每一帧都取手心坐标。
+g, SW0, SW1 = T["grab"], 36.72, 37.14
+END = 777 + lib.PX + lib.PL          # 装好后木条右端的世界 x
+gap = hand(SEAT, "L")[0] - END       # 手心相对右端的固定偏移
+fy = hand(SEAT, "L")[1] - 573        # 手心相对木条中线
+ts = [g + i / 60 for i in range(round((SEAT - g) * 60) + 1)]
+tip = [(t, hand(t, "L")[0] - gap, hand(t, "L")[1] - fy) for t in ts]
+plank = im("gate3_swing", K(*[(t, x - 660) for t, x, _ in tip]), K(*[(t, y - 85) for t, _, y in tip]), clock=SW0)
+behind = dict(plank, id="plank-behind", show=[{"from": g, "to": SW0}])
+fly = dict(plank, id="plank-front", x=K(*[(t, OX + x - 660) for t, x, _ in tip]), y=K(*[(t, OY + y - 85) for t, _, y in tip]), show=[{"from": SW0, "to": SEAT}])
+ELS.insert(0, behind)
 
-# ================================================================ 小炸
-F, B_ = 705, 520
-zpath = [(0, 510, B_), (.65, 660, B_, "linear"), (T["pop"] + .06, 660, B_), (T["pop"] + .34, 392, B_, "linear"), (6.86, 400, B_), (T["again"], 404, B_, "linear"), (7.6, 660, B_, "linear"),
-         (9.92, 660, B_), (10.18, 772, B_, "linear"), (10.66, 1290, F, "linear"), (11.75, 1669, F, "linear"), (14.3, 1669, F), (14.72, 1574, F, "linear"), (20.6, 1574, F), (21.05, 1669, F, "linear"),
-         (23.92, 1669, F), (24.98, 1394, F, "linear"), (37.28, 1394, F), (T["slap"] - .04, 1318, F, "linear"), (DUR, 1318, F)]
-acts = [(0, .7, "push", "right"), (.7, 1.5, "point", "right"), (1.5, 2.3, "talk", "right"), (2.3, 3.3, "point", "right"), (3.3, T["pop"] + .04, "oops", "right"), (T["pop"] + .04, 5.08, "surprise", "right"),
-        (5.08, 5.8, "slap", "right"), (5.8, 6.86, "point", "right"), (6.86, 7.66, "push", "right"), (7.66, 8.94, "point", "right"), (8.94, 9.92, "cheer", "right"), (9.92, 11.75, "walk", "right"),
-        (11.75, 12.7, "present", "right"), (12.7, 13.5, "flip", "right"), (13.5, 14.3, "point", "right"), (14.3, 14.72, "walk", "left"), (14.72, 15.75, "present", "left"), (15.75, 17.0, "point", "right"),
-        (17.0, 18.72, "present", "left"), (18.72, 20.6, "shrug", "right"), (20.6, 21.05, "walk", "right"), (21.05, 21.95, "talk", "right"), (21.95, 22.75, "point", "left"), (22.75, 23.92, "point_buttons", "right"),
-        (23.92, 24.98, "walk", "left"), (24.98, 26.3, "point", "left"), (26.3, 27.9, "present", "left"), (27.9, 29.3, "talk", "left"), (29.3, 30.2, "nod", "left"), (30.2, 31.6, "shrug", "left"),
-        (31.6, 33.0, "point", "left"), (33.0, 34.2, "talk", "left"), (34.2, 35.9, "point", "left"), (35.9, 36.7, "nod", "left"), (36.7, 37.28, "flip", "left"), (37.28, 37.68, "walk", "left"),
-        (37.68, 38.6, "slap", "left"), (38.6, 39.4, "nod", "left"), (39.4, DUR, "point", "left")]
-assert all(abs(a[1] - b[0]) < 1e-6 for a, b in zip(acts, acts[1:])), "动作必须首尾相接"
-
+# ================================================================ 镜头
 cam = []
 
 
@@ -317,50 +383,55 @@ def move(a, b, x, s, y=None, n=30):
 cut(0, 824, 1.2)
 move(2.3, 3.25, 905, 1.26)
 move(T["pop"] + .05, 5.1, 838, 1.2)
-move(9.94, 11.7, 1905, 1.26)
-move(23.94, 25.5, 1010, 1.14)
-move(31.65, 32.9, 975, 1.22)
+move(9.74, 11.5, 1915, 1.2, 463)
+move(23.94, 25.5, 975, 1.14, 432)
+move(31.65, 32.9, 930, 1.22, 447)
 
 ITEMS = dict(pen=dict(src=A["redpen"]["src"], hand="R", dx=-26, dy=-17, width=122, rotate=-6, transformOrigin="20% 50%"),
              eraser=dict(src=A["eraser"]["src"], hand="R", dx=-8, dy=-24, width=68, rotate=-8, transformOrigin="20% 50%"))
 wig = lambda a, b, amp, dt=.09: K(*[(a + i * dt, (amp if i % 2 else -amp)) for i in range(int((b - a) / dt) + 1)])
 HOLDS = [dict(item="eraser", start=5.3, end=5.8, rotate=wig(5.4, 5.8, 16, .07)), dict(item="pen", start=5.8, end=6.84, rotate=wig(5.85, 6.5, 9))]
 
-decor = [dict(id="machine_front", z=40, elements=[dict(machine("-f", True), show=[{"to": 11.1}])]),
-         dict(id="machine_back", z=5, elements=[dict(machine("-b", False), show=[{"from": 11.1}])]),
+decor = [dict(id="machine_front", z=40, elements=[dict(machine("-f", True), show=[{"to": 10.95}])]),
+         dict(id="machine_back", z=5, elements=[dict(machine("-b", False), show=[{"from": 10.95}])]),
          dict(id="gate3_fly", z=20, elements=[fly])]
 
 # ================================================================ 预览站（P05–P06 比对、P16 剪报）
 if PREVIEW:
     man = {c["clip_id"]: c for c in json.loads((RUN / f"v3/{SLUG}/clip_manifest.json").read_text())["clips"]}
-    # 走到这一站时，P02 的否认条、作废章和两个勾已经收走，桌面只留图、代码、比对灯箱
-    ELS[:] = [e for e in ELS if not e["id"].startswith(("nosay", "recipe")) and not (e["type"] == "path" and e["x"] > 2000 and e["y"] < 230)]
+    # 走到这一站时，小炸已把品牌签、否认条、作废章收走；代码只亮要改的那一行
+    gone = ("tag", "tag_astra", "theory", "nosay", "recipe", "t3d", "tcode")
+    ELS[:] = [e for e in ELS if e["id"].rsplit("-", 1)[0] not in gone and not (e["type"] == "path" and (e["x"] < 1500 or e["x"] > 2000) and e["y"] < 380)]
+    for e in ELS:
+        n = e["id"].rsplit("-", 1)[0]
+        if n in ("opensheet", "code1"):
+            e["opacity"] = 1
+        elif n in ("code0", "code2"):
+            e["opacity"] = .3
+    ELS += [come("t3d", 1768, 184, 45, "wipe", .25), come("tcode", 2152, 184, 45, "wipe", .25)]
     ELS += [im("lab_target", 1774, 520, rotate=2), im("bench", 2707, 122), im("bench_t", 2760, 82), im("scorebar", 2793, 586), im("lab_score", 2797, 636)]
-    ELS.append(pen(ell(2310, 372, 152, 25, seed=31), 50, .3, sw=6))
-    ELS.append(pen(hand_d([(2752, 118), (2700, 84), (2620, 74), (2556, 92), (2522, 140), (2514, 220), (2516, 310), (2506, 356), (2478, 374)], seed=32, amp=1.4, step=24), 50, .3, sw=8))
-    ELS.append(pen("M2500.0 354.0 L2474.0 375.0 L2503.0 392.0", 50, .3, sw=8))
+    ELS.append(pen(ell(2335, 424, 168, 40, seed=31), 50, .3, sw=7))
+    ELS.append(pen(hand_d([(2752, 118), (2700, 84), (2640, 74), (2586, 92), (2552, 140), (2546, 240), (2548, 350), (2540, 400), (2518, 422)], seed=32, amp=1.4, step=24), 50, .3, sw=8))
+    ELS.append(pen("M2543.0 402.0 L2516.0 424.0 L2546.0 442.0", 50, .3, sw=8))
     ELS.append(im("lab_edit", 2500, 10, rotate=-3))
-    ELS.append(pen(ell(3010, 300, 150, 66, seed=33), 50, .3, sw=7))
+    ELS.append(pen(ell(3000, 300, 140, 66, seed=33), 50, .3, sw=7))
     c = man["CL01"]
-    w = 1130
-    f = w / c["width"]
-    lib.clip("clip_cl01", c["png_path"], c["width"], c["height"], w)
-    X, Y = 3600, 60
-    ELS.append(im("clip_cl01", X - 40, Y - 36))
-    for i, b in enumerate(c["highlight_boxes"]):
-        x0, y0, x1, y1 = X + b["x"] * f - 6, Y + b["y"] * f - 3, X + (b["x"] + b["w"]) * f + 6, Y + (b["y"] + b["h"]) * f + 4
-        r = 10
-        ELS.append(pen(hand_d([(x0 + r, y0), (x1 - r, y0 - 1), (x1, y0 + r), (x1, y1 - r), (x1 - r, y1), (x0 + r, y1 + 1), (x0, y1 - r), (x0, y0 + r), (x0 + r + 8, y0 - 1)], seed=40 + i, amp=.7, step=30), 200, .3, sw=4.5))
+    qx, qy, qw, qh = lib.quote("CL01", c["png_path"], c["width"])
+    X, Y = 3560, 18
+    ELS.append(im("q_cl01", X, Y))
+    x0, y0, x1, y1, r = X + qx - 14, Y + qy - 8, X + qx + qw + 10, Y + qy + qh + 4, 16
+    ELS.append(pen(hand_d([(x0 + r, y0), (x1 - r, y0 - 2), (x1, y0 + r), (x1, y1 - r), (x1 - r, y1), (x0 + r, y1 + 2), (x0, y1 - r), (x0, y0 + r), (x0 + r + 10, y0 - 2)], seed=40, amp=1, step=40), 200, .3, sw=7))
+    if "--clips" in sys.argv:         # 五张剪报卡一起出图，只看可读性
+        for cid in ("CL02", "CL03", "CL04", "CL05"):
+            lib.quote(cid, man[cid]["png_path"], man[cid]["width"])
     for i in range(3):
         ELS.append(im(f"mini{i}", 3640 + i * 290, 380))
     for i in range(2):
         a = 3640 + i * 290 + 236
         ELS.append(pen(hand_d([(a, 488), (a + 22, 478), (a + 52, 486)], seed=50 + i, amp=1, step=12) + f" M{a + 38:.1f} 472.0 L{a + 54:.1f} 487.0 L{a + 36:.1f} 500.0", 200, .3, color=WARM, sw=7))
     cam = [(0, 1066, cy(1.26), 1.26), (44, 1066, cy(1.26), 1.26)]
-    move(44, 46, 2540, 1.14)
+    move(44, 46, 2540, 1.14, 432)
     move(190, 193, 4170, 1.24)
-    zpath = zpath[:-1] + [(44, 1318, F), (46, 2640, F, "linear"), (190, 2640, F), (193, 4640, F, "linear"), (DUR, 4640, F)]
-    acts = acts[:-1] + [(39.4, 44, "point", "left"), (44, 46, "walk", "right"), (46, 190, "point", "right"), (190, 193, "walk", "right"), (193, DUR, "point", "left")]
 
 fresh = hk.flush()
 Z = zig(zpath, [(a, b, n, f) for a, b, n, f in acts])

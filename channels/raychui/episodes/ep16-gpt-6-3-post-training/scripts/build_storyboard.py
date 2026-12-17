@@ -26,19 +26,20 @@ S["P01"] = ("Zig feeds a practice sheet into a cardboard auto-grader; RUNS? turn
 =8.98|A|MATCHES? gate and main lamp|amber > both green and the needle swings to YES
 =9.42|B|passed sheet|inside the machine > flies out of the right side onto the clear desk""")
 S["P02"] = ("The same passed sheet opens into a 3D house and the code that draws it, next to a GPT-6.3 ASTRA tag; a hand-lettered THEORY strip goes over the tag, both pages point back into the grader, and CONFIRMED RECIPE is struck out.", """
-=9.94|C|camera|framed on the grader > follows Zig and the sheet to the desk on its right
-=10.60|D|GPT-6.3 tag|empty desk > tag with the official white icon lands
+=9.74|C|camera|framed on the grader > follows Zig and the sheet to the desk on its right
+=10.86|D|GPT-6.3 tag|empty desk > tag with the official white icon lands
 =11.95|A|ASTRA line|tag reads GPT-6.3 > ASTRA is written with a yellow swipe
-=12.86|B|practice sheet|closed page > Zig turns the page and it opens into a 3D scene and an editor
-=13.62|A|editor page|empty numbered lines > five lines of scene code are typed
+=12.42|B|practice sheet|closed page > Zig walks the page edge to half open, lets go, and it opens into a 3D scene and an editor
+=13.62|A|editor page|empty numbered lines > three big lines of scene code are typed
 =15.08|A|GPT-6.3 ASTRA tag|no qualifier > THEORY strip is slapped on
 =15.80|A|3D and CODE headings|bare headings > 'does it look right?' and 'does it run?' are written beside them
-=17.05|B|arrow from both pages|pages stand alone > an ink line links both pages back into the grader
+=17.05|B|arrow from both pages|pages stand alone > an ink line runs under his shoes and links both pages back into the grader
 =18.12|A|two questions|unanswered > each gets a green tick
 =18.72|D|OpenAI note|empty space above the sheet > 'OpenAI hasn't said this is why' lands while Zig shrugs
+=18.95|A|old tag and open sheet|full contrast > fade back behind the note
 =19.74|A|word hasn't|plain > underlined in red
 =22.05|A|THEORY strip|plain > ringed in red
-=22.82|D|recipe stamp|not on the desk > CONFIRMED RECIPE is stamped
+=22.82|D|recipe stamp|not on the desk > CONFIRMED RECIPE is stamped large over the faded code page
 =23.30|A|recipe stamp|readable claim > struck out and knocked crooked""")
 S["P03"] = ("Zig walks back, presses the red button and the grader prints a ticket: CAN A MACHINE GRADE IT? with three ticked lines.", """
 =23.94|C|camera|on the open sheet > back on the grader with Zig
@@ -47,22 +48,24 @@ S["P03"] = ("Zig walks back, presses the red button and the grader prints a tick
 =26.95|A|ticket line 1|blank > 'how it works'
 =28.30|A|ticket line 2|blank > 'try it on your agent'
 =30.30|A|ticket line 3|blank > 'where it fails' with a red tick""")
-S["P04"] = ("Camera pushes in: RUNS? lights up, MATCHES? lights up, then Zig pulls a mint-green third gate from behind the machine, slaps it on with new striped tape and it reads CHEATED? / our addition.", """
+S["P04"] = ("Camera pushes in: RUNS? lights up, MATCHES? lights up, then Zig pulls a mint-green third gate from behind the machine, swings it level at lower right and pushes it home with his palm on its end; it reads NO CHEATING? / our addition, and green means it passes.", """
 =31.65|C|camera|wide on the desk > pushed in on the grader
+=32.50|A|red button|up > pressed by Zig, rollers start and the lamp goes amber; the lever stays still
 =35.06|A|RUNS? gate|unlit > lit and swiped yellow
 =36.03|A|MATCHES? gate|unlit > lit and swiped yellow
-=36.86|B|third gate board|hidden behind the machine > pulled out by Zig
-=37.72|B|grader body|two gates > a third gate is slapped into the open bay
-=38.00|A|third gate|blank mint board > CHEATED? is written and new striped tape goes on
+=36.40|B|third gate board|hidden behind the machine > pulled out by its right end in Zig's hand and swung level at lower right
+=37.14|B|grader body|two gates > the third gate is pushed in level from the right, his palm on its end until it seats
+=37.98|A|third gate|blank mint board > NO CHEATING? is written and new striped tape goes on
 =39.50|A|third gate|no credit > 'our addition' label is stuck under it""")
 S["P05"] = ("The open sheet becomes the main example: a TARGET picture, the code, a render on a light table, the two overlaid, then back to the code.", """
 grounded|C|camera|on the grader > walks right with Zig to the open sheet
+follow|B|GPT-6.3 tag, OpenAI note and recipe stamp|taped round the open sheet > peeled off and carried aside by Zig, so only the picture and the code are left
 CodingDINO|A|open sheet header|plain practice sheet > labelled CodingDINO, open source
 image|A|3D picture|unnamed > stamped TARGET
 writes|A|editor page|empty > code for the scene is typed
 renders|B|render print|flat roll under the editor > pulled out onto the light table, house roofless
 compares|B|target outline|on the target picture > slid over the render as green outlines
-edits|A|code line 2|unmarked > ringed, a red arrow runs back from the mismatch""")
+edits|A|code line 2 (roof)|same weight as the others > the other lines fade and it is ringed, a red arrow runs back from the mismatch""")
 S["P06"] = ("The grader asks RUNS? first: success hands the model a picture, failure hands it an ERROR REPORT; then a visual score bar fills as the render gets closer to the outline.", """
 run|A|RUNS? tab on the light table|grey > amber, code is being run
 picture|A|MATCHES? tab|grey > amber
@@ -128,14 +131,14 @@ Astra|A|'Astra experiment' note|standing > struck out
 release|A|'OpenAI release' note|standing > struck out""")
 S["P16"] = ("Four format tabs light up, then a real repository clipping lands and the quote is circled while three prints act it out: compare, edit, render again.", """
 SVG|A|format tabs|four grey tabs > SVG, HTML, Three.js, Blender are ticked in turn
-repository|D|clipping CL01|empty board > real README clipping lands
+repository|D|clipping CL01|empty board > real README clipping lands, cropped to the quote and enlarged for phones
 model|A|quote in CL01|plain text > circled in red
 compare|A|print 1|blank back > shows the mismatch
 edit|B|print 2|roof off > the roof is set down on the house
 render|A|print 3|wet print > clean render that matches""")
 S["P17"] = ("The second real clipping is circled; the score tray needs a valid finish AND a match; a run without a render gets 0.", """
 score|A|score tray|closed > opens with two slots
-repository's|D|clipping CL02|print row > real README clipping lands over it
+repository's|D|clipping CL02|print row > real README clipping lands, cropped to the quote and enlarged for phones over it
 Trajectory|A|quote in CL02|plain > circled in red
 validity|A|slot 1|empty > RUNS? token drops in
 consistency|A|slot 2|empty > MATCHES? token drops in
@@ -166,13 +169,13 @@ Instead|B|dice|on the desk > swept off by Zig
 flywheel|D|hand-cut wheel|no wheel > a flywheel is pinned on the grader's axle
 analyze|A|wheel part 1|blank > ANALYZE is written
 measure|A|wheel part 2|blank > MEASURE is written
-iterate|A|wheel|stopped > IMPROVE is written and it spins""")
+iterate|A|wheel|stopped > IMPROVE is written and Zig spins it with his hand on the rim""")
 S["P22"] = ("One check at launch versus a check you can rerun each time something changes; scoring leaves the model unchanged.", """
 before|A|launch checklist|open > ticked once and put away
 reusable|B|check cards|loose > clipped onto the wheel
-prompt|A|PROMPT tag|unchanged > changed, the wheel turns once
-settings|A|SETTINGS tag|unchanged > changed, the wheel turns again
-edge|A|EDGE CASE tag|unchanged > changed, the wheel turns again
+prompt|A|PROMPT tag|unchanged > changed, Zig's hand turns the wheel once
+settings|A|SETTINGS tag|unchanged > changed, Zig's hand turns the wheel again
+edge|A|EDGE CASE tag|unchanged > changed, Zig's hand turns the wheel again
 measures|A|score card|blank > a score appears
 retrain|A|MODEL box|free > taped shut, dials do not move""")
 S["P23"] = ("One question sits over the desk, CLEAN CHECK?, and agent work is sorted into a left and a right tray.", """
@@ -201,7 +204,7 @@ read|A|top strip|rolled up > unrolled step by step
 labels|A|strips|bare > each gets a short label""")
 S["P27"] = ("The score dial shows a number but not a cause; the guide's real line is circled.", """
 hand|A|score dial|shown alone > a question mark is put on it
-guide|D|clipping CL03|label pile > real guide clipping lands
+guide|D|clipping CL03|label pile > real guide clipping lands, cropped to the quote and enlarged for phones
 metrics|A|quote in CL03|plain > circled in red
 why|A|WHY? note|blank > underlined twice""")
 S["P28"] = ("Labelled strips are sorted into buckets: tour scheduling 35%, formatting 10%; Zig works on the taller one first.", """
@@ -260,7 +263,7 @@ S["P37"] = ("One thing is changed, the same sheets run again, and two result col
 ready|B|test stack|on the desk > loaded into the feed slot
 prompt|A|PROMPT tag|version A > version B
 switch|A|MODEL tag|model 1 > model 2
-same|A|grader|idle > runs the same sheets again
+same|A|red button|up > pressed by Zig, the grader runs the same sheets again
 changed|A|result column B|blank > ticks and crosses appear
 side|B|two result columns|stacked > set next to each other
 best|A|better column|plain > ringed""")
@@ -273,16 +276,16 @@ rare|A|rare failure pile|one sheet > tagged RARE
 synthetic|A|rare failure pile|one sheet > a few synthetic copies in another colour are added""")
 S["P39"] = ("Change, run, refine: a full turn of the wheel ends on evidence, not dice.", """
 change|A|prompt tag|old > new
-checks|A|grader lamp|off > amber, then green
+checks|A|red button|up > pressed by Zig, the lamp goes amber, then green
 miss|A|gate with a hole|lets a bad sheet slip through > ringed
 refine|B|gate board|loose > re-taped tighter by Zig
 data|A|result card|blank > filled, the dice stay crossed out""")
 S["P40"] = ("The green lamp flickers and turns red; REALITY CHECK.", """
 wrong|A|main lamp|green > flickers to red
 reality|A|grader sign|AUTO-GRADER > REALITY CHECK strip is taped on""")
-S["P41"] = ("A sheet sneaks round the gates through the side and gets a green light; the CHEATED? gate is named: reward hacking.", """
-guardrail|C|camera|on the whole grader > pushed in on the CHEATED? gate
-cheat|A|CHEATED? gate|unlit > lit
+S["P41"] = ("A sheet sneaks round the gates through the side and gets a green light; the NO CHEATING? gate is named: reward hacking.", """
+guardrail|C|camera|on the whole grader > pushed in on the NO CHEATING? gate
+cheat|A|NO CHEATING? gate|unlit > amber, asking
 reward|A|label under the gate|our addition > REWARD HACKING is added
 shortcut|B|sneaky sheet|at the top of the gates > slips round the side
 grader|A|main lamp|red > fooled into green
@@ -291,7 +294,7 @@ S["P42"] = ("A developer's prototype watches the trajectory; the real post is ci
 Hacker|D|prototype note|bare board > 'one developer's prototype' lands
 runtime|A|trajectory strip|unmarked > scanned step by step
 limitations|A|prototype note|plain > KNOWN LIMITS is added
-wrote|D|clipping CL04|note alone > real post clipping lands, no username
+wrote|D|clipping CL04|note alone > real post clipping lands, cropped to the quote and enlarged for phones, no username
 catches|A|quote in CL04|plain > circled in red
 sys.exit(0)|A|trick 1|hidden > fake pass exposed
 rewriting|A|trick 2|hidden > rewritten test exposed
@@ -312,7 +315,7 @@ Another|D|comment note|car table > 'another developer' note lands
 single|A|comment note|plain > tagged ONE PERSON'S EXPERIENCE
 controlled|A|'controlled study' label|standing > struck out
 biggest|A|reward hacking label|small > ringed as the biggest challenge
-wrote|D|clipping CL05|note alone > real comment clipping lands, no username
+wrote|D|clipping CL05|note alone > real comment clipping lands, cropped to the quote and enlarged for phones, no username
 Instructions|A|quote in CL05|plain > circled in red
 solve|A|paper sign 'don't cheat'|upright > the cheat walks past and it falls""")
 S["P46"] = ("The agent may push the API button, but the code behind it is closed in a box, so the straight road is the easy one.", """
@@ -350,12 +353,12 @@ agent|B|reply sheet|on the support desk > laid beside the house sheet
 desk|B|three gate questions|on the machine > three small cards stand on the desk
 run|A|RUNS? gate|unlit > lit
 match|A|MATCHES? gate|unlit > lit
-cheat|A|CHEATED? gate|unlit > lit, the main lamp turns green""")
+cheat|A|NO CHEATING? gate|unlit > lit, the main lamp turns green""")
 
 DEVICE = dict(
     category="principle", device="paper_machine", variant="sieve_stack",
-    opening_layout="one thick cardboard AUTO-GRADER stands on a warm-paper desk between a book stack feed table and an open practice sheet: Zig pushes a sheet with a tilted roofless 3D house into the slot, rollers turn, beams scan, RUNS? goes green, MATCHES? goes red, a stamp drops and the sheet is spat back; he redraws it and the second pass turns the big lamp green; the same sheet flies right, opens into a 3D scene and its code beside a GPT-6.3 ASTRA tag marked THEORY, and a mint third gate CHEATED? is taped on live",
-    art_rules="machine, sheets, editor, tags and tickets are HTML/CSS rendered at 2x by headless Chrome with warm-black 5-8px broken pen outlines, corrugated edges, seam tape and screws (no PIL-drawn UI, no uniform icon strokes); 3D house is a real projected scene labelled Illustration; OpenAI shown only with its classic white icon and THEORY beside it; web evidence only as clippings CL01-CL05; Permanent Marker with #FFD23F swipes for display words, Kalam 700 for notes, Caveat captions; rings, strikes, ticks and arrows are paperkit hand-drawn paths; nothing is pre-drawn as an empty frame, dashed slot or faint outline",
+    opening_layout="one thick cardboard AUTO-GRADER stands on a warm-paper desk between a book stack feed table and an open practice sheet: Zig pushes a sheet with a tilted roofless 3D house into the slot, rollers turn, beams scan, RUNS? goes green, MATCHES? goes red, a stamp drops and the sheet is spat back; he redraws it and the second pass turns the big lamp green; the same sheet flies right, opens into a 3D scene and its code beside a GPT-6.3 ASTRA tag marked THEORY, and a mint third gate NO CHEATING? is taped on live",
+    art_rules="machine, sheets, editor, tags and tickets are HTML/CSS rendered at 2x by headless Chrome with warm-black 5-8px broken pen outlines, corrugated edges, seam tape and screws (no PIL-drawn UI, no uniform icon strokes); 3D house is a real projected scene labelled Illustration; OpenAI shown only with its classic white icon and THEORY beside it; web evidence only as clippings CL01-CL05; Permanent Marker with #FFD23F swipes for display words, Kalam 700 for notes, Caveat captions; rings, strikes, ticks and arrows are paperkit hand-drawn paths; clippings are cropped in frame to the quoted words only, original pixels re-wrapped into short lines with text set at 44px or larger on a 1080p frame, one ring round the whole quote; the machine starts only when a hand presses the red button, and the side lever moves only while a hand grips its knob through the whole stroke; a green lamp and YES always mean pass; nothing is pre-drawn as an empty frame, dashed slot or faint outline",
     terrain_note="one continuous desk around a single machine: feed table and books on the left, the grader in the middle, the open sheet and light table to its right, then the car table, the clipping board and the support desk, and the walk returns to the grader for the cheat gate and the ending. Differs from ep13's score sheet, ep14's construction site with paper tracks and ep15's subway map with a black terminal: nothing here is a row of stops, every station feeds or repairs the same three-gate machine.")
 
 

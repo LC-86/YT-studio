@@ -53,19 +53,21 @@ def sheet_html(k=1.0, mine=None, ticked=False):
             + f"<div class='ui a' style='left:{f(14)};top:{f(208)};font-size:{f(9.5)};letter-spacing:.12em;font-weight:600;color:#9a8f7e'>ILLUSTRATION</div>")
 
 
-CODE = [("<i>const</i> house = box(<b>2</b>, <b>1.1</b>, <b>1.7</b>)", 0), ("house.add(roof(<u>'red'</u>))", 1), ("<i>const</i> tree = cone(<b>0.6</b>, <b>2</b>)", 2),
-        ("scene.add(house, tree)", 3), ("render(scene)", 4)]
+CODE = [("box(<b>2</b>, <b>1.1</b>)", 0), ("roof(<u>'red'</u>)", 1), ("render()", 2)]      # 只留三行关键的，手机上也读得出
 CODE_CSS = ".c i{color:#c792ea;font-style:normal}.c b{color:#f78c6c;font-weight:500}.c u{color:#c3e88d;text-decoration:none}"
 
 
 def editor_html(w, h, title="scene.js"):
     dots = "".join(f"<div class='a' style='left:{13 + i * 19}px;top:11px;width:12px;height:12px;border-radius:50%;background:{c}'></div>" for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")))
-    nums = "".join(f"<div class='mono a' style='left:12px;top:{48 + i * 40}px;font-size:16px;color:#5a637d'>{i + 1}</div>" for i in range(5))
+    nums = "".join(f"<div class='mono a' style='left:12px;top:{66 + i * 70}px;font-size:26px;color:#5a637d'>{i + 1}</div>" for i in range(3))
     return (f"<div class='a' style='left:0;top:0;width:{w}px;height:{h}px;border-radius:9px;background:#171b2a;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)'>"
             f"<div class='a' style='left:0;right:0;top:0;height:34px;background:#262c40'>{dots}<div class='ui a' style='left:0;right:0;top:9px;text-align:center;font-size:13px;color:#aab2c8'>{title}</div></div>{nums}</div>")
 
 
-def build(out: Path, prefix: str):
+PX, PL = 23, 450          # 第三关木条：左边留白、长度
+
+
+def build(out: Path, prefix: str, flip: list):
     global OUT, PREFIX
     OUT, PREFIX = out, prefix
     # ---- 机器：机身（含右侧厚度、竖槽、底座、出卷口），坐标原点 = 世界 (740, 10)
@@ -108,9 +110,14 @@ def build(out: Path, prefix: str):
     gate("gate2", "MATCHES?", CREAM, 57)
     gate("gate1_lit", "RUNS?", CREAM, 51, True)
     gate("gate2_lit", "MATCHES?", CREAM, 57, True)
-    gate("gate3", "", MINT, 63, label=False, tapes=False)
-    add("gate3_text", 300, 72, f"<div class='marker a' style='left:6px;top:2px;font-size:47px;color:{WARM}'>CHEATED?</div>")
-    add("gate3_hl", 300, 40, "<div class='a' style='left:4px;top:2px;width:282px;height:34px;background:#FFD23F;border-radius:14px 6px 18px 5px/9px 14px 6px 12px;transform:rotate(-1.2deg)'></div>")
+    plank = board(PX, 14, PL, 78, MINT, seed=63, edge=8, noise=.4) + f"<div class='a' style='left:366px;top:31px;{bulb(44, 'off', False)}'></div>"
+    add("gate3", PX + PL + 24, 120, plank)
+    # 抡平过程（24 帧真透视）：握着的右端不动，另一头从朝着观众转到贴着机器
+    add("gate3_swing", 700, 170, f"<div class='a' style='left:0;top:0;width:700px;height:170px;perspective:1500px;perspective-origin:{700 - 40}px 85px'>"
+        f"<div class='a' id='pl' style='left:{700 - 40 - PL - PX}px;top:{85 - 53}px;width:{PX + PL}px;height:120px;transform-origin:100% 53px'>{plank}</div></div>",
+        frames=24, script="window.setU=u=>{document.getElementById('pl').style.transform=`rotateY(${80*(1-u)}deg)`}")
+    add("gate3_text", 330, 72, f"<div class='marker a' style='left:4px;top:7px;font-size:39px;color:{WARM}'>NO CHEATING?</div>")
+    add("gate3_hl", 310, 40, "<div class='a' style='left:4px;top:2px;width:292px;height:34px;background:#FFD23F;border-radius:14px 6px 18px 5px/9px 14px 6px 12px;transform:rotate(-1.2deg)'></div>")
     add("tape_new", 120, 46, f"<div class='a' style='left:8px;top:8px;width:104px;height:30px;background:repeating-linear-gradient(115deg,#e8604a 0 10px,#f7e9d6 10px 20px);clip-path:polygon(0 12%,4% 0,97% 4%,100% 30%,97% 55%,100% 100%,3% 96%,0 70%);opacity:.95'></div>")
     # 滚筒、扫描光、摇把、按钮、红叉章臂
     add("roller", 300, 90, "<div class='a' style='left:0;top:0;width:300px;height:90px;background:repeating-linear-gradient(180deg,#d8cbb4 0 9px,#8d806c 9px 12px,#efe5d2 12px 15px)'></div>")
@@ -158,12 +165,14 @@ def build(out: Path, prefix: str):
     page = (f"<div class='a' id='sh' style='left:60px;top:64px;width:384px;height:327px;box-shadow:7px 12px 14px rgba(40,28,14,.32)'></div>"
             f"<div class='st'><div class='a' id='ins' style='left:0;top:0;width:384px;height:327px'>{inside}</div>"
             f"<div class='cv' id='cv'><div class='fc'>{cover}</div><div class='fc bk'>{back}</div></div></div>")
-    script = ("window.setU=u=>{const e=u*u*(3-2*u);document.getElementById('cv').style.transform=`rotateY(${e*180}deg)`;"
+    n = len(flip)
+    script = (f"const A={[round(x, 2) for x in flip]};"
+              "window.setU=u=>{const d=A[Math.round(u*(A.length-1))],e=d/180;document.getElementById('cv').style.transform=`rotateY(${d}deg)`;"
               "document.getElementById('sh').style.width=(384+Math.max(0,-Math.cos(e*Math.PI))*384)+'px';"
               "document.getElementById('ins').style.filter=`brightness(${0.72+0.28*e})`}")
-    add("opensheet", 768 + 130, ph + 134, page, css=css, frames=40, script=script)
+    add("opensheet", 768 + 130, ph + 134, page, css=css, frames=n, script=script)
     for i, (t, _) in enumerate(CODE):
-        add(f"code{i}", 330, 30, f"<div class='mono c a' style='left:4px;top:3px;font-size:16.5px;color:#d9def0'>{t}</div>", css=CODE_CSS)
+        add(f"code{i}", 310, 60, f"<div class='mono c a' style='left:4px;top:4px;font-size:39px;font-weight:500;color:#e6eaf7'>{t}</div>", css=CODE_CSS)
     # 品牌标签：官方白色图标 + 大字；THEORY 胶带；OpenAI 没说
     add("tag", 440, 290, f"<div class='a' style='left:14px;top:26px;width:396px;height:240px;background:linear-gradient(165deg,#d2b07f,#bf9763);clip-path:{poly(rough(396, 240, 101, 5))};transform:rotate(-2.4deg)'></div>"
         f"<div class='a' style='left:20px;top:18px;width:392px;height:236px;filter:drop-shadow(4px 8px 6px rgba(40,28,14,.3))'><div class='a' style='inset:0;background:#fffdf6;clip-path:{poly(rough(392, 236, 102, 3))}'></div></div>"
@@ -171,20 +180,21 @@ def build(out: Path, prefix: str):
     add("tag_astra", 330, 100, f"<div class='a' style='left:6px;top:30px;width:250px;height:48px;background:#FFD23F;border-radius:14px 6px 18px 5px/9px 14px 6px 12px;transform:rotate(-1.4deg)'></div><div class='marker a' style='left:12px;top:0;font-size:68px;color:{WARM}'>ASTRA</div>")
     add("theory", 380, 120, f"<div class='a' style='left:12px;top:16px;width:350px;height:84px;filter:drop-shadow(4px 7px 4px rgba(40,28,14,.35))'><div class='a' style='inset:0;background:repeating-linear-gradient(92deg,rgba(255,255,255,.10) 0 3px,transparent 3px 9px),linear-gradient(180deg,#f6dc86,#ebc65a);clip-path:polygon(0 8%,2% 30%,0 48%,2% 70%,0 96%,98% 100%,100% 78%,98% 55%,100% 33%,98% 0)'></div></div>"
         f"<div class='marker a' style='left:52px;top:14px;font-size:70px;color:{RED};letter-spacing:.03em'>THEORY</div>")
-    add("nosay", 590, 130, f"<div class='a' style='left:14px;top:14px;width:556px;height:94px;filter:drop-shadow(4px 7px 5px rgba(40,28,14,.28))'><div class='a' style='inset:0;background:#fffdf6;clip-path:{poly(rough(556, 94, 111, 3))}'></div></div>"
-        + icon_html(58, 34, 32) + f"<div class='kalam a' style='left:104px;top:36px;font-size:32px;color:{WARM}'>OpenAI hasn't said this is why</div>" + tape("cream", 270, 0, 100, -3))
-    add("recipe", 290, 76, f"<div class='anton a' style='left:10px;top:10px;padding:5px 15px;border:5px solid #7d746a;border-radius:8px;font-size:27px;letter-spacing:.04em;color:#7d746a;transform:rotate(-2deg);background:rgba(255,253,246,.8)'>CONFIRMED RECIPE</div>")
+    add("nosay", 740, 164, f"<div class='a' style='left:0;top:0;width:590px;height:130px;transform:scale(1.25);transform-origin:0 0'>"
+        f"<div class='a' style='left:14px;top:14px;width:556px;height:94px;filter:drop-shadow(4px 7px 5px rgba(40,28,14,.28))'><div class='a' style='inset:0;background:#fffdf6;clip-path:{poly(rough(556, 94, 111, 3))}'></div></div>"
+        + icon_html(58, 34, 32) + f"<div class='kalam a' style='left:104px;top:36px;font-size:32px;color:{WARM}'>OpenAI hasn't said this is why</div>" + tape("cream", 270, 0, 100, -3) + "</div>")
+    add("recipe", 440, 236, f"<div class='anton a' style='left:24px;top:20px;padding:10px 24px 14px;border:8px solid #6b6259;border-radius:12px;font-size:66px;line-height:1.08;letter-spacing:.03em;text-align:center;color:#6b6259;background:rgba(255,253,246,.94);box-shadow:4px 7px 7px rgba(40,28,14,.28)'>CONFIRMED<br>RECIPE</div>")
     for n, t, sub in (("t3d", "3D", "does it look right?"), ("tcode", "CODE", "does it run?")):
         add(n, 384, 66, f"<div class='a' style='left:2px;top:24px;width:{len(t) * 34 + 16}px;height:34px;background:#FFD23F;border-radius:14px 6px 18px 5px/9px 14px 6px 12px;transform:rotate(-1.5deg)'></div><div class='marker a' style='left:8px;top:0;font-size:52px;color:{WARM}'>{t}</div>")
         add(n + "_q", 250, 44, f"<div class='kalam a' style='left:4px;top:3px;font-size:27px;color:#3c352c'>{sub}</div>")
     # 机器吐出的小票
-    add("ticket", 310, 256, f"<div class='a' style='left:10px;top:8px;width:284px;height:232px;filter:drop-shadow(4px 7px 5px rgba(40,28,14,.3))'><div class='a' style='inset:0;background:linear-gradient(175deg,#fff6cf,#fbe9ac);clip-path:{poly(rough(284, 232, 121, 2))}'></div></div>"
-        f"<div class='marker a' style='left:22px;top:20px;font-size:31px;line-height:1.1;color:{WARM}'>CAN A MACHINE<br>GRADE IT?</div>" + svg(310, 256, ink([(26, 100), (278, 98)], seed=7, w=(3, 4), closed=False)))
+    add("ticket", 416, 336, f"<div class='a' style='left:10px;top:8px;width:390px;height:312px;filter:drop-shadow(4px 7px 5px rgba(40,28,14,.3))'><div class='a' style='inset:0;background:linear-gradient(175deg,#fff6cf,#fbe9ac);clip-path:{poly(rough(390, 312, 121, 2))}'></div></div>"
+        f"<div class='marker a' style='left:30px;top:22px;font-size:43px;line-height:1.08;color:{WARM}'>CAN A MACHINE<br>GRADE IT?</div>" + svg(416, 336, ink([(34, 128), (380, 125)], seed=7, w=(4, 5), closed=False)))
     for i, t in enumerate(("how it works", "try it on your agent", "where it fails")):
-        add(f"tk{i}", 270, 40, f"<div class='kalam a' style='left:26px;top:2px;font-size:25px;color:#3c352c'>{t}</div><svg class='a' style='left:2px;top:9px' width='20' height='20'>{ink([(3, 10), (8, 16), (17, 3)], seed=i + 2, w=(4, 5), closed=False, color=(GREEN, GREEN, RED)[i], gap=0)}</svg>")
+        add(f"tk{i}", 372, 58, f"<div class='kalam a' style='left:38px;top:3px;font-size:35px;color:#3c352c'>{t}</div><svg class='a' style='left:2px;top:13px' width='30' height='30'>{ink([(4, 15), (12, 24), (26, 4)], seed=i + 2, w=(6, 7), closed=False, color=(GREEN, GREEN, RED)[i], gap=0)}</svg>")
     add("ours", 262, 78, f"<div class='a' style='left:8px;top:8px;width:240px;height:56px;filter:drop-shadow(3px 5px 4px rgba(40,28,14,.35));transform:rotate(-2deg)'><div class='a' style='inset:0;background:#fffdf6;clip-path:{poly(rough(240, 56, 131, 2))}'></div><div class='kalam a' style='left:24px;top:5px;font-size:33px;color:{RED}'>our addition</div></div>")
     # ---- 预览两站：比对灯箱（P05–P06）与真剪报（P16）
-    bad = scene3d(500, 350, .42, scale=82, line=3)
+    bad = scene3d(500, 350, .42, scale=82, line=3, tree_dx=.62)
     add("bench", 660, 520, board(36, 40, 576, 424, KRAFT, seed=141, edge=10)
         + f"<div class='a' style='left:70px;top:66px;width:508px;height:358px;border:5px solid {WARM};overflow:hidden;background:#fff'>{bad}<div class='a' style='left:0;top:0'>{scene3d(500, 350, 1.0, scale=82, line=4.5, ghost='#1f8a4c')}</div></div>"
         + f"<div class='ui a' style='left:84px;top:404px;font-size:10px;font-weight:700;letter-spacing:.14em;color:#6b6252'>ILLUSTRATION</div>" + tape("sage", 14, 24, 120, -32) + tape("cream", 522, 420, 110, -28))
@@ -201,10 +211,33 @@ def build(out: Path, prefix: str):
     return A
 
 
-def clip(name, png, w, h, width):
-    """真剪报：原图不动，只缩放、垫牛皮纸、贴胶带。"""
-    f = width / w
-    hh = h * f
-    return add(name, width + 90, hh + 90, f"<div class='a' style='left:30px;top:50px;width:{width + 10}px;height:{hh}px;background:linear-gradient(165deg,#d2b07f,#bf9763);transform:rotate(-1deg);clip-path:{poly(rough(width + 10, hh, 181, 5))}'></div>"
-               f"<img class='a' src='file://{png}' style='left:40px;top:36px;width:{width}px;box-shadow:4px 8px 13px rgba(40,30,20,.32),0 0 0 1px rgba(0,0,0,.1);border-radius:8px'>"
-               + tape("cream", width / 2 - 40, 18, 150, -2) + tape("sage", width - 20, hh + 4, 108, -34))
+# 引语在原图里的位置（2x 像素）。每行由若干段原图拼成：原图在句中换行，这里按手机能读的宽度重新分行，字和顺序不变。
+QUOTES = {
+    "CL01": (1.5, [[(1645, 174, 64, 46), (36, 222, 668, 46)], [(704, 222, 496, 46)]]),
+    "CL02": (2.0, [[(1404, 173, 277, 46), (36, 221, 163, 46)], [(201, 221, 408, 46)], [(612, 221, 408, 46)]]),
+    "CL03": (1.8, [[(900, 125, 519, 46)], [(1420, 125, 499, 46)], [(1922, 125, 92, 46), (36, 173, 334, 46)]]),
+    "CL04": (2.3, [[(588, 184, 427, 30)], [(1017, 184, 346, 30)], [(1364, 184, 324, 30)], [(1691, 184, 283, 30)]]),
+    "CL05": (2.6, [[(41, 396, 269, 30)], [(315, 396, 331, 30)]]),
+}
+
+
+def quote(cid, png, w):
+    """剪报卡：原图的窗口栏 + 放大的核心引语。返回引语块在卡里的外框（画圈用）。"""
+    k, rows = QUOTES[cid]
+    lh = max(p[3] for r in rows for p in r) * k
+    tw = max(sum(p[2] for p in r) for r in rows) * k
+    W, bar, top = tw + 90, 54, 54 + 34
+    H = top + lh * len(rows) + 30
+    cut = lambda x, y, sx, sy, sw, sh, z: (f"<div class='a' style='left:{x:.1f}px;top:{y:.1f}px;width:{sw * z:.1f}px;height:{sh * z:.1f}px;background:url(file://{png}) {-sx * z:.1f}px {-sy * z:.1f}px/{w * z:.1f}px auto no-repeat'></div>")
+    body = cut(14, 4, 20, 10, 130, 64, .72) + cut(W - 390 * .72 - 10, 4, w - 390, 10, 390, 64, .72)
+    for i, r in enumerate(rows):
+        x = 45
+        for p in r:
+            body += cut(x, top + i * lh, *p, k)
+            x += p[2] * k
+    paper = "#f6f6ef" if cid in ("CL04", "CL05") else "#fff"
+    add(f"q_{cid.lower()}", W + 90, H + 90, f"<div class='a' style='left:30px;top:50px;width:{W + 10}px;height:{H}px;background:linear-gradient(165deg,#d2b07f,#bf9763);transform:rotate(-1deg);clip-path:{poly(rough(W + 10, H, 181, 5))}'></div>"
+        f"<div class='a' style='left:40px;top:36px;width:{W}px;height:{H}px;background:{paper};border-radius:8px;overflow:hidden;box-shadow:4px 8px 13px rgba(40,30,20,.32),0 0 0 1px rgba(0,0,0,.1)'>"
+        f"<div class='a' style='left:0;top:0;width:100%;height:{bar}px;background:#ebeff2'></div>{body}</div>"
+        + tape("cream", W / 2 - 40, 18, 150, -2) + tape("sage", W - 20, H + 4, 108, -34))
+    return 40 + 45, 36 + top, tw, lh * len(rows)
