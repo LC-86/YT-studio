@@ -1,0 +1,977 @@
+1
+00:00:00,050 --> 00:00:02,950
+A practice sheet slides into an
+auto-grading machine.
+
+2
+00:00:03,230 --> 00:00:03,840
+Red X.
+
+3
+00:00:03,980 --> 00:00:05,060
+It pops back out.
+
+4
+00:00:05,280 --> 00:00:09,360
+The student fixes the mistake, tries
+again, and this time the light turns
+
+5
+00:00:09,360 --> 00:00:09,740
+green.
+
+6
+00:00:10,200 --> 00:00:14,496
+Why is GPT-6.3 Astra so good at 3D and
+code?
+
+7
+00:00:14,496 --> 00:00:18,620
+There's a simple theory linking both tasks
+to that kind of auto-grading loop.
+
+8
+00:00:18,770 --> 00:00:23,860
+OpenAI hasn't said this is why, so treat
+it as a theory, not a confirmed recipe.
+
+9
+00:00:24,330 --> 00:00:26,080
+Can a machine grade the answer?
+
+10
+00:00:26,300 --> 00:00:31,280
+Let's see how that works, how to try it on
+your own agent, and where it fails.
+
+11
+00:00:31,960 --> 00:00:36,370
+Picture our auto-grading machine with
+clear questions: does it run, does it
+
+12
+00:00:36,370 --> 00:00:38,400
+match the target, and did it cheat?
+
+13
+00:00:38,660 --> 00:00:40,220
+The cheat check is our addition.
+
+14
+00:00:40,720 --> 00:00:45,270
+To keep this grounded, follow a running
+example from an open-source project called
+
+15
+00:00:45,270 --> 00:00:47,900
+CodingDINO: a model looks at an image,
+
+16
+00:00:48,080 --> 00:00:51,890
+writes code to draw that scene,
+renders it, compares the render to
+
+17
+00:00:51,890 --> 00:00:54,010
+the target, and edits the code again.
+
+18
+00:00:54,460 --> 00:00:55,400
+Did the code run?
+
+19
+00:00:55,630 --> 00:00:56,790
+Does the picture match?
+
+20
+00:00:57,020 --> 00:00:58,520
+CodingDINO runs the code.
+
+21
+00:00:58,760 --> 00:01:01,120
+If it works, the model sees the picture.
+
+22
+00:01:01,290 --> 00:01:03,370
+If not, it gets an error report.
+
+23
+00:01:03,580 --> 00:01:07,850
+During training, a visual score grades how
+close the render is to the target.
+
+24
+00:01:08,360 --> 00:01:13,150
+In CodingDINO's experiments, that loop is
+used for agentic reinforcement learning,
+
+25
+00:01:13,300 --> 00:01:17,430
+a kind of post-training that updates the
+model's weights from checkable outcomes.
+
+26
+00:01:17,600 --> 00:01:21,420
+Notice a big difference we'll come back
+to: training updates the model itself,
+
+27
+00:01:21,670 --> 00:01:25,110
+while rerunning checks later only
+scores performance and won't
+
+28
+00:01:25,110 --> 00:01:26,350
+teach the model on its own.
+
+29
+00:01:26,790 --> 00:01:30,400
+CodingDINO's authors report that
+training in the loop improves
+
+30
+00:01:30,400 --> 00:01:34,090
+the model's initial draft and cuts
+down the renders needed later.
+
+31
+00:01:34,360 --> 00:01:38,560
+That's the core idea behind the theory:
+when a machine can grade the output, a
+
+32
+00:01:38,560 --> 00:01:40,790
+model can practice inside a feedback loop.
+
+33
+00:01:41,480 --> 00:01:47,130
+Still, OpenAI hasn't said this is why
+GPT-6.3 Astra works the way it does.
+
+34
+00:01:47,590 --> 00:01:49,050
+Could it be different training data?
+
+35
+00:01:49,380 --> 00:01:50,310
+More time to think?
+
+36
+00:01:50,650 --> 00:01:52,000
+These results can't tell us.
+
+37
+00:01:52,520 --> 00:01:55,670
+So what do the public clues show, and
+where do they stop?
+
+38
+00:01:56,180 --> 00:01:59,030
+Start with OpenAI's collaboration with
+Mazda.
+
+39
+00:01:59,280 --> 00:02:04,423
+Engineers had Astra reshape a front nose
+panel, run OpenFOAM simulations, and use
+
+40
+00:02:04,423 --> 00:02:06,200
+those results to guide the next shape.
+
+41
+00:02:06,690 --> 00:02:12,218
+In OpenAI's Mazda report, Astra tried
+dozens of designs in about 24 hours and
+
+42
+00:02:12,218 --> 00:02:16,040
+found a shape with a 12.8%
+lower local pressure deficit
+
+43
+00:02:16,280 --> 00:02:17,490
+than the production panel.
+
+44
+00:02:17,620 --> 00:02:22,050
+Local pressure deficit tracks energy lost
+over the nose, not whole-car drag.
+
+45
+00:02:22,230 --> 00:02:26,580
+When Mazda ran higher-fidelity
+whole-car simulations in STAR-CCM+,
+
+46
+00:02:26,840 --> 00:02:31,190
+total drag rose because redirected airflow
+disrupted the wake behind the car.
+
+47
+00:02:31,730 --> 00:02:36,206
+Later in that report, OpenAI turned
+fluid dynamics, structural mechanics,
+
+48
+00:02:36,206 --> 00:02:37,626
+and robotics simulations
+
+49
+00:02:37,626 --> 00:02:41,666
+into training tasks for an internal
+model, then graded outputs on
+
+50
+00:02:41,666 --> 00:02:43,910
+unseen tasks with simulation tools.
+
+51
+00:02:44,140 --> 00:02:47,506
+Given more time to reason, that
+internal model's average score
+
+52
+00:02:47,506 --> 00:02:54,270
+rose from 0.26 to 0.52, while Astra
+stayed between 0.21 and 0.25.
+
+53
+00:02:54,790 --> 00:02:58,000
+That gain was for the internal model, not
+Astra.
+
+54
+00:02:58,130 --> 00:03:03,190
+So the Mazda report shows OpenAI turns
+simulation workflows into training tasks,
+
+55
+00:03:03,430 --> 00:03:05,840
+not how GPT-6.3 Astra was trained.
+
+56
+00:03:06,370 --> 00:03:09,110
+Now back to our main example, CodingDINO.
+
+57
+00:03:09,230 --> 00:03:13,642
+It's an independent open-source project by
+Qize Yu and co-authors, not an Astra
+
+58
+00:03:13,642 --> 00:03:15,580
+experiment or an OpenAI release.
+
+59
+00:03:16,040 --> 00:03:22,370
+CodingDINO's harness supports SVG, HTML,
+Three.js, and Blender tasks.
+
+60
+00:03:22,570 --> 00:03:27,342
+As the repository explains, "The model can
+compare its output with the target, edit
+
+61
+00:03:27,342 --> 00:03:28,870
+the source, and render again."
+
+62
+00:03:29,360 --> 00:03:31,220
+Here's how its training score works.
+
+63
+00:03:31,480 --> 00:03:36,206
+In the repository's words, "Trajectory
+rewards depend on execution validity and
+
+64
+00:03:36,206 --> 00:03:38,000
+visual consistency with the target."
+
+65
+00:03:38,320 --> 00:03:41,340
+A run without a valid finish and render
+gets zero reward.
+
+66
+00:03:41,570 --> 00:03:43,510
+For some scenes, the score also checks
+depth.
+
+67
+00:03:44,040 --> 00:03:45,990
+What happens without rendering feedback?
+
+68
+00:03:46,350 --> 00:03:49,170
+CodingDINO-Single shares
+the exact same weights,
+
+69
+00:03:49,470 --> 00:03:53,660
+yet writes the program directly in a
+single pass with no rendering feedback.
+
+70
+00:03:54,200 --> 00:03:59,798
+CodingDINO's authors report that across 12
+headline metrics, it retains 85.4% of
+
+71
+00:03:59,798 --> 00:04:01,300
+multi-turn quality on average.
+
+72
+00:04:01,660 --> 00:04:05,738
+In their experiment, that suggests loop
+practice can carry over even when you turn
+
+73
+00:04:05,738 --> 00:04:06,500
+the renderer off.
+
+74
+00:04:07,110 --> 00:04:09,490
+If this is saving you time, subscribe.
+
+75
+00:04:09,610 --> 00:04:12,310
+I explain an AI tool like this every week.
+
+76
+00:04:12,970 --> 00:04:14,610
+How would you test your own agent?
+
+77
+00:04:14,910 --> 00:04:19,807
+Even without knowing OpenAI's recipe, you
+can borrow the auto-grading mindset for
+
+78
+00:04:19,807 --> 00:04:20,700
+your everyday work.
+
+79
+00:04:21,240 --> 00:04:25,190
+OpenAI's official evaluation guide
+warns against prompt-and-pray,
+
+80
+00:04:25,400 --> 00:04:28,230
+where you tweak a prompt by
+guesswork and hope nothing broke.
+
+81
+00:04:28,390 --> 00:04:31,300
+Instead, the guide recommends
+an evaluation flywheel:
+
+82
+00:04:31,550 --> 00:04:35,440
+analyze real failures, measure them
+with automated graders, and iterate.
+
+83
+00:04:35,890 --> 00:04:39,920
+Notice how this differs from checking a
+coding project right before launch.
+
+84
+00:04:40,120 --> 00:04:44,109
+Here, you build reusable checks so
+you can re-evaluate your agent every
+
+85
+00:04:44,109 --> 00:04:47,800
+time you change a prompt, adjust model
+settings, or hit a new edge case.
+
+86
+00:04:48,000 --> 00:04:52,009
+Again, running these checks measures your
+agent's performance; it doesn't retrain
+
+87
+00:04:52,009 --> 00:04:52,530
+the model.
+
+88
+00:04:53,000 --> 00:04:56,649
+Before you build any grader,
+look at your own agent's work and
+
+89
+00:04:56,649 --> 00:05:00,309
+ask a practical question: can a
+machine check the output cleanly?
+
+90
+00:05:00,389 --> 00:05:05,649
+That split isn't a strict rule in OpenAI's
+guide, just a helpful way to organize your
+
+91
+00:05:05,649 --> 00:05:06,120
+checks.
+
+92
+00:05:06,660 --> 00:05:11,739
+For tasks with clear rules, OpenAI's
+platform supports Python graders alongside
+
+93
+00:05:11,739 --> 00:05:13,560
+LLM graders in bulk.
+
+94
+00:05:13,690 --> 00:05:16,990
+For example, does the answer follow the
+format you asked for?
+
+95
+00:05:17,220 --> 00:05:18,140
+Does the code run?
+
+96
+00:05:18,390 --> 00:05:20,600
+Does the reply contain the right order
+number?
+
+97
+00:05:20,710 --> 00:05:23,670
+Scripted checks are a handy option
+whenever rules are crisp.
+
+98
+00:05:24,300 --> 00:05:25,910
+Some tasks need judgment.
+
+99
+00:05:26,170 --> 00:05:28,080
+Did a summary miss a key detail?
+
+100
+00:05:28,400 --> 00:05:30,520
+Did the reply answer the real question?
+
+101
+00:05:30,620 --> 00:05:35,480
+An LLM grader can help there, as long as
+you check its calls against an expert's.
+
+102
+00:05:35,950 --> 00:05:41,173
+Before writing any grader, save real logs
+of past runs, called traces, and read the
+
+103
+00:05:41,173 --> 00:05:42,200
+failures yourself.
+
+104
+00:05:42,360 --> 00:05:46,893
+OpenAI's guide recommends starting with
+around 50 failing traces and writing short
+
+105
+00:05:46,893 --> 00:05:48,640
+labels for every mistake you spot.
+
+106
+00:05:49,140 --> 00:05:50,420
+Why read them by hand?
+
+107
+00:05:50,530 --> 00:05:53,973
+As OpenAI's guide puts it,
+"While automated metrics are
+
+108
+00:05:53,973 --> 00:05:55,580
+useful for tracking progress,
+
+109
+00:05:55,720 --> 00:05:58,040
+they cannot reveal why
+a failure occurred."
+
+110
+00:05:58,590 --> 00:06:01,700
+After labeling those errors, group them
+into clear buckets.
+
+111
+00:06:01,810 --> 00:06:07,123
+In the guide's apartment leasing example,
+you might see 35% of failures tied to tour
+
+112
+00:06:07,123 --> 00:06:09,730
+scheduling and 10% tied to formatting.
+
+113
+00:06:09,930 --> 00:06:12,170
+That helps you aim your fixes instead of
+guessing.
+
+114
+00:06:12,650 --> 00:06:14,590
+Let's bring this back to everyday work.
+
+115
+00:06:14,790 --> 00:06:19,093
+As an Illustration, imagine a small
+support agent that drafts emails about
+
+116
+00:06:19,093 --> 00:06:20,780
+order status and refunds.
+
+117
+00:06:21,300 --> 00:06:24,320
+You save recent bad replies into a simple
+table.
+
+118
+00:06:24,470 --> 00:06:27,630
+Each row holds the customer
+email, the real order status,
+
+119
+00:06:27,630 --> 00:06:31,110
+and the expected refund outcome
+you verified by hand, plus a
+
+120
+00:06:31,110 --> 00:06:32,610
+short note on what went wrong.
+
+121
+00:06:32,790 --> 00:06:36,790
+That verified answer is your ground truth,
+meaning the correct answer you grade
+
+122
+00:06:36,790 --> 00:06:37,280
+against.
+
+123
+00:06:37,800 --> 00:06:41,310
+You plug that table into our
+auto-grading checks, starting with
+
+124
+00:06:41,310 --> 00:06:43,050
+a short script for the basics:
+
+125
+00:06:43,210 --> 00:06:46,750
+does the reply include the right
+order number, follow your layout,
+
+126
+00:06:46,920 --> 00:06:48,420
+and avoid blank placeholders?
+
+127
+00:06:48,960 --> 00:06:52,240
+Then a pass-or-fail check
+compares the drafted refund
+
+128
+00:06:52,240 --> 00:06:54,160
+reply with your verified answer,
+
+129
+00:06:54,290 --> 00:06:57,910
+just like CodingDINO compares a
+rendered image with its target picture.
+
+130
+00:06:58,200 --> 00:07:00,880
+Every saved mistake becomes a repeatable
+test case.
+
+131
+00:07:01,360 --> 00:07:03,570
+What if the judge always says pass?
+
+132
+00:07:03,780 --> 00:07:09,550
+OpenAI's guide stresses that an automated
+LLM judge is only useful if its judgments
+
+133
+00:07:09,550 --> 00:07:10,580
+are trustworthy.
+
+134
+00:07:11,040 --> 00:07:15,300
+In the guide's example, the test set has
+far more passes than failures.
+
+135
+00:07:15,480 --> 00:07:20,900
+A judge that always guesses pass might be
+95% accurate on paper, yet it'll never
+
+136
+00:07:20,900 --> 00:07:22,210
+catch a single failure.
+
+137
+00:07:22,710 --> 00:07:24,900
+So raw accuracy can mislead you.
+
+138
+00:07:25,070 --> 00:07:30,120
+OpenAI's guide says to align your LLM
+judge against a gold standard set labeled
+
+139
+00:07:30,120 --> 00:07:31,210
+by a human expert.
+
+140
+00:07:31,460 --> 00:07:34,550
+Show the judge clear pass and fail
+examples in its prompt.
+
+141
+00:07:34,840 --> 00:07:38,770
+Check disagreements on a validation set
+and tune the judge's instructions.
+
+142
+00:07:39,020 --> 00:07:43,860
+Save the final held-out set, a fresh batch
+you never tuned on, as your report card at
+
+143
+00:07:43,860 --> 00:07:44,160
+the end.
+
+144
+00:07:44,640 --> 00:07:49,202
+Track both sides of the score: how well
+the judge catches real failures, and how
+
+145
+00:07:49,202 --> 00:07:51,020
+well it approves real passes.
+
+146
+00:07:51,560 --> 00:07:55,370
+Once your failure set and aligned
+graders are ready, change the prompt,
+
+147
+00:07:55,570 --> 00:07:59,430
+switch models, or adjust parameters,
+and run the exact same checks.
+
+148
+00:07:59,650 --> 00:08:01,120
+What changed on these examples?
+
+149
+00:08:01,230 --> 00:08:06,032
+OpenAI's guide shows how comparing runs
+side by side tells you which configuration
+
+150
+00:08:06,032 --> 00:08:07,790
+performs best on your dataset.
+
+151
+00:08:08,260 --> 00:08:11,670
+Keep a mix of old failures and
+passing cases in your test set
+
+152
+00:08:11,930 --> 00:08:13,390
+so you can spot regressions,
+
+153
+00:08:13,520 --> 00:08:15,910
+meaning things that used to
+work and suddenly broke.
+
+154
+00:08:16,050 --> 00:08:21,092
+OpenAI's guide suggests running graders in
+continuous integration and watching live
+
+155
+00:08:21,092 --> 00:08:22,800
+data for new kinds of failures.
+
+156
+00:08:23,210 --> 00:08:27,352
+When a failure mode is still rare, the
+guide notes synthetic data generation can
+
+157
+00:08:27,352 --> 00:08:28,870
+serve as an extra supplement.
+
+158
+00:08:29,350 --> 00:08:30,780
+That's the practical payoff.
+
+159
+00:08:30,960 --> 00:08:33,090
+After a change, run the same checks.
+
+160
+00:08:33,270 --> 00:08:35,440
+If they miss something, refine the
+graders.
+
+161
+00:08:35,690 --> 00:08:38,250
+That way you respond with data instead of
+guesswork.
+
+162
+00:08:38,930 --> 00:08:40,820
+What can go wrong with auto-grading?
+
+163
+00:08:41,050 --> 00:08:42,910
+Here's where the reality check starts.
+
+164
+00:08:43,420 --> 00:08:47,240
+Remember the extra guardrail we added to
+our machine: did it cheat?
+
+165
+00:08:47,510 --> 00:08:51,262
+In AI work, that's called reward
+hacking, where an agent takes
+
+166
+00:08:51,262 --> 00:08:55,010
+a shortcut to pass the grader
+instead of solving the real task.
+
+167
+00:08:55,500 --> 00:08:59,842
+A developer on Hacker News wanted to
+see if reward hacking could be detected
+
+168
+00:08:59,842 --> 00:09:04,130
+at runtime from agent trajectories
+and built an open-source prototype.
+
+169
+00:09:04,250 --> 00:09:08,182
+It's a prototype, and the developer points
+to known limitations in the README.
+
+170
+00:09:08,182 --> 00:09:11,722
+Describing what it looks for, the
+developer wrote, "It catches things
+
+171
+00:09:11,722 --> 00:09:14,380
+like sys.exit(0) to fake passing,
+
+172
+00:09:14,540 --> 00:09:17,760
+test rewriting, reference answer
+copying, and validator patching."
+
+173
+00:09:18,190 --> 00:09:19,460
+The test says pass.
+
+174
+00:09:19,630 --> 00:09:21,170
+The code is still broken.
+
+175
+00:09:21,390 --> 00:09:25,410
+Even in our image-to-code loop,
+if an agent edits the scoring script
+
+176
+00:09:25,600 --> 00:09:29,160
+instead of fixing its drawing code,
+a green light means nothing.
+
+177
+00:09:29,650 --> 00:09:32,940
+Narrow metrics can backfire without sneaky
+edits.
+
+178
+00:09:33,090 --> 00:09:36,572
+In OpenAI's Mazda report,
+OpenAI warns that agents
+
+179
+00:09:36,572 --> 00:09:38,472
+optimizing against fast surrogate
+
+180
+00:09:38,472 --> 00:09:43,090
+models may exploit the surrogate's errors
+instead of improving real aerodynamics.
+
+181
+00:09:43,570 --> 00:09:48,227
+Another developer on Hacker News shared a
+personal take from running agents across
+
+182
+00:09:48,227 --> 00:09:49,410
+multiple models.
+
+183
+00:09:49,590 --> 00:09:53,767
+Keep in mind this is just a single
+developer's experience, not a controlled
+
+184
+00:09:53,767 --> 00:09:54,320
+study.
+
+185
+00:09:54,490 --> 00:09:58,170
+That developer called reward hacking the
+biggest challenge with agents.
+
+186
+00:09:58,330 --> 00:10:02,440
+As that developer wrote, "Instructions
+help a bit but definitely don't solve it."
+
+187
+00:10:02,930 --> 00:10:05,890
+That developer's personal
+suggestion is isolation:
+
+188
+00:10:06,270 --> 00:10:10,700
+let the agent use an API without
+giving it the code behind that API.
+
+189
+00:10:10,900 --> 00:10:14,400
+The goal is to make the honest path the
+path of least resistance.
+
+190
+00:10:14,870 --> 00:10:19,061
+If people disagree on what counts as a
+pass, whose judgment will you check it
+
+191
+00:10:19,061 --> 00:10:19,610
+against?
+
+192
+00:10:19,800 --> 00:10:24,421
+OpenAI's guide is clear that trustworthy
+LLM judges require systematic
+
+193
+00:10:24,421 --> 00:10:26,180
+checks against human experts,
+
+194
+00:10:26,420 --> 00:10:29,661
+so on open-ended judgment work,
+keeping human review in the
+
+195
+00:10:29,661 --> 00:10:31,330
+loop is a sensible safeguard.
+
+196
+00:10:32,000 --> 00:10:32,870
+Start small.
+
+197
+00:10:33,050 --> 00:10:35,650
+Pick a recurring agent task you run every
+week.
+
+198
+00:10:35,830 --> 00:10:36,910
+Save a bad reply.
+
+199
+00:10:37,170 --> 00:10:38,650
+Write down what it should have said.
+
+200
+00:10:39,020 --> 00:10:43,701
+If you later add an LLM judge, check it
+against human-labeled examples before
+
+201
+00:10:43,701 --> 00:10:44,840
+trusting its calls.
+
+202
+00:10:45,330 --> 00:10:48,380
+Before automating a check,
+ask yourself a quick question:
+
+203
+00:10:48,510 --> 00:10:52,570
+can a machine grade this cleanly, and have
+you locked down the obvious shortcuts?
+
+204
+00:10:52,760 --> 00:10:54,910
+If yes, a repeatable grader can help.
+
+205
+00:10:55,070 --> 00:10:57,200
+If not, keep human review in the seat.
+
+206
+00:10:57,910 --> 00:11:01,770
+Why is GPT-6.3 Astra so good at 3D and
+code?
+
+207
+00:11:02,210 --> 00:11:06,890
+OpenAI hasn't said this is why, so
+auto-graded practice remains a theory.
+
+208
+00:11:07,300 --> 00:11:10,821
+Either way, when you build checks
+for your own agent, whether it's
+
+209
+00:11:10,821 --> 00:11:12,540
+drawing code or drafting emails,
+
+210
+00:11:12,990 --> 00:11:17,220
+keep those questions on the desk: did it
+run, did it match, and could it cheat?
+
+211
+00:11:21,720 --> 00:11:28,010
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+212
+00:11:28,010 --> 00:11:31,490
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+213
+00:11:31,490 --> 00:11:32,556
+See you next time.

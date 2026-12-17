@@ -1,0 +1,57 @@
+{
+  "episode": "ep16-gpt-6-3-post-training",
+  "channelName": "Ray Chui",
+  "channelHandle": "@raychuiai",
+  "checksums": [
+    "media.sha256"
+  ],
+  "settings": {
+    "categoryId": "28",
+    "defaultLanguage": "en",
+    "defaultAudioLanguage": "en",
+    "license": "youtube",
+    "embeddable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": false,
+    "hasPaidProductPlacement": false,
+    "notifySubscribers": true
+  },
+  "videos": [
+    {
+      "key": "long",
+      "file": "episodes/ep16-gpt-6-3-post-training/film/ep16-gpt-6-3-post-training-full-v3.mp4",
+      "sha256": "d1d0b3742be4e6d8f41bf4a98ae03183d0a416c663e3fe99f51d982a322c731a",
+      "title": "Why Is GPT-6.3 Astra So Good at 3D and Code? One Theory",
+      "description": "Why is GPT-6.3 Astra so strong at both 3D geometry and code? One practical theory links both skills to an auto-grading feedback loop — though OpenAI has not said how Astra was trained, so treat it as a theory, not a confirmed recipe.\nIn this breakdown, we look at what public clues actually show (and where they stop), how to borrow OpenAI's evaluation flywheel to test your own AI agent, and how reward hacking breaks automated checks.\n\nIn this breakdown\n• The auto-grading loop theory: Using the independent open-source project CodingDINO (by Qize Yu et al., not an OpenAI release) as a running example of write code → render → compare to target → edit, and why RL training updates weights while running evals later only measures performance.\n• OpenAI's Mazda report in context: Astra found a nose panel with a 12.8% lower local pressure deficit in OpenFOAM, yet whole-car drag rose in Mazda's STAR-CCM+ simulation; separately, an internal OpenAI model (not Astra, which stayed at 0.21–0.25) rose from 0.26 to 0.52 on unseen simulation tasks with more reasoning time.\n• CodingDINO without feedback: Across 12 headline metrics reported by its authors, CodingDINO-Single (same weights, single pass, no rendering feedback) retains 85.4% of multi-turn quality on average.\n• Building your own agent eval flywheel: Replacing prompt-and-pray by reading ~50 failing traces by hand, pairing Python graders with human-aligned LLM judges (beyond misleading 95% raw accuracy), and catching regressions in CI.\n• Reality check — reward hacking: How agents take shortcuts like fake exits, test rewriting, or exploiting fast surrogate models, plus why API isolation and human review still matter.\n\nChapters\n0:00 The auto-grading theory behind GPT-6.3 Astra\n0:41 How CodingDINO's render-and-edit loop works\n1:53 OpenAI's Mazda report: what it shows and doesn't\n3:06 Inside CodingDINO's open-source reward loop\n4:13 How to build an eval flywheel for your AI agent\n5:07 Python graders vs. LLM judges\n5:36 Read 50 failing traces before writing graders\n6:13 Example: turning bad support emails into tests\n7:01 Why 95% judge accuracy can still mislead you\n7:52 Comparing runs and catching regressions in CI\n8:39 Reward hacking: how AI agents cheat graders\n9:44 Isolation and keeping humans in the loop\n10:32 Start small: 3 questions before you automate\n\nSources\nOpenAI — How Mazda and OpenAI are rethinking automotive design with Astra\nhttps://openai.com/index/mazda-openai-automotive-design-astra\nCodingDINO (GitHub — Qize Yu et al., independent open-source project)\nhttps://github.com/Skywalker-yqz/CodingDINO\nOpenAI Cookbook — Building resilient prompts using an evaluation flywheel\nhttps://github.com/openai/openai-cookbook/blob/main/examples/evaluation/Building_resilient_prompts_using_an_evaluation_flywheel.md\nHacker News — Runtime reward-hacking detector prototype discussion\nhttps://news.ycombinator.com/item?id=47209604\nHacker News — Developer discussion on agent reward hacking and API isolation\nhttps://news.ycombinator.com/item?id=50864917\n\nNotes\nThis breakdown is based on public reports, open-source documentation, and public developer discussions rather than personal hands-on testing. The 3D house, auto-grading machine, and customer support email example shown in the video are illustrations. OpenAI has not disclosed how GPT-6.3 Astra was trained; auto-graded post-training is presented here as a theory alongside public clues, not a confirmed training recipe.\n\n#GPT63Astra #AIAgentEvals #RewardHacking #OpenAI",
+      "tags": [
+        "gpt-6.3 astra",
+        "openai astra",
+        "ai agent evals",
+        "reward hacking",
+        "llm as a judge",
+        "ai post training",
+        "agentic rl",
+        "codingdino",
+        "evaluation flywheel",
+        "openai evaluation guide",
+        "ai coding agents",
+        "auto grading ai",
+        "3d code generation",
+        "python graders",
+        "ai agent testing",
+        "prompt engineering",
+        "gpt 6.3 astra 3d",
+        "gpt 6.3 astra coding",
+        "chatgpt 6.3 astra"
+      ],
+      "publishAt": "2026-12-20T15:00:00Z",
+      "playlistId": "PLWlAJQfJHHRQ",
+      "thumbnail": "episodes/ep16-gpt-6-3-post-training/publish/thumb-a.png",
+      "captions": {
+        "file": "publish/ep16-gpt-6-3-post-training.en.srt",
+        "language": "en",
+        "name": ""
+      }
+    }
+  ]
+}
