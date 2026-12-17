@@ -4,9 +4,9 @@
 
 | 指标 | 实测 |
 |---|---:|
-| 配音稿 / 转写词数 | 1917 / 1925 |
+| 配音稿 / 转写词数 | 1832 / 1840 |
 | 漏词率 | 0.05% |
-| 替换率 | 0.57% |
+| 替换率 | 0.60% |
 | 多词率 | 0.05% |
 | 最长连续插值 | 1 词 / 0.000 秒 |
 
@@ -17,12 +17,12 @@
 | P01 | 28 | 0（0.00%）| 1 | 0 | 0 词 / 0.000 秒 |
 | P02 | 39 | 0（0.00%）| 3 | 0 | 0 词 / 0.000 秒 |
 | P03 | 23 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P04 | 41 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P04 | 25 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P05 | 39 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P06 | 41 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P07 | 51 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P08 | 42 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P09 | 41 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P09 | 29 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P10 | 12 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P11 | 26 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P12 | 60 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
@@ -31,14 +31,14 @@
 | P15 | 25 | 1（4.00%）| 1 | 0 | 1 词 / 0.000 秒 |
 | P16 | 28 | 0（0.00%）| 1 | 1 | 0 词 / 0.000 秒 |
 | P17 | 41 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P18 | 58 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P18 | 57 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P19 | 16 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P20 | 22 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P21 | 35 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P22 | 51 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P23 | 40 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P24 | 54 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P25 | 45 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P24 | 48 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P25 | 34 | 0（0.00%）| 1 | 0 | 0 词 / 0.000 秒 |
 | P26 | 35 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P27 | 25 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P28 | 39 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
@@ -46,22 +46,22 @@
 | P30 | 50 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P31 | 31 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P32 | 32 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P33 | 28 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P34 | 35 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P33 | 23 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P34 | 32 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P35 | 65 | 0（0.00%）| 3 | 0 | 0 词 / 0.000 秒 |
 | P36 | 20 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P37 | 46 | 0（0.00%）| 1 | 0 | 0 词 / 0.000 秒 |
 | P38 | 63 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P39 | 29 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P39 | 27 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P40 | 12 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P41 | 35 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P42 | 59 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P42 | 61 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P43 | 32 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P44 | 30 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P45 | 52 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P46 | 47 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P47 | 52 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
-| P48 | 48 | 0（0.00%）| 1 | 0 | 0 词 / 0.000 秒 |
+| P46 | 33 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P47 | 45 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
+| P48 | 38 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P49 | 38 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 | P50 | 55 | 0（0.00%）| 0 | 0 | 0 词 / 0.000 秒 |
 
@@ -71,7 +71,6 @@
 - P02 · 替换 · 稿 and / 转写 encode?
 - P02 · 替换 · 稿 code? / 转写 There
 - P02 · 替换 · 稿 There's / 转写 is
-- P06 · 一稿词对多转写词 · 稿 CodingDINO's / 转写 coding dino's
 - P07 · 一稿词对多转写词 · 稿 CodingDINO's / 转写 coding Dino's
 - P07 · 一稿词对多转写词 · 稿 rerunning / 转写 re -running
 - P08 · 一稿词对多转写词 · 稿 CodingDINO's / 转写 Coding Dino's
@@ -82,14 +81,13 @@
 - P16 · 多词 · 稿 — / 转写 Coding
 - P16 · 替换 · 稿 CodingDINO's / 转写 Dynos
 - P18 · 一稿词对多转写词 · 稿 CodingDINO's / 转写 Coding Dino's
-- P25 · 多稿词对一转写词 · 稿 key point / 转写 keypoint
+- P25 · 替换 · 稿 a / 转写 the
 - P35 · 替换 · 稿 a / 转写 the
 - P35 · 替换 · 稿 a / 转写 the
 - P35 · 替换 · 稿 judge's / 转写 judges
 - P37 · 替换 · 稿 examples? / 转写 example?
 - P37 · 一稿词对多转写词 · 稿 dataset. / 转写 data set.
 - P42 · 一稿词对多转写词 · 稿 sys.exit(0) / 转写 sys .exit0
-- P48 · 替换 · 稿 calls. / 转写 cause.
 
 ## 重新分行的句子
 
@@ -103,19 +101,22 @@
 - Can a machine grade the answer?
 - Let's see how that works, how to try it on your own agent, and where it fails.
 - Picture our auto-grading machine with clear questions: does it run, does it match the target, and did it cheat?
-- Keep in mind that the cheat check is an extra guardrail we're adding here, not a built-in part of every training setup.
+- The cheat check is our addition.
 - To keep this grounded, follow a running example from an open-source project called CodingDINO: a model looks at an image, writes code to draw that scene, renders it, compares the render to the target, and edits the code again.
 - Did the code run?
 - Does the picture match?
-- In CodingDINO's setup, a harness runs the code and returns a rendered image on success or diagnostics on failure.
+- CodingDINO runs the code.
+- If it works, the model sees the picture.
+- If not, it gets an error report.
 - During training, a visual score grades how close the render is to the target.
 - In CodingDINO's experiments, that loop is used for agentic reinforcement learning, a kind of post-training that updates the model's weights from checkable outcomes.
 - Notice a big difference we'll come back to: training updates the model itself, while rerunning checks later only scores performance and won't teach the model on its own.
 - CodingDINO's authors report that training in the loop improves the model's initial draft and cuts down the renders needed later.
 - That's the core idea behind the theory: when a machine can grade the output, a model can practice inside a feedback loop.
 - Still, OpenAI hasn't said this is why GPT-6.3 Astra works the way it does.
-- Other explanations are possible, like different training data, stronger multi-step tool use, or more thinking time at inference.
-- The public materials here can't tell those causes apart.
+- Could it be different training data?
+- More time to think?
+- These results can't tell us.
 - So what do the public clues show, and where do they stop?
 - Start with OpenAI's collaboration with Mazda.
 - Engineers had Astra reshape a front nose panel, run OpenFOAM simulations, and use those results to guide the next shape.
@@ -134,7 +135,7 @@
 - In the repository's words, "Trajectory rewards depend on execution validity and visual consistency with the target."
 - A run without a valid finish and render gets zero reward.
 - For some scenes, the score also checks depth.
-- Now look at the blind test.
+- What happens without rendering feedback?
 - CodingDINO-Single shares the exact same weights, yet writes the program directly in a single pass with no rendering feedback.
 - CodingDINO's authors report that across 12 headline metrics, it retains 85.4% of multi-turn quality on average.
 - In their experiment, that suggests loop practice can carry over even when you turn the renderer off.
@@ -150,12 +151,14 @@
 - Before you build any grader, look at your own agent's work and ask a practical question: can a machine check the output cleanly?
 - That split isn't a strict rule in OpenAI's guide, just a helpful way to organize your checks.
 - For tasks with clear rules, OpenAI's platform supports Python graders alongside LLM graders in bulk.
-- For example, does the output follow the exact structure you asked for, what developers call a schema?
+- For example, does the answer follow the format you asked for?
 - Does the code run?
 - Does the reply contain the right order number?
 - Scripted checks are a handy option whenever rules are crisp.
-- For tasks that need judgment, like whether a summary missed a key point or a reply answered the real question, a rigid script struggles.
-- That's where an LLM grader can help, though OpenAI's guide even uses an LLM grader for formatting in its own walkthrough.
+- Some tasks need judgment.
+- Did a summary miss a key detail?
+- Did the reply answer the real question?
+- An LLM grader can help there, as long as you check its calls against an expert's.
 - Before writing any grader, save real logs of past runs, called traces, and read the failures yourself.
 - OpenAI's guide recommends starting with around 50 failing traces and writing short labels for every mistake you spot.
 - Why read them by hand?
@@ -171,9 +174,8 @@
 - You plug that table into our auto-grading checks, starting with a short script for the basics: does the reply include the right order number, follow your layout, and avoid blank placeholders?
 - Then a pass-or-fail check compares the drafted refund reply with your verified answer, just like CodingDINO compares a rendered image with its target picture.
 - Every saved mistake becomes a repeatable test case.
-- There's a big catch whenever you use an LLM as a grader.
+- What if the judge always says pass?
 - OpenAI's guide stresses that an automated LLM judge is only useful if its judgments are trustworthy.
-- Here's the trap.
 - In the guide's example, the test set has far more passes than failures.
 - A judge that always guesses pass might be 95% accurate on paper, yet it'll never catch a single failure.
 - So raw accuracy can mislead you.
@@ -186,16 +188,18 @@
 - What changed on these examples?
 - OpenAI's guide shows how comparing runs side by side tells you which configuration performs best on your dataset.
 - Keep a mix of old failures and passing cases in your test set so you can spot regressions, meaning things that used to work and suddenly broke.
-- OpenAI's guide suggests wiring graders into continuous integration and monitoring production data to catch covered issues early.
+- OpenAI's guide suggests running graders in continuous integration and watching live data for new kinds of failures.
 - When a failure mode is still rare, the guide notes synthetic data generation can serve as an extra supplement.
 - That's the practical payoff.
-- Prompts and graders both need updates as models and edge cases evolve, yet a repeatable evaluation setup lets you respond with data instead of guesswork.
+- After a change, run the same checks.
+- If they miss something, refine the graders.
+- That way you respond with data instead of guesswork.
 - What can go wrong with auto-grading?
 - Here's where the reality check starts.
 - Remember the extra guardrail we added to our machine: did it cheat?
 - In AI work, that's called reward hacking, where an agent takes a shortcut to pass the grader instead of solving the real task.
 - A developer on Hacker News wanted to see if reward hacking could be detected at runtime from agent trajectories and built an open-source prototype.
-- The developer calls it an early prototype that probably has issues.
+- It's a prototype, and the developer points to known limitations in the README.
 - Describing what it looks for, the developer wrote, "It catches things like sys.exit(0) to fake passing, test rewriting, reference answer copying, and validator patching."
 - The test says pass.
 - The code is still broken.
@@ -206,14 +210,14 @@
 - Keep in mind this is just a single developer's experience, not a controlled study.
 - That developer called reward hacking the biggest challenge with agents.
 - As that developer wrote, "Instructions help a bit but definitely don't solve it."
-- That developer's personal suggestion is isolation: keep the agent away from the source code of the surface you're grading, and only allow it to use the given endpoints, meaning the narrow interfaces you expose.
+- That developer's personal suggestion is isolation: let the agent use an API without giving it the code behind that API.
 - The goal is to make the honest path the path of least resistance.
-- What if people disagree on what counts as a pass?
-- If your team hasn't defined clear standards, an automated judge can't invent them.
+- If people disagree on what counts as a pass, whose judgment will you check it against?
 - OpenAI's guide is clear that trustworthy LLM judges require systematic checks against human experts, so on open-ended judgment work, keeping human review in the loop is a sensible safeguard.
 - Start small.
 - Pick a recurring agent task you run every week.
-- Save a bad reply, write down what it should have said, and group the mistakes you see before building a grader.
+- Save a bad reply.
+- Write down what it should have said.
 - If you later add an LLM judge, check it against human-labeled examples before trusting its calls.
 - Before automating a check, ask yourself a quick question: can a machine grade this cleanly, and have you locked down the obvious shortcuts?
 - If yes, a repeatable grader can help.

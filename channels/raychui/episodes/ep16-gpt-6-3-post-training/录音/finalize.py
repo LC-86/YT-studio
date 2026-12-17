@@ -168,6 +168,8 @@ SPECIALS = [
     ("LLM", ["l l m", "llm"]),
     ("3D", ["three d", "3 d"]),
     ("AI", ["a i"]),
+    ("API", ["a p i"]),
+    ("README", ["read me"]),
     ("sys.exit(0)", ["sis dot exit zero", "sys dot exit zero", "sys exit zero", "sis exit zero"]),
     ("12.8%", ["twelve point eight percent", "12 8 percent"]),
     ("85.4%", ["eighty five point four percent", "85 4 percent"]),

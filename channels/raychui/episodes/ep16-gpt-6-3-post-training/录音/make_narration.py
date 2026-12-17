@@ -75,6 +75,8 @@ SYNTH_REPLACE: list[tuple[str, str]] = [
     (r"\bLLM\b", "L L M"),
     (r"\b3D\b", "three D"),
     (r"\bAI\b", "A I"),
+    (r"\bAPI\b", "A P I"),
+    (r"\bREADME\b", "read me"),
     (r"sys\.exit\(0\)", "sis dot exit zero"),
     (r"12\.8%", "twelve point eight percent"),
     (r"85\.4%", "eighty-five point four percent"),

@@ -1,13 +1,13 @@
 {
  "metrics": {
-  "words": 1917,
-  "transcriptWords": 1925,
+  "words": 1832,
+  "transcriptWords": 1840,
   "missing": 1,
   "replaced": 11,
   "extra": 1,
-  "missingRate": 0.0005216484089723526,
-  "replacedRate": 0.005738132498695879,
-  "extraRate": 0.0005194805194805195,
+  "missingRate": 0.0005458515283842794,
+  "replacedRate": 0.006004366812227074,
+  "extraRate": 0.0005434782608695652,
   "longestInterpolationWords": 1,
   "longestInterpolationSeconds": 0
  },
@@ -50,7 +50,7 @@
   },
   {
    "id": "P04",
-   "words": 41,
+   "words": 25,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -110,7 +110,7 @@
   },
   {
    "id": "P09",
-   "words": 41,
+   "words": 29,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -218,7 +218,7 @@
   },
   {
    "id": "P18",
-   "words": 58,
+   "words": 57,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -290,7 +290,7 @@
   },
   {
    "id": "P24",
-   "words": 54,
+   "words": 48,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -302,12 +302,12 @@
   },
   {
    "id": "P25",
-   "words": 45,
+   "words": 34,
    "missing": 0,
-   "replaced": 0,
+   "replaced": 1,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0,
+   "replacedRate": 0.029411764705882353,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
@@ -398,7 +398,7 @@
   },
   {
    "id": "P33",
-   "words": 28,
+   "words": 23,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -410,7 +410,7 @@
   },
   {
    "id": "P34",
-   "words": 35,
+   "words": 32,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -470,7 +470,7 @@
   },
   {
    "id": "P39",
-   "words": 29,
+   "words": 27,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -506,7 +506,7 @@
   },
   {
    "id": "P42",
-   "words": 59,
+   "words": 61,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -554,7 +554,7 @@
   },
   {
    "id": "P46",
-   "words": 47,
+   "words": 33,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -566,7 +566,7 @@
   },
   {
    "id": "P47",
-   "words": 52,
+   "words": 45,
    "missing": 0,
    "replaced": 0,
    "extra": 0,
@@ -578,12 +578,12 @@
   },
   {
    "id": "P48",
-   "words": 48,
+   "words": 38,
    "missing": 0,
-   "replaced": 1,
+   "replaced": 0,
    "extra": 0,
    "missingRate": 0,
-   "replacedRate": 0.020833333333333332,
+   "replacedRate": 0,
    "extraRate": 0,
    "longestInterpolationWords": 0,
    "longestInterpolationSeconds": 0
@@ -616,10 +616,10 @@
  "failures": [],
  "interpolations": [
   {
-   "startIndex": 534,
+   "startIndex": 506,
    "count": 1,
-   "start": 202.255,
-   "end": 202.255
+   "start": 191.422,
+   "end": 191.422
   }
  ],
  "changes": [
@@ -697,31 +697,8 @@
   },
   {
    "kind": "split",
-   "script": 179,
-   "spoken": 179,
-   "scriptCount": 1,
-   "spokenCount": 2,
-   "paragraph": "P06",
-   "expected": [
-    "CodingDINO's"
-   ],
-   "heard": [
-    {
-     "text": "coding",
-     "start": 62.04,
-     "end": 62.34
-    },
-    {
-     "text": "dino's",
-     "start": 62.34,
-     "end": 62.84
-    }
-   ]
-  },
-  {
-   "kind": "split",
-   "script": 212,
-   "spoken": 213,
+   "script": 196,
+   "spoken": 196,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P07",
@@ -731,20 +708,20 @@
    "heard": [
     {
      "text": "coding",
-     "start": 73.82,
-     "end": 74.16
+     "start": 68.53,
+     "end": 68.87
     },
     {
      "text": "Dino's",
-     "start": 74.16,
-     "end": 74.64
+     "start": 68.87,
+     "end": 69.35
     }
    ]
   },
   {
    "kind": "split",
-   "script": 248,
-   "spoken": 250,
+   "script": 232,
+   "spoken": 233,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P07",
@@ -754,20 +731,20 @@
    "heard": [
     {
      "text": "re",
-     "start": 87.12,
-     "end": 87.36
+     "start": 81.83,
+     "end": 82.07
     },
     {
      "text": "-running",
-     "start": 87.36,
-     "end": 87.58
+     "start": 82.07,
+     "end": 82.29
     }
    ]
   },
   {
    "kind": "split",
-   "script": 262,
-   "spoken": 265,
+   "script": 246,
+   "spoken": 248,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P08",
@@ -777,20 +754,20 @@
    "heard": [
     {
      "text": "Coding",
-     "start": 91.89,
-     "end": 92.43
+     "start": 86.6,
+     "end": 87.14
     },
     {
      "text": "Dino's",
-     "start": 92.43,
-     "end": 92.95
+     "start": 87.14,
+     "end": 87.66
     }
    ]
   },
   {
    "kind": "split",
-   "script": 430,
-   "spoken": 434,
+   "script": 402,
+   "spoken": 405,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P12",
@@ -800,20 +777,20 @@
    "heard": [
     {
      "text": "Star",
-     "start": 156.111,
-     "end": 156.371
+     "start": 145.278,
+     "end": 145.538
     },
     {
      "text": "CCM",
-     "start": 156.371,
-     "end": 156.991
+     "start": 145.538,
+     "end": 146.158
     }
    ]
   },
   {
    "kind": "split",
-   "script": 431,
-   "spoken": 436,
+   "script": 403,
+   "spoken": 407,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P12",
@@ -823,20 +800,20 @@
    "heard": [
     {
      "text": "+,",
-     "start": 156.991,
-     "end": 157.271
+     "start": 146.158,
+     "end": 146.438
     },
     {
      "text": "total",
-     "start": 157.271,
-     "end": 157.911
+     "start": 146.438,
+     "end": 147.078
     }
    ]
   },
   {
    "kind": "missing",
-   "script": 534,
-   "spoken": 540,
+   "script": 506,
+   "spoken": 511,
    "scriptCount": 1,
    "spokenCount": 0,
    "paragraph": "P15",
@@ -847,8 +824,8 @@
   },
   {
    "kind": "replace",
-   "script": 535,
-   "spoken": 540,
+   "script": 507,
+   "spoken": 511,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P15",
@@ -858,15 +835,15 @@
    "heard": [
     {
      "text": "KeysU",
-     "start": 202.255,
-     "end": 202.775
+     "start": 191.422,
+     "end": 191.942
     }
    ]
   },
   {
    "kind": "extra",
-   "script": 546,
-   "spoken": 551,
+   "script": 518,
+   "spoken": 522,
    "scriptCount": 0,
    "spokenCount": 1,
    "paragraph": "P16",
@@ -874,15 +851,15 @@
    "heard": [
     {
      "text": "Coding",
-     "start": 206.695,
-     "end": 207.195
+     "start": 195.862,
+     "end": 196.362
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 546,
-   "spoken": 552,
+   "script": 518,
+   "spoken": 523,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P16",
@@ -892,15 +869,15 @@
    "heard": [
     {
      "text": "Dynos",
-     "start": 207.195,
-     "end": 207.635
+     "start": 196.362,
+     "end": 196.802
     }
    ]
   },
   {
    "kind": "split",
-   "script": 640,
-   "spoken": 646,
+   "script": 611,
+   "spoken": 616,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P18",
@@ -910,39 +887,38 @@
    "heard": [
     {
      "text": "Coding",
-     "start": 243.591,
-     "end": 243.971
+     "start": 233.898,
+     "end": 234.518
     },
     {
      "text": "Dino's",
-     "start": 243.971,
-     "end": 244.411
+     "start": 234.518,
+     "end": 234.938
     }
    ]
   },
   {
-   "kind": "merge",
-   "script": 902,
-   "spoken": 909,
-   "scriptCount": 2,
+   "kind": "replace",
+   "script": 861,
+   "spoken": 867,
+   "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P25",
    "expected": [
-    "key",
-    "point"
+    "a"
    ],
    "heard": [
     {
-     "text": "keypoint",
-     "start": 339.544,
-     "end": 340.024
+     "text": "the",
+     "start": 326.349,
+     "end": 326.509
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1249,
-   "spoken": 1255,
+   "script": 1195,
+   "spoken": 1201,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P35",
@@ -952,15 +928,15 @@
    "heard": [
     {
      "text": "the",
-     "start": 466.555,
-     "end": 466.755
+     "start": 448.42,
+     "end": 448.62
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1272,
-   "spoken": 1278,
+   "script": 1218,
+   "spoken": 1224,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P35",
@@ -970,15 +946,15 @@
    "heard": [
     {
      "text": "the",
-     "start": 474.035,
-     "end": 474.135
+     "start": 455.9,
+     "end": 456
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1278,
-   "spoken": 1284,
+   "script": 1224,
+   "spoken": 1230,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P35",
@@ -988,15 +964,15 @@
    "heard": [
     {
      "text": "judges",
-     "start": 475.855,
-     "end": 476.135
+     "start": 457.72,
+     "end": 458
     }
    ]
   },
   {
    "kind": "replace",
-   "script": 1346,
-   "spoken": 1352,
+   "script": 1292,
+   "spoken": 1298,
    "scriptCount": 1,
    "spokenCount": 1,
    "paragraph": "P37",
@@ -1006,15 +982,15 @@
    "heard": [
     {
      "text": "example?",
-     "start": 498.707,
-     "end": 499.147
+     "start": 480.572,
+     "end": 481.012
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1364,
-   "spoken": 1370,
+   "script": 1310,
+   "spoken": 1316,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P37",
@@ -1024,20 +1000,20 @@
    "heard": [
     {
      "text": "data",
-     "start": 505.347,
-     "end": 505.547
+     "start": 487.212,
+     "end": 487.412
     },
     {
      "text": "set.",
-     "start": 505.547,
-     "end": 505.887
+     "start": 487.412,
+     "end": 487.752
     }
    ]
   },
   {
    "kind": "split",
-   "script": 1551,
-   "spoken": 1558,
+   "script": 1497,
+   "spoken": 1504,
    "scriptCount": 1,
    "spokenCount": 2,
    "paragraph": "P42",
@@ -1047,31 +1023,13 @@
    "heard": [
     {
      "text": "sys",
-     "start": 571.046,
-     "end": 571.426
+     "start": 552.022,
+     "end": 552.422
     },
     {
      "text": ".exit0",
-     "start": 571.426,
-     "end": 572.286
-    }
-   ]
-  },
-  {
-   "kind": "replace",
-   "script": 1823,
-   "spoken": 1831,
-   "scriptCount": 1,
-   "spokenCount": 1,
-   "paragraph": "P48",
-   "expected": [
-    "calls."
-   ],
-   "heard": [
-    {
-     "text": "cause.",
-     "start": 674.105,
-     "end": 674.405
+     "start": 552.422,
+     "end": 553.302
     }
    ]
   }
@@ -1087,19 +1045,22 @@
   "Can a machine grade the answer?",
   "Let's see how that works, how to try it on your own agent, and where it fails.",
   "Picture our auto-grading machine with clear questions: does it run, does it match the target, and did it cheat?",
-  "Keep in mind that the cheat check is an extra guardrail we're adding here, not a built-in part of every training setup.",
+  "The cheat check is our addition.",
   "To keep this grounded, follow a running example from an open-source project called CodingDINO: a model looks at an image, writes code to draw that scene, renders it, compares the render to the target, and edits the code again.",
   "Did the code run?",
   "Does the picture match?",
-  "In CodingDINO's setup, a harness runs the code and returns a rendered image on success or diagnostics on failure.",
+  "CodingDINO runs the code.",
+  "If it works, the model sees the picture.",
+  "If not, it gets an error report.",
   "During training, a visual score grades how close the render is to the target.",
   "In CodingDINO's experiments, that loop is used for agentic reinforcement learning, a kind of post-training that updates the model's weights from checkable outcomes.",
   "Notice a big difference we'll come back to: training updates the model itself, while rerunning checks later only scores performance and won't teach the model on its own.",
   "CodingDINO's authors report that training in the loop improves the model's initial draft and cuts down the renders needed later.",
   "That's the core idea behind the theory: when a machine can grade the output, a model can practice inside a feedback loop.",
   "Still, OpenAI hasn't said this is why GPT-6.3 Astra works the way it does.",
-  "Other explanations are possible, like different training data, stronger multi-step tool use, or more thinking time at inference.",
-  "The public materials here can't tell those causes apart.",
+  "Could it be different training data?",
+  "More time to think?",
+  "These results can't tell us.",
   "So what do the public clues show, and where do they stop?",
   "Start with OpenAI's collaboration with Mazda.",
   "Engineers had Astra reshape a front nose panel, run OpenFOAM simulations, and use those results to guide the next shape.",
@@ -1118,7 +1079,7 @@
   "In the repository's words, \"Trajectory rewards depend on execution validity and visual consistency with the target.\"",
   "A run without a valid finish and render gets zero reward.",
   "For some scenes, the score also checks depth.",
-  "Now look at the blind test.",
+  "What happens without rendering feedback?",
   "CodingDINO-Single shares the exact same weights, yet writes the program directly in a single pass with no rendering feedback.",
   "CodingDINO's authors report that across 12 headline metrics, it retains 85.4% of multi-turn quality on average.",
   "In their experiment, that suggests loop practice can carry over even when you turn the renderer off.",
@@ -1134,12 +1095,14 @@
   "Before you build any grader, look at your own agent's work and ask a practical question: can a machine check the output cleanly?",
   "That split isn't a strict rule in OpenAI's guide, just a helpful way to organize your checks.",
   "For tasks with clear rules, OpenAI's platform supports Python graders alongside LLM graders in bulk.",
-  "For example, does the output follow the exact structure you asked for, what developers call a schema?",
+  "For example, does the answer follow the format you asked for?",
   "Does the code run?",
   "Does the reply contain the right order number?",
   "Scripted checks are a handy option whenever rules are crisp.",
-  "For tasks that need judgment, like whether a summary missed a key point or a reply answered the real question, a rigid script struggles.",
-  "That's where an LLM grader can help, though OpenAI's guide even uses an LLM grader for formatting in its own walkthrough.",
+  "Some tasks need judgment.",
+  "Did a summary miss a key detail?",
+  "Did the reply answer the real question?",
+  "An LLM grader can help there, as long as you check its calls against an expert's.",
   "Before writing any grader, save real logs of past runs, called traces, and read the failures yourself.",
   "OpenAI's guide recommends starting with around 50 failing traces and writing short labels for every mistake you spot.",
   "Why read them by hand?",
@@ -1155,9 +1118,8 @@
   "You plug that table into our auto-grading checks, starting with a short script for the basics: does the reply include the right order number, follow your layout, and avoid blank placeholders?",
   "Then a pass-or-fail check compares the drafted refund reply with your verified answer, just like CodingDINO compares a rendered image with its target picture.",
   "Every saved mistake becomes a repeatable test case.",
-  "There's a big catch whenever you use an LLM as a grader.",
+  "What if the judge always says pass?",
   "OpenAI's guide stresses that an automated LLM judge is only useful if its judgments are trustworthy.",
-  "Here's the trap.",
   "In the guide's example, the test set has far more passes than failures.",
   "A judge that always guesses pass might be 95% accurate on paper, yet it'll never catch a single failure.",
   "So raw accuracy can mislead you.",
@@ -1170,16 +1132,18 @@
   "What changed on these examples?",
   "OpenAI's guide shows how comparing runs side by side tells you which configuration performs best on your dataset.",
   "Keep a mix of old failures and passing cases in your test set so you can spot regressions, meaning things that used to work and suddenly broke.",
-  "OpenAI's guide suggests wiring graders into continuous integration and monitoring production data to catch covered issues early.",
+  "OpenAI's guide suggests running graders in continuous integration and watching live data for new kinds of failures.",
   "When a failure mode is still rare, the guide notes synthetic data generation can serve as an extra supplement.",
   "That's the practical payoff.",
-  "Prompts and graders both need updates as models and edge cases evolve, yet a repeatable evaluation setup lets you respond with data instead of guesswork.",
+  "After a change, run the same checks.",
+  "If they miss something, refine the graders.",
+  "That way you respond with data instead of guesswork.",
   "What can go wrong with auto-grading?",
   "Here's where the reality check starts.",
   "Remember the extra guardrail we added to our machine: did it cheat?",
   "In AI work, that's called reward hacking, where an agent takes a shortcut to pass the grader instead of solving the real task.",
   "A developer on Hacker News wanted to see if reward hacking could be detected at runtime from agent trajectories and built an open-source prototype.",
-  "The developer calls it an early prototype that probably has issues.",
+  "It's a prototype, and the developer points to known limitations in the README.",
   "Describing what it looks for, the developer wrote, \"It catches things like sys.exit(0) to fake passing, test rewriting, reference answer copying, and validator patching.\"",
   "The test says pass.",
   "The code is still broken.",
@@ -1190,14 +1154,14 @@
   "Keep in mind this is just a single developer's experience, not a controlled study.",
   "That developer called reward hacking the biggest challenge with agents.",
   "As that developer wrote, \"Instructions help a bit but definitely don't solve it.\"",
-  "That developer's personal suggestion is isolation: keep the agent away from the source code of the surface you're grading, and only allow it to use the given endpoints, meaning the narrow interfaces you expose.",
+  "That developer's personal suggestion is isolation: let the agent use an API without giving it the code behind that API.",
   "The goal is to make the honest path the path of least resistance.",
-  "What if people disagree on what counts as a pass?",
-  "If your team hasn't defined clear standards, an automated judge can't invent them.",
+  "If people disagree on what counts as a pass, whose judgment will you check it against?",
   "OpenAI's guide is clear that trustworthy LLM judges require systematic checks against human experts, so on open-ended judgment work, keeping human review in the loop is a sensible safeguard.",
   "Start small.",
   "Pick a recurring agent task you run every week.",
-  "Save a bad reply, write down what it should have said, and group the mistakes you see before building a grader.",
+  "Save a bad reply.",
+  "Write down what it should have said.",
   "If you later add an LLM judge, check it against human-labeled examples before trusting its calls.",
   "Before automating a check, ask yourself a quick question: can a machine grade this cleanly, and have you locked down the obvious shortcuts?",
   "If yes, a repeatable grader can help.",

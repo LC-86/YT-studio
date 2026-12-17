@@ -1,7 +1,7 @@
 # Ep16 English Script v2 (`ep16-gpt-6-3-post-training`)
 
 - **Title**: `Why Is GPT-6.3 Astra So Good at 3D and Code? One Theory`
-- **Category**: `principle` | **Paragraphs**: 50 | **Words**: 1917
+- **Category**: `principle` | **Paragraphs**: 50 | **Words**: 1832
 - **Source of truth**: `/Volumes/MySSD/80-Runtime/studio-b/runs/ep16-gpt-6-3-post-training/voiceover.txt`
 
 ## P01
@@ -32,13 +32,13 @@ Can a machine grade the answer? Let's see how that works, how to try it on your 
 *画面提示*：三张简短便签落纸：How it works / How to try it / Where it fails。
 
 ## P04
-**朗读意图**：B2 阅卷机三问（无序数，明说防作弊是本片加的护栏）
+**朗读意图**：B2 阅卷机三问（无序数，明说防作弊是本片加的）
 
 ```text
-Picture our auto-grading machine with clear questions: does it run, does it match the target, and did it cheat? Keep in mind that the cheat check is an extra guardrail we're adding here, not a built-in part of every training setup.
+Picture our auto-grading machine with clear questions: does it run, does it match the target, and did it cheat? The cheat check is our addition.
 ```
 
-*画面提示*：阅卷机逐件亮出三道问题标签：does it run / does it match / did it cheat（额外护栏）。
+*画面提示*：阅卷机逐件亮出三道问题标签：does it run / does it match / did it cheat（本片加的）。
 
 ## P05
 **朗读意图**：B2 贯穿主案例登场：CodingDINO 看图写代码渲染对比再改
@@ -50,13 +50,13 @@ To keep this grounded, follow a running example from an open-source project call
 *画面提示*：一张目标图卡片进入 CodingDINO 循环。
 
 ## P06
-**朗读意图**：B2 机制对齐：区分运行诊断与训练期视觉打分
+**朗读意图**：B2 机制对齐：跑通看图，失败看报错，训练期叠视觉打分
 
 ```text
-Did the code run? Does the picture match? In CodingDINO's setup, a harness runs the code and returns a rendered image on success or diagnostics on failure. During training, a visual score grades how close the render is to the target.
+Did the code run? Does the picture match? CodingDINO runs the code. If it works, the model sees the picture. If not, it gets an error report. During training, a visual score grades how close the render is to the target.
 ```
 
-*画面提示*：考卷通过运行器返回渲染图或诊断信息，训练期叠加视觉打分。
+*画面提示*：考卷通过运行器返回图片或报错报告，训练期叠加视觉打分。
 
 ## P07
 **朗读意图**：B2 揭牌术语 + 区分训练更新模型 vs 重跑只测表现
@@ -77,13 +77,13 @@ CodingDINO's authors report that training in the loop improves the model's initi
 *画面提示*：标出核心口诀与项目方报告。
 
 ## P09
-**朗读意图**：B3a 推测边界（第 2/3 次）+ 其他可能解释
+**朗读意图**：B3a 推测边界（第 2/3 次）+ 开放式提问收束
 
 ```text
-Still, OpenAI hasn't said this is why GPT-6.3 Astra works the way it does. Other explanations are possible, like different training data, stronger multi-step tool use, or more thinking time at inference. The public materials here can't tell those causes apart.
+Still, OpenAI hasn't said this is why GPT-6.3 Astra works the way it does. Could it be different training data? More time to think? These results can't tell us.
 ```
 
-*画面提示*：红线划出边界，旁列其他可能解释（均无公开区分依据）。
+*画面提示*：红线划出边界，列出两个开放问号。
 
 ## P10
 **朗读意图**：B3a 证据过渡追问
@@ -158,13 +158,13 @@ Here's how its training score works. In the repository's words, "Trajectory rewa
 *画面提示*：贴出 CodingDINO 仓库真实剪报，红框圈出 C330。
 
 ## P18
-**朗读意图**：B3a 主案例（S02）：盲考单轮保留 85.4% 多轮质量（12 项指标均值）
+**朗读意图**：B3a 主案例（S02）：拿掉渲染反馈会怎样（单轮保留 85.4% 多轮质量）
 
 ```text
-Now look at the blind test. CodingDINO-Single shares the exact same weights, yet writes the program directly in a single pass with no rendering feedback. CodingDINO's authors report that across 12 headline metrics, it retains 85.4% of multi-turn quality on average. In their experiment, that suggests loop practice can carry over even when you turn the renderer off.
+What happens without rendering feedback? CodingDINO-Single shares the exact same weights, yet writes the program directly in a single pass with no rendering feedback. CodingDINO's authors report that across 12 headline metrics, it retains 85.4% of multi-turn quality on average. In their experiment, that suggests loop practice can carry over even when you turn the renderer off.
 ```
 
-*画面提示*：盲考盖章：CodingDINO-Single 85.4% across 12 headline metrics。
+*画面提示*：无渲染反馈盖章：CodingDINO-Single 85.4% across 12 headline metrics。
 
 ## P19
 **朗读意图**：订阅句（裁定书 #5 修改版 S1，位于全片 34.5%，零数词、纯 non_factual）
@@ -212,22 +212,22 @@ Before you build any grader, look at your own agent's work and ask a practical q
 *画面提示*：工作台装上双分流提示签。
 
 ## P24
-**朗读意图**：B3b 规则清晰任务 + 大白话解释 schema（S03-C0202）
+**朗读意图**：B3b 规则清晰任务（S03-C0202）
 
 ```text
-For tasks with clear rules, OpenAI's platform supports Python graders alongside LLM graders in bulk. For example, does the output follow the exact structure you asked for, what developers call a schema? Does the code run? Does the reply contain the right order number? Scripted checks are a handy option whenever rules are crisp.
+For tasks with clear rules, OpenAI's platform supports Python graders alongside LLM graders in bulk. For example, does the answer follow the format you asked for? Does the code run? Does the reply contain the right order number? Scripted checks are a handy option whenever rules are crisp.
 ```
 
-*画面提示*：Python 评分器卡片：schema / run / order number。
+*画面提示*：Python 评分器卡片：format / run / order number。
 
 ## P25
-**朗读意图**：B3b 需判断任务 + 指南也用 LLM 查格式（不绝对对立）
+**朗读意图**：B3b 需判断任务：LLM 评分器 + 对照专家判断（S03-C0202/C0241）
 
 ```text
-For tasks that need judgment, like whether a summary missed a key point or a reply answered the real question, a rigid script struggles. That's where an LLM grader can help, though OpenAI's guide even uses an LLM grader for formatting in its own walkthrough.
+Some tasks need judgment. Did a summary miss a key detail? Did the reply answer the real question? An LLM grader can help there, as long as you check its calls against an expert's.
 ```
 
-*画面提示*：LLM 评分器卡片，旁注指南里也用于格式检查。
+*画面提示*：LLM 评分器卡片 + 专家对照核验签。
 
 ## P26
 **朗读意图**：B3b 攒翻车样本：大白话解释 traces + 建议约 50 条（S03 C548/C553）
@@ -293,19 +293,19 @@ Then a pass-or-fail check compares the drafted refund reply with your verified a
 *画面提示*：比对真值列 PASS/FAIL，旁画 CodingDINO 渲染图比对缩略图。
 
 ## P33
-**朗读意图**：B3b 转入 AI 裁判可信度（S03-C0240）
+**朗读意图**：B3b 直接抛出假通过陷阱 + AI 裁判可信度（S03-C0240）
 
 ```text
-There's a big catch whenever you use an LLM as a grader. OpenAI's guide stresses that an automated LLM judge is only useful if its judgments are trustworthy.
+What if the judge always says pass? OpenAI's guide stresses that an automated LLM judge is only useful if its judgments are trustworthy.
 ```
 
-*画面提示*：给 LLM 裁判贴上「需验证可信度」标签。
+*画面提示*：给 LLM 裁判贴上「永远判通过怎么办？」标签。
 
 ## P34
-**朗读意图**：B3b 95% 假通过陷阱（指南示例：类别失衡 + 永远猜 pass，全片只讲一遍）
+**朗读意图**：B3b 95% 假通过陷阱（指南示例：类别失衡 + 永远猜 pass）
 
 ```text
-Here's the trap. In the guide's example, the test set has far more passes than failures. A judge that always guesses pass might be 95% accurate on paper, yet it'll never catch a single failure.
+In the guide's example, the test set has far more passes than failures. A judge that always guesses pass might be 95% accurate on paper, yet it'll never catch a single failure.
 ```
 
 *画面提示*：类别失衡图 + 95% 假绿章警示。
@@ -338,19 +338,19 @@ Once your failure set and aligned graders are ready, change the prompt, switch m
 *画面提示*：同一测试集横向跑不同模型/参数对比。
 
 ## P38
-**朗读意图**：B3b 保留通过样本防回归 + 解释 regression + CI/生产监控 + 合成数据补充
+**朗读意图**：B3b 保留通过样本防回归 + CI 跑检查 & 线上发现新型错误 + 合成数据补充
 
 ```text
-Keep a mix of old failures and passing cases in your test set so you can spot regressions, meaning things that used to work and suddenly broke. OpenAI's guide suggests wiring graders into continuous integration and monitoring production data to catch covered issues early. When a failure mode is still rare, the guide notes synthetic data generation can serve as an extra supplement.
+Keep a mix of old failures and passing cases in your test set so you can spot regressions, meaning things that used to work and suddenly broke. OpenAI's guide suggests running graders in continuous integration and watching live data for new kinds of failures. When a failure mode is still rare, the guide notes synthetic data generation can serve as an extra supplement.
 ```
 
-*画面提示*：混合测试集（旧失败 + 已通过）→ CI 与生产监控 + 合成数据补充。
+*画面提示*：混合测试集（旧失败 + 已通过）→ CI 与线上新错监控 + 合成数据补充。
 
 ## P39
-**朗读意图**：B3b 实用部分收束：提示词和评分器都要迭代，但靠数据不靠猜
+**朗读意图**：B3b 实用部分收束：改动后先复测，有漏项再调评分器（S03-C0208/C0216/C0219）
 
 ```text
-That's the practical payoff. Prompts and graders both need updates as models and edge cases evolve, yet a repeatable evaluation setup lets you respond with data instead of guesswork.
+That's the practical payoff. After a change, run the same checks. If they miss something, refine the graders. That way you respond with data instead of guesswork.
 ```
 
 *画面提示*：红笔圈出收束句。
@@ -374,10 +374,10 @@ Remember the extra guardrail we added to our machine: did it cheat? In AI work, 
 *画面提示*：考卷试图从第三道护栏漏缝钻过去。
 
 ## P42
-**朗读意图**：B4 S04（HN 开发者开源原型）+ 直接引语 4（S04 C574，作者自述）
+**朗读意图**：B4 S04（HN 开发者开源原型，README 注明已知局限）+ 直接引语 4（S04 C574）
 
 ```text
-A developer on Hacker News wanted to see if reward hacking could be detected at runtime from agent trajectories and built an open-source prototype. The developer calls it an early prototype that probably has issues. Describing what it looks for, the developer wrote, "It catches things like sys.exit(0) to fake passing, test rewriting, reference answer copying, and validator patching."
+A developer on Hacker News wanted to see if reward hacking could be detected at runtime from agent trajectories and built an open-source prototype. It's a prototype, and the developer points to known limitations in the README. Describing what it looks for, the developer wrote, "It catches things like sys.exit(0) to fake passing, test rewriting, reference answer copying, and validator patching."
 ```
 
 *画面提示*：贴出 HN 帖子真实剪报（去隐私），红框圈出 C574。
@@ -410,28 +410,28 @@ Another developer on Hacker News shared a personal take from running agents acro
 *画面提示*：贴出 HN 评论真实剪报（去隐私），红框圈出 C769，标明单人经验。
 
 ## P46
-**朗读意图**：B4 S05 隔离建议 + 大白话解释 endpoints
+**朗读意图**：B4 S05 隔离建议：只给 API，不给 API 背后的源码（S05 C764–C765）
 
 ```text
-That developer's personal suggestion is isolation: keep the agent away from the source code of the surface you're grading, and only allow it to use the given endpoints, meaning the narrow interfaces you expose. The goal is to make the honest path the path of least resistance.
+That developer's personal suggestion is isolation: let the agent use an API without giving it the code behind that API. The goal is to make the honest path the path of least resistance.
 ```
 
-*画面提示*：画出隔离围墙，只留窄接口通道（endpoints）。
+*画面提示*：画出隔离围墙，只留 API 通道，遮蔽背后实现代码。
 
 ## P47
-**朗读意图**：B4 无共识标准时留人把关（不重复 95%）
+**朗读意图**：B4 出现分歧时以谁为准核对 + 人工把关（S03-C0241）
 
 ```text
-What if people disagree on what counts as a pass? If your team hasn't defined clear standards, an automated judge can't invent them. OpenAI's guide is clear that trustworthy LLM judges require systematic checks against human experts, so on open-ended judgment work, keeping human review in the loop is a sensible safeguard.
+If people disagree on what counts as a pass, whose judgment will you check it against? OpenAI's guide is clear that trustworthy LLM judges require systematic checks against human experts, so on open-ended judgment work, keeping human review in the loop is a sensible safeguard.
 ```
 
-*画面提示*：右侧双叉出口：无共识走人工把关通道。
+*画面提示*：右侧双叉出口：有分歧走人工把关通道。
 
 ## P48
-**朗读意图**：B5 最小第一步：极简可落地（存错答、写应答、归类、再对齐）
+**朗读意图**：B5 最小第一步：极简可落地（存错答、写应答、若用 LLM 裁判先对照人工标注）
 
 ```text
-Start small. Pick a recurring agent task you run every week. Save a bad reply, write down what it should have said, and group the mistakes you see before building a grader. If you later add an LLM judge, check it against human-labeled examples before trusting its calls.
+Start small. Pick a recurring agent task you run every week. Save a bad reply. Write down what it should have said. If you later add an LLM judge, check it against human-labeled examples before trusting its calls.
 ```
 
 *画面提示*：右下角最小一步卡片。
