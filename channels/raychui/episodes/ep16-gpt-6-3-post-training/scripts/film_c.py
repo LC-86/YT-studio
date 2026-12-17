@@ -126,7 +126,7 @@ def assets():
     W_("die2", 130, 130, f"<div class='a' style='left:13px;top:13px;width:98px;height:98px;border-radius:20px;background:linear-gradient(150deg,#fffdf6,#e6dcc6);border:7px solid {WARM};box-shadow:5px 8px 6px rgba(40,28,14,.32)'></div>" + "".join(f"<div class='a' style='left:{62 + dx * 25 - 9}px;top:{62 + dy * 25 - 9}px;width:18px;height:18px;border-radius:50%;background:{WARM}'></div>" for dx, dy in ((-1, -1), (1, 1))))
     slip("pray", "prompt-and-pray", 56, cls="marker", seed=313, tone="#fff6cf")
     scrib("pray_s", "tweak a prompt, hope nothing broke", 42)
-    slip("recipe", "OpenAI's recipe?", 50, seed=314, icon=True, tp="sage")
+    slip("recipe_slip", "OpenAI's recipe?", 50, seed=314, icon=True, tp="sage")
     slip("oguide", "OpenAI evaluation guide", 46, 620, seed=315, icon=True, tp="kraft")
     for i, (t, cc) in enumerate((("Be helpful.", "#3c352c"), ("Be VERY helpful!!", RED), ("Pls don't break", "#2f5c78"), ("Be helpful??", RED))):
         mini_sheet(f"pc{i}", T(0, 12, "PROMPT", 46, wid=380, align="center") + f"<div class='a' style='left:24px;top:78px;width:332px;height:4px;background:#d98b7c'></div>" + T(0, 100, t, 43, cc, "kalam", 380, "center") + (lines(40, 172, (300,), 26) if i != 2 else ""), 324 + i, w_=380, h=206)
@@ -243,7 +243,7 @@ def play(z, S, keep):
     cam(252.3, 254.9, desk, 700, 1.2)
     ya = desk.put("ya_sheet", 300, 250, w("P20", "own"), "down", .45, rot=-1)
     tr_ = w("P20", "recipe")
-    rc = desk.put("recipe", 60, 60, w("P20", "OpenAI's") - .35, "slide", .35, rot=-2)
+    rc = desk.put("recipe_slip", 60, 60, w("P20", "OpenAI's") - .35, "slide", .35, rot=-2)
     z.walk(256.0, 256.65, desk, 220, "slap", "right")
     rc.to(tr_ + .05, .5, x=-260, y=520, rot=-220, sc=.5, arc=170).to(tr_ + .35, .2, op=0)          # 配方拿不到，先扔开
     tb = w("P20", "borrow")

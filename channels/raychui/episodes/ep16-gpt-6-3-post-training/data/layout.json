@@ -22177,8 +22177,8 @@
     },
     {
      "type": "image",
-     "id": "recipe~310",
-     "src": "episodes/ep16-gpt-6-3-post-training/assets/recipe.png",
+     "id": "recipe_slip~310",
+     "src": "episodes/ep16-gpt-6-3-post-training/assets/recipe_slip.png",
      "x": {
       "keys": [
        {
