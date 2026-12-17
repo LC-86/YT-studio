@@ -31,9 +31,9 @@ def seat_html():
     return chair + sign + svg(300, 506, legs + body + arms + face + hair)
 
 
-def hand_on(st, gx, gy, t, wid=380):
+def hand_on(st, gx, gy, t, wid=380, sc=1.0):
     """表盘上的指针。"""
-    return st.put("ghand", gx + wid / 2 - 12, gy + wid / 2 + 12 - 122, t, "cut", rot=-78, style=dict(transformOrigin="50% 93%"))
+    return st.put("ghand", gx + wid / 2 - 12, gy + wid / 2 + 12 - 122, t, "cut", rot=-78, sc=sc, style=dict(transformOrigin="50% 93%"))
 
 
 def assets():
@@ -94,7 +94,7 @@ def assets():
     scrib("extra", "an extra, not the main set", 46)
     mini_sheet("miss", T(0, 14, "Hi [NAME]", 46, "#3c352c", "kalam", 270, "center") + lines(28, 86, (200, 160, 180), 28), 551, w_=270, h=180)
     word("missw", "MISSED THIS", 52, RED)
-    slip("datan", "RESPOND WITH DATA<br>case 4: fixed, rerun ok", 46, cls="marker", seed=552, tone="#eef7ea", color=GREEN)
+    slip("datan", "RESPOND WITH DATA<br>rerun: [NAME] is caught", 46, cls="marker", seed=552, tone="#eef7ea", color=GREEN)
     scrib("guess", "guesswork", 50)
     W_("reality", 440, 100, f"<div class='a' style='left:8px;top:10px;width:420px;height:72px;background:repeating-linear-gradient(92deg,rgba(255,255,255,.14) 0 3px,transparent 3px 9px),linear-gradient(180deg,#ea5a41,#c93a2e);clip-path:polygon(0 8%,2% 30%,0 48%,2% 70%,0 96%,98% 100%,100% 78%,98% 55%,100% 33%,98% 0);filter:drop-shadow(3px 6px 4px rgba(0,0,0,.4))'></div>" + T(8, 16, "REALITY CHECK", 50, "#fff6e6", wid=420, align="center"))
     W_("rh", 440, 210, board(16, 12, 390, 160, ("#f7b9a6", "#e58a70"), seed=553, edge=8, noise=.4, inner=T(0, 14, "REWARD<br>HACKING", 56, wid=390, align="center")))
@@ -195,13 +195,13 @@ def play(z, S, keep):
         hh = A[n]["h"]
         e = jd.put(n, 390, 594 - hh + 14, h - 1.5 if i else 421.3, "cut" if i == 0 else "up", .3)
         pm = jd.put("pmark", 915, 594 - hh + 40, h, "cut")
-        e.to(max(h - 1.1, 422.2), .85, x=895)
+        e.to(h - 1.1, .85, x=895) if i else e.to(422.4, h - 422.46, x=895)
         sts.to(h - .16, .14, y=594 - hh - 116).to(h + .06, .22, y=190)
         for q, dx in ((e, 0), (pm, 20)):
             q.to(h + .32, .6, x=1390 + dx + i * 12).to(h + .95, .2, dy=-i * 10)
             pile.append(q)
         if i:
-            z.act(h - 1.25, "slap" if i % 2 else "push", "right")
+            z.act(h - (1.4 if i % 2 else 1.3), "slap" if i % 2 else "push", "right")
     z.act(430.0, "shrug", "right")
     qb = jd.put("bigq", 1010, 250, w("P33", "trustworthy"), "stamp", .3, rot=8)
     # ================= P34 19 张过、1 张不过
@@ -210,8 +210,9 @@ def play(z, S, keep):
         e.to(431.3, .5, y=640, op=0).gone(431.9)
     rb.to(431.3, .4, y=336, ease="cubic"), jl.to(431.3, .4, y=253)
     cam(451.0, 452.2, jd, 910, 1.12)
-    jl.to(451.0, .5, x=1010)
-    gx = jd.put("gex", 60, 250, w("P34", "guide's") - .1, "slide", .35, rot=-1.5)
+    jl.to(450.7, .25, op=0).gone(451.0)
+    jl = jd.put("lb_judge", 1010, 253, 451.15, "pop", .3)
+    gx = jd.put("gex", -26, 250, w("P34", "guide's") - .1, "slide", .35, rot=-1.5)
     tm = w("P34", "far")
     z.act(tm - .1, "cheer", "right")
     mini = []
@@ -224,67 +225,68 @@ def play(z, S, keep):
     z.act(ta, "point", "right")
     pms = [jd.put("pm", 290 + (i % 10) * 116 + 34, (i // 10) * 110 + 52, ta + i * .05, "stamp", .2) for i in range(20)]
     t95 = w("P34", "95%")
-    ga = jd.put("g_acc", 430, 270, w("P34", "might") - .35, "pop", .35)
-    gh = hand_on(jd, 430, 270, w("P34", "might") - .1)
+    ga = jd.put("g_acc", 474, 270, w("P34", "might") - .35, "pop", .35)
+    gh = hand_on(jd, 474, 270, w("P34", "might") - .1)
     gh.to(t95 - .05, .7, rot=74).to(t95 + .7, .2, rot=69)
-    n95 = jd.put("n95", 800, 310, t95 + .5, "stamp", .3, rot=-3)
+    n95 = jd.put("n95", 838, 310, t95 + .5, "stamp", .3, rot=-3)
     z.act(440.1, "surprise", "right")
     c0 = jd.put("caught0", 420, 560, w("P34", "never"), "up", .4, rot=-.6)
     r0 = jd.ring(690 - 60 + 4 * 116 * 0 + 64, 154, 66, 58, w("P34", "catch"))
     r1 = jd.ring(994, 616, 50, 44, w("P34", "single"), seed=8)
     # ================= P35 对着专家的标准答案校准
-    x0 = jd.cross(850, 330, w("P35", "mislead"), 130, REDPEN, 17)
-    z.act(w("P35", "mislead") - .1, "slap", "right")
+    x0 = jd.cross(890, 330, w("P35", "mislead"), 130, REDPEN, 17)
+    z.act(w("P35", "mislead") - .1, "shrug", "right")
     away(445.2, gx, ga, gh, n95, x0, c0, r0, r1, gap=.03, dy=-560)
     away(445.35, *mini, *pms, gap=.008, dy=-420)
     tg = w("P35", "gold")
-    z.walk(446.6, 447.2, jd, 300, "push", "right")
+    z.walk(446.6, 447.2, jd, 300, "present", "right")
     gt = jd.put("gold_t", 420, -14, tg, "stamp", .3)
     gs = [jd.put(f"gold{i}", 420 + i * 200, 130, tg + .25 + i * .2, "left", .45, rot=(-2, 1, -1)[i]) for i in range(3)]
     gl = jd.put("gold_s", 760, 2, w("P35", "labeled"), "wipe", .8)
     z.act(w("P35", "human"), "point", "right")
-    z.walk(451.0, 452.0, jd, 1000, "push", "right")
+    z.walk(451.0, 452.0, jd, 1000, "present", "right")
     jp = jd.put("jprompt", 1362, 20, w("P35", "Show"), "down", .45, rot=1)
+    jgold = []
     for i, (n, k) in enumerate((("gold0", "pass"), ("gold1", "fail"))):
-        e = jd.put(n, 420 + i * 200, 130, w("P35", k) - .35, "cut", rot=-1)
-        e.to(w("P35", k) - .35, .65, x=1462, y=(112, 262)[i], sc=.62, arc=60)
-    z.walk(454.2, 455.0, jd, 320, "point", "right")
+        jgold.append(jd.put(n, 1462, (120, 268)[i], w("P35", k) - .1, "slide", .35, rot=-1, sc=.56))
+    z.walk(454.1, 454.5, jd, 1122, "point", "left")          # 先站到右边，验证集再摆出来，不从它前面走
     dim(454.4, .4, gt, *gs, gl)
-    vt = jd.put("val_t", 420, 306, w("P35", "disagreements") - .6, "wipe", .4)
+    vt = jd.put("val_t", 380, 306, w("P35", "disagreements") - .6, "wipe", .4)
     truth, said = (1, 0, 1, 1, 0), (1, 1, 1, 0, 0)
     vs, vm, vr = [], [], []
     for i in range(5):
         t = w("P35", "disagreements") - .4 + i * .08
-        vs.append(jd.put(f"vs{truth[i]}", 420 + i * 138, 372, t, "up", .3))
-        vm.append(jd.put(f"vm{said[i]}", 420 + i * 138 + 66, 372 + 70, t + .3, "stamp", .2))
+        vs.append(jd.put(f"vs{truth[i]}", 380 + i * 132, 372, t, "up", .3))
+        vm.append(jd.put(f"vm{said[i]}", 380 + i * 132 + 66, 372 + 70, t + .3, "stamp", .2))
         if truth[i] != said[i]:
-            vr.append(jd.ring(420 + i * 138 + 78, 476, 76, 48, w("P35", "disagreements") + .45 + len(vr) * .5, seed=6 + i))
+            vr.append(jd.ring(380 + i * 132 + 78, 476, 76, 48, w("P35", "disagreements") + .45 + len(vr) * .5, seed=6 + i))
     tt = w("P35", "tune")
-    z.walk(456.5, 457.1, jd, 1080, "push", "right")
+    z.act(456.9, "push", "right")
     dl = jd.put("jdial", 1210, 577, 431.8, "pop", .3)
     dl.to(tt, .45, rot=110).to(tt + .55, .45, rot=200)
     rb.to(tt + .1, .15, rot=2).to(tt + .3, .2, rot=0)
     for i in (1, 3):
         vm[i].to(458.0, .15, op=0)
-        jd.put(f"vm{truth[i]}", 420 + i * 138 + 66, 442, 458.1 + i * .1, "stamp", .2).gone(458.75)
+        jd.put(f"vm{truth[i]}", 380 + i * 132 + 66, 442, 458.1 + i * .1, "stamp", .2).away(458.38, dy=-560, d=.45)
     for r_ in vr:
-        r_.dim(458.3, 0)
-    z.walk(458.5, 459.2, jd, 130, "push", "right")
-    away(458.7, vt, *vs, *vm, gap=.02, dy=-560)
+        r_.dim(458.2, 0, .2)
+    z.walk(458.5, 459.35, jd, 130, "push", "right")
+    away(458.28, vt, *vs, *vm, gap=.01, dy=-560, d=.45)
     env = jd.put("envelope", 190, 474, 459.0, "left", .3)
     g = z.glide(w("P35", "final"), w("P35", "final") + 1.1, jd, 430, "right")
     env.follow("x", [(a, 190 + v) for a, v in g])
     nt = jd.put("nevert", 480, 440, w("P35", "never"), "stamp", .3, rot=-4)
-    z.act(w("P35", "never") - .1, "slap", "right")
+    z.act(w("P35", "never") - .28, "slap", "right")
     rc = jd.put("repcard", 500, 520, w("P35", "report") - .25, "cut")
     jd.els.remove(rc), jd.els.insert(jd.els.index(env), rc)
-    rc.to(w("P35", "report") - .25, .7, y=210)
+    rc.to(w("P35", "report") - .25, .6, y=336)
+    away(w("P35", "report") - .2, jp, *jgold, gt, *gs, gl, gap=.02, dy=-420)          # 成绩单抽出来，提示纸和金标准一起收走
     z.act(w("P35", "report"), "cheer", "right")
     # ================= P36 两边都看
-    rc.to(464.3, .4, y=292)
-    away(464.2, gt, *gs, gl, gap=.02, dy=-420)
-    g1, g2 = jd.put("g_fail", 340, -30, w("P36", "both") - .3, "pop", .35), jd.put("g_pass", 790, -30, w("P36", "both"), "pop", .35)
-    h1, h2 = hand_on(jd, 340, -30, w("P36", "both"), 420), hand_on(jd, 790, -30, w("P36", "both") + .25, 420)
+    GS = 1.3                                        # 两只表占满上半屏
+    jl.to(464.2, .2, op=0)
+    g1, g2 = jd.put("g_fail", 400, -2, w("P36", "both") - .3, "pop", .35, sc=GS), jd.put("g_pass", 1010, -2, w("P36", "both"), "pop", .35, sc=GS)
+    h1, h2 = (hand_on(jd, x, -2 + 72 * (GS - 1), t, 420, GS) for x, t in ((400, w("P36", "both")), (1010, w("P36", "both") + .25)))
     z.act(464.6, "point", "right")
     h1.to(w("P36", "catches"), .8, rot=52).to(w("P36", "catches") + .85, .2, rot=46)
     z.walk(468.4, 469.0, jd, 985, "present", "right")
@@ -311,35 +313,36 @@ def play(z, S, keep):
     ks = (("prompt", 0), ("switch", 1), ("parameters", 2))
     ta_ = [desk.put(f"ta{i}", 60, 0 + i * 112, 474.0 + i * .12, "left", .35) for i in range(3)]
     tb = []
-    z.walk(474.15, 474.6, desk, 530, "push", "left")
+    z.walk(474.15, 474.6, desk, 530, "point", "left")
     for i, (k, _) in enumerate(ks):
         t = w("P37", k)
         tb.append(desk.put(f"tb{i}", 60, 0 + i * 112, t + .1, "stamp", .28, rot=(-1.5, 1, -1)[i]))
         ta_[i].gone(t + .2)
-        z.act(t - .02, "slap" if i % 2 else "push", "left")
+        z.act(t - .02, "present" if i % 2 else "point", "left")
     tp = w("P37", "same") - .05
-    z.walk(477.25, tp - .12, desk, 1352, "push", "left")
+    behind(477.25, tp - .25)
+    z.walk(477.15, tp - .2, desk, 1352, "push", "left")
     cam(477.2, 478.6, desk, 860, 1.15)
     press(tp)
     rollers([(tp, 484.2, 1)]), mshake([(tp, 482.6, 1.1)])
     dome((tp, "amber"), (484.4, "off"))
     needle((tp, 0), *waver(tp + .1, 484.2), (484.4, 0))
-    lamp(0, (tp + .1, "amber"), (tp + .8, "green"), (484.4, "off"))
-    lamp(1, (tp + .9, "amber"), (tp + 1.9, "green"), (484.4, "off"))
+    lamp(0, (tp + .1, "amber"), (484.4, "off"))          # 整摞题有对有错，机器只亮黄灯表示在跑；对错看右边两列
+    lamp(1, (tp + .9, "amber"), (484.4, "off"))
     beam(0, "amber", tp + .05, tp + .8), beam(1, "amber", tp + .9, tp + 1.9)
     for i in range(4):
-        feed("jr_bad" if i % 2 else "jr_blank", tp + i * .9, (tp + i * .9, -200), (tp + i * .9 + .6, 60), (tp + i * .9 + 1.1, 190), (tp + i * .9 + 1.7, 470))
+        feed("ttable", tp + i * .9, (tp + i * .9, -200), (tp + i * .9 + .6, 60), (tp + i * .9 + 1.1, 190), (tp + i * .9 + 1.7, 470))
     away(tp + .3, *tb, gap=.06, dy=-420)
     # 两次结果并排
     A_, B_ = (1, 0, 1, 0, 0), (1, 1, 1, 0, 1)
     tc = w("P37", "changed") - .35
-    z.walk(tp + .5, tc + .35, desk, 700, "point", "left")
+    behind(tp + .54, tc + .33)
+    z.walk(tp + .5, tc + .35, desk, 690, "point", "left")
     ca = desk.group("runA", 0, 20, 320, 480, [el("colA", 0, 0), *[el("rtick" if v else "rcross", 200, 96 + i * 68) for i, v in enumerate(A_)]], tc - .3, "left", .45)
-    cb = desk.group("runB", 60, 60, 320, 480, [el("colB", 0, 0), *[el("rtick" if v else "rcross", 200, 96 + i * 68, w("P37", "changed") + .35 + i * .3, "stamp", .22) for i, v in enumerate(B_)]], tc + .1, "right", .5, rot=2)
+    cb = desk.group("runB", 325, 20, 320, 480, [el("colB", 0, 0), *[el("rtick" if v else "rcross", 200, 96 + i * 68, w("P37", "changed") + .35 + i * .3, "stamp", .22) for i, v in enumerate(B_)]], tc + .1, "right", .5)
     ts = w("P37", "side")
-    z.walk(ts - .55, ts - .1, desk, 560, "push", "left")
-    cb.to(ts - .9, .6, x=345, y=20, rot=0, arc=20) if False else cb.to(ts, .6, x=325, y=20, rot=0)
-    z.walk(ts + .1, ts + .6, desk, 745, "point", "left")
+    z.act(ts - .1, "present", "left")
+    z.act(ts + .9, "point", "left")
     cam(ts + .2, ts + 1.4, desk, 640, 1.2)
     tbst = w("P37", "best")
     rb_ = desk.box(327, 24, 627, 474, tbst, "#2f9a55", 10, seed=66)
@@ -349,31 +352,34 @@ def play(z, S, keep):
     away(487.75, ca, cb, rb_, bw, gap=.04)
     of = desk.put("of", -60, 20, 488.15, "slide", .3, rot=-2)
     pc = desk.put("pc", 370, 20, w("P38", "passing") - .6, "slide", .3, rot=2)
-    z.walk(488.0, 488.6, desk, 330, "push", "left")
-    L_ = [desk.put(f"bad{i}", -60 + i * 22, 130 + i * 40, 488.35 + i * .12, "left", .35, rot=(-4, 2, 5)[i]) for i in range(3)]
-    R_ = [desk.put(n, 440 + i * 26, 130 + i * 40, w("P38", "passing") - .4 + i * .12, "down", .35, rot=(3, -2, 4)[i]) for i, n in enumerate(("jh_ok", "gold0", "gold2"))]
-    z.act(489.9, "push", "right")
+    z.walk(488.0, 488.4, desk, 766, "present", "left")
+    L_ = [desk.put(f"bad{i}", -60 + i * 22, 290 + i * 34, 488.35 + i * .12, "left", .35, rot=(-4, 2, 5)[i]) for i in range(3)]
+    R_ = [desk.put(n, 380 + i * 26, 290 + i * 34, w("P38", "passing") - .4 + i * .12, "down", .35, rot=(3, -2, 4)[i]) for i, n in enumerate(("jh_ok", "gold0", "gold2"))]
     tmx = w("P38", "your") - .1
-    for i, e in enumerate(x for p in zip(L_, R_) for x in p):
-        e.to(tmx + i * .1, .5, x=180 + i * 10, y=120 + i * 12, rot=(i % 3 - 1) * 3, arc=50)
-    z.act(tmx, "cheer", "left")
+    z.act(tmx - .4, "push", "left")
+    g = z.glide(tmx - .15, tmx + .75, desk, 766 - 240, "left")          # 把通过的那一摞推过去，和老失败叠在一起
+    for e in R_:
+        x1 = e.now["x"]
+        e.follow("x", [(a, x1 + v) for a, v in g])
+    z.act(tmx + .95, "cheer", "left")
     tr = w("P38", "regressions")
-    z.walk(tr - .7, tr - .2, desk, 120, "push", "right")
+    z.walk(tr - .6, tr - .1, desk, 786, "present", "left")
     away(tr - .35, of, pc, gap=.04, dy=-300)
     for e in (*L_, *R_):
-        e.to(tr - .25, .5, dx=-230, dy=60, op=.45)
+        e.to(tr - .25, .4, op=.3, ease="linear")
     ok = desk.put("wasok", 330, 40, tr, "pop", .35)
     k1 = desk.tick(640, 210, w("P38", "used"), 1.6)
-    z.act(w("P38", "used") - .1, "point", "right")
+    z.act(w("P38", "used") - .1, "point", "left")
     tb_ = w("P38", "suddenly")
     ok.to(tb_, .1, rot=3).to(tb_ + .12, .1, rot=-3).to(tb_ + .25, .1, rot=1)
     k1.to(tb_, .15, op=0)
     k2 = desk.cross(630, 200, tb_ + .25, 80, REDPEN, 14)
     rg = desk.put("regr", 230, 370, w("P38", "broke"), "stamp", .3, rot=-3)
-    z.act(tb_, "surprise", "right")
+    z.act(tb_, "surprise", "left")
     # 每次改动都自动跑
     tci = w("P38", "continuous") - .2
-    z.walk(497.1, tci - .15, desk, 1352, "push", "left")
+    behind(497.16, tci - .25)
+    z.walk(497.1, tci - .2, desk, 1352, "push", "left")
     cam(497.0, 498.6, desk, 860, 1.15)
     ci = desk.put("ci", 150, 60, tci + .1, "stamp", .3, rot=-1)
     ci.away(500.3)
@@ -381,71 +387,75 @@ def play(z, S, keep):
     rollers([(tci, 503.0, 1)]), mshake([(tci, 500.4, 1.1)])
     dome((tci, "amber"), (503.0, "off"))
     needle((tci, 0), *waver(tci + .1, 502.8), (503, 0))
-    for i, e in enumerate((*L_, *R_)):
-        e.to(tci + .1 + i * .18, .6, x=760, y=250, op=1, sc=.7, arc=40).gone(tci + .72 + i * .18)
-    away(tci + .05, ok, k2, rg, gap=.03, dy=-560)
+    for i in range(4):          # 按一下，混好的那一摞从进卷口一张张过
+        t = tci + .1 + i * 1.0
+        feed("ttable", t, (t, -200), (t + .6, 60), (t + 1.1, 190), (t + 1.7, 470))
+    away(tci + .05, *L_, *R_, ok, k2, rg, gap=.02, dy=-560)
     lamp(0, (tci + .2, "amber"), (503, "off")), beam(0, "amber", tci + .1, 502.8)
     # 线上日志
     tl = w("P38", "live")
+    behind(499.6, tl - .2)
     z.walk(499.55, tl - .05, desk, 190, "push", "right")
     cam(499.6, 501.0, desk, 640, 1.15)
     lv = desk.put("live", 262, 400, tl - .1, "left", .25)
     lw = desk.put("livew", 60, 300, tl, "wipe", .4)
     g = z.glide(tl + .25, tl + 1.5, desk, 430, "right")
     lv.follow("x", [(a, 262 + v) for a, v in g])
-    cd = desk.put("rarec", 900, 420, 502.0, "cut", sc=.5)
-    lv.to(502.1, .3, dy=-20).to(502.5, .3, dy=20)
-    cd.gone(502.01)
-    z.walk(503.1, 503.8, desk, 60, "push", "right")
+    z.walk(503.1, 503.8, desk, 60, "present", "right")
     away(503.1, lv, lw, gap=.05, dy=-560)
     ra = desk.put("rarec", 120, 165, w("P38", "failure") - .1, "right", .45)
     rt = desk.put("raret", 150, 84, w("P38", "rare"), "stamp", .3, rot=-5)
     tsy = w("P38", "synthetic")
-    z.act(tsy - .1, "slap", "right")
-    sy = [desk.put("synth", 120, 165, tsy + i * .25, "cut") for i in range(3)]
-    for i, e in enumerate(sy):
-        e.to(tsy + i * .25, .55, x=(380, 230, 460)[i], y=(80, 290, 270)[i], rot=(4, -3, 5)[i], arc=40)
+    z.act(tsy - .1, "cheer", "right")
+    sy = [desk.put("synth", (410, 196, 462)[i], (84, 356, 300)[i], tsy + i * .25, "pop", .3, rot=(4, -3, 5)[i]) for i in range(3)]
     xt = desk.put("extra", 170, 4, w("P38", "extra"), "wipe", .6)
     # ================= P39 漏了就修关卡
-    z.walk(509.2, 509.8, desk, 500, "push", "left")
+    z.walk(509.2, 509.8, desk, 500, "point", "left")
     away(509.35, ra, rt, *sy, xt, gap=.03)
     a0 = desk.put("tb0", 60, 20, 510.0, "left", .35)
     tc_ = w("P39", "change")
-    z.act(tc_ - .1, "slap", "left")
+    z.act(tc_ - .1, "present", "left")
     a1 = desk.put("tc0", 60, 20, tc_, "stamp", .3, rot=-1.5)
     a0.gone(tc_ + .1)
     tp = w("P39", "same") + .1
-    z.walk(tc_ + .1, tp - .1, desk, 1352, "push", "left")
+    behind(tc_ + .1, tp - .25)
+    z.walk(tc_ + .05, tp - .2, desk, 1352, "push", "left")
     cam(tc_ + .1, tp + .2, desk, 860, 1.15)
     press(tp)
-    rollers([(tp, 514.0, 1)]), mshake([(tp, 513.4, 1.2)])
+    rollers([(tp, 515.2, 1)]), mshake([(tp, 513.4, 1.2)])
+    # 第一遍：没填姓名的信混过去了，全绿 —— 漏检
     dome((tp, "amber"), (tp + .95, "green"))
     needle((tp, 0), *waver(tp + .05, tp + .9), (tp + .95, 60))
     lamp(0, (tp + .05, "amber"), (tp + .4, "green")), lamp(1, (tp + .45, "amber"), (tp + .85, "green"))
     feed("jr_blank", tp, (tp, -200), (tp + .4, 60), (tp + .85, 190), (tp + 1.1, 470))
+    behind(tp + .36, 513.86)
+    z.walk(tp + .32, 513.84, desk, 702, "point", "left")          # 从机器后面绕到书堆这一侧
     tms = w("P39", "miss")
+    MX, MY = 300, 300
     ms = desk.put("miss", 700, 480, tms - .1, "cut")
     desk.els.remove(ms), desk.els.insert(0, ms)
-    ms.to(tms - .1, .5, x=440, y=330, rot=-3)
-    mr = desk.ring(590, 372, 150, 46, tms + .35)
-    mw = desk.put("missw", 300, 240, tms + .5, "stamp", .3, rot=-2)
+    ms.to(tms - .1, .5, x=MX, y=MY, rot=-3)
+    mr = desk.ring(MX + 190, MY + 46, 92, 42, tms + .35)          # 红圈圈住没填的 [NAME]
+    mw = desk.put("missw", MX - 60, MY - 90, tms + .5, "stamp", .3, rot=-2)
+    # 补检查：胶带贴在管占位符的第一关，同一封信再过一次，这次抓住
     tf = w("P39", "refine")
-    z.walk(tms + .3, tf - .05, desk, 860, "push", "right")
-    dome((tf, "amber")), lamp(1, (tf, "amber")), needle((tf, 0))
-    mkeys("gate2", "rotate", [(tf - .5, 0), (tf - .3, 2.4), (tf, 2.4), (tf + .25, -1), (tf + .45, 0)])
-    onmachine("tape_new", 3, 372, tf + .4, "stamp", .2, rot=-48)
-    z.act(tf + .7, "slap", "right")
-    onmachine("tape_new", 404, 360, tf + .85, "stamp", .2, rot=40)
-    lamp(1, (tf + 1.2, "green")), dome((tf + 1.2, "green")), needle((tf + 1.2, 58))
-    ms.to(tf + .9, .4, op=.35), mr.dim(tf + .9, .35), mw.dim(tf + .9, .35)
+    z.act(tf - .34, "cheer", "right")
+    mkeys("gate1", "rotate", [(tf - .5, 0), (tf + .04, 0), (tf + .1, -1.4), (tf + .22, .8), (tf + .34, 0)])
+    onmachine("tape_new", -17, 300, tf + .04, "stamp", .2, rot=-48)
+    lamp(0, (tf - .05, "off"), (tf + .35, "amber"), (tf + .95, "red")), lamp(1, (tf - .05, "off"))
+    dome((tf - .05, "off"), (tf + .35, "amber"), (tf + .95, "red")), needle((tf - .05, None), (tf + .1, 0), (tf + .95, 0), (tf + 1.07, -68), (tf + 1.2, -60))
+    feed("jr_blank", tf + .2, (tf + .2, -200), (tf + .6, 60), (516.5, 60), (516.75, -200))
+    beam(0, "amber", tf + .4, tf + .95)
+    mw.to(tf + .5, .2, op=0, ease="linear").gone(tf + .72)
+    z.act(tf + .75, "point", "left")
+    xn = desk.cross(MX + 150, MY + 8, tf + 1.02, 76, REDPEN, 15)
     td = w("P39", "data")
-    z.walk(515.6, 516.3, desk, 420, "present", "left")
-    cam(515.5, 516.9, desk, 640, 1.15)
-    away(515.6, ms, mr, mw, a1, gap=.04)
-    dn = desk.put("datan", 60, 20, td, "slide", .35, rot=-1)
-    dd = desk.put("die", -80, 470, td + .5, "pop", .3, rot=12)
-    gw = desk.put("guess", 40, 500, w("P39", "guesswork") - .3, "wipe", .3)
-    dx = desk.cross(-70, 480, w("P39", "guesswork") + .05, 106, REDPEN, 15)
+    z.act(td - .1, "present", "left")
+    away(516.3, ms, mr, xn, a1, gap=0)
+    dn = desk.put("datan", 44, 20, td, "slide", .35, rot=-1)
+    dd = desk.put("die", 70, 440, td + .5, "pop", .3, rot=12)
+    gw = desk.put("guess", 36, 590, w("P39", "guesswork") - .3, "wipe", .3)
+    dx = desk.cross(80, 450, w("P39", "guesswork") + .05, 106, REDPEN, 15)
     # ================= P40 变脸
     tw = w("P40", "wrong")
     z.walk(518.5, 519.1, desk, 690, "point", "right")
@@ -455,14 +465,14 @@ def play(z, S, keep):
     mshake([(tw, tw + 1.2, 4)])
     z.act(tw + .1, "surprise", "right")
     desk.put("reality", 216, 26, w("P40", "reality"), "stamp", .3, rot=-4).gone(560)
-    z.act(w("P40", "reality") - .08, "slap", "right")
+    z.act(w("P40", "reality") - .08, "point", "left")
     # ================= P41 第三关：刷分
     z.act(523.2, "point", "right")
     cam(523.5, 525.4, desk, 900, 1.2)
     lamp(0, (523.4, "off")), lamp(1, (523.4, "off"))
     lamp(2, (w("P41", "cheat"), "amber"), (w("P41", "cheat") + .5, "off"), (w("P41", "cheat") + .8, "amber"), (w("P41", "cheat") + 1.2, "off"), (w("P41", "cheat") + 1.5, "amber"))
     beam(2, "amber", w("P41", "cheat"), 531)
-    z.act(526.6, "push", "right")
+    z.act(526.6, "present", "right")
     rh = desk.put("rh", 318, 150, w("P41", "reward"), "stamp", .3, rot=-2)
     z.act(w("P41", "reward") - .1, "present", "left")
     ch = desk.put("cheat", 1310, 120, w("P41", "agent") - .9, "right", .5)
@@ -482,7 +492,7 @@ def play(z, S, keep):
         e.gone(560)
 
     # ================= P42 一位开发者的原型
-    z.walk(534.95, 536.35, hack, 405, "slap", "right")
+    z.walk(534.95, 536.35, hack, 405, "present", "right")
     cam(535, 536.5, hack, 800, 1.15)
     pr = hack.put("proto", 20, 10, 536.35, "slide", .4, rot=-2)
     tra = hack.put("trace2", 500, 188, 535.3, "cut")          # 运行记录先在桌上，小炸一到就有东西看
@@ -492,8 +502,8 @@ def play(z, S, keep):
     rt = hack.ring(500 + 22 + 540 + 121, 188 + 115, 136, 62, w("P42", "trajectories"))
     os_ = hack.put("osrc", 60, 190, w("P42", "open-source"), "stamp", .3, rot=2)
     z.walk(543.3, 544.6, hack, 385, "point", "left")
-    li = hack.put("limits", -20, 268, w("P42", "limitations"), "stamp", .3, rot=-2)
-    z.act(w("P42", "limitations") - .1, "slap", "left")
+    li = hack.put("limits", -20, 308, w("P42", "limitations"), "stamp", .3, rot=-2)
+    z.act(w("P42", "limitations") - .1, "present", "left")
     hq = hack.put("bigq", 1010, 20, w("P42", "reward"), "stamp", .3, rot=6)
     away(548.4, tra, rt, hq, gap=.04)
     q4 = hack.put("q_cl04", 620, -56, w("P42", "wrote") - .6, "down", .5, rot=.4)
@@ -502,10 +512,10 @@ def play(z, S, keep):
     tr4 = []
     for i, k in enumerate(("sys.exit(0)", "rewriting", "copying", "validator")):
         tr4.append(hack.put(f"trick{i}", 480 + i * 284, 400, w("P42", k), "stamp", .3, rot=(-2, 1.5, -1, 2)[i]))
-        z.act(w("P42", k) - .1, ("push", "point")[i % 2], "right")
+        z.act(w("P42", k) - .1, ("present", "point")[i % 2], "right")
     # ================= P43 绿灯不等于修好
     away(557.75, q4, r4, *tr4, pr, os_, li, gap=.03, d=.4)
-    z.walk(557.8, 558.2, hack, 210, "push", "right")
+    z.walk(557.8, 558.2, hack, 210, "present", "right")
     hs = hack.add(E(dict(type="frames", id=_id("roofslip"), src=A["roofslip"]["src"], fps=24, count=30, width=444, height=384, x=300, y=40, clock=dict(start=w("P43", "broken"), end=w("P43", "broken") + 1.26)), 557.95, "left", .4))
     pb = hack.put("pmark_b", 360, 250, w("P43", "pass") + .05, "stamp", .28)
     z.act(w("P43", "broken") - .1, "surprise", "right")
@@ -526,7 +536,7 @@ def play(z, S, keep):
     tgr = w("P43", "green")
     gl_ = hack.put("glamp_off", 950, 230, tgr - .9, "pop", .3, src=dict(steps=[dict(t=0, v=A["glamp_off"]["src"]), dict(t=round(tgr - .35, 3), v=A["glamp_green"]["src"])]))
     xg = hack.cross(1100, 392, tgr + .12, 130, REDPEN, 18)
-    z.act(tgr, "slap", "right")
+    z.act(tgr, "shrug", "right")
     mn = hack.put("means0", 965, 600, w("P43", "means"), "wipe", .4)
 
     for e in (gl_, xg, mn, ct):
@@ -541,7 +551,10 @@ def play(z, S, keep):
     mz = api.put("mazda2", 20, 0, w("P44", "Mazda") - .5, "slide", .4, rot=-1)
     z.walk(572.9, 573.6, api, 190, "present", "right")
     ts = w("P44", "surrogate")
-    gn.to(576.6, .7, x=20, y=130), nh.to(576.6, .7, dx=-660, dy=70)
+    gn.to(576.4, .2, op=0).gone(576.62), nh.to(576.4, .2, op=0).gone(576.62)          # 表收走，在左边重新立起来，给替身让位
+    gn = api.put("g_narrow", 20, 130, 576.75, "pop", .35)
+    nh = hand_on(api, 20, 130, 576.95, 420)
+    nh.to(576.96, .02, rot=58)
     z.walk(576.5, 577.2, api, 560, "push", "right")
     sg = api.put("surro", 640, 300, ts - .5, "down", .45)
     ck = api.put("crack", 1000, 400, w("P44", "errors") - 1.1, "wipe", .4)
@@ -572,7 +585,7 @@ def play(z, S, keep):
         for i, e in enumerate(ag):
             e.to(588.0 + k * .5 + i * .12, .2, dy=-12).to(588.22 + k * .5 + i * .12, .2, dy=12)
     op = api.put("onep", 480, 40, w("P45", "single"), "stamp", .3, rot=-2)
-    z.act(w("P45", "single") - .1, "slap", "right")
+    z.act(w("P45", "single") - .1, "cheer", "right")
     cs = api.put("ctrl", 520, 210, w("P45", "controlled") - .4, "wipe", .4)
     cx = api.strike(530, 258, 1080, 250, w("P45", "study"), 9)
     tr_ = w("P45", "reward")
@@ -602,7 +615,7 @@ def play(z, S, keep):
     ag[1].to(603.3, .25, op=0).gone(603.6)
     wk = api.put("agent", -20, 330, 603.5, "left", .45)
     gc = api.put("gcode", 1010, 60, w("P46", "personal"), "right", .5)
-    z.walk(603.1, 604.4, api, 660, "push", "right")
+    z.walk(603.1, 604.4, api, 694, "present", "right")
     ti = w("P46", "isolation")
     wl = api.put("wall", 800, 60, ti - .2, "up", .55)
     z.act(ti - .2, "slap", "right")
@@ -621,7 +634,9 @@ def play(z, S, keep):
     z.walk(w("P46", "goal"), tcl - .25, api, 345, "push", "right")
     g = z.glide(tcl, tcl + .9, api, 700, "right")
     for i, e in enumerate(cr):
-        e.to(tcl + .1 + i * .22, .45, x=900 + i * 50, y=700, rot=240, op=0, arc=60)
+        x1 = e.now["x"]
+        scoop(e, g, x1, 345 + 45, i * 46)          # 手往前推，纸团一个挨一个堆到手前面
+        e.to(tcl + .75, .2, op=0, ease="linear")
     sw_ = api.put("shortw", 270, 20, w("P46", "path", 2) - .3, "wipe", .3)
     sl = api.pen([(580, 62), (690, 10), (800, -16), (970, 20)], w("P46", "path", 2) - .1, .35, REDPEN, 9, seed=16)
     tl = w("P46", "least")
@@ -650,26 +665,28 @@ def play(z, S, keep):
     m2 = [light.put("rtick" if X[i] else "rcross", 436, 226 + i * 74, w("P47", "systematic") + i * .42, "stamp", .22, sc=.9) for i in range(4)]
     rr = light.ring(410, 330, 130, 40, w("P47", "human") , seed=7)
     tce = w("P47", "experts") - .2
-    z.walk(tce - 1.1, tce - .1, light, 1165, "push", "left")
     cam(tce - 1.0, tce + .1, light, 420, 1.15)
     jg.to(tce - 1.25, .25, op=0, ease="linear").gone(tce - .98)          # 裁判先退场，小炸再走过去
-    chr_ = light.put("seat", 790, 196, tce - .35, "right", .3)
-    g = z.glide(tce, tce + 1.1, light, 1015, "left")
+    OVER.append((light, tce - 1.12, tce - .3, [cp, *m1, *m2, rr]))          # 从对照表后面走过去，不挡字
+    z.walk(tce - 1.1, tce - .1, light, 1165, "push", "left")
+    chr_ = light.put("seat", 790, 196, tce - .05, "slide", .25)          # 人站定了，椅子才落到手边
+    g = z.glide(tce + .25, tce + 1.25, light, 1015, "left")
     chr_.follow("x", [(a, 790 + v) for a, v in g])
+    z.act(tce + 1.4, "point", "left")
     dk = light.put("dlamp_off", 690, -40, w("P47", "open-ended"), "down", .4, src=dict(steps=[dict(t=0, v=A["dlamp_off"]["src"]), dict(t=w("P47", "human", 2), v=A["dlamp_on"]["src"])]))
     z.act(w("P47", "human", 2) - .1, "present", "left")
     so = light.put("signoff", 190, 40, w("P47", "safeguard") - .1, "stamp", .3)
     # ================= P48 从一件每周的小事开始
-    z.walk(631.4, 632.4, light, 20, "push", "right")
+    z.walk(631.5, 632.4, light, 20, "present", "right")
     cam(631.5, 633.0, light, 380, 1.2)
-    away(631.3, cp, *m1, *m2, rr, so, gap=.015, dy=-620)
-    dk.away(631.4, dy=-320), chr_.dim(631.6, .4)
+    away(631.3, cp, *m1, *m2, rr, so, gap=0, dy=-620)
+    dk.away(631.3, dy=-320), chr_.to(631.22, .25, op=0, ease="linear").gone(631.5)          # 椅子先退淡，小炸再走过去
     sm = light.put("smallw", 90, -10, w("P48", "Start"), "slide", .35, rot=-1)
     wk_ = light.put("week", 90, 120, w("P48", "recurring") - .1, "down", .4, rot=-.6)
     z.act(w("P48", "recurring") - .1, "point", "right")
     wt = light.tick(330, 124, w("P48", "week"), 1.3)
     tb1 = w("P48", "bad")
-    z.act(tb1 - .1, "push", "right")
+    z.act(tb1 - .1, "present", "right")
     bd = light.put("bad0", 110, 290, tb1, "left", .45, rot=-2)
     sc_ = light.put("shouldc", 400, 270, w("P48", "Write"), "wipe", .5)
     z.walk(636.7, 637.4, light, 930, "point", "left")
@@ -678,7 +695,6 @@ def play(z, S, keep):
     s_1 = light.put("sh1", 440, 420, w("P48", "have") + .3, "wipe", .5)
     z.walk(639.0, 639.7, light, 20, "present", "right")
     tj = w("P48", "LLM")
-    away(636.0, chr_, gap=.03, dx=420, dy=0)
     jg2 = light.put("judge", 882, 340, tj, "right", .5)
     js = light.put("js2", 560, 548, w("P48", "check"), "slide", .35, rot=-1)
     hs_ = light.put("hs2", 120, 548, w("P48", "human-labeled"), "slide", .35, rot=1)
@@ -689,23 +705,22 @@ def play(z, S, keep):
     away(644.9, sm, wk_, wt, bd, sc_, s_0, s_1, js, hs_, el_, ok_, gap=.02)
     jg2.to(645.0, .5, dx=420, op=0).gone(645.55)
     qc = light.put("qcard", 10, -20, w("P49", "Before") + .25, "pop", .35)
-    z.act(645.5, "push", "right")
+    z.act(645.5, "present", "right")
     q0 = light.put("qc0", 40, 70, w("P49", "can"), "wipe", 1.0)
     q1 = light.put("qc1", 40, 150, w("P49", "have"), "wipe", 1.0)
     z.act(w("P49", "can"), "point", "right")
     kA = light.tick(700, 60, w("P49", "cleanly") + .25, 1.3)
     kB = light.tick(700, 144, w("P49", "shortcuts") + .3, 1.3)
     ty = w("P49", "yes")
-    sA = light.put("ans_s", 160, 330, 650.2, "pop", .4, rot=-2)
-    sB = light.put("ans_s", 430, 330, 650.35, "pop", .4, rot=2)
-    z.walk(651.9, 652.6, light, 130 + 80, "push", "left") if False else z.act(ty - .1, "push", "right")
+    sA = light.put("ans_s", -300, 408, 650.2, "pop", .4, rot=-2)
+    sB = light.put("ans_s", 430, 408, 650.35, "pop", .4, rot=2)
+    z.act(ty - .1, "point", "left")
     yw = light.put("yesw", -390, 262, ty, "slide", .35, rot=-1)
-    sA.to(ty + .2, .8, x=-300, y=408, arc=70)
     light.put("seat", 872, 196, 652.4, "right", .5)
     tn = w("P49", "not")
     z.walk(tn - .9, tn - .1, light, 350, "push", "right")
-    z.glide(tn, tn + 1.0, light, 468, "right")
-    sB.to(tn, 1.0, x=548, y=408)
+    g = z.glide(tn, tn + 1.0, light, 468, "right")
+    sB.follow("x", [(a, 430 + v) for a, v in g])
     nw = light.put("now", 420, 262, tn + .2, "slide", .35, rot=1)
 
     # ================= P50 回到牌子和摊开的纸
@@ -713,14 +728,15 @@ def play(z, S, keep):
     cam(657.1, 658.7, desk, 1690, 1.15)
     away(657.1, qc, q0, q1, kA, kB, yw, sA, nw, sB, gap=.02, dy=-560)
     for k, (a, b, c, d) in enumerate(((1768, 248, 1900, 246), (2150, 248, 2330, 246))):
-        desk.pen([(a, b), ((a + c) / 2, b + 4), (c, d)], w("P50", "3D" if k == 0 else "code"), .3, REDPEN, 9)
+        desk.pen([(a, b), ((a + c) / 2, b + 4), (c, d)], w("P50", "3D" if k == 0 else "code"), .3, REDPEN, 9).to(672.35, .3, op=.004).to(677, .3, op=1)
     z.act(w("P50", "3D") - .1, "point", "right")
     hn = desk.put("hasnt", 1780, 20, w("P50", "hasn't"), "slide", .4, rot=-1)
     z.act(w("P50", "hasn't"), "shrug", "left")
     z.act(w("P50", "theory") - .3, "point", "left")
-    keep["rg"].dim(656, 0)
+    keep["rg"].to(113.3, .3, op=0)
     rt2 = desk.ring(1560, 310, 190, 62, w("P50", "theory"), sw=9, seed=19)
     rp = desk.put("ans_s", 1790, 520, w("P50", "agent"), "right", .5, rot=-2) if False else desk.put("ans_s", 1400, 440, w("P50", "agent"), "down", .5, rot=-2)
+    hn.to(672.35, .3, op=.004).to(677, .3, op=1)          # 镜头回到机器，右边的纸只剩半截，先收掉
     tk = w("P50", "keep")
     z.walk(672.4, 673.4, desk, 1352, "push", "left")
     cam(672.3, 674.2, desk, 1010, 1.12)

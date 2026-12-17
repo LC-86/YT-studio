@@ -1,7 +1,7 @@
-# 第 16 期 v3 分镜自检（阶段 3A，静帧返修后）
+# 第 16 期 v3 分镜自检（整片定向返修后，第 2 次渲染前）
 
-产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（298 拍，694.055 秒，含片尾，`ticket=201`）、`full-context.json`、`full-stills/`（32 张 1080p 静帧，`fixed/` 40 张返修点静帧，`transitions/` 21 张过场拼图），加上阶段 2C 锁定的小样和剪报。
-开场由 `scripts/build_scene.py` 生成，P05 起由 `scripts/film_a.py`～`film_d.py` 生成，`scripts/film.py` 合成全片并接片尾，拍表由 `scripts/build_storyboard.py` 生成。整片还没渲染。
+产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（299 拍，694.055 秒，含片尾，`ticket=201`）、`full-context.json`、`full-stills/`（32 张 1080p 静帧，`fixed/` 40 张返修点静帧，`transitions/` 21 张过场拼图，`fix2/` 本轮返修拼图、亮灯表和文字清单），加上阶段 2C 锁定的小样和剪报。
+开场由 `scripts/build_scene.py` 生成，P05 起由 `scripts/film_a.py`～`film_d.py` 生成，`scripts/film.py` 合成全片并接片尾，拍表由 `scripts/build_storyboard.py` 生成。第 1 次整片渲染在 `attempt-1/`，本轮改动还没渲染。
 
 ## 1. 视觉装置
 
@@ -12,7 +12,7 @@
 
 ## 2. 拍类统计
 
-A_state 204、B_spatial 53、C_pan 10、D_swap 31
+A_state 207、B_spatial 49、C_pan 10、D_swap 33
 
 ## 3. 每 10 秒窗口
 
@@ -32,10 +32,10 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 | 90–100 | 4 | 1 | 0 | 0 | 是 |
 | 100–110 | 2 | 0 | 0 | 2 | 是 |
 | 110–120 | 2 | 1 | 0 | 1 | 是 |
-| 120–130 | 3 | 1 | 0 | 0 | 是 |
+| 120–130 | 4 | 0 | 0 | 0 | 是 |
 | 130–140 | 3 | 0 | 0 | 0 | 是 |
 | 140–150 | 2 | 1 | 0 | 0 | 是 |
-| 150–160 | 2 | 1 | 0 | 0 | 是 |
+| 150–160 | 2 | 0 | 0 | 1 | 是 |
 | 160–170 | 2 | 2 | 0 | 0 | 是 |
 | 170–180 | 3 | 0 | 0 | 0 | 是 |
 | 180–190 | 2 | 0 | 1 | 1 | 是 |
@@ -46,13 +46,13 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 | 230–240 | 2 | 1 | 0 | 0 | 是 |
 | 240–250 | 3 | 0 | 0 | 0 | 是 |
 | 250–260 | 1 | 3 | 1 | 1 | 是 |
-| 260–270 | 5 | 1 | 0 | 1 | 是 |
+| 260–270 | 4 | 2 | 0 | 1 | 是 |
 | 270–280 | 4 | 0 | 0 | 1 | 是 |
 | 280–290 | 4 | 0 | 0 | 1 | 是 |
 | 290–300 | 2 | 1 | 0 | 0 | 是 |
 | 300–310 | 2 | 1 | 0 | 0 | 是 |
 | 310–320 | 4 | 0 | 0 | 0 | 是 |
-| 320–330 | 3 | 1 | 0 | 0 | 是 |
+| 320–330 | 3 | 0 | 0 | 1 | 是 |
 | 330–340 | 1 | 2 | 0 | 1 | 是 |
 | 340–350 | 3 | 0 | 0 | 0 | 是 |
 | 350–360 | 2 | 0 | 0 | 1 | 是 |
@@ -68,10 +68,10 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 | 450–460 | 3 | 1 | 0 | 0 | 是 |
 | 460–470 | 4 | 0 | 0 | 0 | 是 |
 | 470–480 | 4 | 1 | 0 | 0 | 是 |
-| 480–490 | 1 | 2 | 0 | 0 | 是 |
+| 480–490 | 2 | 1 | 0 | 0 | 是 |
 | 490–500 | 2 | 0 | 0 | 0 | 是 |
 | 500–510 | 2 | 1 | 0 | 0 | 是 |
-| 510–520 | 4 | 1 | 0 | 1 | 是 |
+| 510–520 | 5 | 1 | 0 | 1 | 是 |
 | 520–530 | 2 | 0 | 1 | 1 | 是 |
 | 530–540 | 4 | 1 | 0 | 1 | 是 |
 | 540–550 | 1 | 0 | 0 | 0 | 是 |
@@ -85,7 +85,7 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 | 620–630 | 2 | 1 | 0 | 0 | 是 |
 | 630–640 | 3 | 1 | 0 | 1 | 是 |
 | 640–650 | 2 | 0 | 0 | 2 | 是 |
-| 650–660 | 1 | 2 | 1 | 0 | 是 |
+| 650–660 | 2 | 1 | 1 | 0 | 是 |
 | 660–670 | 3 | 1 | 0 | 0 | 是 |
 | 670–680 | 3 | 0 | 1 | 1 | 是 |
 | 680–690 | 4 | 0 | 0 | 0 | 是 |
@@ -128,10 +128,10 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 - **P33 @ 421.97s**：A judge puppet stamps PASS on everything, even a broken sheet.
 - **P34 @ 433.68s**：Many passes and few failures: always saying pass scores 95%, yet zero failures are caught.
 - **P35 @ 444.02s**：The judge goes to school: expert gold set, examples in its prompt, tuning on validation, then a sealed held-out set as the report card.
-- **P36 @ 467.142s**：Two needles: catches real failures, approves real passes.
+- **P36 @ 467.142s**：Two large dials fill the top half: catches real failures, approves real passes.
 - **P37 @ 473.732s**：One thing is changed, the same sheets run again, and two result columns are read side by side.
 - **P38 @ 488.432s**：Old failures and passing cases stay in one stack; something that used to pass breaks and is caught, live logs feed new failures in.
-- **P39 @ 511.242s**：Change, run, refine: a full turn of the wheel ends on evidence, not dice.
+- **P39 @ 511.242s**：A letter that still says Hi [NAME] slips through all green: missed. Zig tapes up the first gate, RUNS?, the same letter goes through again, and this time RUNS? and the main lamp turn red: caught.
 - **P40 @ 519.342s**：The green lamp flickers and turns red; REALITY CHECK.
 - **P41 @ 524.262s**：A sheet sneaks round the gates through the side and gets a green light; the NO CHEATING? gate is named: reward hacking.
 - **P42 @ 536.262s**：A developer's prototype watches the trajectory; the real post is circled and four tricks are pinned: fake exit, rewritten tests, copied answers, patched validator.
@@ -143,7 +143,7 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 - **P48 @ 631.88s**：Start with one sheet: pick a weekly task, save one bad reply, write what it should have said.
 - **P49 @ 645.21s**：Two questions before you automate; yes goes to the grader, no goes to the human seat.
 - **P50 @ 657.79s**：Back to the opening picture: the same grader, the 3D house and the code, THEORY still on the tag, and three lit questions.
-- **PANO @ 677.52s**：Pull-out: the whole desk, every station spread around the one grader with three green lamps.
+- **PANO @ 677.52s**：Pull-out: the whole desk, every station spread around the one grader with three green lamps; the camera keeps drifting back slowly until the outro.
 - **OUTRO @ 681.92s**：EXEMPT: fixed channel outro; Zig jumps to the foreground and presses like / share / subscribe.
 
 ## 5. 禁用项自查
@@ -230,3 +230,19 @@ A_state 204、B_spatial 53、C_pan 10、D_swap 31
 15. 发货邮件（#B2077）与退款邮件（#A1042）分开，三处都看得到 ILLUSTRATION。
 16. 绿色总灯与 TASK NOT DONE 同框，满分脚本标 ILLUSTRATION。
 17. 剪报板先落主例图片，MEASURE 不再被挡，专家的叉单独用红色。
+
+## 11. 整片定向返修（第 2 次渲染前）
+
+拼图、亮灯表、文字清单在 `full-stills/fix2/`。
+
+1. 254–268 秒：小炸从机器后面绕过去；纸条在双手抬到最高时才飞；推 YOUR AGENT 时手一直贴住纸边；PROMPT 的字在手碰到卡片后才变；两颗骰子都由手掷出；灯的光晕是圆的。
+2. 225 秒拔插头：每帧只画一根线，两头始终连着，已逐帧看过。
+3. 624–627 秒：从桌子后面走，不从人和椅子身前穿；椅子停下约 0.15 秒后松手。
+4. 分数条、85.4%、标准答案表都先退淡，小炸再离场。
+5. 全景：678.57 秒加一声很轻的翻纸；到位后镜头继续很慢地拉远，时长不变。
+6. 其余手碰物：没有真正碰到东西的推、拍动作改成指、举或抛；自己动的物件改成由手带动，或原地出现。训练循环、裁判传送带、接口请求、机器吐纸仍由机器或机器人带动。
+7. 文字：PRACTISE 改为 PRACTICE；these results can't tell us 整张进画；错因标签拉开；七张小图划掉五张并标 ILLUSTRATION。
+8. 454–471 秒：抽成绩单时收走提示纸，两只表占上半屏。
+9. 513–517 秒改成“漏检 → 补检查 → 这次抓住”：坏信先全绿漏过，第一关贴胶带，同一封信再查转红，红叉落在 [NAME]。停在红灯。
+10. 全片亮灯逐条核对，方向都对。另改一处：478–484 秒复跑时只亮黄灯，原来坏信也会亮绿。513 秒和 532 秒的绿灯配错卷是剧情（漏检、被骗），随后都转红。
+11. 检查：`validate` 合法；`check look` 通过；`check rules` 只有第 7 条不通过，100 处，最长 0.65 秒（第 1 次渲染时 103 处、0.88 秒）。前 40.5 秒和 attempt-1 抽 14 帧对比一致；口播、配音、字幕没动。

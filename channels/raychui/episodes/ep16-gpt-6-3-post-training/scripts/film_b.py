@@ -200,12 +200,12 @@ def play(z, S, keep):
     car.put("fan", 30, 312, 151.2, "cut")
     an = car.loop("air_nose", 290, 333, ext_n + .15, 126.6, 30)
     of = car.put("w_foam", 780, 290, ext_n, "wipe", .4)
-    rs = car.put("result", 860, 450, w("P11", "results"), "left", .5, rot=2)
-    rs.to(w("P11", "guide"), .7, x=690, y=360, rot=-3, arc=30)
+    rs = car.put("result", 690, 360, w("P11", "results"), "right", .5, rot=-3)
     z.act(w("P11", "guide") - .1, "push", "right")
     ns2 = car.add(E(dict(type="frames", id=_id("nose"), src=A["nose"]["src"], fps=30, count=24, width=290, height=290, x=420, y=363, clock=dict(start=w("P11", "guide") + .6, end=w("P11", "guide") + 1.45)), w("P11", "guide") + .6, "cut"))
     ns.gone(w("P11", "guide") + .6)
-    mz.to(126.8, .8, x=20, y=-26, sc=.84)
+    mz.away(126.7, dy=-420)
+    car.put("mazda", 20, -26, 127.3, "slide", .35, rot=-1, sc=.84)
     # ================= P12 局部 −12.8%，整车反而更差
     away(126.7, of, rs, dy=-420)
     z.walk(126.8, 127.6, car, 700, "present", "right")
@@ -229,7 +229,7 @@ def play(z, S, keep):
     b1 = car.put("hb_new", 716, 468, t8, "wipe", .5)
     pa = car.put("l_astra", 740, 474, t8 + .2, "wipe", .3)
     n8 = car.put("n128", 730, 526, t8 + .25, "stamp", .3)
-    z.walk(135.4, 136.0, car, 1190, "push", "left")
+    z.walk(135.4, 136.0, car, 1190, "point", "left")
     to = w("P12", "over")
     z.walk(138.4, 139.5, car, 345, "point", "left")
     nh = car.put("nose_h", 420, 363, to, "wipe", .6)
@@ -250,23 +250,26 @@ def play(z, S, keep):
     tr = w("P12", "rose")
     ac = car.loop("air_car", 290, 303, w("P12", "STAR-CCM+") - .2, w("P12", "disrupted"), 30)
     aw = car.loop("air_wake", 290, 303, w("P12", "disrupted"), 151.2, 30)
-    car.put("air_wake", 290, 303, 151.2, "cut").dim(151.6, .35)
+    wk_end = car.put("air_wake", 290, 303, 151.2, "cut")
     cd = car.put("cdrag", 880, 110, w("P12", "total"), "slide", .4, rot=1.5)
     up = car.put("uparrow", 1470, 100, tr, "cut")
     up.d["translateY"] = K((tr, 170), (tr + .7, 0, "cubic"))
     z.walk(148.6, 149.2, car, 1300, "point", "right")
     wk = car.put("w_wake", 1460, 625, w("P12", "wake"), "wipe", .4)
+    for e in (wk, wk_end):          # 隔壁站只会露出半截，先收掉
+        e.to(151.9, .4, op=.004).to(662, .1, op=1)
 
     # ================= P13 模拟变成训练题，内部模型涨分
     z.walk(151.1, 152.7, score, 300, "present", "right")
     cam(151.2, 152.9, score, 660, 1.2)
-    sims = [score.put(f"sim{i}", x, y, w("P13", k), "slide", .4, rot=r) for i, (k, x, y, r) in enumerate((("fluid", 400, 20, -2), ("structural", 720, 50, 2), ("robotics", 1030, 10, -1)))]
-    tray = score.put("tray", 420, 520, 152.15, "cut")
+    sims = [score.put(f"sim{i}", x, 262, w("P13", k), "slide", .4, rot=r) for i, (k, x, r) in enumerate((("fluid", 400, -2), ("structural", 720, 2), ("robotics", 1030, -1)))]
+    tray = score.put("tray", 960, 520, 152.15, "cut")
     tt = w("P13", "training")
-    z.walk(156.3, 156.9, score, 1330, "push", "left")
-    for i, e in enumerate(reversed(sims)):          # 一张张推进训练盘
-        e.to(tt - .1 + i * .42, .5, x=470 + i * 26, y=330 + i * 4, rot=(-3, 2, -1)[i], sc=.9, arc=20)
-    g = z.glide(tt - .2, tt + 1.0, score, 985, "left")
+    z.act(tt - .75, "push", "right")
+    g = z.glide(tt - .5, tt + .95, score, 910, "right")          # 手顶着第一张的左边，一路把三张推进训练盘
+    for i, e in enumerate(sims):
+        scoop(e, g, (400, 720, 1030)[i], 400, 26 * i)
+        e.to(tt + .35, .6, y=312 + 4 * i, rot=(-3, 2, -1)[i])
     box = score.put("internal", 20, 40, w("P13", "internal"), "left", .5)
     dl = dials(score, 20, 40, 400, 270, t=w("P13", "internal"))
     for q in dl:
@@ -274,24 +277,22 @@ def play(z, S, keep):
     for j, q in enumerate(dl):
         q.to(w("P13", "0.26") - .9, .8, rot=-20 + j * 14).to(w("P13", "0.52") - 1.2, 1.3, rot=40 + j * 10)
     z.walk(160.0, 160.5, score, 930, "point", "left")
-    un = score.put("unseen", 1000, 60, w("P13", "unseen") - .1, "slide", .4, rot=3)
-    ug = un.to(w("P13", "unseen") + .6, .8, x=250, y=100, rot=-4, sc=.7, arc=60)
+    un = score.put("unseen", 250, 100, w("P13", "unseen") - .1, "down", .4, rot=-4, sc=.7)
     un.to(w("P13", "unseen") + 1.5, .4, op=0)
     score.tick(440, 60, w("P13", "simulation") + .1, 1.8)
     # 拉着横条往右走
-    cam(163.2, 164.8, score, 880, 1.15)
+    cam(163.2, 164.8, score, 846, 1.15)
     X0 = 600
-    for e in sims + [tray]:
-        e.to(163.4, .7, dx=-400, dy=0)
+    away(162.95, *sims, tray, gap=.04, dy=-420)
     la = score.put("l_axis", 600, 186, w("P13", "time"), "wipe", .7)
     li = score.put("l_int", 594, 300, w("P13", "0.26") - .7, "wipe", .5)
     t26, t52 = w("P13", "0.26"), w("P13", "0.52")
-    z.walk(163.6, 164.3, score, 730, "push", "left")
+    z.walk(163.6, 164.3, score, 768, "push", "left")
     sb = score.put("sb_int", X0, 486, t26 - .9, "cut")
     hx = score.put("handle", X0 - 20, 472, t26 - .9, "cut")
     L26, L52, up_ = 390, 780, t26 + .72           # 柱长按分数折算：0.26 正好是 0.52 的一半，到 0.26 先停住
-    g1 = z.glide(t26 - .85, t26 - .02, score, 730 + L26 - 52, "left")
-    g2 = z.glide(up_, t52 + .12, score, 730 + L52 - 52, "left")
+    g1 = z.glide(t26 - .85, t26 - .02, score, 768 + L26 - 52, "left")
+    g2 = z.glide(up_, t52 + .12, score, 768 + L52 - 52, "left")
     end = [(a, 52 + v) for a, v in g1] + [(a, L26 + v) for a, v in g2]
     sb.d["wipe"] = K(*[(a, max(.01, (v + 4) / 794)) for a, v in end])
     hx.follow("x", [(a, X0 - 18 + v) for a, v in end])
@@ -312,11 +313,12 @@ def play(z, S, keep):
     rg1 = score.box(580, 288, 1606, 580, w("P14", "gain"), "#2f9a55", seed=61)
     rb = score.pen([(560, 258), (1000, 264), (1500, 258)], w("P14", "not"), .4, REDPEN, 14, seed=15)
     dim(177.2, .5, la)
+    tray = score.put("tray", 20, 520, 177.3, "up", .4)          # 训练盘带着三张模拟题回到左边
+    sims = [score.put(f"sim{i}", 70 + 26 * i, 330 + 4 * i, 177.45 + i * .12, "slide", .35, rot=(-3, 2, -1)[i], sc=.9) for i in range(3)]
+    score.els.remove(tray), score.els.append(tray)
     z.walk(177.6, 178.4, score, 420, "push", "left")
     tw = w("P14", "workflows")
     score.ring(250, 600, 250, 66, tw, seed=8)
-    for i, e in enumerate(sims):
-        e.to(tw + .1 + i * .15, .3, dy=-26).to(tw + .5 + i * .15, .3, dy=26)
     z.walk(182.1, 182.4, score, 515, "present", "right")
     hw = score.put("howtr", 640, 158, w("P14", "not", 2) - .1, "slide", .35, rot=-1)
     la.gone(w("P14", "not", 2)), rb.gone(w("P14", "not", 2))
@@ -324,7 +326,8 @@ def play(z, S, keep):
     z.act(w("P14", "trained") - .1, "point", "right")
 
     # ================= P15 回到例子：独立开源项目
-    z.walk(185.75, 187.3, clip, 640, "point", "left")
+    hush(185.5, [e for e in score.els if e.now["x"] > 540])          # 分数条先退淡，小炸再从这里走过去
+    z.walk(185.8, 187.3, clip, 640, "point", "left")
     cam(185.9, 187.5, clip, 720, 1.2)
     tc = w("P15", "CodingDINO")
     mx = clip.put("mainex", 860, 340, 186.75, "cut", rot=2)
@@ -336,7 +339,7 @@ def play(z, S, keep):
     s1 = clip.strike(750, 100, 1230, 70, w("P15", "experiment"), 13)
     ny = clip.put("norel", 740, 190, w("P15", "OpenAI") - .1, "slide", .35, rot=-1)
     s2 = clip.strike(770, 270, 1260, 236, w("P15", "release"), 13)
-    z.act(w("P15", "experiment") - .1, "slap", "right")
+    z.act(w("P15", "experiment") - .1, "point", "right")
     # ================= P16 四种格式，真剪报，三步演一遍
     away(195.9, nx, s1, ny, s2, gap=.05)
     away(201.9, wh, wh2, gap=.05)
@@ -377,12 +380,13 @@ def play(z, S, keep):
     t1_ = clip.put("tok1", 1070, 222, tvz, "down", .4)
     ct = clip.put("full", 1400, 226, w("P17", "target"), "stamp", .25)
     tw_ = w("P17", "without")
-    uf = clip.put("unfin", 1200, 430, tw_, "right", .5, rot=-3)
+    uf = clip.put("unfin", 1162, 446, tw_, "right", .5, rot=-3)
     nf = clip.put("nofin", 1280, 570, w("P17", "valid"), "slide", .3, rot=2)
     z.act(tw_, "push", "right")
     ct.away(tw_ + .1, dy=-300)
     tfn = w("P17", "finish")
-    uf.to(tfn, .4, x=1250, y=120, rot=2, sc=.6).to(tfn + .5, .5, x=1200, y=392, rot=10, sc=.9)          # 第一道就没过，弹回来
+    z.act(tfn - .34, "cheer", "right")          # 手把没完成的卷子抛上去，第一道就弹回来
+    uf.to(tfn, .4, x=1250, y=120, rot=2, sc=.6).to(tfn + .5, .5, x=1200, y=392, rot=10, sc=.9)        
     dim(tfn + .45, .22, ay, ly, t1_, d=.3)
     an_ = clip.arrow([(1560, 158), (1564, 190), (1562, 226)], w("P17", "gets") - .1, .25, REDPEN, 11, 24)
     ln_ = clip.put("g_no", 1586, 164, w("P17", "gets") - .05, "wipe", .2)
@@ -411,21 +415,31 @@ def play(z, S, keep):
     tp = w("P18", "without")
     PX, PY = 1406, 494                             # 插头插好时的位置；机身中心在手心里
 
-    def cord(t0, pts):          # 线头藏在渲染器后面，拔的时候整根跟着手走
-        c = train.pen(pts, t0, .01, "#3a3530", 11, seed=9, amp=.4, step=40)
+    REST = [(1540, 250), (1546, 360), (1556, 450), (1536, 510), (PX + 78, PY + 30)]          # 插着时的线
+    FALL = [(1540, 250), (1592, 400), (1622, 540), (1606, 640), (1546, 651)]                  # 掉到地上时的线
+
+    def cord(a_, b_, v, u):
+        """一根线：两头永远是渲染器和插头。v 是插头被拉开的距离，u 是掉落进度；a_ 到 b_ 之间只画这一根。"""
+        pts = [(p[0] + v * min(1, i / 2) + (q[0] - p[0] - v * min(1, i / 2)) * u, p[1] + (q[1] - p[1]) * u) for i, (p, q) in enumerate(zip(REST, FALL))]
+        c = train.pen(pts, a_ - .2, .01, "#3a3530", 11, seed=9, amp=.4, step=40)
+        c.d["show"] = [{"from": round(a_, 4), **({"to": round(b_, 4)} if b_ else {})}]
         train.els.remove(c), train.els.insert(train.els.index(rn), c)
         return c
 
     z.walk(223.3, tp - .25, train, PX + 50 + 125, "push", "left")
     cam(223.4, 225.2, train, 860, 1.12)
     g = z.glide(tp, tp + .36, train, PX + 50 + 125 + 56, "left")
-    cd0 = cord(205, [(1540, 250), (1546, 360), (1556, 450), (1536, 510), (PX + 78, PY + 30)])
-    x0_ = cd0.now["x"]
-    cd0.follow("x", [(a_, x0_ + v_) for a_, v_ in g]).gone(tp + .7)
     plug = train.put("plug", PX, PY, 205, "cut")
     plug.follow("x", [(a_, PX + v_) for a_, v_ in g])
-    plug.to(tp + .62, .22, x=1470, y=622, rot=-16, ease="linear")
-    cd_ = cord(tp + .6, [(1580, 338), (1592, 420), (1612, 540), (1600, 640), (1546, 652)])
+    t_drop, d_drop = tp + .62, .22
+    plug.to(t_drop, d_drop, x=1470, y=622, rot=-16, ease="linear")
+    fr = lambda t: (math.floor(t * 60) - .5) / 60          # 每一帧换一段，帧与帧之间不重叠
+    marks = [fr(tp) + i / 60 for i in range(int((t_drop + d_drop - tp) * 60) + 3)]
+    cord(205, marks[0], 0, 0)
+    for m0, m1 in zip(marks, marks[1:] + [None]):
+        t = m0 + .5 / 60
+        v = next((va + (vb - va) * (t - ta) / (tb - ta) for (ta, va), (tb, vb) in zip(g, g[1:]) if ta <= t <= tb), 0 if t < g[0][0] else g[-1][1])
+        cd_ = cord(m0, m1, v, min(1, max(0, (t - t_drop) / d_drop)))
     z.act(tp + .6, "surprise", "left")
     hm = train.put("h_multi", 130, -4, 205, "cut")
     hs = train.put("h_single", 830, -4, w("P18", "CodingDINO-Single"), "stamp", .3)
@@ -435,8 +449,10 @@ def play(z, S, keep):
     tp1 = w("P18", "writes")
     z.act(tp1 - .4, "push", "right")
     train.els.remove(b), train.els.remove(ma)
-    cs = train.put("codesheet", 880, 330, tp1 - .35, "pop", .3)
-    cs.to(tp1 + .2, .8, x=1140, y=330).gone(tp1 + 1.0)
+    cs = train.put("codesheet", 880, 436, tp1 - .35, "pop", .3)          # 手推着代码页，从箱子左边塞进去
+    g = z.glide(tp1 + .2, tp1 + 1.05, train, 1015, "right")
+    cs.follow("x", [(a_, 880 + v_) for a_, v_ in g]).gone(tp1 + 1.06)
+    z.act(tp1 + 1.2, "present", "right")
     for i in range(3):
         e = train.put("codesheet", 600, 260, tp1 - .2 + i * .9, "cut", sc=.75)
         e.to(tp1 - .2 + i * .9, .45, x=560, y=440, arc=-60).to(tp1 + .26 + i * .9, .45, x=10, y=330, arc=0).to(tp1 + .72 + i * .9, .3, x=260, y=250).gone(tp1 + 1.1 + i * .9)
@@ -471,12 +487,13 @@ def play(z, S, keep):
     tab = keep["tab"]
     for e in keep["p8"]:
         e.gone(240)
-    z.walk(246.5, 248.2, light, 800, "present", "left")
+    hush(246.2, [e for e in train.els if e.t is None or e.t > 204], .25)          # 85.4% 的条先退淡，小炸再走过去
+    z.walk(246.5, 248.1, light, 800, "present", "left")
     cam(246.6, 248.4, light, 420, 1.2)
     tsu = w("P19", "subscribe")
     bt = light.put("subbtn", 130, 600, 247.9, "cut", src=dict(steps=[dict(t=0, v=A["subbtn"]["src"]), dict(t=round(tsu + .2, 3), v=A["subbtn_dn"]["src"])]))
-    bt.to(247.9, .6, y=290)
-    z.walk(tsu - .25, tsu + .02, light, 690, "slap", "left")
+    bt.to(247.9, .4, y=400)
+    z.walk(tsu - .46, tsu - .18, light, 690, "slap", "left")
     bt.to(tsu + .12, .1, sc=.94).to(tsu + .24, .25, sc=1.03)
     z.act(tsu + .9, "point", "left")
     wk_ = light.put("week", 90, 150, w("P19", "AI") - .2, "down", .4, rot=-1)

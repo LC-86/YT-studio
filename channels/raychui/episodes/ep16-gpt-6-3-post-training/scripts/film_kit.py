@@ -192,6 +192,7 @@ ST = {}
 ITEMS = {}         # 手上拿的东西
 FRONT = {}         # 压在小炸前面的元素
 SFX = []
+OVER = []          # 小炸从后面走过时，临时盖在他前面的一层：(站, 起, 止, [元素])；站为 None 时盖整台机器
 
 
 class Station:
@@ -261,6 +262,27 @@ def away(t, *es, gap=.05, **kw):
         e.away(t + i * gap, **kw)
         if hasattr(e, "mate"):
             e.mate.away(t + i * gap, **kw)
+
+
+def hush(t, els, d=.25, back=662.0):
+    """离场前让一组内容先退淡，小炸再走过去；全景里按原来的深浅再露面。"""
+    for e in els:
+        o = e.now["opacity"]
+        if o > .01 and (e.t is None or e.t < t) and e.d.get("show", [{}])[0].get("to", 1e9) > t:
+            e.to(t, d, op=.004, ease="linear")
+            if back:
+                e.to(back, .1, op=o)
+
+
+def behind(a, b):
+    """a 到 b 这一段，小炸从机器后面走过，不横穿关名。"""
+    OVER.append((None, a, b, []))
+
+
+def scoop(e, g, x0, edge, gap=0.0):
+    """被手推着走的纸：手（edge 起，位移 g）碰到它的边才开始动，碰到后贴着手走。"""
+    s = 1 if g[-1][1] > 0 else -1
+    return e.follow("x", [(t, max(x0, edge + v + gap) if s > 0 else min(x0, edge + v + gap)) for t, v in g])
 
 
 # ---------------------------------------------------------------- 小炸

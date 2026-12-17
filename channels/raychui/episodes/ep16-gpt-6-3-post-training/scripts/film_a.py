@@ -22,7 +22,8 @@ def house(name, wid, h, u, label=None, col=GREEN, seed=171, tone="#fffdf6", scal
 
 
 def lampdot(name, c, size=44):
-    lib.add(name, size + 80, size + 80, f"<div class='a' style='left:40px;top:40px;{bulb(size, c, c != 'off')}'></div>")
+    m = f"radial-gradient(circle at 50% 50%,#000 {size / 2 + 8:.0f}px,transparent {size / 2 + 39:.0f}px)"          # 光晕在画框里圆圆地淡完，不被切成方块
+    lib.add(name, size + 80, size + 80, f"<div class='a' style='inset:0;-webkit-mask-image:{m};mask-image:{m}'><div class='a' style='left:40px;top:40px;{bulb(size, c, c != 'off')}'></div></div>")
 
 
 def model_box(name, title, sub="", tone=KRAFT, seed=201, wid=330, h=340, icon=False):
@@ -99,13 +100,13 @@ def assets():
     house("d_after", 236, 246, .86, "after training", GREEN, 242)
     for i in range(7):
         house(f"chip{i}", 82, 72, .15 + .13 * i, seed=250 + i)
-    scrib("w_renders", "renders", 44)
-    word("w_core", "GRADE IT  →  PRACTISE IT", 60, hl=True)
+    W_("w_renders", 190, 96, T(6, 4, "renders", 44, "#3c352c", "kalam") + f"<div class='a' style='left:8px;top:60px'>{ILL}</div>")
+    word("w_core", "GRADE IT  →  PRACTICE IT", 60, hl=True)
     # P09–P10
     for i, t in enumerate(("different<br>training data", "more time<br>to think")):
         slip(f"q{i}", t, 52, 350, ("#fff6cf", "#e4eef3")[i], seed=31 + i, tp=("cream", "sage")[i], h=190)
     word("qm", "?", 130, RED)
-    slip("norecipe", "these results can't tell us", 50, tone="#fff0ea", color=RED, seed=35)
+    slip("norecipe", "these results<br>can't tell us", 50, tone="#fff0ea", color=RED, seed=35)
     W_("magnifier", 190, 190, f"<div class='a' style='left:108px;top:104px;width:28px;height:90px;border-radius:9px;background:linear-gradient(90deg,#a5652f,#6f3f18);border:5px solid {WARM};transform:rotate(-45deg);transform-origin:50% 0'></div>"
        f"<div class='a' style='left:8px;top:8px;width:118px;height:118px;border-radius:50%;border:11px solid {WARM};background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(190,225,235,.35))'></div>")
 
@@ -114,34 +115,36 @@ def play(z, desk, light, train):
     L = 2640            # light 站的原点
     # ================= P05 沿着例子走一圈
     t = p0("P05")
-    z.walk(40.62, 42.2, desk, 2060, "slap", "right")
+    z.walk(40.62, 42.1, desk, 2376, "slap", "right")
     z.walk(42.75, 43.9, light, 20, "point", "left")
     cam(40.9, 43.9, desk, 2540, 1.14)
-    for n, dt in (("nosay", 0), ("recipe", .34)):      # 经过时顺手揭走
-        ext(n, "translateY" if n == "nosay" else "y", [(41.5 + dt, 0 if n == "nosay" else None), (42.0 + dt, -640)])
+    for n, dt in (("recipe", 0), ("nosay", .06)):      # 经过时顺手揭走
+        ext(n, "translateY" if n == "nosay" else "y", [(42.32 + dt, 0 if n == "nosay" else None), (42.85 + dt, -640)])
     for e in bs.ELS:
         n = e["id"].rsplit("-", 1)[0]
         if n in ("nosay", "recipe"):
-            e["show"] = [dict(e["show"][0], to=42.4)]
+            e["show"] = [dict(e["show"][0], to=42.93)]
     for i in range(3):
-        ext(f"code{i}", "opacity", [(42.0, None), (42.4, 0), (657.15, 0), (657.5, 1)])
+        ext(f"code{i}", "opacity", [(42.0, None), (42.4, 0), (657.15, 0), (657.5, 1), (672.3, 1), (672.7, 0), (676.97, 0), (677.3, 1)])
     for n in ("t3d_q", "tcode_q"):
         ext(n, "opacity", [(42.0, None), (42.5, 0)])
-    ext("opensheet", "opacity", [(42.2, None), (42.8, 1), (100.6, 1), (101.4, .4), (657.15, .4), (657.6, 1)])
+    ext("opensheet", "opacity", [(42.2, None), (42.8, 1), (100.6, 1), (101.4, .4), (113.3, .4), (113.6, 0), (657.15, 0), (657.6, 1), (672.3, 1), (672.7, 0), (676.97, 0), (677.3, 1)])
     for n in ("t3d", "tcode"):
-        ext(n, "opacity", [(42.2, None), (42.8, 1), (100.6, 1), (101.4, .4), (657.15, .4), (657.6, 1)])
+        ext(n, "opacity", [(42.2, None), (42.8, 1), (54.0, 1), (54.5, 0), (100.6, 0), (101.4, .4), (113.3, .4), (113.6, 0), (657.15, 0), (657.6, 1), (672.3, 1), (672.7, 0), (676.97, 0), (677.3, 1)])
     for e in bs.ELS:        # 两页指回机器的地面长线在字幕带上沿，小样讲完就淡掉
         if e["type"] == "path" and 1300 < e["x"] < 1900 and e["y"] > 560:
             e["opacity"] = dict(keys=[dict(t=0.0, v=1, ease="linear"), dict(t=40.85, v=1, ease="linear"), dict(t=41.2, v=0, ease="linear")])
             e["show"] = [dict(e["show"][0], to=41.22)]
     for e in bs.ELS:        # 否认条下的红线、两只小勾、作废划线，跟着纸一起拿走
         if e["type"] == "path" and (e["y"] < 240 and e["x"] > 2000 or 2100 < e["x"] < 2200 and 350 < e["y"] < 480):
-            e["show"] = [dict(e["show"][0], to=41.52 if e["y"] < 150 else 42.0)]
+            up, t_ = (8, 42.38) if e["y"] < 150 else (0, 42.32)          # 红线跟着纸一起走，不提前消失
+            e["translateY"] = K((t_, 0), (t_ + .53, -640 - (up or 300)))
+            e["show"] = [dict(e["show"][0], to=42.93)]
     z.act(44.3, "present", "left")
     hd = desk.put("cdino", 1790, 8, w("P05", "CodingDINO"), "stamp", .3)
     hs = desk.put("cdino_s", 1800, 124, w("P05", "CodingDINO") + .55, "wipe", .6)
     tg = desk.put("lab_target", 1774, 520, w("P05", "image"), "stamp", .25, rot=2)
-    z.walk(47.45, 47.9, desk, 2612, "push", "left")
+    z.walk(47.45, 47.9, desk, 2612, "point", "left")
     ty = w("P05", "writes")
     ks = [desk.put(f"kode{i}", 2196, 323 + i * 70, ty + .1 + i * .42, "wipe", .36) for i in range(3)]
     tab = light.put("table", 67, 122)
@@ -153,9 +156,8 @@ def play(z, desk, light, train):
     rd.follow("x", [(a, -121 + v) for a, v in g])
     # 比对：目标图的绿轮廓揭下来，盖到渲染图上
     tc = w("P05", "compares")
-    gh = light.put("ghost", -864 - 73, 188, tc, "cut", sc=.69, op=1)
+    gh = light.put("ghost", 137, 193, tc, "left", .6)
     z.act(tc, "point", "right")
-    gh.to(tc + .05, .85, x=137, y=193, sc=1.0, arc=60)
     te = w("P05", "edits")
     mis = light.ring(290, 250, 130, 60, te - .35)
     ar = light.arrow([(50, 110), (0, 78), (-60, 92), (-100, 150), (-112, 260), (-120, 372), (-150, 414)], te - .1, .4, REDPEN)
@@ -168,6 +170,9 @@ def play(z, desk, light, train):
 
     # ================= P06 两问：跑没跑、像不像
     cam(53.95, 55.2, light, 330, 1.2)
+    for e in (hd, hs):          # 镜头移走后标题只剩半截，先收掉，回到这页再露面
+        e.to(54.0, .5, op=.004)
+        e.to(101.0, .4, op=1)
     r1 = light.put("tab_runs", 98, 22, w("P06", "run"), "pop", .3)
     L1 = light.put("led_off", 98 + 190, 4, w("P06", "run"), "cut", src=dict(steps=[dict(t=0, v=A["led_off"]["src"]), dict(t=w("P06", "runs"), v=A["led_amber"]["src"]), dict(t=w("P06", "works"), v=A["led_green"]["src"]), dict(t=w("P06", "not"), v=A["led_red"]["src"]), dict(t=63.72, v=A["led_green"]["src"])]))
     r2 = light.put("tab_match", 388, 22, w("P06", "picture"), "pop", .3)
@@ -176,11 +181,8 @@ def play(z, desk, light, train):
     dim(55, .5, mis, ar)
     dim(w("P06", "runs") - .2, 0, mis, ar)          # 改过的代码要重跑，旧的红圈收掉
     ks[2].dim(w("P06", "runs"), 1, .2)
-    z.act(57.6, "push", "right")
-    # 跑通了：图抬起来给模型看
+    z.act(57.6, "point", "right")
     tw = w("P06", "works")
-    rd.to(tw, .35, dy=-14, sc=1.05).to(tw + .9, .35, dy=14, sc=1.0)
-    gh.to(tw, .35, dy=-14, sc=1.05).to(tw + .9, .35, dy=14, sc=1.0)
     z.act(tw, "present", "right")
     # 另一种情况：第 2 行写坏了，跑不起来。没有图，只有错误单
     tn, tfx = w("P06", "not"), 63.6
@@ -198,15 +200,15 @@ def play(z, desk, light, train):
     rd2 = light.add(E(dict(type="frames", id=_id("rend2"), src=A["rend2"]["src"], fps=20, count=21, width=500, height=350, x=137, y=193, clock=dict(start=66.05, end=67.12)), tfx + .12, "wipe", .4))
     light.els.remove(rd2), light.els.insert(light.els.index(gh), rd2)          # 绿轮廓压在图上面
     gh.to(tfx + .3, .25, op=1, sc=1.0)
-    # 视觉分：推着滑块往上涨
+    # 视觉分往上涨
     tv = w("P06", "training")
-    z.walk(tv, tv + .75, light, -20, "push", "right")
+    z.walk(tv, tv + .75, light, -20, "present", "right")
     bf = light.put("bar_frame", 100, 590, tv + .2, "up", .4)
     fl = light.put("bar_fill", 112, 604, tv + .6, "cut")
     fl.d["wipe"] = K((tv + .6, .02), (w("P06", "visual"), .04), (w("P06", "visual") + .8, .42, "cubic"), (66.1, .42), (67.15, .95, "cubic"))
     sc_t = light.put("score_t", 690, 590, w("P06", "visual"), "wipe", .35)
     z.act(w("P06", "grades"), "point", "right")
-    z.walk(65.9, 66.15, light, 14, "push", "right")
+    z.walk(65.9, 66.15, light, 14, "present", "right")
     tk0 = light.tick(730, 290, 67.2, 1.6)
     away(67.72, sc_t, tk0, gap=.04, dy=-420)
 
@@ -261,13 +263,13 @@ def play(z, desk, light, train):
     ls = train.put("l_self", 200, 520, w("P07", "itself"), "stamp", .3, rot=-2)
     z.act(w("P07", "rerunning") - .1, "point", "left")
     g2 = train.put("mini_grader", 800, 200, w("P07", "rerunning"), "pop", .3)
-    q = train.put("tiny3", 1060, 250, w("P07", "checks"), "cut")
-    q.to(w("P07", "checks"), .6, x=850, y=290).to(w("P07", "checks") + .75, .5, y=420, op=0)
+    q = train.put("tiny3", 850, 290, w("P07", "checks"), "down", .45)
+    q.to(w("P07", "checks") + .75, .5, y=420, op=0)
     sc = train.put("scorecard", 790, 448, w("P07", "scores"), "down", .35)
     z.walk(82.2, 82.5, train, 1450, "point", "left")
-    z.act(w("P07", "won't") - .12, "slap", "left")
-    tp_ = train.put("bigtape", 1020, 380, w("P07", "won't"), "stamp", .25, rot=-3)
-    lo = train.put("l_only", 1000, 520, w("P07", "won't") + .45, "wipe", .5)
+    z.act(w("P07", "won't") - .3, "slap", "left")
+    tp_ = train.put("bigtape", 1020, 446, w("P07", "won't"), "stamp", .25, rot=-3)
+    lo = train.put("l_only", 1000, 536, w("P07", "won't") + .45, "wipe", .5)
 
     q.gone(84)
     dim(86.3, .3, *[e for e in train.els if e not in sh and e is not q], d=.8)
@@ -278,12 +280,12 @@ def play(z, desk, light, train):
     for e in (rd2, gh, bf, fl, r1, r2, L1, L2):
         e.gone(86.75 if e in (bf, fl) else 88.45)
     ba = light.put("by_auth", 60, 10, 88.45, "slide", .4)
-    z.act(88.4, "push", "left")
-    z.walk(89.0, 89.5, light, 690, "push", "left")
+    z.act(88.4, "point", "left")
+    z.walk(89.0, 89.5, light, 690, "point", "left")
     db = light.put("d_before", 130, 200, w("P08", "improves"), "right", .5, rot=-2)
     da = light.put("d_after", 380, 200, w("P08", "initial"), "right", .6, rot=1.5)
     z.act(91.4, "present", "left")
-    wr = light.put("w_renders", 64, 624, w("P08", "cuts") - .5, "wipe", .3)
+    wr = light.put("w_renders", 64, 606, w("P08", "cuts") - .5, "wipe", .3)
     z.walk(91.3, 91.8, light, 880, "point", "left")
     ch = [light.put(f"chip{i}", 262 + i * 80, 606, w("P08", "cuts") - .35 + i * .07, "pop", .25) for i in range(7)]
     tk = w("P08", "cuts") + .3
@@ -305,33 +307,37 @@ def play(z, desk, light, train):
     wc = light.put("w_core", 72, 606, w("P08", "practice"), "wipe", .7)
     wc.to(w("P08", "practice") + .01, .01, sc=.72)
     wc.d["style"] = dict(transformOrigin="0% 50%")
-    for j in range(2):          # 练一轮、判一轮：图在代码页和灯箱之间来回
-        a = w("P08", "practice") - 1.6 + j * 1.5
-        e = light.put(f"tiny{1 + j}", -190, 300, a, "cut")
-        e.to(a, .75, x=180, y=250, arc=120).to(a + .78, .65, x=-190, y=330, arc=-90).gone(a + 1.5)
-    
+
     # ================= P09 OpenAI 没说过：线在 THEORY 牌前停住
     z.walk(100.9, 102.5, desk, 1870, "point", "left")
-    cam(101.0, 102.7, desk, 1700, 1.2)
-    ext("tag", "opacity", [(101.0, None), (101.5, 1), (112.6, 1), (113.2, .45), (657.15, .45), (657.6, 1)])
-    ext("tag_astra", "opacity", [(101.0, None), (101.5, 1), (112.6, 1), (113.2, .45), (657.15, .45), (657.6, 1)])
-    ext("theory", "opacity", [(101.0, None), (101.5, 1), (657.15, 1)])
-    dim(100.8, .35, hd, hs, tg, *[k for k in ks if k is not ks[1]], fx)
+    cam(101.0, 102.7, desk, 1740, 1.2)
+    ext("tag", "opacity", [(101.0, None), (101.5, 1), (112.6, 1), (113.2, .45), (113.3, .45), (113.6, 0), (657.15, 0), (657.6, 1)])
+    ext("tag_astra", "opacity", [(101.0, None), (101.5, 1), (112.6, 1), (113.2, .45), (113.3, .45), (113.6, 0), (657.15, 0), (657.6, 1)])
+    ext("theory", "opacity", [(101.0, None), (101.5, 1), (113.3, 1), (113.6, 0), (657.15, 0), (657.6, 1)])
+    for e in (hd, hs):
+        e.now["opacity"] = 1
+        e.to(101.5, .2, op=.35)
+    for e in bs.ELS:        # 小样里圈 THEORY 的红圈，跟着牌子一起收、一起露面
+        if e["id"] == "pen-028":
+            e["opacity"]["keys"] += K((113.3, .45), (113.6, 0), (657.15, 0), (657.6, 1))["keys"]
+    dim(100.8, .35, tg, *[k for k in ks if k is not ks[1]], fx)
     tsay = w("P09", "hasn't")
     ln = desk.arrow([(2280, 214), (2120, 200), (1960, 208), (1850, 206)], w("P09", "Still"), .7, WARM, 9)
     bar_ = desk.pen([(1826, 128), (1834, 200), (1826, 282)], tsay, .22, REDPEN, 15)
     rg = desk.ring(1560, 310, 186, 60, w("P09", "said"), seed=15)
-    z.act(tsay, "slap", "left")
-    z.act(tsay + 1.1, "shrug", "left")
+    z.act(tsay, "shrug", "left")
+    z.act(tsay + 1.1, "point", "left")
     z.walk(106.9, 107.4, desk, 1960, "present", "right")
     q0 = desk.put("q0", 1985, 60, w("P09", "different"), "slide", .4, rot=-2)
-    q1 = desk.put("q1", 2110, 290, w("P09", "time"), "slide", .4, rot=2)
+    q1 = desk.put("q1", 2110, 264, w("P09", "time"), "slide", .4, rot=2)
     m0 = desk.put("qm", 2330, 50, w("P09", "data") + .1, "stamp", .25, rot=8)
-    m1 = desk.put("qm", 2400, 290, w("P09", "think") + .1, "stamp", .25, rot=-6)
+    m1 = desk.put("qm", 2400, 264, w("P09", "think") + .1, "stamp", .25, rot=-6)
     z.act(w("P09", "These") - .1, "shrug", "right")
-    nr = desk.put("norecipe", 2050, 556, w("P09", "can't"), "slide", .35, rot=-1)
+    nr = desk.put("norecipe", 2072, 498, w("P09", "can't"), "slide", .35, rot=-1)
     for e in (q0, q1, m0, m1, nr, ln, ln.mate, bar_, hd, hs, tg, fx, ks[0], ks[2], st1):
         e.gone(130)
+    for e in (hd, hs, tg, fx, ks[0], ks[2]):          # 考卷收掉时，上面的字一起收
+        e.to(113.3, .3, op=0)
     return dict(tab=tab, p8=(db, da, k1, k2, wc), train=(ma, ad, b, bd, mg, g2, ls, lo, tp_, sc, rl, pt, ckm, h2), rg=rg)
 
 

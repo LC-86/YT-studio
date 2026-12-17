@@ -241,22 +241,25 @@ def play(z, S, keep):
     W0 = -750
     z.walk(252.2, 254.6, desk, 640, "point", "left")
     cam(252.3, 254.9, desk, 700, 1.2)
-    ya = desk.put("ya_sheet", 300, 250, w("P20", "own"), "down", .45, rot=-1)
+    behind(252.4, 254.62)
+    ya = desk.put("ya_sheet", 300, 330, w("P20", "own"), "down", .45, rot=-1)
     tr_ = w("P20", "recipe")
-    rc = desk.put("recipe_slip", 60, 60, w("P20", "OpenAI's") - .35, "slide", .35, rot=-2)
-    z.walk(256.0, 256.65, desk, 220, "slap", "right")
-    rc.to(tr_ + .05, .5, x=-260, y=520, rot=-220, sc=.5, arc=170).to(tr_ + .35, .2, op=0)          # 配方拿不到，先扔开
+    rc = desk.put("recipe_slip", -70, 222, w("P20", "OpenAI's") - .35, "slide", .35, rot=-2)
+    z.walk(255.3, 256.1, desk, 220, "present", "right")
+    z.act(tr_ - .36, "cheer", "right")
+    rc.to(tr_ + .02, .5, x=-760, y=150, rot=-70, arc=110).to(tr_ + .38, .14, op=0)          # 两手一抬，够不着的配方抛开
     tb = w("P20", "borrow")
+    z.act(tb - .3, "push", "right")
     g = z.glide(tb, tb + 1.3, desk, 410, "right")
     ya.follow("x", [(a, 300 + v) for a, v in g])
     ya.to(tb + .1, .4, rot=0)
     mshake([(tb + 1.1, tb + 1.4, 3)])
+    ya.to(261.6, .4, op=0).gone(262.1)
+    z.act(tb + 1.5, "present", "right")
     tm_ = w("P20", "mindset")          # 把机器的两道问题借下来，贴到自己的卷子上面
-    for n, x0_, y0_, x_, y_, t in (("tab_runs", 700, 250, 350, 44, tm_), ("tab_match", 700, 330, 330, 146, tm_ + .55)):
-        e = desk.put(n, x0_, y0_, t, "cut")
-        e.to(t, .6, x=x_, y=y_, rot=-1.5, arc=40)
-        e.dim(262.4, .35), e.away(276.6)
-    z.act(tm_ + .9, "cheer", "right")
+    for n, x_, y_, t in (("tab_runs", 350, 44, tm_), ("tab_match", 330, 146, tm_ + .55)):
+        e = desk.put(n, x_, y_, t, "right", .5, rot=-1.5)
+        e.to(261.6, .4, op=0).gone(262.1)
     # ================= P21 掷骰子改提示词 → 飞轮
     z.walk(260.7, 262.1, feed_, 300, "present", "left")
     cam(260.8, 262.4, desk, -90, 1.2)
@@ -264,33 +267,34 @@ def play(z, S, keep):
     tp = w("P21", "prompt-and-pray")
     og = feed_.put("oguide", f(-640), -20, w("P21", "evaluation") - .1, "slide", .4, rot=-1)
     z.act(w("P21", "warns") - .1, "point", "right")
-    z.walk(263.35, 263.8, feed_, f(-215), "present", "right")
+    z.walk(263.35, 263.8, feed_, f(-170), "present", "right")
     pr = feed_.put("pray", f(-640), 92, tp, "slide", .35, rot=-2)
     pw = w("P21", "tweak")
     ps = feed_.put("pray_s", f(-620), 214, pw, "wipe", .9)
-    d1 = feed_.put("die", f(-330), 540, tp + .2, "cut")
-    d2 = feed_.put("die2", f(-330), 540, tp + .3, "cut")
-    z.act(tp - .1, "slap", "left")
-    d1.to(tp + .2, .7, x=f(-470), rot=-500, arc=150)
-    d2.to(tp + .3, .7, x=f(-640), rot=-430, arc=110)
-    # 乱改一句、掷一次骰子，结果灯忽红忽绿
+    # 乱改一句、掷一次骰子，结果灯忽红忽绿。手先按到提示词卡，字才变；骰子都从手里掷出去
     hits = [pw + .1, w("P21", "guesswork"), w("P21", "hope") + .1]
-    pc_ = feed_.put("pc0", f(-100), 280, tp + .55, "up", .35, src=dict(steps=[dict(t=0, v=A["pc0"]["src"])] + [dict(t=round(q, 3), v=A[f"pc{i + 1}"]["src"]) for i, q in enumerate(hits)]))
-    lm_ = feed_.put("big_off", f(272), 290, tp + .7, "pop", .3, src=dict(steps=[dict(t=0, v=A["big_off"]["src"])] + [dict(t=round(q, 3), v=A[f"big_{k}"]["src"]) for q, k in (
-        (hits[0] + .12, "red"), (hits[0] + .45, "green"), (hits[1] + .12, "red"), (hits[1] + .5, "green"), (hits[2] + .12, "red"), (hits[2] + .3, "green"), (w("P21", "broke"), "red"))]))
+    throw = [tp + .2, hits[1] + .42]
+    d1, d2 = (feed_.put(n, f(-306), 400, t, "cut", rot=r) for n, t, r in (("die", throw[0], 0), ("die2", throw[1], 20)))
+    z.act(throw[0] - .24, "slap", "left")
+    d1.to(throw[0], .6, x=f(-560), rot=-500), d1.to(throw[0] + .001, .6, y=540, arc=40)
+    d2.to(throw[1], .6, x=f(-700), rot=-430), d2.to(throw[1] + .001, .6, y=540, arc=40)
+    pc_ = feed_.put("pc0", f(-100), 340, tp + .55, "up", .35, src=dict(steps=[dict(t=0, v=A["pc0"]["src"])] + [dict(t=round(q + .04, 3), v=A[f"pc{i + 1}"]["src"]) for i, q in enumerate(hits)]))
+    lm_ = feed_.put("big_off", f(312), 350, tp + .7, "pop", .3, src=dict(steps=[dict(t=0, v=A["big_off"]["src"])] + [dict(t=round(q, 3), v=A[f"big_{k}"]["src"]) for q, k in (
+        (hits[0] + .14, "red"), (hits[0] + .45, "green"), (hits[1] + .14, "red"), (hits[1] + .5, "green"), (hits[2] + .14, "red"), (hits[2] + .3, "green"), (w("P21", "broke"), "red"))]))
     for q in hits:
-        z.act(q - .1, "slap", "right")
-        z.act(q + .25, "shrug", "right")
-        pc_.to(q, .07, rot=3).to(q + .08, .1, rot=-2).to(q + .2, .1, rot=0)
-    d1.to(hits[1] + .05, .6, x=f(-620), rot=-860, arc=90)
-    d2.to(hits[1] + .15, .6, x=f(-450), rot=-70, arc=120)
-    d1.to(hits[2] + .05, .5, x=f(-500), rot=-500, arc=70)
+        z.act(q - .3, "slap", "right")
+        pc_.to(q + .03, .07, rot=3).to(q + .11, .1, rot=-2).to(q + .23, .1, rot=0)
+    z.act(hits[0] + .2, "shrug", "right")
+    z.act(throw[1] - .24, "slap", "left")
+    z.act(hits[2] + .3, "shrug", "right")
     s0 = feed_.strike(f(-600), 180, f(-190), 168, w("P21", "nothing"), 13)
     ti = w("P21", "Instead")
     away(ti + .05, pc_, lm_, gap=.06, dx=160)
     z.walk(ti - .2, ti + .25, feed_, f(-380), "push", "left")
     g = z.glide(ti + .25, ti + .9, feed_, f(-600), "left")
-    away(ti + .3, d1, d2, gap=.05, dx=-420, dy=30, rot=-200)
+    d1.follow("x", [(a, f(-560) + v) for a, v in g]), d2.follow("x", [(a, min(f(-700), f(-690) + v)) for a, v in g])          # 手把两颗骰子扫出去
+    for e in (d1, d2):
+        e.to(ti + .85, .2, op=0).gone(ti + 1.06)
     away(ti + .35, pr, ps, s0, gap=.05)
     og.away(275.7)
     # 飞轮架起来
@@ -342,28 +346,23 @@ def play(z, S, keep):
 
     for e in keep["wheel"]:
         e.to(330, .1, op=.004).to(662, .1, op=1)      # 全景里再露面
-    ya.dim(262.4, .35)
 
     # ================= P23 先看活儿，再分两盘
     z.walk(292.4, 294.0, trays, 820, "present", "left")
     cam(292.5, 294.2, trays, 850, 1.12)
     tl = w("P23", "look")
-    rp = [trays.put(f"rep{i}", 430 + i * 5, 300 - i * 6, 292.45, "cut", rot=(i % 3 - 1) * 4) for i in range(6)]
-    pos = [(40, 250), (300, 210), (560, 250), (900, 250), (1160, 210), (1420, 250)]
+    rp = [trays.put(f"rep{i}", 680 + i * 5, 226 - i * 6, 292.45, "cut", rot=(i % 3 - 1) * 4) for i in range(6)]
+    pos = [(80, 436), (260, 430), (440, 424), (1030, 436), (1210, 430), (1390, 424)]          # 两手一扬，六张散到左右两摞
     for i, e in enumerate(rp):
-        e.to(tl + i * .13, .5, x=pos[i][0], y=pos[i][1], arc=30)
+        e.to(tl + .1 + i * .07, .55, x=pos[i][0], y=pos[i][1], rot=(-3, 1, 4, -4, 2, 3)[i], arc=60)
     z.act(tl - .1, "cheer", "right")
     q = trays.put("askq", 170, 10, w("P23", "machine"), "wipe", 1.1)
     z.act(298.2, "point", "right")
     ts = w("P23", "split") - .3
     tL = trays.put("trayL", 60, 544, ts - .4, "up", .4)
     tR = trays.put("trayR", 1010, 544, ts - .3, "up", .4)
-    z.act(ts, "push", "left")
-    for j, (i, x) in enumerate(((0, 80), (1, 260), (2, 440))):
-        rp[i].to(ts + .1 + j * .18, .5, x=x, y=436 - j * 6, rot=(-3, 1, 4)[j], arc=20)
-    z.act(ts + 1.1, "push", "right")
-    for j, (i, x) in enumerate(((3, 1030), (4, 1210), (5, 1390))):
-        rp[i].to(ts + 1.1 + j * .18, .5, x=x, y=436 - j * 6, rot=(-4, 2, 3)[j], arc=20)
+    z.act(ts, "present", "left")
+    z.act(ts + 1.1, "present", "right")
     z.act(302.6, "shrug", "right")
     tip = trays.put("tip", 560, 130, w("P23", "just"), "slide", .35, rot=-1.5)
     # ================= P24 规则清楚：小脚本一条条勾
@@ -378,15 +377,12 @@ def play(z, S, keep):
         tk.append(trays.put(f"py{i}", 104, 136 + i * 62, t - .9 if i else w("P24", "Python") + .3, "wipe", .5 if i else 1.2))
         c_ = trays.tick(600, 130 + i * 62, t + .55, 1.3)
         tk.append(c_)
-        rp[i].to(t + .3, .3, dy=-40).to(t + .75, .3, dy=40)
-        z.act(t - .1, "push" if i % 2 else "point", "left")
+        z.act(t - .1, "present" if i % 2 else "point", "left")
     slot = trays.put("tab_runs", 760, 80, w("P24", "Scripted") - .3, "pop", .3)
-    z.act(w("P24", "Scripted"), "push", "left")
-    for e in (pc, *tk):
-        e.to(w("P24", "Scripted") + .3, .6, dy=20).to(w("P24", "Scripted") + 1.0, .3, dy=-20)
+    z.act(w("P24", "Scripted"), "present", "left")
     trays.tick(1010, 84, w("P24", "rules", 2), 1.5)
     # ================= P25 要靠判断：请裁判，但对着专家
-    z.walk(323.8, 324.6, trays, 936, "point", "right")
+    z.walk(323.8, 324.6, trays, 950, "point", "right")
     cam(323.9, 325.3, trays, 1120, 1.2)
     dim(324.2, 1, tR, rp[3], rp[4], rp[5])
     dim(324.2, .35, pc, *tk, slot, tL, rp[0], rp[1], rp[2])
@@ -399,9 +395,8 @@ def play(z, S, keep):
     jd = trays.put("judge", 1180, 60, tj, "down", .5)
     jl = trays.put("lb_judge", 1400, 60, tj + .35, "pop", .3)
     js = trays.put("jsays", 1400, 170, tj + .9, "slide", .3, rot=-2)
-    z.walk(332.6, 333.1, trays, 1080, "push", "right")
-    ex = trays.put("expert", 1090, 300, w("P25", "expert's") - .5, "cut", rot=-8)
-    ex.to(w("P25", "expert's") - .4, .6, x=1400, y=268, rot=2, arc=40)
+    z.walk(332.6, 333.1, trays, 1080, "point", "right")
+    ex = trays.put("expert", 1400, 304, w("P25", "expert's") - .4, "right", .5, rot=2)
     trays.ring(1560, 290, 170, 130, w("P25", "expert's") + .4, seed=9)
 
     # ================= P26 抽屉里的旧日志
@@ -419,14 +414,14 @@ def play(z, S, keep):
     z.walk(339.9, 340.5, logs, 980, "point", "left")
     lr = logs.ring(1470, 110, 130, 62, w("P26", "failures"))
     t5 = w("P26", "50")
-    n5 = logs.put("n50", 1140, 250, t5, "stamp", .3)
-    l5 = logs.put("l50", 1130, 420, t5 + .5, "wipe", .4)
+    n5 = logs.put("n50", 1180, 196, t5, "stamp", .3)
+    l5 = logs.put("l50", 1172, 352, t5 + .5, "wipe", .4)
     ex_ = []
     for i in range(14):          # 失败记录越摞越高
         e = logs.put(f"strip{i % 5}", 1120 + (i % 7) * 70, 470 - (i // 7) * 34, t5 + .05 + i * .09, "down", .3, rot=((i * 37) % 11) - 5, sc=.8)
         ex_.append(e)
-    z.walk(346.0, 346.5, logs, 1060, "slap", "right")
-    lb = [logs.put(f"lab{i}", 1110 + i * 130, 508 + (i % 2) * 48, w("P26", "short") + i * .42, "stamp", .25, rot=(-4, 3, -2, 4)[i]) for i in range(4)]
+    z.walk(345.7, 346.2, logs, 1060, "slap", "right")
+    lb = [logs.put(f"lab{i}", 1124 + (i % 2) * 318, 466 + (i // 2) * 98, w("P26", "short") + .03 + i * .42, "stamp", .25, rot=(-1.5, 1, 1, -1)[i]) for i in range(4)]
     # ================= P27 数字说不出为什么
     z.walk(348.8, 349.5, logs, 700, "present", "right")
     away(348.9, lt, lr, n5, l5, gap=.04)
@@ -448,9 +443,9 @@ def play(z, S, keep):
     jA = logs.put("bkA", 900, 280, tb_, "up", .4)
     jB = logs.put("bkB", 1300, 280, tb_ + .12, "up", .4)
     for i, e in enumerate(ex_):
-        e.to(tb_ + .5 + i * .07, .45, x=(1010 if i % 3 else 1400), y=300, arc=40).to(tb_ + .95 + i * .07, .25, y=470, op=0)
+        e.to(tb_ + .22 + i * .02, .3, dy=50, op=0)          # 罐子从下面升上来，把这一摞接进去
     for i, e in enumerate(lb):
-        e.to(tb_ + .5 + i * .15, .5, x=(950, 1340, 1340, 970)[i], y=300, arc=60).to(tb_ + 1.0 + i * .15, .3, y=520, op=0)
+        e.to(tb_ + .25 + i * .05, .3, dy=50, op=0)
     fa, fb = gA.kids[0], gB.kids[0]
     fa.to(tb_ + .7, .6, y=300)
     fb.to(tb_ + .8, .6, y=330)
@@ -483,21 +478,21 @@ def play(z, S, keep):
     for k in range(5):
         ag.to(w("P29", "emails") + k * .5, .22, dy=-9).to(w("P29", "emails") + k * .5 + .24, .22, dy=9)
     # ================= P30 把答错的收进一张表
-    z.walk(381.0, 381.7, sup, 600, "push", "right")
+    z.walk(381.0, 381.7, sup, 600, "present", "right")
     cam(381.0, 382.6, sup, 900, 1.12)
     away(381.3, df, *dls, gap=.03, dx=-200, dy=-480)
     bd = [sup.put(f"bad{i}", 760 + i * 220, 60 + (i % 2) * 30, w("P30", "recent") + i * .25, "slide", .35, rot=(-4, 3, -2)[i]) for i in range(3)]
     tt = w("P30", "table")
     tbl = sup.put("table4", 720, 170, tt - .2, "up", .5)
     for i, e in enumerate(bd):
-        e.to(tt + .1 + i * .15, .55, x=980, y=330, sc=.3, op=0)
+        e.to(tt + .02 + i * .06, .4, dy=110, op=0)          # 表升上来，把三张压到下面
     hdrs, cells = [], []
     x = 736
     for i, (k, c) in enumerate((("email", 210), ("status", 200), ("expected", 250), ("note", 260))):
         t = w("P30", k)
         hdrs.append(sup.put(f"th{i}", x, 186, t, "stamp", .25))
         cells += [sup.put(f"td{a}{i}", x, 300 + a * 156, t + .4 + a * .35, "wipe", .4) for a in range(2)]
-        z.act(t - .1, ("push", "point")[i % 2], "right")
+        z.act(t - .1, ("present", "point")[i % 2], "right")
         x += c
     tg_ = w("P30", "verified", 2)
     rr = sup.box(1136, 180, 1396, 606, tg_, "#2f9a55", 10, seed=62)
@@ -505,21 +500,20 @@ def play(z, S, keep):
     z.act(394.4, "cheer", "right")
 
     # ================= P31 测试表送进机器
-    z.walk(395.8, 397.5, sup, 1580, "push", "right")
-    tu = w("P31", "plug")
-    tsz = sup.put("ttable", 1290, 440, 397.35, "up", .3)
-    feed_tab = desk.put("ttable", -860, 250, 397.75, "cut")
-    tsz.gone(397.76)
-    z.act(397.7, "push", "right")
-    g = z.glide(397.76, 399.9, desk, 400, "right")
-    zx0 = -2500 + 1580
-    feed_tab.follow("x", [(a, zx0 + v + 72) for a, v in g])
-    feed_tab.follow("y", [(397.76, 430), (398.8, 430), (399.5, 250)])
+    hush(395.45, [tbl, *hdrs, *cells, rr, gtw])          # 标准答案表先退淡，小炸再走过去
+    z.walk(395.8, 396.95, sup, 1230, "push", "right")
+    tsz = sup.put("ttable", 1302, 430, 395.95, "up", .4)
+    feed_tab = desk.put("ttable", 1302 - 2500, 430, 397.2, "cut")
+    tsz.gone(397.2)
+    g = z.glide(397.2, 399.9, desk, 400, "right")
+    feed_tab.follow("x", [(a, 1302 - 2500 + v) for a, v in g])
+    feed_tab.follow("y", [(397.2, 430), (398.8, 430), (399.6, 330)])
     feed_tab.to(399.9, .3, x=790).gone(400.25)
-    cam(397.6, 400.1, desk, 640, 1.2)
-    ya.gone(300)
-    z.walk(400.3, 401.1, desk, 1352, "point", "left")
+    cam(397.1, 400.1, desk, 640, 1.2)
+    behind(400.4, 401.06)
+    z.walk(400.3, 401.1, desk, 1352, "push", "left")
     tpr = 401.3
+    z.act(tpr + .6, "point", "left")
     press(tpr)
     rollers([(tpr, 404.0, 1)])
     mshake([(tpr, 404.0, 1.1)])
@@ -541,26 +535,24 @@ def play(z, S, keep):
     br = desk.put("bigrep", 90, -20, tm - .05, "left", .45, rot=-1)
     bl = [desk.put(f"br{i}", 138, 100 + i * 84, tm + .35 + i * .15, "wipe", .3, rot=-1) for i in range(3)]
     beam(1, "amber", tm, 416.5)
-    z.walk(tm - .3, tm + .7, desk, 60, "push", "right")
+    z.walk(tm - .3, tm + .7, desk, 60, "present", "right")
     cam(tm - .2, tm + 1.2, desk, 480, 1.2)
     tv = w("P32", "verified")
-    vf = desk.put("verif", -330, 450, tv - .6, "left", .4)
-    vl = desk.put("vlab", -300, 380, tv - .3, "wipe", .4)
-    vl.gone(tv + .95)
-    vf.to(tv + .1, .7, x=104, y=244, rot=-1, arc=30)
+    vl = desk.put("vlab", 120, 360, tv - .3, "wipe", .4)
+    vl.gone(tv + 1.3)
+    vf = desk.put("verif", 104, 244, tv + .1, "left", .45, rot=-1)
+    z.act(tv + .05, "point", "right")
     cr = desk.cross(330, 270, tv + 1.0, 60, REDPEN, 13)
     tc = w("P32", "CodingDINO")
     ha = desk.put("hm_a", -300, 60, tc, "slide", .35, rot=-3)
-    hb = desk.put("hm_b", -300, -180, w("P32", "rendered") - .1, "cut", rot=-3)
-    hb.to(w("P32", "rendered") - .1, .6, y=60)
+    hb = desk.put("hm_b", -300, 60, w("P32", "rendered") - .1, "down", .5, rot=-3)
     sm = desk.put("sameidea", -280, 300, w("P32", "target") - .1, "wipe", .4)
     z.act(tc - .1, "point", "left")
     te = w("P32", "Every")
     all_ = [br, *bl, vf, cr]
-    z.walk(te - .1, te + .4, desk, 130, "push", "left")
+    z.walk(te - .1, te + .4, desk, 130, "slap", "left")
     for e in all_:
-        e.to(te + .4, .6, dx=-360, dy=200, sc=.5)
-        e.to(te + .7, .3, op=0, ease="linear").gone(te + 1.05)
+        e.to(te + .1, .35, op=0, ease="linear").gone(te + .5)
     tc_ = desk.put("tcase", -285, 420, te + .75, "stamp", .3, rot=-3)
     stk = [desk.put("bad1", -275 + i * 10, 480 + i * 10, te + .8 + i * .1, "down", .3, rot=(i - 1) * 4) for i in range(3)]
     desk.els.remove(tc_), desk.els.append(tc_)
