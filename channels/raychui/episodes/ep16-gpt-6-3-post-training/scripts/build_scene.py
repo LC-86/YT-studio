@@ -4,6 +4,8 @@
 右边是品牌标签和摊开的大考卷；再往右是比对灯箱（P05 起）和剪报区。小炸地面 y=705，书堆上 y=520。
 机器是一个整体组：P01 在小炸前面（他从机器背后绕过去），P02 起在小炸后面（他伸手装零件）。
 
+全片（P05 以后）在 film.py 里：它把本文件当模块导入，接着这里的机器、桌面、走位往下做。
+
 用法：python build_scene.py            写 data/sample/（小样；全片 data/words.json 不动）
       python build_scene.py --preview  写 $RAYCHUI_TMP/ep16-preview/（只用来抽两张预览静帧）
 """
@@ -450,18 +452,28 @@ layout = dict(version=1, canvas=dict(width=CW, height=CHH, color="paper", paper=
               stations=[dict(id="desk", region=dict(x=OX, y=OY, width=5000, height=900), elements=ELS)])
 route = dict(version=1, duration=DUR, frame=dict(width=1920, height=1080), camera=dict(keys=camera), zig=Z,
              audio=[dict(src=f"episodes/{SLUG}/narration/voice-master.wav", at=0.0, end=DUR, **{"from": 0.0})], sfx=[dict(src=f"{PRE}{n}.wav", at=t, volume=v) for t, n, v in sfx])
+sfx_out = route["sfx"]
 words = json.loads((EP / "data/captions.json").read_text())
 # 只改断行：不留孤字，一句一屏不拆语义；词和时间原样
 BREAKS = {"The student fixes": (5, 2, 3, 4), "Why is GPT-6.3": (7, 3), "Picture our auto-grading": (4, 3, 8, 4)}
-for s in words["sentences"]:
-    ws = [w for l in s["lines"] for w in l]
-    for head, cuts in BREAKS.items():
-        if " ".join(w["text"] for w in ws).startswith(head):
-            assert sum(cuts) == len(ws), (head, len(ws))
-            s["lines"] = [ws[sum(cuts[:i]):sum(cuts[:i + 1])] for i in range(len(cuts))]
-words["sentences"] = [dict(start=l[0][0]["start"], end=l[-1][-1]["end"], lines=l) for s in words["sentences"] for l in [s["lines"][j:j + 2] for j in range(0, len(s["lines"]), 2)] if l[-1][-1]["end"] <= DUR]
+
+
+def split_captions(sents, until=1e9):
+    """改断行后按两行一屏切开。"""
+    for s in sents:
+        ws = [w for l in s["lines"] for w in l]
+        for head, cuts in BREAKS.items():
+            if " ".join(w["text"] for w in ws).startswith(head):
+                assert sum(cuts) == len(ws), (head, len(ws))
+                s["lines"] = [ws[sum(cuts[:i]):sum(cuts[:i + 1])] for i in range(len(cuts))]
+    return [dict(start=l[0][0]["start"], end=l[-1][-1]["end"], lines=l) for s in sents for l in [s["lines"][j:j + 2] for j in range(0, len(s["lines"]), 2)] if l[-1][-1]["end"] <= until]
+
+
+words["sentences"] = split_captions(words["sentences"], DUR)
 
 D = Path(os.environ.get("RAYCHUI_TMP", "/Volumes/MySSD/80-Runtime/tmp")) / "ep16-preview" if PREVIEW else EP / "data/sample"
+if __name__ != "__main__":      # film.py 导入时只取对象，不写小样数据
+    D = hk.WORK / "sample-unused"
 D.mkdir(parents=True, exist_ok=True)
 for n, o in (("layout", layout), ("route", route), ("words", words)):
     (D / f"{n}.json").write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

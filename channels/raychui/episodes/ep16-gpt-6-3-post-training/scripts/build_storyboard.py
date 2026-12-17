@@ -1,4 +1,4 @@
-"""第 16 期全片分镜：P01–P04 的时刻与 build_scene.py 的 T 表一致，P05–P50 用口播词做锚点。
+"""第 16 期全片分镜：P01–P04 的时刻与 build_scene.py 的 T 表一致，P05–P50 用口播词做锚点（画面见 film_a–film_d.py）。
 
 行格式：锚词[#第几次][±秒] | 类别 A/B/C/D | 对象 | 动作前 > 动作后
 写出 RUN/v3/storyboard.json 与本期 storyboard_selfcheck.md 的自动统计段（storyboard_stats.md 不落仓，打印到标准输出）。
@@ -85,12 +85,12 @@ S["P08"] = ("After loop training the first draft starts closer and fewer renders
 authors|A|draft strip|unlabelled > 'reported by the authors'
 initial|A|first draft picture|badly tilted > nearly matches the outline
 cuts|A|stack of renders|long row > all but a few are crossed off
-core|C|camera|on the strip > eases back to the loop and grader together
-grade|A|grader lamp|dark > green
-practice|B|practice sheets|one sheet at rest > circle out of the grader and back in""")
+core|B|practice sheets|one sheet at rest > circle between the code page and the light table
+grade|A|RUNS? and MATCHES? tabs|amber > green
+practice|A|core line|blank > GRADE IT → PRACTISE IT is written""")
 S["P09"] = ("A red line stops between the loop and the GPT-6.3 ASTRA tag: OpenAI hasn't said. Two open question notes stay unanswered.", """
-Still|A|line from the loop to the ASTRA tag|running toward the tag > cut short by a red bar
-hasn't|A|THEORY strip|red ring faded > ringed again
+Still|A|line from the loop to the ASTRA tag|no line > drawn toward the tag
+hasn't|A|line to the ASTRA tag|running toward the tag > cut short by a red bar and THEORY is ringed
 different|D|question note 1|empty desk > 'different data?' lands
 time|D|question note 2|empty desk > 'more time to think?' lands
 can't|A|both question notes|open > each gets a question mark, neither is ticked""")
@@ -98,23 +98,23 @@ S["P10"] = ("Zig lifts a magnifier and walks to the clue table.", """
 clues|B|magnifier|lying on the sheet > carried by Zig to the clue table
 stop|A|clue table edge|plain > a red stop line is drawn across it""")
 S["P11"] = ("A hand-cut car nose is reshaped, air lines run over it, and the result bends the next nose.", """
-Mazda|D|clue note|blank table > OpenAI x Mazda note lands, marked Illustration
+Mazda|D|clue note|blank table > OpenAI x Mazda report note lands
 reshape|A|paper car nose|old curve > bent into a new curve by Zig
 OpenFOAM|A|air lines|still > flow over the nose and tangle
 guide|B|result slip|behind the car > carried back to the next nose shape""")
 S["P12"] = ("Dozens of nose shapes, one wins: local pressure deficit down 12.8%. The whole car is then tested and total drag goes up.", """
 dozens|A|row of nose cut-outs|one shape > fans out into dozens
-24|A|clock on the note|stopped > sweeps about 24 hours
-12.8%|A|local pressure deficit gauge|at the production mark > drops by 12.8%
+24|A|clock|stopped > its hand spins for 24 hours
+12.8%|A|local pressure deficit bars|only the production panel bar > Astra's shorter bar is drawn, 12.8% lower
 over|A|nose of the car|unmarked > only the nose area is shaded
-not|A|WHOLE-CAR DRAG label|implied win > separated from the nose by a red line
+not|A|'not whole-car drag' note|implied win > written and underlined in red
 higher-fidelity|B|car cut-out|nose only > unfolds into the whole car
 rose|A|total drag arrow|flat > climbs in red
 wake|A|air behind the car|smooth > curls into a messy wake""")
 S["P13"] = ("Simulations go through the grader as training tasks for an INTERNAL MODEL; its bar grows 0.26 to 0.52, while the separate ASTRA bar stays between 0.21 and 0.25.", """
 fluid|B|simulation cards|loose on the table > stacked as training tasks
 internal|A|model box|unnamed > labelled INTERNAL MODEL
-graded|A|task cards|unmarked > each gets a score from the grader
+graded|B|simulation cards|loose on the table > pushed into the TRAINING TASKS tray
 unseen|B|new task card|in the pile > set apart as an unseen task
 0.26|A|internal model bar|empty > rises to 0.26
 0.52|A|internal model bar|0.26 > grows to 0.52
@@ -122,8 +122,8 @@ Astra|A|ASTRA bar|empty > wobbles between 0.21 and 0.25 and stays there""")
 S["P14"] = ("The gain is ringed on INTERNAL MODEL only; the arrow to GPT-6.3 ASTRA is cut.", """
 gain|A|0.26 to 0.52 growth|plain > ringed with INTERNAL MODEL
 not|A|ASTRA name|beside the gain > separated by a red bar
-workflows|B|simulation cards|on the car side > slid into the training tray
-trained|A|arrow to the ASTRA tag|pointing > struck out""")
+workflows|A|training tray|plain > ringed, the simulation cards lift
+trained|A|'how Astra was trained?' note|standing > struck out""")
 S["P15"] = ("Zig walks back to the main example; a name tag says independent open source, and OPENAI RELEASE is struck.", """
 back|C|camera|on the car table > walks with Zig to the clipping board
 independent|D|project tag|plain board > CodingDINO, Qize Yu and co-authors
@@ -133,9 +133,9 @@ S["P16"] = ("Four format tabs light up, then a real repository clipping lands an
 SVG|A|format tabs|four grey tabs > SVG, HTML, Three.js, Blender are ticked in turn
 repository|D|clipping CL01|empty board > real README clipping lands, cropped to the quote and enlarged for phones
 model|A|quote in CL01|plain text > circled in red
-compare|A|print 1|blank back > shows the mismatch
+compare|D|print 1|empty desk > COMPARE print lands, mismatch visible
 edit|B|print 2|roof off > the roof is set down on the house
-render|A|print 3|wet print > clean render that matches""")
+render|D|print 3|two prints > RENDER AGAIN print lands, clean""")
 S["P17"] = ("The second real clipping is circled; the score tray needs a valid finish AND a match; a run without a render gets 0.", """
 score|A|score tray|closed > opens with two slots
 repository's|D|clipping CL02|print row > real README clipping lands, cropped to the quote and enlarged for phones over it
@@ -151,33 +151,31 @@ same|A|two model boxes|different looking > joined by a SAME WEIGHTS strip
 single|B|code sheet|going round the loop > goes straight through once
 12|A|metric ticks|none > twelve ticks are drawn
 85.4%|A|quality bar|full multi-turn bar > the single-pass bar fills to 85.4%
-suggests|A|result note|bare number > tagged 'their experiment'
+suggests|A|85.4% result|plain > ringed as their experiment
 off|A|renderer lamp|dark > stays dark while the print still appears""")
-S["P19"] = ("Zig pops a red SUBSCRIBE button out of the grader slot and presses it.", """
-saving|B|subscribe ticket|inside the grader > pops out of the slot
-subscribe|A|SUBSCRIBE button|up > pressed by Zig
+S["P19"] = ("A red SUBSCRIBE button slides up onto the light table and Zig presses it.", """
+subscribe|A|SUBSCRIBE button|up on the light table > pressed by Zig, turns SUBSCRIBED
 week|A|week strip|empty > one AI tool a week is ticked""")
-S["P20"] = ("The same grader is rolled in front of a new sheet: YOUR AGENT.", """
+S["P20"] = ("A new sheet, YOUR AGENT, is pushed up to the same grader.", """
 test|C|camera|on the clipping board > follows Zig back to the grader
-own|A|sheet header|PRACTICE SHEET > rewritten as YOUR AGENT
-borrow|B|grader|beside the house sheet > pulled next to the YOUR AGENT sheet
-everyday|A|grader lamp|off > amber, ready""")
+own|D|YOUR AGENT sheet|empty book stack > YOUR AGENT sheet drops in
+borrow|B|YOUR AGENT sheet|on the book stack > pushed up to the grader by Zig""")
 S["P21"] = ("Prompt-and-pray dice are swept away; a three-part wheel appears: analyze, measure, improve.", """
 prompt-and-pray|A|prompt dice|still > rolled by Zig, each roll gives another answer
 hope|A|prompt note|clean > crossed out
 Instead|B|dice|on the desk > swept off by Zig
-flywheel|D|hand-cut wheel|no wheel > a flywheel is pinned on the grader's axle
+flywheel|D|hand-cut wheel|no wheel > a flywheel is set on its stand
 analyze|A|wheel part 1|blank > ANALYZE is written
 measure|A|wheel part 2|blank > MEASURE is written
 iterate|A|wheel|stopped > IMPROVE is written and Zig spins it with his hand on the rim""")
 S["P22"] = ("One check at launch versus a check you can rerun each time something changes; scoring leaves the model unchanged.", """
-before|A|launch checklist|open > ticked once and put away
-reusable|B|check cards|loose > clipped onto the wheel
+before|A|BEFORE LAUNCH note|open > ticked once and put away
+reusable|D|change cards|empty desk > PROMPT, SETTINGS and EDGE CASE cards are pulled in
 prompt|A|PROMPT tag|unchanged > changed, Zig's hand turns the wheel once
 settings|A|SETTINGS tag|unchanged > changed, Zig's hand turns the wheel again
 edge|A|EDGE CASE tag|unchanged > changed, Zig's hand turns the wheel again
 measures|A|score card|blank > a score appears
-retrain|A|MODEL box|free > taped shut, dials do not move""")
+retrain|A|score card|plain > 'model: same as before' is underlined""")
 S["P23"] = ("One question sits over the desk, CLEAN CHECK?, and agent work is sorted into a left and a right tray.", """
 look|B|agent replies|in one pile > spread out by Zig
 cleanly|A|question sign|blank > CAN A MACHINE CHECK IT?
@@ -194,7 +192,7 @@ S["P25"] = ("Right tray, judgment: an LLM judge marks a summary, an expert's mar
 judgment|A|right tray|unnamed > NEEDS JUDGMENT
 summary|A|summary sheet|whole > the missing detail is ringed
 real|A|reply sheet|looks fine > the unanswered question is ringed
-LLM|D|judge puppet|empty chair > a paper LLM judge is set on the gate
+LLM|D|judge puppet|empty desk > a paper LLM judge is lowered in
 expert's|B|expert mark|in Zig's hand > laid over the judge's mark to compare""")
 S["P26"] = ("A drawer of old runs opens: about 50 failed traces, each gets a short handwritten label.", """
 logs|B|log drawer|shut > pulled open by Zig
@@ -203,7 +201,6 @@ read|A|top strip|rolled up > unrolled step by step
 50|A|failure pile|a few > grows to around 50
 labels|A|strips|bare > each gets a short label""")
 S["P27"] = ("The score dial shows a number but not a cause; the guide's real line is circled.", """
-hand|A|score dial|shown alone > a question mark is put on it
 guide|D|clipping CL03|label pile > real guide clipping lands, cropped to the quote and enlarged for phones
 metrics|A|quote in CL03|plain > circled in red
 why|A|WHY? note|blank > underlined twice""")
@@ -212,7 +209,7 @@ group|B|labelled strips|mixed pile > dropped into buckets
 apartment|A|bucket sign|blank > guide's example: apartment leasing
 35%|A|tour scheduling bucket|low > fills to 35%
 10%|A|formatting bucket|empty > fills to 10%
-aim|B|red pen|over the whole row > moved to the 35% bucket
+aim|A|35% bucket|one of two > FIX THIS FIRST arrow points at it, the other fades
 guessing|A|dice in the corner|standing > crossed out""")
 S["P29"] = ("A small support agent made of paper writes refund emails; the corner reads Illustration.", """
 everyday|C|camera|on the buckets > follows Zig to the support desk
@@ -239,9 +236,8 @@ rendered|A|small house print|put away > flips up next to the refund overlay as t
 mistake|A|mismatched refund line|plain > red X
 repeatable|B|failed reply|on the desk > filed into the test stack""")
 S["P33"] = ("A judge puppet stamps PASS on everything, even a broken sheet.", """
-always|A|judge puppet's stamp|raised > PASS lands on a broken sheet
-says|A|row of sheets|mixed > all stamped PASS
-trustworthy|A|judge's badge|shiny > marked with a question mark""")
+says|A|judge's stamp|raised > PASS lands on a broken house sheet
+trustworthy|A|judge|trusted > a red question mark is put beside it""")
 S["P34"] = ("Many passes and few failures: always saying pass scores 95%, yet zero failures are caught.", """
 more|B|test sheets|one pile > laid out, many green and a few red
 always|A|judge marks|blank > every sheet gets PASS
@@ -270,24 +266,24 @@ best|A|better column|plain > ringed""")
 S["P38"] = ("Old failures and passing cases stay in one stack; something that used to pass breaks and is caught, live logs feed new failures in.", """
 mix|B|old failures and passes|two piles > shuffled into one stack
 regressions|A|sheet that used to pass|green > turns red and is ringed
-continuous|A|CI belt|stopped > runs the stack on each change
+continuous|A|red button|up > pressed, RUNS ON EVERY CHANGE lands and the stack goes through
 live|B|live strip|outside the machine > pulled in as a new failure
 rare|A|rare failure pile|one sheet > tagged RARE
 synthetic|A|rare failure pile|one sheet > a few synthetic copies in another colour are added""")
 S["P39"] = ("Change, run, refine: a full turn of the wheel ends on evidence, not dice.", """
 change|A|prompt tag|old > new
 checks|A|red button|up > pressed by Zig, the lamp goes amber, then green
-miss|A|gate with a hole|lets a bad sheet slip through > ringed
-refine|B|gate board|loose > re-taped tighter by Zig
-data|A|result card|blank > filled, the dice stay crossed out""")
+miss|B|bad reply with a blank [NAME]|inside the green grader > slips out and is ringed
+refine|A|MATCHES? gate|loose > taped tight by Zig
+data|D|result note|dice and guesswork > RESPOND WITH DATA lands, the dice are crossed out""")
 S["P40"] = ("The green lamp flickers and turns red; REALITY CHECK.", """
 wrong|A|main lamp|green > flickers to red
 reality|A|grader sign|AUTO-GRADER > REALITY CHECK strip is taped on""")
 S["P41"] = ("A sheet sneaks round the gates through the side and gets a green light; the NO CHEATING? gate is named: reward hacking.", """
 guardrail|C|camera|on the whole grader > pushed in on the NO CHEATING? gate
 cheat|A|NO CHEATING? gate|unlit > amber, asking
-reward|A|label under the gate|our addition > REWARD HACKING is added
-shortcut|B|sneaky sheet|at the top of the gates > slips round the side
+reward|D|space beside the gate|empty > REWARD HACKING board is added
+shortcut|B|sneaky sheet|at the top of the machine > carried round the side, past the gates
 grader|A|main lamp|red > fooled into green
 real|A|sneaky sheet|face down > flipped, the task is not done""")
 S["P42"] = ("A developer's prototype watches the trajectory; the real post is circled and four tricks are pinned: fake exit, rewritten tests, copied answers, patched validator.", """
@@ -304,7 +300,7 @@ S["P43"] = ("PASS is stamped on a broken house: the agent changed the scoring sc
 pass|A|house sheet|unmarked > PASS
 broken|A|same house sheet|looks passed > the roof slides off
 edits|A|scoring script|original > a line is rewritten by the cheat
-green|A|green lamp|trusted > crossed out""")
+green|A|green lamp|just switched on > crossed out""")
 S["P44"] = ("No cheating needed: a shortcut gauge looks great while the real air still tangles.", """
 backfire|A|narrow gauge|neutral > needle flies to good
 surrogate|D|surrogate card|only the car > a small stand-in model is put in front of it
@@ -314,7 +310,7 @@ S["P45"] = ("One developer's experience, marked as such; the real comment is cir
 Another|D|comment note|car table > 'another developer' note lands
 single|A|comment note|plain > tagged ONE PERSON'S EXPERIENCE
 controlled|A|'controlled study' label|standing > struck out
-biggest|A|reward hacking label|small > ringed as the biggest challenge
+biggest|A|REWARD HACKING board|plain > ringed as one developer's biggest challenge
 wrote|D|clipping CL05|note alone > real comment clipping lands, cropped to the quote and enlarged for phones, no username
 Instructions|A|quote in CL05|plain > circled in red
 solve|A|paper sign 'don't cheat'|upright > the cheat walks past and it falls""")
@@ -322,35 +318,35 @@ S["P46"] = ("The agent may push the API button, but the code behind it is closed
 isolation|B|cardboard wall|flat > stood up between agent and grader code
 API|A|API button|dark > lit on the agent's side
 code|A|code behind the wall|visible > covered
-honest|A|honest path|rough > cleared by Zig
-least|A|shortcut path|open > taped shut""")
+honest|B|honest path|littered with crumpled paper > swept clear by Zig
+least|A|shortcut line|open > crossed out""")
 S["P47"] = ("Two people disagree on a pass; the judge is checked against a human expert, who keeps a seat.", """
 disagree|A|one answer sheet|unmarked > one tick and one cross from two people
-whose|A|scale between them|level > question mark
+whose|A|the reply with two verdicts|undecided > a red question mark lands beside it
 systematic|A|LLM judge marks|alone > checked one by one
-experts|B|expert's chair|at the side > pulled up to the grader
+experts|B|human review chair|off to the side > pulled up to the table by Zig
 human|A|human review seat|empty > taken, lamp lit
 safeguard|A|final gate|machine only > human sign-off added""")
 S["P48"] = ("Start with one sheet: pick a weekly task, save one bad reply, write what it should have said.", """
-Start|C|camera|on the review seat > follows Zig to a clean desk corner
+Start|D|light table|judge marks > cleared, START SMALL lands
 recurring|A|weekly task card|blank > one task is ticked
-bad|B|one bad reply|in the pile > picked out and pinned
+bad|B|one bad reply|off the table > pinned on the light table
 should|A|right-hand half of the sheet|blank > the right answer is written by hand
 judge|D|judge puppet|no judge > set down at the side
 human-labeled|A|judge marks|unchecked > compared with human labels""")
 S["P49"] = ("Two questions before you automate; yes goes to the grader, no goes to the human seat.", """
-Before|A|question card|face down > turned over
+Before|D|question card|empty table > BEFORE YOU AUTOMATE card lands
 cleanly|A|question 1|open > grade it cleanly?
 shortcuts|A|question 2|open > shortcuts locked?
 yes|B|task sheet|between two roads > slides to the grader
 not|B|second sheet|between two roads > slides to the human seat""")
 S["P50"] = ("Back to the opening picture: the same grader, the 3D house and the code, THEORY still on the tag, and three lit questions.", """
 Why|C|camera|on the clean corner > walks back to the ASTRA tag and the open sheet
-3D|A|3D and CODE headings|dim > lit again
+3D|A|3D and CODE headings|plain > underlined in red
 hasn't|A|OpenAI note|put away > pinned back up
 theory|A|THEORY strip|faded ring > ringed
 agent|B|reply sheet|on the support desk > laid beside the house sheet
-desk|B|three gate questions|on the machine > three small cards stand on the desk
+desk|D|three question cards|clear desk > three cards stand beside the machine and the button is pressed
 run|A|RUNS? gate|unlit > lit
 match|A|MATCHES? gate|unlit > lit
 cheat|A|NO CHEATING? gate|unlit > lit, the main lamp turns green""")
@@ -367,7 +363,7 @@ def norm(s):
 
 
 def build():
-    words = [w for s in json.loads((EP / "data/words.json").read_text())["sentences"] for l in s["lines"] for w in l]
+    words = [w for s in json.loads((EP / "data/captions.json").read_text())["sentences"] for l in s["lines"] for w in l]
     text = (EP / "script.en.md").read_text()
     paras = re.findall(r"## (P\d+)\n.*?```text\n(.*?)\n```", text, re.S)
     assert len(paras) == 50 and set(S) == {p for p, _ in paras}
@@ -398,14 +394,14 @@ def build():
     assert not miss, miss
     end = words[-1]["end"]
     pano = "Pull-out: the whole desk, every station linked to the one grader with three green lamps."
-    beats.append(dict(para="PANO", start_sec=round(end + .3, 3), end_sec=round(end + 2.3, 3), trigger="last word+0.30", target="camera", before_state="on the grader", after_state="the whole desk is in view", change_class_expected="C_pan", mute_reading=pano))
-    o = end + 2.5
+    beats.append(dict(para="PANO", start_sec=round(end - .25, 3), end_sec=round(end + 1.65, 3), trigger="last word-0.25", target="camera", before_state="on the grader", after_state="the whole desk is in view", change_class_expected="C_pan", mute_reading=pano))
+    o = end + 3.2
     for k, (n, dt) in enumerate((("like", 0), ("share", .58), ("save", 1.14), ("sub", 1.78))):
         beats.append(dict(para="OUTRO", start_sec=round(o + 2.2 + dt, 3), end_sec=round(o + 2.7 + dt, 3), trigger=f"outro:{n}", target=f"{n} button in the channel outro", before_state="button off", after_state="button switches on with a burst",
                           change_class_expected="A_state", mute_reading="EXEMPT: fixed channel outro; Zig jumps to the foreground and presses like / share / subscribe."))
     beats.sort(key=lambda b: b["start_sec"])
     beats = [dict(id=f"B{k:03d}", **b) for k, b in enumerate(beats, 1)]
-    return dict(schema="studio_b.storyboard.v1", episode_slug=SLUG, revision=3, visual_device=DEVICE, duration_sec=round(o + 10.836, 3), sample_seconds=40.5,
+    return dict(schema="studio_b.storyboard.v1", episode_slug=SLUG, ticket=201, revision=3, visual_device=DEVICE, duration_sec=json.loads((EP / "data/route.json").read_text())["duration"], sample_seconds=40.5,
                 production_models=["claude-opus-5-5"], data_dir=str(EP / "data"), beats=beats)
 
 

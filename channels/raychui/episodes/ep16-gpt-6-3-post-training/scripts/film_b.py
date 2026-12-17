@@ -1,0 +1,462 @@
+"""P10–P19：马自达车头与风洞 → 内部模型和 Astra 的成绩 → 剪报板 → 拔掉渲染器 → 订阅票。"""
+from film_kit import *
+from film_kit import _id
+from film_a import house, lampdot, model_box, movie, dials
+from machine_kit import scene3d
+
+MAN = {c["clip_id"]: c for c in json.loads((bs.RUN / f"v3/{bs.SLUG}/clip_manifest.json").read_text())["clips"]}
+QBOX = {}
+CARW, CARH, NW = 1000, 340, 250        # 整车宽高；车头件宽
+
+
+def top(x, u=1.0):
+    """车顶轮廓：x 处车身上沿的 y（车头朝左，0 = 鼻尖）。"""
+    pts = [(0, 205 - 22 * u), (40, 168 - 14 * u), (110, 140 - 6 * u), (250, 118), (360, 100), (470, 38), (560, 18), (690, 20), (800, 62), (910, 96), (985, 108), (1000, 150)]
+    if x <= 0:
+        return pts[0][1]
+    for (a, p), (b, q) in zip(pts, pts[1:]):
+        if a <= x <= b:
+            k = (x - a) / (b - a)
+            return p + (q - p) * k * k * (3 - 2 * k)
+    return 150
+
+
+def nose_svg(u, sw=7, fill="#d7402d", hatch=False, kx=1.0):
+    n = [(x, top(x, u)) for x in range(4, NW + 1, 12)] + [(NW, top(NW, u))]
+    p = "M" + " L".join(f"{x:.0f} {y:.1f}" for x, y in n) + f" L{NW} 262 L96 262 Q{30 - 12 * u:.0f} 262 {14 - 6 * u:.0f} {236 - 4 * u:.0f} Q{-4 + 2 * u:.0f} {214 - 8 * u:.0f} 4 {top(4, u):.0f}Z"
+    lamp = f"<path d='M60 {top(60, u) + 26:.0f} Q104 {top(60, u) + 6:.0f} 150 {top(120, u) + 20:.0f} L140 {top(120, u) + 36:.0f} Q100 {top(60, u) + 34:.0f} 60 {top(60, u) + 26:.0f}Z' fill='#fff6d8' stroke='{WARM}' stroke-width='4'/>"
+    grill = f"<path d='M22 {222 - 4 * u:.0f} L86 226 M26 {238 - 4 * u:.0f} L90 242' stroke='{WARM}' stroke-width='7' stroke-linecap='round'/>"
+    ht = "".join(f"<path d='M{20 + i * 34} 262 L{70 + i * 34} 130' stroke='#2f9a55' stroke-width='9' opacity='.8'/>" for i in range(6)) if hatch else ""
+    return f"<defs><clipPath id='np'><path d='{p}'/></clipPath></defs><path d='{p}' fill='{fill}' stroke='{WARM}' stroke-width='{sw}' stroke-linejoin='round'/><g clip-path='url(#np)'><path d='M0 262 L{NW} 262 L{NW} 236 L0 240Z' fill='rgba(0,0,0,.18)'/>{ht}</g>{lamp}{grill}"
+
+
+def body_svg():
+    n = [(x, top(x)) for x in range(NW, CARW + 1, 14)] + [(CARW, 150)]
+    p = "M" + " L".join(f"{x:.0f} {y:.1f}" for x, y in n) + f" L996 236 Q990 262 960 262 L{NW} 262Z"
+    win = "M392 104 L476 48 Q560 30 628 32 L628 104Z M646 33 Q716 34 782 72 L800 104 L646 104Z"
+    wheel = lambda x: f"<circle cx='{x}' cy='262' r='62' fill='#2b2722' stroke='{WARM}' stroke-width='6'/><circle cx='{x}' cy='262' r='33' fill='#d9d2c4' stroke='{WARM}' stroke-width='5'/>" + "".join(f"<path d='M{x} 262 L{x + 30 * math.cos(a):.0f} {262 + 30 * math.sin(a):.0f}' stroke='{WARM}' stroke-width='5'/>" for a in [i * 1.2566 for i in range(5)])
+    return (f"<path d='{p}' fill='#d7402d' stroke='{WARM}' stroke-width='7' stroke-linejoin='round'/><path d='{win}' fill='#cfe3ea' stroke='{WARM}' stroke-width='5'/>"
+            f"<path d='M637 110 L634 250 M{NW} 190 L960 176' stroke='{WARM}' stroke-width='4' fill='none'/><path d='M700 150 h46' stroke='{WARM}' stroke-width='7' stroke-linecap='round'/><path d='M952 128 h40 v26 h-40z' fill='#ffd9cf' stroke='{WARM}' stroke-width='4'/>" + wheel(345) + wheel(830))
+
+
+def stream(name, x0, x1, wid, h, dy, messy=0.0, lines=6, n=30, gap=26, u=1.0, wake=None):
+    """贴着车身流过的空气：一截截手绘短线沿流线走；messy 让尾部打卷。"""
+    import random
+    r = random.Random(5)
+    path = []
+    for k in range(lines):
+        pts = []
+        for i in range(61):
+            x = x0 + (x1 - x0) * i / 60
+            b = top(x, u) if x < CARW else 150 + (x - CARW) * .1
+            near = 1 if x > -40 else max(0, 1 - (-40 - x) / 160)
+            y = (190 - k * gap * 1.05) * (1 - near) + (b - 16 - k * gap * (.8 + .12 * k / lines)) * near
+            if wake is not None and x > wake:
+                q = (x - wake) / (x1 - wake)
+                y += messy * q * 46 * math.sin(q * 11 + k * 1.7) + messy * q * 60 * (k < 3) * math.sin(k + q * 5)
+            pts.append((x - x0, y + dy))
+        path.append(pts)
+    fr = []
+    for f in range(n):
+        s = ""
+        for k, pts in enumerate(path):
+            ph = (f / n + k * .37) % 1
+            for j in range(-1, 6):
+                a, b = int((j + ph) * 12), int((j + ph) * 12) + 7
+                seg = pts[max(0, a):max(0, min(60, b)) + 1]
+                if len(seg) > 1:
+                    s += f"<path d='M{' L'.join(f'{x:.1f} {y:.1f}' for x, y in seg)}' fill='none' stroke='{'#2f7fa8' if not (messy and seg[0][0] + x0 > (wake or 1e9)) else '#b6422d'}' stroke-width='{6.5 - k * .5:.1f}' stroke-linecap='round'/>"
+        if messy:
+            for c, (ex, ey, er) in enumerate(((.5, 70, 44), (.78, 150, 58), (.62, 215, 34))):
+                cx = (wake - x0) + (x1 - wake) * ex
+                a0 = f / n * 360 + c * 90
+                sp = " L".join(f"{cx + er * (i / 26) * math.cos(math.radians(a0 + i * 24)):.1f} {ey + dy + er * (i / 26) * math.sin(math.radians(a0 + i * 24)):.1f}" for i in range(4, 27))
+                s += f"<path d='M{sp}' fill='none' stroke='#b6422d' stroke-width='6' stroke-linecap='round'/>"
+        fr.append(f"<svg width='{wid}' height='{h}' viewBox='0 0 {wid} {h}'>{s}</svg>")
+    movie(name, wid, h, fr)
+
+
+def assets():
+    W_ = lib.add
+    slip("sign_clues", "PUBLIC CLUES", 62, cls="marker", seed=41, tp="kraft")
+    # ---- 马自达
+    slip("mazda", "OpenAI × Mazda report", 48, seed=43, icon=True, tp="sage")
+    blades = [f"<svg width='210' height='210' viewBox='0 0 210 210'><g transform='rotate({i * 7.5} 105 105)'>" + "".join(f"<path d='M105 105 Q{105 + 70 * math.cos(a - .5):.0f} {105 + 70 * math.sin(a - .5):.0f} {105 + 86 * math.cos(a):.0f} {105 + 86 * math.sin(a):.0f} Q{105 + 60 * math.cos(a + .45):.0f} {105 + 60 * math.sin(a + .45):.0f} 105 105Z' fill='#7fb0c4' stroke='{WARM}' stroke-width='5'/>" for a in [j * math.pi / 2 for j in range(4)]) + "</g></svg>" for i in range(12)]
+    movie("fan", 250, 400, [f"<div class='a' style='left:20px;top:20px'>{b}</div>" for b in blades],
+          pre=f"<div class='a' style='left:102px;top:210px;width:44px;height:160px;background:linear-gradient(90deg,#8a6238,#c9a06c);border:6px solid {WARM}'></div>" + board(44, 356, 160, 28, KRAFT, seed=44, edge=6) + f"<div class='a' style='left:12px;top:12px;width:226px;height:226px;border-radius:50%;background:#f3ead6;border:11px solid {WARM}'></div>",
+          post=f"<div class='a' style='left:106px;top:106px;width:38px;height:38px;border-radius:50%;background:#d0512f;border:5px solid {WARM}'></div>")
+    movie("nose", 290, 290, [f"<svg width='290' height='290' viewBox='-10 -10 290 290'>{nose_svg(-1.6 + 2.6 * i / 23)}</svg>" for i in range(24)])
+    W_("nose_h", 290, 290, f"<svg width='290' height='290' viewBox='-10 -10 290 290'>{nose_svg(1, hatch=True)}</svg>")
+    W_("carbody", 780, 350, f"<svg width='780' height='350' viewBox='{NW - 6} -10 780 350'>{body_svg()}</svg>")
+    stream("air_nose", -130, 420, 550, 330, 40, u=.3)
+    stream("air_car", -130, 1270, 1400, 380, 60, u=1.0)
+    stream("air_wake", -130, 1360, 1490, 380, 60, messy=1.25, u=1.0, wake=1000)
+    word("w_foam", "OpenFOAM", 50)
+    slip("result", "result<br>→ next shape", 42, tone="#e4eef3", seed=47, tp=None)
+    for i in range(10):
+        W_(f"nz{i}", 116, 116, f"<svg width='116' height='116' viewBox='-14 70 290 220'>{nose_svg(-.8 + i * .28, sw=12, fill=('#d7402d', '#e0823a', '#5b8fa8', '#7aa36a', '#d9b24a')[i % 5])}</svg>")
+    W_("clock", 190, 190, f"<div class='a' style='left:15px;top:15px;width:156px;height:156px;border-radius:50%;background:#fffdf6;border:9px solid {WARM};box-shadow:4px 7px 6px rgba(40,28,14,.3)'></div>" + T(15, 68, "24 h", 48, RED, wid=156, align="center"))
+    W_("clock_hand", 14, 74, f"<svg width='14' height='74'><path d='M7 68 L7 6' stroke='{RED}' stroke-width='9' stroke-linecap='round'/></svg>")
+    word("l_lpd", "LOCAL PRESSURE DEFICIT", 48, hl=True)
+    scrib("l_prod", "production panel", 40)
+    scrib("l_astra", "Astra's shape", 40)
+    W_("hb_prod", 700, 60, f"<div class='a' style='left:4px;top:4px;width:688px;height:48px;border:5px solid {WARM};border-radius:7px;background:#c9bda6'></div>")
+    W_("hb_new", 612, 60, f"<div class='a' style='left:4px;top:4px;width:600px;height:48px;border:5px solid {WARM};border-radius:7px;background:repeating-linear-gradient(110deg,#3f9e60 0 14px,#5fb77b 14px 28px)'></div>")
+    word("n128", "−12.8%", 108, GREEN)
+    slip("c128", "NOSE ONLY<br>−12.8% local", 52, cls="marker", color=GREEN, seed=49, tone="#eef7ea", tp="cream")
+    slip("cdrag", "WHOLE CAR<br>total drag up", 52, cls="marker", color=RED, seed=50, tone="#fff0ea", tp="cream")
+    word("w_whole", "not whole-car drag", 50, RED)
+    scrib("w_wake", "messy wake", 46, RED)
+    W_("uparrow", 120, 250, f"<svg width='120' height='250'><path d='M60 240 L60 40 M20 84 L60 22 L100 84' fill='none' stroke='{REDPEN}' stroke-width='22' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    # ---- 成绩对照
+    flow = "".join(f"<path d='M20 {60 + i * 26} Q110 {30 + i * 30} 240 {58 + i * 26}' fill='none' stroke='#2f7fa8' stroke-width='6' stroke-linecap='round'/>" for i in range(3)) + f"<path d='M70 128 Q130 70 210 128Z' fill='#d7402d' stroke='{WARM}' stroke-width='5'/>"
+    beam = f"<path d='M24 60 Q130 66 240 122' fill='none' stroke='{WARM}' stroke-width='26'/><path d='M24 60 Q130 66 240 122' fill='none' stroke='#e0823a' stroke-width='15'/><path d='M18 20 V110' stroke='{WARM}' stroke-width='12'/><path d='M226 24 V84 M208 66 L226 90 L244 66' stroke='{REDPEN}' stroke-width='8' fill='none'/>"
+    arm = f"<path d='M70 140 L70 92 L140 44 L206 84' fill='none' stroke='{WARM}' stroke-width='26' stroke-linejoin='round'/><path d='M70 140 L70 92 L140 44 L206 84' fill='none' stroke='#7fb0c4' stroke-width='14' stroke-linejoin='round'/><path d='M206 84 L230 74 M206 84 L222 106' stroke='{WARM}' stroke-width='9'/><circle cx='70' cy='92' r='10' fill='#fff' stroke='{WARM}' stroke-width='5'/><circle cx='140' cy='44' r='10' fill='#fff' stroke='{WARM}' stroke-width='5'/>"
+    for i, (d, t) in enumerate(((flow, "fluid"), (beam, "structure"), (arm, "robotics"))):
+        W_(f"sim{i}", 320, 270, paper(16, 14, 284, 238, f"<svg class='a' style='left:10px;top:14px' width='264' height='156' viewBox='0 0 264 156'>{d}</svg>" + T(0, 176, t, 44, WARM, "kalam", 284, "center"), 61 + i) + tape("cream", 110, 2, 96, -4 + i * 4))
+    W_("tray", 470, 170, board(16, 60, 430, 84, KRAFT, seed=65, edge=10, inner=T(0, 14, "TRAINING TASKS", 44, wid=430, align="center")))
+    model_box("internal", "INTERNAL MODEL", "OpenAI, unreleased", seed=66, wid=400, h=270)
+    slip("unseen", "unseen<br>task", 48, tone="#efe4f5", seed=67)
+    word("l_int", "INTERNAL MODEL", 46)
+    word("l_ast", "GPT-6.3 ASTRA", 46)
+    W_("sb_int", 690, 80, f"<div class='a' style='left:4px;top:6px;width:676px;height:62px;border:6px solid {WARM};border-radius:8px;background:repeating-linear-gradient(110deg,#4f93b5 0 16px,#6eabc8 16px 32px)'></div>")
+    W_("sb_ast", 340, 66, f"<div class='a' style='left:4px;top:6px;width:325px;height:46px;border:6px solid {WARM};border-radius:8px;background:repeating-linear-gradient(110deg,#b9ae98 0 16px,#cfc5b0 16px 32px)'></div>")
+    W_("handle", 44, 110, f"<div class='a' style='left:8px;top:6px;width:26px;height:94px;border-radius:9px;background:linear-gradient(90deg,#d0512f,#8e2a17);border:5px solid {WARM}'></div>")
+    for n, t, s in (("n26", "0.26", 80), ("n52", "0.52", 96), ("n2125", "0.21–0.25", 66)):
+        word(n, t, s, "#2f5c78" if n != "n2125" else "#6b6052")
+    scrib("l_axis", "average score, with more time to reason", 40)
+    slip("howtr", "how Astra was trained?", 50, seed=69, icon=True)
+    # ---- 剪报板
+    slip("who", "CodingDINO", 66, 620, cls="marker", seed=71, tp="kraft", h=230)
+    scrib("who2", "by Qize Yu + co-authors<br>independent, open source", 44)
+    slip("noexp", "an Astra experiment", 48, seed=72)
+    slip("norel", "an OpenAI release", 48, seed=73, icon=True, tp="sage")
+    for i, t in enumerate(("SVG", "HTML", "Three.js", "Blender")):
+        wood(f"fmt{i}", t, 190 if i < 2 else 230, 84, 46, seed=75 + i)
+    for c in ("CL01", "CL02", "CL03", "CL04", "CL05"):
+        QBOX[c] = lib.quote(c, MAN[c]["png_path"], MAN[c]["width"])
+    house("pr0", 270, 236, .12, "compare", RED, 81)
+    movie("pr1", 294, 260, [paper(10, 10, 270, 236, f"<div class='a' style='left:12px;top:12px;width:246px;height:168px;border:4px solid {WARM};overflow:hidden'>{scene3d(238, 160, .5 + .5 * i / 23, scale=40, line=2)}</div>" + T(0, 190, "edit", 32, RED, "kalam", 270, "center"), 82) for i in range(24)])
+    house("pr2", 270, 236, 1, "render again", GREEN, 83)
+    house("pr3", 270, 236, 1, "single pass", WARM, 83)
+    W_("scoretray", 660, 330, board(16, 14, 610, 280, KRAFT, seed=85, edge=10) + T(16, 22, "TRAINING SCORE", 48, wid=610, align="center")
+       + "".join(f"<div class='a' style='left:{50 + i * 290}px;top:108px;width:252px;height:92px;background:#5d4022;border:6px solid {WARM};border-radius:9px;box-shadow:inset 0 10px 12px rgba(0,0,0,.45)'></div>" for i in range(2)) + T(302, 118, "+", 62, "#fff6e6"))
+    wood("tok0", "RUNS?", 214, 70, 44, seed=86)
+    wood("tok1", "MATCHES?", 224, 70, 36, seed=87)
+    house("unfin", 200, 180, .05, None, seed=88)
+    slip("nofin", "no valid finish", 42, tone="#fff0ea", color=RED, seed=89, tp=None)
+    word("zero", "0", 170, RED)
+    slip("full", "counts", 46, tone="#eef7ea", color=GREEN, seed=90, tp=None)
+    deep = "".join(f"<path d='M{60 + i * 46} 250 L{150 + i * 30} 60' stroke='#2f7fa8' stroke-width='5'/>" for i in range(6)) + "".join(f"<path d='M{60 + i * 22} {250 - i * 48} H{290 - i * 4}' stroke='#2f7fa8' stroke-width='5'/>" for i in range(4))
+    W_("depth", 350, 290, f"<svg width='350' height='290'>{deep}</svg>")
+    word("w_depth", "+ depth, some scenes", 46, "#2f5c78")
+    # ---- 拔掉渲染器
+    word("h_multi", "CodingDINO", 60, hl=True)
+    word("h_single", "CodingDINO-Single", 60, hl=True, hlc="#f4c9b8")
+    W_("same_w", 1060, 90, "<div class='a' style='left:6px;top:12px;width:1040px;height:62px;background:repeating-linear-gradient(92deg,rgba(255,255,255,.12) 0 3px,transparent 3px 9px),linear-gradient(180deg,#f6dc86,#ebc65a);clip-path:polygon(0 8%,1% 30%,0 48%,1% 70%,0 96%,99% 100%,100% 78%,99% 55%,100% 33%,99% 0);filter:drop-shadow(3px 5px 4px rgba(0,0,0,.3))'></div>" + T(6, 14, "EXACT SAME WEIGHTS", 46, wid=1040, align="center"))
+    W_("renderer", 270, 250, board(16, 60, 230, 160, ("#9aa7ad", "#6f7d84"), seed=91, edge=9) + T(16, 112, "RENDERER", 42, "#fff", wid=230, align="center"))
+    W_("plug", 92, 60, f"<div class='a' style='left:30px;top:8px;width:50px;height:40px;border-radius:8px;background:#3a3530;border:5px solid {WARM}'></div><div class='a' style='left:4px;top:14px;width:30px;height:8px;background:#d9d2c4;border:3px solid {WARM}'></div><div class='a' style='left:4px;top:34px;width:30px;height:8px;background:#d9d2c4;border:3px solid {WARM}'></div>")
+    W_("codesheet", 170, 150, paper(10, 10, 146, 126, "".join(f"<div class='a' style='left:16px;top:{20 + i * 24}px;width:{(100, 74, 112, 60)[i]}px;height:10px;border-radius:5px;background:{('#4f93b5', '#3f9e60', '#c9772f', '#8d806c')[i]}'></div>" for i in range(4)), 93, line=True))
+    W_("qb_full", 1010, 64, f"<div class='a' style='left:4px;top:4px;width:1000px;height:52px;border:5px solid {WARM};border-radius:7px;background:#cfc5b0'></div>" + T(24, 8, "multi-turn loop", 38, WARM, "kalam"))
+    W_("qb_one", 864, 64, f"<div class='a' style='left:4px;top:4px;width:854px;height:52px;border:5px solid {WARM};border-radius:7px;background:repeating-linear-gradient(110deg,#e89a2c 0 14px,#f2b04d 14px 28px)'></div>" + T(24, 8, "single pass, no render", 38, WARM, "kalam"))
+    word("n854", "85.4%", 92, RED)
+    slip("src854", "authors' own report, average of 12 metrics:<br>share of multi-turn quality kept", 42, seed=95, tp="sage")
+    scrib("l854", "quality = 100%", 38)
+    # ---- 订阅
+    W_("subbtn", 470, 150, "<div class='a' style='left:16px;top:14px;width:430px;height:112px;border-radius:24px;background:linear-gradient(180deg,#f0402c,#cf1f10);border:7px solid " + WARM + ";box-shadow:0 9px 0 #7d130a,5px 14px 10px rgba(40,28,14,.35)'></div>" + f"<div class='anton a' style='left:16px;width:430px;text-align:center;top:30px;font-size:62px;color:#fff;letter-spacing:.04em'>SUBSCRIBE</div>")
+    W_("subbtn_dn", 470, 150, "<div class='a' style='left:16px;top:22px;width:430px;height:112px;border-radius:24px;background:linear-gradient(180deg,#8f8a83,#6f6a63);border:7px solid " + WARM + "'></div>" + f"<div class='anton a' style='left:16px;width:430px;text-align:center;top:38px;font-size:62px;color:#fff;letter-spacing:.04em'>SUBSCRIBED</div>")
+    W_("week", 560, 120, paper(14, 12, 520, 92, "".join(T(14 + i * 71, 16, c, 46, wid=70, align="center") for i, c in enumerate("MTWTFSS")), 97))
+    scrib("l_week", "one AI tool, every week", 46)
+    import film_kit
+    film_kit.ITEMS.update(mag=dict(src=A["magnifier"]["src"], hand="R", dx=-118, dy=-128, width=170, transformOrigin="70% 70%"))
+
+
+def quote_ring(st, cid, x, y, t, sw=7):
+    qx, qy, qw, qh = QBOX[cid]
+    return st.box(x + qx - 16, y + qy - 8, x + qx + qw + 12, y + qy + qh + 4, t, sw=sw)
+
+
+def play(z, S, keep):
+    desk, light, train, car, score, clip = (S[k] for k in ("desk", "light", "train", "car", "score", "clip"))
+    # ================= P10–P11 举着放大镜走到线索台
+    z.hold.append(dict(item="mag", start=112.7, end=116.5))
+    z.act(112.6, "present", "left")
+    z.walk(113.3, 116.05, car, 350, "push", "right")
+    cam(113.4, 116.2, car, 690, 1.42)
+    ns = car.add(E(dict(type="frames", id=_id("nose"), src=A["nose"]["src"], fps=20, count=24, width=290, height=290, x=420, y=363, clock=dict(start=119.95, end=121.2)), None))
+    sg = car.put("sign_clues", 640, 130, 114.6, "slide", .4, rot=-1.5)
+    stop = car.pen([(1240, 110), (1250, 250), (1240, 420)], w("P10", "stop"), .25, REDPEN, 15)
+    mz = car.put("mazda", 560, 140, 117.0, "slide", .4, rot=-1)
+    away(116.6, sg, stop, dy=-420)
+    z.act(119.9, "push", "right")
+    fan = car.put("fan", 30, 312, 121.3, "left", .5, fps=30, clock=9999.0)
+    ext_n = w("P11", "OpenFOAM")
+    fan.gone(ext_n)
+    z.walk(121.3, 121.7, car, 350, "point", "right")
+    car.loop("fan", 30, 312, ext_n, 151.2, 30)
+    car.put("fan", 30, 312, 151.2, "cut")
+    an = car.loop("air_nose", 290, 333, ext_n + .15, 126.6, 30)
+    of = car.put("w_foam", 780, 290, ext_n, "wipe", .4)
+    rs = car.put("result", 860, 450, w("P11", "results"), "left", .5, rot=2)
+    rs.to(w("P11", "guide"), .7, x=690, y=360, rot=-3, arc=30)
+    z.act(w("P11", "guide") - .1, "push", "right")
+    ns2 = car.add(E(dict(type="frames", id=_id("nose"), src=A["nose"]["src"], fps=30, count=24, width=290, height=290, x=420, y=363, clock=dict(start=w("P11", "guide") + .6, end=w("P11", "guide") + 1.45)), w("P11", "guide") + .6, "cut"))
+    ns.gone(w("P11", "guide") + .6)
+    mz.to(126.8, .8, x=60, y=0)
+    # ================= P12 局部 −12.8%，整车反而更差
+    away(126.7, of, rs, dy=-420)
+    z.walk(126.8, 127.6, car, 700, "present", "right")
+    cam(126.9, 128.3, car, 830, 1.15)
+    td = w("P12", "dozens")
+    z.act(td - .1, "cheer", "right")
+    mini = [car.put(f"nz{i}", 560 + i * 108, 150 + (14 if i % 2 else 0), td + i * .1, "pop", .28, rot=(-5, 4)[i % 2]) for i in range(10)]
+    ck = car.put("clock", 1480, 250, w("P12", "24") - .5, "pop", .3)
+    ch = car.put("clock_hand", 1480 + 86, 250 + 26, w("P12", "24") - .5, "cut", style=dict(transformOrigin="50% 92%"))
+    ch.to(w("P12", "24") - .2, 1.6, rot=720)
+    tw = w("P12", "shape")
+    rg = car.ring(560 + 6 * 108 + 58, 212, 72, 66, tw, GREENPEN)
+    for i, m in enumerate(mini):
+        if i != 6:
+            m.dim(tw + .2, .3)
+    z.walk(131.6, 132.3, car, 1290, "point", "left")
+    t8 = w("P12", "12.8%")
+    lp = car.put("l_lpd", 700, 284, t8 - .9, "wipe", .5)
+    b0 = car.put("hb_prod", 716, 392, t8 - .6, "wipe", .5)
+    pl = car.put("l_prod", 740, 398, t8 - .3, "wipe", .3)
+    b1 = car.put("hb_new", 716, 468, t8, "wipe", .5)
+    pa = car.put("l_astra", 740, 474, t8 + .2, "wipe", .3)
+    n8 = car.put("n128", 730, 540, t8 + .25, "stamp", .3)
+    z.walk(135.4, 136.0, car, 1190, "push", "left")
+    to = w("P12", "over")
+    z.walk(138.4, 139.5, car, 345, "point", "left")
+    nh = car.put("nose_h", 420, 363, to, "wipe", .6)
+    z.act(141.2, "shrug", "right")
+    ww = car.put("w_whole", 1090, 560, w("P12", "not"), "wipe", .5)
+    sk = car.strike(1096, 640, 1560, 636, w("P12", "drag") , 10)
+    # 整车从右边拉过来接上
+    thi = w("P12", "higher-fidelity")
+    away(thi - .75, *mini, rg, ck, ch, gap=.02, dy=-420)
+    away(thi - .5, lp, b0, pl, b1, pa, n8, ww, sk, gap=.03, dy=-500)
+    z.walk(thi - .8, thi - .1, car, 1560, "push", "left")
+    bd = car.put("carbody", 664 + 560, 363, thi, "right", .5)
+    g = z.glide(thi + .55, thi + 1.9, car, 1000, "left")
+    bd.follow("x", [(a, 1224 + v) for a, v in g])
+    c8 = car.put("c128", 330, 120, thi + 1.0, "slide", .4, rot=-1.5)
+    z.walk(145.5, 146.0, car, 1120, "present", "right")
+    cam(145.6, 147.2, car, 960, 1.1)
+    tr = w("P12", "rose")
+    ac = car.loop("air_car", 290, 303, w("P12", "STAR-CCM+") - .2, w("P12", "disrupted"), 30)
+    aw = car.loop("air_wake", 290, 303, w("P12", "disrupted"), 151.2, 30)
+    car.put("air_wake", 290, 303, 151.2, "cut").dim(151.6, .35)
+    cd = car.put("cdrag", 850, 120, w("P12", "total"), "slide", .4, rot=1.5)
+    up = car.put("uparrow", 1400, 100, tr, "cut")
+    up.d["translateY"] = K((tr, 170), (tr + .7, 0, "cubic"))
+    z.walk(148.6, 149.2, car, 1300, "point", "right")
+    wk = car.put("w_wake", 1460, 625, w("P12", "wake"), "wipe", .4)
+
+    # ================= P13 模拟变成训练题，内部模型涨分
+    z.walk(151.1, 152.7, score, 300, "present", "right")
+    cam(151.2, 152.9, score, 660, 1.2)
+    sims = [score.put(f"sim{i}", x, y, w("P13", k) , "slide", .4, rot=r) for i, (k, x, y, r) in enumerate((("fluid", 400, 20, -2), ("structural", 720, 50, 2), ("robotics", 1030, 10, -1)))]
+    tray = score.put("tray", 420, 520, w("P13", "training") - .8, "up", .4)
+    tt = w("P13", "training")
+    z.walk(156.3, 156.9, score, 1330, "push", "left")
+    for i, e in enumerate(reversed(sims)):          # 一张张推进训练盘
+        e.to(tt - .1 + i * .42, .5, x=470 + i * 26, y=330 + i * 4, rot=(-3, 2, -1)[i], sc=.9, arc=20)
+    g = z.glide(tt - .2, tt + 1.0, score, 985, "left")
+    box = score.put("internal", 20, 40, w("P13", "internal"), "left", .5)
+    dl = dials(score, 20, 40, 400, 270, t=w("P13", "internal"))
+    for q in dl:
+        q.d["translateX"] = K((w("P13", "internal"), -260), (w("P13", "internal") + .5, 0, "cubic"))
+    for j, q in enumerate(dl):
+        q.to(w("P13", "0.26") - .9, .8, rot=-20 + j * 14).to(w("P13", "0.52") - 1.2, 1.3, rot=40 + j * 10)
+    z.walk(160.0, 160.5, score, 930, "point", "left")
+    un = score.put("unseen", 1000, 60, w("P13", "unseen") - .1, "slide", .4, rot=3)
+    ug = un.to(w("P13", "unseen") + .6, .8, x=250, y=100, rot=-4, sc=.7, arc=60)
+    un.to(w("P13", "unseen") + 1.5, .4, op=0)
+    score.tick(440, 60, w("P13", "simulation") + .1, 1.8)
+    # 拉着横条往右走
+    cam(163.2, 164.8, score, 880, 1.15)
+    X0 = 600
+    for e in sims + [tray]:
+        e.to(163.4, .7, dx=-400, dy=0)
+    la = score.put("l_axis", 600, 186, w("P13", "time"), "wipe", .7)
+    li = score.put("l_int", 594, 300, w("P13", "0.26") - .7, "wipe", .5)
+    t26, t52 = w("P13", "0.26"), w("P13", "0.52")
+    z.walk(163.6, 164.3, score, 730, "push", "left")
+    sb = score.put("sb_int", X0, 486, t26 - .9, "cut")
+    hx = score.put("handle", X0 - 20, 472, t26 - .9, "cut")
+    g1 = z.glide(t26 - .85, t26 - .05, score, 730 + 290, "left")
+    g2 = z.glide(t52 - 1.2, t52 + .1, score, 1020 + 338, "left")
+    end = [(a, 52 + v) for a, v in g1] + [(a, 342 + v) for a, v in g2]
+    sb.d["wipe"] = K(*[(a, max(.01, v / 690)) for a, v in end])
+    hx.follow("x", [(a, X0 - 22 + v) for a, v in end])
+    n26 = score.put("n26", 1080, 282, t26, "stamp", .25)
+    n26.dim(t52 - .2, .6)
+    ar_ = score.arrow([(1290, 342), (1350, 338)], t52 - .4, .2, "#2f5c78", 9, 22)
+    n52 = score.put("n52", 1360, 268, t52, "stamp", .25)
+    z.walk(170.1, 170.6, score, 1200, "point", "left")
+    ta = w("P13", "Astra")
+    lb = score.put("l_ast", 594, 20, ta, "wipe", .4)
+    sa = score.put("sb_ast", X0, 104, ta + .1, "cut")
+    wb = [(ta + .1, .03), (ta + .7, .8, "cubic")] + [(ta + .7 + i * .35, (.97, .8)[i % 2], "cubic") for i in range(1, 8)]
+    sa.d["wipe"] = K(*wb)
+    nb = score.put("n2125", 960, 92, w("P13", "0.21"), "stamp", .25)
+    # ================= P14 涨的是内部模型，不是 Astra
+    z.walk(174.2, 175.2, score, 515, "point", "right")
+    rg1 = score.box(580, 288, 1606, 580, w("P14", "gain"), "#2f9a55", seed=61)
+    rb = score.pen([(560, 258), (1000, 264), (1500, 258)], w("P14", "not"), .4, REDPEN, 14, seed=15)
+    dim(177.2, .5, la)
+    z.walk(177.6, 178.4, score, 420, "push", "left")
+    tw = w("P14", "workflows")
+    score.ring(250, 600, 250, 66, tw, seed=8)
+    for i, e in enumerate(sims):
+        e.to(tw + .1 + i * .15, .3, dy=-26).to(tw + .5 + i * .15, .3, dy=26)
+    z.walk(182.1, 182.4, score, 515, "present", "right")
+    hw = score.put("howtr", 640, 158, w("P14", "not", 2) - .1, "slide", .35, rot=-1)
+    la.gone(w("P14", "not", 2)), rb.gone(w("P14", "not", 2))
+    score.strike(670, 250, 1330, 196, w("P14", "trained"), 14)
+    z.act(w("P14", "trained") - .1, "point", "right")
+
+    # ================= P15 回到例子：独立开源项目
+    z.walk(185.75, 187.3, clip, 640, "point", "left")
+    cam(185.9, 187.5, clip, 720, 1.2)
+    tc = w("P15", "CodingDINO")
+    wh = clip.put("who", 40, 20, tc, "slide", .4, rot=-1)
+    wh2 = clip.put("who2", 92, 146, w("P15", "independent"), "wipe", .8)
+    z.walk(191.6, 192.4, clip, 720, "present", "right")
+    nx = clip.put("noexp", 720, 20, w("P15", "not") , "slide", .35, rot=1)
+    s1 = clip.strike(750, 100, 1230, 70, w("P15", "experiment"), 13)
+    ny = clip.put("norel", 740, 190, w("P15", "OpenAI") - .1, "slide", .35, rot=-1)
+    s2 = clip.strike(770, 270, 1260, 236, w("P15", "release"), 13)
+    z.act(w("P15", "experiment") - .1, "slap", "right")
+    # ================= P16 四种格式，真剪报，三步演一遍
+    away(195.9, nx, s1, ny, s2, gap=.05)
+    away(201.9, wh, wh2, gap=.05)
+    z.walk(195.7, 196.4, clip, 200, "point", "right")
+    fx = 320
+    fm = []
+    for i, k in enumerate(("SVG", "HTML", "Three.js", "Blender")):
+        tk = w("P16", k)
+        e = clip.put(f"fmt{i}", fx, 470, tk, "pop", .3)
+        fm.append(e)
+        fm.append(clip.tick(fx + (190 if i < 2 else 230) - 30, 446, tk + .35, 1.1))
+        fx += 236 if i < 2 else 276
+    z.walk(199.4, 200.6, clip, 480, "present", "right")
+    QX, QY = 250, -24
+    q1 = clip.put("q_cl01", QX, QY, w("P16", "repository"), "down", .5, rot=-.5)
+    away(203.5, *fm, gap=.03, dy=160)
+    z.walk(203.6, 204.5, clip, 1260, "point", "left")
+    cam(203.45, 204.8, clip, 840, 1.15)
+    r1 = quote_ring(clip, "CL01", QX, QY, w("P16", "The", 2))
+    p0_ = clip.put("pr0", 300, 400, w("P16", "compare"), "slide", .35, rot=-2)
+    te = w("P16", "edit")
+    p1_ = clip.add(E(dict(type="frames", id=_id("pr1"), src=A["pr1"]["src"], fps=30, count=24, width=294, height=260, x=620, y=400, clock=dict(start=te + .25, end=te + 1.1)), te, "slide", .35, rot=1))
+    p2_ = clip.put("pr2", 930, 400, w("P16", "render"), "slide", .35, rot=-1)
+    z.walk(w("P16", "edit") - .4, w("P16", "edit") + .1, clip, 1300, "push", "left")
+    # ================= P17 分数怎么给
+    away(209.0, q1, r1, p0_, p1_, p2_, gap=.04)
+    z.walk(209.2, 210.0, clip, 1130, "point", "right")
+    cam(209.1, 210.2, clip, 862, 1.12)
+    tr_ = clip.put("scoretray", 1050, -10, w("P17", "score") - .2, "right", .5)
+    q2 = clip.put("q_cl02", -20, -20, w("P17", "repository's"), "down", .5, rot=-.4)
+    z.act(w("P17", "repository's") - .1, "point", "left")
+    r2 = quote_ring(clip, "CL02", -20, -20, w("P17", "Trajectory"))
+    z.walk(214.4, 214.8, clip, 1130, "present", "right")
+    t0_ = clip.put("tok0", 1082, 98, w("P17", "execution"), "down", .4)
+    t1_ = clip.put("tok1", 1372, 98, w("P17", "visual"), "down", .4)
+    ct = clip.put("full", 1260, 204, w("P17", "target"), "stamp", .25)
+    tw_ = w("P17", "without")
+    uf = clip.put("unfin", 1200, 420, tw_, "right", .5, rot=-3)
+    nf = clip.put("nofin", 1260, 340, w("P17", "valid"), "slide", .3, rot=2)
+    z.act(tw_, "push", "right")
+    ct.away(tw_ + .1, dy=-300)
+    uf.to(w("P17", "finish"), .4, x=1120, y=110, rot=2, sc=.6).to(w("P17", "finish") + .55, .55, y=470, rot=24, sc=1.0)     # 塞进托盘没接住，掉下来
+    zr = clip.put("zero", 1440, 170, w("P17", "zero"), "stamp", .3, rot=-6)
+    z.act(w("P17", "zero"), "oops", "right")
+    tdp = w("P17", "depth") - 1.0
+    away(tdp - .3, uf, nf, zr, dy=200)
+    dp = clip.put("pr2", 1220, 420, tdp, "slide", .35)
+    dl_ = clip.put("depth", 1196, 408, tdp + .5, "wipe", .6, op=.85)
+    wd = clip.put("w_depth", 1120, 330, tdp + .3, "wipe", .5)
+    z.act(tdp, "point", "right")
+
+    # ================= P18 同一套权重，拔掉渲染器
+    ma, ad, b, bd_, mg, g2_, ls, lo, tp_, sc, rl, pt, ckm, h2 = keep["train"]
+    for e in (g2_, ls, lo, tp_, sc, ckm, h2, *[q for q in train.els if q.t and abs(q.t - 68.3) < .01]):
+        e.gone(160)
+    for e in [ma, b, mg] + ad + bd_:
+        e.to(200, .1, op=1)
+    rn = train.put("renderer", 1440, 120, 205, "cut")
+    rl_ = train.put("led_green", 1530, 92, 205, "cut", src=dict(steps=[dict(t=0, v=A["led_green"]["src"]), dict(t=round(w("P18", "without") + .35, 3), v=A["led_off"]["src"])]))
+    cord = train.pen([(1560, 340), (1566, 440), (1540, 530), (1500, 560), (1464, 556)], 205, .01, "#3a3530", 11, seed=9)
+    plug = train.put("plug", 1376, 526, 205, "cut")
+    tp = w("P18", "without")
+    z.walk(223.3, tp - .25, train, 1500, "push", "left")
+    cam(223.4, 225.2, train, 860, 1.12)
+    plug.to(tp, .35, x=1440, y=600, rot=-28)
+    cord.gone(tp)
+    train.pen([(1560, 340), (1572, 470), (1600, 580), (1560, 640), (1508, 634)], tp, .05, "#3a3530", 11, seed=9)
+    z.act(tp + .4, "surprise", "left")
+    hm = train.put("h_multi", 130, -4, 205, "cut")
+    hs = train.put("h_single", 830, -4, w("P18", "CodingDINO-Single"), "stamp", .3)
+    ts = w("P18", "same")
+    z.walk(ts - .9, ts - .2, train, 820, "cheer", "right")
+    sm = train.put("same_w", 190, 92, ts, "wipe", .6)
+    tp1 = w("P18", "writes")
+    z.act(tp1 - .4, "push", "right")
+    train.els.remove(b), train.els.remove(ma)
+    cs = train.put("codesheet", 880, 330, tp1 - .35, "pop", .3)
+    cs.to(tp1 + .2, .8, x=1140, y=330).gone(tp1 + 1.0)
+    for i in range(3):
+        e = train.put("codesheet", 600, 260, tp1 - .2 + i * .9, "cut", sc=.75)
+        e.to(tp1 - .2 + i * .9, .45, x=560, y=440, arc=-60).to(tp1 + .26 + i * .9, .45, x=10, y=330, arc=0).to(tp1 + .72 + i * .9, .3, x=260, y=250).gone(tp1 + 1.1 + i * .9)
+    train.els += [ma] + ad_fix(train, ad) + [b] + ad_fix(train, bd_)
+    one = train.put("pr3", 1400, 380, w("P18", "single") + .5, "left", .6, rot=3)
+    one.d["width"], one.d["height"] = 236, 209
+    # 85.4%
+    z.walk(233.9, 234.8, train, 1590, "point", "left")
+    sr = train.put("src854", 190, 416, w("P18", "authors"), "slide", .35, rot=-.5)
+    one.to(234.2, .7, x=720, y=190, rot=-2, arc=30)
+    t12 = w("P18", "12")
+    tks = [train.tick(226 + i * 84, 586, t12 + i * .09, .8) for i in range(12)]
+    t85 = w("P18", "85.4%")
+    away(t85 - .55, *tks, gap=.01, dy=80)
+    qf = train.put("qb_full", 170, 572, t85 - .45, "wipe", .35)
+    q1b = train.put("qb_one", 170, 636, t85 - .1, "wipe", .8)
+    q1b.d["wipe"] = K((t85 - .1, .02), (t85 + .8, 1, "cubic"))
+    n85 = train.put("n854", 1180, 592, t85 + .5, "stamp", .3, rot=-3)
+    z.act(t85 + .4, "cheer", "left")
+    l85 = train.put("l854", 860, 574, w("P18", "quality"), "wipe", .5)
+    l85.gone(t85 - .1 + 999)
+    z.act(w("P18", "suggests"), "present", "left")
+    r85 = train.ring(1309, 668, 148, 60, w("P18", "experiment"), seed=9)
+    one.to(w("P18", "carry"), .3, sc=1.12).to(w("P18", "carry") + .4, .3, sc=1.0)
+    train.arrow([(600, 416), (820, 420), (1040, 416)], w("P18", "skills") if any(norm(x["text"]) == "skills" for x in SP["P18"]) else w("P18", "carry"), .5, GREENPEN, 11)
+    z.act(w("P18", "renderer"), "point", "right")
+    rl_.to(w("P18", "renderer"), .2, sc=1.25).to(w("P18", "renderer") + .3, .2, sc=1.0)
+
+    # ================= P19 灯箱吐出订阅票
+    tab = keep["tab"]
+    for e in keep["p8"]:
+        e.gone(240)
+    z.walk(246.5, 248.2, light, 800, "present", "left")
+    cam(246.6, 248.4, light, 420, 1.2)
+    tsu = w("P19", "subscribe")
+    bt = light.put("subbtn", 130, 600, 247.9, "cut", src=dict(steps=[dict(t=0, v=A["subbtn"]["src"]), dict(t=round(tsu + .2, 3), v=A["subbtn_dn"]["src"])]))
+    bt.to(247.9, .6, y=290)
+    z.walk(tsu - .25, tsu + .02, light, 690, "slap", "left")
+    bt.to(tsu + .12, .1, sc=.94).to(tsu + .24, .25, sc=1.03)
+    z.act(tsu + .9, "point", "left")
+    wk_ = light.put("week", 90, 150, w("P19", "AI") - .2, "down", .4, rot=-1)
+    tl_ = light.tick(330, 156, w("P19", "week"), 1.3)
+    lw = light.put("l_week", 130, 600, w("P19", "every"), "wipe", .4)
+    for e in (bt, wk_, tl_, lw):
+        e.gone(300)
+
+
+def ad_fix(train, ds):
+    """旋钮要压在箱子上面：跟着箱子一起换到更高一层。"""
+    for d in ds:
+        train.els.remove(d)
+    return list(ds)

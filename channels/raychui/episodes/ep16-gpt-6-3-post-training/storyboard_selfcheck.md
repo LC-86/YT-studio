@@ -1,7 +1,7 @@
-# 第 16 期 v3 分镜自检（阶段 2C）
+# 第 16 期 v3 分镜自检（阶段 3A）
 
-产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（295 拍，690.556 秒）、`sample.mp4`（40.5 秒）、`sample-context.json`、`keyframes/`（12 张 + 2 张预览）、`clips.json` 与 5 张剪报。
-画面由 `scripts/build_scene.py` 生成，拍表由 `scripts/build_storyboard.py` 生成。P05 起的拍表是规划，画面还没做，只做了两张预览静帧。
+产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（291 拍，694.055 秒，含片尾，`ticket=201`）、`full-context.json`、`full-stills/`（32 张 1080p 静帧，`transitions/` 21 张过场拼图），加上阶段 2C 锁定的小样和剪报。
+开场由 `scripts/build_scene.py` 生成，P05 起由 `scripts/film_a.py`～`film_d.py` 生成，`scripts/film.py` 合成全片并接片尾，拍表由 `scripts/build_storyboard.py` 生成。整片还没渲染。
 
 ## 1. 视觉装置
 
@@ -12,7 +12,7 @@
 
 ## 2. 拍类统计
 
-A_state 208、B_spatial 54、C_pan 12、D_swap 21
+A_state 200、B_spatial 51、C_pan 10、D_swap 30
 
 ## 3. 每 10 秒窗口
 
@@ -29,40 +29,40 @@ A_state 208、B_spatial 54、C_pan 12、D_swap 21
 | 60–70 | 2 | 0 | 0 | 1 | 是 |
 | 70–80 | 3 | 1 | 0 | 0 | 是 |
 | 80–90 | 4 | 0 | 0 | 0 | 是 |
-| 90–100 | 3 | 1 | 1 | 0 | 是 |
+| 90–100 | 4 | 1 | 0 | 0 | 是 |
 | 100–110 | 2 | 0 | 0 | 2 | 是 |
 | 110–120 | 2 | 1 | 0 | 1 | 是 |
 | 120–130 | 3 | 1 | 0 | 0 | 是 |
 | 130–140 | 3 | 0 | 0 | 0 | 是 |
 | 140–150 | 2 | 1 | 0 | 0 | 是 |
 | 150–160 | 2 | 1 | 0 | 0 | 是 |
-| 160–170 | 3 | 1 | 0 | 0 | 是 |
+| 160–170 | 2 | 2 | 0 | 0 | 是 |
 | 170–180 | 3 | 0 | 0 | 0 | 是 |
-| 180–190 | 1 | 1 | 1 | 1 | 是 |
+| 180–190 | 2 | 0 | 1 | 1 | 是 |
 | 190–200 | 3 | 0 | 0 | 0 | 是 |
-| 200–210 | 3 | 1 | 0 | 1 | 是 |
+| 200–210 | 1 | 1 | 0 | 3 | 是 |
 | 210–220 | 4 | 1 | 0 | 1 | 是 |
 | 220–230 | 4 | 0 | 0 | 0 | 是 |
 | 230–240 | 2 | 1 | 0 | 0 | 是 |
-| 240–250 | 3 | 1 | 0 | 0 | 是 |
-| 250–260 | 3 | 1 | 1 | 0 | 是 |
+| 240–250 | 3 | 0 | 0 | 0 | 是 |
+| 250–260 | 1 | 1 | 1 | 1 | 是 |
 | 260–270 | 2 | 1 | 0 | 0 | 是 |
 | 270–280 | 4 | 0 | 0 | 1 | 是 |
-| 280–290 | 4 | 1 | 0 | 0 | 是 |
+| 280–290 | 4 | 0 | 0 | 1 | 是 |
 | 290–300 | 2 | 1 | 0 | 0 | 是 |
 | 300–310 | 2 | 1 | 0 | 0 | 是 |
 | 310–320 | 4 | 0 | 0 | 0 | 是 |
 | 320–330 | 3 | 1 | 0 | 0 | 是 |
 | 330–340 | 1 | 2 | 0 | 1 | 是 |
-| 340–350 | 4 | 0 | 0 | 0 | 是 |
+| 340–350 | 3 | 0 | 0 | 0 | 是 |
 | 350–360 | 2 | 0 | 0 | 1 | 是 |
 | 360–370 | 3 | 1 | 0 | 0 | 是 |
-| 370–380 | 2 | 1 | 1 | 1 | 是 |
+| 370–380 | 3 | 0 | 1 | 1 | 是 |
 | 380–390 | 4 | 1 | 0 | 0 | 是 |
 | 390–400 | 2 | 1 | 0 | 0 | 是 |
 | 400–410 | 5 | 0 | 0 | 0 | 是 |
 | 410–420 | 2 | 2 | 0 | 0 | 是 |
-| 420–430 | 3 | 0 | 0 | 0 | 是 |
+| 420–430 | 2 | 0 | 0 | 0 | 是 |
 | 430–440 | 2 | 1 | 0 | 0 | 是 |
 | 440–450 | 2 | 0 | 0 | 1 | 是 |
 | 450–460 | 3 | 1 | 0 | 0 | 是 |
@@ -71,8 +71,8 @@ A_state 208、B_spatial 54、C_pan 12、D_swap 21
 | 480–490 | 1 | 2 | 0 | 0 | 是 |
 | 490–500 | 2 | 0 | 0 | 0 | 是 |
 | 500–510 | 2 | 1 | 0 | 0 | 是 |
-| 510–520 | 5 | 1 | 0 | 0 | 是 |
-| 520–530 | 3 | 0 | 1 | 0 | 是 |
+| 510–520 | 4 | 1 | 0 | 1 | 是 |
+| 520–530 | 2 | 0 | 1 | 1 | 是 |
 | 530–540 | 3 | 1 | 0 | 1 | 是 |
 | 540–550 | 1 | 0 | 0 | 0 | 是 |
 | 550–560 | 6 | 0 | 0 | 1 | 是 |
@@ -81,13 +81,13 @@ A_state 208、B_spatial 54、C_pan 12、D_swap 21
 | 580–590 | 1 | 0 | 0 | 1 | 是 |
 | 590–600 | 4 | 0 | 0 | 1 | 是 |
 | 600–610 | 3 | 1 | 0 | 0 | 是 |
-| 610–620 | 4 | 0 | 0 | 0 | 是 |
+| 610–620 | 3 | 1 | 0 | 0 | 是 |
 | 620–630 | 2 | 1 | 0 | 0 | 是 |
-| 630–640 | 3 | 1 | 1 | 0 | 是 |
-| 640–650 | 3 | 0 | 0 | 1 | 是 |
+| 630–640 | 3 | 1 | 0 | 1 | 是 |
+| 640–650 | 2 | 0 | 0 | 2 | 是 |
 | 650–660 | 1 | 2 | 1 | 0 | 是 |
 | 660–670 | 3 | 1 | 0 | 0 | 是 |
-| 670–680 | 3 | 1 | 1 | 0 | 是 |
+| 670–680 | 3 | 0 | 1 | 1 | 是 |
 | 680–690 | 4 | 0 | 0 | 0 | 是 |
 | 690–700 | 0 | 0 | 0 | 0 | 否 |
 
@@ -111,8 +111,8 @@ A_state 208、B_spatial 54、C_pan 12、D_swap 21
 - **P16 @ 197.842s**：Four format tabs light up, then a real repository clipping lands and the quote is circled while three prints act it out: compare, edit, render again.
 - **P17 @ 210.186s**：The second real clipping is circled; the score tray needs a valid finish AND a match; a run without a render gets 0.
 - **P18 @ 224.418s**：Same weights, renderer unplugged: the single-pass model still keeps 85.4% of the multi-turn quality on average.
-- **P19 @ 247.526s**：Zig pops a red SUBSCRIBE button out of the grader slot and presses it.
-- **P20 @ 253.327s**：The same grader is rolled in front of a new sheet: YOUR AGENT.
+- **P19 @ 247.526s**：A red SUBSCRIBE button slides up onto the light table and Zig presses it.
+- **P20 @ 253.327s**：A new sheet, YOUR AGENT, is pushed up to the same grader.
 - **P21 @ 264.137s**：Prompt-and-pray dice are swept away; a three-part wheel appears: analyze, measure, improve.
 - **P22 @ 278.909s**：One check at launch versus a check you can rerun each time something changes; scoring leaves the model unchanged.
 - **P23 @ 294.56s**：One question sits over the desk, CLEAN CHECK?, and agent work is sorted into a left and a right tray.
@@ -186,3 +186,27 @@ A_state 208、B_spatial 54、C_pan 12、D_swap 21
 8. preview-loop：去掉左边标题碎片，只亮改屋顶那一行，线框树让开屋顶。
 9. preview-clipping：引文两行放大，整句一个圈。CL01–CL05 都在画面里裁切放大；原图像素按词重排成短行，词和顺序不变，换行位置与原网页不同，原图文件未动。
 10. 拉杆全程不动，机器只由手按红按钮启动；后续分镜同一规则：拉杆和飞轮要动，手必须握住走完整个行程。
+
+## 9. 阶段 3A：P05 到片尾
+
+| 站 | 主角 | 小炸脚在屏宽 72% 以右的时长 |
+|---|---|---|
+| 主桌机器（含开场） | 自动判分机、THEORY、结尾三问 | 10% |
+| 灯箱 | 目标图、代码、结果叠合，订阅按钮，人工座位 | 22% |
+| 训练 | 模型旋钮与只打分的对照，85.4% | 40% |
+| 马自达 | 车头、风扇、整车尾流 | 16% |
+| 成绩 | 内部模型 0.26→0.52 与 Astra 0.21–0.25 分开标名 | 10% |
+| 剪报板 | CL01、CL02 | 14% |
+| 飞轮 | 分析、测量、改进 | 0% |
+| 两个托盘 | 明确规则、需要判断 | 0% |
+| 旧记录柜 | CL03，35% 与 10% 两个桶 | 0% |
+| 客服 | 订单表、标准答案 | 7% |
+| 偷懒裁判 | 95% 与抓到 0 个 | 0% |
+| 作弊 | CL04、改评分脚本 | 0% |
+| 锁住的 API | CL05、上锁的箱子 | 0% |
+
+- 检查：`validate` 合法；`check rules` 第 1–5、8、9 条通过，第 6 条是人工项；`motion_gate.check_storyboard` pass。
+- `check rules` 第 7 条**不通过**，159 处。它按元素外框算，透明边距和走位时掠过都计入；字幕画在最上层，字没有被盖住。同时超过 1.5 秒且占字幕带超过 15% 的有两处：77.6 秒的训练小纸、112.5 秒换行时的回指线。
+- 片尾：676.97 秒开始拉远，678.87 秒到位，清晰全景停 1.55 秒，680.42 秒小炸跳出；片尾声音 −14.0 LUFS。
+- 最长的自动统计空档是 254.3–264.1 秒，其间小炸在推纸卷走位（脚本没把走位算成新动作）；其余空档不到 5 秒。
+- 静帧看不出：动作是否顺、手和物件全程是否贴合、音效混音、成片体量。这些要等整片渲染后看。
