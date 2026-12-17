@@ -22,11 +22,11 @@ from build_scene import A, CH, EP, K, MEDIA, OUT, PRE, SLUG
 OX, OY, CW, CHH = 3780, 2820, 10300, 5794          # 世界原点；与小样错开整块纸纹，画面不变
 END = fk.SP["P50"][-1]["end"]
 PANO0, PANO1, OUTRO = round(END - .25, 3), round(END + 1.65, 3), round(END + 3.2, 3)
-PANO = (1370, 425, 1920 / 8300)
+PANO = (1450, 425, 1920 / 8560)
 BODY = round(OUTRO + .2, 3)
 
 S = {i: fk.Station(i, x, y, w) for i, x, y, w in (
-    ("desk", 0, 0, 2640), ("light", 2640, 0, 900), ("train", 3540, 0, 1700), ("car", 0, -1200, 1700), ("score", 1750, -1200, 1650), ("clip", 3450, -1200, 1790),
+    ("desk", 0, 0, 2640), ("light", 2640, 0, 900), ("train", 3940, 0, 1700), ("car", 0, -1200, 1700), ("score", 1750, -1200, 1650), ("clip", 3450, -1200, 1790),
     ("feed", -750, 0, 750), ("trays", -700, 1200, 1700), ("logs", -2500, 1200, 1750), ("support", -2500, 0, 1750), ("judge", -1750, -1200, 1700),
     ("hack", 1100, 1200, 1700), ("api", 2900, 1200, 1800))}
 bs.ELS[:] = [e for e in bs.ELS]

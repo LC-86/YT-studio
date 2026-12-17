@@ -5,6 +5,9 @@ from machine_kit import scene3d
 hk_flip = "const F=document.querySelectorAll('.f');window.setU=u=>{const k=Math.round(u*(F.length-1));F.forEach((e,i)=>e.style.display=i===k?'block':'none')}"
 
 
+ILL = f"<div class='ui' style='font-size:22px;line-height:30px;font-weight:700;letter-spacing:.06em;color:#6b6052'>ILLUSTRATION</div>"          # 编出来的示意数字都带这行小字
+
+
 def movie(name, wid, h, frames, pre="", post=""):
     """逐帧画好的小动画（每帧一段 SVG/HTML）。"""
     frames = [s.replace("id='sk'", f"id='sk{i}'").replace("url(#sk)", f"url(#sk{i})").replace("id='np'", f"id='np{i}'").replace("url(#np)", f"url(#np{i})") for i, s in enumerate(frames)]
@@ -54,20 +57,21 @@ def assets():
     W_ = lib.add
     word("cdino", "CodingDINO", 84, hl=True)
     scrib("cdino_s", "open-source running example", 46)
-    for i, t in enumerate(("box(<b>2</b>, <b>1.1</b>)", "roof(<i>null</i>)", "render()", "roof(<u>'red'</u>)")):
+    for i, t in enumerate(("box(<b>2</b>, <b>1.1</b>)", "roof(<u>'none'</u>)", "render()", "roof(<u>'red'</u>)", "roof(<i>null</i>)")):
         W_(f"kode{i}", 320, 64, f"<div class='mono c a' style='left:4px;top:4px;font-size:41px;font-weight:500;color:#e6eaf7'>{t}</div>", css=lib.CODE_CSS)
     # 灯箱：空的发光台面
     W_("table", 660, 520, board(36, 40, 576, 424, KRAFT, seed=141, edge=10)
        + f"<div class='a' style='left:70px;top:66px;width:508px;height:358px;border:5px solid {WARM};background:radial-gradient(circle at 50% 45%,#fffef4,#f3ecd2 70%,#e6dab6)'></div>"
        + T(84, 400, "ILLUSTRATION", 11, "#6b6252", "ui", extra="font-weight:700;letter-spacing:.14em") + tape("sage", 14, 24, 120, -32) + tape("cream", 522, 420, 110, -28))
     W_("table_dark", 510, 360, "<div class='a' style='left:0;top:0;width:500px;height:350px;background:linear-gradient(160deg,#3c3a42,#26242b)'></div>")
-    movie("rend", 500, 350, [scene3d(500, 350, .42 + .58 * i / 39, scale=82, line=3, tree_dx=.62 * (1 - i / 39)) for i in range(40)], pre="<div class='a' style='left:0;top:0;width:500px;height:350px'>", post="</div>")
+    for n, i0, i1 in (("rend1", 0, 20), ("rend2", 19, 40)):        # 第一段屋顶歪着落下来，第二段才对齐
+        movie(n, 500, 350, [scene3d(500, 350, .42 + .58 * i / 39, scale=82, line=3, tree_dx=.62 * (1 - i / 39)) for i in range(i0, i1)], pre="<div class='a' style='left:0;top:0;width:500px;height:350px'>", post="</div>")
     W_("ghost", 500, 350, scene3d(500, 350, 1.0, scale=82, line=5, ghost="#1f8a4c"))
     wood("tab_runs", "RUNS?", 250, 74, 46, seed=211)
     wood("tab_match", "MATCHES?", 330, 74, 46, seed=212)
     for c in ("off", "amber", "green", "red"):
         lampdot(f"led_{c}", c)
-    slip("err", "ERROR REPORT<br>line 2: no roof", 42, 340, "#fff0ea", "#a3301c", seed=161, tp="sage")
+    slip("err_run", "ERROR REPORT<br>line 2: roof is null", 37, 372, "#fff0ea", "#a3301c", seed=161, tp="sage")
     W_("bar_frame", 560, 74, f"<div class='a' style='left:6px;top:8px;width:540px;height:50px;border-radius:9px;border:6px solid {WARM};background:#efe6d2'></div>")
     W_("bar_fill", 540, 50, "<div class='a' style='left:0;top:0;width:528px;height:38px;background:repeating-linear-gradient(110deg,#3f9e60 0 14px,#5fb77b 14px 28px)'></div>")
     word("score_t", "visual score", 44)
@@ -87,7 +91,7 @@ def assets():
     scrib("l_pt", "= a kind of post-training", 44, RED)
     slip("l_self", "changes the model", 46, tone="#dff0df", color=GREEN, seed=8, tp=None)
     slip("l_only", "only a score", 46, tone="#e4eef3", color="#2f5c78", seed=9, tp=None)
-    slip("scorecard", "SCORE<br>7 / 10", 52, 220, cls="marker", seed=12, tp="sage")
+    slip("scorecard", "SCORE<br>7 / 10" + ILL, 52, 220, cls="marker", seed=12, tp="sage", h=196)
     W_("bigtape", 380, 90, "<div class='a' style='left:8px;top:14px;width:360px;height:58px;background:repeating-linear-gradient(92deg,rgba(255,255,255,.12) 0 3px,transparent 3px 9px),linear-gradient(180deg,#e9d9ae,#d8c188);clip-path:polygon(0 8%,2% 30%,0 48%,2% 70%,0 96%,98% 100%,100% 78%,98% 55%,100% 33%,98% 0);filter:drop-shadow(3px 5px 4px rgba(0,0,0,.3))'></div>" + T(40, 20, "no change inside", 38, WARM, "kalam"))
     # P08
     slip("by_auth", "reported by CodingDINO's authors", 42, seed=15, tp="sage")
@@ -126,6 +130,10 @@ def play(z, desk, light, train):
     ext("opensheet", "opacity", [(42.2, None), (42.8, 1), (100.6, 1), (101.4, .4), (657.15, .4), (657.6, 1)])
     for n in ("t3d", "tcode"):
         ext(n, "opacity", [(42.2, None), (42.8, 1), (100.6, 1), (101.4, .4), (657.15, .4), (657.6, 1)])
+    for e in bs.ELS:        # 两页指回机器的地面长线在字幕带上沿，小样讲完就淡掉
+        if e["type"] == "path" and 1300 < e["x"] < 1900 and e["y"] > 560:
+            e["opacity"] = dict(keys=[dict(t=0.0, v=1, ease="linear"), dict(t=40.85, v=1, ease="linear"), dict(t=41.2, v=0, ease="linear")])
+            e["show"] = [dict(e["show"][0], to=41.22)]
     for e in bs.ELS:        # 否认条下的红线、两只小勾、作废划线，跟着纸一起拿走
         if e["type"] == "path" and (e["y"] < 240 and e["x"] > 2000 or 2100 < e["x"] < 2200 and 350 < e["y"] < 480):
             e["show"] = [dict(e["show"][0], to=41.52 if e["y"] < 150 else 42.0)]
@@ -140,7 +148,7 @@ def play(z, desk, light, train):
     # 渲染：把打印出来的图从代码页右边展开，再推上灯箱
     tr = w("P05", "renders")
     z.walk(tr - .55, tr - .1, desk, 2440, "push", "right")
-    rd = light.add(E(dict(type="frames", id=_id("rend"), src=A["rend"]["src"], fps=40, count=40, width=500, height=350, x=-121, y=193, clock=dict(start=66.1, end=67.14)), tr, "wipe", .34))
+    rd = light.add(E(dict(type="frames", id=_id("rend1"), src=A["rend1"]["src"], fps=30, count=20, width=500, height=350, x=-121, y=193, clock=dict(start=59.0, end=59.68)), tr, "wipe", .34))
     g = z.glide(tr + .4, tr + 1.15, desk, 2698, "right")
     rd.follow("x", [(a, -121 + v) for a, v in g])
     # 比对：目标图的绿轮廓揭下来，盖到渲染图上
@@ -161,11 +169,12 @@ def play(z, desk, light, train):
     # ================= P06 两问：跑没跑、像不像
     cam(53.95, 55.2, light, 330, 1.2)
     r1 = light.put("tab_runs", 98, 22, w("P06", "run"), "pop", .3)
-    L1 = light.put("led_off", 98 + 190, 4, w("P06", "run"), "cut", src=dict(steps=[dict(t=0, v=A["led_off"]["src"]), dict(t=w("P06", "runs"), v=A["led_amber"]["src"]), dict(t=w("P06", "works"), v=A["led_green"]["src"]), dict(t=w("P06", "not"), v=A["led_red"]["src"]), dict(t=63.4, v=A["led_green"]["src"])]))
+    L1 = light.put("led_off", 98 + 190, 4, w("P06", "run"), "cut", src=dict(steps=[dict(t=0, v=A["led_off"]["src"]), dict(t=w("P06", "runs"), v=A["led_amber"]["src"]), dict(t=w("P06", "works"), v=A["led_green"]["src"]), dict(t=w("P06", "not"), v=A["led_red"]["src"]), dict(t=63.72, v=A["led_green"]["src"])]))
     r2 = light.put("tab_match", 388, 22, w("P06", "picture"), "pop", .3)
     L2 = light.put("led_off", 388 + 262, 4, w("P06", "picture"), "cut", src=dict(steps=[dict(t=0, v=A["led_off"]["src"]), dict(t=w("P06", "visual"), v=A["led_amber"]["src"]), dict(t=67.2, v=A["led_green"]["src"])]))
     z.walk(54.2, 54.7, light, 14, "point", "right")
     dim(55, .5, mis, ar)
+    dim(w("P06", "runs") - .2, 0, mis, ar)          # 改过的代码要重跑，旧的红圈收掉
     ks[2].dim(w("P06", "runs"), 1, .2)
     z.act(57.6, "push", "right")
     # 跑通了：图抬起来给模型看
@@ -173,15 +182,24 @@ def play(z, desk, light, train):
     rd.to(tw, .35, dy=-14, sc=1.05).to(tw + .9, .35, dy=14, sc=1.0)
     gh.to(tw, .35, dy=-14, sc=1.05).to(tw + .9, .35, dy=14, sc=1.0)
     z.act(tw, "present", "right")
-    # 跑不通：错误单从右边吐出来
-    tn = w("P06", "not")
+    # 另一种情况：第 2 行写坏了，跑不起来。没有图，只有错误单
+    tn, tfx = w("P06", "not"), 63.6
     z.walk(tn - .75, tn + .1, light, 775, "surprise", "right")
-    er = light.put("err", 440, 300, tn + .12, "wipe", .25)
-    er.to(tn + .2, .5, x=690, y=60, rot=3, arc=40)
+    fx.gone(tn - .2)
+    light.put("kode4", 2196 - L, 393, tn - .2, "wipe", .25).gone(tfx)          # 这几笔在代码页上，小炸人在灯箱右边
+    light.pen([(2202 - L, 449), (2320 - L, 453), (2440 - L, 447)], tn + .05, .25, REDPEN, 8).gone(tfx)
+    fx = light.put("kode3", 2196 - L, 393, tfx, "wipe", .3)
+    rd.to(tn, .25, sc=.9, op=0).gone(tn + .3)
+    gh.to(tn, .25, sc=.9, op=0)
+    er = light.put("err_run", 716, 120, tn + .3, "up", .3, rot=1.5)
     z.act(tn + .9, "present", "right")
+    # 改回来：又能跑，图重新印出来
+    er.away(tfx - .1, dx=300, dy=-260)
+    rd2 = light.add(E(dict(type="frames", id=_id("rend2"), src=A["rend2"]["src"], fps=20, count=21, width=500, height=350, x=137, y=193, clock=dict(start=66.05, end=67.12)), tfx + .12, "wipe", .4))
+    light.els.remove(rd2), light.els.insert(light.els.index(gh), rd2)          # 绿轮廓压在图上面
+    gh.to(tfx + .3, .25, op=1, sc=1.0)
     # 视觉分：推着滑块往上涨
     tv = w("P06", "training")
-    er.dim(tv, .4)
     z.walk(tv, tv + .75, light, -20, "push", "right")
     bf = light.put("bar_frame", 100, 590, tv + .2, "up", .4)
     fl = light.put("bar_fill", 112, 604, tv + .6, "cut")
@@ -189,10 +207,8 @@ def play(z, desk, light, train):
     sc_t = light.put("score_t", 690, 590, w("P06", "visual"), "wipe", .35)
     z.act(w("P06", "grades"), "point", "right")
     z.walk(65.9, 66.15, light, 14, "push", "right")
-    mis.dim(66.2, 0)
-    ar.dim(66.2, 0), ar.mate.dim(66.2, 0)
     tk0 = light.tick(730, 290, 67.2, 1.6)
-    away(67.72, er, sc_t, tk0, gap=.04, dy=-420)
+    away(67.72, sc_t, tk0, gap=.04, dy=-420)
 
     # ================= P07 训练：转的是模型自己的旋钮
     z.walk(67.75, 69.6, train, 790, "point", "left")
@@ -228,8 +244,8 @@ def play(z, desk, light, train):
         for j, h in enumerate(ad):
             h.to(70.6 + k * 1.9 + j * .12, .4, rot=-50 + j * 14 + (k + 1) * (22 - j * 3))
     z.walk(71.1, 71.5, train, 740, "present", "left")
-    rl = train.put("l_rl", 60, 586, w("P07", "agentic"), "wipe", .8)
-    pt = train.put("l_pt", 100, 640, w("P07", "post-training"), "wipe", .6)
+    rl = train.put("l_rl", 60, 572, w("P07", "agentic"), "wipe", .8)
+    pt = train.put("l_pt", 100, 618, w("P07", "post-training"), "wipe", .6)
     ckm = train.ring(400, 376, 168, 62, w("P07", "updates"))
     z.act(w("P07", "updates"), "point", "left")
     # 拉出第二只箱子
@@ -239,14 +255,15 @@ def play(z, desk, light, train):
     g = z.glide(td + .55, td + 2.1, train, 1449, "left")
     for e, x0 in [(b, 244)] + [(q, q.now["x"]) for q in bd]:
         e.follow("x", [(a, x0 + v) for a, v in g])
-    away(td + .5, rl, pt, dy=50, rot=4)
+    for e in (rl, pt):
+        e.to(td - .1, .3, op=0, ease="linear").gone(td + .25)
     h2 = train.put("h_rerun", 940, -24, td + 2.2, "wipe", .4)
     ls = train.put("l_self", 200, 520, w("P07", "itself"), "stamp", .3, rot=-2)
     z.act(w("P07", "rerunning") - .1, "point", "left")
     g2 = train.put("mini_grader", 800, 200, w("P07", "rerunning"), "pop", .3)
     q = train.put("tiny3", 1060, 250, w("P07", "checks"), "cut")
     q.to(w("P07", "checks"), .6, x=850, y=290).to(w("P07", "checks") + .75, .5, y=420, op=0)
-    sc = train.put("scorecard", 790, 470, w("P07", "scores"), "down", .35)
+    sc = train.put("scorecard", 790, 448, w("P07", "scores"), "down", .35)
     z.walk(82.2, 82.5, train, 1450, "point", "left")
     z.act(w("P07", "won't") - .12, "slap", "left")
     tp_ = train.put("bigtape", 1020, 380, w("P07", "won't"), "stamp", .25, rot=-3)
@@ -258,7 +275,7 @@ def play(z, desk, light, train):
     # ================= P08 回到灯箱：第一稿更准、重画更少
     z.walk(86.2, 87.9, light, 815, "present", "left")
     cam(86.3, 88.1, light, 360, 1.2)
-    for e in (rd, gh, bf, fl, r1, r2, L1, L2):
+    for e in (rd2, gh, bf, fl, r1, r2, L1, L2):
         e.gone(86.75 if e in (bf, fl) else 88.45)
     ba = light.put("by_auth", 60, 10, 88.45, "slide", .4)
     z.act(88.4, "push", "left")
@@ -312,7 +329,7 @@ def play(z, desk, light, train):
     m0 = desk.put("qm", 2330, 50, w("P09", "data") + .1, "stamp", .25, rot=8)
     m1 = desk.put("qm", 2400, 290, w("P09", "think") + .1, "stamp", .25, rot=-6)
     z.act(w("P09", "These") - .1, "shrug", "right")
-    nr = desk.put("norecipe", 2050, 575, w("P09", "can't"), "slide", .35, rot=-1)
+    nr = desk.put("norecipe", 2050, 556, w("P09", "can't"), "slide", .35, rot=-1)
     for e in (q0, q1, m0, m1, nr, ln, ln.mate, bar_, hd, hs, tg, fx, ks[0], ks[2], st1):
         e.gone(130)
     return dict(tab=tab, p8=(db, da, k1, k2, wc), train=(ma, ad, b, bd, mg, g2, ls, lo, tp_, sc, rl, pt, ckm, h2), rg=rg)

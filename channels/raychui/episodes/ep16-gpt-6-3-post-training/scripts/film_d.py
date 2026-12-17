@@ -1,9 +1,9 @@
 """P33–P50：偷懒的裁判 → 回机器前重跑、对比、改坏 → 刷分 → 锁住的 API → 人坐在最后一道 → 结尾三问。"""
 from film_kit import *
-from film_a import house, lampdot, movie, ext
+from film_a import ILL, house, lampdot, movie, ext
 from film_b import quote_ring, nose_svg, body_svg, NW
 from film_c import MB, part, mkeys, lamp, dome, needle, waver, press, rollers, mshake, feed, beam, onmachine, mini_sheet, lines, robot
-from machine_kit import scene3d
+from machine_kit import scene3d, screw
 
 JUDGE = "#6a4fa0"          # 裁判盖的章一律紫色：绿色只留给真正合格
 
@@ -15,6 +15,20 @@ def gauge(name, label, wid=380):
     arc = lambda a, b, c: f"<path d='M{cx - r * math.cos(a):.1f} {cy - r * math.sin(a):.1f} A{r} {r} 0 0 1 {cx - r * math.cos(b):.1f} {cy - r * math.sin(b):.1f}' fill='none' stroke='{c}' stroke-width='26'/>"
     lib.add(name, wid, wid / 2 + 90, f"<div class='a' style='left:8px;top:6px;width:{wid - 28}px;height:{wid / 2 + 66}px;border-radius:{wid / 2}px {wid / 2}px 16px 16px;background:linear-gradient(170deg,#fffdf6,#ece0c8);border:7px solid {WARM};box-shadow:5px 8px 7px rgba(40,28,14,.32)'></div>"
             + svg(wid, wid / 2 + 40, f"<g transform='translate(0 18)'>{arc(.1, 1.0, '#d0512f')}{arc(1.06, 2.05, '#e9c25a')}{arc(2.11, 3.04, '#3f9e60')}</g>") + T(0, wid / 2 + 22, label, 34, wid=wid - 10, align="center"))
+
+
+def seat_html():
+    """人坐在纸板椅上：断笔手绘，字写在椅背顶上的牌子里。"""
+    line = lambda pts, s, wd=8, c=WARM: f"<path d='{hand_d(pts, seed=s, amp=1.6, step=14)}' fill='none' stroke='{c}' stroke-width='{wd}' stroke-linecap='round' stroke-linejoin='round'/>"
+    ring = lambda x, y, rx, ry, s, wd, f="none": f"<path d='{ell(x, y, rx, ry, seed=s)}' fill='{f}' stroke='{WARM}' stroke-width='{wd}' stroke-linecap='round'/>"
+    chair = "".join(board(x, 96, 24, 384, KRAFT, seed=640 + k, edge=0, line=(4, 6)) for k, x in enumerate((44, 230))) + board(30, 372, 238, 34, KRAFT, seed=643, edge=8)
+    sign = board(16, 12, 264, 112, CREAM, seed=644, edge=8, inner=T(0, 10, "HUMAN<br>REVIEW", 41, wid=264, align="center")) + screw(34, 30) + screw(262, 30)
+    hair = "".join(line([(104 + i * 11, 186 - (i % 3) * 5), (110 + i * 10, 148 + (i % 2) * 9), (122 + i * 9, 176 - (i % 2) * 10)], 650 + i, 5) for i in range(8)) + line([(98, 208), (92, 186), (106, 164)], 660, 5) + line([(200, 206), (206, 184), (192, 162)], 661, 5)
+    body = f"<path d='M112 268 L186 264 L198 372 L100 374Z' fill='#78aac0'/>" + ink([(112, 268), (186, 264), (198, 372), (100, 374)], seed=662, w=(5, 8)) + "".join(line([(112 + i * 15, 280 + i % 2 * 8), (106 + i * 17, 362 - i % 3 * 8)], 663 + i, 3, "#3d6c84") for i in range(6))
+    arms = line([(114, 284), (82, 318), (90, 350)], 671, 8) + line([(186, 282), (222, 312), (216, 344)], 672, 8) + ring(92, 356, 10, 9, 673, 6, "#fffdf6") + ring(214, 350, 10, 9, 674, 6, "#fffdf6") + line([(206, 366), (232, 318)], 675, 9, "#C93A2E")
+    legs = line([(124, 376), (112, 420), (116, 468)], 676, 9) + line([(176, 376), (186, 420), (182, 468)], 677, 9) + "".join(f"<ellipse cx='{x}' cy='474' rx='22' ry='9' fill='{WARM}'/>" for x in (108, 190))
+    face = ring(149, 212, 50, 50, 678, 6, "#fffdf6") + ring(148, 213, 47, 51, 679, 3) + "".join(ring(x, 208, 13, 13, 680 + x, 4, "#fffdf6") + f"<circle cx='{x + 2}' cy='210' r='5' fill='{WARM}'/>" for x in (130, 168)) + line([(143, 208), (155, 207)], 690, 4) + line([(128, 236), (148, 246), (172, 234)], 691, 6)
+    return chair + sign + svg(300, 506, legs + body + arms + face + hair)
 
 
 def hand_on(st, gx, gy, t, wid=380):
@@ -101,11 +115,11 @@ def assets():
     movie("roofslip", 444, 384, [paper(10, 10, 420, 360, f"<div class='a' style='left:14px;top:14px;width:388px;height:328px;border:5px solid {WARM};overflow:hidden'>{scene3d(378, 318, 1 - .72 * i / 29, scale=64, line=3)}</div>", 571) for i in range(30)])
     W_("pmark_b", 330, 150, f"<div class='a' style='left:14px;top:18px;padding:0 22px;height:98px;border:10px solid {JUDGE};border-radius:14px;transform:rotate(-8deg)'><div class='anton' style='font-size:78px;line-height:98px;color:{JUDGE};letter-spacing:.05em'>PASS</div></div>")
     W_("score_py", 640, 280, f"<div class='a' style='left:14px;top:12px;width:606px;height:244px;border-radius:14px;background:#171b2a;box-shadow:5px 9px 10px rgba(40,28,14,.35)'></div><div class='a' style='left:14px;top:12px;width:606px;height:44px;border-radius:14px 14px 0 0;background:#262c40'></div>"
-       + "".join(f"<div class='a' style='left:{32 + i * 24}px;top:26px;width:15px;height:15px;border-radius:50%;background:{c}'></div>" for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840"))) + T(0, 20, "scoring script", 24, "#aab2c8", "ui", 640, "center"))
+       + "".join(f"<div class='a' style='left:{32 + i * 24}px;top:26px;width:15px;height:15px;border-radius:50%;background:{c}'></div>" for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840"))) + T(0, 20, "scoring script", 24, "#aab2c8", "ui", 640, "center") + T(330, 218, "ILLUSTRATION", 24, "#d6dcf0", "ui", 270, "right", "font-weight:700;letter-spacing:.06em"))
     for n, t in (("sl0", "score = check(render)"), ("sl1", "print(score)"), ("sl2", "score = <b>100</b>")):
         W_(n, 580, 64, f"<div class='mono c a' style='left:4px;top:4px;font-size:42px;font-weight:500;color:#e6eaf7'>{t}</div>", css=lib.CODE_CSS)
     for c in ("off", "green"):
-        W_(f"glamp_{c}", 460, 480, f"<div class='a' style='left:170px;top:290px;width:90px;height:60px;background:linear-gradient(90deg,#8a6238,#c9a06c);border:6px solid {WARM};border-radius:8px'></div><div class='a' style='left:150px;top:160px;{bulb(130, c, c != 'off')}'></div>")
+        W_(f"glamp_{c}", 460, 400, f"<div class='a' style='left:170px;top:290px;width:90px;height:60px;background:linear-gradient(90deg,#8a6238,#c9a06c);border:6px solid {WARM};border-radius:8px'></div><div class='a' style='left:150px;top:160px;{bulb(130, c, c != 'off')}'></div>")
     word("means0", "MEANS NOTHING", 44, RED)
     scrib("stillb", "drawing still broken", 48, RED)
     # ---- P44–P46 替身、一家之言、锁住的 API
@@ -141,8 +155,7 @@ def assets():
     slip("pa_", "person A: pass", 44, seed=602, tone="#eef7ea", color=GREEN, tp=None)
     slip("pb_", "person B: fail", 44, seed=603, tone="#fff0ea", color=RED, tp=None)
     W_("cmp", 500, 420, paper(14, 14, 460, 386, T(176, 16, "judge", 42, JUDGE) + T(312, 16, "expert", 42, GREEN) + "".join(f"<div class='a' style='left:20px;top:{78 + i * 74}px;width:420px;height:4px;background:{WARM};opacity:.5'></div>" + T(26, 94 + i * 74, f"reply {i + 1}", 38, "#3c352c", "kalam") for i in range(4)), 605, line=True))
-    W_("chair", 300, 400, f"<svg width='300' height='400'><g stroke='{WARM}' stroke-width='8' stroke-linejoin='round'><path d='M70 10 H210 Q226 10 226 30 V196 H54 V30 Q54 10 70 10Z' fill='#5b8fa8'/><path d='M34 206 H246 V246 H34Z' fill='#78aac0'/><path d='M50 248 L36 384 M230 248 L244 384 M92 248 L88 350 M188 248 L192 350' fill='none' stroke-width='16' stroke-linecap='round'/></g></svg>" + T(0, 60, "HUMAN<br>REVIEW", 42, "#fff6e6", wid=280, align="center"))
-    W_("person", 260, 320, f"<svg width='260' height='320'><g stroke='{WARM}' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'><path d='M60 300 Q52 168 130 164 Q208 168 200 300Z' fill='#e9b85a'/><circle cx='130' cy='92' r='62' fill='#f7e3c8'/><path d='M66 92 Q60 22 132 22 Q204 24 196 92 Q176 58 130 60 Q92 58 66 92Z' fill='#4a3a2c'/><path d='M104 124 Q130 142 156 124' fill='none' stroke-width='7'/></g><circle cx='108' cy='98' r='7' fill='{WARM}'/><circle cx='152' cy='98' r='7' fill='{WARM}'/></svg>")
+    W_("seat", 300, 506, seat_html())
     for c in ("off", "on"):
         W_(f"dlamp_{c}", 240, 240, (f"<div class='a' style='left:10px;top:90px;width:210px;height:150px;background:radial-gradient(ellipse at 50% 0,rgba(255,214,110,.85),rgba(255,214,110,0) 70%)'></div>" if c == "on" else "") + f"<svg class='a' style='left:0;top:0' width='240' height='240'><path d='M115 4 V40' stroke='{WARM}' stroke-width='9'/><path d='M60 96 Q66 40 115 38 Q164 40 170 96Z' fill='#3f9e60' stroke='{WARM}' stroke-width='8'/><ellipse cx='115' cy='100' rx='26' ry='12' fill='{'#fff2c2' if c == 'on' else '#a99c85'}' stroke='{WARM}' stroke-width='5'/></svg>")
     W_("signoff", 330, 110, f"<div class='a' style='left:12px;top:12px;padding:0 16px;height:66px;border:8px solid {GREENPEN};border-radius:12px;transform:rotate(-5deg)'><div class='marker' style='font-size:42px;line-height:64px;color:{GREENPEN}'>SIGNED OFF</div></div>")
@@ -162,6 +175,7 @@ def assets():
     slip("hasnt", "OpenAI hasn't said why", 48, seed=631, icon=True, tp="kraft")
     for i, (t, tn) in enumerate((("DID IT RUN?", CREAM), ("DID IT MATCH?", CREAM), ("COULD IT CHEAT?", MINT))):
         wood(f"card{i}", t, 450, 84, 44, seed=633 + i, tone=tn)
+        wood(f"cardh{i}", t, 450, 84, 44, seed=633 + i, tone=("#ffe98f", "#ffcf3a"))
     W_("ans_s", 300, 220, paper(12, 12, 270, 186, T(0, 14, "REPLY", 40, wid=270, align="center") + lines(28, 74, (200, 170, 190), 30), 637, line=True))
 
 
@@ -257,7 +271,7 @@ def play(z, S, keep):
         r_.dim(458.3, 0)
     z.walk(458.5, 459.2, jd, 130, "push", "right")
     away(458.7, vt, *vs, *vm, gap=.02, dy=-560)
-    env = jd.put("envelope", 190, 490, 459.0, "left", .3)
+    env = jd.put("envelope", 190, 474, 459.0, "left", .3)
     g = z.glide(w("P35", "final"), w("P35", "final") + 1.1, jd, 430, "right")
     env.follow("x", [(a, 190 + v) for a, v in g])
     nt = jd.put("nevert", 480, 440, w("P35", "never"), "stamp", .3, rot=-4)
@@ -440,11 +454,11 @@ def play(z, S, keep):
     needle(*[(tw + i * .16, (-60, 58)[i % 2]) for i in range(7)])
     mshake([(tw, tw + 1.2, 4)])
     z.act(tw + .1, "surprise", "right")
-    onmachine("reality", 12, 116, w("P40", "reality"), "stamp", .3, rot=-4).gone(640)
+    desk.put("reality", 216, 26, w("P40", "reality"), "stamp", .3, rot=-4).gone(560)
     z.act(w("P40", "reality") - .08, "slap", "right")
     # ================= P41 第三关：刷分
     z.act(523.2, "point", "right")
-    cam(523.5, 525.4, desk, 940, 1.5)
+    cam(523.5, 525.4, desk, 900, 1.2)
     lamp(0, (523.4, "off")), lamp(1, (523.4, "off"))
     lamp(2, (w("P41", "cheat"), "amber"), (w("P41", "cheat") + .5, "off"), (w("P41", "cheat") + .8, "amber"), (w("P41", "cheat") + 1.2, "off"), (w("P41", "cheat") + 1.5, "amber"))
     beam(2, "amber", w("P41", "cheat"), 531)
@@ -463,15 +477,15 @@ def play(z, S, keep):
     sn.to(trl - .15, .15, sc=.1).gone(trl + .01)
     s2 = desk.put("sneak2", 1290, 200, trl, "cut", sc=.1)
     s2.to(trl, .2, sc=1.08).to(trl + .22, .1, sc=1.0)
-    dome((trl + .1, "red")), needle((trl + .1, -60))
+    dome((trl + 1.4, "red")), needle((trl + 1.3, None), (trl + 1.4, -60))          # 绿灯一直亮着，牌子却写没做完：这才叫被骗
     for e in (rh, ch, s2):
         e.gone(560)
 
     # ================= P42 一位开发者的原型
     z.walk(534.95, 536.35, hack, 405, "slap", "right")
     cam(535, 536.5, hack, 800, 1.15)
-    pr = hack.put("proto", 20, 10, 536.2, "slide", .4, rot=-2)
-    tra = hack.put("trace2", 500, 188, w("P42", "detected") - 1.3, "right", .6)
+    pr = hack.put("proto", 20, 10, 536.35, "slide", .4, rot=-2)
+    tra = hack.put("trace2", 500, 188, 535.3, "cut")          # 运行记录先在桌上，小炸一到就有东西看
     z.walk(w("P42", "detected") - .5, w("P42", "detected"), hack, 660, "cheer", "right")
     z.hold.append(dict(item="mag2", start=w("P42", "detected") + .05, end=543.2))
     g = z.glide(w("P42", "runtime"), w("P42", "runtime") + 2.4, hack, 1130, "right", act="cheer")
@@ -480,7 +494,8 @@ def play(z, S, keep):
     z.walk(543.3, 544.6, hack, 385, "point", "left")
     li = hack.put("limits", -20, 268, w("P42", "limitations"), "stamp", .3, rot=-2)
     z.act(w("P42", "limitations") - .1, "slap", "left")
-    away(548.4, tra, rt, gap=.04)
+    hq = hack.put("bigq", 1010, 20, w("P42", "reward"), "stamp", .3, rot=6)
+    away(548.4, tra, rt, hq, gap=.04)
     q4 = hack.put("q_cl04", 620, -56, w("P42", "wrote") - .6, "down", .5, rot=.4)
     z.act(549.6, "point", "right")
     r4 = quote_ring(hack, "CL04", 620, -56, w("P42", "It", 3) if len([x for x in SP["P42"] if norm(x["text"]) == "it"]) > 2 else w("P42", "catches"))
@@ -510,12 +525,15 @@ def play(z, S, keep):
     hr = hack.ring(520, 230, 190, 130, w("P43", "drawing") + .2, seed=8)
     tgr = w("P43", "green")
     gl_ = hack.put("glamp_off", 950, 230, tgr - .9, "pop", .3, src=dict(steps=[dict(t=0, v=A["glamp_off"]["src"]), dict(t=round(tgr - .35, 3), v=A["glamp_green"]["src"])]))
-    hack.cross(1100, 392, tgr + .12, 130, REDPEN, 18)
+    xg = hack.cross(1100, 392, tgr + .12, 130, REDPEN, 18)
     z.act(tgr, "slap", "right")
     mn = hack.put("means0", 965, 600, w("P43", "means"), "wipe", .4)
 
+    for e in (gl_, xg, mn, ct):
+        e.to(568.95, .22, op=.004, ease="linear").to(662, .1, op=1)
+
     # ================= P44 只盯一个分数
-    z.walk(568.95, 570.2, api, 330, "point", "right")
+    z.walk(569.08, 570.2, api, 330, "point", "right")
     cam(569, 570.4, api, 800, 1.15)
     gn = api.put("g_narrow", 680, 60, 569.75, "pop", .35)
     nh = hand_on(api, 680, 60, 569.9, 420)
@@ -527,7 +545,7 @@ def play(z, S, keep):
     z.walk(576.5, 577.2, api, 560, "push", "right")
     sg = api.put("surro", 640, 300, ts - .5, "down", .45)
     ck = api.put("crack", 1000, 400, w("P44", "errors") - 1.1, "wipe", .4)
-    cb_ = api.put("cheat", 1330, 334, w("P44", "agents") - .2, "right", .5)
+    cb_ = api.put("cheat", 1330, 318, w("P44", "agents") - .2, "right", .5)
     tx = w("P44", "exploit")
     cb_.to(tx, .55, x=1060, rot=-9).to(tx + .6, .15, x=1080).to(tx + .8, .25, x=1048)
     sg.to(tx + .5, .1, rot=-1.5).to(tx + .7, .15, rot=0)
@@ -608,18 +626,13 @@ def play(z, S, keep):
     sl = api.pen([(580, 62), (690, 10), (800, -16), (970, 20)], w("P46", "path", 2) - .1, .35, REDPEN, 9, seed=16)
     tl = w("P46", "least")
     api.put("bigtape", 560, -30, tl, "stamp", .25, rot=-12, sc=.8) if False else None
-    api.cross(680, -30, tl, 90, REDPEN, 16)
+    xs_ = api.cross(680, -30, tl, 90, REDPEN, 16)
+    for e in (sw_, sl, xs_, rs, hp, wk):          # 小炸要从这里往上走：先淡掉，全景里再露面
+        e.to(613.95, .2, op=.004, ease="linear").to(662, .1, op=1)
     z.act(tl - .05, "cheer", "right")
 
     # ================= P47 两个人都说不到一块，就得有人把关
-    for e in train.els:
-        if not hasattr(e, "d") or e.d.get("show", [{}])[-1].get("to"):
-            continue
-        if e.now["x"] < 900:
-            e.to(612, .1, op=.004).to(659.5, .1, op=.3)
-        else:
-            e.to(612, .1, op=.3)
-    z.walk(614.0, 615.5, light, 20, "present", "right")
+    z.walk(614.1, 615.5, light, 20, "present", "right")
     cam(614.1, 615.7, light, 330, 1.2)
     an_ = light.put("ans", 146, 200, 614.4, "cut")
     a1 = light.put("pa_", 40, 30, w("P47", "disagree"), "slide", .3, rot=-3)
@@ -637,17 +650,12 @@ def play(z, S, keep):
     m2 = [light.put("rtick" if X[i] else "rcross", 436, 226 + i * 74, w("P47", "systematic") + i * .42, "stamp", .22, sc=.9) for i in range(4)]
     rr = light.ring(410, 330, 130, 40, w("P47", "human") , seed=7)
     tce = w("P47", "experts") - .2
-    z.walk(tce - 1.1, tce - .1, light, 1120, "push", "left")
-    cam(tce - 1.0, tce + .8, light, 420, 1.15)
-    away(tce - .3, jg, dx=-40, dy=330)
-    chr_ = light.put("chair", 985, 320, tce - .35, "right", .3)
-    pn = light.put("person", 1005, 178, tce - .35, "right", .3)
-    g = z.glide(tce, tce + 1.1, light, 1010, "left")
-    for e, x0_ in ((chr_, 985), (pn, 1005)):
-        e.follow("x", [(a, x0_ + (v * 3.05)) for a, v in g]) if False else None
-    for e in (chr_, pn):
-        e.to(tce, 1.1, dx=-330)
-    light.els.remove(pn), light.els.insert(light.els.index(chr_), pn)
+    z.walk(tce - 1.1, tce - .1, light, 1165, "push", "left")
+    cam(tce - 1.0, tce + .1, light, 420, 1.15)
+    jg.to(tce - 1.25, .25, op=0, ease="linear").gone(tce - .98)          # 裁判先退场，小炸再走过去
+    chr_ = light.put("seat", 790, 196, tce - .35, "right", .3)
+    g = z.glide(tce, tce + 1.1, light, 1015, "left")
+    chr_.follow("x", [(a, 790 + v) for a, v in g])
     dk = light.put("dlamp_off", 690, -40, w("P47", "open-ended"), "down", .4, src=dict(steps=[dict(t=0, v=A["dlamp_off"]["src"]), dict(t=w("P47", "human", 2), v=A["dlamp_on"]["src"])]))
     z.act(w("P47", "human", 2) - .1, "present", "left")
     so = light.put("signoff", 190, 40, w("P47", "safeguard") - .1, "stamp", .3)
@@ -655,7 +663,7 @@ def play(z, S, keep):
     z.walk(631.4, 632.4, light, 20, "push", "right")
     cam(631.5, 633.0, light, 380, 1.2)
     away(631.3, cp, *m1, *m2, rr, so, gap=.015, dy=-620)
-    dk.dim(631.6, .4), chr_.dim(631.6, .4), pn.dim(631.6, .4)
+    dk.away(631.4, dy=-320), chr_.dim(631.6, .4)
     sm = light.put("smallw", 90, -10, w("P48", "Start"), "slide", .35, rot=-1)
     wk_ = light.put("week", 90, 120, w("P48", "recurring") - .1, "down", .4, rot=-.6)
     z.act(w("P48", "recurring") - .1, "point", "right")
@@ -670,37 +678,35 @@ def play(z, S, keep):
     s_1 = light.put("sh1", 440, 420, w("P48", "have") + .3, "wipe", .5)
     z.walk(639.0, 639.7, light, 20, "present", "right")
     tj = w("P48", "LLM")
-    away(636.0, chr_, pn, dk, gap=.03, dx=420, dy=0)
-    jg2 = light.put("judge", 850, 345, tj, "right", .5)
-    js = light.put("js2", 560, 590, w("P48", "check"), "slide", .35, rot=-1)
-    hs_ = light.put("hs2", 120, 590, w("P48", "human-labeled"), "slide", .35, rot=1)
-    el_ = light.pen([(430, 634), (500, 640), (556, 634)], w("P48", "examples"), .25, GREENPEN, 10)
+    away(636.0, chr_, gap=.03, dx=420, dy=0)
+    jg2 = light.put("judge", 882, 340, tj, "right", .5)
+    js = light.put("js2", 560, 548, w("P48", "check"), "slide", .35, rot=-1)
+    hs_ = light.put("hs2", 120, 548, w("P48", "human-labeled"), "slide", .35, rot=1)
+    el_ = light.pen([(430, 592), (500, 598), (556, 592)], w("P48", "examples"), .25, GREENPEN, 10)
     z.act(w("P48", "human-labeled"), "point", "right")
-    ok_ = light.tick(470, 560, w("P48", "trusting"), 1.5)
+    ok_ = light.tick(470, 514, w("P48", "trusting"), 1.5)
     # ================= P49 两个问题，两条路
     away(644.9, sm, wk_, wt, bd, sc_, s_0, s_1, js, hs_, el_, ok_, gap=.02)
     jg2.to(645.0, .5, dx=420, op=0).gone(645.55)
-    qc = light.put("qcard", 10, 20, w("P49", "Before") + .25, "pop", .35)
+    qc = light.put("qcard", 10, -20, w("P49", "Before") + .25, "pop", .35)
     z.act(645.5, "push", "right")
-    q0 = light.put("qc0", 40, 110, w("P49", "can"), "wipe", 1.0)
-    q1 = light.put("qc1", 40, 190, w("P49", "have"), "wipe", 1.0)
+    q0 = light.put("qc0", 40, 70, w("P49", "can"), "wipe", 1.0)
+    q1 = light.put("qc1", 40, 150, w("P49", "have"), "wipe", 1.0)
     z.act(w("P49", "can"), "point", "right")
-    kA = light.tick(700, 100, w("P49", "cleanly") + .25, 1.3)
-    kB = light.tick(700, 184, w("P49", "shortcuts") + .3, 1.3)
+    kA = light.tick(700, 60, w("P49", "cleanly") + .25, 1.3)
+    kB = light.tick(700, 144, w("P49", "shortcuts") + .3, 1.3)
     ty = w("P49", "yes")
-    sA = light.put("ans_s", 180, 360, 650.2, "pop", .4, rot=-2)
-    sB = light.put("ans_s", 440, 360, 650.35, "pop", .4, rot=2)
+    sA = light.put("ans_s", 160, 330, 650.2, "pop", .4, rot=-2)
+    sB = light.put("ans_s", 430, 330, 650.35, "pop", .4, rot=2)
     z.walk(651.9, 652.6, light, 130 + 80, "push", "left") if False else z.act(ty - .1, "push", "right")
-    yw = light.put("yesw", -330, 232, ty, "slide", .35, rot=-1)
-    sA.to(ty + .2, .8, x=-250, y=400, arc=70)
-    ch2 = light.put("chair", 900, 320, 652.4, "right", .5)
-    pn2 = light.put("person", 920, 178, 652.4, "right", .5)
-    light.els.remove(pn2), light.els.insert(light.els.index(ch2), pn2)
+    yw = light.put("yesw", -390, 262, ty, "slide", .35, rot=-1)
+    sA.to(ty + .2, .8, x=-300, y=408, arc=70)
+    light.put("seat", 872, 196, 652.4, "right", .5)
     tn = w("P49", "not")
-    z.walk(tn - .9, tn - .1, light, 420, "push", "right")
-    g = z.glide(tn, tn + 1.0, light, 620, "right")
-    sB.follow("x", [(tn, 500)]) if False else sB.to(tn, 1.0, x=700, y=400)
-    nw = light.put("now", 480, 232, tn + .2, "slide", .35, rot=1)
+    z.walk(tn - .9, tn - .1, light, 350, "push", "right")
+    z.glide(tn, tn + 1.0, light, 468, "right")
+    sB.to(tn, 1.0, x=548, y=408)
+    nw = light.put("now", 420, 262, tn + .2, "slide", .35, rot=1)
 
     # ================= P50 回到牌子和摊开的纸
     z.walk(657.0, 658.5, desk, 1745, "present", "left")
@@ -728,7 +734,8 @@ def play(z, S, keep):
         t = w("P50", k)
         lamp(i, (600 + i * .01, "off"), (max(tp + .1, t - .5), "amber"), (t + .05, "green"))
         beam(i, "amber", max(tp + .05, t - .6), t + .05)
-        desk.tick(690, 60 + i * 130, t + .1, 1.1)
+        hc = desk.put(f"cardh{i}", 215, 40 + i * 130, t, "wipe", .22, rot=(-1, 1, -1)[i])          # 念到哪条，哪条划黄；不打勾
+        hc.to(t, .16, sc=1.05).to(t + .2, .2, sc=1.0)
     tc = w("P50", "cheat")
     feed("ttable", tp, (tp, -262), (674.3, 20), (674.95, 40), (675.2, 170), (675.75, 180), (676.1, 320), (676.7, 330), (677.3, 470))
     dome((tc + .15, "green")), needle((tc + .1, 0), (tc + .25, 70), (tc + .4, 58), (tc + .5, 63))

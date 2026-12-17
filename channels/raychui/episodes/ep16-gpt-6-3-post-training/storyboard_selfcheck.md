@@ -1,6 +1,6 @@
-# 第 16 期 v3 分镜自检（阶段 3A）
+# 第 16 期 v3 分镜自检（阶段 3A，静帧返修后）
 
-产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（291 拍，694.055 秒，含片尾，`ticket=201`）、`full-context.json`、`full-stills/`（32 张 1080p 静帧，`transitions/` 21 张过场拼图），加上阶段 2C 锁定的小样和剪报。
+产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（298 拍，694.055 秒，含片尾，`ticket=201`）、`full-context.json`、`full-stills/`（32 张 1080p 静帧，`fixed/` 40 张返修点静帧，`transitions/` 21 张过场拼图），加上阶段 2C 锁定的小样和剪报。
 开场由 `scripts/build_scene.py` 生成，P05 起由 `scripts/film_a.py`～`film_d.py` 生成，`scripts/film.py` 合成全片并接片尾，拍表由 `scripts/build_storyboard.py` 生成。整片还没渲染。
 
 ## 1. 视觉装置
@@ -12,7 +12,7 @@
 
 ## 2. 拍类统计
 
-A_state 200、B_spatial 51、C_pan 10、D_swap 30
+A_state 204、B_spatial 53、C_pan 10、D_swap 31
 
 ## 3. 每 10 秒窗口
 
@@ -45,8 +45,8 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 | 220–230 | 4 | 0 | 0 | 0 | 是 |
 | 230–240 | 2 | 1 | 0 | 0 | 是 |
 | 240–250 | 3 | 0 | 0 | 0 | 是 |
-| 250–260 | 1 | 1 | 1 | 1 | 是 |
-| 260–270 | 2 | 1 | 0 | 0 | 是 |
+| 250–260 | 1 | 3 | 1 | 1 | 是 |
+| 260–270 | 5 | 1 | 0 | 1 | 是 |
 | 270–280 | 4 | 0 | 0 | 1 | 是 |
 | 280–290 | 4 | 0 | 0 | 1 | 是 |
 | 290–300 | 2 | 1 | 0 | 0 | 是 |
@@ -73,7 +73,7 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 | 500–510 | 2 | 1 | 0 | 0 | 是 |
 | 510–520 | 4 | 1 | 0 | 1 | 是 |
 | 520–530 | 2 | 0 | 1 | 1 | 是 |
-| 530–540 | 3 | 1 | 0 | 1 | 是 |
+| 530–540 | 4 | 1 | 0 | 1 | 是 |
 | 540–550 | 1 | 0 | 0 | 0 | 是 |
 | 550–560 | 6 | 0 | 0 | 1 | 是 |
 | 560–570 | 3 | 0 | 0 | 0 | 是 |
@@ -98,7 +98,7 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 - **P03 @ 23.94s**：Zig walks back, presses the red button and the grader prints a ticket: CAN A MACHINE GRADE IT? with three ticked lines.
 - **P04 @ 31.65s**：Camera pushes in: RUNS? lights up, MATCHES? lights up, then Zig pulls a mint-green third gate from behind the machine, swings it level at lower right and pushes it home with his palm on its end; it reads NO CHEATING? / our addition, and green means it passes.
 - **P05 @ 41.11s**：The open sheet becomes the main example: a TARGET picture, the code, a render on a light table, the two overlaid, then back to the code.
-- **P06 @ 54.93s**：The grader asks RUNS? first: success hands the model a picture, failure hands it an ERROR REPORT; then a visual score bar fills as the render gets closer to the outline.
+- **P06 @ 54.93s**：The grader asks RUNS? first: success hands the model a picture, failure hands it an ERROR REPORT; the broken line is fixed, the picture prints again, then a visual score bar fills as the render gets closer to the outline.
 - **P07 @ 71.33s**：Training: passes turn a dial on the MODEL box so the model itself changes; rerunning checks only writes a score on a card and the MODEL box stays the same.
 - **P08 @ 87.54s**：After loop training the first draft starts closer and fewer renders are needed; the short line 'gradeable -> practice' is written as the core idea.
 - **P09 @ 101.36s**：A red line stops between the loop and the GPT-6.3 ASTRA tag: OpenAI hasn't said. Two open question notes stay unanswered.
@@ -109,11 +109,11 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 - **P14 @ 174.966s**：The gain is ringed on INTERNAL MODEL only; the arrow to GPT-6.3 ASTRA is cut.
 - **P15 @ 186.442s**：Zig walks back to the main example; a name tag says independent open source, and OPENAI RELEASE is struck.
 - **P16 @ 197.842s**：Four format tabs light up, then a real repository clipping lands and the quote is circled while three prints act it out: compare, edit, render again.
-- **P17 @ 210.186s**：The second real clipping is circled; the score tray needs a valid finish AND a match; a run without a render gets 0.
+- **P17 @ 210.186s**：The second real clipping is circled; the score board checks a valid finish and a render first; only a yes leads on to MATCHES?, a no leads straight to 0.
 - **P18 @ 224.418s**：Same weights, renderer unplugged: the single-pass model still keeps 85.4% of the multi-turn quality on average.
 - **P19 @ 247.526s**：A red SUBSCRIBE button slides up onto the light table and Zig presses it.
 - **P20 @ 253.327s**：A new sheet, YOUR AGENT, is pushed up to the same grader.
-- **P21 @ 264.137s**：Prompt-and-pray dice are swept away; a three-part wheel appears: analyze, measure, improve.
+- **P21 @ 264.137s**：Zig keeps slapping new words on a prompt and rolling dice while the lamp flips red and green; it is all swept away and a three-part wheel appears: analyze, measure, improve.
 - **P22 @ 278.909s**：One check at launch versus a check you can rerun each time something changes; scoring leaves the model unchanged.
 - **P23 @ 294.56s**：One question sits over the desk, CLEAN CHECK?, and agent work is sorted into a left and a right tray.
 - **P24 @ 307.659s**：Left tray, clear rules: format, runs, right order number are ticked one by one by a small script.
@@ -123,7 +123,7 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 - **P28 @ 360.043s**：Labelled strips are sorted into buckets: tour scheduling 35%, formatting 10%; Zig works on the taller one first.
 - **P29 @ 373.673s**：A small support agent made of paper writes refund emails; the corner reads Illustration.
 - **P30 @ 382.11s**：Bad replies go into a table: email, order status, expected refund, what went wrong. The checked answer is named ground truth.
-- **P31 @ 397.81s**：The table feeds the grader; the RUNS? gate checks order number, layout and blanks.
+- **P31 @ 397.81s**：The table feeds the grader; the RUNS? gate checks a shipping email for order number, layout and blanks.
 - **P32 @ 409.38s**：MATCHES? lays the verified answer over the refund reply, exactly as the house outline lay over the render.
 - **P33 @ 421.97s**：A judge puppet stamps PASS on everything, even a broken sheet.
 - **P34 @ 433.68s**：Many passes and few failures: always saying pass scores 95%, yet zero failures are caught.
@@ -143,7 +143,7 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 - **P48 @ 631.88s**：Start with one sheet: pick a weekly task, save one bad reply, write what it should have said.
 - **P49 @ 645.21s**：Two questions before you automate; yes goes to the grader, no goes to the human seat.
 - **P50 @ 657.79s**：Back to the opening picture: the same grader, the 3D house and the code, THEORY still on the tag, and three lit questions.
-- **PANO @ 677.52s**：Pull-out: the whole desk, every station linked to the one grader with three green lamps.
+- **PANO @ 677.52s**：Pull-out: the whole desk, every station spread around the one grader with three green lamps.
 - **OUTRO @ 681.92s**：EXEMPT: fixed channel outro; Zig jumps to the foreground and presses like / share / subscribe.
 
 ## 5. 禁用项自查
@@ -193,10 +193,10 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 |---|---|---|
 | 主桌机器（含开场） | 自动判分机、THEORY、结尾三问 | 10% |
 | 灯箱 | 目标图、代码、结果叠合，订阅按钮，人工座位 | 22% |
-| 训练 | 模型旋钮与只打分的对照，85.4% | 40% |
+| 训练 | 模型旋钮与只打分的对照，85.4% | 39% |
 | 马自达 | 车头、风扇、整车尾流 | 16% |
 | 成绩 | 内部模型 0.26→0.52 与 Astra 0.21–0.25 分开标名 | 10% |
-| 剪报板 | CL01、CL02 | 14% |
+| 剪报板 | CL01、CL02 | 15% |
 | 飞轮 | 分析、测量、改进 | 0% |
 | 两个托盘 | 明确规则、需要判断 | 0% |
 | 旧记录柜 | CL03，35% 与 10% 两个桶 | 0% |
@@ -206,7 +206,27 @@ A_state 200、B_spatial 51、C_pan 10、D_swap 30
 | 锁住的 API | CL05、上锁的箱子 | 0% |
 
 - 检查：`validate` 合法；`check rules` 第 1–5、8、9 条通过，第 6 条是人工项；`motion_gate.check_storyboard` pass。
-- `check rules` 第 7 条**不通过**，159 处。它按元素外框算，透明边距和走位时掠过都计入；字幕画在最上层，字没有被盖住。同时超过 1.5 秒且占字幕带超过 15% 的有两处：77.6 秒的训练小纸、112.5 秒换行时的回指线。
+- `check rules` 第 7 条剩 103 处（返修前 159），最长 0.88 秒，没有停留超过 1 秒的。它按元素外框算，剩下的是走位掠过和透明边距；字幕画在最上层，字没有被盖住。
 - 片尾：676.97 秒开始拉远，678.87 秒到位，清晰全景停 1.55 秒，680.42 秒小炸跳出；片尾声音 −14.0 LUFS。
-- 最长的自动统计空档是 254.3–264.1 秒，其间小炸在推纸卷走位（脚本没把走位算成新动作）；其余空档不到 5 秒。
+- 超过 4.5 秒没有新拍的空档有三处：103.2–107.8、303.8–308.4、311.6–316.2 秒；原来 254.3–264.1 秒的长空档已补动作。
 - 静帧看不出：动作是否顺、手和物件全程是否贴合、音效混音、成片体量。这些要等整片渲染后看。
+
+## 10. 整片渲染前的静帧返修
+
+1. 跑失败与跑成功分成先后两种情况：失败时 RUNS? 红灯、没有图、报告写 line 2: roof is null；改好后绿灯、出图。缺屋顶归 MATCHES?。
+2. EXACT SAME WEIGHTS 两边旋钮角度完全一致。
+3. 结尾三问改成逐条划黄，不打勾。
+4. 写成 local pressure deficit −12.8%，与 WHOLE CAR TOTAL DRAG UP 同屏。
+5. 两处 SCORE 7/10 加 ILLUSTRATION。
+6. 85.4% 一屏只留两根条、数字和作者自报说明。
+7. 人工座位改成手绘人，字在椅背牌上；标签和两张 REPLY 拉开。
+8. 训练站右移，全景里与人工座位分开。
+9. 254.3–264.1 秒：抛改提示词、掷骰子、灯忽红忽绿。
+10. 六处空白过场让新站第一件东西提前落下。
+11. 三处穿过物件的走位先退淡再走。
+12. 内部模型与 Astra 的柱子同一比例尺、同一零点，0.26 正好是 0.52 的一半。
+13. 训练评分改成先后门控：VALID FINISH + RENDER? 通过才看相似度，没过直接 0 分。
+14. 插头先在插座里，握住、拔出、灭灯、松手。
+15. 发货邮件（#B2077）与退款邮件（#A1042）分开，三处都看得到 ILLUSTRATION。
+16. 绿色总灯与 TASK NOT DONE 同框，满分脚本标 ILLUSTRATION。
+17. 剪报板先落主例图片，MEASURE 不再被挡，专家的叉单独用红色。

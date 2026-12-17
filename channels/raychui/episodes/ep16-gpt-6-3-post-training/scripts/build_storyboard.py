@@ -66,13 +66,13 @@ writes|A|editor page|empty > code for the scene is typed
 renders|B|render print|flat roll under the editor > pulled out onto the light table, house roofless
 compares|B|target outline|on the target picture > slid over the render as green outlines
 edits|A|code line 2 (roof)|same weight as the others > the other lines fade and it is ringed, a red arrow runs back from the mismatch""")
-S["P06"] = ("The grader asks RUNS? first: success hands the model a picture, failure hands it an ERROR REPORT; then a visual score bar fills as the render gets closer to the outline.", """
+S["P06"] = ("The grader asks RUNS? first: success hands the model a picture, failure hands it an ERROR REPORT; the broken line is fixed, the picture prints again, then a visual score bar fills as the render gets closer to the outline.", """
 run|A|RUNS? tab on the light table|grey > amber, code is being run
 picture|A|MATCHES? tab|grey > amber
-works|B|render print|in the tray > slides up in front of Zig as a picture
-not|D|error report|no paper > ERROR REPORT, line 2: roof missing, drops out
-training|A|visual score bar|empty > fills to under half
-close|A|render under the outline|roofless and tilted > roof drops into the green outline and the bar grows""")
+works|B|render print|first print on the light table > RUNS? goes green and a new print slides up, its roof crooked against the outline
+not|D|error report|picture on the table > line 2 turns into roof(null), RUNS? goes red, the table is empty and ERROR REPORT, line 2: roof is null, drops out
+training|A|code line 2 and the print|roof(null), no picture > line 2 is fixed, RUNS? goes green and the picture prints again
+close|A|render under the outline|roof crooked > roof settles into the green outline, the score bar grows and MATCHES? goes green""")
 S["P07"] = ("Training: passes turn a dial on the MODEL box so the model itself changes; rerunning checks only writes a score on a card and the MODEL box stays the same.", """
 agentic|A|loop around the sheet|unnamed > labelled agentic reinforcement learning
 updates|A|MODEL box dials|all at the old setting > dials turn after a green pass
@@ -106,7 +106,7 @@ S["P12"] = ("Dozens of nose shapes, one wins: local pressure deficit down 12.8%.
 dozens|A|row of nose cut-outs|one shape > fans out into dozens
 24|A|clock|stopped > its hand spins for 24 hours
 12.8%|A|local pressure deficit bars|only the production panel bar > Astra's shorter bar is drawn, 12.8% lower
-over|A|nose of the car|unmarked > only the nose area is shaded
+over|A|nose of the car|unmarked > only the nose area is shaded, its card reads local pressure deficit -12.8%
 not|A|'not whole-car drag' note|implied win > written and underlined in red
 higher-fidelity|B|car cut-out|nose only > unfolds into the whole car
 rose|A|total drag arrow|flat > climbs in red
@@ -117,15 +117,15 @@ internal|A|model box|unnamed > labelled INTERNAL MODEL
 graded|B|simulation cards|loose on the table > pushed into the TRAINING TASKS tray
 unseen|B|new task card|in the pile > set apart as an unseen task
 0.26|A|internal model bar|empty > rises to 0.26
-0.52|A|internal model bar|0.26 > grows to 0.52
-Astra|A|ASTRA bar|empty > wobbles between 0.21 and 0.25 and stays there""")
+0.52|A|internal model bar|0.26, with a mark left there > grows to exactly twice that length
+Astra|A|ASTRA bar|empty > wobbles between 0.21 and 0.25 on the same scale and zero line""")
 S["P14"] = ("The gain is ringed on INTERNAL MODEL only; the arrow to GPT-6.3 ASTRA is cut.", """
 gain|A|0.26 to 0.52 growth|plain > ringed with INTERNAL MODEL
 not|A|ASTRA name|beside the gain > separated by a red bar
 workflows|A|training tray|plain > ringed, the simulation cards lift
 trained|A|'how Astra was trained?' note|standing > struck out""")
 S["P15"] = ("Zig walks back to the main example; a name tag says independent open source, and OPENAI RELEASE is struck.", """
-back|C|camera|on the car table > walks with Zig to the clipping board
+back|C|camera|on the car table > walks with Zig to the clipping board, where the main example print is already lying
 independent|D|project tag|plain board > CodingDINO, Qize Yu and co-authors
 Astra|A|'Astra experiment' note|standing > struck out
 release|A|'OpenAI release' note|standing > struck out""")
@@ -136,33 +136,39 @@ model|A|quote in CL01|plain text > circled in red
 compare|D|print 1|empty desk > COMPARE print lands, mismatch visible
 edit|B|print 2|roof off > the roof is set down on the house
 render|D|print 3|two prints > RENDER AGAIN print lands, clean""")
-S["P17"] = ("The second real clipping is circled; the score tray needs a valid finish AND a match; a run without a render gets 0.", """
-score|A|score tray|closed > opens with two slots
+S["P17"] = ("The second real clipping is circled; the score board checks a valid finish and a render first; only a yes leads on to MATCHES?, a no leads straight to 0.", """
+score|A|score board|no board > TRAINING SCORE board is set up
 repository's|D|clipping CL02|print row > real README clipping lands, cropped to the quote and enlarged for phones over it
 Trajectory|A|quote in CL02|plain > circled in red
-validity|A|slot 1|empty > RUNS? token drops in
-consistency|A|slot 2|empty > MATCHES? token drops in
-without|B|unfinished sheet|on the tray > falls through
-zero|A|score tray|counting > stamped 0
+validity|A|first gate|blank > VALID FINISH + RENDER? drops in
+consistency|A|second gate|blank > a green yes arrow leads down to MATCHES?
+without|B|unfinished sheet|beside the board > pushed at the first gate and bounced back
+zero|A|score board|yes path open > yes path fades, a red no arrow leads to 0
 depth|A|3D print|flat > depth lines are drawn behind the house""")
 S["P18"] = ("Same weights, renderer unplugged: the single-pass model still keeps 85.4% of the multi-turn quality on average.", """
-without|A|renderer plug|plugged in > pulled out by Zig, its lamp dies
-same|A|two model boxes|different looking > joined by a SAME WEIGHTS strip
+without|A|renderer plug|in the socket on the model box > gripped and pulled out by Zig, the lamp dies, the plug drops
+same|A|two model boxes|two separate boxes > joined by a SAME WEIGHTS strip, all three dials read the same
 single|B|code sheet|going round the loop > goes straight through once
-12|A|metric ticks|none > twelve ticks are drawn
+12|A|metric ticks|model boxes cleared, only the authors' note left > twelve ticks are drawn
 85.4%|A|quality bar|full multi-turn bar > the single-pass bar fills to 85.4%
 suggests|A|85.4% result|plain > ringed as their experiment
-off|A|renderer lamp|dark > stays dark while the print still appears""")
+off|A|renderer|faded back > shown again with its lamp dark""")
 S["P19"] = ("A red SUBSCRIBE button slides up onto the light table and Zig presses it.", """
 subscribe|A|SUBSCRIBE button|up on the light table > pressed by Zig, turns SUBSCRIBED
 week|A|week strip|empty > one AI tool a week is ticked""")
 S["P20"] = ("A new sheet, YOUR AGENT, is pushed up to the same grader.", """
 test|C|camera|on the clipping board > follows Zig back to the grader
 own|D|YOUR AGENT sheet|empty book stack > YOUR AGENT sheet drops in
-borrow|B|YOUR AGENT sheet|on the book stack > pushed up to the grader by Zig""")
-S["P21"] = ("Prompt-and-pray dice are swept away; a three-part wheel appears: analyze, measure, improve.", """
-prompt-and-pray|A|prompt dice|still > rolled by Zig, each roll gives another answer
-hope|A|prompt note|clean > crossed out
+recipe|B|'OpenAI's recipe?' slip|over the sheet > tossed away by Zig
+borrow|B|YOUR AGENT sheet|on the book stack > pushed up to the grader by Zig
+mindset|B|RUNS? and MATCHES? plates|on the grader only > copies slide out and sit over the YOUR AGENT sheet""")
+S["P21"] = ("Zig keeps slapping new words on a prompt and rolling dice while the lamp flips red and green; it is all swept away and a three-part wheel appears: analyze, measure, improve.", """
+guide|D|evaluation guide slip|empty desk > OpenAI evaluation guide lands
+prompt-and-pray|A|prompt dice|still > rolled by Zig beside a PROMPT card
+tweak|A|PROMPT card and its lamp|'Be helpful.' > slapped into 'Be VERY helpful!!', the lamp flips red then green
+guesswork|A|PROMPT card and its lamp|'Be VERY helpful!!' > 'Pls don't break', the dice roll again and the lamp flips
+hope|A|PROMPT card and its lamp|'Pls don't break' > 'Be helpful??', the lamp ends on red
+nothing|A|prompt-and-pray note|clean > crossed out
 Instead|B|dice|on the desk > swept off by Zig
 flywheel|D|hand-cut wheel|no wheel > a flywheel is set on its stand
 analyze|A|wheel part 1|blank > ANALYZE is written
@@ -223,14 +229,14 @@ status|A|column 2|blank > real order status
 refund|A|column 3|blank > expected refund, checked by hand
 note|A|column 4|blank > what went wrong
 truth|A|expected refund column|plain > ringed and named GROUND TRUTH""")
-S["P31"] = ("The table feeds the grader; the RUNS? gate checks order number, layout and blanks.", """
+S["P31"] = ("The table feeds the grader; the RUNS? gate checks a shipping email for order number, layout and blanks.", """
 plug|B|refund table|on the desk > fed into the grader slot
 script|A|RUNS? gate|dark > amber
-number|A|order number in the reply|unchecked > ticked
-layout|A|layout of the reply|unchecked > ticked
-placeholders|A|blank placeholder|hidden > ringed in red, lamp goes red""")
+number|A|order number in the shipping email|unchecked > ticked
+layout|A|layout of the shipping email|unchecked > ticked
+placeholders|A|blank [DATE] in the shipping email|hidden > ringed in red, RUNS? goes red, the known date (shipped Monday) is laid beside it""")
 S["P32"] = ("MATCHES? lays the verified answer over the refund reply, exactly as the house outline lay over the render.", """
-pass-or-fail|A|MATCHES? gate|dark > amber
+pass-or-fail|A|letter on the desk|shipping email > swapped for the separate REFUND EMAIL, RUNS? goes green and MATCHES? amber
 verified|B|verified answer|beside the reply > laid over it as a green tracing
 rendered|A|small house print|put away > flips up next to the refund overlay as the same move
 mistake|A|mismatched refund line|plain > red X
@@ -278,16 +284,17 @@ refine|A|MATCHES? gate|loose > taped tight by Zig
 data|D|result note|dice and guesswork > RESPOND WITH DATA lands, the dice are crossed out""")
 S["P40"] = ("The green lamp flickers and turns red; REALITY CHECK.", """
 wrong|A|main lamp|green > flickers to red
-reality|A|grader sign|AUTO-GRADER > REALITY CHECK strip is taped on""")
+reality|A|space beside the grader's dial|empty > REALITY CHECK strip is taped up, dial and lamp stay visible""")
 S["P41"] = ("A sheet sneaks round the gates through the side and gets a green light; the NO CHEATING? gate is named: reward hacking.", """
-guardrail|C|camera|on the whole grader > pushed in on the NO CHEATING? gate
+guardrail|C|camera|on the grader's left side > eased right so the gate, the main lamp and the robot's corner share the frame
 cheat|A|NO CHEATING? gate|unlit > amber, asking
 reward|D|space beside the gate|empty > REWARD HACKING board is added
 shortcut|B|sneaky sheet|at the top of the machine > carried round the side, past the gates
 grader|A|main lamp|red > fooled into green
-real|A|sneaky sheet|face down > flipped, the task is not done""")
+real|A|sneaky sheet|all done > flipped: TASK NOT done, while the fooled lamp is still green""")
 S["P42"] = ("A developer's prototype watches the trajectory; the real post is circled and four tricks are pinned: fake exit, rewritten tests, copied answers, patched validator.", """
-Hacker|D|prototype note|bare board > 'one developer's prototype' lands
+Hacker|D|prototype note|only an agent run log on the board > 'one developer's prototype' lands
+reward|A|agent run log|plain > a red question mark lands above it
 runtime|A|trajectory strip|unmarked > scanned step by step
 limitations|A|prototype note|plain > KNOWN LIMITS is added
 wrote|D|clipping CL04|note alone > real post clipping lands, cropped to the quote and enlarged for phones, no username
@@ -299,7 +306,7 @@ validator|A|trick 4|hidden > patched validator exposed""")
 S["P43"] = ("PASS is stamped on a broken house: the agent changed the scoring script, not the drawing.", """
 pass|A|house sheet|unmarked > PASS
 broken|A|same house sheet|looks passed > the roof slides off
-edits|A|scoring script|original > a line is rewritten by the cheat
+edits|A|scoring script marked ILLUSTRATION|original > a line is rewritten by the cheat
 green|A|green lamp|just switched on > crossed out""")
 S["P44"] = ("No cheating needed: a shortcut gauge looks great while the real air still tangles.", """
 backfire|A|narrow gauge|neutral > needle flies to good
@@ -339,7 +346,7 @@ Before|D|question card|empty table > BEFORE YOU AUTOMATE card lands
 cleanly|A|question 1|open > grade it cleanly?
 shortcuts|A|question 2|open > shortcuts locked?
 yes|B|task sheet|between two roads > slides to the grader
-not|B|second sheet|between two roads > slides to the human seat""")
+not|B|second sheet|between two roads > slides to the human seat, its sign on the chair back""")
 S["P50"] = ("Back to the opening picture: the same grader, the 3D house and the code, THEORY still on the tag, and three lit questions.", """
 Why|C|camera|on the clean corner > walks back to the ASTRA tag and the open sheet
 3D|A|3D and CODE headings|plain > underlined in red
@@ -347,9 +354,9 @@ hasn't|A|OpenAI note|put away > pinned back up
 theory|A|THEORY strip|faded ring > ringed
 agent|B|reply sheet|on the support desk > laid beside the house sheet
 desk|D|three question cards|clear desk > three cards stand beside the machine and the button is pressed
-run|A|RUNS? gate|unlit > lit
-match|A|MATCHES? gate|unlit > lit
-cheat|A|NO CHEATING? gate|unlit > lit, the main lamp turns green""")
+run|A|RUNS? gate and DID IT RUN? card|unlit > gate green, card highlighted yellow
+match|A|MATCHES? gate and DID IT MATCH? card|unlit > gate green, card highlighted yellow
+cheat|A|NO CHEATING? gate and COULD IT CHEAT? card|unlit > gate and main lamp green, card highlighted yellow, no ticks""")
 
 DEVICE = dict(
     category="principle", device="paper_machine", variant="sieve_stack",
@@ -393,7 +400,7 @@ def build():
                               change_class_expected=CLS[cls], mute_reading=mute))
     assert not miss, miss
     end = words[-1]["end"]
-    pano = "Pull-out: the whole desk, every station linked to the one grader with three green lamps."
+    pano = "Pull-out: the whole desk, every station spread around the one grader with three green lamps."
     beats.append(dict(para="PANO", start_sec=round(end - .25, 3), end_sec=round(end + 1.65, 3), trigger="last word-0.25", target="camera", before_state="on the grader", after_state="the whole desk is in view", change_class_expected="C_pan", mute_reading=pano))
     o = end + 3.2
     for k, (n, dt) in enumerate((("like", 0), ("share", .58), ("save", 1.14), ("sub", 1.78))):
