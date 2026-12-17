@@ -108,7 +108,8 @@ sfx = []
 for t, n, v, pr in sorted(SFX, key=lambda q: (-q[3], q[0])):
     if sum(1 for q in sfx if int(q["at"] // 60) == int(t // 60)) < 5 and all(abs(q["at"] - t) >= 2.5 for q in sfx):
         sfx.append(dict(src=f"{PRE}{n}.wav", at=round(t, 3), volume=v))
-sfx.append(dict(src=f"{PRE}page_turn.wav", at=round(PANO1 - .3, 3), volume=.28))          # 拉远到位时一声很轻的翻纸，接住片尾前的空档
+sfx.append(dict(src="sfx/made/zoom-air.wav", at=round(PANO1 - .37, 3), volume=.13))         # 拉远到位：很轻的镜头风声，自己渐弱到约 680.3 秒，接住片尾前的空档
+sfx.append(dict(src=f"{PRE}page_turn.wav", at=round(PANO1 - .3, 3), volume=.9))          # 叠一声轻翻纸
 sfx.sort(key=lambda q: q["at"])
 route = dict(version=1, duration=BODY, frame=dict(width=1920, height=1080), camera=dict(keys=camera), zig=Z,
              audio=[dict(src=f"episodes/{SLUG}/narration/voice-master.wav", at=0.0, end=BODY, **{"from": 0.0})], sfx=sfx)

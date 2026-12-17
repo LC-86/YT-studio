@@ -1,7 +1,7 @@
-# 第 16 期 v3 分镜自检（整片定向返修后，第 2 次渲染前）
+# 第 16 期 v3 分镜自检（第 2 次整片渲染后）
 
 产物在 `studio-b/runs/ep16-gpt-6-3-post-training/v3/`：`storyboard.json`（299 拍，694.055 秒，含片尾，`ticket=201`）、`full-context.json`、`full-stills/`（32 张 1080p 静帧，`fixed/` 40 张返修点静帧，`transitions/` 21 张过场拼图，`fix2/` 本轮返修拼图、亮灯表和文字清单），加上阶段 2C 锁定的小样和剪报。
-开场由 `scripts/build_scene.py` 生成，P05 起由 `scripts/film_a.py`～`film_d.py` 生成，`scripts/film.py` 合成全片并接片尾，拍表由 `scripts/build_storyboard.py` 生成。第 1 次整片渲染在 `attempt-1/`，本轮改动还没渲染。
+开场由 `scripts/build_scene.py` 生成，P05 起由 `scripts/film_a.py`～`film_d.py` 生成，`scripts/film.py` 合成全片并接片尾，拍表由 `scripts/build_storyboard.py` 生成。两次整片渲染在 `attempt-1/`、`attempt-2/`，以 `attempt-2/final.mp4` 为准。
 
 ## 1. 视觉装置
 
@@ -239,7 +239,7 @@ A_state 207、B_spatial 49、C_pan 10、D_swap 33
 2. 225 秒拔插头：每帧只画一根线，两头始终连着，已逐帧看过。
 3. 624–627 秒：从桌子后面走，不从人和椅子身前穿；椅子停下约 0.15 秒后松手。
 4. 分数条、85.4%、标准答案表都先退淡，小炸再离场。
-5. 全景：678.57 秒加一声很轻的翻纸；到位后镜头继续很慢地拉远，时长不变。
+5. 全景：678.5 秒起一段很轻的镜头风声，叠一声翻纸，自己渐弱到约 680.3 秒，峰值 −18.8 dBFS；镜头继续很慢地拉远，时长不变。第 2 次渲染时只有翻纸且太轻，渲完后单独换了这两秒多的音轨，画面没有重渲。
 6. 其余手碰物：没有真正碰到东西的推、拍动作改成指、举或抛；自己动的物件改成由手带动，或原地出现。训练循环、裁判传送带、接口请求、机器吐纸仍由机器或机器人带动。
 7. 文字：PRACTISE 改为 PRACTICE；these results can't tell us 整张进画；错因标签拉开；七张小图划掉五张并标 ILLUSTRATION。
 8. 454–471 秒：抽成绩单时收走提示纸，两只表占上半屏。
