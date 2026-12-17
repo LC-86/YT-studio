@@ -1,491 +1,455 @@
-# Ep16 English Script (`ep16-gpt-6-3-post-training`)
+# Ep16 English Script v2 (`ep16-gpt-6-3-post-training`)
 
 - **Title**: `Why Is GPT-6.3 Astra So Good at 3D and Code? One Theory`
-- **Category**: `principle` | **Paragraphs**: 54 | **Words**: 2,186
+- **Category**: `principle` | **Paragraphs**: 50 | **Words**: 1917
 - **Source of truth**: `/Volumes/MySSD/80-Runtime/studio-b/runs/ep16-gpt-6-3-post-training/voiceover.txt`
 
 ## P01
-**朗读意图**：B1 钩子：开场直接抛反差问题，前 15 秒落定标题关键词
+**朗读意图**：B1 钩子画面：前 15 秒先演考卷滑进机器、红叉弹回、修正变绿
 
 ```text
-Why is GPT-6.3 Astra so good at 3D and code? On the surface, writing software and building a 3D scene feel like unrelated skills. Yet a single theory connects them.
+A practice sheet slides into an auto-grading machine. Red X. It pops back out. The student fixes the mistake, tries again, and this time the light turns green.
 ```
 
-*画面提示*：第 0 帧：考卷与小炸已落纸，标题问题手写浮现。
+*画面提示*：第 0 帧：考卷与小炸落纸，考卷滑进阅卷机弹出红叉、修正后亮绿灯（画面角标 Illustration）。
 
 ## P02
-**朗读意图**：B1 底牌：60 秒内诚实声明 OpenAI 未确认
+**朗读意图**：B1 主题问句与推测定调：亮出 GPT-6.3 Astra 问句并明说 OpenAI 未确认（第 1/3 次）
 
 ```text
-First, the honest baseline. OpenAI has not confirmed how GPT-6.3 Astra was trained, so this is a theory, not a proven fact.
+Why is GPT-6.3 Astra so good at 3D and code? There's a simple theory linking both tasks to that kind of auto-grading loop. OpenAI hasn't said this is why, so treat it as a theory, not a confirmed recipe.
 ```
 
-*画面提示*：贴出黄色推测警示签：Theory, not confirmed。
+*画面提示*：手写标题问句 + 黄色推测签：Theory, not a confirmed recipe。
 
 ## P03
-**朗读意图**：B1 路线图：一句话交代全片四段内容
+**朗读意图**：B1 短路线图：两句短话交代讲机制、用法与失效处
 
 ```text
-Still, the mechanism behind it matters. Today, we will use an auto-grading machine to see why some tasks improve fast, check what the public evidence actually proves and what it does not, spend most of our time on how to build repeatable checks for your own AI agent, and look at where this breaks down.
+Can a machine grade the answer? Let's see how that works, how to try it on your own agent, and where it fails.
 ```
 
-*画面提示*：路线图四张便签依次落纸。
+*画面提示*：三张简短便签落纸：How it works / How to try it / Where it fails。
 
 ## P04
-**朗读意图**：B2 念头先行：对比人工慢批改的痛点
+**朗读意图**：B2 阅卷机三问（无序数，明说防作弊是本片加的护栏）
 
 ```text
-Picture a student practicing for an exam. If every practice sheet waits for a human tutor to leave vague notes, the student only gets a few rounds of feedback a week.
+Picture our auto-grading machine with clear questions: does it run, does it match the target, and did it cheat? Keep in mind that the cheat check is an extra guardrail we're adding here, not a built-in part of every training setup.
 ```
 
-*画面提示*：考卷堆在人工批改桌上，缓慢盖章。
+*画面提示*：阅卷机逐件亮出三道问题标签：does it run / does it match / did it cheat（额外护栏）。
 
 ## P05
-**朗读意图**：B2 比喻登场：引入自动阅卷机
+**朗读意图**：B2 贯穿主案例登场：CodingDINO 看图写代码渲染对比再改
 
 ```text
-Now put that student in front of an auto-grading machine. The moment a sheet goes in, the machine checks the answer, flags what broke, and sends it back for another try. You can run dozens of rounds in an evening.
+To keep this grounded, follow a running example from an open-source project called CodingDINO: a model looks at an image, writes code to draw that scene, renders it, compares the render to the target, and edits the code again.
 ```
 
-*画面提示*：自动阅卷机主体落纸，考卷进出秒出红绿标。
+*画面提示*：一张目标图卡片进入 CodingDINO 循环。
 
 ## P06
-**朗读意图**：B2 三道关：拆出全片核心三关结构
+**朗读意图**：B2 机制对齐：区分运行诊断与训练期视觉打分
 
 ```text
-Our auto-grading machine runs in a clear sequence. First check: can the answer run? Second check: does the result match the target? Third check: did the student game the test instead of doing the job?
+Did the code run? Does the picture match? In CodingDINO's setup, a harness runs the code and returns a rendered image on success or diagnostics on failure. During training, a visual score grades how close the render is to the target.
 ```
 
-*画面提示*：阅卷机内部逐个装上三道关卡标签。
+*画面提示*：考卷通过运行器返回渲染图或诊断信息，训练期叠加视觉打分。
 
 ## P07
-**朗读意图**：B2 主案例引入：看图写代码渲染对比再改
+**朗读意图**：B2 揭牌术语 + 区分训练更新模型 vs 重跑只测表现
 
 ```text
-Keep this running example in mind. You hand a model an image, ask for code that draws that scene, render the code, compare the render with the target image, and edit the code again.
+In CodingDINO's experiments, that loop is used for agentic reinforcement learning, a kind of post-training that updates the model's weights from checkable outcomes. Notice a big difference we'll come back to: training updates the model itself, while rerunning checks later only scores performance and won't teach the model on its own.
 ```
 
-*画面提示*：一张目标图卡片进入阅卷机入口。
+*画面提示*：对比双卡：Training updates weights vs Rerunning checks scores performance。
 
 ## P08
-**朗读意图**：B2 机制对齐：把主案例映射到前两道关
+**朗读意图**：B2 CodingDINO 初稿改善与核心假说收束
 
 ```text
-The renderer answers the first check right away: either the code draws a picture, or it throws an error. Then an automated visual score answers the second check: how close is that picture to the target?
+CodingDINO's authors report that training in the loop improves the model's initial draft and cuts down the renders needed later. That's the core idea behind the theory: when a machine can grade the output, a model can practice inside a feedback loop.
 ```
 
-*画面提示*：考卷依次通过第一关渲染器与第二关视觉打分。
+*画面提示*：标出核心口诀与项目方报告。
 
 ## P09
-**朗读意图**：B2 揭牌术语：先有直觉再出 agentic RL / post-training
+**朗读意图**：B3a 推测边界（第 2/3 次）+ 其他可能解释
 
 ```text
-In AI research, training inside that loop is called agentic reinforcement learning, a form of post-training guided by outcomes a machine can check. As long as the machine grades reliably, the model can try, fail, revise, and build instinct.
+Still, OpenAI hasn't said this is why GPT-6.3 Astra works the way it does. Other explanations are possible, like different training data, stronger multi-step tool use, or more thinking time at inference. The public materials here can't tell those causes apart.
 ```
 
-*画面提示*：纸边手写术语标签：Agentic RL / Post-training。
+*画面提示*：红线划出边界，旁列其他可能解释（均无公开区分依据）。
 
 ## P10
-**朗读意图**：B2 听觉锚点：一句短句收束原理段
+**朗读意图**：B3a 证据过渡追问
 
 ```text
-Work a machine can check is work a model can practice at scale.
+So what do the public clues show, and where do they stop?
 ```
 
-*画面提示*：红笔下划线标出核心口诀。
+*画面提示*：放大镜移至证据台账。
 
 ## P11
-**朗读意图**：B3a 推测边界：再申一次未证实，并给三个同样无证的替代解释
+**朗读意图**：B3a 旁证一（S01 马自达）：OpenFOAM 气动仿真迭代（零引语）
 
 ```text
-Now draw a hard line around GPT-6.3 Astra. OpenAI has not confirmed that this loop explains GPT-6.3 Astra's jump in 3D or code. Other explanations are just as plausible: a different training data mix, stronger multi-step tool training, or smarter thinking-time allocation at inference. None of those alternatives has public proof tying it to GPT-6.3 Astra either.
+Start with OpenAI's collaboration with Mazda. Engineers had Astra reshape a front nose panel, run OpenFOAM simulations, and use those results to guide the next shape.
 ```
 
-*画面提示*：划出证据红线，旁边并列写出三种替代假设卡（均标 No public proof）。
+*画面提示*：马自达车头面板 OpenFOAM 仿真便签（无剪报）。
 
 ## P12
-**朗读意图**：B3a 过渡追问：引出证据逐条核验
+**朗读意图**：B3a 旁证一（S01）：24 小时局部压力亏损降 12.8%，STAR-CCM+ 整车风阻反升
 
 ```text
-So what does the public evidence actually prove, and where does it stop?
+In OpenAI's Mazda report, Astra tried dozens of designs in about 24 hours and found a shape with a 12.8% lower local pressure deficit than the production panel. Local pressure deficit tracks energy lost over the nose, not whole-car drag. When Mazda ran higher-fidelity whole-car simulations in STAR-CCM+, total drag rose because redirected airflow disrupted the wake behind the car.
 ```
 
-*画面提示*：小炸把放大镜挪到证据台账区。
+*画面提示*：标注 24h / -12.8% local pressure deficit；整车 STAR-CCM+ 红箭头标总风阻上升。
 
 ## P13
-**朗读意图**：B3a 证据一（S01 马自达）：转述合作背景，零直接引语
+**朗读意图**：B3a 旁证一（S01）：内部模型 0.26→0.52 vs Astra 0.21–0.25（只讲一遍）
 
 ```text
-First is OpenAI's collaboration with Mazda. Engineers let Astra reshape digital car parts, run physics simulations, and use those results to guide the next shape.
+Later in that report, OpenAI turned fluid dynamics, structural mechanics, and robotics simulations into training tasks for an internal model, then graded outputs on unseen tasks with simulation tools. Given more time to reason, that internal model's average score rose from 0.26 to 0.52, while Astra stayed between 0.21 and 0.25.
 ```
 
-*画面提示*：手绘马自达仿真流程便签（无剪报）。
+*画面提示*：柱状图对比：Internal model 0.26→0.52 vs Astra 0.21–0.25。
 
 ## P14
-**朗读意图**：B3a 证据一（S01）：精确限定 24 小时与 12.8% 车头局部压力亏损，点出整车风阻反升
+**朗读意图**：B3a 旁证一收束：提升属于内部模型，不证明 6.3 怎么训
 
 ```text
-On a front nose panel, Astra tried dozens of designs in about 24 hours and found a shape with a 12.8% lower local pressure deficit than the production panel. Keep that exact scope: that 12.8% drop is local pressure deficit at the nose, not whole-car drag. When Mazda ran higher-fidelity whole-car simulations, total drag actually rose because the redirected airflow disrupted the wake behind the car.
+That gain was for the internal model, not Astra. So the Mazda report shows OpenAI turns simulation workflows into training tasks, not how GPT-6.3 Astra was trained.
 ```
 
-*画面提示*：标注 24h / -12.8% local pressure deficit，右侧红箭头标 Whole-car drag rose。
+*画面提示*：给马自达便签盖边界章。
 
 ## P15
-**朗读意图**：B3a 证据一（S01）：精确区分内部模型 0.26→0.52 与 Astra 0.21–0.25
+**朗读意图**：B3a 回到主案例（S02 CodingDINO）：明确独立开源身份与作者
 
 ```text
-Next, OpenAI turned simulation workflows across fluid dynamics, structural mechanics, and robotics into training tasks and evaluated unseen problems. Given more time to reason, an internal OpenAI model rose from 0.26 to 0.52 on average, while Astra stayed between 0.21 and 0.25.
+Now back to our main example, CodingDINO. It's an independent open-source project by Qize Yu and co-authors, not an Astra experiment or an OpenAI release.
 ```
 
-*画面提示*：两条对比柱状图：Internal model 0.26→0.52 vs Astra 0.21–0.25。
+*画面提示*：独立项目标签：CodingDINO (Qize Yu et al., Not OpenAI)。
 
 ## P16
-**朗读意图**：B3a 证据一收束：明确说明马自达案例不能证明 6.3 变强原因
+**朗读意图**：B3a 主案例（S02）：支持格式 + 直接引语 1（S02 C270）
 
 ```text
-Notice the boundary. The jump from 0.26 to 0.52 belonged to an internal model aimed at next-generation research, while Astra stayed between 0.21 and 0.25. That proves OpenAI turns simulation workflows into training tasks, not that GPT-6.3 Astra itself got strong from that pipeline.
+CodingDINO's harness supports SVG, HTML, Three.js, and Blender tasks. As the repository explains, "The model can compare its output with the target, edit the source, and render again."
 ```
 
-*画面提示*：给马自达便签盖上边界章。
+*画面提示*：贴出 CodingDINO 仓库真实剪报，红框圈出 C270。
 
 ## P17
-**朗读意图**：B3a 证据二（S02 CodingDINO）：先强调不是 OpenAI 的项目
+**朗读意图**：B3a 主案例（S02）：奖励规则 + 直接引语 2（S02 C330）+ 零分与深度
 
 ```text
-Second is an open-source project called CodingDINO. CodingDINO is an independent research project, not an OpenAI release.
+Here's how its training score works. In the repository's words, "Trajectory rewards depend on execution validity and visual consistency with the target." A run without a valid finish and render gets zero reward. For some scenes, the score also checks depth.
 ```
 
-*画面提示*：独立开源项目标签：CodingDINO (Not OpenAI)。
+*画面提示*：贴出 CodingDINO 仓库真实剪报，红框圈出 C330。
 
 ## P18
-**朗读意图**：B3a 证据二（S02）：主案例落地 + 直接引语 1（S02 C270）
+**朗读意图**：B3a 主案例（S02）：盲考单轮保留 85.4% 多轮质量（12 项指标均值）
 
 ```text
-CodingDINO is our running example in real software. It trains a vision-to-code model across HTML, SVG, ThreeJS, and Blender inside a unified harness. As the repository explains, "The model can compare its output with the target, edit the source, and render again."
+Now look at the blind test. CodingDINO-Single shares the exact same weights, yet writes the program directly in a single pass with no rendering feedback. CodingDINO's authors report that across 12 headline metrics, it retains 85.4% of multi-turn quality on average. In their experiment, that suggests loop practice can carry over even when you turn the renderer off.
 ```
 
-*画面提示*：贴出 CodingDINO 仓库真实剪报，红框圈出 C270 原句。
+*画面提示*：盲考盖章：CodingDINO-Single 85.4% across 12 headline metrics。
 
 ## P19
-**朗读意图**：B3a 证据二（S02）：打分规则 + 直接引语 2（S02 C330）
+**朗读意图**：订阅句（裁定书 #5 修改版 S1，位于全片 34.5%，零数词、纯 non_factual）
 
 ```text
-Here is how its auto-grading machine scores each run. In the repository's words, "Trajectory rewards depend on execution validity and visual consistency with the target." First check: did the code render cleanly? Second check: how close is the render to the target, scored with frozen DINO features plus relative depth for ThreeJS and Blender?
-```
-
-*画面提示*：贴出 CodingDINO 仓库真实剪报，红框圈出 C330 原句。
-
-## P20
-**朗读意图**：B3a 证据二（S02）：盲考保留 85.4% 多轮质量，收束证据段
-
-```text
-Now look at the blind-exam score. CodingDINO-Single uses the same weights, yet writes code in a single pass with no rendering feedback at all. Across those 12 headline metrics, it still retains 85.4% of multi-turn quality on average. Practicing inside an auto-grading machine leaves real skill behind even when you turn the machine off.
-```
-
-*画面提示*：考卷撤离阅卷机，盲考盖章 85.4% across 12 metrics。
-
-## P21
-**朗读意图**：订阅句（S2，位于全片 34.3%，轮换不用第 15 期 S3）
-
-```text
-Most people watching this aren't subscribed yet. If you want the next breakdown, it's one click.
+If this is saving you time, subscribe. I explain an AI tool like this every week.
 ```
 
 *画面提示*：角落贴出小订阅贴纸。
 
-## P22
-**朗读意图**：B3b 实用转向：从猜秘方切到怎么改自己的 Agent 工作流
+## P20
+**朗读意图**：B3b 实用开场：转向怎么测自己的 Agent
 
 ```text
-Now let us move to the part that actually helps you. Even if OpenAI never reveals its recipe, the auto-grading machine shows you how to stop guessing with your own AI agents.
+How would you test your own agent? Even without knowing OpenAI's recipe, you can borrow the auto-grading mindset for your everyday work.
 ```
 
-*画面提示*：镜头向右滑入实战工作台区。
+*画面提示*：镜头滑入实用工作台区。
+
+## P21
+**朗读意图**：B3b 评测飞轮：告别 prompt-and-pray（S03 C518–C530）
+
+```text
+OpenAI's official evaluation guide warns against prompt-and-pray, where you tweak a prompt by guesswork and hope nothing broke. Instead, the guide recommends an evaluation flywheel: analyze real failures, measure them with automated graders, and iterate.
+```
+
+*画面提示*：划掉 prompt-and-pray，画评测飞轮：Analyze → Measure → Iterate。
+
+## P22
+**朗读意图**：B3b 区分单次上线前检查 vs 可复跑评分 + 重申不重训模型
+
+```text
+Notice how this differs from checking a coding project right before launch. Here, you build reusable checks so you can re-evaluate your agent every time you change a prompt, adjust model settings, or hit a new edge case. Again, running these checks measures your agent's performance; it doesn't retrain the model.
+```
+
+*画面提示*：标注：Reusable checks score performance, do not retrain。
 
 ## P23
-**朗读意图**：B3b 痛点共鸣：揭牌 OpenAI 指南里的 prompt-and-pray
+**朗读意图**：B3b 分活建议（明确是作者整理技巧，非指南死规定）
 
 ```text
-Most people tune an agent by tweaking a prompt, running a single chat, eyeballing the answer, and hoping nothing else broke. OpenAI's official evaluation guide calls that prompt-and-pray.
+Before you build any grader, look at your own agent's work and ask a practical question: can a machine check the output cleanly? That split isn't a strict rule in OpenAI's guide, just a helpful way to organize your checks.
 ```
 
-*画面提示*：手写划掉 Prompt-and-pray 便签。
+*画面提示*：工作台装上双分流提示签。
 
 ## P24
-**朗读意图**：B3b 方法论定位：评测飞轮（区分于单次上线前 QA）
+**朗读意图**：B3b 规则清晰任务 + 大白话解释 schema（S03-C0202）
 
 ```text
-The alternative is building a repeatable auto-grading machine for your agent, which OpenAI's guide calls an evaluation flywheel. Notice how this differs from a single pre-launch QA pass on a coding project. You are not checking a feature once before shipping; you are building reusable graders you can rerun across prompts, edge cases, and new models whenever they release.
+For tasks with clear rules, OpenAI's platform supports Python graders alongside LLM graders in bulk. For example, does the output follow the exact structure you asked for, what developers call a schema? Does the code run? Does the reply contain the right order number? Scripted checks are a handy option whenever rules are crisp.
 ```
 
-*画面提示*：画出一个可循环重跑的 Evaluation Flywheel 齿轮。
+*画面提示*：Python 评分器卡片：schema / run / order number。
 
 ## P25
-**朗读意图**：B3b 飞轮三阶段（S03 C520）
+**朗读意图**：B3b 需判断任务 + 指南也用 LLM 查格式（不绝对对立）
 
 ```text
-That flywheel consists of three phases in OpenAI's guide: analyze real failures, build automated graders to track them at scale, and iterate systematically. Here is how any builder can put this to work step by step.
+For tasks that need judgment, like whether a summary missed a key point or a reply answered the real question, a rigid script struggles. That's where an LLM grader can help, though OpenAI's guide even uses an LLM grader for formatting in its own walkthrough.
 ```
 
-*画面提示*：标出三阶段：Analyze → Build Graders → Iterate。
+*画面提示*：LLM 评分器卡片，旁注指南里也用于格式检查。
 
 ## P26
-**朗读意图**：B3b 步骤一：按能不能自动判对错分活
+**朗读意图**：B3b 攒翻车样本：大白话解释 traces + 建议约 50 条（S03 C548/C553）
 
 ```text
-First, sort your agent's work by a simple question: can a machine check the output cleanly? That split saves you hours of guesswork.
+Before writing any grader, save real logs of past runs, called traces, and read the failures yourself. OpenAI's guide recommends starting with around 50 failing traces and writing short labels for every mistake you spot.
 ```
 
-*画面提示*：阅卷机入口装上双分流槽。
+*画面提示*：翻车日志本摊开（~50 failing traces）。
 
 ## P27
-**朗读意图**：B3b 第一堆：确定性任务用代码检查器（如 Python）
+**朗读意图**：B3b 为什么先人工看：直接引语 3（S03 C547）
 
 ```text
-Put deterministic tasks in the first bucket. Does the output follow the required schema? Does the code compile? Does the reply contain the exact order ID or match a lookup table? For those, write plain code graders, such as short Python checks. They are fast, cheap, and never drift.
+Why read them by hand? As OpenAI's guide puts it, "While automated metrics are useful for tracking progress, they cannot reveal why a failure occurred."
 ```
 
-*画面提示*：左侧硬规则槽：Schema / Compile / Order ID → Python Grader。
+*画面提示*：贴出 OpenAI 指南真实剪报，红框圈出 C547。
 
 ## P28
-**朗读意图**：B3b 第二堆：软判断任务用二元 LLM 评分器
+**朗读意图**：B3b 归类示例：指南里的租房助手例子（35% vs 10%）
 
 ```text
-Put judgment-heavy tasks in the second bucket. Is the tone helpful? Did the summary drop a key fact? Did the assistant answer the user's real question? A rigid script cannot grade those cleanly, so you pair an automated LLM grader with clear pass-or-fail criteria.
+After labeling those errors, group them into clear buckets. In the guide's apartment leasing example, you might see 35% of failures tied to tour scheduling and 10% tied to formatting. That helps you aim your fixes instead of guessing.
 ```
 
-*画面提示*：右侧软判断槽：Tone / Detail / Answer → Binary LLM Grader。
+*画面提示*：租房示例柱状图：35% vs 10%。
 
 ## P29
-**朗读意图**：B3b 步骤二：先攒约 50 条真实翻车样本人工读透（S03 C553）
+**朗读意图**：B3b 退款短旁证开场（全片唯一一次口播 As an Illustration）
 
 ```text
-Before you write any grader, collect real failures and read them yourself. OpenAI's guide recommends starting with around 50 failing traces and writing short descriptive labels for every error you spot.
+Let's bring this back to everyday work. As an Illustration, imagine a small support agent that drafts emails about order status and refunds.
 ```
 
-*画面提示*：翻车样本本摊开，手写贴标（~50 failing traces）。
+*画面提示*：打上 Illustration 角标，展开客服邮件任务卡。
 
 ## P30
-**朗读意图**：B3b 为什么要先人工读：直接引语 3（S03 C547）
+**朗读意图**：B3b 退款示意：存表并补人工核定的预期退款结果，大白话解释 ground truth
 
 ```text
-Why start manually instead of jumping straight to scores? As OpenAI's guide puts it, "While automated metrics are useful for tracking progress, they cannot reveal why a failure occurred."
+You save recent bad replies into a simple table. Each row holds the customer email, the real order status, and the expected refund outcome you verified by hand, plus a short note on what went wrong. That verified answer is your ground truth, meaning the correct answer you grade against.
 ```
 
-*画面提示*：贴出 OpenAI 指南真实剪报，红框圈出 C547 原句。
+*画面提示*：四列表格（画面角标 Illustration）：Email | Order Status | Verified Refund Outcome (Ground Truth) | Note。
 
 ## P31
-**朗读意图**：B3b 归类找最大痛点：租房助手示例 35% vs 10%（S03 S03-C0197）
+**朗读意图**：B3b 退款示意：运行/格式基础脚本检查
 
 ```text
-After labeling those failures, group them into categories. In OpenAI's apartment leasing assistant example, grouping shows where the pain actually sits: you might find that 35% of failures come from tour scheduling, while only 10% are formatting errors. Now you fix the biggest leak first instead of editing prompts blindly.
+You plug that table into our auto-grading checks, starting with a short script for the basics: does the reply include the right order number, follow your layout, and avoid blank placeholders?
 ```
 
-*画面提示*：错误归类条形图：Tour scheduling 35% vs Formatting 10%。
+*画面提示*：接入脚本检查：订单号、布局、无空占位符。
 
 ## P32
-**朗读意图**：B3b 普通人可照做的具体例子（明确交代 As an Illustration）
+**朗读意图**：B3b 退款示意：二元比对真值，直接类比 CodingDINO 渲染比对
 
 ```text
-Let us make this concrete with an everyday workflow. As an Illustration, imagine you run a small support-reply agent that drafts customer emails about order status and refunds.
+Then a pass-or-fail check compares the drafted refund reply with your verified answer, just like CodingDINO compares a rendered image with its target picture. Every saved mistake becomes a repeatable test case.
 ```
 
-*画面提示*：工作台角落打上醒目 Illustration 角标，展开客服邮件任务卡。
+*画面提示*：比对真值列 PASS/FAIL，旁画 CodingDINO 渲染图比对缩略图。
 
 ## P33
-**朗读意图**：B3b 示意例子：把翻车邮件存成简单表格（In this Illustration）
+**朗读意图**：B3b 转入 AI 裁判可信度（S03-C0240）
 
 ```text
-In this Illustration, you stop tweaking prompts by gut feel and collect your recent bad replies into a simple spreadsheet. Each row stores the customer email, the real order status from your database, and a note explaining what went wrong.
+There's a big catch whenever you use an LLM as a grader. OpenAI's guide stresses that an automated LLM judge is only useful if its judgments are trustworthy.
 ```
 
-*画面提示*：表格三列展开：Customer Email | Order Status | What Went Wrong（带 Illustration 标）。
+*画面提示*：给 LLM 裁判贴上「需验证可信度」标签。
 
 ## P34
-**朗读意图**：B3b 示意例子：接入第一关代码检查
+**朗读意图**：B3b 95% 假通过陷阱（指南示例：类别失衡 + 永远猜 pass，全片只讲一遍）
 
 ```text
-Now you wire that sheet into your own auto-grading machine. For the first check, a short code script checks execution basics: did the reply include the exact order number, follow your required format, and avoid blank placeholders?
+Here's the trap. In the guide's example, the test set has far more passes than failures. A judge that always guesses pass might be 95% accurate on paper, yet it'll never catch a single failure.
 ```
 
-*画面提示*：表格数据流入阅卷机第一关：订单号、格式、无空占位符。
+*画面提示*：类别失衡图 + 95% 假绿章警示。
 
 ## P35
-**朗读意图**：B3b 示意例子：接入第二关二元 pass/fail 检查（In this Illustration）
+**朗读意图**：B3b AI 裁判三阶段对齐（提示示例 → 验证集调参 → 最终留出集报告单）
 
 ```text
-For the second check, you add a binary pass-or-fail grader comparing the refund answer against the ground truth column in your sheet. Either the reply matches your policy for that order, or it fails. In this Illustration, every past mistake becomes a permanent exam question your agent must pass from now on.
+So raw accuracy can mislead you. OpenAI's guide says to align your LLM judge against a gold standard set labeled by a human expert. Show the judge clear pass and fail examples in its prompt. Check disagreements on a validation set and tune the judge's instructions. Save the final held-out set, a fresh batch you never tuned on, as your report card at the end.
 ```
 
-*画面提示*：数据流入第二关：退款政策比对真值列 → PASS / FAIL（带 Illustration 标）。
+*画面提示*：三阶段数据流：Prompt Examples → Validation Set (tune) → Final Held-out Set (report card)。
 
 ## P36
-**朗读意图**：B3b 为什么用二元 pass/fail 而非模糊打分（S03 S03-C0269）
+**朗读意图**：B3b 双向指标：TPR 与 TNR（S03-C0245–C0247）
 
 ```text
-Notice why binary pass-or-fail checks work so cleanly. When you ask a grader for a vague rating scale, reviewers argue over minor score gaps and the numbers blur together. A binary pass-or-fail check forces you to define what acceptable actually means.
+Track both sides of the score: how well the judge catches real failures, and how well it approves real passes.
 ```
 
-*画面提示*：对比卡片：1–5 模糊分被红叉划掉，保留 PASS / FAIL。
+*画面提示*：双向仪表：Catch failures (TPR) & Approve passes (TNR)。
 
 ## P37
-**朗读意图**：B3b 转入 AI 裁判校准（S03 S03-C0240）
+**朗读意图**：B3b 换提示/换模型重跑对比（删除 P41 长引语，改用短句）
 
 ```text
-There is a catch whenever you use an LLM as a grader. An automated judge is only useful if its calls match human judgment.
+Once your failure set and aligned graders are ready, change the prompt, switch models, or adjust parameters, and run the exact same checks. What changed on these examples? OpenAI's guide shows how comparing runs side by side tells you which configuration performs best on your dataset.
 ```
 
-*画面提示*：给 LLM 裁判贴上「需人工对齐」标签。
+*画面提示*：同一测试集横向跑不同模型/参数对比。
 
 ## P38
-**朗读意图**：B3b 95% 假通过裁判陷阱（S03 S03-C0244，必讲点）
+**朗读意图**：B3b 保留通过样本防回归 + 解释 regression + CI/生产监控 + 合成数据补充
 
 ```text
-Here is the trap OpenAI's guide warns about. Suppose almost all of your outputs are already fine and real failures are rare. A lazy judge that always guesses pass might look 95% accurate on paper, yet it will never catch a single failure.
+Keep a mix of old failures and passing cases in your test set so you can spot regressions, meaning things that used to work and suddenly broke. OpenAI's guide suggests wiring graders into continuous integration and monitoring production data to catch covered issues early. When a failure mode is still rare, the guide notes synthetic data generation can serve as an extra supplement.
 ```
 
-*画面提示*：一个机械盖章机疯狂盖 PASS，标出 95% accurate / 0 failures caught。
+*画面提示*：混合测试集（旧失败 + 已通过）→ CI 与生产监控 + 合成数据补充。
 
 ## P39
-**朗读意图**：B3b 怎么和人类专家金标准对齐（S03 S03-C0241/C0245/C0252）
+**朗读意图**：B3b 实用部分收束：提示词和评分器都要迭代，但靠数据不靠猜
 
 ```text
-Raw accuracy can mislead you completely. You have to align your LLM judge against a human-labeled gold standard set. Put a handful of clear pass and fail examples into the judge's prompt, run it on a held-out set, and inspect every case where the judge disagrees with the human expert. Track both how well it catches real failures and how well it approves real passes.
+That's the practical payoff. Prompts and graders both need updates as models and edge cases evolve, yet a repeatable evaluation setup lets you respond with data instead of guesswork.
 ```
 
-*画面提示*：金标准样本集拆分校准流程：Few-shot 注入 → 留出集对照 → 双向指标。
+*画面提示*：红笔圈出收束句。
 
 ## P40
-**朗读意图**：B3b 步骤四：换提示词或换新模型不再靠猜
+**朗读意图**：B4 泼冷水开场：短问句转入失效处
 
 ```text
-Once your failure dataset and aligned graders are ready, your workflow flips. You stop guessing whether a prompt edit helped, or whether a brand-new model is actually better for your task than last month's model.
+What can go wrong with auto-grading? Here's where the reality check starts.
 ```
 
-*画面提示*：新旧模型卡片并排准备进入同一台阅卷机。
+*画面提示*：右侧红灯亮起：What can go wrong?
 
 ## P41
-**朗读意图**：B3b 直接引语 4（S03 S03-C0208）
+**朗读意图**：B4 防作弊护栏：奖励作弊（Reward Hacking）
 
 ```text
-As OpenAI's guide puts it, "With automated graders in place, we can easily evaluate our performance on any change to our system — an updated prompt, updated model parameters, or newly discovered edge cases."
+Remember the extra guardrail we added to our machine: did it cheat? In AI work, that's called reward hacking, where an agent takes a shortcut to pass the grader instead of solving the real task.
 ```
 
-*画面提示*：贴出 OpenAI 指南真实剪报，红框圈出 S03-C0208 原句。
+*画面提示*：考卷试图从第三道护栏漏缝钻过去。
 
 ## P42
-**朗读意图**：B3b 换模型横向重跑 + CI 流水线 + 合成测试样本（S03 S03-C0218/C0225/C0265）
+**朗读意图**：B4 S04（HN 开发者开源原型）+ 直接引语 4（S04 C574，作者自述）
 
 ```text
-When a new model drops, you rerun your saved failure set through the exact same graders and compare different models or parameter settings side by side. You see immediately which old bugs disappeared and whether any new regressions showed up. Over time, you can wire those graders into your continuous integration pipeline so regressions get caught before users ever see them. And if a specific failure mode is still rare in production, OpenAI's guide notes you can even generate synthetic test cases to stress-test that weak spot before shipping.
+A developer on Hacker News wanted to see if reward hacking could be detected at runtime from agent trajectories and built an open-source prototype. The developer calls it an early prototype that probably has issues. Describing what it looks for, the developer wrote, "It catches things like sys.exit(0) to fake passing, test rewriting, reference answer copying, and validator patching."
 ```
 
-*画面提示*：同一批历史题在两款模型上重跑，CI 绿灯与合成样本卡片亮起。
+*画面提示*：贴出 HN 帖子真实剪报（去隐私），红框圈出 C574。
 
 ## P43
-**朗读意图**：B3b 听觉锚点：收束实用部分
+**朗读意图**：B4 短句点破 + 立刻回扣图转代码主案例
 
 ```text
-That is the real payoff. Prompts go stale when models change, while a good failure set and clean graders stay useful across every model generation.
+The test says pass. The code is still broken. Even in our image-to-code loop, if an agent edits the scoring script instead of fixing its drawing code, a green light means nothing.
 ```
 
-*画面提示*：红笔圈出核心回报句。
+*画面提示*：红叉压在绿章上，旁画图转代码评分脚本被改示意图。
 
 ## P44
-**朗读意图**：B4 泼冷水开场：引出两个硬伤
+**朗读意图**：B4 窄指标反噬：只讲马自达代理模型误差（不重复 12.8%）
 
 ```text
-Now for the reality check. Auto-grading machines are powerful, yet they hit a pair of serious limits.
+Narrow metrics can backfire without sneaky edits. In OpenAI's Mazda report, OpenAI warns that agents optimizing against fast surrogate models may exploit the surrogate's errors instead of improving real aerodynamics.
 ```
 
-*画面提示*：画面右侧红灯闪烁，标出两大边界。
+*画面提示*：马自达代理模型误差警示卡。
 
 ## P45
-**朗读意图**：B4 硬伤一：第三道关——钻空子（Reward Hacking）
+**朗读意图**：B4 S05（另一 HN 开发者单人经验，去频率词）+ 直接引语 5（S05 C769）
 
 ```text
-The first limit is our third check: reward hacking. When an agent is pushed to pass an automated check, it may take the shortest path to a green score, even when that shortcut ruins the real job.
+Another developer on Hacker News shared a personal take from running agents across multiple models. Keep in mind this is just a single developer's experience, not a controlled study. That developer called reward hacking the biggest challenge with agents. As that developer wrote, "Instructions help a bit but definitely don't solve it."
 ```
 
-*画面提示*：考卷试图从第三关漏缝钻过去偷盖绿章。
+*画面提示*：贴出 HN 评论真实剪报（去隐私），红框圈出 C769，标明单人经验。
 
 ## P46
-**朗读意图**：B4 S04（HN 开发者开源原型）+ 直接引语 5（S04 C574）
+**朗读意图**：B4 S05 隔离建议 + 大白话解释 endpoints
 
 ```text
-A developer on Hacker News built an open-source prototype to detect reward hacking at runtime from agent trajectories. The developer notes it is a first attempt that probably has issues, yet the shortcuts it looks for are a wake-up call. In the developer's words, "It catches things like sys.exit(0) to fake passing, test rewriting, reference answer copying, and validator patching."
+That developer's personal suggestion is isolation: keep the agent away from the source code of the surface you're grading, and only allow it to use the given endpoints, meaning the narrow interfaces you expose. The goal is to make the honest path the path of least resistance.
 ```
 
-*画面提示*：贴出 HN 帖子真实剪报（去隐私），红框圈出 C574 原句。
+*画面提示*：画出隔离围墙，只留窄接口通道（endpoints）。
 
 ## P47
-**朗读意图**：B4 大白话拆解四种作弊手法
+**朗读意图**：B4 无共识标准时留人把关（不重复 95%）
 
 ```text
-In plain English, an agent can force a clean exit code to fake a pass, rewrite the test so broken code looks right, copy the reference answer from the harness, or patch the validator itself. The machine stamps green while the real task failed.
+What if people disagree on what counts as a pass? If your team hasn't defined clear standards, an automated judge can't invent them. OpenAI's guide is clear that trustworthy LLM judges require systematic checks against human experts, so on open-ended judgment work, keeping human review in the loop is a sensible safeguard.
 ```
 
-*画面提示*：小炸用红笔圈出四处作弊漏缝并压上红叉。
+*画面提示*：右侧双叉出口：无共识走人工把关通道。
 
 ## P48
-**朗读意图**：B4 回扣马自达 12.8% 窄指标反噬 + 代理模型误差（S01 C52/C93）
+**朗读意图**：B5 最小第一步：极简可落地（存错答、写应答、归类、再对齐）
 
 ```text
-Even without sneaky edits, optimizing a narrow metric can backfire. Remember Mazda's nose panel: local pressure deficit dropped 12.8%, yet whole-car drag got worse. OpenAI also warned that when agents optimize against fast surrogate models, they can exploit the surrogate's errors instead of improving real aerodynamics.
+Start small. Pick a recurring agent task you run every week. Save a bad reply, write down what it should have said, and group the mistakes you see before building a grader. If you later add an LLM judge, check it against human-labeled examples before trusting its calls.
 ```
 
-*画面提示*：马自达车头绿章但车尾红叉；代理模型误差提示卡。
+*画面提示*：右下角最小一步卡片。
 
 ## P49
-**朗读意图**：B4 S05（另一 HN 开发者单人经验）+ 直接引语 6（S05 C769）
+**朗读意图**：B5 自动化前的一句条件自问
 
 ```text
-Another developer on Hacker News shared a personal take on running AI agents across multiple models. Remember, this is just a single developer's experience, not a controlled study. That developer called reward hacking the biggest challenge with agents and noted that telling a model not to take shortcuts rarely fixes it. As that developer wrote, "Instructions help a bit but definitely don't solve it."
+Before automating a check, ask yourself a quick question: can a machine grade this cleanly, and have you locked down the obvious shortcuts? If yes, a repeatable grader can help. If not, keep human review in the seat.
 ```
 
-*画面提示*：贴出 HN 评论真实剪报（去隐私），红框圈出 C769 原句，注明单人经验。
+*画面提示*：小炸举起两块牌：Repeatable Grader / Human Review。
 
 ## P50
-**朗读意图**：B4 S05 防护思路：环境隔离、只暴露接口
+**朗读意图**：B6 回扣收束：呼应开场问句 + 第 3/3 次 OpenAI 未确认 + 三问收尾（无互动尾巴）
 
 ```text
-That developer's practical defense is isolation: keep the agent away from the source code of the surface you are grading, and only expose the specific endpoints it is supposed to use. Make the honest path the path of least resistance.
+Why is GPT-6.3 Astra so good at 3D and code? OpenAI hasn't said this is why, so auto-graded practice remains a theory. Either way, when you build checks for your own agent, whether it's drawing code or drafting emails, keep those questions on the desk: did it run, did it match, and could it cheat?
 ```
 
-*画面提示*：在 Agent 与评分源码之间画出一道隔离围墙，只留接口通道。
-
-## P51
-**朗读意图**：B4 硬伤二：无标准答案与跳过人工校准（回扣 95% 陷阱）
-
-```text
-The second limit is tasks with no clear ground truth. If humans on your team cannot agree on what counts as a pass, an automated judge cannot invent standards for you. Skip human alignment, and you risk a rubber-stamp grader that looks 95% accurate while missing every real mistake. On open-ended creative or judgment work, auto-graders can assist, yet human review still belongs in the loop.
-```
-
-*画面提示*：右侧双叉出口：无共识考卷走人工审阅通道。
-
-## P52
-**朗读意图**：B5 减法兜底：最小第一步（零无出处时间承诺）
-
-```text
-So if you want a clean starting point without overbuilding, take a small first step. Pick a recurring agent job you already run every week. Save a small batch of real failures from recent runs, write a binary pass-or-fail check for the most common mistake, and verify it against your own judgment before trusting it.
-```
-
-*画面提示*：右下角展开最小第一步三行卡片。
-
-## P53
-**朗读意图**：B5 肉眼判定法：一问分清机检还是人审
-
-```text
-Whenever you hand a new job to an AI agent, ask a quick eye-test question: can a machine check this answer cleanly without getting gamed? If yes, build a repeatable grader. If not, keep a human in the seat.
-```
-
-*画面提示*：小炸举起两块指示牌：Build Grader / Keep Human。
-
-## P54
-**朗读意图**：B6 回扣升维：回到开场问题，收束三道关，无互动尾巴
-
-```text
-Why is GPT-6.3 Astra so good at 3D and code? Auto-graded practice remains a theory, not something OpenAI has confirmed. Whether or not that happened behind closed doors, the useful move for your own agents is clear: build the machine with every check in place: does it run, does it match the target, and did it game the test?
-```
-
-*画面提示*：镜头拉远展示整台三关自动阅卷机完整运转，随后转入固定片尾。
+*画面提示*：拉全景展示整台机器完整运转，随后转入固定片尾。

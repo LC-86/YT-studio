@@ -55,8 +55,8 @@ GAP_TIGHT = 0.35
 TIGHT: set[int] = set()
 PARA_LUFS = -20.5
 
-N_PARAS = 54
-SECTIONS = {1: "B1 钩子", 4: "B2 自动阅卷机", 11: "B3a 证据核验", 21: "订阅句", 22: "B3b 实用核心", 44: "B4 泼冷水", 52: "B5 最小一步", 54: "B6 回扣"}
+N_PARAS = 50
+SECTIONS = {1: "B1 钩子", 4: "B2 自动阅卷机", 9: "B3a 证据核验", 19: "订阅句", 20: "B3b 实用核心", 40: "B4 泼冷水", 48: "B5 最小一步", 50: "B6 回扣"}
 BREATHS: list[tuple[int, str, str, float, float]] = []
 SENT_PADS: list[tuple[int, float, int]] = []
 HOLDS: list = []  # 母带不插读图停顿；停顿版另存 paced.wav
@@ -64,16 +64,16 @@ HOLDS: list = []  # 母带不插读图停顿；停顿版另存 paced.wav
 SYNTH_REPLACE: list[tuple[str, str]] = [
     (r"GPT-6\.3", "GPT six point three"),
     (r"OpenAI", "Open AI"),
+    (r"OpenFOAM", "Open Foam"),
+    (r"STAR-CCM\+", "Star C C M plus"),
     (r"CodingDINO-Single", "Coding Dino Single"),
     (r"CodingDINO", "Coding Dino"),
     (r"\bDINO\b", "Dino"),
-    (r"\bThreeJS\b", "Three J S"),
+    (r"Three\.js", "Three dot J S"),
     (r"\bHTML\b", "H T M L"),
     (r"\bSVG\b", "S V G"),
     (r"\bLLM\b", "L L M"),
     (r"\b3D\b", "three D"),
-    (r"\bQA\b", "Q A"),
-    (r"\bID\b", "I D"),
     (r"\bAI\b", "A I"),
     (r"sys\.exit\(0\)", "sis dot exit zero"),
     (r"12\.8%", "twelve point eight percent"),
