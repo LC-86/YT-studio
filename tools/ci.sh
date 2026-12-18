@@ -34,7 +34,7 @@ run_groups() {
   "$register" 审美双审 aesthetic_test "真片基准哈希、双盲任务与确定性裁决" tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json
   "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、假 YouTube 与本机审片台" tools/flywheel/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 tools/review-desk/server/ channels/raychui/checks/checkkit/
   "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/review-desk/package.json tools/review-desk/package-lock.json
-  "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
+  "$register" 渲染排队 render_queue "排队命令和跨机调度离线测试；全量加 v11 本地双目录实渲染" tools/render-queue/ tools/render-dispatch/
   if [[ "$MODE" == full ]]; then
     "$register" 小炸动作库 zig_lib "zig test（读大文件库）"
     "$register" 纸面部件库 parts_lib "parts test 全部"
@@ -355,7 +355,14 @@ studio_b_test() {
   (cd tools/review-desk && npx playwright install --only-shell chromium)
   tools/studio-b/bin/test
 }
-render_queue() { python3 -IB tools/render-queue/test_queue.py; }
+render_queue() {
+  python3 -IB tools/render-queue/test_queue.py
+  if [[ "$MODE" == full ]]; then
+    python3 -IB tools/render-dispatch/tests/test_dispatch.py
+  else
+    python3 -IB tools/render-dispatch/tests/test_dispatch.py OfflineTests
+  fi
+}
 zig_lib() { "$RAY/zig/zig" test; }
 parts_lib() { "$RAY/parts/parts" test; }
 parts_quick() {

@@ -251,6 +251,17 @@
       ],
       "cost": "light",
       "notes": "用临时状态目录和假任务跑命令行测试，不覆盖真实渲染。"
+    },
+    {
+      "id": "render-dispatch",
+      "name": "跨机渲染调度",
+      "where": "tools/render-dispatch",
+      "verify": "tools/verify/verify render-dispatch",
+      "evidence": [
+        "text"
+      ],
+      "cost": "light",
+      "notes": "本地模拟凭证异常、断传、租约隔离与取消；不连接副机、不渲染成片。"
     }
   ],
   "pending": []

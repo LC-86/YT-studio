@@ -14,9 +14,11 @@ import type {ZigPlan} from "../../src/zigPlan";
 import {remotionBrowserOptions} from "./browser-options";
 import {loadEpisode} from "./episode";
 import {mediaRoot, verifyForRender} from "./media";
-import {probeProblem, probeRaf} from "./raf-probe";
+import {browserPath, probeProblem, probeRaf} from "./raf-probe";
 import {announcePreparing, queueToolProblem, recordStall, type QueueSlot, requestSlot} from "./render-queue";
-import {type BrowserOptions, dropSegments, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
+import {type BrowserOptions, dropSegments, localIdentity, renderSegments, segmentFrames, segmentsEnabled} from "./segments";
+import {exportJob, type Target} from "./video-job";
+import {renderOne, verifySegment} from "../remote-agent";
 import {takeFrontWithDir, takeZigWithDir, ZigTakeError} from "./zig-take";
 import {FRONT_PUBLIC} from "../../src/FrontZig";
 import type {FrontPlan} from "../../src/front";
@@ -32,6 +34,12 @@ export type RenderOptions = {
   concurrency?: number | null;
   /** 不压视频，把每帧存成 PNG（out 是目录） */
   sequence?: boolean;
+  /** 输出是纯画面任务目录；传 target 只打包，不在本机渲画面。masterOut 永远在包外。 */
+  videoOnly?: boolean;
+  target?: Target;
+  masterOut?: string;
+  jobId?: string;
+  epoch?: number;
   /** 只渲这几帧，各存一张 PNG（out 是目录，文件名 <帧号>.png）；截帧检查用，打包只做一次 */
   stills?: number[];
   /** 动作库取用结果的缓存目录，默认 .work/zig */
@@ -79,9 +87,10 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   const t0 = Date.now();
   const timings: Timings = {check: 0, zig: 0, bundle: 0, render: 0, total: 0};
 
-  const queueProblem = o.stills ? undefined : queueToolProblem();
+  const needsSlot = !o.stills && !(o.target && !o.masterOut);
+  const queueProblem = needsSlot ? queueToolProblem() : undefined;
   if (queueProblem) return {ok: false, message: queueProblem};
-  if (!o.stills) announcePreparing(o.out, log);
+  if (needsSlot) announcePreparing(o.out, log);
   const loaded = loadEpisode(o.dataDir, o.assetsDir);
   if (!loaded.ok) return {ok: false, message: `本期数据不合法，未渲染：\n${formatProblems(loaded.problems)}`};
   const mediaProblems = await verifyForRender(o.assetsDir, o.manifest);
@@ -136,11 +145,12 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
   const work = path.join(ROOT, ".work", `public-${process.pid}`);
   rmSync(work, {recursive: true, force: true});
   mkdirSync(work, {recursive: true});
-  symlinkSync(o.assetsDir, path.join(work, PUBLIC.episode));
-  symlinkSync(path.join(mediaRoot(), "stage"), path.join(work, PUBLIC.stage));
-  symlinkSync(path.join(mediaRoot(), "paper"), path.join(work, PUBLIC.paper));
-  if (zigDir) symlinkSync(zigDir, path.join(work, PUBLIC.zig));
-  if (frontDir) symlinkSync(frontDir, path.join(work, FRONT_PUBLIC));
+  const link = (target: string, name: string) => symlinkSync(path.resolve(target), path.join(work, name), process.platform === "win32" ? "junction" : "dir");
+  link(o.assetsDir, PUBLIC.episode);
+  link(path.join(mediaRoot(), "stage"), PUBLIC.stage);
+  link(path.join(mediaRoot(), "paper"), PUBLIC.paper);
+  if (zigDir) link(zigDir, PUBLIC.zig);
+  if (frontDir) link(frontDir, FRONT_PUBLIC);
 
   const tmpOut = `${o.out}.part-${process.pid}.mp4`;
   let slot: QueueSlot | undefined;
@@ -153,21 +163,24 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
     log("打包底座…");
     const serveUrl = await bundle({
       entryPoint: path.join(ROOT, "src/index.ts"),
-      publicDir: work,
+      // 导出时打包空目录，避免 index.html 嵌入整库（包括音频/证据）的文件名。
+      publicDir: o.videoOnly ? path.join(work, "empty") : work,
       onSymlinkDetected: () => {},
     });
+    if (o.videoOnly) symlinkSync(work, path.join(serveUrl, "public"), process.platform === "win32" ? "junction" : "dir");
     const inputProps = {...loaded.raw, ...(zig ? {zig} : {}), ...(front ? {front} : {}), ...(o.props ?? {})};
     const browserOptions: BrowserOptions =
       chromeMode === "chrome-for-testing"
         // 测试用完整版 Chrome 时用软件绘制，稳定逐像素检查。
         ? {chromeMode: "chrome-for-testing", chromiumOptions: {flags: {"disable-gpu": true}}}
         : remotionBrowserOptions(chromeMode);
+    if (!browserOptions.browserExecutable) browserOptions.browserExecutable = await browserPath(chromeMode);
     const composition = await selectComposition({serveUrl, id: o.composition ?? "Stage", inputProps, ...browserOptions});
     timings.bundle = since(tb);
     const frameRange = o.frames ?? null;
     const nFrames = o.stills ? o.stills.length : frameRange ? frameRange[1] - frameRange[0] + 1 : composition.durationInFrames;
     // 校验、取素材、打包都已做完，到这里才占位置
-    if (!o.stills) {
+    if (needsSlot) {
       const got = await requestSlot({frames: nFrames, out: o.out}, log);
       if (!got.ok) return {ok: false, message: got.message};
       slot = got.slot;
@@ -186,7 +199,19 @@ const renderInWorkTmp = async (o: RenderOptions): Promise<RenderResult> => {
         slot?.progress(pct);
       }
     };
-    if (o.stills) {
+    if (o.videoOnly) {
+      const target = o.target ?? {...localIdentity(browserOptions), job_id: o.jobId ?? path.basename(o.out), epoch: o.epoch ?? 1};
+      const j = await exportJob(o.out, target, serveUrl, work, loaded.data, zig, front, composition, frameRange ?? [0, composition.durationInFrames - 1]);
+      if (o.masterOut && (loaded.data.route.audio.length || loaded.data.route.sfx.length)) {
+        if (!path.relative(o.out, o.masterOut).startsWith(`..${path.sep}`)) throw Error("母带禁止写入任务包");
+        await renderMedia({composition, serveUrl, inputProps, ...browserOptions, codec: "wav", sampleRate: 48000,
+          outputLocation: o.masterOut, frameRange, concurrency});
+      }
+      if (!o.target) for (const i of j.segments.keys()) {
+        try { await verifySegment(o.out, j, i); } catch { await renderOne(o.out, j, i, browserOptions.browserExecutable, concurrency); }
+        onProgress((i + 1) / j.segments.length);
+      }
+    } else if (o.stills) {
       mkdirSync(o.out, {recursive: true});
       for (const [i, f] of o.stills.entries()) {
         await renderStill({composition, serveUrl, inputProps, ...browserOptions, frame: f, output: path.join(o.out, `${String(f).padStart(6, "0")}.png`), imageFormat: "png"});

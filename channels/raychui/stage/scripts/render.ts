@@ -32,6 +32,8 @@ const main = async () => {
       frames: {type: "string"},
       concurrency: {type: "string"},
       sequence: {type: "boolean"},
+      "video-only": {type: "boolean"},
+      "job-id": {type: "string"}, epoch: {type: "string"}, "master-out": {type: "string"},
       "zig-cache": {type: "string"},
     },
   });
@@ -40,6 +42,7 @@ const main = async () => {
     fail("软件 Chrome 需显式指定 --allow-software-chrome");
   }
   if (!a.data || !a.out) fail("用法：npm run render -- --data <数据目录> --out <输出.mp4> [--assets <素材根>]");
+  if (a.sequence && a["video-only"]) fail("--video-only 不能与 --sequence 一起用");
   const dataDir = path.resolve(a.data as string);
   const out = path.resolve(a.out as string);
   const r = await renderEpisode({
@@ -50,6 +53,8 @@ const main = async () => {
     frames: a.frames ? (a.frames.split("-").map(Number) as [number, number]) : null,
     concurrency: a.concurrency ? Number(a.concurrency) : null,
     sequence: a.sequence,
+    videoOnly: a["video-only"], jobId: a["job-id"], epoch: Number(a.epoch ?? 1),
+    masterOut: a["master-out"] && path.resolve(a["master-out"]),
     zigCache: a["zig-cache"] ? path.resolve(a["zig-cache"]) : undefined,
   });
   if (!r.ok) fail(r.message);

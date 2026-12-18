@@ -4,11 +4,13 @@
 import {createHash} from "node:crypto";
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync} from "node:fs";
 import path from "node:path";
+import {hostname} from "node:os";
+import {bj} from "../remote-agent";
 import {RenderInternals, makeCancelSignal, openBrowser, renderMedia} from "@remotion/renderer";
 import type {ChromeMode, ChromiumOptions} from "@remotion/renderer";
 import type {VideoConfig} from "remotion/no-react";
 import {VERSION as REMOTION_VERSION} from "remotion/version";
-import {requireDisk} from "../../../../../tools/workdir/work-root";
+import {requireDisk, workRoot} from "../../../../../tools/workdir/work-root";
 import {assetFile} from "./episode";
 import {PARTS_MANIFEST, SFX_MANIFEST, STAGE_MANIFEST, sha256File} from "./media";
 import type {QueueSlot} from "./render-queue";
@@ -18,7 +20,13 @@ const SEGMENT_FRAMES = 3600;
 export const segmentFrames = (): number => Number(process.env.RAYCHUI_RENDER_SEGMENT_FRAMES) || SEGMENT_FRAMES;
 export const segmentsEnabled = (): boolean => process.env.RAYCHUI_RENDER_SEGMENTS !== "off";
 
-const DEFAULT_ROOT = "/Volumes/MySSD/80-Runtime/render-segments";
+const segmentRoot = () => requireDisk(process.env.RAYCHUI_RENDER_SEGMENTS_DIR ||
+  (process.platform === "win32" ? path.join(workRoot(), "render-segments") : "/Volumes/MySSD/80-Runtime/render-segments"));
+
+export const localIdentity = (browser: BrowserOptions) => ({
+  platform: process.platform, machine_name: hostname(),
+  browser_version: browser.browserExecutable?.split(path.sep).find((s) => /^\d+\.\d+\.\d+\.\d+/.test(s)) ?? `${browser.chromeMode}@${REMOTION_VERSION}`,
+});
 /** 段文件格式或拼接做法变了就加一，旧段整体作废 */
 const FORMAT = 2;
 const KEEP_MS = 7 * 24 * 3600 * 1000;
@@ -145,6 +153,7 @@ const sources = async (job: SegmentJob) => {
     assets: await hashAll([...bundled, ...referenced]),
     settings: {
       ...job.browserOptions,
+      ...localIdentity(job.browserOptions),
       codec: "h264",
       imageFormat: "jpeg",
       remotion: REMOTION_VERSION,
@@ -253,7 +262,8 @@ const joinSound = (parts: Array<{file: string; frames: number}>, fps: number, ou
 };
 
 /** 切点对齐到从第 0 帧起的整数倍；指定帧范围时首尾是不满的残段 */
-const plan = ([start, end]: [number, number], size: number): Array<[number, number]> => {
+export const plan = ([start, end]: [number, number], size: number): Array<[number, number]> => {
+  if (!Number.isSafeInteger(size) || size < 1) throw Error("段长必须是正整数");
   const out: Array<[number, number]> = [];
   for (let a = start; a <= end; a = (Math.floor(a / size) + 1) * size) out.push([a, Math.min(end, (Math.floor(a / size) + 1) * size - 1)]);
   return out;
@@ -276,7 +286,7 @@ const verify = async (file: string, frames: number, fps: number, hasAudio: boole
 
 export const renderSegments = async (job: SegmentJob): Promise<void> => {
   const {composition, serveUrl, inputProps, browserOptions, concurrency, slot, log} = job;
-  const root = requireDisk(process.env.RAYCHUI_RENDER_SEGMENTS_DIR || DEFAULT_ROOT);
+  const root = segmentRoot();
   mkdirSync(root, {recursive: true});
 
   const tf = Date.now();
@@ -403,7 +413,7 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
       s.done = true;
       renameSync(sound, soundOf(s.file));
       renameSync(tmp, s.file);
-      writeJson(recordOf(s.file), {frames: s.n, hasAudio, ...(await stamp(s.file)), audio: await stamp(soundOf(s.file)), finishedAt: new Date().toISOString()});
+      writeJson(recordOf(s.file), {frames: s.n, hasAudio, ...(await stamp(s.file)), audio: await stamp(soundOf(s.file)), finishedAt: bj()});
       doneFrames += s.n;
       touch();
       slot.segments(count(), segments.length);
@@ -444,7 +454,7 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
 
 /** 成片改名成功后，段就没用了 */
 export const dropSegments = (out: string): void => {
-  const root = process.env.RAYCHUI_RENDER_SEGMENTS_DIR || DEFAULT_ROOT;
+  const root = segmentRoot();
   if (!existsSync(root)) return;
   for (const name of readdirSync(root)) {
     if (/^[0-9a-f]{16}$/.test(name) && readJson(path.join(root, name, "info.json"))?.out === out) {

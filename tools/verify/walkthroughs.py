@@ -175,6 +175,9 @@ image.save(sys.argv[1])
     def render_queue(self):
         self.run(sys.executable, "-IB", "tools/render-queue/test_queue.py")
 
+    def render_dispatch(self):
+        self.run(sys.executable, "-IB", "tools/render-dispatch/tests/test_dispatch.py", "-v", "OfflineTests")
+
     def verify(self):
         self.run("tools/verify/verify", "check-map")
 

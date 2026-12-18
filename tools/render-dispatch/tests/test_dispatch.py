@@ -1,0 +1,195 @@
+import argparse
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import dispatch as d
+from transports import HOST, ROOT, MockTransport, digest
+
+
+def parity():
+    return {'schema': 'raychui.infra.windows_parity.v1', 'machine_name': HOST, 'transport': 'mock',
+            'benchmark_passed': True, 'benchmark_ssim_min': .97, 'data_root': ROOT,
+            'font_hashes': {key: 'a' * 64 for key in d.FONTS}, 'browser_version': '158.0.8127.2-remotion-v3',
+            'browser_executable': r'D:\tools\158.0.8127.2-remotion-v3\chrome.exe',
+            'expires_at_bj': d.bj(time.time() + 86400)}
+
+
+class DispatchCase(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix='smoke-dispatch-', dir=d.work_root())
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.parity = self.root / 'parity.json'
+        self.args = argparse.Namespace(host='auto', parity_file=self.parity)
+        self.fence = d.Fence(self.root)
+        self.q = Mock()
+        self.q.poll.return_value = None
+        self.tr = MockTransport(self.root / 'remote')
+        self.tr.bind('job')
+
+
+class OfflineTests(DispatchCase):
+    def fallback(self, code):
+        def mac(args, fence, tr, ready, queue):
+            self.assertIsNone(tr)
+            self.assertEqual(fence.data['state'], 'local')
+            return fence.data['fallback_reason']['code']
+        with patch.object(d, 'produce', side_effect=mac) as renderer:
+            self.assertEqual(d.render(self.args, self.fence, self.q), code)
+            renderer.assert_called_once()
+
+    def test_invalid_parity_never_contacts_remote(self):
+        with patch.object(MockTransport, 'probe', side_effect=AssertionError):
+            self.fallback('invalid_parity')
+            for changes in [{'expires_at_bj': d.bj(time.time() - 10)}, {'benchmark_ssim_min': .96999},
+                            {'benchmark_passed': 1}, {'machine_name': 'other'}, {'font_hashes': {'a.ttf': 'a' * 64}},
+                            {'font_hashes': dict.fromkeys(d.FONTS, 'x' * 64)}, {'data_root': 'C:\\temp'}]:
+                with self.subTest(changes=changes):
+                    d.save(self.parity, {**parity(), **changes})
+                    self.fallback('invalid_parity')
+
+    def test_timeout_and_unhealthy_before_dispatch(self):
+        d.save(self.parity, parity())
+        self.assertTrue(d.health(self.parity)[0]['windows_ready'])
+        for exc in [subprocess.TimeoutExpired('secret', 9), ConnectionError('offline')]:
+            with patch.object(MockTransport, 'probe', side_effect=exc):
+                start = time.monotonic()
+                self.fallback('windows_offline')
+                self.assertLess(time.monotonic() - start, 10)
+        for key, value in [('node', 23), ('browser', False), ('writable', False), ('free_bytes', (20 << 30) - 1), ('clock_ms', 0)]:
+            with patch.object(MockTransport, 'probe', return_value={**self.tr.probe({}), key: value}):
+                self.fallback('unhealthy')
+
+    def test_partial_upload_resumes_by_content(self):
+        package = self.root / 'package'
+        package.mkdir()
+        for name in ('a', 'b'):
+            (package / name).write_text(name)
+        (package / 'manifest.sha256').write_text(''.join(f'{digest(package / name)}  {name}\n' for name in ('a', 'b')))
+        copy = shutil.copyfile
+        def drop(src, dst):
+            if src.name == 'b':
+                dst.write_text('partial')
+                raise ConnectionError()
+            return copy(src, dst)
+        with patch.object(shutil, 'copyfile', side_effect=drop), self.assertRaises(ConnectionError):
+            self.tr.push(package)
+        self.assertFalse((self.tr.dir / 'b').exists())
+        self.assertEqual(self.tr.push(package), ['b'])
+        self.assertEqual(self.tr.push(package), [])
+        (self.tr.dir / 'a').write_text('!')
+        self.assertEqual(self.tr.push(package), ['a'])
+
+    def test_heartbeat_loss_waits_for_receipt_or_safe_expiry_before_local(self):
+        d.save(self.parity, parity())
+        for ack in (True, False):
+            with self.subTest(ack=ack):
+                fence = self.fence
+                old = {}
+                def render(args, f, tr, ready, queue):
+                    if tr:
+                        tr.bind('job')
+                        f.grant(tr, 0)
+                        old.update(f.data)
+                        tr.status = Mock(return_value={**old, 'state': 'stopped', 'epoch': old['epoch'] - 1})
+                        try:
+                            d.monitor(f, tr, {'segments': [[0, 29]]}, Mock(), queue)
+                        except TimeoutError:
+                            if ack:
+                                tr.status.return_value = {**old, 'state': 'stopped'}
+                            else:
+                                tr.status.side_effect = ConnectionError('lost')
+                            raise
+                    self.assertEqual(f.data['epoch'], old['epoch'] + 1)
+                    self.assertFalse(f.matches(old))
+                    self.assertEqual(f.data['proof'], 'stop_ack' if ack else 'lease_expired')
+                    self.assertEqual(f.data['host'], 'mac')
+                    if not ack:
+                        self.assertGreaterEqual(time.time(), d.safe_after(old))
+                with patch.object(d, 'HEARTBEAT_TIMEOUT', -1), patch.object(d, 'LEASE', .08), patch.object(d, 'SAFETY', .04), \
+                     patch.object(d, 'produce', side_effect=render), patch.object(d, 'health', return_value=({'fallback_reason': None, 'transport': 'mock'}, self.tr)):
+                    d.render(self.args, fence, self.q)
+                self.assertEqual(d.load(self.tr.dir / 'CANCEL'), old['token'])
+
+    def test_cancel_and_lost_grant_are_fenced(self):
+        f = self.fence
+        f.begin()
+        f.write('preparing', transport='mock')
+        with patch.object(self.tr, 'control', side_effect=ConnectionError), self.assertRaises(ConnectionError):
+            f.grant(self.tr, 0)
+        self.assertGreater(d.safe_after(d.load(f.path)), time.time())
+        with patch.object(d, 'MockTransport', return_value=self.tr):
+            f.cancel()
+        self.assertTrue(d.load(f.path)['cancelled'])
+        self.assertEqual(d.load(self.tr.dir / 'CANCEL'), f.data['token'])
+        with self.assertRaises(d.Cancelled):
+            f.grant(self.tr, 1)
+
+    def test_dispatcher_crash_keeps_queue_guard_until_safe(self):
+        f = self.fence
+        f.begin()
+        f.grant(self.tr, 0)
+        with patch.object(d.sys, 'stdin', io.StringIO('')), patch.object(d.sys, 'stdout', io.StringIO()) as out, \
+             patch.object(d.time, 'sleep') as wait:
+            d.guard(f.path)
+            self.assertEqual(out.getvalue(), 'failed 1\n')
+            self.assertGreater(wait.call_args.args[0], d.LEASE + d.SAFETY - 1)
+
+
+class RenderTests(DispatchCase):
+    def test_dual_directory_real_v11_and_resume(self):
+        media = Path(os.getenv('RAYCHUI_MEDIA_ROOT', '/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media'))
+        d.save(self.parity, parity())
+        out = self.root / 'final.mp4'
+        env = {**os.environ, 'RAYCHUI_MEDIA_ROOT': str(media), 'RAYCHUI_TMP': str(self.root), 'TMPDIR': str(self.root),
+               'RAYCHUI_RENDER_SEGMENT_FRAMES': '60'}
+        cmd = [d.TOOLS / 'render-dispatch/render-dispatch', 'render', '--data', d.STAGE / 'fixtures/v11',
+               '--assets', media / 'reference/v11/assets', '--out', out, '--parity-file', self.parity, '--json',
+               '--job-id', 'smoke-local', '--frames', '0-179']
+        remote = self.root / 'render-dispatch-mock/smoke-local'
+        for attempt in range(2):
+            result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=180)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertIsNone(report['fallback_reason'], report)
+            receipt = d.load(self.root / 'finish-receipt.json')
+            self.assertEqual((receipt['width'], receipt['height'], receipt['fps'], receipt['frames']), (1280, 720, 60, 180))
+            self.assertTrue(receipt['audio'])
+            self.assertEqual(digest(out), receipt['sha256'])
+            self.assertFalse(list(remote.rglob('*.wav')))
+            self.assertFalse(list(remote.rglob('*.mp3')))
+            self.assertFalse(any(p.is_symlink() for p in remote.rglob('*')))
+            first, middle, last = (remote / f'seg-{n}-{n+59}.mp4' for n in (0, 60, 120))
+            if attempt == 0:
+                saved = first.stat().st_mtime_ns
+                middle.unlink()
+                last.write_bytes(b'corrupt')
+            else:
+                self.assertEqual(first.stat().st_mtime_ns, saved)
+                self.assertEqual(digest(middle), receipt['parts'][1]['sha256'])
+                self.assertEqual(digest(last), receipt['parts'][2]['sha256'])
+        streams = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', out]))['streams']
+        self.assertEqual([s['codec_name'] for s in streams], ['h264', 'aac'])
+        self.assertEqual((streams[0]['nb_frames'], streams[0]['r_frame_rate']), ('180', '60/1'))
+        # A one-segment grant is not permission to start the next one.
+        middle.unlink()
+        ready = d.load(remote / 'READY')
+        d.save(remote / 'READY', {**ready, 'lease_expires_at': d.bj(time.time() + 2), 'segment': 0})
+        stopped = subprocess.run(['node', remote / 'remote-agent.ts', remote, ready['token']], env={**env, 'NODE_PATH': str(d.STAGE / 'node_modules')}, timeout=10)
+        self.assertNotEqual(stopped.returncode, 0)
+        self.assertEqual(d.load(remote / 'status.json')['state'], 'stopped')
+        self.assertFalse(middle.exists())
+
+
+if __name__ == '__main__':
+    unittest.main()
