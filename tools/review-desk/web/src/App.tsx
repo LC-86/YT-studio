@@ -21,6 +21,7 @@ import { clampFrame, frameSeekTime, frameToSeconds, secondsToFrame } from "./fra
 interface VideoInfo {
   /** 这次打开的审片上下文标识：提交去哪里只由它决定。每次打开都是新的。 */
   contextId: string;
+  audioCompareId?: string;
   sha256: string;
   fps: number;
   fpsRational: string;
@@ -151,7 +152,8 @@ export function App() {
           load(async () => {
             const res = await openRegistration(item.id);
             const body = await res.json();
-            // 把 {video, registration} 还原成和手动打开一样的响应：成功时只取视频信息
+            // 只带本次登记的标识，不把磁盘路径用作 iframe URL。
+            if (res.ok && body.registration?.audioCompareHtmlPath) body.video.audioCompareId = item.id;
             return new Response(JSON.stringify(res.ok ? body.video : body), { status: res.status });
           }, item.ticket)
         }
@@ -215,6 +217,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
   const target = useRef(0); // 逐帧操作的目标帧，连续按键时以它为准
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [listening, setListening] = useState(false);
   const [speed, setSpeed] = useState(1);
   const { fps, frameCount, sha256, contextId } = info;
 
@@ -568,6 +571,15 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
           {info.vcodec} + {info.acodec}，{info.width}×{info.height}
         </dd>
       </dl>
+      {info.audioCompareId && (
+        <section>
+          <button aria-expanded={listening} onClick={() => { pause(); setListening(!listening); }}>
+            {listening ? "收起声音对比页" : "声音对比页"}
+          </button>
+          {listening && <iframe title="声音对比页" sandbox="allow-scripts" width="100%" height="560"
+            src={`/api/registrations/${info.audioCompareId}/audio-compare/compare.html`} />}
+        </section>
+      )}
       <div className="workspace">
         <div className="main">
           <div className="stage" ref={stage} style={{ aspectRatio: `${info.width} / ${info.height}`, width: `min(100%, calc(68vh * ${info.width} / ${info.height}))` }}>
@@ -576,7 +588,7 @@ function Player({ info, onSubmitted, onDeliveryChange }: { info: VideoInfo; onSu
               data-testid="video"
               src={`/api/videos/${info.sha256}/stream`}
               preload="auto"
-              onPlay={() => setPlaying(true)}
+              onPlay={() => { setListening(false); setPlaying(true); }}
               onPause={() => {
                 setPlaying(false);
                 syncFromVideo();

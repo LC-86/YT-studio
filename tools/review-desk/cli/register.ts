@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-const USAGE = `用法：npm run register -- --video <视频绝对路径> --ticket <验收票号> --record-dir <记录目录> --repo <仓库检出路径> [--word-timing <逐词时间表路径>] [--episode-data <本期数据目录>] [--context-index <上下文索引.json>]
+const USAGE = `用法：npm run register -- --video <视频绝对路径> --ticket <验收票号> --record-dir <记录目录> --repo <仓库检出路径> [--word-timing <逐词时间表路径>] [--episode-data <本期数据目录>] [--context-index <上下文索引.json>] [--audio-compare <compare.html>]
        [--previous-record <上一份验收意见的记录文件> [--previous-record <另一份>…] --responses <回应文件.json>] [--server <地址>]
 
   --video        成片 MP4 的绝对路径（必须是 H.264 + AAC）
@@ -14,6 +14,7 @@ const USAGE = `用法：npm run register -- --video <视频绝对路径> --ticke
   --word-timing  逐词时间表路径，可不填
   --episode-data 本期数据目录（里面有底座格式的 words.json，必须在 --repo 之内）。带了才开放主编直接改动；
                  没带 --word-timing 时时间表就用其中的 words.json。可不填
+  --audio-compare  可选：运行态目录下的声音对比页 compare.html。
   --context-index  上下文索引文件，可不填；带了，每条标注自动附上那一刻画面里有什么。
                  由频道层命令生成：cd channels/raychui/stage && npm run review-context -- --data <数据目录> --out <索引.json>
   --previous-record  返修版本：上一份验收意见的记录文件（review-….json）的路径。同一版本有多份意见（主编补充提交过）时
@@ -43,6 +44,7 @@ try {
       "word-timing": { type: "string" },
       "episode-data": { type: "string" },
       "context-index": { type: "string" },
+      "audio-compare": { type: "string" },
       "previous-record": { type: "string", multiple: true },
       responses: { type: "string" },
       server: { type: "string" },
@@ -84,6 +86,7 @@ try {
       wordTimingPath: abs(values!["word-timing"]),
       episodeDataDir: abs(values!["episode-data"]),
       contextIndexPath: abs(values!["context-index"]),
+      audioCompareHtmlPath: abs(values!["audio-compare"]),
       previousRecordPaths: previousRecords.length > 0 ? previousRecords.map((p) => abs(p)) : undefined,
       responses,
     }),

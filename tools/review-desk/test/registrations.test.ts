@@ -59,6 +59,55 @@ async function boot() {
   return { call, register, list, restart, open,  stateDir, repo, videoDir, videoPath, recordDir, sha, note, submit, url: () => s.url };
 }
 
+describe("声音对比页", () => {
+  it("只读提供登记的 HTML 和音频，支持拖动、尾段、HEAD 和越界 Range", async () => {
+    const t = await boot();
+    const audioCompareHtmlPath = join(t.videoDir, "compare.html");
+    mkdirSync(join(t.videoDir, "clips"));
+    writeFileSync(audioCompareHtmlPath, "<h1>试听</h1>");
+    writeFileSync(join(t.videoDir, "clips/sample.wav"), "RIFFabcdef");
+    const reg = await (await t.register({ audioCompareHtmlPath })).json();
+    expect(reg.audioCompareHtmlPath).toBe(audioCompareHtmlPath);
+    const base = `${t.url()}/api/registrations/${reg.id}/audio-compare/`;
+    const page = await fetch(base + "compare.html");
+    expect(page.status).toBe(200);
+    expect(page.headers.get("content-security-policy")).toContain("sandbox allow-scripts");
+    expect(await page.text()).toBe("<h1>试听</h1>");
+    const clip = base + "clips/sample.wav";
+    const res = await fetch(clip, { headers: { range: "bytes=2-5" } });
+    expect(res.status).toBe(206);
+    expect(res.headers.get("content-range")).toBe("bytes 2-5/10");
+    expect(res.headers.get("accept-ranges")).toBe("bytes");
+    expect(res.headers.get("content-type")).toBe("audio/wav");
+    expect(await res.text()).toBe("FFab");
+    expect(await (await fetch(clip, { headers: { range: "bytes=-2" } })).text()).toBe("ef");
+    expect((await fetch(clip, { method: "HEAD" })).headers.get("content-length")).toBe("10");
+    expect((await fetch(clip, { headers: { range: "bytes=11-" } })).status).toBe(416);
+    expect((await t.call("POST", `/api/registrations/${reg.id}/audio-compare/compare.html`)).status).toBe(404);
+  });
+
+  it("拒绝越界登记、穿越、未登记 ID、非音频、登记后换软链", async () => {
+    const t = await boot();
+    const audioCompareHtmlPath = join(t.videoDir, "compare.html");
+    writeFileSync(audioCompareHtmlPath, "ok");
+    for (const path of ["/etc/compare.html", `${t.videoDir}/../compare.html`, t.videoPath])
+      expect((await t.register({ audioCompareHtmlPath: path })).status).toBe(403);
+    const reg = await (await t.register({ audioCompareHtmlPath })).json();
+    const base = `${t.url()}/api/registrations/${reg.id}/audio-compare/`;
+    expect((await fetch(base.replace(reg.id, "reg-99-000000000000") + "compare.html")).status).toBe(404);
+    for (const file of ["../../secret", "clips/..%2f..%2fsecret.wav", "clips/a.txt", "clips/b.html", "other.mp4"])
+      expect([403, 404]).toContain((await fetch(base + file)).status);
+    writeFileSync(join(t.repo, "secret.wav"), "secret");
+    symlinkSync(t.repo, join(t.videoDir, "clips"));
+    expect((await fetch(base + "clips/secret.wav")).status).toBe(403);
+    const second = join(t.repo, "compare.html");
+    symlinkSync(audioCompareHtmlPath, second);
+    expect((await t.register({ audioCompareHtmlPath: second })).status).toBe(403);
+    await t.register();
+    expect((await fetch(base + "compare.html")).status).toBe(404);
+  });
+});
+
 describe("登记待审版本", () => {
   it("撤销指定待审版本后保留历史，重试和重启仍只隐藏这一条", async () => {
     const t = await boot();

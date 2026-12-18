@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { startServer, type RunningServer } from "../server/app.ts";
 import { makeVideo, tempDir } from "../test/fixtures.ts";
@@ -56,6 +56,26 @@ test("首页待审列表：没有登记时有提示；登记后出现并显示�
   await expect(page.getByTestId("pending-ticket")).toHaveText("验收票 #19");
   await expect(page.getByTestId("path-input")).toBeVisible();
   await expect(page.getByTestId("pick-file")).toHaveCount(1);
+});
+
+test("声音面板可以解码试听，收起后画审帧位置不变", async ({ page }) => {
+  const audioCompareHtmlPath = join(videoDir, "compare.html");
+  mkdirSync(join(videoDir, "clips"));
+  execFileSync("ffmpeg", ["-v", "error", "-i", video, "-vn", "-t", "2", join(videoDir, "clips/one.wav")]);
+  writeFileSync(audioCompareHtmlPath, '<audio controls muted src="clips/one.wav"></audio>');
+  expect((await register(19, { audioCompareHtmlPath })).status).toBe(201);
+  await page.goto(server.url);
+  await page.getByTestId("pending-open").click();
+  await expect(page.getByTestId("frame")).toHaveText("0");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("frame")).toHaveText("1");
+  await page.getByRole("button", { name: "声音对比页" }).click();
+  const audio = page.frameLocator('iframe[title="声音对比页"]').locator("audio");
+  await audio.evaluate((el: HTMLAudioElement) => el.play());
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "收起声音对比页" }).click();
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect(page.getByTestId("frame")).toHaveText("1");
 });
 
 test("从列表进入审片，提交后记录在登记的记录目录且带票号，该版本从列表消失", async ({ page }) => {

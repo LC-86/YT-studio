@@ -1,3 +1,4 @@
+import { serveAudio } from "../audio-compare.ts";
 import { readJson, sendJson } from "../http.ts";
 import { MediaError } from "../media.ts";
 import type { Route } from "./context.ts";
@@ -16,6 +17,14 @@ export const registrationRoutes: Route = async (ctx, req, res, url) => {
       return true;
     }
     return false;
+  }
+  const audio = /^\/api\/registrations\/(reg-\d+-[a-f0-9]{12})\/audio-compare\/(.+)$/.exec(path);
+  if (audio && (req.method === "GET" || req.method === "HEAD")) {
+    const reg = ctx.registrations.get(audio[1]);
+    if (!reg?.audioCompareHtmlPath || ctx.registrations.view(reg).status === "withdrawn")
+      throw new MediaError("audio_not_found", "未登记声音对比页", 404);
+    serveAudio(req, res, reg.audioCompareHtmlPath, audio[2]);
+    return true;
   }
   const withdraw = /^\/api\/registrations\/(reg-\d+-[a-f0-9]{12})\/withdraw$/.exec(path);
   if (withdraw && req.method === "POST") {

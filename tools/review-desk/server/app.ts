@@ -186,6 +186,10 @@ async function start(opts: ServerOptions, stateDir: string, lock: StateLock): Pr
   const server = createServer(async (req, res) => {
     try {
       guardRequest(req, listenPort);
+      // URL 会折叠 ../ 和 %2e%2e，先拒绝静态试听路径中的转义和点段。
+      const raw = (req.url ?? "/").split("?")[0];
+      if (raw.includes("/audio-compare/") && /%|\\|\/\.\.?($|\/)/.test(raw))
+        throw new MediaError("invalid_audio_path", "非法试听路径", 403);
       const url = new URL(req.url ?? "/", "http://localhost");
       const path = url.pathname;
       if (path === "/api/health") return sendJson(res, 200, { ok: true });

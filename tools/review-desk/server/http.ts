@@ -1,4 +1,4 @@
-import { createReadStream, statSync } from "node:fs";
+import { closeSync, createReadStream, fstatSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { MediaError } from "./media.ts";
 
@@ -22,7 +22,12 @@ export async function readJson(req: IncomingMessage): Promise<Record<string, unk
 }
 
 export function streamVideo(req: IncomingMessage, res: ServerResponse, path: string) {
-  const size = statSync(path).size;
+  return streamFile(req, res, path, "video/mp4");
+}
+
+/** 传入 fd 时接管其所有权，校验过的文件不再按路径二次打开。 */
+export function streamFile(req: IncomingMessage, res: ServerResponse, path: string, mime: string, fd?: number) {
+  const size = (fd === undefined ? statSync(path) : fstatSync(fd)).size;
   const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
   let start = 0;
   let end = size - 1;
@@ -34,18 +39,24 @@ export function streamVideo(req: IncomingMessage, res: ServerResponse, path: str
       if (range[2] !== "") end = Math.min(end, Number(range[2]));
     }
     if (start > end || start >= size) {
+      if (fd !== undefined) closeSync(fd);
       res.writeHead(416, { "content-range": `bytes */${size}` });
       return res.end();
     }
     res.writeHead(206, {
-      "content-type": "video/mp4",
+      "content-type": mime,
       "accept-ranges": "bytes",
       "content-range": `bytes ${start}-${end}/${size}`,
       "content-length": end - start + 1,
     });
   } else {
-    res.writeHead(200, { "content-type": "video/mp4", "accept-ranges": "bytes", "content-length": size });
+    res.writeHead(200, { "content-type": mime, "accept-ranges": "bytes", "content-length": size });
   }
-  if (req.method === "HEAD") return res.end();
-  createReadStream(path, { start, end }).pipe(res);
+  if (req.method === "HEAD" || !size) {
+    if (fd !== undefined) closeSync(fd);
+    return res.end();
+  }
+  const stream = createReadStream(path, { start, end, fd });
+  res.on("close", () => stream.destroy());
+  stream.on("error", (err) => res.destroy(err)).pipe(res);
 }

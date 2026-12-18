@@ -25,6 +25,14 @@ def main(argv=None) -> None:
     sub.add_parser("baseline", help="频道画面基线，见 check baseline --help")
     from .redlines import arguments
     arguments(sub.add_parser("redlines", help="七项画面红线，输出 raychui.redlines.v1 JSON"))
+    sound = sub.add_parser("sound", help="声音五项硬检与静态试听页", description="以 --narration 为默认输入目录；英文稿空行分段，picks.json 必须覆盖正文。")
+    for name, label in {
+        'narration': '母带、picks.json、synth-copy.txt 与录音脚本目录', 'script': '英文配音稿.txt / voiceover.txt',
+        'words': '逐词表 words.json', 'route': '含片尾起点的 route.json', 'film': '成片或含片尾的音轨',
+        'page': '静态试听页路径（compare.html）', 'ref-film': '参考成片', 'report': '写入 sound.json 的目录',
+        'scripts': '额外检查的配音脚本目录', 'takes': '原条 WAV 目录', 'mapping': '口播拼写映射表.md',
+    }.items():
+        sound.add_argument('--' + name, type=Path, help=label)
     names = sub.add_parser("names", help="检查本期对外文字和数据是否含源视频作者信息")
     names.add_argument("--episode", required=True, type=Path, help="期目录")
 
@@ -65,6 +73,9 @@ def main(argv=None) -> None:
         if a.cmd == "redlines":
             from .redlines import run
             sys.exit(run(a, ap))
+        if a.cmd == 'sound':
+            from .sound import main as check_sound
+            sys.exit(check_sound(a))
         if a.cmd == "material":
             from .material import inspect
             try:

@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { checkAudioPage } from "./audio-compare.ts";
 import { checkEpisodeData, episodePaths, readWords } from "./edits.ts";
 import { contextIndexProblem, type ContextIndex } from "./frame-context.ts";
 import { inspectVideo, MediaError } from "./media.ts";
@@ -24,6 +25,7 @@ export interface Registration {
   recordDir: string;
   repoPath: string;
   wordTimingPath: string | null;
+  audioCompareHtmlPath?: string;
   /** 本期数据目录（里面有 words.json）；带了才开放直接改动。 */
   episodeDataDir: string | null;
   /** 登记时带的上下文索引文件；内容已拷进状态目录 context-index/<登记标识>.json，原文件删了不影响。 */
@@ -139,6 +141,7 @@ export class RegistrationStore {
         ? episodeDataDir && episodePaths(episodeDataDir).words
         : parseAbsolute(input.wordTimingPath, "wordTimingPath", "逐词时间表位置");
 
+    const audioCompareHtmlPath = input.audioCompareHtmlPath == null ? undefined : checkAudioPage(input.audioCompareHtmlPath);
     const contextIndexPath =
       input.contextIndexPath === undefined || input.contextIndexPath === null ? null : parseAbsolute(input.contextIndexPath, "contextIndexPath", "上下文索引文件");
 
@@ -180,6 +183,7 @@ export class RegistrationStore {
       recordDir,
       repoPath,
       wordTimingPath,
+      ...(audioCompareHtmlPath && { audioCompareHtmlPath }),
       episodeDataDir,
       contextIndexPath,
       previousReviewId,
