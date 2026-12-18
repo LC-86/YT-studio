@@ -1,0 +1,7 @@
+[
+  {"ui":[{"families":["Permanent Marker"],"weight":400}]},
+  {"demo":[{"families":["Arial"],"weight":400}]},
+  {"ui":[{"families":["Inter","Times New Roman"],"weight":400}]},
+  {"demo":[{"families":["Kalam"],"weight":400}]},
+  {"unmarked":[{"families":["Menlo"],"weight":400}]}
+]

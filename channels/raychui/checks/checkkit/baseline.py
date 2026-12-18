@@ -179,7 +179,7 @@ def focus_radius(x, y, width, height):
     return float(np.hypot((x - width / 2) / (width / 2), (y - height / 2) / (height / 2)))
 
 
-def opening_metrics(ep, t0):
+def opening_metrics(ep, t0, *, blocks=None):
     from checkkit.episode import eval_track
     from checkkit.reveals import _own_visible
 
@@ -231,17 +231,44 @@ def opening_metrics(ep, t0):
                 names.append(f"{el.get('id', '?')}×{n}")
                 px = span(el) * zoom
                 height = h * zoom * num(el.get("scale"), 1.0)
+                left, top = (x0 - v0[0]) * zoom, (y0 - v0[1]) * zoom
+                center = focus_radius(left + px / 2, top + height / 2, ep.frame_w, ep.frame_h)
+                # Intrinsic group height is only known after rendering.
+                if el.get("children") and el.get("height") is None:
+                    center = None
+                if blocks is not None and (el["type"] != "group" or el.get("children") or el.get("background")):
+                    x, y = max(0, left), max(0, top)
+                    visible_w, visible_h = min(ep.frame_w, left + px) - x, min(ep.frame_h, top + height) - y
+                    if min(visible_w, visible_h) > 0:
+                        blocks.append((visible_w * visible_h, [x, y, visible_w, visible_h], center, el.get("id", el["type"])))
                 if px * height > area:
                     area = px * height
-                    radius = focus_radius((x0 - v0[0]) * zoom + px / 2,
-                                          (y0 - v0[1]) * zoom + height / 2,
-                                          ep.frame_w, ep.frame_h)
-                    # Intrinsic group height is only known after rendering.
-                    if el.get("children") and el.get("height") is None:
-                        radius = None
+                    radius = center
                 if px > focus_px:
                     focus_px, focus_id = px, el.get("id", "?")
     return count, names, focus_px, focus_id, radius, v0, zoom
+
+
+def opening_hero(ep):
+    """RL4：用首帧可见面积排名。叠在同一位置的底衬与内容卡算一块，不把底影当第二主角。"""
+    from .episode import rect_overlap
+
+    blocks = []
+    opening_metrics(ep, 0, blocks=blocks)
+    if not blocks:
+        return "RL4_NO_HERO", None, "首帧没有可见内容"
+    blocks.sort(key=lambda b: b[0], reverse=True)
+    area, box, center, name = blocks[0]
+    x, y, w, h = box
+    for other, (a, b, width, height), _, second in blocks[1:]:
+        if area >= 1.5 * other:
+            break
+        overlap = rect_overlap((x, y, x + w, y + h), (a, b, a + width, b + height))
+        if overlap < .85 * other:
+            return "RL4_TWIN_HERO", box, f"{name} / {second} 面积比 {area / other:.3f} < 1.5"
+    if w < ep.frame_w * FIRST_FRAME_FOCUS_MIN or (center is not None and center > STRUCT_FOCUS_R):
+        return "RL4_NO_HERO", box, f"{name} 宽 {w / ep.frame_w:.1%}，中心距 {center}"
+    return None
 
 
 def cmd_first_frame(a) -> dict:

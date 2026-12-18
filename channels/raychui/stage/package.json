@@ -26,7 +26,8 @@
   },
   "scripts": {
     "schema": "tsx scripts/schema.ts",
-    "typecheck": "tsc",
+    "font-zones": "tsx scripts/font-zones.ts",
+    "typecheck": "tsc && npm run --silent font-zones -- --check",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "where": "tsx scripts/where.ts",

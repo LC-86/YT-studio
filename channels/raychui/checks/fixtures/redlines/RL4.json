@@ -1,0 +1,4 @@
+[
+  {"type":"image","id":"left","x":200,"y":200,"width":400,"height":320,"src":"card.png"},
+  {"type":"image","id":"right","x":680,"y":200,"width":400,"height":320,"src":"card.png"}
+]

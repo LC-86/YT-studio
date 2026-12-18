@@ -1,0 +1,5 @@
+<svg width="360" height="180" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none">
+  <rect x="10" y="10" width="320" height="150"/>
+  <path d="M10 80 H330 M170 10 V160"/>
+  <path d="M20 30 H120 L110 20 M120 30 L110 40" stroke-dasharray="6,4"/>
+</svg>

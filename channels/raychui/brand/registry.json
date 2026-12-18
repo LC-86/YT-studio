@@ -1,0 +1,36 @@
+{
+  "schema": "raychui.brand.registry.v1",
+  "policy": "仅登记官方原件。手绘 stickers.py、单色几何底加字母等替代标记均不合格。来源记录：大文件库 repackage/20261207/logos/卡15B-来源.md。",
+  "brands": [
+    {
+      "brand_id": "github",
+      "display_name": "GitHub",
+      "source_url": "https://brand.github.com/GitHub_Logos.zip",
+      "source_file": "GitHub_Invertocat_Black.png",
+      "media_path": "repackage/20261207/logos/github.png",
+      "sha256": "2a2f5cbcc74c7fa83c40127dd8b0e42c23f1157131aebe28492aa1ac27bbdc6d",
+      "allowed_variants": ["original", "scaled"],
+      "min_screen_height_px": 56
+    },
+    {
+      "brand_id": "claude",
+      "display_name": "Claude",
+      "source_url": "https://www.anthropic.com/press-kit",
+      "source_file": "Claude Spark - Clay.png",
+      "media_path": "repackage/20261207/logos/claude.png",
+      "sha256": "c7d8415b1edba67e5337d3684b480b563826f07be9e28e10ccc14bf92037ef6d",
+      "allowed_variants": ["original", "scaled"],
+      "min_screen_height_px": 56
+    },
+    {
+      "brand_id": "openai",
+      "display_name": "OpenAI",
+      "source_url": "https://cdn.openai.com/brand/openai-logos.zip",
+      "source_file": "OAI_OpenAI-Blossom_Black.png",
+      "media_path": "repackage/20261207/logos/openai.png",
+      "sha256": "9897fc6c24e0dfb8cb81c287f456d7a01a5861066d7f3f93d2392e4e1c9eff38",
+      "allowed_variants": ["original", "scaled"],
+      "min_screen_height_px": 56
+    }
+  ]
+}

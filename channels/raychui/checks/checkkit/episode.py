@@ -200,7 +200,12 @@ class Episode:
             return np.array(self.zig_library["feet"], dtype=float)
         if kind != "sequence":
             raise ValueError(f"检查工具还不认识小炸来源 kind={kind!r}，只认 sequence、library")
-        path = zig["path"]
+        return self.path_feet
+
+    @cached_property
+    def path_feet(self) -> np.ndarray:
+        """路线脚底点。动作库仅在走路和收脚段内与路线插值有差异（底座 zigPlan.ts）。"""
+        path = self.route["zig"]["path"]
         return np.array([[sample_keys(path, t, "x"), sample_keys(path, t, "y")] for t in self.times])
 
     @cached_property

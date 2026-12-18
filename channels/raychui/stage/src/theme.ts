@@ -32,20 +32,31 @@ export const PALETTE = {
 
 export const resolveColor = (c: string): string => (c in PALETTE ? PALETTE[c as keyof typeof PALETTE] : c);
 
+/** 字体分区的唯一真源。改后运行 npm run font-zones，同步给素材审计和 Python 硬检。 */
+export const FONT_ZONES = {
+  demo_title: ["Permanent Marker", "Anton"],
+  demo_note: ["Kalam"],
+  demo_note_weight: 700,
+  caption_tape: ["Caveat"],
+  ui_chrome: ["SF Pro", "SF Pro Text", "SF Pro Display", "SF Mono", "Inter", "JetBrains Mono", "Menlo",
+    "Consolas", "Helvetica Neue", "Helvetica", "Arial", "system-ui", "sans-serif", "monospace",
+    ".AppleSystemUIFont", "Arial Unicode MS", "Courier New"],
+} as const;
+
 /** 数据里的字体名 → CSS 字体族与默认字重（hand 只有 700 一档） */
 export const FONTS = {
-  marker: {family: "Permanent Marker", weight: undefined},
-  hand: {family: "Kalam", weight: 700},
-  caption: {family: "Caveat", weight: undefined},
+  marker: {family: FONT_ZONES.demo_title[0], weight: undefined},
+  hand: {family: FONT_ZONES.demo_note[0], weight: FONT_ZONES.demo_note_weight},
+  caption: {family: FONT_ZONES.caption_tape[0], weight: undefined},
 } as const;
 
 /** 字体文件，位于频道大文件库 stage/fonts/ */
 export const FONT_FACES = [
-  {file: "fonts/Anton-Regular.ttf", family: "Anton", weight: "400"},
-  {file: "fonts/PermanentMarker-Regular.ttf", family: "Permanent Marker", weight: "400"},
-  {file: "fonts/Kalam-Bold.ttf", family: "Kalam", weight: "700"},
-  {file: "fonts/Caveat-SemiBold.ttf", family: "Caveat", weight: "600"},
-  {file: "fonts/Caveat-Bold.ttf", family: "Caveat", weight: "700"},
+  {file: "fonts/Anton-Regular.ttf", family: FONT_ZONES.demo_title[1], weight: "400"},
+  {file: "fonts/PermanentMarker-Regular.ttf", family: FONTS.marker.family, weight: "400"},
+  {file: "fonts/Kalam-Bold.ttf", family: FONTS.hand.family, weight: String(FONTS.hand.weight)},
+  {file: "fonts/Caveat-SemiBold.ttf", family: FONTS.caption.family, weight: "600"},
+  {file: "fonts/Caveat-Bold.ttf", family: FONTS.caption.family, weight: "700"},
 ] as const;
 
 /**
@@ -60,7 +71,7 @@ export const CAPTION = {
   maxWidth: 1100,
   maxWidthMargin: 40,
   rotateDeg: 1.4,
-  font: "Caveat",
+  font: FONTS.caption.family,
   size: 44,
   lineHeight: 1.16,
   weightUnsaid: 600,

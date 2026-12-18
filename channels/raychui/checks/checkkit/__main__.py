@@ -23,6 +23,8 @@ def main(argv=None) -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("baseline", help="频道画面基线，见 check baseline --help")
+    from .redlines import arguments
+    arguments(sub.add_parser("redlines", help="七项画面红线，输出 raychui.redlines.v1 JSON"))
     names = sub.add_parser("names", help="检查本期对外文字和数据是否含源视频作者信息")
     names.add_argument("--episode", required=True, type=Path, help="期目录")
 
@@ -60,6 +62,9 @@ def main(argv=None) -> None:
 
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "redlines":
+            from .redlines import run
+            sys.exit(run(a, ap))
         if a.cmd == "material":
             from .material import inspect
             try:

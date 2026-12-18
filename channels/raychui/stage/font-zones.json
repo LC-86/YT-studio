@@ -1,0 +1,32 @@
+{
+  "demo_title": [
+    "Permanent Marker",
+    "Anton"
+  ],
+  "demo_note": [
+    "Kalam"
+  ],
+  "demo_note_weight": 700,
+  "caption_tape": [
+    "Caveat"
+  ],
+  "ui_chrome": [
+    "SF Pro",
+    "SF Pro Text",
+    "SF Pro Display",
+    "SF Mono",
+    "Inter",
+    "JetBrains Mono",
+    "Menlo",
+    "Consolas",
+    "Helvetica Neue",
+    "Helvetica",
+    "Arial",
+    "system-ui",
+    "sans-serif",
+    "monospace",
+    ".AppleSystemUIFont",
+    "Arial Unicode MS",
+    "Courier New"
+  ]
+}

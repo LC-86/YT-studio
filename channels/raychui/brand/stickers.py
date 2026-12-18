@@ -1,4 +1,7 @@
-"""频道手绘标记。sticker(name, size) 返回带刀模白边和投影的透明 PIL 图，size 含留白。"""
+"""频道手绘装饰，不是官方品牌图标，不得登记进 registry.json 或用于通过 RL7。
+
+sticker(name, size) 返回带刀模白边和投影的透明 PIL 图，size 含留白。
+"""
 import math
 import random
 from PIL import Image, ImageDraw, ImageFilter
