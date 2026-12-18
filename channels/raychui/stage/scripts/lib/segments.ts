@@ -319,11 +319,15 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
   if (doneFrames) job.onProgress(doneFrames / total);
 
   // 浏览器由这里开关（每段各开一个：复用同一个时高负载下出过段与段之间连不上渲染服务）。进程被叫停时先关掉它：留下的浏览器 3 分钟后会被队列当成队列外渲染挡住后面的。
-  let browser: Awaited<ReturnType<typeof openBrowser>> | undefined;
-  const close = async () => {
-    const b = browser;
-    browser = undefined;
-    await b?.close({silent: true});
+  // 收到信号时可能正在启动下一段的 Chrome，或上一段还没关完。两种情况都要等到关完再退出。
+  let browser: ReturnType<typeof openBrowser> | undefined;
+  let closing = Promise.resolve();
+  const close = () => {
+    if (browser) {
+      closing = browser.then((b) => b.close({silent: true}), () => {});
+      browser = undefined;
+    }
+    return closing;
   };
   const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
   let stopping = false;
@@ -337,7 +341,11 @@ export const renderSegments = async (job: SegmentJob): Promise<void> => {
   for (const s of signals) process.on(s, onSignal);
   const open = async () => {
     await close();
-    return (browser = await openBrowser("chrome", browserOptions));
+    if (stopping) throw new Error("渲染已叫停");
+    browser = openBrowser("chrome", browserOptions);
+    const opened = await browser;
+    if (stopping) throw new Error("渲染已叫停");
+    return opened;
   };
 
   /** 让出位置等续渲。回来后核对一遍：暂停期间段文件可能被别的任务清掉，素材也可能改了 */

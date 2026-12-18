@@ -1,13 +1,14 @@
 from contextlib import nullcontext
 from datetime import timedelta
 
-from . import candidates, gates, infra, outbox, publication, quality, review_bridge
+from . import candidates, gates, infra, outbox, publication, quality, rendering, review_bridge
 from .store import (BLOCKED, DEFAULTS, PROTECTED, TERMINAL, Refused, blocked, check_slug, config, database,
                     episode, flush_files, tick_lock, timestamp, transaction, wip)
 
 LEASE_SECONDS = 300
 EXIT_CODES = {0: '成功或已关闭', 1: '运行错误', 2: '参数或契约错误', 3: 'MySSD 未挂载',
-              4: '锁冲突或禁止推进', 13: '返修', 14: '质检停机', 17: '授权失效，保留成片'}
+              4: '锁冲突或禁止推进', 13: '返修', 14: '质检停机或整片次数已满', 17: '授权失效，保留成片',
+              18: '频道不匹配', 19: '受保护期'}
 
 
 def describe():
@@ -22,6 +23,7 @@ def describe():
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
                           'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；blocked 不可自动推进',
                           'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
+                          'render': 'render <slug> --job-id <id> --host auto：自动领租、续租和归还；studio-b 每期至多两张整片票，换机不另占号',
                           'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
                           'gate': 'record 传本次输入 SHA-256 和落盘报告；13 按 rework_order.json 返修，14 仅 Leo 可 resume',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
@@ -108,7 +110,7 @@ def actions(db, now, health, disabled):
                 if row and timestamp(row['lease_expires_at_bj']) > now:
                     plan.update(kind='deterministic', action='wait_render_lease', job_id=row['job_id'])
                 else:
-                    plan.update(kind='deterministic', action='acquire_render_lease', host=health['render_host'])
+                    plan.update(kind='deterministic', action='render', host='auto', preferred_host=health['render_host'])
             if gate in quality.AUTOMATIC and ep['phase'] != 'REWORK':
                 plan.update(kind='deterministic', action='run_gate')
             if gate == 'covers':
@@ -204,13 +206,15 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
         with database(root, readonly=readonly) as db:
             health = infra.inspect(root, now)
-            if cmd in ('gate', 'publish', 'review') and (disabled or health['paused']):
+            if cmd in ('gate', 'publish', 'review', 'render') and (disabled or health['paused']):
                 raise Refused(4, 'DISABLED' if disabled else health['reason'])
             # 不在 SQLite 写事务中等待质检、工作台和 YouTube；叫停须能先落锁。
             if cmd == 'gate' and args.op == 'run':
                 result = gates.run(db, root, args, now)
                 flush_files(db, root)
                 return result
+            if cmd == 'render':
+                return rendering.render(db, root, args, now, lease)
             if cmd == 'publish':
                 return 0, publication.publish(db, root, args, now)
             if cmd == 'review':

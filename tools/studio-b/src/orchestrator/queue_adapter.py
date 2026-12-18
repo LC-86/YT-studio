@@ -5,19 +5,25 @@ import os
 from pathlib import Path
 import signal
 import subprocess
-from contextlib import suppress
+import tempfile
+from contextlib import nullcontext, suppress
 import time
 
 from .state import ROOT, Stop, guard
 
-from src.paths import REPO, SSD
+from src.paths import FLYWHEEL, REPO, SSD
 
 QUEUE = str(REPO / 'tools/render-queue/render-queue')
+DISPATCH = str(REPO / 'tools/render-dispatch/render-dispatch')
 STAGE = REPO / 'channels/raychui/stage'
 
 
 class Queue:
-    def __init__(self, root=ROOT, clock=time.monotonic, call=subprocess.check_output, media_root=None):
+    def __init__(self, root=ROOT, clock=time.monotonic, call=subprocess.check_output, media_root=None, *,
+                 host=None, job_id=None, parity_file=None, heartbeat=None):
+        self.host, self.job_id = host, job_id
+        self.parity_file = parity_file or FLYWHEEL / 'infra/windows-parity.json'
+        self.heartbeat, self.dispatch_result = heartbeat, None
         self.media_root = Path(media_root) if media_root is not None else Path(
             os.environ.get('RAYCHUI_MEDIA_ROOT') or REPO / 'samples/raychui/channel-media')
         self.root, self.clock, self.call = root, clock, call
@@ -62,10 +68,21 @@ class Queue:
             return 'resume'
 
     @staticmethod
-    def command(data, output, sample_seconds=None, *, zig_cache, assets=None):
+    def command(data, output, sample_seconds=None, *, zig_cache, assets=None, host=None, job_id=None, parity_file=None):
         if Path(zig_cache).resolve().is_relative_to(REPO.resolve()):
             raise ValueError('禁止写入现役仓库缓存')
         assets_dir = Path(assets) if assets is not None else Path(data) / 'assets'
+        # 整片只走一条路；dispatch 内部换机时沿用同一张队列票和本次占号。
+        if host is not None and sample_seconds is None:
+            if host not in ('auto', 'mac', 'windows'):
+                raise ValueError('无效渲染主机')
+            args = [DISPATCH, 'render', '--host', host, '--data', str(data), '--assets', str(assets_dir),
+                    '--out', str(output), '--zig-cache', str(zig_cache), '--json']
+            if job_id:
+                args.extend(['--job-id', job_id])
+            if parity_file:
+                args.extend(['--parity-file', str(parity_file)])
+            return args
         # npm render calls render-queue hold itself for >1800 frames.
         args = ['/usr/bin/caffeinate', '-dims', 'npm', 'run', 'render', '--',
                 '--data', str(data), '--out', str(output), '--assets', str(assets_dir), '--zig-cache', str(zig_cache)]
@@ -143,8 +160,10 @@ class Queue:
         cache = (Path(zig_cache) if zig_cache is not None else self.root / 'zig-cache' / slug).resolve()
         if self.root.resolve() not in cache.parents:
             raise ValueError('缓存必须位于隔离根下')
-        command = self.command(data, output, seconds, zig_cache=cache, assets=assets)
+        command = self.command(data, output, seconds, zig_cache=cache, assets=assets, host=self.host,
+                               job_id=self.job_id, parity_file=self.parity_file)
         full = seconds is None
+        dispatch = full and self.host is not None
         if full:
             rows = db.attempts(slug)
             if rows:
@@ -158,6 +177,8 @@ class Queue:
                 if len(rows) == 2:
                     db.reserve(slug, output)  # CHECK rejects even after a crash
         self.before_sample()
+        if dispatch and self.heartbeat:
+            self.heartbeat()
         output.parent.mkdir(parents=True, exist_ok=True)
         if output.exists():
             raise ValueError('拒绝覆盖已有视频')
@@ -168,20 +189,40 @@ class Queue:
         guard(self.root)
         cache.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, RAYCHUI_MEDIA_ROOT=str(self.media_root))
-        proc = subprocess.Popen(command, cwd=STAGE, env=env, start_new_session=True)
+        if dispatch:
+            env.pop('RENDER_QUEUE_TICKET', None)
+        with tempfile.TemporaryFile(dir=cache) if dispatch else nullcontext() as report:
+            options = {'stdout': report} if dispatch else {}
+            proc = subprocess.Popen(command, cwd=STAGE, env=env, start_new_session=True, **options)
+            code = self.wait(proc, db, slug, output, seconds, attempt if full else None)
+            if dispatch and code == 0:
+                report.seek(0)
+                self.dispatch_result = json.load(report)
+        guard(self.root)
+        if full:
+            status = self.sync(db, slug, db.attempts(slug)[-1])
+            if status != 'completed':
+                raise Stop(1, f'整片未完成，队列对账：{status}')
+        if code or not output.is_file():
+            raise Stop(1, f'渲染未交付：{code}')
+
+    def wait(self, proc, db, slug, output, seconds, attempt):
+        full = seconds is None
         ticket = None
         try:
-            last_poll = self.clock()
+            last_poll = last_beat = self.clock()
             while True:
                 if (self.root / 'DISABLED').exists():
                     raise Stop(0, '')
                 try:
-                    code = proc.wait(timeout=0.1)
-                    break
+                    return proc.wait(timeout=0.1)
                 except subprocess.TimeoutExpired:
                     if (self.root / 'DISABLED').exists():
                         raise Stop(0, '')
                     current = self.clock()
+                    if full and self.heartbeat and current - last_beat >= 30:
+                        self.heartbeat()
+                        last_beat = current
                     if current - last_poll < 60:
                         continue
                     last_poll = current
@@ -215,10 +256,3 @@ class Queue:
             finally:
                 self.terminate(proc)
             raise
-        guard(self.root)
-        if full:
-            status = self.sync(db, slug, db.attempts(slug)[-1])
-            if status != 'completed':
-                raise Stop(1, f'整片未完成，队列对账：{status}')
-        if code or not output.is_file():
-            raise Stop(1, f'渲染未交付：{code}')

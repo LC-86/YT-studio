@@ -18,6 +18,8 @@ def parser():
     for name in ('init', 'run', 'resume', 'status', 'gate', 'cleanup', 'withdraw'):
         cmd = commands.add_parser(name)
         cmd.add_argument('slug', help='ep13-example')
+        if name in ('run', 'resume'):
+            cmd.add_argument('--host', choices=('auto', 'mac', 'windows'), help='仅整片改走 render-dispatch；省略沿用本机底座')
         if name == 'init':
             source = cmd.add_mutually_exclusive_group(required=True)
             source.add_argument('--from-handoff', type=Path)
@@ -103,7 +105,10 @@ def main(argv=None, root=ROOT):
                           args.seed, args.thesis, args.column))
         elif action in ('run', 'resume'):
             from .pipeline import Pipeline
-            stage = db.resume(slug, Pipeline(db))
+            pipeline = Pipeline(db)
+            if args.host:
+                pipeline.queue.host = args.host
+            stage = db.resume(slug, pipeline)
             print(stage)
             return 20 if stage in GATES else 0
         elif action == 'gate':

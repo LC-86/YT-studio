@@ -18,7 +18,7 @@ from src.orchestrator import pipeline
 from src.orchestrator.queue_adapter import STAGE
 from src.evidence.budget import LIMITS
 from src.orchestrator.gates import ALL, Conflict, cleanup_episode_worktree, decide, post, register
-from src.orchestrator.queue_adapter import QUEUE, Queue
+from src.orchestrator.queue_adapter import DISPATCH, QUEUE, Queue
 from src.orchestrator.state import ROOT, State, Stop, brief, load, save
 
 SLUG = 'ep12-test'
@@ -134,6 +134,18 @@ def test_atomic_race(db, root):
             other.db.close()
     with ThreadPoolExecutor(max_workers=4) as pool:
         assert sorted(pool.map(claim, range(4))) == [1, 2, 14, 14]
+
+
+@pytest.mark.parametrize('host', ['auto', 'mac', 'windows'])
+def test_dispatch_route_only_full(root, host):
+    options = dict(host=host, zig_cache=root/'zig', job_id='one', parity_file=root/'parity.json')
+    full = Queue.command(root/'data', root/'out.mp4', **options)
+    assert full[:4] == [DISPATCH, 'render', '--host', host]
+    assert full[full.index('--parity-file')+1] == str(root/'parity.json')
+    assert full[full.index('--job-id')+1] == 'one'
+    sample = Queue.command(root/'data', root/'sample.mp4', 35, **options)
+    assert sample[:5] == ['/usr/bin/caffeinate', '-dims', 'npm', 'run', 'render']
+    assert '--host' not in sample and sample[-1] == '0-2099'
 
 
 def test_reservation_before_spawn_and_journal(db, root, monkeypatch):

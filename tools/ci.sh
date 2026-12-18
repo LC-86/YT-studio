@@ -32,8 +32,8 @@ run_groups() {
   "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 审美双审 aesthetic_test "真片基准哈希、双盲任务与确定性裁决" tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json
-  "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、假 YouTube 与本机审片台" tools/flywheel/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 tools/review-desk/server/ channels/raychui/checks/checkkit/
-  "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、整片租约与回退、假 YouTube 与本机审片台" tools/flywheel/ tools/render-dispatch/ tools/studio-b/src/orchestrator/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 tools/review-desk/server/ channels/raychui/checks/checkkit/
+  "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/render-dispatch/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "排队命令和跨机调度离线测试；全量加 v11 本地双目录实渲染" tools/render-queue/ tools/render-dispatch/
   if [[ "$MODE" == full ]]; then
     "$register" 小炸动作库 zig_lib "zig test（读大文件库）"

@@ -287,6 +287,8 @@ def produce(args, fence, tr, ready, queue):
     options = ['--job-id', fence.job_id, '--epoch', str(epoch), '--out', package, '--data', args.data, '--assets', args.assets]
     if args.frames:
         options.extend(['--frames', args.frames])
+    if args.zig_cache:
+        options.extend(['--zig-cache', args.zig_cache])
     if not args.audio:
         options.extend(['--master-out', master])
     if package.exists():
@@ -380,6 +382,7 @@ def main():
     for name in ('data', 'assets', 'out', 'audio'):
         r.add_argument('--' + name, type=lambda s: Path(s).resolve(), required=name != 'audio')
     r.add_argument('--frames')
+    r.add_argument('--zig-cache', type=lambda s: Path(s).resolve())
     r.add_argument('--host', choices=['mac', 'windows', 'auto'], default='auto')
     args = parser.parse_args()
     if args.action == 'health':

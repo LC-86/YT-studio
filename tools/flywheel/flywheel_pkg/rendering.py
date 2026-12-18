@@ -1,0 +1,121 @@
+"""飞轮持有整片租约，studio-b 负责占号和对账，dispatch 持有唯一底座队列票。"""
+from argparse import Namespace
+from contextlib import closing
+from datetime import timedelta
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+from . import gates, infra, quality
+from .store import Refused, episode, flush_files, safe_path, transaction
+
+
+def render(db, root, args, now, lease):
+    slug = args.slug
+    if not re.fullmatch('[a-z0-9_-]{1,80}', args.job_id):
+        raise ValueError('非法 job_id')
+    started = time.monotonic()
+
+    def clock():
+        return now + timedelta(seconds=time.monotonic() - started)
+
+    with transaction(db):
+        ep = episode(db, slug)
+        if quality.next_gate(db, slug) != 'full_render':
+            raise Refused(4, '须先通过制作关口且当前待办为 full_render')
+        health = infra.inspect(root, now)
+        if health['paused'] or (root / 'DISABLED').exists():
+            raise Refused(4, '基建暂停或飞轮已关闭')
+        requested = args.host
+        host = requested if health['windows_allowed'] else 'mac'
+        owner = Namespace(op='acquire', slug=slug, job_id=args.job_id, host='mac' if host == 'mac' else 'windows')
+        claim = lease(db, owner, health, now)
+
+    def renew():
+        at = clock()
+        check = infra.inspect(root, at)
+        if ((root / 'DISABLED').exists() or check['paused'] or episode(db, slug) != ep
+                or quality.next_gate(db, slug) != 'full_render'):
+            raise Refused(4, '整片状态或修订已变，禁止继续')
+        owner.op = 'heartbeat'
+        row = lease(db, owner, check, at)
+        if row['acquired_at_bj'] != claim['acquired_at_bj']:
+            raise Refused(4, '原租约已被替换')
+
+    def heartbeat():
+        with transaction(db):
+            renew()
+
+    try:
+        # 显式指定隔离子库，绝不能把制作线表建到飞轮库或旧 standalone 库。
+        result = studio(root, slug, args.job_id, host, heartbeat)
+        record = Namespace(op='record', slug=slug, gate='full_render', verdict='pass',
+                           input_sha=result['sha256'], report=safe_path(result['video']).parent / 'finish-receipt.json')
+        with transaction(db):
+            renew()
+            code, run = quality.record(db, record, clock())
+        flush_files(db, root)
+        if requested != 'mac' and host == 'mac':
+            result['fallback_reason'] = dict(code='infra_check', detail=health['reason'])
+        return code, dict(run, **result, requested_host=requested, job_id=args.job_id, epoch=ep['epoch'])
+    finally:
+        # 只归还本次取得的一行，禁止旧进程释放后来者的租约。
+        with transaction(db):
+            db.execute('''DELETE FROM render_lease WHERE slug=? AND host=? AND job_id=? AND epoch=?
+                          AND acquired_at_bj=?''', (slug, owner.host, owner.job_id, ep['epoch'], claim['acquired_at_bj']))
+
+
+def studio(root, slug, job_id, host, heartbeat):
+    tools = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(tools / 'studio-b'))
+    from src.orchestrator.pipeline import Pipeline, TREES
+    from src.orchestrator.queue_adapter import Queue, REPO
+    from src.orchestrator.state import State, Stop
+
+    if REPO.resolve() != tools.parent:
+        raise Refused(4, '只允许调用本工作区的制作线和调度器')
+    safe_path(TREES / slug)
+    folder = safe_path(root / 'studio-b')
+    safe_path(folder / 'runs' / slug)
+    if not (folder / 'db.sqlite').is_file():
+        raise Refused(4, '请先初始化仓内 studio-b 并通过小样关口')
+    try:
+        state = State(folder)
+        with closing(state.db), state.exclusive(slug):
+            ep = state.episode(slug)
+            stage = ep['stage']
+            if stage not in ('full_render', 'final_review'):
+                raise Refused(4, 'studio-b 未处于整片阶段')
+            pipeline = Pipeline(state)
+            pipeline.queue = Queue(folder, host=host, job_id=job_id, heartbeat=heartbeat,
+                                   parity_file=safe_path(root / 'infra/windows-parity.json'))
+            if stage == 'full_render':
+                # 保留原有的稿件、配音、审稿和小样校验；一次只执行整片阶段，不自动交审。
+                output = pipeline(ep)
+            rows = state.attempts(slug)
+            if not rows or rows[-1]['status'] != 'completed' or not rows[-1]['queue_ticket_id']:
+                raise Refused(4, '整片队列尚未完成对账')
+            row = rows[-1]
+            video = safe_path(row['output'])
+            if not video.is_relative_to(folder / 'runs' / slug / f"v{ep['revision']}"):
+                raise Refused(4, '整片不属于本次制作版本')
+            info = json.loads(safe_path(video.parent / 'finish-receipt.json').read_text())
+            if info['job_id'] != job_id or info['sha256'] != gates.digest(video):
+                raise Refused(4, '任务号或成片 SHA-256 与底座回执不符，须核对原任务')
+            heartbeat()
+            if stage == 'full_render':
+                state.advance(ep, output)
+            # 断点恢复只复用已完成的同一张票，不再占号。
+            dispatch = pipeline.queue.dispatch_result or {}
+            return dict(video=str(video), sha256=info['sha256'], attempt=row['attempt'], ticket=row['queue_ticket_id'],
+                        host=dispatch.get('host', 'windows' if info['platform'] == 'win32' else 'mac'),
+                        fallback_reason=dispatch.get('fallback_reason'))
+    except Stop as exc:
+        raise Refused(exc.code or 4, str(exc) or 'studio-b 已关闭') from None
+    except BlockingIOError:
+        raise Refused(4, 'studio-b 同期任务已在运行') from None
+    except subprocess.CalledProcessError as exc:
+        raise Refused(1, f'制作线子命令失败：退出码 {exc.returncode}') from None
