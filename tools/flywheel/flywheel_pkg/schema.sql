@@ -1,0 +1,45 @@
+CREATE TABLE IF NOT EXISTS config(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS episodes(
+    slug TEXT PRIMARY KEY NOT NULL CHECK(slug GLOB ('ep'||episode_num||'-[a-z0-9]*') AND slug NOT GLOB '*[^a-z0-9-]*'),
+    episode_num INTEGER UNIQUE NOT NULL CHECK(typeof(episode_num)='integer' AND episode_num BETWEEN 17 AND 999),
+    card_id TEXT NOT NULL, phase TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1, epoch INTEGER NOT NULL DEFAULT 1,
+    level_snapshot TEXT NOT NULL CHECK(level_snapshot IN ('L3','L4')), seal_sha TEXT, publish_video_id TEXT UNIQUE,
+    scheduled_at_bj TEXT UNIQUE, stop_state TEXT, managed_by TEXT NOT NULL DEFAULT 'flywheel',
+    created_at_bj TEXT NOT NULL, updated_at_bj TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS candidates(
+    day_bj TEXT NOT NULL, card_id TEXT NOT NULL, source_key TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+    pushed_at_bj TEXT NOT NULL, deadline_bj TEXT NOT NULL, status TEXT NOT NULL, veto_reason TEXT,
+    handoff_path TEXT, episode_slug TEXT UNIQUE REFERENCES episodes(slug), source_json TEXT NOT NULL,
+    PRIMARY KEY(day_bj,card_id)
+);
+CREATE TABLE IF NOT EXISTS gate_runs(
+    id INTEGER PRIMARY KEY, slug TEXT NOT NULL REFERENCES episodes(slug), gate TEXT NOT NULL,
+    rev INTEGER NOT NULL, round INTEGER NOT NULL CHECK(round IN (1,2,3)), input_sha TEXT NOT NULL,
+    verdict TEXT NOT NULL CHECK(verdict IN ('pass','fail')), report_path TEXT NOT NULL, created_at_bj TEXT NOT NULL,
+    valid INTEGER NOT NULL DEFAULT 1, UNIQUE(slug,gate,rev,round)
+);
+CREATE TABLE IF NOT EXISTS halts(
+    id INTEGER PRIMARY KEY, slug TEXT NOT NULL REFERENCES episodes(slug), gate TEXT NOT NULL, reason TEXT NOT NULL,
+    report_paths_json TEXT NOT NULL, halted_at_bj TEXT NOT NULL, resolved_at_bj TEXT, resolved_by TEXT, resolve_note TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS unresolved ON halts(slug) WHERE resolved_at_bj IS NULL;
+CREATE TABLE IF NOT EXISTS render_lease(
+    slot_id INTEGER PRIMARY KEY CHECK(slot_id=1), slug TEXT NOT NULL REFERENCES episodes(slug),
+    host TEXT NOT NULL CHECK(host IN ('mac','windows')), job_id TEXT NOT NULL, epoch INTEGER NOT NULL,
+    acquired_at_bj TEXT NOT NULL, heartbeat_at_bj TEXT NOT NULL, lease_expires_at_bj TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS outbox(
+    event_id TEXT PRIMARY KEY, target TEXT NOT NULL, subject TEXT NOT NULL, body TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'PENDING', attempts INTEGER NOT NULL DEFAULT 0, message_id TEXT,
+    created_at_bj TEXT NOT NULL, sent_at_bj TEXT
+);
+CREATE TABLE IF NOT EXISTS calibration_ledger(
+    slug TEXT PRIMARY KEY REFERENCES episodes(slug), ai_score REAL, leo_verdict TEXT,
+    human_touches INTEGER NOT NULL DEFAULT 0 CHECK(human_touches >= 0),
+    aesthetic_correction_added INTEGER NOT NULL DEFAULT 0 CHECK(aesthetic_correction_added IN (0,1)),
+    reviewed_at_bj TEXT NOT NULL, seal_sha TEXT
+);
+CREATE TABLE IF NOT EXISTS corrections(id INTEGER PRIMARY KEY, text TEXT NOT NULL, by_user TEXT NOT NULL, created_at_bj TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS token_preflights(checked_at_bj TEXT PRIMARY KEY, healthy INTEGER NOT NULL CHECK(healthy IN (0,1)));
+CREATE TABLE IF NOT EXISTS artifacts(slug TEXT REFERENCES episodes(slug), name TEXT, payload TEXT, PRIMARY KEY(slug,name));

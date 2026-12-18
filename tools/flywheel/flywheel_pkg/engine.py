@@ -1,0 +1,207 @@
+from contextlib import nullcontext
+from datetime import timedelta
+
+from . import candidates, infra, outbox, quality
+from .store import (BLOCKED, DEFAULTS, PROTECTED, TERMINAL, Refused, blocked, check_slug, config, database,
+                    episode, flush_files, tick_lock, timestamp, transaction, wip)
+
+LEASE_SECONDS = 300
+EXIT_CODES = {0: '成功或已关闭', 1: '运行错误', 2: '参数或契约错误', 3: 'MySSD 未挂载',
+              4: '锁冲突或禁止推进', 13: '返修', 14: '质检停机'}
+
+
+def describe():
+    return dict(schema='flywheel.v1', timezone='Asia/Shanghai', defaults=DEFAULTS, push_hhmm='09:00',
+                states=['PRODUCTION', 'REWORK', 'READY_PRIVATE', 'PRIVATE', 'SCHEDULED', *BLOCKED, *TERMINAL],
+                candidates=['PENDING', 'VETOED', 'QUEUED', 'PICKED'], protected=PROTECTED, min_episode=17,
+                gates=quality.GATES, exit_codes=EXIT_CODES, max_reworks=2, max_renders=1, lease_seconds=LEASE_SECONDS,
+                infra=dict(mac_health=infra.MAC_FIELDS, windows_parity=infra.WIN_FIELDS,
+                           machine_name=infra.MACHINE, font_hashes=infra.FONTS, min_ssim=infra.MIN_SSIM), covers=quality.COVERS,
+                L3='纯私密上传；同封印审片台 Leo approved 后才排下个空闲北京 23:00',
+                L4='自动私密上传，再排下个空闲北京 23:00，叫停待命',
+                workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
+                          'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；blocked 不可自动推进',
+                          'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
+                          'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
+                          'gate': 'record 传本次输入 SHA-256 和落盘报告；13 按 rework_order.json 返修，14 仅 Leo 可 resume',
+                          'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
+
+
+def lease(db, args, health, now):
+    ep = episode(db, args.slug)
+    row = db.execute('SELECT * FROM render_lease').fetchone()
+    owner = (args.slug, args.host, args.job_id)
+    if not args.job_id.strip():
+        raise ValueError('空任务 ID')
+    if args.op == 'release':
+        if not row or (row['slug'], row['host'], row['job_id']) != owner:
+            raise Refused(4, '非租约所有者')
+        db.execute('DELETE FROM render_lease')
+        return dict(released=True)
+    if blocked(ep) or ep['phase'] in TERMINAL:
+        raise Refused(4, '期已阻断')
+    at = now.isoformat()
+    expires = (now + timedelta(seconds=LEASE_SECONDS)).isoformat()
+    if args.op == 'acquire':
+        if ep['phase'] == 'REWORK' and quality.next_gate(db, args.slug) != 'full_render':
+            raise Refused(4, '须先处理返修')
+        if row and timestamp(row['lease_expires_at_bj']) > now:
+            raise Refused(4, '已有整片租约')
+        if args.host == 'windows' and not health['windows_allowed']:
+            raise Refused(4, '回退 Mac：' + health['reason'])
+        db.execute('INSERT OR REPLACE INTO render_lease VALUES(1,?,?,?,?,?,?,?)',
+                   (*owner, ep['epoch'], at, at, expires))
+    elif not db.execute('''UPDATE render_lease SET heartbeat_at_bj=?,lease_expires_at_bj=?
+                           WHERE slug=? AND host=? AND job_id=? AND epoch=? AND lease_expires_at_bj>?
+                           AND heartbeat_at_bj<=?''', (at, expires, *owner, ep['epoch'], at, at)).rowcount:
+        raise Refused(4, '心跳不匹配或租约已过期')
+    return dict(db.execute('SELECT * FROM render_lease').fetchone())
+
+
+def blockers(active):
+    return [dict(slug=ep['slug'], state=state, epoch=ep['epoch']) for ep in active
+            for state in BLOCKED if state in (ep['phase'], ep['stop_state'])]
+
+
+def status(db, slug, health, disabled):
+    selected = [episode(db, slug)] if slug else [dict(r) for r in db.execute('SELECT * FROM episodes ORDER BY episode_num')]
+    active = wip(db)
+    row = db.execute('SELECT * FROM render_lease').fetchone()
+    def rows(query):
+        return [dict(r) for r in db.execute(query) if not slug or r['slug'] == slug]
+    return dict(config=config(db), disabled=disabled, episodes=selected, wip=[ep['slug'] for ep in active],
+                blocked=blockers(active), render_lease=dict(row) if row else None, infra=health,
+                halts=rows('SELECT * FROM halts'), gates=rows('SELECT * FROM gate_runs WHERE valid=1'),
+                outbox=rows('SELECT event_id,status,attempts,message_id FROM outbox') if not slug else None,
+                candidates=[dict(r) for r in db.execute('''SELECT day_bj,card_id,source_key,title,status,veto_reason,
+                       pushed_at_bj,deadline_bj,handoff_path,episode_slug FROM candidates ORDER BY rowid''')
+                            if not slug or r['episode_slug'] == slug])
+
+
+def actions(db, now, health, disabled):
+    active = wip(db)
+    result = dict(disabled=disabled, infra=health, blocked=blockers(active), actions=[])
+    if disabled or health['paused']:
+        return result
+    if not active:
+        card = candidates.due(db, now)
+        if card:
+            result['actions'].append(dict(kind='deterministic', action='tick', source_key=card['source_key']))
+    for ep in active:
+        if blocked(ep):
+            continue
+        slug = ep['slug']
+        if ep['phase'] in ('PRODUCTION', 'REWORK'):
+            gate = quality.next_gate(db, slug)
+            plan = dict(kind='needs_agent', action='rework' if ep['phase'] == 'REWORK' else 'produce', gate=gate)
+            if gate == 'brief' and ep['phase'] != 'REWORK':
+                card = db.execute('''SELECT handoff_path,json_extract(source_json,'$.schema') AS schema
+                                     FROM candidates WHERE episode_slug=?''', (slug,)).fetchone()
+                if card:
+                    plan.update(handoff_path=card['handoff_path'])
+                    if card['schema'] == 'radar.handoff.v1':
+                        plan.update(kind='deterministic', action='studio_b_init')
+                    else:
+                        plan.update(action='complete_handoff')
+            if gate == 'full_render' and ep['phase'] != 'REWORK':
+                row = db.execute('SELECT * FROM render_lease').fetchone()
+                if row and timestamp(row['lease_expires_at_bj']) > now:
+                    plan.update(kind='deterministic', action='wait_render_lease', job_id=row['job_id'])
+                else:
+                    plan.update(kind='deterministic', action='acquire_render_lease', host=health['render_host'])
+            if gate == 'covers':
+                plan.update(covers=quality.COVERS)
+        else:
+            plan = dict(kind='deterministic', **quality.publish_plan(db, ep, now))
+        result['actions'].append(dict(plan, slug=slug, epoch=ep['epoch'], rev=ep['rev']))
+    return result
+
+
+def tick(db, root, now, health, disabled, dry):
+    active = wip(db)
+    result = dict(disabled=disabled, dry_run=dry, blocked=blockers(active), infra=health, opened=None)
+    if disabled:
+        return result
+    if dry:
+        result.update(actions(db, now, health, disabled))
+        return result
+    if health['paused']:
+        if not db.execute("SELECT 1 FROM config WHERE key='mac_alert'").fetchone():
+            outbox.enqueue(db, 'mac-health:' + now.isoformat(), 'Mac 基建异常', health['reason'], now)
+            db.execute("INSERT INTO config VALUES('mac_alert','paused')")
+    else:
+        db.execute("DELETE FROM config WHERE key='mac_alert'")
+        result['opened'] = candidates.open_due(db, root, now)
+    result['expired_leases'] = db.execute('DELETE FROM render_lease WHERE lease_expires_at_bj<=?', (now.isoformat(),)).rowcount
+    return result
+
+
+def dispatch(db, root, args, now, health, disabled):
+    cmd = args.command
+    if cmd == 'status':
+        return status(db, args.slug, health, disabled)
+    if cmd == 'next':
+        return actions(db, now, health, disabled)
+    if cmd == 'tick':
+        return tick(db, root, now, health, disabled, args.dry_run)
+    if cmd == 'stats':
+        return quality.promotion(db, now)
+    if (disabled or health['paused']) and (cmd in ('pick', 'gate', 'resume') or (cmd == 'lease' and args.op == 'acquire')):
+        raise Refused(4, 'DISABLED' if disabled else health['reason'])
+    if cmd == 'candidate':
+        return candidates.add(db, root, args)
+    if cmd == 'veto':
+        return candidates.veto(db, args, now)
+    if cmd == 'pick':
+        return candidates.pick(db, root, args, now)
+    if cmd == 'gate':
+        return quality.record(db, args, now)
+    if cmd == 'resume':
+        return quality.resume(db, args, now)
+    if cmd == 'lease':
+        return lease(db, args, health, now)
+    if cmd == 'kill':
+        return quality.kill(db, args, now)
+    if cmd == 'correction':
+        if not args.text.strip():
+            raise ValueError('纠偏不能为空')
+        db.execute('INSERT INTO corrections(text,by_user,created_at_bj) VALUES(?,?,?)',
+                   (args.text, args.by, now.isoformat()))
+        return dict(created_at_bj=now.isoformat())
+    if cmd == 'level':
+        db.execute("UPDATE config SET value=? WHERE key='level'", (args.level,))
+        return config(db)
+    raise ValueError('未知操作')
+
+
+def execute(root, args, now, *, sender=None, kill_hook=None):
+    cmd = args.command
+    if cmd == 'describe':
+        return 0, describe()
+    if cmd == 'infra-check':
+        return 0, infra.inspect(root, now)
+    if getattr(args, 'slug', None):
+        check_slug(args.slug)
+    switch = root / 'DISABLED'
+    dry = cmd == 'tick' and args.dry_run
+    lock = tick_lock(root) if cmd in ('on', 'off', 'tick') and not dry else nullcontext()
+    with lock:
+        if cmd in ('on', 'off'):
+            if cmd == 'off':
+                switch.touch()
+            else:
+                switch.unlink(missing_ok=True)
+            return 0, dict(disabled=switch.exists())
+        disabled = switch.exists()
+        readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
+        with database(root, readonly=readonly) as db:
+            with transaction(db, readonly=readonly):
+                result = dispatch(db, root, args, now, infra.inspect(root, now), disabled)
+            if not readonly:
+                if cmd in ('tick', 'pick', 'gate', 'resume'):
+                    flush_files(db, root)
+                if cmd == 'tick':
+                    result['outbox'] = outbox.deliver(db, now, sender)
+                if cmd == 'kill' and kill_hook is not None:
+                    result['online_confirmed'] = kill_hook(result) is True
+            return result if cmd == 'gate' else (0, result)

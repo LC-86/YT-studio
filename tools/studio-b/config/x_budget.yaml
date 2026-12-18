@@ -1,0 +1,182 @@
+# studio-b X 按单题反查预算锁（线 B · B2 / GitHub #193）
+# 时区一律 Asia/Shanghai。本文件是线 B 云端 Grok X 调用的硬上限真相源。
+# 线 A 日上限见 /Volumes/MySSD/10-Projects/apps/radar-a/sources/x_sources.yaml（只读对照，禁止改那边）。
+# 计数口径（T3 已实测）：云端 Grok 1 次 X 搜索/读取 = 扣 1 次；单次最少返回 10 条。按次扣减，不按条数。
+schema: studio_b.x_budget.v1
+timezone: Asia/Shanghai
+verified_at: "2026-12-14T16:00:00+08:00"
+verified_by: grok-b2
+source_of_truth:
+  parent_issue: "LC-86/YT-studio#191"
+  this_issue: "LC-86/YT-studio#193"
+  line_a_budget_file: "/Volumes/MySSD/10-Projects/apps/radar-a/sources/x_sources.yaml"
+  line_a_connectivity_receipt: "/Volumes/MySSD/80-Runtime/radar-a/reports/t3-connectivity-receipt.md"
+
+# ---------------------------------------------------------------------------
+# 总账硬锁。禁止写成 160–200 / 1020 / 1040。仅当线 A 主动把日上限调到 ≤800
+# 且 Owner 书面确认后，才允许把 studio_b_daily_cap 放到 200。
+# ---------------------------------------------------------------------------
+pool:
+  total_daily_pool: 1000
+  radar_a_daily_cap: 840
+  studio_b_daily_cap: 160
+  assertion: "radar_a_daily_cap + studio_b_daily_cap <= total_daily_pool"
+  assertion_numbers: "840 + 160 <= 1000"
+  assertion_holds: true
+  note: "线 A 840 + 线 B 160 = 1000。线 B 不得挪用线 A 额度；线 A 不得占用本 160。"
+
+# ---------------------------------------------------------------------------
+# 单题按需反查。支持最多 4 题/日：40 × 4 = 160。
+# 超额立即熔断：不得再发任何 X 搜索/读取，输出 JSON 时必须 budget_exhausted: true。
+# ---------------------------------------------------------------------------
+episode:
+  max_calls_per_episode: 40
+  max_episodes_per_day: 4
+  implied_daily_ceiling: 160
+  implied_daily_ceiling_holds: true
+  note: "max_calls_per_episode * max_episodes_per_day == studio_b_daily_cap"
+  quota_groups:
+    - id: positive_firsthand
+      label: "正面实测检索"
+      max_calls: 16
+      purpose: "真实上手实测、第一人称基准数字、tok/s、耗时、成本、截图/代码"
+    - id: builder_comparison
+      label: "独立 Builder 对比/基准检索"
+      max_calls: 12
+      purpose: "独立开发者对竞品或替代工具的真实对比与交叉基准"
+    - id: counterexample
+      label: "反例/踩坑专项检索"
+      max_calls: 12
+      purpose: "报错、失败、局限性、回退、rate limit、上下文丢失；每题至少保留 1 条"
+  quota_groups_sum: 40
+  quota_groups_sum_holds: true
+
+# 熔断规则（实现方必须按此顺序检查，任一触发即停）
+fuse:
+  on_episode_group_cap: "该组本期内 used >= 该组 max_calls → 停止该组新请求"
+  on_episode_cap: "本期内 used_this_episode >= max_calls_per_episode → 立即停止本期内全部新请求"
+  on_daily_cap: "北京时间当日 00:00 起 studio_b used_today >= studio_b_daily_cap → 立即停止当日全部新请求"
+  on_pool_cap: "radar_a used_today + studio_b used_today >= total_daily_pool → 立即停止（防御性，正常不应发生）"
+  on_trip:
+    stop_new_x_requests: true
+    return_budget_exhausted: true
+    still_emit_valid_json: true
+    invent_posts_to_fill_quota: false
+  budget_exhausted_field: budget_exhausted
+
+# 计数口径
+counting:
+  unit: "1 X 搜索或 1 次帖子/作者读取 = 1 次"
+  not_per_result_row: true
+  min_results_per_search: 10
+  timezone_reset: "Asia/Shanghai 当日 00:00 清零"
+  unknown_used_today_default: 0
+  unknown_used_today_must_note: true
+
+# ---------------------------------------------------------------------------
+# 营销合集号黑名单：与线 A x_sources.yaml blocklist 口径一致。
+# 命中即丢弃，禁止当作独立实测来源。线 B 不得自行放行。
+# ---------------------------------------------------------------------------
+blocklist:
+  source: "radar-a/sources/x_sources.yaml#blocklist"
+  reuse_line_a: true
+  handles:
+    - handle: godofprompt
+      reason: "提示词营销号，近窗仍是互动引流，无一手代码/评测"
+    - handle: rowancheung
+      reason: "AI 新闻 roundup 创始人，十条清单体二手新闻"
+    - handle: TheRundownAI
+      reason: "世界最大 AI newsletter 合集号，标题党新闻汇编"
+    - handle: AiBreakfast
+      reason: "传闻/newsletter 号，bio 含 DM 投广告，非一手实测"
+    - handle: rohanpaul_ai
+      reason: "实时编译 AGI 新闻的二手搬运，非自己跑评测"
+    - handle: grok
+      reason: "回复机器人，扫它会把额度打穿"
+  drop_rule: "作者 handle 命中本表 → 丢弃，不得进入 posts[]，不得充当独立实测来源"
+
+# 哨兵号：可交叉预警，不得单独当独立干货
+sentinels_not_independent:
+  source: "radar-a/sources/x_sources.yaml#breaking_sentinels"
+  handles:
+    - handle: _akhaliq
+      reason: "论文/模型上线雷达快；只交叉预警，不单独当干货"
+    - handle: ArtificialAnlys
+      reason: "独立榜单/arena 快讯，数字仍须回填原始快照"
+  drop_rule: "不得单独构成独立一手证据；仅当能交叉到独立 Builder 原帖时作旁证"
+
+# 官方号：可作官方发布基准点，不得冒充独立工程师原帖
+official_not_independent:
+  source: "radar-a/sources/x_sources.yaml#official_and_core"
+  note: "官方/产品号帖子可写入 official_baseline，不得写入 posts[] 的独立实测槽"
+  example_handles:
+    - OpenAI
+    - AnthropicAI
+    - GoogleDeepMind
+    - SpaceXSI
+    - AIatMeta
+    - MistralAI
+    - huggingface
+    - build
+    - OpenAIDevs
+    - GoogleAIStudio
+    - Alibaba_Qwen
+    - LangChain
+    - NVIDIAAI
+    - perplexity_ai
+    - claudeai
+    - ollama
+    - antigravity
+    - NousResearch
+    - openclaw
+    - opencode
+    - papercliping
+    - orca_build
+    - Kimi_Moonshot
+    - UnslothAI
+    - MiniMax_AI
+    - cognition
+    - Zai_org
+
+# 优先交叉的独立实战 Builder（与线 A builders 名单一致，作优先检索种子，不是唯一来源）
+preferred_independent_builders:
+  source: "radar-a/sources/x_sources.yaml#builders"
+  handles:
+    - simonw
+    - swyx
+    - jeremyphoward
+    - chipro
+    - hwchase17
+    - bcherny
+    - alexalbert__
+    - OfficialLoganK
+    - emollick
+    - steipete
+    - thsottiaux
+    - mattpocockuk
+    - theo
+    - rileybrown
+    - mckaywrigley
+    - danshipper
+    - gregisenberg
+    - ggerganov
+    - thdxr
+    - Teknium
+  note: "产品一线作者（如 bcherny / thsottiaux）可作交叉，但该工具自己的官方作者帖不得单独充当「独立第三方实测」。"
+
+# 低粉陌生实测帖后过滤（与线 A discovery_post_filters 对齐）
+discovery_post_filters:
+  author_followers_max: 20000
+  bookmark_like_ratio_min: 0.35
+  lang: en
+  exclude_retweets: true
+  missing_metrics: null
+
+# 独立一手证据门槛（线 B 单题 X 反查最低交付）
+acceptance:
+  min_independent_engineer_posts: 2
+  min_counterexample_posts: 1
+  min_dry_goods_rate: 0.70
+  marketing_blocklist_hits_allowed: 0
+  quotes_must_be_verbatim: true
+  numbers_must_appear_in_source: true

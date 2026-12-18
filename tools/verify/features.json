@@ -215,6 +215,24 @@
       "notes": "检查本次临时目录位置和退出清理。"
     },
     {
+      "id": "flywheel",
+      "name": "运营飞轮本地状态机",
+      "where": "tools/flywheel",
+      "verify": "tools/flywheel/test",
+      "evidence": ["text"],
+      "cost": "light",
+      "notes": "临时运行根、模拟时钟与通知，不触及生产。"
+    },
+    {
+      "id": "studio-b",
+      "name": "制作编排与关口",
+      "where": "tools/studio-b",
+      "verify": "tools/studio-b/bin/test",
+      "evidence": ["text"],
+      "cost": "light",
+      "notes": "临时库跑离线测试，需审片台 Playwright 与无头浏览器依赖。"
+    },
+    {
       "id": "render-queue",
       "name": "整片渲染排队",
       "where": "tools/render-queue",

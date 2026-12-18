@@ -1,0 +1,146 @@
+"""Gate receipts and local publication policy. Does not call YouTube."""
+from datetime import datetime, time, timedelta
+import json
+import re
+
+from .outbox import enqueue
+from .store import BJ, Refused, artifact, blocked, config, episode, input_path, timestamp, TERMINAL
+
+GATES = ('brief', 'evidence', 'script_voice', 'factcheck', 'storyboard', 'sample',
+         'full_render', 'final_review', 'covers', 'seal')
+COVERS = dict(routes=['Codex', 'Antigravity'], packages=3, default_by='AI',
+              owner_change='during_spot_check', counts_as_touch=False)
+
+
+def active_gate(db, slug):
+    return db.execute('''SELECT * FROM gate_runs WHERE slug=? AND valid=1 AND verdict='fail'
+                         ORDER BY id DESC LIMIT 1''', (slug,)).fetchone()
+
+
+def next_gate(db, slug):
+    failed = active_gate(db, slug)
+    if failed:
+        return failed['gate']
+    passed = {r[0] for r in db.execute("SELECT gate FROM gate_runs WHERE slug=? AND valid=1 AND verdict='pass'", (slug,))}
+    return next((gate for gate in GATES if gate not in passed), None)
+
+
+def record(db, args, now):
+    slug, gate, sha = args.slug, args.gate, args.input_sha
+    ep = episode(db, slug)
+    if blocked(ep) or ep['phase'] not in ('PRODUCTION', 'REWORK', 'READY_PRIVATE'):
+        raise Refused(14 if blocked(ep) == 'HALTED' else 4, blocked(ep) or ep['phase'])
+    if not re.fullmatch('[a-zA-Z0-9_-]+', gate) or not re.fullmatch('[a-f0-9]{64}', sha):
+        raise ValueError('关口或 SHA-256 无效')
+    report = str(input_path(args.report))
+    failed = active_gate(db, slug)
+    if failed and gate != failed['gate']:
+        raise Refused(4, '先完成当前关口返修')
+    previous = db.execute('SELECT * FROM gate_runs WHERE slug=? AND gate=? AND valid=1 ORDER BY id DESC LIMIT 1',
+                          (slug, gate)).fetchone()
+    at, rev = now.isoformat(), ep['rev']
+    # Do not reset the failure counter when a repair changes the input hash.
+    if previous and previous['verdict'] == 'pass':
+        if previous['input_sha'] == sha and args.verdict == 'pass':
+            return 0, dict(previous)
+        rev += 1
+        db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND id>=?', (slug, previous['id']))
+        if gate in GATES:
+            db.executemany('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?',
+                           [(slug, name) for name in GATES[GATES.index(gate):]])
+    number = failed['round'] + 1 if failed else 1
+    db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?', (slug, gate))
+    db.execute('''INSERT INTO gate_runs(slug,gate,rev,round,input_sha,verdict,report_path,created_at_bj)
+                  VALUES(?,?,?,?,?,?,?,?)''', (slug, gate, rev, number, sha, args.verdict, report, at))
+    result = dict(slug=slug, gate=gate, round=number, rev=rev, input_sha=sha, report_path=report,
+                  verdict=args.verdict, created_at_bj=at)
+    code, phase, seal = 0, 'PRODUCTION', None
+    if args.verdict == 'pass':
+        if failed:
+            artifact(db, slug, 'rework_order.json', None)
+        if next_gate(db, slug) is None:
+            phase = 'READY_PRIVATE'
+            seal = db.execute("SELECT input_sha FROM gate_runs WHERE slug=? AND gate='seal' AND valid=1", (slug,)).fetchone()[0]
+    elif number < 3:
+        code, phase = 13, 'REWORK'
+        artifact(db, slug, 'rework_order.json', dict(result, rework_round=number))
+    else:
+        code, phase = 14, 'HALTED'
+        paths = [r[0] for r in db.execute('''SELECT report_path FROM gate_runs WHERE slug=? AND gate=? AND rev=?
+                                             ORDER BY round''', (slug, gate, rev))]
+        reason = f'{gate} 连续三次未通过，禁止自动返修'
+        db.execute('''INSERT INTO halts(slug,gate,reason,report_paths_json,halted_at_bj) VALUES(?,?,?,?,?)''',
+                   (slug, gate, reason, json.dumps(paths, ensure_ascii=False), at))
+        artifact(db, slug, 'rework_order.json', None)
+        artifact(db, slug, 'HALT.json', dict(result, phase=phase, reason=reason, report_paths=paths, halted_at_bj=at))
+        enqueue(db, f'halt:{slug}:{gate}:{rev}', f'{slug} HALTED', reason, now)
+    db.execute('''UPDATE episodes SET phase=?,rev=?,seal_sha=?,updated_at_bj=? WHERE slug=?''',
+               (phase, rev, seal, at, slug))
+    return code, dict(result, phase=phase)
+
+
+def resume(db, args, now):
+    ep = episode(db, args.slug)
+    if ep['phase'] != 'HALTED' or ep['stop_state'] or not args.note.strip():
+        raise ValueError('只允许 Leo 附说明解除质检停机')
+    at = now.isoformat()
+    if not db.execute('''UPDATE halts SET resolved_at_bj=?,resolved_by=?,resolve_note=?
+                         WHERE slug=? AND resolved_at_bj IS NULL''', (at, args.by, args.note, args.slug)).rowcount:
+        raise ValueError('无待解除的停机')
+    db.execute("UPDATE gate_runs SET valid=0 WHERE slug=? AND verdict='fail'", (args.slug,))
+    db.execute("UPDATE episodes SET phase='PRODUCTION',rev=rev+1,updated_at_bj=? WHERE slug=?", (at, args.slug))
+    artifact(db, args.slug, 'HALT.json', None)
+    return episode(db, args.slug)
+
+
+def kill(db, args, now):
+    ep = episode(db, args.slug)
+    if not ep['publish_video_id'] or ep['publish_video_id'] != args.confirm or ep['phase'] in TERMINAL:
+        raise ValueError('视频 ID 不符或已结束')
+    if 'KILL_REQUESTED' not in (ep['stop_state'], ep['phase']):
+        db.execute("""UPDATE episodes SET stop_state='KILL_REQUESTED',epoch=epoch+1,updated_at_bj=? WHERE slug=?""",
+                   (now.isoformat(), args.slug))
+        enqueue(db, f'kill:{args.slug}:{ep["epoch"]+1}', f'{args.slug} 请求叫停', args.reason or 'Leo 请求', now)
+    return dict(episode(db, args.slug), online_action='cancel_schedule_and_verify_private', online_confirmed=False)
+
+
+def publish_plan(db, ep, now):
+    if blocked(ep):
+        return dict(action='blocked', reason=blocked(ep))
+    if ep['phase'] == 'SCHEDULED':
+        return dict(action='standby_for_kill', scheduled_at_bj=ep['scheduled_at_bj'])
+    if ep['phase'] == 'READY_PRIVATE':
+        return dict(action='upload_private', privacyStatus='private')
+    if ep['phase'] != 'PRIVATE' or not ep['publish_video_id'] or not ep['seal_sha']:
+        return dict(action='verify_private_receipt')
+    if ep['level_snapshot'] == 'L3':
+        review = db.execute('SELECT * FROM calibration_ledger WHERE slug=? AND seal_sha=?',
+                            (ep['slug'], ep['seal_sha'])).fetchone()
+        if not review or review['leo_verdict'] != 'approved':
+            return dict(action='wait_leo_approved', covers=COVERS)
+    slot = datetime.combine(now.date(), time.fromisoformat(config(db)['publish_hhmm']), BJ)
+    occupied = {timestamp(r[0]) for r in db.execute('SELECT scheduled_at_bj FROM episodes WHERE scheduled_at_bj IS NOT NULL')}
+    while slot <= now or slot in occupied:
+        slot += timedelta(days=1)
+    return dict(action='schedule_private', publishAt=slot.isoformat(), video_id=ep['publish_video_id'])
+
+
+def promotion(db, now):
+    rows = db.execute('''SELECT e.episode_num,l.* FROM episodes e LEFT JOIN calibration_ledger l USING(slug)
+                         WHERE e.phase='PUBLISHED' OR l.slug IS NOT NULL
+                         ORDER BY episode_num DESC LIMIT 3''').fetchall()
+    streak = (len(rows) == 3 and rows[0]['episode_num'] - rows[2]['episode_num'] == 2
+              and all(r['human_touches'] == 0 and r['leo_verdict'] == 'approved'
+                      and timestamp(r['reviewed_at_bj']) <= now for r in rows))
+    since = now - timedelta(hours=168)
+    last = max((timestamp(r[0]) for r in db.execute('''SELECT created_at_bj FROM corrections UNION ALL
+                        SELECT reviewed_at_bj FROM calibration_ledger WHERE aesthetic_correction_added=1''')), default=None)
+    checks = [(timestamp(at), healthy) for at, healthy in db.execute('SELECT * FROM token_preflights')]
+    recent = [(at, ok) for at, ok in checks if since <= at <= now]
+    # Each rolling 24h bucket must contain evidence. Missing days are not green.
+    healthy = all(ok for _, ok in recent) and all(
+        any(now - timedelta(days=i+1) < at <= now - timedelta(days=i) for at, _ in recent) for i in range(7))
+    criteria = dict(three_approved_untouched=streak, correction_free_168h=last is None or last <= since,
+                    token_healthy_7d=healthy)
+    return dict(eligible=all(criteria.values()), criteria=criteria, level=config(db)['level'],
+                last_correction_bj=last.isoformat() if last else None, advisory_only=True)

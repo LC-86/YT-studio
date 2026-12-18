@@ -1,0 +1,190 @@
+# studio-b 真看片审片标尺（B3 · Issue #194，真相源 #191「观众体感四类」与 studio_b.review_log.v1）
+# 依据：5b50cb7:channels/raychui/guide/异模型审片.md（异模型、一片一新会话、原生视频理解看 H.264 成片）、
+#       guide/visual-craft.md（R2 动作改变纸面、R3 一章一件能演变的实物）。
+# 目的：替代静态元素计数（07 期快轨分镜 lint 全部"通过"却被主编判为"跟播放 PPT 没有任何区别"）。
+schema: studio_b.review_playbook.v1
+version: 1
+
+reviewers:
+  count: 2
+  independence:
+    - 两个审片员模型互不相同，且都不同于写稿器、分镜器与制作模型
+    - 一支片一个新会话；只给本片材料目录，不给制作过程、Git 历史与主编旧意见
+    - 两份 review_log 各自独立产出，互不可见；任一判 reject 即整体 reject
+  dispatch:
+    primary: 由 B7 编排器按 Orca worker 调度（orca orchestration worker-start --agent <审片模型> --worktree current）
+    secondary_codex: 副审走 orca orchestration worker-start --agent codex；不用 codex exec 直调（在 Claude 工作区无登录，401）
+    on_channel_down: 通道连不上就停下报告，不换成制作用的同一个模型凑数
+  watch_mode:
+    - 原速、带声完整看一遍 target.mp4（H.264 + AAC，先 ffprobe 确认编码）
+    - 再关声音把每个单元看一遍，判静音可读性
+    - 关键帧只作证据与细节核对，不能代替原速观看
+
+# ── 观众体感四类（每次画面变化只归一类）──
+change_classes:
+  A_state:
+    label: 形状/状态真实改变
+    definition: 已经在纸上的元素发生了观众能看见的状态变化
+    examples: [红笔划掉旧数, 预留空格被手写填入, 方块变大另一块被挤小, 部件从淡轮廓变实并让料流过, 节点打勾点亮, 盖章, 圈出正在念的那一句, 终端逐行吐出结果]
+    note: 填入"预留空位"算 A，前提是空位的淡轮廓在填入前至少 1 秒已可见
+  B_spatial:
+    label: 空间关系/结构重组改变
+    definition: 元素之间的相对位置、连接或分组发生了有意义的改变
+    examples: [两张卡被推到一起对照, 料被分流到不同出口, 节点间画出连线, 旧项被推回待定区, 失败节点改道到重试支线]
+  C_pan:
+    label: 仅平移/缩放
+    definition: 镜头移动、推拉或整组位移，纸面内容本身没有新的因果变化
+    examples: [镜头从 A 站滑到 B 站, 推近同一张卡, 小炸只走路]
+  D_swap:
+    label: 仅换图/贴纸切换
+    definition: 新元素入场或一张图被另一张替换，但没有作用到任何已有元素
+    examples: [口播点到哪就弹出一张贴纸, 卡片滑入后只擦出标签, 整屏终端一次出现, 示意图 A 换成示意图 B]
+    note: 入场动画再精致（擦出、画出、翻面）也不改变分类；要算 A/B 必须作用于已有元素
+
+counting_rules:
+  group_same_beat: 同一拍内同一种手法、0.5 秒内同时发生的多张卡片/多个元素只计 1 次，grouped_elements 写实际数量
+  zig_only: 小炸自己的动作（走、指、托腮）不计分；只计它引出的纸面变化
+  ambient: 纸纹、阴影、呼吸式微动不计
+  exempt_spans:
+    - 片尾拉全景 + 固定结束语（profile 固定基因第 4 条）
+    - 订阅贴纸弹出那一拍（只豁免该拍本身）
+  window:
+    size_sec: 10
+    alignment: 从被审片段第 0.0 秒起按 10 秒连续切窗，不滑动、不重叠
+    full_windows_only: 只统计完整 10 秒窗，窗数 = int(duration_sec // 10)，窗 i 覆盖 [i*10, i*10+10)，i 取 range(int(duration_sec // 10))
+    tail_rule: 不足 10 秒的尾部残余不算窗，绝不计入 max_consecutive_cd_sec；尾部 beats 照记但不参与窗计算
+    boundary_examples:
+      - {duration_sec: 29.999, windows: 2, spans: ["0-10", "10-20"], ignored_tail: "20.0-29.999"}
+      - {duration_sec: 30.000, windows: 3, spans: ["0-10", "10-20", "20-30"], ignored_tail: null}
+      - {duration_sec: 30.016, windows: 3, spans: ["0-10", "10-20", "20-30"], ignored_tail: "30.0-30.016"}
+    beat_assignment: 每条 beat 按 start_sec 归入窗 int(start_sec // 10)，跨窗只算起点所在窗
+    duration_source: media_meta.duration_sec，即原片 ffprobe format=duration 原值；主副审共用同一个值与同一算法
+    ab_window: 窗内至少 1 次 A_state 或 B_spatial 起点
+    cd_window: 窗内全部是 C_pan / D_swap，或没有任何变化；被 EXEMPT 豁免段完整覆盖的窗不算 CD
+    max_consecutive_cd_sec: 最长连续 CD 窗数 × 10，没有 CD 窗为 0
+
+mute_check:
+  unit: 分镜单元（一条能复述的结论）或审片员自己按语义划分的 20–60 秒段
+  method: 关声音看完该段，用一句英文写出"这段在说什么"，再开声音核对
+  comprehensible_true: 静音一句话与口播结论一致（允许不知道专名，但因果方向必须对）
+  comprehensible_false: 只能说出"出现了几张卡/镜头移了"，或因果方向与口播相反
+  marking: '不可读段内全部 beats 的 mute_comprehensible 记 false，首条 note 写 "MUTE_FAIL: <静音读到了什么> / <口播实际在说什么>"'
+
+verdict_rules:
+  reject_if_any:
+    - id: R_CD_RUN
+      rule: 连续 2 个 10 秒窗全为 C/D（max_consecutive_cd_sec ≥ 20）
+    - id: R_MUTE
+      rule: 任一段静音看不懂语义（任一 beat 的 mute_comprehensible = false）
+  pass_if: 以上两条都不触发
+  hints_not_reject:
+    - 单个 CD 窗（10 秒）记 note 提示，不单独判退
+    - 与活基准相比稍弱但未触发规则，记 note 提示
+  cannot_judge: '判不了或未覆盖的时段写进对应 beat 的 note（"NOT_COVERED: 原因"），不猜'
+
+# ── 输出契约：严格遵循 #191 studio_b.review_log.v1，motion_gate.score_reviews 原样判分 ──
+output_contract:
+  schema: studio_b.review_log.v1
+  path: runs/<slug>/v<revision>/<stage>-<role>.json
+  path_examples: [v1/sample-primary.json, v1/sample-secondary.json, v1/full-primary.json, v1/full-secondary.json]
+  path_note: 只有这一种落盘路径，每个阶段主副审各一份，编排器按此路径读取
+  fields:
+    schema: '"studio_b.review_log.v1"'
+    episode_slug: string
+    stage: sample | full
+    reviewer_role: primary | secondary
+    reviewer_model: string（实际调用的模型名）
+    review_mode: native_full_av | proxy_full_av | windowed_native_av | degraded_contact_sheet
+    reviewed_at: 北京时间 ISO-8601，必须带 +08:00
+    media_meta: "必填 {source_path: 原片绝对路径（runs/<slug>/v<revision>/sample.mp4 或 runs/<slug>/v<revision>/attempt-<n>/final.mp4）, duration_sec: ffprobe 原值, size_bytes: 原片字节数整数}；可另加 review_input_path、codec"
+    beats: "[{start_sec: number, end_sec: number, change_class: A_state|B_spatial|C_pan|D_swap, grouped_elements: integer ≥ 1, mute_comprehensible: boolean, note: string}]"
+    max_consecutive_cd_sec: number（按完整 10 秒窗算出的最长连续 CD 窗数 × 10）
+    verdict: pass | reject
+    rework_orders: "pass 时为 []；reject 时至少 1 条 [{start_sec, end_sec, rule_code, action}]，0 ≤ start_sec < end_sec ≤ duration_sec"
+  derivation:
+    - beats 按 start_sec 升序，每条 0 ≤ start_sec < end_sec ≤ duration_sec；没有变化的窗由判分器从 beats 推算为 CD 窗
+    - 豁免段内的 beats 照记，note 以 "EXEMPT:" 开头，不参与窗计算
+    - verdict 与 max_consecutive_cd_sec 必须能由 beats 按 counting_rules.window 机械复算；复算不一致判 E_SCHEMA_INVALID 并按 reject 处理
+  example:
+    schema: studio_b.review_log.v1
+    episode_slug: ep13-mcp-tool-bloat
+    stage: sample
+    reviewer_role: primary
+    reviewer_model: gemini-3-pro
+    review_mode: native_full_av
+    reviewed_at: "2026-12-14T16:45:00+08:00"
+    media_meta:
+      source_path: /Volumes/MySSD/80-Runtime/studio-b/runs/ep13-mcp-tool-bloat/v1/sample.mp4
+      duration_sec: 30.016
+      size_bytes: 32023552
+    beats:
+      - {start_sec: 1.2, end_sec: 1.8, change_class: A_state, grouped_elements: 1, mute_comprehensible: true, note: "记分纸左栏旧数字被红笔划掉，新数字手写在旁边"}
+      - {start_sec: 11.0, end_sec: 11.6, change_class: D_swap, grouped_elements: 3, mute_comprehensible: true, note: "三张来源剪报同拍滑入，没有作用到已有元素，计 1 次 D；10-20 秒窗为 CD 窗"}
+      - {start_sec: 15.4, end_sec: 16.2, change_class: C_pan, grouped_elements: 1, mute_comprehensible: true, note: "镜头推近第二张剪报，纸面内容没变"}
+      - {start_sec: 22.5, end_sec: 23.4, change_class: B_spatial, grouped_elements: 2, mute_comprehensible: true, note: "两张成本卡被推到一起对照，中间画出连线"}
+      - {start_sec: 30.0, end_sec: 30.016, change_class: D_swap, grouped_elements: 1, mute_comprehensible: true, note: "尾部 30.0-30.016 秒不足 10 秒，不计窗，仅记录"}
+    max_consecutive_cd_sec: 10
+    verdict: pass
+    rework_orders: []
+  example_recompute: 完整窗 3 个（0-10 AB，10-20 CD，20-30 AB），尾部 30.0-30.016 不计；最长连续 CD 1 窗 → 10，pass
+
+# ── 2 期历史真实分镜只读回测（纸面回测：读分镜设计，不看成片）──
+backtest_validation:
+  date: "2026-12-13"
+  mode: 只读纸面回测；数据源为 YT-studio 主检出的分镜 JSON + 逐词时间表 + 旁白时间表，未改动任何已追踪文件
+  method:
+    - 把每拍 visuals[] 的锚点（Pnn:word / Pnn:[n] / Pnn:^ / Pnn:$ ± 秒）换算成整轨秒数
+    - "分类映射：变化+长大/缩小/序列帧/圈出/划掉/擦出/画出 → A；变化+移位/滑出 → B；出场作用于已有元素（圈出/划掉/盖住）→ A；出场画连线/箭头/视线 → B；其余出场与换图 → D；无视觉变化的跟走/推近 → C"
+    - 同拍同手法 0.5 秒内合并计 1 次；从段首按 10 秒连续切窗
+    - 脚本为一次性只读脚本，放 Claude 会话临时目录，未入仓
+  cases:
+    - id: good_02_impeccable_P18_P22
+      source: channels/raychui/episodes/02-impeccable/storyboard/storyboard.json 单元 U-E（P18–P22，样片 v9 定稿原样沿用）
+      ground_truth: 主编认可的活基准（profile「活基准」质感叠层样片 sample-p18-p22 v9）；整片 review 674ca15c… verdict=approved
+      span_sec: [231.58, 294.22]
+      result:
+        windows: 7
+        ab_windows: 7
+        cd_windows: 0
+        max_consecutive_cd_sec: 0
+        events: {A_state: 14, B_spatial: 5, D_swap: 19}
+        verdict_by_rule: pass
+      evidence_beats:
+        - "234.7s E02 清单第 2 条便签长大、第 1/3/4 条缩小（A）"
+        - "251.6s E06 左方块变大、右方块被挤小（A）"
+        - "262.4s E10 报纸头条变大、三栏小新闻缩小让位（A）"
+        - "271.5s E12 三张等大卡的小图标被圈出（A）"
+        - "281.9s E16 清单第 3/4 条便签被移开（B）"
+        - "290.9–293.0s E19 开场页来电卡变大后被按回原大（A）——回访开场实物，R3 一章一件能演变的实物"
+      mute_reading: 静音读得出"一页只该有一个主角，AI 页面三张卡一样大所以没有主角"；判 true（审片员推断，非主编原话）
+      conclusion: 正确放行
+    - id: weak_07_hooks_fasttrack_U4
+      source: channels/raychui/episodes/07-hooks/storyboard/storyboard.json 单元 U4「第 4 章：一条时间线」（P14–P19；快轨 T1/T2/T3 模板生成）
+      ground_truth: 主编 review 959621cc…（2026-12-10，verdict=needs-revision）原话："每一个页面全部都是一根时间轴加上三个图片，这跟播放 PPT 没有任何区别"；之后快轨停用、本期独立重做
+      span_sec: [203.97, 280.05]
+      result:
+        windows: 8
+        ab_windows: 3
+        cd_windows: 5
+        max_consecutive_cd_sec: 30
+        events: {A_state: 3, B_spatial: 1, C_pan: 3, D_swap: 24}
+        verdict_by_rule: reject（R_CD_RUN，244.0–274.0s 连续 3 窗全为 C/D）
+      evidence_beats:
+        - "246.2s 站标题条擦出 / 247.5s 时间尺画出 / 248.4s 卡片弹出 / 249.3s 卡片标签擦出（全 D）"
+        - "256.0s 卡片从上一张箭头尖滑入 / 259.7s 卡片标签擦出（全 D）"
+        - "266.9s 卡片翻面落下 / 271.5s 卡片标签擦出（全 D）"
+        - "唯一的 A 是 275.8s 珊瑚框圈出当前这张——模板式指示框，且已在 274s 之后"
+      mute_reading: 静音只能读到"时间轴上依次出现 LINT SITS HERE / ONLY .ts FILES / 5 HANDLER TYPES 三张卡"，看不出 hook 在工具之后触发、为何只过滤 .ts；判 false（审片员推断）
+      conclusion: 正确拦截（两条规则同时触发）
+  whole_film_check:
+    note: 同一映射跑整片，验证标尺不误伤获批片
+    02_impeccable_full: {windows: 87, cd_windows: 15, max_consecutive_cd_sec: 10, verdict_by_rule: pass, ground_truth: approved}
+    07_hooks_fasttrack_full: {windows: 65, cd_windows: 34, max_consecutive_cd_sec: 30, verdict_by_rule: reject, ground_truth: needs-revision（PPT）}
+  static_count_contrast:
+    - 07 快轨分镜 lint.txt 静态计数全部"通过"（画面事件密度 20–36 个/分钟、过程型占比 ≥ 50%、每单元 ≥ 3 处已有画面变化），主编仍判 PPT——静态计数失真
+    - 07 快轨全片 visuals 变化类型：出场 223 / 变化 44 / 退场 3；02 获批：出场 265 / 变化 168 / 退场 77。四类标尺把"出场"默认归 D，正是差距所在
+  limitations:
+    - 纸面回测读的是分镜设计，不是成片；真看片仍以两位审片员原速带声观看为准
+    - 锚点换算按段内逐词时间近似，误差约 ±0.3 秒，不影响 10 秒窗判定
+    - 静音可读性两例为审片员推断，非主编原话；B8 彩排时须用成片实看复核
+    - 「圈出当前这张」类模板指示框被宽松计为 A；即便如此 07 段仍被拦截，说明阈值不靠此边界

@@ -1,0 +1,82 @@
+import argparse
+from datetime import datetime
+import json
+from pathlib import Path
+import sqlite3
+import sys
+
+from .engine import execute
+from .store import BJ, Refused, runtime, timestamp
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError(message)
+
+
+def parser():
+    cli = Parser(prog='flywheel', description='运营飞轮：所有子命令支持 --json 和 --now <ISO+08:00>')
+    commands = cli.add_subparsers(dest='command', required=True)
+
+    def command(name, op=None, *, owner=False, slug=False):
+        p = commands.add_parser(name, allow_abbrev=False)
+        if op:
+            p.add_argument('op', choices=op.split())
+        if slug:
+            p.add_argument('slug')
+        if owner:
+            p.add_argument('--by', required=True, choices=['leo'])
+        p.add_argument('--now', help='北京时间 ISO+08:00')
+        p.add_argument('--json', action='store_true')
+        return p
+
+    for name in ('describe', 'next', 'on', 'off', 'infra-check'):
+        command(name)
+    command('status').add_argument('--slug')
+    command('tick').add_argument('--dry-run', action='store_true')
+    add = command('candidate', 'add')
+    for field in ('day', 'card', 'source-key', 'title', 'pushed-at'):
+        add.add_argument('--' + field, required=True)
+    add.add_argument('--deadline')
+    add.add_argument('--handoff', type=Path, help='日卡归档或 radar.handoff.v1')
+    veto = command('veto', owner=True)
+    veto.add_argument('card', nargs='?')
+    veto.add_argument('--all', action='store_true')
+    veto.add_argument('--day', required=True)
+    veto.add_argument('--reason', choices=['旧', '虚', '不适合'])
+    pick = command('pick', owner=True)
+    pick.add_argument('card')
+    pick.add_argument('--day', required=True)
+    gate = command('gate', 'record', slug=True)
+    gate.add_argument('gate')
+    gate.add_argument('--verdict', required=True, choices=['pass', 'fail'])
+    gate.add_argument('--input-sha', required=True)
+    gate.add_argument('--report', required=True, type=Path)
+    command('resume', slug=True, owner=True).add_argument('--note', required=True)
+    lease = command('lease', 'acquire heartbeat release')
+    lease.add_argument('--slug', required=True)
+    lease.add_argument('--host', required=True, choices=['mac', 'windows'])
+    lease.add_argument('--job-id', required=True)
+    kill = command('kill', slug=True, owner=True)
+    kill.add_argument('--confirm', required=True)
+    kill.add_argument('--reason')
+    command('correction', 'add', owner=True).add_argument('--text', required=True)
+    command('stats').add_argument('--promotion', required=True, action='store_true')
+    command('level', 'set', owner=True).add_argument('level', choices=['L3', 'L4'])
+    return cli
+
+
+def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=None):
+    argv = sys.argv[1:] if argv is None else argv
+    try:
+        args = parser().parse_args(argv)
+        now = timestamp(args.now) if args.now else clock().astimezone(BJ)
+        code, data = execute(runtime(), args, now, sender=sender, kill_hook=kill_hook)
+    except Refused as exc:
+        code, data = exc.code, dict(error=str(exc))
+    except (ValueError, KeyError, TypeError, sqlite3.IntegrityError) as exc:
+        code, data = 2, dict(error=str(exc))
+    except (OSError, sqlite3.Error) as exc:
+        code, data = 1, dict(error=str(exc))
+    print(json.dumps(dict(data, exit_code=code), ensure_ascii=False, indent=None if '--json' in argv else 2))
+    return code

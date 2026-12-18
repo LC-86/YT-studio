@@ -1,0 +1,13 @@
+#!/bin/sh
+''':'
+set -eu
+[ -d /Volumes/MySSD/80-Runtime ] || exit 3
+[ "$(/usr/bin/stat -f %d /Volumes/MySSD/80-Runtime)" != "$(/usr/bin/stat -f %d /Volumes)" ] || exit 3
+export TMPDIR="${RAYCHUI_TMP:-/Volumes/MySSD/80-Runtime/tmp}"
+exec uv run --no-project --quiet --with pyyaml==6.0.4 --with pillow==13.0.0 python -IB "$0" "$@"
+':'''
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.orchestrator.cli import main
+raise SystemExit(main())

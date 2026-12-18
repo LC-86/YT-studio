@@ -1,0 +1,145 @@
+# studio-b 视觉玩法手册（B3 · Issue #194，真相源 #191）
+# 依据：channels/raychui/profile.md 四条固定基因、guide/visual-craft.md（R1–R4、V02/V05/V13/V15）、
+#       5b50cb7:guide/视觉编导与素材选型规范.md、ops/tool-improvement-queue.md 永久禁令、brand/stickers.py。
+# 下游：prompts/storyboard.md 出分镜；playbooks/review.yaml 用观众体感四类验片。
+schema: studio_b.visual_playbook.v1
+version: 1
+
+# ── 固定外壳：任何题材都不改 ──
+fixed_shell:
+  protagonist: 小炸 Zig 是唯一主角；只取现役动作库的潦草简笔画，不重画、不磨平线条、不滤镜换色
+  surface: 一张连续的实验室手帐纸；每期按内容重新设计地形、走位和纸上机关（防 R1 套模板）
+  one_take: 一镜到底，视觉上不切、不淡、不转场；换区靠小炸走位与句间短停带镜，两头缓中间快
+  ending: 正文结尾后拉全景（退掉临时选框、辅助线与提示），小炸跳到前景说固定结束语，复用 outro 原音和按钮动作
+  audio: 全片无配乐；只用频道音效库，重音让结论落地，每分钟 3–5 个音效，有声画面事件 ≤ 35%
+  real_clippings: 网页与 X 原帖用 B5 产出的干净剪报（隐私已遮），浏览器框左上红黄绿三点，保留原网页色彩；只在正在念的那一句叠手绘红笔圈注，旁边手写放大关键数
+  terminal: 写实 macOS 原生样式黑框终端（paperkit.drawing.term_screen + traffic），角落标 Illustration
+  brand: 核心品牌只从 brand/stickers.py 取（openai、codex、claude、blender、cpp）；点名才出场，跨站保持相对位置和识别色；清单外品牌当期手绘文字章或手写名牌
+  canvas: 1920×1080 恒定 60 fps；停住取景时小炸 570–660 像素高
+
+# ── 现役素材与能力（只复用，不新建通用工具；冻结期 2026-12-10 ～ 2027-01-07）──
+reuse_only:
+  paperkit: channels/raychui/parts/paperkit
+  paperkit_recipes:
+    - recipes.torn_photo / torn_mask        # 撕边剪报
+    - recipes.photo_cutout / cutout_window  # 剪报开窗
+    - recipes.rect_stamp / oval_stamp       # 红章、判定章
+    - recipes.sticky / tape                 # 便签、胶带
+    - recipes.drop_shadow / paper_noise     # 有方向接触影、纸纹
+    - drawing.term_screen / traffic / illus # 终端、红黄绿三点、Illustration 角标
+    - drawing.paper_card / cut_edge         # 卡片与撕口
+    - scene.arrow_d / ell / hand_d          # 手绘箭头、圈、手绘线
+    - plane.paper_plane                     # 纸飞机（跨远站）
+  brand_stickers: channels/raychui/brand/stickers.py（NAMES 固定 5 个）
+  storyboard_vocabulary:   # 现役分镜 visuals[].how 已有词汇；新分镜只能用这些
+    appear: [擦出, 画出, 圈出, 划掉, 盖住, 滑入, 弹出, 淡入, 序列帧]
+    change: [长大, 缩小, 移位, 换图, 序列帧, 圈出, 划掉, 擦出, 画出]
+    exit: [淡出, 滑出]
+
+permanent_bans:   # tool-improvement-queue.md 永久不做项；出现即分镜不通过
+  - id: auto_layout
+    rule: 不引入自动排画布/自动排版引擎，版式逐期手工按内容设计
+  - id: rough_notation
+    rule: 不引入 Rough Notation 或任何同类网页标注库；圈注一律用 paperkit 手绘线
+  - id: external_icon_packs
+    rule: 不引入外部图标包（含任何开源/商用 icon set）；品牌只用 stickers.py，清单外当期手绘
+  - id: per_chapter_dynamic_split
+    rule: 不做按章动态切段
+
+# ── 三类题材的核心视觉装置 ──
+devices:
+  scoreboard_rewrite:
+    category: hot
+    name: 对照记分纸现场红笔改写
+    idea: 一张贯穿全片的手帐记分纸（左栏旧认知/旧数字，右栏留空），证据每到一次，红笔现场划掉旧数、手写新数，结论落拍盖红章
+    first_frame: 记分纸骨架已在：表头、左栏旧数、右栏空格的淡铅笔框（第一眼能猜到任务，答案留给口播）
+    core_moves:
+      - {move: 划掉旧数, class: A_state, how: 划掉, trigger: 小炸用红笔划, anchor: 念到新数字前 0.2–0.5 秒}
+      - {move: 手写新数进预留空格, class: A_state, how: 擦出, trigger: 笔尖经过才留字, anchor: 数字念完前已可读}
+      - {move: 剪报钉到对应行并圈出原句, class: A_state, how: 圈出, note: 剪报入场本身算 D，圈出那句才算 A}
+      - {move: 两行差距画成等比例长条并伸缩, class: A_state, how: 长大/缩小}
+      - {move: 结论盖红章, class: A_state, how: 盖住, anchor: 定性结论最后半句}
+      - {move: 反例来源把一行推回"待定"区, class: B_spatial, how: 移位}
+    revisit: 每章结尾回到记分纸，只改一格；片尾全景里整张记分纸可读出"一路改了哪些数"
+    variants: [score_sheet 记分纸, ledger_page 记账本, report_card 成绩单, scale_pan 天平称重纸]
+    anti_patterns:
+      - 每个数字各贴一张新卡（= D 罗列）
+      - 记分纸只在开头出现一次，后面换成别的图
+  paper_machine:
+    category: principle
+    name: 纸面机关逐层组装
+    idea: 全片一台纸做的机器（漏斗 / 传送带 / 抽屉柜任选其一），每讲一层机制就由小炸装上一个新部件，装好后让料真的流过去
+    first_frame: 机器外框淡铅笔轮廓 + 入口处一堆待处理的"料"（第一眼知道东西要从这里进去）
+    core_moves:
+      - {move: 装上新部件（轮廓从淡到实）, class: A_state, how: 画出, note: 部件位置在开场轮廓里已预留}
+      - {move: 料流过部件后形状/颜色/数量改变, class: A_state, how: 序列帧/缩小}
+      - {move: 料被分流到不同出口, class: B_spatial, how: 移位}
+      - {move: 部件被拆下换另一种接法, class: B_spatial, how: 移位}
+      - {move: 卡住/漏料的边界演示, class: A_state, how: 序列帧/划掉}
+    revisit: 每装一层都让主案例的料从入口重新走一遍；片尾全景是整机运转后的样子
+    variants: [funnel 漏斗, conveyor 传送带, drawer_cabinet 抽屉柜, sieve_stack 多层筛子]
+    anti_patterns:
+      - 每层机制换一张新示意图（= D）
+      - 机器只当背景，部件不动、料不走
+  workflow_map_terminal:
+    category: tool
+    name: 工作流大地图 + 原生黑框终端联动
+    idea: 一张稳住不乱晃的工作流大地图（节点留淡轮廓），旁边钉一台写实 macOS 黑框终端；每走一个节点，终端逐行敲命令、吐结果，对应节点打勾点亮
+    first_frame: 地图全貌（所有节点淡轮廓 + 起点高亮）+ 终端空窗口（红黄绿三点、Illustration 角标）
+    core_moves:
+      - {move: 终端逐行敲命令, class: A_state, how: 擦出, note: 逐字/逐行出现，提示符保持原生样式}
+      - {move: 终端吐出结果行, class: A_state, how: 擦出, anchor: 口播说结果前 0.2–0.5 秒}
+      - {move: 当前节点从淡轮廓点亮并手绘打勾, class: A_state, how: 画出/圈出, note: 勾为手绘线，不用字形 ✓}
+      - {move: 节点间画出连线（产物传到下一站）, class: B_spatial, how: 画出}
+      - {move: 失败节点画红叉、改道到重试支线, class: B_spatial, how: 划掉/画出}
+    hold_rules: 地图可稳住 25–40 秒，每 4–8 秒点亮当前节点；未走节点保持淡轮廓，回答"现在在哪步、还剩几步"
+    revisit: 片尾全景地图所有节点点亮，终端停在最后一行结果
+    variants: [subway_map 地铁线路图, treasure_map 寻宝地图, factory_floor 工厂平面图, kitchen_line 后厨出餐线]
+    anti_patterns:
+      - 终端内容一次整屏出现（= D 换图）
+      - 每步换一张新地图或镜头满场乱晃（= C 平移）
+      - 示意终端未标 Illustration
+
+# ── 连续两期不重复玩法 ──
+rotation:
+  record_field: "episode.visual_device = {category, device, variant, terrain_note}"   # 写进期目录与 B7 SQLite
+  rules:
+    - 新一期 variant 不得等于上一期 variant
+    - 上一期与本期同 category 时，variant 必须换，且地形（站点排布、走位路线）重新设计，不复用上一期 layout
+    - 上一期与本期不同 category 时 device 自然不同，但仍不得复用上一期的开场版式
+    - 同一 variant 两期之间至少隔 1 期
+  check: B6 质检读取最近一期 visual_device，命中重复即判分镜不通过
+
+# ── 口播信号 → 素材（承接 视觉编导与素材选型规范 第一节）──
+signal_to_material:
+  - {signal: 点名品牌/模型/工具, material: stickers.py 贴纸或当期手绘名牌, rule: 点名才出场，先认身份再连线}
+  - {signal: 引用真人原话/帖子/新闻/榜单, material: B5 干净剪报（浏览器框 + 头像 + 出处）, rule: 只圈正在念的那一句，旁边手写放大关键数}
+  - {signal: 机制/流程/费用对比, material: 当期装置上的空间量（长条、漏斗宽度、节点）, rule: 看不见的量变画成空间变化，只改一个变量}
+  - {signal: 软件操作/命令执行, material: 原生黑框终端（Illustration）, rule: 先给窗口全貌，结果替换原位置的状态}
+  - {signal: 生活类比, material: 手绘生活物件, rule: 先建直觉，再带回装置}
+  - {signal: 两版对比, material: 同尺度并排双框, rule: 相同尺度与基线，不用纯黑大铺块}
+
+# ── 节奏底线（承接 visual-craft「留住地图」与规范第三、四节）──
+pacing:
+  opening_0_30s: 第 0 帧有版式骨架不堆不空；1 秒内首变化；5 秒内交代核心问题
+  argument_hold_sec: [14, 18]
+  argument_tick_sec: [3, 6]
+  flow_hold_sec: [25, 40]
+  flow_tick_sec: [4, 8]
+  dead_frame_max_sec: 1.5
+  semantic_sync:
+    - 点名即触发（同步）
+    - 难读术语/关键数字抢拍 0.2–0.5 秒
+    - 转折词（But / Instead / However）落音时切焦点
+    - 句间短停由小炸走位换区
+    - 结论最后半句才盖红章
+  on_screen_glyphs: 画内字与字幕不用 → ← ✓ ✗ ™ € 等缺字字形（五坑前检 ①）；箭头和勾一律手绘
+
+# ── 每拍纸面因果（分镜硬约束，review.yaml 的 A/B/C/D 在此预防）──
+beat_causality:
+  required_fields: [trigger（小炸什么动作或哪个词）, target（作用在哪个已存在的纸面元素）, before_state, after_state, change_class_expected]
+  rule: 每个 10 秒窗至少 1 拍的 change_class_expected 是 A_state 或 B_spatial；连续 2 个窗没有 → 分镜退回
+  rejected_beat_shapes:
+    - 只写"出现 X 卡/贴纸"而没有 target 与 before/after
+    - 只写"镜头移到 X 站"
+    - 用新图替换旧图而旧图没有任何状态变化

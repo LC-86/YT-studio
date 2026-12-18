@@ -31,6 +31,8 @@ run_groups() {
   "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
   "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" 运营飞轮 flywheel_test "隔离 SQLite、关口、租约与晋级策略，不外发" tools/flywheel/ channels/raychui/stage/media.sha256
+  "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
     "$register" 小炸动作库 zig_lib "zig test（读大文件库）"
@@ -340,6 +342,13 @@ youtube_research() {
 storyboard_tool() {
   python3 -B -m unittest discover -s tools/storyboard
   (cd "$RAY/zig" && python3 -B -m unittest discover -s tests -p test_actions_json.py)
+}
+flywheel_test() { tools/flywheel/test; }
+studio_b_test() {
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
+  [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
+  (cd tools/review-desk && npx playwright install --only-shell chromium)
+  tools/studio-b/bin/test
 }
 render_queue() { python3 -IB tools/render-queue/test_queue.py; }
 zig_lib() { "$RAY/zig/zig" test; }

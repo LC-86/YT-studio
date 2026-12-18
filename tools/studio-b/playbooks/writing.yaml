@@ -1,0 +1,241 @@
+# studio-b 写作骨架（B3 · Issue #194，真相源 #191）
+# 继承：5b50cb7:skills/yt-voiceover-script（6 个高留存节拍、5 类题型、6 种钩子、降维 4 招、听觉路标）
+#       5b50cb7:workflows/01-script-voice.md 模式 B（先写选题立意与素材弹药单，再走 C 提纲 → D 英文定稿）
+# 下游：prompts/writer.md 写稿，prompts/critic.md 独立挑刺；B4 factcheck 与 B6 五坑前检按本文件字段校验。
+schema: studio_b.writing_playbook.v1
+version: 1
+timezone: Asia/Shanghai
+
+channel_baseline:
+  audience: 第一次听说本题的英语观众，听一遍就能跟上
+  language: en-US 口播；画内字与字幕全英文
+  voice_persona: 用追问引路，问完留半拍，同一答案连讲；不露脸，不说成 Owner 亲手做过
+  runtime_min: [9, 15]
+  wpm_measured: 176          # profile 数据栏 07/10/11 期实测正文 WPM（含停顿）176–176.8
+  wpm_source: channels/raychui/profile.md「读音与语速数据」
+  word_budget_formula: "words = minutes × 176 − exclusive_read_pause_sec × 176 / 60"
+  hard_word_range: [1584, 2640]   # 9 min × 176 ～ 15 min × 176，五坑前检 ④ 按此卡线
+  subscribe_line:
+    position_ratio: [0.30, 0.40]
+    forbidden_zones: [first_60_sec, second_half]
+    pool: [S1, S2, S3]        # 原句见 profile「声音」，只轮用不改写
+  ending: 正文最后一句后不加互动尾巴；拉全景后由固定结束语收尾（复用 outro 原音），口播稿不写结束语
+
+# ── 配音语速稳态红线（第 14 期关口 2 Owner 验片，北京时间 2026-12-15 定为长期规则）──
+voice_pacing:
+  wpm_counting: 按展开数字与符号后的实读口播文本（合成副本，如 synth-copy.txt 同段）空格计词；严禁按稿面计词，242.7% 必须算成 two hundred forty-two point seven percent，不得算 1 个词
+  target_spoken_wpm: 180
+  natural_pick_band: [175, 190]     # 目标收选带；单段选条可放宽到 172–192，超出即多抽新条
+  per_paragraph_pick_band: [172, 192]
+  atempo_range: [0.97, 1.03]        # 单段变速只许微调；超范围必须多抽自然新条重选，严禁 1.2x 以上暴力变速
+  no_forced_floor: 不为开头段另设强制语速下限（第 14 期 P01/P02 的 189 WPM 下限即事故根因）
+  number_breath_sec: [0.25, 0.35]   # 相邻两组大数字之间、限定语之前留自然气口，严禁挤压数字
+  outro_lufs: -14.0                 # 片尾固定结束语单独核到 -14.0 LUFS，再与正文拼接复测整片 -14.0 LUFS、真峰 ≤ -1 dBTP
+  acceptance:
+    - 全片每段 picks.tempo 都在 0.97–1.03，0 段超限
+    - 汇报列出开头三段与被重选段的新旧实读 WPM 与倍率对照
+    - 闭眼听开头 30 秒：语速平稳，两组数字之间听得出换气
+
+# ── 模式 B 四项开写清单（缺一不开写；来自 SKILL.md 模式 B + 01 模式 B）──
+mode_b_preflight:
+  gate: 四项全齐且均能对上 studio_b.evidence.v1 的 claim_id，否则停写并回报缺项
+  items:
+    - id: core_thesis
+      ask: 1 句核心判断（观众听完带走的新认知）+ 目标观众的具体痛点或误区
+      maps_to: studio_b.brief.v1.core_thesis_en
+    - id: spine_case
+      ask: 1 个贯穿全片的主案例，主干段落全部围绕它推进
+      evidence: 主案例的每个事实都要有 claim_id
+    - id: hard_facts
+      ask: 2–3 个具象数字或对比事实，每个都能在归档原文逐字找到
+      evidence: 每个数字一个 claim_id；找不到原文就写「待核实数据位」并停在提纲阶段，绝不编造
+    - id: analogy_and_boundary
+      ask: 1 套与底层机制 1:1 对齐的生活比喻 + 至少 1 组客观边界/适用门槛
+      evidence: 边界优先来自 evidence.counterexamples[]，写明 counterexample_ref
+  output_file: 选题立意与素材弹药单.md
+
+# ── 6 个高留存节拍（SKILL.md 第 2 节），各题材按比例微调 ──
+retention_beats:
+  - id: B1_hook
+    name: 前 60 秒留存段
+    rules:
+      - 零寒暄，第一句直接抛痛点反差、反常识判断或具象奇观
+      - 15 秒内说出标题核心关键词（记录锚点句段号与原句，供发布包 T7 取用）
+      - 60 秒内给出 1 句路线图，必要时主动替观众省时间
+  - id: B2_intuition
+    name: 念头先行 + 底层原理
+    rules: ["先演生活场景或念头，再揭牌术语", "比喻与机制 1:1 对齐且可连续升级"]
+  - id: B3_spine
+    name: 主干拆解 + 单一贯穿案例
+    rules: [按编号或清晰逻辑层层推进, 每个结论配具象证据、成本/工时算账或前后对比]
+  - id: B4_cold_water
+    name: 客观泼冷水立边界
+    rules: [主动拆穿局限、隐藏成本、踩坑场景或不适合的人群, 篇幅 15%–25%]
+  - id: B5_minimum_step
+    name: 减法兜底
+    rules: [压缩成 1 个 5 分钟内可执行的最小第一步]
+  - id: B6_callback
+    name: 回扣升维与收束
+    rules: [回到开场场景或拔高一层，不机械复述目录, 片尾留给固定结束语]
+
+# ── 可直念口播标准（SKILL.md 第 3 节 + techniques 第三、四节）──
+spoken_english_rules:
+  ear_first:
+    - 每句 1–2 个意群，重点放句首；句末才见重点的长句拆开
+    - 数字、符号、代码词写成可直接念的形式（读音以 profile「读音表」为准，拼写改动登记《口播拼写映射表.md》）
+    - 不用括号、破折号套娃；不出现只能看不能听的指代（"as shown above"）
+  signposts:
+    desensitize: "Don't let the word scare you. In plain terms, ..."
+    preempt_question: "You might be wondering ... / Here's where it gets stuck in practice ..."
+    breath_summary: "So far we've done one thing: ... Now the step that actually makes the difference."
+    cold_water: "Quick reality check. This doesn't work everywhere. There are two cases where I'd skip it ..."
+    minimum_step: "If you only remember one thing, or you've got five minutes before work, do this ..."
+  translate_parameters: 原数字 → 换算成美元或工时 → 1 句人话讲痛感（三步，原数字必须带 source_id 与 claim_id）
+  anchor_lines: 每个大段落结尾 1 句 8–14 词的对称短句作听觉锚点
+  honesty:
+    - 保留限定词（"in this test" / "according to <source>" / "may"）
+    - 第三方实测说清谁做的、条件是什么；终端或界面演示一律口播或画面标 Illustration
+    - 不说 "I tested / we ran / in my experience / I've been using"；频道没有亲测
+  banned_filler:
+    - "In today's video"
+    - "Without further ado"
+    - "Let's dive in"
+    - "game-changer"
+    - "revolutionary"
+    - "It's important to note that"
+    - "At the end of the day"
+
+# ── 三类题材骨架（与 visual.yaml 的核心装置一一对应）──
+categories:
+  hot:
+    name: 热点单题
+    source_variant: techniques「热点 / 模型 / 趋势评测」
+    visual_device: scoreboard_rewrite      # 见 visual.yaml
+    runtime_min: [9, 11]
+    word_range: [1584, 1936]   # 9–11 min × 176
+    hook_preferred: [概念切割唱反调, 真实代价/风险预警, 极值数据/奇观]
+    hook_template: "Everyone's saying <A>. But the <source> numbers say it's not <old belief B>, it's <new position C>."
+    positioning: 显式去新闻化，不念更新日志，只聊底层变化；替观众标出可跳过的枯燥跑分
+    skeleton:
+      - {beat: B1_hook, share: [0.06, 0.09], content: 旧认知 vs 新数字的反差 + 一句路线图, evidence_slot: "≥1 个官方数字 claim_id（记分纸第一次被划掉的那个数）"}
+      - {beat: B2_intuition, share: [0.10, 0.14], content: 这次真正变的是哪一层（机制，不是功能清单）, evidence_slot: 官方文档/博客原句 claim_id}
+      - {beat: B3_spine, share: [0.40, 0.46], content: "围绕 1 个主案例：官方说法 → 独立第三方实测 → 真实代价（价格/延迟/额度）", evidence_slot: "每个对比数字各 1 个 claim_id；第三方实测必须写出处主体"}
+      - {beat: B4_cold_water, share: [0.18, 0.24], content: 硬伤、隐藏成本、不该升级的人, evidence_slot: "≥1 条 counterexample_ref（社区反例或独立复核）"}
+      - {beat: B5_minimum_step, share: [0.05, 0.08], content: 今天要不要换：一条 2 问判定法}
+      - {beat: B6_callback, share: [0.04, 0.06], content: 回到开场那张被改写的记分纸 + 一个站队式提问}
+    counterexample_insertion:
+      - 位置 1：B3 中段第一个官方数字之后，紧跟独立来源的不同读数（同一指标，口径写清）
+      - 位置 2：B4 开头，用社区真实反例开刀
+    evidence_minimum: {official: 1, independent: 1, distinct_roots: 2, total_sources: [3, 5]}
+    pitfalls:
+      - 把官方 benchmark 当结论念：必须说明是谁测的、在什么条件下
+      - 把发布时间、价格写死成"now"：带出处日期（按归档快照日）
+
+  principle:
+    name: 原理拆解
+    source_variant: techniques「零基础科普教程」+「长课程/白皮书浓缩」
+    visual_device: paper_machine           # 见 visual.yaml
+    runtime_min: [10, 13]
+    word_range: [1760, 2288]   # 10–13 min × 176
+    hook_preferred: [痛点反差, 自嘲/情绪共鸣, 极值数据/奇观]
+    hook_template: "Most people think <X> works by <wrong model>. It doesn't. It's closer to <everyday object>, and that one difference explains <surprising result>."
+    positioning: 共情新手焦虑 + 彻底祛魅；念头先行、术语殿后；同一个连载比喻串起所有概念
+    skeleton:
+      - {beat: B1_hook, share: [0.05, 0.08], content: 一个反直觉现象 + "今天把这台机器一层层装起来"的路线图, evidence_slot: 现象来源 claim_id}
+      - {beat: B2_intuition, share: [0.16, 0.20], content: 生活场景念头 → 揭牌术语 → 机关第一层部件, evidence_slot: 定义原句 claim_id（论文/官方文档）}
+      - {beat: B3_spine, share: [0.40, 0.48], content: "机关逐层加部件，每加一层回答一个'为什么'；主案例全程跑在这台机器上", evidence_slot: "每层机制 1 个 claim_id；数字给心算级账单"}
+      - {beat: B4_cold_water, share: [0.15, 0.20], content: 机器在哪里卡住/漏料：边界条件与常见误用, evidence_slot: "≥1 条 counterexample_ref"}
+      - {beat: B5_minimum_step, share: [0.05, 0.08], content: 肉眼傻瓜判定法（看得见的现象判断，不靠定义）}
+      - {beat: B6_callback, share: [0.04, 0.06], content: 机器整机运转一遍回答开场现象 + 一句总口诀}
+    counterexample_insertion:
+      - 位置 1：每装完 2 层部件，插 1 个"这层不成立的情况"
+      - 位置 2：B4 整段集中讲机器的极限
+    evidence_minimum: {official: 1, independent: 1, distinct_roots: 2, total_sources: [3, 5]}
+    pitfalls:
+      - 比喻只停在表面像：每个部件必须对应一个真实机制环节，对不上就删
+      - 中途换比喻：全片只许一台机器，换装部件不换机器
+
+  tool:
+    name: 工具工作流
+    source_variant: techniques「工具 / 工作流实战」+「系列课程」
+    visual_device: workflow_map_terminal   # 见 visual.yaml
+    runtime_min: [11, 15]
+    word_range: [1936, 2640]   # 11–15 min × 176
+    hook_preferred: [Demo First 造梦, 痛点反差, 真实代价/风险预警]
+    hook_template: "Here's what this looks like when it runs: <input> goes in, <output> comes out. Behind it are just <N> moves. Let's build them on one map."
+    positioning: 结果先行；底层原理比喻 → 编号步骤 + 单一案例实演 → 踩坑边界；所有演示是 Illustration
+    skeleton:
+      - {beat: B1_hook, share: [0.06, 0.09], content: "成品结果先给 + 地图全貌 + N 步路线图", evidence_slot: "结果数字来自第三方或官方的 claim_id，口播说清是谁跑出来的"}
+      - {beat: B2_intuition, share: [0.10, 0.14], content: 一个生活比喻解释这条工作流为什么要这么拆}
+      - {beat: B3_spine, share: [0.45, 0.50], content: "沿地图逐节点：命令/配置 → 输出 → 打勾；每个节点回答'这步省了什么'", evidence_slot: "每条命令和参数来自官方文档 claim_id；终端内容标 Illustration"}
+      - {beat: B4_cold_water, share: [0.15, 0.20], content: 踩坑节点（权限、费用、失败重试）与不适合的人, evidence_slot: "≥1 条 counterexample_ref（issue/论坛真实报错）"}
+      - {beat: B5_minimum_step, share: [0.06, 0.09], content: "傻瓜兜底：先记 N 个就好 / 按 Enter 前问 2 问"}
+      - {beat: B6_callback, share: [0.04, 0.05], content: 地图全部点亮，回扣开场成品 + 能力跃迁一句}
+    counterexample_insertion:
+      - 位置 1：第一次命令跑通后，紧跟一次真实报错或限制（来自 issue/论坛，带出处）
+      - 位置 2：B4 列出踩坑节点，在地图上标出
+    evidence_minimum: {official: 1, independent: 1, distinct_roots: 2, total_sources: [3, 5]}
+    pitfalls:
+      - 把示意终端当成实跑结果说：口播必须用第三人称或"here's roughly what it prints"
+      - 命令、版本号、参数凭记忆写：只认归档文档原文
+
+# ── 五锁红灯在写作侧的落点（#191 术语表）──
+five_locks:
+  L1_numbers:
+    rule: 每一处数字都在 claim_map 登记一行 kind=number，填 source_id、claim_id、text_excerpt（口播原文片段）和 written_value（原文快照里的书面数字原文），written_value 须在该 claim 的 numbers[] 与 quote_text 里逐字找到
+    scope: 阿拉伯数字、全角或其他 Unicode 数字（５３、①、½）、英文口播数字（fifty-three thousand、ninety-five percent）、倍率、货币、百分比、版本号、日期
+    spoken_form: 口播正文可为好念写成英文拼写，但必须用 text_excerpt ↔ written_value 显式对应，例如 "fifty-three thousand" ↔ "53,000"、"ninety-five percent" ↔ "95%"
+    fail: 任一数字未登记、缺 written_value、与原文不一致，或出现认不出的数值写法 → factcheck L1 硬拦（rc=11），退回重写
+  L2_quotes:
+    rule: 每句引语与剪报原文一字不差（大小写、标点允许按口播规范化，词序与用词不得改）；引语须对应 clip_manifest.highlight_boxes 的同一 claim_id
+    fail: 改写引语、拼接两句当一句、断章改义 → 退回
+  L3_attribution:
+    rule: 拦截冒充 Owner 亲测；第三方实测写明主体与条件；终端/界面演示标 Illustration
+    banned_patterns: ["I tested", "I tried", "we tested", "we ran", "in my testing", "I've been using", "my results", "when I ran"]
+    fail: 命中任一模式或第三方结果无出处 → 退回
+  L4_counterexample:
+    rule: 每个技术判断句（"X is better / faster / safer / breaks when ..."）之前，evidence.counterexamples[] 里须有检索记录，写入 claim_map.counterexample_ref
+    fail: 判断句无反例检索记录 → 退回
+  L5_isolation:
+    rule: 写稿与审稿物理隔离：不同模型家族、各自新会话、审稿只拿成稿 + claim_map + evidence 台账，不看写稿过程
+    fail: 同一模型或同一会话自审 → 审稿结果作废
+
+# ── 写稿交付物（writer.md 输出，B4/B6 直接读）──
+deliverables:
+  - file: 选题立意与素材弹药单.md
+    when: 开写前
+  - file: 改编提纲.md
+    fields: [段落与预计起止, 观众此刻的问题, 口播怎么讲与如何接下一段, 画面必须交代的信息（读到/读图时间/回访）, claim_id 列表]
+  - file: script.en.md
+    format: 段号 P01…；每段一句中文朗读意图 + 只含要念英文的 text 代码块；画面提示放块外
+  - file: runs/<slug>/voiceover.txt
+    format: UTF-8；全部 text 块按序拼接，段间空一行，第 N 段对应 PN；预检、独立审稿、factcheck 都读这一个文件名
+  - file: claim_map.json
+    schema_hint:
+      schema: studio_b.claim_map.v1
+      episode_slug: <slug>
+      rows: "[{para: \"P07\", sentence_index: 从 1 起, text_excerpt, kind, source_id: \"S02\", claim_id: \"C03\", written_value（number 行必填，如 \"53,000\"）, counterexample_ref, attribution_spoken}]"
+    kinds: [number, quote, third_party_result, judgment, illustration, fact, verified_handle, non_factual]
+    id_rule: source_id（如 S01）与 claim_id（如 C01、C193）是两个独立字段，各自照抄 evidence.json，不拼成组合编号
+    rule:
+      - 口播稿每一句都必须至少归入一行，不得漏句；不陈述事实的过渡、提问、比喻、路标句标 non_factual
+      - 每个数字、每句引语、每个第三方结果、每个技术判断各占一行
+      - judgment 行必须填 counterexample_ref（counterexamples[] 从 0 开始的下标、原检索词或反例链接）
+      - illustration 与 non_factual 行的 source_id、claim_id 填 null；illustration 行 attribution_spoken 必须含 Illustration 标注位置
+  - file: runs/<slug>/voiceover.wav
+    when: 配音阶段
+    rule: 必须是未插入读图停顿的原始配音母带，供 prechecks.check_silence 按 0.8 秒静音硬限检测
+  - file: runs/<slug>/paced.wav
+    when: 配音阶段
+    rule: 插入读图停顿后的版本另存于此，停顿表写 runs/<slug>/pauses.json；paced.wav 不得送入静音前检，也不得覆盖 voiceover.wav
+  - file: 稿件摘要卡.md
+    fields: [题材 category, 预估词数与时长, 主搜索标题草案, 0–15 秒锚点句（段号+原句）, 贯穿主案例, 核心比喻, 待核实数据位（无则写「无」）]
+
+acceptance:
+  - 四项开写清单齐全，且每项能对上 claim_id
+  - 词数落在本题材 word_range 内且不出 hard_word_range
+  - 15 秒内出现标题核心说法；60 秒内有路线图
+  - 主干只有 1 个贯穿主案例；泼冷水占 15%–25%
+  - claim_map 覆盖口播稿每一句；全部数字（含英文口播数字）都有 number 行并填了 written_value；五锁 L1–L4 静态自查零失败
+  - 口播稿交付名为 voiceover.txt；voiceover.wav 为未加停顿的母带，加停顿版另存 paced.wav + pauses.json
+  - 订阅句落在 30%–40% 且不在第一分钟

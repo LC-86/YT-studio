@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+[ -d /Volumes/MySSD/80-Runtime ] || exit 3
+export TMPDIR="${RAYCHUI_TMP:-/Volumes/MySSD/80-Runtime/tmp}"
+exec uv run --no-project --quiet --with pytest==9.2.0 --with pillow==13.0.0 --with pyyaml==6.0.4 \
+  python -B -m pytest -p no:cacheprovider -q tests "$@"
