@@ -104,6 +104,9 @@ class Handler(BaseHTTPRequestHandler):
             fake.inserts.append(json.loads(data))
             fake.sessions += 1
             self.reply(200, headers={"Location": self.server.base + "/session"})
+        elif url.path in ("/playlistItems", "/commentThreads"):
+            fake.inserts.append(json.loads(data))
+            self.reply(fake.fault(url.path) or 200, {"id": "new-item"})
         elif url.path == "/thumbnails/set":
             self.reply(200, {"items": []})
         elif url.path == "/captions":

@@ -178,6 +178,21 @@ def authorize(secret_dir: Path, say=print, *, channel_id: str | None = None) -> 
     record_authorization(secret_dir, token)
 
 
+def _check_regular_write(permit: guard.WritePermit, method: str, url: str, data: bytes | None) -> None:
+    # 旧许可不能挪给收尾或其他新增端点。原有普通写仅限上传服务和两种 videos.update。
+    if method == "PUT" and url in (f"{API}/videos?part=snippet", f"{API}/videos?part=status"):
+        permit.check_update(data, status=url == f"{API}/videos?part=status")
+    elif method == "PUT" and url == permit.session and url.startswith(f"{UPLOAD}/"):
+        guard.assert_writable(url)
+    elif method == "POST" and url.startswith(f"{UPLOAD}/thumbnails/set?"):
+        guard.assert_writable(url)
+    elif method == "POST" and url.startswith((f"{UPLOAD}/videos?uploadType=resumable", f"{UPLOAD}/captions?")):
+        guard.assert_writable(url)
+        guard.check_upload_metadata(data, caption=url.startswith(f"{UPLOAD}/captions?"))
+    else:
+        raise guard.ProtectedEpisode()
+
+
 class YouTube:
     def __init__(self, secret_dir: Path):
         path = secret_dir / "token.json"
@@ -211,11 +226,21 @@ class YouTube:
         return channel
 
     def _call(self, method: str, url: str, data: bytes | None = None, headers: dict | None = None,
-              *, permit: guard.WritePermit | None = None):
-        if method != "GET" and not isinstance(permit, guard.WritePermit):
-            raise guard.ProtectedEpisode()
+              *, permit: guard.WritePermit | guard.PostpublishPermit | None = None):
+        postpublish = type(permit) is guard.PostpublishPermit
+        if postpublish:
+            if headers is not None:  # 不让调用者替换令牌、Host、请求方法或内容类型。
+                raise guard.ProtectedEpisode()
+            headers = {"Content-Type": "application/json; charset=UTF-8"}
+        elif method != "GET":
+            if type(permit) is not guard.WritePermit:
+                raise guard.ProtectedEpisode()
+            _check_regular_write(permit, method, url, data)
 
         def send():
+            if postpublish:
+                permit.check(API, method, url, data)
+                self._assert_published(permit.video_id)
             auth = self._headers(headers)
             if method != "GET" and not self._locked:
                 # 包括 401 重试、断点续传：只允许刚刚核对过的那张访问令牌写入。
@@ -231,6 +256,22 @@ class YouTube:
 
     def get(self, resource: str, **query: str) -> dict:
         status, _, raw = self._call("GET", f"{API}/{resource}?{urllib.parse.urlencode(query)}")
+        return _json(status, raw)
+
+    def _assert_published(self, video_id: str) -> None:
+        self.assert_channel()
+        items = self.get("videos", part="snippet,status", id=video_id).get("items", [])
+        if (len(items) != 1 or items[0].get("id") != video_id
+                or items[0].get("status", {}).get("privacyStatus") != "public"):
+            raise guard.ProtectedEpisode()
+        guard.assert_uploaded(items[0])
+
+    def postpublish(self, *, video_id: str, action: str, allow_path: Path | None = None,
+                    playlist_id: str | None = None, comment: str | None = None) -> dict:
+        """单次真实写入：playlistItems.insert 配 playlist_id，commentThreads.insert 配 comment。"""
+        permit = guard.PostpublishPermit(video_id, action, allow_path, playlist_id, comment)
+        url, data = permit.request(API)
+        status, _, raw = self._call("POST", url, data, permit=permit)
         return _json(status, raw)
 
     def granted_scopes(self) -> list[str]:
@@ -261,7 +302,7 @@ class YouTube:
         末块发出后没收到结果时只查询、不另开会话，不会传出第二个视频。
         before_send 只在真的还有数据要发时调一次。
         """
-        permit = guard.WritePermit(path, session)
+        permit = guard.WritePermit(path, session=session)
         origin = urllib.parse.urlsplit(UPLOAD)
         target = urllib.parse.urlsplit(session)
         if (target.scheme, target.netloc) != (origin.scheme, origin.netloc):

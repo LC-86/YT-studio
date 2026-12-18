@@ -1,15 +1,18 @@
 """上传、改包、改定时共用的本地保护名单和频道锁。只认随代码入库的配置。"""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 LOCK = json.loads((HERE / "channel_lock.json").read_text())
 PROTECTED = json.loads((HERE / "protected.json").read_text())
+POSTPUBLISH_ALLOW = HERE / "postpublish_allow.json"
 
 
 class GuardError(RuntimeError):
@@ -105,5 +108,108 @@ def assert_writable(*refs, halt_video_id: str | None = None, include_protected: 
 
 class WritePermit:
     """底层请求只接收已核对身份的写操作，新增写方法漏接保护时默认拒绝。"""
-    def __init__(self, target, *refs, **confirmation):
-        assert_writable(target, *refs, **confirmation)
+    def __init__(self, target, *refs, session: str | None = None, **confirmation):
+        assert_writable(target, *refs, session, **confirmation)
+        self.session = session
+        self.halt_id = confirmation.get("halt_video_id") if confirmation.get("include_protected") else None
+
+    def check_update(self, data: bytes | None, *, status: bool) -> None:
+        body = _request_object(data)
+        part = "status" if status else "snippet"
+        if (set(body) != {"id", part}
+                or not isinstance(body[part], dict) or not isinstance(body["id"], str)):
+            raise ProtectedEpisode()
+        if (status and self.halt_id == body["id"] and body[part].get("privacyStatus") == "private"
+                and "publishAt" not in body[part]):
+            assert_writable(body[part])
+        else:
+            assert_writable(body)
+
+
+def _unique_fields(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ProtectedEpisode()
+    return result
+
+
+def _request_object(data: bytes | None) -> dict:
+    try:
+        obj = json.loads(data, object_pairs_hook=_unique_fields)
+    except (ValueError, TypeError) as exc:
+        raise ProtectedEpisode() from exc
+    if not isinstance(obj, dict):
+        raise ProtectedEpisode()
+    return obj
+
+
+def check_upload_metadata(data: bytes | None, *, caption: bool) -> None:
+    if caption:
+        # insert_caption 的第一个 multipart 分段是单行 JSON；不读取后面的字幕内容。
+        data = (data or b"").partition(b"\r\n\r\n")[2].partition(b"\r\n")[0]
+    assert_writable(_request_object(data))
+
+
+def _approval(path: Path | None, video_id: str, action: str) -> dict:
+    # 不接受调用者自造的同名清单。只从代码目录读，且保护名单与授权清单必须指向同一期。
+    try:
+        if path is None or Path(path).resolve(strict=True) != POSTPUBLISH_ALLOW:
+            raise ProtectedEpisode()
+        rows = json.loads(POSTPUBLISH_ALLOW.read_text(encoding="utf-8"), object_pairs_hook=_unique_fields)
+        row, = (r for r in rows if r["video_id"] == video_id)
+        protected, = (r for r in PROTECTED if r["videoId"] == video_id)
+        if (row["episode"] != protected["episode"] or not isinstance(row["actions"], list)
+                or action not in row["actions"]):
+            raise ProtectedEpisode()
+        return row
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ProtectedEpisode() from exc
+
+
+@dataclass(frozen=True)
+class PostpublishPermit:
+    """仅用于一次公开后收尾请求，不能充当普通写许可或叫停确认。"""
+    video_id: str
+    action: str
+    allow_path: Path | None
+    playlist_id: str | None = None
+    comment: str | None = None
+
+    def request(self, api: str) -> tuple[str, bytes]:
+        if type(self.video_id) is not str or not self.video_id or type(self.action) is not str:
+            raise ProtectedEpisode()
+        if self.action == "playlistItems.insert" and self.comment is None:
+            if not isinstance(self.playlist_id, str) or not self.playlist_id:
+                raise ProtectedEpisode()
+            resource = "playlistItems"
+            snippet = {"playlistId": self.playlist_id,
+                       "resourceId": {"kind": "youtube#video", "videoId": self.video_id}}
+        elif self.action == "commentThreads.insert" and self.playlist_id is None:
+            if not isinstance(self.comment, str) or not self.comment.strip():
+                raise ProtectedEpisode()
+            resource = "commentThreads"
+            text = self.comment.replace("\r\n", "\n").strip()
+            snippet = {"channelId": LOCK["channelId"], "videoId": self.video_id,
+                       "topLevelComment": {"snippet": {"textOriginal": text}}}
+        else:
+            raise ProtectedEpisode()
+        return f"{api}/{resource}?part=snippet", json.dumps({"snippet": snippet}).encode()
+
+    def check(self, api: str, method: str, url: str, data: bytes | None) -> None:
+        # 逐字节比对重建的唯一请求，连多余字段、重复 JSON 键、额外查询参数都不能夹带。
+        if (method != "POST" or type(url) is not str or type(data) is not bytes
+                or (url, data) != self.request(api)):
+            raise ProtectedEpisode()
+        row = _approval(self.allow_path, self.video_id, self.action)
+        snippet = json.loads(data)["snippet"]
+        if self.action == "playlistItems.insert":
+            if snippet["playlistId"] != row.get("playlist_id"):
+                raise ProtectedEpisode()
+        else:
+            text = snippet["topLevelComment"]["snippet"]["textOriginal"]
+            try:
+                digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+            except UnicodeEncodeError as exc:
+                raise ProtectedEpisode() from exc
+            if digest != row.get("comment_sha256"):
+                raise ProtectedEpisode()
