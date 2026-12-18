@@ -4,10 +4,12 @@ import json
 import re
 
 from .outbox import enqueue
-from .store import BJ, Refused, artifact, blocked, config, episode, input_path, timestamp, TERMINAL
+from .store import BJ, Refused, artifact, blocked, config, episode, input_path, timestamp
 
 GATES = ('brief', 'evidence', 'script_voice', 'factcheck', 'storyboard', 'sample',
          'full_render', 'final_review', 'covers', 'seal')
+AUTOMATIC = ('G_REDLINE_DATA', 'G_SOUND_MASTER', 'G_FILM', 'G_AESTHETIC', 'G_TOKEN')
+ALL = GATES + AUTOMATIC
 COVERS = dict(routes=['Codex', 'Antigravity'], packages=3, default_by='AI',
               owner_change='during_spot_check', counts_as_touch=False)
 
@@ -22,7 +24,7 @@ def next_gate(db, slug):
     if failed:
         return failed['gate']
     passed = {r[0] for r in db.execute("SELECT gate FROM gate_runs WHERE slug=? AND valid=1 AND verdict='pass'", (slug,))}
-    return next((gate for gate in GATES if gate not in passed), None)
+    return next((gate for gate in ALL if gate not in passed), None)
 
 
 def record(db, args, now):
@@ -30,6 +32,8 @@ def record(db, args, now):
     ep = episode(db, slug)
     if blocked(ep) or ep['phase'] not in ('PRODUCTION', 'REWORK', 'READY_PRIVATE'):
         raise Refused(14 if blocked(ep) == 'HALTED' else 4, blocked(ep) or ep['phase'])
+    if args.op == 'record' and (gate not in GATES or not args.verdict or not args.report or not sha):
+        raise ValueError('record 仅接受制作关口，须提供 --verdict、--report 和 --input-sha')
     if not re.fullmatch('[a-zA-Z0-9_-]+', gate) or not re.fullmatch('[a-f0-9]{64}', sha):
         raise ValueError('关口或 SHA-256 无效')
     report = str(input_path(args.report))
@@ -45,9 +49,8 @@ def record(db, args, now):
             return 0, dict(previous)
         rev += 1
         db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND id>=?', (slug, previous['id']))
-        if gate in GATES:
-            db.executemany('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?',
-                           [(slug, name) for name in GATES[GATES.index(gate):]])
+        db.executemany('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?',
+                       [(slug, name) for name in ALL[ALL.index(gate):]])
     number = failed['round'] + 1 if failed else 1
     db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?', (slug, gate))
     db.execute('''INSERT INTO gate_runs(slug,gate,rev,round,input_sha,verdict,report_path,created_at_bj)
@@ -95,8 +98,10 @@ def resume(db, args, now):
 
 def kill(db, args, now):
     ep = episode(db, args.slug)
-    if not ep['publish_video_id'] or ep['publish_video_id'] != args.confirm or ep['phase'] in TERMINAL:
+    if not ep['publish_video_id'] or ep['publish_video_id'] != args.confirm or ep['phase'] == 'KILLED':
         raise ValueError('视频 ID 不符或已结束')
+    if ep['phase'] == 'UNSCHEDULED':
+        return dict(ep, online_confirmed=True)
     if 'KILL_REQUESTED' not in (ep['stop_state'], ep['phase']):
         db.execute("""UPDATE episodes SET stop_state='KILL_REQUESTED',epoch=epoch+1,updated_at_bj=? WHERE slug=?""",
                    (now.isoformat(), args.slug))
@@ -116,31 +121,36 @@ def publish_plan(db, ep, now):
     if ep['level_snapshot'] == 'L3':
         review = db.execute('SELECT * FROM calibration_ledger WHERE slug=? AND seal_sha=?',
                             (ep['slug'], ep['seal_sha'])).fetchone()
+        if review and review['leo_verdict'] == 'needs-revision':
+            return dict(action='rework_after_review', seal_sha=ep['seal_sha'])
         if not review or review['leo_verdict'] != 'approved':
             return dict(action='wait_leo_approved', covers=COVERS)
     slot = datetime.combine(now.date(), time.fromisoformat(config(db)['publish_hhmm']), BJ)
     occupied = {timestamp(r[0]) for r in db.execute('SELECT scheduled_at_bj FROM episodes WHERE scheduled_at_bj IS NOT NULL')}
-    while slot <= now or slot in occupied:
+    while slot < now + timedelta(minutes=45) or slot in occupied:
         slot += timedelta(days=1)
     return dict(action='schedule_private', publishAt=slot.isoformat(), video_id=ep['publish_video_id'])
 
 
 def promotion(db, now):
-    rows = db.execute('''SELECT e.episode_num,l.* FROM episodes e LEFT JOIN calibration_ledger l USING(slug)
-                         WHERE e.phase='PUBLISHED' OR l.slug IS NOT NULL
+    rows = db.execute('''SELECT e.episode_num,l.* FROM episodes e LEFT JOIN calibration_ledger l ON e.slug=l.slug AND e.seal_sha IS l.seal_sha
+                         WHERE e.phase IN ('PUBLISHED','SCHEDULED') OR l.slug IS NOT NULL
                          ORDER BY episode_num DESC LIMIT 3''').fetchall()
     streak = (len(rows) == 3 and rows[0]['episode_num'] - rows[2]['episode_num'] == 2
               and all(r['human_touches'] == 0 and r['leo_verdict'] == 'approved'
                       and timestamp(r['reviewed_at_bj']) <= now for r in rows))
     since = now - timedelta(hours=168)
-    last = max((timestamp(r[0]) for r in db.execute('''SELECT created_at_bj FROM corrections UNION ALL
-                        SELECT reviewed_at_bj FROM calibration_ledger WHERE aesthetic_correction_added=1''')), default=None)
+    # 用实际纠偏时间，不因几天后补交 approved 重新计时。
+    last = max((timestamp(r[0]) for r in db.execute('SELECT created_at_bj FROM corrections')), default=None)
     checks = [(timestamp(at), healthy) for at, healthy in db.execute('SELECT * FROM token_preflights')]
     recent = [(at, ok) for at, ok in checks if since <= at <= now]
     # Each rolling 24h bucket must contain evidence. Missing days are not green.
     healthy = all(ok for _, ok in recent) and all(
         any(now - timedelta(days=i+1) < at <= now - timedelta(days=i) for at, _ in recent) for i in range(7))
-    criteria = dict(three_approved_untouched=streak, correction_free_168h=last is None or last <= since,
+    first = min((timestamp(r[0]) for r in db.execute('''SELECT created_at_bj FROM episodes UNION ALL
+                 SELECT checked_at_bj FROM token_preflights UNION ALL SELECT created_at_bj FROM corrections UNION ALL
+                 SELECT reviewed_at_bj FROM calibration_ledger''')), default=now)
+    criteria = dict(three_approved_untouched=streak, correction_free_168h=first <= since and (last is None or last <= since),
                     token_healthy_7d=healthy)
     return dict(eligible=all(criteria.values()), criteria=criteria, level=config(db)['level'],
                 last_correction_bj=last.isoformat() if last else None, advisory_only=True)

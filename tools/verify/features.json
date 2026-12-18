@@ -215,13 +215,22 @@
       "notes": "检查本次临时目录位置和退出清理。"
     },
     {
+      "id": "aesthetic",
+      "name": "四片基准与审美双盲裁决",
+      "where": "tools/aesthetic",
+      "verify": "tools/aesthetic/test",
+      "evidence": ["text"],
+      "cost": "light",
+      "notes": "只读真片核对 SHA-256，检查证据、报告拒收、分歧和返修项；不调用外部模型。"
+    },
+    {
       "id": "flywheel",
-      "name": "运营飞轮本地状态机",
+      "name": "运营飞轮、审片归并与发布闸门",
       "where": "tools/flywheel",
       "verify": "tools/flywheel/test",
       "evidence": ["text"],
       "cost": "light",
-      "notes": "临时运行根、模拟时钟与通知，不触及生产。"
+      "notes": "独立运行根、假时钟和本机假 YouTube，覆盖六场景、真实音画检查、审片台登记与叫停回读。"
     },
     {
       "id": "studio-b",

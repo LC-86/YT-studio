@@ -1,20 +1,20 @@
 from contextlib import nullcontext
 from datetime import timedelta
 
-from . import candidates, infra, outbox, quality
+from . import candidates, gates, infra, outbox, publication, quality, review_bridge
 from .store import (BLOCKED, DEFAULTS, PROTECTED, TERMINAL, Refused, blocked, check_slug, config, database,
                     episode, flush_files, tick_lock, timestamp, transaction, wip)
 
 LEASE_SECONDS = 300
 EXIT_CODES = {0: '成功或已关闭', 1: '运行错误', 2: '参数或契约错误', 3: 'MySSD 未挂载',
-              4: '锁冲突或禁止推进', 13: '返修', 14: '质检停机'}
+              4: '锁冲突或禁止推进', 13: '返修', 14: '质检停机', 17: '授权失效，保留成片'}
 
 
 def describe():
     return dict(schema='flywheel.v1', timezone='Asia/Shanghai', defaults=DEFAULTS, push_hhmm='09:00',
                 states=['PRODUCTION', 'REWORK', 'READY_PRIVATE', 'PRIVATE', 'SCHEDULED', *BLOCKED, *TERMINAL],
                 candidates=['PENDING', 'VETOED', 'QUEUED', 'PICKED'], protected=PROTECTED, min_episode=17,
-                gates=quality.GATES, exit_codes=EXIT_CODES, max_reworks=2, max_renders=1, lease_seconds=LEASE_SECONDS,
+                gates=quality.ALL, automatic=quality.AUTOMATIC, exit_codes=EXIT_CODES, max_reworks=2, max_renders=1, lease_seconds=LEASE_SECONDS,
                 infra=dict(mac_health=infra.MAC_FIELDS, windows_parity=infra.WIN_FIELDS,
                            machine_name=infra.MACHINE, font_hashes=infra.FONTS, min_ssim=infra.MIN_SSIM), covers=quality.COVERS,
                 L3='纯私密上传；同封印审片台 Leo approved 后才排下个空闲北京 23:00',
@@ -38,8 +38,8 @@ def lease(db, args, health, now):
             raise Refused(4, '非租约所有者')
         db.execute('DELETE FROM render_lease')
         return dict(released=True)
-    if blocked(ep) or ep['phase'] in TERMINAL:
-        raise Refused(4, '期已阻断')
+    if blocked(ep) or ep['phase'] not in ('PRODUCTION', 'REWORK'):
+        raise Refused(4, '期已阻断或已封片')
     at = now.isoformat()
     expires = (now + timedelta(seconds=LEASE_SECONDS)).isoformat()
     if args.op == 'acquire':
@@ -83,7 +83,7 @@ def actions(db, now, health, disabled):
     result = dict(disabled=disabled, infra=health, blocked=blockers(active), actions=[])
     if disabled or health['paused']:
         return result
-    if not active:
+    if all(ep['phase'] == 'SCHEDULED' and not blocked(ep) for ep in active):
         card = candidates.due(db, now)
         if card:
             result['actions'].append(dict(kind='deterministic', action='tick', source_key=card['source_key']))
@@ -109,10 +109,14 @@ def actions(db, now, health, disabled):
                     plan.update(kind='deterministic', action='wait_render_lease', job_id=row['job_id'])
                 else:
                     plan.update(kind='deterministic', action='acquire_render_lease', host=health['render_host'])
+            if gate in quality.AUTOMATIC and ep['phase'] != 'REWORK':
+                plan.update(kind='deterministic', action='run_gate')
             if gate == 'covers':
                 plan.update(covers=quality.COVERS)
         else:
             plan = dict(kind='deterministic', **quality.publish_plan(db, ep, now))
+            if plan['action'] == 'rework_after_review':
+                plan.update(kind='needs_agent')
         result['actions'].append(dict(plan, slug=slug, epoch=ep['epoch'], rev=ep['rev']))
     return result
 
@@ -156,6 +160,10 @@ def dispatch(db, root, args, now, health, disabled):
         return candidates.pick(db, root, args, now)
     if cmd == 'gate':
         return quality.record(db, args, now)
+    if cmd == 'calibration':
+        return review_bridge.calibrate(db, args.slug, now)
+    if cmd == 'cover':
+        return review_bridge.cover(db, args, now)
     if cmd == 'resume':
         return quality.resume(db, args, now)
     if cmd == 'lease':
@@ -195,13 +203,29 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         disabled = switch.exists()
         readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
         with database(root, readonly=readonly) as db:
+            health = infra.inspect(root, now)
+            if cmd in ('gate', 'publish', 'review') and (disabled or health['paused']):
+                raise Refused(4, 'DISABLED' if disabled else health['reason'])
+            # 不在 SQLite 写事务中等待质检、工作台和 YouTube；叫停须能先落锁。
+            if cmd == 'gate' and args.op == 'run':
+                result = gates.run(db, root, args, now)
+                flush_files(db, root)
+                return result
+            if cmd == 'publish':
+                return 0, publication.publish(db, root, args, now)
+            if cmd == 'review':
+                return 0, review_bridge.register(db, root, args.slug)
             with transaction(db, readonly=readonly):
-                result = dispatch(db, root, args, now, infra.inspect(root, now), disabled)
+                result = dispatch(db, root, args, now, health, disabled)
             if not readonly:
                 if cmd in ('tick', 'pick', 'gate', 'resume'):
                     flush_files(db, root)
                 if cmd == 'tick':
                     result['outbox'] = outbox.deliver(db, now, sender)
-                if cmd == 'kill' and kill_hook is not None:
+                if cmd in ('calibration', 'cover', 'tick'):
+                    review_bridge.export(db, root)
+                if cmd == 'kill':
+                    if kill_hook is None:
+                        return publication.stop(db, root, args, now)
                     result['online_confirmed'] = kill_hook(result) is True
             return result if cmd == 'gate' else (0, result)

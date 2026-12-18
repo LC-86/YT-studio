@@ -47,11 +47,17 @@ def parser():
     pick = command('pick', owner=True)
     pick.add_argument('card')
     pick.add_argument('--day', required=True)
-    gate = command('gate', 'record', slug=True)
-    gate.add_argument('gate')
-    gate.add_argument('--verdict', required=True, choices=['pass', 'fail'])
-    gate.add_argument('--input-sha', required=True)
-    gate.add_argument('--report', required=True, type=Path)
+    gate = command('gate', 'record run', slug=True)
+    gate.add_argument('gate', help='run: G_REDLINE_DATA / G_SOUND_MASTER / G_FILM / G_AESTHETIC / G_TOKEN')
+    gate.add_argument('--verdict', choices=['pass', 'fail'])
+    gate.add_argument('--input-sha')
+    gate.add_argument('--report', type=Path)
+    command('publish', slug=True).add_argument('--confirm', required=True, help='已获外发授权的同版 seal SHA-256')
+    command('review', 'register', slug=True)
+    command('calibration', 'import', slug=True)
+    cover = command('cover', 'record', slug=True)
+    cover.add_argument('--by', required=True, choices=['ai', 'leo'])
+    cover.add_argument('--version', required=True)
     command('resume', slug=True, owner=True).add_argument('--note', required=True)
     lease = command('lease', 'acquire heartbeat release')
     lease.add_argument('--slug', required=True)
@@ -74,7 +80,7 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
         code, data = execute(runtime(), args, now, sender=sender, kill_hook=kill_hook)
     except Refused as exc:
         code, data = exc.code, dict(error=str(exc))
-    except (ValueError, KeyError, TypeError, sqlite3.IntegrityError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError, sqlite3.IntegrityError) as exc:
         code, data = 2, dict(error=str(exc))
     except (OSError, sqlite3.Error) as exc:
         code, data = 1, dict(error=str(exc))

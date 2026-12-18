@@ -1,0 +1,63 @@
+"""唯一 YouTube 适配层：调用仓内 CLI 本身，不记录原始输出、请求或凭据。"""
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+
+from .store import Refused, safe_path
+
+TOOLS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(TOOLS / 'youtube-upload'))
+import upload
+import halt
+import guard
+
+
+def invoke(*args):
+    output = StringIO()
+    with redirect_stdout(output), redirect_stderr(StringIO()):
+        try:
+            if args[0] == '--halt':
+                code = halt.main(list(args[1:]))
+            else:
+                code = upload.main(list(map(str, args)))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as error:
+            raise Refused(1, f'YouTube {args[0]}: {type(error).__name__}') from None
+    if args[0] in ('--halt', '--preflight', '--list-schedule'):
+        try:
+            return code, json.loads(output.getvalue())
+        except ValueError:
+            raise Refused(code or 1, f'YouTube {args[0]} 无有效回执') from None
+    if code:
+        operation = next((a for a in args if str(a).startswith('--')), 'upload')
+        raise Refused(code, f'YouTube {operation} 失败，退出码 {code}；请核对频道、清单和 Studio 状态')
+    return code, None
+
+
+def verify_slot(manifest, slug, slot):
+    # 与 --verify 用同一个回读器，预期排期只在内存覆盖，绝不改写发布包。
+    doc = upload.mf.load(manifest)
+    doc['videos'][0]['publishAt'] = slot
+    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+        try:
+            ok = upload.verify(doc, upload.secret_dir() / f'state-{slug}.json')
+        except (RuntimeError, ValueError, OSError, KeyError) as error:
+            raise Refused(1, '定时回读失败：' + type(error).__name__) from None
+    if not ok:
+        raise Refused(4, '定时回读与预期不符，请在 Studio 核实')
+
+
+def state(slug):
+    path = safe_path(upload.secret_dir() / f'state-{slug}.json')
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text())
+    try:
+        guard.assert_writable(path, data)
+        video = data['long'].get('video')
+        if video:
+            guard.assert_uploaded(video)
+        return video
+    except guard.GuardError as exc:
+        raise Refused(exc.code, exc.reason) from None

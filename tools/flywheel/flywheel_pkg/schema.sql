@@ -43,3 +43,23 @@ CREATE TABLE IF NOT EXISTS calibration_ledger(
 CREATE TABLE IF NOT EXISTS corrections(id INTEGER PRIMARY KEY, text TEXT NOT NULL, by_user TEXT NOT NULL, created_at_bj TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS token_preflights(checked_at_bj TEXT PRIMARY KEY, healthy INTEGER NOT NULL CHECK(healthy IN (0,1)));
 CREATE TABLE IF NOT EXISTS artifacts(slug TEXT REFERENCES episodes(slug), name TEXT, payload TEXT, PRIMARY KEY(slug,name));
+CREATE TABLE IF NOT EXISTS registrations(
+    slug TEXT REFERENCES episodes(slug), seal_sha TEXT, registration_id TEXT NOT NULL,
+    record_dir TEXT NOT NULL, PRIMARY KEY(slug,seal_sha)
+);
+CREATE TABLE IF NOT EXISTS calibration_details(
+    slug TEXT REFERENCES episodes(slug), seal_sha TEXT, ai_verdict TEXT NOT NULL, report_path TEXT NOT NULL,
+    unresolved_json TEXT NOT NULL, PRIMARY KEY(slug,seal_sha)
+);
+CREATE TABLE IF NOT EXISTS review_events(
+    slug TEXT REFERENCES episodes(slug), seal_sha TEXT, review_id TEXT, payload TEXT NOT NULL,
+    PRIMARY KEY(slug,review_id)
+);
+CREATE TABLE IF NOT EXISTS covers(
+    slug TEXT REFERENCES episodes(slug), seal_sha TEXT, by_user TEXT CHECK(by_user IN ('ai','leo')),
+    version TEXT NOT NULL, recorded_at_bj TEXT NOT NULL, PRIMARY KEY(slug,seal_sha,by_user)
+);
+CREATE TABLE IF NOT EXISTS publication(
+    slug TEXT PRIMARY KEY REFERENCES episodes(slug), seal_sha TEXT NOT NULL, manifest_sha TEXT NOT NULL,
+    reserved_at_bj TEXT UNIQUE
+);

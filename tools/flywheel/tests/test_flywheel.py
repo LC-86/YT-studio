@@ -327,6 +327,10 @@ class FlywheelTest(unittest.TestCase):
         self.start()
         for gate in quality.GATES:
             self.gate('pass', gate=gate)
+        self.assertEqual(self.call('next')['actions'][0]['gate'], 'G_REDLINE_DATA')
+        for gate in quality.AUTOMATIC:
+            self.gate('pass', gate=gate, code=2)  # 不接受手填自动关口
+        self.sql("UPDATE episodes SET phase='READY_PRIVATE',seal_sha=?", SHA)
         plan = self.call('next')['actions'][0]
         self.assertEqual(plan['privacyStatus'], 'private')
         self.assertNotIn('publishAt', plan)
@@ -364,6 +368,7 @@ class FlywheelTest(unittest.TestCase):
         self.assertFalse(eligible())
         for day in range(7):
             self.sql('INSERT INTO token_preflights VALUES(?,1)', (AT - timedelta(days=day)).isoformat())
+        self.assertFalse(eligible())  # 只见到 144 小时运行记录，不算已观察完整一周。
         self.call('correction', 'add', '--by', 'leo', '--text', '节奏', at=AT - timedelta(hours=168))
         self.assertTrue(eligible())
         self.seed(20, 'PUBLISHED')

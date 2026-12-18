@@ -31,7 +31,8 @@ run_groups() {
   "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
   "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
-  "$register" 运营飞轮 flywheel_test "隔离 SQLite、关口、租约与晋级策略，不外发" tools/flywheel/ channels/raychui/stage/media.sha256
+  "$register" 审美双审 aesthetic_test "真片基准哈希、双盲任务与确定性裁决" tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json
+  "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、假 YouTube 与本机审片台" tools/flywheel/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 tools/review-desk/server/ channels/raychui/checks/checkkit/
   "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "整片渲染排队工具的命令行测试，用假任务" tools/render-queue/
   if [[ "$MODE" == full ]]; then
@@ -44,7 +45,7 @@ run_groups() {
 
 if [[ "$MODE" == list ]]; then
   list_group() { printf '  %s：%s\n' "$1" "$3"; }
-  echo "quick（快检，每次改动后跑；不用频道大文件库、不渲染成片）"
+  echo "quick（快检，每次改动后跑；仅审美双审组只读四部基准，不渲染成片）"
   MODE=quick; run_groups list_group
   echo; echo "full（全量，每晚后台、正式对外发布成片之前跑；读大文件库、看成片）"
   MODE=full; run_groups list_group
@@ -197,7 +198,7 @@ if [[ "$MODE" == full ]]; then
   [[ -d "$RAYCHUI_MEDIA_ROOT" ]] || { echo "频道大文件库不存在：$RAYCHUI_MEDIA_ROOT" >&2; exit 1; }
   export CHECKS_VIDEO=1
 else
-  # 快检不用大文件库、不渲染：环境里设了也清掉，结果不随机器环境变
+  # 常规快检不用大文件库、不渲染；审美双审单独按清单校验四部基准。
   unset RAYCHUI_MEDIA_ROOT CHECKS_VIDEO ZIG_V11_FRAMES
 fi
 
@@ -343,7 +344,11 @@ storyboard_tool() {
   python3 -B -m unittest discover -s tools/storyboard
   (cd "$RAY/zig" && python3 -B -m unittest discover -s tests -p test_actions_json.py)
 }
-flywheel_test() { tools/flywheel/test; }
+aesthetic_test() { tools/aesthetic/test; }
+flywheel_test() {
+  [[ -d tools/review-desk/node_modules/tsx ]] || (cd tools/review-desk && install_node_dependencies)
+  tools/flywheel/test
+}
 studio_b_test() {
   export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
   [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""本地审美双审：不调用模型，不联网。"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+from scoring import PACK, REFS, ROLES, ROOT, adjudicate, task
+
+MEDIA = Path(os.getenv('RAYCHUI_MEDIA_ROOT') or (ROOT / PACK['root'] if (ROOT / PACK['root']).exists()
+             else Path('/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio') / PACK['root']))
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def verify():
+    for key, ref in REFS.items():
+        if sha(MEDIA / ref['path']) != ref['sha256']:
+            raise ValueError(f'E_REF_HASH_MISMATCH: {key}')
+
+
+def output(path):
+    if path.resolve().is_relative_to(MEDIA.resolve()) or path.is_symlink() or path.exists() and path.stat().st_nlink > 1:
+        raise ValueError('拒绝覆盖素材或链接')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def dump(path, obj):
+    output(path).write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+
+
+def proxies(folder):
+    verify()
+    result = {}
+    for key, ref in REFS.items():
+        source, target = MEDIA / ref['path'], output(folder / f'{key}.mp4')
+        duration = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                                 '-of', 'csv=p=0', source]))
+        rate = min(1800, int(76_000_000 * 8 / duration / 1000) - 64)
+        with tempfile.TemporaryDirectory(dir=folder) as tmp:
+            proxy = Path(tmp) / target.name
+            subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', source, '-map', '0:v:0', '-map', '0:a:0',
+                            '-vf', 'scale=1280:720,fps=15', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28',
+                            '-maxrate', f'{rate}k', '-bufsize', f'{2*rate}k', '-ac', '1', '-c:a', 'aac', '-b:a', '64k',
+                            '-movflags', '+faststart', proxy], check=True)
+            if not 0 < proxy.stat().st_size <= 80_000_000:
+                raise ValueError(f'E_PROXY_SIZE: {key}')
+            proxy.replace(target)
+        result[key] = dict(path=str(target), bytes=target.stat().st_size, sha256=sha(target), source_sha256=ref['sha256'])
+    dump(folder / 'proxies.json', result)
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest='command', required=True)
+    sub.add_parser('refs').add_argument('--verify', action='store_true')
+    sub.add_parser('build-proxies').add_argument('--out', type=Path, required=True)
+    prep = sub.add_parser('prepare')
+    prep.add_argument('--video', type=Path, required=True)
+    prep.add_argument('--out', type=Path, required=True)
+    judge = sub.add_parser('adjudicate')
+    for role in ('primary', 'secondary'):
+        judge.add_argument('--' + role, required=True, type=Path)
+    judge.add_argument('--min-avg', type=float, default=7.5)
+    judge.add_argument('--min-dim', type=float, default=6)
+    judge.add_argument('--out', type=Path)
+    a = p.parse_args()
+    if a.command == 'refs':
+        if a.verify:
+            verify()
+        return dict(PACK, verified=a.verify)
+    if a.command == 'build-proxies':
+        return proxies(a.out)
+    if a.command == 'prepare':
+        verify()
+        digest = sha(a.video)
+        for role in ROLES:
+            dump(a.out / role / 'task.json', task(role, a.video.resolve(), digest))
+        return dict(video_sha256=digest, roles=ROLES)
+    result = adjudicate(json.loads(a.primary.read_text()), json.loads(a.secondary.read_text()), a.min_avg, a.min_dim)
+    if a.out:
+        dump(a.out, result)
+    return result
+
+
+if __name__ == '__main__':
+    try:
+        data = main()
+        print(json.dumps(data, ensure_ascii=False, allow_nan=False))
+        sys.exit(int(data.get('verdict') == 'FAIL'))
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, OverflowError, subprocess.SubprocessError) as error:
+        print(json.dumps(dict(error=str(error)), ensure_ascii=False))
+        sys.exit(2)

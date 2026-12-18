@@ -17,7 +17,7 @@ LEGACY = SSD / '80-Runtime/studio-b'
 PROTECTED = ('ep14-agentic-engineering', 'ep15-codex-persistent-workflow', 'ep16-gpt-6-3-post-training')
 DEFAULTS = dict(level='L3', veto_deadline_hhmm='13:00', publish_hhmm='23:00')
 BLOCKED = ('HALTED', 'UPLOAD_PAUSED_TOKEN', 'KILL_REQUESTED')
-TERMINAL = ('PUBLISHED', 'KILLED')
+TERMINAL = ('PUBLISHED', 'KILLED', 'UNSCHEDULED')
 
 
 class Refused(Exception):
@@ -36,7 +36,17 @@ def protected(path):
     # The Mac volume can be case-insensitive. Check lexical names before stat/open.
     folded = Path(str(path).casefold())
     return (folded.is_relative_to(str(LEGACY).casefold())
-            or any(re.match(r'^ep0*1[456](?:-|$)', part) for part in folded.parts))
+            or folded.is_relative_to(str(SSD / '10-Projects/apps/studio-b').casefold())
+            or any(re.search(r'(?:^|^state-|(?:^|[-_])ep(?:isode)?[-_]?)0*1[456](?:[-_.]|$)', part)
+                   or any(slug.split('-', 1)[1] in part for slug in PROTECTED)
+                   for part in folded.parts))
+
+
+def safe_path(path):
+    path = Path(path)
+    if not path.is_absolute() or protected(path) or path.resolve() != path:
+        raise ValueError('拒绝相对路径、保护期、旧库或链接')
+    return path
 
 
 def input_path(path):
@@ -132,25 +142,30 @@ def artifact(db, slug, name, payload):
     db.execute('INSERT OR REPLACE INTO artifacts VALUES(?,?,?)', (slug, name, data))
 
 
+def atomic_text(target, data):
+    safe_path(target.parent).mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile('w', dir=target.parent, delete=False, encoding='utf8') as stream:
+        temp = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
 def flush_files(db, root):
     with transaction(db):
         for slug, name, data in db.execute('SELECT * FROM artifacts').fetchall():
             check_slug(slug)
             folder = root / 'episodes' / slug
-            if folder.resolve() != folder or name not in ('HALT.json', 'rework_order.json', 'handoff.json'):
+            if folder.resolve() != folder or name not in ('HALT.json', 'rework_order.json', 'handoff.json', 'kill-receipt.json'):
                 raise ValueError('产物路径越界')
             folder.mkdir(parents=True, exist_ok=True)
             target = folder / name
             if data is None:
                 target.unlink(missing_ok=True)
             else:
-                with tempfile.NamedTemporaryFile('w', dir=folder, delete=False, encoding='utf8') as stream:
-                    temp = Path(stream.name)
-                    try:
-                        stream.write(data)
-                        stream.flush()
-                        os.fsync(stream.fileno())
-                        temp.replace(target)
-                    finally:
-                        temp.unlink(missing_ok=True)
+                atomic_text(target, data)
             db.execute('DELETE FROM artifacts WHERE slug=? AND name=?', (slug, name))

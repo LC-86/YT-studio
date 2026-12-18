@@ -4,7 +4,7 @@ import json
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from .store import BJ, artifact, check_slug, config, input_path, timestamp, wip
+from .store import BJ, artifact, blocked, check_slug, config, input_path, timestamp, wip
 
 NOTICE = '仅供内部参考，禁止公开署名'
 CONTENT = ('category', 'column', 'core_thesis_zh', 'core_thesis_en', 'primary_keyword_en',
@@ -116,7 +116,8 @@ def pick(db, root, args, now):
 def open_due(db, root, now, card=None):
     if card is None:
         card = due(db, now)
-    if not card or wip(db):
+    # 定时成功后仍可叫停，但不占次日制作位；未确认撤排继续阻断。
+    if not card or any(ep['phase'] != 'SCHEDULED' or blocked(ep) for ep in wip(db)):
         return None
     num = db.execute('SELECT coalesce(max(episode_num),16)+1 FROM episodes').fetchone()[0]
     suffix = re.sub('[^a-z0-9]+', '-', card['title'].lower())[:60].strip('-') or 'topic'
