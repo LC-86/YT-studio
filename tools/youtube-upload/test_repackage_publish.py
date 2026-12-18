@@ -165,8 +165,17 @@ class ApplyTest(PublishCase):
 
     def test_wrong_channel_writes_nothing(self):
         self.server.handle = "@lc"
-        self.fails("apply")
-        self.fails("rollback")
+        for command in ("apply", "rollback"):
+            self.assertEqual(self.run_cli(command)[0], 18)
+        self.assertEqual(self.server.writes, [])
+
+    def test_protected_in_batch_or_selection_blocks_every_write(self):
+        for command in ("apply", "rollback"):
+            for ref in ("14", "ep15-codex-persistent-workflow", "2XIidwMZlsM"):
+                self.assertEqual(self.run_cli(command, f"--only=aaa,{ref}")[0], 19)
+        self.put_package({**self.packages["-top"], "episode": "ep14"}, "-top")
+        self.assertEqual(self.run_cli("apply")[0], 19)
+        self.assertFalse((self.batch / "applied.json").exists())
         self.assertEqual(self.server.writes, [])
 
     def test_failed_thumbnail_is_recorded_and_a_rerun_only_sends_the_thumbnail(self):

@@ -7,12 +7,17 @@ import http.client
 import json
 import os
 import secrets
+import stat
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+
+import guard
+import manifest as mf
 
 SCOPES = ("https://www.googleapis.com/auth/youtube.force-ssl",
           "https://www.googleapis.com/auth/yt-analytics.readonly")
@@ -28,6 +33,14 @@ class ApiError(RuntimeError):
     pass
 
 
+class AlreadyPublic(ApiError):
+    pass
+
+
+class Expired(ApiError):
+    """换票被拒绝或本地没有刷新凭据。"""
+
+
 class TransientError(ApiError):
     """网络断了或服务器暂时不行：请求有没有生效不知道。"""
 
@@ -38,10 +51,13 @@ def _transient(status: int) -> bool:
 
 def write_private(path: Path, data: dict) -> None:
     """只有本人能读；先写临时文件再改名，中断不会留半份。"""
-    tmp = path.with_suffix(".tmp")
-    with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, path)
+    fd, tmp = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
 
 
 def _send(request: urllib.request.Request) -> tuple[int, dict, bytes]:
@@ -53,32 +69,72 @@ def _send(request: urllib.request.Request) -> tuple[int, dict, bytes]:
             with e:
                 return e.code, e.headers, e.read()
     except (OSError, http.client.HTTPException) as e:
-        raise TransientError(f"网络错误：{e}") from e
+        raise TransientError(f"网络错误：{type(e).__name__}") from None
 
 
 def _json(status: int, raw: bytes) -> dict:
     if _transient(status):
-        raise TransientError(f"HTTP {status}：{raw.decode(errors='replace')}")
+        raise TransientError(f"HTTP {status}")
     if status >= 300:
-        raise ApiError(f"HTTP {status}：{raw.decode(errors='replace')}")
-    return json.loads(raw or b"{}")
+        # 代理或服务端可能在错误里回显整个请求（含凭据）。只传递已知原因，不打印响应体。
+        reason = next((r for r in ("quotaExceeded", "invalid_grant", "invalid_client", "forbidden",
+                                   "insufficientPermissions", "videoNotFound") if r.encode() in raw), "")
+        raise ApiError(f"HTTP {status} {reason}".rstrip())
+    try:
+        result = json.loads(raw or b"{}")
+    except ValueError:
+        raise ApiError("服务端返回了无效 JSON") from None
+    if not isinstance(result, dict):
+        raise ApiError("服务端返回的不是 JSON 对象")
+    return result
 
 
 def _client(secret_dir: Path) -> dict:
     files = sorted(secret_dir.glob("client_secret*.json"))
     if len(files) != 1:
         raise ApiError(f"{secret_dir} 里要有且只有一个 client_secret*.json（现在 {len(files)} 个）")
-    return json.loads(files[0].read_text())["installed"]
+    try:
+        return json.loads(files[0].read_text())["installed"]
+    except (TypeError, KeyError, ValueError):
+        raise ApiError("OAuth 客户端配置无效") from None
 
 
 def _token_request(client: dict, **fields: str) -> dict:
     data = urllib.parse.urlencode({"client_id": client["client_id"], "client_secret": client["client_secret"], **fields})
     status, _, raw = _send(urllib.request.Request(client["token_uri"], data=data.encode()))
-    return _json(status, raw)
+    if fields["grant_type"] == "refresh_token" and (status in (400, 401) or (
+            not _transient(status) and b'"invalid_grant"' in raw)):
+        raise Expired(f"换票失败 HTTP {status}" + (" invalid_grant" if b"invalid_grant" in raw else ""))
+    token = _json(status, raw)
+    access = token.get("access_token")
+    # 不让 http.client 校验失败时把带凭据的原始 header 塞进异常。
+    if not isinstance(access, str) or not access or not access.isascii() or not access.isprintable():
+        raise ApiError("换票响应中的访问凭据无效")
+    if not isinstance(token.get("scope", ""), str):
+        raise ApiError("换票响应中的授权范围无效")
+    try:
+        token["expires_in"] = int(token.get("expires_in", 3600))
+    except (ValueError, TypeError, OverflowError):
+        raise ApiError("换票响应中的有效期无效") from None
+    return token
+
+
+class _AuthorizationProbe:
+    """首次授权必须用新票验频道，不读取或覆盖原有凭据。"""
+    def __init__(self, access: str):
+        self._access = access
+
+    def get(self, resource: str, **query: str) -> dict:
+        request = urllib.request.Request(f"{API}/{resource}?{urllib.parse.urlencode(query)}",
+                                         headers={"Authorization": f"Bearer {self._access}"})
+        status, _, raw = _send(request)
+        return _json(status, raw)
 
 
 def authorize(secret_dir: Path, say=print, *, channel_id: str | None = None) -> None:
     """打印授权链接，等本人在浏览器里选频道、同意；换到的令牌存进 secret_dir。"""
+    if channel_id is not None and channel_id != guard.LOCK["channelId"]:
+        raise guard.WrongChannel()
     client = _client(secret_dir)
     verifier = secrets.token_urlsafe(64)
     state = secrets.token_urlsafe(16)
@@ -110,43 +166,63 @@ def authorize(secret_dir: Path, say=print, *, channel_id: str | None = None) -> 
         server.handle_request()
     server.server_close()
     if "code" not in result:
-        raise ApiError(f"授权没有完成：{result.get('error')}")
+        raise ApiError("授权没有完成")
     token = _token_request(client, grant_type="authorization_code", code=result["code"],
                            redirect_uri=redirect, code_verifier=verifier)
     if not set(SCOPES).issubset(token.get("scope", "").split()):
         raise ApiError("请勾选 YouTube 和 YouTube Analytics 两项权限后重新授权")
-    if channel_id:
-        request = urllib.request.Request(f"{API}/channels?part=id&mine=true", headers={
-            "Authorization": f"Bearer {token['access_token']}",
-        })
-        status, _, raw = _send(request)
-        channels = [item["id"] for item in _json(status, raw).get("items", [])]
-        if channels != [channel_id]:
-            raise ApiError(f"授权频道 {channels} 与目标 {channel_id} 不符，请重新选频道")
-    if not token.get("refresh_token"):
+    guard.assert_channel(_AuthorizationProbe(token["access_token"]))
+    if not isinstance(token.get("refresh_token"), str) or not token["refresh_token"]:
         raise ApiError("Google 没有返回刷新令牌，请重新授权")
-    write_private(secret_dir / "token.json", {"refresh_token": token["refresh_token"]})
+    from token_preflight import record_authorization
+    record_authorization(secret_dir, token)
 
 
 class YouTube:
     def __init__(self, secret_dir: Path):
         path = secret_dir / "token.json"
         if not path.is_file():
-            raise ApiError("还没有授权，先运行 --auth")
+            raise Expired("还没有授权，先运行 --auth")
         self._client = _client(secret_dir)
-        self._refresh = json.loads(path.read_text())["refresh_token"]
+        if stat.S_IMODE(path.stat().st_mode) != 0o600:
+            path.chmod(0o600)
+        try:
+            self._refresh = json.loads(path.read_text())["refresh_token"]
+            if not isinstance(self._refresh, str) or not self._refresh:
+                raise ValueError
+        except (KeyError, ValueError, TypeError):
+            raise Expired("刷新凭据无效，先运行 --auth") from None
+        self._locked = False
         self._access, self._expires = "", 0.0
         self._scopes: list[str] = []
 
     def _headers(self, extra: dict | None = None) -> dict:
         if time.time() > self._expires:
             token = _token_request(self._client, grant_type="refresh_token", refresh_token=self._refresh)
+            self._locked = False
             self._access, self._expires = token["access_token"], time.time() + token["expires_in"] - 120
             self._scopes = token.get("scope", "").split()
         return {"Authorization": f"Bearer {self._access}", **(extra or {})}
 
-    def _call(self, method: str, url: str, data: bytes | None = None, headers: dict | None = None):
-        send = lambda: _send(urllib.request.Request(url, data=data, headers=self._headers(headers), method=method))  # noqa: E731
+    def assert_channel(self, handle: str = guard.LOCK["handle"]) -> str:
+        self._locked = False
+        channel = guard.assert_channel(self, handle)
+        self._locked = True
+        return channel
+
+    def _call(self, method: str, url: str, data: bytes | None = None, headers: dict | None = None,
+              *, permit: guard.WritePermit | None = None):
+        if method != "GET" and not isinstance(permit, guard.WritePermit):
+            raise guard.ProtectedEpisode()
+
+        def send():
+            auth = self._headers(headers)
+            if method != "GET" and not self._locked:
+                # 包括 401 重试、断点续传：只允许刚刚核对过的那张访问令牌写入。
+                self.assert_channel()
+                auth["Authorization"] = f"Bearer {self._access}"
+            return _send(urllib.request.Request(url, data=data, headers=auth, method=method))
+
         reply = send()
         if reply[0] == 401:  # 访问令牌失效：换一个，同一个请求（上传时是同一个会话）再发一次
             self._expires = 0.0
@@ -169,11 +245,12 @@ class YouTube:
 
     def start_upload(self, query: dict, body: dict, size: int) -> str:
         """开一个可续传会话，返回会话地址。"""
+        permit = guard.WritePermit(query, body)
         url = f"{UPLOAD}/videos?{urllib.parse.urlencode({'uploadType': 'resumable', **query})}"
         status, headers, raw = self._call("POST", url, json.dumps(body).encode(), {
             "Content-Type": "application/json; charset=UTF-8",
             "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size),
-        })
+        }, permit=permit)
         _json(status, raw)
         return headers["Location"]
 
@@ -184,6 +261,11 @@ class YouTube:
         末块发出后没收到结果时只查询、不另开会话，不会传出第二个视频。
         before_send 只在真的还有数据要发时调一次。
         """
+        permit = guard.WritePermit(path, session)
+        origin = urllib.parse.urlsplit(UPLOAD)
+        target = urllib.parse.urlsplit(session)
+        if (target.scheme, target.netloc) != (origin.scheme, origin.netloc):
+            raise ApiError("续传会话地址不属于上传服务")
         size = path.stat().st_size
         offset = None  # None：下一步先问服务器收到哪了
         furthest, failures, last_sent, may_send = 0, 0, False, False
@@ -203,9 +285,12 @@ class YouTube:
                 else:
                     data, extra = b"", {"Content-Range": f"bytes */{size}"}
                 try:
-                    status, headers, raw = self._call("PUT", session, data, extra)
+                    status, headers, raw = self._call("PUT", session, data, extra, permit=permit)
                     if status in (200, 201):
-                        return json.loads(raw)
+                        video = _json(status, raw)
+                        guard.assert_uploaded(video)
+                        guard.assert_writable(video.get("id"))
+                        return video
                     if status in (404, 410):
                         raise ApiError("续传会话已失效：先到 Studio 看这条有没有传成。没传成才删掉上传状态里的 session 重传")
                     if status != 308:
@@ -228,28 +313,68 @@ class YouTube:
                     offset = None
 
     def set_thumbnail(self, video_id: str, path: Path) -> dict:
+        permit = guard.WritePermit(video_id, path)
         url = f"{UPLOAD}/thumbnails/set?{urllib.parse.urlencode({'videoId': video_id, 'uploadType': 'media'})}"
         kind = "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
-        status, _, raw = self._call("POST", url, path.read_bytes(), {"Content-Type": kind})
+        status, _, raw = self._call("POST", url, path.read_bytes(), {"Content-Type": kind}, permit=permit)
         return _json(status, raw)
 
     def update_snippet(self, video_id: str, snippet: dict) -> dict:
         """videos.update part=snippet：没写上的可写字段会被清掉，调用方要给全。"""
-        code, _, raw = self._call("PUT", f"{API}/videos?part=snippet", json.dumps({"id": video_id, "snippet": snippet}).encode(),
-                                  {"Content-Type": "application/json; charset=UTF-8"})
+        permit = guard.WritePermit(video_id, snippet)
+        data = json.dumps({"id": video_id, "snippet": snippet}).encode()
+        code, _, raw = self._call("PUT", f"{API}/videos?part=snippet", data,
+                                  {"Content-Type": "application/json; charset=UTF-8"}, permit=permit)
         return _json(code, raw)
 
     def update_status(self, video_id: str, status: dict) -> dict:
         """videos.update part=status：没写上的可写字段会被清掉，调用方要给全。"""
-        code, _, raw = self._call("PUT", f"{API}/videos?part=status", json.dumps({"id": video_id, "status": status}).encode(),
-                                  {"Content-Type": "application/json; charset=UTF-8"})
+        return self._put_status(video_id, status)
+
+    def _put_status(self, video_id: str, status: dict, *, include_protected=False, confirm_video_id=None) -> dict:
+        # 即使内部调用也不能借叫停确认放行定时或公开。
+        if status.get("privacyStatus") == "private" and "publishAt" not in status:
+            permit = guard.WritePermit(status, halt_video_id=video_id, include_protected=include_protected,
+                                       confirm_video_id=confirm_video_id)
+        else:
+            permit = guard.WritePermit(video_id, status)
+        data = json.dumps({"id": video_id, "status": status}).encode()
+        code, _, raw = self._call("PUT", f"{API}/videos?part=status", data,
+                                  {"Content-Type": "application/json; charset=UTF-8"}, permit=permit)
         return _json(code, raw)
 
+    def video_status(self, video_id: str) -> dict:
+        items = self.get("videos", part="status", id=video_id).get("items", [])
+        if len(items) != 1 or items[0].get("id") != video_id or not items[0].get("status"):
+            raise ApiError("读不到目标视频状态")
+        return items[0]["status"]
+
+    def unschedule(self, video_id: str, manifest: dict, uploaded: dict, *, include_protected=False,
+                   confirm_video_id=None) -> tuple[dict, dict]:
+        """唯一允许应急确认的写操作。返回撤回前状态、已回读确认的私享状态。"""
+        guard.assert_writable(manifest, halt_video_id=video_id, include_protected=include_protected,
+                              confirm_video_id=confirm_video_id)
+        self.assert_channel(manifest.get("channelHandle", guard.LOCK["handle"]))
+        before = self.video_status(video_id)
+        if before.get("privacyStatus") == "public":
+            raise AlreadyPublic("E_ALREADY_PUBLIC")
+        desired = mf.status_update(manifest, before, uploaded, None)
+        after = before
+        if before.get("publishAt"):
+            self._put_status(video_id, desired, include_protected=include_protected, confirm_video_id=confirm_video_id)
+            after = self.video_status(video_id)
+            if after.get("privacyStatus") != "private" or after.get("publishAt"):
+                raise ApiError("撤回后回读未确认私享且无定时")
+        result = {**desired, **after}
+        result.pop("publishAt", None)
+        return before, result
+
     def insert_caption(self, body: dict, path: Path) -> dict:
+        permit = guard.WritePermit(body, path)
         boundary = secrets.token_hex(16)
         data = (f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(body)}\r\n"
                 f"--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n").encode()
         data += path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
         status, _, raw = self._call("POST", f"{UPLOAD}/captions?uploadType=multipart&part=snippet", data,
-                                    {"Content-Type": f"multipart/related; boundary={boundary}"})
+                                    {"Content-Type": f"multipart/related; boundary={boundary}"}, permit=permit)
         return _json(status, raw)

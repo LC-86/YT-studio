@@ -12,12 +12,13 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "workdir")]
 
+import guard  # noqa: E402
 import manifest as mf  # noqa: E402
 import upload  # noqa: E402
 import youtube_api as yt  # noqa: E402
@@ -40,7 +41,7 @@ CHAPTER_RE = re.compile(r"^[ \t]*((?:\d{1,2}:)?\d{1,2}:\d\d)(?![\d:])", re.M)
 
 
 def now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(mf.BJ).isoformat(timespec="seconds")
 
 
 def read_json(path: Path):
@@ -199,7 +200,7 @@ def snapshot(batch: Path, refresh_stats: bool) -> int:
         videos.append({
             "videoId": video_id,
             "fetchedAt": fetched,
-            "publishedAt": snippet.get("publishedAt"),
+            "publishedAt": mf.bj_time(snippet.get("publishedAt")),
             "durationSeconds": seconds,
             "viewCount": int(item["statistics"].get("viewCount", 0)),
             "snippet": {k: snippet[k] for k in SNIPPET_FIELDS if k in snippet},
@@ -906,8 +907,19 @@ def print_request(video_id: str, body: dict, thumb: Path) -> None:
 
 def switch(batch: Path, only: str | None, dry: bool, target: str) -> int:
     """target 是 "new"（apply）或 "old"（rollback）。逐条做，不并发。"""
+    if not dry:
+        guard.assert_writable(batch, only)
     config = read_json(batch / "config.json")
-    videos = selected(load_snapshot(batch), only)
+    snapshot = load_snapshot(batch)
+    videos = selected(snapshot, only)
+    if not dry:
+        # 整批先过保护名单，不能写了一半才发现后面混有受保护期。
+        guard.assert_writable(videos)
+        guard.assert_handle(config.get("channelHandle"))
+        guard.assert_handle(snapshot.get("channelHandle"))
+        for video in videos:
+            path = package_path(batch, video["videoId"])
+            guard.assert_writable(path, read_json(path) if path.is_file() else None)
     packages, thumbs = {}, {}
     if target == "new":
         if check(batch, only, final=True):
@@ -928,6 +940,7 @@ def switch(batch: Path, only: str | None, dry: bool, target: str) -> int:
             print_request(video_id, snippet_body(text, video["snippet"]), thumbs[video_id])
         return 0
 
+    guard.assert_writable(*thumbs.values())
     api = retry(lambda: connect(config))
     applied = load_applied(batch)
     failed, wrote = 0, False
@@ -1076,6 +1089,9 @@ def main(argv: list[str] | None = None) -> int:
             return switch(args.batch, args.only, args.dry_run, "new" if args.command == "apply" else "old")
         except yt.ApiError as ex:
             raise yt.ApiError(f"{ex}{publish_hint(str(ex))}") from ex
+    except guard.GuardError as ex:
+        print(f"错误：{ex}", file=sys.stderr)
+        return ex.code
     except (mf.ManifestError, yt.ApiError, WorkDirError) as ex:
         print(f"错误：{ex}", file=sys.stderr)
         return 1

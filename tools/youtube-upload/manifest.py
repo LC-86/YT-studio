@@ -5,6 +5,9 @@ import hashlib
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BJ = ZoneInfo("Asia/Shanghai")
 
 INSERT_PARTS = "snippet,status,paidProductPlacementDetails"
 
@@ -38,14 +41,24 @@ def tag_length(tags: list[str]) -> int:
 
 
 def parse_time(value: str) -> datetime:
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as e:
+        raise ManifestError("时间看不懂") from e
+    if parsed.tzinfo is None:
+        raise ManifestError("时间要带时区（例如 2026-12-08T03:00:00+08:00）")
+    return parsed.astimezone(BJ)
+
+
+def bj_time(value: str | None) -> str | None:
+    return parse_time(value).isoformat() if value else None
 
 
 def check_publish_at(video: dict, now: datetime | None = None) -> None:
     """publishAt 过了，YouTube 会立刻公开；开传时离现在不到 45 分钟就停下（给上传留时间，传完至少还剩约 30 分钟）。"""
-    now = now or datetime.now(timezone.utc)
-    if parse_time(video["publishAt"]) < now + timedelta(minutes=45):
-        raise ManifestError(f"{video['key']}：定时公开时间 {video['publishAt']} 已过或不到 45 分钟，先定新时间")
+    now = now or datetime.now(BJ)
+    if video.get("publishAt") and parse_time(video["publishAt"]) < now + timedelta(minutes=45):
+        raise ManifestError(f"{video['key']}：定时公开时间 {bj_time(video['publishAt'])} 已过或不到 45 分钟，先定新时间")
 
 
 # videos.update 的 status 里能写的字段（publishAt 另算）
@@ -55,13 +68,7 @@ WRITABLE_STATUS = ("privacyStatus", "license", "embeddable", "publicStatsViewabl
 
 def utc_time(value: str) -> str:
     """带时区的 ISO 8601 → UTC 的 …Z 写法；没写时区就报错。"""
-    try:
-        parsed = parse_time(value)
-    except ValueError as e:
-        raise ManifestError(f"时间看不懂：{value}") from e
-    if parsed.tzinfo is None:
-        raise ManifestError(f"时间要带时区（例如 2026-12-08T03:00:00+08:00）：{value}")
-    return parsed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return parse_time(value).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def status_update(manifest: dict, current: dict, uploaded: dict, publish_at: str | None) -> dict:
@@ -71,10 +78,10 @@ def status_update(manifest: dict, current: dict, uploaded: dict, publish_at: str
     """
     if current.get("privacyStatus") != "private":
         raise ManifestError(f"这条现在是 {current.get('privacyStatus')}，只能改还没公开的私享视频")
-    known = {**manifest["settings"], **uploaded, **current}
+    known = {**manifest.get("settings", {}), **uploaded, **current}
     status = {name: known[name] for name in WRITABLE_STATUS if name in known}
     if publish_at:
-        status["publishAt"] = publish_at
+        status["publishAt"] = utc_time(publish_at)
     return status
 
 
@@ -90,7 +97,7 @@ def caption_exists(video: dict, tracks: list[dict]) -> dict | None:
 
 
 def insert_request(manifest: dict, video: dict) -> dict:
-    """videos.insert 要提交的内容。一律私享 + 定时公开。"""
+    """videos.insert 一律私享，只有显式给了时间才带定时。"""
     s = manifest["settings"]
     snippet = {
         "title": video["title"],
@@ -107,7 +114,7 @@ def insert_request(manifest: dict, video: dict) -> dict:
             "snippet": snippet,
             "status": {
                 "privacyStatus": "private",
-                "publishAt": video["publishAt"],
+                **({"publishAt": utc_time(video["publishAt"])} if video.get("publishAt") else {}),
                 "license": s["license"],
                 "embeddable": s["embeddable"],
                 "selfDeclaredMadeForKids": s["selfDeclaredMadeForKids"],
@@ -171,10 +178,14 @@ def compare(manifest: dict, video: dict, got: dict, inserted: dict) -> list[tupl
             if name == "tags":
                 matched = have is not None and sorted(map(str.lower, have)) == sorted(map(str.lower, want))
             elif name == "publishAt":
-                matched = have is not None and parse_time(have) == parse_time(want)
+                want, have = bj_time(want), bj_time(have)
+                matched = have == want
             else:
                 matched = have == want
             rows.append((f"{part}.{name}", want, have, matched))
+    if not video.get("publishAt"):
+        have = bj_time(got.get("status", {}).get("publishAt"))
+        rows.append(("status.publishAt", None, have, not have))
     return rows
 
 

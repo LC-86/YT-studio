@@ -19,6 +19,9 @@ sys.path.insert(0, str(HERE))
 
 import upload  # noqa: E402
 import youtube_api  # noqa: E402
+from workroot import work_root  # noqa: E402
+
+CHANNEL = "UCcOq1sHODAc4UTiGGc8_5hw"
 
 VIDEO_BYTES = bytes(range(256)) * 10  # 2560 字节，按 1000 一块分三块
 SECRETS = ("fake-client-secret", "fake-refresh-token", "fake-access")
@@ -30,6 +33,11 @@ class FakeYouTube:
     def __init__(self):
         self.faults = []
         self.sessions = 0
+        self.writes, self.reads, self.inserts = [], [], []
+        self.channels = [{"id": CHANNEL, "snippet": {"title": "Ray Chui", "customUrl": "@raychuiai"}}]
+        self.return_channel = CHANNEL
+        self.token_fields = {}
+        self.stale = False
         self.tokens = 0
         self.received = bytearray()
         self.sent_ranges = []
@@ -70,8 +78,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         fake, url = self.server.fake, urlparse(self.path)
+        fake.reads.append((url.path, parse_qs(url.query)))
+        how = fake.fault(url.path)
+        if how:
+            return self.broken(how)
         if url.path == "/channels":
-            self.reply(200, {"items": [{"snippet": {"title": "Ray Chui", "customUrl": "@raychuiai"}}]})
+            self.reply(200, {"items": fake.channels})
         elif url.path == "/captions":
             self.reply(200, {"items": fake.captions})
         elif url.path == "/videos":
@@ -82,8 +94,14 @@ class Handler(BaseHTTPRequestHandler):
         fake, url, data = self.server.fake, urlparse(self.path), self.body()
         if url.path == "/token":
             fake.tokens += 1
-            self.reply(200, {"access_token": f"fake-access-{fake.tokens}", "expires_in": 3600})
-        elif url.path == "/videos":
+            how = fake.fault("token")
+            if how == "drop":
+                return self.broken(how)
+            return self.reply(how or 200, {"access_token": f"fake-access-{fake.tokens}", "expires_in": 3600,
+                                           **fake.token_fields})
+        fake.writes.append(self.path)
+        if url.path == "/videos":
+            fake.inserts.append(json.loads(data))
             fake.sessions += 1
             self.reply(200, headers={"Location": self.server.base + "/session"})
         elif url.path == "/thumbnails/set":
@@ -98,10 +116,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_PUT(self):
         fake, url, data = self.server.fake, urlparse(self.path), self.body()
+        fake.writes.append(self.path)
         if url.path == "/videos":
             body = json.loads(data)
             fake.updates.append((parse_qs(url.query), body))
-            fake.status = {**body["status"], "uploadStatus": "processed"}
+            if not fake.stale:
+                fake.status = {**body["status"], "uploadStatus": "processed"}
             self.reply(200, {"id": body["id"], "status": body["status"]})
             return
         span = self.headers["Content-Range"]
@@ -121,7 +141,8 @@ class Handler(BaseHTTPRequestHandler):
             if how:
                 return self.broken(how)
         if len(fake.received) == total:
-            self.reply(200, {"id": "vid1", "status": {"containsSyntheticMedia": False}})
+            self.reply(200, {"id": "vid1", "snippet": {"channelId": fake.return_channel},
+                             "status": fake.inserts[-1]["status"]})
         else:
             got = len(fake.received)
             self.reply(308, headers={"Range": f"bytes=0-{got - 1}"} if got else {})
@@ -129,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
 
 class CliCase(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = tempfile.TemporaryDirectory(dir=work_root())
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.fake = FakeYouTube()
@@ -138,7 +159,14 @@ class CliCase(unittest.TestCase):
         threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
+        send = youtube_api._send
+
+        def local_only(request):
+            self.assertTrue(request.full_url.startswith(server.base + "/"), "测试禁止连接外部服务")
+            return send(request)
+
         for target, name, value in (
+            (youtube_api, "_send", local_only),
             (youtube_api, "API", server.base), (youtube_api, "UPLOAD", server.base),
             (youtube_api, "CHUNK", 1000), (youtube_api, "BACKOFF", 0),
         ):
@@ -281,6 +309,19 @@ class ScheduleTest(CliCase):
         code, out = self.run_cli("--unschedule", "--only", "long")
         self.assertEqual(code, 0, out)
         self.assertEqual(self.fake.updates[0][1], {"id": "vid1", "status": self.kept})
+        self.assertEqual([p for p, _ in self.fake.reads].count("/videos"), 2)
+        self.assertNotIn("publishAt", self.state()["video"]["status"])
+
+    def test_unschedule_never_reports_success_on_stale_readback(self):
+        self.fake.stale = True
+        self.assertNotEqual(self.run_cli("--unschedule", "--only", "long")[0], 0)
+
+    def test_unschedule_removes_cached_publish_at_even_when_already_private(self):
+        self.write("secrets/state-e.json", json.dumps({"long": {"video": {"id": "vid1", "status": self.fake.status}}}))
+        self.fake.status.pop("publishAt")
+        self.assertEqual(self.run_cli("--unschedule", "--only", "long")[0], 0)
+        self.assertNotIn("publishAt", self.state()["video"]["status"])
+        self.assertEqual(self.fake.writes, [])
 
     def test_published_video_is_refused(self):
         self.fake.status["privacyStatus"] = "public"

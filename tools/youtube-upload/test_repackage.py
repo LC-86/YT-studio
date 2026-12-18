@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE))
 
 import repackage  # noqa: E402
 import youtube_api  # noqa: E402
+from workroot import work_root  # noqa: E402
 
 SUBSCRIBE = ("If you enjoyed this video, please like, share, save, and subscribe. "
              "If there's something you'd like me to cover, leave it in the comments.")
@@ -94,7 +95,8 @@ class Handler(BaseHTTPRequestHandler):
         server, url = self.server, urlparse(self.path)
         query = parse_qs(url.query)
         if url.path == "/channels":
-            self.reply({"items": [{"snippet": {"title": "Ray Chui", "customUrl": server.handle},
+            self.reply({"items": [{"id": "UCcOq1sHODAc4UTiGGc8_5hw",
+                                   "snippet": {"title": "Ray Chui", "customUrl": server.handle},
                                    "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
         elif url.path == "/playlistItems":  # 两页
             ids = list(server.videos)
@@ -111,7 +113,7 @@ class RepackageCase(unittest.TestCase):
     handler = Handler
 
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = tempfile.TemporaryDirectory(dir=work_root())
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.batch, self.media = self.root / "20261207", self.root / "media"
@@ -213,7 +215,7 @@ class SnapshotTest(RepackageCase):
     def test_wrong_channel_stops(self):
         self.server.handle = "@lc"
         code, out = self.run_cli("snapshot")
-        self.assertEqual(code, 1, out)
+        self.assertEqual(code, 18, out)
         self.assertFalse((self.batch / "snapshot.json").exists())
 
 
