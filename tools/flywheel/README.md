@@ -33,12 +33,18 @@ $F tick --json
 $F stats --promotion --json
 # 分镜/调音时独立自查，不读写飞轮或制作库：
 $F audio-precheck --slug "$S" --json
-# 仅在 next 指示 render 且制作线已通过小样关口后，先试渲，成功再单独启动整片：
+# next 指示 render，或返修单 can_rerender=true 且已修正输入时，先试渲，再单独启动整片：
 $F render "$S" --host mac --dry-run --json
 $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 ```
 
-`render` 读取同一运行根的 `studio-b/db.sqlite`，要求飞轮前六个制作关口已过、仓内制作线位于 `full_render`，`STUDIO_B_TREES/<slug>` 有该期工作区。它只跑制作线整片阶段，不自动送审。底座输出在 `studio-b/runs/<slug>/v<修订>/attempt-<次数>/final.mp4`，用返回的 `video` 填入下方清单。结果看 `host`、`fallback_reason`、`attempt` 和 `ticket`；Windows 与 Mac 间切换不另占次数。副机授权或验真未完成时显式选 `--host mac`。`--host windows` 仍可安全回退。已有在途票先对账，不要新开整片。
+`render` 读取同一运行根的 `studio-b/db.sqlite`，要求飞轮前六个制作关口已过、仓内制作线位于 `full_render`（成片返修也可从 `final_review` 退回），`STUDIO_B_TREES/<slug>` 有该期工作区。它只跑制作线整片阶段，不自动送审。底座输出在 `studio-b/runs/<slug>/v<修订>/attempt-<次数>/final.mp4`，用返回的 `video` 填入下方清单。结果看 `host`、`fallback_reason`、`attempt` 和 `ticket`；Windows 与 Mac 间切换不另占次数。副机授权或验真未完成时显式选 `--host mac`。`--host windows` 仍可安全回退。已有在途票先对账，不要新开整片。
+
+### 成片返修
+
+`final_review`、`seal`、`G_FILM`（含成片音检）或 `G_AESTHETIC` 判退时，`next --json` 仍指示 `rework`。`can_rerender: true` 表示修好输入后可按上面的命令试渲、用**新** `--job-id` 重渲，不要先补记通过。只有正式重渲会领租、按原额度占一张新票。`covers`、`G_REDLINE_DATA`、`G_SOUND_MASTER` 和 `G_TOKEN` 不开放返修重渲。
+
+新片成功后，旧片的下游通过记录作废，返修单和失败轮次保留。`next` 指示 `recheck`、`can_rerender: false`，先复检指定的 `gate`：`final_review` / `seal` 用 `video_sha256` 作 `gate record` 的 `--input-sha`；自动关口先把只读输入清单 `inputs.json` 中的 `video` 更新为返回的 `video`，备齐同版报告，再 `gate run`。复检通过后按 `next` 补齐失效关口。再次失败可再返修，第三次失败仍熔断；重渲不重置轮次或额度。
 
 `flywheel render <slug> --host mac --dry-run --json` 不需要 `--job-id`。它先做完整预检，再用本工作区的 `scripts/render.ts --video-only --frames 0-0` 在 Mac 实际打包、开浏览器、渲一帧，核对 MP4 帧数与尺寸后删除临时目录。不派副机、不领租、不占号、不推关口，即使整片票已用完也能复测。成功返回 `dry_run: true`、`frame: 0`、`attempts_consumed: 0`、`elapsed_ms`、`stage_dir`、`media_root`；启动或出帧失败退出 2，看 `E_RENDER_DRY_RUN` 的 `stderr`。通过不代表整片或音频已验收。
 

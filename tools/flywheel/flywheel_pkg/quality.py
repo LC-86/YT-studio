@@ -10,6 +10,9 @@ GATES = ('brief', 'evidence', 'script_voice', 'factcheck', 'storyboard', 'sample
          'full_render', 'final_review', 'covers', 'seal')
 AUTOMATIC = ('G_REDLINE_DATA', 'G_SOUND_MASTER', 'G_FILM', 'G_AESTHETIC', 'G_TOKEN')
 ALL = GATES + AUTOMATIC
+PRE_RENDER = GATES[:GATES.index('full_render')]
+# seal 绑定 MP4；成片音检属于 G_FILM，不是母带检查 G_SOUND_MASTER。
+FILM_DEPENDENT_REWORK_GATES = frozenset(('final_review', 'seal', 'G_FILM', 'G_AESTHETIC'))
 COVERS = dict(routes=['Codex', 'Antigravity'], packages=3, default_by='AI',
               owner_change='during_spot_check', counts_as_touch=False)
 
@@ -19,15 +22,50 @@ def active_gate(db, slug):
                          ORDER BY id DESC LIMIT 1''', (slug,)).fetchone()
 
 
+def passed_gates(db, slug):
+    return {r[0] for r in db.execute("SELECT gate FROM gate_runs WHERE slug=? AND valid=1 AND verdict='pass'", (slug,))}
+
+
 def next_gate(db, slug):
     failed = active_gate(db, slug)
     if failed:
         return failed['gate']
-    passed = {r[0] for r in db.execute("SELECT gate FROM gate_runs WHERE slug=? AND valid=1 AND verdict='pass'", (slug,))}
+    passed = passed_gates(db, slug)
     return next((gate for gate in ALL if gate not in passed), None)
 
 
-def record(db, args, now):
+def current_film(db, slug):
+    return db.execute("""SELECT * FROM gate_runs WHERE slug=? AND gate='full_render'
+                         AND valid=1 AND verdict='pass' ORDER BY id DESC LIMIT 1""", (slug,)).fetchone()
+
+
+def recheck_sha(db, failed):
+    if failed and failed['gate'] in FILM_DEPENDENT_REWORK_GATES:
+        film = current_film(db, failed['slug'])
+        if film and film['id'] > failed['id']:
+            return film['input_sha']
+    return None
+
+
+def render_gate(db, ep):
+    if blocked(ep) or ep['phase'] not in ('PRODUCTION', 'REWORK'):
+        return None
+    slug = ep['slug']
+    passed = passed_gates(db, slug)
+    if not passed.issuperset(PRE_RENDER):
+        return None
+    failed = active_gate(db, slug)
+    if not failed:
+        return 'full_render' if ep['phase'] == 'PRODUCTION' and 'full_render' not in passed else None
+    if failed['gate'] == 'full_render':
+        return 'full_render'
+    # 每次判退只开一张新片；成功后先复检，防止重试误占下一张票。
+    if failed['gate'] in FILM_DEPENDENT_REWORK_GATES and 'full_render' in passed and not recheck_sha(db, failed):
+        return failed['gate']
+    return None
+
+
+def record(db, args, now, *, rerender=False):
     slug, gate, sha = args.slug, args.gate, args.input_sha
     ep = episode(db, slug)
     if blocked(ep) or ep['phase'] not in ('PRODUCTION', 'REWORK', 'READY_PRIVATE'):
@@ -38,27 +76,40 @@ def record(db, args, now):
         raise ValueError('关口或 SHA-256 无效')
     report = str(input_path(args.report))
     failed = active_gate(db, slug)
-    if failed and gate != failed['gate']:
+    if rerender:
+        # 仅供持租、验票后的 render 调用，gate record 不能代替重渲。
+        if gate != 'full_render' or args.verdict != 'pass' or render_gate(db, ep) not in FILM_DEPENDENT_REWORK_GATES:
+            raise Refused(4, '当前关口不可重渲')
+    elif failed and gate != failed['gate']:
         raise Refused(4, '先完成当前关口返修')
+    elif args.op == 'record' and (expected := recheck_sha(db, failed)) and sha != expected:
+        raise Refused(4, '复检须使用新整片 SHA-256')
     previous = db.execute('SELECT * FROM gate_runs WHERE slug=? AND gate=? AND valid=1 ORDER BY id DESC LIMIT 1',
                           (slug, gate)).fetchone()
     at, rev = now.isoformat(), ep['rev']
     # Do not reset the failure counter when a repair changes the input hash.
-    if previous and previous['verdict'] == 'pass':
+    if rerender:
+        # 新片换版并废弃下游通过记录，但保留原判退及返修单，直到该关复检。
+        rev += 1
+        db.executemany("UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=? AND verdict='pass'",
+                       [(slug, name) for name in ALL[ALL.index('full_render'):]])
+    elif previous and previous['verdict'] == 'pass':
         if previous['input_sha'] == sha and args.verdict == 'pass':
             return 0, dict(previous)
         rev += 1
         db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND id>=?', (slug, previous['id']))
         db.executemany('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?',
                        [(slug, name) for name in ALL[ALL.index(gate):]])
-    number = failed['round'] + 1 if failed else 1
+    number = failed['round'] + 1 if failed and not rerender else 1
     db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?', (slug, gate))
     db.execute('''INSERT INTO gate_runs(slug,gate,rev,round,input_sha,verdict,report_path,created_at_bj)
                   VALUES(?,?,?,?,?,?,?,?)''', (slug, gate, rev, number, sha, args.verdict, report, at))
     result = dict(slug=slug, gate=gate, round=number, rev=rev, input_sha=sha, report_path=report,
                   verdict=args.verdict, created_at_bj=at)
     code, phase, seal = 0, 'PRODUCTION', None
-    if args.verdict == 'pass':
+    if rerender:
+        phase = 'REWORK'
+    elif args.verdict == 'pass':
         if failed:
             artifact(db, slug, 'rework_order.json', None)
         if next_gate(db, slug) is None:
@@ -69,8 +120,9 @@ def record(db, args, now):
         artifact(db, slug, 'rework_order.json', dict(result, rework_round=number))
     else:
         code, phase = 14, 'HALTED'
-        paths = [r[0] for r in db.execute('''SELECT report_path FROM gate_runs WHERE slug=? AND gate=? AND rev=?
-                                             ORDER BY round''', (slug, gate, rev))]
+        # 连续三次判退可能跨重渲修订；只收本轮熔断的三份报告。
+        paths = [r[0] for r in db.execute('''SELECT report_path FROM gate_runs WHERE slug=? AND gate=? AND verdict='fail'
+                                             ORDER BY id DESC LIMIT 3''', (slug, gate))][::-1]
         reason = f'{gate} 连续三次未通过，禁止自动返修'
         db.execute('''INSERT INTO halts(slug,gate,reason,report_paths_json,halted_at_bj) VALUES(?,?,?,?,?)''',
                    (slug, gate, reason, json.dumps(paths, ensure_ascii=False), at))

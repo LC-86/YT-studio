@@ -6,12 +6,13 @@ import os
 import shutil
 import sqlite3
 import subprocess
+import time
 import unittest
 from unittest.mock import patch
 
 import test_flywheel as base
 from test_flywheel import AT, HERE, SLUG
-from flywheel_pkg import quality, rendering
+from flywheel_pkg import gates, quality, rendering
 
 NODE = '''#!/usr/bin/env python3
 import hashlib, json, os, sqlite3, sys
@@ -21,13 +22,17 @@ if sys.argv[1] == '--input-type=module':
     os.execv(os.environ['TEST_NODE'], [os.environ['TEST_NODE'], *sys.argv[1:]])
 if '--frames' in sys.argv:
     assert sys.argv[sys.argv.index('--frames')+1] == '0-0' and '--video-only' in sys.argv
+    if os.getenv('SMOKE_OK'):
+        out = Path(sys.argv[sys.argv.index('--out')+1])
+        out.mkdir()
+        os.execlp('ffmpeg', 'ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=s=32x32', '-frames:v', '1', str(out/'seg-0-0.mp4'))
     if os.getenv('NO_FRAME'): sys.exit(0)
     sys.exit('bundle failed: missing-entry token=secret')
 assert os.environ['RAYCHUI_MEDIA_ROOT'] == str(root/'channel-media')
 with sqlite3.connect(root/'db.sqlite') as db:
-    assert db.execute('SELECT job_id FROM render_lease').fetchall() == [('join-17',)]
+    assert db.execute('SELECT job_id FROM render_lease').fetchall() == [(os.getenv('EXPECTED_JOB', 'join-17'),)]
 with sqlite3.connect(root/'studio-b/db.sqlite') as db:
-    assert db.execute('SELECT attempt,status FROM full_render_attempts').fetchall() == [(1,'reserved')]
+    assert db.execute("SELECT attempt FROM full_render_attempts WHERE status='reserved'").fetchall() == [(int(os.getenv('EXPECTED_ATTEMPT', '1')),)]
 with (root/'calls').open('a') as log:
     print(sys.argv[3], file=log)
 def arg(name):
@@ -42,7 +47,7 @@ if sys.argv[3] == 'scripts/render.ts':
 else:
     assert sys.argv[3] == 'scripts/finish-job.ts'
     job = json.loads((Path(arg('job'))/'job.json').read_text())
-    out.write_bytes(b'local video')
+    out.write_bytes(job['job_id'].encode())
     (out.parent/'finish-receipt.json').write_text(json.dumps(dict(job,sha256=hashlib.sha256(out.read_bytes()).hexdigest())))
 '''
 
@@ -53,6 +58,7 @@ class RenderTest(unittest.TestCase):
     add = base.FlywheelTest.add
     gate = base.FlywheelTest.gate
     call = base.FlywheelTest.call
+    sql = base.FlywheelTest.sql
     lease = base.FlywheelTest.lease
     certificate = base.FlywheelTest.certificate
     windows = base.FlywheelTest.windows
@@ -62,6 +68,172 @@ class RenderTest(unittest.TestCase):
         for gate in quality.GATES[:quality.GATES.index('full_render')]:
             self.gate('pass', gate=gate)
         self.assertEqual(self.call('next')['actions'][0]['action'], 'render')
+
+    def render_attempt(self, attempt, *, dry=False, code=0):
+        job = f'rework-{attempt}'
+        cmd = [self.cmd[0], 'render', SLUG, '--host', 'mac', '--now', AT.isoformat(), '--json']
+        cmd.extend(['--dry-run'] if dry else ['--job-id', job])
+        # 模拟审片用时已超过制作线队列轮询间隔。
+        if attempt > 1 and not dry:
+            (self.root/'studio-b/queue.poll').write_text(str(time.monotonic() - 61))
+        with patch.dict(os.environ, EXPECTED_JOB=job, EXPECTED_ATTEMPT=str(attempt), SMOKE_OK='1'):
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        self.assertEqual(proc.returncode, code, (proc.stdout, proc.stderr))
+        return json.loads(proc.stdout)
+
+    def assert_tickets(self, count):
+        with closing(sqlite3.connect(self.root/'studio-b/db.sqlite')) as db:
+            rows = db.execute('SELECT attempt,status FROM full_render_attempts ORDER BY attempt').fetchall()
+        self.assertEqual(rows, [(n, 'failed' if n < count else 'completed') for n in range(1, count+1)])
+        self.assertIsNone(self.call('status')['render_lease'])
+
+    def rerender(self, gate, film):
+        action = self.call('next')['actions'][0]
+        self.assertEqual((action['action'], action['gate'], action['can_rerender']), ('rework', gate, True))
+        claims = self.sql('SELECT * FROM claims')
+        attempt = film['attempt'] + 1
+        self.assertEqual(self.render_attempt(attempt, dry=True)['attempts_consumed'], 0)
+        self.assertEqual(self.sql('SELECT * FROM claims'), claims)
+        self.assert_tickets(attempt - 1)
+        new = self.render_attempt(attempt)
+        self.assertEqual((new['attempt'], new['phase']), (attempt, 'REWORK'))
+        self.assertNotEqual(new['sha256'], film['sha256'])
+        self.assertNotEqual(new['ticket'], film['ticket'])
+        self.assert_tickets(attempt)
+        self.assertEqual(len(self.sql('SELECT * FROM claims')), len(claims)+1)
+        self.assertEqual(self.sql("SELECT input_sha FROM gate_runs WHERE valid=1 AND gate='full_render'"),
+                         [dict(input_sha=new['sha256'])])
+        action = self.call('next')['actions'][0]
+        self.assertEqual((action['action'], action['gate'], action['video_sha256']), ('recheck', gate, new['sha256']))
+        self.assertFalse(action['can_rerender'])
+        return new
+
+    def test_final_review_rerender(self):
+        self.setup_studio()
+        self.isolated_stage()
+        film = self.render_attempt(1)
+        failure = self.gate('fail', 13, 'final_review', film['sha256'])
+        self.assertEqual((failure['phase'], failure['round']), ('REWORK', 1))
+        self.gate('pass', 4, 'full_render')
+        self.lease('acquire', code=4)  # 返修不能用手工领租绕过预检
+        (self.data/'words.json').unlink()
+        for dry in (True, False):
+            self.assertEqual(self.render_attempt(2, dry=dry, code=2)['error_code'], 'E_RENDER_PREFLIGHT')
+        self.assertEqual(len(self.sql('SELECT * FROM claims')), 1)
+        (self.data/'words.json').write_text('{}')
+        self.render_attempt(1, code=4)  # 旧 job-id 不能当作新片
+        new = self.rerender('final_review', film)
+        self.render_attempt(3, code=4)
+        self.gate('pass', 4, 'final_review', film['sha256'])
+        passed = self.gate('pass', 0, 'final_review', new['sha256'])
+        self.assertEqual((passed['round'], passed['phase']), (2, 'PRODUCTION'))
+        self.assertFalse((self.folder/'rework_order.json').exists())
+        self.assertEqual(self.call('next')['actions'][0]['gate'], 'covers')
+
+    def test_rerender_recovers_completed_ticket_after_flywheel_rollback(self):
+        self.setup_studio()
+        self.isolated_stage()
+        film = self.render_attempt(1)
+        self.gate('fail', 13, 'final_review', film['sha256'])
+        self.sql("""CREATE TRIGGER interrupt BEFORE INSERT ON gate_runs WHEN new.gate='full_render'
+                    BEGIN SELECT RAISE(ABORT, '飞轮落库中断'); END""")
+        self.assertIn('飞轮落库中断', self.render_attempt(2, code=2)['error'])
+        self.sql('DROP TRIGGER interrupt')
+        self.assert_tickets(2)
+        self.render_attempt(3, code=4)  # 未对账时不可拿新任务号覆盖已完成的重渲
+        recovered = self.render_attempt(2)
+        self.assertEqual(recovered['attempt'], 2)
+        self.assert_tickets(2)
+        self.assertEqual(self.gate('pass', 0, 'final_review', recovered['sha256'])['round'], 2)
+
+    def test_rerender_preserves_three_failures_and_quota(self):
+        self.setup_studio()
+        self.isolated_stage()
+        film = self.render_attempt(1)
+        reports = []
+        for n in (1, 2, 3):
+            self.report = self.root/f'review-{n}.json'
+            self.report.write_text('{}')
+            reports.append(str(self.report))
+            failed = self.gate('fail', 14 if n == 3 else 13, 'final_review', film['sha256'])
+            self.assertEqual(failed['round'], n)
+            if n == 3:
+                break
+            self.assertEqual(failed['phase'], 'REWORK')
+            if n == 2:
+                self.render_attempt(3, dry=True)
+                self.assertIn('E_RENDER_ATTEMPT_LIMIT', self.render_attempt(3, code=14)['error'])
+                self.assert_tickets(2)
+                subprocess.check_output([self.cmd[0], 'render-quota', 'grant', SLUG, '--extra', '1',
+                                         '--by', 'owner', '--reason', 'test', '--json'])
+            film = self.rerender('final_review', film)
+        self.assertEqual(failed['phase'], 'HALTED')
+        self.gate('fail', 14, 'final_review', film['sha256'])
+        for dry in (True, False):
+            self.render_attempt(4, dry=dry, code=4)
+        self.assert_tickets(3)
+        self.assertEqual(json.loads((self.folder/'HALT.json').read_text())['report_paths'], reports)
+        self.assertEqual(len(self.call('status')['outbox']), 1)
+
+    def test_seal_rerender_invalidates_old_passes(self):
+        self.setup_studio()
+        self.isolated_stage()
+        film = self.render_attempt(1)
+        for gate in ('final_review', 'covers'):
+            self.gate('pass', gate=gate, sha=film['sha256'])
+        self.gate('fail', 13, 'seal', film['sha256'])
+        new = self.rerender('seal', film)
+        self.gate('pass', 0, 'seal', new['sha256'])
+        self.assertEqual(self.call('next')['actions'][0]['gate'], 'final_review')
+
+    def automatic_rerender(self, gate):
+        self.setup_studio()
+        self.isolated_stage()
+        film = self.render_attempt(1)
+        inputs = self.folder/'inputs.json'
+        inputs.write_text(json.dumps(dict(video=film['video'])))
+        def assess(root, slug, name, paths):
+            sha = gates.digest(paths['video'])
+            return sha != film['sha256'], dict(runs=[], video_sha256=sha)
+        with patch.object(gates, 'assess', assess):
+            self.call('gate', 'run', SLUG, gate, code=13)
+            new = self.rerender(gate, film)
+            self.call('gate', 'run', SLUG, gate, code=4)
+            inputs.write_text(json.dumps(dict(video=new['video'])))
+            self.assertEqual(self.call('gate', 'run', SLUG, gate)['round'], 2)
+
+    def test_film_rerender(self):
+        self.automatic_rerender('G_FILM')
+
+    def test_aesthetic_rerender(self):
+        self.automatic_rerender('G_AESTHETIC')
+
+    def test_render_guards_before_preflight(self):
+        self.start()
+        def refused(slug=SLUG):
+            self.call('render', slug, '--dry-run', code=4)
+            self.call('render', slug, '--job-id', 'blocked', code=4)
+        with patch.object(rendering, 'check_inputs', side_effect=AssertionError('不可进入预检')):
+            for slug in ('ep14-test', 'ep15-test', 'ep16-test'):
+                refused(slug)
+            refused()
+            for gate in (*quality.PRE_RENDER, 'full_render'):
+                self.gate('pass', gate=gate)
+            self.gate('fail', 13, 'final_review')
+            for gate in quality.PRE_RENDER:
+                self.sql('UPDATE gate_runs SET valid=0 WHERE gate=?', gate)
+                refused()  # 即使存在成片判退，缺任一前置也不能放行
+                self.sql('UPDATE gate_runs SET valid=1 WHERE gate=?', gate)
+            self.gate('pass', gate='final_review')
+            self.gate('fail', 13, 'covers')
+            refused()
+            self.gate('pass', gate='covers')
+            self.gate('fail', 13, 'final_review')
+            self.assertTrue(self.call('next')['actions'][0]['can_rerender'])
+            self.sql("UPDATE episodes SET stop_state='KILL_REQUESTED'")
+            refused()
+            self.sql("UPDATE episodes SET stop_state=NULL,phase='KILL_REQUESTED'")
+            refused()
 
     def test_lease_and_health_fence(self):
         self.prepare()
@@ -77,7 +249,7 @@ class RenderTest(unittest.TestCase):
 
     def test_lease_replacement_never_commits_or_releases_new_owner(self):
         self.prepare()
-        def interrupt(root, slug, job_id, host, heartbeat, media):
+        def interrupt(root, slug, job_id, host, heartbeat, media, source):
             self.assertEqual(host, 'mac')  # 无副机凭证
             with closing(sqlite3.connect(root/'db.sqlite')) as db, db:
                 db.execute("UPDATE render_lease SET job_id='other'")

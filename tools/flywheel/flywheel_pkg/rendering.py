@@ -43,15 +43,24 @@ def render(db, root, args, now, lease):
         return now + timedelta(seconds=time.monotonic() - started)
 
     ep = episode(db, slug)
-    if quality.next_gate(db, slug) != 'full_render':
-        raise Refused(4, '须先通过制作关口且当前待办为 full_render')
+    gate = quality.render_gate(db, ep)
+    if not gate:
+        raise Refused(4, '须先通过制作关口，且待办为 full_render 或可重渲的成片返修')
+    rerender = gate in quality.FILM_DEPENDENT_REWORK_GATES
+    source = quality.current_film(db, slug) if rerender else None
+    failure = quality.active_gate(db, slug)
+
+    def changed():
+        return (episode(db, slug) != ep or quality.render_gate(db, ep) != gate
+                or quality.active_gate(db, slug) != failure)
+
     # 大量文件检查在写事务之外，领租时重新确认修订、关口和基建。
     if args.dry_run:
-        return 0, check_inputs(root, slug, dry_run=True)
-    media = check_inputs(root, slug)
+        return 0, check_inputs(root, slug, dry_run=True, rerender=rerender)
+    media = check_inputs(root, slug, rerender=rerender)
     with transaction(db):
-        if episode(db, slug) != ep or quality.next_gate(db, slug) != 'full_render':
-            raise Refused(4, '须先通过制作关口且当前待办为 full_render')
+        if changed():
+            raise Refused(4, '整片状态或修订已变，须重新预检')
         at = clock()
         health = infra.inspect(root, at)
         if health['paused'] or (root / 'DISABLED').exists():
@@ -59,13 +68,12 @@ def render(db, root, args, now, lease):
         requested = args.host
         host = requested if health['windows_allowed'] else 'mac'
         owner = Namespace(op='acquire', slug=slug, job_id=args.job_id, host='mac' if host == 'mac' else 'windows')
-        claim = lease(db, owner, health, at)
+        claim = lease(db, owner, health, at, rerender=rerender)
 
     def renew():
         at = clock()
         check = infra.inspect(root, at)
-        if ((root / 'DISABLED').exists() or check['paused'] or episode(db, slug) != ep
-                or quality.next_gate(db, slug) != 'full_render'):
+        if (root / 'DISABLED').exists() or check['paused'] or changed():
             raise Refused(4, '整片状态或修订已变，禁止继续')
         owner.op = 'heartbeat'
         row = lease(db, owner, check, at)
@@ -78,12 +86,12 @@ def render(db, root, args, now, lease):
 
     try:
         # 显式指定隔离子库，绝不能把制作线表建到飞轮库或旧 standalone 库。
-        result = studio(root, slug, args.job_id, host, heartbeat, media)
+        result = studio(root, slug, args.job_id, host, heartbeat, media, source)
         record = Namespace(op='record', slug=slug, gate='full_render', verdict='pass',
                            input_sha=result['sha256'], report=safe_path(result['video']).parent / 'finish-receipt.json')
         with transaction(db):
             renew()
-            code, run = quality.record(db, record, clock())
+            code, run = quality.record(db, record, clock(), rerender=rerender)
         flush_files(db, root)
         if requested != 'mac' and host == 'mac':
             result['fallback_reason'] = dict(code='infra_check', detail=health['reason'])
@@ -123,14 +131,14 @@ def grant(root, args):
         return state.grant_render_quota(args.slug, args.extra, args.by, args.reason)
 
 
-def check_inputs(root, slug, *, dry_run=False):
+def check_inputs(root, slug, *, dry_run=False, rerender=False):
     with studio_state(root, slug, readonly=True) as state:
         from src.orchestrator.pipeline import TREES
         from src.orchestrator.queue_adapter import STAGE, preflight
         ep = state.episode(slug)
-        if ep['stage'] == 'final_review' and not dry_run:
+        if ep['stage'] == 'final_review' and not rerender and not dry_run:
             return None  # 仅复核已完成回执，不会再派发。
-        if ep['stage'] != 'full_render':
+        if ep['stage'] != 'full_render' and not (rerender and ep['stage'] == 'final_review'):
             raise Refused(4, 'studio-b 未处于整片阶段')
         if protected(TREES / slug) or not TREES.is_absolute():
             raise ValueError('拒绝相对路径、保护期或旧库')
@@ -144,7 +152,34 @@ def check_inputs(root, slug, *, dry_run=False):
     return media
 
 
-def studio(root, slug, job_id, host, heartbeat, media):
+def reopen_rejected(state, ep, source, job_id, heartbeat):
+    """只退回飞轮正在返修的那张票。若新票已完成但飞轮未落库，留给同号恢复。"""
+    slug = ep['episode_slug']
+    rows = state.attempts(slug)
+    receipt = safe_path(source['report_path'])
+    row = next((r for r in rows if Path(r['output']).parent / 'finish-receipt.json' == receipt), None)
+    if (not row or not row['queue_ticket_id']
+            or not receipt.is_relative_to(state.root / 'runs' / slug / f"v{ep['revision']}")):
+        raise Refused(4, '待返修整片与制作版本或票号不符')
+    info = json.loads(receipt.read_text())
+    if info['job_id'] == job_id or info['sha256'] != source['input_sha']:
+        raise Refused(4, '重渲须使用新任务号且原整片回执须匹配')
+    rejected = row['status'] == 'failed' and row['journal_event'] == 'final_review_rejected'
+    if row != rows[-1] or ep['stage'] == 'full_render':
+        if not rejected:
+            raise Refused(4, '待返修整片尚未对账')
+        return ep
+    if row['status'] != 'completed' and not rejected:
+        raise Refused(4, '待返修整片尚未完成')
+    state.check_render_limit(slug)
+    heartbeat()
+    # 沿用制作线判退事件，避免队列对账把已退回的旧票重新认作完成。
+    state.reconcile(slug, row['attempt'], row['queue_ticket_id'], 'failed', 'final_review_rejected')
+    state.advance(ep, dict(reason='final_review_rejected', attempt=row['attempt']), back='full_render')
+    return state.episode(slug)
+
+
+def studio(root, slug, job_id, host, heartbeat, media, source):
     try:
         with studio_state(root, slug) as state, state.exclusive(slug):
             from src.orchestrator.pipeline import Pipeline, TREES
@@ -152,9 +187,11 @@ def studio(root, slug, job_id, host, heartbeat, media):
             safe_path(TREES / slug)
             folder = state.root
             ep = state.episode(slug)
-            stage = ep['stage']
-            if stage not in ('full_render', 'final_review'):
+            if ep['stage'] not in ('full_render', 'final_review'):
                 raise Refused(4, 'studio-b 未处于整片阶段')
+            if source:
+                ep = reopen_rejected(state, ep, source, job_id, heartbeat)
+            stage = ep['stage']
             pipeline = Pipeline(state)
             if stage == 'full_render' and media is None:
                 raise Refused(4, '制作阶段已变，须重新预检')

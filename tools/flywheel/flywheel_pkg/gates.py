@@ -130,6 +130,9 @@ def run(db, root, args, now):
         if ((root/'DISABLED').exists() or episode(db, slug) != ep or generation !=
                 db.execute('SELECT max(id) FROM gate_runs WHERE slug=?', (slug,)).fetchone()[0]):
             raise Refused(4, '检查期间修订或闸门已变')
+        expected = quality.recheck_sha(db, failed)
+        if expected and payload['video_sha256'] != expected:
+            raise Refused(4, '复检须将 inputs.json 的 video 指向新整片')
         if gate == 'G_TOKEN':
             code = payload['runs'][0]['exit_code']
             db.execute('''INSERT INTO token_preflights VALUES(?,?) ON CONFLICT(checked_at_bj)

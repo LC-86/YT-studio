@@ -22,7 +22,7 @@ def describe():
                 L3='纯私密上传；同封印审片台 Leo approved 后才排下个空闲北京 23:00',
                 L4='自动私密上传，再排下个空闲北京 23:00，叫停待命',
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
-                          'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；blocked 不可自动推进',
+                          'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；rework 且 can_rerender 时可重渲，recheck 按 video_sha256 复检；blocked 不可自动推进',
                           'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
                           'audio-precheck': 'audio-precheck --slug <slug> 或 --data <dir>：只读模拟混音；超线退出 2，看 metrics、violations、offenders',
                           'render': 'render <slug> --job-id <id> --host auto：混音等预检通过后自动领租、续租和归还；默认两张整片票，换机不另占号；--dry-run 只试渲第 0 帧，不领租、不占号；render-quota grant 每期最多追加三次',
@@ -31,7 +31,7 @@ def describe():
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
 
 
-def lease(db, args, health, now):
+def lease(db, args, health, now, *, rerender=False):
     ep = episode(db, args.slug)
     row = db.execute('SELECT * FROM render_lease').fetchone()
     owner = (args.slug, args.host, args.job_id)
@@ -47,7 +47,8 @@ def lease(db, args, health, now):
     at = now.isoformat()
     expires = (now + timedelta(seconds=LEASE_SECONDS)).isoformat()
     if args.op == 'acquire':
-        if ep['phase'] == 'REWORK' and quality.next_gate(db, args.slug) != 'full_render':
+        if (ep['phase'] == 'REWORK' and quality.next_gate(db, args.slug) != 'full_render'
+                and not (rerender and quality.render_gate(db, ep) in quality.FILM_DEPENDENT_REWORK_GATES)):
             raise Refused(4, '须先处理返修')
         if row and timestamp(row['lease_expires_at_bj']) > now:
             raise Refused(4, '已有整片租约')
@@ -98,6 +99,11 @@ def actions(db, now, health, disabled):
         if ep['phase'] in ('PRODUCTION', 'REWORK'):
             gate = quality.next_gate(db, slug)
             plan = dict(kind='needs_agent', action='rework' if ep['phase'] == 'REWORK' else 'produce', gate=gate)
+            if ep['phase'] == 'REWORK' and gate in quality.FILM_DEPENDENT_REWORK_GATES:
+                plan['can_rerender'] = quality.render_gate(db, ep) == gate
+                sha = quality.recheck_sha(db, quality.active_gate(db, slug))
+                if sha:
+                    plan.update(action='recheck', video_sha256=sha)
             if gate == 'brief' and ep['phase'] != 'REWORK':
                 card = db.execute('''SELECT handoff_path,json_extract(source_json,'$.schema') AS schema
                                      FROM candidates WHERE episode_slug=?''', (slug,)).fetchone()
@@ -192,8 +198,8 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         return 0, describe()
     if cmd == 'infra-check':
         return 0, infra.inspect(root, now)
-    if cmd == 'render-quota' and re.match(r'^ep0*1[456](?:-|$)', args.slug, re.I):
-        raise Refused(19, 'E_PROTECTED_EPISODE')
+    if cmd in ('render', 'render-quota') and re.match(r'^ep0*1[456](?:-|$)', args.slug, re.I):
+        raise Refused(19 if cmd == 'render-quota' else 4, 'E_PROTECTED_EPISODE')
     if getattr(args, 'slug', None):
         check_slug(args.slug)
     switch = root / 'DISABLED'
