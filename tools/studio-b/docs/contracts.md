@@ -776,6 +776,7 @@ B4 `src/factcheck/` 执行「五锁红灯」校验后输出 JSON 须包含：
 ### 5.1 SQLite 原子占号契约（B7 `src/orchestrator/state.py`、`render_quota.py`）
 
 - 仓内制作库默认 `$FLYWHEEL_ROOT/studio-b/db.sqlite`。旧版 `full_render_attempts` 的两次 CHECK 在写事务内迁移，保留原记录和 `render_attempts` 兼容视图。不要操作旧 standalone 库。
+- `studio-b init` 只登记本期并写简报，不创建 `data/assets`。整片预检和底座默认使用 `data/assets`，显式给定素材根时用 `--assets`。仅此入口可以链接到仓内或已挂载的 `/Volumes/MySSD` 下的实体目录；不允许入口父目录或根内引用路径含链接、越界。
 - 整片必须先过素材预检，再在 `BEGIN IMMEDIATE` 事务内按期号核对上限、插入 `(episode_id, attempt)` 并 `COMMIT`，才能启动子进程。成功、失败、崩溃中断均不清零。默认上限 2，未授权的第 3 次和任何第 4 次由数据库拒绝（`E_RENDER_ATTEMPT_LIMIT`，退出码 `14`）。
 - 单期例外必须单独获授权。`bin/studio-b render-quota grant <slug> --extra 1 --by <授权人> --reason <原因> --json` 与飞轮同名命令共用只追加审计表 `render_quota_overrides`。同一期号最多一条，仅匹配该 slug 时可多占一次。第 14–16 期拒绝（退出码 `19`）。
 

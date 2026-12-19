@@ -185,7 +185,8 @@ class RenderTest(unittest.TestCase):
         (self.root/'studio-b/runs'/SLUG/'voiceover.wav').unlink()
         (self.data/'layout.json').write_text(json.dumps(dict(elements=[
             dict(src='@paper/tape/absent.png'), dict(src=dict(steps=[dict(v='lost.png')])),
-            dict(src='clip-%03d.png', count=3), dict(src='') ])))
+            dict(src='clip-%03d.png', count=3), dict(src=''), dict(src=123),
+            dict(type='part', part='live-sticker', params=dict(frame='missing-frame.png'))])))
         for n in (0, 2):
             (self.assets/f'clip-{n:03d}.png').touch()
         (self.data/'route.json').write_text(json.dumps(dict(sfx=[dict(src='pop.wav')], audio=[dict(src='mix.wav')])))
@@ -194,7 +195,9 @@ class RenderTest(unittest.TestCase):
                      self.assets/'clip-001.png', self.assets/'pop.wav', self.assets/'mix.wav',
                      self.root/'studio-b/runs'/SLUG/'voiceover.wav']:
             self.assertIn(str(path), error['missing_files'])
-        self.assertIn('为空', str(error['problems']))
+        self.assertIn(str(self.assets/'missing-frame.png'), error['missing_files'])
+        for i in (3, 4):
+            self.assertIn('为空或不是字符串', error['problems'][f'layout.json.elements[{i}].src'])
 
     def test_ep17_outro_links_and_traversal(self):
         self.setup_studio()
@@ -226,7 +229,14 @@ class RenderTest(unittest.TestCase):
 
     def test_directory_links_blocked(self):
         self.setup_studio()
-        for path in (self.assets, self.data, self.media):
+        self.assets.rmdir()
+        for target in (self.root/'gone', self.assets, self.data/'layout.json', '/'):
+            with self.subTest(target=target):
+                self.assets.symlink_to(target)
+                self.assertIn('symlink', self.rejected()['problems'][str(self.assets)])
+                self.assets.unlink()
+        self.assets.mkdir()
+        for path in (self.data, self.media):
             real = path.with_name(path.name + '-real')
             path.rename(real)
             path.symlink_to(real)
@@ -259,6 +269,10 @@ class RenderTest(unittest.TestCase):
         self.setup_studio()
         root = self.root
         studio = root/'studio-b'
+        self.assets.rename(self.media/'pictures')
+        self.assets.symlink_to(self.media/'pictures')
+        (self.assets/'card.png').touch()
+        (self.data/'layout.json').write_text(json.dumps(dict(elements=[dict(type='image', src='card.png')])))
         proc = subprocess.run(self.cmd, capture_output=True, text=True, timeout=45)
         self.assertEqual(proc.returncode, 0, (proc.stdout, proc.stderr))
         result = json.loads(proc.stdout)

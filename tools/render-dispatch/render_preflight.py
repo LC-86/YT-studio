@@ -9,6 +9,7 @@ import subprocess
 REPO = Path(__file__).resolve().parents[2]
 CHANNEL = REPO / 'channels/raychui'
 DEFAULT = Path('samples/raychui/channel-media')
+DISK = Path('/Volumes/MySSD')
 
 
 def media_path(repo=REPO):
@@ -22,13 +23,12 @@ def media_path(repo=REPO):
     local = repo / DEFAULT
     if local.exists() or local.is_symlink() or not (repo / '.git').is_file():
         return local
-    disk = Path('/Volumes/MySSD')
-    if not disk.is_mount():
+    if not DISK.is_mount():
         return local
     git = subprocess.run(['git', '-C', repo, 'rev-parse', '--path-format=absolute', '--git-common-dir'],
                          text=True, capture_output=True)
     common = Path(git.stdout.strip())
-    if not git.returncode and common.name == '.git' and common.is_relative_to(disk):
+    if not git.returncode and common.name == '.git' and common.is_relative_to(DISK):
         main = common.parent / DEFAULT
         if main.is_dir():
             return main
@@ -78,6 +78,25 @@ class Inputs:
             self.problems[str(path)] = '不是目录' if directory else '不是普通文件'
         return False
 
+    def asset_root(self, path):
+        # copyPicture 先 realpath 素材根。只对 --assets 入口放行，父目录和根内引用仍逐层 lstat。
+        if not self.check(path.parent, directory=True):
+            return None
+        if path.is_symlink():
+            try:
+                target = path.resolve(strict=True)
+            except (OSError, RuntimeError) as exc:
+                self.problems[str(path)] = f'素材根链接（symlink）无法解析：{exc}'
+                return None
+            if not (target.is_relative_to(REPO) or (DISK in target.parents and DISK.is_mount())):
+                self.problems[str(path)] = '素材根链接（symlink）越界：目标必须在仓库或已挂载的数据盘内'
+                return None
+            if not target.is_dir():
+                self.problems[str(path)] = '素材根链接（symlink）目标不是目录'
+                return None
+            path = target
+        return path if self.check(path, directory=True) else None
+
     def read(self, path):
         if not self.check(path):
             self.problems.setdefault(str(path), '文件缺失或父目录不可用')
@@ -122,7 +141,13 @@ class Inputs:
                 self.problems[field + '.src'] = '缺少素材路径'
             for key, value in obj.items():
                 where = f'{field}.{key}'
-                if key == 'src' and isinstance(value, dict):
+                if field == 'route.json.zig.source.items':
+                    # 道具名是自由键，即使名为 src、frame、on 等，也只查道具自身的引用。
+                    self.references(value, assets, where)
+                elif key == 'frame' and field in ('route.json', 'route.json.front') and isinstance(value, dict):
+                    # 路线和前景的 frame 是画面尺寸；layout 的 live-sticker.frame 仍是贴图路径。
+                    self.references(value, assets, where)
+                elif key == 'src' and isinstance(value, dict) and field.startswith('layout.json'):
                     steps = value.get('steps')
                     if not isinstance(steps, list) or not steps:
                         self.problems[where] = '图片序列为空'
@@ -191,12 +216,13 @@ def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None):
         raise RenderInputError(root, {str(root): f'{label}：{reason}', **inputs.problems})
     if audio is not None:
         inputs.check(Path(audio).absolute())
-    inputs.check(assets, directory=True)
+    asset_root = inputs.asset_root(assets)
     layout = inputs.read(data / 'layout.json')
     route = inputs.read(data / 'route.json')
     inputs.read(data / 'words.json')
-    inputs.references(layout, assets, 'layout.json')
-    inputs.references(route, assets, 'route.json')
+    if asset_root is not None:
+        inputs.references(layout, asset_root, 'layout.json')
+        inputs.references(route, asset_root, 'route.json')
     for library, prefix in [('stage', 'stage/'), ('parts', 'paper/'), ('sfx', 'sfx/')]:
         inputs.manifest(library, prefix, assets)
     zig = route.get('zig') or {}

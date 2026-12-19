@@ -37,7 +37,7 @@ $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 
 `render` 读取同一运行根的 `studio-b/db.sqlite`，要求飞轮前六个制作关口已过、仓内制作线位于 `full_render`，`STUDIO_B_TREES/<slug>` 有该期工作区。它只跑制作线整片阶段，不自动送审。底座输出在 `studio-b/runs/<slug>/v<修订>/attempt-<次数>/final.mp4`，用返回的 `video` 填入下方清单。结果看 `host`、`fallback_reason`、`attempt` 和 `ticket`；Windows 与 Mac 间切换不另占次数。副机授权或验真未完成时显式选 `--host mac`。`--host windows` 仍可安全回退。已有在途票先对账，不要新开整片。
 
-领租前检查三份数据、配音、分镜引用（含片尾按钮、全部序列帧和音效）、频道清单及所用动作库。输入目录和文件不能含符号链接或越界路径。失败退出 2，查看 `E_RENDER_PREFLIGHT` 的 `media_root`、`missing_files`、`problems` 和 `hint`，不消耗次数。底座仍会核对 SHA 和数据契约。`RAYCHUI_MEDIA_ROOT` 显式指定时不回落；未设或为空时先找本仓 `samples/raychui/channel-media`，再由 worktree 的 Git common-dir 找主检出同名目录。隔离测试可用 `RAYCHUI_MEDIA_DEFAULT` 替换整个默认查找链。
+领租前检查三份数据、配音、分镜引用（含片尾按钮、全部序列帧和音效）、频道清单及所用动作库。只有本期素材根入口（默认 `data/assets`，或 `--assets`）允许链接到仓内或已挂载的 `/Volumes/MySSD` 下的实体目录。入口父目录、根内引用的每级目录与文件、数据目录和频道媒体根仍禁止符号链接；素材路径不能越界。失败退出 2，查看 `E_RENDER_PREFLIGHT` 的 `media_root`、`missing_files`、`problems` 和 `hint`，不消耗次数。底座仍会核对 SHA 和数据契约。`RAYCHUI_MEDIA_ROOT` 显式指定时不回落；未设或为空时先找本仓 `samples/raychui/channel-media`，再由 worktree 的 Git common-dir 找主检出同名目录。隔离测试可用 `RAYCHUI_MEDIA_DEFAULT` 替换整个默认查找链。
 
 整片默认每期两次。**只有单独获得授权后**，才能执行 `$F render-quota grant "$S" --extra 1 --by '<实际授权人>' --reason '<具体原因>' --json`。这不发起渲染，不清零旧票，只给该期追加一次，重复授权或超过上限退出 14，保护期退出 19。回执和 `studio-b/db.sqlite` 的只追加表 `render_quota_overrides` 记录申请中填写的授权人、原因、前后额度和北京时间。不要手改库。
 

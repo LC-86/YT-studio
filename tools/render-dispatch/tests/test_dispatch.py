@@ -57,11 +57,35 @@ class OfflineTests(DispatchCase):
             os.environ['RAYCHUI_MEDIA_ROOT'] = str(self.root/'missing')
             self.assertEqual(inputs.media_path(tree), self.root/'missing')
 
+    def test_real_route_dimensions_are_not_assets(self):
+        route = d.load(inputs.CHANNEL/'checks/tests/fixtures/ep02-v4/route.json')
+        for frame in (route['frame'], route['front']['frame']):
+            self.assertEqual(frame, {'width': 1920, 'height': 1080})
+        # 空素材根：只应报真实引用，不能把两个尺寸对象列成缺失文件。
+        refs = [a['src'] for a in [*route['audio'], *route['sfx'], *route['zig']['source']['items'].values()]]
+        for b in route['front']['buttons']['items']:
+            refs.extend([b['off'], b['on'], b['burst']['src']])
+        for name in refs:
+            (self.root/name).parent.mkdir(parents=True, exist_ok=True)
+        check = inputs.Inputs(self.root)
+        check.references(route, self.root, 'route.json')
+        self.assertEqual(set(check.problems), {str(self.root/name) for name in refs})
+
+    def test_item_names_are_not_asset_fields(self):
+        items = {k: {'src': 'pen.png'} for k in ('frame', 'src', 'on', 'off', 'audio', 'sfx')}
+        (self.root/'pen.png').touch()
+        check = inputs.Inputs(self.root)
+        check.references({'zig': {'source': {'items': items}}}, self.root, 'route.json')
+        self.assertEqual(check.problems, {})
+        items['src']['src'] = '../outside.png'
+        check.references({'zig': {'source': {'items': items}}}, self.root, 'route.json')
+        self.assertIn('越界', check.problems['route.json.zig.source.items.src.src: ../outside.png'])
+
     def test_bad_inputs_before_slot_and_fence(self):
         data = self.root/'data'
         data.mkdir()
         assets = self.root/'assets'
-        assets.symlink_to(data)
+        assets.symlink_to(self.root/'missing')
         cmd = ['render-dispatch','render','--job-id','no-slot','--data',str(data),'--assets',str(assets),
                '--audio',str(data/'master.wav'),'--out',str(self.root/'out.mp4')]
         with patch.dict(os.environ, RAYCHUI_TMP=str(self.root), RAYCHUI_MEDIA_ROOT=str(self.root)), \
@@ -180,6 +204,45 @@ class OfflineTests(DispatchCase):
 
 
 class RenderTests(DispatchCase):
+    def test_video_job_and_preflight_share_asset_boundary(self):
+        media = inputs.media_path()
+        data = self.root/'data'
+        data.mkdir()
+        (data/'layout.json').write_text('{}')
+        (data/'words.json').write_text('{}')
+        assets = data/'assets'
+        real = self.root/'pictures'
+        (real/'buttons').mkdir(parents=True)
+        assets.symlink_to('../pictures')
+        public = self.root/'episode'
+        public.symlink_to(assets)  # render-episode.ts 的 public/episode → data/assets
+        image = real/'buttons/like.png'
+        shutil.copyfile(media/'outro/buttons/v1-like-0.png', image)
+        (real/'buttons/link.png').symlink_to(image)
+        (real/'alias').symlink_to(image.parent)
+        cases = {'buttons/like.png': True, 'buttons/link.png': False, 'alias/like.png': False,
+                 '../pictures/buttons/like.png': False, 'buttons/missing.png': False}
+        # 同一批路径直接跑实际打包函数，不复制一份 TypeScript 判定逻辑。
+        script = '''
+          import {copyPicture} from './scripts/lib/video-job.ts';
+          const [root, dest, ...names] = process.argv.slice(1);
+          console.log(JSON.stringify(names.map(name => {
+            try { copyPicture(root, name, dest); return true; } catch { return false; }
+          })));
+        '''
+        copied = json.loads(subprocess.check_output(['node', '--import', 'tsx', '--input-type=module', '-e', script,
+                                                     public, self.root/'out.png', *cases], cwd=d.STAGE))
+        self.assertEqual(copied, list(cases.values()))
+        for name, allowed in zip(cases, copied):
+            with self.subTest(name=name):
+                route = {'front': {'buttons': {'items': [{'off': name, 'on': 'buttons/like.png'}]}}}
+                (data/'route.json').write_text(json.dumps(route))
+                if allowed:
+                    self.assertEqual(inputs.preflight(data, assets, media_root=media), media)
+                else:
+                    with self.assertRaises(inputs.RenderInputError):
+                        inputs.preflight(data, assets, media_root=media)
+
     def test_dual_directory_real_v11_and_resume(self):
         media = Path(os.getenv('RAYCHUI_MEDIA_ROOT', '/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media'))
         d.save(self.parity, parity())
