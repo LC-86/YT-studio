@@ -5,7 +5,6 @@ import sys
 import tempfile
 import unittest
 import wave
-from html.parser import HTMLParser
 from pathlib import Path
 
 import numpy as np
@@ -29,16 +28,6 @@ def wav(path, samples):
         f.setparams((1, 2, RATE, 0, 'NONE', ''))
         f.writeframes(np.round(samples * 32767).astype('<i2').tobytes())
     return path
-
-
-class Players(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.sources = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag == 'audio':
-            self.sources.append(dict(attrs)['src'])
 
 
 class SoundTest(unittest.TestCase):
@@ -171,23 +160,14 @@ class SoundTest(unittest.TestCase):
         wav(self.audio, self.full)
         self.gate(error='S5_TRUE_PEAK_EXCEEDED')
 
-    def test_positive_page_clips_and_sha_windows(self):
+    def test_positive_film_and_sound_report(self):
         wav(self.root / 'voice-master.wav', self.full[:12*RATE])
         wav(self.root / 'take.wav', tone(12.12))
         self.pick.update(tempo=1.01, take_file='take.wav', take_dur=12.12)
-        page = self.root / 'compare.html'
-        film = self.movie()
-        result = self.gate('--film', film, '--page', page, '--report', self.root, '--ref-film', film, code=0)
+        result = self.gate('--film', self.movie(), '--report', self.root, code=0)
         self.assertEqual(result['checks'], dict.fromkeys(['S1', 'S2', 'S3', 'S4', 'S5'], True))
         self.assertEqual(result, json.loads((self.root / 'sound.json').read_text()))
-        players = Players()
-        players.feed(page.read_text())
-        self.assertEqual(len(players.sources), 15)  # 开头、数字、转场、变速、3 个抽窗，各带参照，另有原条
-        self.assertIn('盲抽 3', page.read_text())
-        for src in players.sources:
-            self.assertTrue(src.startswith('clips/'))
-            with wave.open(str(self.root / src)) as f:
-                self.assertGreater(f.getnframes(), 0)
+        self.assertFalse(list(self.root.glob('*.html')))
 
     def test_invalid_input(self):
         self.route.write_text('{"outro_start": 100}')

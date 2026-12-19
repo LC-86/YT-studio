@@ -112,6 +112,9 @@ class RenderTest(unittest.TestCase):
         self.setup_studio()
         self.isolated_stage()
         film = self.render_attempt(1)
+        # 私密回读后的事项判退也能重开已走完本地制作关口的票。
+        with closing(sqlite3.connect(self.root/'studio-b/db.sqlite')) as db, db:
+            db.execute("UPDATE episodes SET stage='ready_for_owner_publish' WHERE episode_slug=?", (SLUG,))
         failure = self.gate('fail', 13, 'final_review', film['sha256'])
         self.assertEqual((failure['phase'], failure['round']), ('REWORK', 1))
         self.gate('pass', 4, 'full_render')

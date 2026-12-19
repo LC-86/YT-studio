@@ -1,4 +1,4 @@
-"""真 CLI + 本地 HTTP YouTube（逐请求拒绝外联）+ 隔离的真实审片台服务。"""
+"""真 CLI + 本地 HTTP YouTube（逐请求拒绝外联）+ 隔离的事项审计。"""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 import json
@@ -13,7 +13,7 @@ import wave
 
 import test_flywheel as base
 from test_flywheel import AT, DAY, HERE, SLUG
-from flywheel_pkg import gateway, gates, quality, store
+from flywheel_pkg import gateway, gates, quality, rendering, store
 
 TOOLS = HERE.parent
 sys.path.insert(0, str(TOOLS / 'aesthetic'))
@@ -38,15 +38,13 @@ class Scenarios(youtube.CliCase):
 
     def setUp(self):
         super().setUp()
-        self.enterContext(patch.dict(os.environ, FLYWHEEL_ROOT=str(self.root), TZ='America/Los_Angeles',
-                                     REVIEW_DESK_URL='http://127.0.0.1:1'))
+        self.enterContext(patch.dict(os.environ, FLYWHEEL_ROOT=str(self.root), TZ='America/Los_Angeles'))
         for module in (gateway.upload.mf, gateway.upload.token_preflight, gateway.halt):
             self.enterContext(patch.object(module, 'datetime', Clock))
         Clock.instant = AT
         self.folder = self.root / 'episodes' / SLUG
         self.report = self.write('manual.json', '{}')
         self.film = self.root / 'media/v.mp4'
-        self.record_dir = self.root / 'repo/reviews'
         self.renders = 0
         self.write('secrets/token-meta.json', json.dumps(dict(expiry_source='oauth_field',
                    refresh_expires_at_bj=(AT + timedelta(days=10)).isoformat())))
@@ -65,22 +63,6 @@ class Scenarios(youtube.CliCase):
         self.assertIsNone(self.call('tick', at=AT-timedelta(seconds=1))['opened'])
         self.assertEqual(self.call('tick')['opened']['slug'], SLUG)
         self.assertEqual(json.loads((self.folder/'handoff.json').read_text())['radar_card_id'], 'B3')
-
-    def desk(self):
-        subprocess.run(['git', 'init', '-q', self.record_dir.parent], check=True)
-        code = '''import { startServer } from './server/app.ts';
-        const server=await startServer({stateDir:process.argv[1]}); console.log(server.url);
-        process.stdin.resume(); process.stdin.on('end', async()=>{await server.close(); process.exit(0)});'''
-        proc = subprocess.Popen(['node', '--import', 'tsx', '--input-type=module', '-e', code, self.root/'desk'],
-                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, cwd=TOOLS/'review-desk')
-        def close():
-            proc.stdin.close()
-            proc.wait(timeout=10)
-            proc.stdout.close()
-        self.addCleanup(close)
-        url = proc.stdout.readline().strip()
-        self.assertTrue(url.startswith('http://127.0.0.1:'))
-        os.environ['REVIEW_DESK_URL'] = url
 
     def render(self):
         self.renders += 1
@@ -122,8 +104,7 @@ class Scenarios(youtube.CliCase):
         for name, report in zip(('primary', 'secondary'), test_scoring.reports(self.sha)):
             self.write(name+'.json', json.dumps(report))
         paths = dict(video=self.film, data=self.root/'data', narration=self.root/'voice', manifest=self.manifest,
-                     primary=self.root/'primary.json', secondary=self.root/'secondary.json', ticket=207,
-                     media_root=self.root/'media', repo=self.record_dir.parent, record_dir=self.record_dir)
+                     primary=self.root/'primary.json', secondary=self.root/'secondary.json', media_root=self.root/'media')
         (self.folder/'inputs.json').write_text(json.dumps(paths, default=str))
         self.manifest_data['episode'] = SLUG
         video = self.manifest_data['videos'][0]
@@ -146,24 +127,27 @@ class Scenarios(youtube.CliCase):
             self.assertFalse(any(result['tool_exit_codes']))
         self.call('cover', 'record', SLUG, '--by', 'ai', '--version', 'A')
 
-    def submit(self, n, verdict, **extra):
-        payload = dict(id=str(n), submittedAt=(AT-timedelta(seconds=60-n)).isoformat(), sha256=self.sha,
-                       verdict=verdict, annotations=[], recheck=[])
-        payload.update(extra)
-        self.write(f'repo/reviews/review-{self.sha[:12]}-{99-n}.json', json.dumps(payload))
+    def decision(self, op='approve', *flags, code=0, sha=None, video=None):
+        return self.call('review', op, SLUG, '--seal', sha or self.sha, '--video-id', video or self.fake.video_id,
+                         '--item', '207', '--by', 'Leo', *flags, code=code)
+
+    def legacy(self):
+        self.sql("INSERT INTO calibration_ledger(slug,seal_sha,leo_verdict,reviewed_at_bj) VALUES(?,?,'approved',?)",
+                 SLUG, self.sha, AT.isoformat())
 
     def publish(self):
         return self.call('publish', SLUG, '--confirm', self.sha)
 
     def test_l3_approved_publish_never_schedules(self):
-        self.desk()
         self.ready()
-        self.call('review', 'register', SLUG)
-        self.submit(1, 'approved')
+        self.call('review', 'register', SLUG, code=2)
+        self.call('calibration', 'import', SLUG, code=2)
+        self.decision(code=4)
         self.call('gate', 'run', SLUG, 'G_TOKEN')
         with patch.object(gateway, 'invoke', wraps=gateway.invoke) as invoke:
             for _ in range(2):
                 result = self.publish()
+                self.decision()
                 slots = self.sql('SELECT reserved_at_bj FROM publication WHERE reserved_at_bj IS NOT NULL')
                 calls = [call.args for call in invoke.call_args_list]
                 self.assertEqual((result['phase'], result['scheduled_at_bj'], len(slots),
@@ -201,11 +185,8 @@ class Scenarios(youtube.CliCase):
         return ('publish', SLUG, '--confirm', self.sha, '--reconcile-existing')
 
     def test_reconcile_existing_private_after_readback_failure(self):
-        self.desk()
         cmd = self.interrupted_upload()
-        self.call('review', 'register', SLUG)
-        self.submit(1, 'approved')
-        self.assertEqual(self.call('calibration', 'import', SLUG)['leo_verdict'], 'approved')
+        self.legacy()
         original = self.manifest.read_bytes()
         def files():
             return {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in self.root.rglob('*') if p.is_file()}
@@ -304,12 +285,10 @@ class Scenarios(youtube.CliCase):
         self.assertEqual((self.fake.writes, self.fake.updates, self.fake.sessions), ([], [], 1))
 
     def test_dry_run_and_explicit_schedule(self):
-        self.desk()
         self.ready()
-        self.call('review', 'register', SLUG)
         self.call('gate', 'run', SLUG, 'G_TOKEN')
         at = DAY + 'T21:05:09+08:00'
-        schedule = ('schedule', SLUG, '--at', at, '--confirmed-by', 'Leo')
+        schedule = ('schedule', SLUG, '--at', at, '--confirmed-by', 'Leo', '--item', '208')
         before = self.snapshot()
         self.call(*schedule, '--dry-run', code=4)
         self.call('publish', SLUG, '--confirm', 'f'*64, '--dry-run', code=4)
@@ -327,11 +306,14 @@ class Scenarios(youtube.CliCase):
                              (n, '@raychuiai', 'private', None))
         self.assertEqual(self.snapshot(), before)
         self.publish()
-        self.submit(1, 'approved', sha256='f'*64)
-        before = self.snapshot()
+        self.decision(sha='f'*64, code=4)
+        self.decision(video='different', code=4)
         self.call(*schedule, '--dry-run', code=4)
         self.call(*schedule, code=4)
-        self.submit(2, 'approved', annotations=[dict(id='a', text='建议', destination='channel-rule')])
+        self.decision()
+        self.assertEqual(self.call('next')['actions'][0]['action'], 'wait_leo_schedule')
+        self.call('schedule', SLUG, code=4)
+        before = self.snapshot()
         self.call(*schedule, '--confirm', 'f'*64, '--dry-run', code=4)
         plan = self.call(*schedule, '--dry-run')['planned_actions']
         self.assertEqual([p['action'] for p in plan],
@@ -342,7 +324,7 @@ class Scenarios(youtube.CliCase):
             self.assertEqual((p['video_id'], p['publish_at_bj'], p['publish_at'], p['confirmed_by']),
                              ('vid1', at, '2026-12-18T13:05:09Z', 'Leo'))
         self.assertEqual(self.snapshot(), before)
-        self.assertFalse((self.root/'calibration/ledger.jsonl').exists())
+        self.assertTrue((self.root/'calibration/ledger.jsonl').is_file())
         # 远端 PUT 已应答但回读不符：不落档；同一目标重试只回读。
         self.fake.stale = True
         self.call(*schedule, code=4)
@@ -355,12 +337,10 @@ class Scenarios(youtube.CliCase):
         self.call(*schedule, code=4)
 
     def test_l3_schedule_rejects_missing_authority_time_and_collisions(self):
-        self.desk()
         self.ready()
         self.call('gate', 'run', SLUG, 'G_TOKEN')
         self.publish()
-        self.call('review', 'register', SLUG)
-        self.submit(1, 'approved')
+        self.decision()
         at = DAY + 'T21:05:09+08:00'
         by = ('--confirmed-by', 'Leo')
         other = self.seed(18)
@@ -417,29 +397,47 @@ class Scenarios(youtube.CliCase):
         self.call('publish', SLUG, '--confirm', self.sha, code=4)
 
     def test_1_l3(self):
-        self.desk()
         self.ready()
-        reg = self.call('review', 'register', SLUG)
-        self.assertTrue(Path(reg['audioCompareHtmlPath']).is_file())
+        self.call('review', 'packet', SLUG, code=4)
         self.assertEqual(self.call('gate', 'run', SLUG, 'G_TOKEN')['tool_exit_codes'], [0])
         occupied = self.write('secrets/state-ep14-test.json', json.dumps(dict(long=dict(video=dict(id='protected',
                               status=dict(publishAt=DAY+'T23:00:00+08:00'))))))
         before = occupied.read_bytes()
-        self.write('desk/registration-status/'+reg['id']+'.json', '{"status":"submitted"}')
-        self.submit(1, 'approved', sha256='f'*64)
         self.assertEqual(self.publish()['phase'], 'PRIVATE')
         self.assertEqual(self.fake.inserts[0]['status']['privacyStatus'], 'private')
         self.assertNotIn('publishAt', self.fake.inserts[0]['status'])
         self.assertEqual(self.fake.updates, [])
         self.call('cover', 'record', SLUG, '--by', 'leo', '--version', 'B')
-        self.submit(2, 'approved')
+        self.assertEqual(self.call('next')['actions'][0]['action'], 'post_review_packet')
+        at = '2026-12-19T20:15:00+08:00'
+        snap = self.snapshot()
+        packet = self.call('review', 'packet', SLUG, '--proposed-publish-at', at)
+        self.assertEqual(self.snapshot(), snap)
+        self.assertIn('https://youtu.be/vid1', packet['markdown'])
+        self.assertIn('https://studio.youtube.com/video/vid1/edit', packet['markdown'])
+        self.assertEqual(packet['sound'], {f'S{i}': True for i in range(1, 6)})
+        self.assertEqual(packet['aesthetic']['average'], 8)
+        self.call('review', 'posted', SLUG, '--seal', self.sha, '--video-id', 'vid1', '--item', '207')
+        self.assertEqual(self.call('next')['actions'][0]['action'], 'wait_leo_review')
+        for _ in range(2):
+            self.decision('approve', '--authorized-publish-at', at)
+        self.decision(code=4)
+        self.decision('reject', '--note', '改稿', code=4)
+        self.assertEqual(len(self.call('review', 'show', SLUG)['review_decisions']), 1)
+        self.assertEqual(self.call('next')['actions'][0]['action'], 'schedule_authorized')
+        self.assertEqual(self.fake.reads, snap[3])
         self.assertEqual(self.publish()['phase'], 'PRIVATE')
         self.assertEqual(self.fake.updates, [])
         for flag in [('--dry-run',), ()]:
             self.call('schedule', SLUG, '--at', DAY+'T22:00:00+08:00', '--confirmed-by', 'Leo', *flag, code=4)
         self.assertEqual(self.fake.updates, [])
-        at = '2026-12-19T20:15:00+08:00'
-        result = self.call('schedule', SLUG, '--at', at, '--confirmed-by', 'Leo', '--confirm', self.sha)
+        changed = ('schedule', SLUG, '--at', '2026-12-20T20:15:00+08:00')
+        self.call(*changed, code=2)
+        self.call(*changed, '--confirmed-by', 'Leo', code=2)
+        override = self.call(*changed, '--confirmed-by', 'Leo', '--item', '208', '--dry-run')
+        self.assertEqual(override['planned_actions'][-1]['item'], 208)
+        self.assertEqual(self.call('schedule', SLUG, '--dry-run')['planned_actions'][-1]['publish_at_bj'], at)
+        result = self.call('schedule', SLUG)
         self.assertEqual((result['phase'], result['scheduled_at_bj'], result['confirmed_by']), ('SCHEDULED', at, 'Leo'))
         self.assertEqual(self.fake.updates[0][1]['status']['publishAt'], '2026-12-19T12:15:00Z')
         self.assertEqual(self.sql('SELECT reserved_at_bj FROM publication'), [dict(reserved_at_bj=at)])
@@ -450,9 +448,100 @@ class Scenarios(youtube.CliCase):
         self.assertEqual((row['human_touches'], row['ai_score'], row['covers']), (0, 8, dict(ai='A', leo='B')))
         self.assertEqual(self.publish()['phase'], 'SCHEDULED')
         self.assertEqual(len(self.fake.updates), 1)
+        snap = self.snapshot()
+        self.call('published', SLUG, '--dry-run')
+        self.assertEqual(self.snapshot(), snap)
+        self.call('published', SLUG, code=4)
+        self.fake.status = dict(privacyStatus='public')
+        with patch.dict(self.fake.video['snippet'], channelId='wrong'):
+            self.call('published', SLUG, code=18)
+        self.assertEqual(self.call('published', SLUG)['phase'], 'PUBLISHED')
+        self.assertEqual(self.fake.writes, snap[4])
         self.call('candidate', 'add', '--card', 'A2', '--day', '2026-12-19', '--title', 'Next',
                   '--pushed-at', '2026-12-19T09:00:00+08:00', '--source-key', 'other')
         self.assertEqual(self.call('tick', at=AT+timedelta(days=1))['opened']['slug'], 'ep18-next')
+
+    def test_reject_reupload_halt_and_resume(self):
+        self.ready()
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        self.publish()
+        state = gateway.state_path(SLUG)
+        self.decision('reject', '--note', '  ', code=4)
+        self.decision('reject', '--note', '重做', video='wrong', code=4)
+        self.decision('reject', '--note', '重做', sha='0'*64, code=4)
+        for n in range(1, 4):
+            original = state.read_bytes()
+            calls = self.snapshot()[2:5]
+            reply = ('reject', '--note', f'重做 {n}')
+            rejected = self.decision(*reply)
+            self.assertTrue(self.decision(*reply)['replayed'])
+            self.assertEqual(self.snapshot()[2:5], calls)
+            self.assertFalse(state.exists())
+            archived, = (state.parent/'superseded').glob(f'*-{self.sha}.json')
+            self.assertEqual(archived.read_bytes(), original)
+            history = self.call('review', 'show', SLUG)
+            self.assertEqual(len(history['review_decisions']), n)
+            self.assertEqual(len(history['superseded_videos']), n)
+            self.assertEqual(history['calibration_ledger'][0]['human_touches'], n)
+            self.assertEqual((rejected['round'], rejected['phase']), (n, 'HALTED' if n == 3 else 'REWORK'))
+            if n == 3:
+                self.assertEqual(self.call('next')['actions'], [])
+                self.call('resume', SLUG, '--by', 'leo', '--note', '批准重渲')
+            self.assertTrue(self.call('next')['actions'][0]['can_rerender'])
+            self.gate('pass', 4, 'final_review', self.sha)
+            # 只替换整片生产；租约、复检、再封印、上传断点均走真实命令。
+            with self.film.open('ab') as stream:
+                stream.write(struct.pack('>I4sI', 12, b'free', n))
+            self.sha = gates.digest(self.film)
+            self.write('media/finish-receipt.json', json.dumps(dict(sha256=self.sha)))
+            with patch.object(rendering, 'check_inputs'), patch.object(rendering, 'studio', return_value=dict(
+                    video=str(self.film), sha256=self.sha)):
+                self.call('render', SLUG, '--job-id', f'new-{n}', '--host', 'mac')
+            for gate in ('final_review', 'covers', 'seal'):
+                self.gate('pass', gate=gate, sha=self.sha)
+            for name, report in zip(('primary', 'secondary'), test_scoring.reports(self.sha)):
+                self.write(name+'.json', json.dumps(report))
+            self.manifest_data['videos'][0]['sha256'] = self.sha
+            self.manifest.write_text(json.dumps(self.manifest_data))
+            # 假服务只维护一条视频，切到新 ID 时模拟 captions.list 的 videoId 过滤。
+            self.fake.captions.clear()
+            self.fake.video_id = f'vid{n+1}'
+            self.fake.video['snippet']['thumbnails'] = youtube.sizes('new', False, self.fake.video_id)
+            for gate in quality.AUTOMATIC:
+                self.call('gate', 'run', SLUG, gate)
+            self.assertEqual(self.publish()['publish_video_id'], self.fake.video_id)
+        self.decision()
+        self.assertEqual(self.sql('SELECT human_touches FROM calibration_ledger'), [dict(human_touches=3)])
+        self.assertEqual(len(self.fake.inserts), 4)
+
+    def test_invalid_evidence_and_unsafe_archive(self):
+        self.ready()
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        self.publish()
+        self.sql("UPDATE episodes SET stop_state='KILL_REQUESTED'")
+        self.decision(code=4)
+        self.sql('UPDATE episodes SET stop_state=NULL')
+        for gate in ('G_FILM', 'G_AESTHETIC'):
+            self.sql('UPDATE gate_runs SET valid=0 WHERE gate=?', gate)
+            self.decision(code=4)
+            self.sql('UPDATE gate_runs SET valid=1 WHERE gate=?', gate)
+        sound, = (self.folder/'gates').rglob('sound.json')
+        sound.write_text('{}')
+        self.decision(code=4)
+        self.call('review', 'packet', SLUG, code=4)
+        state = gateway.state_path(SLUG)
+        # 归档后写库失败也要恢复原断点，不能误开第二个上传会话。
+        self.sql("CREATE TRIGGER fail_archive BEFORE INSERT ON superseded_videos BEGIN SELECT RAISE(ABORT,'stop'); END")
+        original = state.read_bytes()
+        self.decision('reject', '--note', '重做', code=2)
+        self.assertEqual(state.read_bytes(), original)
+        self.sql('DROP TRIGGER fail_archive')
+        state.parent.joinpath('superseded').rmdir()
+        state.parent.joinpath('superseded').symlink_to(self.root)
+        self.decision('reject', '--note', '重做', code=2)
+        self.assertTrue(state.is_file())
+        self.assertEqual(self.call('review', 'show', SLUG)['review_decisions'], [])
+        self.assertEqual(self.sql('SELECT phase FROM episodes'), [dict(phase='PRIVATE')])
 
     def test_missing_outro_never_starts_rework(self):
         self.start()
@@ -632,7 +721,6 @@ class Scenarios(youtube.CliCase):
         self.assertEqual(self.sql('SELECT target FROM outbox'), [dict(target='RayChui@YouTuber')])
 
     def test_3_expired_resume_without_render(self):
-        self.desk()
         self.ready()
         self.fake.faults = [('token', 401)]
         self.assertEqual(self.call('gate', 'run', SLUG, 'G_TOKEN', code=17)['phase'], 'UPLOAD_PAUSED_TOKEN')
@@ -643,21 +731,17 @@ class Scenarios(youtube.CliCase):
         self.assertEqual(self.publish()['phase'], 'PRIVATE')
         self.assertEqual((gates.digest(self.film), self.renders, self.fake.sessions), (self.sha, 1, 1))
         self.assertEqual(len(self.sql("SELECT id FROM gate_runs WHERE gate='full_render'")), 1)
-        self.call('review', 'register', SLUG)
-        # 后补一个 approved 不会隐式关闭之前的本期标注。
-        self.submit(1, 'needs-revision', annotations=[dict(id='x', text='改字', destination='this-episode'),
-                                                     dict(id='y', text='调色', destination='channel-rule')])
-        self.submit(2, 'approved')
-        self.assertEqual(self.call('calibration', 'import', SLUG)['unresolved'], ['x'])
+        self.legacy()
+        self.sql('INSERT INTO calibration_details VALUES(?,?,?,?,?)', SLUG, self.sha, 'PASS', 'old', '["x"]')
         self.call('schedule', SLUG, '--at', DAY+'T23:00:00+08:00', '--confirmed-by', 'Leo', code=4)
         self.assertEqual(self.fake.updates, [])
         self.assertEqual(self.call('next')['actions'][0]['action'], 'rework_after_review')
-        self.submit(3, 'approved', recheck=[dict(annotationId='x', result='resolved')])
-        for _ in range(2):
-            review = self.call('calibration', 'import', SLUG)
-            self.assertEqual((review['leo_verdict'], review['human_touches']), ('approved', 1))
-        self.assertEqual(self.sql('SELECT text FROM corrections'), [dict(text='调色')])
-        self.assertFalse(self.call('stats', '--promotion')['criteria']['correction_free_168h'])
+        self.decision(code=4)
+        self.sql("UPDATE calibration_details SET unresolved_json='[]'")
+        self.sql('INSERT INTO registrations VALUES(?,?,?,?)', SLUG, self.sha, 'old', '/missing')
+        self.assertEqual(self.call('review', 'show', SLUG)['registrations'][0]['registration_id'], 'old')
+        result = self.call('schedule', SLUG, '--at', DAY+'T23:00:00+08:00', '--confirmed-by', 'Leo')
+        self.assertEqual(result['phase'], 'SCHEDULED')
 
     def test_4_kill(self):
         self.ready('L4')

@@ -13,7 +13,7 @@
 2. **物理目录隔离**：
    - 独立代码仓：`/Volumes/MySSD/10-Projects/apps/studio-b/`（严禁修改现役 `YT-studio` 的 `tools/`、`stage/`、`checks/` 与现役 `workflows/`）。
    - 运行态与开关：`/Volumes/MySSD/80-Runtime/studio-b/{db.sqlite,runs/,reports/,checks-work/,DISABLED}`。
-   - 每期产出工作区：独立 Git worktree `ep<NN>-<slug>`（满足 `review-desk` 仓内约束，仅放该期文案、素材、渲染与发布包）。
+   - 每期产出工作区：按频道配置使用外部普通目录，兼容原独立 Git worktree `ep<NN>-<slug>`。
    - 对照片隔离目录：`RAYCHUI_CHECKS_WORK=/Volumes/MySSD/80-Runtime/studio-b/checks-work/<episode_slug>/`。
 3. **入口首行双检（所有 CLI / 子模块入口强制执行）**：
    - 检查 `/Volumes/MySSD` 真挂载（`stat("/Volumes/MySSD").st_dev != stat("/Volumes").st_dev` 且 `/Volumes/MySSD/80-Runtime` 可访问）；未挂载立即以退出码 **`3`** 终止，绝不回落写系统内置盘。
@@ -67,7 +67,6 @@
 | `12` | `EXIT_CLIP_BLOCKED` | 无登录剪报被截断/封锁且未开启已登录 `ego-browser` 兜底，或坐标/打码校验失败 | B5 / B7 |
 | `13` | `EXIT_QUALITY_REJECTED` | 「五坑前检」拦截或「双独立 AI 真看片」任一判 `reject` | B6 / B7 |
 | `14` | `EXIT_RENDER_LIMIT_REACHED` | 整片额度用满（默认两次，单期审计追加后最多五次） | B7 |
-| `15` | `EXIT_WORKTREE_LOCKED` | 审片台 `/api/registrations?status=all` 仍有未清登记引用该 worktree，拒绝清理 | B7 |
 | `16` | `EXIT_X_BUDGET_EXCEEDED` | 当日线 B X API 调用已达 `160` 硬顶 | B4 / B2 |
 | `20` | `EXIT_AWAITING_OWNER_GATE` | 正常停靠人工决策闸门（定题 / 小样关 / 终审关），等待 Owner 回复 | B7 |
 
@@ -108,8 +107,6 @@
 | `E_RENDER_ATTEMPT_LIMIT` | `14` | B7 | SQLite `full_render_attempts` 已达该期上限，或该期已追加三次 |
 | `E_QUEUE_POLL_TOO_FREQUENT` | `1` | B7 | `render-queue status --json` 轮询间隔 `< 60s` 被限频拦截 |
 | `E_QUEUE_UNPAUSABLE_BUSY` | `1` | B7 | 非分段/不可暂停渲染遇到队列非空闲，须等空闲时段再提交 |
-| `E_REVIEW_DESK_409_SUBMITTED` | `0` | B7 | 审片台返回 HTTP `409`（`already_submitted` / `review_exists`），视为已留档不可撤销 |
-| `E_WORKTREE_LOCKED_BY_REVIEW_DESK` | `15` | B7 | 审片台 `/api/registrations?status=all` 存在指向该 worktree 的未清登记，拒删 |
 
 ---
 
@@ -787,10 +784,10 @@ B4 `src/factcheck/` 执行「五锁红灯」校验后输出 JSON 须包含：
 3. **非可暂停任务退路**：遇不可暂停的渲染阶段（如 PNG 序列或短片段 ≤ 30s），提交前先查 `status --json`，仅当 `current is None and waiting == [] and outside == []`（队列完全空闲）时启动。
 4. **轮询限频**：`render-queue status --json` 严格间隔 **`≥ 60s`**（每次调用会获取 `registry.lock` 并执行 `ps`/`lsof`，且在检测到死票/队列外渲染时追加写 `journal.jsonl`）。
 
-### 5.3 审片台桥接与防误删契约（B7 `src/orchestrator/gates.py`）
+### 5.3 本地双审与防误删契约（B7 `src/orchestrator/gates.py`）
 
-- 清理任何 `ep<NN>-<slug>` 临时 worktree 前，强制查询 `GET /api/registrations?status=all`：只要仍有登记的 `videoPath` / `episodeDataDir` 指向该 worktree 且状态未撤销（含 `pending` 或 `submitted`），立即拒绝删除并返回 `E_WORKTREE_LOCKED_BY_REVIEW_DESK`（退出码 `15`）。
-- 若向审片台撤销已提交登记收到 HTTP `409`（`already_submitted` / `review_exists`），视为严格留档记录，不得强删底表文件。
+- 小样、成片双审评分通过后，分别保存 `sample-review.json`、`full-review.json`，含视频路径、SHA-256、分数和关键帧或三套封面标题。关口 2、3 可用本期事项号或机器通过报告；关口 3 两种策略都核对最新完成票和同版双审，清单 `confirmed=false`。私密回读后才在飞轮记录 Leo 的审片和排期授权。
+- `cleanup` 仅允许旧布局下本仓独立期 worktree。拒绝保护期、越界、链接和外部内容目录；先确认无外部引用，Git 非强制删除，锁定或有改动时停止。
 
 ### 5.4 五坑前检真相源指针（B6 `src/quality/prechecks.py`）
 

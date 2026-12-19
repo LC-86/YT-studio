@@ -16,7 +16,7 @@ from src.paths import RUNTIME
 def test_protected_before_db(slug, capsys):
     root = RUNTIME / 'protected'
     for action, extra in [('run', []), ('resume', []), ('gate', ['2', 'approve']), ('cleanup', []),
-                          ('withdraw', ['sample']), ('init', ['--manual', '--topic', 'Hi', '--category', 'tool'])]:
+                          ('init', ['--manual', '--topic', 'Hi', '--category', 'tool'])]:
         assert main([action, slug, *extra], root) == 2
         assert 'E_PROTECTED_EPISODE' in capsys.readouterr().err
     assert main(['status', slug], root) != 0  # No DB: status must not create one.

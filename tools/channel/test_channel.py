@@ -63,6 +63,20 @@ class ChannelTest(unittest.TestCase):
         self.assertEqual(output, json.loads(node))
         self.assertEqual(json.loads(self.cli('validate', alternate).stdout)['config_sha256'], resolve(alternate).sha256)
 
+    def test_content_repo_v1_aliases_and_no_duplicate_id(self):
+        self.data['tool']['contract'] = 1
+        self.data['engine'].update(stage='handbook-onetake', checks_profile='raychui.v1')
+        self.data['workflow']['review'].update(mode='item-reply', single_confirmation_schedules=True)
+        row = self.data['episodes']['protected_episodes'][0]
+        row['videoId'] = row.pop('video_id')
+        self.path.write_text(json.dumps(self.data))
+        selected = resolve(self.path)
+        self.assertEqual(selected.protected[0]['video_id'], row['videoId'])
+        self.assertTrue(selected.checks.is_file())
+        row['video_id'] = 'another'
+        self.path.write_text(json.dumps(self.data))
+        self.cli('validate', self.path, code=2)
+
     def test_reject_invalid_without_fallback(self):
         for raw in ('{', '[]', '{"id":1,"id":2}', json.dumps(dict(self.data, schema='future')),
                     json.dumps(dict(self.data, schedule=dict(self.data['schedule'], publish_hhmm='25:00'))),

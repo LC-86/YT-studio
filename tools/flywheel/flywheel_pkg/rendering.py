@@ -130,6 +130,9 @@ def grant(root, args):
         return state.grant_render_quota(args.slug, args.extra, args.by, args.reason)
 
 
+REVIEW_STAGES = ('final_review', 'final_gate', 'ready_for_owner_publish')
+
+
 def check_inputs(root, slug, *, dry_run=False, rerender=False):
     with studio_state(root, slug, readonly=True) as state:
         from src.orchestrator.pipeline import TREES
@@ -137,7 +140,7 @@ def check_inputs(root, slug, *, dry_run=False, rerender=False):
         ep = state.episode(slug)
         if ep['stage'] == 'final_review' and not rerender and not dry_run:
             return None  # 仅复核已完成回执，不会再派发。
-        if ep['stage'] != 'full_render' and not (rerender and ep['stage'] == 'final_review'):
+        if ep['stage'] != 'full_render' and not (rerender and ep['stage'] in REVIEW_STAGES):
             raise Refused(4, 'studio-b 未处于整片阶段')
         # preflight 会逐层 lstat，并将出错的具体链接放进 problems。
         _, data = CHANNEL.episode_location(TREES, slug)
@@ -187,7 +190,7 @@ def studio(root, slug, job_id, host, heartbeat, media, source):
             safe_path(CHANNEL.episode_paths(TREES, slug)[1])
             folder = state.root
             ep = state.episode(slug)
-            if ep['stage'] not in ('full_render', 'final_review'):
+            if ep['stage'] not in ('full_render', 'final_review') and not (source and ep['stage'] in REVIEW_STAGES):
                 raise Refused(4, 'studio-b 未处于整片阶段')
             if source:
                 ep = reopen_rejected(state, ep, source, job_id, heartbeat)

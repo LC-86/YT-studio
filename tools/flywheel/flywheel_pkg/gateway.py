@@ -71,6 +71,15 @@ def state_path(slug):
     return safe_path(state_directory() / f'state-{slug}.json')
 
 
+def published_status(video_id):
+    try:
+        return upload.published_status(video_id, state_directory())
+    except guard.GuardError as exc:
+        raise Refused(exc.code, exc.reason) from None
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as exc:
+        raise Refused(1, 'YouTube videos.list 回读失败：' + type(exc).__name__) from None
+
+
 def local_schedule():
     if not state_directory().exists():
         return []

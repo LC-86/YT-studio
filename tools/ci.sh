@@ -33,7 +33,7 @@ run_groups() {
   "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
   "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 审美双审 aesthetic_test "真片基准哈希、双盲任务与确定性裁决" tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json
-  "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、整片租约与回退、假 YouTube 与本机审片台" tools/flywheel/ tools/render-dispatch/ tools/studio-b/src/orchestrator/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 tools/review-desk/server/ channels/raychui/checks/checkkit/
+  "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、整片租约与回退、事项审计与假 YouTube" tools/flywheel/ tools/render-dispatch/ tools/studio-b/src/orchestrator/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 channels/raychui/checks/checkkit/
   "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/render-dispatch/ tools/review-desk/package.json tools/review-desk/package-lock.json
   "$register" 渲染排队 render_queue "排队命令和跨机调度离线测试；全量加 v11 本地双目录实渲染" tools/render-queue/ tools/render-dispatch/
   if [[ "$MODE" == full ]]; then
@@ -142,7 +142,7 @@ for job in jobs:
 
 CHANNEL_JSON="$(tools/channel/channel show --json)"
 channel_value() { printf '%s' "$CHANNEL_JSON" | python3 -B -c 'import json, sys; print(json.load(sys.stdin)[sys.argv[1]][sys.argv[2]])' "$@"; }
-RAY="$PWD/channels/$(channel_value engine stage)"
+RAY="$(PYTHONPATH="$PWD/tools/channel" python3 -B -c 'from channel_config import active; print(active().engine)')"
 EPISODES="$(channel_value paths episodes_dir)"
 EPISODE="$EPISODES/01-page-three"
 export RAYCHUI_TMP="${RAYCHUI_TMP:-$(channel_value runtime tmp)}"
@@ -353,10 +353,7 @@ storyboard_tool() {
   (cd "$RAY/zig" && python3 -B -m unittest discover -s tests -p test_actions_json.py)
 }
 aesthetic_test() { tools/aesthetic/test; }
-flywheel_test() {
-  [[ -d tools/review-desk/node_modules/tsx ]] || (cd tools/review-desk && install_node_dependencies)
-  tools/flywheel/test
-}
+flywheel_test() { tools/flywheel/test; }
 studio_b_test() {
   export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
   [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)

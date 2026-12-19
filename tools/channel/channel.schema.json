@@ -8,12 +8,14 @@
     "number": {"type": "integer", "minimum": 1, "maximum": 999},
     "episode": {
       "type": "object", "additionalProperties": false,
-      "required": ["episode", "slug", "aliases", "video_id"],
+      "required": ["episode", "slug", "aliases"],
+      "oneOf": [{"required": ["video_id"]}, {"required": ["videoId"]}],
       "properties": {
         "episode": {"$ref": "#/$defs/number"},
         "slug": {"type": "string", "pattern": "^ep[0-9]+-[a-z0-9]+(?:-[a-z0-9]+)*$"},
         "aliases": {"$ref": "#/$defs/names"},
-        "video_id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"}
+        "video_id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
+        "videoId": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"}
       }
     }
   },
@@ -24,7 +26,7 @@
     "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
     "tool": {
       "type": "object", "additionalProperties": false, "required": ["contract"],
-      "properties": {"contract": {"const": "yt-studio.channel.v1"}}
+      "properties": {"contract": {"enum": ["yt-studio.channel.v1", 1]}}
     },
     "youtube": {
       "type": "object", "additionalProperties": false,
@@ -71,13 +73,14 @@
         "level_default": {"enum": ["L3", "L4"]},
         "review": {
           "type": "object", "additionalProperties": false, "required": ["mode", "approver"],
-          "properties": {"mode": {"$ref": "#/$defs/text"}, "approver": {"$ref": "#/$defs/text"}}
+          "properties": {"mode": {"$ref": "#/$defs/text"}, "approver": {"$ref": "#/$defs/text"},
+                         "single_confirmation_schedules": {"type": "boolean"}}
         }
       }
     },
     "engine": {
       "type": "object", "additionalProperties": false, "required": ["stage", "checks_profile", "theme"],
-      "properties": {"stage": {"const": "raychui"}, "checks_profile": {"const": "raychui"}, "theme": {"$ref": "#/$defs/text"}}
+      "properties": {"stage": {"enum": ["raychui", "handbook-onetake"]}, "checks_profile": {"enum": ["raychui", "raychui.v1"]}, "theme": {"$ref": "#/$defs/text"}}
     },
     "runtime": {
       "type": "object", "additionalProperties": false, "required": ["flywheel_root", "tmp"],

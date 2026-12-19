@@ -20,7 +20,7 @@ def describe():
                 gates=quality.ALL, automatic=quality.AUTOMATIC, exit_codes=EXIT_CODES, max_reworks=2, max_renders=1, lease_seconds=LEASE_SECONDS,
                 infra=dict(mac_health=infra.MAC_FIELDS, windows_parity=infra.WIN_FIELDS,
                            machine_name=infra.MACHINE, font_hashes=infra.FONTS, min_ssim=infra.MIN_SSIM), covers=quality.COVERS,
-                L3='publish 只私密上传并回读，停在 PRIVATE；同版 approved 不授权排期，须另行确认 schedule',
+                L3='publish 只私密上传并回读，停在 PRIVATE；批准可带精确授权时间，须单独执行 schedule',
                 L4=f"仅开期及当前配置均为 L4 才自动排下个空闲北京 {SCHEDULE['publish_hhmm']}；退回 L3 立即禁止自动排期",
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
                           'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；rework 且 can_rerender 时可重渲，recheck 按 video_sha256 复检；blocked 不可自动推进',
@@ -31,7 +31,9 @@ def describe():
                           'gate': 'record 传本次输入 SHA-256 和落盘报告；run 退出 2 E_GATE_INPUT_INVALID 看 gate、missing_inputs、detail、hint，不计返修轮次；质量判退 13 按 rework_order.json 返修，第三次 14 仅 Leo 可 resume',
                           'G_SOUND_MASTER': '优先 film 或配音目录 final.wav、final.mp4；否则按 route.json 片尾起点用 ffmpeg 自动拼装正文和片尾母带为临时 final.wav，跑 S1–S5 后删除，assembled_final_wav=true；缺输入退出 2',
                           'publish': 'publish <slug> --confirm <seal_sha> [--reconcile-existing] [--dry-run]：L3 仅私享，L4 可继续自动排期；--reconcile-existing 只回读已有视频并补记 PRIVATE，任何级别均不上传、不排期',
-                          'schedule': 'schedule <slug> --at <YYYY-MM-DDTHH:MM:SS+08:00> --confirmed-by Leo [--confirm <seal_sha>] [--dry-run]：PRIVATE → SCHEDULED，至少提前 45 分钟；仅 L4 可改用 --auto-slot',
+                          'review': 'PRIVATE 后 packet 只读生成简报，posted 记录投递，approve / reject 核对 seal、video-id、Leo 和事项号；show 只读历史',
+                          'schedule': 'schedule <slug> 沿用事项授权时间；另行授权用 --at <ISO+08:00> --confirmed-by Leo --item <N>，至少提前 45 分钟；仅 L4 可改用 --auto-slot',
+                          'published': 'published <slug> 核对本频道视频确已公开，再从 SCHEDULED 记为 PUBLISHED',
                           'publication_dry_run': 'publish / schedule --dry-run：只做本地校验，列出 planned_actions，不联网、不落库、不占档',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
 
@@ -130,7 +132,7 @@ def actions(db, now, health, disabled):
                 plan.update(covers=quality.COVERS)
         else:
             plan = dict(kind='deterministic', **quality.publish_plan(db, ep, now))
-            if plan['action'] == 'rework_after_review':
+            if plan['action'] in ('rework_after_review', 'post_review_packet', 'wait_leo_review', 'wait_leo_schedule'):
                 plan.update(kind='needs_agent')
         result['actions'].append(dict(plan, slug=slug, epoch=ep['epoch'], rev=ep['rev']))
     return result
@@ -175,8 +177,6 @@ def dispatch(db, root, args, now, health, disabled):
         return candidates.pick(db, root, args, now)
     if cmd == 'gate':
         return quality.record(db, args, now)
-    if cmd == 'calibration':
-        return review_bridge.calibrate(db, args.slug, now)
     if cmd == 'cover':
         return review_bridge.cover(db, args, now)
     if cmd == 'resume':
@@ -199,6 +199,8 @@ def dispatch(db, root, args, now, health, disabled):
 
 def execute(root, args, now, *, sender=None, kill_hook=None):
     cmd = args.command
+    if cmd == 'calibration' or (cmd == 'review' and args.op == 'register'):
+        raise ValueError('已弃用，改用 review packet / approve / reject / show；旧登记和意见仅供回看')
     if cmd == 'describe':
         return 0, describe()
     if cmd == 'infra-check':
@@ -213,7 +215,8 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
     if getattr(args, 'slug', None):
         check_slug(args.slug)
     switch = root / 'DISABLED'
-    dry = cmd in ('tick', 'render', 'publish', 'schedule') and args.dry_run
+    dry = cmd in ('tick', 'render', 'publish', 'schedule', 'published') and args.dry_run
+    reading_review = cmd == 'review' and args.op in ('packet', 'show')
     lock = tick_lock(root) if cmd in ('on', 'off', 'tick') and not dry else nullcontext()
     with lock:
         # 外置配置首次 status 也要建基线；预演保持绝对只读。
@@ -227,14 +230,22 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
                 switch.unlink(missing_ok=True)
             return 0, dict(disabled=switch.exists())
         disabled = switch.exists()
-        readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
+        readonly = cmd in ('status', 'stats', 'next') or dry or reading_review or (cmd == 'tick' and disabled)
         reconcile = cmd == 'publish' and args.reconcile_existing
-        initialize = CHANNEL.source and not dry and cmd in ('status', 'stats', 'next')
-        with database(root, readonly=(readonly and not initialize) or reconcile, snapshot=reconcile and dry) as db:
+        db_path = root / 'db.sqlite'
+        readonly_copy = readonly and db_path.exists() and not db_path.stat().st_mode & 0o222
+        initialize = CHANNEL.source and not dry and not readonly_copy and cmd in ('status', 'stats', 'next')
+        with database(root, readonly=(readonly and not initialize) or reconcile,
+                      snapshot=reading_review or readonly_copy or (dry and (reconcile or cmd == 'published'))) as db:
+            if reading_review:
+                with transaction(db, readonly=True):
+                    if args.op == 'show':
+                        return 0, review_bridge.show(db, args.slug)
+                    return 0, review_bridge.packet(db, episode(db, args.slug), args.proposed_publish_at)
             health = infra.inspect(root, now)
-            if cmd in ('gate', 'publish', 'schedule', 'review', 'render') and (disabled or health['paused']):
+            if cmd in ('gate', 'publish', 'schedule', 'published', 'review', 'render') and (disabled or health['paused']):
                 raise Refused(4, 'DISABLED' if disabled else health['reason'])
-            # 不在 SQLite 写事务中等待质检、工作台和 YouTube；叫停须能先落锁。
+            # 不在 SQLite 写事务中等待质检和 YouTube；叫停须能先落锁。
             if cmd == 'gate' and args.op == 'run':
                 result = gates.run(db, root, args, now)
                 flush_files(db, root)
@@ -248,8 +259,11 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
                 return rendering.render(db, root, args, now, lease)
             if cmd in ('publish', 'schedule'):
                 return 0, publication.run(db, root, args, now)
+            if cmd == 'published':
+                return 0, publication.published(db, root, args, now)
             if cmd == 'review':
-                return 0, review_bridge.register(db, root, args.slug)
+                with publication.writer(root):
+                    return 0, review_bridge.decide(db, root, args, now)
             with transaction(db, readonly=readonly):
                 result = dispatch(db, root, args, now, health, disabled)
             if not readonly:
@@ -257,7 +271,7 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
                     flush_files(db, root)
                 if cmd == 'tick':
                     result['outbox'] = outbox.deliver(db, now, sender)
-                if cmd in ('calibration', 'cover', 'tick'):
+                if cmd in ('cover', 'tick'):
                     review_bridge.export(db, root)
                 if cmd == 'kill':
                     if kill_hook is None:

@@ -36,7 +36,7 @@ def legacy():
                     dict(episode=r['episode'], slug=r['slug'], aliases=r['aliases'], video_id=r['videoId']) for r in rows]),
                 schedule=dict(timezone='Asia/Shanghai', veto_deadline_hhmm='13:00', publish_hhmm='23:00', max_long_per_day=1),
                 postpublish=dict(allow=str(upload / 'postpublish_allow.json'), comments=str(upload / 'postpublish_comments.json')),
-                workflow=dict(level_default='L3', review=dict(mode='review-desk', approver='Leo')),
+                workflow=dict(level_default='L3', review=dict(mode='item-reply', approver='Leo', single_confirmation_schedules=True)),
                 engine=dict(stage='raychui', checks_profile='raychui', theme='raychui'),
                 runtime=dict(flywheel_root=str(runtime / 'flywheel'), tmp=str(runtime / 'tmp')),
                 ops=dict(notify_target='RayChui@YouTuber'))
@@ -57,12 +57,15 @@ def _validate(value, rule=SCHEMA, field='channel'):
     if 'const' in rule:
         ok = value == rule['const']
     elif 'enum' in rule:
-        ok = value in rule['enum']
+        ok = any(type(value) is type(option) and value == option for option in rule['enum'])
+    elif kind == 'boolean':
+        ok = type(value) is bool
     elif kind == 'object':
-        if not isinstance(value, dict) or set(value) != set(rule['required']):
+        if (not isinstance(value, dict) or not set(rule['required']) <= value.keys() <= rule['properties'].keys()
+                or ('oneOf' in rule and sum(set(o['required']) <= value.keys() for o in rule['oneOf']) != 1)):
             raise InvalidConfig(f'{field} 字段缺失或多余')
-        for key, sub in rule['properties'].items():
-            _validate(value[key], sub, f'{field}.{key}')
+        for key, child in value.items():
+            _validate(child, rule['properties'][key], f'{field}.{key}')
         return
     elif kind == 'array':
         if not isinstance(value, list):
@@ -88,11 +91,12 @@ class Channel:
 
     @property
     def engine(self):
-        return REPO / 'channels' / self.data['engine']['stage']
+        # 两个契约名称都映射到工具仓的同一套受信任代码，不执行配置指定的路径。
+        return REPO / 'channels/raychui'
 
     @property
     def checks(self):
-        return REPO / 'channels' / self.data['engine']['checks_profile'] / 'checks/check'
+        return self.engine / 'checks/check'
 
     @property
     def protected(self):
@@ -145,6 +149,9 @@ def resolve(path=None):
             data = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique)
         _validate(data)
         rows = data['episodes']['protected_episodes']
+        for row in rows:
+            if 'videoId' in row:
+                row['video_id'] = row.pop('videoId')
         if (any(len({r[k] for r in rows}) != len(rows) for k in ('episode', 'video_id'))
                 or any(int(r['slug'].split('-')[0][2:]) != r['episode'] for r in rows)):
             raise InvalidConfig('protected_episodes 身份重复或期号不符')

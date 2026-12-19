@@ -34,6 +34,11 @@ def validate(db, paths, ep, *, reconcile=False):
         data = receipt(db, slug, gate)
         if gate in ('G_FILM', 'G_AESTHETIC') and data['video_sha256'] != seal:
             raise Refused(4, '关口与封印不符：' + gate)
+    if db.execute("SELECT 1 FROM sqlite_schema WHERE name='superseded_videos'").fetchone():
+        state = gateway.state(slug) if gateway.state_path(slug).exists() else None
+        if db.execute('SELECT 1 FROM superseded_videos WHERE (slug=? AND seal_sha=?) OR video_id=?',
+                      (slug, seal, state.get('id') if state else None)).fetchone():
+            raise Refused(4, '不可重用已判退版本或旧私密视频，请重新渲染并封印')
     manifest = paths['manifest']
     manifest_sha = digest(manifest)
     doc = json.loads(manifest.read_text())
@@ -104,18 +109,24 @@ class Schedule:
     at: str
     confirmed_by: str
     existing: str | None
+    item: int | None = None
+    inherited: bool = False
 
     def command(self, manifest):
         return manifest, '--reschedule', self.at, '--only', 'long'
 
-    def authorize(self, db, ep, now, *, readonly):
-        if quality.auto_schedule(db, ep):
+    def authorize(self, db, ep):
+        if self.confirmed_by == 'L4':
+            if not quality.auto_schedule(db, ep):
+                raise Refused(4, '自动排期仅限 L4')
             return
-        if self.confirmed_by != 'Leo':
-            raise Refused(4, '自动排期仅限 L4')
-        review = review_bridge.calibrate(db, ep['slug'], now, readonly=readonly)
-        if review['leo_verdict'] != 'approved':
-            raise Refused(4, '缺少同封印审片台 approved，禁止排期')
+        review = quality.review_status(db, ep)
+        if self.confirmed_by != 'Leo' or review['verdict'] != 'approved':
+            raise Refused(4, '缺少同封印、同视频批准或公开授权，禁止排期')
+        if self.inherited and (review.get('authorized_publish_at_bj'), review.get('item')) != (self.at, self.item):
+            raise Refused(4, '事项授权时间或事项号不匹配')
+        if not review.get('legacy') and (not self.item or self.item < 1):
+            raise ValueError('另行确认排期须提供正整数 --item')
 
 
 def action(plan, name, command, *, write=False, at=None, **details):
@@ -136,6 +147,8 @@ def publish(db, root, ep, now, manifest_sha, upload, verify):
                        (ep['slug'], ep['seal_sha'], manifest_sha))
         gateway.invoke(*upload)
     video = private_receipt(ep)
+    if db.execute('SELECT 1 FROM superseded_videos WHERE video_id=?', (video['id'],)).fetchone():
+        raise Refused(4, '不可重用已判退的私密视频')
     if video['status'].get('publishAt'):
         raise Refused(4, '非纯私享回执，请先核对排期')
     gateway.invoke(*verify)
@@ -193,7 +206,7 @@ def schedule(db, root, paths, ep, now, request):
     slot(db, ep, now, at, request.existing)
     with transaction(db):
         fence(db, root, ep)
-        request.authorize(db, ep, now, readonly=False)
+        request.authorize(db, ep)
     if not request.existing:  # 上次 PUT 已落回执但回读中断：只核对相同目标，不重复写。
         gateway.invoke(*request.command(paths['manifest']))
     gateway.verify_slot(paths['manifest'], slug, at, paths['media_root'])
@@ -205,6 +218,8 @@ def schedule(db, root, paths, ep, now, request):
                    (at, now.isoformat(), slug))
         db.execute('INSERT INTO schedule_confirmations VALUES(?,?,?,?,?,?)',
                    (slug, ep['seal_sha'], ep['publish_video_id'], at, by, now.isoformat()))
+        if request.item:
+            db.execute('INSERT INTO schedule_items VALUES(?,?)', (slug, request.item))
     if by == 'Leo':
         review_bridge.export(db, root)
     return dict(episode(db, slug), confirmed_by=by)
@@ -228,8 +243,10 @@ def run(db, root, args, now):
                 raise Refused(4, '排期须先完成私享上传')
             if args.auto_slot and not l4:
                 raise Refused(4, '自动排期仅限 L4')
-            if not args.auto_slot and args.confirmed_by != 'Leo':
-                raise ValueError('--at 必须同时提供 --confirmed-by Leo')
+            if args.item is not None and not 1 <= args.item < 2**63:
+                raise ValueError('--item 须为正整数')
+            if not args.at and (args.confirmed_by or args.item):
+                raise ValueError('另行授权须同时提供 --at')
         paths = inputs(root, args.slug)
         manifest_sha = validate(db, paths, ep, reconcile=reconcile)
         manifest = paths['manifest']
@@ -255,10 +272,23 @@ def run(db, root, args, now):
         request = None
         if not uploading or l4:
             automatic = uploading or args.auto_slot
-            at = slot(db, ep, now, None if automatic else args.at, existing)
-            request = Schedule(at, 'L4' if automatic else args.confirmed_by, existing)
-            request.authorize(db, ep, now, readonly=True)
-            details = dict(at=at, publish_at_bj=at, video_id=ep['publish_video_id'], confirmed_by=request.confirmed_by)
+            inherited = False
+            target = item = None
+            if not automatic:
+                review = quality.review_status(db, ep)
+                allowed = review.get('authorized_publish_at_bj')
+                if allowed and args.at in (None, allowed) and args.item in (None, review['item']):
+                    target, item, inherited = allowed, review['item'], True
+                elif args.at and args.confirmed_by == 'Leo':
+                    target, item = args.at, args.item
+                elif args.at:
+                    raise ValueError('时间未授权，须明确 --confirmed-by Leo --item <N>')
+                else:
+                    raise Refused(4, '审片通过不等于排期授权，缺少已授权公开时间')
+            at = slot(db, ep, now, target, existing)
+            request = Schedule(at, 'L4' if automatic else 'Leo', existing, item, inherited)
+            request.authorize(db, ep)
+            details = dict(at=at, publish_at_bj=at, video_id=ep['publish_video_id'], confirmed_by=request.confirmed_by, item=item)
             if not existing:
                 action(plan, 'reschedule', ('upload.py', *request.command(manifest)), write=True, **details)
             action(plan, 'verify_schedule', ('videos.list', ep['publish_video_id'] or '<uploaded_id>'), **details)
@@ -271,6 +301,24 @@ def run(db, root, args, now):
         if request is None:
             return ep
         return schedule(db, root, paths, ep, now, request)
+
+
+def published(db, root, args, now):
+    ep = episode(db, args.slug)
+    video = ep['publish_video_id']
+    if blocked(ep) or ep['phase'] != 'SCHEDULED' or not video or not ep['scheduled_at_bj']:
+        raise Refused(4, '仅允许核对未阻断的已排期视频')
+    if args.dry_run:
+        return dict(ep, dry_run=True, planned_actions=['channels.list', 'videos.list', 'record_public_if_verified'])
+    result = gateway.published_status(video)
+    if (result['channel_id'] != gateway.guard.LOCK['channelId'] or result['video_id'] != video
+            or result['privacy_status'] != 'public'):
+        raise Refused(4, '尚未核实本频道同一视频已公开，保留排期')
+    with transaction(db):
+        if episode(db, args.slug) != ep or (root / 'DISABLED').exists():
+            raise Refused(4, '回读期间本期状态已变')
+        db.execute("UPDATE episodes SET phase='PUBLISHED',updated_at_bj=? WHERE slug=?", (now.isoformat(), args.slug))
+        return dict(episode(db, args.slug), **result)
 
 
 def stop(db, root, args, now):

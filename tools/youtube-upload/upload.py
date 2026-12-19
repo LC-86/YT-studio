@@ -30,6 +30,18 @@ def secret_dir() -> Path:
     return path
 
 
+def published_status(video_id: str, directory: Path) -> dict:
+    """只回读本频道指定视频，不触发上传、修改或令牌元数据写入。"""
+    guard.assert_writable({'video_id': video_id})
+    api = yt.YouTube(directory)
+    channel = api.assert_channel()
+    items = api.get('videos', part='snippet,status', id=video_id).get('items', [])
+    if len(items) != 1 or items[0].get('id') != video_id:
+        raise guard.WrongChannel()
+    guard.assert_uploaded(items[0])
+    return dict(video_id=video_id, channel_id=channel, privacy_status=items[0]['status']['privacyStatus'])
+
+
 def dry_run(manifest: dict) -> None:
     print(f"# 只打印，不联网。目标频道 {manifest['channelHandle']}")
     for video in manifest["videos"]:

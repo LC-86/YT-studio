@@ -146,7 +146,7 @@
         "screenshots"
       ],
       "cost": "heavy",
-      "notes": "使用 v11 原片出审看片。"
+      "notes": "使用 v11 原片出镜头轨迹审看片；声音 S1–S5 由 check sound 独立检查并输出 sound.json。"
     },
     {
       "id": "zig",
@@ -234,12 +234,12 @@
     },
     {
       "id": "flywheel",
-      "name": "运营飞轮、审片归并与发布闸门",
+      "name": "运营飞轮、事项审计与发布闸门",
       "where": "tools/flywheel",
       "verify": "tools/flywheel/test",
       "evidence": ["text"],
       "cost": "light",
-      "notes": "独立运行根、假时钟和本机假 YouTube，覆盖六场景、audio-precheck 混音定位与领租前拦截、真实音画检查、审片台登记与叫停回读。"
+      "notes": "独立运行根、假时钟和本机假 YouTube，覆盖六场景、audio-precheck 混音定位与领租前拦截、真实音画检查、事项批准与打回、授权排期、公开及叫停回读。"
     },
     {
       "id": "studio-b",
@@ -248,7 +248,7 @@
       "verify": "tools/studio-b/bin/test",
       "evidence": ["text"],
       "cost": "light",
-      "notes": "临时库跑离线测试，需审片台 Playwright 与无头浏览器依赖。"
+      "notes": "临时库跑本地双审、事项及机器放行、截图隐私批准；离线剪报测试使用共享 Playwright 和无头浏览器。"
     },
     {
       "id": "render-queue",

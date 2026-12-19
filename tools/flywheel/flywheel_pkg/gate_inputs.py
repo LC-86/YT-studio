@@ -93,7 +93,9 @@ def validate(gate, paths):
             read_json(provenance)
     if 'narration' in REQUIRED[gate]:
         require(Path.is_dir, 'narration', 'scripts', 'takes')
-        require(Path.is_file, 'script', 'mapping', 'film' if gate == 'G_SOUND_MASTER' else 'ref_film')
+        require(Path.is_file, 'script', 'mapping')
+        if gate == 'G_SOUND_MASTER':
+            require(Path.is_file, 'film')
         folder = paths['narration']
         if 'script' not in paths and not first(folder, 'voiceover.txt', '英文配音稿.txt', 'script.txt'):
             raise InvalidInput('缺少 --script 英文稿件或配音目录下的 voiceover.txt', 'script')

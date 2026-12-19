@@ -9,7 +9,7 @@ import subprocess
 from src import clipping, evidence, factcheck
 from src.paths import CHANNEL
 from src.quality import motion_gate, prechecks
-from .gates import TREES, register
+from .gates import TREES, review_receipt
 from .queue_adapter import Queue
 from .state import Stop, guard, load, save
 
@@ -181,7 +181,7 @@ class Pipeline:
                 verified_script(run, folder, ep)
                 self.queue.render(self.db, slug, data, video, seconds)
             receipt = self.review(slug, folder, tree, data, video, 'sample')
-            return dict(registration=receipt, visual_device=device, manifest=str(manifest_path))
+            return dict(review=receipt, visual_device=device, manifest=str(manifest_path))
         if stage == 'full_render':
             rows = self.db.attempts(slug)
             if rows:
@@ -207,7 +207,7 @@ class Pipeline:
         latest = self.db.attempts(slug)[-1]
         video = Path(latest['output'])
         try:
-            return dict(registration=self.review(slug, folder, tree, data, video, 'full'))
+            return dict(review=self.review(slug, folder, tree, data, video, 'full'))
         except Stop as exc:
             if exc.code != 13:
                 raise
@@ -245,4 +245,4 @@ class Pipeline:
         checked(report)
         files = load(folder / ('keyframes.json' if kind == 'sample' else 'packages.json'))
         guard(self.db.root)
-        return register(folder, tree, data, config['ticket'], video, kind, dict(score=report, logs=logs), files)
+        return review_receipt(folder, video, kind, report, files)

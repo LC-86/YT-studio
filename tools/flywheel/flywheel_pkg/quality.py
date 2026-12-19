@@ -65,10 +65,14 @@ def render_gate(db, ep):
     return None
 
 
-def record(db, args, now, *, rerender=False):
+def record(db, args, now, *, rerender=False, rejection_round=None):
     slug, gate, sha = args.slug, args.gate, args.input_sha
     ep = episode(db, slug)
-    if blocked(ep) or ep['phase'] not in ('PRODUCTION', 'REWORK', 'READY_PRIVATE'):
+    owner_reject = rejection_round is not None
+    if owner_reject and (gate != 'final_review' or args.verdict != 'fail' or sha != ep['seal_sha']):
+        raise Refused(4, '判退与封印不符')
+    phases = ('PRIVATE',) if owner_reject else ('PRODUCTION', 'REWORK', 'READY_PRIVATE')
+    if blocked(ep) or ep['phase'] not in phases:
         raise Refused(14 if blocked(ep) == 'HALTED' else 4, blocked(ep) or ep['phase'])
     if args.op == 'record' and (gate not in GATES or not args.verdict or not args.report or not sha):
         raise ValueError('record 仅接受制作关口，须提供 --verdict、--report 和 --input-sha')
@@ -80,6 +84,9 @@ def record(db, args, now, *, rerender=False):
         # 仅供持租、验票后的 render 调用，gate record 不能代替重渲。
         if gate != 'full_render' or args.verdict != 'pass' or render_gate(db, ep) not in FILM_DEPENDENT_REWORK_GATES:
             raise Refused(4, '当前关口不可重渲')
+    elif (failed and gate == 'final_review' and args.verdict == 'pass' and not recheck_sha(db, failed)
+          and db.execute('SELECT 1 FROM superseded_videos WHERE slug=? AND seal_sha=?', (slug, failed['input_sha'])).fetchone()):
+        raise Refused(4, '事项判退后须先重渲，不可直接补记通过')
     elif failed and gate != failed['gate']:
         raise Refused(4, '先完成当前关口返修')
     elif args.op == 'record' and (expected := recheck_sha(db, failed)) and sha != expected:
@@ -100,7 +107,8 @@ def record(db, args, now, *, rerender=False):
         db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND id>=?', (slug, previous['id']))
         db.executemany('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?',
                        [(slug, name) for name in ALL[ALL.index(gate):]])
-    number = failed['round'] + 1 if failed and not rerender else 1
+    # 已熔断的第 3 轮只能由 Leo resume 后重渲，再复检从新一轮开始。
+    number = rejection_round or (failed['round'] % 3 + 1 if failed and not rerender else 1)
     db.execute('UPDATE gate_runs SET valid=0 WHERE slug=? AND gate=?', (slug, gate))
     db.execute('''INSERT INTO gate_runs(slug,gate,rev,round,input_sha,verdict,report_path,created_at_bj)
                   VALUES(?,?,?,?,?,?,?,?)''', (slug, gate, rev, number, sha, args.verdict, report, at))
@@ -142,8 +150,14 @@ def resume(db, args, now):
     if not db.execute('''UPDATE halts SET resolved_at_bj=?,resolved_by=?,resolve_note=?
                          WHERE slug=? AND resolved_at_bj IS NULL''', (at, args.by, args.note, args.slug)).rowcount:
         raise ValueError('无待解除的停机')
-    db.execute("UPDATE gate_runs SET valid=0 WHERE slug=? AND verdict='fail'", (args.slug,))
-    db.execute("UPDATE episodes SET phase='PRODUCTION',rev=rev+1,updated_at_bj=? WHERE slug=?", (at, args.slug))
+    failed = active_gate(db, args.slug)
+    if (failed and failed['gate'] == 'final_review' and db.execute(
+            'SELECT 1 FROM superseded_videos WHERE slug=? AND seal_sha=?', (args.slug, failed['input_sha'])).fetchone()):
+        # 解除熔断仍须重渲；旧片的判退不可通过手工补记绕过。
+        db.execute("UPDATE episodes SET phase='REWORK',rev=rev+1,updated_at_bj=? WHERE slug=?", (at, args.slug))
+    else:
+        db.execute("UPDATE gate_runs SET valid=0 WHERE slug=? AND verdict='fail'", (args.slug,))
+        db.execute("UPDATE episodes SET phase='PRODUCTION',rev=rev+1,updated_at_bj=? WHERE slug=?", (at, args.slug))
     artifact(db, args.slug, 'HALT.json', None)
     return episode(db, args.slug)
 
@@ -183,6 +197,26 @@ def next_slot(now, busy):
     return slot.isoformat()
 
 
+def review_status(db, ep):
+    key = ep['slug'], ep['seal_sha']
+    # 老库的只读 next / dry-run 不得为了补新表改库。
+    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
+    if 'review_decisions' in tables:
+        row = db.execute('SELECT * FROM review_decisions WHERE slug=? AND seal_sha=?', key).fetchone()
+        if row:
+            if row['video_id'] != ep['publish_video_id'] or row['by_user'] != 'Leo':
+                return dict(verdict='mismatch')
+            return dict(row)
+    old = db.execute('SELECT leo_verdict FROM calibration_ledger WHERE slug=? AND seal_sha=?', key).fetchone()
+    if old:
+        detail = db.execute('SELECT unresolved_json FROM calibration_details WHERE slug=? AND seal_sha=?', key).fetchone()
+        return dict(verdict='needs-revision' if detail and json.loads(detail[0]) else old[0], legacy=True)
+    if 'review_packets' in tables and db.execute('SELECT 1 FROM review_packets WHERE slug=? AND seal_sha=? AND video_id=?',
+                                                 (*key, ep['publish_video_id'])).fetchone():
+        return dict(verdict='posted')
+    return dict(verdict='pending')
+
+
 def publish_plan(db, ep, now):
     if blocked(ep):
         return dict(action='blocked', reason=blocked(ep))
@@ -193,13 +227,15 @@ def publish_plan(db, ep, now):
     if ep['phase'] != 'PRIVATE' or not ep['publish_video_id'] or not ep['seal_sha']:
         return dict(action='verify_private_receipt')
     if not auto_schedule(db, ep):
-        review = db.execute('SELECT * FROM calibration_ledger WHERE slug=? AND seal_sha=?',
-                            (ep['slug'], ep['seal_sha'])).fetchone()
-        if review and review['leo_verdict'] == 'needs-revision':
-            return dict(action='rework_after_review', seal_sha=ep['seal_sha'])
-        if not review or review['leo_verdict'] != 'approved':
-            return dict(action='wait_leo_approved', covers=COVERS)
-        return dict(action='wait_leo_schedule', video_id=ep['publish_video_id'])
+        review = review_status(db, ep)
+        info = dict(seal_sha=ep['seal_sha'], video_id=ep['publish_video_id'])
+        if review['verdict'] == 'approved':
+            if review.get('authorized_publish_at_bj'):
+                return dict(action='schedule_authorized', publishAt=review['authorized_publish_at_bj'], item=review['item'], **info)
+            return dict(action='wait_leo_schedule', **info)
+        if review['verdict'] in ('needs-revision', 'rejected', 'mismatch'):
+            return dict(action='rework_after_review', **info)
+        return dict(action='wait_leo_review' if review['verdict'] == 'posted' else 'post_review_packet', covers=COVERS, **info)
     return dict(action='schedule_private', publishAt=next_slot(now, occupied_days(db, ep['slug'])),
                 video_id=ep['publish_video_id'])
 

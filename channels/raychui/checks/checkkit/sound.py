@@ -324,8 +324,6 @@ def inspect(args):
     split = outro_start(json.loads(route.read_text()))
     master = first(*(root / name for name in ('voice-master.wav', 'master.wav', 'full.wav', 'voiceover.wav')))
     film = args.film or first(root / 'final.mp4', root / 'final.wav') or master
-    if args.ref_film and not args.ref_film.is_file():
-        raise ValueError('参照成片不存在')
     if not film or not 0 < split < probe(film)['duration']:
         raise ValueError('需要包含正文与片尾的 --film；请核对片尾起点')
     mapping = args.mapping or first(*(folder / '口播拼写映射表.md' for folder in
@@ -362,7 +360,7 @@ def inspect(args):
         report['errors'].append(dict(code=code, **details))
 
     check_wpm(paras, words, rules, paragraphs(synth) if synth.exists() else None, report, fail)
-    raw = check_picks(root, args.takes, picks, report, fail)
+    check_picks(root, args.takes, picks, report, fail)
     for folder in sorted({root, args.scripts} - {None}):
         if not folder.is_dir():
             raise ValueError(f'找不到脚本目录：{folder}')
@@ -371,9 +369,6 @@ def inspect(args):
     check_loudness(film, split, report, fail)
     report['checks'] = {f'S{i}': not any(e['code'].startswith(f'S{i}_') for e in report['errors']) for i in range(1, 6)}
     report['passed'] = not report['errors']
-    if args.page:
-        from .audio_compare import build
-        build(args.page, film, args.ref_film, report, raw)
     return report
 
 

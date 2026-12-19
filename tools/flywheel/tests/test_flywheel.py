@@ -380,7 +380,7 @@ class FlywheelTest(unittest.TestCase):
         self.sql("UPDATE episodes SET phase='UPLOAD_PAUSED_TOKEN'")
         self.assertEqual(self.call('tick')['blocked'][0]['state'], 'UPLOAD_PAUSED_TOKEN')
         self.sql("UPDATE episodes SET phase='PRIVATE',publish_video_id='id'")
-        self.assertEqual(self.call('next')['actions'][0]['action'], 'wait_leo_approved')
+        self.assertEqual(self.call('next')['actions'][0]['action'], 'post_review_packet')
         self.sql("INSERT INTO calibration_ledger(slug,leo_verdict,reviewed_at_bj,seal_sha) VALUES(?,'approved',?,?)",
                  SLUG, AT.isoformat(), SHA)
         plan = self.call('next')['actions'][0]

@@ -8,7 +8,7 @@ export YT_CHANNEL_CONFIG=/path/to/channel.json
 tools/flywheel/flywheel describe --json
 ```
 
-[契约](channel.schema.json)中的路径相对配置文件所在目录，或填绝对路径。`paths.theme_dir` 是含 `zig/`、`thumbnail/`、`shorts-cover/` 的主题数据目录。`engine.stage`、`engine.checks_profile` 是受信任的引擎名，v1 仅有 `raychui`，代码始终取自当前工具仓。`postpublish.allow` 和 `comments` 是两个 JSON 文件的路径，不构成发片授权。`RAYCHUI_MEDIA_ROOT` 优先于配置；`FLYWHEEL_ROOT`、`STUDIO_B_ROOT`、`YOUTUBE_SECRET_DIR`、`RAYCHUI_TMP` 仍可用于隔离测试。切换前先核对这些覆盖项。
+[契约](channel.schema.json)中的路径相对配置文件所在目录，或填绝对路径。`paths.theme_dir` 是含 `zig/`、`thumbnail/`、`shorts-cover/` 的主题数据目录。`engine.stage`、`engine.checks_profile` 是受信任的引擎名，`raychui` 与内容仓 v1 的 `handbook-onetake` / `raychui.v1` 都指向当前工具仓的同一套引擎。`tool.contract` 接受 `1` 或 `yt-studio.channel.v1`，保护项的 `videoId` 和 `video_id` 只能二选一。`postpublish.allow` 和 `comments` 是两个 JSON 文件的路径，不构成发片授权。`RAYCHUI_MEDIA_ROOT` 优先于配置；`FLYWHEEL_ROOT`、`STUDIO_B_ROOT`、`YOUTUBE_SECRET_DIR`、`RAYCHUI_TMP` 仍可用于隔离测试。切换前先核对这些覆盖项。
 
 外置配置使用 `paths.episodes_dir/<slug>/data`，不要求 `.git`，不可经过软链。旧版默认仍走 `STUDIO_B_TREES/<slug>/channels/raychui/episodes/<slug>/data`。现有 `inputs.json` 绝对路径优先；不要用 worktree 清理命令删除内容目录。
 

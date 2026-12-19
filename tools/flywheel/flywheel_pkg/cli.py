@@ -63,14 +63,23 @@ def parser():
     publish.add_argument('--confirm', required=True, help='已获上传授权的同版 seal SHA-256；L3 只私享')
     publish.add_argument('--reconcile-existing', action='store_true', help='只回读已有上传并补记 PRIVATE，不上传、不排期')
     schedule = command('schedule', slug=True)
-    target = schedule.add_mutually_exclusive_group(required=True)
+    target = schedule.add_mutually_exclusive_group()
     target.add_argument('--at', help='Leo 确认的北京时间 YYYY-MM-DDTHH:MM:SS+08:00')
     target.add_argument('--auto-slot', action='store_true', help='仅 L4：下个空闲北京 ' + SCHEDULE['publish_hhmm'])
-    schedule.add_argument('--confirmed-by', choices=['Leo'], help='显式指定 --at 时必填')
+    schedule.add_argument('--confirmed-by', choices=['Leo'], help='另行指定时间时必填')
+    schedule.add_argument('--item', type=int, help='另行授权排期的事项号')
     schedule.add_argument('--confirm', help='核对同版 seal SHA-256')
     for p in (publish, schedule):
         p.add_argument('--dry-run', action='store_true', help='只做本地校验，列出 planned_actions，不联网、不落库')
-    command('review', 'register', slug=True)
+    review = command('review', 'packet posted approve reject show register', slug=True)
+    review.add_argument('--proposed-publish-at')
+    review.add_argument('--authorized-publish-at')
+    review.add_argument('--seal')
+    review.add_argument('--video-id')
+    review.add_argument('--by')
+    review.add_argument('--item', type=int)
+    review.add_argument('--note')
+    command('published', slug=True).add_argument('--dry-run', action='store_true', help='仅预演公开回读，不联网、不记账')
     command('calibration', 'import', slug=True)
     cover = command('cover', 'record', slug=True)
     cover.add_argument('--by', required=True, choices=['ai', 'leo'])
@@ -111,6 +120,13 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
         # 可执行入口已在导入前选定频道。嵌入调用不得在同一进程里静默换库。
         if args.channel_config is not None and Path(args.channel_config).absolute() != CHANNEL.source:
             raise ValueError('E_CHANNEL_CONFIG_INVALID: 切换频道须重新启动 flywheel 命令')
+        if args.command == 'review':
+            allowed = {'packet': {'proposed_publish_at'}, 'posted': {'seal', 'video_id', 'item'},
+                       'approve': {'seal', 'video_id', 'by', 'item', 'note', 'authorized_publish_at'},
+                       'reject': {'seal', 'video_id', 'by', 'item', 'note'}}
+            supplied = {key for key in set.union(*allowed.values()) if getattr(args, key) is not None}
+            if supplied - allowed.get(args.op, set()):
+                raise ValueError('该 review 子命令不接受这些参数')
         if args.command == 'render' and not args.dry_run and not args.job_id:
             raise ValueError('整片必须指定 --job-id')
         now = timestamp(args.now) if args.now else clock().astimezone(BJ)

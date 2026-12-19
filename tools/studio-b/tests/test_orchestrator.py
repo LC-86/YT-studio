@@ -17,7 +17,7 @@ from src.orchestrator.cli import main
 from src.orchestrator import pipeline
 from src.orchestrator.queue_adapter import STAGE
 from src.evidence.budget import LIMITS
-from src.orchestrator.gates import ALL, Conflict, cleanup_episode_worktree, decide, post, register
+from src.orchestrator.gates import cleanup_episode_worktree, decide, review_receipt
 from src.orchestrator.queue_adapter import DISPATCH, QUEUE, Queue
 from src.orchestrator.state import ROOT, State, Stop, brief, load, save
 
@@ -336,38 +336,29 @@ def test_rate_cross_restart_and_sample(root):
     assert calls == [[QUEUE, 'status', '--json']] * 2
 
 
-@pytest.mark.parametrize('status', ['submitted', 'pending', 'offline', 'malformed'])
-def test_refuse_cleanup(root, status):
+@pytest.mark.parametrize('case', ['missing', 'symlink', 'outside', 'content', 'ok'])
+def test_cleanup_local_only(root, case, monkeypatch):
+    from src.orchestrator import gates
+    monkeypatch.setattr(gates, 'TREES', root)
     tree = root / SLUG
-    def query(path):
-        assert path == ALL
-        if status == 'offline':
-            raise OSError('desk unavailable')
-        if status == 'malformed':
-            return {}
-        return dict(registrations=[dict(status=status, videoPath=str(tree / 'f.mp4'))])
-    with pytest.raises(Stop) as err:
-        cleanup_episode_worktree(tree, query, lambda _: pytest.fail())
-    assert err.value.code == 15
-
-
-def test_withdrawn_cleanup(root):
-    tree = root / SLUG
-    result = cleanup_episode_worktree(tree, lambda _: dict(registrations=[dict(status='withdrawn')]), str)
-    assert result == str(tree.resolve())
-
-
-@pytest.mark.parametrize('withdraw', [True, False])
-def test_archive_409(root, withdraw):
-    reg = dict(id='reg-19-aaaaaaaaaaaa', status='submitted', videoPath='/video')
-    def desk(path, payload=None):
-        if path == ALL:
-            return dict(registrations=[reg])
-        raise Conflict('review_exists')
-    with pytest.raises(Stop, match='409') as err:
-        post(root, dict(videoPath='/video'), reg['id'] if withdraw else None, desk)
-    assert err.value.code == 0
-    assert load(next(root.glob('conflict-*.json')))['records'] == [reg]
+    tree.mkdir()
+    if case == 'symlink':
+        (tree/'.git').symlink_to(root/'other')
+    elif case != 'missing':
+        (tree/'.git').touch()
+    if case == 'outside':
+        monkeypatch.setattr(gates, 'TREES', root/'other')
+    if case == 'content':
+        monkeypatch.setattr(gates, 'CHANNEL', type('Channel', (), {'source': True}))
+    calls = []
+    monkeypatch.setattr(subprocess, 'run', lambda cmd, check: calls.append(cmd))
+    if case == 'ok':
+        cleanup_episode_worktree(tree)
+        assert calls == [['git', '-C', str(gates.REPO), 'worktree', 'remove', str(tree)]]
+    else:
+        with pytest.raises(ValueError):
+            cleanup_episode_worktree(tree)
+        assert not calls
 
 
 def test_cli_resumes_after_missing_agent_output(root, db, monkeypatch):
@@ -393,47 +384,48 @@ def test_previous_device(db):
     assert db.previous(SLUG) is None
 
 
-def test_desk_attachments(root):
-    save(root / 'sample-context.json', {'version': 1})
+def test_local_attachments(root):
     frames = [save(root / f'{i}.json', {}) for i in range(5)]
-    def desk(path, payload):
-        assert path == '/api/registrations'
-        context = load(Path(payload['contextIndexPath']))['studio_b']
-        assert context['attachments'] == frames and context['review']['verdict'] == 'pass'
-        return dict(id='reg-1', videoPath=payload['videoPath'])
-    register(root, root, root, 1, root/'sample.mp4', 'sample', dict(verdict='pass'), frames, desk)
+    video = root / 'sample.mp4'
+    video.write_bytes(b'video')
+    path = review_receipt(root, video, 'sample', dict(exit_code=0), frames)
+    assert load(Path(path))['attachments'] == frames
     with pytest.raises(ValueError):
-        register(root, root, root, 1, root/'sample.mp4', 'sample', {}, frames[:4], desk)
+        review_receipt(root, video, 'sample', {}, frames[:4])
 
 
-@pytest.mark.parametrize('reject', [True, False])
-def test_owner_only(db, root, monkeypatch, reject):
+@pytest.mark.parametrize('policy', ['reject', 'item', 'machine'])
+def test_owner_only(db, root, monkeypatch, policy):
     monkeypatch.setattr(subprocess, 'Popen', lambda *a, **kw: pytest.fail('不应启动子进程'))
-    video = root / 'file.mp4'
-    video.write_bytes(b'approved')
-    reg = dict(id='registered', sha256=hashlib.sha256(b'approved').hexdigest(), status='submitted', videoPath=str(video))
-    def desk(path):
-        assert path == ALL
-        return dict(registrations=[reg])
     decide(db, SLUG, 1, True)
     folder = root / 'runs' / SLUG / 'v1'
     assert db.resume(SLUG, lambda _: {}) == 'sample_gate'
-    save(folder / 'sample-registration.json', reg)
+    sample = folder/'sample.mp4'
+    sample.write_bytes(b'approved')
     with pytest.raises(Stop):
-        decide(db, SLUG, 2, True, fetcher=lambda _: dict(registrations=[]))
-    if reject:
-        assert decide(db, SLUG, 2, False, '换开头', desk) == 'script_voice'
+        decide(db, SLUG, 2, True, item=207)
+    if policy == 'reject':
+        assert decide(db, SLUG, 2, False, '换开头', item=207) == 'script_voice'
         assert db.episode(SLUG)['revision'] == 2
         return
-    assert decide(db, SLUG, 2, True, fetcher=desk) == 'full_render'
+    frames = [save(folder/f'{i}.json', {}) for i in range(5)]
+    review_receipt(folder, sample, 'sample', dict(exit_code=0), frames)
+    assert decide(db, SLUG, 2, True, item=207) == 'full_render'
+    video = folder/'final.mp4'
+    video.write_bytes(b'approved')
+    db.reconcile(SLUG, db.reserve(SLUG, video), 'ticket', 'completed', 'done')
     assert db.resume(SLUG, lambda _: {}) == 'final_gate'
-    save(folder / 'full-registration.json', reg)
-    save(folder / 'full-desk.json', dict(studio_b=dict(attachments=['a','b','c'])))
+    sha = hashlib.sha256(video.read_bytes()).hexdigest()
+    report = save(folder/'machine.json', dict(episode_slug=SLUG, revision=1, gate=3, verdict='pass', input_sha=sha))
+    options = dict(item=207) if policy == 'item' else dict(policy=policy, input_sha=sha, report=report)
+    with pytest.raises(Stop):
+        decide(db, SLUG, 3, True, **options)
+    review_receipt(folder, video, 'full', dict(exit_code=0), [dict(title='Title', cover=p) for p in frames[:3]])
     video.write_bytes(b'changed')
     with pytest.raises(Stop, match='视频已变更'):
-        decide(db, SLUG, 3, True, fetcher=desk)
+        decide(db, SLUG, 3, True, **options)
     video.write_bytes(b'approved')
-    assert decide(db, SLUG, 3, True, fetcher=desk) == 'ready_for_owner_publish'
+    assert decide(db, SLUG, 3, True, **options) == 'ready_for_owner_publish'
     result = load(folder / 'owner-checklist.json')
     assert result['account'] == '@raychuiai' and not result['confirmed']
     assert result['publish_slot'].endswith('23:00:00+08:00') and result['version'] == 1
@@ -634,10 +626,10 @@ def test_reviewer_prompt(db, root, monkeypatch):
     save(folder/'storyboard.json', dict(production_models=['gpt'], ticket=1))
     save(folder/'keyframes.json', [])
     monkeypatch.setattr(subprocess, 'check_output', lambda cmd: b'30.016')
-    monkeypatch.setattr(pipeline, 'register', lambda *args: 'registered')
+    monkeypatch.setattr(pipeline, 'review_receipt', lambda *args: 'local')
     step = pipeline.Pipeline(db)
     args = (SLUG, folder, root, root, video, 'sample')
-    assert step.review(*args) == 'registered'
+    assert step.review(*args) == 'local'
     for size in (None, 6):
         for log in (primary, secondary):
             media = dict(log['media_meta'])
@@ -749,9 +741,9 @@ def owner_decision(db, run, number, approve):
     kind = 'sample' if number == 2 else 'full'
     video = run/'v1'/f'{kind}.mp4'
     video.write_bytes(b'video')
-    reg = dict(id='reg', status='submitted', videoPath=str(video), sha256=hashlib.sha256(b'video').hexdigest())
-    save(run/'v1'/f'{kind}-registration.json', reg)
-    return decide(db, SLUG, number, approve, '调整画面', lambda path: dict(registrations=[reg]))
+    save(run/'v1'/f'{kind}-review.json', dict(video=str(video), input_sha=hashlib.sha256(b'video').hexdigest(),
+                                             score=dict(exit_code=0)))
+    return decide(db, SLUG, number, approve, '调整画面', item=207)
 
 
 def test_final_review_rejected(production, root, monkeypatch, capsys,

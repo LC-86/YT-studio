@@ -85,3 +85,32 @@ BEGIN SELECT RAISE(ABORT, 'channel config audit is append-only'); END;
 CREATE TRIGGER IF NOT EXISTS acceptance_no_replace BEFORE INSERT ON channel_config_acceptances
 WHEN EXISTS (SELECT 1 FROM channel_config_acceptances WHERE id=NEW.id)
 BEGIN SELECT RAISE(ABORT, 'channel config audit is append-only'); END;
+
+CREATE TABLE IF NOT EXISTS review_decisions(
+    slug TEXT NOT NULL REFERENCES episodes(slug), seal_sha TEXT NOT NULL CHECK(length(seal_sha)=64),
+    video_id TEXT NOT NULL, verdict TEXT NOT NULL CHECK(verdict IN ('approved','rejected')),
+    by_user TEXT NOT NULL CHECK(by_user='Leo'), item INTEGER NOT NULL CHECK(typeof(item)='integer' AND item>0),
+    authorized_publish_at_bj TEXT CHECK(authorized_publish_at_bj IS NULL OR
+        (verdict='approved' AND substr(authorized_publish_at_bj,-6)='+08:00')),
+    note TEXT, decided_at_bj TEXT NOT NULL CHECK(substr(decided_at_bj,-6)='+08:00'),
+    PRIMARY KEY(slug,seal_sha), UNIQUE(video_id)
+) WITHOUT ROWID;
+CREATE TRIGGER IF NOT EXISTS review_no_update BEFORE UPDATE ON review_decisions
+BEGIN SELECT RAISE(ABORT, 'review audit is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS review_no_delete BEFORE DELETE ON review_decisions
+BEGIN SELECT RAISE(ABORT, 'review audit is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS review_no_replace BEFORE INSERT ON review_decisions
+WHEN EXISTS (SELECT 1 FROM review_decisions WHERE (slug=NEW.slug AND seal_sha=NEW.seal_sha) OR video_id=NEW.video_id)
+BEGIN SELECT RAISE(ABORT, 'review audit is append-only'); END;
+CREATE TABLE IF NOT EXISTS superseded_videos(
+    slug TEXT NOT NULL REFERENCES episodes(slug), seal_sha TEXT NOT NULL, video_id TEXT PRIMARY KEY NOT NULL,
+    reason TEXT NOT NULL, superseded_at_bj TEXT NOT NULL, manifest_sha TEXT NOT NULL, reconciliation_json TEXT,
+    UNIQUE(slug,seal_sha)
+);
+CREATE TABLE IF NOT EXISTS review_packets(
+    slug TEXT NOT NULL REFERENCES episodes(slug), seal_sha TEXT NOT NULL, video_id TEXT NOT NULL,
+    item INTEGER NOT NULL CHECK(item>0), posted_at_bj TEXT NOT NULL, PRIMARY KEY(slug,seal_sha)
+);
+CREATE TABLE IF NOT EXISTS schedule_items(
+    slug TEXT PRIMARY KEY REFERENCES schedule_confirmations(slug), item INTEGER NOT NULL CHECK(item>0)
+);

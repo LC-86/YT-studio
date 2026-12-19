@@ -7,7 +7,7 @@ import sys
 
 from src.paths import writable
 from .state import ROOT, GATES, State, Stop, guard, brief, load
-from .gates import TREES, cleanup_episode_worktree, decide, post
+from .gates import TREES, cleanup_episode_worktree, decide
 
 
 def parser():
@@ -15,7 +15,7 @@ def parser():
     commands = cli.add_subparsers(dest='command', required=True)
     for name in ('on', 'off'):
         commands.add_parser(name)
-    for name in ('init', 'run', 'resume', 'status', 'gate', 'cleanup', 'withdraw'):
+    for name in ('init', 'run', 'resume', 'status', 'gate', 'cleanup'):
         cmd = commands.add_parser(name)
         cmd.add_argument('slug', help='ep13-example')
         if name in ('run', 'resume'):
@@ -33,11 +33,10 @@ def parser():
             cmd.add_argument('number', type=int, choices=(1, 2, 3))
             cmd.add_argument('decision', choices=('approve', 'reject'))
             cmd.add_argument('--note', default='')
-            cmd.add_argument('--policy', choices=('desk', 'machine'), default='desk')
+            cmd.add_argument('--policy', choices=('item', 'machine'), default='item')
+            cmd.add_argument('--item', type=int)
             cmd.add_argument('--report', type=Path)
             cmd.add_argument('--input-sha')
-        if name == 'withdraw':
-            cmd.add_argument('kind', choices=('sample', 'full'))
     dispatch = commands.add_parser('record-critic-dispatch')
     dispatch.add_argument('slug')
     for field in ('writer-model', 'writer-session', 'critic-model', 'critic-session', 'critic-task-id'):
@@ -128,17 +127,11 @@ def main(argv=None, root=ROOT):
             return 20 if stage in GATES else 0
         elif action == 'gate':
             print(decide(db, slug, args.number, args.decision == 'approve', args.note,
-                         policy=args.policy, report=args.report, input_sha=args.input_sha))
+                         policy=args.policy, report=args.report, input_sha=args.input_sha, item=args.item))
             return 0
         elif action == 'cleanup':
             with db.exclusive(slug):
                 cleanup_episode_worktree(TREES / slug)
-            return 0
-        elif action == 'withdraw':
-            with db.exclusive(slug):
-                folder = root / 'runs' / slug / f"v{db.episode(slug)['revision']}"
-                reg = load(folder / f'{args.kind}-registration.json')
-                post(folder, {}, reg['id'])
             return 0
         ep = db.episode(slug)
         ep['brief'] = json.loads(ep['brief'])

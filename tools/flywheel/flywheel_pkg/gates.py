@@ -2,7 +2,6 @@
 from argparse import Namespace
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 from uuid import uuid4
@@ -63,12 +62,6 @@ def check(*cmd):
     return run
 
 
-def compare_page(root, slug, sha):
-    tmp = Path(os.environ.get('RAYCHUI_TMP') or CHANNEL.data['runtime']['tmp'])
-    base = root if root.is_relative_to(tmp) else Path('/Volumes/MySSD/80-Runtime/review-desk/audio-compare')
-    return safe_path(base / 'audio' / slug / sha / uuid4().hex / 'compare.html')
-
-
 def assess(root, slug, gate, paths):
     runs, extra = [], {}
     if gate == 'G_TOKEN':
@@ -101,12 +94,9 @@ def assess(root, slug, gate, paths):
             if field in paths:
                 args.extend(['--' + field, paths[field]])
         if film:
-            page = compare_page(root, slug, extra['video_sha256'])
-            extra['audioCompareHtmlPath'] = str(page)
-            args.extend(['--film', paths['video'], '--page', page])
-            if 'ref_film' in paths:
-                args.extend(['--ref-film', paths['ref_film']])
-            runs.append(check(*args))
+            folder = safe_path(root / 'episodes' / slug / 'gates' / extra['video_sha256'] / uuid4().hex)
+            runs.append(check(*args, '--film', paths['video'], '--report', folder))
+            extra['sound_report'] = str(folder / 'sound.json')
         else:
             with master_film(paths, *route) as (audio, assembled):
                 extra['assembled_final_wav'] = assembled

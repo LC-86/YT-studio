@@ -377,7 +377,7 @@ class State:
             cur = self.db.execute('''UPDATE episodes SET stage=?,updated_at=?,visual_device=coalesce(?,visual_device),
                 rejected_script_sha256=?, revision=revision+? WHERE episode_slug=? AND stage=? AND revision=?''',
                 (target, now(), device, rejected_script_sha256 if back == 'script_voice' else None,
-                 int(bool(back) and (stage, back) != ('final_review', 'full_render')), slug, stage, ep['revision']))
+                 int(bool(back) and back != 'full_render'), slug, stage, ep['revision']))
             if not cur.rowcount:
                 raise ValueError('阶段已变更')
             self.db.execute('INSERT INTO history VALUES(?,?,?,?,?)',
