@@ -110,12 +110,25 @@ def tick_lock(root):
 
 
 @contextmanager
-def database(root, *, readonly=False):
+def database(root, *, readonly=False, snapshot=False):
     path = root / 'db.sqlite'
     if not readonly:
         root.mkdir(parents=True, exist_ok=True)
     fresh = readonly and not path.exists()
     uri = ':memory:' if fresh else path.as_uri() + ('?mode=ro' if readonly else '?mode=rwc')
+    # SQLite 的 mode=ro 仍可能创建 -wal/-shm。无写入的预演只看已落主库的稳定快照，
+    # 遇到尚未合并的 WAL 或并发修改就拒绝，不用 immutable 读过期状态。
+    if snapshot and readonly and not fresh:
+        wal = root / 'db.sqlite-wal'
+        before = path.stat()
+
+        def check_snapshot():
+            current = path.stat()
+            if ((wal.exists() and wal.stat().st_size) or current.st_ino != before.st_ino
+                    or current.st_mtime_ns != before.st_mtime_ns):
+                raise Refused(4, '数据库有在途写入，稍后重试预演')
+        check_snapshot()
+        uri += '&immutable=1'
     with closing(sqlite3.connect(uri, uri=True, isolation_level=None, timeout=5)) as db:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
@@ -126,6 +139,8 @@ def database(root, *, readonly=False):
             db.executemany('INSERT OR IGNORE INTO config VALUES(?,?)', DEFAULTS.items())
             db.commit()
         yield db
+        if snapshot and readonly and not fresh:
+            check_snapshot()
 
 
 @contextmanager

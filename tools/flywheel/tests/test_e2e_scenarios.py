@@ -132,7 +132,8 @@ class Scenarios(youtube.CliCase):
         body = gateway.upload.mf.insert_request(self.manifest_data, video)['body']
         self.fake.status = body.pop('status')
         self.fake.status.pop('publishAt')
-        self.fake.video = body
+        body['snippet'].update(channelId=youtube.CHANNEL, thumbnails=youtube.sizes('new', False))
+        self.fake.video = dict(body, contentDetails=dict(duration='PT15S'))
 
     def ready(self, level='L3'):
         self.start(level)
@@ -178,6 +179,119 @@ class Scenarios(youtube.CliCase):
         with store.database(self.root, readonly=True) as db:
             return (list(db.iterdump()), lock.stat().st_mtime_ns if lock.exists() else None, self.fake.tokens, list(self.fake.reads), list(self.fake.writes),
                     {p.name: p.read_bytes() for p in (self.root/'secrets').glob('*.json')})
+
+    def interrupted_upload(self, level='L3'):
+        self.ready(level)
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        video = self.manifest_data['videos'][0]
+        video['description'] = 'x' * 2744 + '\n'
+        self.manifest.write_text(json.dumps(self.manifest_data))
+        self.fake.video_id = 'GWIRYc-SoLs'
+        self.fake.video.pop('contentDetails')
+        self.fake.video['processingDetails'] = dict(processingStatus='processing')
+        self.fake.status['uploadStatus'] = 'uploaded'
+        self.call('publish', SLUG, '--confirm', self.sha, code=1)  # 回读正文仍为 d
+        self.fake.video['snippet']['description'] = video['description'].rstrip()
+        self.assertEqual(self.sql('SELECT phase,publish_video_id FROM episodes'),
+                         [dict(phase='READY_PRIVATE', publish_video_id=None)])
+        self.fake.writes.clear()
+        self.fake.reads.clear()
+        return ('publish', SLUG, '--confirm', self.sha, '--reconcile-existing')
+
+    def test_reconcile_existing_private_after_readback_failure(self):
+        self.desk()
+        cmd = self.interrupted_upload()
+        self.call('review', 'register', SLUG)
+        self.submit(1, 'approved')
+        self.assertEqual(self.call('calibration', 'import', SLUG)['leo_verdict'], 'approved')
+        original = self.manifest.read_bytes()
+        def files():
+            return {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in self.root.rglob('*') if p.is_file()}
+        before_files = files()
+        with patch.object(gateway.upload.yt, '_send', side_effect=AssertionError('预演禁止 HTTP')):
+            dry = self.call(*cmd, '--dry-run')
+        self.assertEqual(files(), before_files)
+        self.assertFalse(dry['will_upload'] or dry['will_schedule'])
+        before = self.snapshot()
+        self.assertEqual([p['action'] for p in dry['planned_actions']], ['verify_private', 'reconcile_existing'])
+        verify, record = dry['planned_actions']
+        self.assertIn('--verify', verify['command'])
+        self.assertEqual(record['transition'], 'READY_PRIVATE → PRIVATE')
+        for step in dry['planned_actions']:
+            self.assertEqual((step['video_id'], step['publish_at'], step['writes_external']),
+                             ('GWIRYc-SoLs', None, False))
+        with patch.object(gateway, 'invoke', wraps=gateway.invoke) as invoke:
+            result = self.call(*cmd)
+            self.assertEqual(invoke.call_count, 1)
+            self.assertIn('--verify', invoke.call_args.args)
+        self.assertEqual((result['phase'], result['publish_video_id'], result['seal_sha'], result['scheduled_at_bj']),
+                         ('PRIVATE', 'GWIRYc-SoLs', self.sha, None))
+        self.assertTrue(result['duration_pending'] and result['reconciled_existing'])
+        self.assertEqual([p for p, _ in self.fake.reads], ['/channels', '/videos', '/captions'])
+        self.assertEqual(self.fake.reads[1][1]['id'], ['GWIRYc-SoLs'])
+        audit = self.sql('SELECT * FROM private_reconciliations')
+        self.assertEqual(audit, [dict(slug=SLUG, seal_sha=self.sha, manifest_sha=gates.digest(self.manifest),
+                         video_id='GWIRYc-SoLs', reconciled_existing=1, duration_pending=1, recorded_at_bj=AT.isoformat())])
+        self.assertEqual(self.call(*cmd)['phase'], 'PRIVATE')
+        self.assertEqual(self.sql('SELECT * FROM private_reconciliations'), audit)
+        self.assertEqual(self.sql('SELECT reserved_at_bj FROM publication'), [dict(reserved_at_bj=None)])
+        self.assertEqual(self.sql('SELECT * FROM schedule_confirmations'), [])
+        self.assertEqual((self.fake.writes, self.fake.updates, self.fake.sessions), ([], [], 1))
+        self.assertEqual(self.manifest.read_bytes(), original)
+        self.assertEqual(self.snapshot()[-1], before[-1])
+
+    def test_reconcile_refuses_bad_evidence_and_never_auto_schedules(self):
+        cmd = self.interrupted_upload('L4')
+        state = gateway.state_path(SLUG)
+        saved = state.read_bytes()
+        manifest = self.manifest.read_bytes()
+        before = self.snapshot()
+        self.call(*cmd[:3], '0'*64, cmd[-1], code=4)
+        state.unlink()
+        self.call(*cmd, code=4)
+        state.write_text('{')
+        self.call(*cmd, code=2)
+        for key, value, code in [('id', 'bad id', 4), ('snippet', dict(channelId='wrong'), 18),
+                                 ('status', dict(privacyStatus='private', publishAt=DAY+'T23:00:00+08:00'), 4)]:
+            data = json.loads(saved)
+            data['long']['video'][key] = value
+            state.write_text(json.dumps(data))
+            self.call(*cmd, code=code)
+        state.write_bytes(saved)
+        self.manifest.write_bytes(manifest+b' ')
+        self.call(*cmd, code=4)
+        self.manifest.write_bytes(manifest)
+        self.assertEqual(self.snapshot(), before)
+        for field, value in [('privacyStatus', 'public'), ('publishAt', '2099-01-01T00:00:00Z')]:
+            with patch.dict(self.fake.status, {field: value}):
+                self.call(*cmd, code=1)
+            self.assertEqual(self.snapshot()[0], before[0])
+        with patch.dict(self.fake.channels[0]['snippet'], title='LC'):
+            self.assertIn('E_WRONG_CHANNEL_LOCK', self.call(*cmd, code=18)['error'])
+        with patch.dict(self.fake.video, id='other'):
+            self.call(*cmd, code=1)
+        with patch.dict(self.fake.video, contentDetails=dict(duration='PT42S')):
+            self.call(*cmd, code=1)
+        self.assertEqual(self.snapshot()[0], before[0])
+        self.fake.video['contentDetails'] = dict(duration='PT15S')
+        invoke = gateway.invoke
+        def change_state(*args):
+            result = invoke(*args)
+            state.write_bytes(saved + b' ')
+            return result
+        with patch.object(gateway, 'invoke', change_state):
+            self.call(*cmd, code=4)
+        state.write_bytes(saved)
+        self.assertEqual(self.snapshot()[0], before[0])
+        with patch.object(gateway, 'local_schedule', side_effect=AssertionError('不可占档')):
+            self.assertFalse(self.call(*cmd)['duration_pending'])
+        self.assertEqual(self.sql('SELECT phase,scheduled_at_bj FROM episodes'), [dict(phase='PRIVATE', scheduled_at_bj=None)])
+        self.sql("UPDATE episodes SET publish_video_id='other'")
+        self.call(*cmd, code=4)
+        for phase in ('SCHEDULED', 'PUBLISHED'):
+            self.sql('UPDATE episodes SET phase=?,publish_video_id=?', phase, self.fake.video_id)
+            self.call(*cmd, code=4)
+        self.assertEqual((self.fake.writes, self.fake.updates, self.fake.sessions), ([], [], 1))
 
     def test_dry_run_and_explicit_schedule(self):
         self.desk()

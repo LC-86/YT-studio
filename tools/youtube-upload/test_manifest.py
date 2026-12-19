@@ -32,6 +32,35 @@ class RequestTest(unittest.TestCase):
             "paidProductPlacementDetails": {"hasPaidProductPlacement": False},
         })
 
+    def test_compare_only_normalizes_text_edges_and_line_endings(self):
+        body = "x" * 2738 + "\n\nlast"
+        self.assertEqual(len(body), 2744)
+        for suffix in ("\n", "\r\n", "  \t"):
+            video = dict(VIDEO, description=body + suffix)
+            got = mf.insert_request(MANIFEST, video)["body"]
+            got["snippet"]["description"] = body
+            rows = mf.compare(MANIFEST, video, got, got)
+            self.assertTrue(all(row[-1] for row in rows), repr(suffix))
+            self.assertEqual(video["description"], body + suffix)
+        video = dict(VIDEO, description="First\r\n\rLast\n", title=" T ", tags=[" a b", "c "])
+        got = mf.insert_request(MANIFEST, video)["body"]
+        got["snippet"].update(description="First\n\nLast", title="T", tags=["a b", "c"])
+        self.assertTrue(all(row[-1] for row in mf.compare(MANIFEST, video, got, got)))
+
+    def test_compare_rejects_body_or_tag_changes(self):
+        video = dict(VIDEO, description="First\n\nLast", title="Two words")
+        for key, value in [("description", v) for v in ("First\nLast", " First\n\nLast", "First", "First\n\nlast")] + [
+                ("title", "Two  words"), ("tags", ["a b"]), ("tags", ["c", "a b"]),
+                ("tags", ["A b", "c"]), ("tags", ["a  b", "c"]), ("tags", ["a b", "c", "d"])]:
+            with self.subTest(key=key, value=value):
+                got = mf.insert_request(MANIFEST, video)["body"]
+                got["snippet"][key] = value
+                self.assertFalse(all(row[-1] for row in mf.compare(MANIFEST, video, got, got)))
+        video = dict(VIDEO, tags=[])
+        got = mf.insert_request(MANIFEST, video)["body"]
+        got["snippet"]["tags"] = ["added"]
+        self.assertFalse(all(row[-1] for row in mf.compare(MANIFEST, video, got, got)))
+
     def test_refuses_past_schedule(self):
         with self.assertRaises(mf.ManifestError):
             mf.check_publish_at(VIDEO, datetime(2026, 12, 8, 18, 30, tzinfo=timezone.utc))

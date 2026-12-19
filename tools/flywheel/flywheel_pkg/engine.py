@@ -29,7 +29,7 @@ def describe():
                           'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
                           'gate': 'record 传本次输入 SHA-256 和落盘报告；run 退出 2 E_GATE_INPUT_INVALID 看 gate、missing_inputs、detail、hint，不计返修轮次；质量判退 13 按 rework_order.json 返修，第三次 14 仅 Leo 可 resume',
                           'G_SOUND_MASTER': '优先 film 或配音目录 final.wav、final.mp4；否则按 route.json 片尾起点用 ffmpeg 自动拼装正文和片尾母带为临时 final.wav，跑 S1–S5 后删除，assembled_final_wav=true；缺输入退出 2',
-                          'publish': 'publish <slug> --confirm <seal_sha> [--dry-run]：L3 仅私享，L4 可继续自动排期',
+                          'publish': 'publish <slug> --confirm <seal_sha> [--reconcile-existing] [--dry-run]：L3 仅私享，L4 可继续自动排期；--reconcile-existing 只回读已有视频并补记 PRIVATE，任何级别均不上传、不排期',
                           'schedule': 'schedule <slug> --at <YYYY-MM-DDTHH:MM:SS+08:00> --confirmed-by Leo [--confirm <seal_sha>] [--dry-run]：PRIVATE → SCHEDULED，至少提前 45 分钟；仅 L4 可改用 --auto-slot',
                           'publication_dry_run': 'publish / schedule --dry-run：只做本地校验，列出 planned_actions，不联网、不落库、不占档',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
@@ -218,7 +218,8 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
             return 0, dict(disabled=switch.exists())
         disabled = switch.exists()
         readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
-        with database(root, readonly=readonly) as db:
+        reconcile = cmd == 'publish' and args.reconcile_existing
+        with database(root, readonly=readonly or reconcile, snapshot=reconcile and dry) as db:
             health = infra.inspect(root, now)
             if cmd in ('gate', 'publish', 'schedule', 'review', 'render') and (disabled or health['paused']):
                 raise Refused(4, 'DISABLED' if disabled else health['reason'])

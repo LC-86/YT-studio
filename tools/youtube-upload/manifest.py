@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -168,15 +169,36 @@ def check_files(manifest: dict, episode_dir: Path, media_root: Path) -> list[str
     return done
 
 
+def duration_seconds(value: str) -> int:
+    """YouTube contentDetails.duration 的整秒 ISO 8601，包括暂态 P0D、PT0S。"""
+    match = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", value)
+    if not match or value == "P" or value.endswith("T"):
+        raise ManifestError("时长格式无效")
+    d, h, m, s = (int(x or 0) for x in match.groups())
+    return ((d * 24 + h) * 60 + m) * 60 + s
+
+
+def _description(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n").rstrip()
+
+
 def compare(manifest: dict, video: dict, got: dict, inserted: dict) -> list[tuple[str, object, object, bool]]:
     """（字段, 清单值, 回读值, 是否一致）。containsSyntheticMedia 回读接口不返回，用上传时的返回值比。"""
     rows = []
-    for part, fields in insert_request(manifest, video)["body"].items():
+    body = insert_request(manifest, video)["body"]
+    body["snippet"].setdefault("tags", [])  # 无标签时也要防止回读多出标签。
+    for part, fields in body.items():
         for name, want in fields.items():
             source = inserted if name == "containsSyntheticMedia" else got
             have = source.get(part, {}).get(name)
-            if name == "tags":
-                matched = have is not None and sorted(map(str.lower, have)) == sorted(map(str.lower, want))
+            if name == "description":
+                matched = isinstance(have, str) and _description(have) == _description(want)
+            elif name == "title":
+                matched = isinstance(have, str) and have.strip() == want.strip()
+            elif name == "tags":
+                have = got.get("snippet", {}).get("tags", [])
+                matched = (isinstance(have, list) and all(isinstance(tag, str) for tag in have)
+                           and list(map(str.strip, have)) == list(map(str.strip, want)))
             elif name == "publishAt":
                 want, have = bj_time(want), bj_time(have)
                 matched = have == want
@@ -200,6 +222,8 @@ def thumbnail_check(video: dict, got: dict, done: dict) -> tuple[bool, str] | No
     if "thumbnail" not in done:
         return False, "上传状态里没有 thumbnails.set 的记录"
     sizes = (done["thumbnail"].get("items") or [{}])[0]
+    if not sizes or not all(t.get("url") for t in sizes.values()):
+        return False, "上传状态缺少换封面时的缩略图地址"
     now = got.get("snippet", {}).get("thumbnails", {})
     sar = now.get("shortsAspectRatio")
     shape = f"shortsAspectRatio {sar.get('width')}×{sar.get('height')}" if sar else "没有 shortsAspectRatio"
