@@ -357,8 +357,10 @@ class YouTube:
         permit = guard.WritePermit(video_id, path)
         url = f"{UPLOAD}/thumbnails/set?{urllib.parse.urlencode({'videoId': video_id, 'uploadType': 'media'})}"
         kind = "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
-        status, _, raw = self._call("POST", url, path.read_bytes(), {"Content-Type": kind}, permit=permit)
-        return _json(status, raw)
+        data = path.read_bytes()
+        status, _, raw = self._call("POST", url, data, {"Content-Type": kind}, permit=permit)
+        # 只给成功回执补本地证据；摘要取实际发送的字节，不二次读取可能已变化的文件。
+        return dict(_json(status, raw), videoId=video_id, sha256=hashlib.sha256(data).hexdigest())
 
     def update_snippet(self, video_id: str, snippet: dict) -> dict:
         """videos.update part=snippet：没写上的可写字段会被清掉，调用方要给全。"""

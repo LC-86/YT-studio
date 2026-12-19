@@ -110,7 +110,7 @@ class Handler(BaseHTTPRequestHandler):
             fake.inserts.append(json.loads(data))
             self.reply(fake.fault(url.path) or 200, {"id": "new-item"})
         elif url.path == "/thumbnails/set":
-            self.reply(200, {"items": [sizes("new", False)]})
+            self.reply(200, {"items": [sizes("new", False, fake.video_id)]})
         elif url.path == "/captions":
             fake.caption_inserts += 1
             snippet = json.loads(re.search(rb"\r\n\r\n(\{.*?\})\r\n", data, re.S)[1])["snippet"]
@@ -343,11 +343,14 @@ class ScheduleTest(CliCase):
         self.assertEqual(self.fake.updates, [])
 
 
-def sizes(prefix, shorts):
-    out = {n: {"url": f"https://i9.ytimg.com/vi/vid1/{n}.jpg?sqp={prefix}"} for n in ("default", "medium", "high")}
+def sizes(prefix, shorts, video_id="vid1"):
+    tiers = {"default": (120, 90), "medium": (320, 180), "high": (480, 360)}
     if shorts:
-        out["shortsAspectRatio"] = {"url": f"https://i9.ytimg.com/vi/vid1/sar.jpg?sqp={prefix}", "width": 1080, "height": 1920}
-    return out
+        tiers["shortsAspectRatio"] = (1080, 1920)
+    else:
+        tiers.update(standard=(640, 480), maxres=(1280, 720))
+    return {name: {"url": f"https://i9.ytimg.com/vi/{video_id}/{name}.jpg?sqp={prefix}", "width": w, "height": h}
+            for name, (w, h) in tiers.items()}
 
 
 class VerifyTest(CliCase):
@@ -366,6 +369,48 @@ class VerifyTest(CliCase):
                               "videoId": "vid1", "status": "serving", "isDraft": False}}]
         self.write("secrets/state-e.json", json.dumps({"long": {"video": {"id": "vid1", "snippet": body["snippet"],
                    "status": self.fake.status}, "captions": self.fake.captions[0]}}))
+
+    def test_processed_private_video_reorders_tags_and_reissues_five_urls(self):
+        video_id = "GWIRYc-SoLs"
+        tags = ["GPT-Live 1.2", "GPT Live", "ChatGPT live video", "ChatGPT screen share", "ChatGPT voice mode",
+                "OpenAI GPT-Live", "full-duplex voice AI", "ChatGPT video call", "AI for beginners", "GPT-Live 1.2 Quip",
+                "Be My Eyes AI", "ChatGPT new voices"]
+        self.manifest_data["videos"][0].update(description="x" * 2744 + "\n", tags=tags, thumbnail="t.png")
+        original = json.dumps(self.manifest_data)
+        self.manifest.write_text(original)
+        self.fake.status["uploadStatus"] = "processed"
+        self.fake.video.update(processingDetails={"processingStatus": "succeeded", "thumbnailsAvailability": "available"},
+                               contentDetails={"duration": "PT9M54S"})
+        self.fake.video["snippet"].update(tags=sorted(tags), description="x" * 2744,
+                                          thumbnails=sizes("reissued", False, video_id))
+        self.fake.captions[0]["snippet"]["videoId"] = video_id
+        self.fake.captions.insert(0, {"id": "auto", "snippet": {"trackKind": "asr", "language": "en", "status": "serving"}})
+        done = self.state()
+        done["video"]["id"] = video_id
+        done["thumbnail"] = {"items": [sizes("at-set", False, video_id)]}  # 历史回执无本地 SHA
+        state = self.write("secrets/state-e.json", json.dumps({"long": done}))
+        before = state.read_bytes()
+        with mock.patch.object(upload.subprocess, "check_output", return_value=b"593.017"):
+            code, out = self.run_cli("--verify", "--private-only", "--json")
+        self.assertEqual(code, 0, out)
+        result = json.loads(out)
+        self.assertTrue(result["ok"])
+        self.assertFalse(result["duration_pending"])
+        self.assertEqual(result["videos"][0]["failed_checks"], [])
+        self.assertIn("5 档", result["videos"][0]["thumbnail_detail"])
+        self.assertFalse(result["videos"][0]["thumbnail_pixels_verified"])
+        self.assertNotIn("sqp=", out)
+        self.assertEqual([p for p, _ in self.fake.reads], ["/channels", "/videos", "/captions"])
+        self.assertEqual((self.fake.writes, self.manifest.read_text(), state.read_bytes()), ([], original, before))
+
+    def test_verify_selects_saved_standard_caption_not_first_match(self):
+        track = self.fake.captions[0]
+        self.fake.captions.insert(0, {"id": "other", "snippet": dict(track["snippet"], trackKind="forced")})
+        track["snippet"].update(language="EN", name=" ")
+        self.assertEqual(self.run_cli("--verify")[0], 0)
+        for name, value in (("name", "edited"), ("videoId", "other"), ("trackKind", "asr"), ("status", "syncing")):
+            with mock.patch.dict(track["snippet"], {name: value}):
+                self.assertEqual(self.run_cli("--verify")[0], 1, name)
 
     def test_processing_duration_report(self):
         for value in (None, "", "PT0S", "P0D"):
@@ -412,7 +457,7 @@ class VerifyTest(CliCase):
 
 
 class VerifyThumbnailTest(CliCase):
-    """--verify 看封面换上了没有：Shorts 换完多一档 shortsAspectRatio，各档地址是换封面时回的那套。"""
+    """--verify 核对换封面回执与回读档位，不依赖临时签名。"""
 
     def setUp(self):
         super().setUp()
@@ -423,8 +468,7 @@ class VerifyThumbnailTest(CliCase):
                       "snippet": {"thumbnails": sizes("auto-at-insert", shorts=False)}},
             "thumbnail": {"items": [sizes("new", shorts=True)]}}}))
         self.fake.status = {"privacyStatus": "private", "publishAt": "2099-01-01T00:00:00Z", "license": "youtube",
-                            "embeddable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}
-        self.fake.status["uploadStatus"] = "uploaded"
+                            "embeddable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "uploaded"}
         self.fake.video = {"processingDetails": {"processingStatus": "processing"},
                            "paidProductPlacementDetails": {"hasPaidProductPlacement": False}, "snippet": {
             "channelId": CHANNEL, "title": "t", "description": "d", "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}}
@@ -436,24 +480,53 @@ class VerifyThumbnailTest(CliCase):
     def test_new_cover_with_shorts_size_passes(self):
         code, out = self.verify_with(sizes("new", shorts=True))
         self.assertEqual(code, 0, out)
-        self.assertIn("已换上  缩略图 t.png：4 档地址都和换封面时回的一样（shortsAspectRatio 1080×1920）", out)
+        self.assertIn("4 档", out)
+        self.assertIn("shortsAspectRatio 1080×1920", out)
 
     def test_auto_frame_still_showing_fails(self):
         # 自动截帧的地址也会变（签名随时间换），照样不算换上
         code, out = self.verify_with(sizes("auto-later", shorts=False))
         self.assertEqual(code, 1, out)
-        self.assertIn("没换上  缩略图 t.png：回读少了 shortsAspectRatio（没有 shortsAspectRatio）", out)
+        self.assertIn("未确认  缩略图 t.png：回读少了 shortsAspectRatio（没有 shortsAspectRatio）", out)
 
-    def test_other_address_while_private_fails(self):
+    def test_private_signature_rotation_is_not_a_failure(self):
         code, out = self.verify_with(sizes("other", shorts=True))
-        self.assertEqual(code, 1, out)
-        self.assertIn("没换上  缩略图 t.png：default、high、medium、shortsAspectRatio 的地址和换封面时回的不一样", out)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("sqp=", out)
+
+    def test_missing_invalid_or_numbered_automatic_thumbnails_fail(self):
+        for value in ({}, {"url": " "}, {"url": "not-a-url"}, {"url": "https://i.ytimg.com"},
+                      {"url": "https://i.ytimg.com/vi/other/hqdefault.jpg"},
+                      {"url": "https://i.ytimg.com/vi/vid1/hq2.jpg?sqp=rotated"},
+                      {"url": "https://i.ytimg.com/vi/vid1/hqdefault.jpg", "width": 0}):
+            with self.subTest(value=value):
+                self.assertEqual(self.verify_with(dict(sizes("new", True), high=value))[0], 1)
+        for thumb in ({}, None, {"items": []}, {"items": [{}]}, {"items": [{"default": sizes("new", True)["default"]}]},
+                      {"items": [sizes("new", True)], "error": {"code": 403}},
+                      {"items": [sizes("new", True)], "status": "failed"},
+                      {"items": [sizes("new", True)], "videoId": "another"}):
+            with self.subTest(thumb=thumb):
+                self.write("secrets/state-e.json", json.dumps({"long": dict(self.state(), thumbnail=thumb)}))
+                self.assertEqual(self.verify_with(sizes("new", True))[0], 1)
+
+    def test_new_upload_binds_cover_bytes_to_video(self):
+        (self.root / "secrets/state-e.json").unlink()
+        self.assertEqual(self.run_cli()[0], 0)
+        receipt = self.state()["thumbnail"]
+        self.assertEqual(receipt["videoId"], "vid1")
+        self.assertEqual(receipt["sha256"], hashlib.sha256(b"png").hexdigest())
+        self.fake.writes.clear()
+        self.assertEqual(self.verify_with(sizes("rotated", False))[0], 0)
+        self.write("media/t.png", b"replaced")
+        self.assertEqual(self.verify_with(sizes("rotated", False))[0], 1)
+        self.assertEqual(self.fake.writes, [])
 
     def test_after_publishing_only_the_sizes_are_checked(self):
         self.fake.status["privacyStatus"] = "public"
         self.fake.status.pop("publishAt")
         code, out = self.verify_with(sizes("public", shorts=True))
-        self.assertIn("已换上  缩略图 t.png：4 档都在，已不是私享，地址不再比（shortsAspectRatio 1080×1920）", out)
+        self.assertEqual(code, 1)  # 隐私与排期仍然失败
+        self.assertIn("4 档", out)
 
     def test_no_thumbnails_set_record_fails(self):
         state = json.loads((self.root / "secrets/state-e.json").read_text())
@@ -461,7 +534,7 @@ class VerifyThumbnailTest(CliCase):
         self.write("secrets/state-e.json", json.dumps(state))
         code, out = self.verify_with(sizes("new", shorts=True))
         self.assertEqual(code, 1, out)
-        self.assertIn("没换上  缩略图 t.png：上传状态里没有 thumbnails.set 的记录", out)
+        self.assertIn("未确认  缩略图 t.png：上传状态里没有 thumbnails.set 的记录", out)
 
 
 if __name__ == "__main__":

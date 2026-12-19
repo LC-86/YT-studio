@@ -150,7 +150,11 @@ $F publish "$S" --confirm "$SHA" --reconcile-existing --json
 
 预演不联网、不改文件或数据库；若 SQLite 有尚未合并的 WAL，稍后再试。正式补记只调用 `upload.py --verify --private-only --media-root … --json`（授权换票后，YouTube Data API 只有 GET）。回读频道、视频 ID、纯私享、清单、封面和字幕全部一致，才原子写入 `PRIVATE`、`publish_video_id` 与 `private_reconciliations` 审计。即使 L4 或已 `approved` 也不选档、不排期。已是同一视频的 `PRIVATE` 可重复回读，不重复记账；已排期、已公开或 ID 冲突拒绝。普通 `publish` 会复用已有视频断点，但可能补传缺失的封面或字幕；只核验时务必加 `--reconcile-existing`。
 
-比对只在内存中统一描述换行、去掉描述末尾空白及标题和每个标签两端空白；标签保留顺序和大小写。具体时长按 `ffprobe` 读取本地成片，允许相差 1 秒。仅上传处理中且时长暂缺或为零时允许 `duration_pending: true`，请稍后重复上面的正式补记命令复核；审计保留首次补记时的标记。处理失败、被拒、删除、终止或时长超差均不放行。
+比对只在内存中统一描述换行、去掉描述末尾空白及标题和每个标签两端空白。YouTube 处理后可能重排标签；忽略顺序和大小写，但保留重复次数、拼写、内部空格及标点。字幕按回执 ID 核验同视频、同语言、同名且已就绪的正式轨，自动字幕不算。
+
+封面核对 `thumbnails.set` 成功回执和回读档位，包括高清或竖版档、有效地址及可识别的视频归属，拒绝指定的自动截帧。签名 URL 重发不算换图。新上传另核对实际发送字节的 SHA-256 与本地封面；旧回执不补造摘要。`upload.py --verify --json` 的 `thumbnail_detail` 说明依据。验证不请求图床，`thumbnail_pixels_verified: false` 表示未比对线上像素，无法仅凭回执排除同档位的后续手动换图。
+
+具体时长按 `ffprobe` 读取本地成片，允许相差 1 秒。仅上传处理中且时长暂缺或为零时允许 `duration_pending: true`，请稍后重复上面的正式补记命令复核；审计保留首次补记时的标记。处理失败、被拒、删除、终止或时长超差均不放行。
 
 ### 正常上传和排期的校验
 

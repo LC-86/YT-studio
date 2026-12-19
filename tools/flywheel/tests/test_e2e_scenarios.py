@@ -185,13 +185,15 @@ class Scenarios(youtube.CliCase):
         self.call('gate', 'run', SLUG, 'G_TOKEN')
         video = self.manifest_data['videos'][0]
         video['description'] = 'x' * 2744 + '\n'
+        video['tags'] = ['GPT-Live 1.2', 'ChatGPT live video', 'AI for beginners']
         self.manifest.write_text(json.dumps(self.manifest_data))
         self.fake.video_id = 'GWIRYc-SoLs'
         self.fake.video.pop('contentDetails')
         self.fake.video['processingDetails'] = dict(processingStatus='processing')
         self.fake.status['uploadStatus'] = 'uploaded'
         self.call('publish', SLUG, '--confirm', self.sha, code=1)  # 回读正文仍为 d
-        self.fake.video['snippet']['description'] = video['description'].rstrip()
+        self.fake.video['snippet'].update(description=video['description'].rstrip(), tags=video['tags'],
+                                          thumbnails=youtube.sizes('new', False, self.fake.video_id))
         self.assertEqual(self.sql('SELECT phase,publish_video_id FROM episodes'),
                          [dict(phase='READY_PRIVATE', publish_video_id=None)])
         self.fake.writes.clear()
@@ -274,6 +276,14 @@ class Scenarios(youtube.CliCase):
             self.call(*cmd, code=1)
         self.assertEqual(self.snapshot()[0], before[0])
         self.fake.video['contentDetails'] = dict(duration='PT15S')
+        self.fake.status['uploadStatus'] = 'processed'
+        self.fake.video['processingDetails'] = dict(processingStatus='succeeded', thumbnailsAvailability='available')
+        snippet = self.fake.video['snippet']
+        snippet.update(tags=sorted(snippet['tags']), thumbnails=youtube.sizes('reissued', False, self.fake.video_id))
+        incomplete = dict(snippet['thumbnails'])
+        del incomplete['maxres']
+        with patch.dict(snippet, thumbnails=incomplete):
+            self.assertIn('thumbnail', self.call(*cmd, code=1)['error'])
         invoke = gateway.invoke
         def change_state(*args):
             result = invoke(*args)

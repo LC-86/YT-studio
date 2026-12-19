@@ -199,11 +199,12 @@ def verify(manifest: dict, state_path: Path, media_root: Path | None = None, *, 
             if not matched:
                 failed.append(name)
             say(f"{'一致' if matched else '不一致'}  {name}" + ("" if matched else f"：清单 {want!r}，回读 {have!r}"))
-        thumb = mf.thumbnail_check(video, got, done)
+        thumb = mf.thumbnail_check(video, got, done, media_root)
         if thumb:
             if not thumb[0]:
                 failed.append("thumbnail")
-            say(f"{'已换上' if thumb[0] else '没换上'}  缩略图 {video['thumbnail']}：{thumb[1]}")
+            report.update(thumbnail_detail=thumb[1], thumbnail_pixels_verified=False)
+            say(f"{'回执通过' if thumb[0] else '未确认'}  缩略图 {video['thumbnail']}：{thumb[1]}")
         status = got["status"]
         say(f"uploadStatus={status.get('uploadStatus')} privacyStatus={status.get('privacyStatus')}"
             f" publishAt={mf.bj_time(status.get('publishAt'))}")
@@ -218,11 +219,16 @@ def verify(manifest: dict, state_path: Path, media_root: Path | None = None, *, 
         say(f"duration_status={duration}：{detail}")
         if video.get("captions"):
             tracks = api.get("captions", part="snippet", videoId=video_id)["items"]
-            track = mf.caption_exists(video, tracks)
-            if (not track or not track.get("id") or track["snippet"].get("trackKind") != "standard"
-                    or track["snippet"].get("status") != "serving" or track["snippet"].get("isDraft")
-                    or track["snippet"].get("videoId") != video_id
-                    or track.get("id") != done.get("captions", {}).get("id")):
+            # 处理完成后可能多出自动轨或同语言轨，按上传回执 ID 找，不取首条同名轨。
+            saved_id = done.get("captions", {}).get("id")
+            caption = next((t["snippet"] for t in tracks if saved_id and t.get("id") == saved_id), {})
+            want = video["captions"]
+            language, name = caption.get("language"), caption.get("name", "")
+            if (caption.get("trackKind") != "standard" or caption.get("status") != "serving"
+                    or caption.get("isDraft", False) is not False or caption.get("failureReason")
+                    or caption.get("videoId") != video_id or not isinstance(language, str)
+                    or language.lower() != want["language"].lower()
+                    or not isinstance(name, str) or name.strip() != want["name"].strip()):
                 failed.append("captions")
                 say("字幕回读与上传记录不符或未就绪")
             say("字幕轨：" + json.dumps(
