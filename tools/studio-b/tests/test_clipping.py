@@ -1,4 +1,7 @@
+import base64
 import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 import os
 import re
@@ -122,37 +125,218 @@ def test_disabled(tmp_path,monkeypatch):
         assert exc.value.exit_code == 12
 
 
-def test_syndication(tmp_path):
-    # Replace only the public HTTP response. Exercise actual rendering and Range in Chromium.
+EMBED = '''<article style="width:400px;height:1100px">
+    <a href="https://twitter.com/guest">Guest Name</a>
+    <a href="https://twitter.com/guest">@guest</a>
+    <div data-testid="tweetText">Exact <b>words</b></div>
+    <time datetime="2026-01-01">Jan 1</time>
+    <div data-testid="tweetPhoto"></div></article>
+    <script>setTimeout(()=>document.querySelector('[data-testid=tweetPhoto]').innerHTML=
+      '<img src="/media.svg">',180)</script>'''
+GATE = '<title>Just a moment...</title><main><p>Verify you are human</p></main>'
+
+
+def test_embed_and_web_offline(tmp_path):
+    # Only the test transport can access loopback. Neither specs nor production
+    # code have a test URL switch that could defeat the network policy.
     before = processes()
-    script = """
+    fixtures = {
+        'embed': (200, EMBED), 'deleted': (200, 'This post is unavailable.'),
+        'forbidden': (403, 'Forbidden'), 'broken': (200, EMBED.replace('/media.svg', '/bad')),
+        'short': (200, EMBED.replace('Exact', 'Other')),
+        'long': (200, EMBED.replace('Exact', 'Other').replace('</time>', '</time>Show more')),
+        'quote': (200, EMBED.replace('Exact', 'Other').replace('</time>', '</time><blockquote>Show more</blockquote>')),
+        'gate': (403, GATE), 'captcha': (200, '<main><p class="cf-turnstile">Exact words</p></main>'),
+        'header': (403, 'Forbidden'), 'article': (200, ARTICLE),
+        'heading': (200, '<main><h1 style="font:48px/38px sans-serif">Exact words</h1></main>'),
+        'hn': (200, '<table><tr class="athing"><td>Exact words</td></tr></table>'),
+    }
+
+    class Mock(BaseHTTPRequestHandler):
+        def do_GET(self):
+            key = self.path[1:]
+            status, body = fixtures.get(key, (404, ''))
+            if key == 'media.svg':
+                status, body = 200, '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="16"/>'
+            self.send_response(status)
+            self.send_header('Content-Type', 'image/svg+xml' if key == 'media.svg' else 'text/html')
+            if key == 'header':
+                self.send_header('cf-mitigated', 'challenge')
+            self.end_headers()
+            self.wfile.write(body.encode())
+
+        def log_message(self, *args):
+            pass
+
+    script = '''
     const {capture} = require('./src/clipping/capture.cjs');
     const {chromium} = require('../review-desk/node_modules/playwright');
+    const {base,cases} = JSON.parse(require('fs').readFileSync(0,'utf8'));
     (async()=>{
       const browser = await chromium.launch({headless:true,args:['--use-mock-keychain']});
       try {
-        const page = await browser.newPage();
-        const output=[];
-        for (const post of [{status:403},{text:''},{tombstone:true},{note_tweet:{}},
-          {quoted_tweet:{text:'short',note_tweet:{}}},{photos:[{url:'data:image/png,bad'}]},
-          {thread_depth:2},{},{text:'needle',note_tweet:{},user:{screen_name:'guest'}}]) {
-          Object.defineProperty(page,'request',{configurable:true,value:{get:async()=>({
-            status:()=>post.status||200,json:async()=>({text:'short',...post})})}});
-          try {
-            const result=await capture(page,{kind:'x_post',url:'https://x.com/a/status/123',
-                claims:{C01:'needle'},thread_depth:post.thread_depth});
-            output.push(result.masks.length>0);
-          } catch(e){output.push(e.message)}
+        const out={};
+        for (const [key,spec] of Object.entries(cases)) {
+          const page = await browser.newPage({deviceScaleFactor:2});
+          const seen=[];
+          const request = page.request;
+          Object.defineProperty(page,'request',{value:{get(url){seen.push(url);throw Error('unexpected API')}}});
+          await page.route('**/*', async route=>{
+            const url = route.request().url();
+            seen.push(url);
+            const path = route.request().isNavigationRequest() ? '/'+key : new URL(url).pathname;
+            await route.fulfill({response:await request.get(base+path)});
+          });
+          try {out[key]={seen,data:await capture(page,spec)}}
+          catch(e){out[key]={seen,error:e.message}}
+          finally {await page.close()}
         }
-        console.log(JSON.stringify(output));
+        console.log(JSON.stringify(out));
       } finally {await browser.close()}
     })()
-    """
-    result = subprocess.check_output(['node','-e',script],cwd=ROOT,text=True,
-        env=dict(os.environ,TMPDIR=str(tmp_path),
-                 PLAYWRIGHT_BROWSERS_PATH='/Volumes/MySSD/80-Runtime/dev-cache/playwright'))
-    assert json.loads(result) == [clipping.BLOCKED]*7+['E_CLIP_BOX_NOT_FOUND',True]
+    '''
+    web = dict(kind='article',url='https://example.invalid/story?secret=hide',claims={'C01':'Exact words'})
+    cases = {k: dict(POST, claims=web['claims']) for k in ('embed','deleted','broken','short','long','quote')}
+    cases.update({k:web for k in ('gate','captcha','forbidden','header','article','heading')})
+    cases['hn'] = dict(web,url='https://news.ycombinator.com/')
+    fixtures['thread'] = fixtures['embed']
+    cases['thread'] = dict(cases['embed'],thread_depth=2)
+    with ThreadingHTTPServer(('127.0.0.1',0),Mock) as server:
+        thread = threading.Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        try:
+            output = subprocess.check_output(['node','-e',script],cwd=ROOT,text=True,
+                input=json.dumps(dict(base=f'http://127.0.0.1:{server.server_port}',cases=cases)),
+                env=dict(os.environ,TMPDIR=str(tmp_path),
+                         PLAYWRIGHT_BROWSERS_PATH='/Volumes/MySSD/80-Runtime/dev-cache/playwright'))
+        finally:
+            server.shutdown()
+            thread.join()
+    out = json.loads(output)
     assert not processes()-before
+    assert 'cdn.syndication.twimg.com' not in output
+    assert out['embed']['seen'] == [
+        'https://platform.twitter.com/embed/Tweet.html?id=123&lang=en&theme=light&dnt=true',
+        'https://platform.twitter.com/media.svg']
+    post = out['embed']['data']
+    assert (post['author'],post['text'],post['created_at']) == ('guest','Exact words','2026-01-01')
+    assert post['masks'] and not post['truncated']
+    with Image.open(io.BytesIO(base64.b64decode(post['png']))) as image:
+        assert image.size == (800,2200)
+    assert 'unavailable' in out['deleted']['error']
+    assert 'image failed' in out['broken']['error']
+    assert out['short']['error'] == 'E_CLIP_BOX_NOT_FOUND'
+    for key in ('long','quote','thread','forbidden'):
+        assert out[key]['error'] == clipping.BLOCKED
+    for key in ('article','hn','embed','heading'):
+        assert out[key]['data']['boxes'][0]['claim_id'] == 'C01'
+    heading = out['heading']['data']
+    assert heading['text'] == 'Exact words'
+    assert all(0 <= b['y'] < b['y']+b['h'] <= 38 for b in heading['boxes'])
+    for key in ('gate','captcha','header'):
+        assert out[key]['seen'] == [web['url']]
+        error = out[key]['error']
+        assert error.startswith('E_CLIP_ANTIBOT_CHALLENGE: https://example.invalid/story ')
+        assert 'local_capture' in error and 'secret' not in error
+
+
+def test_ego_cli_contract(tmp_path,monkeypatch):
+    # Fake only the ego executable/transport. The script sent over stdin still
+    # runs the real capturePage, DOM measurement and cleanup rounds offline.
+    cli = tmp_path/'ego-browser'
+    cli.write_text('''#!/usr/bin/env node
+    const fs = require('node:fs');
+    const {chromium} = require(process.cwd()+'/../review-desk/node_modules/playwright');
+    const log = event=>fs.appendFileSync(process.env.CLIP_LOG,event+'\\n');
+    const AsyncFunction = (async()=>{}).constructor;
+    let browser;
+    async function createTaskSpace(name) {
+      log('start '+name);
+      browser = await chromium.launch({headless:true,args:['--use-mock-keychain']});
+      const page = await browser.newPage({deviceScaleFactor:1});
+      const cdp = await page.context().newCDPSession(page);
+      let started = false;
+      return {page(label){
+        log(label);
+        return {
+          async events(){
+            if (!started) return [];
+            started = false;
+            return [{method:'Page.frameNavigated',params:{frame:{}}}];
+          },
+          async evaluate(fn,arg){
+            if (typeof arg !== 'string') return page.evaluate(fn,arg);
+            started = true;
+            log('navigate');
+            await page.setContent(process.env.CLIP_BODY);
+          },
+          async cdp(method,args){
+            if (method==='Page.captureScreenshot') {log('screenshot');return cdp.send(method,args)}
+          }
+        }
+      }};
+    }
+    async function useTaskSpace(name) {
+      return {finish:async({keep})=>log('close '+name+' '+JSON.stringify(keep))};
+    }
+    if (process.argv[2] !== 'nodejs') process.exit(2);
+    const run = new AsyncFunction('createTaskSpace','useTaskSpace',fs.readFileSync(0,'utf8'));
+    run(createTaskSpace,useTaskSpace).finally(async()=>{if(browser)await browser.close()});
+    ''')
+    cli.chmod(0o700)
+    log = tmp_path/'events'
+    monkeypatch.setenv('PATH',str(tmp_path)+os.pathsep+os.environ['PATH'])
+    monkeypatch.setenv('CLIP_LOG',str(log))
+    monkeypatch.delenv('CI',raising=False)
+    spec = dict(POST,kind='article',url='https://example.invalid/story',selector='article',
+                claims={'C01':'Exact words'})
+    def check_closed(expected):
+        events = log.read_text().splitlines()
+        name = events[0].removeprefix('start ')
+        assert events == ['start '+name,'p1','navigate',*expected,'close '+name+' []']
+        log.unlink()
+
+    monkeypatch.setenv('CLIP_BODY',ARTICLE)
+    clip = clipping.generate(tmp_path,[spec])['clips'][0]
+    assert clip['capture_method'] == 'ego_browser_public'
+    assert clip['width'] == 800 and clip['masked_regions'] and clip['highlight_boxes']
+    check_closed(['screenshot'])
+    monkeypatch.setenv('CLIP_BODY',GATE)
+    with pytest.raises(clipping.ClipError,match='^E_CLIP_ANTIBOT_CHALLENGE:'):
+        clipping.generate(tmp_path,[spec])
+    check_closed([])
+    monkeypatch.setenv('CI','1')
+    with pytest.raises(clipping.ClipError,match='E_CLIP_EGO_UNAVAILABLE'):
+        clipping.generate(tmp_path,[dict(spec,web_backend='ego-browser')])
+    assert not log.exists()
+
+
+def test_local_capture(tmp_path,monkeypatch):
+    monkeypatch.setattr(clipping,'_public',lambda *a,**kw:pytest.fail('manual capture used network'))
+    Image.new('RGB',(480,320),'white').save(tmp_path/'source.png')
+    rect = dict(x=4,y=10,w=32,h=70)
+    local = dict(png='source.png',boxes=[dict(rect,claim_id='C01')],masks=[rect],privacy_masked=True)
+    spec = dict(POST,kind='article',claims={'C01':'Exact words'},local_capture=local)
+    with pytest.raises(clipping.ClipError,match='E_CLIP_PRIVACY_UNMASKED'):
+        clipping.generate(tmp_path,[spec])
+    assert not (tmp_path/'clip_manifest.json').exists()
+    png = tmp_path/'browser-CL03.png'
+    approval = dict(episode_slug=tmp_path.name,clip_id='CL03',revision=1,reviewer='Leo',
+                    approved_at='2026-12-14T09:00:00+08:00',png_sha256=hashlib.sha256(png.read_bytes()).hexdigest())
+    clip = clipping.generate(tmp_path,[spec],approvals=[approval],revision=1)['clips'][0]
+    assert clip['capture_method'] == 'local_capture' and clip['needs_manual_privacy_review']
+    box = clip['highlight_boxes'][0]
+    assert (box['x'],box['y'],box['w'],box['h']) == (44,134,32,70)
+    with Image.open(png) as image:
+        assert image.getpixel((44,134)) == (137,150,165)
+    (tmp_path/'fake.png').write_bytes(b'not png')
+    (tmp_path/'link.png').symlink_to(tmp_path/'source.png')
+    for update in (dict(png='../source.png'),dict(png='fake.png'),dict(png='link.png'),
+                   dict(masks=[dict(rect,x=-1)]),dict(boxes=[dict(rect,w=999,claim_id='C01')])):
+        with pytest.raises(clipping.ClipError,match='E_CLIP_LOCAL_IMAGE_INVALID'):
+            clipping.generate(tmp_path,[dict(spec,local_capture=dict(local,**update))])
+    with pytest.raises(clipping.ClipError,match='E_CLIP_BOX_NOT_FOUND'):
+        clipping.generate(tmp_path,[dict(spec,local_capture=dict(local,boxes=[]))])
 
 
 def test_adapter_gate_and_cleanup(monkeypatch,tmp_path):
@@ -174,7 +358,8 @@ def test_adapter_gate_and_cleanup(monkeypatch,tmp_path):
         raise clipping.ClipError(spec['error'])
 
     monkeypatch.setattr(clipping,'_public',fake)
-    for kind,error in [('article',clipping.BLOCKED),('x_post','E_CLIP_BOX_NOT_FOUND')]:
+    for kind,error in [('article',clipping.BLOCKED),('x_post','E_CLIP_BOX_NOT_FOUND'),
+                       ('x_post','E_CLIP_ANTIBOT_CHALLENGE: https://x.com/a/status/123 HTTP 403')]:
         with pytest.raises(clipping.ClipError):
             clipping.generate(tmp_path,[dict(POST,kind=kind,error=error)],
                               allow_logged_in_ego_fallback=True,ego_adapter=adapter)

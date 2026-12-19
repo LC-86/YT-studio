@@ -92,7 +92,9 @@
 | `E_FACTCHECK_MISSING_ILLUSTRATION_LABEL` | `11` | B4/B5 | 终端/模拟界面素材未标 `illustration_labeled=true` 或画面无 `Illustration` 标识 |
 | `E_FACTCHECK_NO_COUNTEREXAMPLE` | `11` | B4 | `counterexamples[]` 为空（未记录反例检索或未显式记录零反例） |
 | `E_FACTCHECK_SAME_MODEL` | `11` | B4 | L5 隔离失败：写稿与审稿模型同族或同会话、`critic.json` 缺字段、缺可信派发记录或回执的 `critic_task_id` / `revision` 与派发记录不符、回执 `critic_report.json` 不符 schema、`script_sha256` 与当前 `voiceover.txt` 不一致，或 `verdict != "pass"`；独立入口 `python -m src.factcheck` 缺 `revision`、缺 `critic_dispatch.json` 或缺 SQLite 派发记录同样命中 |
-| `E_CLIP_TRUNCATED_OR_BLOCKED` | `12` | B5 | 无登录 X 卡片命中长帖截断/403/空正文/图片未加载且未开启 `ego-browser` 兜底 |
+| `E_CLIP_TRUNCATED_OR_BLOCKED` | `12` | B5 | X 卡片缺失、原句被截断、图片未加载或普通 HTTP 拒绝 |
+| `E_CLIP_ANTIBOT_CHALLENGE` | `12` | B5 | 人机验证，立即停止；错误含去掉查询参数的来源 URL。人工截图走 `local_capture`，不得切换后端重试 |
+| `E_CLIP_LOCAL_IMAGE_INVALID` | `12` | B5 | 本地 PNG、来源或像素坐标不合法 |
 | `E_CLIP_PRIVACY_UNMASKED` | `12` | B5 | 含非公开人物头像/账号的剪报未执行遮盖（`privacy_masked=false`），且 SQLite `privacy_approvals` 中没有与当前 `episode_slug` + `clip_id` + `png_sha256` 匹配的独立审批记录（清单内自报批准标记一律无效） |
 | `E_CLIP_NAMING_INVALID` | `12` | B5 | 浏览器/终端剪报文件名不含 `browser`/`terminal`（无法触发现役 `material.py` 三灯检） |
 | `E_CLIP_BOX_NOT_FOUND` | `12` | B5 | DOM 内无法定位目标 `claim_id` 对应原句的 `Range.getClientRects()` 像素框 |
@@ -551,7 +553,7 @@ B4 `src/factcheck/` 执行「五锁红灯」校验后输出 JSON 须包含：
 | `clips[].clip_id` | `string` | 是 | 唯一剪报 ID，正则 `^CL[0-9]{2,3}$`（如 `"CL01"`） |
 | `clips[].source_id` | `string` | 是 | 对应 `studio_b.evidence.v1` 中的 `source_id`（终端示意可用对应来源或 `"ILLUSTRATION"`） |
 | `clips[].kind` | `string` | 是 | 枚举：`"article"` \| `"x_post"` \| `"github"` \| `"terminal_illustration"` |
-| `clips[].capture_method` | `string` | 是 | 枚举：`"playwright_public"` \| `"playwright_syndication"` \| `"playwright_embed"` \| `"ego_logged_in_fallback"` \| `"synthetic_terminal"` |
+| `clips[].capture_method` | `string` | 是 | 枚举：`"playwright_public"` \| `"playwright_syndication"` \| `"playwright_embed"` \| `"ego_browser_public"` \| `"local_capture"` \| `"ego_logged_in_fallback"` \| `"synthetic_terminal"` |
 | `clips[].png_path` | `string` | 是 | PNG 绝对路径。**命名硬约束**：`article`/`x_post`/`github` 文件名须含 `browser`（如 `browser-CL01-x-post.png`），`terminal_illustration` 须含 `terminal`（如 `terminal-CL03-demo.png`），以确保命中 `material.py` 的 `browser\|terminal` 红黄绿三灯自动校验 |
 | `clips[].width` | `integer` | 是 | PNG 实际物理像素宽度（`> 0`） |
 | `clips[].height` | `integer` | 是 | PNG 实际物理像素高度（`> 0`） |
@@ -575,14 +577,21 @@ B4 `src/factcheck/` 执行「五锁红灯」校验后输出 JSON 须包含：
 #### 4.3.2 探路 ① 固化规则（B5 直接照办）
 
 1. **macOS 无头启动红线**：所有 Playwright 启动必须硬编码 `chromium.launch({ headless: true, args: ['--use-mock-keychain'] })`，不加载个人 Profile，退出必须 `browser.close()` 保证零残留进程。
-2. **X 卡片首选链路**：**严禁直接匿名抓 `https://x.com/<user>/status/<id>`（实测全返 HTTP 403）**；首选 `https://cdn.syndication.twimg.com/tweet-result?id=<id>&token=a`（本地洁净 HTML 渲染，无底部回复/关注噪点且结构化隔离 `parent`）或 `https://platform.twitter.com/embed/Tweet.html?id=<id>&dnt=true&theme=light`（隐藏冗余底栏）。
+2. **X 卡片**：仅用 `https://platform.twitter.com/embed/Tweet.html?id=<id>&lang=en&theme=light&dnt=true` 官方嵌入页，检查正文、作者、时间及媒体后按 `article` 裁切。`playwright_syndication` 仅兼容历史清单。
 3. **切入已登录 `ego-browser` 只读裁图兜底的 5 项精确触发条件**（仅当 `allow_logged_in_ego_fallback == true` 时允许调用，截完必须立即关闭浏览器，且严禁 `scrollIntoView({block:"start"})`）：
-   - ① Syndication 返回非 `200` / 空 / `tombstone`，或 embed 超时未渲染 `article`；
+   - ① embed 不可用、帖子已删、正文为空或超时未渲染 `article`（人机挑战除外）；
    - ② 主帖含 `note_tweet`（或 embed 出现 `Show more`）**且**目标 `claim_id` 原句落在 280 字截断点之后导致 DOM 查不到；
    - ③ 引用帖（`quoted_tweet`）被截断且目标 `claim_id` 原句位于引用帖被截断尾段；
    - ④ 任一必需配图 `<img>` 未完成加载（`!complete || naturalWidth === 0`）；
-   - ⑤ 需要展示多层 Thread 上下文而 `syndication` 仅含单层 `parent`。
+   - ⑤ 需要展示多层 Thread 上下文而 embed 只展示单层。
    - 若 `allow_logged_in_ego_fallback == false` 且命中上述条件，B5 立即返回 `E_CLIP_TRUNCATED_OR_BLOCKED`（退出码 `12`）。
+
+4. **公开网页**：`clips.json` 的 `article` / `github` 可填 `web_backend`，或运行 `python -m src.clipping OUTPUT --web-backend auto < clips.json`。`auto` 在非 CI 优先使用 `ego-browser` 独立任务页，只读打开公开 URL，结束关闭该任务页；不可用且尚未导航时才选 `playwright`。也可明确指定 `ego-browser`（CI 禁用）或 `playwright`。所有路径识别到人机验证立即停止，不等待、不解题、不自动切换渠道，不使用已登录 X 兜底。
+5. **人工截图**：保留 `url`、`kind`、`claims`、`clip_id`、`source_id`。把未加框的静态 PNG 放在清单输出目录（非链接，≤32 MiB、≤3200 万像素），在该条目加：
+   ```json
+   {"local_capture":{"png":"source.png","boxes":[{"claim_id":"C01","x":80,"y":54,"w":160,"h":40}],"masks":[{"x":2,"y":2,"w":52,"h":52}]}}
+   ```
+   坐标均为原图物理像素。每条引语必须有框；`masks` 需覆盖非公开身份。通过同一套加框和遮盖后，因没有 DOM 扫描，**首次会生成 `browser-CL01.png` 并停在 `E_CLIP_PRIVACY_UNMASKED`**。人工核验成图和引语，独立执行 `bin/studio-b approve-privacy <slug> CL01 --revision <版本> --png <成图绝对路径> --reviewer <复核人>`，再由编排器重跑；换图须重新审批。命令行单独生成不读取审批库。
 
 #### 4.3.3 样例 JSON
 
@@ -597,7 +606,7 @@ B4 `src/factcheck/` 执行「五锁红灯」校验后输出 JSON 须包含：
       "clip_id": "CL01",
       "source_id": "S02",
       "kind": "x_post",
-      "capture_method": "playwright_syndication",
+      "capture_method": "playwright_embed",
       "png_path": "/Volumes/MySSD/10-Projects/apps/YT-studio/worktrees/ep13-mcp-tool-bloat/channels/raychui/episodes/ep13-mcp-tool-bloat/assets/browser-CL01-artificialanlys.png",
       "width": 1160,
       "height": 1814,

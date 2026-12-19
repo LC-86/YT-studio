@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 from src.paths import RUNTIME, check_root
 BLOCKED = 'E_CLIP_TRUNCATED_OR_BLOCKED'
 METHODS = dict(article='playwright_public', github='playwright_public',
-               x_post='playwright_syndication', terminal_illustration='synthetic_terminal')
+               x_post='playwright_embed', terminal_illustration='synthetic_terminal')
 
 
 class ClipError(Exception):
@@ -97,6 +97,17 @@ def _public(spec, directory, *, timeout=60, root=None):
                     time.sleep(min(.05, remaining))
             except BaseException:
                 _kill_capture(proc)
+                # A stopped Node group cannot run the ego CLI's second (close)
+                # round. Only touch a space created in this private invocation.
+                for marker in Path(tmp).glob('clip-*/space'):
+                    name = marker.read_text()
+                    if re.fullmatch(r'studio-b-[0-9a-f-]{36}', name):
+                        script = f'const t=await useTaskSpace("{name}"); await t.finish({{keep:[]}});'
+                        try:
+                            subprocess.run(['ego-browser', 'nodejs'], input=script.encode(), env=env,
+                                           capture_output=True, timeout=8, check=True)
+                        except (OSError, subprocess.SubprocessError) as exc:
+                            raise ClipError(f'E_CLIP_EGO_CLEANUP: {name}') from exc
                 raise
             if proc.returncode:
                 stderr.seek(0)
@@ -180,6 +191,44 @@ def preview(clip):
     return dest
 
 
+def _local_capture(spec, directory):
+    """Import an operator's unframed PNG. Input coordinates are physical pixels."""
+    local = spec['local_capture']
+    try:
+        url = urlsplit(spec['url'])
+        if (spec['kind'] == 'terminal_illustration' or url.scheme not in ('http','https')
+                or not url.hostname or url.username or url.password):
+            raise ValueError('expected a public web source')
+        name = local['png']
+        if not re.fullmatch(r'[\w.-]+\.png', name) or name.startswith(('browser-', 'preview-')):
+            raise ValueError('expected a source PNG filename')
+        path = directory / name
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024**2:
+            raise ValueError('invalid PNG source')
+        raw = path.read_bytes()
+        with Image.open(io.BytesIO(raw), formats=['PNG']) as image:
+            if image.width * image.height > 32_000_000 or image.is_animated:
+                raise ValueError('invalid PNG dimensions or animation')
+            image.load()
+
+        def rect(r):
+            x, y, w, h = (r[k] for k in ('x','y','w','h'))
+            if (any(type(v) is not int for v in (x,y,w,h)) or x < 0 or y < 0 or w <= 0 or h <= 0
+                    or x+w > image.width or y+h > image.height):
+                raise ValueError('invalid pixel rectangle')
+            return {k: r[k] / spec['scale'] for k in ('x','y','w','h')}
+
+        boxes = [dict(rect(r), claim_id=r['claim_id'], quote_text=spec['claims'][r['claim_id']])
+                 for r in local.get('boxes', [])]
+        masks = [dict(rect(r), reason='manual_mask') for r in local.get('masks', [])]
+    except (KeyError, OSError, TypeError, ValueError, Image.DecompressionBombError) as exc:
+        raise ClipError('E_CLIP_LOCAL_IMAGE_INVALID') from exc
+    # No DOM scan is possible. Only an independent approval of the framed, masked
+    # PNG can release it; never accept a privacy verdict from clips.json.
+    return dict(png=base64.b64encode(raw), boxes=boxes, masks=masks,
+                unmasked_suspects=['manual_image'])
+
+
 def _frame(spec, data, path, method):
     terminal = spec['kind'] == 'terminal_illustration'
     scale = spec['scale']
@@ -254,11 +303,17 @@ def generate(directory, specs, *, allow_logged_in_ego_fallback=False, ego_adapte
         try:
             if _disabled(root):
                 return None
-            data = _public(spec, directory, root=root)
+            if 'local_capture' in spec:
+                data = _local_capture(spec, directory)
+                method = 'local_capture'
+            else:
+                data = _public(spec, directory, root=root)
+                if data.get('capture_method') == 'ego_browser_public':
+                    method = 'ego_browser_public'
         except _Stopped:
             return None
         except ClipError as exc:
-            if not (str(exc) == BLOCKED and kind == 'x_post' and enabled and ego_adapter):
+            if not (str(exc).partition(':')[0] == BLOCKED and kind == 'x_post' and enabled and ego_adapter):
                 raise
             if _disabled(root):
                 return None
