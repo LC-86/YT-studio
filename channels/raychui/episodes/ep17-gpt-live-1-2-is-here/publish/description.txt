@@ -1,0 +1,45 @@
+GPT-Live 1.2 is OpenAI's new voice model in ChatGPT: point your camera or share your screen, and it talks about what it sees in real time — and can cut in mid-sentence.
+Here is what full-duplex really means, where live video earns its place, what OpenAI itself says can go wrong, and a safe first step for beginners.
+
+• Walkie-talkie vs. phone call: why GPT-Live 1.2 can listen, watch and speak at the same time, and why timing matters more than "eyes".
+• OpenAI's own examples: catching a flipped shelf panel during assembly, plus dishwashers, flat tires, recipes and screen sharing for beginners.
+• Real-world tests from X and Hacker News: a squat coach that notices a switched lunge, and a homemade gaming companion.
+• Be My Eyes, OpenAI's benchmark claims (4 of 5 video and voice evals), HubSpot and Sable customer stories — read as a highlight reel, not a verdict.
+• Who gets it: Plus, Pro, Business and Enterprise get GPT-Live 1.2; Free and Go get GPT-Live 1.2 Quip; 41 voices across 11 languages.
+• The catches: missed quick movements, misread small text, steps it claims you finished, the camera seeing your whole room, and a model that may interrupt when you just want to think.
+
+Watch next
+• Can GPT-6.3 Astra hear mahjong tiles in the background of a phone call? https://youtu.be/6p_uQrRhAF8
+• Make Claude Code run a check every time with hooks: https://youtu.be/iRQZBdEWTuk
+
+New here? Subscribe for one AI coding tool explained in plain English every week: https://www.youtube.com/channel/UCcOq1sHODAc4UTiGGc8_5hw?sub_confirmation=1
+
+Chapters
+0:00 ChatGPT cuts in mid-sentence
+0:13 What GPT-Live 1.2 is
+0:27 Not eyes: timing
+0:53 Full-duplex: walkie-talkie vs. phone
+1:45 What happens under the hood
+2:08 Live video: the shelf example
+2:51 Screen sharing for beginners
+3:11 Real-world tests: squats and gaming
+3:59 Be My Eyes: a faster smoky eye
+4:36 OpenAI's benchmark numbers
+5:00 Customer stories and developer examples
+5:46 Who gets GPT-Live 1.2
+6:21 Reality check: what can go wrong
+7:28 The camera sees everything in frame
+7:49 When the timing cuts the other way
+8:21 Who should skip it for now
+8:35 A simple first step
+9:06 ChatGPT with timing
+
+Sources and notes
+Screens marked "Illustration" recreate the ChatGPT live video flow for explanation. Benchmark and customer numbers are OpenAI's own launch claims, not independent tests.
+• OpenAI — Introducing GPT-Live 1.2: https://openai.com/index/introducing-gpt-live-1-2
+• Hacker News discussion: https://news.ycombinator.com/item?id=50955382
+• Public posts on X quoted on screen as clippings.
+
+If you enjoyed this video, please like, share, save, and subscribe. If there's something you'd like me to cover, leave it in the comments.
+
+#GPTLive #ChatGPT #OpenAI #AIForBeginners

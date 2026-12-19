@@ -1,0 +1,887 @@
+1
+00:00:00,060 --> 00:00:03,780
+You prop your phone against a box of shelf
+parts and start talking.
+
+2
+00:00:03,970 --> 00:00:08,500
+Mid-sentence, it cuts in: hold on, that
+side panel is backwards.
+
+3
+00:00:08,770 --> 00:00:09,840
+You didn't tap a thing.
+
+4
+00:00:10,150 --> 00:00:12,530
+It was listening, watching, and talking at
+once.
+
+5
+00:00:13,090 --> 00:00:15,350
+That's GPT-Live 1.2.
+
+6
+00:00:15,490 --> 00:00:20,590
+It's the new voice model OpenAI released
+inside ChatGPT, on December 18.
+
+7
+00:00:21,070 --> 00:00:25,590
+Point your camera at something, or share
+your phone's screen, and it discusses
+
+8
+00:00:25,590 --> 00:00:27,330
+whatever it sees, in real time.
+
+9
+00:00:27,840 --> 00:00:31,610
+It's tempting to describe this as ChatGPT
+with eyes.
+
+10
+00:00:31,980 --> 00:00:32,780
+But the eyes?
+
+11
+00:00:33,170 --> 00:00:34,690
+They aren't the important change.
+
+12
+00:00:34,930 --> 00:00:36,510
+The important change is timing.
+
+13
+00:00:36,910 --> 00:00:39,560
+It can decide to speak while you're still
+in mid-sentence.
+
+14
+00:00:39,830 --> 00:00:41,110
+And that cuts both ways.
+
+15
+00:00:41,646 --> 00:00:44,730
+So here's the plan: what
+full-duplex really means,
+
+16
+00:00:45,080 --> 00:00:47,020
+where live video earns its place,
+
+17
+00:00:47,270 --> 00:00:51,390
+the mistakes OpenAI itself warns
+about, and a quick test to run
+
+18
+00:00:51,390 --> 00:00:52,890
+before you turn the camera on.
+
+19
+00:00:53,402 --> 00:00:56,030
+Don't let the word full-duplex scare you.
+
+20
+00:00:56,130 --> 00:00:57,500
+Think about a walkie-talkie.
+
+21
+00:00:57,830 --> 00:01:02,406
+You press the button, you talk, you let
+go, and only then can the other side
+
+22
+00:01:02,406 --> 00:01:02,930
+answer.
+
+23
+00:01:03,280 --> 00:01:07,790
+Everybody takes turns, and the line only
+carries a single direction at a time.
+
+24
+00:01:08,320 --> 00:01:09,870
+A phone call works differently.
+
+25
+00:01:10,140 --> 00:01:12,150
+Both people can talk simultaneously.
+
+26
+00:01:12,320 --> 00:01:16,279
+You can murmur mm-hmm while the other
+person is still speaking, and they'll hear
+
+27
+00:01:16,279 --> 00:01:17,160
+it and adjust.
+
+28
+00:01:17,360 --> 00:01:18,400
+That's full-duplex.
+
+29
+00:01:18,950 --> 00:01:23,840
+OpenAI's earlier GPT-Live model brought
+that phone-call style to voice.
+
+30
+00:01:24,230 --> 00:01:26,580
+It could listen and speak, at the same
+time.
+
+31
+00:01:26,760 --> 00:01:31,870
+Now, GPT-Live 1.2 extends the same design
+to live video.
+
+32
+00:01:32,380 --> 00:01:36,329
+So picture a video call with a friend,
+someone who's genuinely handy with
+
+33
+00:01:36,329 --> 00:01:36,920
+repairs.
+
+34
+00:01:37,410 --> 00:01:38,389
+They can see your hands.
+
+35
+00:01:38,549 --> 00:01:40,230
+They can hear you thinking out loud.
+
+36
+00:01:40,630 --> 00:01:42,700
+And they don't politely wait for you to
+finish.
+
+37
+00:01:43,070 --> 00:01:44,380
+They interrupt: stop.
+
+38
+00:01:44,480 --> 00:01:45,220
+Wrong screw.
+
+39
+00:01:45,770 --> 00:01:49,130
+Here's what's happening under the hood,
+according to OpenAI.
+
+40
+00:01:49,520 --> 00:01:53,791
+During a voice conversation, the model
+keeps taking in your speech and the frames
+
+41
+00:01:53,791 --> 00:01:55,980
+from your camera or your shared screen.
+
+42
+00:01:56,450 --> 00:02:00,691
+At the same time, it decides when to
+speak, and when to hand a harder reasoning
+
+43
+00:02:00,691 --> 00:02:03,680
+job to OpenAI's bigger frontier models.
+
+44
+00:02:04,240 --> 00:02:06,220
+Taking turns makes it an assistant.
+
+45
+00:02:06,490 --> 00:02:08,090
+Cutting in makes it a coach.
+
+46
+00:02:08,640 --> 00:02:09,680
+Back to the shelf.
+
+47
+00:02:09,890 --> 00:02:11,990
+This is OpenAI's own example.
+
+48
+00:02:12,120 --> 00:02:16,247
+Point your camera at furniture you're
+assembling, and get live updates during
+
+49
+00:02:16,247 --> 00:02:17,650
+each step of the process.
+
+50
+00:02:18,191 --> 00:02:19,470
+So why does that matter?
+
+51
+00:02:19,600 --> 00:02:22,980
+With a regular chatbot, you'd have to
+describe the problem first.
+
+52
+00:02:23,120 --> 00:02:23,740
+Which panel?
+
+53
+00:02:24,010 --> 00:02:24,580
+Which hole?
+
+54
+00:02:24,820 --> 00:02:26,210
+Upside down compared to what?
+
+55
+00:02:26,420 --> 00:02:28,853
+With live video, the describing step
+disappears.
+
+56
+00:02:29,133 --> 00:02:29,870
+It just looks.
+
+57
+00:02:30,386 --> 00:02:33,510
+OpenAI's other examples follow the same
+pattern.
+
+58
+00:02:33,620 --> 00:02:34,820
+A broken dishwasher.
+
+59
+00:02:34,950 --> 00:02:35,590
+A flat tire.
+
+60
+00:02:35,790 --> 00:02:36,550
+A new recipe.
+
+61
+00:02:36,700 --> 00:02:41,330
+Because it's watching the whole time, it
+can even react the moment your form starts
+
+62
+00:02:41,330 --> 00:02:43,750
+to slip, in a hard yoga session.
+
+63
+00:02:44,160 --> 00:02:44,790
+And abroad?
+
+64
+00:02:45,080 --> 00:02:49,100
+Point it at a menu, or a street sign, in a
+language you don't speak.
+
+65
+00:02:49,600 --> 00:02:50,940
+It can translate as you look.
+
+66
+00:02:51,470 --> 00:02:53,440
+Screen sharing gets less attention.
+
+67
+00:02:53,680 --> 00:02:56,570
+But for beginners, it might be the more
+useful feature.
+
+68
+00:02:56,770 --> 00:03:00,340
+You can share your phone screen while
+you're completing a car insurance form,
+
+69
+00:03:00,510 --> 00:03:04,229
+or searching for a setting in an
+unfamiliar application, and talk
+
+70
+00:03:04,229 --> 00:03:05,790
+everything through as you go.
+
+71
+00:03:06,256 --> 00:03:08,840
+That's the setup, and the good part is
+next.
+
+72
+00:03:09,030 --> 00:03:11,450
+If you like breakdowns like this,
+subscribe.
+
+73
+00:03:11,980 --> 00:03:14,780
+So, what happens outside an official
+launch post?
+
+74
+00:03:14,780 --> 00:03:19,710
+On X, a creator let GPT-Live
+1.2 coach their squats,
+
+75
+00:03:19,970 --> 00:03:23,420
+then deliberately threw in a lunge to
+see whether it would notice the switch.
+
+76
+00:03:23,960 --> 00:03:28,510
+They also had it count fingers, teach
+guitar, walk them through drawing a horse,
+
+77
+00:03:28,850 --> 00:03:30,270
+and commentate a Bears game.
+
+78
+00:03:30,790 --> 00:03:32,330
+Look at that list for a second.
+
+79
+00:03:32,720 --> 00:03:37,740
+Every item is something you can see, and
+something where feedback in the moment is
+
+80
+00:03:37,740 --> 00:03:39,620
+worth more than feedback afterward.
+
+81
+00:03:40,110 --> 00:03:41,810
+Developers are pushing it further.
+
+82
+00:03:41,970 --> 00:03:47,660
+A commenter on Hacker News hooked GPT-Live
+1.2 into a homemade gaming setup and
+
+83
+00:03:47,660 --> 00:03:49,720
+called it a proper gaming companion.
+
+84
+00:03:50,290 --> 00:03:53,810
+It gets the full video stream,
+it can be summoned anytime,
+
+85
+00:03:54,280 --> 00:03:57,640
+and it can even take over the
+controller to farm an item or
+
+86
+00:03:57,640 --> 00:03:59,310
+walk the character back to town.
+
+87
+00:03:59,820 --> 00:04:04,788
+The most moving example comes from Be My
+Eyes, an app for people who are blind or
+
+88
+00:04:04,788 --> 00:04:05,670
+have low vision.
+
+89
+00:04:05,900 --> 00:04:11,008
+In OpenAI's post, a Be My Eyes user named
+Danielle says live video walked them
+
+90
+00:04:11,008 --> 00:04:15,310
+through a lighter smoky eye, with a
+brand new selection of eyeshadow colors.
+
+91
+00:04:15,810 --> 00:04:19,848
+It advised them on very light product
+placement and made sure the look was
+
+92
+00:04:19,848 --> 00:04:20,540
+symmetrical.
+
+93
+00:04:20,710 --> 00:04:22,190
+Danielle's point was speed.
+
+94
+00:04:22,660 --> 00:04:26,640
+As Danielle put it, no model before could
+react quickly enough to do that.
+
+95
+00:04:27,190 --> 00:04:31,948
+The app's CEO points to smaller moments
+too, like helping a parent work through
+
+96
+00:04:31,948 --> 00:04:35,800
+homework with their child, or letting
+someone know when their taxi pulls up.
+
+97
+00:04:36,300 --> 00:04:38,950
+Now the numbers OpenAI puts up front.
+
+98
+00:04:39,270 --> 00:04:45,524
+On OpenAI's own scoreboard, GPT-Live
+1.2 scored higher than or tied
+
+99
+00:04:45,524 --> 00:04:49,740
+every other model it evaluated
+on 4 out of 5 video benchmarks.
+
+100
+00:04:50,120 --> 00:04:53,944
+On voice, it scored higher than every
+other model on 4 out of 5 voice
+
+101
+00:04:53,944 --> 00:04:54,570
+benchmarks.
+
+102
+00:04:54,750 --> 00:04:57,704
+That's OpenAI picking the benchmarks and
+keeping the score.
+
+103
+00:04:57,704 --> 00:04:59,770
+Useful as a signal, not a verdict.
+
+104
+00:05:00,280 --> 00:05:02,280
+The customer stories work the same way.
+
+105
+00:05:02,520 --> 00:05:09,510
+HubSpot told OpenAI that GPT-Live 1.2
+handed off 79 of 80 spoken requests to its
+
+106
+00:05:09,610 --> 00:05:11,940
+Breeze assistant for action in the CRM.
+
+107
+00:05:12,550 --> 00:05:18,203
+Sable said that in its early tests, its AI
+employee, Aidan, timed live browser clicks
+
+108
+00:05:18,203 --> 00:05:20,600
+right 94% of the time.
+
+109
+00:05:20,940 --> 00:05:23,110
+Those are companies chosen for a launch
+post.
+
+110
+00:05:23,480 --> 00:05:24,800
+Treat them as the highlight reel.
+
+111
+00:05:25,330 --> 00:05:29,230
+OpenAI's developer examples are
+refreshingly practical.
+
+112
+00:05:29,420 --> 00:05:32,416
+An agent could guide a customer
+through connecting the right
+
+113
+00:05:32,416 --> 00:05:33,980
+cables on a new router,
+
+114
+00:05:34,110 --> 00:05:38,100
+or follow a shared screen and walk someone
+through building their first dashboard.
+
+115
+00:05:38,310 --> 00:05:41,200
+Developers also get a new speech eagerness
+setting.
+
+116
+00:05:41,420 --> 00:05:45,656
+Turn it up for quicker back-and-forth, or
+turn it down to give people more time to
+
+117
+00:05:45,656 --> 00:05:46,440
+pause and think.
+
+118
+00:05:46,980 --> 00:05:48,650
+So who actually gets this?
+
+119
+00:05:48,820 --> 00:05:53,590
+It's now the default voice model for Plus,
+Pro, Business, and Enterprise users.
+
+120
+00:05:53,750 --> 00:05:58,340
+That includes live video and screen
+sharing, on iOS and Android.
+
+121
+00:05:58,530 --> 00:06:03,640
+Free and Go users get a separate default
+model, called GPT-Live 1.2 Quip.
+
+122
+00:06:03,900 --> 00:06:07,350
+Developers can build with it in the OpenAI
+API.
+
+123
+00:06:07,560 --> 00:06:12,979
+And there are 15 new voices, for a total
+of 41 voices, across 11 languages in
+
+124
+00:06:12,979 --> 00:06:13,940
+ChatGPT.
+
+125
+00:06:14,500 --> 00:06:16,360
+So, where does it really shine?
+
+126
+00:06:16,560 --> 00:06:20,560
+Whenever you can actually see the problem,
+and you need to act immediately.
+
+127
+00:06:21,100 --> 00:06:22,210
+Quick reality check.
+
+128
+00:06:22,480 --> 00:06:26,480
+OpenAI's own launch post lists how live
+video can go wrong.
+
+129
+00:06:26,640 --> 00:06:31,039
+The model may miss quick movements,
+misread small text, or claim you completed
+
+130
+00:06:31,039 --> 00:06:32,370
+a step you actually skipped.
+
+131
+00:06:32,880 --> 00:06:34,940
+Think about that last part for a moment.
+
+132
+00:06:35,130 --> 00:06:39,902
+On the shelf, that's the AI telling you a
+step is done when you never tightened the
+
+133
+00:06:39,902 --> 00:06:40,390
+screws.
+
+134
+00:06:40,850 --> 00:06:42,380
+For furniture, that's annoying.
+
+135
+00:06:42,690 --> 00:06:45,970
+For a car insurance form, it could cost
+you real money.
+
+136
+00:06:46,470 --> 00:06:48,240
+Small text is the other trap.
+
+137
+00:06:48,570 --> 00:06:52,540
+Medicine labels, serial numbers, the fine
+print on a parking sign.
+
+138
+00:06:52,760 --> 00:06:57,189
+Those are exactly the things people want
+help reading, and exactly where OpenAI
+
+139
+00:06:57,189 --> 00:06:58,610
+says the model can slip.
+
+140
+00:06:59,149 --> 00:07:00,729
+And it's not only fine print.
+
+141
+00:07:00,729 --> 00:07:06,420
+On X, a user wrote that they reached for
+GPT live voice because they needed help
+
+142
+00:07:06,710 --> 00:07:07,930
+and didn't want to type.
+
+143
+00:07:08,460 --> 00:07:12,569
+All they got back was mhm while they
+talked, and when they stopped, there was
+
+144
+00:07:12,569 --> 00:07:15,120
+no answer, just awkward silence.
+
+145
+00:07:15,610 --> 00:07:20,069
+That post went up a couple of days before
+this release, so it's about the older
+
+146
+00:07:20,069 --> 00:07:20,910
+voice model.
+
+147
+00:07:21,210 --> 00:07:25,010
+But it shows the catch with a model that
+chooses its own timing.
+
+148
+00:07:25,500 --> 00:07:28,420
+Sometimes it picks the wrong moment, in
+either direction.
+
+149
+00:07:28,920 --> 00:07:30,560
+Then there's the camera itself.
+
+150
+00:07:30,880 --> 00:07:35,150
+OpenAI says you're always in control of
+what ChatGPT sees.
+
+151
+00:07:35,650 --> 00:07:38,720
+The camera is only active when you turn on
+live video.
+
+152
+00:07:38,960 --> 00:07:39,910
+That's reassuring.
+
+153
+00:07:40,140 --> 00:07:44,033
+It's also exactly how the feature works:
+whatever is in the frame goes to the
+
+154
+00:07:44,033 --> 00:07:44,440
+model.
+
+155
+00:07:44,710 --> 00:07:45,340
+Your kitchen.
+
+156
+00:07:45,550 --> 00:07:46,130
+Your desk.
+
+157
+00:07:46,460 --> 00:07:47,610
+The mail on the counter.
+
+158
+00:07:47,860 --> 00:07:49,290
+The person walking behind you.
+
+159
+00:07:49,820 --> 00:07:51,890
+And the timing cuts the other way, too.
+
+160
+00:07:52,240 --> 00:07:55,840
+OpenAI says the model can
+distinguish between speakers,
+
+161
+00:07:56,110 --> 00:07:59,850
+and recognize when it's being addressed,
+even in noisy environments.
+
+162
+00:08:00,490 --> 00:08:02,850
+But a model that can jump in at any
+moment?
+
+163
+00:08:03,150 --> 00:08:05,580
+It can also interrupt when you just want
+to think.
+
+164
+00:08:06,120 --> 00:08:10,370
+For some people, that will feel less like
+assistance, and more like an interruption.
+
+165
+00:08:10,820 --> 00:08:12,680
+The solution is partly in your hands.
+
+166
+00:08:13,070 --> 00:08:16,300
+Explain how much detail you want, and when
+to stay quiet.
+
+167
+00:08:16,570 --> 00:08:20,600
+OpenAI says following those instructions
+is a major part of this update.
+
+168
+00:08:21,120 --> 00:08:23,090
+So, who should probably skip it for now?
+
+169
+00:08:23,740 --> 00:08:26,620
+Anyone who requires a precise
+answer on the first attempt,
+
+170
+00:08:27,070 --> 00:08:29,859
+anything involving tiny print,
+and anything you wouldn't
+
+171
+00:08:29,859 --> 00:08:31,110
+want visible on camera.
+
+172
+00:08:31,690 --> 00:08:34,880
+It can watch your hands, but it can't
+watch its own mistakes.
+
+173
+00:08:35,400 --> 00:08:38,120
+If you'd like a simple first step, try
+this.
+
+174
+00:08:38,320 --> 00:08:42,380
+Before activating the camera, ask yourself
+a couple of honest questions.
+
+175
+00:08:42,650 --> 00:08:45,890
+Would I comfortably let a friend watch
+over my shoulder for this?
+
+176
+00:08:46,180 --> 00:08:49,160
+And if it makes a mistake, would I notice
+immediately?
+
+177
+00:08:49,860 --> 00:08:52,330
+If both answers are yes, go ahead.
+
+178
+00:08:52,500 --> 00:08:57,581
+Start a voice conversation in ChatGPT and
+tap the video icon in the top right
+
+179
+00:08:57,581 --> 00:08:58,110
+corner.
+
+180
+00:08:58,300 --> 00:09:01,310
+Or open the plus menu and choose Share
+screen.
+
+181
+00:09:01,490 --> 00:09:05,550
+Start with something low stakes, like a
+phone setting you can never find.
+
+182
+00:09:06,080 --> 00:09:06,966
+Back to that shelf.
+
+183
+00:09:06,966 --> 00:09:11,350
+It noticed the flipped panel, because it
+was watching while you were talking.
+
+184
+00:09:11,540 --> 00:09:12,680
+That's the real upgrade.
+
+185
+00:09:13,100 --> 00:09:17,130
+But it can also announce that a step is
+finished, when it actually isn't.
+
+186
+00:09:17,460 --> 00:09:18,360
+So let it watch.
+
+187
+00:09:18,690 --> 00:09:19,500
+Let it interrupt.
+
+188
+00:09:19,790 --> 00:09:21,837
+And keep checking the screws, yourself.
+
+189
+00:09:22,360 --> 00:09:25,050
+So, is it really ChatGPT with eyes?
+
+190
+00:09:25,260 --> 00:09:26,150
+Not exactly.
+
+191
+00:09:26,480 --> 00:09:28,360
+It's ChatGPT with timing.
+
+192
+00:09:28,710 --> 00:09:33,300
+And timing is precisely the part you'll
+still have to keep an eye on, personally.
+
+193
+00:09:33,847 --> 00:09:35,480
+Live help just got real.
+
+194
+00:09:35,850 --> 00:09:37,780
+Checking its work is still your job.
+
+195
+00:09:40,680 --> 00:09:46,970
+If you enjoyed this video, please like, share,
+save, and subscribe — it’s what keeps me going.
+
+196
+00:09:46,970 --> 00:09:50,450
+If there’s something you’d like me
+to cover, leave it in the comments.
+
+197
+00:09:50,450 --> 00:09:51,516
+See you next time.
