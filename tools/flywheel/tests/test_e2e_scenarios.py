@@ -154,6 +154,144 @@ class Scenarios(youtube.CliCase):
     def publish(self):
         return self.call('publish', SLUG, '--confirm', self.sha)
 
+    def test_l3_approved_publish_never_schedules(self):
+        self.desk()
+        self.ready()
+        self.call('review', 'register', SLUG)
+        self.submit(1, 'approved')
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        with patch.object(gateway, 'invoke', wraps=gateway.invoke) as invoke:
+            for _ in range(2):
+                result = self.publish()
+                slots = self.sql('SELECT reserved_at_bj FROM publication WHERE reserved_at_bj IS NOT NULL')
+                calls = [call.args for call in invoke.call_args_list]
+                self.assertEqual((result['phase'], result['scheduled_at_bj'], len(slots),
+                                  sum('--reschedule' in c for c in calls), len(self.fake.updates)),
+                                 ('PRIVATE', None, 0, 0, 0))
+        self.assertEqual(sum('--private-only' in c and '--only' in c for c in calls), 1)
+        self.assertEqual(len(self.fake.inserts), 1)
+        self.assertNotIn('publishAt', self.fake.inserts[0]['status'])
+        self.assertTrue(any(p == '/videos' for p, _ in self.fake.reads))
+
+    def snapshot(self):
+        lock = self.root/'youtube.lock'
+        with store.database(self.root, readonly=True) as db:
+            return (list(db.iterdump()), lock.stat().st_mtime_ns if lock.exists() else None, self.fake.tokens, list(self.fake.reads), list(self.fake.writes),
+                    {p.name: p.read_bytes() for p in (self.root/'secrets').glob('*.json')})
+
+    def test_dry_run_and_explicit_schedule(self):
+        self.desk()
+        self.ready()
+        self.call('review', 'register', SLUG)
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        at = DAY + 'T21:05:09+08:00'
+        schedule = ('schedule', SLUG, '--at', at, '--confirmed-by', 'Leo')
+        before = self.snapshot()
+        self.call(*schedule, '--dry-run', code=4)
+        self.call('publish', SLUG, '--confirm', 'f'*64, '--dry-run', code=4)
+        result = self.call('publish', SLUG, '--confirm', self.sha, '--dry-run')
+        self.assertTrue(result['dry_run'])
+        self.assertEqual((result['level'], result['phase']), ('L3', 'READY_PRIVATE'))
+        plan = result['planned_actions']
+        self.assertEqual([p['action'] for p in plan], ['preflight_channel', 'upload_private', 'verify_private'])
+        self.assertEqual([p['writes_external'] for p in plan], [False, True, False])
+        self.assertIn('--private-only', plan[1]['command'])
+        self.assertIn('--verify', plan[2]['command'])
+        self.assertNotRegex(json.dumps(plan), 'publishAt|reschedule|slot')
+        for n, p in enumerate(plan, 1):
+            self.assertEqual((p['step'], p['target_channel'], p['privacy_status'], p['publish_at']),
+                             (n, '@raychuiai', 'private', None))
+        self.assertEqual(self.snapshot(), before)
+        self.publish()
+        self.submit(1, 'approved', sha256='f'*64)
+        before = self.snapshot()
+        self.call(*schedule, '--dry-run', code=4)
+        self.call(*schedule, code=4)
+        self.submit(2, 'approved', annotations=[dict(id='a', text='建议', destination='channel-rule')])
+        self.call(*schedule, '--confirm', 'f'*64, '--dry-run', code=4)
+        plan = self.call(*schedule, '--dry-run')['planned_actions']
+        self.assertEqual([p['action'] for p in plan],
+                         ['preflight_channel', 'verify_private', 'reschedule', 'verify_schedule'])
+        self.assertEqual([p['writes_external'] for p in plan], [False, False, True, False])
+        self.assertIn('--reschedule ' + at, plan[2]['command'])
+        for p in plan[2:]:
+            self.assertEqual((p['video_id'], p['publish_at_bj'], p['publish_at'], p['confirmed_by']),
+                             ('vid1', at, '2026-12-18T13:05:09Z', 'Leo'))
+        self.assertEqual(self.snapshot(), before)
+        self.assertFalse((self.root/'calibration/ledger.jsonl').exists())
+        # 远端 PUT 已应答但回读不符：不落档；同一目标重试只回读。
+        self.fake.stale = True
+        self.call(*schedule, code=4)
+        self.assertEqual(self.sql('SELECT phase, scheduled_at_bj FROM episodes'), [dict(phase='PRIVATE', scheduled_at_bj=None)])
+        self.assertEqual(self.sql('SELECT reserved_at_bj FROM publication'), [dict(reserved_at_bj=None)])
+        self.assertEqual(self.sql('SELECT * FROM schedule_confirmations'), [])
+        self.fake.status = self.fake.updates[0][1]['status']
+        self.assertEqual(self.call(*schedule)['phase'], 'SCHEDULED')
+        self.assertEqual(len(self.fake.updates), 1)
+        self.call(*schedule, code=4)
+
+    def test_l3_schedule_rejects_missing_authority_time_and_collisions(self):
+        self.desk()
+        self.ready()
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        self.publish()
+        self.call('review', 'register', SLUG)
+        self.submit(1, 'approved')
+        at = DAY + 'T21:05:09+08:00'
+        by = ('--confirmed-by', 'Leo')
+        other = self.seed(18)
+        self.sql('INSERT INTO publication VALUES(?,?,?,?)', other, 'seal', 'manifest', DAY+'T23:00:00+08:00')
+        before = self.snapshot()
+        for flags in [by, ('--at', at), ('--at', at, '--confirmed-by', 'leo'),
+                      ('--at', DAY+'T12:00:00+08:00', *by), ('--at', DAY+'T14:00:00Z', *by),
+                      ('--at', DAY+'T13:30:00+08:00', *by), ('--at', DAY+'T20:00+08:00', *by),
+                      ('--at', DAY+'T23:00:00+09:00', *by)]:
+            self.call('schedule', SLUG, *flags, code=2)
+        for flags in [('--auto-slot',), ('--at', at, *by), ('--at', at, *by, '--dry-run'),
+                      ('--at', at, *by, '--confirm', 'a'*64)]:
+            self.call('schedule', SLUG, *flags, code=4)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_l4_downgrade_stops_auto_slot_even_during_upload(self):
+        self.ready('L4')
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        invoke = gateway.invoke
+        def downgrade(*args):
+            result = invoke(*args)
+            if '--private-only' in args and '--only' in args:
+                self.call('level', 'set', 'L3', '--by', 'leo')
+            return result
+        with patch.object(gateway, 'invoke', downgrade):
+            self.call('publish', SLUG, '--confirm', self.sha, code=4)
+        self.assertEqual(self.publish()['phase'], 'PRIVATE')
+        self.call('schedule', SLUG, '--auto-slot', code=4)
+        self.assertNotIn('publishAt', self.call('next')['actions'][0])
+        self.assertEqual(self.fake.updates, [])
+        self.assertEqual(self.sql('SELECT reserved_at_bj FROM publication'), [dict(reserved_at_bj=None)])
+        self.call('level', 'set', 'L4', '--by', 'leo')
+        result = self.call('schedule', SLUG, '--auto-slot')
+        self.assertEqual((result['confirmed_by'], result['scheduled_at_bj']), ('L4', DAY+'T23:00:00+08:00'))
+        self.assertEqual(len(self.fake.updates), 1)
+
+    def test_private_requires_fresh_token_channel_and_readback(self):
+        self.ready()
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        self.fake.faults = [('token', 401)]
+        self.call('publish', SLUG, '--confirm', self.sha, code=17)
+        with patch.dict(self.fake.channels[0], id='wrong'):
+            self.call('publish', SLUG, '--confirm', self.sha, code=18)
+        self.assertEqual(self.fake.writes, [])
+        for field, value in [('publishAt', '2026-12-18T15:00:00Z'), ('privacyStatus', 'public')]:
+            with patch.dict(self.fake.status, {field: value}):
+                self.call('publish', SLUG, '--confirm', self.sha, code=1)
+            ep = self.call('status', '--slug', SLUG)['episodes'][0]
+            self.assertEqual((ep['phase'], ep['publish_video_id']), ('READY_PRIVATE', None))
+        self.assertEqual(self.publish()['phase'], 'PRIVATE')
+        self.assertEqual((len(self.fake.inserts), self.fake.updates), (1, []))
+        result = self.call('kill', SLUG, '--by', 'leo', '--confirm', 'vid1')
+        self.assertEqual(result['phase'], 'UNSCHEDULED')
+        self.call('publish', SLUG, '--confirm', self.sha, code=4)
+
     def test_1_l3(self):
         self.desk()
         self.ready()
@@ -171,8 +309,18 @@ class Scenarios(youtube.CliCase):
         self.assertEqual(self.fake.updates, [])
         self.call('cover', 'record', SLUG, '--by', 'leo', '--version', 'B')
         self.submit(2, 'approved')
-        self.assertEqual(self.publish()['scheduled_at_bj'], '2026-12-19T23:00:00+08:00')
-        self.assertEqual(self.fake.updates[0][1]['status']['publishAt'], '2026-12-19T15:00:00Z')
+        self.assertEqual(self.publish()['phase'], 'PRIVATE')
+        self.assertEqual(self.fake.updates, [])
+        for flag in [('--dry-run',), ()]:
+            self.call('schedule', SLUG, '--at', DAY+'T22:00:00+08:00', '--confirmed-by', 'Leo', *flag, code=4)
+        self.assertEqual(self.fake.updates, [])
+        at = '2026-12-19T20:15:00+08:00'
+        result = self.call('schedule', SLUG, '--at', at, '--confirmed-by', 'Leo', '--confirm', self.sha)
+        self.assertEqual((result['phase'], result['scheduled_at_bj'], result['confirmed_by']), ('SCHEDULED', at, 'Leo'))
+        self.assertEqual(self.fake.updates[0][1]['status']['publishAt'], '2026-12-19T12:15:00Z')
+        self.assertEqual(self.sql('SELECT reserved_at_bj FROM publication'), [dict(reserved_at_bj=at)])
+        self.assertEqual(self.sql('SELECT * FROM schedule_confirmations'), [dict(slug=SLUG, seal_sha=self.sha,
+                         video_id='vid1', scheduled_at_bj=at, confirmed_by='Leo', confirmed_at_bj=AT.isoformat())])
         self.assertEqual(occupied.read_bytes(), before)
         row = json.loads((self.root/'calibration/ledger.jsonl').read_text())
         self.assertEqual((row['human_touches'], row['ai_score'], row['covers']), (0, 8, dict(ai='A', leo='B')))
@@ -371,11 +519,14 @@ class Scenarios(youtube.CliCase):
         self.assertEqual(self.publish()['phase'], 'PRIVATE')
         self.assertEqual((gates.digest(self.film), self.renders, self.fake.sessions), (self.sha, 1, 1))
         self.assertEqual(len(self.sql("SELECT id FROM gate_runs WHERE gate='full_render'")), 1)
+        self.call('review', 'register', SLUG)
         # 后补一个 approved 不会隐式关闭之前的本期标注。
         self.submit(1, 'needs-revision', annotations=[dict(id='x', text='改字', destination='this-episode'),
                                                      dict(id='y', text='调色', destination='channel-rule')])
         self.submit(2, 'approved')
-        self.assertEqual(self.publish()['review']['unresolved'], ['x'])
+        self.assertEqual(self.call('calibration', 'import', SLUG)['unresolved'], ['x'])
+        self.call('schedule', SLUG, '--at', DAY+'T23:00:00+08:00', '--confirmed-by', 'Leo', code=4)
+        self.assertEqual(self.fake.updates, [])
         self.assertEqual(self.call('next')['actions'][0]['action'], 'rework_after_review')
         self.submit(3, 'approved', recheck=[dict(annotationId='x', result='resolved')])
         for _ in range(2):
@@ -437,6 +588,7 @@ c=sqlite3.connect(sys.argv[1]); c.execute('DELETE FROM render_lease'); c.execute
             state = self.write('secrets/state-'+slug+'.json', '{}')
             before = [(p.stat().st_mtime_ns, p.read_bytes()) for p in (sentinel, state)]
             for args in [('status','--slug',slug), ('publish',slug,'--confirm','x'), ('review','register',slug),
+                         ('schedule',slug,'--at',DAY+'T23:00:00+08:00','--confirmed-by','Leo'),
                          ('gate','run',slug,'G_TOKEN'), ('kill',slug,'--by','leo','--confirm','vid1'),
                          ('calibration','import',slug), ('cover','record',slug,'--by','leo','--version','B')]:
                 self.call(*args, code=2)

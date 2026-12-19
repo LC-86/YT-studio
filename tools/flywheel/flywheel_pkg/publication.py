@@ -1,12 +1,14 @@
 """发布与叫停共用串行写锁。叫停先提交 epoch，再等待在途写结束并撤排。"""
 from contextlib import contextmanager
-from datetime import datetime, time, timedelta
+from dataclasses import dataclass
+from datetime import timedelta
 import fcntl
 import json
+import shlex
 
 from . import gateway, quality, review_bridge
 from .gates import checked, digest, inputs, receipt
-from .store import BJ, Refused, artifact, blocked, episode, flush_files, safe_path, timestamp, transaction
+from .store import Refused, artifact, blocked, episode, flush_files, safe_path, timestamp, transaction
 
 
 @contextmanager
@@ -23,18 +25,8 @@ def fence(db, root, ep):
         raise Refused(4, '状态已变或禁止外发')
 
 
-def slot(db, now):
-    _, rows = gateway.invoke('--list-schedule')
-    busy = {timestamp(row['publishAt_bj']).date() for row in rows}
-    busy.update(timestamp(r[0]).date() for r in db.execute('''SELECT scheduled_at_bj FROM episodes
-                WHERE scheduled_at_bj IS NOT NULL UNION SELECT reserved_at_bj FROM publication WHERE reserved_at_bj IS NOT NULL'''))
-    value = datetime.combine(now.date(), time(23), BJ)
-    while value < now + timedelta(minutes=45) or value.date() in busy:
-        value += timedelta(days=1)
-    return value.isoformat()
-
-
-def validate(db, paths, slug, seal):
+def validate(db, paths, ep):
+    slug, seal = ep['slug'], ep['seal_sha']
     if quality.next_gate(db, slug) or checked(db, slug, 'seal')['input_sha'] != seal or digest(paths['video']) != seal:
         raise Refused(4, '关口不全或成片已变')
     for gate in quality.AUTOMATIC:
@@ -60,72 +52,180 @@ def validate(db, paths, slug, seal):
         raise Refused(exc.code, exc.reason) from None
     bound = db.execute('SELECT * FROM publication WHERE slug=?', (slug,)).fetchone()
     if not bound:
-        if (gateway.upload.secret_dir() / f'state-{slug}.json').exists():
+        if ep['phase'] != 'READY_PRIVATE' or gateway.state_path(slug).exists():
             raise Refused(4, '已有未绑定上传状态，须先人工核实')
-        db.execute('INSERT INTO publication VALUES(?,?,?,NULL)', (slug, seal, manifest_sha))
     elif (bound['seal_sha'], bound['manifest_sha']) != (seal, manifest_sha):
         raise Refused(4, '上传会话与版本不符')
-    return bound and bound['reserved_at_bj']
+    return manifest_sha
 
 
-def publish(db, root, args, now):
-    slug = args.slug
-    with writer(root):
-        ep = episode(db, slug)
-        if not ep['seal_sha'] or ep['seal_sha'] != args.confirm:
-            raise Refused(4, '未确认本版成片 SHA-256')
-        if ep['phase'] == 'SCHEDULED' and not blocked(ep):
-            return ep
+def private_receipt(ep):
+    video = gateway.state(ep['slug'])
+    if not video or not video['id'] or video['status']['privacyStatus'] != 'private':
+        raise Refused(4, '无私享回执')
+    if ep['phase'] == 'PRIVATE' and video['id'] != ep['publish_video_id']:
+        raise Refused(4, '回执视频 ID 不匹配')
+    return video
+
+
+def preflight(db, now):
+    code, meta = gateway.invoke('--preflight')
+    ok = (code in (0, 10, 11) and meta.get('last_probe_ok') is True
+          and meta.get('channel_id') == gateway.guard.LOCK['channelId'])
+    db.execute('''INSERT INTO token_preflights VALUES(?,?) ON CONFLICT(checked_at_bj)
+                  DO UPDATE SET healthy=min(healthy,excluded.healthy)''', (now.isoformat(), int(ok and code != 10)))
+    if not ok:
+        raise Refused(code if code in (17, 18) else 4, 'Token 或频道预检失败：' + meta['status'])
+
+
+def slot(db, ep, now, at, existing):
+    busy = quality.occupied_days(db, ep['slug'])
+    busy.update(timestamp(row['publishAt_bj']).date() for row in gateway.local_schedule()
+                if (row['episode'], row['videoId']) != (ep['slug'], ep['publish_video_id']))
+    if at is None:
+        at = existing or quality.next_slot(now, busy)
+        if not at.endswith('T23:00:00+08:00'):
+            raise Refused(4, '已有非自动档排期，须人工核对')
+    target = timestamp(at)
+    if target.isoformat(timespec='seconds') != at or target < now + timedelta(minutes=45):
+        raise ValueError('--at 需要至少提前 45 分钟的北京时间 YYYY-MM-DDTHH:MM:SS+08:00')
+    if existing and existing != at:
+        raise Refused(4, '上传回执已有其他排期，须先核对')
+    if target.date() in busy:
+        raise Refused(4, '该北京时间日期已有排期')
+    return at
+
+
+@dataclass(frozen=True)
+class Schedule:
+    at: str
+    confirmed_by: str
+    existing: str | None
+
+    def command(self, manifest):
+        return manifest, '--reschedule', self.at, '--only', 'long'
+
+    def authorize(self, db, ep, now, *, readonly):
+        if quality.auto_schedule(db, ep):
+            return
+        if self.confirmed_by != 'Leo':
+            raise Refused(4, '自动排期仅限 L4')
+        review = review_bridge.calibrate(db, ep['slug'], now, readonly=readonly)
+        if review['leo_verdict'] != 'approved':
+            raise Refused(4, '缺少同封印审片台 approved，禁止排期')
+
+
+def action(plan, name, command, *, write=False, at=None, **details):
+    plan.append(dict(step=len(plan) + 1, action=name, command=shlex.join(map(str, command)),
+                     target_channel=gateway.guard.LOCK['handle'], privacy_status='private',
+                     publish_at=gateway.upload.mf.utc_time(at) if at else None, writes_external=write, **details))
+
+
+def publish(db, root, ep, now, manifest_sha, upload, verify):
+    # 只有上传入口能绑定会话。回读失败时保留 READY_PRIVATE 和断点，不提前宣称 PRIVATE。
+    if ep['phase'] == 'READY_PRIVATE':
+        manifest = upload[0]
+        if digest(manifest) != manifest_sha:
+            raise Refused(4, '预检期间上传清单已变')
+        with transaction(db):
+            fence(db, root, ep)
+            db.execute('INSERT OR IGNORE INTO publication(slug,seal_sha,manifest_sha) VALUES(?,?,?)',
+                       (ep['slug'], ep['seal_sha'], manifest_sha))
+        gateway.invoke(*upload)
+    video = private_receipt(ep)
+    if video['status'].get('publishAt'):
+        raise Refused(4, '非纯私享回执，请先核对排期')
+    gateway.invoke(*verify)
+    with transaction(db):
         fence(db, root, ep)
-        paths = inputs(root, slug)
-        manifest = paths['manifest']
-        with transaction(db):
-            reserved = validate(db, paths, slug, args.confirm)
         if ep['phase'] == 'READY_PRIVATE':
-            fence(db, root, ep)
-            gateway.invoke(manifest, '--media-root', paths['media_root'], '--private-only', '--only', 'long')
-            video = gateway.state(slug)
-            if not video or not video['id'] or video['status'].get('publishAt') or video['status']['privacyStatus'] != 'private':
-                raise Refused(4, '无纯私享回执')
-            with transaction(db):
-                fence(db, root, ep)
-                db.execute("UPDATE episodes SET phase='PRIVATE',publish_video_id=?,updated_at_bj=? WHERE slug=?",
-                           (video['id'], now.isoformat(), slug))
-                ep = episode(db, slug)
-        current = gateway.state(slug)
-        if not current or current['id'] != ep['publish_video_id']:
-            raise Refused(4, '回执视频 ID 不匹配')
-        if not reserved:
-            gateway.invoke(manifest, '--verify', '--private-only')
-        if ep['level_snapshot'] == 'L3':
-            if not review_bridge.registration(db, slug, args.confirm):
-                review_bridge.register(db, root, slug)
-            with transaction(db):
-                review = review_bridge.calibrate(db, slug, now)
-            review_bridge.export(db, root)
-            if review['leo_verdict'] != 'approved':
-                action = 'rework_after_review' if review['leo_verdict'] == 'needs-revision' else 'wait_leo_approved'
-                return dict(ep, action=action, review=review)
-        if not reserved:
-            reserved = slot(db, now)
-            with transaction(db):
-                fence(db, root, ep)
-                db.execute('UPDATE publication SET reserved_at_bj=? WHERE slug=?', (reserved, slug))
-        # 断点恢复：有落盘结果的定时只回读，不重复写。
-        if not current['status'].get('publishAt'):
-            # 不能沿用登记前的旧检查结果或上传后被修改的清单。
-            with transaction(db):
-                fence(db, root, ep)
-                validate(db, paths, slug, args.confirm)
-                if ep['level_snapshot'] == 'L3' and review_bridge.calibrate(db, slug, now)['leo_verdict'] != 'approved':
-                    raise Refused(4, '审片结论已变，禁止排期')
-            gateway.invoke(manifest, '--reschedule', reserved, '--only', 'long')
-        gateway.verify_slot(manifest, slug, reserved)
-        with transaction(db):
-            fence(db, root, ep)
-            db.execute("UPDATE episodes SET phase='SCHEDULED',scheduled_at_bj=?,updated_at_bj=? WHERE slug=?",
-                       (reserved, now.isoformat(), slug))
-        return episode(db, slug)
+            db.execute("UPDATE episodes SET phase='PRIVATE',publish_video_id=?,updated_at_bj=? WHERE slug=?",
+                       (video['id'], now.isoformat(), ep['slug']))
+        return episode(db, ep['slug'])
+
+
+def schedule(db, root, paths, ep, now, request):
+    slug, at = ep['slug'], request.at
+    # 上传或预检可能耗时；发出 PUT 前重查版本、授权、审片、排期和叫停。网络请求不占 SQLite 写锁。
+    validate(db, paths, ep)
+    if (private_receipt(ep)['status'].get('publishAt') or None) != request.existing:
+        raise Refused(4, '上传状态已变')
+    slot(db, ep, now, at, request.existing)
+    with transaction(db):
+        fence(db, root, ep)
+        request.authorize(db, ep, now, readonly=False)
+    if not request.existing:  # 上次 PUT 已落回执但回读中断：只核对相同目标，不重复写。
+        gateway.invoke(*request.command(paths['manifest']))
+    gateway.verify_slot(paths['manifest'], slug, at)
+    by = request.confirmed_by
+    with transaction(db):
+        fence(db, root, ep)
+        db.execute('UPDATE publication SET reserved_at_bj=? WHERE slug=?', (at, slug))
+        db.execute("UPDATE episodes SET phase='SCHEDULED',scheduled_at_bj=?,updated_at_bj=? WHERE slug=?",
+                   (at, now.isoformat(), slug))
+        db.execute('INSERT INTO schedule_confirmations VALUES(?,?,?,?,?,?)',
+                   (slug, ep['seal_sha'], ep['publish_video_id'], at, by, now.isoformat()))
+    if by == 'Leo':
+        review_bridge.export(db, root)
+    return dict(episode(db, slug), confirmed_by=by)
+
+
+def run(db, root, args, now):
+    dry, uploading = args.dry_run, args.command == 'publish'
+    with transaction(db, readonly=True) if dry else writer(root):
+        ep = episode(db, args.slug)
+        if not ep['seal_sha'] or ((uploading or args.confirm is not None) and ep['seal_sha'] != args.confirm):
+            raise Refused(4, '未确认本版成片 SHA-256')
+        if uploading and ep['phase'] == 'SCHEDULED' and not blocked(ep):
+            return dict(ep, dry_run=True, planned_actions=[]) if dry else ep
+        fence(db, root, ep)
+        l4 = quality.auto_schedule(db, ep)
+        if not uploading:
+            if ep['phase'] != 'PRIVATE' or not ep['publish_video_id']:
+                raise Refused(4, '排期须先完成私享上传')
+            if args.auto_slot and not l4:
+                raise Refused(4, '自动排期仅限 L4')
+            if not args.auto_slot and args.confirmed_by != 'Leo':
+                raise ValueError('--at 必须同时提供 --confirmed-by Leo')
+        paths = inputs(root, args.slug)
+        manifest_sha = validate(db, paths, ep)
+        manifest = paths['manifest']
+        upload = (manifest, '--media-root', paths['media_root'], '--private-only', '--only', 'long')
+        verify = (manifest, '--verify', '--private-only')
+        plan = []
+        action(plan, 'preflight_channel', ('upload.py', '--preflight'))
+        existing = None
+        if ep['phase'] == 'PRIVATE':
+            existing = private_receipt(ep)['status'].get('publishAt') or None
+            if existing and uploading and not l4:
+                raise Refused(4, '非纯私享回执，请先核对排期')
+        else:
+            if dry:
+                gateway.invoke(manifest, '--media-root', paths['media_root'], '--check', '--private-only')
+            action(plan, 'upload_private', ('upload.py', *upload), write=True)
+        if not existing:
+            action(plan, 'verify_private', ('upload.py', *verify), video_id=ep['publish_video_id'])
+
+        # L3 的 publish 到此为止。审片结论不能把上传授权升级为排期授权。
+        request = None
+        if not uploading or l4:
+            automatic = uploading or args.auto_slot
+            at = slot(db, ep, now, None if automatic else args.at, existing)
+            request = Schedule(at, 'L4' if automatic else args.confirmed_by, existing)
+            request.authorize(db, ep, now, readonly=True)
+            details = dict(at=at, publish_at_bj=at, video_id=ep['publish_video_id'], confirmed_by=request.confirmed_by)
+            if not existing:
+                action(plan, 'reschedule', ('upload.py', *request.command(manifest)), write=True, **details)
+            action(plan, 'verify_schedule', ('videos.list', ep['publish_video_id'] or '<uploaded_id>'), **details)
+        if dry:
+            return dict(ep, dry_run=True, level='L4' if l4 else 'L3', planned_actions=plan)
+
+        preflight(db, now)
+        if not existing:
+            ep = publish(db, root, ep, now, manifest_sha, upload, verify)
+        if request is None:
+            return ep
+        return schedule(db, root, paths, ep, now, request)
 
 
 def stop(db, root, args, now):

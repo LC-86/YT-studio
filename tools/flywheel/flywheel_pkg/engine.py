@@ -19,8 +19,8 @@ def describe():
                 gates=quality.ALL, automatic=quality.AUTOMATIC, exit_codes=EXIT_CODES, max_reworks=2, max_renders=1, lease_seconds=LEASE_SECONDS,
                 infra=dict(mac_health=infra.MAC_FIELDS, windows_parity=infra.WIN_FIELDS,
                            machine_name=infra.MACHINE, font_hashes=infra.FONTS, min_ssim=infra.MIN_SSIM), covers=quality.COVERS,
-                L3='纯私密上传；同封印审片台 Leo approved 后才排下个空闲北京 23:00',
-                L4='自动私密上传，再排下个空闲北京 23:00，叫停待命',
+                L3='publish 只私密上传并回读，停在 PRIVATE；同版 approved 不授权排期，须另行确认 schedule',
+                L4='仅开期及当前配置均为 L4 才自动排下个空闲北京 23:00；退回 L3 立即禁止自动排期',
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
                           'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；rework 且 can_rerender 时可重渲，recheck 按 video_sha256 复检；blocked 不可自动推进',
                           'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
@@ -29,6 +29,9 @@ def describe():
                           'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
                           'gate': 'record 传本次输入 SHA-256 和落盘报告；run 退出 2 E_GATE_INPUT_INVALID 看 gate、missing_inputs、detail、hint，不计返修轮次；质量判退 13 按 rework_order.json 返修，第三次 14 仅 Leo 可 resume',
                           'G_SOUND_MASTER': '优先 film 或配音目录 final.wav、final.mp4；否则按 route.json 片尾起点用 ffmpeg 自动拼装正文和片尾母带为临时 final.wav，跑 S1–S5 后删除，assembled_final_wav=true；缺输入退出 2',
+                          'publish': 'publish <slug> --confirm <seal_sha> [--dry-run]：L3 仅私享，L4 可继续自动排期',
+                          'schedule': 'schedule <slug> --at <YYYY-MM-DDTHH:MM:SS+08:00> --confirmed-by Leo [--confirm <seal_sha>] [--dry-run]：PRIVATE → SCHEDULED，至少提前 45 分钟；仅 L4 可改用 --auto-slot',
+                          'publication_dry_run': 'publish / schedule --dry-run：只做本地校验，列出 planned_actions，不联网、不落库、不占档',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
 
 
@@ -204,7 +207,7 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
     if getattr(args, 'slug', None):
         check_slug(args.slug)
     switch = root / 'DISABLED'
-    dry = cmd in ('tick', 'render') and args.dry_run
+    dry = cmd in ('tick', 'render', 'publish', 'schedule') and args.dry_run
     lock = tick_lock(root) if cmd in ('on', 'off', 'tick') and not dry else nullcontext()
     with lock:
         if cmd in ('on', 'off'):
@@ -217,7 +220,7 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
         with database(root, readonly=readonly) as db:
             health = infra.inspect(root, now)
-            if cmd in ('gate', 'publish', 'review', 'render') and (disabled or health['paused']):
+            if cmd in ('gate', 'publish', 'schedule', 'review', 'render') and (disabled or health['paused']):
                 raise Refused(4, 'DISABLED' if disabled else health['reason'])
             # 不在 SQLite 写事务中等待质检、工作台和 YouTube；叫停须能先落锁。
             if cmd == 'gate' and args.op == 'run':
@@ -231,8 +234,8 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
                 return 0, rendering.grant(root, args)
             if cmd == 'render':
                 return rendering.render(db, root, args, now, lease)
-            if cmd == 'publish':
-                return 0, publication.publish(db, root, args, now)
+            if cmd in ('publish', 'schedule'):
+                return 0, publication.run(db, root, args, now)
             if cmd == 'review':
                 return 0, review_bridge.register(db, root, args.slug)
             with transaction(db, readonly=readonly):
