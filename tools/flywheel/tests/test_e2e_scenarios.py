@@ -182,6 +182,171 @@ class Scenarios(youtube.CliCase):
                   '--pushed-at', '2026-12-19T09:00:00+08:00', '--source-key', 'other')
         self.assertEqual(self.call('tick', at=AT+timedelta(days=1))['opened']['slug'], 'ep18-next')
 
+    def test_missing_outro_never_starts_rework(self):
+        self.start()
+        self.render()
+        (self.root/'voice/final.wav').unlink()
+        before = self.sql('SELECT * FROM episodes')
+        for _ in range(3):
+            proc = subprocess.run([HERE/'flywheel', 'gate', 'run', SLUG, 'G_SOUND_MASTER', '--json'],
+                                  capture_output=True, text=True)
+            result = json.loads(proc.stdout)
+            rows = self.sql('SELECT verdict,round FROM gate_runs')
+            self.assertEqual((proc.returncode, rows), (2, []), result)
+            self.assertEqual(result['error_code'], 'E_GATE_INPUT_INVALID')
+            self.assertEqual(result['gate'], 'G_SOUND_MASTER')
+            for name in ('final.wav', 'outro-matched.wav'):
+                self.assertIn(name, ' '.join(result['missing_inputs']))
+                self.assertIn(name, result['detail'])
+            self.assertTrue(result['hint'])
+        self.assertEqual(self.sql('SELECT * FROM episodes'), before)
+        for table in ('outbox', 'halts'):
+            self.assertEqual(self.sql(f'SELECT * FROM {table}'), [])
+        for name in ('HALT.json', 'rework_order.json', 'gates'):
+            self.assertFalse((self.folder/name).exists())
+
+    def test_assembled_master_measures_both_segments_and_cleans_up(self):
+        self.start()
+        self.render()
+        voice = self.root/'voice'
+        source = self.root/'source.wav'
+        (voice/'final.wav').rename(source)
+        subprocess.run(['ffmpeg', '-v', 'error', '-ss', '12', '-i', source, voice/'outro-matched.wav'], check=True)
+        for code in (0, 13):
+            if code:
+                # 让正文比路线长 3 秒，若直接首尾相连，S5 读出的段差就不对。
+                (voice/'voice-master.wav').unlink()
+                source.rename(voice/'full.wav')
+                target = voice/'outro/outro.wav'
+                target.parent.mkdir()
+                subprocess.run(['ffmpeg', '-v', 'error', '-i', voice/'outro-matched.wav', '-af', 'volume=-1.5dB',
+                                target], check=True)
+                (voice/'outro-matched.wav').unlink()  # 第二次根据 route.audio[].src 找片尾。
+            with patch.object(gates, 'run_check', wraps=gates.run_check) as checker:
+                result = self.call('gate', 'run', SLUG, 'G_SOUND_MASTER', code=code)
+            args = checker.call_args.args
+            film = args[args.index('--film')+1]
+            self.assertEqual(film.name, 'final.wav')
+            self.assertFalse(film.parent.exists())
+            self.assertFalse((voice/'final.wav').exists())
+            self.assertTrue(result['assembled_final_wav'])
+            report = json.loads(Path(result['report_path']).read_text())
+            self.assertTrue(report['assembled_final_wav'])
+            sound = report['runs'][0]['result']
+            self.assertEqual(sound['checks'], {f'S{i}': i != 5 or not code for i in range(1, 6)})
+            self.assertAlmostEqual(sound['delta_lu'], 1.5 if code else 0, delta=.1)
+        self.assertEqual((result['round'], result['phase'], result['tool_exit_codes']), (1, 'REWORK', [1]))
+        self.assertIn('S5_OUTRO_DELTA_EXCEEDED', [e['code'] for e in sound['errors']])
+        self.assertEqual(self.sql("SELECT round FROM gate_runs WHERE verdict='fail'"), [dict(round=1)])
+
+    def test_explicit_film_and_missing_route_time(self):
+        self.start()
+        self.render()
+        voice = self.root/'voice'
+        film = self.root/'delivery.wav'
+        (voice/'final.wav').rename(film)
+        manifest = self.folder/'inputs.json'
+        original = manifest.read_text()
+        manifest.write_text(json.dumps(dict(json.loads(original), film=str(film))))
+        self.assertFalse(self.call('gate', 'run', SLUG, 'G_SOUND_MASTER')['assembled_final_wav'])
+        passed = self.sql('SELECT * FROM gate_runs')
+        manifest.write_text(original)
+        self.write('voice/route.json', '{"front":{"actions":[{"start":12}]}}')
+        with patch.object(gates, 'run_check') as checker:
+            result = self.call('gate', 'run', SLUG, 'G_SOUND_MASTER', code=2)
+            self.assertIn('片尾起点', result['detail'])
+            checker.assert_not_called()
+        self.assertEqual(self.sql('SELECT * FROM gate_runs'), passed)
+
+    def test_gate_preflight_before_any_checker(self):
+        self.start()
+        self.render()
+        manifest = self.folder/'inputs.json'
+        original = json.loads(manifest.read_text())
+        with patch.object(gates, 'run_check') as checker, patch.object(gateway, 'invoke') as token:
+            for gate in quality.AUTOMATIC:
+                for text in ('{', '[]', '{}'):
+                    manifest.write_text(text)
+                    result = self.call('gate', 'run', SLUG, gate, code=2)
+                    self.assertEqual((result['error_code'], result['gate']), ('E_GATE_INPUT_INVALID', gate))
+                    self.assertTrue(result['missing_inputs'])
+            for gate, key in [('G_REDLINE_DATA', 'data'), ('G_SOUND_MASTER', 'script'), ('G_FILM', 'words'),
+                              ('G_AESTHETIC', 'primary'), ('G_TOKEN', 'video')]:
+                manifest.write_text(json.dumps({**original, key: str(self.root/'absent')}))
+                self.call('gate', 'run', SLUG, gate, code=2)
+            manifest.write_text(json.dumps(original))
+            for gate, name in [('G_REDLINE_DATA', 'data/layout.json'), ('G_FILM', 'voice/picks.json'),
+                               ('G_AESTHETIC', 'secondary.json')]:
+                self.write(name, '{')
+                result = self.call('gate', 'run', SLUG, gate, code=2)
+                self.assertIn(Path(name).name, result['detail'])
+                self.write(name, '{}')
+            checker.assert_not_called()
+            token.assert_not_called()
+        self.assertEqual(self.sql('SELECT * FROM gate_runs'), [])
+
+    def test_checker_input_errors_are_not_verdicts(self):
+        self.start()
+        self.render()
+        route = self.root/'data/route.json'
+        original = route.read_text()
+        route.write_text('{}')
+        result = self.call('gate', 'run', SLUG, 'G_REDLINE_DATA', code=2)
+        self.assertIn('红线检查输入有误', result['detail'])
+        route.write_text(original)
+        self.write('voice/route.json', '{"outroStart": 20}')
+        for gate in ('G_SOUND_MASTER', 'G_FILM'):
+            result = self.call('gate', 'run', SLUG, gate, code=2)
+            self.assertIn('需要包含正文与片尾的 --film', result['detail'])
+        with patch.object(gates, 'CHECK', self.root/'no-such-check'):
+            self.assertIn('no-such-check', self.call('gate', 'run', SLUG, 'G_REDLINE_DATA', code=2)['detail'])
+        with patch.object(gates, 'run_check', return_value=dict(exit_code=2, result=dict(error='缺参数 token=hidden'))):
+            result = self.call('gate', 'run', SLUG, 'G_AESTHETIC', code=2)
+            self.assertIn('缺参数', result['detail'])
+            self.assertNotIn('hidden', str(result))
+        self.assertEqual(self.sql('SELECT * FROM gate_runs'), [])
+        self.assertEqual(self.sql('SELECT phase FROM episodes'), [dict(phase='PRODUCTION')])
+        self.assertEqual(self.sql('SELECT * FROM outbox'), [])
+
+    def test_aesthetic_contract_rejections_count_but_invalid_json_does_not(self):
+        self.start()
+        self.render()
+        primary, secondary = test_scoring.reports(self.sha)
+        secondary['model_family'] = primary['model_family']
+        self.write('secondary.json', json.dumps(secondary))
+        for n, error in enumerate(('E_SAME_MODEL_FAMILY', 'E_MISSING_EVIDENCE'), 1):
+            result = self.call('gate', 'run', SLUG, 'G_AESTHETIC', code=13)
+            self.assertEqual((result['round'], result['tool_exit_codes']), (n, [2]))
+            report = json.loads(Path(result['report_path']).read_text())
+            self.assertEqual(report['runs'][0]['result']['error'], error)
+            order = (self.folder/'rework_order.json').read_bytes()
+            self.write('primary.json', '{')
+            self.call('gate', 'run', SLUG, 'G_AESTHETIC', code=2)
+            self.assertEqual((self.folder/'rework_order.json').read_bytes(), order)
+            self.assertEqual(len(self.sql('SELECT * FROM gate_runs')), n)
+            if n == 1:
+                next(iter(primary['dimensions'].values()))['evidence'] = []
+                self.write('primary.json', json.dumps(primary))
+
+    def test_token_probe_refusals_are_not_input_errors(self):
+        self.ready()
+        with patch.object(gateway, 'invoke', return_value=(2, {})):
+            result = self.call('gate', 'run', SLUG, 'G_TOKEN', code=2)
+            self.assertEqual(result['error_code'], 'E_GATE_INPUT_INVALID')
+        self.assertEqual(self.sql('SELECT * FROM token_preflights'), [])
+        self.call('gate', 'run', SLUG, 'G_TOKEN')
+        channels, self.fake.channels = self.fake.channels, []
+        result = self.call('gate', 'run', SLUG, 'G_TOKEN', code=18)
+        self.assertEqual(result['status'], 'WRONG_CHANNEL')
+        self.fake.faults = [('/channels', 503)]
+        result = self.call('gate', 'run', SLUG, 'G_TOKEN', code=13)
+        self.assertEqual(result['status'], 'UNREACHABLE')
+        self.assertEqual(self.sql("SELECT * FROM gate_runs WHERE gate='G_TOKEN' AND valid=1"), [])
+        self.call('publish', SLUG, '--confirm', self.sha, code=4)
+        self.assertFalse(self.fake.writes)
+        self.fake.channels = channels
+        self.assertEqual(self.call('gate', 'run', SLUG, 'G_TOKEN')['phase'], 'READY_PRIVATE')
+
     def test_2_halt_once(self):
         self.start()
         self.render()

@@ -68,10 +68,10 @@ $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 |---|---|
 | 0 | 成功或已关闭；结合 `disabled`、`blocked`、`action` 判断，不代表获准外发 |
 | 1 | 运行失败或队列待对账，先查回执再决定是否重试 |
-| 2 | 参数、路径或输入契约错误，修正后再试 |
+| 2 | 参数、路径或输入配置错误；自动关口报 `E_GATE_INPUT_INVALID` 时修正后重跑，不计返修轮次 |
 | 3 | MySSD 未挂载，停止 |
 | 4 | 锁冲突、版本变化、基建暂停或条件未满足，不得强行推进 |
-| 13 | 返修，按 `rework_order.json` 或制作线退回原因处理 |
+| 13 | 质量判退，按 `rework_order.json` 返修；`G_TOKEN` 的 `UNREACHABLE` 表示网络不可达，恢复后重跑探活 |
 | 14 | 三次质检失败已停机，或已达整片额度上限，交 Leo 处理 |
 | 17 | Token 过期，保留成片，恢复授权后重跑 `G_TOKEN` |
 | 18 / 19 | 上传网关拒绝：频道不匹配 / 受保护期，禁止重试写入 |
@@ -90,7 +90,14 @@ $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 }
 ```
 
-`data` 是画面三份数据目录，可另设 `assets`、`episode`、`provenance`。`narration` 需含带片尾 `final.wav`、稿子、`picks.json`、`words.json` 和 `route.json`，可另设 `script`、`words`、`route`、`mapping`、`scripts`、`takes`、`ref_film`。清单 `episode` 等于 slug，只含一条 `long`，文件路径与 `video` 相符。审片台默认 `http://127.0.0.1:5174`，可用 `REVIEW_DESK_URL` 指向本机其他端口。
+`gate run` 先检查本关必填项、文件和 JSON 能否读取。输入缺失、配置错误或检查器没能开检，退出 **2**，返回 `error_code: E_GATE_INPUT_INVALID`、`gate`、`missing_inputs[]`、`detail`、`hint`。不写关口记录、不改原状态或返修单、不消耗轮次、不触发熔断告警。真正质量判退仍为 **13 → 13 → 14**，包括缺素材出生证（RL6）、同模型族、缺审片证据或封印不符。双审文件缺失、JSON 读不出才是输入错误，不能只看裁决工具的退出码 2。
+
+- `G_REDLINE_DATA` 读 `data` 下的 `layout.json`、`route.json`、`words.json`，可另设 `assets`、`episode`、`provenance`。
+- `G_SOUND_MASTER` 读 `narration` 下的稿件、`picks.json`、`words.json` 和 `route.json`，可另设 `script`、`words`、`route`、`mapping`、`scripts`、`takes`。`route` 默认跟随逐词表。优先使用显式 `film`，否则按顺序找配音目录的 `final.wav`、`final.mp4`（均须含正文和片尾）。
+- 没有成品时，按 `voice-master.wav`、`master.wav`、`full.wav`、`voiceover.wav` 找正文，片尾优先取 `outro-matched.wav`，否则按 `route.audio` 的片尾音轨 `src` 查找（素材根、路线目录、配音目录）。和声音硬检、混音预检共用 `outro_time()`：取 `outro_start`、`outroStart`、`outro.start` 或片尾音轨 `at` / `start`，不猜画面动作时间。ffmpeg 按起点截齐或补静音，无增益调整，拼为 `RAYCHUI_TMP` 下的临时 PCM `final.wav`。`check sound --film` 照常跑 S1–S5，检查结束即删除临时文件，回执和报告标记 `assembled_final_wav: true`。缺任一必要输入则退出 2。
+- `G_FILM` 同时要求画面数据、配音资料和 `video`，只测实际成片，可设 `ref_film`。`G_AESTHETIC` 要求 `video`、`primary`、`secondary`。`G_TOKEN` 核对 `video` 和同版通过回执后才探活；17 暂停、18 频道锁拒绝、13 网络不可达，均不按质量返修。
+
+上传清单 `episode` 等于 slug，只含一条 `long`，文件路径与 `video` 相符。审片台默认 `http://127.0.0.1:5174`，可用 `REVIEW_DESK_URL` 指向本机其他端口。
 
 ```sh
 F=tools/flywheel/flywheel

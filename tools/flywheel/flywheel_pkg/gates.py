@@ -8,21 +8,21 @@ import subprocess
 from uuid import uuid4
 
 from . import gateway, quality
+from .gate_inputs import InvalidInput, WorkDirError, inputs, master_film, validate
 from .store import Refused, atomic_text, blocked, episode, input_path, safe_path, transaction
 
 CHECK = gateway.TOOLS.parent / 'channels/raychui/checks/check'
 JUDGE = gateway.TOOLS / 'aesthetic/aesthetic'
+# adjudicate 的退出码 2 还包括报告契约拒收；这些是审片产出问题，不是缺输入。
+REPORT_REJECTIONS = {
+    'E_REPORT', 'E_NO_AUDIO_REVIEW', 'E_VIDEO_HASH_MISMATCH', 'E_REF_HASH_MISMATCH', 'E_DIMENSIONS',
+    'E_MISSING_DIFFS', 'E_INVALID_DIFF', 'E_SCORE', 'E_MISSING_EVIDENCE', 'E_SAME_MODEL_FAMILY',
+}
 
 
 def digest(path):
     with input_path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
-
-
-def inputs(root, slug):
-    path = safe_path(root / 'episodes' / slug / 'inputs.json')
-    data = json.loads(input_path(path).read_text())
-    return {k: (v if k == 'ticket' else safe_path(v)) for k, v in data.items()}
 
 
 def checked(db, slug, gate):
@@ -46,25 +46,44 @@ def run_check(*cmd):
     try:
         data = json.loads(proc.stdout)
     except ValueError:
-        data = dict(error=proc.stderr[-1500:] or '无有效 JSON 回执')
+        data = None
+    if not isinstance(data, dict) or not data or (cmd[0] == 'ffprobe' and proc.returncode):
+        raise InvalidInput(proc.stderr.strip()[-1500:] or '无有效 JSON 回执', Path(cmd[0]).name)
     return dict(tool=Path(cmd[0]).name, exit_code=proc.returncode, result=data)
+
+
+def check(*cmd):
+    run = run_check(*cmd)
+    code, data = run['exit_code'], run['result']
+    if cmd[0] == JUDGE and code == 2 and data.get('error') in REPORT_REJECTIONS:
+        return run
+    scored = data.get('verdict') in ('PASS', 'FAIL') if cmd[0] == JUDGE else isinstance(data.get('passed'), bool)
+    if code == 2 or 'input_error' in data or not scored:
+        raise InvalidInput(data.get('input_error') or data.get('error') or '未生成质检报告', cmd[1])
+    return run
 
 
 def compare_page(root, slug, sha):
     tmp = Path(os.environ.get('RAYCHUI_TMP') or '/Volumes/MySSD/80-Runtime/tmp')
     base = root if root.is_relative_to(tmp) else Path('/Volumes/MySSD/80-Runtime/review-desk/audio-compare')
-    page = safe_path(base / 'audio' / slug / sha / uuid4().hex / 'compare.html')
-    page.parent.mkdir(parents=True)
-    return page
+    return safe_path(base / 'audio' / slug / sha / uuid4().hex / 'compare.html')
 
 
 def assess(root, slug, gate, paths):
     runs, extra = [], {}
     if gate == 'G_TOKEN':
-        code, meta = gateway.invoke('--preflight')
+        try:
+            code, meta = gateway.invoke('--preflight')
+        except Refused as exc:
+            if exc.code != 2:
+                raise
+            raise InvalidInput(str(exc), 'G_TOKEN') from exc
+        if code == 2:
+            raise InvalidInput('YouTube --preflight 输入无效', 'G_TOKEN')
         runs.append(dict(tool='upload.py --preflight', exit_code=code, result=dict(status=meta['status'])))
         ok = code in (0, 10, 11) and meta.get('last_probe_ok') is True
         return ok, dict(runs=runs)
+    route = validate(gate, paths)
     film = gate in ('G_FILM', 'G_AESTHETIC')
     if film:
         extra['video_sha256'] = digest(paths['video'])
@@ -75,7 +94,7 @@ def assess(root, slug, gate, paths):
                 args.extend(['--' + field, paths[field]])
         if film:
             args.extend(['--video', paths['video']])
-        runs.append(run_check(*args))
+        runs.append(check(*args))
     if gate in ('G_SOUND_MASTER', 'G_FILM'):
         args = [CHECK, 'sound', '--narration', paths['narration']]
         for field in ('script', 'words', 'route', 'mapping', 'scripts', 'takes'):
@@ -87,7 +106,11 @@ def assess(root, slug, gate, paths):
             args.extend(['--film', paths['video'], '--page', page])
             if 'ref_film' in paths:
                 args.extend(['--ref-film', paths['ref_film']])
-        runs.append(run_check(*args))
+            runs.append(check(*args))
+        else:
+            with master_film(paths, *route) as (audio, assembled):
+                extra['assembled_final_wav'] = assembled
+                runs.append(check(*args, '--film', audio))
     if gate == 'G_FILM':
         probe = run_check('ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,codec_name,duration',
                           '-of', 'json', paths['video'])
@@ -98,11 +121,13 @@ def assess(root, slug, gate, paths):
             probe.update(exit_code=probe['exit_code'] or 1, error='需要 H.264 + AAC，音画时长差不超过 100ms')
         runs.append(probe)
     if gate == 'G_AESTHETIC':
-        result = run_check(JUDGE, 'adjudicate', '--primary', paths['primary'], '--secondary', paths['secondary'])
+        result = check(JUDGE, 'adjudicate', '--primary', paths['primary'], '--secondary', paths['secondary'])
         runs.append(result)
         if not result['exit_code'] and result['result'].get('video_sha256') != extra['video_sha256']:
             runs.append(dict(tool='seal', exit_code=2, result=dict(error='E_VIDEO_HASH_MISMATCH')))
-    return all(r['exit_code'] == 0 for r in runs), dict(runs=runs, **extra)
+    ok = all(r['exit_code'] == 0 and r['result'].get('passed') is not False
+             and r['result'].get('verdict') != 'FAIL' for r in runs)
+    return ok, dict(runs=runs, **extra)
 
 
 def run(db, root, args, now):
@@ -116,16 +141,22 @@ def run(db, root, args, now):
     failed = quality.active_gate(db, slug)
     if failed and gate != failed['gate']:
         raise Refused(4, '先完成当前关口返修')
-    paths = inputs(root, slug)
-    if gate == 'G_TOKEN':
-        for name in quality.ALL[:-1]:
-            checked(db, slug, name)
-        seal = checked(db, slug, 'seal')['input_sha']
-        if digest(paths['video']) != seal or any(receipt(db, slug, name)['video_sha256'] != seal
-                                                for name in ('G_FILM', 'G_AESTHETIC')):
-            raise Refused(4, '须先通过同版成片与双审检查')
     generation = db.execute('SELECT max(id) FROM gate_runs WHERE slug=?', (slug,)).fetchone()[0]
-    ok, payload = assess(root, slug, gate, paths)
+    try:
+        paths = inputs(root, slug)
+        if gate == 'G_TOKEN':
+            validate(gate, paths)
+            for name in quality.ALL[:-1]:
+                checked(db, slug, name)
+            seal = checked(db, slug, 'seal')['input_sha']
+            if digest(paths['video']) != seal or any(receipt(db, slug, name)['video_sha256'] != seal
+                                                    for name in ('G_FILM', 'G_AESTHETIC')):
+                raise Refused(4, '须先通过同版成片与双审检查')
+        ok, payload = assess(root, slug, gate, paths)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, OverflowError, WorkDirError, ImportError) as exc:
+        error = exc if isinstance(exc, InvalidInput) else InvalidInput(str(exc))
+        error.details['gate'] = gate
+        raise error
     with transaction(db):
         if ((root/'DISABLED').exists() or episode(db, slug) != ep or generation !=
                 db.execute('SELECT max(id) FROM gate_runs WHERE slug=?', (slug,)).fetchone()[0]):
@@ -141,6 +172,13 @@ def run(db, root, args, now):
                 db.execute("UPDATE episodes SET phase='UPLOAD_PAUSED_TOKEN',updated_at_bj=? WHERE slug=?",
                            (now.isoformat(), slug))
                 return 17, dict(episode(db, slug), status='EXPIRED')
+            if code in (13, 18):
+                # 网络不可达或频道锁拒绝不是成片返修；也不能凭之前的探活通过继续上传。
+                if ep['phase'] == 'READY_PRIVATE':
+                    db.execute("UPDATE gate_runs SET valid=0 WHERE slug=? AND gate='G_TOKEN'", (slug,))
+                    db.execute("UPDATE episodes SET phase='PRODUCTION',rev=rev+1,seal_sha=NULL,updated_at_bj=? WHERE slug=?",
+                               (now.isoformat(), slug))
+                return code, dict(episode(db, slug), status=payload['runs'][0]['result']['status'], tool_exit_codes=[code])
             if paused:
                 db.execute("UPDATE episodes SET phase='PRODUCTION' WHERE slug=?", (slug,))
         report = safe_path(root / 'episodes' / slug / 'gates' / f'{gate}-{uuid4().hex}.json')
@@ -152,4 +190,6 @@ def run(db, root, args, now):
             report.unlink()
             if paused:
                 db.execute("UPDATE episodes SET phase='READY_PRIVATE' WHERE slug=?", (slug,))
+        if gate == 'G_SOUND_MASTER':
+            data['assembled_final_wav'] = payload['assembled_final_wav']
         return result, dict(data, phase=episode(db, slug)['phase'], tool_exit_codes=[r['exit_code'] for r in payload['runs']])

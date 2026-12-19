@@ -7,8 +7,8 @@ from .store import (BLOCKED, DEFAULTS, PROTECTED, TERMINAL, Refused, blocked, ch
                     episode, flush_files, tick_lock, timestamp, transaction, wip)
 
 LEASE_SECONDS = 300
-EXIT_CODES = {0: '成功或已关闭', 1: '运行错误', 2: '参数或契约错误', 3: 'MySSD 未挂载',
-              4: '锁冲突或禁止推进', 13: '返修', 14: '质检停机或整片次数已满', 17: '授权失效，保留成片',
+EXIT_CODES = {0: '成功或已关闭', 1: '运行错误', 2: '参数、输入或配置错误，不计返修轮次', 3: 'MySSD 未挂载',
+              4: '锁冲突或禁止推进', 13: '返修或 G_TOKEN 网络不可达', 14: '质检停机或整片次数已满', 17: '授权失效，保留成片',
               18: '频道不匹配', 19: '受保护期'}
 
 
@@ -27,7 +27,8 @@ def describe():
                           'audio-precheck': 'audio-precheck --slug <slug> 或 --data <dir>：只读模拟混音；超线退出 2，看 metrics、violations、offenders',
                           'render': 'render <slug> --job-id <id> --host auto：混音等预检通过后自动领租、续租和归还；默认两张整片票，换机不另占号；--dry-run 只试渲第 0 帧，不领租、不占号；render-quota grant 每期最多追加三次',
                           'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
-                          'gate': 'record 传本次输入 SHA-256 和落盘报告；13 按 rework_order.json 返修，14 仅 Leo 可 resume',
+                          'gate': 'record 传本次输入 SHA-256 和落盘报告；run 退出 2 E_GATE_INPUT_INVALID 看 gate、missing_inputs、detail、hint，不计返修轮次；质量判退 13 按 rework_order.json 返修，第三次 14 仅 Leo 可 resume',
+                          'G_SOUND_MASTER': '优先 film 或配音目录 final.wav、final.mp4；否则按 route.json 片尾起点用 ffmpeg 自动拼装正文和片尾母带为临时 final.wav，跑 S1–S5 后删除，assembled_final_wav=true；缺输入退出 2',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
 
 
