@@ -745,10 +745,14 @@ class Scenarios(youtube.CliCase):
 
     def test_4_kill(self):
         self.ready('L4')
+        # 第 17 期有独立收尾授权，但不能因此被普通写保护拦住撤排。
+        video_id = self.fake.video_id = 'GWIRYc-SoLs'
+        self.fake.video['snippet']['thumbnails'] = youtube.sizes('new', False, video_id)
         self.call('gate', 'run', SLUG, 'G_TOKEN')
         self.assertEqual(self.publish()['scheduled_at_bj'], DAY+'T23:00:00+08:00')
+        self.assertEqual(gateway.state(SLUG)['id'], video_id)
         Clock.instant = AT.replace(hour=22, minute=55, second=0)
-        kill = ['kill', SLUG, '--by', 'leo', '--confirm', 'vid1']
+        kill = ['kill', SLUG, '--by', 'leo', '--confirm', video_id]
         original = gateway.halt.main
         def observed(args):
             state = self.sql('SELECT stop_state,epoch FROM episodes')[0]
@@ -757,7 +761,7 @@ class Scenarios(youtube.CliCase):
         self.fake.status['privacyStatus'] = 'public'
         with patch.object(gateway.halt, 'main', observed):
             failure = self.call(*kill, at=Clock.instant, code=1)
-            self.assertIn('/vid1/edit', failure['studio_url'])
+            self.assertIn(f'/{video_id}/edit', failure['studio_url'])
             self.assertEqual(failure['stop_state'], 'KILL_REQUESTED')
             self.assertEqual(len(self.fake.updates), 1)
             self.fake.status['privacyStatus'] = 'private'

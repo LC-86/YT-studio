@@ -12,13 +12,13 @@ class PlaywrightOptionsTest(unittest.TestCase):
             "youtube-research/preview-check.mjs",
             "shorts-cover/cover.mjs",
             "shorts-cover/lib/mock.mjs",
-            "review-desk/verify-walkthrough.ts",
-            "review-desk/playwright.config.ts",
+            "browser/smoke.ts",
+            "studio-b/src/clipping/capture.cjs",
+            "../channels/raychui/matkit/shoot.cjs",
         ):
             with self.subTest(name=name):
                 source = (TOOLS / name).read_text(encoding="utf-8")
-                marker = "use:" if name.endswith(".config.ts") else "chromium.launch("
-                options = source.split(marker, 1)[1].split("});", 1)[0]
+                options = source.split("chromium.launch(", 1)[1].split("});", 1)[0]
                 self.assertRegex(options, r"headless:\s*true\b")
                 if name.endswith("preview-check.mjs"):
                     self.assertIn("args: ['--allow-file-access-from-files', '--use-mock-keychain', "

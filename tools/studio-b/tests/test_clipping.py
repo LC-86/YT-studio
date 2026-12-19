@@ -68,7 +68,7 @@ def test_dom(scale,tmp_path,monkeypatch):
             return original(spec, directory, **kwargs)
         script = '''
         const {capture}=require('./src/clipping/capture.cjs');
-        const {chromium}=require('../review-desk/node_modules/playwright');
+        const {chromium}=require('../browser/node_modules/playwright');
         const {spec,body}=JSON.parse(require('fs').readFileSync(0,'utf8'));
         (async()=>{
           const browser=await chromium.launch({headless:true,args:['--use-mock-keychain']});
@@ -170,7 +170,7 @@ def test_embed_and_web_offline(tmp_path):
 
     script = '''
     const {capture} = require('./src/clipping/capture.cjs');
-    const {chromium} = require('../review-desk/node_modules/playwright');
+    const {chromium} = require('../browser/node_modules/playwright');
     const {base,cases} = JSON.parse(require('fs').readFileSync(0,'utf8'));
     (async()=>{
       const browser = await chromium.launch({headless:true,args:['--use-mock-keychain']});
@@ -246,7 +246,7 @@ def test_ego_cli_contract(tmp_path,monkeypatch):
     cli = tmp_path/'ego-browser'
     cli.write_text('''#!/usr/bin/env node
     const fs = require('node:fs');
-    const {chromium} = require(process.cwd()+'/../review-desk/node_modules/playwright');
+    const {chromium} = require(process.cwd()+'/../browser/node_modules/playwright');
     const log = event=>fs.appendFileSync(process.env.CLIP_LOG,event+'\\n');
     const AsyncFunction = (async()=>{}).constructor;
     let browser;
@@ -465,7 +465,7 @@ def test_network_policy():
 def test_text_masks(tmp_path):
     script = """
     const {capture}=require('./src/clipping/capture.cjs')
-    const {chromium}=require('../review-desk/node_modules/playwright')
+    const {chromium}=require('../browser/node_modules/playwright')
     ;(async()=>{const b=await chromium.launch({headless:true,args:['--use-mock-keychain']});try{
       const page=await b.newPage()
       await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<article><p>hello</p><span class="author">owner</span><div>RT @guest</div><div class="reply">@reply</div><blockquote>@quote</blockquote><aside>@side</aside></article>'}))
@@ -513,7 +513,7 @@ def test_blocked_browser_requests(tmp_path):
     # The fallback route fulfills every request locally, even if the guard regresses.
     script = """
     const {capture}=require('./src/clipping/capture.cjs')
-    const {chromium}=require('../review-desk/node_modules/playwright')
+    const {chromium}=require('../browser/node_modules/playwright')
     ;(async()=>{
       const browser=await chromium.launch({headless:true,args:['--use-mock-keychain']})
       try {

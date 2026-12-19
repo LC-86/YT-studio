@@ -1,17 +1,13 @@
 {
   "features": [
     {
-      "id": "review-desk",
-      "name": "审片工作台",
-      "where": "tools/review-desk",
-      "verify": "tools/verify/verify review-desk",
-      "evidence": [
-        "screenshots",
-        "video",
-        "text"
-      ],
+      "id": "browser",
+      "name": "共享无头浏览器",
+      "where": "tools/browser",
+      "verify": "tools/verify/verify browser",
+      "evidence": ["text"],
       "cost": "light",
-      "notes": "真实 gh 评论、真实远端推送、macOS 文件选择对话框需手动验证。"
+      "notes": "用共享 tsx 和 Playwright 启动无头 Chromium，核对离线页面标题并关闭。"
     },
     {
       "id": "thumbnail",

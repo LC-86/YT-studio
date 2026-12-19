@@ -250,7 +250,7 @@ async function run(spec) {
     }
     if (backend === 'ego-browser') throw Error('E_CLIP_EGO_UNAVAILABLE');
   }
-  const {chromium} = require('../../../review-desk/node_modules/playwright');
+  const {chromium} = require('../../../browser/node_modules/playwright');
   const browser = await chromium.launch({headless:true,args:['--use-mock-keychain']});
   try {
     const page = await browser.newPage({serviceWorkers:'block',deviceScaleFactor:spec.scale,viewport:{width:1280,height:960}});

@@ -53,6 +53,13 @@ class Walkthrough:
                  "python", "-B", "-c", drawing, path, *args)
         return path
 
+    def browser(self):
+        host = ROOT / 'tools/browser'
+        tsx = host / 'node_modules/.bin/tsx'
+        if not tsx.is_file():
+            raise ValueError('缺少浏览器依赖，请先运行 npm ci --prefix tools/browser')
+        self.run(tsx, 'smoke.ts', cwd=host, env={'TMPDIR': str(self.scratch)})
+
     def thumbnail(self):
         base = self.paint("paper.png", """
 from PIL import Image, ImageDraw

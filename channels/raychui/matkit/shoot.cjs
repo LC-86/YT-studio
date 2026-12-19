@@ -14,7 +14,7 @@ async function main() {
   const outputs = new Set();
   process.env.TMPDIR = process.env.RAYCHUI_TMP || '/Volumes/MySSD/80-Runtime/tmp';
   process.env.PLAYWRIGHT_BROWSERS_PATH ||= '/Volumes/MySSD/80-Runtime/dev-cache/playwright';
-  const {chromium} = require(require.resolve('playwright', {paths: [__dirname, path.resolve(__dirname, '../../../tools/review-desk')]}));
+  const {chromium} = require(require.resolve('playwright', {paths: [__dirname, path.resolve(__dirname, '../../../tools/browser')]}));
   const browser = await chromium.launch({headless: true, args: ['--use-mock-keychain', '--allow-file-access-from-files']});
   try {
     const page = await browser.newPage({deviceScaleFactor: 2, reducedMotion: 'reduce'});

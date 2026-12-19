@@ -21,20 +21,20 @@ run_groups() {
   local register="$1"
   "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight tools/handoff AGENTS.md
   "$register" 频道配置 channel_test "双语言频道解析、优先级和非法配置" tools/channel/
-  "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
+  "$register" 共享浏览器 browser_test "共享 Playwright、tsx 和 Chromium 离线无头实测；全量加 matkit 两帧素材检查" tools/browser/ channels/raychui/matkit/
   "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
   "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/ channels/raychui/voice/kit/
   "$register" 字幕 words_to_srt "字幕转换与原子写入" tools/words-to-srt/
   "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/episodes/01-page-three/publish/
   "$register" 频道数据 youtube_analytics "频道授权匹配、统计范围与视频归属测试" tools/youtube-analytics/ tools/youtube-upload/
   "$register" 叠字工具 thumbnail_tool "缩略图叠字命令行测试，含定稿图逐像素回归" tools/thumbnail/ channels/raychui/thumbnail/
-  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ channels/raychui/thumbnail/expressions.json tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" Shorts封面 shorts_cover "竖版封面命令行测试，无头渲染" tools/shorts-cover/ channels/raychui/shorts-cover/ channels/raychui/thumbnail/expressions.json tools/browser/
   "$register" 提示词检查 prompts_check "workflows/ 里没有要求真实复测、录屏、截图的指令" workflows/ tools/check-prompts/
   "$register" 分镜工具 storyboard_tool "分镜文件自查工具的测试" tools/storyboard/ channels/raychui/zig/actions.json channels/raychui/zig/zigkit/actions.py channels/raychui/zig/tests/test_actions_json.py
-  "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" YouTube调研 youtube_research "选题调研脚本的测试" tools/youtube-research/ tools/browser/
   "$register" 审美双审 aesthetic_test "真片基准哈希、双盲任务与确定性裁决" tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json
   "$register" 运营飞轮 flywheel_test "隔离 SQLite、六场景离线演练、整片租约与回退、事项审计与假 YouTube" tools/flywheel/ tools/render-dispatch/ tools/studio-b/src/orchestrator/ tools/aesthetic/ channels/raychui/guide/aesthetic-refs.json channels/raychui/stage/media.sha256 channels/raychui/checks/checkkit/
-  "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/render-dispatch/ tools/review-desk/package.json tools/review-desk/package-lock.json
+  "$register" 制作编排 studio_b_test "临时制作库、离线剪报、前检与审批保护" tools/studio-b/ tools/render-dispatch/ tools/browser/
   "$register" 渲染排队 render_queue "排队命令和跨机调度离线测试；全量加 v11 本地双目录实渲染" tools/render-queue/ tools/render-dispatch/
   if [[ "$MODE" == full ]]; then
     "$register" 小炸动作库 zig_lib "zig test（读大文件库）"
@@ -195,7 +195,7 @@ episode_selected() {
 
 PLAYWRIGHT_CHROMIUM_INSTALL=--only-shell
 if [[ "$(uname -s)" == Darwin ]]; then
-  # Headless Shell 偶尔停止派发动画帧，审片台与 Shorts 封面测试用完整版 Chromium 的无头模式。
+  # Headless Shell 偶尔停止派发动画帧，封面与调研预览用完整版 Chromium 的无头模式。
   PLAYWRIGHT_CHROMIUM_INSTALL=--no-shell
   export YT_STUDIO_PLAYWRIGHT_CHANNEL=chromium
 fi
@@ -251,17 +251,26 @@ install_node_dependencies() {
   fi
 }
 
-review_desk() {
-  cd tools/review-desk
-  install_node_dependencies
-  npm run typecheck
+# 各组独立在子 shell 执行；只在当前这轮 CI 内复用已核对的依赖和浏览器渠道。
+ensure_browser() {
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
+  local channel="${1:-$PLAYWRIGHT_CHROMIUM_INSTALL}"
+  if [[ ! -f "$TMPDIR/browser-deps" ]]; then
+    (cd tools/browser && install_node_dependencies)
+    touch "$TMPDIR/browser-deps"
+  fi
+  if [[ ! -f "$TMPDIR/browser$channel" ]]; then
+    tools/browser/node_modules/.bin/playwright install "$channel" chromium
+    touch "$TMPDIR/browser$channel"
+  fi
+}
+
+browser_test() {
+  ensure_browser
+  npm test --prefix tools/browser
   if [[ "$MODE" == full ]]; then
-    npm test -- --testTimeout=30000
-    export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
-    npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium
-    npm run test:e2e
-  else
-    npm test -- --testTimeout=30000
+    ensure_browser --only-shell
+    python3 -B "$RAY/matkit/smoke.py"
   fi
 }
 
@@ -331,10 +340,8 @@ youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
 youtube_analytics() { python3 -B -m unittest discover -s tools/youtube-analytics; }
 thumbnail_tool() { uv run --quiet --with pillow==13.0.0 python -B -m unittest discover -s tools/thumbnail; }
 shorts_cover() {
-  # 用审片工作台装好的 Playwright 和无头 Chromium；单独跑这一组时自己装
-  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
-  [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
-  (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
+  ensure_browser
+  ensure_browser --only-shell
   node --test tools/shorts-cover/test/*.test.mjs
 }
 prompts_check() {
@@ -342,10 +349,7 @@ prompts_check() {
   python3 -B tools/check-prompts/check_prompts.py
 }
 youtube_research() {
-  # 同 shorts_cover：单独跑这一组时自己装依赖和对应渠道的 Chromium
-  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
-  [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
-  (cd tools/review-desk && npx playwright install "$PLAYWRIGHT_CHROMIUM_INSTALL" chromium)
+  ensure_browser
   node --test tools/youtube-research/test/*.test.mjs
 }
 storyboard_tool() {
@@ -355,9 +359,7 @@ storyboard_tool() {
 aesthetic_test() { tools/aesthetic/test; }
 flywheel_test() { tools/flywheel/test; }
 studio_b_test() {
-  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/Volumes/MySSD/80-Runtime/dev-cache/playwright}"
-  [[ -d tools/review-desk/node_modules/playwright ]] || (cd tools/review-desk && npm ci --no-audit --no-fund)
-  (cd tools/review-desk && npx playwright install --only-shell chromium)
+  ensure_browser --only-shell
   tools/studio-b/bin/test
 }
 render_queue() {

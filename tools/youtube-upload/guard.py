@@ -173,15 +173,21 @@ def check_upload_metadata(data: bytes | None, *, caption: bool) -> None:
 
 
 def _approval(path: Path | None, video_id: str, action: str) -> dict:
-    # 只读当前频道指定的清单，不接受调用者自造的同名文件。
+    # 收尾只认当前频道指定的逐期授权，不要求目标已被禁止普通写入。
     try:
         if path is None or Path(path).resolve(strict=True) != POSTPUBLISH_ALLOW:
             raise ProtectedEpisode()
         rows = json.loads(POSTPUBLISH_ALLOW.read_text(encoding="utf-8"), object_pairs_hook=_unique_fields)
         row, = (r for r in rows if r["video_id"] == video_id)
-        protected, = (r for r in PROTECTED if r["videoId"] == video_id)
-        if (row["episode"] != protected["episode"] or not isinstance(row["actions"], list)
-                or action not in row["actions"]):
+        episode, actions = row["episode"], row["actions"]
+        if (type(episode) is not int or episode <= 0 or sum(r["episode"] == episode for r in rows) != 1
+                or not isinstance(actions, list) or action not in actions
+                or not set(actions) <= {"playlistItems.insert", "commentThreads.insert"}):
+            raise ProtectedEpisode()
+        # 保护名单不授予权限，只拒绝与已保护身份冲突的配置（错期、换 ID 或歧义）。
+        matches = [(r["episode"], r["videoId"]) for r in PROTECTED
+                   if r["episode"] == episode or r["videoId"] == video_id]
+        if matches and matches != [(episode, video_id)]:
             raise ProtectedEpisode()
         return row
     except (OSError, ValueError, TypeError, KeyError) as exc:

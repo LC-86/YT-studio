@@ -1,6 +1,6 @@
 // Shorts 封面工具的命令行测试：node --test tools/shorts-cover/test/
 // 不用频道大文件库：贴纸在测试里现画（绿幕上一个白边珊瑚色“头”，被底边平切），临时文件按 tools/workdir 的约定放。
-// 渲染要无头 Chromium（tools/review-desk 的 Playwright）。
+// 渲染要无头 Chromium（tools/browser 的 Playwright）。
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';

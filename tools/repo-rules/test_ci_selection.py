@@ -13,6 +13,12 @@ class QuickSelectionTest(unittest.TestCase):
         )
         return result.stdout.splitlines()
 
+    def test_browser_lock_runs_consumers(self):
+        selected = self.select('tools/browser/package-lock.json')
+        for group in ('共享浏览器', 'Shorts封面', 'YouTube调研', '制作编排'):
+            self.assertIn(group, selected)
+        self.assertIn('共享浏览器', self.select('channels/raychui/matkit/shoot.cjs'))
+
     def test_voice_kit_runs_sound_checks(self):
         self.assertIn('检查工具', self.select('channels/raychui/voice/kit/master.py'))
 

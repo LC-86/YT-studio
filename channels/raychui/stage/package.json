@@ -31,7 +31,6 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "where": "tsx scripts/where.ts",
-    "review-context": "tsx scripts/review-context.ts",
     "render": "tsx scripts/render.ts",
     "export-job": "tsx scripts/export-job.ts",
     "finish-job": "tsx scripts/finish-job.ts",

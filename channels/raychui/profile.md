@@ -43,7 +43,7 @@
 
 美国频道 Ray Chui `@raychuiai`。同账号默认可能是 LC，授权与 Studio 操作前核对右上角，凭据不打印，绝不上传到 LC。上传后在 Studio 手动设置 A/B、下一条推荐和置顶评论。公开档北京时间 23:00，每天最多一条长片。排期不代替外发授权。
 
-[飞轮](../../tools/flywheel/README.md)从第 17 期开始；第 14、15、16 期隔离，只读占档。音画硬检、不同模型族带声双审、授权预检缺一不可。L3 默认纯私享，审片台同封印通过、无未关闭本期标注才排期；L4 仅 Leo 显式开启才跳过抽查，仍须先私享并回读。`stats --promotion` 只建议，不放权。公开前可 `flywheel kill <slug> --by leo --confirm <videoId>`，以撤排回读为准，已公开的交 Studio 人工处理。
+[飞轮](../../tools/flywheel/README.md)从第 17 期开始；第 14、15、16 期隔离，只读占档。音画硬检、不同模型族带声双审、授权预检缺一不可。L3 默认纯私享，回读后在本期事项抽查，Leo 明确批准同封印、同视频并授权准确北京时间才排期；L4 仅 Leo 显式开启才跳过抽查，仍须先私享并回读。`stats --promotion` 只建议，不放权。公开前可 `flywheel kill <slug> --by leo --confirm <videoId>`，以撤排回读为准，已公开的交 Studio 人工处理。
 
 ## 读音与语速数据
 

@@ -7,7 +7,7 @@
 //                                                     (--out 文件.png | --out-dir 目录) [--slot 1] [--channel 频道名]
 //                                                     [--desc 描述开头 …] [--duration 10:37] [--dark | --both]
 //
-// 浏览器用审片工作台已装的 Playwright（tools/review-desk 的依赖），一律无头运行。
+// 使用 tools/browser 的共享 Playwright，一律无头运行。
 
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -21,9 +21,9 @@ process.env.PLAYWRIGHT_BROWSERS_PATH ||= '/Volumes/MySSD/80-Runtime/dev-cache/pl
 
 function loadPlaywright() {
   try {
-    return createRequire(join(repo, 'tools/review-desk/package.json'))('@playwright/test');
+    return createRequire(join(repo, 'tools/browser/package.json'))('playwright');
   } catch {
-    fail('找不到 Playwright：先在 tools/review-desk 下运行 npm ci，再运行 npx playwright install --only-shell chromium');
+    fail('找不到 Playwright：先在 tools/browser 下运行 npm ci，再运行 npx playwright install --only-shell chromium');
   }
 }
 

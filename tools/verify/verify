@@ -60,16 +60,6 @@ def check_map(root, features, pending):
     return 0
 
 
-def run_review_desk(walk):
-    desk = TOOLS / "review-desk"
-    tsx = desk / "node_modules/.bin/tsx"
-    if not tsx.is_file():
-        raise ValueError("缺少审片工作台依赖，请先运行 npm ci --prefix tools/review-desk")
-    browsers = os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or "/Volumes/MySSD/80-Runtime/dev-cache/playwright"
-    walk.run(tsx, "verify-walkthrough.ts", walk.output, cwd=desk,
-             env={"PLAYWRIGHT_BROWSERS_PATH": str(require_disk(browsers))})
-
-
 def run_feature(feature, output_root):
     from walkthroughs import CHANNEL, Walkthrough
 
@@ -96,10 +86,7 @@ def run_feature(feature, output_root):
             scratch = use_work_tmp(f"verify-{feature_id}-")
             walk = Walkthrough(output, scratch)
             commands = walk.commands
-            if feature_id == "review-desk":
-                run_review_desk(walk)
-            else:
-                getattr(walk, feature_id.replace("-", "_"))()
+            getattr(walk, feature_id.replace("-", "_"))()
             code = 0
         except subprocess.CalledProcessError as error:
             code = error.returncode

@@ -1,6 +1,6 @@
 # HTML 素材及画面红线
 
-依赖：底座和 `tools/review-desk` 的 npm 依赖、Playwright 的无头 Chromium、`uv`、`ffmpeg`。`NODE_PATH` 也可指向已有 Playwright 的 `node_modules`。设 `RAYCHUI_MEDIA_ROOT` 指向频道大文件库，`RAYCHUI_TMP` 指向本机工作盘临时目录。只渲染受信任的本地 HTML，图片和字体用本地文件 URI 或 data URL。
+依赖：底座和 `tools/browser` 的 npm 依赖、Playwright 的无头 Chromium、`uv`、`ffmpeg`。`NODE_PATH` 也可指向已有 Playwright 的 `node_modules`。设 `RAYCHUI_MEDIA_ROOT` 指向频道大文件库，`RAYCHUI_TMP` 指向本机工作盘临时目录。只渲染受信任的本地 HTML，图片和字体用本地文件 URI 或 data URL。
 
 在 `channels/raychui` 下批量生成：
 

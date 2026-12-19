@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= '/Volumes/MySSD/80-Runtime/dev-cache/playwright';
-const { chromium } = createRequire(new URL('../review-desk/package.json', import.meta.url))('@playwright/test');
+const { chromium } = createRequire(new URL('../browser/package.json', import.meta.url))('playwright');
 const [file, shots] = process.argv.slice(2);
 if (!file || process.argv.length > 4) {
   console.error('用法：node tools/youtube-research/preview-check.mjs <preview.html> [截图目录]');

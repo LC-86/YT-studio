@@ -28,12 +28,12 @@ function parseArgs(argv) {
   return { pos, opt };
 }
 
-// 用审片工作台装好的 Playwright（tools/review-desk 里 npm ci），浏览器无头运行
+// 共享 Playwright（tools/browser 里 npm ci），浏览器无头运行
 export async function loadChromium() {
   const { createRequire } = await import('node:module');
   process.env.PLAYWRIGHT_BROWSERS_PATH ||= '/Volumes/MySSD/80-Runtime/dev-cache/playwright';
-  const dir = [process.env.PLAYWRIGHT_MODULE, path.join(repo, 'tools/review-desk/node_modules/playwright')].find(p => p && fs.existsSync(p));
-  if (!dir) throw new InputError('找不到 Playwright：先在 tools/review-desk 里 npm ci，或设 PLAYWRIGHT_MODULE 指向 playwright 包目录');
+  const dir = [process.env.PLAYWRIGHT_MODULE, path.join(repo, 'tools/browser/node_modules/playwright')].find(p => p && fs.existsSync(p));
+  if (!dir) throw new InputError('找不到 Playwright：先在 tools/browser 里 npm ci，或设 PLAYWRIGHT_MODULE 指向 playwright 包目录');
   return createRequire(import.meta.url)(dir);
 }
 
