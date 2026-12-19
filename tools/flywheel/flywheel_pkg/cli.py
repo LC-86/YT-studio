@@ -6,6 +6,7 @@ import sqlite3
 import sys
 
 from .engine import execute
+from .rendering import audio_precheck
 from .store import BJ, Refused, runtime, timestamp
 
 
@@ -59,6 +60,13 @@ def parser():
     cover.add_argument('--by', required=True, choices=['ai', 'leo'])
     cover.add_argument('--version', required=True)
     command('resume', slug=True, owner=True).add_argument('--note', required=True)
+    mix = command('audio-precheck')
+    source = mix.add_mutually_exclusive_group(required=True)
+    source.add_argument('--slug')
+    source.add_argument('--data', type=Path)
+    mix.add_argument('--assets', type=Path)
+    mix.add_argument('--media-root', type=Path)
+    mix.add_argument('--audio', type=Path, help='替换第一条人声源文件，不改 route.json')
     render = command('render', slug=True)
     render.add_argument('--host', choices=['auto', 'mac', 'windows'], default='auto', help='整片调度；副机不合格时回退 Mac')
     render.add_argument('--dry-run', action='store_true', help='本机试渲第 0 帧，不领租、不占号')
@@ -87,7 +95,10 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
         if args.command == 'render' and not args.dry_run and not args.job_id:
             raise ValueError('整片必须指定 --job-id')
         now = timestamp(args.now) if args.now else clock().astimezone(BJ)
-        code, data = execute(runtime(), args, now, sender=sender, kill_hook=kill_hook)
+        if args.command == 'audio-precheck':
+            code, data = audio_precheck(args)  # 不解析运行根，不打开数据库。
+        else:
+            code, data = execute(runtime(), args, now, sender=sender, kill_hook=kill_hook)
     except Refused as exc:
         code, data = exc.code, dict(error=str(exc))
     except (ValueError, KeyError, TypeError, AttributeError, sqlite3.IntegrityError) as exc:

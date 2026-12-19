@@ -10,6 +10,10 @@ import tempfile
 from pathlib import Path
 
 TARGET = -14.0
+# 交付物 S5 红线；LIMIT 是给有损编码留余量的制作目标，不是验收线。
+TOLERANCE = .5
+MAX_TRUE_PEAK = -1.2
+MAX_OUTRO_DELTA = .8
 LIMIT = -1.35
 CHAIN = ('aresample=48000:filter_size=64,highpass=f=40,equalizer=f=70:t=o:w=1.2:g=9,'
          'equalizer=f=500:t=o:w=1:g=-4,equalizer=f=2000:t=o:w=1:g=3.5,highshelf=f=4500:g=-4,'
@@ -37,16 +41,46 @@ def probe(path: Path) -> dict:
                 duration=float(s.get('duration') or data['format']['duration']))
 
 
-def measure(path: Path, start=0., end=None) -> dict:
+def measure(path: Path, start=0., end=None, *, frame_log=None) -> dict:
     trim = f'atrim=start={start}' + (f':end={end}' if end is not None else '')
-    p = ffmpeg('-i', path, '-map', '0:a:0', '-af', trim + ',asetpts=PTS-STARTPTS,ebur128=peak=true:framelog=verbose', '-f', 'null', '-')
-    summary = p.stderr.decode(errors='replace').split('Summary:')[-1]
+    level = 'verbose' if frame_log is None else 'info'
+    p = ffmpeg('-i', path, '-map', '0:a:0', '-af', trim + f',asetpts=PTS-STARTPTS,ebur128=peak=true:framelog={level}', '-f', 'null', '-')
+    log = p.stderr.decode(errors='replace')
+    if frame_log is not None:
+        frame_log.extend(line for line in log.splitlines() if 'FTPK:' in line)
+    summary = log.split('Summary:')[-1]
     i = re.search(r'I:\s+([-\d.]+) LUFS', summary)
     tp = re.search(r'Peak:\s+([-\d.]+|-inf) dBFS', summary)
     if not i or not tp:
         raise ValueError(f'ebur128 无法测量：{summary[-500:]}')
     peak = float(tp[1])
     return dict(lufs=float(i[1]), dbtp=peak if math.isfinite(peak) else None)
+
+
+def outro_time(route):
+    for key in ('outro_start', 'outroStart'):
+        if key in route:
+            return route[key]
+    if 'outro' in route:
+        return route['outro']['start']
+    for track in route.get('audio', []):
+        if 'outro' in track.get('src', '').lower() or track.get('kind') == 'outro':
+            return track['at'] if 'at' in track else track['start']
+    return None
+
+
+def check_levels(levels, fail):
+    """G_SOUND_MASTER 和开渲前模拟共用判定，单段自查不虚构片尾。"""
+    for part, v in levels.items():
+        if abs(v['lufs'] - TARGET) > TOLERANCE:
+            fail('S5_LOUDNESS_OUT_OF_RANGE', part=part, **v)
+        if v['dbtp'] is not None and v['dbtp'] > MAX_TRUE_PEAK:
+            fail('S5_TRUE_PEAK_EXCEEDED', part=part, **v)
+    if 'outro' in levels:
+        delta = round(abs(levels['body']['lufs'] - levels['outro']['lufs']), 4)
+        if delta > MAX_OUTRO_DELTA:
+            fail('S5_OUTRO_DELTA_EXCEEDED', delta=delta)
+        return delta
 
 
 def calibrate(source: Path, out: Path, *, voice_chain=False, ceiling=LIMIT) -> dict:
@@ -88,7 +122,7 @@ def master(body: Path, outro: Path, out: Path, *, video=None, voice_chain=False)
             mux = ['-i', video, '-map', '2:v:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k'] if video else ['-c:a', 'pcm_s24le']
             ffmpeg('-i', a, '-i', b, *mux, '-filter_complex', '[0:a][1:a]concat=n=2:v=0:a=1[mix]', '-map', '[mix]', candidate)
             levels = [measure(candidate, 0, split), measure(candidate, split)]
-            if all(abs(v['lufs'] - TARGET) <= .2 and v['dbtp'] is not None and v['dbtp'] <= -1.2 for v in levels):
+            if all(abs(v['lufs'] - TARGET) <= .2 and v['dbtp'] is not None and v['dbtp'] <= MAX_TRUE_PEAK for v in levels):
                 candidate.replace(out)
                 return dict(outro_start=split, body=levels[0], outro=levels[1])
         raise ValueError(f'封装后响度或真峰值不合规：{levels}')

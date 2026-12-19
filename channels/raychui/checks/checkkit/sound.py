@@ -17,7 +17,7 @@ import numpy as np
 from workroot import work_root
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from voice.kit.master import ffmpeg, measure, probe
+from voice.kit.master import check_levels, ffmpeg, measure, outro_time, probe
 from voice.kit.number_expander import expand, paragraphs, read_mapping, spoken_words
 from voice.kit.pacing import valley
 
@@ -31,15 +31,10 @@ def number(value):
 
 
 def outro_start(route):
-    for key in ('outro_start', 'outroStart'):
-        if key in route:
-            return number(route[key])
-    if 'outro' in route:
-        return number(route['outro']['start'])
-    for track in route.get('audio', []):
-        if 'outro' in track.get('src', '').lower() or track.get('kind') == 'outro':
-            return number(track['at'])
-    raise ValueError('route.json 缺少片尾起点（outro_start 或 audio 中的 outro.at）')
+    split = outro_time(route)
+    if split is None:
+        raise ValueError('route.json 缺少片尾起点（outro_start 或 audio 中的 outro.at）')
+    return number(split)
 
 
 def timeline(data):
@@ -312,14 +307,7 @@ def check_silence(master, film, words, report, fail):
 
 def check_loudness(film, split, report, fail):
     levels = report['loudness'] = dict(body=measure(film, 0, split), outro=measure(film, split))
-    for part, v in levels.items():
-        if abs(v['lufs'] + 14) > .5:
-            fail('S5_LOUDNESS_OUT_OF_RANGE', part=part, **v)
-        if v['dbtp'] is not None and v['dbtp'] > -1.2:
-            fail('S5_TRUE_PEAK_EXCEEDED', part=part, **v)
-    delta = report['delta_lu'] = round(abs(levels['body']['lufs'] - levels['outro']['lufs']), 4)
-    if delta > .8:
-        fail('S5_OUTRO_DELTA_EXCEEDED', delta=delta)
+    report['delta_lu'] = check_levels(levels, fail)
 
 
 def first(*paths):

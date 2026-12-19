@@ -31,6 +31,8 @@ $F next --json
 $F tick --dry-run --json
 $F tick --json
 $F stats --promotion --json
+# 分镜/调音时独立自查，不读写飞轮或制作库：
+$F audio-precheck --slug "$S" --json
 # 仅在 next 指示 render 且制作线已通过小样关口后，先试渲，成功再单独启动整片：
 $F render "$S" --host mac --dry-run --json
 $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
@@ -41,6 +43,16 @@ $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 `flywheel render <slug> --host mac --dry-run --json` 不需要 `--job-id`。它先做完整预检，再用本工作区的 `scripts/render.ts --video-only --frames 0-0` 在 Mac 实际打包、开浏览器、渲一帧，核对 MP4 帧数与尺寸后删除临时目录。不派副机、不领租、不占号、不推关口，即使整片票已用完也能复测。成功返回 `dry_run: true`、`frame: 0`、`attempts_consumed: 0`、`elapsed_ms`、`stage_dir`、`media_root`；启动或出帧失败退出 2，看 `E_RENDER_DRY_RUN` 的 `stderr`。通过不代表整片或音频已验收。
 
 领租前核对实际执行的 `stage/node_modules`、核心渲染包、`node`、`ffmpeg`、`ffprobe` 和浏览器内核。缺包按 `hint` 在该 `stage_dir` 下运行 `npm ci`；`REMOTION_BROWSER_EXECUTABLE` 须指向可执行文件，未指定时只认本地可用缓存，不自动下载。另检查三份数据、配音、分镜引用（含片尾按钮、全部序列帧和音效）、频道清单及所用动作库。只有本期素材根入口（默认 `data/assets`，或 `--assets`）允许链接到仓内或已挂载的 `/Volumes/MySSD` 下的实体目录。入口父目录、根内引用的每级目录与文件、数据目录和频道媒体根仍禁止符号链接；素材路径不能越界。失败退出 2，查看 `E_RENDER_PREFLIGHT` 的 `media_root`、`missing_files`、`problems` 和 `hint`，不消耗次数。底座仍会核对 SHA 和数据契约。`RAYCHUI_MEDIA_ROOT` 显式指定时不回落；未设或为空时先找本仓 `samples/raychui/channel-media`，再由 worktree 的 Git common-dir 找主检出同名目录。隔离测试可用 `RAYCHUI_MEDIA_DEFAULT` 替换整个默认查找链。
+
+### 整片混音自查
+
+`tools/flywheel/flywheel audio-precheck --data <dir> [--assets <dir>] [--media-root <dir>] [--audio <wav>] [--json]` 只需 `route.json`、音频文件和 ffmpeg/ffprobe。`--slug <slug>` 可替代 `--data`，按制作线的 `STUDIO_B_TREES/<slug>/channels/raychui/episodes/<slug>/data` 定位，未指定工作树根时也查当前仓。素材以 `--assets` 或 `data/assets` 为根；两者都没有时用 `--media-root` 或上面的媒体库查找链。`--audio` 可临时换掉第一条人声源（含同源切片），不改文件。通过退出 0，超线或输入有误退出 2。
+
+`render` 和 `render --dry-run` 会在领租、占号和首帧之前自动做同一检查。按底座的 60 fps 对齐 `audio` 和 `sfx`（时间 `at`，自查也接受 `start`），48 kHz 双声道无归一化叠加，模拟 16 位母带、320k AAC 封装后再解码。片尾起点沿用 `G_SOUND_MASTER` 的 `outro_start` / `outroStart` / `outro.start` 或片尾音轨时间；无片尾只测正片。每段须在 −14 ± 0.5 LUFS、真峰值 ≤ −1.2 dBTP，有片尾时段差 ≤ 0.8 LU。自动检查只跳过未配 `route.audio` 的视频夹具和使用原版媒体及路线的 v11 渲染基准；正式期不提供跳过开关。模拟不替代成片硬检。
+
+超线看 `metrics`、`violations` 和 `offenders`。`time_sec` 为整片秒数，`sfx_index` 从 0 开始；同一峰点的重叠音效逐条列出，`active_cues` 给出同场条目，无音效时索引为空。`suggested_max_volume` 是按超线量再留 1 dB 的试调值，不保证过线，调后须重测。`loudness_reference` 只是综合响度或段差的回听参考窗，不表示该音效导致超线。
+
+### 整片额度
 
 整片默认每期两次。**只有单独获得授权后**，才能执行 `$F render-quota grant "$S" --extra 1 --by '<实际授权人>' --reason '<具体原因>' --json`。这不发起渲染，不清零旧票。每次命令追加 1 次，必须逐次另获授权，不要自动重试；同一期最多追加 3 次（总上限 5），超限退出 14，保护期退出 19。回执和 `studio-b/db.sqlite` 的只追加表 `render_quota_overrides` 记录申请中填写的授权人、原因、前后额度和北京时间。不要手改库。
 

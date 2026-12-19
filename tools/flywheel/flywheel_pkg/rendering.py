@@ -3,6 +3,7 @@ from argparse import Namespace
 from contextlib import closing, contextmanager
 from datetime import timedelta
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,26 @@ import sys
 import time
 
 from . import gates, infra, quality
-from .store import Refused, episode, flush_files, protected, safe_path, transaction
+from .store import Refused, check_slug, episode, flush_files, protected, safe_path, transaction
+
+
+def audio_precheck(args):
+    repo = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(repo / 'tools/render-dispatch'))
+    from render_preflight import audio_precheck as inspect_mix
+    data = args.data
+    if args.slug:
+        check_slug(args.slug)
+        default = repo.parent if repo.parent.name == 'worktrees' else repo.parent / 'worktrees'
+        trees = Path(os.environ.get('STUDIO_B_TREES') or default)
+        relative = Path('channels/raychui/episodes') / args.slug / 'data'
+        data = trees / args.slug / relative
+        if not os.environ.get('STUDIO_B_TREES') and not data.exists():
+            data = repo / relative
+    if any(protected(path) for path in (data, args.assets, args.media_root, args.audio) if path):
+        raise ValueError('拒绝保护期或旧库')
+    report = inspect_mix(data, args.assets, media_root=args.media_root, audio=args.audio)
+    return (0 if report['passed'] else 2), report
 
 
 def render(db, root, args, now, lease):
@@ -117,7 +137,7 @@ def check_inputs(root, slug, *, dry_run=False):
         data = TREES / slug / 'channels/raychui/episodes' / slug / 'data'
         assets = data / 'assets'
         media = preflight(data, assets, stage=STAGE, audio=state.root / 'runs' / slug / 'voiceover.wav',
-                          zig_cache=state.root / 'zig-cache' / slug)
+                          zig_cache=state.root / 'zig-cache' / slug, verify_mix=True)
     if dry_run:
         from dispatch import smoke_frame
         return smoke_frame(data, assets, media)

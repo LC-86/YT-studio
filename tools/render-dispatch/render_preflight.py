@@ -171,6 +171,8 @@ class Inputs:
         path = base / name
         if not self.check(path):
             self.problems.setdefault(str(path), '素材缺失或父目录不可用')
+            return None
+        return path
 
     def references(self, obj, assets, field, *, audio=False):
         if isinstance(obj, list):
@@ -250,7 +252,26 @@ class Inputs:
                     self.asset(folder, name, str(index), picture=True)
 
 
-def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None, stage=STAGE):
+def audio_precheck(data, assets=None, *, media_root=None, audio=None):
+    """独立自查只读音轨，不要求画面、Node、浏览器或制作库。"""
+    root = media_path() if media_root is None else Path(media_root).absolute()
+    data = Path(data).absolute()
+    inputs = Inputs(root)
+    route = inputs.read(data / 'route.json')
+    if assets is None:
+        local = data / 'assets'
+        assets = local if local.exists() or local.is_symlink() else root
+    base = inputs.asset_root(Path(assets).absolute())
+    if audio is not None:
+        audio = Path(audio).absolute()
+        inputs.check(audio)
+    if inputs.problems:
+        raise RenderInputError(root, inputs.problems)
+    from audio_mix_precheck import simulate
+    return simulate(route, inputs, base, audio=audio)
+
+
+def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None, stage=STAGE, verify_mix=False):
     root = media_path() if media_root is None else Path(media_root).absolute()
     data, assets = Path(data).absolute(), Path(assets).absolute()
     inputs = Inputs(root)
@@ -283,5 +304,15 @@ def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None, stag
             inputs.check(cache, directory=True, optional=True)
     if inputs.problems:
         raise RenderInputError(root, inputs.problems)
+    # 仅在飞轮领租前做一次；后续制作线占号、调度器打包仍各自核对文件。
+    # audio 是制作线留档的未加停顿配音，不是底座实际播放的 route.audio。
+    if verify_mix and route.get('audio'):
+        reference = root / 'reference/v11/assets'
+        if not (asset_root == reference and route == inputs.read(stage / 'fixtures/v11/route.json')):
+            from audio_mix_precheck import simulate
+            report = simulate(route, inputs, asset_root)
+            if not report['passed']:
+                raise RenderError('混音预检超线，未领租、未占号；请核对 violations 和 offenders 后重测',
+                                  error_code='E_AUDIO_PRECHECK', **report)
     check_stage(stage, root)
     return root

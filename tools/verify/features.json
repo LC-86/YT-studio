@@ -230,7 +230,7 @@
       "verify": "tools/flywheel/test",
       "evidence": ["text"],
       "cost": "light",
-      "notes": "独立运行根、假时钟和本机假 YouTube，覆盖六场景、真实音画检查、审片台登记与叫停回读。"
+      "notes": "独立运行根、假时钟和本机假 YouTube，覆盖六场景、audio-precheck 混音定位与领租前拦截、真实音画检查、审片台登记与叫停回读。"
     },
     {
       "id": "studio-b",

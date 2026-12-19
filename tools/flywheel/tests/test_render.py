@@ -193,6 +193,85 @@ class RenderTest(unittest.TestCase):
         self.assert_unclaimed()
         return result
 
+    def tone(self, name, amplitude, seconds):
+        # 双声道同相正弦；窄瞬态只抬真峰值，不靠把整段响度推高来触发拦截。
+        signal = f'({amplitude})*sin(2*PI*1000*t)'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i',
+                        f'aevalsrc={signal}|{signal}:s=48000:d={seconds}', self.assets/name], check=True)
+        return name
+
+    def mix_result(self, *cmd, code=2):
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+        self.assertEqual(proc.returncode, code, (proc.stdout, proc.stderr))
+        result = json.loads(proc.stdout)
+        self.assertEqual(result['passed'], code == 0, result)
+        self.assert_unclaimed()
+        return result
+
+    def test_mix_peaks_rejected_before_smoke_lease_and_attempt_then_attenuated(self):
+        self.setup_studio()
+        voice = self.tone('voice.wav', '0.198+0.11*lt(mod(t\\,1)\\,0.02)', 4)
+        bell = self.tone('bell-ding.wav', .99, .02)
+        whoosh = self.tone('whoosh.wav', .99, .02)
+        cues = [dict(src=bell, at=1, volume=.65), dict(src=whoosh, at=3, volume=.7)]
+        route = dict(duration=4, audio=[dict(src=voice)], sfx=cues)
+        path = self.data/'route.json'
+        path.write_text(json.dumps(route))
+        check = [HERE/'flywheel', 'audio-precheck', '--slug', SLUG, '--json']
+        for cmd in (check, self.cmd, [*self.cmd, '--dry-run']):
+            report = self.mix_result(*cmd)
+            self.assertGreater(report['metrics']['body_true_peak_dbtp'], -1.2)
+            self.assertIn('S5_TRUE_PEAK_EXCEEDED', [v['code'] for v in report['violations']])
+            self.assertEqual(len(report['offenders']), 2)
+            for i, offender in enumerate(report['offenders']):
+                self.assertEqual(offender['sfx_index'], i)
+                self.assertEqual(offender['sfx_src'], cues[i]['src'])
+                self.assertEqual(offender['sfx_volume'], cues[i]['volume'])
+                self.assertAlmostEqual(offender['time_sec'], cues[i]['at'], delta=.021)
+                self.assertLess(offender['suggested_max_volume'], cues[i]['volume'])
+        cues[0]['volume'], cues[1]['volume'] = .05, .12
+        path.write_text(json.dumps(route))
+        report = self.mix_result(*check, code=0)
+        self.assertLessEqual(report['metrics']['body_true_peak_dbtp'], -1.2)
+        self.assertAlmostEqual(report['metrics']['body_lufs'], -14, delta=.5)
+        self.assertEqual(report['offenders'], [])
+
+    def test_mix_outro_delta_before_lease(self):
+        self.setup_studio()
+        voice = self.tone('voice.wav', .19, 2)
+        outro = self.tone('outro.wav', .211, 2)
+        route = dict(duration=4, audio=[dict(src=voice), dict(src=outro, at=2)])
+        (self.data/'route.json').write_text(json.dumps(route))
+        for cmd in ([HERE/'flywheel', 'audio-precheck', '--data', self.data, '--json'], self.cmd):
+            report = self.mix_result(*cmd)
+            self.assertGreater(report['metrics']['outro_delta_lu'], .8)
+            self.assertEqual(['S5_OUTRO_DELTA_EXCEEDED'], [v['code'] for v in report['violations']])
+            self.assertEqual([o['source'] for o in report['offenders']], ['voice', 'outro'])
+            self.assertTrue(all(not o['active_cues'] for o in report['offenders']))
+
+    def test_mix_standalone_overlaps_and_unrelated_voice_peak(self):
+        # 无制作库，无底座；第一个峰与邻近音效同属 100ms 窗但并未重叠。最后一个在残窗内。
+        self.assets = self.root/'sounds'
+        self.assets.mkdir()
+        voice = self.tone('voice.wav', '0.198+0.78*between(t\\,0.57\\,0.58)', 2.05)
+        fx = self.tone('pop.wav', .99, .02)
+        route = dict(duration=2.05, sfx=[dict(src=fx, start=.5, volume=.01),
+                                         dict(src=fx, at=2, volume=.4), dict(src=fx, at=2, volume=.38)])
+        (self.root/'route.json').write_text(json.dumps(route))
+        cmd = [HERE/'flywheel', 'audio-precheck', '--data', self.root, '--media-root', self.assets,
+               '--audio', self.assets/voice, '--json']
+        with patch.dict(os.environ, FLYWHEEL_ROOT='not-a-valid-runtime'):
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        self.assertEqual(proc.returncode, 2, (proc.stdout, proc.stderr))
+        result = json.loads(proc.stdout)
+        self.assertFalse((self.root/'db.sqlite').exists())
+        offenders = result['offenders']
+        self.assertEqual([o['sfx_index'] for o in offenders], [None, 1, 2], result)
+        self.assertEqual(offenders[0]['source'], 'voice')
+        self.assertIsNone(offenders[0]['suggested_max_volume'])
+        self.assertEqual([s['sfx_index'] for s in offenders[1]['active_cues']], [1, 2])
+        self.assertAlmostEqual(offenders[1]['time_sec'], 2, delta=.021)
+
     def test_missing_stage_dependencies_before_lease(self):
         self.setup_studio()
         stage = self.isolated_stage()
