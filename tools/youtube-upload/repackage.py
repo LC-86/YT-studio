@@ -124,14 +124,6 @@ def media_root() -> Path:
 
 # ---------- snapshot ----------
 
-def duration_seconds(value: str) -> int:
-    match = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", value)
-    if not match:
-        raise mf.ManifestError(f"时长看不懂：{value}")
-    d, h, m, s = (int(x or 0) for x in match.groups())
-    return ((d * 24 + h) * 60 + m) * 60 + s
-
-
 def list_videos(api: yt.YouTube, ids: list[str], part: str) -> list[dict]:
     items = []
     for start in range(0, len(ids), 50):
@@ -191,7 +183,7 @@ def snapshot(batch: Path, refresh_stats: bool) -> int:
     (batch / "old-thumbs").mkdir(parents=True, exist_ok=True)
     for item in list_videos(api, upload_ids(api), "snippet,contentDetails,statistics,localizations"):
         video_id, snippet = item["id"], item["snippet"]
-        seconds = duration_seconds(item["contentDetails"].get("duration", "P0D"))
+        seconds = mf.duration_seconds(item["contentDetails"].get("duration", "P0D"))
         if video_id in config["exclude"] or seconds < config["minDurationSeconds"]:
             continue
         largest = max(snippet["thumbnails"].values(), key=lambda t: t.get("width", 0) * t.get("height", 0))

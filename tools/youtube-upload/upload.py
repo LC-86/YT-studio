@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -136,45 +137,101 @@ def change_schedule(manifest: dict, state_path: Path, key: str, publish_at: str 
     print("记得同步改清单里的 publishAt，否则 --verify 会报不一致")
 
 
-def verify(manifest: dict, state_path: Path) -> bool:
-    """回读每条视频，和清单逐项比对。"""
+def check_duration(got: dict, film: Path) -> tuple[str, str]:
+    status = got["status"]
+    uploaded = status.get("uploadStatus")
+    processing = (got.get("processingDetails") or {}).get("processingStatus")
+    failures = {"failed", "rejected", "deleted", "terminated"}
+    if (uploaded in failures or processing in failures or status.get("failureReason") or status.get("rejectionReason")):
+        return "failed", f"上传或处理失败：{uploaded} / {processing}"
+    raw = (got.get("contentDetails") or {}).get("duration")
+    try:
+        seconds = 0 if raw in (None, "") else mf.duration_seconds(raw)
+    except (mf.ManifestError, ValueError, TypeError):
+        return "failed", "回读时长格式无效"
+    if not seconds:
+        if ((processing == "processing" and uploaded in (None, "uploaded", "processing"))
+                or (processing is None and uploaded in ("uploaded", "processing"))):
+            return "processing", "处理中（待稍后复核）"
+        return "failed", "非处理中却缺少有效时长"
+    # 清单没有时长字段；只读实际上传的文件，不把本机测量结果写回清单。
+    try:
+        local = float(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film],
+            stderr=subprocess.DEVNULL, timeout=30))
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        return "failed", f"ffprobe 读取本地成片时长失败：{type(error).__name__}"
+    matched = local > 0 and abs(seconds - local) <= 1
+    return ("matched" if matched else "failed"), f"本地 {local:.3f}s，回读 {seconds}s（容差 1s）"
+
+
+def verify(manifest: dict, state_path: Path, media_root: Path | None = None, *, as_json: bool = False) -> bool:
+    """仅 GET 回读。JSON 只返回核验结果，不转发清单正文、签名地址或上传会话。"""
+    def say(text):
+        if not as_json:
+            print(text)
+
     api = yt.YouTube(state_path.parent)
-    print("频道：" + check_channel(api, manifest["channelHandle"]))
+    media_root = media_root or require_disk(os.environ.get("RAYCHUI_MEDIA_ROOT") or MEDIA_ROOT)
+    channel = check_channel(api, manifest["channelHandle"])
+    say("频道：" + channel)
     state = json.loads(state_path.read_text()) if state_path.is_file() else {}
-    ok = True
+    videos = []
     for video in manifest["videos"]:
         done = state.get(video["key"], {})
-        if "video" not in done:
-            print(f"\n{video['key']}：还没上传")
-            ok = False
+        video_id = done.get("video", {}).get("id")
+        failed = []
+        report = dict(key=video["key"], video_id=video_id, failed_checks=failed)
+        videos.append(report)
+        if not video_id:
+            say(f"\n{video['key']}：还没上传")
+            failed.append("state.video.id")
             continue
-        video_id = done["video"]["id"]
-        items = api.get("videos", part=mf.INSERT_PARTS + ",processingDetails", id=video_id)["items"]
-        if not items:
-            print(f"\n{video['key']}：{video_id} 读不到")
-            ok = False
+        items = api.get("videos", part=mf.INSERT_PARTS + ",processingDetails,contentDetails", id=video_id)["items"]
+        if len(items) != 1 or items[0].get("id") != video_id:
+            say(f"\n{video['key']}：{video_id} 读不到或 ID 不一致")
+            failed.append("videos.id")
             continue
         got = items[0]
-        print(f"\n===== {video['key']} {video_id} =====")
+        guard.assert_uploaded(got)
+        say(f"\n===== {video['key']} {video_id} =====")
         for name, want, have, matched in mf.compare(manifest, video, got, done["video"]):
-            ok &= matched
-            print(f"{'一致' if matched else '不一致'}  {name}" + ("" if matched else f"：清单 {want!r}，回读 {have!r}"))
+            if not matched:
+                failed.append(name)
+            say(f"{'一致' if matched else '不一致'}  {name}" + ("" if matched else f"：清单 {want!r}，回读 {have!r}"))
         thumb = mf.thumbnail_check(video, got, done)
         if thumb:
-            ok &= thumb[0]
-            print(f"{'已换上' if thumb[0] else '没换上'}  缩略图 {video['thumbnail']}：{thumb[1]}")
+            if not thumb[0]:
+                failed.append("thumbnail")
+            say(f"{'已换上' if thumb[0] else '没换上'}  缩略图 {video['thumbnail']}：{thumb[1]}")
         status = got["status"]
-        print(f"uploadStatus={status.get('uploadStatus')} privacyStatus={status.get('privacyStatus')}"
-              f" publishAt={mf.bj_time(status.get('publishAt'))}")
+        say(f"uploadStatus={status.get('uploadStatus')} privacyStatus={status.get('privacyStatus')}"
+            f" publishAt={mf.bj_time(status.get('publishAt'))}")
         for key in ("failureReason", "rejectionReason"):
             if key in status:
-                print(f"{key}={status[key]}")
-        print(f"processingDetails={json.dumps(got.get('processingDetails'), ensure_ascii=False)}")
+                say(f"{key}={status[key]}")
+        say(f"processingDetails={json.dumps(got.get('processingDetails'), ensure_ascii=False)}")
+        duration, detail = check_duration(got, media_root / video["file"])
+        report.update(duration_status=duration, duration_detail=detail)
+        if duration == "failed":
+            failed.append("contentDetails.duration")
+        say(f"duration_status={duration}：{detail}")
         if video.get("captions"):
             tracks = api.get("captions", part="snippet", videoId=video_id)["items"]
-            print("字幕轨：" + json.dumps(
+            track = mf.caption_exists(video, tracks)
+            if (not track or not track.get("id") or track["snippet"].get("trackKind") != "standard"
+                    or track["snippet"].get("status") != "serving" or track["snippet"].get("isDraft")
+                    or track["snippet"].get("videoId") != video_id
+                    or track.get("id") != done.get("captions", {}).get("id")):
+                failed.append("captions")
+                say("字幕回读与上传记录不符或未就绪")
+            say("字幕轨：" + json.dumps(
                 [{k: t["snippet"].get(k) for k in ("language", "trackKind", "status", "failureReason")} for t in tracks],
                 ensure_ascii=False))
+    ok = bool(videos) and not any(v["failed_checks"] for v in videos)
+    if as_json:
+        pending = any(v.get("duration_status") == "processing" for v in videos)
+        print(json.dumps(dict(ok=ok, channel_id=channel, duration_pending=pending, videos=videos), ensure_ascii=False))
     return ok
 
 
@@ -192,15 +249,15 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--list-schedule", action="store_true", help="按北京时间列出本地已有排期")
     mode.add_argument("--halt", action="store_true", help="应急叫停，只撤私享视频的定时")
     halt.add_arguments(parser)
-    parser.add_argument("--json", action="store_true", help="预检、排期、叫停默认即输出 JSON")
+    parser.add_argument("--json", action="store_true", help="回读输出 JSON；预检、排期、叫停默认即输出 JSON")
     parser.add_argument("--private-only", action="store_true", help="纯私享上传，忽略清单里的定时")
     parser.add_argument("--only", help="只处理清单里这一条（long、s1……）")
     parser.add_argument("--channel-id", help="授权时核对频道 ID，通过后才保存令牌")
     parser.add_argument("--media-root", type=Path,
                         default=Path(os.environ.get("RAYCHUI_MEDIA_ROOT") or MEDIA_ROOT))
     args = parser.parse_args(argv)
-    if args.json and not (args.halt or args.preflight or args.list_schedule):
-        parser.error("--json 只能与 --preflight、--list-schedule 或 --halt 一起使用")
+    if args.json and not (args.verify or args.halt or args.preflight or args.list_schedule):
+        parser.error("--json 只能与 --verify、--preflight、--list-schedule 或 --halt 一起使用")
     if args.channel_id is not None and not args.auth:
         parser.error("--channel-id 只能与 --auth 一起使用")
     if not args.halt and (args.video_id or args.episode or args.include_protected or args.confirm_video_id):
@@ -246,7 +303,8 @@ def main(argv: list[str] | None = None) -> int:
             dry_run(manifest)
             return 0
         if args.verify:
-            return 0 if verify(manifest, secret_dir() / f"state-{manifest['episode']}.json") else 1
+            path = secret_dir() / f"state-{manifest['episode']}.json"
+            return 0 if verify(manifest, path, require_disk(args.media_root), as_json=args.json) else 1
         if args.reschedule is not None or args.unschedule:
             if not args.only:
                 parser.error("改定时要用 --only 指明哪一条")
@@ -260,12 +318,13 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         upload(manifest, episode_dir, args.media_root, secret_dir() / f"state-{manifest['episode']}.json", args.only)
         return 0
-    except guard.GuardError as e:
-        print(f"错误：{e}", file=sys.stderr)
-        return e.code
-    except (mf.ManifestError, yt.ApiError, WorkDirError) as e:
-        print(f"错误：{e}", file=sys.stderr)
-        return 1
+    except (guard.GuardError, mf.ManifestError, yt.ApiError, WorkDirError) as e:
+        if args.verify and args.json:
+            reason = e.reason if isinstance(e, guard.GuardError) else type(e).__name__
+            print(json.dumps(dict(ok=False, error=reason)))
+        else:
+            print(f"错误：{e}", file=sys.stderr)
+        return e.code if isinstance(e, guard.GuardError) else 1
 
 
 if __name__ == "__main__":

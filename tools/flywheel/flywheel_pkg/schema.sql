@@ -63,6 +63,11 @@ CREATE TABLE IF NOT EXISTS publication(
     slug TEXT PRIMARY KEY REFERENCES episodes(slug), seal_sha TEXT NOT NULL, manifest_sha TEXT NOT NULL,
     reserved_at_bj TEXT UNIQUE
 );
+CREATE TABLE IF NOT EXISTS private_reconciliations(
+    slug TEXT PRIMARY KEY REFERENCES publication(slug), seal_sha TEXT NOT NULL, manifest_sha TEXT NOT NULL,
+    video_id TEXT NOT NULL, reconciled_existing INTEGER NOT NULL CHECK(reconciled_existing=1),
+    duration_pending INTEGER NOT NULL CHECK(duration_pending IN (0,1)), recorded_at_bj TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS schedule_confirmations(
     slug TEXT PRIMARY KEY REFERENCES episodes(slug), seal_sha TEXT NOT NULL, video_id TEXT NOT NULL,
     scheduled_at_bj TEXT NOT NULL, confirmed_by TEXT NOT NULL CHECK(confirmed_by IN ('Leo','L4')),

@@ -5,6 +5,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import threading
@@ -36,6 +37,7 @@ class FakeYouTube:
         self.writes, self.reads, self.inserts = [], [], []
         self.channels = [{"id": CHANNEL, "snippet": {"title": "Ray Chui", "customUrl": "@raychuiai"}}]
         self.return_channel = CHANNEL
+        self.video_id = "vid1"
         self.token_fields = {}
         self.stale = False
         self.tokens = 0
@@ -108,11 +110,11 @@ class Handler(BaseHTTPRequestHandler):
             fake.inserts.append(json.loads(data))
             self.reply(fake.fault(url.path) or 200, {"id": "new-item"})
         elif url.path == "/thumbnails/set":
-            self.reply(200, {"items": []})
+            self.reply(200, {"items": [sizes("new", False)]})
         elif url.path == "/captions":
             fake.caption_inserts += 1
             snippet = json.loads(re.search(rb"\r\n\r\n(\{.*?\})\r\n", data, re.S)[1])["snippet"]
-            track = {"id": "cap1", "snippet": {**snippet, "trackKind": "standard"}}
+            track = {"id": "cap1", "snippet": {**snippet, "trackKind": "standard", "status": "serving"}}
             fake.captions.append(track)
             how = fake.fault("caption")
             self.broken(how) if how else self.reply(200, track)
@@ -144,7 +146,7 @@ class Handler(BaseHTTPRequestHandler):
             if how:
                 return self.broken(how)
         if len(fake.received) == total:
-            self.reply(200, {"id": "vid1", "snippet": {"channelId": fake.return_channel},
+            self.reply(200, {"id": fake.video_id, "snippet": {"channelId": fake.return_channel},
                              "status": fake.inserts[-1]["status"]})
         else:
             got = len(fake.received)
@@ -348,6 +350,67 @@ def sizes(prefix, shorts):
     return out
 
 
+class VerifyTest(CliCase):
+    def setUp(self):
+        super().setUp()
+        video = self.manifest_data["videos"][0]
+        video.pop("thumbnail")
+        video.pop("publishAt")
+        self.manifest.write_text(json.dumps(self.manifest_data))
+        body = upload.mf.insert_request(self.manifest_data, video)["body"]
+        self.fake.status = body.pop("status")
+        body["snippet"]["channelId"] = CHANNEL
+        self.fake.video = dict(body, processingDetails={"processingStatus": "processing"})
+        self.fake.status["uploadStatus"] = "uploaded"
+        self.fake.captions = [{"id": "cap1", "snippet": {"language": "en", "name": "", "trackKind": "standard",
+                              "videoId": "vid1", "status": "serving", "isDraft": False}}]
+        self.write("secrets/state-e.json", json.dumps({"long": {"video": {"id": "vid1", "snippet": body["snippet"],
+                   "status": self.fake.status}, "captions": self.fake.captions[0]}}))
+
+    def test_processing_duration_report(self):
+        for value in (None, "", "PT0S", "P0D"):
+            if value is not None:
+                self.fake.video["contentDetails"] = {"duration": value}
+            code, out = self.run_cli("--verify")
+            self.assertEqual(code, 0, out)
+            self.assertIn("处理中（待稍后复核）", out)
+            code, out = self.run_cli("--verify", "--json")
+            self.assertEqual(code, 0, out)
+            self.assertTrue(json.loads(out)["duration_pending"])
+        self.assertIn("contentDetails", next(q["part"][0] for path, q in self.fake.reads if path == "/videos"))
+        self.assertEqual(self.fake.writes, [])
+
+    def test_duration_against_local_film_even_while_processing(self):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=32x32:d=4",
+                        self.root / "media/v.mp4"], check=True)
+        for value, expected in (("PT4S", 0), ("PT5S", 0), ("PT6S", 1), ("PT1M2S", 1), ("PT", 1)):
+            self.fake.video["contentDetails"] = {"duration": value}
+            code, out = self.run_cli("--verify")
+            self.assertEqual(code, expected, (value, out))
+        self.assertEqual(self.fake.writes, [])
+
+    def test_duration_pending_does_not_override_safety_checks(self):
+        for status in ("failed", "rejected", "deleted", "terminated", "processed"):
+            with mock.patch.dict(self.fake.status, uploadStatus=status):
+                self.assertEqual(self.run_cli("--verify")[0], 1, status)
+        for status in ("failed", "terminated", "succeeded"):
+            with mock.patch.dict(self.fake.video["processingDetails"], processingStatus=status):
+                self.assertEqual(self.run_cli("--verify")[0], 1, status)
+        for change in ({"privacyStatus": "unlisted"}, {"publishAt": "2099-01-01T00:00:00Z"}):
+            with mock.patch.dict(self.fake.status, change):
+                self.assertEqual(self.run_cli("--verify")[0], 1)
+        with mock.patch.dict(self.fake.video["snippet"], channelId="wrong"):
+            self.assertEqual(self.run_cli("--verify")[0], 18)
+        with mock.patch.dict(self.fake.channels[0]["snippet"], title="LC"):
+            self.assertEqual(self.run_cli("--verify")[0], 18)
+        for field, value in (("status", "failed"), ("language", "fr"), ("isDraft", True)):
+            with mock.patch.dict(self.fake.captions[0]["snippet"], {field: value}):
+                self.assertEqual(self.run_cli("--verify")[0], 1)
+        self.fake.captions.clear()
+        self.assertEqual(self.run_cli("--verify")[0], 1)
+        self.assertEqual(self.fake.writes, [])
+
+
 class VerifyThumbnailTest(CliCase):
     """--verify 看封面换上了没有：Shorts 换完多一档 shortsAspectRatio，各档地址是换封面时回的那套。"""
 
@@ -361,8 +424,10 @@ class VerifyThumbnailTest(CliCase):
             "thumbnail": {"items": [sizes("new", shorts=True)]}}}))
         self.fake.status = {"privacyStatus": "private", "publishAt": "2099-01-01T00:00:00Z", "license": "youtube",
                             "embeddable": True, "selfDeclaredMadeForKids": False, "uploadStatus": "processed"}
-        self.fake.video = {"paidProductPlacementDetails": {"hasPaidProductPlacement": False}, "snippet": {
-            "title": "t", "description": "d", "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}}
+        self.fake.status["uploadStatus"] = "uploaded"
+        self.fake.video = {"processingDetails": {"processingStatus": "processing"},
+                           "paidProductPlacementDetails": {"hasPaidProductPlacement": False}, "snippet": {
+            "channelId": CHANNEL, "title": "t", "description": "d", "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}}
 
     def verify_with(self, thumbnails):
         self.fake.video["snippet"]["thumbnails"] = thumbnails

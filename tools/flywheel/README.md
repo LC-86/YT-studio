@@ -138,6 +138,22 @@ $F stats --promotion --json
 $F level set L4 --by leo     # 升级须单独授权；退回用 L3
 ```
 
+### 已上传、私享回读中断：只补记，不重传
+
+仅适用于原 `publish` 已绑定本期封印与清单 SHA、且 `state-<slug>.json` 已有 `long.video.id` 的情况。`SHA` 是原封印的成片 SHA-256，不是清单哈希或视频 ID。不要编辑 `upload.json` 或上传状态。
+
+```sh
+$F publish "$S" --confirm "$SHA" --reconcile-existing --dry-run --json
+# 核对 planned_actions 的 video_id、频道、无定时；确认仅补记本版后执行：
+$F publish "$S" --confirm "$SHA" --reconcile-existing --json
+```
+
+预演不联网、不改文件或数据库；若 SQLite 有尚未合并的 WAL，稍后再试。正式补记只调用 `upload.py --verify --private-only --media-root … --json`（授权换票后，YouTube Data API 只有 GET）。回读频道、视频 ID、纯私享、清单、封面和字幕全部一致，才原子写入 `PRIVATE`、`publish_video_id` 与 `private_reconciliations` 审计。即使 L4 或已 `approved` 也不选档、不排期。已是同一视频的 `PRIVATE` 可重复回读，不重复记账；已排期、已公开或 ID 冲突拒绝。普通 `publish` 会复用已有视频断点，但可能补传缺失的封面或字幕；只核验时务必加 `--reconcile-existing`。
+
+比对只在内存中统一描述换行、去掉描述末尾空白及标题和每个标签两端空白；标签保留顺序和大小写。具体时长按 `ffprobe` 读取本地成片，允许相差 1 秒。仅上传处理中且时长暂缺或为零时允许 `duration_pending: true`，请稍后重复上面的正式补记命令复核；审计保留首次补记时的标记。处理失败、被拒、删除、终止或时长超差均不放行。
+
+### 正常上传和排期的校验
+
 上传前重做 Token 预检与频道硬锁；`--private-only` 不发送 `publishAt`，回读确认 `private` 且没有公开时间才进入 `PRIVATE`。`schedule` 须已有匹配的视频 ID，`--confirm` 可选但推荐，提供时必须与本期封印相同。L3 排期前重新核对审片台原始意见，不信任 `submitted`；写入并回读一致后才记档，`schedule_confirmations` 保存封印、视频 ID、时间和确认人。回读失败先核实 Studio；如已有定时回执，只可核对同一时间，不能借重试改档。
 
 `needs-revision` 记干预，`this-episode` 逐条由 `recheck[].result=resolved` 关闭，`channel-rule` 按意见去重进入纠偏表。新版本不能复用原私享视频或上传会话；已上传后返修须先交人工核对。`kill` 先原子置 `KILL_REQUESTED`、递增 epoch，再用 `halt.py` 撤排并回读；成功 `UNSCHEDULED`，回执在 `episodes/<slug>/kill-receipt.json`。失败禁止继续发布，立即用返回的 Studio 链接人工核实。

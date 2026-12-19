@@ -30,19 +30,29 @@ def invoke(*args):
             return code, json.loads(output.getvalue())
         except ValueError:
             raise Refused(code or 1, f'YouTube {args[0]} 无有效回执') from None
+    if '--verify' in args and '--json' in args:
+        try:
+            report = json.loads(output.getvalue())
+        except ValueError:
+            raise Refused(code or 1, f'YouTube --verify 无有效回执，退出码 {code}') from None
+        if code or report.get('ok') is not True:
+            failed = [field for video in report.get('videos', []) for field in video['failed_checks']]
+            reason = report.get('error') or '、'.join(failed) or '无有效回执'
+            raise Refused(code or 1, 'YouTube --verify 未通过：' + reason)
+        return code, report
     if code:
         operation = next((a for a in args if str(a).startswith('--')), 'upload')
         raise Refused(code, f'YouTube {operation} 失败，退出码 {code}；请核对频道、清单和 Studio 状态')
     return code, None
 
 
-def verify_slot(manifest, slug, slot):
+def verify_slot(manifest, slug, slot, media_root):
     # 与 --verify 用同一个回读器，预期排期只在内存覆盖，绝不改写发布包。
     doc = upload.mf.load(manifest)
     doc['videos'][0]['publishAt'] = slot
     with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
         try:
-            ok = upload.verify(doc, upload.secret_dir() / f'state-{slug}.json')
+            ok = upload.verify(doc, state_path(slug), media_root)
         except (RuntimeError, ValueError, OSError, KeyError) as error:
             raise Refused(1, '定时回读失败：' + type(error).__name__) from None
     if not ok:
@@ -75,6 +85,8 @@ def state(slug):
     if not path.exists():
         return None
     data = json.loads(path.read_text())
+    if data.get('episode', slug) != slug or data['long'].get('episode', slug) != slug:
+        raise Refused(4, '上传回执期号不符')
     try:
         guard.assert_writable(path, data)
         video = data['long'].get('video')

@@ -4,11 +4,12 @@ from dataclasses import dataclass
 from datetime import timedelta
 import fcntl
 import json
+import re
 import shlex
 
 from . import gateway, quality, review_bridge
 from .gates import checked, digest, inputs, receipt
-from .store import Refused, artifact, blocked, episode, flush_files, safe_path, timestamp, transaction
+from .store import Refused, artifact, blocked, database, episode, flush_files, safe_path, timestamp, transaction
 
 
 @contextmanager
@@ -25,7 +26,7 @@ def fence(db, root, ep):
         raise Refused(4, '状态已变或禁止外发')
 
 
-def validate(db, paths, ep):
+def validate(db, paths, ep, *, reconcile=False):
     slug, seal = ep['slug'], ep['seal_sha']
     if quality.next_gate(db, slug) or checked(db, slug, 'seal')['input_sha'] != seal or digest(paths['video']) != seal:
         raise Refused(4, '关口不全或成片已变')
@@ -51,6 +52,8 @@ def validate(db, paths, ep):
     except gateway.guard.GuardError as exc:
         raise Refused(exc.code, exc.reason) from None
     bound = db.execute('SELECT * FROM publication WHERE slug=?', (slug,)).fetchone()
+    if reconcile and (not bound or bound['reserved_at_bj'] or ep['scheduled_at_bj']):
+        raise Refused(4, '补记须有同版上传绑定且尚未占档')
     if not bound:
         if ep['phase'] != 'READY_PRIVATE' or gateway.state_path(slug).exists():
             raise Refused(4, '已有未绑定上传状态，须先人工核实')
@@ -144,6 +147,43 @@ def publish(db, root, ep, now, manifest_sha, upload, verify):
         return episode(db, ep['slug'])
 
 
+def reconcile_existing(db, root, paths, ep, now, manifest_sha, verify, dry):
+    slug = ep['slug']
+    video = private_receipt(ep)
+    video_id = video['id']
+    if (not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id) or video['status'].get('publishAt')
+            or ep['publish_video_id'] not in (None, video_id)
+            or db.execute('SELECT 1 FROM episodes WHERE publish_video_id=? AND slug<>?', (video_id, slug)).fetchone()):
+        raise Refused(4, '上传视频 ID 无效、冲突或已有排期')
+    verify = (*verify, '--json')
+    if dry:
+        plan = []
+        action(plan, 'verify_private', ('upload.py', *verify), video_id=video_id)
+        if ep['phase'] == 'READY_PRIVATE':
+            action(plan, 'reconcile_existing', ('record', 'PRIVATE'), video_id=video_id,
+                   transition='READY_PRIVATE → PRIVATE')
+        return dict(ep, dry_run=True, planned_actions=plan, will_upload=False, will_schedule=False)
+
+    state_sha = digest(gateway.state_path(slug))
+    _, report = gateway.invoke(*verify)
+    pending = report['duration_pending']
+    if (report['channel_id'] != gateway.guard.LOCK['channelId'] or not isinstance(pending, bool)
+            or [(v['key'], v['video_id']) for v in report['videos']] != [('long', video_id)]):
+        raise Refused(4, '只读回执与本期视频不符')
+    # 回读期间不占 SQLite 写锁；回读成功后才开写库，复核关口、封印、绑定和断点。
+    with database(root) as target, transaction(target):
+        fence(target, root, ep)
+        if (inputs(root, slug) != paths or validate(target, paths, ep, reconcile=True) != manifest_sha
+                or digest(gateway.state_path(slug)) != state_sha or private_receipt(ep) != video):
+            raise Refused(4, '回读期间上传输入或回执已变')
+        if ep['phase'] == 'READY_PRIVATE':
+            target.execute("UPDATE episodes SET phase='PRIVATE',publish_video_id=?,updated_at_bj=? WHERE slug=?",
+                           (video_id, now.isoformat(), slug))
+            target.execute('INSERT INTO private_reconciliations VALUES(?,?,?,?,1,?,?)',
+                           (slug, ep['seal_sha'], manifest_sha, video_id, pending, now.isoformat()))
+        return dict(episode(target, slug), reconciled_existing=True, duration_pending=pending)
+
+
 def schedule(db, root, paths, ep, now, request):
     slug, at = ep['slug'], request.at
     # 上传或预检可能耗时；发出 PUT 前重查版本、授权、审片、排期和叫停。网络请求不占 SQLite 写锁。
@@ -156,7 +196,7 @@ def schedule(db, root, paths, ep, now, request):
         request.authorize(db, ep, now, readonly=False)
     if not request.existing:  # 上次 PUT 已落回执但回读中断：只核对相同目标，不重复写。
         gateway.invoke(*request.command(paths['manifest']))
-    gateway.verify_slot(paths['manifest'], slug, at)
+    gateway.verify_slot(paths['manifest'], slug, at, paths['media_root'])
     by = request.confirmed_by
     with transaction(db):
         fence(db, root, ep)
@@ -176,6 +216,9 @@ def run(db, root, args, now):
         ep = episode(db, args.slug)
         if not ep['seal_sha'] or ((uploading or args.confirm is not None) and ep['seal_sha'] != args.confirm):
             raise Refused(4, '未确认本版成片 SHA-256')
+        reconcile = uploading and args.reconcile_existing
+        if reconcile and ep['phase'] not in ('READY_PRIVATE', 'PRIVATE'):
+            raise Refused(4, f"{ep['phase']} 不允许补记私享")
         if uploading and ep['phase'] == 'SCHEDULED' and not blocked(ep):
             return dict(ep, dry_run=True, planned_actions=[]) if dry else ep
         fence(db, root, ep)
@@ -188,10 +231,12 @@ def run(db, root, args, now):
             if not args.auto_slot and args.confirmed_by != 'Leo':
                 raise ValueError('--at 必须同时提供 --confirmed-by Leo')
         paths = inputs(root, args.slug)
-        manifest_sha = validate(db, paths, ep)
+        manifest_sha = validate(db, paths, ep, reconcile=reconcile)
         manifest = paths['manifest']
+        verify = (manifest, '--verify', '--private-only', '--media-root', paths['media_root'])
+        if reconcile:  # 独立出口：不走预检写回、上传、选档或排期，即使是 L4。
+            return reconcile_existing(db, root, paths, ep, now, manifest_sha, verify, dry)
         upload = (manifest, '--media-root', paths['media_root'], '--private-only', '--only', 'long')
-        verify = (manifest, '--verify', '--private-only')
         plan = []
         action(plan, 'preflight_channel', ('upload.py', '--preflight'))
         existing = None

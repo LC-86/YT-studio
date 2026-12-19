@@ -55,6 +55,7 @@ def parser():
     gate.add_argument('--report', type=Path)
     publish = command('publish', slug=True)
     publish.add_argument('--confirm', required=True, help='已获上传授权的同版 seal SHA-256；L3 只私享')
+    publish.add_argument('--reconcile-existing', action='store_true', help='只回读已有上传并补记 PRIVATE，不上传、不排期')
     schedule = command('schedule', slug=True)
     target = schedule.add_mutually_exclusive_group(required=True)
     target.add_argument('--at', help='Leo 确认的北京时间 YYYY-MM-DDTHH:MM:SS+08:00')
