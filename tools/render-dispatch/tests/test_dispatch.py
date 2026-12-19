@@ -13,6 +13,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import dispatch as d
+import render_preflight as inputs
 from transports import HOST, ROOT, MockTransport, digest
 
 
@@ -39,6 +40,38 @@ class DispatchCase(unittest.TestCase):
 
 
 class OfflineTests(DispatchCase):
+    def test_worktree_default_order_and_explicit_priority(self):
+        tree, main = self.root/'tree', self.root/'main'
+        tree.mkdir()
+        (tree/'.git').touch()
+        (main/inputs.DEFAULT).mkdir(parents=True)
+        git = subprocess.CompletedProcess([], 0, stdout=str(main/'.git')+'\n')
+        with patch.dict(os.environ, RAYCHUI_MEDIA_ROOT='', RAYCHUI_MEDIA_DEFAULT=''), \
+             patch.object(subprocess, 'run', return_value=git) as resolve:
+            self.assertEqual(inputs.media_path(tree), main/inputs.DEFAULT)
+            self.assertIn('--git-common-dir', resolve.call_args.args[0])
+            with patch.object(Path, 'is_mount', return_value=False):
+                self.assertEqual(inputs.media_path(tree), tree/inputs.DEFAULT)
+            (tree/inputs.DEFAULT).mkdir(parents=True)
+            self.assertEqual(inputs.media_path(tree), tree/inputs.DEFAULT)
+            os.environ['RAYCHUI_MEDIA_ROOT'] = str(self.root/'missing')
+            self.assertEqual(inputs.media_path(tree), self.root/'missing')
+
+    def test_bad_inputs_before_slot_and_fence(self):
+        data = self.root/'data'
+        data.mkdir()
+        assets = self.root/'assets'
+        assets.symlink_to(data)
+        cmd = ['render-dispatch','render','--job-id','no-slot','--data',str(data),'--assets',str(assets),
+               '--audio',str(data/'master.wav'),'--out',str(self.root/'out.mp4')]
+        with patch.dict(os.environ, RAYCHUI_TMP=str(self.root), RAYCHUI_MEDIA_ROOT=str(self.root)), \
+             patch.object(sys, 'argv', cmd), patch.object(d, 'slot') as slot, self.assertRaises(inputs.RenderInputError) as err:
+            d.main()
+        self.assertIn(str(data/'master.wav'), err.exception.details['missing_files'])
+        self.assertIn('symlink', err.exception.details['problems'][str(assets)])
+        self.assertFalse((self.root/'render-dispatch/no-slot').exists())
+        slot.assert_not_called()
+
     def fallback(self, code):
         def mac(args, fence, tr, ready, queue):
             self.assertIsNone(tr)

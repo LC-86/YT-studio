@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import tempfile
 from contextlib import nullcontext, suppress
 import time
@@ -16,6 +17,8 @@ from src.paths import FLYWHEEL, REPO, SSD
 QUEUE = str(REPO / 'tools/render-queue/render-queue')
 DISPATCH = str(REPO / 'tools/render-dispatch/render-dispatch')
 STAGE = REPO / 'channels/raychui/stage'
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'render-dispatch'))
+from render_preflight import media_path, preflight
 
 
 class Queue:
@@ -24,8 +27,7 @@ class Queue:
         self.host, self.job_id = host, job_id
         self.parity_file = parity_file or FLYWHEEL / 'infra/windows-parity.json'
         self.heartbeat, self.dispatch_result = heartbeat, None
-        self.media_root = Path(media_root) if media_root is not None else Path(
-            os.environ.get('RAYCHUI_MEDIA_ROOT') or REPO / 'samples/raychui/channel-media')
+        self.media_root = Path(media_root).absolute() if media_root is not None else media_path(REPO)
         self.root, self.clock, self.call = root, clock, call
         self.journal = Path(os.getenv('RENDER_QUEUE_DIR') or SSD / '80-Runtime/render-queue') / 'journal.jsonl'
 
@@ -157,8 +159,8 @@ class Queue:
 
     def render(self, db, slug, data, output, seconds=None, *, assets=None, zig_cache=None):
         guard(self.root)
-        cache = (Path(zig_cache) if zig_cache is not None else self.root / 'zig-cache' / slug).resolve()
-        if self.root.resolve() not in cache.parents:
+        cache = (Path(zig_cache) if zig_cache is not None else self.root / 'zig-cache' / slug).absolute()
+        if self.root.resolve() not in cache.resolve().parents:
             raise ValueError('缓存必须位于隔离根下')
         command = self.command(data, output, seconds, zig_cache=cache, assets=assets, host=self.host,
                                job_id=self.job_id, parity_file=self.parity_file)
@@ -174,8 +176,9 @@ class Queue:
                     raise Stop(1, '已有在途整片，等待队列对账')
                 if row['output'] == str(output) and status == 'completed' and output.is_file():
                     return
-                if len(rows) == 2:
-                    db.reserve(slug, output)  # CHECK rejects even after a crash
+            db.check_render_limit(slug)
+            preflight(data, assets if assets is not None else Path(data) / 'assets',
+                      media_root=self.media_root, zig_cache=cache)
         self.before_sample()
         if dispatch and self.heartbeat:
             self.heartbeat()

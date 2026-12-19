@@ -66,7 +66,7 @@
 | `11` | `EXIT_FACTCHECK_FAILED` | 触发「五锁红灯」防瞎编校验失败 | B4 / B7 |
 | `12` | `EXIT_CLIP_BLOCKED` | 无登录剪报被截断/封锁且未开启已登录 `ego-browser` 兜底，或坐标/打码校验失败 | B5 / B7 |
 | `13` | `EXIT_QUALITY_REJECTED` | 「五坑前检」拦截或「双独立 AI 真看片」任一判 `reject` | B6 / B7 |
-| `14` | `EXIT_RENDER_LIMIT_REACHED` | 「整片两锁」SQLite 唯一键硬拒第 3 次整片渲染请求（无解锁后门） | B7 |
+| `14` | `EXIT_RENDER_LIMIT_REACHED` | 整片额度用满（默认两次，单期审计追加后最多三次） | B7 |
 | `15` | `EXIT_WORKTREE_LOCKED` | 审片台 `/api/registrations?status=all` 仍有未清登记引用该 worktree，拒绝清理 | B7 |
 | `16` | `EXIT_X_BUDGET_EXCEEDED` | 当日线 B X API 调用已达 `160` 硬顶 | B4 / B2 |
 | `20` | `EXIT_AWAITING_OWNER_GATE` | 正常停靠人工决策闸门（定题 / 小样关 / 终审关），等待 Owner 回复 | B7 |
@@ -105,7 +105,7 @@
 | `E_REVIEW_CONSECUTIVE_CD` | `13` | B6 | 真看片日志出现连续 `≥ 20s`（连续 2 个 10 秒窗）纯 `C_pan` / `D_swap` |
 | `E_REVIEW_MUTE_INCOMPREHENSIBLE` | `13` | B6 | 任一拍 `mute_comprehensible=false`（静音看不懂该段语义） |
 | `E_REVIEW_SAME_MODEL` | `13` | B6 | 主审与副审模型相同，或与分镜/写稿模型相同 |
-| `E_RENDER_ATTEMPT_LIMIT` | `14` | B7 | SQLite `render_attempts` 唯一键 `(episode_id, attempt ∈ {1,2})` 已满 2 次 |
+| `E_RENDER_ATTEMPT_LIMIT` | `14` | B7 | SQLite `full_render_attempts` 已达该期上限，或该期已追加过 |
 | `E_QUEUE_POLL_TOO_FREQUENT` | `1` | B7 | `render-queue status --json` 轮询间隔 `< 60s` 被限频拦截 |
 | `E_QUEUE_UNPAUSABLE_BUSY` | `1` | B7 | 非分段/不可暂停渲染遇到队列非空闲，须等空闲时段再提交 |
 | `E_REVIEW_DESK_409_SUBMITTED` | `0` | B7 | 审片台返回 HTTP `409`（`already_submitted` / `review_exists`），视为已留档不可撤销 |
@@ -773,22 +773,11 @@ B4 `src/factcheck/` 执行「五锁红灯」校验后输出 JSON 须包含：
 
 ## 5. 编排与底层协作契约（供 B6 / B7 直接对齐）
 
-### 5.1 「整片两锁」SQLite 原子占号契约（B7 `src/orchestrator/state.py`）
+### 5.1 SQLite 原子占号契约（B7 `src/orchestrator/state.py`、`render_quota.py`）
 
-- 数据库路径：`/Volumes/MySSD/80-Runtime/studio-b/db.sqlite`（WAL 模式 + `busy_timeout=5000`）。
-- 强制表结构：
-  ```sql
-  CREATE TABLE IF NOT EXISTS render_attempts (
-      episode_id TEXT NOT NULL,
-      attempt INTEGER NOT NULL CHECK (attempt IN (1, 2)),
-      ticket_id TEXT,
-      status TEXT NOT NULL CHECK (status IN ('reserved', 'running', 'completed', 'failed', 'interrupted')),
-      reserved_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL,
-      PRIMARY KEY (episode_id, attempt)
-  );
-  ```
-- 占号铁律：必须在 `BEGIN IMMEDIATE` 事务内先插入 `attempt = next_attempt`（`1` 或 `2`）并 `COMMIT`，再拉起整片渲染；若已存在 `2` 条记录（无论此前成功、失败或崩溃中断），第 3 次请求必被主键/CHECK 约束硬拒，返回 `E_RENDER_ATTEMPT_LIMIT`（退出码 `14`），**严禁提供清空/解锁后门**。
+- 仓内制作库默认 `$FLYWHEEL_ROOT/studio-b/db.sqlite`。旧版 `full_render_attempts` 的两次 CHECK 在写事务内迁移，保留原记录和 `render_attempts` 兼容视图。不要操作旧 standalone 库。
+- 整片必须先过素材预检，再在 `BEGIN IMMEDIATE` 事务内按期号核对上限、插入 `(episode_id, attempt)` 并 `COMMIT`，才能启动子进程。成功、失败、崩溃中断均不清零。默认上限 2，未授权的第 3 次和任何第 4 次由数据库拒绝（`E_RENDER_ATTEMPT_LIMIT`，退出码 `14`）。
+- 单期例外必须单独获授权。`bin/studio-b render-quota grant <slug> --extra 1 --by <授权人> --reason <原因> --json` 与飞轮同名命令共用只追加审计表 `render_quota_overrides`。同一期号最多一条，仅匹配该 slug 时可多占一次。第 14–16 期拒绝（退出码 `19`）。
 
 ### 5.2 「安全让路」与防息屏队列契约（B7 `src/orchestrator/queue_adapter.py`，由探路 ③ 实测锁定）
 

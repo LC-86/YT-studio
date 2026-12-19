@@ -123,6 +123,51 @@ def test_crash_locks(db, root):
         reopened.db.close()
 
 
+def test_legacy_render_quota_migration_and_audit(root, capsys):
+    old = sqlite3.connect(root/'db.sqlite')
+    old.executescript('''CREATE TABLE full_render_attempts(
+        episode_id TEXT NOT NULL, attempt INTEGER NOT NULL CHECK (attempt IN (1,2)),
+        queue_ticket_id TEXT, status TEXT NOT NULL, reserved_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+        output TEXT, journal_event TEXT, PRIMARY KEY(episode_id, attempt));
+        CREATE VIEW render_attempts AS SELECT episode_id, attempt, queue_ticket_id AS ticket_id FROM full_render_attempts;
+        INSERT INTO full_render_attempts VALUES ('ep12',1,'t1','failed','a','b','out1','失败'),
+                                                ('ep12',2,'t2','failed','c','d','out2','失败');''')
+    before = old.execute('SELECT * FROM full_render_attempts ORDER BY attempt').fetchall()
+    old.close()
+    other = 'ep13-other'
+    db = State(root)
+    try:
+        for slug in (SLUG, other):
+            db.init(brief(slug, 'Test', 'tool'))
+        assert [tuple(r) for r in db.db.execute('SELECT * FROM full_render_attempts ORDER BY attempt')] == before
+        assert [r[0] for r in db.db.execute('SELECT ticket_id FROM render_attempts ORDER BY attempt')] == ['t1','t2']
+        with pytest.raises(Stop) as err:
+            db.reserve(SLUG, 'denied')
+        assert err.value.code == 14
+        fields = ['--extra','1','--by','owner','--reason','零帧失败','--json']
+        for n in (14, 15, 16):
+            assert main(['render-quota','grant',f'ep{n}-protected',*fields], root) == 19
+        assert main(['render-quota','grant',SLUG,*fields], root) == 0
+        receipt = json.loads(capsys.readouterr().out)
+        assert receipt == dict(id=1, episode_key='ep12', slug=SLUG, extra_attempts=1, granted_by='owner',
+                               reason='零帧失败',prev_limit=2,new_limit=3,granted_at_bj=receipt['granted_at_bj'])
+        assert receipt['granted_at_bj'].endswith('+08:00')
+        assert db.reserve(SLUG, 'out3') == 3
+        assert [db.reserve(other, name) for name in ('x','y')] == [1,2]
+        for slug in (SLUG, other):
+            with pytest.raises(Stop) as err:
+                db.reserve(slug, 'denied')
+            assert err.value.code == 14
+        for sql in ['DELETE FROM render_quota_overrides', "UPDATE render_quota_overrides SET reason='changed'",
+                    'INSERT OR REPLACE INTO render_quota_overrides SELECT * FROM render_quota_overrides',
+                    "UPDATE full_render_attempts SET episode_id='ep13' WHERE attempt=3"]:
+            with pytest.raises(sqlite3.IntegrityError), db.db:
+                db.db.execute(sql)
+        assert dict(db.db.execute('SELECT * FROM render_quota_overrides').fetchone()) == receipt
+    finally:
+        db.db.close()
+
+
 def test_atomic_race(db, root):
     def claim(index):
         other = State(root)
@@ -148,7 +193,31 @@ def test_dispatch_route_only_full(root, host):
     assert '--host' not in sample and sample[-1] == '0-2099'
 
 
+def render_inputs(data, root, monkeypatch):
+    media = root/'channel-media'
+    monkeypatch.setenv('RAYCHUI_MEDIA_ROOT', str(media))
+    for library in ('stage', 'parts', 'sfx'):
+        for line in (STAGE.parent/library/'media.sha256').read_text().splitlines():
+            if line[66:].startswith(('stage/', 'paper/', 'sfx/')):
+                path = media/line[66:]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+    (data/'assets').mkdir(parents=True)
+    for name in ('layout', 'route', 'words'):
+        save(data/f'{name}.json', {})
+
+
+def test_direct_queue_preflight_before_poll_or_reserve(db, root, monkeypatch):
+    render_inputs(root, root, monkeypatch)
+    (root/'layout.json').unlink()
+    q = Queue(root, call=lambda cmd: pytest.fail('禁止排队'))
+    with pytest.raises(ValueError, match='layout.json'):
+        q.render(db, SLUG, root, root/'final.mp4')
+    assert not db.attempts(SLUG)
+
+
 def test_reservation_before_spawn_and_journal(db, root, monkeypatch):
+    render_inputs(root, root, monkeypatch)
     q = Queue(root, call=lambda cmd: b'{"current":null,"waiting":[]}')
     q.journal = root / 'journal.jsonl'
     out = root / 'attempt-1/final.mp4'
@@ -356,6 +425,7 @@ def test_refuse_live_cache(db, root):
 
 @pytest.mark.parametrize('seconds', [None, 30, 45])
 def test_disabled_mid_wait_terminates_process(db, root, monkeypatch, seconds):
+    render_inputs(root, root, monkeypatch)
     calls = []
     out = root / 'video.mp4'
     q = Queue(root, call=lambda cmd: calls.append(cmd) or '{"current":null,"waiting":[]}')
@@ -635,6 +705,7 @@ def test_final_review_rejected(production, root, monkeypatch, capsys,
     assert owner_decision(db, run, 2, True) == 'full_render'
     folder = run/'v1'
     spawned = []
+    render_inputs(root/SLUG/'channels/raychui/episodes'/SLUG/'data', root, monkeypatch)
     monkeypatch.setattr(pipeline.Pipeline, 'review', real_review)
     monkeypatch.setattr(Queue, 'render', real_render)
     monkeypatch.setattr(Queue, 'before_sample', lambda self: None)
@@ -655,7 +726,11 @@ def test_final_review_rejected(production, root, monkeypatch, capsys,
             return 0
 
     monkeypatch.setattr(subprocess, 'Popen', spawn)
-    for n in (1, 2):
+    for n in (1, 2, 3):
+        if n == 3:
+            assert main(['run', SLUG], root) == 14
+            assert len(spawned) == len(db.attempts(SLUG)) == 2
+            assert main(['render-quota', 'grant', SLUG, '--extra', '1', '--by', 'owner', '--reason', '追加复测'], root) == 0
         dest = folder/f'attempt-{n}'
         video = dest/'final.mp4'
         for role in ('primary', 'secondary'):
@@ -673,9 +748,9 @@ def test_final_review_rejected(production, root, monkeypatch, capsys,
     capsys.readouterr()
     assert main(['run', SLUG], root) == 14
     assert 'E_RENDER_ATTEMPT_LIMIT' in ''.join(capsys.readouterr())
-    assert len(spawned) == 2
+    assert len(spawned) == 3
     assert [(r['attempt'], r['status'], r['journal_event']) for r in db.attempts(SLUG)] == [
-        (i, 'failed', 'final_review_rejected') for i in (1, 2)]
+        (i, 'failed', 'final_review_rejected') for i in (1, 2, 3)]
 
 
 @pytest.mark.parametrize('gate,edit', [(2, False), (2, True), (3, False)])
@@ -881,6 +956,7 @@ def test_no_root_receipt(db, root):
 
 
 def test_real_stop(db, root, monkeypatch):
+    render_inputs(root, root, monkeypatch)
     q = Queue(root, call=lambda cmd: '{"current":null,"waiting":[]}')
     q.journal = root/'journal'
     spawn = subprocess.Popen

@@ -16,6 +16,7 @@ NODE = '''#!/usr/bin/env python3
 import hashlib, json, os, sqlite3, sys
 from pathlib import Path
 root = Path(os.environ['FLYWHEEL_ROOT'])
+assert os.environ['RAYCHUI_MEDIA_ROOT'] == str(root/'channel-media')
 with sqlite3.connect(root/'db.sqlite') as db:
     assert db.execute('SELECT job_id FROM render_lease').fetchall() == [('join-17',)]
 with sqlite3.connect(root/'studio-b/db.sqlite') as db:
@@ -58,7 +59,7 @@ class RenderTest(unittest.TestCase):
     def test_lease_and_health_fence(self):
         self.prepare()
         args = ('render', SLUG, '--job-id', 'join-17')
-        with patch.object(rendering, 'studio', side_effect=AssertionError('禁止派发')):
+        with patch.object(rendering, 'check_inputs'), patch.object(rendering, 'studio', side_effect=AssertionError('禁止派发')):
             self.lease('acquire')
             self.call(*args, code=4)
             self.assertEqual(self.call('status')['render_lease']['job_id'], 'job-'+SLUG)
@@ -69,18 +70,18 @@ class RenderTest(unittest.TestCase):
 
     def test_lease_replacement_never_commits_or_releases_new_owner(self):
         self.prepare()
-        def interrupt(root, slug, job_id, host, heartbeat):
+        def interrupt(root, slug, job_id, host, heartbeat, media):
             self.assertEqual(host, 'mac')  # 无副机凭证
             with closing(sqlite3.connect(root/'db.sqlite')) as db, db:
                 db.execute("UPDATE render_lease SET job_id='other'")
             heartbeat()
             self.fail('失租后不应继续')
-        with patch.object(rendering, 'studio', interrupt):
+        with patch.object(rendering, 'check_inputs'), patch.object(rendering, 'studio', interrupt):
             self.call('render', SLUG, '--host', 'windows', '--job-id', 'first', code=4)
         self.assertEqual(self.call('status')['render_lease']['job_id'], 'other')
         self.assertEqual(self.call('next')['actions'][0]['gate'], 'full_render')
 
-    def test_real_dispatch_offline_mac_fallback_one_attempt(self):
+    def setup_studio(self):
         self.prepare()
         root = self.root
         studio = root/'studio-b'
@@ -99,6 +100,15 @@ class RenderTest(unittest.TestCase):
         tree = root/'trees'/SLUG
         tree.mkdir(parents=True)
         (tree/'.git').touch()
+        self.media = root/'channel-media'
+        os.environ.pop('RAYCHUI_MEDIA_ROOT', None)
+        os.environ['RAYCHUI_MEDIA_DEFAULT'] = str(self.media)
+        self.data = tree/'channels/raychui/episodes'/SLUG/'data'
+        self.assets = self.data/'assets'
+        self.assets.mkdir(parents=True)
+        for name in ('layout', 'route', 'words'):
+            (self.data/f'{name}.json').write_text('{}')
+        self.shared = self.populate_media('stage', 'parts', 'sfx')
         run = studio/'runs'/SLUG
         version = run/'v1'
         files = dict(script='voiceover.txt', audio='voiceover.wav', captions='captions.json')
@@ -117,8 +127,139 @@ class RenderTest(unittest.TestCase):
                                                           critic_dispatch_path=str(version/'critic_dispatch.json'))))
         with closing(sqlite3.connect(studio/'db.sqlite')) as db, db:
             db.execute("UPDATE episodes SET stage='full_render'")
-        cmd = [HERE/'flywheel', 'render', SLUG, '--job-id','join-17','--now', AT.isoformat(), '--json']
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        self.cmd = [HERE/'flywheel', 'render', SLUG, '--job-id','join-17','--now', AT.isoformat(), '--json']
+        with closing(sqlite3.connect(root/'db.sqlite')) as db:
+            db.executescript('''CREATE TABLE claims(job_id);
+                CREATE TRIGGER trace_claim AFTER INSERT ON render_lease BEGIN
+                  INSERT INTO claims VALUES (new.job_id); END;''')
+
+    def populate_media(self, *libraries):
+        paths = []
+        for library in libraries:
+            manifest = HERE.parents[1]/'channels/raychui'/library/'media.sha256'
+            for line in manifest.read_text().splitlines():
+                rel = line[66:]
+                if rel.startswith(('stage/', 'paper/', 'sfx/', 'zig/')):
+                    path = self.media/rel
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.touch()
+                    paths.append(path)
+        return paths
+
+    def rejected(self):
+        proc = subprocess.run(self.cmd, capture_output=True, text=True, timeout=15)
+        self.assertEqual(proc.returncode, 2, (proc.stdout, proc.stderr))
+        result = json.loads(proc.stdout)
+        self.assertEqual(result['error_code'], 'E_RENDER_PREFLIGHT')
+        self.assertTrue(result['hint'] and result['missing_files'])
+        with closing(sqlite3.connect(self.root/'studio-b/db.sqlite')) as db:
+            self.assertEqual(db.execute('SELECT * FROM full_render_attempts').fetchall(), [])
+        with closing(sqlite3.connect(self.root/'db.sqlite')) as db:
+            self.assertEqual(db.execute('SELECT * FROM claims').fetchall(), [])
+        self.assertIsNone(self.call('status')['render_lease'])
+        self.assertFalse((self.root/'calls').exists())
+        return result
+
+    def test_no_default_and_bad_explicit_never_claim(self):
+        self.setup_studio()
+        bad = str(self.root/'missing')
+        with patch.dict(os.environ, RAYCHUI_MEDIA_DEFAULT=bad, RAYCHUI_MEDIA_ROOT=''):
+            self.assertEqual(self.rejected()['media_root'], bad)
+        with patch.dict(os.environ, RAYCHUI_MEDIA_ROOT=bad):
+            error = self.rejected()
+            self.assertIn('显式指定', error['error'])
+            self.assertIn(bad, error['missing_files'])
+
+    def test_ep17_empty_media_no_claim(self):
+        self.setup_studio()
+        for path in self.shared:
+            path.unlink()
+        missing = set(self.rejected()['missing_files'])
+        self.assertEqual(missing, set(map(str, self.shared)))
+        self.assertIn(str(self.media/'stage/caption/cream-tape-fill.png'), missing)
+        self.assertIn(str(self.media/'sfx/made/bell-ding.wav'), missing)
+
+    def test_references_and_required_inputs(self):
+        self.setup_studio()
+        (self.data/'words.json').unlink()
+        (self.root/'studio-b/runs'/SLUG/'voiceover.wav').unlink()
+        (self.data/'layout.json').write_text(json.dumps(dict(elements=[
+            dict(src='@paper/tape/absent.png'), dict(src=dict(steps=[dict(v='lost.png')])),
+            dict(src='clip-%03d.png', count=3), dict(src='') ])))
+        for n in (0, 2):
+            (self.assets/f'clip-{n:03d}.png').touch()
+        (self.data/'route.json').write_text(json.dumps(dict(sfx=[dict(src='pop.wav')], audio=[dict(src='mix.wav')])))
+        error = self.rejected()
+        for path in [self.data/'words.json', self.media/'paper/tape/absent.png', self.assets/'lost.png',
+                     self.assets/'clip-001.png', self.assets/'pop.wav', self.assets/'mix.wav',
+                     self.root/'studio-b/runs'/SLUG/'voiceover.wav']:
+            self.assertIn(str(path), error['missing_files'])
+        self.assertIn('为空', str(error['problems']))
+
+    def test_ep17_outro_links_and_traversal(self):
+        self.setup_studio()
+        self.populate_media('zig')
+        button = self.assets/'outro/buttons/v1-like-0.png'
+        button.parent.mkdir(parents=True)
+        real = button.with_name('real.png')
+        real.touch()
+        button.symlink_to(real)
+        (self.assets/'broken.png').symlink_to(self.root/'gone')
+        items = [dict(off='outro/buttons/v1-like-0.png', on='../escape.png', burst=dict(src='broken.png'))]
+        (self.data/'route.json').write_text(json.dumps(dict(front=dict(buttons=dict(items=items)))))
+        problems = self.rejected()['problems']
+        self.assertIn('symlink', problems[str(button)])
+        self.assertIn('symlink', problems[str(self.assets/'broken.png')])
+        self.assertIn('越界', next(v for k,v in problems.items() if '../escape.png' in k))
+        self.assertEqual(len(problems), 3)
+
+    def test_zig_library_and_cached_frame(self):
+        self.setup_studio()
+        missing = self.populate_media('zig')[0]
+        missing.unlink()
+        (self.data/'route.json').write_text(json.dumps(dict(zig=dict(source=dict(kind='library')))))
+        cache = self.root/'studio-b/zig-cache'/SLUG/('a'*20)
+        cache.mkdir(parents=True)
+        (cache/'zig.json').write_text(json.dumps(dict(frames=[dict(file='linked.png')])))
+        (cache/'linked.png').symlink_to(self.shared[0])
+        self.assertEqual(set(self.rejected()['missing_files']), {str(missing), str(cache/'linked.png')})
+
+    def test_directory_links_blocked(self):
+        self.setup_studio()
+        for path in (self.assets, self.data, self.media):
+            real = path.with_name(path.name + '-real')
+            path.rename(real)
+            path.symlink_to(real)
+            self.assertIn('symlink', self.rejected()['problems'][str(path)])
+            path.unlink()
+            real.rename(path)
+
+    def test_quota_grant_is_scoped_audited_and_capped(self):
+        self.setup_studio()
+        args = ('render-quota', 'grant', SLUG)
+        fields = ('--extra', '1', '--by', 'owner', '--reason', '零帧失败')
+        def grant(*argv, code=0):
+            proc = subprocess.run([HERE/'flywheel', *argv, '--json'], capture_output=True, text=True, timeout=15)
+            self.assertEqual(proc.returncode, code, (proc.stdout, proc.stderr))
+            return json.loads(proc.stdout)
+        for bad in (fields[:4], fields[:2]+fields[4:], fields[:5]+(' ',), ('--extra','2')+fields[2:]):
+            grant(*args, *bad, code=2)
+        for number in (14, 15, 16):
+            grant(*args[:2], f'ep{number}-test', *fields, code=19)
+        result = grant(*args, *fields)
+        self.assertEqual((result['slug'], result['prev_limit'], result['new_limit']), (SLUG, 2, 3))
+        self.assertTrue(result['granted_at_bj'].endswith('+08:00'))
+        grant(*args, *fields, code=14)
+        with closing(sqlite3.connect(self.root/'studio-b/db.sqlite')) as db:
+            db.row_factory = sqlite3.Row
+            rows = db.execute('SELECT * FROM render_quota_overrides').fetchall()
+            self.assertEqual([dict(r) for r in rows], [{k:v for k,v in result.items() if k!='exit_code'}])
+
+    def test_real_dispatch_offline_mac_fallback_one_attempt(self):
+        self.setup_studio()
+        root = self.root
+        studio = root/'studio-b'
+        proc = subprocess.run(self.cmd, capture_output=True, text=True, timeout=45)
         self.assertEqual(proc.returncode, 0, (proc.stdout, proc.stderr))
         result = json.loads(proc.stdout)
         self.assertEqual((result['host'],result['attempt'],result['fallback_reason']['code']), ('mac',1,'remote_failure'))

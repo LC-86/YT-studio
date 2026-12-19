@@ -51,6 +51,13 @@ def parser():
     privacy.add_argument('--reviewer', required=True)
     privacy.add_argument('--revision', type=int)
     privacy.add_argument('--approved-at')
+    quota = commands.add_parser('render-quota', allow_abbrev=False)
+    quota.add_argument('op', choices=['grant'])
+    quota.add_argument('slug')
+    quota.add_argument('--extra', type=int, choices=[1], required=True)
+    quota.add_argument('--by', required=True)
+    quota.add_argument('--reason', required=True)
+    quota.add_argument('--json', action='store_true')
     reserve = commands.add_parser('reserve-x')
     reserve.add_argument('slug')
     reserve.add_argument('--group', required=True)
@@ -78,9 +85,17 @@ def main(argv=None, root=ROOT):
                 (root / 'DISABLED').touch()
             return 0
         slug = args.slug
-        if action != 'status':
+        if action == 'render-quota':
+            try:
+                writable(slug)
+            except ValueError as exc:
+                raise Stop(19, str(exc)) from exc
+        elif action != 'status':
             writable(slug)
         db = State(root, readonly=action == 'status')
+        if action == 'render-quota':
+            print(json.dumps(db.grant_render_quota(slug, args.extra, args.by, args.reason), ensure_ascii=False))
+            return 0
         if action in ('record-critic-dispatch', 'approve-privacy'):
             record = db.approve_privacy if action == 'approve-privacy' else db.record_critic_dispatch
             fields = {k: v for k, v in vars(args).items() if k not in ('command', 'slug')}
@@ -136,7 +151,8 @@ def main(argv=None, root=ROOT):
             print(exc, file=sys.stderr)
         return exc.code
     except (ValueError, KeyError, TypeError, AttributeError, sqlite3.IntegrityError) as exc:
-        print(exc, file=sys.stderr)
+        print(json.dumps(dict(error=str(exc), **exc.details), ensure_ascii=False) if hasattr(exc, 'details') else exc,
+              file=sys.stderr)
         return getattr(exc, 'exit_code', 2)
     except (OSError, RuntimeError, sqlite3.Error, subprocess.SubprocessError) as exc:
         print(exc, file=sys.stderr)

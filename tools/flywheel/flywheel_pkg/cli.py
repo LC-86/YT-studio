@@ -62,6 +62,10 @@ def parser():
     render = command('render', slug=True)
     render.add_argument('--host', choices=['auto', 'mac', 'windows'], default='auto', help='整片调度；副机不合格时回退 Mac')
     render.add_argument('--job-id', required=True, help='全局唯一任务号，1–80 位小写字母、数字、下划线或短横线')
+    quota = command('render-quota', 'grant', slug=True)
+    quota.add_argument('--extra', type=int, required=True, choices=[1])
+    quota.add_argument('--by', required=True)
+    quota.add_argument('--reason', required=True)
     lease = command('lease', 'acquire heartbeat release')
     lease.add_argument('--slug', required=True)
     lease.add_argument('--host', required=True, choices=['mac', 'windows'])
@@ -84,7 +88,7 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
     except Refused as exc:
         code, data = exc.code, dict(error=str(exc))
     except (ValueError, KeyError, TypeError, AttributeError, sqlite3.IntegrityError) as exc:
-        code, data = 2, dict(error=str(exc))
+        code, data = 2, dict(error=str(exc), **getattr(exc, 'details', {}))
     except (OSError, sqlite3.Error) as exc:
         code, data = 1, dict(error=str(exc))
     print(json.dumps(dict(data, exit_code=code), ensure_ascii=False, indent=None if '--json' in argv else 2))

@@ -20,6 +20,7 @@ import subprocess
 import sys
 import time
 
+from render_preflight import preflight
 from transports import HOST, ROOT, MockTransport, OpenSSHTransport, TaildropTransport
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -379,10 +380,11 @@ def main():
         p.add_argument('--parity-file', type=Path, default=PARITY)
     c.add_argument('--job-id', required=True)
     r.add_argument('--job-id')
-    for name in ('data', 'assets', 'out', 'audio'):
-        r.add_argument('--' + name, type=lambda s: Path(s).resolve(), required=name != 'audio')
+    for name in ('data', 'assets', 'audio'):
+        r.add_argument('--' + name, type=lambda s: Path(s).absolute(), required=name != 'audio')
+    r.add_argument('--out', type=lambda s: Path(s).resolve(), required=True)
     r.add_argument('--frames')
-    r.add_argument('--zig-cache', type=lambda s: Path(s).resolve())
+    r.add_argument('--zig-cache', type=lambda s: Path(s).absolute())
     r.add_argument('--host', choices=['mac', 'windows', 'auto'], default='auto')
     args = parser.parse_args()
     if args.action == 'health':
@@ -400,6 +402,8 @@ def main():
             fence.cancel()
             result = fence.data
         else:
+            media = preflight(args.data, args.assets, audio=args.audio, zig_cache=args.zig_cache)
+            os.environ['RAYCHUI_MEDIA_ROOT'] = str(media)
             directory.mkdir(parents=True, exist_ok=True)
             for sig in (signal.SIGHUP, signal.SIGTERM):
                 signal.signal(sig, signal.default_int_handler)

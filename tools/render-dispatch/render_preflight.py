@@ -1,0 +1,216 @@
+"""整片的只读输入检查。与 stage 的 media.ts / listAssets / pictureFiles 同步；SHA 仍由底座验。"""
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+
+REPO = Path(__file__).resolve().parents[2]
+CHANNEL = REPO / 'channels/raychui'
+DEFAULT = Path('samples/raychui/channel-media')
+
+
+def media_path(repo=REPO):
+    explicit = os.getenv('RAYCHUI_MEDIA_ROOT')
+    if explicit:
+        return Path(explicit).absolute()
+    # 覆盖整个默认查找链，隔离测试不读取主检出的素材。
+    override = os.getenv('RAYCHUI_MEDIA_DEFAULT')
+    if override:
+        return Path(override).absolute()
+    local = repo / DEFAULT
+    if local.exists() or local.is_symlink() or not (repo / '.git').is_file():
+        return local
+    disk = Path('/Volumes/MySSD')
+    if not disk.is_mount():
+        return local
+    git = subprocess.run(['git', '-C', repo, 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+                         text=True, capture_output=True)
+    common = Path(git.stdout.strip())
+    if not git.returncode and common.name == '.git' and common.is_relative_to(disk):
+        main = common.parent / DEFAULT
+        if main.is_dir():
+            return main
+    return local
+
+
+class RenderInputError(ValueError):
+    def __init__(self, root, problems):
+        self.details = dict(error_code='E_RENDER_PREFLIGHT', media_root=str(root), missing_files=list(problems),
+                            problems=problems, hint='补齐素材，使用根目录内的实体文件；核对 RAYCHUI_MEDIA_ROOT 后重试。')
+        first = next(iter(problems))
+        super().__init__(f'渲染预检失败：{problems[first]}：{first}')
+
+
+class Inputs:
+    def __init__(self, root):
+        self.root = root
+        self.problems = {}
+        self.directories = set()
+
+    def check(self, path, *, directory=False, optional=False):
+        # 逐层 lstat，不能先 resolve() 抹掉链接，也不能沿越界的父目录继续读。
+        if path in self.directories and directory:
+            return True
+        if path.name == '..':
+            self.problems[str(path)] = '目录越界'
+            return False
+        if path.parent != path and not self.check(path.parent, directory=True, optional=optional):
+            return False
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            if not optional:
+                self.problems[str(path)] = '目录不存在' if directory else '缺文件'
+            return False
+        except OSError as exc:
+            self.problems[str(path)] = exc.strerror
+            return False
+        if stat.S_ISLNK(mode):
+            self.problems[str(path)] = '含符号链接（symlink）'
+        elif directory and stat.S_ISDIR(mode):
+            self.directories.add(path)
+            return True
+        elif not directory and stat.S_ISREG(mode):
+            return True
+        else:
+            self.problems[str(path)] = '不是目录' if directory else '不是普通文件'
+        return False
+
+    def read(self, path):
+        if not self.check(path):
+            self.problems.setdefault(str(path), '文件缺失或父目录不可用')
+            return {}
+        try:
+            obj = json.loads(path.read_text(encoding='utf-8'))
+            if isinstance(obj, dict):
+                return obj
+            self.problems[str(path)] = '需要 JSON 对象'
+        except (OSError, ValueError) as exc:
+            self.problems[str(path)] = str(exc)
+        return {}
+
+    def asset(self, base, name, field, *, picture=False):
+        if not isinstance(name, str) or not name.strip():
+            self.problems[field] = '素材路径为空或不是字符串'
+            return
+        if name.startswith('@paper/'):
+            base, name = self.root / 'paper', name[len('@paper/'):]
+        parts = name.split('/')
+        if any(not p or p.startswith('.') or re.search(r'[:\\\x00-\x1f]', p) for p in parts):
+            self.problems[f'{field}: {name}'] = '素材路径越界或非法'
+            return
+        if picture and (not re.search(r'\.(png|webp|jpe?g|gif|ttf)$', name, re.I) or any(
+                re.fullmatch(r'evidence|proof|secrets?|voice|audio|raw|证据|原声', p, re.I) for p in parts)):
+            self.problems[f'{field}: {name}'] = '非画面白名单素材'
+            return
+        path = base / name
+        if not self.check(path):
+            self.problems.setdefault(str(path), '素材缺失或父目录不可用')
+
+    def references(self, obj, assets, field, *, audio=False):
+        if isinstance(obj, list):
+            for i, item in enumerate(obj):
+                where = f'{field}[{i}]'
+                if audio and isinstance(item, str):
+                    self.asset(assets, item, where)
+                else:
+                    self.references(item, assets, where, audio=audio)
+        elif isinstance(obj, dict):
+            if (audio or obj.get('type') in ('image', 'frames') or obj.get('kind') == 'sequence') and 'src' not in obj:
+                self.problems[field + '.src'] = '缺少素材路径'
+            for key, value in obj.items():
+                where = f'{field}.{key}'
+                if key == 'src' and isinstance(value, dict):
+                    steps = value.get('steps')
+                    if not isinstance(steps, list) or not steps:
+                        self.problems[where] = '图片序列为空'
+                        continue
+                    for i, step in enumerate(steps):
+                        self.asset(assets, step.get('v') if isinstance(step, dict) else None,
+                                   f'{where}.steps[{i}].v', picture=True)
+                elif key == 'src' and 'count' in obj:
+                    count = obj['count']
+                    pattern = re.search(r'%0(\d{1,2})d', value) if isinstance(value, str) else None
+                    if not pattern or type(count) is not int or not 1 <= count <= 1_000_000:
+                        self.problems[where] = '序列帧路径或数量无效'
+                        continue
+                    for i in range(count):
+                        name = value.replace(pattern[0], str(i).zfill(int(pattern[1])), 1)
+                        self.asset(assets, name, where, picture=True)
+                elif key in ('src', 'frame', 'off', 'on'):
+                    self.asset(assets, value, where, picture=not audio)
+                else:
+                    self.references(value, assets, where, audio=audio or key in ('audio', 'sfx', 'sound'))
+
+    def manifest(self, library, prefix, assets):
+        path = CHANNEL / library / 'media.sha256'
+        if not self.check(path):
+            return
+        found = False
+        for line in path.read_text(encoding='utf-8').splitlines():
+            if not line.strip():
+                continue
+            row = re.fullmatch(r'[0-9a-f]{64} [ *](.+)', line)
+            if not row:
+                self.problems[str(path)] = '清单格式错误'
+                return
+            name = row[1]
+            shared = name.startswith(prefix)
+            found |= shared
+            if shared or (library == 'stage' and (self.root / name).is_relative_to(assets)):
+                self.asset(self.root, name, str(path), picture=shared and library != 'sfx')
+        if not found:
+            self.problems[str(path)] = f'清单缺少 {prefix}'
+
+    def cached_zig(self, cache):
+        if not self.check(cache, directory=True, optional=True):
+            return
+        # runTake 只认 20 位指纹目录，不把其他缓存文件当成素材。
+        for folder in cache.iterdir():
+            if not re.fullmatch('[0-9a-f]{20}', folder.name) or not self.check(folder, directory=True):
+                continue
+            index = folder / 'zig.json'
+            if self.check(index, optional=True):
+                frames = self.read(index).get('frames', [])
+                if not isinstance(frames, list) or not all(isinstance(f, dict) and isinstance(f.get('file'), str) for f in frames):
+                    self.problems[str(index)] = '动作缓存帧清单无效'
+                    continue
+                for name in sorted({f['file'] for f in frames}):
+                    self.asset(folder, name, str(index), picture=True)
+
+
+def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None):
+    root = media_path() if media_root is None else Path(media_root).absolute()
+    data, assets = Path(data).absolute(), Path(assets).absolute()
+    inputs = Inputs(root)
+    if not inputs.check(root, directory=True):
+        label = '显式指定的 RAYCHUI_MEDIA_ROOT' if os.getenv('RAYCHUI_MEDIA_ROOT') else '默认媒体库'
+        reason = inputs.problems.pop(str(root), '目录不存在或父目录不可用')
+        raise RenderInputError(root, {str(root): f'{label}：{reason}', **inputs.problems})
+    if audio is not None:
+        inputs.check(Path(audio).absolute())
+    inputs.check(assets, directory=True)
+    layout = inputs.read(data / 'layout.json')
+    route = inputs.read(data / 'route.json')
+    inputs.read(data / 'words.json')
+    inputs.references(layout, assets, 'layout.json')
+    inputs.references(route, assets, 'route.json')
+    for library, prefix in [('stage', 'stage/'), ('parts', 'paper/'), ('sfx', 'sfx/')]:
+        inputs.manifest(library, prefix, assets)
+    zig = route.get('zig') or {}
+    source = zig.get('source') if isinstance(zig, dict) else None
+    uses_zig = route.get('front') or (isinstance(source, dict) and source.get('kind') == 'library')
+    if uses_zig:
+        inputs.manifest('zig', 'zig/', assets)
+        inputs.check(CHANNEL / 'zig/library/clips.json')
+    if zig_cache is not None:
+        cache = Path(zig_cache).absolute()
+        if uses_zig:
+            inputs.cached_zig(cache)
+        else:
+            inputs.check(cache, directory=True, optional=True)
+    if inputs.problems:
+        raise RenderInputError(root, inputs.problems)
+    return root

@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 from src.evidence import validate
 
 from src.paths import RUNTIME as ROOT, check_root, writable
+from . import render_quota
 
 BJ = ZoneInfo('Asia/Shanghai')
 STAGES = 'init evidence script_voice clipping_storyboard sample_gate full_render final_review final_gate ready_for_owner_publish'.split()
@@ -118,13 +119,6 @@ class State:
           PRIMARY KEY (episode_key, revision, clip_id));
         CREATE TABLE IF NOT EXISTS history(
           episode_id TEXT, stage TEXT, revision INTEGER, output TEXT, finished_at TEXT);
-        CREATE TABLE IF NOT EXISTS full_render_attempts(
-          episode_id TEXT NOT NULL, attempt INTEGER NOT NULL CHECK (attempt IN (1, 2)),
-          queue_ticket_id TEXT, status TEXT NOT NULL CHECK(status IN ('reserved','running','completed','failed','interrupted')),
-          reserved_at TEXT NOT NULL, updated_at TEXT NOT NULL, output TEXT, journal_event TEXT,
-          PRIMARY KEY (episode_id, attempt));
-        CREATE VIEW IF NOT EXISTS render_attempts AS SELECT episode_id,attempt,queue_ticket_id AS ticket_id,
-          status,reserved_at,updated_at FROM full_render_attempts;
         ''')
 
         with self.db:
@@ -151,6 +145,7 @@ class State:
                     self.db.execute('DROP TABLE legacy_episodes')
             if 'rejected_script_sha256' not in columns:
                 self.db.execute('ALTER TABLE episodes ADD COLUMN rejected_script_sha256 TEXT')
+            render_quota.migrate(self.db)
             aliases = {}
             for slug, key in self.db.execute('SELECT episode_slug,episode_key FROM episodes'):
                 if canonical_episode_key(slug) != canonical_episode_key(key):
@@ -316,6 +311,30 @@ class State:
     def attempts(self, slug):
         return [dict(r) for r in self.db.execute('SELECT * FROM full_render_attempts WHERE episode_id=? ORDER BY attempt', (episode_key(slug),))]
 
+    def grant_render_quota(self, slug, extra, by, reason):
+        if canonical_episode_key(slug) in ('ep14', 'ep15', 'ep16'):
+            raise Stop(19, 'E_PROTECTED_EPISODE')
+        if type(extra) is not int or extra != 1 or not by.strip() or not reason.strip():
+            raise ValueError('只能追加 1 次，必须填写授权人与原因')
+        guard(self.root)
+        with self.exclusive(slug), self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            key = self.episode(slug)['episode_key']
+            if self.db.execute('SELECT 1 FROM render_quota_overrides WHERE episode_key=?', (key,)).fetchone():
+                raise Stop(14, 'E_RENDER_ATTEMPT_LIMIT：每期只允许一次追加')
+            row = self.db.execute('''INSERT INTO render_quota_overrides
+                (episode_key,slug,extra_attempts,granted_by,reason,prev_limit,new_limit,granted_at_bj)
+                VALUES(?,?,?,?,?,2,3,?) RETURNING *''', (key, slug, extra, by.strip(), reason.strip(), now())).fetchone()
+            return dict(row)
+
+    def check_render_limit(self, slug):
+        row = self.db.execute('SELECT new_limit FROM render_quota_overrides WHERE episode_key=? AND slug=?',
+                              (episode_key(slug), slug)).fetchone()
+        n = len(self.attempts(slug)) + 1
+        if n > (row[0] if row else 2):
+            raise Stop(14, 'E_FULL_RENDER_LIMIT_EXCEEDED / E_RENDER_ATTEMPT_LIMIT：整片额度已满，复盘票号和漏检原因。')
+        return n
+
     def reserve(self, slug, output):
         writable(slug)
         guard(self.root)
@@ -323,11 +342,11 @@ class State:
         try:
             with self.db:
                 self.db.execute('BEGIN IMMEDIATE')
-                n = len(self.attempts(slug)) + 1
+                n = self.check_render_limit(slug)
                 self.db.execute("INSERT INTO full_render_attempts VALUES(?,?,NULL,'reserved',?,?,?,NULL)",
                                 (episode_key(slug), n, now(), now(), str(output)))
         except sqlite3.IntegrityError as exc:
-            raise Stop(14, 'E_FULL_RENDER_LIMIT_EXCEEDED / E_RENDER_ATTEMPT_LIMIT：复盘两次票号、漏检原因、前检缺口和修复方案；禁止第三次整片。') from exc
+            raise Stop(14, 'E_FULL_RENDER_LIMIT_EXCEEDED / E_RENDER_ATTEMPT_LIMIT：整片占号被拒。') from exc
         return n
 
     def reconcile(self, slug, attempt, ticket, status, event):

@@ -1,5 +1,6 @@
 from contextlib import nullcontext
 from datetime import timedelta
+import re
 
 from . import candidates, gates, infra, outbox, publication, quality, rendering, review_bridge
 from .store import (BLOCKED, DEFAULTS, PROTECTED, TERMINAL, Refused, blocked, check_slug, config, database,
@@ -23,7 +24,7 @@ def describe():
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
                           'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；blocked 不可自动推进',
                           'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
-                          'render': 'render <slug> --job-id <id> --host auto：自动领租、续租和归还；studio-b 每期至多两张整片票，换机不另占号',
+                          'render': 'render <slug> --job-id <id> --host auto：自动领租、续租和归还；预检后占号，默认两张整片票，换机不另占号；render-quota grant 每期最多追加一次',
                           'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
                           'gate': 'record 传本次输入 SHA-256 和落盘报告；13 按 rework_order.json 返修，14 仅 Leo 可 resume',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
@@ -190,6 +191,8 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         return 0, describe()
     if cmd == 'infra-check':
         return 0, infra.inspect(root, now)
+    if cmd == 'render-quota' and re.match(r'^ep0*1[456](?:-|$)', args.slug, re.I):
+        raise Refused(19, 'E_PROTECTED_EPISODE')
     if getattr(args, 'slug', None):
         check_slug(args.slug)
     switch = root / 'DISABLED'
@@ -213,6 +216,11 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
                 result = gates.run(db, root, args, now)
                 flush_files(db, root)
                 return result
+            if cmd == 'render-quota':
+                if disabled:
+                    raise Refused(4, 'DISABLED')
+                episode(db, args.slug)
+                return 0, rendering.grant(root, args)
             if cmd == 'render':
                 return rendering.render(db, root, args, now, lease)
             if cmd == 'publish':
