@@ -168,6 +168,54 @@ def test_legacy_render_quota_migration_and_audit(root, capsys):
         db.db.close()
 
 
+def test_upgrade_single_grant_and_append_to_limit(db, root):
+    # 现役旧版：两张普通票和一张追加票均已失败，旧 CHECK 与 UNIQUE 不允许再次授权。
+    db.db.executescript('''DROP VIEW render_attempts;
+        DROP TABLE full_render_attempts;
+        DROP TABLE render_quota_overrides;
+        CREATE TABLE render_quota_overrides(id INTEGER PRIMARY KEY, episode_key TEXT UNIQUE, slug TEXT UNIQUE,
+            extra_attempts INTEGER, granted_by TEXT, reason TEXT, prev_limit INTEGER CHECK(prev_limit=2),
+            new_limit INTEGER CHECK(new_limit=3), granted_at_bj TEXT);
+        CREATE TABLE full_render_attempts(episode_id TEXT, attempt INTEGER CHECK(attempt IN (1,2,3)),
+            queue_ticket_id TEXT, status TEXT, reserved_at TEXT, updated_at TEXT, output TEXT, journal_event TEXT,
+            PRIMARY KEY(episode_id,attempt));
+        CREATE VIEW render_attempts AS SELECT episode_id,attempt FROM full_render_attempts;''')
+    with db.db:
+        db.db.execute("INSERT INTO render_quota_overrides VALUES(7,'ep12',?,1,'owner','首次',2,3,?)",
+                      (SLUG, '2026-12-19T00:00:00+08:00'))
+        for i in range(1, 4):
+            db.db.execute("INSERT INTO full_render_attempts VALUES('ep12',?,?,'failed','a','b','out','失败')", (i, f't{i}'))
+    before = db.attempts(SLUG)
+    first = dict(db.db.execute('SELECT * FROM render_quota_overrides').fetchone())
+    db.db.close()
+    upgraded = State(root)
+    try:
+        assert upgraded.attempts(SLUG) == before
+        second = upgraded.grant_render_quota(SLUG, 1, 'owner', '第二次')
+        assert (second['prev_limit'], second['new_limit']) == (3, 4)
+        assert upgraded.reserve(SLUG, 'out4') == 4
+        with pytest.raises(Stop) as err:
+            upgraded.reserve(SLUG, 'denied')
+        assert err.value.code == 14
+        with pytest.raises(sqlite3.IntegrityError), upgraded.db:
+            upgraded.db.execute('UPDATE full_render_attempts SET attempt=5 WHERE attempt=4')
+        third = upgraded.grant_render_quota(SLUG, 1, 'owner', '第三次')
+        assert (third['prev_limit'], third['new_limit']) == (4, 5)
+        assert upgraded.reserve(SLUG, 'out5') == 5
+        for action in (lambda: upgraded.reserve(SLUG, 'out6'), lambda: upgraded.grant_render_quota(SLUG, 1, 'owner', '超限')):
+            with pytest.raises(Stop) as err:
+                action()
+            assert err.value.code == 14
+    finally:
+        upgraded.db.close()
+    reopened = State(root)
+    try:
+        assert [dict(r) for r in reopened.db.execute('SELECT * FROM render_quota_overrides ORDER BY id')] == [first, second, third]
+        assert len(reopened.attempts(SLUG)) == 5
+    finally:
+        reopened.db.close()
+
+
 def test_atomic_race(db, root):
     def claim(index):
         other = State(root)
@@ -193,7 +241,10 @@ def test_dispatch_route_only_full(root, host):
     assert '--host' not in sample and sample[-1] == '0-2099'
 
 
-def render_inputs(data, root, monkeypatch):
+def render_inputs(data, root, monkeypatch, *, mock_stage=True):
+    # 队列协议测试替换了整个 Popen（含 Node 探针）；底座启动与缺包由飞轮和调度器实测。
+    if mock_stage:
+        monkeypatch.setattr('render_preflight.check_stage', lambda stage, media: None)
     media = root/'channel-media'
     monkeypatch.setenv('RAYCHUI_MEDIA_ROOT', str(media))
     for library in ('stage', 'parts', 'sfx'):
@@ -208,9 +259,14 @@ def render_inputs(data, root, monkeypatch):
 
 
 def test_direct_queue_preflight_before_poll_or_reserve(db, root, monkeypatch):
-    render_inputs(root, root, monkeypatch)
-    (root/'layout.json').unlink()
+    render_inputs(root, root, monkeypatch, mock_stage=False)
+    monkeypatch.setattr('src.orchestrator.queue_adapter.STAGE', root/'missing-stage')
     q = Queue(root, call=lambda cmd: pytest.fail('禁止排队'))
+    with pytest.raises(ValueError) as err:
+        q.render(db, SLUG, root, root/'final.mp4')
+    assert str(root/'missing-stage/node_modules') in err.value.details['missing_files']
+    assert not db.attempts(SLUG)
+    (root/'layout.json').unlink()
     with pytest.raises(ValueError, match='layout.json'):
         q.render(db, SLUG, root, root/'final.mp4')
     assert not db.attempts(SLUG)

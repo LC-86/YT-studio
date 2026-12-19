@@ -320,18 +320,24 @@ class State:
         with self.exclusive(slug), self.db:
             self.db.execute('BEGIN IMMEDIATE')
             key = self.episode(slug)['episode_key']
-            if self.db.execute('SELECT 1 FROM render_quota_overrides WHERE episode_key=?', (key,)).fetchone():
-                raise Stop(14, 'E_RENDER_ATTEMPT_LIMIT：每期只允许一次追加')
+            last = self.latest_grant(slug)
+            prev = last['new_limit'] if last else 2
+            if prev >= render_quota.MAX_LIMIT or (last and last['slug'] != slug):
+                raise Stop(14, 'E_RENDER_ATTEMPT_LIMIT：本期已达追加上限或原授权期名不符')
             row = self.db.execute('''INSERT INTO render_quota_overrides
                 (episode_key,slug,extra_attempts,granted_by,reason,prev_limit,new_limit,granted_at_bj)
-                VALUES(?,?,?,?,?,2,3,?) RETURNING *''', (key, slug, extra, by.strip(), reason.strip(), now())).fetchone()
+                VALUES(?,?,?,?,?,?,?,?) RETURNING *''',
+                (key, slug, extra, by.strip(), reason.strip(), prev, prev + extra, now())).fetchone()
             return dict(row)
 
+    def latest_grant(self, slug):
+        return self.db.execute('''SELECT slug,new_limit FROM render_quota_overrides
+                                  WHERE episode_key=? ORDER BY new_limit DESC LIMIT 1''', (episode_key(slug),)).fetchone()
+
     def check_render_limit(self, slug):
-        row = self.db.execute('SELECT new_limit FROM render_quota_overrides WHERE episode_key=? AND slug=?',
-                              (episode_key(slug), slug)).fetchone()
+        row = self.latest_grant(slug)
         n = len(self.attempts(slug)) + 1
-        if n > (row[0] if row else 2):
+        if n > (row['new_limit'] if row and row['slug'] == slug else 2):
             raise Stop(14, 'E_FULL_RENDER_LIMIT_EXCEEDED / E_RENDER_ATTEMPT_LIMIT：整片额度已满，复盘票号和漏检原因。')
         return n
 

@@ -15,7 +15,7 @@ from .store import Refused, episode, flush_files, protected, safe_path, transact
 
 def render(db, root, args, now, lease):
     slug = args.slug
-    if not re.fullmatch('[a-z0-9_-]{1,80}', args.job_id):
+    if not args.dry_run and not re.fullmatch('[a-z0-9_-]{1,80}', args.job_id):
         raise ValueError('非法 job_id')
     started = time.monotonic()
 
@@ -26,6 +26,8 @@ def render(db, root, args, now, lease):
     if quality.next_gate(db, slug) != 'full_render':
         raise Refused(4, '须先通过制作关口且当前待办为 full_render')
     # 大量文件检查在写事务之外，领租时重新确认修订、关口和基建。
+    if args.dry_run:
+        return 0, check_inputs(root, slug, dry_run=True)
     media = check_inputs(root, slug)
     with transaction(db):
         if episode(db, slug) != ep or quality.next_gate(db, slug) != 'full_render':
@@ -101,20 +103,25 @@ def grant(root, args):
         return state.grant_render_quota(args.slug, args.extra, args.by, args.reason)
 
 
-def check_inputs(root, slug):
+def check_inputs(root, slug, *, dry_run=False):
     with studio_state(root, slug, readonly=True) as state:
         from src.orchestrator.pipeline import TREES
-        from src.orchestrator.queue_adapter import preflight
+        from src.orchestrator.queue_adapter import STAGE, preflight
         ep = state.episode(slug)
-        if ep['stage'] == 'final_review':
+        if ep['stage'] == 'final_review' and not dry_run:
             return None  # 仅复核已完成回执，不会再派发。
         if ep['stage'] != 'full_render':
             raise Refused(4, 'studio-b 未处于整片阶段')
         if protected(TREES / slug) or not TREES.is_absolute():
             raise ValueError('拒绝相对路径、保护期或旧库')
         data = TREES / slug / 'channels/raychui/episodes' / slug / 'data'
-        return preflight(data, data / 'assets', audio=state.root / 'runs' / slug / 'voiceover.wav',
-                         zig_cache=state.root / 'zig-cache' / slug)
+        assets = data / 'assets'
+        media = preflight(data, assets, stage=STAGE, audio=state.root / 'runs' / slug / 'voiceover.wav',
+                          zig_cache=state.root / 'zig-cache' / slug)
+    if dry_run:
+        from dispatch import smoke_frame
+        return smoke_frame(data, assets, media)
+    return media
 
 
 def studio(root, slug, job_id, host, heartbeat, media):

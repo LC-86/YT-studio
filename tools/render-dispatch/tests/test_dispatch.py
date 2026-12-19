@@ -96,6 +96,13 @@ class OfflineTests(DispatchCase):
         self.assertFalse((self.root/'render-dispatch/no-slot').exists())
         slot.assert_not_called()
 
+    def test_missing_runtime_tools(self):
+        for command in ('node', 'ffmpeg', 'ffprobe'):
+            with self.subTest(command=command), patch.object(shutil, 'which', side_effect=lambda name: name != command), \
+                 self.assertRaises(inputs.RenderInputError) as err:
+                inputs.check_stage(self.root, self.root)
+            self.assertIn(command, err.exception.details['missing_files'])
+
     def fallback(self, code):
         def mac(args, fence, tr, ready, queue):
             self.assertIsNone(tr)
@@ -204,6 +211,63 @@ class OfflineTests(DispatchCase):
 
 
 class RenderTests(DispatchCase):
+    def test_default_remotion_cache_is_checked_without_download(self):
+        # 复用锁定包，但隔离查找起点和浏览器缓存；不用开发机现有的内核。
+        modules = self.root/'node_modules'
+        modules.mkdir()
+        (self.root/'package.json').write_text('{}')
+        for name in ('tsx', 'remotion', '@remotion', 'react', 'react-dom', 'zod'):
+            (modules/name).symlink_to(d.STAGE/'node_modules'/name)
+        (self.root/'scripts').symlink_to(d.STAGE/'scripts')
+        with patch.dict(os.environ):
+            for key in ('REMOTION_BROWSER_EXECUTABLE', 'RAYCHUI_RAF_BROWSER', 'RAYCHUI_RENDER_CHROME_MODE'):
+                os.environ.pop(key, None)
+            with self.assertRaises(inputs.RenderInputError) as err:
+                inputs.check_stage(self.root, self.root)
+            self.assertIn('REMOTION_BROWSER_EXECUTABLE', err.exception.details['missing_files'])
+            self.assertFalse((modules/'.remotion').exists())
+            script = '''const {getRevisionInfo} = require('./node_modules/@remotion/renderer/dist/browser/BrowserFetcher.js');
+                console.log(getRevisionInfo({chromeMode:'headless-shell',version:null}).executablePath)'''
+            browser = Path(subprocess.check_output(['node', '-e', script], cwd=self.root, text=True).strip())
+            self.assertTrue(browser.is_relative_to(modules/'.remotion'))
+            browser.parent.mkdir(parents=True)
+            (browser.parents[2]/'VERSION').touch()
+            browser.touch()
+            with self.assertRaises(inputs.RenderInputError) as err:
+                inputs.check_stage(self.root, self.root)
+            self.assertIn(str(browser), err.exception.details['missing_files'])
+            browser.chmod(0o755)
+            inputs.check_stage(self.root, self.root)
+
+    def test_flywheel_real_dry_run_v11(self):
+        # 复用飞轮的双库、关口、领租追踪器；换回真实 Node、频道素材和 v11 输入。
+        with patch.object(sys, 'path', [str(d.TOOLS/'flywheel/tests'), *sys.path]):
+            from test_render import AT, HERE, SLUG, RenderTest
+        media = inputs.media_path()
+        case = RenderTest()
+        self.addCleanup(case.doCleanups)
+        case.setUp()
+        case.setup_studio()
+        (case.root/'node').unlink()
+        os.environ['RAYCHUI_MEDIA_ROOT'] = str(media)
+        for name in ('layout.json', 'words.json', 'route.json'):
+            shutil.copyfile(d.STAGE/'fixtures/v11'/name, case.data/name)
+        case.assets.rmdir()
+        case.assets.symlink_to(media/'reference/v11/assets')
+        cmd = [HERE/'flywheel', 'render', SLUG, '--host', 'mac', '--dry-run', '--json', '--now', AT.isoformat()]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        self.assertEqual(proc.returncode, 0, (proc.stdout, proc.stderr))
+        report = json.loads(proc.stdout)
+        self.assertEqual((report['dry_run'], report['frame'], report['attempts_consumed']), (True, 0, 0))
+        self.assertEqual((report['width'], report['height']), (1280, 720))
+        self.assertGreater(report['bytes'], 0)
+        self.assertGreater(report['elapsed_ms'], 0)
+        self.assertEqual((report['stage_dir'], report['media_root']), (str(d.STAGE), str(media)))
+        case.assert_unclaimed()
+        self.assertEqual(case.call('next')['actions'][0]['gate'], 'full_render')
+        self.assertFalse(list(case.root.glob('render-smoke-*')))
+        self.assertFalse(list(case.root.rglob('*.mp4')))
+
     def test_video_job_and_preflight_share_asset_boundary(self):
         media = inputs.media_path()
         data = self.root/'data'

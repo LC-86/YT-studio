@@ -3,11 +3,14 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
+import shutil
 import stat
 import subprocess
 
 REPO = Path(__file__).resolve().parents[2]
 CHANNEL = REPO / 'channels/raychui'
+STAGE = CHANNEL / 'stage'
 DEFAULT = Path('samples/raychui/channel-media')
 DISK = Path('/Volumes/MySSD')
 
@@ -35,12 +38,53 @@ def media_path(repo=REPO):
     return local
 
 
-class RenderInputError(ValueError):
+class RenderError(ValueError):
+    def __init__(self, message, **details):
+        self.details = details
+        super().__init__(message)
+
+
+class RenderInputError(RenderError):
     def __init__(self, root, problems):
-        self.details = dict(error_code='E_RENDER_PREFLIGHT', media_root=str(root), missing_files=list(problems),
-                            problems=problems, hint='补齐素材，使用根目录内的实体文件；核对 RAYCHUI_MEDIA_ROOT 后重试。')
         first = next(iter(problems))
-        super().__init__(f'渲染预检失败：{problems[first]}：{first}')
+        super().__init__(f'渲染预检失败：{problems[first]}：{first}', error_code='E_RENDER_PREFLIGHT',
+                         media_root=str(root), missing_files=list(problems), problems=problems,
+                         hint='补齐素材，使用根目录内的实体文件；核对 RAYCHUI_MEDIA_ROOT 后重试。')
+
+
+def summary(text):
+    text = re.sub(r'(?i)(token|key|password|authorization)\s*[:=]\s*(?:bearer\s+)?\S+', r'\1=***', text)
+    text = text.strip()
+    return text if len(text) <= 1400 else text[:900] + '\n…\n' + text[-490:]
+
+
+def check_stage(stage, root):
+    modules = stage / 'node_modules'
+    problems = {cmd: 'PATH 下找不到可执行文件' for cmd in ('node', 'ffmpeg', 'ffprobe') if not shutil.which(cmd)}
+    for name in ('scripts/render.ts', 'scripts/finish-job.ts'):
+        if not (stage / name).is_file():
+            problems[str(stage / name)] = '缺少底座脚本'
+    try:
+        if not modules.is_dir() or not any(modules.iterdir()):
+            problems[str(modules)] = '底座依赖目录不存在或为空'
+        elif 'node' not in problems:
+            probe = subprocess.run(['node', '--input-type=module'], cwd=stage, text=True, capture_output=True,
+                                   input=Path(__file__).with_name('check-stage.mjs').read_text(), timeout=20)
+            if probe.returncode:
+                problems['node'] = summary(probe.stderr) or f'依赖检查退出 {probe.returncode}'
+            else:
+                report = json.loads(probe.stdout)
+                if not isinstance(report, dict) or not all(isinstance(v, str) for v in report.values()):
+                    raise ValueError('Node 依赖检查未返回有效清单')
+                problems.update({k: summary(v) for k, v in report.items()})
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        problems[str(modules)] = summary(str(exc))
+    if problems:
+        error = RenderInputError(root, problems)
+        hint = ('检查 node、ffmpeg、ffprobe 和 REMOTION_BROWSER_EXECUTABLE；'
+                f'缺包时执行 cd {shlex.quote(str(stage))} && npm ci')
+        error.details.update(stage_dir=str(stage), hint=hint)
+        raise error
 
 
 class Inputs:
@@ -206,7 +250,7 @@ class Inputs:
                     self.asset(folder, name, str(index), picture=True)
 
 
-def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None):
+def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None, stage=STAGE):
     root = media_path() if media_root is None else Path(media_root).absolute()
     data, assets = Path(data).absolute(), Path(assets).absolute()
     inputs = Inputs(root)
@@ -239,4 +283,5 @@ def preflight(data, assets, *, media_root=None, audio=None, zig_cache=None):
             inputs.check(cache, directory=True, optional=True)
     if inputs.problems:
         raise RenderInputError(root, inputs.problems)
+    check_stage(stage, root)
     return root

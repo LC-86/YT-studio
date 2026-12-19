@@ -1,14 +1,16 @@
 # 跨机整片渲染
 
-在 Mac 仓库根目录运行。沿用底座的 `RAYCHUI_MEDIA_ROOT`、`REMOTION_BROWSER_EXECUTABLE` 和 `RAYCHUI_TMP`；先在 `channels/raychui/stage` 安装锁定的 npm 依赖。Mac 需 Python 3.11+、Node 24、ffmpeg 和可用的 `render-queue`。
+在 Mac 仓库根目录运行。沿用底座的 `RAYCHUI_MEDIA_ROOT`、`REMOTION_BROWSER_EXECUTABLE` 和 `RAYCHUI_TMP`；先在 `channels/raychui/stage` 安装锁定的 npm 依赖。Mac 需 Python 3.11+、Node 24、ffmpeg、ffprobe 和可用的 `render-queue`。
 
 ```sh
 tools/render-dispatch/render-dispatch health --json
+tools/render-dispatch/render-dispatch render --data "$DATA" --assets "$ASSETS" --host mac --dry-run --json
 tools/render-dispatch/render-dispatch render --data "$DATA" --assets "$ASSETS" \
   --out "$OUTPUT/final.mp4" --job-id my-job --host auto --json
 tools/render-dispatch/render-dispatch cancel --job-id my-job
 ```
 
+- `--dry-run` 完整预检后只在 Mac 试渲第 0 帧并用 ffprobe 验证，不派副机、不领整片票。无需 `--out`，临时任务包在数据盘上，用完自动删除。预检或试渲失败退出 2，错误 JSON 在 stderr。
 - `--job-id` 默认由输出绝对路径生成；跨次重试使用相同 ID，限小写字母、数字、`-`、`_`。`--host mac` 不探测；`windows` 和 `auto` 都**允许安全回退**，以返回的 `host` 和 `fallback_reason` 为准。`--frames 0-119` 表示首尾都算的 120 帧。
 - `--audio` 是与所选画面等长的本机 WAV 母带。省略时底座在 Mac 按路线混出 WAV；无音源时成片无声。不要把音频放进任务包。`finish-receipt.json` 与输出同目录，每部片用独立输出目录。
 - 本机状态在 `<工作目录>/render-dispatch/<job_id>/`，含 `events.jsonl`、`remote_fence.json`、`agent.log` 和独立的 `windows/`、`mac/` 子目录。排障先看事件和 agent 原始日志。重跑核对输入指纹、段源机器、版本、代次、校验和和 PTS；旧代次不可回收为新代次。不要手动改租约或删除活动目录。

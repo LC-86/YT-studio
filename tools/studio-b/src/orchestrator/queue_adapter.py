@@ -178,7 +178,7 @@ class Queue:
                     return
             db.check_render_limit(slug)
             preflight(data, assets if assets is not None else Path(data) / 'assets',
-                      media_root=self.media_root, zig_cache=cache)
+                      media_root=self.media_root, zig_cache=cache, stage=STAGE)
         self.before_sample()
         if dispatch and self.heartbeat:
             self.heartbeat()

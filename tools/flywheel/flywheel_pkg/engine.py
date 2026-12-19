@@ -24,7 +24,7 @@ def describe():
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
                           'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；blocked 不可自动推进',
                           'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
-                          'render': 'render <slug> --job-id <id> --host auto：自动领租、续租和归还；预检后占号，默认两张整片票，换机不另占号；render-quota grant 每期最多追加一次',
+                          'render': 'render <slug> --job-id <id> --host auto：自动领租、续租和归还；预检后占号，默认两张整片票，换机不另占号；--dry-run 只试渲第 0 帧，不领租、不占号；render-quota grant 每期最多追加三次',
                           'handoff': '按 source_key 读取 --handoff 或 inbox/<day>/cards.json，缺内容只生成 flywheel.pick.v1 待补全',
                           'gate': 'record 传本次输入 SHA-256 和落盘报告；13 按 rework_order.json 返修，14 仅 Leo 可 resume',
                           'notification': 'event_id 去重；默认 PENDING，真实投递须显式注入已授权 sender'})
@@ -196,7 +196,7 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
     if getattr(args, 'slug', None):
         check_slug(args.slug)
     switch = root / 'DISABLED'
-    dry = cmd == 'tick' and args.dry_run
+    dry = cmd in ('tick', 'render') and args.dry_run
     lock = tick_lock(root) if cmd in ('on', 'off', 'tick') and not dry else nullcontext()
     with lock:
         if cmd in ('on', 'off'):

@@ -31,15 +31,18 @@ $F next --json
 $F tick --dry-run --json
 $F tick --json
 $F stats --promotion --json
-# 仅在 next 指示 render 且制作线已通过小样关口后：
+# 仅在 next 指示 render 且制作线已通过小样关口后，先试渲，成功再单独启动整片：
+$F render "$S" --host mac --dry-run --json
 $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 ```
 
 `render` 读取同一运行根的 `studio-b/db.sqlite`，要求飞轮前六个制作关口已过、仓内制作线位于 `full_render`，`STUDIO_B_TREES/<slug>` 有该期工作区。它只跑制作线整片阶段，不自动送审。底座输出在 `studio-b/runs/<slug>/v<修订>/attempt-<次数>/final.mp4`，用返回的 `video` 填入下方清单。结果看 `host`、`fallback_reason`、`attempt` 和 `ticket`；Windows 与 Mac 间切换不另占次数。副机授权或验真未完成时显式选 `--host mac`。`--host windows` 仍可安全回退。已有在途票先对账，不要新开整片。
 
-领租前检查三份数据、配音、分镜引用（含片尾按钮、全部序列帧和音效）、频道清单及所用动作库。只有本期素材根入口（默认 `data/assets`，或 `--assets`）允许链接到仓内或已挂载的 `/Volumes/MySSD` 下的实体目录。入口父目录、根内引用的每级目录与文件、数据目录和频道媒体根仍禁止符号链接；素材路径不能越界。失败退出 2，查看 `E_RENDER_PREFLIGHT` 的 `media_root`、`missing_files`、`problems` 和 `hint`，不消耗次数。底座仍会核对 SHA 和数据契约。`RAYCHUI_MEDIA_ROOT` 显式指定时不回落；未设或为空时先找本仓 `samples/raychui/channel-media`，再由 worktree 的 Git common-dir 找主检出同名目录。隔离测试可用 `RAYCHUI_MEDIA_DEFAULT` 替换整个默认查找链。
+`flywheel render <slug> --host mac --dry-run --json` 不需要 `--job-id`。它先做完整预检，再用本工作区的 `scripts/render.ts --video-only --frames 0-0` 在 Mac 实际打包、开浏览器、渲一帧，核对 MP4 帧数与尺寸后删除临时目录。不派副机、不领租、不占号、不推关口，即使整片票已用完也能复测。成功返回 `dry_run: true`、`frame: 0`、`attempts_consumed: 0`、`elapsed_ms`、`stage_dir`、`media_root`；启动或出帧失败退出 2，看 `E_RENDER_DRY_RUN` 的 `stderr`。通过不代表整片或音频已验收。
 
-整片默认每期两次。**只有单独获得授权后**，才能执行 `$F render-quota grant "$S" --extra 1 --by '<实际授权人>' --reason '<具体原因>' --json`。这不发起渲染，不清零旧票，只给该期追加一次，重复授权或超过上限退出 14，保护期退出 19。回执和 `studio-b/db.sqlite` 的只追加表 `render_quota_overrides` 记录申请中填写的授权人、原因、前后额度和北京时间。不要手改库。
+领租前核对实际执行的 `stage/node_modules`、核心渲染包、`node`、`ffmpeg`、`ffprobe` 和浏览器内核。缺包按 `hint` 在该 `stage_dir` 下运行 `npm ci`；`REMOTION_BROWSER_EXECUTABLE` 须指向可执行文件，未指定时只认本地可用缓存，不自动下载。另检查三份数据、配音、分镜引用（含片尾按钮、全部序列帧和音效）、频道清单及所用动作库。只有本期素材根入口（默认 `data/assets`，或 `--assets`）允许链接到仓内或已挂载的 `/Volumes/MySSD` 下的实体目录。入口父目录、根内引用的每级目录与文件、数据目录和频道媒体根仍禁止符号链接；素材路径不能越界。失败退出 2，查看 `E_RENDER_PREFLIGHT` 的 `media_root`、`missing_files`、`problems` 和 `hint`，不消耗次数。底座仍会核对 SHA 和数据契约。`RAYCHUI_MEDIA_ROOT` 显式指定时不回落；未设或为空时先找本仓 `samples/raychui/channel-media`，再由 worktree 的 Git common-dir 找主检出同名目录。隔离测试可用 `RAYCHUI_MEDIA_DEFAULT` 替换整个默认查找链。
+
+整片默认每期两次。**只有单独获得授权后**，才能执行 `$F render-quota grant "$S" --extra 1 --by '<实际授权人>' --reason '<具体原因>' --json`。这不发起渲染，不清零旧票。每次命令追加 1 次，必须逐次另获授权，不要自动重试；同一期最多追加 3 次（总上限 5），超限退出 14，保护期退出 19。回执和 `studio-b/db.sqlite` 的只追加表 `render_quota_overrides` 记录申请中填写的授权人、原因、前后额度和北京时间。不要手改库。
 
 独立制作线 `tools/studio-b/bin/studio-b run "$S" --host auto` 或 `resume "$S" --host auto` 可选调度器；省略 `--host` 保留原命令。小样始终使用原底座。飞轮管理的整片必须从 `$F render` 进入，不能并行启动独立制作线。详见[跨机调度说明](../render-dispatch/README.md)。
 

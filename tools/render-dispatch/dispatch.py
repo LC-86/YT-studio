@@ -18,13 +18,13 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 
-from render_preflight import preflight
+from render_preflight import DISK, STAGE, RenderError, preflight, summary
 from transports import HOST, ROOT, MockTransport, OpenSSHTransport, TaildropTransport
 
 TOOLS = Path(__file__).resolve().parents[1]
-STAGE = TOOLS.parent / 'channels/raychui/stage'
 sys.path.insert(0, str(TOOLS / 'workdir'))
 from workroot import work_root
 
@@ -68,8 +68,7 @@ def validate(p):
 def reason(code, exc):
     # TimeoutExpired includes the encoded SSH command. Do not put that or auth material in receipts.
     text = f'timeout after {exc.timeout}s' if isinstance(exc, subprocess.TimeoutExpired) else str(exc)
-    text = re.sub(r'(?i)(token|key|password|authorization)\s*[:=]\s*\S+', r'\1=***', text)
-    return {'code': code, 'detail': text[:1400]}
+    return {'code': code, 'detail': summary(text)}
 
 
 def health(file, transport=None):
@@ -279,6 +278,35 @@ def stage(script, *args):
                    check=True, stdout=sys.stderr)
 
 
+def smoke_frame(data, assets, media):
+    """只走本机底座的画面段，不进整片队列、远端派发或母带合成。"""
+    started = time.monotonic()
+    result = dict(dry_run=True, frame=0, attempts_consumed=0, stage_dir=str(STAGE), media_root=str(media), host='mac')
+    try:
+        root = work_root().resolve()
+        if DISK not in root.parents or not DISK.is_mount():
+            raise ValueError('RAYCHUI_TMP 必须在已挂载的数据盘内')
+        with tempfile.TemporaryDirectory(prefix='render-smoke-', dir=root) as tmp:
+            out = Path(tmp) / 'job'
+            env = dict(os.environ, TMPDIR=tmp, RAYCHUI_TMP=tmp, RAYCHUI_MEDIA_ROOT=str(media), TZ='Asia/Shanghai')
+            env.pop('RENDER_QUEUE_TICKET', None)
+            subprocess.run(['node', '--import', 'tsx', 'scripts/render.ts', '--video-only', '--frames', '0-0',
+                            '--data', data, '--assets', assets, '--out', out, '--zig-cache', Path(tmp) / 'zig'],
+                           cwd=STAGE, env=env, check=True, capture_output=True, text=True)
+            frame = out / 'seg-0-0.mp4'
+            probe = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0',
+                                    '-show_entries', 'stream=width,height,nb_read_frames', '-of', 'json', frame],
+                                   env=env, check=True, capture_output=True, text=True)
+            stream, = json.loads(probe.stdout)['streams']
+            if stream['nb_read_frames'] != '1' or min(stream['width'], stream['height'], frame.stat().st_size) <= 0:
+                raise ValueError('未产出有效的第 0 帧')
+            result.update(width=stream['width'], height=stream['height'], bytes=frame.stat().st_size)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as exc:
+        stderr = summary(getattr(exc, 'stderr', '') or str(exc))
+        raise RenderError(f'第 0 帧试渲失败：{stderr}', error_code='E_RENDER_DRY_RUN', stderr=stderr, **result) from None
+    return dict(result, elapsed_ms=round((time.monotonic() - started) * 1000))
+
+
 def produce(args, fence, tr, ready, queue):
     # Never reuse the Windows result directory for the Mac fallback.
     host = 'windows' if tr else 'mac'
@@ -382,7 +410,8 @@ def main():
     r.add_argument('--job-id')
     for name in ('data', 'assets', 'audio'):
         r.add_argument('--' + name, type=lambda s: Path(s).absolute(), required=name != 'audio')
-    r.add_argument('--out', type=lambda s: Path(s).resolve(), required=True)
+    r.add_argument('--out', type=lambda s: Path(s).resolve())
+    r.add_argument('--dry-run', action='store_true', help='只在 Mac 试渲第 0 帧，不写正式输出')
     r.add_argument('--frames')
     r.add_argument('--zig-cache', type=lambda s: Path(s).absolute())
     r.add_argument('--host', choices=['mac', 'windows', 'auto'], default='auto')
@@ -392,6 +421,15 @@ def main():
     else:
         root = work_root()
         os.environ.update(TMPDIR=str(root), TZ='Asia/Shanghai')
+        if args.action == 'render':
+            if not args.dry_run and not args.out:
+                parser.error('整片必须指定 --out')
+            media = preflight(args.data, args.assets, audio=args.audio, zig_cache=args.zig_cache, stage=STAGE)
+            if args.dry_run:
+                result = smoke_frame(args.data, args.assets, media)
+                print(json.dumps(result, ensure_ascii=False, indent=None if args.json else 2))
+                return
+            os.environ['RAYCHUI_MEDIA_ROOT'] = str(media)
         if not args.job_id:
             args.job_id = hashlib.sha256(str(args.out).encode()).hexdigest()[:24]
         if not re.fullmatch('[a-z0-9_-]{1,80}', args.job_id):
@@ -402,8 +440,6 @@ def main():
             fence.cancel()
             result = fence.data
         else:
-            media = preflight(args.data, args.assets, audio=args.audio, zig_cache=args.zig_cache)
-            os.environ['RAYCHUI_MEDIA_ROOT'] = str(media)
             directory.mkdir(parents=True, exist_ok=True)
             for sig in (signal.SIGHUP, signal.SIGTERM):
                 signal.signal(sig, signal.default_int_handler)

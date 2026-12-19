@@ -3,6 +3,7 @@ from contextlib import closing
 import hashlib
 import json
 import os
+import shutil
 import sqlite3
 import subprocess
 import unittest
@@ -16,6 +17,12 @@ NODE = '''#!/usr/bin/env python3
 import hashlib, json, os, sqlite3, sys
 from pathlib import Path
 root = Path(os.environ['FLYWHEEL_ROOT'])
+if sys.argv[1] == '--input-type=module':
+    os.execv(os.environ['TEST_NODE'], [os.environ['TEST_NODE'], *sys.argv[1:]])
+if '--frames' in sys.argv:
+    assert sys.argv[sys.argv.index('--frames')+1] == '0-0' and '--video-only' in sys.argv
+    if os.getenv('NO_FRAME'): sys.exit(0)
+    sys.exit('bundle failed: missing-entry token=secret')
 assert os.environ['RAYCHUI_MEDIA_ROOT'] == str(root/'channel-media')
 with sqlite3.connect(root/'db.sqlite') as db:
     assert db.execute('SELECT job_id FROM render_lease').fetchall() == [('join-17',)]
@@ -89,7 +96,7 @@ class RenderTest(unittest.TestCase):
         (root/'ps.json').write_text('[]')
         (root/'node').write_text(NODE)
         (root/'node').chmod(0o755)
-        self.enterContext(patch.dict(os.environ, PATH=str(root)+os.pathsep+os.environ['PATH'],
+        self.enterContext(patch.dict(os.environ, TEST_NODE=shutil.which('node'), PATH=str(root)+os.pathsep+os.environ['PATH'],
             RAYCHUI_TMP=str(root), TMPDIR=str(root), STUDIO_B_ROOT=str(studio), STUDIO_B_TREES=str(root/'trees'),
             RENDER_QUEUE_DIR=str(root/'queue'), RENDER_QUEUE_PS_FIXTURE=str(root/'ps.json'), RENDER_QUEUE_NO_CAFFEINATE='1'))
         parity = dict(self.windows(), expires_at_bj='2099-01-01T00:00:00+08:00', transport='mock',
@@ -146,19 +153,88 @@ class RenderTest(unittest.TestCase):
                     paths.append(path)
         return paths
 
-    def rejected(self):
-        proc = subprocess.run(self.cmd, capture_output=True, text=True, timeout=15)
-        self.assertEqual(proc.returncode, 2, (proc.stdout, proc.stderr))
-        result = json.loads(proc.stdout)
-        self.assertEqual(result['error_code'], 'E_RENDER_PREFLIGHT')
-        self.assertTrue(result['hint'] and result['missing_files'])
+    def isolated_stage(self):
+        # 用临时工具副本模拟刚创建的工作区，不移动开发者自己的 node_modules，解析仍用真实 Node。
+        checkout = self.root/'checkout'
+        for tool in ('flywheel', 'studio-b', 'render-dispatch', 'render-queue', 'workdir', 'youtube-upload'):
+            shutil.copytree(HERE.parent/tool, checkout/'tools'/tool, ignore=shutil.ignore_patterns('node_modules', '.venv', '__pycache__'))
+        self.cmd[0] = checkout/'tools/flywheel/flywheel'
+        channel = checkout/'channels/raychui'
+        for name in ('stage', 'parts', 'sfx'):
+            (channel/name).mkdir(parents=True)
+            shutil.copyfile(HERE.parents[1]/'channels/raychui'/name/'media.sha256', channel/name/'media.sha256')
+        stage = channel/'stage'
+        (stage/'scripts').mkdir()
+        for name in ('render.ts', 'finish-job.ts'):
+            (stage/'scripts'/name).touch()
+        for name in ('tsx', 'remotion', '@remotion/renderer', '@remotion/bundler', 'react', 'react-dom', 'zod'):
+            package = stage/'node_modules'/name
+            package.mkdir(parents=True)
+            (package/'package.json').write_text('{"exports":"./index.js"}')
+            (package/'index.js').touch()
+        os.environ['REMOTION_BROWSER_EXECUTABLE'] = str(self.root/'node')
+        os.environ.pop('RAYCHUI_RAF_BROWSER', None)
+        return stage
+
+    def assert_unclaimed(self):
         with closing(sqlite3.connect(self.root/'studio-b/db.sqlite')) as db:
             self.assertEqual(db.execute('SELECT * FROM full_render_attempts').fetchall(), [])
         with closing(sqlite3.connect(self.root/'db.sqlite')) as db:
             self.assertEqual(db.execute('SELECT * FROM claims').fetchall(), [])
         self.assertIsNone(self.call('status')['render_lease'])
         self.assertFalse((self.root/'calls').exists())
+
+    def rejected(self):
+        proc = subprocess.run(self.cmd, capture_output=True, text=True, timeout=15)
+        self.assertEqual(proc.returncode, 2, (proc.stdout, proc.stderr))
+        result = json.loads(proc.stdout)
+        self.assertEqual(result['error_code'], 'E_RENDER_PREFLIGHT')
+        self.assertTrue(result['hint'] and result['missing_files'])
+        self.assert_unclaimed()
         return result
+
+    def test_missing_stage_dependencies_before_lease(self):
+        self.setup_studio()
+        stage = self.isolated_stage()
+        modules = stage/'node_modules'
+        for path in (modules, modules/'tsx', modules/'remotion', modules/'@remotion/renderer', modules/'@remotion/bundler'):
+            with self.subTest(path=path):
+                saved = path.rename(self.root/'saved')
+                try:
+                    result = self.rejected()
+                    self.assertIn(str(path), result['missing_files'])
+                    self.assertIn(f'cd {stage} && npm ci', result['hint'])
+                finally:
+                    saved.rename(path)
+        (modules/'tsx/index.js').unlink()
+        self.assertIn(str(modules/'tsx'), self.rejected()['missing_files'])
+        shutil.rmtree(modules)
+        modules.mkdir()
+        self.assertIn(str(modules), self.rejected()['missing_files'])
+
+    def test_bad_browser_before_lease_or_smoke(self):
+        self.setup_studio()
+        self.isolated_stage()
+        for path in (self.root/'missing', self.root, self.data/'words.json'):
+            with patch.dict(os.environ, REMOTION_BROWSER_EXECUTABLE=str(path)):
+                self.assertIn(str(path), self.rejected()['missing_files'])
+        self.cmd.append('--dry-run')
+        with patch.dict(os.environ, REMOTION_BROWSER_EXECUTABLE=str(self.root/'missing')):
+            self.rejected()
+
+    def test_dry_run_failure_and_missing_frame_clean_up(self):
+        self.setup_studio()
+        self.isolated_stage()
+        for empty in ('', '1'):
+            with patch.dict(os.environ, NO_FRAME=empty):
+                proc = subprocess.run([*self.cmd, '--dry-run'], capture_output=True, text=True, timeout=15)
+            self.assertEqual(proc.returncode, 2, (proc.stdout, proc.stderr))
+            failure = json.loads(proc.stdout)
+            self.assertEqual(failure['error_code'], 'E_RENDER_DRY_RUN')
+            self.assertIn('seg-0-0.mp4' if empty else 'bundle failed: missing-entry', failure['stderr'])
+            self.assertNotIn('secret', proc.stdout)
+            self.assertFalse(list(self.root.glob('render-smoke-*')))
+            self.assert_unclaimed()
 
     def test_no_default_and_bad_explicit_never_claim(self):
         self.setup_studio()
@@ -259,14 +335,17 @@ class RenderTest(unittest.TestCase):
         result = grant(*args, *fields)
         self.assertEqual((result['slug'], result['prev_limit'], result['new_limit']), (SLUG, 2, 3))
         self.assertTrue(result['granted_at_bj'].endswith('+08:00'))
+        receipts = [result, grant(*args, *fields), grant(*args, *fields)]
+        self.assertEqual([(r['prev_limit'], r['new_limit']) for r in receipts], [(2, 3), (3, 4), (4, 5)])
         grant(*args, *fields, code=14)
         with closing(sqlite3.connect(self.root/'studio-b/db.sqlite')) as db:
             db.row_factory = sqlite3.Row
-            rows = db.execute('SELECT * FROM render_quota_overrides').fetchall()
-            self.assertEqual([dict(r) for r in rows], [{k:v for k,v in result.items() if k!='exit_code'}])
+            rows = db.execute('SELECT * FROM render_quota_overrides ORDER BY id').fetchall()
+            self.assertEqual([dict(r) for r in rows], [{k:v for k,v in r.items() if k!='exit_code'} for r in receipts])
 
     def test_real_dispatch_offline_mac_fallback_one_attempt(self):
         self.setup_studio()
+        self.isolated_stage()
         root = self.root
         studio = root/'studio-b'
         self.assets.rename(self.media/'pictures')

@@ -3,13 +3,14 @@ import json
 import sys
 sys.dont_write_bytecode = True
 from dispatch import Cancelled, main, reason
-from render_preflight import RenderInputError
+from render_preflight import RenderError
 
 if __name__ == '__main__':
     try:
         main()
-    except RenderInputError as error:
-        print(json.dumps(dict(error=reason('preflight', error), **error.details), ensure_ascii=False), file=sys.stderr)
+    except RenderError as error:
+        code = 'dry_run' if error.details.get('dry_run') else 'preflight'
+        print(json.dumps(dict(error=reason(code, error), **error.details), ensure_ascii=False), file=sys.stderr)
         sys.exit(2)
     except (Exception, KeyboardInterrupt) as error:
         code = 'cancelled' if isinstance(error, (Cancelled, KeyboardInterrupt)) else 'failed'

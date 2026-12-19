@@ -61,7 +61,8 @@ def parser():
     command('resume', slug=True, owner=True).add_argument('--note', required=True)
     render = command('render', slug=True)
     render.add_argument('--host', choices=['auto', 'mac', 'windows'], default='auto', help='整片调度；副机不合格时回退 Mac')
-    render.add_argument('--job-id', required=True, help='全局唯一任务号，1–80 位小写字母、数字、下划线或短横线')
+    render.add_argument('--dry-run', action='store_true', help='本机试渲第 0 帧，不领租、不占号')
+    render.add_argument('--job-id', help='整片必填：全局唯一任务号，1–80 位小写字母、数字、下划线或短横线')
     quota = command('render-quota', 'grant', slug=True)
     quota.add_argument('--extra', type=int, required=True, choices=[1])
     quota.add_argument('--by', required=True)
@@ -83,6 +84,8 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
     argv = sys.argv[1:] if argv is None else argv
     try:
         args = parser().parse_args(argv)
+        if args.command == 'render' and not args.dry_run and not args.job_id:
+            raise ValueError('整片必须指定 --job-id')
         now = timestamp(args.now) if args.now else clock().astimezone(BJ)
         code, data = execute(runtime(), args, now, sender=sender, kill_hook=kill_hook)
     except Refused as exc:
