@@ -44,9 +44,9 @@ class FlywheelTest(unittest.TestCase):
         with store.database(self.root) as db, store.transaction(db):
             return [dict(row) for row in db.execute(sql, args)]
 
-    def add(self, card='A1', key='https://youtu.be/sourceVideo?t=12', *extra, code=0):
-        return self.call('candidate', 'add', '--day', DAY, '--card', card, '--source-key', key, '--title', 'Test',
-                         '--pushed-at', DAY + 'T09:00:00+08:00', *extra, code=code)
+    def add(self, card='A1', key='https://youtu.be/sourceVideo?t=12', *extra, day=DAY, code=0):
+        return self.call('candidate', 'add', '--day', day, '--card', card, '--source-key', key, '--title', 'Test',
+                         '--pushed-at', day + 'T09:00:00+08:00', *extra, code=code)
 
     def start(self):
         self.add()
@@ -127,11 +127,53 @@ class FlywheelTest(unittest.TestCase):
         self.assertIsNone(self.call('tick')['opened'])
         self.assertEqual([r['status'] for r in self.call('status')['candidates']], ['VETOED'] * 2)
 
+    def test_tick_ignores_old_pending_but_keeps_manual_choices(self):
+        yesterday, today = '2026-12-19', '2026-12-20'
+        now = datetime.fromisoformat(today + 'T13:00:01+08:00')
+        for card in ('A1', 'A2', 'A3'):
+            self.add(card, 'old-' + card, day=yesterday)
+        self.assertEqual(self.call('tick', at=now - timedelta(days=1))['opened']['source_key'], 'old-A1')
+        self.sql("UPDATE episodes SET phase='SCHEDULED'")
+        self.assertIsNone(self.call('tick', at=now)['opened'])
+        for card in ('A1', 'A2'):
+            self.add(card, 'new-' + card, day=today)
+        self.assertIsNone(self.call('tick', at=now - timedelta(seconds=1))['opened'])
+        preview = self.call('tick', '--dry-run', '--now', now.isoformat())
+        self.assertEqual([a['source_key'] for a in preview['actions'] if a['action'] == 'tick'], ['new-A1'])
+        self.assertEqual(self.call('tick', at=now)['opened']['source_key'], 'new-A1')
+        queued = self.call('pick', 'A3', '--day', yesterday, '--by', 'leo', at=now)
+        self.assertEqual(queued['status'], 'QUEUED')
+        self.sql("UPDATE episodes SET phase='PUBLISHED'")
+        opened = self.call('tick', at=now)['opened']
+        self.assertEqual((opened['source_key'], opened['picked_by']), ('old-A3', 'Leo'))
+        self.assertEqual(self.sql('SELECT status FROM candidates WHERE source_key=?', 'old-A2'), [{'status': 'PENDING'}])
+
+    def test_veto_before_late_tick_but_not_after_opening(self):
+        day = '2026-12-20'
+        now = datetime.fromisoformat(day + 'T13:00:05+08:00')
+        self.add('A1', 'first', day=day)
+        self.add('A2', 'second', day=day)
+        self.assertEqual(self.call('veto', 'A1', '--day', day, '--by', 'leo', at=now)['cards'], ['A1'])
+        self.assertEqual(self.call('tick', at=now)['opened']['source_key'], 'second')
+        self.call('veto', 'A2', '--day', day, '--by', 'leo', at=now, code=2)
+
+    def test_veto_grace_only_for_today_unbound_pending(self):
+        self.seed(17)
+        for card in ('A1', 'A2', 'A3'):
+            self.add(card, 'src-' + card)
+        self.call('pick', 'A2', '--day', DAY, '--by', 'leo')
+        self.sql('UPDATE candidates SET episode_slug=? WHERE card_id=?', SLUG, 'A3')
+        at_limit = AT.replace(minute=1, second=0)
+        self.assertEqual(self.call('veto', '--all', '--day', DAY, '--by', 'leo', at=at_limit)['cards'], ['A1'])
+        self.add('A4', 'midnight', '--deadline', DAY + 'T23:59:59+08:00')
+        midnight = (AT + timedelta(days=1)).replace(hour=0, second=0)
+        self.call('veto', 'A4', '--day', DAY, '--by', 'leo', at=midnight, code=2)
+
     def test_late_tick_custom_deadline_and_queue(self):
         self.add('A1', 'one', '--deadline', DAY + 'T14:00:00+08:00')
         self.assertIsNone(self.call('tick')['opened'])
         self.add('B2', 'two')
-        self.call('veto', 'B2', '--day', DAY, '--by', 'leo', code=2)
+        self.call('veto', 'B2', '--day', DAY, '--by', 'leo', at=AT + timedelta(minutes=1), code=2)
         late = AT.replace(hour=15)
         self.assertEqual(self.call('next', at=late)['actions'][0]['kind'], 'deterministic')
         opened = self.call('tick', at=late)['opened']

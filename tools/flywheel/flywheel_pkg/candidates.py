@@ -6,6 +6,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .store import BJ, artifact, blocked, check_slug, config, input_path, timestamp, wip
 
+VETO_GRACE = timedelta(seconds=60)
 NOTICE = '仅供内部参考，禁止公开署名'
 CONTENT = ('category', 'column', 'core_thesis_zh', 'core_thesis_en', 'primary_keyword_en',
            'longtail_keywords_en', 'english_demand', 'evidence', 'three_visuals_draft', 'risks')
@@ -91,18 +92,27 @@ def add(db, root, args):
 def veto(db, args, now):
     if bool(args.card) == args.all:
         raise ValueError('指定卡号或 --all，二选一')
+    now = now.astimezone(BJ)
+    # 只宽限先于 tick 入库的当天未决卡，不推迟自动开期，也不撤销已手选的排队卡。
     rows = db.execute('''UPDATE candidates SET status='VETOED', veto_reason=?
-                         WHERE day_bj=? AND (? OR card_id=?) AND status IN ('PENDING','QUEUED')
-                         AND deadline_bj>=? RETURNING card_id''',
-                      (args.reason, args.day, args.all, args.card, now.isoformat())).fetchall()
+                         WHERE day_bj=? AND (? OR card_id=?) AND episode_slug IS NULL
+                         AND status IN ('PENDING','QUEUED')
+                         AND (deadline_bj>=? OR (status='PENDING' AND day_bj=? AND deadline_bj>=?))
+                         RETURNING card_id''',
+                      (args.reason, args.day, args.all, args.card, now.isoformat(),
+                       now.date().isoformat(), (now - VETO_GRACE).isoformat())).fetchall()
     if not rows:
         raise ValueError('没有可否决的卡或已过截止时间')
     return dict(status='VETOED', cards=[r[0] for r in rows])
 
 
 def due(db, now):
-    return db.execute('''SELECT * FROM candidates WHERE status='QUEUED' OR (status='PENDING' AND deadline_bj<?)
-                         ORDER BY status='QUEUED' DESC, deadline_bj, rowid LIMIT 1''', (now.isoformat(),)).fetchone()
+    now = now.astimezone(BJ)
+    # QUEUED 是明确手选，跨日保留；只有自动选题受当天限制。
+    return db.execute('''SELECT * FROM candidates WHERE status='QUEUED'
+                         OR (status='PENDING' AND day_bj=? AND deadline_bj<?)
+                         ORDER BY status='QUEUED' DESC, deadline_bj, rowid LIMIT 1''',
+                      (now.date().isoformat(), now.isoformat())).fetchone()
 
 
 def pick(db, root, args, now):

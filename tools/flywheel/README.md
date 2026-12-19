@@ -8,7 +8,8 @@
 
 ## 流程卡边界
 
-- 北京时间 09:00 推卡由上游负责。用 `candidate add` 传实际推送时间，默认当天 13:00 截止；`tick` 只在严格晚于截止时选卡，故同刻 `veto` 优先。手选优先于到期卡；有在制期时只排队。`on/off` 是本地开关，不负责启用定时任务。
+- 北京时间 09:00 推卡由上游负责。用 `candidate add` 传实际推送时间，默认当天 13:00 截止。`tick` 只在严格晚于截止时自动选当天的 `PENDING` 卡，不补选往日未决卡。`pick A1 --day 2026-12-19 --by leo` 可手选指定日期的卡；有在制期时排队，手选队列跨日仍优先。`on/off` 是本地开关，不负责启用定时任务。
+- **先记否决，再跑 `tick`**。截止同刻否决优先；定时任务迟到时，`veto A1 --day 2026-12-20 --by leo` 对当天尚未绑定开期的 `PENDING` 卡宽限 60 秒（含）。宽限不推迟开期：13:00:01 起 `tick` 即可开期，已开期不能再否决。
 - `--handoff` 可传当日日卡归档或单个 `radar.handoff.v1`；也可预置 `inbox/<YYYY-MM-DD>/cards.json`。用唯一规范来源匹配 `source_video_internal`，登记时冻结内容，不用上游卡号猜。缺原文只落 `flywheel.pick.v1` 选题凭证，`next` 返回 `complete_handoff`，须工种补齐，不能伪造证据交制作。完整包可直接给 `tools/studio-b/bin/studio-b init <slug> --from-handoff <path>`。
 - `next.actions` 是计划，不是外发授权。`deterministic` 表示确定操作，`needs_agent` 需拉工种。执行前复核 `status` 的总闸、基建、阻断态和 `epoch`。`gate record` 保存本次输入的 64 位小写 SHA-256 和已有报告的绝对路径，流程卡按修订及轮次保存报告，不要覆盖旧文件。换输入重新登记会废弃旧通过及其下游；返修换输入不清零。第 3 次失败后仅 `resume <slug> --by leo --note ...` 开新修订。SQLite 为准，产物写入失败可由后续 `tick` 补写。
 - 整片只执行一次 `render <slug> --host auto --job-id <id>`，不先手工领租。飞轮内部原子领唯一租约（300 秒），渲染中每 30 秒续租，失租停止，收尾核对 epoch、票号和成片 SHA 后自动归还。新整片使用全局唯一的 `job-id`，同一次中断恢复沿用原号。Windows 凭证须通过主机名、时效、基准（`benchmark_passed=true` 且最低 SSIM ≥ 0.97）和 `stage/fonts/` 五个字体逐文件对照，否则按 `infra-check` 回退 Mac。租约不替代底座队列或制作线的整片额度。
