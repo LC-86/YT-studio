@@ -63,3 +63,8 @@ CREATE TABLE IF NOT EXISTS publication(
     slug TEXT PRIMARY KEY REFERENCES episodes(slug), seal_sha TEXT NOT NULL, manifest_sha TEXT NOT NULL,
     reserved_at_bj TEXT UNIQUE
 );
+CREATE TABLE IF NOT EXISTS schedule_confirmations(
+    slug TEXT PRIMARY KEY REFERENCES episodes(slug), seal_sha TEXT NOT NULL, video_id TEXT NOT NULL,
+    scheduled_at_bj TEXT NOT NULL, confirmed_by TEXT NOT NULL CHECK(confirmed_by IN ('Leo','L4')),
+    confirmed_at_bj TEXT NOT NULL
+);

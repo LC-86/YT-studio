@@ -161,6 +161,24 @@ def kill(db, args, now):
     return dict(episode(db, args.slug), online_action='cancel_schedule_and_verify_private', online_confirmed=False)
 
 
+def auto_schedule(db, ep):
+    # 升级不能追授旧期，降级立即生效。
+    return ep['level_snapshot'] == 'L4' and config(db).get('level') == 'L4'
+
+
+def occupied_days(db, slug):
+    return {timestamp(r[0]).date() for r in db.execute('''SELECT scheduled_at_bj FROM episodes
+            WHERE slug!=? AND scheduled_at_bj IS NOT NULL UNION SELECT reserved_at_bj FROM publication
+            WHERE slug!=? AND reserved_at_bj IS NOT NULL''', (slug, slug))}
+
+
+def next_slot(now, busy):
+    slot = datetime.combine(now.date(), time(23), BJ)
+    while slot < now + timedelta(minutes=45) or slot.date() in busy:
+        slot += timedelta(days=1)
+    return slot.isoformat()
+
+
 def publish_plan(db, ep, now):
     if blocked(ep):
         return dict(action='blocked', reason=blocked(ep))
@@ -170,18 +188,16 @@ def publish_plan(db, ep, now):
         return dict(action='upload_private', privacyStatus='private')
     if ep['phase'] != 'PRIVATE' or not ep['publish_video_id'] or not ep['seal_sha']:
         return dict(action='verify_private_receipt')
-    if ep['level_snapshot'] == 'L3':
+    if not auto_schedule(db, ep):
         review = db.execute('SELECT * FROM calibration_ledger WHERE slug=? AND seal_sha=?',
                             (ep['slug'], ep['seal_sha'])).fetchone()
         if review and review['leo_verdict'] == 'needs-revision':
             return dict(action='rework_after_review', seal_sha=ep['seal_sha'])
         if not review or review['leo_verdict'] != 'approved':
             return dict(action='wait_leo_approved', covers=COVERS)
-    slot = datetime.combine(now.date(), time.fromisoformat(config(db)['publish_hhmm']), BJ)
-    occupied = {timestamp(r[0]) for r in db.execute('SELECT scheduled_at_bj FROM episodes WHERE scheduled_at_bj IS NOT NULL')}
-    while slot < now + timedelta(minutes=45) or slot in occupied:
-        slot += timedelta(days=1)
-    return dict(action='schedule_private', publishAt=slot.isoformat(), video_id=ep['publish_video_id'])
+        return dict(action='wait_leo_schedule', video_id=ep['publish_video_id'])
+    return dict(action='schedule_private', publishAt=next_slot(now, occupied_days(db, ep['slug'])),
+                video_id=ep['publish_video_id'])
 
 
 def promotion(db, now):

@@ -341,13 +341,17 @@ class FlywheelTest(unittest.TestCase):
         self.assertEqual(self.call('next')['actions'][0]['action'], 'wait_leo_approved')
         self.sql("INSERT INTO calibration_ledger(slug,leo_verdict,reviewed_at_bj,seal_sha) VALUES(?,'approved',?,?)",
                  SLUG, AT.isoformat(), SHA)
-        self.assertEqual(self.call('next')['actions'][0]['publishAt'], DAY + 'T23:00:00+08:00')
-        self.seed(18, 'SCHEDULED')
-        self.sql("UPDATE episodes SET scheduled_at_bj=? WHERE episode_num=18", DAY + 'T23:00:00+08:00')
-        self.assertEqual(self.call('next')['actions'][0]['publishAt'], '2026-12-19T23:00:00+08:00')
+        plan = self.call('next')['actions'][0]
+        self.assertEqual(plan['action'], 'wait_leo_schedule')  # 升级不追授旧期。
+        self.assertNotIn('publishAt', plan)
         self.sql("DELETE FROM calibration_ledger")
         self.sql("UPDATE episodes SET level_snapshot='L4'")
-        self.assertIn('publishAt', self.call('next')['actions'][0])
+        self.assertEqual(self.call('next')['actions'][0]['publishAt'], DAY + 'T23:00:00+08:00')
+        self.seed(18, 'SCHEDULED')
+        self.sql("UPDATE episodes SET scheduled_at_bj=? WHERE episode_num=18", DAY + 'T19:30:00+08:00')
+        self.assertEqual(self.call('next')['actions'][0]['publishAt'], '2026-12-19T23:00:00+08:00')
+        self.call('level', 'set', 'L3', '--by', 'leo')
+        self.assertNotIn('publishAt', self.call('next')['actions'][0])
         self.call('kill', SLUG, '--by', 'leo', '--confirm', 'wrong', code=2)
         def after_commit(result):
             self.assertEqual(self.sql('SELECT epoch FROM episodes WHERE slug=?', SLUG)[0]['epoch'], 2)

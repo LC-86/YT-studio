@@ -87,7 +87,7 @@ def records(reg, now):
     return sorted(events.values(), key=lambda e: (datetime.fromisoformat(e['at']), e['verdict'] == 'needs-revision', e['id']))
 
 
-def calibrate(db, slug, now):
+def calibrate(db, slug, now, *, readonly=False):
     ep = episode(db, slug)
     sha = ep['seal_sha']
     reg = registration(db, slug, sha)
@@ -107,10 +107,12 @@ def calibrate(db, slug, now):
         payload = json.dumps(event, ensure_ascii=False, sort_keys=True)
         if old.get(event['id'], payload) != payload:
             raise Refused(4, '意见被改写')
-        fresh = db.execute('INSERT OR IGNORE INTO review_events VALUES(?,?,?,?)',
-                           (slug, sha, event['id'], payload)).rowcount
-        if not fresh and event['id'] not in old:
-            raise Refused(4, '跨版本重复意见 ID')
+        fresh = event['id'] not in old
+        if fresh:
+            if db.execute('SELECT 1 FROM review_events WHERE slug=? AND review_id=?', (slug, event['id'])).fetchone():
+                raise Refused(4, '跨版本重复意见 ID')
+            if not readonly:
+                db.execute('INSERT INTO review_events VALUES(?,?,?,?)', (slug, sha, event['id'], payload))
         for check in event['recheck']:
             if check['result'] == 'resolved':
                 pending.discard(check['annotationId'])
@@ -124,12 +126,14 @@ def calibrate(db, slug, now):
             if ann['destination'] == 'this-episode':
                 pending.add(ann['id'])
             elif ann['destination'] == 'channel-rule':
-                if fresh:
+                if fresh and not readonly:
                     db.execute("INSERT INTO corrections(text,by_user,created_at_bj) VALUES(?,'leo',?)",
                                (ann['text'], event['at']))
             else:
                 raise ValueError('未知标注去向')
     verdict = 'needs-revision' if pending else events[-1]['verdict']
+    if readonly:
+        return dict(leo_verdict=verdict, seal_sha=sha)
     history = [json.loads(r[0]) for r in db.execute('SELECT payload FROM review_events WHERE slug=?', (slug,))]
     touches = sum(e['verdict'] == 'needs-revision' or e['edits'] or bool(e['annotations']) for e in history)
     correction = any(a['destination'] == 'channel-rule' for e in history for a in e['annotations'])

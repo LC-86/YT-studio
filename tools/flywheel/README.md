@@ -12,8 +12,9 @@
 - `--handoff` 可传当日日卡归档或单个 `radar.handoff.v1`；也可预置 `inbox/<YYYY-MM-DD>/cards.json`。用唯一规范来源匹配 `source_video_internal`，登记时冻结内容，不用上游卡号猜。缺原文只落 `flywheel.pick.v1` 选题凭证，`next` 返回 `complete_handoff`，须工种补齐，不能伪造证据交制作。完整包可直接给 `tools/studio-b/bin/studio-b init <slug> --from-handoff <path>`。
 - `next.actions` 是计划，不是外发授权。`deterministic` 表示确定操作，`needs_agent` 需拉工种。执行前复核 `status` 的总闸、基建、阻断态和 `epoch`。`gate record` 保存本次输入的 64 位小写 SHA-256 和已有报告的绝对路径，流程卡按修订及轮次保存报告，不要覆盖旧文件。换输入重新登记会废弃旧通过及其下游；返修换输入不清零。第 3 次失败后仅 `resume <slug> --by leo --note ...` 开新修订。SQLite 为准，产物写入失败可由后续 `tick` 补写。
 - 整片只执行一次 `render <slug> --host auto --job-id <id>`，不先手工领租。飞轮内部原子领唯一租约（300 秒），渲染中每 30 秒续租，失租停止，收尾核对 epoch、票号和成片 SHA 后自动归还。新整片使用全局唯一的 `job-id`，同一次中断恢复沿用原号。Windows 凭证须通过主机名、时效、基准（`benchmark_passed=true` 且最低 SSIM ≥ 0.97）和 `stage/fonts/` 五个字体逐文件对照，否则按 `infra-check` 回退 Mac。租约不替代底座队列或制作线的整片额度。
-- `next` 的排期仅为本库估计。`publish` 才会调用唯一写网关，核验实际视频、清单、关口、版本及停机态，按 `--list-schedule` 的本地上传状态（含保护期）和飞轮占档取下一个北京时间 23:00，留足 45 分钟。手工在 Studio 改过的档位请先核对本机状态；这不是远端频道全量排期查询。
-- 双路出 3 套，AI 选默认；公开前在同一抽查内确认或换图，不单独增加 `human_touches`。每期一行 `calibration_ledger`；每次 Token 预检写 `token_preflights(checked_at_bj,healthy)`，不存凭据。`stats --promotion` 要求最近连续 3 期零插手且抽查全过、168 小时无纠偏、过去 7 个滚动 24 小时段都有健康记录且无失败；缺证据不晋级，切级只影响新期。
+- **L3：`publish` 只上传私享并回读，不占档。即使审片已 `approved`，重复调用也不会排期。** `next` 在同版批准归并后提示 `wait_leo_schedule`，不是公开授权。只有 Leo 另行确认准确时间后，才用 `schedule --at ... --confirmed-by Leo`。该参数记录实际授权人，不能代替授权。
+- **L4：开期快照和当前配置都为 L4**，`publish` 才会私享回读后自动排到下个空闲北京 23:00；已私享的可用 `schedule --auto-slot`。降回 L3 立即禁止新的自动排期，不撤已有定时；撤排用 `kill`。`next` 仅按本库估计，实际排期核对 `--list-schedule` 本地上传快照（含保护期）和飞轮占档，同一北京时间日期只排一条长片，至少提前 45 分钟。它不是远端全量查询，Studio 手工改档后需先核对本机状态。
+- 双路出 3 套，AI 选默认；公开前在同一抽查内确认或换图，不单独增加 `human_touches`。每期一行 `calibration_ledger`；每次 Token 预检写 `token_preflights(checked_at_bj,healthy)`，不存凭据。`stats --promotion` 要求最近连续 3 期零插手且抽查全过、168 小时无纠偏、过去 7 个滚动 24 小时段都有健康记录且无失败；缺证据不晋级，升到 L4 不追授旧期。
 - CLI 默认只记去重 `outbox`，不发消息。已单独授权的宿主可注入 `cli.main(..., sender=outbox.orca_sender)`，测试注入返回 message_id 的假函数。`SENDING/UNCERTAIN` 要先对账，避免重复投递。`tick --dry-run` 不开期、不投递。
 
 ## 流程卡命令与退出码
@@ -68,10 +69,10 @@ $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 |---|---|
 | 0 | 成功或已关闭；结合 `disabled`、`blocked`、`action` 判断，不代表获准外发 |
 | 1 | 运行失败或队列待对账，先查回执再决定是否重试 |
-| 2 | 参数、路径或输入契约错误，修正后再试 |
+| 2 | 参数、路径或输入配置错误；自动关口报 `E_GATE_INPUT_INVALID` 时修正后重跑，不计返修轮次 |
 | 3 | MySSD 未挂载，停止 |
 | 4 | 锁冲突、版本变化、基建暂停或条件未满足，不得强行推进 |
-| 13 | 返修，按 `rework_order.json` 或制作线退回原因处理 |
+| 13 | 质量判退，按 `rework_order.json` 返修；`G_TOKEN` 的 `UNREACHABLE` 表示网络不可达，恢复后重跑探活 |
 | 14 | 三次质检失败已停机，或已达整片额度上限，交 Leo 处理 |
 | 17 | Token 过期，保留成片，恢复授权后重跑 `G_TOKEN` |
 | 18 / 19 | 上传网关拒绝：频道不匹配 / 受保护期，禁止重试写入 |
@@ -90,7 +91,14 @@ $F render "$S" --host auto --job-id ep17-demo-v1-1 --json
 }
 ```
 
-`data` 是画面三份数据目录，可另设 `assets`、`episode`、`provenance`。`narration` 需含带片尾 `final.wav`、稿子、`picks.json`、`words.json` 和 `route.json`，可另设 `script`、`words`、`route`、`mapping`、`scripts`、`takes`、`ref_film`。清单 `episode` 等于 slug，只含一条 `long`，文件路径与 `video` 相符。审片台默认 `http://127.0.0.1:5174`，可用 `REVIEW_DESK_URL` 指向本机其他端口。
+`gate run` 先检查本关必填项、文件和 JSON 能否读取。输入缺失、配置错误或检查器没能开检，退出 **2**，返回 `error_code: E_GATE_INPUT_INVALID`、`gate`、`missing_inputs[]`、`detail`、`hint`。不写关口记录、不改原状态或返修单、不消耗轮次、不触发熔断告警。真正质量判退仍为 **13 → 13 → 14**，包括缺素材出生证（RL6）、同模型族、缺审片证据或封印不符。双审文件缺失、JSON 读不出才是输入错误，不能只看裁决工具的退出码 2。
+
+- `G_REDLINE_DATA` 读 `data` 下的 `layout.json`、`route.json`、`words.json`，可另设 `assets`、`episode`、`provenance`。
+- `G_SOUND_MASTER` 读 `narration` 下的稿件、`picks.json`、`words.json` 和 `route.json`，可另设 `script`、`words`、`route`、`mapping`、`scripts`、`takes`。`route` 默认跟随逐词表。优先使用显式 `film`，否则按顺序找配音目录的 `final.wav`、`final.mp4`（均须含正文和片尾）。
+- 没有成品时，按 `voice-master.wav`、`master.wav`、`full.wav`、`voiceover.wav` 找正文，片尾优先取 `outro-matched.wav`，否则按 `route.audio` 的片尾音轨 `src` 查找（素材根、路线目录、配音目录）。和声音硬检、混音预检共用 `outro_time()`：取 `outro_start`、`outroStart`、`outro.start` 或片尾音轨 `at` / `start`，不猜画面动作时间。ffmpeg 按起点截齐或补静音，无增益调整，拼为 `RAYCHUI_TMP` 下的临时 PCM `final.wav`。`check sound --film` 照常跑 S1–S5，检查结束即删除临时文件，回执和报告标记 `assembled_final_wav: true`。缺任一必要输入则退出 2。
+- `G_FILM` 同时要求画面数据、配音资料和 `video`，只测实际成片，可设 `ref_film`。`G_AESTHETIC` 要求 `video`、`primary`、`secondary`。`G_TOKEN` 核对 `video` 和同版通过回执后才探活；17 暂停、18 频道锁拒绝、13 网络不可达，均不按质量返修。
+
+上传清单 `episode` 等于 slug，只含一条 `long`，文件路径与 `video` 相符。审片台默认 `http://127.0.0.1:5174`，可用 `REVIEW_DESK_URL` 指向本机其他端口。
 
 ```sh
 F=tools/flywheel/flywheel
@@ -104,23 +112,32 @@ $F gate run "$S" G_SOUND_MASTER
 $F gate run "$S" G_FILM
 $F cover record "$S" --by ai --version A
 $F gate run "$S" G_AESTHETIC
-# 本机审片台登记可提前执行。若尚未登记，L3 私享核验后自动登记。
+# 单独登记审片台；可在私享上传前后执行，publish 不代为登记。
 $F review register "$S"
 ```
 
 双审前运行 `tools/aesthetic/aesthetic refs --verify`；需要全长原速带声代理才执行 `tools/aesthetic/aesthetic build-proxies --out "$OUT"`，每部不超过 80 MB。`tools/aesthetic/aesthetic prepare --video "$VIDEO" --out "$OUT"` 生成两个隔离的 `task.json`，只给各审查员自己的包。`tools/aesthetic/aesthetic adjudicate --primary "$P" --secondary "$Q" --out "$VERDICT"` 退出码 0 通过、1 返修、2 报告非法。分差大于 1.5 不给该维平均分，须人工抽查；双审同维、同严重度、时间相交才记确认。准备和裁决均不自动调模型。
 
-**以下是生产命令说明，不是运行授权。** `G_TOKEN` 会联网探活；`publish` 和 `kill` 会写 YouTube。只在 Leo 确认账号、动作、版本、范围后逐项执行。禁止在真实根使用测试时钟。
+### 私享上传与排期是两次授权
+
+**以下是生产命令说明，不是运行授权。** `G_TOKEN` 会联网探活；`publish`、`schedule` 和 `kill` 可写 YouTube。只在 Leo 确认账号、动作、版本、范围后逐项执行。禁止在真实根使用测试时钟。
+
+`publish` 和 `schedule` 加 `--dry-run` 只核对本地状态、关口、成片封印、清单、频道锁和相应排期条件，不换票、不联网、不落库、不占档。`planned_actions[]` 按执行顺序列出命令、频道、隐私状态、公开时间和是否对外写入。L3 上传的 `publish_at` 必须全为 `null`；排期动作另列 `video_id`、`publish_at_bj`、发给 YouTube 的 UTC `publish_at` 及 `confirmed_by`。预演不保证线上 Token 和状态有效。
 
 ```sh
 $F gate run "$S" G_TOKEN      # 17 保片暂停；恢复授权后重跑这一条，不重渲
-$F publish "$S" --confirm "$SHA"   # L3 无批准只私享；已有同版批准或 L4 会继续排期
+$F publish "$S" --confirm "$SHA" --dry-run --json
+$F publish "$S" --confirm "$SHA" --json   # L3：READY_PRIVATE → PRIVATE，忽略清单定时
 $F cover record "$S" --by leo --version B  # 可选：关口②换图留痕，不调用换图 API
 $F calibration import "$S"   # 合并 review-*.json，重建 calibration/ledger.jsonl
-$F publish "$S" --confirm "$SHA"   # 排期前重新归并，不信任 submitted；已排期不重复写
+# 仅在同版 approved 且另获公开授权后；AT 必须是 Leo 确认的 YYYY-MM-DDTHH:MM:SS+08:00
+$F schedule "$S" --at "$AT" --confirmed-by Leo --confirm "$SHA" --dry-run --json
+$F schedule "$S" --at "$AT" --confirmed-by Leo --confirm "$SHA" --json  # PRIVATE → SCHEDULED
 $F kill "$S" --by leo --confirm "$VIDEO_ID" --json
 $F stats --promotion --json
-$F level set L4 --by leo     # 单独授权，仅影响新开期；退回用 L3
+$F level set L4 --by leo     # 升级须单独授权；退回用 L3
 ```
+
+上传前重做 Token 预检与频道硬锁；`--private-only` 不发送 `publishAt`，回读确认 `private` 且没有公开时间才进入 `PRIVATE`。`schedule` 须已有匹配的视频 ID，`--confirm` 可选但推荐，提供时必须与本期封印相同。L3 排期前重新核对审片台原始意见，不信任 `submitted`；写入并回读一致后才记档，`schedule_confirmations` 保存封印、视频 ID、时间和确认人。回读失败先核实 Studio；如已有定时回执，只可核对同一时间，不能借重试改档。
 
 `needs-revision` 记干预，`this-episode` 逐条由 `recheck[].result=resolved` 关闭，`channel-rule` 按意见去重进入纠偏表。新版本不能复用原私享视频或上传会话；已上传后返修须先交人工核对。`kill` 先原子置 `KILL_REQUESTED`、递增 epoch，再用 `halt.py` 撤排并回读；成功 `UNSCHEDULED`，回执在 `episodes/<slug>/kill-receipt.json`。失败禁止继续发布，立即用返回的 Studio 链接人工核实。

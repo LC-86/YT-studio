@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -48,8 +49,29 @@ def verify_slot(manifest, slug, slot):
         raise Refused(4, '定时回读与预期不符，请在 Studio 核实')
 
 
+def state_directory():
+    # 只读检查不能调用会建目录的 secret_dir()。
+    try:
+        return safe_path(upload.require_disk(os.environ.get('YOUTUBE_SECRET_DIR') or upload.SECRET_DIR))
+    except upload.WorkDirError as exc:
+        raise Refused(3, 'YouTube 状态盘未挂载') from exc
+
+
+def state_path(slug):
+    return safe_path(state_directory() / f'state-{slug}.json')
+
+
+def local_schedule():
+    if not state_directory().exists():
+        return []
+    code, rows = invoke('--list-schedule')
+    if code or not isinstance(rows, list):
+        raise Refused(4, '无法核对本地排期')
+    return rows
+
+
 def state(slug):
-    path = safe_path(upload.secret_dir() / f'state-{slug}.json')
+    path = state_path(slug)
     if not path.exists():
         return None
     data = json.loads(path.read_text())
