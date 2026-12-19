@@ -1,18 +1,29 @@
-"""上传、改包、改定时共用的本地保护名单和频道锁。只认随代码入库的配置。"""
+"""上传、改包、改定时共用的本地保护名单和频道锁。每次写入前复核已钉住的身份。"""
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+import sqlite3
+import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
-LOCK = json.loads((HERE / "channel_lock.json").read_text())
-PROTECTED = json.loads((HERE / "protected.json").read_text())
-POSTPUBLISH_ALLOW = HERE / "postpublish_allow.json"
+sys.path.insert(0, str(HERE.parent / 'channel'))
+from channel_config import active
+from channel_pins import upload_conflict
+
+CHANNEL = active()
+YOUTUBE = CHANNEL.data['youtube']
+LOCK = dict(channelId=YOUTUBE['channel_id'], handle=YOUTUBE['handle'], title=YOUTUBE['title'],
+            forbiddenTitles=YOUTUBE['forbidden_titles'])
+PROTECTED = [dict(episode=r['episode'], slug=r['slug'], aliases=r['aliases'], videoId=r['video_id'])
+             for r in CHANNEL.protected]
+POSTPUBLISH_ALLOW = Path(CHANNEL.data['postpublish']['allow'])
+POSTPUBLISH_COMMENTS = Path(CHANNEL.data['postpublish']['comments'])
 
 
 class GuardError(RuntimeError):
@@ -35,7 +46,17 @@ class ProtectedEpisode(GuardError):
         super().__init__(f"{self.reason}：受保护期，拒绝写入")
 
 
+def assert_baseline():
+    try:
+        issue = upload_conflict(CHANNEL)
+    except (sqlite3.Error, OSError, KeyError, ValueError) as exc:
+        raise WrongChannel() from exc
+    if issue:
+        raise ProtectedEpisode() if issue[0] == 19 else WrongChannel()
+
+
 def assert_handle(handle: str) -> None:
+    assert_baseline()
     if not isinstance(handle, str) or handle.lower() != LOCK["handle"].lower():
         raise WrongChannel()
 
@@ -100,6 +121,7 @@ def _matches(text: str, row: dict) -> bool:
 def assert_writable(*refs, halt_video_id: str | None = None, include_protected: bool = False,
                     confirm_video_id: str | None = None) -> None:
     """命中多种身份时全部必须指向同一个、被明确确认的叫停对象。"""
+    assert_baseline()
     for text in _references((*refs, halt_video_id)):
         for row in PROTECTED:
             if _matches(text, row) and not (include_protected and halt_video_id == confirm_video_id == row["videoId"]):
@@ -151,7 +173,7 @@ def check_upload_metadata(data: bytes | None, *, caption: bool) -> None:
 
 
 def _approval(path: Path | None, video_id: str, action: str) -> dict:
-    # 不接受调用者自造的同名清单。只从代码目录读，且保护名单与授权清单必须指向同一期。
+    # 只读当前频道指定的清单，不接受调用者自造的同名文件。
     try:
         if path is None or Path(path).resolve(strict=True) != POSTPUBLISH_ALLOW:
             raise ProtectedEpisode()
@@ -200,6 +222,7 @@ class PostpublishPermit:
         if (method != "POST" or type(url) is not str or type(data) is not bytes
                 or (url, data) != self.request(api)):
             raise ProtectedEpisode()
+        assert_baseline()
         row = _approval(self.allow_path, self.video_id, self.action)
         snippet = json.loads(data)["snippet"]
         if self.action == "playlistItems.insert":

@@ -4,13 +4,13 @@
 
 ```python
 import json
-from pathlib import Path
+from guard import POSTPUBLISH_ALLOW, POSTPUBLISH_COMMENTS
 from upload import secret_dir
 from youtube_api import YouTube
 
 api = YouTube(secret_dir())
-allow = Path("postpublish_allow.json")
-comments = json.loads(Path("postpublish_comments.json").read_text(encoding="utf-8"))
+allow = POSTPUBLISH_ALLOW
+comments = json.loads(POSTPUBLISH_COMMENTS.read_text(encoding="utf-8"))
 video_id, playlist_id = "lThOIAdzXLo", "PLTNDxc7H9mEk"  # 第 14 期
 # 第 15 期改用：video_id, playlist_id = "8M0dAdyRdHA", "PLWlAJQfJHHRQ"
 # 第 16 期改用：video_id, playlist_id = "2XIidwMZlsM", "PLWlAJQfJHHRQ"

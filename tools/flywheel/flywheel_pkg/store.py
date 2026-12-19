@@ -7,15 +7,24 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import sys
 import tempfile
 from zoneinfo import ZoneInfo
 
-BJ = ZoneInfo('Asia/Shanghai')
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'channel'))
+from channel_config import active
+from channel_pins import conflict, pin
+
+CHANNEL = active()
+SCHEDULE = CHANNEL.data['schedule']
+BJ = ZoneInfo(SCHEDULE['timezone'])
 SSD = Path('/Volumes/MySSD')
-DEFAULT_ROOT = SSD / '80-Runtime/flywheel'
+DEFAULT_ROOT = Path(CHANNEL.data['runtime']['flywheel_root'])
 LEGACY = SSD / '80-Runtime/studio-b'
-PROTECTED = ('ep14-agentic-engineering', 'ep15-codex-persistent-workflow', 'ep16-gpt-6-3-post-training')
-DEFAULTS = dict(level='L3', veto_deadline_hhmm='13:00', publish_hhmm='23:00')
+PROTECTED = tuple(row['slug'] for row in CHANNEL.protected)
+MIN_EPISODE = CHANNEL.data['episodes']['min_managed_episode']
+DEFAULTS = dict(level=CHANNEL.data['workflow']['level_default'], veto_deadline_hhmm=SCHEDULE['veto_deadline_hhmm'],
+                publish_hhmm=SCHEDULE['publish_hhmm'])
 BLOCKED = ('HALTED', 'UPLOAD_PAUSED_TOKEN', 'KILL_REQUESTED')
 TERMINAL = ('PUBLISHED', 'KILLED', 'UNSCHEDULED')
 
@@ -37,9 +46,7 @@ def protected(path):
     folded = Path(str(path).casefold())
     return (folded.is_relative_to(str(LEGACY).casefold())
             or folded.is_relative_to(str(SSD / '10-Projects/apps/studio-b').casefold())
-            or any(re.search(r'(?:^|^state-|(?:^|[-_])ep(?:isode)?[-_]?)0*1[456](?:[-_.]|$)', part)
-                   or any(slug.split('-', 1)[1] in part for slug in PROTECTED)
-                   for part in folded.parts))
+            or any(CHANNEL.protects(part) for part in folded.parts))
 
 
 def safe_path(path):
@@ -56,12 +63,12 @@ def input_path(path):
 
 
 def runtime():
-    root = Path(os.environ.get('FLYWHEEL_ROOT') or DEFAULT_ROOT)
-    if root.is_relative_to(SSD) or root == DEFAULT_ROOT:
+    root = CHANNEL.root
+    if root.is_relative_to(SSD):
         if not SSD.is_mount() or not (SSD / '80-Runtime').is_dir():
             raise Refused(3, 'E_DISK_UNMOUNTED')
     if (not root.is_absolute() or protected(root) or root.resolve() != root
-            or root == DEFAULT_ROOT / 'studio-b'):
+            or root == SSD / '80-Runtime/flywheel/studio-b'):
         raise ValueError('拒绝旧库、链接或非法根目录')
     for child in ('db.sqlite', 'db.sqlite-wal', 'db.sqlite-shm', 'tick.lock', 'DISABLED', 'episodes'):
         path = root / child
@@ -71,8 +78,8 @@ def runtime():
 
 
 def check_slug(slug):
-    match = re.fullmatch(r'ep([1-9][0-9]{1,2})-[a-z0-9]+(?:-[a-z0-9]+)*', slug)
-    if not match or slug in PROTECTED or int(match[1]) <= 16:
+    match = re.fullmatch(r'ep(0[1-9]|[1-9][0-9]{1,2})-[a-z0-9]+(?:-[a-z0-9]+)*', slug)
+    if not match or CHANNEL.protects(slug) or int(match[1]) < MIN_EPISODE:
         raise ValueError('E_PROTECTED_OR_INVALID_EPISODE')
     return int(match[1])
 
@@ -95,7 +102,11 @@ def wip(db):
 
 
 def config(db):
-    return dict(db.execute('SELECT key,value FROM config'))
+    settings = dict(db.execute("SELECT key,value FROM config WHERE key NOT GLOB 'pinned_*'"))
+    if CHANNEL.source:
+        for key in ('veto_deadline_hhmm', 'publish_hhmm'):
+            settings[key] = SCHEDULE[key]
+    return settings
 
 
 @contextmanager
@@ -110,7 +121,7 @@ def tick_lock(root):
 
 
 @contextmanager
-def database(root, *, readonly=False, snapshot=False):
+def database(root, *, readonly=False, snapshot=False, acceptance=None, now=None):
     path = root / 'db.sqlite'
     if not readonly:
         root.mkdir(parents=True, exist_ok=True)
@@ -135,8 +146,21 @@ def database(root, *, readonly=False, snapshot=False):
         if not readonly or fresh:
             if not fresh and db.execute('PRAGMA journal_mode=WAL').fetchone()[0] != 'wal':
                 raise Refused(1, '无法启用 WAL')
-            db.executescript('BEGIN IMMEDIATE;\n' + Path(__file__).with_name('schema.sql').read_text())
+            schema = Path(__file__).with_name('schema.sql').read_text()
+            # 只为新库选择建表下限；CREATE IF NOT EXISTS 不改旧库的任何约束。
+            if CHANNEL.source:
+                schema = schema.replace('episode_num BETWEEN 17 AND 999', f'episode_num BETWEEN {MIN_EPISODE} AND 999')
+                if MIN_EPISODE < 10:  # Studio-B 的个位期号固定补零，如 ep01。
+                    schema = schema.replace("'ep'||episode_num||", "'ep'||printf('%02d',episode_num)||")
+            db.executescript('BEGIN IMMEDIATE;\n' + schema)
             db.executemany('INSERT OR IGNORE INTO config VALUES(?,?)', DEFAULTS.items())
+        if not acceptance:
+            issue = conflict(db, CHANNEL)
+            if issue:
+                raise Refused(*issue)
+        if not readonly and CHANNEL.source:
+            pin(db, CHANNEL, acceptance=acceptance, now=now)
+        if not readonly or fresh:
             db.commit()
         yield db
         if snapshot and readonly and not fresh:

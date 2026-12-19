@@ -12,11 +12,11 @@ import time
 
 from .state import ROOT, Stop, guard
 
-from src.paths import FLYWHEEL, REPO, SSD
+from src.paths import CHANNEL, FLYWHEEL, REPO, SSD
 
 QUEUE = str(REPO / 'tools/render-queue/render-queue')
 DISPATCH = str(REPO / 'tools/render-dispatch/render-dispatch')
-STAGE = REPO / 'channels/raychui/stage'
+STAGE = CHANNEL.engine / 'stage'
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'render-dispatch'))
 from render_preflight import media_path, preflight
 

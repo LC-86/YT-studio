@@ -119,7 +119,7 @@ def without_forbidden_lines(text: str, config: dict) -> str:
 
 
 def media_root() -> Path:
-    return require_disk(os.environ.get("RAYCHUI_MEDIA_ROOT") or upload.MEDIA_ROOT)
+    return require_disk(os.environ.get("RAYCHUI_MEDIA_ROOT") or guard.CHANNEL.data['paths']['media_root'])
 
 
 # ---------- snapshot ----------

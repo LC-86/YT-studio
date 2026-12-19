@@ -7,10 +7,10 @@ import re
 import sys
 import tempfile
 
-from .store import input_path, safe_path
+from .store import CHANNEL, input_path, safe_path
 
 TOOLS = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(TOOLS / 'workdir'), str(TOOLS.parent / 'channels/raychui')]
+sys.path[:0] = [str(TOOLS / 'workdir'), str(CHANNEL.engine)]
 from workroot import WorkDirError, work_root
 
 REQUIRED = {
@@ -40,6 +40,9 @@ def inputs(root, slug):
     data = read_json(root / 'episodes' / slug / 'inputs.json')
     if not isinstance(data, dict):
         raise InvalidInput('inputs.json 必须是 JSON 对象', 'inputs.json')
+    if CHANNEL.source:
+        data.setdefault('data', str(Path(CHANNEL.data['paths']['episodes_dir']) / slug / 'data'))
+        data.setdefault('media_root', CHANNEL.data['paths']['media_root'])
     for key, value in data.items():
         if key != 'ticket':
             try:

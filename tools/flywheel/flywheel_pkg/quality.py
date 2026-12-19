@@ -4,7 +4,7 @@ import json
 import re
 
 from .outbox import enqueue
-from .store import BJ, Refused, artifact, blocked, config, episode, input_path, timestamp
+from .store import BJ, SCHEDULE, Refused, artifact, blocked, config, episode, input_path, timestamp
 
 GATES = ('brief', 'evidence', 'script_voice', 'factcheck', 'storyboard', 'sample',
          'full_render', 'final_review', 'covers', 'seal')
@@ -167,14 +167,18 @@ def auto_schedule(db, ep):
 
 
 def occupied_days(db, slug):
-    return {timestamp(r[0]).date() for r in db.execute('''SELECT scheduled_at_bj FROM episodes
+    return {timestamp(r[0]) for r in db.execute('''SELECT scheduled_at_bj FROM episodes
             WHERE slug!=? AND scheduled_at_bj IS NOT NULL UNION SELECT reserved_at_bj FROM publication
             WHERE slug!=? AND reserved_at_bj IS NOT NULL''', (slug, slug))}
 
 
+def slot_full(slot, busy):
+    return slot in busy or sum(t.date() == slot.date() for t in busy) >= SCHEDULE['max_long_per_day']
+
+
 def next_slot(now, busy):
-    slot = datetime.combine(now.date(), time(23), BJ)
-    while slot < now + timedelta(minutes=45) or slot.date() in busy:
+    slot = datetime.combine(now.date(), time.fromisoformat(SCHEDULE['publish_hhmm']), BJ)
+    while slot < now + timedelta(minutes=45) or slot_full(slot, busy):
         slot += timedelta(days=1)
     return slot.isoformat()
 

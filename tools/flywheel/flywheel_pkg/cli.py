@@ -7,7 +7,7 @@ import sys
 
 from .engine import execute
 from .rendering import audio_precheck
-from .store import BJ, Refused, runtime, timestamp
+from .store import BJ, CHANNEL, SCHEDULE, Refused, runtime, timestamp
 
 
 class Parser(argparse.ArgumentParser):
@@ -17,6 +17,7 @@ class Parser(argparse.ArgumentParser):
 
 def parser():
     cli = Parser(prog='flywheel', description='运营飞轮：所有子命令支持 --json 和 --now <ISO+08:00>')
+    cli.add_argument('--channel-config', help='频道 JSON 文件（也可用 YT_CHANNEL_CONFIG）')
     commands = cli.add_subparsers(dest='command', required=True)
 
     def command(name, op=None, *, owner=False, slug=False):
@@ -33,6 +34,11 @@ def parser():
 
     for name in ('describe', 'next', 'on', 'off', 'infra-check'):
         command(name)
+    accept = command('channel-config', 'accept')
+    accept.add_argument('--by', required=True, choices=['Leo'])
+    accept.add_argument('--sha', required=True)
+    accept.add_argument('--item', required=True, type=int)
+    accept.add_argument('--note')
     command('status').add_argument('--slug')
     command('tick').add_argument('--dry-run', action='store_true')
     add = command('candidate', 'add')
@@ -59,7 +65,7 @@ def parser():
     schedule = command('schedule', slug=True)
     target = schedule.add_mutually_exclusive_group(required=True)
     target.add_argument('--at', help='Leo 确认的北京时间 YYYY-MM-DDTHH:MM:SS+08:00')
-    target.add_argument('--auto-slot', action='store_true', help='仅 L4：下个空闲北京 23:00')
+    target.add_argument('--auto-slot', action='store_true', help='仅 L4：下个空闲北京 ' + SCHEDULE['publish_hhmm'])
     schedule.add_argument('--confirmed-by', choices=['Leo'], help='显式指定 --at 时必填')
     schedule.add_argument('--confirm', help='核对同版 seal SHA-256')
     for p in (publish, schedule):
@@ -102,6 +108,9 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
     argv = sys.argv[1:] if argv is None else argv
     try:
         args = parser().parse_args(argv)
+        # 可执行入口已在导入前选定频道。嵌入调用不得在同一进程里静默换库。
+        if args.channel_config is not None and Path(args.channel_config).absolute() != CHANNEL.source:
+            raise ValueError('E_CHANNEL_CONFIG_INVALID: 切换频道须重新启动 flywheel 命令')
         if args.command == 'render' and not args.dry_run and not args.job_id:
             raise ValueError('整片必须指定 --job-id')
         now = timestamp(args.now) if args.now else clock().astimezone(BJ)
@@ -111,6 +120,8 @@ def main(argv=None, *, clock=lambda: datetime.now(BJ), sender=None, kill_hook=No
             code, data = execute(runtime(), args, now, sender=sender, kill_hook=kill_hook)
     except Refused as exc:
         code, data = exc.code, dict(error=str(exc))
+        if code in (18, 19) and str(exc).startswith('E_'):
+            data['error_code'] = str(exc)
     except (ValueError, KeyError, TypeError, AttributeError, sqlite3.IntegrityError) as exc:
         code, data = 2, dict(error=str(exc), **getattr(exc, 'details', {}))
     except (OSError, sqlite3.Error) as exc:

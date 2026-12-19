@@ -2,9 +2,9 @@
 import json
 import subprocess
 
-from .store import transaction
+from .store import CHANNEL, transaction
 
-TARGET = 'RayChui@YouTuber'
+TARGET = CHANNEL.data['ops']['notify_target']
 
 
 def enqueue(db, event_id, subject, body, now):

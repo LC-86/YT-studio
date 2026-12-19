@@ -370,12 +370,19 @@ def test_adapter_gate_and_cleanup(monkeypatch,tmp_path):
     assert events == ['open','close']
 
 
+def cli_diagnostics(result):
+    lines = result.stderr.splitlines()
+    if 'YT_CHANNEL_CONFIG' not in os.environ:
+        assert lines.pop(0).startswith('弃用提示：')
+    return lines
+
+
 def test_cli_exit(tmp_path):
     result = subprocess.run([sys.executable,'-m','src.clipping',str(tmp_path)],cwd=ROOT,
                             input=json.dumps([dict(TERMINAL,claims={'C01':'absent'})]),
                             text=True,capture_output=True)
     assert result.returncode == 12
-    assert result.stderr.strip() == 'E_CLIP_BOX_NOT_FOUND'
+    assert cli_diagnostics(result) == ['E_CLIP_BOX_NOT_FOUND']
 
 
 def test_stop(tmp_path, monkeypatch):
@@ -386,7 +393,8 @@ def test_stop(tmp_path, monkeypatch):
     assert clipping.generate(out, [POST], root=tmp_path) is None
     result = subprocess.run([sys.executable, '-m', 'src.clipping', str(out), '--root', str(tmp_path)],
                             cwd=ROOT, input='', text=True, capture_output=True)
-    assert result.returncode == 0 and not result.stdout and not result.stderr
+    assert result.returncode == 0 and not result.stdout
+    assert cli_diagnostics(result) == []
     assert not out.exists()
     switch.unlink()
 
@@ -587,7 +595,8 @@ def test_no_mock_host(tmp_path, monkeypatch):
     assert exc.value.exit_code == 12
     result = subprocess.run([sys.executable, '-m', 'src.clipping', str(tmp_path)], cwd=ROOT,
                             input=json.dumps([spec]), text=True, capture_output=True)
-    assert result.returncode == 12 and result.stderr.strip() == str(exc.value)
+    assert result.returncode == 12
+    assert cli_diagnostics(result) == [str(exc.value)]
 
 
 def test_fake_ip():

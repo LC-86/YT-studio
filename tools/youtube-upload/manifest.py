@@ -9,7 +9,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-BJ = ZoneInfo("Asia/Shanghai")
+from guard import CHANNEL
+
+BJ = ZoneInfo(CHANNEL.data['schedule']['timezone'])
 
 INSERT_PARTS = "snippet,status,paidProductPlacementDetails"
 

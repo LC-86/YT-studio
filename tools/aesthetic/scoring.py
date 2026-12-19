@@ -3,9 +3,14 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-PACK = json.loads((ROOT / 'channels/raychui/guide/aesthetic-refs.json').read_text())
+sys.path.insert(0, str(ROOT / 'tools/channel'))
+from channel_config import active
+
+CHANNEL = active()
+PACK = json.loads(Path(CHANNEL.data['paths']['aesthetic_refs']).read_text())
 REFS = PACK['references']
 HASHES = {key: ref['sha256'] for key, ref in REFS.items()}
 SCHEMA = 'raychui.aesthetic_score.v1'

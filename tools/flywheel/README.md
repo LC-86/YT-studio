@@ -1,6 +1,8 @@
 # 运营飞轮：制作、校准与授权出口
 
-`tools/flywheel/flywheel describe --json` 给流程卡读契约。运行在 Mac；Python 3.11+，仅 `render` 通过 uv 加载仓内 studio-b 已锁定的依赖；**Windows 向同一台 Mac 的 CLI 领租和续租**，不要在 Windows 复制数据库或把 WAL 放共享盘。默认根 `/Volumes/MySSD/80-Runtime/flywheel`，`FLYWHEEL_ROOT` 仅用于隔离运行。不会接管旧 studio-b 运行目录，最小期号 17。
+`tools/flywheel/flywheel describe --json` 给流程卡读契约。运行在 Mac；Python 3.11+，仅 `render` 通过 uv 加载仓内 studio-b 已锁定的依赖；**Windows 向同一台 Mac 的 CLI 领租和续租**，不要在 Windows 复制数据库或把 WAL 放共享盘。默认根 `/Volumes/MySSD/80-Runtime/flywheel`，`FLYWHEEL_ROOT` 仅用于隔离运行。不会接管旧 studio-b 运行目录，默认最小期号 17。
+
+指定 `--channel-config <path>` 或 `YT_CHANNEL_CONFIG` 时按[频道契约和安全基线](../channel/README.md)选择数据库、保护名单、北京时间档位、媒体和期目录。下文工作树路径、期号和排期均为过渡期默认值；外置配置的 `render` 和 `audio-precheck --slug` 改读 `paths.episodes_dir/<slug>/data`。
 
 ## 离线验收
 

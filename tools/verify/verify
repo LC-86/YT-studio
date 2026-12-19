@@ -12,6 +12,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 TOOLS = Path(__file__).resolve().parents[1]
 ROOT = TOOLS.parent
@@ -70,21 +71,24 @@ def run_review_desk(walk):
 
 
 def run_feature(feature, output_root):
-    from walkthroughs import Walkthrough
+    from walkthroughs import CHANNEL, Walkthrough
 
     feature_id = feature["id"]
-    if feature["cost"] == "heavy" and not os.environ.get("RAYCHUI_MEDIA_ROOT"):
-        print(f"{feature_id}：需要大文件库，请设置 RAYCHUI_MEDIA_ROOT", file=sys.stderr)
-        return 2, None
+    if feature['cost'] == 'heavy':
+        os.environ['RAYCHUI_MEDIA_ROOT'] = CHANNEL.data['paths']['media_root']
+        if not Path(os.environ['RAYCHUI_MEDIA_ROOT']).is_dir():
+            print(f'{feature_id}：需要大文件库，请设置 RAYCHUI_MEDIA_ROOT', file=sys.stderr)
+            return 2, None
+    bj = ZoneInfo(CHANNEL.data['schedule']['timezone'])
     directory = require_disk(output_root) / feature_id
     directory.mkdir(parents=True, exist_ok=True)
     # 同一功能串行写证据，确保 latest 和保留规则不会碰到仍在写入的运行。
     with (directory / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        output = directory / datetime.now().strftime("%Y%m%d-%H%M%S")
+        output = directory / datetime.now(bj).strftime("%Y%m%d-%H%M%S")
         while output.exists():
             time.sleep(0.1)
-            output = directory / datetime.now().strftime("%Y%m%d-%H%M%S")
+            output = directory / datetime.now(bj).strftime("%Y%m%d-%H%M%S")
         output.mkdir()
         code = 1
         commands = []

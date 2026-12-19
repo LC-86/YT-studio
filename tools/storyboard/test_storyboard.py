@@ -1,5 +1,6 @@
 """通过命令行验收分镜工具，不依赖频道大文件库。"""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -29,7 +30,10 @@ class StoryboardCLI(unittest.TestCase):
         result = subprocess.run([str(HERE / "storyboard"), name, str(self.board), *options, *args],
                                 check=False, capture_output=True, text=True)
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
-        return result.stdout + result.stderr
+        diagnostics = result.stderr.splitlines(keepends=True)
+        if 'YT_CHANNEL_CONFIG' not in os.environ:
+            self.assertTrue(diagnostics.pop(0).startswith('弃用提示：'))
+        return result.stdout + ''.join(diagnostics)
 
     def change(self, edit):
         board = json.loads(self.board.read_text())

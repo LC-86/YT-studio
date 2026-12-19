@@ -21,7 +21,7 @@ export async function cmdMock(pos, opt, { loadChromium }) {
   const outDir = path.resolve(opt['out-dir']);
   fs.mkdirSync(outDir, { recursive: true });
   const themes = opt.both ? ['light', 'dark'] : [opt.dark ? 'dark' : 'light'];
-  const channel = opt.channel || '@raychuiai';
+  const channel = opt.channel;
 
   const { chromium, devices } = await loadChromium();
   const browser = await chromium.launch({ headless: true, args: ['--use-mock-keychain'] });

@@ -7,10 +7,10 @@ import sys
 import tempfile
 import time
 
-from render_preflight import CHANNEL, REPO, RenderError, RenderInputError, summary
+from render_preflight import CONFIG, REPO, RenderError, RenderInputError, summary
 
 sys.path.insert(0, str(REPO / 'tools/workdir'))
-sys.path.insert(0, str(CHANNEL))
+sys.path.insert(0, str(CONFIG.engine))
 from workroot import WorkDirError, work_root
 from voice.kit.master import (MAX_OUTRO_DELTA, MAX_TRUE_PEAK, TARGET, TOLERANCE,
                               check_levels, ffmpeg, measure, outro_time, probe)

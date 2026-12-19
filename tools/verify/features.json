@@ -204,6 +204,15 @@
       "notes": "核对验证入口和工具目录覆盖。"
     },
     {
+      "id": "channel",
+      "name": "频道配置",
+      "where": "tools/channel",
+      "verify": "tools/verify/verify channel",
+      "evidence": ["text"],
+      "cost": "light",
+      "notes": "离线验证频道契约、解析优先级和跨语言一致性。"
+    },
+    {
       "id": "workdir",
       "name": "本机工作目录",
       "where": "tools/workdir",

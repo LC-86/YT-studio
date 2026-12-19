@@ -9,9 +9,9 @@ from uuid import uuid4
 
 from . import gateway, quality
 from .gate_inputs import InvalidInput, WorkDirError, inputs, master_film, validate
-from .store import Refused, atomic_text, blocked, episode, input_path, safe_path, transaction
+from .store import CHANNEL, Refused, atomic_text, blocked, episode, input_path, safe_path, transaction
 
-CHECK = gateway.TOOLS.parent / 'channels/raychui/checks/check'
+CHECK = CHANNEL.checks
 JUDGE = gateway.TOOLS / 'aesthetic/aesthetic'
 # adjudicate 的退出码 2 还包括报告契约拒收；这些是审片产出问题，不是缺输入。
 REPORT_REJECTIONS = {
@@ -64,7 +64,7 @@ def check(*cmd):
 
 
 def compare_page(root, slug, sha):
-    tmp = Path(os.environ.get('RAYCHUI_TMP') or '/Volumes/MySSD/80-Runtime/tmp')
+    tmp = Path(os.environ.get('RAYCHUI_TMP') or CHANNEL.data['runtime']['tmp'])
     base = root if root.is_relative_to(tmp) else Path('/Volumes/MySSD/80-Runtime/review-desk/audio-compare')
     return safe_path(base / 'audio' / slug / sha / uuid4().hex / 'compare.html')
 

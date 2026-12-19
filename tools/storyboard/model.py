@@ -2,7 +2,11 @@
 import json
 import math
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'channel'))
+from channel_config import active
 
 ROLES = ("提问", "铺垫", "拆开", "举例", "对比", "结论", "回扣", "过渡")
 METHODS = {
@@ -12,7 +16,7 @@ METHODS = {
 }
 CAMERAS = ("停住", "跟走", "推近", "拉远")
 TIERS = {"重音": (-16, -15), "轻声": (-24, -20)}
-STAGE = Path(__file__).resolve().parents[2] / "channels/raychui"
+STAGE = Path(active().data['paths']['theme_dir'])
 ANCHOR = re.compile(
     r"(P\d{2,3}|OUTRO):(?:(?P<edge>[\^$])|"
     r"(?:(?:\[(?P<index>\d+)\]|(?P<word>[^\s#~+\[\]^$]+?)(?:#(?P<nth>\d+))?)(?P<tail>~)?))"

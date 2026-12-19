@@ -1,10 +1,14 @@
 """Paths for the in-repo copy. Never adopt the standalone studio's state."""
 import os
 from pathlib import Path
-import re
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'channel'))
+from channel_config import active
+
+CHANNEL = active()
 SSD = Path('/Volumes/MySSD')
-FLYWHEEL = Path(os.environ.get('FLYWHEEL_ROOT') or SSD / '80-Runtime/flywheel')
+FLYWHEEL = CHANNEL.root
 RUNTIME = Path(os.environ.get('STUDIO_B_ROOT') or FLYWHEEL / 'studio-b')
 REPO = Path(os.environ.get('STUDIO_B_REPO') or Path(__file__).resolve().parents[3])
 
@@ -24,5 +28,5 @@ def check_root(root):
 
 
 def writable(slug):
-    if re.match(r'^ep0*1[456](?:-|$)', slug, re.I):
-        raise ValueError('E_PROTECTED_EPISODE：第 14–16 期只允许 status')
+    if CHANNEL.protects(slug):
+        raise ValueError('E_PROTECTED_EPISODE：受保护期只允许 status')

@@ -7,11 +7,16 @@ import shlex
 import shutil
 import stat
 import subprocess
+import sys
 
 REPO = Path(__file__).resolve().parents[2]
-CHANNEL = REPO / 'channels/raychui'
+sys.path.insert(0, str(REPO / 'tools/channel'))
+from channel_config import LEGACY_MEDIA, active
+
+CONFIG = active()
+CHANNEL = CONFIG.engine
 STAGE = CHANNEL / 'stage'
-DEFAULT = Path('samples/raychui/channel-media')
+DEFAULT = LEGACY_MEDIA
 DISK = Path('/Volumes/MySSD')
 
 
@@ -19,6 +24,8 @@ def media_path(repo=REPO):
     explicit = os.getenv('RAYCHUI_MEDIA_ROOT')
     if explicit:
         return Path(explicit).absolute()
+    if CONFIG.source:
+        return Path(CONFIG.data['paths']['media_root'])
     # 覆盖整个默认查找链，隔离测试不读取主检出的素材。
     override = os.getenv('RAYCHUI_MEDIA_DEFAULT')
     if override:

@@ -9,7 +9,7 @@ import shlex
 
 from . import gateway, quality, review_bridge
 from .gates import checked, digest, inputs, receipt
-from .store import Refused, artifact, blocked, database, episode, flush_files, safe_path, timestamp, transaction
+from .store import SCHEDULE, Refused, artifact, blocked, database, episode, flush_files, safe_path, timestamp, transaction
 
 
 @contextmanager
@@ -83,18 +83,18 @@ def preflight(db, now):
 
 def slot(db, ep, now, at, existing):
     busy = quality.occupied_days(db, ep['slug'])
-    busy.update(timestamp(row['publishAt_bj']).date() for row in gateway.local_schedule()
+    busy.update(timestamp(row['publishAt_bj']) for row in gateway.local_schedule()
                 if (row['episode'], row['videoId']) != (ep['slug'], ep['publish_video_id']))
     if at is None:
         at = existing or quality.next_slot(now, busy)
-        if not at.endswith('T23:00:00+08:00'):
+        if not at.endswith(f"T{SCHEDULE['publish_hhmm']}:00+08:00"):
             raise Refused(4, '已有非自动档排期，须人工核对')
     target = timestamp(at)
     if target.isoformat(timespec='seconds') != at or target < now + timedelta(minutes=45):
         raise ValueError('--at 需要至少提前 45 分钟的北京时间 YYYY-MM-DDTHH:MM:SS+08:00')
     if existing and existing != at:
         raise Refused(4, '上传回执已有其他排期，须先核对')
-    if target.date() in busy:
+    if quality.slot_full(target, busy):
         raise Refused(4, '该北京时间日期已有排期')
     return at
 

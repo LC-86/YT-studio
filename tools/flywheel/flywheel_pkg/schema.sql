@@ -73,3 +73,15 @@ CREATE TABLE IF NOT EXISTS schedule_confirmations(
     scheduled_at_bj TEXT NOT NULL, confirmed_by TEXT NOT NULL CHECK(confirmed_by IN ('Leo','L4')),
     confirmed_at_bj TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS channel_config_acceptances(
+    id INTEGER PRIMARY KEY, channel_id TEXT NOT NULL, config_sha256 TEXT NOT NULL,
+    protected_fingerprint TEXT NOT NULL, accepted_by TEXT NOT NULL CHECK(accepted_by='Leo'),
+    item INTEGER NOT NULL CHECK(item>0), note TEXT, accepted_at_bj TEXT NOT NULL CHECK(substr(accepted_at_bj,-6)='+08:00')
+);
+CREATE TRIGGER IF NOT EXISTS acceptance_no_update BEFORE UPDATE ON channel_config_acceptances
+BEGIN SELECT RAISE(ABORT, 'channel config audit is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS acceptance_no_delete BEFORE DELETE ON channel_config_acceptances
+BEGIN SELECT RAISE(ABORT, 'channel config audit is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS acceptance_no_replace BEFORE INSERT ON channel_config_acceptances
+WHEN EXISTS (SELECT 1 FROM channel_config_acceptances WHERE id=NEW.id)
+BEGIN SELECT RAISE(ABORT, 'channel config audit is append-only'); END;

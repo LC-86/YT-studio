@@ -239,6 +239,42 @@ class RenderTests(DispatchCase):
             browser.chmod(0o755)
             inputs.check_stage(self.root, self.root)
 
+    def test_external_channel_studio_init_and_frame_zero(self):
+        from channel_config import legacy
+        config = legacy()
+        config['runtime'].update(flywheel_root='wheel', tmp=str(self.root))
+        config['paths'].update(episodes_dir='episodes', media_root=str(inputs.media_path()))
+        config['schedule']['publish_hhmm'] = '21:15'
+        config['episodes']['protected_episodes'] = [dict(episode=29, slug='ep29-old', aliases=[], video_id='fake')]
+        channel = self.root / 'channel.json'
+        channel.write_text(json.dumps(config))
+        env = dict(os.environ, YT_CHANNEL_CONFIG=str(channel), TZ='America/Los_Angeles')
+        for name in ('FLYWHEEL_ROOT', 'STUDIO_B_ROOT', 'STUDIO_B_TREES', 'RAYCHUI_MEDIA_ROOT'):
+            env.pop(name, None)
+        slug = 'ep21-demo'
+        data = self.root / 'episodes' / slug / 'data'
+        data.mkdir(parents=True)
+        self.assertFalse((data.parent / '.git').exists())
+        for name in ('layout.json', 'words.json', 'route.json'):
+            shutil.copyfile(d.STAGE / 'fixtures/v11' / name, data / name)
+        def run(args, code=0):
+            proc = subprocess.run(args, env=env, text=True, capture_output=True, timeout=180)
+            self.assertEqual(proc.returncode, code, (proc.stdout, proc.stderr))
+            return proc.stdout
+        init = [d.TOOLS / 'studio-b/bin/studio-b', 'init', slug, '--manual', '--topic', 'Test', '--category', 'tool']
+        run([*init[:2], 'ep29-other', *init[3:]], 2)
+        run(init)
+        brief = json.loads((self.root / 'wheel/studio-b/runs' / slug / 'brief.json').read_text())
+        self.assertTrue(brief['publish_slot'].endswith('T21:15:00+08:00'))
+        run([sys.executable, '-B', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); '
+             'from flywheel_pkg.store import safe_path; safe_path(sys.argv[2])', d.TOOLS / 'flywheel', data])
+        assets = inputs.media_path() / 'reference/v11/assets'
+        result = json.loads(run([d.TOOLS / 'render-dispatch/render-dispatch', 'render', '--data', data,
+                                 '--assets', assets, '--dry-run', '--json']))
+        self.assertEqual((result['frame'], result['attempts_consumed']), (0, 0))
+        self.assertGreater(result['bytes'], 0)
+        self.assertFalse(list(self.root.rglob('*.mp4')))
+
     def test_flywheel_real_dry_run_v11(self):
         # 复用飞轮的双库、关口、领租追踪器；换回真实 Node、频道素材和 v11 输入。
         with patch.object(sys, 'path', [str(d.TOOLS/'flywheel/tests'), *sys.path]):

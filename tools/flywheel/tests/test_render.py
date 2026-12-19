@@ -328,7 +328,7 @@ class RenderTest(unittest.TestCase):
     def isolated_stage(self):
         # 用临时工具副本模拟刚创建的工作区，不移动开发者自己的 node_modules，解析仍用真实 Node。
         checkout = self.root/'checkout'
-        for tool in ('flywheel', 'studio-b', 'render-dispatch', 'render-queue', 'workdir', 'youtube-upload'):
+        for tool in ('flywheel', 'studio-b', 'render-dispatch', 'render-queue', 'workdir', 'youtube-upload', 'channel'):
             shutil.copytree(HERE.parent/tool, checkout/'tools'/tool, ignore=shutil.ignore_patterns('node_modules', '.venv', '__pycache__'))
         self.cmd[0] = checkout/'tools/flywheel/flywheel'
         channel = checkout/'channels/raychui'
@@ -553,6 +553,25 @@ class RenderTest(unittest.TestCase):
         (cache/'zig.json').write_text(json.dumps(dict(frames=[dict(file='linked.png')])))
         (cache/'linked.png').symlink_to(self.shared[0])
         self.assertEqual(set(self.rejected()['missing_files']), {str(missing), str(cache/'linked.png')})
+
+    def test_external_episode_dispatch_without_git(self):
+        from channel_config import legacy
+        self.setup_studio()
+        external = self.root / 'content/episodes' / SLUG
+        external.mkdir(parents=True)
+        self.data.rename(external / 'data')
+        config = legacy()
+        config['paths'].update(episodes_dir='content/episodes', media_root=str(self.media))
+        config['runtime']['flywheel_root'] = str(self.root)
+        path = self.root / 'channel.json'
+        path.write_text(json.dumps(config))
+        with patch.dict(os.environ, YT_CHANNEL_CONFIG=str(path)):
+            os.environ.pop('STUDIO_B_TREES')
+            os.environ.pop('RAYCHUI_MEDIA_DEFAULT')
+            self.assertEqual(self.render_attempt(1, dry=True)['frame'], 0)
+            self.assert_unclaimed()
+            self.assertEqual(self.render_attempt(1)['attempt'], 1)
+        self.assertFalse((external / '.git').exists())
 
     def test_directory_links_blocked(self):
         self.setup_studio()

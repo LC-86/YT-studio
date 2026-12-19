@@ -20,9 +20,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 run_groups() {
   local register="$1"
   "$register" 仓库规矩 repo_rules "装提交前钩子；浏览器无头、测试目录都进快检、排除项有效；功能地图与实际一致；这几个工具自己的测试" tools/repo-rules/ tools/verify/ tools/githooks/ tools/preflight tools/handoff AGENTS.md
+  "$register" 频道配置 channel_test "双语言频道解析、优先级和非法配置" tools/channel/
   "$register" 审片工作台 review_desk "依赖安装、类型检查、接口测试；全量加无头浏览器检查" tools/review-desk/ .review-desk.json
   "$register" 画布底座 stage "依赖安装、类型检查、测试、第一期源数据一致性与平移自测、每期字幕排版；全量加渲染和读大文件库的测试" channels/raychui/stage/ channels/raychui/episodes/ channels/raychui/parts/ channels/raychui/outro/ channels/raychui/zig/
-  "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/
+  "$register" 检查工具 checks "check test、每期署名检查（没登记 source-creator.json 的期只提醒）；全量加读大文件库和看成片的用例" channels/raychui/checks/ channels/raychui/episodes/ channels/raychui/stage/ channels/raychui/zig/ channels/raychui/voice/kit/
   "$register" 字幕 words_to_srt "字幕转换与原子写入" tools/words-to-srt/
   "$register" YouTube上传 youtube_upload "清单到请求体，对着本机假服务跑命令行，不联网" tools/youtube-upload/ channels/raychui/episodes/01-page-three/publish/
   "$register" 频道数据 youtube_analytics "频道授权匹配、统计范围与视频归属测试" tools/youtube-analytics/ tools/youtube-upload/
@@ -84,7 +85,7 @@ select_groups() {
   if [[ -z "$ALL_REASON" ]]; then
     for path in "$@"; do
       case "$path" in
-        tools/ci.sh|.local-ci.json|tools/workdir/*)
+        tools/ci.sh|.local-ci.json|tools/workdir/*|tools/channel/*)
           printf -v ALL_REASON '共用检查配置或工具改动 %q' "$path"
           break
           ;;
@@ -139,14 +140,20 @@ for job in jobs:
         sys.exit("当前工作树正在渲染或排队，请等渲染结束后再跑 CI，以免 npm ci 更换运行中的依赖")
 '
 
-RAY="$PWD/channels/raychui"
-EPISODE=../episodes/01-page-three
+CHANNEL_JSON="$(tools/channel/channel show --json)"
+channel_value() { printf '%s' "$CHANNEL_JSON" | python3 -B -c 'import json, sys; print(json.load(sys.stdin)[sys.argv[1]][sys.argv[2]])' "$@"; }
+RAY="$PWD/channels/$(channel_value engine stage)"
+EPISODES="$(channel_value paths episodes_dir)"
+EPISODE="$EPISODES/01-page-three"
+export RAYCHUI_TMP="${RAYCHUI_TMP:-$(channel_value runtime tmp)}"
 
 # 临时文件放哪由 tools/workdir 决定（RAYCHUI_TMP，默认在 MySSD；盘没挂载就报错），跑完删掉
 WORK="$(PYTHONPATH="$PWD/tools/workdir" python3 -B -c 'from workroot import work_root; print(work_root())')"
 TMPDIR="$(mktemp -d "$WORK/yt-studio-ci.XXXXXX")"
 export TMPDIR
 trap 'rm -rf "$TMPDIR"' EXIT
+# CLI 的测试可自行另建隔离根；绝不让离线网关检查落到真实飞轮库或凭据目录。
+export FLYWHEEL_ROOT="$TMPDIR/flywheel" YOUTUBE_SECRET_DIR="$TMPDIR/youtube-secrets"
 # 不算失败、但要在结尾再说一遍的提醒
 WARNINGS="$TMPDIR/warnings"
 STARTED="$SECONDS"
@@ -194,7 +201,7 @@ if [[ "$(uname -s)" == Darwin ]]; then
 fi
 
 if [[ "$MODE" == full ]]; then
-  export RAYCHUI_MEDIA_ROOT="${RAYCHUI_MEDIA_ROOT:-/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media}"
+  export RAYCHUI_MEDIA_ROOT="$(channel_value paths media_root)"
   [[ -d "$RAYCHUI_MEDIA_ROOT" ]] || { echo "频道大文件库不存在：$RAYCHUI_MEDIA_ROOT" >&2; exit 1; }
   export CHECKS_VIDEO=1
 else
@@ -283,11 +290,11 @@ stage() {
   fi
   # 字幕排版：每一期的字幕块不超过 3 行、胶带在画面内、一句拆块不留尾巴（scripts/lib/caption-fit.ts）
   local data episode
-  for data in "$RAY"/episodes/*/data; do
+  for data in "$EPISODES"/*/data; do
     episode="${data%/data}"
     episode_selected "${episode##*/}" || continue
     if [[ -f "$data/words.json" && -f "$data/route.json" ]]; then
-      echo "字幕排版 ${data#"$RAY"/episodes/}"
+      echo "字幕排版 ${data#"$EPISODES"/}"
       npm run --silent captions -- --data "$data"
     fi
   done
@@ -307,7 +314,7 @@ checks() {
   "$RAY/checks/check" test
   # 署名检查：按选中的期跑。没登记的期只提醒；登记了的，命中或读不了都算失败。
   local episode
-  for episode in "$RAY"/episodes/*/; do
+  for episode in "$EPISODES"/*/; do
     episode="${episode%/}"
     episode_selected "${episode##*/}" || continue
     echo "署名检查 ${episode##*/}"
@@ -318,6 +325,7 @@ checks() {
     fi
   done
 }
+channel_test() { python3 -B -m unittest discover -s tools/channel; }
 words_to_srt() { python3 -B -m unittest discover -s tools/words-to-srt; }
 youtube_upload() { python3 -B -m unittest discover -s tools/youtube-upload; }
 youtube_analytics() { python3 -B -m unittest discover -s tools/youtube-analytics; }

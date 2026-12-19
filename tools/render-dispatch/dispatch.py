@@ -21,14 +21,14 @@ import sys
 import tempfile
 import time
 
-from render_preflight import DISK, STAGE, RenderError, preflight, summary
+from render_preflight import CONFIG, DISK, STAGE, RenderError, preflight, summary
 from transports import HOST, ROOT, MockTransport, OpenSSHTransport, TaildropTransport
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS / 'workdir'))
 from workroot import work_root
 
-PARITY = Path('/Volumes/MySSD/80-Runtime/flywheel/infra/windows-parity.json')
+PARITY = CONFIG.root / 'infra/windows-parity.json'
 FONTS = {'Anton-Regular.ttf', 'Caveat-Bold.ttf', 'Caveat-SemiBold.ttf', 'Kalam-Bold.ttf', 'PermanentMarker-Regular.ttf'}
 BJ = dt.timezone(dt.timedelta(hours=8))
 LEASE, HEARTBEAT_TIMEOUT, SAFETY = 60, 32, 10
@@ -288,7 +288,7 @@ def smoke_frame(data, assets, media):
             raise ValueError('RAYCHUI_TMP 必须在已挂载的数据盘内')
         with tempfile.TemporaryDirectory(prefix='render-smoke-', dir=root) as tmp:
             out = Path(tmp) / 'job'
-            env = dict(os.environ, TMPDIR=tmp, RAYCHUI_TMP=tmp, RAYCHUI_MEDIA_ROOT=str(media), TZ='Asia/Shanghai')
+            env = dict(os.environ, TMPDIR=tmp, RAYCHUI_TMP=tmp, RAYCHUI_MEDIA_ROOT=str(media), TZ=CONFIG.data['schedule']['timezone'])
             env.pop('RENDER_QUEUE_TICKET', None)
             subprocess.run(['node', '--import', 'tsx', 'scripts/render.ts', '--video-only', '--frames', '0-0',
                             '--data', data, '--assets', assets, '--out', out, '--zig-cache', Path(tmp) / 'zig'],
@@ -420,7 +420,7 @@ def main():
         result = health(args.parity_file)[0]
     else:
         root = work_root()
-        os.environ.update(TMPDIR=str(root), TZ='Asia/Shanghai')
+        os.environ.update(TMPDIR=str(root), TZ=CONFIG.data['schedule']['timezone'])
         if args.action == 'render':
             if not args.dry_run and not args.out:
                 parser.error('整片必须指定 --out')

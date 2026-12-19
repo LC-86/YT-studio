@@ -11,9 +11,9 @@ from tempfile import TemporaryDirectory
 import yaml
 
 BASE = Path(__file__).resolve().parents[2]
-from src.paths import REPO, RUNTIME, writable
+from src.paths import CHANNEL as CONFIG, RUNTIME, writable
 
-CHANNEL = REPO / 'channels/raychui'
+CHANNEL = CONFIG.engine
 WORK = RUNTIME / 'checks-work'
 WRITING = yaml.safe_load((BASE / "playbooks/writing.yaml").read_text())
 BASELINE = WRITING["channel_baseline"]
@@ -222,7 +222,7 @@ def check_silence(episode_slug, audio, data_dir, *, work_root=None, revision=Non
                UV_CACHE_DIR=str(work / "uv-cache"), TMPDIR=str(work), PYTHONDONTWRITEBYTECODE="1")
     with TemporaryDirectory(dir=work) as report:
         data_dir = _silence_data(Path(data_dir), audio, Path(report))
-        proc = subprocess.run([str(CHANNEL / "checks/check"), "look", "--video", str(audio),
+        proc = subprocess.run([str(CONFIG.checks), "look", "--video", str(audio),
                                "--data", str(data_dir), "--report", report],
                               env=env, text=True, capture_output=True, timeout=300)
         path = Path(report) / "look.json"

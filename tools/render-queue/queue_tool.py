@@ -16,6 +16,9 @@ import time
 from processes import process_table, renders, workspace
 from workroot import require_disk
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'channel'))
+from channel_config import active
+
 DEFAULT_DIR = Path("/Volumes/MySSD/80-Runtime/render-queue")
 POLL_SECONDS = 5
 # 渲染中隔多久看一次有没有暂停请求
@@ -516,7 +519,7 @@ def audit(queue):
     for path in sorted([project / "YT-studio", *(project / "worktrees").glob("*")]):
         if not path.is_dir():
             continue
-        source = path / "channels/raychui/stage/scripts/lib/render-episode.ts"
+        source = path / active().engine.relative_to(root) / 'stage/scripts/lib/render-episode.ts'
         ready = source.is_file() and "render-queue" in source.read_text()
         print(f"  {path.name} ｜{'已带排队' if ready else '未带排队'}")
     return int(bool(outside))

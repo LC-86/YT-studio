@@ -4,7 +4,7 @@ import json
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from .store import BJ, artifact, blocked, check_slug, config, input_path, timestamp, wip
+from .store import BJ, CHANNEL, MIN_EPISODE, artifact, blocked, check_slug, config, input_path, timestamp, wip
 
 VETO_GRACE = timedelta(seconds=60)
 NOTICE = '仅供内部参考，禁止公开署名'
@@ -129,9 +129,11 @@ def open_due(db, root, now, card=None):
     # 定时成功后仍可叫停，但不占次日制作位；未确认撤排继续阻断。
     if not card or any(ep['phase'] != 'SCHEDULED' or blocked(ep) for ep in wip(db)):
         return None
-    num = db.execute('SELECT coalesce(max(episode_num),16)+1 FROM episodes').fetchone()[0]
+    num = max(MIN_EPISODE, db.execute('SELECT coalesce(max(episode_num),0)+1 FROM episodes').fetchone()[0])
+    while any(r['episode'] == num for r in CHANNEL.protected):
+        num += 1
     suffix = re.sub('[^a-z0-9]+', '-', card['title'].lower())[:60].strip('-') or 'topic'
-    slug = f'ep{num}-{suffix}'
+    slug = f'ep{num:02d}-{suffix}'
     check_slug(slug)
     cfg = config(db)
     at = now.isoformat()

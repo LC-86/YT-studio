@@ -1,9 +1,9 @@
 from contextlib import nullcontext
 from datetime import timedelta
-import re
 
 from . import candidates, gates, infra, outbox, publication, quality, rendering, review_bridge
-from .store import (BLOCKED, DEFAULTS, PROTECTED, TERMINAL, Refused, blocked, check_slug, config, database,
+from .store import (BLOCKED, CHANNEL, DEFAULTS, MIN_EPISODE, PROTECTED, SCHEDULE, TERMINAL,
+                    Refused, blocked, check_slug, config, database,
                     episode, flush_files, tick_lock, timestamp, transaction, wip)
 
 LEASE_SECONDS = 300
@@ -13,14 +13,15 @@ EXIT_CODES = {0: '成功或已关闭', 1: '运行错误', 2: '参数、输入或
 
 
 def describe():
-    return dict(schema='flywheel.v1', timezone='Asia/Shanghai', defaults=DEFAULTS, push_hhmm='09:00',
+    return dict(schema='flywheel.v1', timezone=SCHEDULE['timezone'], defaults=DEFAULTS, push_hhmm='09:00',
                 states=['PRODUCTION', 'REWORK', 'READY_PRIVATE', 'PRIVATE', 'SCHEDULED', *BLOCKED, *TERMINAL],
-                candidates=['PENDING', 'VETOED', 'QUEUED', 'PICKED'], protected=PROTECTED, min_episode=17,
+                candidates=['PENDING', 'VETOED', 'QUEUED', 'PICKED'], protected=PROTECTED, min_episode=MIN_EPISODE,
+                channel_id=CHANNEL.data['youtube']['channel_id'], max_long_per_day=SCHEDULE['max_long_per_day'],
                 gates=quality.ALL, automatic=quality.AUTOMATIC, exit_codes=EXIT_CODES, max_reworks=2, max_renders=1, lease_seconds=LEASE_SECONDS,
                 infra=dict(mac_health=infra.MAC_FIELDS, windows_parity=infra.WIN_FIELDS,
                            machine_name=infra.MACHINE, font_hashes=infra.FONTS, min_ssim=infra.MIN_SSIM), covers=quality.COVERS,
                 L3='publish 只私密上传并回读，停在 PRIVATE；同版 approved 不授权排期，须另行确认 schedule',
-                L4='仅开期及当前配置均为 L4 才自动排下个空闲北京 23:00；退回 L3 立即禁止自动排期',
+                L4=f"仅开期及当前配置均为 L4 才自动排下个空闲北京 {SCHEDULE['publish_hhmm']}；退回 L3 立即禁止自动排期",
                 workflow={'tick': '只推进本地确定动作；截止同刻否决优先；停机占用 WIP；默认不外发',
                           'next': 'actions[].kind: deterministic 由流程卡调用，needs_agent 按 gate 派工；rework 且 can_rerender 时可重渲，recheck 按 video_sha256 复检；blocked 不可自动推进',
                           'fence': '跨机均向 Mac 单库领租，定时/渲染前复核 epoch、stop_state、lease；旧 epoch 禁止提交',
@@ -202,7 +203,12 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         return 0, describe()
     if cmd == 'infra-check':
         return 0, infra.inspect(root, now)
-    if cmd in ('render', 'render-quota') and re.match(r'^ep0*1[456](?:-|$)', args.slug, re.I):
+    if cmd == 'channel-config':
+        if not CHANNEL.source or args.sha != CHANNEL.sha256 or args.item < 1 or args.now:
+            raise ValueError('须显式加载配置、核对文件 SHA-256 和正整数事项号；审计时间不允许覆盖')
+        with database(root, acceptance=args, now=now) as db:
+            return 0, dict(db.execute('SELECT * FROM channel_config_acceptances WHERE id=last_insert_rowid()').fetchone())
+    if cmd in ('render', 'render-quota') and CHANNEL.protects(args.slug):
         raise Refused(19 if cmd == 'render-quota' else 4, 'E_PROTECTED_EPISODE')
     if getattr(args, 'slug', None):
         check_slug(args.slug)
@@ -210,6 +216,10 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
     dry = cmd in ('tick', 'render', 'publish', 'schedule') and args.dry_run
     lock = tick_lock(root) if cmd in ('on', 'off', 'tick') and not dry else nullcontext()
     with lock:
+        # 外置配置首次 status 也要建基线；预演保持绝对只读。
+        if CHANNEL.source and cmd in ('on', 'off'):
+            with database(root):
+                pass
         if cmd in ('on', 'off'):
             if cmd == 'off':
                 switch.touch()
@@ -219,7 +229,8 @@ def execute(root, args, now, *, sender=None, kill_hook=None):
         disabled = switch.exists()
         readonly = cmd in ('status', 'stats', 'next') or dry or (cmd == 'tick' and disabled)
         reconcile = cmd == 'publish' and args.reconcile_existing
-        with database(root, readonly=readonly or reconcile, snapshot=reconcile and dry) as db:
+        initialize = CHANNEL.source and not dry and cmd in ('status', 'stats', 'next')
+        with database(root, readonly=(readonly and not initialize) or reconcile, snapshot=reconcile and dry) as db:
             health = infra.inspect(root, now)
             if cmd in ('gate', 'publish', 'schedule', 'review', 'render') and (disabled or health['paused']):
                 raise Refused(4, 'DISABLED' if disabled else health['reason'])

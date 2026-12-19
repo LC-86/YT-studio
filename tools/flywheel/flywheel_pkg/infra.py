@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import re
 
-from .store import timestamp
+from .store import CHANNEL, timestamp
 
 MACHINE = '3K-20261218RQCL'
 MIN_SSIM = 0.97
@@ -45,7 +45,7 @@ def parity_reason(win, now):
         if win.get(field) in (None, ''):
             return f'{field} missing'
     hashes = win['font_hashes']
-    manifest = Path(__file__).resolve().parents[3] / 'channels/raychui/stage/media.sha256'
+    manifest = CHANNEL.engine / 'stage/media.sha256'
     try:
         expected = {Path(file).name: sha for sha, file in (line.split(maxsplit=1)
                     for line in manifest.read_text().splitlines() if ' stage/fonts/' in line and line.endswith('.ttf'))}

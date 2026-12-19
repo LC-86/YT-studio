@@ -9,7 +9,7 @@ import subprocess
 from urllib.error import HTTPError
 from uuid import uuid4
 
-from src.paths import writable
+from src.paths import CHANNEL, writable
 from .queue_adapter import REPO
 from .state import GATES, Stop, load, now, save
 
@@ -57,7 +57,8 @@ def post(folder, payload, registration_id=None, fetcher=fetch):
                 for review_id in record.get('submittedReviewIds', []):
                     directory = Path(record['recordDir']).resolve()
                     path = directory / f"review-{record['sha256'][:12]}-{review_id}.json"
-                    if directory.is_relative_to(TREES) and path.resolve().parent == directory:
+                    root = Path(CHANNEL.data['paths']['episodes_dir']) if CHANNEL.source else TREES
+                    if directory.is_relative_to(root) and path.resolve().parent == directory:
                         archive['reviews'].append(load(path))
         except Exception as error:
             archive['query_error'] = str(error)
@@ -70,6 +71,8 @@ def post(folder, payload, registration_id=None, fetcher=fetch):
 
 
 def cleanup_episode_worktree(tree, fetcher=fetch, remove=None):
+    if CHANNEL.source:
+        raise ValueError('内容仓目录不可用 worktree 清理命令删除')
     tree = Path(tree)
     writable(tree.name)
     if not re.fullmatch(r'ep[0-9]{2,3}-[a-z0-9]+(?:-[a-z0-9]+)*', tree.name) or tree.is_symlink():
@@ -173,10 +176,11 @@ def decide(db, slug, number, approve, note='', fetcher=fetch, *, policy='desk', 
         if number == 3 and approve:
             brief = json.loads(ep['brief'])
             decision['checklist'] = save(folder / 'owner-checklist.json', dict(
-                title='待 Owner 单独确认发片清单', account='@raychuiai', version=revision,
+                title='待 Owner 单独确认发片清单', account=CHANNEL.data['youtube']['handle'], version=revision,
+                review=CHANNEL.data['workflow']['review'],
                 video=reg['videoPath'], sha256=reg['sha256'],
                 packages=load(folder / 'full-desk.json')['studio_b']['attachments'],
-                timezone='Asia/Shanghai', publish_slot=brief['publish_slot'], confirmed=False))
+                timezone=CHANNEL.data['schedule']['timezone'], publish_slot=brief['publish_slot'], confirmed=False))
         path = save(folder / f'gate-{number}.json', decision)
         back = None if approve else ('init' if number == 1 else 'script_voice')
         db.advance(ep, dict(receipt=path, **decision), back=back)

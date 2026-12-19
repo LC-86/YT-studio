@@ -10,10 +10,11 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from scoring import PACK, REFS, ROLES, ROOT, adjudicate, task
+from scoring import CHANNEL, PACK, REFS, ROLES, ROOT, adjudicate, task
 
-MEDIA = Path(os.getenv('RAYCHUI_MEDIA_ROOT') or (ROOT / PACK['root'] if (ROOT / PACK['root']).exists()
-             else Path('/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio') / PACK['root']))
+MEDIA = Path(CHANNEL.data['paths']['media_root'])
+if not CHANNEL.source and not os.getenv('RAYCHUI_MEDIA_ROOT') and (ROOT / PACK['root']).exists():
+    MEDIA = ROOT / PACK['root']
 
 
 def sha(path):

@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import sys
+
+sys.dont_write_bytecode = True
+from channel_config import InvalidConfig, resolve
+
+
+def main():
+    cli = argparse.ArgumentParser(description='查看或校验 yt-studio.channel.v1 频道配置')
+    commands = cli.add_subparsers(dest='command', required=True)
+    show = commands.add_parser('show')
+    show.add_argument('--channel-config', dest='path')
+    validate = commands.add_parser('validate')
+    validate.add_argument('path')
+    for command in (show, validate):
+        command.add_argument('--json', action='store_true')
+    args = cli.parse_args()
+    try:
+        channel = resolve(args.path)
+    except InvalidConfig as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    result = channel.data if args.command == 'show' else dict(ok=True, id=channel.data['id'], config_sha256=channel.sha256)
+    print(json.dumps(result, ensure_ascii=False, indent=None if args.json else 2))
+    return 0
+
+
+raise SystemExit(main())

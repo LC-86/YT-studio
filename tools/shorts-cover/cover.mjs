@@ -6,6 +6,7 @@
 //   node tools/shorts-cover/cover.mjs mock <a.cover.json> [<b.cover.json> …] --out-dir <目录> [--dark | --both] [--channel <@频道>]
 // 退出码：0 通过；1 出了图但有警告（字太小、压到菜单、超出上区）；2 输入有错，没出图。
 import fs from 'node:fs';
+import { loadChannel } from '../channel/channel_config.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { InputError, loadSpec, checkLines, resolveSticker, defaultOut, pageInput, sha256, upsertManifest } from './lib/job.mjs';
@@ -123,6 +124,9 @@ async function cmdRender(pos, opt) {
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { pos, opt } = parseArgs(rest);
+  const config = loadChannel(opt['channel-config']);
+  opt.media ||= config.paths.media_root;
+  opt.channel ||= config.youtube.handle;
   if (cmd === 'prompt') return cmdPrompt(pos, opt);
   if (cmd === 'adopt') return cmdAdopt(pos, opt);
   if (cmd === 'render') return cmdRender(pos, opt);

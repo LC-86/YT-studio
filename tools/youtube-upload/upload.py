@@ -19,11 +19,12 @@ import token_preflight  # noqa: E402
 import youtube_api as yt  # noqa: E402
 from workroot import WorkDirError, require_disk  # noqa: E402
 
-SECRET_DIR = "/Volumes/MySSD/80-Runtime/secrets/youtube"
-MEDIA_ROOT = "/Volumes/MySSD/10-Projects/apps/YT-studio/YT-studio/samples/raychui/channel-media"
+SECRET_DIR = guard.YOUTUBE['secret_dir']
+MEDIA_ROOT = guard.CHANNEL.data['paths']['media_root']
 
 
 def secret_dir() -> Path:
+    guard.assert_baseline()
     path = require_disk(os.environ.get("YOUTUBE_SECRET_DIR") or SECRET_DIR)
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     return path

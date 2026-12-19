@@ -11,7 +11,7 @@ import sys
 import time
 
 from . import gates, infra, quality
-from .store import Refused, check_slug, episode, flush_files, protected, safe_path, transaction
+from .store import CHANNEL, Refused, check_slug, episode, flush_files, protected, safe_path, transaction
 
 
 def audio_precheck(args):
@@ -23,10 +23,9 @@ def audio_precheck(args):
         check_slug(args.slug)
         default = repo.parent if repo.parent.name == 'worktrees' else repo.parent / 'worktrees'
         trees = Path(os.environ.get('STUDIO_B_TREES') or default)
-        relative = Path('channels/raychui/episodes') / args.slug / 'data'
-        data = trees / args.slug / relative
-        if not os.environ.get('STUDIO_B_TREES') and not data.exists():
-            data = repo / relative
+        _, data = CHANNEL.episode_paths(trees, args.slug)
+        if not CHANNEL.source and not os.environ.get('STUDIO_B_TREES') and not data.exists():
+            data = Path(CHANNEL.data['paths']['episodes_dir']) / args.slug / 'data'
     if any(protected(path) for path in (data, args.assets, args.media_root, args.audio) if path):
         raise ValueError('拒绝保护期或旧库')
     report = inspect_mix(data, args.assets, media_root=args.media_root, audio=args.audio)
@@ -140,9 +139,10 @@ def check_inputs(root, slug, *, dry_run=False, rerender=False):
             return None  # 仅复核已完成回执，不会再派发。
         if ep['stage'] != 'full_render' and not (rerender and ep['stage'] == 'final_review'):
             raise Refused(4, 'studio-b 未处于整片阶段')
-        if protected(TREES / slug) or not TREES.is_absolute():
-            raise ValueError('拒绝相对路径、保护期或旧库')
-        data = TREES / slug / 'channels/raychui/episodes' / slug / 'data'
+        # preflight 会逐层 lstat，并将出错的具体链接放进 problems。
+        _, data = CHANNEL.episode_location(TREES, slug)
+        if protected(data):
+            raise ValueError('拒绝保护期或旧库')
         assets = data / 'assets'
         media = preflight(data, assets, stage=STAGE, audio=state.root / 'runs' / slug / 'voiceover.wav',
                           zig_cache=state.root / 'zig-cache' / slug, verify_mix=True)
@@ -184,7 +184,7 @@ def studio(root, slug, job_id, host, heartbeat, media, source):
         with studio_state(root, slug) as state, state.exclusive(slug):
             from src.orchestrator.pipeline import Pipeline, TREES
             from src.orchestrator.queue_adapter import Queue
-            safe_path(TREES / slug)
+            safe_path(CHANNEL.episode_paths(TREES, slug)[1])
             folder = state.root
             ep = state.episode(slug)
             if ep['stage'] not in ('full_render', 'final_review'):

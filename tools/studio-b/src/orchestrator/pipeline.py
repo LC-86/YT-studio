@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 
 from src import clipping, evidence, factcheck
+from src.paths import CHANNEL
 from src.quality import motion_gate, prechecks
 from .gates import TREES, register
 from .queue_adapter import Queue
@@ -99,8 +100,7 @@ class Pipeline:
         brief = json.loads(ep['brief'])
         folder = run / f"v{ep['revision']}"
         folder.mkdir(exist_ok=True)
-        tree = TREES / slug
-        data = tree / 'channels/raychui/episodes' / slug / 'data'
+        tree, data = CHANNEL.episode_paths(TREES, slug)
         if stage == 'evidence':
             packet = run / 'x_packet.json'
             payload = load(packet) if packet.exists() else None
@@ -137,8 +137,8 @@ class Pipeline:
             path = save(folder / 'prechecks.json', record)
             save(run / 'prechecks.json', record)
             return dict(path=path, audio=str(audio), script=str(run / 'voiceover.txt'))
-        if tree.is_symlink() or not (tree / '.git').is_file() or not data.resolve().is_relative_to(tree):
-            raise ValueError(f'需要独立期工作区：{tree}')
+        if not tree.is_dir():
+            raise ValueError(f'期目录不存在：{tree}')
         if stage == 'clipping_storyboard':
             board = load(folder / 'storyboard.json')
             device = board['visual_device']

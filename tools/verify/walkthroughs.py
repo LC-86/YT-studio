@@ -8,11 +8,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RAY = Path("channels/raychui")
-STAGE = RAY / "stage"
-V11 = STAGE / "fixtures/v11"
-EPISODES = RAY / "episodes"
-THUMBNAIL = RAY / "thumbnail/template.json"
+sys.path.insert(0, str(ROOT / 'tools/channel'))
+from channel_config import active
+
+CHANNEL = active()
+RAY = CHANNEL.engine
+STAGE = RAY / 'stage'
+V11 = STAGE / 'fixtures/v11'
+EPISODES = Path(CHANNEL.data['paths']['episodes_dir'])
+THEME = Path(CHANNEL.data['paths']['theme_dir'])
+THUMBNAIL = THEME / 'thumbnail/template.json'
 
 
 class Walkthrough:
@@ -75,7 +80,7 @@ image.save(sys.argv[1])
 """)
         spec = self.scratch / "sample.cover.json"
         spec.write_text(json.dumps({
-            "template": str(ROOT / RAY / "shorts-cover/template.json"),
+            "template": str(THEME / "shorts-cover/template.json"),
             "lines": ["WHY DID IT", "DROP [−19%]?"],
             "zig": {"src": "sticker.png", "manifest": "media.sha256",
                     "w": 900, "cx": 540, "bottom": 1900},
@@ -126,7 +131,7 @@ image.save(sys.argv[1])
                  env={"YT_RESEARCH_SEARCH_URL": page.as_uri()})
 
     def check_rules_data(self):
-        self.run(RAY / "checks/check", "rules", "--data", V11, "--report", self.output)
+        self.run(CHANNEL.checks, "rules", "--data", V11, "--report", self.output)
 
     def captions(self):
         for data in sorted((ROOT / EPISODES).glob("*/data")):
@@ -150,7 +155,7 @@ image.save(sys.argv[1])
     def check_review(self):
         video = self.output / "review.mp4"
         original = Path(os.environ["RAYCHUI_MEDIA_ROOT"]) / "reference/v11/ray-artifacts-oneshot-opening-v11.mp4"
-        self.run(RAY / "checks/check", "review", "--data", V11, "--video", original,
+        self.run(CHANNEL.checks, "review", "--data", V11, "--video", original,
                  "--out", video)
         self.extract_frames(video, "1/10")
 
@@ -180,6 +185,9 @@ image.save(sys.argv[1])
 
     def verify(self):
         self.run("tools/verify/verify", "check-map")
+
+    def channel(self):
+        self.run(sys.executable, '-B', '-m', 'unittest', 'discover', '-v', '-s', 'tools/channel')
 
     def workdir(self):
         self.run(sys.executable, "-B", "-c",

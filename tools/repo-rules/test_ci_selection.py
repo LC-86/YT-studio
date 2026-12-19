@@ -13,6 +13,9 @@ class QuickSelectionTest(unittest.TestCase):
         )
         return result.stdout.splitlines()
 
+    def test_voice_kit_runs_sound_checks(self):
+        self.assertIn('检查工具', self.select('channels/raychui/voice/kit/master.py'))
+
     def test_tool_path(self):
         self.assertEqual(self.select("tools/youtube-upload/upload.py"), ["仓库规矩", "YouTube上传", "频道数据"])
 

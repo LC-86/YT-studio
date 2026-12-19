@@ -13,10 +13,10 @@ from zoneinfo import ZoneInfo
 
 from src.evidence import validate
 
-from src.paths import RUNTIME as ROOT, check_root, writable
+from src.paths import CHANNEL, RUNTIME as ROOT, check_root, writable
 from . import render_quota
 
-BJ = ZoneInfo('Asia/Shanghai')
+BJ = ZoneInfo(CHANNEL.data['schedule']['timezone'])
 STAGES = 'init evidence script_voice clipping_storyboard sample_gate full_render final_review final_gate ready_for_owner_publish'.split()
 GATES = ('init', 'sample_gate', 'final_gate')
 
@@ -80,7 +80,8 @@ def brief(slug, topic=None, category=None, handoff=None, seeds=(), thesis=None, 
         seeds = re.findall(r'https://[^\s"<>\\]+', json.dumps(h['evidence'], ensure_ascii=False))
         topic = topic or h['primary_keyword_en']
         category, column, thesis = h['category'], h['column'], h['core_thesis_en']
-    slot = (datetime.now(BJ) + timedelta(days=1)).replace(hour=23, minute=0, second=0).isoformat(timespec='seconds')
+    hour, minute = map(int, CHANNEL.data['schedule']['publish_hhmm'].split(':'))
+    slot = (datetime.now(BJ) + timedelta(days=1)).replace(hour=hour, minute=minute, second=0).isoformat(timespec='seconds')
     data = dict(schema='studio_b.brief.v1', episode_slug=slug, entry_mode='radar_a' if meta else 'manual',
                 category=category, column=column or category, topic_en=topic, core_thesis_en=thesis or topic,
                 seed_urls=list(dict.fromkeys(seeds)), publish_slot=h.get('publish_slot') or slot,
@@ -312,7 +313,7 @@ class State:
         return [dict(r) for r in self.db.execute('SELECT * FROM full_render_attempts WHERE episode_id=? ORDER BY attempt', (episode_key(slug),))]
 
     def grant_render_quota(self, slug, extra, by, reason):
-        if canonical_episode_key(slug) in ('ep14', 'ep15', 'ep16'):
+        if CHANNEL.protects(slug):
             raise Stop(19, 'E_PROTECTED_EPISODE')
         if type(extra) is not int or extra != 1 or not by.strip() or not reason.strip():
             raise ValueError('只能追加 1 次，必须填写授权人与原因')
