@@ -6,6 +6,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 BJ = ZoneInfo("Asia/Shanghai")
@@ -182,57 +183,105 @@ def _description(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n").rstrip()
 
 
+def _tags(tags: list[str]) -> list[str]:
+    # 处理完成后可能重排；保留重复次数、内部空白及标点。
+    return sorted(tag.strip().casefold() for tag in tags)
+
+
 def compare(manifest: dict, video: dict, got: dict, inserted: dict) -> list[tuple[str, object, object, bool]]:
-    """（字段, 清单值, 回读值, 是否一致）。containsSyntheticMedia 回读接口不返回，用上传时的返回值比。"""
+    """（字段, 清单值, 回读值, 是否一致）。只规范化比较值，不改请求体或清单。"""
     rows = []
     body = insert_request(manifest, video)["body"]
     body["snippet"].setdefault("tags", [])  # 无标签时也要防止回读多出标签。
+    if "publicStatsViewable" in manifest["settings"]:
+        body["status"]["publicStatsViewable"] = manifest["settings"]["publicStatsViewable"]
     for part, fields in body.items():
         for name, want in fields.items():
-            source = inserted if name == "containsSyntheticMedia" else got
-            have = source.get(part, {}).get(name)
+            have = got.get(part, {}).get(name)
             if name == "description":
                 matched = isinstance(have, str) and _description(have) == _description(want)
             elif name == "title":
                 matched = isinstance(have, str) and have.strip() == want.strip()
             elif name == "tags":
                 have = got.get("snippet", {}).get("tags", [])
-                matched = (isinstance(have, list) and all(isinstance(tag, str) for tag in have)
-                           and list(map(str.strip, have)) == list(map(str.strip, want)))
+                matched = (all(isinstance(tags, list) and all(isinstance(t, str) for t in tags) for tags in (want, have))
+                           and _tags(have) == _tags(want))
+            elif name == "categoryId":
+                matched = (type(have) in (str, int) and str(have) == str(want)
+                           and re.fullmatch(r"[0-9]+", str(have)) is not None)
+            elif name in ("defaultLanguage", "defaultAudioLanguage"):
+                matched = isinstance(have, str) and have.isascii() and have.lower() == want.lower()
+            elif name == "containsSyntheticMedia":
+                # videos.list 通常省略；若返回，则回读和写入回执都必须与声明一致。
+                saved = inserted.get("status", {}).get(name)
+                have = got.get(part, {}).get(name, saved)
+                matched = isinstance(want, bool) and saved is want and have is want
             elif name == "publishAt":
                 want, have = bj_time(want), bj_time(have)
                 matched = have == want
             else:
-                matched = have == want
+                matched = type(have) is type(want) and have == want  # JSON 布尔值不能用 0/1 代替
             rows.append((f"{part}.{name}", want, have, matched))
     if not video.get("publishAt"):
-        have = bj_time(got.get("status", {}).get("publishAt"))
-        rows.append(("status.publishAt", None, have, not have))
+        have = got.get("status", {}).get("publishAt")
+        rows.append(("status.publishAt", None, bj_time(have) if have else have, have is None))
     return rows
 
 
-def thumbnail_check(video: dict, got: dict, done: dict) -> tuple[bool, str] | None:
-    """清单填了 thumbnail 的，封面换上了没有：（是否换上, 说明）。没填的返回 None。
+def _valid_thumbnail(item: dict, video_id: str) -> bool:
+    """只检查元数据，不访问签名地址。default.jpg 也可指自定义封面，1/2/3 才是指定截帧。"""
+    if not isinstance(item, dict):
+        return False
+    for key in ("width", "height"):
+        if key in item and (type(item[key]) is not int or item[key] <= 0):
+            return False
+    url = item.get("url")
+    if not isinstance(url, str) or not url.isprintable() or any(c.isspace() for c in url):
+        return False
+    try:
+        parsed = urlsplit(url)
+        if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                or parsed.port not in (None, 443) or not parsed.path.strip("/")):
+            return False
+    except ValueError:
+        return False
+    parts = parsed.path.strip("/").split("/")
+    if parts[0] in ("vi", "vi_webp") and (len(parts) < 3 or parts[1] != video_id):
+        return False
+    return not re.fullmatch(r"(?:hq|mq|sd|maxres)?[123]\.(?:jpe?g|webp)", parts[-1], re.I)
 
-    换封面时 thumbnails.set 回了一套各档地址（Shorts 多一档 1080×1920 的 shortsAspectRatio，自动截帧没有这一档）。
-    回读要有同样的各档；还私享时地址也要和那次回的一样（地址带签名，自动截帧的地址也会随时间变，不能拿“变没变”当证据）。
-    """
+
+def thumbnail_check(video: dict, got: dict, done: dict, media_root: Path | None = None) -> tuple[bool, str] | None:
+    """thumbnails.set 成功回执 + 回读档位。签名重发不影响判断，不宣称核过线上像素。"""
     if not video.get("thumbnail"):
         return None
     if "thumbnail" not in done:
         return False, "上传状态里没有 thumbnails.set 的记录"
-    sizes = (done["thumbnail"].get("items") or [{}])[0]
-    if not sizes or not all(t.get("url") for t in sizes.values()):
-        return False, "上传状态缺少换封面时的缩略图地址"
-    now = got.get("snippet", {}).get("thumbnails", {})
+    receipt = done["thumbnail"]
+    video_id = done.get("video", {}).get("id")
+    if (not video_id or got.get("id", video_id) != video_id or not isinstance(receipt, dict)
+            or "error" in receipt or receipt.get("videoId", video_id) != video_id
+            or receipt.get("status") in ("failed", "rejected", "error")
+            or not isinstance(receipt.get("items"), list) or len(receipt["items"]) != 1):
+        return False, "thumbnails.set 回执无效或视频 ID 不一致"
+    sizes = receipt["items"][0]
+    if (not isinstance(sizes, dict) or not {"high", "standard", "maxres", "shortsAspectRatio"}.intersection(sizes)
+            or not all(_valid_thumbnail(t, video_id) for t in sizes.values())):
+        return False, "thumbnails.set 回执缺少有效高清或竖版档位"
+    # 旧 state 只保存 API 原始回执；不能把今天的本地 SHA 冒充当时上传的 SHA。
+    if "sha256" in receipt:
+        path = media_root / video["thumbnail"] if media_root else None
+        if not path or not path.is_file() or sha256_of(path) != receipt["sha256"]:
+            return False, "本地封面缺失或与上传字节 SHA-256 不一致"
+    now = got.get("snippet", {}).get("thumbnails")
+    if not isinstance(now, dict) or not now:
+        return False, "回读没有有效缩略图"
+    if not all(_valid_thumbnail(t, video_id) for t in now.values()):
+        return False, "回读缩略图无效、跨视频或指向自动截帧"
     sar = now.get("shortsAspectRatio")
     shape = f"shortsAspectRatio {sar.get('width')}×{sar.get('height')}" if sar else "没有 shortsAspectRatio"
     missing = sorted(set(sizes) - set(now))
     if missing:
         return False, f"回读少了 {'、'.join(missing)}（{shape}）"
-    if got.get("status", {}).get("privacyStatus") == "private":
-        stale = sorted(n for n, t in sizes.items() if now[n].get("url") != t.get("url"))
-        if stale:
-            return False, f"{'、'.join(stale)} 的地址和换封面时回的不一样（{shape}）"
-        return True, f"{len(sizes)} 档地址都和换封面时回的一样（{shape}）"
-    return True, f"{len(sizes)} 档都在，已不是私享，地址不再比（{shape}）"
+    source = "上传字节 SHA-256 一致" if "sha256" in receipt else "历史回执无上传 SHA-256"
+    return True, f"thumbnails.set 回执和 {len(sizes)} 档有效（{shape}；{source}；未核线上像素）"
