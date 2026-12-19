@@ -266,6 +266,18 @@ class HaltTest(GatewayCase):
         self.assertEqual((code, receipt["status"]), (0, "ALREADY_PRIVATE"))
         self.assertEqual(self.fake.writes, [])
 
+    def test_ep17_allows_regular_status_write_and_halt_without_override(self):
+        slug, video_id = "ep17-gpt-live-1-2-is-here", "GWIRYc-SoLs"
+        video = {"id": video_id, "snippet": {"channelId": CHANNEL}, "status": self.fake.status}
+        state = {"episode": slug, "long": {"video": video}}
+        path = self.write(f"secrets/state-{slug}.json", json.dumps(state))
+        guard.assert_writable(path, state)  # 与 flywheel gateway.state 的检查相同
+        yt.YouTube(self.directory).update_status(video_id, self.fake.status)
+        code, receipt = self.command("--halt", "--episode", slug, "--video-id", video_id, "--only", "long")
+        self.assertEqual((code, receipt["status"], receipt["verified_private"]), (0, "STOPPED", True))
+        self.assertEqual([body["id"] for _, body in self.fake.updates], [video_id, video_id])
+        self.assertNotIn("publishAt", json.loads(path.read_text())["long"]["video"]["status"])
+
     def test_public_network_and_auth_failures_have_manual_fallback(self):
         for fault in ("public", ("/videos", "drop"), ("token", 400), ("/channels", 503)):
             if fault == "public":

@@ -19,5 +19,12 @@
     "actions": ["playlistItems.insert", "commentThreads.insert"],
     "playlist_id": "PLWlAJQfJHHRQ",
     "comment_sha256": "95ad8397952b994d3ecae47735f7fe4cbff2bf4d675e6137c302af058c9a09cf"
+  },
+  {
+    "episode": 17,
+    "video_id": "GWIRYc-SoLs",
+    "actions": ["playlistItems.insert", "commentThreads.insert"],
+    "playlist_id": "PLWlAJQfJHHRQ",
+    "comment_sha256": "9cc9fa5b8c55db4b06576d2bcb9707de51213ae2ba157900b514a98def70ec28"
   }
 ]

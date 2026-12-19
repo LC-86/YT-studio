@@ -11,12 +11,13 @@ import youtube_api as yt
 
 HERE = Path(__file__).resolve().parent
 ALLOW = HERE / "postpublish_allow.json"
-# Leo 北京时间 2026-12-18 确认，RayChui@YouTuber 回传的逐字原文；不从授权清单反推预期。
+# 14–16 期用北京时间 2026-12-18 回传的原文，17 期用收尾清单核对过的原文；不从授权清单反推预期。
 COMMENTS = json.loads((HERE / "postpublish_comments.json").read_text(encoding="utf-8"))
 TARGETS = {"lThOIAdzXLo": "PLTNDxc7H9mEk", "8M0dAdyRdHA": "PLWlAJQfJHHRQ", "2XIidwMZlsM": "PLWlAJQfJHHRQ"}
 PLAY = "playlistItems.insert"
 COMMENT = "commentThreads.insert"
 V14, V15, V16 = TARGETS
+V17 = "GWIRYc-SoLs"
 
 
 class PostpublishTest(CliCase):
@@ -27,9 +28,18 @@ class PostpublishTest(CliCase):
         self.fake.video = {"snippet": {"channelId": CHANNEL}}
         self.play = guard.PostpublishPermit(V14, PLAY, ALLOW, playlist_id=TARGETS[V14])
         self.comment = guard.PostpublishPermit(V14, COMMENT, ALLOW, comment=COMMENTS[V14])
+        self.play17 = guard.PostpublishPermit(V17, PLAY, ALLOW, playlist_id="PLWlAJQfJHHRQ")
+        self.comment17 = guard.PostpublishPermit(V17, COMMENT, ALLOW, comment=COMMENTS[V17])
 
     def test_all_six_approved_requests_check_channel_and_public_video(self):
-        for video_id, playlist in TARGETS.items():
+        self.check_approved_requests(TARGETS)
+
+    def test_public_ep17_approved_without_write_protection(self):
+        self.assertNotIn(V17, [row["videoId"] for row in guard.PROTECTED])
+        self.check_approved_requests({V17: self.play17.playlist_id})
+
+    def check_approved_requests(self, targets):
+        for video_id, playlist in targets.items():
             text = COMMENTS[video_id]
             for action, args, expected in (
                 (PLAY, {"playlist_id": playlist}, {"playlistId": playlist,
@@ -45,7 +55,31 @@ class PostpublishTest(CliCase):
                         ("/videos", {"part": ["snippet,status"], "id": [video_id]})])
                     self.assertEqual(self.fake.writes[-1], f"/{action.split('.')[0]}?part=snippet")
                     self.assertEqual(self.fake.inserts[-1], {"snippet": expected})
-        self.assertEqual(len(self.fake.writes), 6)
+        self.assertEqual(len(self.fake.writes), 2 * len(targets))
+
+    def test_ep17_private_or_scheduled_blocks_both_actions(self):
+        for status in ({"privacyStatus": "private"},
+                       {"privacyStatus": "private", "publishAt": "2099-01-01T23:00:00+08:00"}):
+            self.fake.status = status
+            for permit in (self.play17, self.comment17):
+                with self.subTest(status=status, action=permit.action), self.assertRaises(guard.ProtectedEpisode):
+                    self.api._call("POST", *permit.request(yt.API), permit=permit)
+        self.assertEqual([path for path, _ in self.fake.reads], ["/channels", "/videos"] * 4)
+        self.assertEqual(self.fake.writes, [])
+
+    def test_ep17_approval_is_exact_and_revocable(self):
+        for invalid in (replace(self.play17, video_id="unapproved"),
+                        replace(self.play17, playlist_id=TARGETS[V14]),
+                        replace(self.comment17, comment=COMMENTS[V17] + "!")):
+            self.denied(invalid, "POST", *invalid.request(yt.API))
+        with self.assertRaises(guard.ProtectedEpisode):
+            self.api.postpublish(video_id=V17, action="comments.insert", allow_path=ALLOW, comment=COMMENTS[V17])
+        row, = (r for r in json.loads(ALLOW.read_text()) if r["video_id"] == V17)
+        for rows in ([], [row, row], [row, {**row, "video_id": "other"}], [{**row, "episode": 14}],
+                     [{**row, "actions": [COMMENT]}], [{**row, "actions": [PLAY, "comments.insert"]}]):
+            path = self.write("test-allow.json", json.dumps(rows))
+            with mock.patch.object(guard, "POSTPUBLISH_ALLOW", path):
+                self.denied(replace(self.play17, allow_path=path), "POST", *self.play17.request(yt.API))
 
     def test_only_outer_whitespace_and_crlf_normalized_before_hash_and_send(self):
         text = COMMENTS[V14]
@@ -133,7 +167,7 @@ class PostpublishTest(CliCase):
                 self.denied(replace(self.play, allow_path=path), "POST", *self.play.request(yt.API))
 
     def test_channel_and_video_ownership_locks(self):
-        for permit in (self.play, self.comment):
+        for permit in (self.play, self.comment, self.play17, self.comment17):
             good = self.fake.channels[0]
             self.fake.channels = [{**good, "snippet": {"title": "Ray Chui", "customUrl": "@other"}}]
             with self.assertRaises(guard.WrongChannel):
